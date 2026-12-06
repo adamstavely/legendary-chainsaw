@@ -44,14 +44,6 @@
      "default": null,
      "description": "Places the highlight on the selected item and the ghost on the hovered one",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [],
@@ -68,52 +60,31 @@
    "cssProperties": [
     {
      "name": "--tc-sind-thickness",
-     "value": "2px",
-     "looks": [
-      "both"
-     ]
+     "value": "2px"
     },
     {
      "name": "--tc-sind-underline",
-     "value": "var(--tc-accent)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-accent)"
     },
     {
      "name": "--tc-sind-pill-bg",
-     "value": "var(--tc-seg-thumb-bg)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-seg-thumb-bg)"
     },
     {
      "name": "--tc-sind-pill-shadow",
-     "value": "var(--tc-seg-thumb-shadow)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-seg-thumb-shadow)"
     },
     {
      "name": "--tc-sind-pill-radius",
-     "value": "var(--tc-control-radius-sm)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-control-radius-sm)"
     },
     {
      "name": "--tc-sind-ghost-bg",
-     "value": "var(--tc-fill-subtle)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-fill-subtle)"
     },
     {
      "name": "--tc-sind-duration",
-     "value": "var(--tc-duration-base)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-duration-base)"
     }
    ],
    "tokens": [
@@ -371,7 +342,7 @@
   "windowed": false
  },
  "size": {
-  "min": 17230,
-  "gzip": 6015
+  "min": 15735,
+  "gzip": 5589
  }
 }

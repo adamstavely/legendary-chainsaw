@@ -9,7 +9,7 @@
 states and labelled transitions laid out from the initial state: the current state, the path so far with visit counts, events to fire that say why when they can't, unreachable states flagged, and a transitions table
 
 - **Element:** `<tc-state-machine>`
-- **Size:** 12.8 KB gzip · 42.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.3 KB gzip · 40.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -59,12 +59,6 @@ leave and arrive, and the Table view lists every transition as rows.
 5. **Events** `.ui-stm__next` – a button per event leaving the current state
 6. **Transitions panel** `.ui-stm__detail` – an open state's ways out (with Fire buttons on the current one) and ways in
 7. **View switch** `.tc-dg__switch` – Diagram or Table
-
-## Looks
-
-One look, Clean: a white card with the header as its first row and the drawing below it. The current state and the
-arrows that can fire take the accent; error states take the danger tones; everything else is ink and borders, so it
-works in light and dark. A drawing wider than the card scrolls sideways at its own size.
 
 ## Usage
 
@@ -210,7 +204,6 @@ export class StateMachineExample {
 | `selected` | – | `string \| null` | `null` | The state whose transitions are open. Changed by the user unless a tc-selected-change listener calls preventDefault() |
 | `view` | `view` | `"diagram" \| "table"` | `"diagram"` | "diagram" (the default) or "table" – the transitions as rows |
 | `readOnly` | `read-only` | `boolean` | `false` | Hides the buttons that fire events – a read-only picture of the machine |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -414,7 +407,7 @@ message: “Resubmit: Revisions requested to Under review. Now Under review”.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -459,19 +452,18 @@ message: “Resubmit: Revisions requested to Under review. Now Under review”.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 15.7 KB | 6.0 KB |
-| Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
+| **This component alone** | 15.7 KB | 6.1 KB |
+| Lit · the library every element is built on, the parts it uses | 17.3 KB | – |
 | `internal/state-machine-css` · Shared Trenchcoat code | 8.3 KB | – |
 | `internal/diagram` · Shared Trenchcoat code | 6.9 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/layered-graph` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **42.2 KB** | **12.8 KB** |
-| With Lit – the first component on a page | 63.8 KB | 19.9 KB |
+| **Added to a page that already has Lit** | **40.7 KB** | **12.4 KB** |
+| With Lit – the first component on a page | 58.8 KB | 18.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -479,13 +471,13 @@ message: “Resubmit: Revisions requested to Under review. Now Under review”.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.4 ms** | the gallery demo's data, 167 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of transitions replaced |
-| First on the page | 8.4 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.3 ms | transitions: first render, 716 nodes; update 0.7 ms |
-| 1,000 items | 24 ms | transitions: first render, 6,206 nodes; update 7.6 ms |
+| First render | **3.2 ms** | the gallery demo's data, 167 DOM nodes – to layout, median of 7 |
+| Typical update | **0.6 ms** | one item of transitions replaced |
+| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| 100 items | 10 ms | transitions: first render, 716 nodes; update 1.5 ms |
+| 1,000 items | 36 ms | transitions: first render, 6,206 nodes; update 5.8 ms |
 
-1,000 items of transitions: 24 ms, 6,206 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of transitions: 36 ms, 6,206 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -9,7 +9,7 @@
 What must pass before something is released – a summary card that opens a dialog with the checks as a progress tracker, sign-offs to give, and each blocker linked (uses `@adamstavely/trenchcoat/react`: `dialog`, `progress-tracker`, `button`)
 
 - **Element:** `<tc-publish-readiness>`
-- **Size:** 25.2 KB gzip · 97.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 24.1 KB gzip · 91.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -23,7 +23,7 @@ What must pass before something is released – a summary card that opens a dial
 
 ## Example
 
-The live example is in the gallery at `#/blocks/publish-readiness`, in both looks; Replay restarts its animations.
+The live example is in the gallery at `#/blocks/publish-readiness`; Replay restarts its animations.
 
 ## Overview
 
@@ -57,10 +57,9 @@ later, a note on who approves, and the publish action follow; the action stays o
 7. **Later** `.ui-prd__later` – checks that run during approval
 8. **Note** `.ui-prd__note` – who approves and what happens next
 
-## Looks
+## Appearance
 
-Standard puts the summary's header on a gray tray above a white card. Clean is one white card with the header as its
-first row. The dialog, its tracker and its buttons follow the same look.
+One white card with the header as its first row. The dialog, its tracker and its buttons match.
 
 ## Usage
 
@@ -197,7 +196,6 @@ export class PublishReadinessExample {
 | `publishLabel` | `publish-label` | `string` | `"Submit for approval"` | The action's label |
 | `publishDisabled` | `publish-disabled` | `boolean` | `false` | Keep the publish action off even when ready – nothing to publish to yet |
 | `plainBlockers` | `plain-blockers` | `boolean` | `false` | Show blockers as plain text instead of links (nothing opens them) |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -413,7 +411,7 @@ off”). Blocker links read the blocker and where it is.
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -463,25 +461,24 @@ off”). Blocker links read the blocker and where it is.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This piece alone** | 17.5 KB | 6.1 KB |
-| Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
-| `internal/settings` · Shared Trenchcoat code | 14.5 KB | – |
-| `internal/progress-css` · Shared Trenchcoat code | 13.8 KB | – |
+| **This piece alone** | 17.3 KB | 6.0 KB |
+| Lit · the library every element is built on, the parts it uses | 18.2 KB | – |
+| `internal/settings` · Shared Trenchcoat code | 14.4 KB | – |
+| `internal/progress-css` · Shared Trenchcoat code | 10.0 KB | – |
 | `internal/progress-steps` · Shared Trenchcoat code | 9.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/modal` · Shared Trenchcoat code | 1.5 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| [button](../components/button.md) · Element it renders | 12.7 KB | – |
+| [button](../components/button.md) · Element it renders | 12.2 KB | – |
 | [progress-tracker](../components/progress-tracker.md) · Element it renders | 9.4 KB | – |
 | [dialog](../components/dialog.md) · Element it renders | 5.4 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **97.0 KB** | **25.2 KB** |
-| With Lit – the first component on a page | 119.0 KB | 32.6 KB |
+| **Added to a page that already has Lit** | **91.1 KB** | **24.1 KB** |
+| With Lit – the first component on a page | 109.6 KB | 30.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -489,9 +486,9 @@ off”). Blocker links read the blocker and where it is.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.1 ms** | default properties, 57 DOM nodes – to layout, median of 7 |
+| First render | **0.9 ms** | default properties, 57 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | re-render with the same data |
-| First on the page | 12 ms | default properties; includes adding its CSS to the document |
+| First on the page | 13 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

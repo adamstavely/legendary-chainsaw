@@ -46,12 +46,11 @@ automation with If / else paths that join again, built top to bottom without arr
 7. **Connect menu** `.ui-wfc__menu` – "Connect … to", a checkable list of the other steps
 8. **List** `.ui-wfc__list` – the same steps as a numbered list, each with where it leads
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it. Clean is one white card with the
-header as its first row. The canvas, steps and connectors are the same in both. Set the canvas height with
-`--tc-wfc-h`, and each kind's icon colour with `--tc-wfc-trigger`, `--tc-wfc-llm`, `--tc-wfc-tool`,
-`--tc-wfc-condition`, `--tc-wfc-approval` and `--tc-wfc-output`.
+One white card, with the header as its first row. Set the canvas height with `--tc-wfc-h`, and each kind's icon colour
+with `--tc-wfc-trigger`, `--tc-wfc-llm`, `--tc-wfc-tool`, `--tc-wfc-condition`, `--tc-wfc-approval` and
+`--tc-wfc-output`.
 
 ## Keyboard
 

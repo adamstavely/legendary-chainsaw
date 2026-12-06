@@ -39,12 +39,11 @@ in view are drawn, so a table of thousands of rows scrolls smoothly.
 10. **Source** `.ui-eng__source` – where the value came from
 11. **Shimmer** `.ui-eng__shim` – a cell being filled
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card holding the bar and the grid. Clean is one white card with
-the header its first row. The grid scrolls inside the card, up to `--tc-eng-h` (420 px) tall; a page can change it, the
-row height (`--tc-eng-row-h`, 36 px) and the column widths (`--tc-eng-col-w`, `--tc-eng-ai-w`). Narrow, the bar wraps
-and the grid scrolls sideways.
+One white card with the header as its first row. The grid scrolls inside the card, up to `--tc-eng-h` (420 px) tall; a
+page can change it, the row height (`--tc-eng-row-h`, 36 px) and the column widths (`--tc-eng-col-w`,
+`--tc-eng-ai-w`). Narrow, the bar wraps and the grid scrolls sideways.
 
 ## Keyboard
 

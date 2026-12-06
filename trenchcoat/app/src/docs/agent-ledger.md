@@ -33,11 +33,10 @@ through, their dependents a beat after each other, and Redo brings them back.
 4. **Change** `.ui-alg__change` – before → after, or one line of detail
 5. **Undo** `.ui-alg__act` – appears in place of the time on hover or focus; Redo on an undone row
 
-## Looks
+## Appearance
 
-Standard sets a soft gray tray with the agent and the count above a white card of rows, and Undo / Redo as raised
-pills. Clean drops the tray for one quiet white card with the header as its first row: smaller logo tiles, medium weights, 0.5 px
-dividers, and Undo / Redo as flat text buttons. Both preview the same chain and use the same keys.
+One quiet white card with the header as its first row: small logo tiles, medium weights, 0.5 px dividers, and Undo /
+Redo as flat text buttons.
 
 ## Keyboard
 

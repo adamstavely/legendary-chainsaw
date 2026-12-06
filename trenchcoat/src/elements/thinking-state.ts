@@ -12,7 +12,7 @@ import { plural } from "./internal/util";
  * <tc-thinking-state> – the Lit port of the former React thinking-state component: the "working…" panel of an AI chat. A
  * header with a live timer, then searches with their sources and the thinking steps appear one after another; at
  * the end a check, and the header turns into "Worked for …", followed by how many sources it searched ("· 12 sources")
- * unless `hide-tally`. Clean is one white card with hairline shadows: a 3×3
+ * unless `hide-tally`. One white card with hairline shadows: a 3×3
  * pixel mark that twinkles while it thinks, and only the steps fold away.
  *
  *   <tc-thinking-state .steps=${[{ kind: "step", label: "Reading the brief" }]} done-label="Ready"></tc-thinking-state>
@@ -77,10 +77,8 @@ const SECTION_STATE_WORDS: Record<ThinkingSectionState, string> = { waiting: "wa
 
 /** How many times `loop` starts over before it stays finished */
 const MAX_RUNS = 3;
-/** Standard reveals the first step after this pause; Clean shows it from the start */
-const START_MS = 700;
 const CHIP_MS = 160;
-/** Twinkle order of Clean's 3×3 pixel mark – a diagonal wave */
+/** Twinkle order of the 3×3 pixel mark – a diagonal wave */
 const PIXEL_DELAYS = [0, 120, 240, 120, 240, 360, 240, 360, 480];
 
 /** What identifies a step for the timeline: its kind, label and how many sources pop in */
@@ -94,10 +92,8 @@ const sectionKey = (s: ThinkingSection) => s.id ?? s.label;
 let uidSeq = 0;
 
 const globe = html`<svg viewBox="0 0 24 24" class="ui-think__globe">${svg`<path d="M22 12A10 10 0 1 0 12 22"></path><path d="M20 5.7c-.93.07-2.13.43-2.96 1.5-1.5 1.94-3 2.1-4 1.46-1.5-.97-.24-2.54-2-3.4-1.15-.56-1.31-2.07-.67-3.26"></path><path d="M2 11c.76.66 1.83 1.27 3.09 1.27 2.6 0 3.12.5 3.12 2.48s0 1.99.52 3.48c.34.97.46 1.94-.22 2.77"></path><path d="m19.9 19.93 2.1 2.07m-.89-4.95a4.05 4.05 0 1 1-8.11 0 4.05 4.05 0 0 1 8.11 0Z"></path>`}</svg>`;
-const checkClean = html`<svg viewBox="0 0 16 16" class="ui-think__check">${svg`<circle cx="8" cy="8" r="6.5"></circle><path d="M5.4 8.3l1.75 1.75L10.7 6.4"></path>`}</svg>`;
-const checkStandard = html`<svg viewBox="0 0 24 24" class="ui-think__check">${svg`<circle cx="12" cy="12" r="10"></circle><path d="M8 12.5l2.5 2.5L16 9"></path>`}</svg>`;
-const chevronStandard = html`<svg viewBox="0 0 24 24">${svg`<path d="M18 9s-4.419 6-6 6c-1.581 0-6-6-6-6"></path>`}</svg>`;
-const chevronClean = html`<svg viewBox="0 0 16 16">${svg`<path d="M4.5 6.25 8 9.75l3.5-3.5"></path>`}</svg>`;
+const checkIcon = html`<svg viewBox="0 0 16 16" class="ui-think__check">${svg`<circle cx="8" cy="8" r="6.5"></circle><path d="M5.4 8.3l1.75 1.75L10.7 6.4"></path>`}</svg>`;
+const chevronIcon = html`<svg viewBox="0 0 16 16">${svg`<path d="M4.5 6.25 8 9.75l3.5-3.5"></path>`}</svg>`;
 
 /**
  * The "working…" panel of an AI chat: steps and searches appear one by one, then "Worked for …".
@@ -191,9 +187,6 @@ export class TcThinkingState extends TcElement {
     this.ticker = 0;
   }
 
-  private get clean() {
-    return this.resolvedLook === "clean";
-  }
   private get stepsControlled() {
     return this.progress !== undefined;
   }
@@ -222,13 +215,13 @@ export class TcThinkingState extends TcElement {
   private timeline() {
     const steps = this.steps;
     const signature = steps.map(stepKey).join("\u0000");
-    const { run, stepMs, loop, clean, stepsControlled, timed } = this;
-    const key = JSON.stringify([run, signature, stepMs, loop, clean, stepsControlled, timed]);
+    const { run, stepMs, loop, stepsControlled, timed } = this;
+    const key = JSON.stringify([run, signature, stepMs, loop, stepsControlled, timed]);
     if (key === this.effectKey) return;
     this.effectKey = key;
     this.timers.forEach(clearTimeout);
     this.timers = [];
-    const firstShown = clean ? Math.min(1, steps.length) : 0;
+    const firstShown = Math.min(1, steps.length);
     const tl = this.tl;
     const now = Date.now();
     const first = tl.run === -1;
@@ -251,7 +244,7 @@ export class TcThinkingState extends TcElement {
     Object.assign(tl, { run, signature, stepMs });
     // When each step appears on this run's clock, and finally when it's done
     const at: number[] = [];
-    let t = clean ? 0 : START_MS;
+    let t = 0;
     for (const step of steps) {
       at.push(t);
       t += stepMs + (step.kind === "search" ? (step.sources.length + 1) * CHIP_MS : 0);
@@ -466,7 +459,6 @@ export class TcThinkingState extends TcElement {
   /* ---------- Render ---------- */
 
   private renderList(marked: Set<string>) {
-    const clean = this.clean;
     const done = this.isDone;
     const shown = this.shown;
     const active = done ? -1 : shown - 1;
@@ -507,7 +499,7 @@ export class TcThinkingState extends TcElement {
       })}
       ${done
         ? html`<li class="ui-think__item" data-kind="done">
-            <span class="ui-think__node" aria-hidden="true">${clean ? checkClean : checkStandard}</span>
+            <span class="ui-think__node" aria-hidden="true">${checkIcon}</span>
             <div class="ui-think__content"><span class="ui-think__label">${this.doneLabel}</span></div>
           </li>`
         : nothing}
@@ -521,7 +513,6 @@ export class TcThinkingState extends TcElement {
   }
 
   protected override render() {
-    const clean = this.clean;
     const done = this.isDone;
     const tally = this.hideTally ? "" : this.tally;
     const open = this.open;
@@ -535,19 +526,17 @@ export class TcThinkingState extends TcElement {
       html`
         <span class="ui-think__sr" role="status">${done ? `${this.doneLabel}. Worked for ${format(this.seconds)}${tally ? `, searched ${tally}` : ""}` : ""}</span>
         <button type="button" class="ui-think__head" aria-expanded=${open ? "true" : "false"} aria-controls=${bodyId} @click=${() => this.setOpen(!this.open)}>
-          ${clean
-            ? html`<span class="ui-think__mark" aria-hidden="true">${PIXEL_DELAYS.map((d) => html`<i style=${styleMap({ animationDelay: `${d}ms` })}></i>`)}</span>`
-            : html`<span class="ui-think__chevron" aria-hidden="true">${chevronStandard}</span>`}
+          <span class="ui-think__mark" aria-hidden="true">${PIXEL_DELAYS.map((d) => html`<i style=${styleMap({ animationDelay: `${d}ms` })}></i>`)}</span>
           ${keyed(
             done ? "done" : "busy",
             html`<span class="ui-think__title">${done
               ? html`Worked for ${format(this.seconds)}${tally ? html`<span class="ui-think__tally"> · ${tally}</span>` : nothing}`
               : html`<span class="ui-think__shimmer" data-text="Thinking">Thinking</span><span class="ui-think__time" aria-hidden="true">${format(this.seconds)}</span>`}</span>`,
           )}
-          ${clean ? html`<span class="ui-think__chevron" aria-hidden="true">${chevronClean}</span>` : nothing}
+          <span class="ui-think__chevron" aria-hidden="true">${chevronIcon}</span>
         </button>
         ${done && this.variant === "summary" ? this.renderSummary(this.tally) : nothing}
-        <div class="ui-think__body" id=${bodyId} data-open=${open ? "true" : "false"} .inert=${!open}>${clean ? html`<div class="ui-think__clip">${list}</div>` : list}</div>
+        <div class="ui-think__body" id=${bodyId} data-open=${open ? "true" : "false"} .inert=${!open}><div class="ui-think__clip">${list}</div></div>
         ${this.sections.length ? this.renderOutline(found, marked.sections) : nothing}
       `,
     );
@@ -555,20 +544,7 @@ export class TcThinkingState extends TcElement {
 
   static override css = /* css */ `
 /* Colors and motion as variables – override them on [data-ui="think"] (see Theming in the docs) */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="think"] {
-  /* the shimmer band over the label: brighter than --tc-shimmer, so it reads on light text in dark mode */
-  --tc-thinking-state-shimmer: light-dark(rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.95));
-
-  width: 100%;
-  max-width: 440px;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-lg);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-secondary);
-  -webkit-font-smoothing: antialiased;
-}
-/* Colors and motion as variables – override them on [data-ui="think"] (see Theming in the docs) */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="think"] {
+[data-ui="think"] {
   /* the shimmer band over the label: brighter than --tc-shimmer, so it reads on light text in dark mode */
   --tc-thinking-state-shimmer: light-dark(rgba(255, 255, 255, 0.82), #ffffff);
   /* Strokes are shadows: a 0.5px hairline plus a soft lift */
@@ -593,129 +569,10 @@ export class TcThinkingState extends TcElement {
 [data-ui="think"] *::after {
   box-sizing: border-box;
 }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="think"] svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-/* Header: chevron + "Thinking 4s" / "Worked for 18s" */
-:where([data-look="standard"], [data-look="standard"] *).ui-think__head {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--tc-space-2-5);
-  margin: 0 0 0 -4px;
-  padding: var(--tc-space-1) var(--tc-space-2) var(--tc-space-1) var(--tc-space-1);
-  border: 0;
-  border-radius: var(--tc-radius-md);
-  background: none;
-  font: inherit;
-  font-size: var(--tc-font-size-lg-plus);
-  color: var(--tc-text-muted);
-  cursor: pointer;
-  transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-think__head:hover {
-  background: var(--tc-fill-default);
-  color: var(--tc-text-secondary);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-think__chevron {
-  width: 18px;
-  height: 18px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transform: rotate(-90deg);
-  transition: transform var(--tc-duration-moderate) var(--tc-ease-move);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-think__head[aria-expanded="true"] .ui-think__chevron {
-  transform: none;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-think__title {
-  display: inline-flex;
-  gap: var(--tc-space-2);
-  animation: ui-think-in var(--tc-duration-slower) var(--tc-ease-move) both;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-think__time {
-  font-variant-numeric: tabular-nums;
-}
 /* After "Worked for …": how many sources it searched, a shade quieter */
 .ui-think__tally { color: var(--tc-text-secondary); font-weight: var(--tc-font-weight-regular); white-space: nowrap; }
-/* Body collapses smoothly */
-:where([data-look="standard"], [data-look="standard"] *).ui-think__body {
-  display: grid;
-  grid-template-rows: 1fr;
-  transition: grid-template-rows var(--tc-duration-slow) var(--tc-ease-move), opacity var(--tc-duration-moderate) var(--tc-ease-standard);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-think__body[data-open="false"] {
-  grid-template-rows: 0fr;
-  opacity: 0;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-think__body[data-open="false"] .ui-think__list {
-  overflow: hidden;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-think__list {
-  min-height: 0;
-  /* clips only while collapsed, so tooltips can reach out when open */
-  overflow: visible;
-  margin: 0;
-  padding: var(--tc-space-2-5) 0 0;
-  list-style: none;
-}
-/* Timeline: icon column with a line growing down to the next node */
-:where([data-look="standard"], [data-look="standard"] *).ui-think__item {
-  position: relative;
-  display: grid;
-  grid-template-columns: 20px minmax(0, 1fr);
-  gap: var(--tc-space-3);
-  padding-bottom: var(--tc-space-3);
-  animation: ui-think-in var(--tc-duration-slowest) var(--tc-ease-move) both;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-think__item:not(:last-child)::before {
-  content: "";
-  position: absolute;
-  left: 9.5px;
-  top: 24px;
-  bottom: 2px;
-  width: 1px;
-  background: var(--tc-border-default);
-  transform-origin: top;
-  animation: ui-think-line var(--tc-duration-slowest) var(--tc-ease-move) both;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-think__node {
-  display: grid;
-  place-items: center;
-  width: 20px;
-  height: 21px;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-think__globe {
-  width: 18px !important;
-  height: 18px !important;
-  fill: none;
-  stroke: var(--tc-text-muted);
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-think__dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--tc-text-disabled);
-  transition: background-color var(--tc-duration-slow) var(--tc-ease-standard), transform var(--tc-duration-slow) var(--tc-ease-standard);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-think__item[data-active] .ui-think__dot {
-  background: var(--tc-text-primary);
-  animation: ui-think-pulse 1.2s ease-in-out 4;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-think__check {
-  width: 18px !important;
-  height: 18px !important;
-  animation: ui-think-pop var(--tc-duration-slower) var(--tc-ease-spring) both;
-}
-:where([data-look="clean"], [data-look="clean"] *):where([data-ui="think"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
-:where([data-look="clean"], [data-look="clean"] *):where([data-ui="think"]) svg { display: block; flex: none; }
+:where([data-ui="think"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+:where([data-ui="think"]) svg { display: block; flex: none; }
 [data-ui="think"] button:focus-visible,
 [data-ui="think"] a:focus-visible {
   outline: var(--tc-focus-outline);
@@ -723,7 +580,7 @@ export class TcThinkingState extends TcElement {
 }
 .ui-think__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* Header row: pixel mark + "Thinking 4s" / "Worked for 18s" + chevron */
-:where([data-look="clean"], [data-look="clean"] *).ui-think__head {
+.ui-think__head {
   display: flex;
   align-items: center;
   gap: var(--tc-space-2-5);
@@ -734,14 +591,14 @@ export class TcThinkingState extends TcElement {
   text-align: left;
   transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), border-radius 0ms linear var(--tc-duration-slow);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-think__head[aria-expanded="true"] {
+.ui-think__head[aria-expanded="true"] {
   border-radius: var(--tc-radius-lg) var(--tc-radius-lg) 0 0;
   transition: background-color var(--tc-duration-fast) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-think__head:hover {
+.ui-think__head:hover {
   background: var(--tc-fill-subtle);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-think__mark {
+.ui-think__mark {
   display: grid;
   grid-template-columns: repeat(3, 3px);
   grid-auto-rows: 3px;
@@ -750,15 +607,15 @@ export class TcThinkingState extends TcElement {
   width: 16px;
   height: 16px;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-think__mark i {
+.ui-think__mark i {
   border-radius: 0.75px;
   background: var(--tc-accent);
   animation: ui-think-pixel 1.2s ease-in-out 4 both;
 }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="think"][data-done] .ui-think__mark i {
+[data-ui="think"][data-done] .ui-think__mark i {
   animation: ui-think-settle var(--tc-duration-slower) var(--tc-ease-move) both;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-think__title {
+.ui-think__title {
   display: inline-flex;
   flex: 1;
   min-width: 0;
@@ -768,15 +625,15 @@ export class TcThinkingState extends TcElement {
   color: var(--tc-text-primary);
   animation: ui-think-in var(--tc-duration-slower) var(--tc-ease-move) both;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-think__title .ui-think__shimmer {
+.ui-think__title .ui-think__shimmer {
   color: var(--tc-text-muted);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-think__time {
+.ui-think__time {
   font-weight: var(--tc-font-weight-regular);
   font-variant-numeric: tabular-nums;
   color: var(--tc-text-muted);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-think__chevron {
+.ui-think__chevron {
   display: grid;
   place-items: center;
   width: 28px;
@@ -786,7 +643,7 @@ export class TcThinkingState extends TcElement {
   color: var(--tc-icon-muted);
   transition: color var(--tc-duration-fast) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-think__chevron svg {
+.ui-think__chevron svg {
   width: 16px;
   height: 16px;
   fill: none;
@@ -797,39 +654,39 @@ export class TcThinkingState extends TcElement {
   transform: rotate(-90deg);
   transition: transform var(--tc-duration-moderate) var(--tc-ease-move);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-think__head[aria-expanded="true"] .ui-think__chevron svg {
+.ui-think__head[aria-expanded="true"] .ui-think__chevron svg {
   transform: none;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-think__head:hover .ui-think__chevron {
+.ui-think__head:hover .ui-think__chevron {
   color: var(--tc-text-primary);
 }
 /* Body: folds away under a hairline – only this part animates and clips */
-:where([data-look="clean"], [data-look="clean"] *).ui-think__body {
+.ui-think__body {
   display: grid;
   grid-template-rows: 1fr;
   border-top: 0.5px solid var(--tc-border-default);
   transition: grid-template-rows var(--tc-duration-slow) var(--tc-ease-move), opacity var(--tc-duration-moderate) var(--tc-ease-standard), border-color var(--tc-duration-moderate) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-think__body[data-open="false"] {
+.ui-think__body[data-open="false"] {
   grid-template-rows: 0fr;
   opacity: 0;
   border-top-color: transparent;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-think__clip {
+.ui-think__clip {
   min-height: 0;
   /* clips only while folded, so tooltips can reach out when open */
   overflow: visible;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-think__body[data-open="false"] .ui-think__clip {
+.ui-think__body[data-open="false"] .ui-think__clip {
   overflow: hidden;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-think__list {
+.ui-think__list {
   margin: 0;
   padding: var(--tc-space-3-5) var(--tc-space-4) var(--tc-space-1);
   list-style: none;
 }
 /* Timeline: icon column with a thin rail growing down to the next node */
-:where([data-look="clean"], [data-look="clean"] *).ui-think__item {
+.ui-think__item {
   position: relative;
   display: grid;
   grid-template-columns: 16px minmax(0, 1fr);
@@ -837,7 +694,7 @@ export class TcThinkingState extends TcElement {
   padding-bottom: var(--tc-space-3);
   animation: ui-think-in var(--tc-duration-slowest) var(--tc-ease-move) both;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-think__item:not(:last-child)::before {
+.ui-think__item:not(:last-child)::before {
   content: "";
   position: absolute;
   left: 7.5px;
@@ -848,13 +705,13 @@ export class TcThinkingState extends TcElement {
   transform-origin: top;
   animation: ui-think-line var(--tc-duration-slowest) var(--tc-ease-move) both;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-think__node {
+.ui-think__node {
   display: grid;
   place-items: center;
   width: 16px;
   height: 20px;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-think__globe {
+.ui-think__globe {
   width: 16px;
   height: 16px;
   fill: none;
@@ -864,21 +721,21 @@ export class TcThinkingState extends TcElement {
   stroke-linejoin: round;
 }
 /* A finished step is a small gray dot, the running one a blue pixel that pulses */
-:where([data-look="clean"], [data-look="clean"] *).ui-think__dot {
+.ui-think__dot {
   width: 5px;
   height: 5px;
   border-radius: 50%;
   background: var(--tc-text-disabled);
   transition: background-color var(--tc-duration-slow) var(--tc-ease-standard), border-radius var(--tc-duration-slow) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-think__item[data-active] .ui-think__dot {
+.ui-think__item[data-active] .ui-think__dot {
   width: 6px;
   height: 6px;
   border-radius: 1.5px;
   background: var(--tc-accent);
   animation: ui-think-pulse-clean 1s ease-in-out 4;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-think__check {
+.ui-think__check {
   width: 16px;
   height: 16px;
   animation: ui-think-pop var(--tc-duration-slower) var(--tc-ease-spring) both;
@@ -886,72 +743,7 @@ export class TcThinkingState extends TcElement {
 .ui-think__check circle {
   fill: var(--tc-accent);
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-think__check path {
-  fill: none;
-  stroke: #fff;
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 14;
-  stroke-dashoffset: 14;
-  animation: ui-think-draw var(--tc-duration-slow) var(--tc-ease-move) var(--tc-duration-base) forwards;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-think__content {
-  min-width: 0;
-  padding-top: 0.5px;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-think__label {
-  display: inline-block;
-  color: var(--tc-text-muted);
-  transition: color var(--tc-duration-slow) var(--tc-ease-standard);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-think__item[data-active] .ui-think__label,
-:where([data-look="standard"], [data-look="standard"] *).ui-think__item[data-kind="done"] .ui-think__label {
-  color: var(--tc-text-secondary);
-}
-/* Sources: chips pop in one after another */
-:where([data-look="standard"], [data-look="standard"] *).ui-think__sources {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--tc-space-1-5);
-  margin-top: var(--tc-space-2);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-think__source {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--tc-space-1-5);
-  max-width: 100%;
-  height: 28px;
-  padding: 0 var(--tc-space-2-5) 0 var(--tc-space-1-5);
-  border-radius: var(--tc-radius-md);
-  background: var(--tc-fill-default);
-  font-size: var(--tc-font-size-md);
-  color: var(--tc-text-primary);
-  animation: ui-think-chip var(--tc-duration-slower) var(--tc-ease-move) both;
-}
-a.ui-think__source:where([data-look="standard"], [data-look="standard"] *),
-:where([data-look="standard"], [data-look="standard"] *).ui-think__more {
-  position: relative;
-  border: 0;
-  font: inherit;
-  font-size: var(--tc-font-size-md);
-  text-decoration: none;
-  cursor: pointer;
-  transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard);
-}
-a.ui-think__source:where([data-look="standard"], [data-look="standard"] *):hover {
-  background: var(--tc-fill-hover);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-think__more {
-  padding: 0 var(--tc-space-2-5);
-  background: none;
-  color: var(--tc-text-muted);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-think__more:hover {
-  background: var(--tc-fill-default);
-  color: var(--tc-text-primary);
-}
-/* Tooltip above the chip: the tooltip recipe in both looks. It can be hovered (a bridge spans the gap), shows on
+/* Tooltip above the chip: the tooltip recipe. It can be hovered (a bridge spans the gap), shows on
    focus too, and Escape hides it */
 .ui-think__tip {
   position: absolute;
@@ -972,7 +764,7 @@ a.ui-think__source:where([data-look="standard"], [data-look="standard"] *):hover
   transition: opacity var(--tc-duration-fast) var(--tc-ease-standard), transform var(--tc-duration-base) var(--tc-ease-move);
 }
 .ui-think__tip::before { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 8px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-think__check path {
+.ui-think__check path {
   fill: none;
   stroke: #fff;
   stroke-width: 1.4;
@@ -982,10 +774,10 @@ a.ui-think__source:where([data-look="standard"], [data-look="standard"] *):hover
   stroke-dashoffset: 9;
   animation: ui-think-draw var(--tc-duration-slow) var(--tc-ease-move) var(--tc-duration-base) forwards;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-think__content {
+.ui-think__content {
   min-width: 0;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-think__label {
+.ui-think__label {
   position: relative;
   display: inline-block;
   max-width: 100%;
@@ -993,22 +785,22 @@ a.ui-think__source:where([data-look="standard"], [data-look="standard"] *):hover
   transition: color var(--tc-duration-slow) var(--tc-ease-standard);
 }
 /* The running step: gray with a darker band sweeping through */
-:where([data-look="clean"], [data-look="clean"] *).ui-think__item[data-active] .ui-think__label {
+.ui-think__item[data-active] .ui-think__label {
   color: var(--tc-text-muted);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-think__item[data-kind="done"] .ui-think__label {
+.ui-think__item[data-kind="done"] .ui-think__label {
   font-weight: var(--tc-font-weight-medium);
   color: var(--tc-text-primary);
 }
 /* Sources: small white chips that pop in one after another */
-:where([data-look="clean"], [data-look="clean"] *).ui-think__sources {
+.ui-think__sources {
   display: flex;
   flex-wrap: wrap;
   gap: var(--tc-space-1-5);
   margin-top: var(--tc-space-2);
   padding: 1px 0 var(--tc-space-0-5);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-think__source {
+.ui-think__source {
   display: inline-flex;
   align-items: center;
   gap: var(--tc-space-1-5);
@@ -1024,17 +816,17 @@ a.ui-think__source:where([data-look="standard"], [data-look="standard"] *):hover
   text-decoration: none;
   animation: ui-think-chip var(--tc-duration-slower) var(--tc-ease-move) both;
 }
-a.ui-think__source:where([data-look="clean"], [data-look="clean"] *),
-:where([data-look="clean"], [data-look="clean"] *).ui-think__more {
+a.ui-think__source,
+.ui-think__more {
   position: relative;
   cursor: pointer;
   transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard);
 }
-a.ui-think__source:where([data-look="clean"], [data-look="clean"] *):hover {
+a.ui-think__source:hover {
   background: var(--tc-fill-subtle);
 }
 /* "+3 more" – the quiet chip with an inner hairline */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="think"] .ui-think__more {
+[data-ui="think"] .ui-think__more {
   padding: 0 var(--tc-space-2);
   background: none;
   box-shadow: inset 0 0 0 0.5px var(--tc-border-default);
@@ -1042,11 +834,11 @@ a.ui-think__source:where([data-look="clean"], [data-look="clean"] *):hover {
   font-weight: var(--tc-font-weight-medium);
   color: var(--tc-text-secondary);
 }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="think"] .ui-think__more:hover {
+[data-ui="think"] .ui-think__more:hover {
   background: var(--tc-fill-subtle);
   color: var(--tc-text-primary);
 }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="think"] .ui-think__more[aria-expanded="true"] {
+[data-ui="think"] .ui-think__more[aria-expanded="true"] {
   background: var(--tc-fill-default);
   color: var(--tc-text-primary);
 }
@@ -1057,12 +849,7 @@ a.ui-think__source:where([data-look="clean"], [data-look="clean"] *):hover {
   transform: translate(-50%, 0);
   transition-delay: var(--tc-duration-moderate);
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-think__source[data-count] {
-  padding: 0 var(--tc-space-2-5);
-  background: none;
-  color: var(--tc-text-muted);
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-think__source[data-count] {
+.ui-think__source[data-count] {
   padding: 0 var(--tc-space-2);
   background: none;
   box-shadow: inset 0 0 0 0.5px var(--tc-border-default);
@@ -1073,16 +860,7 @@ a.ui-think__source:where([data-look="clean"], [data-look="clean"] *):hover {
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-think__favicon {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 18px;
-  height: 18px;
-  border-radius: var(--tc-radius-xs);
-  overflow: hidden;
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-think__favicon {
+.ui-think__favicon {
   display: grid;
   place-items: center;
   flex: none;
@@ -1092,7 +870,7 @@ a.ui-think__source:where([data-look="clean"], [data-look="clean"] *):hover {
   overflow: hidden;
   box-shadow: 0 0 0 0.5px var(--tc-border-strong);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-think__favicon svg {
+.ui-think__favicon svg {
   width: 100%;
   height: 100%;
 }
@@ -1155,13 +933,13 @@ a.ui-think__source:where([data-look="clean"], [data-look="clean"] *):hover {
 .ui-think__source[data-tip-off] .ui-think__tip { opacity: 0; pointer-events: none; }
 /* Narrow (phones) */
 @container (max-width: 360px) {
-:where([data-look="clean"], [data-look="clean"] *).ui-think__head { padding: 0 var(--tc-space-2-5) 0 var(--tc-space-3-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-think__list { padding: var(--tc-space-3) var(--tc-space-3-5) var(--tc-space-0-5); }
+.ui-think__head { padding: 0 var(--tc-space-2-5) 0 var(--tc-space-3-5); }
+.ui-think__list { padding: var(--tc-space-3) var(--tc-space-3-5) var(--tc-space-0-5); }
 }
 /* Touch screens: bigger tap targets */
 @media (pointer: coarse) {
-:where([data-look="clean"], [data-look="clean"] *).ui-think__head { height: 52px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-think__source { height: 32px; }
+.ui-think__head { height: 52px; }
+.ui-think__source { height: 32px; }
 }
 /* A source that feeds the section under the pointer, or that's picked */
 .ui-think__source[data-linked] {
@@ -1178,13 +956,7 @@ a.ui-think__source:where([data-look="clean"], [data-look="clean"] *):hover {
   font-size: var(--tc-font-size-sm);
   animation: ui-think-in var(--tc-duration-slower) var(--tc-ease-move) both;
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-think__summary {
-  margin: var(--tc-space-2) 0 0;
-  padding: var(--tc-space-3);
-  border-radius: var(--tc-radius-lg);
-  background: var(--tc-fill-subtle);
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-think__summary {
+.ui-think__summary {
   padding: var(--tc-space-1) var(--tc-space-3) var(--tc-space-3);
 }
 .ui-think__times { display: grid; gap: var(--tc-space-1); margin: 0; padding: 0; list-style: none; }
@@ -1206,8 +978,7 @@ a.ui-think__source:where([data-look="clean"], [data-look="clean"] *):hover {
   gap: var(--tc-space-1);
   font-size: var(--tc-font-size-sm);
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-think__outline { margin-top: var(--tc-space-1); }
-:where([data-look="clean"], [data-look="clean"] *).ui-think__outline {
+.ui-think__outline {
   padding: var(--tc-space-2) var(--tc-space-3) var(--tc-space-3);
   border-top: var(--tc-hairline) solid var(--tc-border-default);
 }

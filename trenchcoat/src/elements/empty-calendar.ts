@@ -136,7 +136,7 @@ const card = (shadow: string) => svg`
  */
 export class TcEmptyCalendar extends TcElement {
   static override ui = "ec";
-  static override looks = false;
+  static override scoped = false;
   static override css = css;
 
   /** Accessible description – when set, the scene is announced as an image; otherwise it is decorative */

@@ -9,7 +9,7 @@
 A quiet card of caveats and notes under a page's charts – numbered or bulleted, each with an optional link an app's router can take, and nothing at all when there are none
 
 - **Element:** `<tc-footnotes>`
-- **Size:** 5.9 KB gzip · 16.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 5.3 KB gzip · 13.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -55,11 +55,10 @@ render it and let the notes decide.
 4. **Note** `.ui-fnt__note` – one note's text `.ui-fnt__text`
 5. **Link** `.ui-fnt__link` – the note's link, at its end
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray. Clean is one white card with the header as its
-first row. In both the icon is muted and the notes are small secondary text, so the card reads below the charts it
-explains.
+One white card with the header as its first row. The icon is muted and the notes are small secondary text, so the card
+reads below the charts it explains.
 
 ## Usage
 
@@ -183,7 +182,6 @@ export class FootnotesExample {
 | `description` | `description` | `string \| undefined` | `undefined` | A quiet line under the heading |
 | `notes` | – | `FootnoteNote[]` | `[]` | The notes, in order |
 | `numbered` | `numbered` | `boolean` | `true` | Numbers the notes (default true); numbered="false" gives a plain bulleted list |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -192,9 +190,9 @@ export class FootnotesExample {
 | --- | --- | --- | --- |
 | `tc-navigate` | – | Yes | A note's link was clicked ({ href, id }: FootnotesNavigate); cancelable – prevented, the link isn't followed |
 
-#### Design tokens it reads (23)
+#### Design tokens it reads (19)
 
-`--tc-accent-text`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-radius-2xs`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent-text`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-radius-2xs`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-secondary`
 
 ## Frameworks
 
@@ -276,7 +274,7 @@ notes there's no region to land on.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -299,7 +297,7 @@ notes there's no region to land on.
 | light-dark() | 123 | 120 | 17.5 | 17.5 | tokens.css | Every colour token is a light / dark pair; without it no colour token resolves. |
 | color-mix() | 111 | 113 | 16.2 | 16.2 | tokens.css | Tints and washes mixed from the tokens. |
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit | Focus rings for keyboard users. |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 
 ### Progressive
 
@@ -318,17 +316,16 @@ notes there's no region to land on.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 6.5 KB | 2.8 KB |
-| Lit · the library every element is built on, the parts it uses | 20.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 5.8 KB | 2.7 KB |
+| Lit · the library every element is built on, the parts it uses | 17.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **16.0 KB** | **5.9 KB** |
-| With Lit – the first component on a page | 37.7 KB | 13.1 KB |
+| **Added to a page that already has Lit** | **13.8 KB** | **5.3 KB** |
+| With Lit – the first component on a page | 32.0 KB | 11.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -336,11 +333,11 @@ notes there's no region to land on.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.6 ms** | the gallery demo's data, 22 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of notes replaced |
-| First on the page | 1.1 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.5 ms | notes: first render, 262 nodes; update 0.1 ms |
-| 1,000 items | 17 ms | notes: first render, 2,512 nodes; update 1.7 ms |
+| First render | **0.5 ms** | the gallery demo's data, 22 DOM nodes – to layout, median of 7 |
+| Typical update | **0.1 ms** | one item of notes replaced |
+| First on the page | 1.2 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.3 ms | notes: first render, 262 nodes; update 0.2 ms |
+| 1,000 items | 17 ms | notes: first render, 2,512 nodes; update 1.5 ms |
 
 1,000 items of notes: 17 ms, 2,512 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 

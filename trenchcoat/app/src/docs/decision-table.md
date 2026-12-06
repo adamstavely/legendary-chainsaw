@@ -34,7 +34,7 @@ cases that no rule covers, with an example case.
 
 ## Looks
 
-One look, Clean: a single raised card with the header as its first row. The rule that wins is filled and has an accent
+A single raised card with the header as its first row. The rule that wins is filled and has an accent
 bar, and its met conditions have a check mark, so colour is never the only cue.
 
 ## Keyboard

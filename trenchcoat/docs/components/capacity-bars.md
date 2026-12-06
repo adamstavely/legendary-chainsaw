@@ -9,7 +9,7 @@
 How loaded each person is – their allocation split by what they work on, against their capacity on one shared scale, each piece named with its amount, anyone over capacity marked and counted
 
 - **Element:** `<tc-capacity-bars>`
-- **Size:** 8.8 KB gzip · 27.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.3 KB gzip · 25.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -58,11 +58,10 @@ are sorted by load, most loaded first, and moving along a bar names each piece i
 6. **Legend** `.ui-capb__legend` – each piece's name and amount, under the bar
 7. **Readout** `.ui-capb__readout` – the person or piece in focus, in full
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it. Clean is one white card with the
-header as its first row. Pieces take `--tc-chart-1` to `--tc-chart-6`, by the order work first appears, so the same
-topic has the same colour on every row.
+One white card with the header as its first row. Pieces take `--tc-chart-1` to `--tc-chart-6`, by the order work first
+appears, so the same topic has the same colour on every row.
 
 ## Usage
 
@@ -185,7 +184,6 @@ export class CapacityBarsExample {
 | `sort` | `sort` | `"load" \| "none"` | `"load"` | "load" puts the most loaded first; "none" keeps the order given |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for numbers, e.g. "en-GB"; by default the browser's |
 | `selected` | `selected` | `string \| null` | `null` | The selected person's id. Changed by the user unless a tc-selected-change listener calls preventDefault() |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -198,13 +196,13 @@ export class CapacityBarsExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-capb-c` | `var(--tc-chart-1)` | not set – this fallback applies |
+| Custom property | Value |
+| --- | --- |
+| `--tc-capb-c` | `var(--tc-chart-1)` – not set; this fallback applies |
 
-#### Design tokens it reads (57)
+#### Design tokens it reads (53)
 
-`--tc-avatar-font-size`, `--tc-avatar-font-weight`, `--tc-border-selected`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-chart-1`, `--tc-chart-2`, `--tc-chart-3`, `--tc-chart-4`, `--tc-chart-5`, `--tc-chart-6`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-selected`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-pill-font-weight`, `--tc-pill-radius`, `--tc-radius-2xs`, `--tc-radius-full`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-sunken`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-avatar-font-size`, `--tc-avatar-font-weight`, `--tc-border-selected`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-chart-1`, `--tc-chart-2`, `--tc-chart-3`, `--tc-chart-4`, `--tc-chart-5`, `--tc-chart-6`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-selected`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-pill-font-weight`, `--tc-pill-radius`, `--tc-radius-2xs`, `--tc-radius-full`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-raised`, `--tc-surface-sunken`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`
 
 ## Frameworks
 
@@ -391,7 +389,7 @@ confirmed in a polite status message. The legend and readout repeat the cells, s
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -416,7 +414,7 @@ confirmed in a polite status message. The legend and readout repeat the cells, s
 | Container size queries | 105 | 110 | 16 | 16 | itself | Components adapt to the width they're given, not the window's. |
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit | Focus rings for keyboard users. |
 | translate, scale and rotate properties | 104 | 72 | 14.1 | 14.1 | itself | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 
 ### Progressive
 
@@ -435,19 +433,18 @@ confirmed in a polite status message. The legend and readout repeat the cells, s
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 18.0 KB | 5.8 KB |
-| Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 17.2 KB | 5.7 KB |
+| Lit · the library every element is built on, the parts it uses | 17.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **27.8 KB** | **8.9 KB** |
-| With Lit – the first component on a page | 49.5 KB | 16.1 KB |
+| **Added to a page that already has Lit** | **25.4 KB** | **8.3 KB** |
+| With Lit – the first component on a page | 43.6 KB | 14.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -455,13 +452,13 @@ confirmed in a polite status message. The legend and readout repeat the cells, s
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.2 ms** | the gallery demo's data, 147 DOM nodes – to layout, median of 7 |
-| Typical update | **1.3 ms** | one item of people replaced |
-| First on the page | 17 ms | default properties; includes adding its CSS to the document |
-| 100 items | 30 ms | people: first render, 2,172 nodes; update 13 ms |
-| 1,000 items | 245 ms | people: first render, 21,522 nodes; update 168 ms |
+| First render | **1.5 ms** | the gallery demo's data, 147 DOM nodes – to layout, median of 7 |
+| Typical update | **0.7 ms** | one item of people replaced |
+| First on the page | 7.9 ms | default properties; includes adding its CSS to the document |
+| 100 items | 17 ms | people: first render, 2,172 nodes; update 9.9 ms |
+| 1,000 items | 252 ms | people: first render, 21,522 nodes; update 167 ms |
 
-1,000 items of people: 245 ms. It renders every item, so a first render passes 50 ms (a long task) at about 200 items – page or filter longer lists.
+1,000 items of people: 252 ms. It renders every item, so a first render passes 50 ms (a long task) at about 200 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

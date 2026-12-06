@@ -11,31 +11,31 @@
    "features": [
     "light-dark"
    ],
-   "elements": 446
+   "elements": 445
   },
   "edge": {
    "features": [
     "light-dark"
    ],
-   "elements": 446
+   "elements": 445
   },
   "firefox": {
    "features": [
     "has"
    ],
-   "elements": 134
+   "elements": 133
   },
   "safari": {
    "features": [
     "light-dark"
    ],
-   "elements": 446
+   "elements": 445
   },
   "safari_ios": {
    "features": [
     "light-dark"
    ],
-   "elements": 446
+   "elements": 445
   }
  },
  "features": [
@@ -52,7 +52,7 @@
    },
    "progressive": false,
    "why": "Every colour token is a light / dark pair; without it no colour token resolves.",
-   "elements": 446
+   "elements": 445
   },
   {
    "id": "color-mix",
@@ -67,22 +67,7 @@
    },
    "progressive": false,
    "why": "Tints and washes mixed from the tokens.",
-   "elements": 446
-  },
-  {
-   "id": "is-where",
-   "name": ":is() and :where()",
-   "bcd": "css.selectors.where",
-   "versions": {
-    "chrome": "88",
-    "edge": "88",
-    "firefox": "78",
-    "safari": "14",
-    "safari_ios": "14"
-   },
-   "progressive": false,
-   "why": "Every rule is keyed on :where() so the page can override it.",
-   "elements": 446
+   "elements": 445
   },
   {
    "id": "focus-visible",
@@ -97,6 +82,21 @@
    },
    "progressive": false,
    "why": "Focus rings for keyboard users.",
+   "elements": 445
+  },
+  {
+   "id": "is-where",
+   "name": ":is() and :where()",
+   "bcd": "css.selectors.where",
+   "versions": {
+    "chrome": "88",
+    "edge": "88",
+    "firefox": "78",
+    "safari": "14",
+    "safari_ios": "14"
+   },
+   "progressive": false,
+   "why": "Every rule is keyed on :where() so the page can override it.",
    "elements": 445
   },
   {
@@ -184,7 +184,7 @@
    },
    "progressive": false,
    "why": "Layout and state that depend on what's inside a part (an icon present, a focused field).",
-   "elements": 134
+   "elements": 133
   },
   {
    "id": "individual-transforms",
@@ -375,21 +375,6 @@
    "elements": 2
   },
   {
-   "id": "forced-colors",
-   "name": "forced-colors media query",
-   "bcd": "css.at-rules.media.forced-colors",
-   "versions": {
-    "chrome": "89",
-    "edge": "79",
-    "firefox": "89",
-    "safari": "16",
-    "safari_ios": "16"
-   },
-   "progressive": true,
-   "without": "In a forced-colours mode the browser's own adjustments apply, without the components' fixes.",
-   "elements": 446
-  },
-  {
    "id": "adopted-stylesheets",
    "name": "adoptedStyleSheets",
    "bcd": "api.Document.adoptedStyleSheets",
@@ -402,6 +387,21 @@
    },
    "progressive": true,
    "without": "Each element type's CSS goes into one <style> element in <head> instead – it looks and works the same.",
+   "elements": 445
+  },
+  {
+   "id": "forced-colors",
+   "name": "forced-colors media query",
+   "bcd": "css.at-rules.media.forced-colors",
+   "versions": {
+    "chrome": "89",
+    "edge": "79",
+    "firefox": "89",
+    "safari": "16",
+    "safari_ios": "16"
+   },
+   "progressive": true,
+   "without": "In a forced-colours mode the browser's own adjustments apply, without the components' fixes.",
    "elements": 445
   },
   {
@@ -447,7 +447,7 @@
    },
    "progressive": true,
    "without": "Lists open fixed to the window instead of in the top layer, so a clipping ancestor or a modal can cover them.",
-   "elements": 73
+   "elements": 76
   },
   {
    "id": "field-sizing",
@@ -495,21 +495,6 @@
    "elements": 16
   },
   {
-   "id": "backdrop-filter",
-   "name": "backdrop-filter",
-   "bcd": "css.properties.backdrop-filter",
-   "versions": {
-    "chrome": "76",
-    "edge": "79",
-    "firefox": "103",
-    "safari": "18",
-    "safari_ios": "18"
-   },
-   "progressive": true,
-   "without": "What's behind a translucent surface isn't blurred; the surface keeps its fill.",
-   "elements": 10
-  },
-  {
    "id": "scrollbar-color",
    "name": "scrollbar-color",
    "bcd": "css.properties.scrollbar-color",
@@ -522,6 +507,21 @@
    },
    "progressive": true,
    "without": "Scrollbars keep the browser's default colours.",
+   "elements": 9
+  },
+  {
+   "id": "backdrop-filter",
+   "name": "backdrop-filter",
+   "bcd": "css.properties.backdrop-filter",
+   "versions": {
+    "chrome": "76",
+    "edge": "79",
+    "firefox": "103",
+    "safari": "18",
+    "safari_ios": "18"
+   },
+   "progressive": true,
+   "without": "What's behind a translucent surface isn't blurred; the surface keeps its fill.",
    "elements": 9
   },
   {

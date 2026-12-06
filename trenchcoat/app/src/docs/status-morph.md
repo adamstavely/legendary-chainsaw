@@ -24,9 +24,9 @@ One state's mark changing into the next, with its word. The old mark fades and s
 1. **Mark** `.ui-smo-mark` – holds `.ui-smo-icon`, the state's mark
 2. **Word** `.ui-smo-word` – the state in words
 
-## Looks
+## Appearance
 
-No look of its own. It follows the status tokens, `--tc-duration-moderate` and `--tc-ease-move`, and sizes to the surrounding text.
+It has no surface of its own. It follows the status tokens, `--tc-duration-moderate` and `--tc-ease-move`, and sizes to the surrounding text.
 
 ## Keyboard
 

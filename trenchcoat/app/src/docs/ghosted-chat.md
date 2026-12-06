@@ -33,11 +33,10 @@ icon.
 3. **Last message** `.ui-gc-bubble-last` – “Hello?”, with the red shine and the glow under it
 4. **Reply** `.ui-gc-reply` – the 👎 bubble that pops in on hover
 
-## Looks
+## Appearance
 
-One look. Colours follow the page theme through `light-dark()`: in dark the bubbles turn charcoal and the glow
-under the last one is a little fainter. It works with a `.dark` class, `data-theme`, `data-tc-theme` or the system
-setting.
+Colours follow the page theme through `light-dark()`: in dark the bubbles turn charcoal and the glow under the last
+one is a little fainter. It works with a `.dark` class, `data-theme`, `data-tc-theme` or the system setting.
 
 ## Keyboard
 

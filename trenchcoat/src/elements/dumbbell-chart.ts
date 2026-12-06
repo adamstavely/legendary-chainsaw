@@ -16,7 +16,7 @@ import type { Accessor, Row, TooltipData } from "./internal/chart/types";
  * when the chart comes on screen and glide when the data changes. The legend names the two dots in the header, or
  * above the plot when `bare`.
  *   · one tab stop: arrows move row to row, each read with both values
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-dumbbell-chart heading="Audit score" .data=${[{ label: "Genomics", start: 62, end: 81 }]}></tc-dumbbell-chart>
  */

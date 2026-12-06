@@ -9,7 +9,7 @@
 Which items are on legal hold, who placed each hold, why and until when – overdue reviews marked, items added, and Release only with a written reason
 
 - **Element:** `<tc-legal-hold-manager>`
-- **Size:** 8.4 KB gzip · 26.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.9 KB gzip · 24.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -51,9 +51,9 @@ one needs a written reason, and says how many items it frees.
 4. **Add** `.ui-lhm__add` – adds an item
 5. **Release** `.ui-lhm__release` – opens `.ui-lhm__confirm`, with a required `.ui-lhm__note`
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row.
+One white card with the header as its first row.
 
 ## Usage
 
@@ -165,7 +165,6 @@ export class LegalHoldManagerExample {
 | `readonly` | `readonly` | `boolean` | `false` | Show the holds without letting them change |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale for dates |
 | `labels` | – | `Partial<LegalHoldManagerLabels>` | `{}` | Rename any of the words |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -175,9 +174,9 @@ export class LegalHoldManagerExample {
 | `tc-holds-change` | – | Yes | An item was added or a hold released ({ holds, change, hold, item, reason }: LegalHoldsChange); cancelable – prevented, `holds` stays as it was |
 | `tc-selected-change` | – | Yes | A hold was opened or closed ({ selected, hold }: LegalHoldSelectedChange); cancelable – prevented, `selected` stays as it was |
 
-#### Design tokens it reads (42)
+#### Design tokens it reads (38)
 
-`--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-md`, `--tc-control-radius-md`, `--tc-field-bg`, `--tc-field-font-size`, `--tc-field-h`, `--tc-field-px`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-invalid`, `--tc-fill-hover`, `--tc-fill-selected`, `--tc-focus-outline`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-radius-full`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-status-danger-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-md`, `--tc-control-radius-md`, `--tc-field-bg`, `--tc-field-font-size`, `--tc-field-h`, `--tc-field-px`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-invalid`, `--tc-fill-hover`, `--tc-fill-selected`, `--tc-focus-outline`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-radius-full`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-status-danger-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`
 
 ## Frameworks
 
@@ -373,7 +372,7 @@ releasing.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -410,23 +409,22 @@ releasing.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 16.8 KB | 5.6 KB |
-| Lit · the library every element is built on, the parts it uses | 21.2 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 16.1 KB | 5.5 KB |
+| Lit · the library every element is built on, the parts it uses | 17.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **26.3 KB** | **8.5 KB** |
-| With Lit – the first component on a page | 48.6 KB | 15.9 KB |
+| **Added to a page that already has Lit** | **24.1 KB** | **7.9 KB** |
+| With Lit – the first component on a page | 42.9 KB | 14.5 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -434,13 +432,13 @@ releasing.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.6 ms** | the gallery demo's data, 67 DOM nodes – to layout, median of 7 |
-| Typical update | **0.7 ms** | one item of holds replaced |
-| First on the page | 16 ms | default properties; includes adding its CSS to the document |
-| 100 items | 5.8 ms | holds: first render, 682 nodes; update 0.9 ms |
-| 1,000 items | 29 ms | holds: first render, 6,382 nodes; update 3.2 ms |
+| First render | **2.3 ms** | the gallery demo's data, 67 DOM nodes – to layout, median of 7 |
+| Typical update | **0.6 ms** | one item of holds replaced |
+| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| 100 items | 10 ms | holds: first render, 682 nodes; update 1.2 ms |
+| 1,000 items | 35 ms | holds: first render, 6,382 nodes; update 3.8 ms |
 
-1,000 items of holds: 29 ms, 6,382 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of holds: 35 ms, 6,382 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

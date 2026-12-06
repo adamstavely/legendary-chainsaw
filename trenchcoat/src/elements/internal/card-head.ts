@@ -9,9 +9,9 @@ import { Directive, directive, type ChildPart } from "lit/directive.js";
  *   ${cardHead({ icon: svg`<path d="…"/>`, title: this.heading, subtitle: this.description, id: `${this.uid}-title`,
  *                aside: html`<span class="ui-x__pill">2 problems</span>` })}
  *
- * Where it sits is the look's: in Standard the header is on the gray tray, above the white card that holds the
- * content (put it before the card, inside the tray); in Clean it's the card's first row. The look tokens
- * (--tc-head-*) size the box and pad the row, so a component only places it.
+ * It is the card's first row. The tokens
+ * (--tc-head-*)
+ size the box and pad the row, so a component only places it.
  *   · the icon is decorative (aria-hidden); the title is a real heading – `level` 2 or 3 (default 3)
  *   · pass `id` when something names itself after the title (aria-labelledby)
  *   · the box takes a 24×24 viewBox stroke icon, drawn at --tc-head-glyph, or an app's own element (sized to fit)
@@ -43,8 +43,6 @@ export type CardHead = {
   keepAside?: boolean;
   /** A quiet line under the aside – a version and date – level with the subtitle: the header lines up at the bottom */
   meta?: unknown;
-  /** "lg": a larger icon box (28 → 40px in Standard), the glyph in step – a dialog's header */
-  iconSize?: "lg";
 };
 
 /** Renders the icon box unless the element rendering it has `hideIcon` set – read from the part's host, so the
@@ -59,12 +57,12 @@ class HeadIcon extends Directive {
 }
 const headIcon = directive(HeadIcon);
 
-export function cardHead({ icon, picture, pictureShape = "round", title, subtitle, id, level = 3, aside, keepAside = false, meta, iconSize }: CardHead) {
+export function cardHead({ icon, picture, pictureShape = "round", title, subtitle, id, level = 3, aside, keepAside = false, meta }: CardHead) {
   const heading =
     level === 2
       ? html`<h2 class="tc-head__title" id=${ifDefined(id)}>${title}</h2>`
       : html`<h3 class="tc-head__title" id=${ifDefined(id)}>${title}</h3>`;
-  return html`<div class="tc-head" ?data-keep-aside=${keepAside} ?data-meta=${!!meta} data-icon=${ifDefined(iconSize)}>
+  return html`<div class="tc-head" ?data-keep-aside=${keepAside} ?data-meta=${!!meta}>
     <div class="tc-head__main">${(() => {
       const box = html`<span class="tc-head__icon" aria-hidden="true" data-picture=${ifDefined(picture != null ? pictureShape : undefined)}
       >${picture != null
@@ -113,8 +111,5 @@ export const cardHeadCss = /* css */ `
 .tc-head[data-meta] .tc-head__text { align-self: stretch; display: flex; flex-direction: column; justify-content: flex-end; }
 .tc-head__tools { display: flex; align-items: center; gap: var(--tc-space-2); }
 .tc-head__meta { color: var(--tc-subtitle-color); font-size: var(--tc-subtitle-font-size); line-height: var(--tc-subtitle-line-height); white-space: nowrap; }
-/* iconSize "lg": the box and the glyph scaled from the header tokens, so both looks keep their proportions */
-.tc-head[data-icon="lg"] .tc-head__icon { width: calc(var(--tc-head-icon-size) * 10 / 7); height: calc(var(--tc-head-icon-size) * 10 / 7); }
-.tc-head[data-icon="lg"] .tc-head__icon > svg.tc-head__glyph { width: calc(var(--tc-head-glyph) * 1.4); height: calc(var(--tc-head-glyph) * 1.4); }
 @media (forced-colors: active) { .tc-head__icon { border: 1px solid CanvasText; } }
 `;

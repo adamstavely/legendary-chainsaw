@@ -9,7 +9,7 @@
 A portfolio's topics or projects by priority – a tier badge, owner and team, health in words, momentum as a line with its change, coverage as a bar, what's open and the work in flight, with health filters and groups per priority
 
 - **Element:** `<tc-priority-list>`
-- **Size:** 15.9 KB gzip · 55.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 15.3 KB gzip · 52.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -74,10 +74,9 @@ the code badge instead; a failed logo isn't retried, so it never flickers, and t
 10. **Work** `.ui-prl__work` – how much work is in flight
 11. **Figure** `.ui-prl__fig` – a value in one of the page's `figures` columns
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header and the filters on the tray above it. Clean is one white
-card with the header as its first row. The rows are the same in both.
+One white card with the header as its first row.
 
 The columns fold on the list's own width, not the window's, so it works in a side column as well as a full page, and
 the name always keeps at least 140px from 300px up. As the list narrows, the momentum line folds to just its change
@@ -220,7 +219,6 @@ export class PriorityListExample {
 | `coverageWarn` | `coverage-warn` | `number` | `0.45` | Coverage under this share, from 0 to 1, is drawn in the danger colour |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for numbers, e.g. "de"; by default the browser's |
 | `empty` | `empty` | `string` | `"Nothing to show."` | Shown when nothing matches |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -234,17 +232,17 @@ export class PriorityListExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-prl-cols` | `minmax(0, 1fr) 108px 120px 72px 40px` | both |
-| `--tc-prl-f-momentum` | `0px` | not set – this fallback applies |
-| `--tc-prl-f-coverage` | `0px` | not set – this fallback applies |
-| `--tc-prl-f-open` | `0px` | not set – this fallback applies |
-| `--tc-prl-f-work` | `0px` | not set – this fallback applies |
+| Custom property | Value |
+| --- | --- |
+| `--tc-prl-cols` | `minmax(0, 1fr) 108px 120px 72px 40px` |
+| `--tc-prl-f-momentum` | `0px` – not set; this fallback applies |
+| `--tc-prl-f-coverage` | `0px` – not set; this fallback applies |
+| `--tc-prl-f-open` | `0px` – not set; this fallback applies |
+| `--tc-prl-f-work` | `0px` – not set; this fallback applies |
 
-#### Design tokens it reads (78)
+#### Design tokens it reads (74)
 
-`--tc-border-default`, `--tc-border-selected`, `--tc-border-strong`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-selected`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-meter-fill`, `--tc-meter-radius`, `--tc-meter-track`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-prl-c-coverage`, `--tc-prl-c-momentum`, `--tc-prl-c-open`, `--tc-prl-c-work`, `--tc-prl-figs`, `--tc-prl-freed`, `--tc-prl-lead`, `--tc-radius-full`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-success-fg`, `--tc-status-warning-fg`, `--tc-surface-control`, `--tc-surface-inverse`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-on-inverse`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-border-default`, `--tc-border-selected`, `--tc-border-strong`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-selected`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-meter-fill`, `--tc-meter-radius`, `--tc-meter-track`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-prl-c-coverage`, `--tc-prl-c-momentum`, `--tc-prl-c-open`, `--tc-prl-c-work`, `--tc-prl-figs`, `--tc-prl-freed`, `--tc-prl-lead`, `--tc-radius-full`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-success-fg`, `--tc-status-warning-fg`, `--tc-surface-control`, `--tc-surface-inverse`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-on-inverse`, `--tc-text-primary`, `--tc-text-secondary`
 
 #### Functions
 
@@ -441,7 +439,7 @@ that's pressed while its health is shown. With `grouped`, each group is a region
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -484,20 +482,19 @@ that's pressed while its health is shown. With `grouped`, each group is a region
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 31.2 KB | 9.1 KB |
-| Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 30.2 KB | 9.0 KB |
+| Lit · the library every element is built on, the parts it uses | 17.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/trend-line` · Shared Trenchcoat code | 0.1 KB | – |
 | [sparkline](sparkline.md) · Element it renders | 14.3 KB | – |
-| **Added to a page that already has Lit** | **55.4 KB** | **16.0 KB** |
-| With Lit – the first component on a page | 76.9 KB | 23.1 KB |
+| **Added to a page that already has Lit** | **52.9 KB** | **15.3 KB** |
+| With Lit – the first component on a page | 71.0 KB | 21.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -505,13 +502,13 @@ that's pressed while its health is shown. With `grouped`, each group is a region
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **4.9 ms** | the gallery demo's data, 381 DOM nodes – to layout, median of 7 |
-| Typical update | **1.8 ms** | one item of items replaced |
-| First on the page | 12 ms | default properties; includes adding its CSS to the document |
-| 100 items | 39 ms | items: first render, 3,930 nodes; update 11 ms |
-| 1,000 items | 608 ms | items: first render, 39,030 nodes; update 85 ms |
+| First render | **3.3 ms** | the gallery demo's data, 381 DOM nodes – to layout, median of 7 |
+| Typical update | **1.2 ms** | one item of items replaced |
+| First on the page | 10 ms | default properties; includes adding its CSS to the document |
+| 100 items | 26 ms | items: first render, 3,930 nodes; update 11 ms |
+| 1,000 items | 245 ms | items: first render, 39,030 nodes; update 86 ms |
 
-1,000 items of items: 608 ms. It renders every item, so a first render passes 50 ms (a long task) at about 80 items – page or filter longer lists.
+1,000 items of items: 245 ms. It renders every item, so a first render passes 50 ms (a long task) at about 200 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

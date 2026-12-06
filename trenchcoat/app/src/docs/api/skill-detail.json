@@ -134,14 +134,6 @@
      "readonly": false
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -188,17 +180,11 @@
    "cssProperties": [
     {
      "name": "--tc-skd-files-w",
-     "value": "200px",
-     "looks": [
-      "both"
-     ]
+     "value": "200px"
     },
     {
      "name": "--tc-skd-mark",
-     "value": "8px",
-     "looks": [
-      "both"
-     ]
+     "value": "8px"
     }
    ],
    "tokens": [
@@ -259,9 +245,7 @@
     "--tc-status-warning-bg",
     "--tc-status-warning-fg",
     "--tc-status-warning-solid",
-    "--tc-surface-on-tray",
     "--tc-surface-raised",
-    "--tc-surface-tray",
     "--tc-switch-h",
     "--tc-switch-knob",
     "--tc-switch-knob-bg",
@@ -271,9 +255,7 @@
     "--tc-switch-w",
     "--tc-text-muted",
     "--tc-text-primary",
-    "--tc-text-secondary",
-    "--tc-tray-inset",
-    "--tc-tray-radius"
+    "--tc-text-secondary"
    ]
   }
  ],
@@ -627,7 +609,6 @@
     "why": "Every rule is keyed on :where() so the page can override it.",
     "via": [
      "itself",
-     "code-block",
      "internal/base",
      "inline-diff",
      "tokens.css"
@@ -789,7 +770,7 @@
   "windowed": false
  },
  "size": {
-  "min": 116761,
-  "gzip": 30614
+  "min": 99674,
+  "gzip": 28255
  }
 }

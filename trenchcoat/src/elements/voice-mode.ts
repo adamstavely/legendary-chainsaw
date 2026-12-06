@@ -4,7 +4,6 @@ import { keyed } from "lit/directives/keyed.js";
 import { repeat } from "lit/directives/repeat.js";
 import { TcElement } from "./internal/base";
 import { OffScreenController, ToolbarController } from "./internal/controllers";
-import type { Look } from "./internal/look";
 import "./voice-orb";
 import type { VoiceOrbVariant } from "./voice-orb";
 
@@ -46,28 +45,20 @@ const LABELS: Record<VoiceModeState | "muted", string> = {
   speaking: "Speaking",
   muted: "Muted",
 };
-const ORB_SIZE: Record<Look, number> = { standard: 148, clean: 128 };
+const ORB_SIZE = 128;
 /** Within this many px of the end, the caption list keeps following new words */
 const STICK = 24;
 
-/* ---------- Icons: Standard 24px outlines, Clean 16px thin lines ---------- */
+/* ---------- Icons: 16px thin lines ---------- */
 
 const PATHS = {
-  standard: {
-    mic: "M12 3.5a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0v-5a3 3 0 0 1 3-3ZM6 11.5a6 6 0 0 0 12 0M12 17.5v3",
-    slash: "M4.5 4.5l15 15",
-    captions: "M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM7.5 12.5h3M13.5 12.5h3M7.5 15.5h6",
-    end: "M3.6 13.2c4.6-3.9 12.2-3.9 16.8 0 .4.4.5 1 .1 1.5l-1.3 1.6a1.1 1.1 0 0 1-1.4.3l-2.1-1.1a1.1 1.1 0 0 1-.6-1v-1.4a11.4 11.4 0 0 0-6.2 0v1.4c0 .4-.2.8-.6 1l-2.1 1.1a1.1 1.1 0 0 1-1.4-.3l-1.3-1.6a1.1 1.1 0 0 1 .1-1.5Z",
-  },
-  clean: {
-    mic: "M8 2a2 2 0 0 1 2 2v3.5a2 2 0 0 1-4 0V4a2 2 0 0 1 2-2ZM4 7.5a4 4 0 0 0 8 0M8 11.5v2.5",
-    slash: "M2.5 2.5l11 11",
-    captions: "M2 4.5A1.5 1.5 0 0 1 3.5 3h9A1.5 1.5 0 0 1 14 4.5v7a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 11.5zM4.5 8.5h2M9 8.5h2.5M4.5 10.5h4",
-    end: "M1.9 8.6c3.4-2.9 8.8-2.9 12.2 0 .3.3.3.7.1 1l-.9 1.2a.8.8 0 0 1-1 .2l-1.6-.8a.8.8 0 0 1-.4-.7v-1a8.3 8.3 0 0 0-4.6 0v1a.8.8 0 0 1-.4.7l-1.6.8a.8.8 0 0 1-1-.2l-.9-1.2a.8.8 0 0 1 .1-1Z",
-  },
+  mic: "M8 2a2 2 0 0 1 2 2v3.5a2 2 0 0 1-4 0V4a2 2 0 0 1 2-2ZM4 7.5a4 4 0 0 0 8 0M8 11.5v2.5",
+  slash: "M2.5 2.5l11 11",
+  captions: "M2 4.5A1.5 1.5 0 0 1 3.5 3h9A1.5 1.5 0 0 1 14 4.5v7a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 11.5zM4.5 8.5h2M9 8.5h2.5M4.5 10.5h4",
+  end: "M1.9 8.6c3.4-2.9 8.8-2.9 12.2 0 .3.3.3.7.1 1l-.9 1.2a.8.8 0 0 1-1 .2l-1.6-.8a.8.8 0 0 1-.4-.7v-1a8.3 8.3 0 0 0-4.6 0v1a.8.8 0 0 1-.4.7l-1.6.8a.8.8 0 0 1-1-.2l-.9-1.2a.8.8 0 0 1 .1-1Z",
 };
-const icon = (look: Look, ...d: string[]) =>
-  html`<svg viewBox=${look === "clean" ? "0 0 16 16" : "0 0 24 24"} class="ui-vm__glyph" aria-hidden="true">${d.map((p) => svg`<path d=${p}></path>`)}</svg>`;
+const icon = (...d: string[]) =>
+  html`<svg viewBox="0 0 16 16" class="ui-vm__glyph" aria-hidden="true">${d.map((p) => svg`<path d=${p}></path>`)}</svg>`;
 
 /**
  * A voice conversation: the orb, live captions for every turn, and Mute, Captions, Interrupt and End.
@@ -186,16 +177,15 @@ export class TcVoiceMode extends TcElement {
     </li>`;
   }
 
-  private renderBar(look: Look) {
-    const p = PATHS[look];
+  private renderBar() {
     const canInterrupt = this.canInterrupt;
     return html`<div class="ui-vm__bar" role="toolbar" aria-label="Voice controls" @keydown=${this.toolbar.onKeyDown} @focusin=${this.toolbar.onFocusIn}>
       <div class="ui-vm__toggles">
         <button type="button" class="ui-vm__tool" aria-label="Mute" aria-pressed=${this.muted ? "true" : "false"} @click=${() => this.toggleMuted()}>
-          ${this.muted ? icon(look, p.mic, p.slash) : icon(look, p.mic)}
+          ${this.muted ? icon(PATHS.mic, PATHS.slash) : icon(PATHS.mic)}
         </button>
         <button type="button" class="ui-vm__tool" aria-label="Captions" aria-pressed=${this.captions ? "true" : "false"} @click=${() => this.toggleCaptions()}>
-          ${icon(look, p.captions)}
+          ${icon(PATHS.captions)}
         </button>
       </div>
       <div class="ui-vm__actions">
@@ -207,14 +197,12 @@ export class TcVoiceMode extends TcElement {
          
           @click=${() => this.interrupt()}
         ><span class="ui-vm__stop" aria-hidden="true"></span>Interrupt</button>
-        <button type="button" class="ui-vm__end" @click=${() => this.end()}>${icon(look, p.end)}End</button>
+        <button type="button" class="ui-vm__end" @click=${() => this.end()}>${icon(PATHS.end)}End</button>
       </div>
     </div>`;
   }
 
   protected override render() {
-    const look = this.resolvedLook;
-    const clean = look === "clean";
     const label = this.muted && this.state === "listening" ? (this.labels.muted ?? LABELS.muted) : (this.labels[this.state] ?? LABELS[this.state]);
     // Muted, the orb hears nothing
     const level = this.muted && this.state === "listening" ? 0 : this.level;
@@ -222,7 +210,7 @@ export class TcVoiceMode extends TcElement {
     const body = html`<div class="ui-vm__body">
       ${this.heading ? html`<h3 class="ui-vm__heading">${this.heading}</h3>` : nothing}
       <div class="ui-vm__stage">
-        <tc-voice-orb class="ui-vm__orb" aria-hidden="true" state=${this.state} variant=${this.orbVariant} .level=${level} size=${ORB_SIZE[look]} .label=${false}></tc-voice-orb>
+        <tc-voice-orb class="ui-vm__orb" aria-hidden="true" state=${this.state} variant=${this.orbVariant} .level=${level} size=${ORB_SIZE} .label=${false}></tc-voice-orb>
         ${keyed(
           label,
           html`<p class="ui-vm__state">${label}${this.state !== "idle" && !(this.muted && this.state === "listening")
@@ -239,7 +227,7 @@ export class TcVoiceMode extends TcElement {
         : nothing}
     </div>`;
     return html`
-      ${clean ? html`<div class="ui-vm__card">${body}${this.renderBar(look)}</div>` : html`<div class="ui-vm__card">${body}</div>${this.renderBar(look)}`}
+      ${html`<div class="ui-vm__card">${body}${this.renderBar()}</div>`}
       <span class="ui-vm__sr" role="status">${this.said}</span>
     `;
   }
@@ -264,17 +252,8 @@ export class TcVoiceMode extends TcElement {
   font-family: var(--tc-font-sans);
   -webkit-font-smoothing: antialiased;
 }
-/* Standard: a white card on a gray tray; the controls sit on the tray */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="vm"] {
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  font-size: var(--tc-font-size-lg);
-  line-height: var(--tc-line-height-relaxed);
-  color: var(--tc-text-secondary);
-}
-/* Clean: one white card with hairline shadows; the controls are its last row */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="vm"] {
+/* One white card with hairline shadows; the controls are its last row */
+[data-ui="vm"] {
   font-size: var(--tc-font-size-md);
   line-height: var(--tc-line-height-normal);
   font-weight: var(--tc-font-weight-regular);
@@ -287,15 +266,12 @@ export class TcVoiceMode extends TcElement {
 .ui-vm__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .ui-vm__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
-:where([data-look="standard"], [data-look="standard"] *).ui-vm__card { background: var(--tc-surface-on-tray); }
-:where([data-look="standard"], [data-look="standard"] *).ui-vm__body { padding: var(--tc-space-5) var(--tc-space-5) var(--tc-space-4); }
-:where([data-look="clean"], [data-look="clean"] *).ui-vm__body { padding: var(--tc-space-4) var(--tc-space-4) var(--tc-space-3); }
+.ui-vm__body { padding: var(--tc-space-4) var(--tc-space-4) var(--tc-space-3); }
 .ui-vm__heading { margin: 0; color: var(--tc-title-color); font-size: var(--tc-title-font-size); font-weight: var(--tc-title-font-weight); line-height: var(--tc-title-line-height); letter-spacing: var(--tc-title-tracking); }
 
 /* ----- The orb and the state under it ----- */
 .ui-vm__stage { display: grid; justify-items: center; gap: var(--tc-space-1); }
-:where([data-look="standard"], [data-look="standard"] *).ui-vm__stage { padding: var(--tc-space-2) 0 var(--tc-space-4); }
-:where([data-look="clean"], [data-look="clean"] *).ui-vm__stage { padding: var(--tc-space-2) 0 var(--tc-space-3); }
+.ui-vm__stage { padding: var(--tc-space-2) 0 var(--tc-space-3); }
 .ui-vm__state { display: inline-flex; align-items: baseline; margin: 0; font-size: var(--tc-font-size-md); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-normal); color: var(--tc-text-muted); white-space: nowrap; animation: ui-vm-in var(--tc-duration-slow) var(--tc-ease-emphasized) both; }
 [data-ui="vm"]:is([data-state="listening"], [data-state="speaking"]):not([muted]) .ui-vm__state { color: var(--tc-text-primary); }
 [data-ui="vm"][muted][data-state="listening"] .ui-vm__state { color: var(--tc-status-danger-fg); }
@@ -319,24 +295,12 @@ export class TcVoiceMode extends TcElement {
 .ui-vm__turn { display: grid; gap: var(--tc-space-0-5); animation: ui-vm-in var(--tc-duration-slow) var(--tc-ease-move) both; }
 .ui-vm__who { font-size: var(--tc-caption-font-size); font-weight: var(--tc-caption-font-weight); line-height: var(--tc-caption-line-height); letter-spacing: var(--tc-caption-tracking); text-transform: var(--tc-caption-transform); color: var(--tc-caption-color); }
 .ui-vm__text { margin: 0; overflow-wrap: anywhere; }
-:where([data-look="standard"], [data-look="standard"] *).ui-vm__text { color: var(--tc-text-secondary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-vm__turn[data-role="assistant"] .ui-vm__text { color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-vm__text { color: var(--tc-text-secondary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-vm__turn[data-role="assistant"] .ui-vm__text { color: var(--tc-text-strong); }
+.ui-vm__text { color: var(--tc-text-secondary); }
+.ui-vm__turn[data-role="assistant"] .ui-vm__text { color: var(--tc-text-strong); }
 /* Words still coming in are quieter */
 .ui-vm__turn[data-partial] .ui-vm__text { color: var(--tc-text-muted); }
 .ui-vm__empty { margin: 0; padding: var(--tc-space-3) 0 var(--tc-space-1); text-align: center; font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-normal); color: var(--tc-text-muted); }
-:where([data-look="standard"], [data-look="standard"] *).ui-vm__caret {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  margin-left: var(--tc-space-1);
-  border-radius: 50%;
-  background: var(--tc-text-primary);
-  vertical-align: 0.05em;
-  animation: ui-vm-pulse var(--tc-duration-reveal-slow) var(--tc-ease-in-out) infinite;
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-vm__caret {
+.ui-vm__caret {
   display: inline-block;
   width: 6px;
   height: 6px;
@@ -350,8 +314,7 @@ export class TcVoiceMode extends TcElement {
 
 /* ----- Controls: a toolbar. Mute and Captions on the left; Interrupt and End on the right ----- */
 .ui-vm__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--tc-space-2); }
-:where([data-look="standard"], [data-look="standard"] *).ui-vm__bar { height: 48px; padding: 0 var(--tc-space-1) 0 var(--tc-space-1); }
-:where([data-look="clean"], [data-look="clean"] *).ui-vm__bar { height: 48px; padding: 0 var(--tc-space-2); border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-vm__bar { height: 48px; padding: 0 var(--tc-space-2); border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-vm__toggles, .ui-vm__actions { display: flex; align-items: center; gap: var(--tc-space-1); }
 .ui-vm__actions { gap: var(--tc-space-1-5); }
 .ui-vm__tool {
@@ -362,16 +325,13 @@ export class TcVoiceMode extends TcElement {
   border-radius: var(--tc-control-radius-md);
   transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard);
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-vm__tool { color: var(--tc-text-muted); }
-:where([data-look="standard"], [data-look="standard"] *).ui-vm__tool:hover { background: var(--tc-fill-hover); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-vm__tool { color: var(--tc-icon-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-vm__tool:hover { background: var(--tc-fill-subtle); color: var(--tc-text-primary); }
+.ui-vm__tool { color: var(--tc-icon-muted); }
+.ui-vm__tool:hover { background: var(--tc-fill-subtle); color: var(--tc-text-primary); }
 /* Captions on: the selected fill with a ≥ 3:1 ring and the accent */
 .ui-vm__tool[aria-pressed="true"] { background: var(--tc-fill-selected); box-shadow: inset 0 0 0 1px var(--tc-border-selected); color: var(--tc-accent-text); }
 /* Muted is a warning, not a choice: red, so it's never missed */
 .ui-vm__tool[aria-label="Mute"][aria-pressed="true"] { background: var(--tc-status-danger-bg); box-shadow: inset 0 0 0 1px var(--tc-status-danger-border); color: var(--tc-status-danger-fg); }
-:where([data-look="standard"], [data-look="standard"] *).ui-vm__glyph { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *).ui-vm__glyph { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
+.ui-vm__glyph { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
 
 .ui-vm__interrupt, .ui-vm__end {
   display: inline-flex;
@@ -392,8 +352,7 @@ export class TcVoiceMode extends TcElement {
 /* End: the library's destructive button – a red label on a light red fill */
 .ui-vm__end { background: var(--tc-status-danger-bg); color: var(--tc-status-danger-fg); }
 .ui-vm__end:hover { background: color-mix(in srgb, var(--tc-status-danger-bg) 88%, var(--tc-status-danger-solid)); }
-:where([data-look="standard"], [data-look="standard"] *).ui-vm__end .ui-vm__glyph { fill: currentColor; stroke: none; }
-:where([data-look="clean"], [data-look="clean"] *).ui-vm__end .ui-vm__glyph { fill: currentColor; stroke: none; }
+.ui-vm__end .ui-vm__glyph { fill: currentColor; stroke: none; }
 
 @keyframes ui-vm-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 @keyframes ui-vm-blink { 0%, 100% { opacity: 0.25; } 40% { opacity: 1; } }
@@ -402,7 +361,6 @@ export class TcVoiceMode extends TcElement {
 
 /* Narrow: a little less room around the content and the buttons */
 @container (max-width: 340px) {
-  :where([data-look="standard"], [data-look="standard"] *).ui-vm__body { padding: var(--tc-space-4) var(--tc-space-4) var(--tc-space-3); }
   .ui-vm__interrupt, .ui-vm__end { padding: 0 var(--tc-control-px-sm); }
 }
 @media (hover: none) and (pointer: coarse) {

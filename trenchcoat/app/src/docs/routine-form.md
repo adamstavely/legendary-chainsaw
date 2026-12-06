@@ -36,11 +36,10 @@ PM”). Dismiss and Create routine sit at the foot – Save routine when editing
 8. **Error** `.ui-rtn__error` – under a required field that's empty
 9. **Foot** `.ui-rtn__foot` – Dismiss `.ui-rtn__dismiss` and the main button `.ui-rtn__submit`
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it. Clean is one white card with the header
-as its first row. Below about 520 px the labels move above their controls; below about 340 px the day and the time stack
-and the two buttons share the foot. The label column's width is `--tc-rtn-label-w`.
+One white card with the header as its first row. Below about 520 px the labels move above their controls; below about
+340 px the day and the time stack and the two buttons share the foot. The label column's width is `--tc-rtn-label-w`.
 
 ## Keyboard
 

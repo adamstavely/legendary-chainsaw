@@ -53,14 +53,14 @@ describe("export:docs-md", () => {
   test("a component's page has the sections its gallery page has, in order", () => {
     const md = pages.get("components/subagent-list.md");
     const sections = [...md.matchAll(/^## (.*)$/gm)].map((m) => m[1]);
-    assert.deepEqual(sections, ["Example", "Overview", "Anatomy", "Looks", "Usage", "API", "Frameworks", "Accessibility", "Browser support", "Performance", "Content", "Do and don't", "Related", "Changelog"]);
+    assert.deepEqual(sections, ["Example", "Overview", "Anatomy", "Appearance", "Usage", "API", "Frameworks", "Accessibility", "Browser support", "Performance", "Content", "Do and don't", "Related", "Changelog"]);
     // Every framework's quick start is written out, not just the first tab
     for (const fw of ["HTML", "React / Next.js", "Vue / Nuxt", "Angular", "Svelte"]) assert.match(md, new RegExp(`^### ${fw.replace("/", "\\/")}$`, "m"));
     assert.match(md, /^\| `tc-selected-change` \| Yes \|/m);
   });
 
   test("tag names in descriptions are text, not HTML", () => {
-    const md = pages.get("components/subagent-list.md");
-    assert.match(md, /follows the nearest &lt;tc-look-provider>/);
+    const md = pages.get("components/publication-impact.md");
+    assert.match(md, /shown with &lt;tc-audience-mix> when given/);
   });
 });

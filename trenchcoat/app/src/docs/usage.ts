@@ -16,7 +16,7 @@ export type ApiElement = {
   slots: { name: string; description: string }[];
   methods: { name: string; params: string; returns: string; description: string }[];
   /** fallback: read only through var(--tc-x, fallback), never declared – the value is the fallback */
-  cssProperties: { name: string; value: string; looks: string[]; fallback?: boolean }[];
+  cssProperties: { name: string; value: string; fallback?: boolean }[];
   tokens: string[];
 };
 export type ApiReact = {
@@ -117,8 +117,8 @@ function factsOf(slug: string, el: ApiElement): FrameworkFacts {
     tag: el.tag,
     className: el.className,
     module: `@adamstavely/trenchcoat/${slug}`,
-    data: el.properties.filter((p) => !p.attribute && !p.readonly && p.name !== "look").map((p) => p.name),
-    attributes: el.properties.filter((p) => p.attribute && p.name !== "look").map((p) => ({ name: p.name, attribute: p.attribute! })),
+    data: el.properties.filter((p) => !p.attribute && !p.readonly).map((p) => p.name),
+    attributes: el.properties.filter((p) => p.attribute).map((p) => ({ name: p.name, attribute: p.attribute! })),
     events: el.events.map((e) => ({ name: e.name, cancelable: e.cancelable })),
     controlled: [],
     form: null,

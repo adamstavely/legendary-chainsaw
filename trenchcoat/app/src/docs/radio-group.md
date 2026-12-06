@@ -22,7 +22,7 @@ Tab enters the radio group once; arrow keys move between native radio inputs.
 
 ## Screen readers
 
-Visible labels name native controls. Form panels group their controls under a heading and announce action results through a status region. Standard and Clean use the same semantics.
+Visible labels name native controls. Form panels group their controls under a heading and announce action results through a status region.
 
 ## Content
 

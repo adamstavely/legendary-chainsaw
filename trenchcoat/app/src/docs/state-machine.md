@@ -39,7 +39,7 @@ leave and arrive, and the Table view lists every transition as rows.
 
 ## Looks
 
-One look, Clean: a white card with the header as its first row and the drawing below it. The current state and the
+A white card with the header as its first row and the drawing below it. The current state and the
 arrows that can fire take the accent; error states take the danger tones; everything else is ink and borders, so it
 works in light and dark. A drawing wider than the card scrolls sideways at its own size.
 

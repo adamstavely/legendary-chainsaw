@@ -9,7 +9,7 @@
 One value against its range as a 270° dial, a half dial or a bar – the value in big type with the band it's in, bands and ticks round it, a target line and the change since last time; optionally a slider you drag or move with the keys
 
 - **Element:** `<tc-gauge>`
-- **Size:** 12.1 KB gzip · 40.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.5 KB gzip · 37.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -88,18 +88,16 @@ beneath is a gauge with a `caption` and a split bar inside it:
 13. **Caption** `.ui-gau__caption` – the line under the reading
 14. **Metrics** `.ui-gau__metrics` – a `.ui-gau__metric` per fact: label, value, unit and change
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray; Clean is one white card. The dial is the same in both. The fill takes the
-current band's solid status colour (`--tc-gau-ink` without bands, from `tone`), and `size` sets the dial to 112, 168 or
-216 px through `--tc-gau-dial`, which a page can also set directly. On the ticks ring the lit marks take the same
-colour and the unlit ones the meter's track; `ticks` sets how many marks there are (2–120), and by default the count
-fits `size` – about one per 8 px of ring, 25 at `sm`, 38 at `md` and 48 at `lg`. With reduced motion the marks change
-at once.
+One white card. The fill takes the current band's solid status colour (`--tc-gau-ink` without bands, from `tone`), and
+`size` sets the dial to 112, 168 or 216 px through `--tc-gau-dial`, which a page can also set directly. On the ticks
+ring the lit marks take the same colour and the unlit ones the meter's track; `ticks` sets how many marks there are
+(2–120), and by default the count fits `size` – about one per 8 px of ring, 25 at `sm`, 38 at `md` and 48 at `lg`.
+With reduced motion the marks change at once.
 
 The segments take the chart palette in turn (`--tc-chart-1` to `-6`), or each part's `color`; the parts not in focus
-mix most of the way into the track. The default slot's content is padded to the card's inset and, in Standard, sits on
-the card's colour at its foot.
+mix most of the way into the track. The default slot's content is padded to the card's inset.
 
 ## Usage
 
@@ -262,7 +260,6 @@ export class GaugeExample {
 | `selected` | `selected` | `string \| null` | `null` | The selected part's id; a tc-selected-change listener can preventDefault() |
 | `metrics` | – | `GaugeMetric[]` | `[]` | Rows of facts under the dial: a label, a value, a change |
 | `caption` | `caption` | `string \| undefined` | `undefined` | A line under the reading: "covered", "out of 100" |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -281,17 +278,17 @@ export class GaugeExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-gau-dial` | `168px` | both |
-| `--tc-gau-ink` | `var(--tc-status-info-solid)` | both |
-| `--tc-gau-band` | `var(--tc-text-muted)` | both |
-| `--tc-gau-tick-w` | `2` | both |
-| `--tc-gau-delay` | `0` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-gau-dial` | `168px` |
+| `--tc-gau-ink` | `var(--tc-status-info-solid)` |
+| `--tc-gau-band` | `var(--tc-text-muted)` |
+| `--tc-gau-tick-w` | `2` |
+| `--tc-gau-delay` | `0` |
 
-#### Design tokens it reads (53)
+#### Design tokens it reads (49)
 
-`--tc-card-radius`, `--tc-card-shadow`, `--tc-chart-neutral`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-slowest`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-3xl`, `--tc-font-size-4xl`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xl`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-strong`, `--tc-gau-word`, `--tc-line-height-display`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-meter-track`, `--tc-radius-full`, `--tc-radius-md`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-info-fg`, `--tc-status-info-solid`, `--tc-status-success-fg`, `--tc-status-success-solid`, `--tc-status-warning-fg`, `--tc-status-warning-solid`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tracking-tight`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-card-radius`, `--tc-card-shadow`, `--tc-chart-neutral`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-slowest`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-3xl`, `--tc-font-size-4xl`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xl`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-strong`, `--tc-gau-word`, `--tc-line-height-display`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-meter-track`, `--tc-radius-full`, `--tc-radius-md`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-info-fg`, `--tc-status-info-solid`, `--tc-status-success-fg`, `--tc-status-success-solid`, `--tc-status-warning-fg`, `--tc-status-warning-solid`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tracking-tight`
 
 ## Frameworks
 
@@ -540,7 +537,7 @@ confirmed politely (“Selected Accuracy”). The metrics are a list of terms an
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -566,7 +563,7 @@ confirmed politely (“Selected Accuracy”). The metrics are a list of terms an
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit, internal/gauge-parts | Focus rings for keyboard users. |
 | :has() | 105 | 121 | 15.4 | 15.4 | internal/gauge-parts | Layout and state that depend on what's inside a part (an icon present, a focused field). |
 | inset | 87 | 66 | 14.1 | 14.1 | itself | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, internal/gauge-parts, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 
 ### Progressive
 
@@ -585,18 +582,17 @@ confirmed politely (“Selected Accuracy”). The metrics are a list of terms an
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 22.9 KB | 7.3 KB |
-| Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/gauge-parts` · Shared Trenchcoat code | 9.0 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 22.0 KB | 7.2 KB |
+| Lit · the library every element is built on, the parts it uses | 17.2 KB | – |
+| `internal/gauge-parts` · Shared Trenchcoat code | 8.5 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/chart/geometry` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **40.6 KB** | **12.1 KB** |
-| With Lit – the first component on a page | 62.2 KB | 19.3 KB |
+| **Added to a page that already has Lit** | **37.7 KB** | **11.5 KB** |
+| With Lit – the first component on a page | 55.8 KB | 17.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -604,13 +600,13 @@ confirmed politely (“Selected Accuracy”). The metrics are a list of terms an
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.6 ms** | the gallery demo's data, 22 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of bands replaced |
-| First on the page | 8.5 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.8 ms | bands: first render, 24 nodes; update 0.1 ms |
-| 1,000 items | 1.0 ms | bands: first render, 24 nodes; update 0.2 ms |
+| First render | **0.5 ms** | the gallery demo's data, 22 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of bands replaced |
+| First on the page | 8.4 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.5 ms | bands: first render, 24 nodes; update 0.2 ms |
+| 1,000 items | 0.7 ms | bands: first render, 24 nodes; update 0.2 ms |
 
-1,000 items of bands: 1.0 ms, 24 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of bands: 0.7 ms, 24 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

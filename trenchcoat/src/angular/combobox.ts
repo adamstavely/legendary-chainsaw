@@ -50,7 +50,7 @@ export class Combobox {
   @Input() set createLabel(v: TcCombobox["createLabel"]) {
     this.#el.createLabel = v;
   }
-  /** Show at most this many chips, the rest as "+3" (Clean always stays one line) */
+  /** Show at most this many chips, the rest as "+3" (it always stays one line) */
   @Input() set maxVisibleTags(v: TcCombobox["maxVisibleTags"] | `${number}`) {
     this.#el.maxVisibleTags = typeof v === "string" ? Number(v) : v;
   }
@@ -77,10 +77,6 @@ export class Combobox {
   /** Shows the field as invalid (red edge, aria-invalid on the input) */
   @Input() set invalid(v: TcCombobox["invalid"] | "" | "true" | "false") {
     this.#el.invalid = typeof v === "string" ? v !== "false" : v;
-  }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
-  @Input() set look(v: TcCombobox["look"]) {
-    this.#el.look = v;
   }
   /**
    * The user picked or removed values ({ value, options }); cancelable

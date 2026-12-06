@@ -43,11 +43,11 @@ without their tooltips, so a month can be read across labs at a glance.
 3. **Panel** `.ui-sml__panel` – a list item: its facet value `.ui-sml__name` and its chart, drawn bare
 4. **Problem** `.ui-sml__problem` – what's wrong with the spec, in place of the grid
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above one white card holding the grid; Clean is one white card with the
-header as its first row. The panels are bare charts – no tray or card of their own – so the grid reads as one figure.
-The legend uses the charts' own swatches and inks; the facet names are in the strong text ink above each panel.
+One white card, with the header as its first row. The panels are bare charts – no card of their own – so the grid
+reads as one figure. The legend uses the charts' own swatches and inks; the facet names are in the strong text ink
+above each panel.
 
 ## Keyboard
 

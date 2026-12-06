@@ -45,7 +45,7 @@ describe("tc-claim-answer", () => {
   test("the host is the root and a named group; claims are marked by source type, plain text isn't", async () => {
     const el = await make();
     expect(el.dataset.ui).toBe("cla");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.getAttribute("role")).toBe("group");
     expect(el.getAttribute("aria-label")).toBe("Answer, claim by claim");
     const claims = [...el.querySelectorAll<HTMLElement>(".ui-cla__claim")];
@@ -264,7 +264,7 @@ describe("tc-claim-answer", () => {
   });
 
   test("clean: one card, the line under the answer as its last row", async () => {
-    const el = await fixture<TcClaimAnswer>(html`<tc-claim-answer look="clean" .claims=${CLAIMS}></tc-claim-answer>`);
+    const el = await fixture<TcClaimAnswer>(html`<tc-claim-answer .claims=${CLAIMS}></tc-claim-answer>`);
     expect(el.querySelector(".ui-cla__body")).toBeTruthy();
     expect(el.querySelector(".ui-cla__card")).toBeNull();
     expect(getComputedStyle(el.querySelector(".ui-cla__foot")!).borderTopStyle).toBe("solid");
@@ -332,10 +332,10 @@ describe("tc-claim-answer", () => {
   });
 
   for (const theme of ["light", "dark"])
-    test(`axe: no violations in either look (${theme}), with a claim and the counter-position open`, async () => {
+    test(`axe: no violations (${theme}), with a claim and the counter-position open`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="background: ${theme === "dark" ? "#0e0e10" : "#fff"}; padding: 8px">
         <tc-claim-answer .claims=${CLAIMS} .sources=${SOURCES} counter=${COUNTER} .now=${NOW} .open=${"a"}></tc-claim-answer>
-        <tc-claim-answer look="clean" aria-label="Clean answer" .claims=${CLAIMS} .sources=${SOURCES} counter=${COUNTER} .now=${NOW} .open=${"c"} .queued=${["c"]}></tc-claim-answer>
+        <tc-claim-answer aria-label="Clean answer" .claims=${CLAIMS} .sources=${SOURCES} counter=${COUNTER} .now=${NOW} .open=${"c"} .queued=${["c"]}></tc-claim-answer>
       </div>`);
       for (const t of wrap.querySelectorAll<HTMLButtonElement>(".ui-cla__counter-toggle")) t.click();
       wrap.querySelector<HTMLButtonElement>(".ui-cla__key")!.click();
@@ -485,7 +485,7 @@ describe("tc-claim-answer – media and memory, ceilings, the question type", ()
     test(`axe: media and memory claims, a capped claim open and the question tag pass (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="background: ${theme === "dark" ? "#0e0e10" : "#fff"}; padding: 8px">
         <tc-claim-answer question-type="predictive" .claims=${MEDIA} .sources=${MEDIA_SOURCES} .confidenceCeilings=${CEILINGS} .now=${NOW} .open=${"o"}></tc-claim-answer>
-        <tc-claim-answer look="clean" aria-label="Clean answer" question-type="opinion" .claims=${MEDIA} .sources=${MEDIA_SOURCES} .confidenceCeilings=${CEILINGS} .now=${NOW} .open=${"s"}></tc-claim-answer>
+        <tc-claim-answer aria-label="Clean answer" question-type="opinion" .claims=${MEDIA} .sources=${MEDIA_SOURCES} .confidenceCeilings=${CEILINGS} .now=${NOW} .open=${"s"}></tc-claim-answer>
       </div>`);
       await settle();
       await Promise.all(document.getAnimations().map((x) => (x.finish(), x.finished)));

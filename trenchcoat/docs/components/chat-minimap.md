@@ -9,7 +9,7 @@
 A rail of ticks beside a long chat, one per message you sent, longer for longer ones – the one in view lit, the message on hover or with the arrow keys, a click to jump back to it – following the chat as it scrolls
 
 - **Element:** `<tc-chat-minimap>`
-- **Size:** 6.5 KB gzip · 18.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 6.1 KB gzip · 17.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -52,11 +52,12 @@ message's element id (`target`, else `id`). With `manual` the page sets `current
 3. **Tick** `.ui-cmm__tick` – short, medium or long by the message's length; lit for the one in view
 4. **Message** `.ui-cmm__tip` – the message and “3 of 12”, beside the rail on hover or with the keys
 
-## Looks
+## Appearance
 
-Both looks are the bare rail, with no card. Ticks are muted; the one in view is longer and the accent colour. A page can set `--tc-cmm-pitch` (the space for each tick, 16 px), the three
-lengths `--tc-cmm-sm`, `--tc-cmm-md` and `--tc-cmm-lg`, `--tc-cmm-tick` and `--tc-cmm-here`, and
-`--tc-cmm-tip-width`. `tip-side="right"` shows the message on the rail's right, for a rail on the left of the chat.
+The bare rail, with no card. Ticks are muted; the one in view is longer and the accent colour. A page can set
+`--tc-cmm-pitch` (the space for each tick, 16 px), the three lengths `--tc-cmm-sm`, `--tc-cmm-md` and `--tc-cmm-lg`,
+`--tc-cmm-tick` and `--tc-cmm-here`, and `--tc-cmm-tip-width`. `tip-side="right"` shows the message on the rail's
+right, for a rail on the left of the chat.
 
 ## Usage
 
@@ -182,7 +183,6 @@ export class ChatMinimapExample {
 | `scrollRoot` | – | `Element \| null` | `null` | The element the chat scrolls in; by default the page |
 | `manual` | `manual` | `boolean` | `false` | Leaves `current` to the page: the rail neither follows the scrolling nor scrolls on a jump |
 | `tipSide` | `tip-side` | `"left" \| "right"` | `"left"` | Which side of the rail a message shows on |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -195,17 +195,17 @@ export class ChatMinimapExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-cmm-pitch` | `16px` | both |
-| `--tc-cmm-sm` | `14px` | both |
-| `--tc-cmm-md` | `20px` | both |
-| `--tc-cmm-lg` | `28px` | both |
-| `--tc-cmm-thick` | `3px` | both |
-| `--tc-cmm-thick-here` | `4px` | both |
-| `--tc-cmm-tip-width` | `280px` | both |
-| `--tc-cmm-tick` | `var(--tc-text-muted)` | both |
-| `--tc-cmm-here` | `var(--tc-accent-solid)` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-cmm-pitch` | `16px` |
+| `--tc-cmm-sm` | `14px` |
+| `--tc-cmm-md` | `20px` |
+| `--tc-cmm-lg` | `28px` |
+| `--tc-cmm-thick` | `3px` |
+| `--tc-cmm-thick-here` | `4px` |
+| `--tc-cmm-tip-width` | `280px` |
+| `--tc-cmm-tick` | `var(--tc-text-muted)` |
+| `--tc-cmm-here` | `var(--tc-accent-solid)` |
 
 #### Design tokens it reads (20)
 
@@ -393,7 +393,7 @@ The ticks and the hover bubble repeat that, so they're hidden.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -416,7 +416,7 @@ The ticks and the hover bubble repeat that, so they're hidden.
 | light-dark() | 123 | 120 | 17.5 | 17.5 | tokens.css | Every colour token is a light / dark pair; without it no colour token resolves. |
 | color-mix() | 111 | 113 | 16.2 | 16.2 | tokens.css | Tints and washes mixed from the tokens. |
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit | Focus rings for keyboard users. |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 
 ### Progressive
 
@@ -435,17 +435,16 @@ The ticks and the hover bubble repeat that, so they're hidden.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 10.2 KB | 4.1 KB |
-| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 10.0 KB | 4.0 KB |
+| Lit · the library every element is built on, the parts it uses | 15.4 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **18.6 KB** | **6.6 KB** |
-| With Lit – the first component on a page | 38.3 KB | 13.0 KB |
+| **Added to a page that already has Lit** | **17.0 KB** | **6.1 KB** |
+| With Lit – the first component on a page | 33.3 KB | 11.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -455,11 +454,11 @@ The ticks and the hover bubble repeat that, so they're hidden.
 | --- | --- | --- |
 | First render | **0.6 ms** | the gallery demo's data, 73 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | one item of items replaced |
-| First on the page | 3.8 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.4 ms | items: first render, 601 nodes; update 0.4 ms |
-| 1,000 items | 18 ms | items: first render, 6,001 nodes; update 4.3 ms |
+| First on the page | 5.3 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.2 ms | items: first render, 601 nodes; update 0.3 ms |
+| 1,000 items | 20 ms | items: first render, 6,001 nodes; update 5.1 ms |
 
-1,000 items of items: 18 ms, 6,001 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of items: 20 ms, 6,001 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

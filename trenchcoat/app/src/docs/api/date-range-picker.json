@@ -92,14 +92,6 @@
      "default": "undefined",
      "description": "\"Today\" for the presets – defaults to the real day, read when the element connects",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -127,35 +119,20 @@
    "ui": "drp",
    "cssProperties": [
     {
-     "name": "--tc-date-range-picker-band",
-     "value": "light-dark(#5796ec, #3364bf)",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "name": "--tc-date-range-picker-compare-bg",
+     "value": "light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.1))"
     },
     {
-     "name": "--tc-date-range-picker-compare-bg",
-     "value": "light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.1))",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "name": "--tc-date-range-picker-band",
+     "value": "light-dark(#5796ec, #3364bf)"
     },
     {
      "name": "--tc-date-range-picker-compare-border",
-     "value": "light-dark(rgba(0, 0, 0, 0.32), rgba(255, 255, 255, 0.36))",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "light-dark(rgba(0, 0, 0, 0.32), rgba(255, 255, 255, 0.36))"
     },
     {
      "name": "--tc-date-range-picker-panel-width",
      "value": "min(652px, calc(100vw - 32px))",
-     "looks": [
-      "both"
-     ],
      "fallback": true
     }
    ],
@@ -163,8 +140,6 @@
     "--tc-accent",
     "--tc-accent-subtle",
     "--tc-accent-text",
-    "--tc-action-ghost-bg-hover",
-    "--tc-action-ghost-fg",
     "--tc-action-primary-bg",
     "--tc-action-primary-bg-active",
     "--tc-action-primary-bg-hover",
@@ -196,7 +171,6 @@
     "--tc-field-shadow",
     "--tc-field-shadow-hover",
     "--tc-fill-default",
-    "--tc-fill-hover",
     "--tc-fill-subtle",
     "--tc-focus-outline",
     "--tc-focus-ring-offset",
@@ -204,20 +178,15 @@
     "--tc-font-size-2xs",
     "--tc-font-size-md",
     "--tc-font-size-sm",
-    "--tc-font-size-xs",
     "--tc-font-weight-medium",
     "--tc-font-weight-regular",
-    "--tc-font-weight-semibold",
     "--tc-icon-muted",
     "--tc-line-height-display-sm",
     "--tc-line-height-loose",
     "--tc-line-height-normal",
     "--tc-line-height-tight",
-    "--tc-radius-2xl",
     "--tc-radius-2xs",
-    "--tc-radius-full",
     "--tc-radius-lg",
-    "--tc-radius-md",
     "--tc-radius-sm",
     "--tc-shadow-overlay",
     "--tc-space-0-5",
@@ -229,7 +198,6 @@
     "--tc-space-3-5",
     "--tc-space-6",
     "--tc-surface-raised",
-    "--tc-surface-sunken",
     "--tc-text-disabled",
     "--tc-text-muted",
     "--tc-text-on-accent",
@@ -237,8 +205,6 @@
     "--tc-text-secondary",
     "--tc-text-strong",
     "--tc-tracking-caps",
-    "--tc-tray-inset",
-    "--tc-tray-radius",
     "--tc-z-dropdown"
    ]
   }
@@ -622,7 +588,7 @@
   "windowed": false
  },
  "size": {
-  "min": 67604,
-  "gzip": 14723
+  "min": 43313,
+  "gzip": 12467
  }
 }

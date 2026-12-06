@@ -9,7 +9,7 @@
 The skills a workspace has added, grouped by who made them – Built-in, your team, each plugin, the community – with a switch each, when it runs and when it was last used, Update when a newer version is out, search and source and on/off filters, and Add skill (Upload, From a URL, Create)
 
 - **Element:** `<tc-skill-library>`
-- **Size:** 10.7 KB gzip · 34.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.2 KB gzip · 32.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -58,11 +58,9 @@ and the page does the adding. Pressing a skill's name opens it, usually in `skil
 5. **Switch** `.ui-skl__switch` – on or off, with the word beside it
 6. **Add skill** `.ui-skl__add` – a menu of Upload, From a URL and Create
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; the update badge is a filled pill. Clean is one white card
-with the header as its first row, a hairline under the filters and an outlined badge. `--tc-skl-menu-w` sets the Add
-skill menu's minimum width.
+One white card, with the header as its first row. A hairline sits under the filters and the update badge is outlined. `--tc-skl-menu-w` sets the Add skill menu's minimum width.
 
 ## Usage
 
@@ -181,7 +179,6 @@ export class SkillLibraryExample {
 | `now` | `now` | `number \| undefined` | `undefined` | The time now, epoch ms, for "3 h ago"; without it, last used shows as a date |
 | `locale` | `locale` | `string \| undefined` | `undefined` | For dates and relative times |
 | `labels` | – | `Partial<SkillLibraryLabels>` | `{}` | Words to rename, merged over defaultSkillLibraryLabels; {n}, {on}, {name}, {version} and {when} are filled in |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -201,13 +198,13 @@ export class SkillLibraryExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-skl-menu-w` | `176px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-skl-menu-w` | `176px` |
 
-#### Design tokens it reads (74)
+#### Design tokens it reads (70)
 
-`--tc-border-default`, `--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-moderate`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-font-size`, `--tc-field-h`, `--tc-field-px`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-fill-hover`, `--tc-focus-outline`, `--tc-focus-ring`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-shadow-control`, `--tc-shadow-overlay`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-6`, `--tc-space-7`, `--tc-status-info-bg`, `--tc-status-info-fg`, `--tc-surface-on-tray`, `--tc-surface-overlay`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-switch-h`, `--tc-switch-knob`, `--tc-switch-knob-bg`, `--tc-switch-off`, `--tc-switch-on`, `--tc-switch-radius`, `--tc-switch-w`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tracking-caps`, `--tc-tray-inset`, `--tc-tray-radius`, `--tc-z-popover`
+`--tc-border-default`, `--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-moderate`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-font-size`, `--tc-field-h`, `--tc-field-px`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-fill-hover`, `--tc-focus-outline`, `--tc-focus-ring`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-shadow-control`, `--tc-shadow-overlay`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-6`, `--tc-space-7`, `--tc-status-info-bg`, `--tc-status-info-fg`, `--tc-surface-overlay`, `--tc-surface-raised`, `--tc-switch-h`, `--tc-switch-knob`, `--tc-switch-knob-bg`, `--tc-switch-off`, `--tc-switch-on`, `--tc-switch-radius`, `--tc-switch-w`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tracking-caps`, `--tc-z-popover`
 
 #### Functions
 
@@ -430,7 +427,7 @@ runs:", and Update says which skill ("Update to 1.5.0 – Contract reviewer"). F
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -476,17 +473,16 @@ runs:", and Update says which skill ("Update to 1.5.0 – Contract reviewer"). F
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 24.0 KB | 7.7 KB |
-| Lit · the library every element is built on, the parts it uses | 21.2 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 23.4 KB | 7.6 KB |
+| Lit · the library every element is built on, the parts it uses | 17.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.2 KB | – |
-| **Added to a page that already has Lit** | **34.4 KB** | **10.8 KB** |
-| With Lit – the first component on a page | 56.7 KB | 18.1 KB |
+| **Added to a page that already has Lit** | **32.4 KB** | **10.2 KB** |
+| With Lit – the first component on a page | 51.2 KB | 16.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -494,13 +490,13 @@ runs:", and Update says which skill ("Update to 1.5.0 – Contract reviewer"). F
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.6 ms** | the gallery demo's data, 172 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of skills replaced |
+| First render | **1.8 ms** | the gallery demo's data, 172 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of skills replaced |
 | First on the page | 8.7 ms | default properties; includes adding its CSS to the document |
-| 100 items | 7.8 ms | skills: first render, 1,479 nodes; update 1.5 ms |
-| 1,000 items | 92 ms | skills: first render, 14,075 nodes; update 13 ms |
+| 100 items | 7.6 ms | skills: first render, 1,479 nodes; update 1.4 ms |
+| 1,000 items | 76 ms | skills: first render, 14,075 nodes; update 12 ms |
 
-1,000 items of skills: 92 ms. It renders every item, so a first render passes 50 ms (a long task) at about 540 items – page or filter longer lists.
+1,000 items of skills: 76 ms. It renders every item, so a first render passes 50 ms (a long task) at about 660 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

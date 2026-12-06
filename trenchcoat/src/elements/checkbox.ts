@@ -28,9 +28,9 @@ export class TcCheckbox extends TcSettingsElement<boolean> {
 [data-ui="checkbox"] .ui-checkbox__box > input { margin: var(--tc-space-1) 0; }
 [data-ui="checkbox"] .ui-checkbox__box > input::before { content: none !important; }
 [data-ui="checkbox"] .ui-checkbox__box > input:indeterminate { background: var(--tc-surface-inverse); border-color: var(--tc-surface-inverse); }
-[data-look="clean"] > .tc-settings .ui-checkbox__box > input:indeterminate { background: var(--tc-accent); border-color: var(--tc-accent); }
+[data-ui] > .tc-settings .ui-checkbox__box > input:indeterminate { background: var(--tc-accent); border-color: var(--tc-accent); }
 [data-ui="checkbox"] .ui-checkbox__tick { position: absolute; inset: 0; width: var(--tc-checkbox-tick); height: var(--tc-checkbox-tick); margin: auto; fill: none; stroke: var(--tc-text-on-inverse); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
-[data-look="clean"] > .tc-settings .ui-checkbox__tick { stroke: var(--tc-text-on-accent); }
+[data-ui] > .tc-settings .ui-checkbox__tick { stroke: var(--tc-text-on-accent); }
 [data-ui="checkbox"] .ui-checkbox__check { stroke-dasharray: 1; stroke-dashoffset: 1; }
 [data-ui="checkbox"] .ui-checkbox__dash { opacity: 0; }
 [data-ui="checkbox"] input:checked:not(:indeterminate) ~ .ui-checkbox__tick .ui-checkbox__check { stroke-dashoffset: 0; transition: stroke-dashoffset var(--tc-duration-moderate) var(--tc-ease-move); }

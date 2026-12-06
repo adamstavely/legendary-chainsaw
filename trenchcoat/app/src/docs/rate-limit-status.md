@@ -36,11 +36,11 @@ sparkline of the last hour's peak use against a dashed line at the limit. The ti
 7. **429s** `.ui-rlst__throttled` – requests turned away in the last hour
 8. **Sparkline** `.ui-rlst__spark` – the last hour's peak use, with the limit as a dashed line and the peak in words
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it. Clean is one white card with the header
-as its first row. Meters below 70% use the meter colour; near and over the limit they take the warning and danger
-tones, and the headroom badge says so in words with its own mark. Below 520 px the three meters stack.
+One white card with the header as its first row. Meters below 70% use the meter colour; near and over the limit they
+take the warning and danger tones, and the headroom badge says so in words with its own mark. Below 520 px the three
+meters stack.
 
 ## Keyboard
 

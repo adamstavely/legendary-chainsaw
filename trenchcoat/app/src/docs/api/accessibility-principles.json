@@ -36,14 +36,6 @@
      "default": "false",
      "description": "Leave the drawing out of the accessibility tree, for when the text beside it says the same",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [],
@@ -60,59 +52,35 @@
    "cssProperties": [
     {
      "name": "--tc-accessibility-principles-tile",
-     "value": "light-dark(#ffffff, #2a2a2e)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#ffffff, #2a2a2e)"
     },
     {
      "name": "--tc-accessibility-principles-edge",
-     "value": "light-dark(#e4e7ec, rgba(255, 255, 255, 0.1))",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#e4e7ec, rgba(255, 255, 255, 0.1))"
     },
     {
      "name": "--tc-accessibility-principles-mark",
-     "value": "light-dark(#e0eef5, #1f3542)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#e0eef5, #1f3542)"
     },
     {
      "name": "--tc-accessibility-principles-mark-edge",
-     "value": "light-dark(#9cc6da, #5d93ad)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#9cc6da, #5d93ad)"
     },
     {
      "name": "--tc-accessibility-principles-ink",
-     "value": "light-dark(#245a73, #cfe7f2)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#245a73, #cfe7f2)"
     },
     {
      "name": "--tc-accessibility-principles-glow",
-     "value": "light-dark(rgba(120, 175, 205, 0.26), rgba(120, 175, 205, 0.12))",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(rgba(120, 175, 205, 0.26), rgba(120, 175, 205, 0.12))"
     },
     {
      "name": "--tc-accessibility-principles-soft",
-     "value": "12px",
-     "looks": [
-      "both"
-     ]
+     "value": "12px"
     },
     {
      "name": "--tc-accessibility-principles-beat",
-     "value": "3s",
-     "looks": [
-      "both"
-     ]
+     "value": "3s"
     }
    ],
    "tokens": [
@@ -369,7 +337,7 @@
   "windowed": false
  },
  "size": {
-  "min": 19589,
-  "gzip": 6828
+  "min": 18092,
+  "gzip": 6421
  }
 }

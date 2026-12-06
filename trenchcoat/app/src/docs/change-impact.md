@@ -34,12 +34,12 @@ sample sizes and a line that sums it all up. A segment switch reads the same cha
 5. **Examples** `.ui-chi__examples` – buttons for each side's example chats
 6. **Cost and latency** `.ui-chi__metrics` – before → after and the change in %
 
-## Looks
+## Appearance
 
-Standard puts the header on a gray tray above a white card; Clean is one white card. The overall verdict is a pill in
-the header – Better, Worse, Mixed or No clear change. A row's "after" dot and the bar between the dots take
-`--tc-change-impact-better`, `--tc-change-impact-worse` or `--tc-change-impact-same`, beside an arrow and the verdict's
-words. Narrow, each row stacks: name and verdict, the dumbbell, then the numbers and examples.
+One white card. The overall verdict is a pill in the header – Better, Worse, Mixed or No clear change. A row's "after"
+dot and the bar between the dots take `--tc-change-impact-better`, `--tc-change-impact-worse` or
+`--tc-change-impact-same`, beside an arrow and the verdict's words. Narrow, each row stacks: name and verdict, the
+dumbbell, then the numbers and examples.
 
 ## Keyboard
 

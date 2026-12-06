@@ -9,7 +9,7 @@
 Which models a workspace may use – grouped by provider with capabilities, price tier and where data is kept, a switch to allow or block each and Require approval, a warning in words when a blocked model is still used by agents, the default model picked from the allowed ones, a rule that blocks new models until an admin allows them, and who changed it last
 
 - **Element:** `<tc-model-access>`
-- **Size:** 11.9 KB gzip · 45.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.4 KB gzip · 43.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -59,10 +59,9 @@ uses large-1 – blocking it will stop that agent". The footer says who changed 
 6. **Policy** `.ui-mac__policy` – the default model and the rule for new models
 7. **Footer** `.ui-mac__footer` – who changed the policy last, and when
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray with the header on the tray. Clean is one white card with the header as its first
-row. The policy sits on a quiet band at the bottom of the card in both.
+One white card with the header as its first row. The policy sits on a quiet band at the bottom of the card.
 
 ## Usage
 
@@ -182,7 +181,6 @@ export class ModelAccessExample {
 | `changedBy` | – | `ModelAccessEditor \| undefined` | `undefined` | Who changed the policy last, shown in the footer |
 | `labels` | – | `Partial<ModelAccessLabels>` | `{}` | The words, merged over defaultModelAccessLabels |
 | `locale` | `locale` | `string \| undefined` | `undefined` | For the footer's date |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -191,9 +189,9 @@ export class ModelAccessExample {
 | --- | --- | --- | --- |
 | `tc-access-change` | – | Yes | A switch, a checkbox, the default or the new-model rule changed ({ access, change }: ModelAccessChange); cancelable – prevented, `access` stays as it was |
 
-#### Design tokens it reads (70)
+#### Design tokens it reads (66)
 
-`--tc-accent`, `--tc-accent-subtle`, `--tc-accent-text`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-moderate`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-font-size`, `--tc-field-h-sm`, `--tc-field-px`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-invalid`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-shadow-control`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-6`, `--tc-status-danger-fg`, `--tc-status-warning-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-switch-h`, `--tc-switch-knob`, `--tc-switch-knob-bg`, `--tc-switch-off`, `--tc-switch-on`, `--tc-switch-radius`, `--tc-switch-w`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent`, `--tc-accent-subtle`, `--tc-accent-text`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-moderate`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-font-size`, `--tc-field-h-sm`, `--tc-field-px`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-invalid`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-shadow-control`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-6`, `--tc-status-danger-fg`, `--tc-status-warning-fg`, `--tc-surface-raised`, `--tc-switch-h`, `--tc-switch-knob`, `--tc-switch-knob-bg`, `--tc-switch-off`, `--tc-switch-on`, `--tc-switch-radius`, `--tc-switch-w`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`
 
 #### Functions
 
@@ -397,7 +395,7 @@ will stop that agent".
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -442,19 +440,18 @@ will stop that agent".
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 18.6 KB | 6.0 KB |
-| Lit · the library every element is built on, the parts it uses | 19.5 KB | – |
-| `internal/settings` · Shared Trenchcoat code | 14.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 17.7 KB | 5.9 KB |
+| Lit · the library every element is built on, the parts it uses | 16.1 KB | – |
+| `internal/settings` · Shared Trenchcoat code | 14.4 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | [switch](switch.md) · Element it renders | 2.8 KB | – |
-| **Added to a page that already has Lit** | **45.4 KB** | **11.9 KB** |
-| With Lit – the first component on a page | 65.9 KB | 18.7 KB |
+| **Added to a page that already has Lit** | **43.1 KB** | **11.4 KB** |
+| With Lit – the first component on a page | 60.1 KB | 17.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -462,13 +459,13 @@ will stop that agent".
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.4 ms** | the gallery demo's data, 132 DOM nodes – to layout, median of 7 |
+| First render | **2.5 ms** | the gallery demo's data, 132 DOM nodes – to layout, median of 7 |
 | Typical update | **0.4 ms** | one item of models replaced |
-| First on the page | 8.0 ms | default properties; includes adding its CSS to the document |
-| 100 items | 8.5 ms | models: first render, 2,340 nodes; update 1.2 ms |
-| 1,000 items | 76 ms | models: first render, 23,040 nodes; update 8.0 ms |
+| First on the page | 15 ms | default properties; includes adding its CSS to the document |
+| 100 items | 18 ms | models: first render, 2,340 nodes; update 1.7 ms |
+| 1,000 items | 98 ms | models: first render, 23,040 nodes; update 8.6 ms |
 
-1,000 items of models: 76 ms. It renders every item, so a first render passes 50 ms (a long task) at about 660 items – page or filter longer lists.
+1,000 items of models: 98 ms. It renders every item, so a first render passes 50 ms (a long task) at about 510 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

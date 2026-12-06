@@ -9,7 +9,7 @@
 An API reference's side navigation – endpoints grouped by resource, each a link with its method as a badge in a colour and a word, its name or (with the Paths switch) its path, deprecated ones struck through; a filter by name, path or method, the current page in view, and tree keys with type-ahead
 
 - **Element:** `<tc-api-reference-nav>`
-- **Size:** 9.4 KB gzip · 29.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.9 KB gzip · 27.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -59,11 +59,11 @@ becomes `current`.
 7. **Method** `.ui-arn__method` – the badge: reads in blue, creates in green, changes in amber, deletes in red, others
 8. **Deprecated** `.ui-arn__deprecated` – the word after a deprecated endpoint's struck-through name
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row, and tints the current endpoint in the accent. `--tc-arn-max-h` on `tc-api-reference-nav` sets how tall the tree
-grows before it scrolls (520px by default), and `--tc-arn-method-w` the badges' width.
+One white card with the header as its first row. The current endpoint is tinted in the accent. `--tc-arn-max-h` on
+`tc-api-reference-nav` sets how tall the tree grows before it scrolls (520px by default), and `--tc-arn-method-w` the
+badges' width.
 
 ## Usage
 
@@ -210,7 +210,6 @@ export class ApiReferenceNavExample {
 | `collapsed` | – | `string[]` | `[]` | The ids of closed groups. Changed by opening and closing unless a tc-collapsed-change listener calls preventDefault() |
 | `hideFilter` | `hide-filter` | `boolean` | `false` | Hide the filter field (for a short reference) |
 | `labels` | – | `Partial<ApiNavLabels>` | `{}` | The words, merged over defaultApiNavLabels |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -226,15 +225,15 @@ export class ApiReferenceNavExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-arn-max-h` | `520px` | both |
-| `--tc-arn-method-w` | `44px` | both |
-| `--tc-arn-icon` | `14px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-arn-max-h` | `520px` |
+| `--tc-arn-method-w` | `44px` |
+| `--tc-arn-icon` | `14px` |
 
-#### Design tokens it reads (61)
+#### Design tokens it reads (57)
 
-`--tc-accent-solid`, `--tc-accent-text`, `--tc-border-default`, `--tc-border-subtle`, `--tc-caption-tracking`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-radius-md`, `--tc-duration-fast`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-hover`, `--tc-fill-selected`, `--tc-fill-strong`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-radius-full`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-shadow-control`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-6`, `--tc-space-8`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-info-bg`, `--tc-status-info-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent-solid`, `--tc-accent-text`, `--tc-border-default`, `--tc-border-subtle`, `--tc-caption-tracking`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-radius-md`, `--tc-duration-fast`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-hover`, `--tc-fill-selected`, `--tc-fill-strong`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-radius-full`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-shadow-control`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-6`, `--tc-space-8`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-info-bg`, `--tc-status-info-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`
 
 #### Functions
 
@@ -446,7 +445,7 @@ the path as their description – or the other way round with Paths on. The curr
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -492,17 +491,16 @@ the path as their description – or the other way round with Paths on. The curr
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 19.9 KB | 6.6 KB |
-| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 19.4 KB | 6.5 KB |
+| Lit · the library every element is built on, the parts it uses | 15.4 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **29.5 KB** | **9.4 KB** |
-| With Lit – the first component on a page | 49.2 KB | 15.8 KB |
+| **Added to a page that already has Lit** | **27.5 KB** | **8.9 KB** |
+| With Lit – the first component on a page | 43.8 KB | 14.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -510,13 +508,13 @@ the path as their description – or the other way round with Paths on. The curr
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.1 ms** | the gallery demo's data, 96 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of groups replaced |
-| First on the page | 19 ms | default properties; includes adding its CSS to the document |
-| 100 items | 13 ms | groups: first render, 1,848 nodes; update 2.1 ms |
-| 1,000 items | 93 ms | groups: first render, 18,273 nodes; update 11 ms |
+| First render | **1.0 ms** | the gallery demo's data, 96 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of groups replaced |
+| First on the page | 8.9 ms | default properties; includes adding its CSS to the document |
+| 100 items | 8.3 ms | groups: first render, 1,848 nodes; update 1.5 ms |
+| 1,000 items | 90 ms | groups: first render, 18,273 nodes; update 11 ms |
 
-1,000 items of groups: 93 ms. It renders every item, so a first render passes 50 ms (a long task) at about 540 items – page or filter longer lists.
+1,000 items of groups: 90 ms. It renders every item, so a first render passes 50 ms (a long task) at about 560 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

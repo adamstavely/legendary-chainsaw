@@ -1,7 +1,7 @@
 /*
  * <tc-tree-select> in real browsers: the field and the tree's ARIA, filtering that keeps parents, the tree keys,
  * single and multiple picks with cascading checkboxes, clearing, the form, controlled use, the React wrapper and axe
- * in both looks and both themes.
+ * in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -35,8 +35,8 @@ const field = (el: TcTreeSelect) => el.querySelector<HTMLElement>(".ui-tsel__fie
 const items = (el: TcTreeSelect) => [...el.querySelectorAll<HTMLElement>("[role=treeitem]")];
 const names = (el: TcTreeSelect) => items(el).map((i) => text(i.querySelector(".ui-tsel__name")));
 const item = (el: TcTreeSelect, id: string) => el.querySelector<HTMLElement>(`[role=treeitem][data-id="${id}"]`)!;
-const make = (attrs = html``, value: string | string[] | null = null, multiple = false, look = "standard") =>
-  fixture<TcTreeSelect>(html`<tc-tree-select look=${look} label="Subject" .options=${TREE} .value=${value} ?multiple=${multiple}>${attrs}</tc-tree-select>`);
+const make = (attrs = html``, value: string | string[] | null = null, multiple = false) =>
+  fixture<TcTreeSelect>(html`<tc-tree-select label="Subject" .options=${TREE} .value=${value} ?multiple=${multiple}>${attrs}</tc-tree-select>`);
 const openTree = async (el: TcTreeSelect) => {
   field(el).click();
   await settle();
@@ -50,33 +50,31 @@ describe("tc-tree-select", () => {
     expect(treePath(TREE, "nope")).toEqual([]);
   });
 
-  for (const look of ["standard", "clean"]) {
-    test(`${look}: a select-only combobox naming its label and value; one tab stop; opens a tree`, async () => {
-      const el = await make(html``, "opt", false, look);
-      expect(el.dataset.ui).toBe("tsel");
-      expect(el.dataset.look).toBe(look);
-      const f = field(el);
-      expect(f.getAttribute("role")).toBe("combobox");
-      expect(f.getAttribute("aria-haspopup")).toBe("tree");
-      expect(f.getAttribute("aria-expanded")).toBe("false");
-      const name = f.getAttribute("aria-labelledby")!.split(" ").map((id) => text(document.getElementById(id))).join(" ");
-      expect(name).toBe("Subject Sciences›, Physics›, Optics");
-      expect(text(el.querySelector(".ui-tsel__leaf"))).toBe("Optics");
-      expect(el.querySelectorAll('[tabindex="0"]').length).toBe(1);
-      await openTree(el);
-      expect(f.getAttribute("aria-expanded")).toBe("true");
-      const tree = el.querySelector("[role=tree]")!;
-      expect(document.getElementById(f.getAttribute("aria-controls")!)).toBe(tree);
-      // Opening unfolds to the picked option and focuses it
-      expect(names(el)).toEqual(["Sciences", "Physics", "Optics", "Acoustics", "Botany", "Humanities", "Maps"]);
-      await expect.poll(() => document.activeElement).toBe(item(el, "opt"));
-      expect(item(el, "opt").getAttribute("aria-selected")).toBe("true");
-      expect(item(el, "opt").getAttribute("aria-level")).toBe("3");
-      expect(item(el, "sci").getAttribute("aria-expanded")).toBe("true");
-      expect(item(el, "map").hasAttribute("aria-expanded")).toBe(false);
-      expect(el.querySelectorAll('[role=treeitem][tabindex="0"]').length).toBe(1);
-    });
-  }
+  test(`a select-only combobox naming its label and value; one tab stop; opens a tree`, async () => {
+    const el = await make(html``, "opt", false);
+    expect(el.dataset.ui).toBe("tsel");
+    expect(el.dataset.tc).toBe("");
+    const f = field(el);
+    expect(f.getAttribute("role")).toBe("combobox");
+    expect(f.getAttribute("aria-haspopup")).toBe("tree");
+    expect(f.getAttribute("aria-expanded")).toBe("false");
+    const name = f.getAttribute("aria-labelledby")!.split(" ").map((id) => text(document.getElementById(id))).join(" ");
+    expect(name).toBe("Subject Sciences›, Physics›, Optics");
+    expect(text(el.querySelector(".ui-tsel__leaf"))).toBe("Optics");
+    expect(el.querySelectorAll('[tabindex="0"]').length).toBe(1);
+    await openTree(el);
+    expect(f.getAttribute("aria-expanded")).toBe("true");
+    const tree = el.querySelector("[role=tree]")!;
+    expect(document.getElementById(f.getAttribute("aria-controls")!)).toBe(tree);
+    // Opening unfolds to the picked option and focuses it
+    expect(names(el)).toEqual(["Sciences", "Physics", "Optics", "Acoustics", "Botany", "Humanities", "Maps"]);
+    await expect.poll(() => document.activeElement).toBe(item(el, "opt"));
+    expect(item(el, "opt").getAttribute("aria-selected")).toBe("true");
+    expect(item(el, "opt").getAttribute("aria-level")).toBe("3");
+    expect(item(el, "sci").getAttribute("aria-expanded")).toBe("true");
+    expect(item(el, "map").hasAttribute("aria-expanded")).toBe(false);
+    expect(el.querySelectorAll('[role=treeitem][tabindex="0"]').length).toBe(1);
+  });
 
   test("keys: ↓ ↑ Home End move, → unfolds then enters, ← folds then goes up, * unfolds siblings, Enter picks and closes", async () => {
     const el = await make();
@@ -285,12 +283,12 @@ describe("tc-tree-select", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, closed and open, single and multiple`, async () => {
+    test(`axe (${theme}): no violations, closed and open, single and multiple`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px 16px 360px; background: var(--tc-surface-base); display: grid; gap: 16px">
         <tc-tree-select label="Subject" .options=${TREE} .value=${"opt"}></tc-tree-select>
-        <tc-tree-select look="clean" label="Covers" multiple .options=${TREE} .value=${["bot", "his"]}></tc-tree-select>
+        <tc-tree-select label="Covers" multiple .options=${TREE} .value=${["bot", "his"]}></tc-tree-select>
         <tc-tree-select label="Empty" placeholder="Choose a subject…" .options=${TREE}></tc-tree-select>
-        <tc-tree-select look="clean" label="Disabled" disabled .options=${TREE} .value=${"map"}></tc-tree-select>
+        <tc-tree-select label="Disabled" disabled .options=${TREE} .value=${"map"}></tc-tree-select>
       </div>`);
       const [a, b] = [...wrap.querySelectorAll("tc-tree-select")];
       a.open = true;

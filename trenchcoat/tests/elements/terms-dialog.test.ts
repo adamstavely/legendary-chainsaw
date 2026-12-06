@@ -55,14 +55,13 @@ function check(el: TcTermsDialog, id: string) {
 }
 
 describe("tc-terms-dialog", () => {
-  test("host, both looks, and closed by default", async () => {
+  test("host, and closed by default", async () => {
     const el = await fixture<TcTermsDialog>(html`<tc-terms-dialog></tc-terms-dialog>`);
     expect(el.dataset.ui).toBe("tdlg");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(dlg(el).open).toBe(false);
-    el.look = "standard";
     await settle();
-    expect(el.dataset.look).toBe("standard");
+    expect(el.dataset.tc).toBe("");
   });
 
   test("opens as a modal named by its heading, with the version and date, and focus on the text", async () => {
@@ -88,42 +87,40 @@ describe("tc-terms-dialog", () => {
     expect(document.activeElement).toBe(opener);
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: acknowledger – "I, {name}, Acknowledge & Agree that:", the version and date under the close button on the same line`, async () => {
-      const was = [innerWidth, innerHeight] as const;
-      const right = (e: Element) => e.getBoundingClientRect().right;
-      const lineOf = (e: Element) => e.getBoundingClientRect().bottom;
-      try {
-        await page.viewport(1000, 800);
-        const el = await opened({ acknowledger: "Rowan Reyes", look });
-        const ack = el.querySelector<HTMLElement>(".tc-head__sub .ui-tdlg__ack")!;
-        const meta = el.querySelector<HTMLElement>(".tc-head__aside .tc-head__meta")!;
-        const close = el.querySelector<HTMLElement>(".ui-tdlg__close")!;
-        expect(ack.textContent!.replace(/\s+/g, " ").trim()).toBe("I, Rowan Reyes, Acknowledge & Agree that:");
-        expect(meta.textContent).toBe("Version 4.0 · Effective 1 November 2026");
-        // Under the close button, its right edge with the button's, and level with the acknowledgement
-        expect(meta.getBoundingClientRect().top).toBeGreaterThanOrEqual(close.getBoundingClientRect().bottom - 1);
-        expect(Math.abs(right(meta) - right(close))).toBeLessThan(1);
-        expect(Math.abs(lineOf(meta) - lineOf(ack))).toBeLessThan(3);
-        // Without a name: no acknowledgement, the version and date still under the close button
-        el.acknowledger = "";
-        await settle();
-        expect(el.querySelector(".ui-tdlg__ack")).toBeNull();
-        expect(Math.abs(right(meta) - right(close))).toBeLessThan(1);
-        // Narrow: still under the close button, against the right edge
-        el.acknowledger = "Rowan Reyes";
-        await page.viewport(360, 800);
-        await settle();
-        await frame();
-        expect(meta.getBoundingClientRect().top).toBeGreaterThanOrEqual(close.getBoundingClientRect().bottom - 1);
-        expect(Math.abs(right(meta) - right(close))).toBeLessThan(1);
-        el.open = false;
-        await settle();
-      } finally {
-        await page.viewport(was[0], was[1]);
-      }
-    });
-  }
+  test(`acknowledger – "I, {name}, Acknowledge & Agree that:", the version and date under the close button on the same line`, async () => {
+    const was = [innerWidth, innerHeight] as const;
+    const right = (e: Element) => e.getBoundingClientRect().right;
+    const lineOf = (e: Element) => e.getBoundingClientRect().bottom;
+    try {
+      await page.viewport(1000, 800);
+      const el = await opened({ acknowledger: "Rowan Reyes" });
+      const ack = el.querySelector<HTMLElement>(".tc-head__sub .ui-tdlg__ack")!;
+      const meta = el.querySelector<HTMLElement>(".tc-head__aside .tc-head__meta")!;
+      const close = el.querySelector<HTMLElement>(".ui-tdlg__close")!;
+      expect(ack.textContent!.replace(/\s+/g, " ").trim()).toBe("I, Rowan Reyes, Acknowledge & Agree that:");
+      expect(meta.textContent).toBe("Version 4.0 · Effective 1 November 2026");
+      // Under the close button, its right edge with the button's, and level with the acknowledgement
+      expect(meta.getBoundingClientRect().top).toBeGreaterThanOrEqual(close.getBoundingClientRect().bottom - 1);
+      expect(Math.abs(right(meta) - right(close))).toBeLessThan(1);
+      expect(Math.abs(lineOf(meta) - lineOf(ack))).toBeLessThan(3);
+      // Without a name: no acknowledgement, the version and date still under the close button
+      el.acknowledger = "";
+      await settle();
+      expect(el.querySelector(".ui-tdlg__ack")).toBeNull();
+      expect(Math.abs(right(meta) - right(close))).toBeLessThan(1);
+      // Narrow: still under the close button, against the right edge
+      el.acknowledger = "Rowan Reyes";
+      await page.viewport(360, 800);
+      await settle();
+      await frame();
+      expect(meta.getBoundingClientRect().top).toBeGreaterThanOrEqual(close.getBoundingClientRect().bottom - 1);
+      expect(Math.abs(right(meta) - right(close))).toBeLessThan(1);
+      el.open = false;
+      await settle();
+    } finally {
+      await page.viewport(was[0], was[1]);
+    }
+  });
 
   test("sections: numbered headings, text as paragraphs and lists, rich bodies, Updated marks", async () => {
     const node = document.createElement("p");
@@ -595,10 +592,9 @@ describe("tc-terms-dialog", () => {
   });
 
   for (const scheme of ["light", "dark"] as const)
-    for (const look of ["standard", "clean"] as const)
-      test(`axe: re-acceptance with consents, a held Accept and an error (${look}, ${scheme})`, async () => {
+    test(`axe: re-acceptance with consents, a held Accept and an error (clean, ${scheme})`, async () => {
         const wrap = await fixture(html`<div style=${`color-scheme: ${scheme}`}>
-          <tc-terms-dialog look=${look} heading="AI acceptable use policy" version="3.0" effective-date="1 December 2026"
+          <tc-terms-dialog heading="AI acceptable use policy" version="3.0" effective-date="1 December 2026"
             previous-version="2.1" previous-date="12 March 2026" printable downloadable require-scroll
             error="We couldn't reach the server."></tc-terms-dialog>
         </div>`);

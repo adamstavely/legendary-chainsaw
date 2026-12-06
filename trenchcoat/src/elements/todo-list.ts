@@ -17,7 +17,7 @@ import { lucideLight as lucide } from "./internal/icons";
  *     and update `items` yourself to keep the list in your own store
  *   · ids are any strings ("1.5", "task:1", "a b" all work) and should be unique; if two to-dos share an id, the
  *     first is kept and the later ones are dropped, so every action acts on exactly one to-do
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-todo-list heading="This week" .items=${[{ id: "a", text: "Book the venue", done: true }]}></tc-todo-list>
  */
@@ -420,7 +420,7 @@ export class TcTodoList extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="clean"], [data-look="standard"] *, [data-look="clean"] *)[data-ui="todo"] {
+[data-ui="todo"] {
   position: relative;
   box-sizing: border-box;
   display: block;
@@ -433,11 +433,8 @@ export class TcTodoList extends TcElement {
   text-align: left;
   -webkit-font-smoothing: antialiased;
 }
-/* Standard: a gray tray holding a white card. Clean: one white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="todo"] { padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); }
-:where([data-look="standard"], [data-look="standard"] *).ui-todo__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="todo"] { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-todo__card { border-top: var(--tc-hairline) solid var(--tc-divider); }
+[data-ui="todo"] { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+.ui-todo__card { border-top: var(--tc-hairline) solid var(--tc-divider); }
 [data-ui="todo"] *, [data-ui="todo"] *::before, [data-ui="todo"] *::after { box-sizing: border-box; }
 :where([data-ui="todo"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 [data-ui="todo"] :is(button, input):focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
@@ -448,7 +445,6 @@ export class TcTodoList extends TcElement {
 .ui-todo__tabs { display: inline-flex; flex: none; padding: var(--tc-seg-pad); border-radius: var(--tc-seg-track-radius); background: var(--tc-seg-track-bg); }
 .ui-todo__tab { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); height: calc(var(--tc-control-h-sm) - 2 * var(--tc-seg-pad)); padding: 0 var(--tc-space-2-5); border-radius: calc(var(--tc-seg-track-radius) - var(--tc-seg-pad)); font-size: var(--tc-font-size-sm); color: var(--tc-text-secondary); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-todo__tab[aria-selected="true"] { background: var(--tc-seg-thumb-bg); box-shadow: var(--tc-seg-thumb-shadow); color: var(--tc-text-primary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-todo__tab[aria-selected="true"] { font-weight: var(--tc-font-weight-strong); }
 .ui-todo__count { font-size: var(--tc-font-size-xs); font-weight: var(--tc-font-weight-regular); color: var(--tc-text-muted); font-variant-numeric: tabular-nums; }
 /* ----- Adding ----- */
 .ui-todo__add { display: flex; gap: var(--tc-space-2); padding: var(--tc-space-3) var(--tc-space-3) var(--tc-space-1); }

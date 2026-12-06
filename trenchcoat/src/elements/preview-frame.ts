@@ -19,7 +19,7 @@ import { cardHead } from "./internal/card-head";
  *     reach this page), with a Content-Security-Policy that blocks the network unless `allowNetwork` is set. A small
  *     script inside reports console messages, uncaught errors and unhandled rejections back by postMessage, checked
  *     against the frame's window; they feed the console count and an errors panel with Ask to fix
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-preview-frame src="http://localhost:5173/" viewport="phone"></tc-preview-frame>
  */
@@ -726,17 +726,8 @@ export class TcPreviewFrame extends TcElement {
   -webkit-font-smoothing: antialiased;
 }
 [data-ui="pvf"] *, [data-ui="pvf"] *::before, [data-ui="pvf"] *::after { box-sizing: border-box; }
-/* Standard: a gray tray holding a white card. The card is drawn behind the rows, as the page's children are the host's own */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="pvf"] { padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="pvf"]:not([bare]) > .ui-pvf__card {
-  grid-row: 2 / 7;
-  grid-column: 1;
-  border-radius: var(--tc-card-radius);
-  background: var(--tc-surface-on-tray);
-  box-shadow: var(--tc-card-shadow);
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="pvf"] { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+/* One quiet white card */
+[data-ui="pvf"] { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
 [data-ui="pvf"][bare] { padding: 0; overflow: visible; border-radius: 0; background: none; box-shadow: none; }
 :where([data-ui="pvf"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 [data-ui="pvf"] button:focus-visible { outline: var(--tc-focus-outline); outline-offset: calc(var(--tc-focus-ring-width) * -1); }

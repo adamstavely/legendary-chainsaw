@@ -9,7 +9,7 @@
 Which parallel agents touch the same files and where they collide – a grid of files by agents, conflicts first, status in words, and who changed which lines
 
 - **Element:** `<tc-conflict-radar>`
-- **Size:** 9.7 KB gzip · 33.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.2 KB gzip · 31.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -53,9 +53,10 @@ Which agents working in parallel touch the same files, and where they collide. E
 7. **Ways** `.ui-cfr__ways` – each agent's `.ui-cfr__approach` to keep, with `.ui-cfr__unsettle` to undo
 8. **Merge** `.ui-cfr__merge` – with `mergeable`, and `.ui-cfr__left` saying how many conflicts are left
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row. On a narrow page the grid scrolls in its own box, with the file column staying put.
+One white card with the header as its first row. On a narrow page the grid scrolls in its own box, with the file
+column staying put.
 
 ## Usage
 
@@ -169,7 +170,6 @@ export class ConflictRadarExample {
 | `mergeable` | `mergeable` | `boolean` | `false` | Show the merge button, enabled once no conflict is unsettled |
 | `mergeLabel` | `merge-label` | `string \| undefined` | `undefined` | The merge button's words; {n} is how many agents. By default "Merge {n} branches" |
 | `labels` | – | `Partial<ConflictRadarLabels>` | `{}` | Rename any of the words |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -186,13 +186,13 @@ export class ConflictRadarExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-cfr-bg` | `var(--tc-surface-on-tray)` | both, standard |
+| Custom property | Value |
+| --- | --- |
+| `--tc-cfr-bg` | `var(--tc-surface-raised)` |
 
-#### Design tokens it reads (48)
+#### Design tokens it reads (44)
 
-`--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-weight`, `--tc-control-h-sm`, `--tc-control-px-md`, `--tc-control-px-sm`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-fill-hover`, `--tc-fill-selected`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-radius-2xs`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-weight`, `--tc-control-h-sm`, `--tc-control-px-md`, `--tc-control-px-sm`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-fill-hover`, `--tc-fill-selected`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-radius-2xs`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`
 
 #### Functions
 
@@ -407,7 +407,7 @@ It's a `grid` named by the heading, with one tab stop and its keys in a hidden d
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -451,16 +451,15 @@ It's a `grid` named by the heading, with one tab stop and its keys in a hidden d
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 24.0 KB | 7.0 KB |
-| Lit · the library every element is built on, the parts it uses | 21.2 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 23.2 KB | 6.9 KB |
+| Lit · the library every element is built on, the parts it uses | 17.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **33.3 KB** | **9.8 KB** |
-| With Lit – the first component on a page | 55.6 KB | 17.2 KB |
+| **Added to a page that already has Lit** | **31.0 KB** | **9.2 KB** |
+| With Lit – the first component on a page | 49.8 KB | 15.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -469,12 +468,12 @@ It's a `grid` named by the heading, with one tab stop and its keys in a hidden d
 | Measure | Time | Details |
 | --- | --- | --- |
 | First render | **1.2 ms** | the gallery demo's data, 128 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of agents replaced |
-| First on the page | 9.3 ms | default properties; includes adding its CSS to the document |
-| 100 items | 5.0 ms | agents: first render, 1,292 nodes; update 0.8 ms |
-| 1,000 items | 49 ms | agents: first render, 12,092 nodes; update 9.1 ms |
+| Typical update | **0.2 ms** | one item of agents replaced |
+| First on the page | 9.1 ms | default properties; includes adding its CSS to the document |
+| 100 items | 5.3 ms | agents: first render, 1,292 nodes; update 0.7 ms |
+| 1,000 items | 41 ms | agents: first render, 12,092 nodes; update 5.5 ms |
 
-1,000 items of agents: 49 ms, 12,092 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of agents: 41 ms, 12,092 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

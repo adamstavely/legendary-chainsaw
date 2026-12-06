@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" class="tcs-tools-neon-iceberg">
+  <title>Neon Iceberg</title>
+  <defs>
+    <filter id="tcs-tools-neon-iceberg-glow" x="-50%" y="-150%" width="200%" height="400%"><feGaussianBlur stdDeviation="7.5"/></filter>
+    <style>
+    svg.tcs-tools-neon-iceberg:root{color-scheme:light dark}
+    :where(.dark,[data-theme="dark"],[data-tc-theme="dark"]) .tcs-tools-neon-iceberg{color-scheme:dark}
+    :where(.light,[data-theme="light"],[data-tc-theme="light"]) .tcs-tools-neon-iceberg{color-scheme:light}
+    .tcs-tools-neon-iceberg .tile{fill:light-dark(#ffffff,#2a2a2e);stroke:light-dark(#e4e7ec,rgba(255,255,255,0.1))}
+    .tcs-tools-neon-iceberg .mark{fill:light-dark(#dce8fb,#263a5c);stroke:light-dark(#8fb0e8,#6f93d1)}
+    .tcs-tools-neon-iceberg .ink{stroke:light-dark(#2f5ea8,#cfdffb)}
+    .tcs-tools-neon-iceberg .glow{fill:light-dark(rgba(120,160,230,0.22),rgba(120,160,230,0.11))}
+    </style>
+  </defs>
+  <ellipse class="glow" cx="100" cy="154" rx="52" ry="9" fill="rgba(120,160,230,0.22)" filter="url(#tcs-tools-neon-iceberg-glow)"/>
+  <rect class="tile" x="30" y="40" width="140" height="112" rx="14" fill="#ffffff" stroke="#e4e7ec" stroke-width="2"/>
+  <path class="mark" style="fill-opacity:0.45;stroke-dasharray:5 5" d="M70 98 L130 98 L148 118 L126 142 L84 144 L58 122 Z" fill="#dce8fb" stroke="#8fb0e8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="mark" d="M80 98 L94 70 L102 78 L112 60 L126 98 Z" fill="#dce8fb" stroke="#8fb0e8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="ink" style="stroke-width:3" d="M38 98 Q44 94 50 98 T62 98 M136 98 Q142 94 148 98 T160 98" fill="none" stroke="#2f5ea8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="ink" style="stroke-width:2.5" d="M98 82 L104 74" fill="none" stroke="#2f5ea8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -33,11 +33,10 @@ Typing a name that isn't there offers to create it from the base. Sync beside th
 7. **Dirty dot** `.ui-brsw__dirty` – uncommitted changes
 8. **Create** `.ui-brsw__create` – the row that makes a new branch from the base
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row.
-`bare` drops the tray and card. A page can set `--tc-brsw-list-h`, the list's height before it scrolls, and
-`--tc-brsw-pop-w`, the popup's width.
+One white card with the header as its first row. `bare` drops the card. A page can set `--tc-brsw-list-h`, the list's
+height before it scrolls, and `--tc-brsw-pop-w`, the popup's width.
 
 ## Keyboard
 

@@ -9,7 +9,7 @@
 Prompt composer with model picker, voice input, app connections and approval request; an optional toolbar row switches the model, opens model settings and the prompt library, connects or disconnects the page context, and adds a disclaimer line – folding to fit a side pane
 
 - **Element:** `<tc-chat-composer>`
-- **Size:** 90.3 KB gzip · 388.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 79.7 KB gzip · 302.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -83,7 +83,7 @@ action such as Upgrade; a trial that's over says so, with Upgrade as its primary
 1. **Message** `.ui-chat-composer__message` – the text area; grows with the text. Beside it: attach, “Request approval”, the mic
 2. **Skills** `.ui-chat-composer__skills` – with `skills` set, the / button that opens the skills list
 3. **Send** `.ui-chat-composer__send` – sends; next to the mic, which records instead
-4. **Connect apps** `.ui-chat-composer__connect` – on the tray (Clean: the last row); then “Select a project”
+4. **Connect apps** `.ui-chat-composer__connect` – the card's last row; then “Select a project”
 5. **Model** `.ui-chat-composer__picker` – with `model-switcher="toolbar"`, model-picker's menu in the toolbar row (otherwise a model button in the card)
 6. **Settings and prompts** `.ui-chat-composer__tool` – open model-settings and prompt-library in popovers
 7. **Page context** `.ui-chat-composer__page` – connects or disconnects what's on the page; the button beside it shows what's attached
@@ -91,17 +91,14 @@ action such as Upgrade; a trial that's over says so, with Upgrade as its primary
 9. **Tools** `.ui-chat-composer__tool[data-tool="tools"]` – with `tools` set, opens the menu of tool switches
 10. **Temporary chat** `.ui-chat-composer__temp-btn` – with `show-temporary`, the toggle at the end of the row; while
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray that holds “Connect apps” / “Select a project” above it; it scales with its
-width, and the message shows one line and grows to two. Clean is one white card with hairline shadows and fixed
-sizes: the message on top, growing up to four lines, the tools in a row below it, and a quiet last row that connects
-apps and then lets you pick a project; its icons are 16 px glyphs with thin lines and solid shapes. In the toolbar
-row, Standard tints the connected page context chip in the accent; Clean raises it as a white chip with an accent
-eye, and draws the tool icons in a quieter gray with thinner lines. Tool chips follow the page chip: an accent tint
-in Standard, a raised white chip with an accent icon in Clean. A temporary chat dashes the card's border in Standard
-and draws a dashed hairline around the card in Clean. The skills list is mention-picker's, in the same
-look: Standard sets it on a gray tray, Clean is one white popover. The token is the same accent tint in both.
+One white card with hairline shadows and fixed sizes: the message on top, growing up to four lines, the tools in a row
+below it, and a quiet last row that connects apps and then lets you pick a project; its icons are 16 px glyphs with
+thin lines and solid shapes. In the toolbar row, the connected page context chip is raised as a white chip with an
+accent eye, and the tool icons are a quieter gray with thinner lines. Tool chips follow the page chip: a raised white
+chip with an accent icon. A temporary chat draws a dashed hairline around the card. The skills list is
+mention-picker's, one white popover. The token is an accent tint.
 
 ## Usage
 
@@ -334,7 +331,6 @@ export class ChatComposerExample {
 | `temporary` | `temporary` | `boolean` | `false` | A temporary chat – not saved to history or memory: a line above the composer says so and its edge turns dashed |
 | `showTemporary` | `show-temporary` | `boolean` | `false` | Show the temporary-chat toggle at the end of the toolbar row |
 | `pickedSkill` | – | `ChatSkill \| null` | – | The message's skill, from its id – a skill the composer hasn't seen is named by its id |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -362,21 +358,15 @@ export class ChatComposerExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-chat-composer-shimmer` | `light-dark(rgba(255, 255, 255, 0.82), #ffffff)` | standard, clean |
-| `--tc-chat-composer-alert` | `var(--tc-status-danger-fg)` | standard |
-| `--tc-chat-composer-alert-bg` | `var(--tc-status-danger-bg)` | standard |
-| `--tc-chat-composer-load` | `650ms` | standard, clean |
-| `--tc-chat-composer-swap` | `620ms` | standard |
-| `--tc-chat-composer-ease-swap` | `cubic-bezier(0.72, 0, 0.1, 1)` | standard |
-| `--tc-chat-composer-span` | `1900` | not set – this fallback applies |
-| `--tc-chat-composer-grow` | `0` | not set – this fallback applies |
-| `--tc-chat-composer-lines` | `1` | not set – this fallback applies |
+| Custom property | Value |
+| --- | --- |
+| `--tc-chat-composer-shimmer` | `light-dark(rgba(255, 255, 255, 0.82), #ffffff)` |
+| `--tc-chat-composer-load` | `650ms` |
+| `--tc-chat-composer-lines` | `1` – not set; this fallback applies |
 
-#### Design tokens it reads (108)
+#### Design tokens it reads (99)
 
-`--tc-accent`, `--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-control-hover`, `--tc-border-default`, `--tc-border-strong`, `--tc-card-radius`, `--tc-chat-composer-card-h`, `--tc-chat-composer-frame`, `--tc-chat-composer-inset`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-moderate`, `--tc-duration-quick`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-duration-slowest`, `--tc-ease-decelerate`, `--tc-ease-emphasized`, `--tc-ease-in`, `--tc-ease-in-out`, `--tc-ease-move`, `--tc-ease-spring`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-selected`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-menu-bg`, `--tc-menu-item-font-size`, `--tc-menu-item-h`, `--tc-menu-item-hover`, `--tc-menu-item-px`, `--tc-menu-item-radius`, `--tc-menu-item-selected-fg`, `--tc-menu-padding`, `--tc-menu-radius`, `--tc-menu-shadow`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-shadow-control`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-12`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-8`, `--tc-status-danger-bg`, `--tc-status-danger-border`, `--tc-status-danger-fg`, `--tc-status-info-border`, `--tc-surface-control`, `--tc-surface-raised`, `--tc-surface-sunken`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tooltip-bg`, `--tc-tooltip-fg`, `--tc-tooltip-font-size`, `--tc-tooltip-px`, `--tc-tooltip-py`, `--tc-tooltip-radius`, `--tc-tray-radius`, `--tc-z-dropdown`
+`--tc-accent`, `--tc-accent-subtle`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-control-hover`, `--tc-border-default`, `--tc-border-strong`, `--tc-card-radius`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-moderate`, `--tc-duration-quick`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-duration-slowest`, `--tc-ease-decelerate`, `--tc-ease-emphasized`, `--tc-ease-in`, `--tc-ease-in-out`, `--tc-ease-move`, `--tc-ease-spring`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-selected`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-menu-bg`, `--tc-menu-item-font-size`, `--tc-menu-item-h`, `--tc-menu-item-hover`, `--tc-menu-item-px`, `--tc-menu-item-radius`, `--tc-menu-item-selected-fg`, `--tc-menu-padding`, `--tc-menu-radius`, `--tc-menu-shadow`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-12`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-8`, `--tc-status-danger-bg`, `--tc-status-danger-border`, `--tc-status-danger-fg`, `--tc-surface-control`, `--tc-surface-raised`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tooltip-bg`, `--tc-tooltip-fg`, `--tc-tooltip-font-size`, `--tc-tooltip-px`, `--tc-tooltip-py`, `--tc-tooltip-radius`, `--tc-z-dropdown`
 
 #### Functions
 
@@ -739,7 +729,7 @@ the token's tint is hidden from screen readers.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -795,30 +785,29 @@ the token's tint is hidden from screen readers.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 151.0 KB | 34.3 KB |
-| Lit · the library every element is built on, the parts it uses | 22.2 KB | – |
-| `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| **This component alone** | 106.4 KB | 29.4 KB |
+| Lit · the library every element is built on, the parts it uses | 18.9 KB | – |
+| `internal/popover` · Shared Trenchcoat code | 9.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 3.8 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 1.2 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/format` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/trigger-tip` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| [prompt-library](prompt-library.md) · Element it renders | 47.7 KB | – |
-| [mention-picker](mention-picker.md) · Element it renders | 39.8 KB | – |
-| [model-picker](model-picker.md) · Element it renders | 36.3 KB | – |
-| [segmented-control](segmented-control.md) · Element it renders | 32.3 KB | – |
-| [model-settings](model-settings.md) · Element it renders | 30.7 KB | – |
-| [context-tray](context-tray.md) · Element it renders | 25.0 KB | – |
+| [mention-picker](mention-picker.md) · Element it renders | 37.6 KB | – |
+| [prompt-library](prompt-library.md) · Element it renders | 32.2 KB | – |
+| [model-settings](model-settings.md) · Element it renders | 29.4 KB | – |
+| [model-picker](model-picker.md) · Element it renders | 28.4 KB | – |
+| [context-tray](context-tray.md) · Element it renders | 22.0 KB | – |
+| [segmented-control](segmented-control.md) · Element it renders | 21.7 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
 | `src/internal/ease.ts` · Dependency | 0.0 KB | – |
-| **Added to a page that already has Lit** | **388.6 KB** | **90.8 KB** |
-| With Lit – the first component on a page | 409.9 KB | 97.9 KB |
+| **Added to a page that already has Lit** | **302.2 KB** | **79.7 KB** |
+| With Lit – the first component on a page | 320.0 KB | 85.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -826,11 +815,11 @@ the token's tint is hidden from screen readers.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **5.9 ms** | the gallery demo's data, 303 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of skills replaced |
-| First on the page | 23 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.7 ms | skills: first render, 303 nodes; update 0.2 ms |
-| 1,000 items | 3.7 ms | skills: first render, 303 nodes; update 0.1 ms |
+| First render | **3.2 ms** | the gallery demo's data, 303 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of skills replaced |
+| First on the page | 14 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.2 ms | skills: first render, 303 nodes; update 0.1 ms |
+| 1,000 items | 3.1 ms | skills: first render, 303 nodes; update 0.2 ms |
 
 What it renders doesn't grow with skills (tested to 1,000 items).
 

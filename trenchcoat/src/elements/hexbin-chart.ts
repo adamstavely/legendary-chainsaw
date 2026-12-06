@@ -17,7 +17,7 @@ import type { Accessor, Row, TooltipData } from "./internal/chart/types";
  * the chart comes on screen and glide (in shade) when the data changes.
  *   · one tab stop: arrows move hexagon to hexagon in reading order – by row, then column – each read with its x and
  *     y range, count and aggregate
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-hexbin-chart heading="Readings" x-label="Temperature" y-label="Drift" .data=${[{ x: 21.4, y: 0.3 }, …]}></tc-hexbin-chart>
  */

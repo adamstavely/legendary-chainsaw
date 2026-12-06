@@ -13,7 +13,7 @@ import { cardHead } from "./internal/card-head";
  * page can write its own.
  *   · the tiers are a single-select listbox: ↑ / ↓ / Home / End move, Enter, Space or a click selects (or clears) a
  *     tier, Escape clears it; selecting fires a cancelable tc-selected-change
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-investment-balance .tiers=${[{ id: "p1", label: "Top priority", badge: "1", items: 18, budget: 14.2e6, people: 38 }]}></tc-investment-balance>
  */
@@ -254,25 +254,8 @@ export class TcInvestmentBalance extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="invb"] {
-  position: relative;
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="invb"] {
+/* One quiet white card */
+[data-ui="invb"] {
   position: relative;
   display: block;
   box-sizing: border-box;
@@ -294,17 +277,15 @@ export class TcInvestmentBalance extends TcElement {
 [data-ui="invb"] ul { margin: 0; padding: 0; list-style: none; }
 [data-ui="invb"] p { margin: 0; }
 .ui-invb__sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-invb__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-invb__count { font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); white-space: nowrap; }
 /* ----- The finding ----- */
 .ui-invb__finding { margin: var(--tc-space-3) var(--tc-space-4) 0 !important; padding: var(--tc-space-2-5) var(--tc-space-3); border-radius: var(--tc-radius-md); background: var(--tc-fill-subtle); color: var(--tc-text-primary); line-height: var(--tc-line-height-snug); }
-:where([data-look="clean"], [data-look="clean"] *).ui-invb__finding { margin-top: var(--tc-space-1) !important; }
+.ui-invb__finding { margin-top: var(--tc-space-1) !important; }
 /* ----- Columns: the tier, then three measures ----- */
 .ui-invb__cols, .ui-invb__row, .ui-invb__total { display: grid; grid-template-columns: minmax(120px, 0.9fr) minmax(0, 3fr); align-items: center; gap: var(--tc-space-3); }
 .ui-invb__col-names, .ui-invb__measures, .ui-invb__total { column-gap: var(--tc-space-4); }
 .ui-invb__col-names, .ui-invb__measures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .ui-invb__cols { padding: var(--tc-space-3) var(--tc-space-4) var(--tc-space-1-5); font-size: var(--tc-font-size-xs); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); }
-:where([data-look="standard"], [data-look="standard"] *).ui-invb__cols { font-weight: var(--tc-font-weight-medium); }
 .ui-invb__list { padding: 0 var(--tc-space-1-5) !important; }
 .ui-invb__row { position: relative; padding: var(--tc-space-2-5); border-radius: var(--tc-radius-md); cursor: pointer; outline: none; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-invb__row + .ui-invb__row::before { content: ""; position: absolute; top: 0; left: var(--tc-space-2-5); right: var(--tc-space-2-5); border-top: var(--tc-hairline) solid var(--tc-divider); }

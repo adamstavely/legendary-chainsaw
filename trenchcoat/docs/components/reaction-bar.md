@@ -9,7 +9,7 @@
 Like, comment, repost and share in one pill – icons pop and fill, counts roll in digit by digit
 
 - **Element:** `<tc-reaction-bar>`
-- **Size:** 7.1 KB gzip · 21.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 6.3 KB gzip · 16.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -53,12 +53,10 @@ social apps do it (“1.3K”, “12K”, “1.2M”), so the bar stays compact 
 3. **Count** `.ui-rb__btn[data-kind="repost"] .ui-rb__count` – the shortened count, gliding to its new width
 4. **Digit** `.ui-rb__btn[data-kind="like"] .ui-rb__digit` – each character of the count, rolling in on change
 
-## Looks
+## Appearance
 
-Standard is a raised pill on the overlay surface with 22 px icons; a taken action takes its own colour – pink for
-like, blue for comment, violet for repost – and its icon fills and gets a heavier line. Clean is a row of quiet
-chips with a hairline edge and 16 px icons; a taken action gets a light blue tint and a blue hairline. On touch
-screens Clean's chips grow to 36 px high.
+A row of quiet chips with a hairline edge and 16 px icons; a taken action gets a light blue tint and a blue hairline.
+On touch screens the chips grow to 36 px high.
 
 ## Usage
 
@@ -173,7 +171,6 @@ export class ReactionBarExample {
 | --- | --- | --- | --- | --- |
 | `reactions` | – | `Partial<Record<ReactionKey, ReactionState>>` | `{}` | Counts and whether each action is already taken; a tap applies locally until an action's value here changes |
 | `actions` | – | `ReactionKey[]` | `["like", "comment", "repost", "share"]` | The actions to show, in order |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -185,14 +182,14 @@ export class ReactionBarExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-reaction-bar-ease` | `cubic-bezier(0.85, 0, 0.15, 1)` | standard, clean |
-| `--tc-reaction-bar-h` | `36px` | clean |
+| Custom property | Value |
+| --- | --- |
+| `--tc-reaction-bar-ease` | `cubic-bezier(0.85, 0, 0.15, 1)` |
+| `--tc-reaction-bar-h` | `36px` |
 
-#### Design tokens it reads (37)
+#### Design tokens it reads (27)
 
-`--tc-accent-subtle`, `--tc-accent-text`, `--tc-border-default`, `--tc-border-selected`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-ease-in-out`, `--tc-ease-standard`, `--tc-fill-hover`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-weight-medium`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-radius-full`, `--tc-radius-sm`, `--tc-reaction-bar-tone`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-status-info-solid`, `--tc-surface-overlay`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tone-pink-solid`, `--tc-tone-violet-solid`
+`--tc-accent-subtle`, `--tc-accent-text`, `--tc-border-default`, `--tc-border-selected`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-ease-in-out`, `--tc-ease-standard`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-weight-medium`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-radius-sm`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-text-primary`, `--tc-text-secondary`
 
 ## Frameworks
 
@@ -277,7 +274,7 @@ counts of 1,000 or more also get a tooltip with the full number (“1,299 likes�
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -319,16 +316,15 @@ counts of 1,000 or more also get a tooltip with the full number (“1,299 likes�
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 13.4 KB | 4.7 KB |
-| Lit · the library every element is built on, the parts it uses | 20.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 9.8 KB | 4.3 KB |
+| Lit · the library every element is built on, the parts it uses | 17.4 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **21.7 KB** | **7.1 KB** |
-| With Lit – the first component on a page | 43.6 KB | 14.4 KB |
+| **Added to a page that already has Lit** | **16.7 KB** | **6.3 KB** |
+| With Lit – the first component on a page | 35.1 KB | 12.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -338,13 +334,13 @@ counts of 1,000 or more also get a tooltip with the full number (“1,299 likes�
 | --- | --- | --- |
 | First render | **0.8 ms** | the gallery demo's data, 37 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | one item of actions replaced |
-| First on the page | 8.0 ms | default properties; includes adding its CSS to the document |
-| 100 items | 11 ms | actions: first render, 925 nodes; update 1.0 ms |
-| 1,000 items | 477 ms | actions: first render, 9,250 nodes; update 6.8 ms |
+| First on the page | 11 ms | default properties; includes adding its CSS to the document |
+| 100 items | 9.8 ms | actions: first render, 925 nodes; update 1.0 ms |
+| 1,000 items | 491 ms | actions: first render, 9,250 nodes; update 7.7 ms |
 
-1,000 items of actions: 477 ms. It renders every item, so a first render passes 50 ms (a long task) at about 100 items – page or filter longer lists.
+1,000 items of actions: 491 ms. It renders every item, so a first render passes 50 ms (a long task) at about 100 items – page or filter longer lists.
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (clean), 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

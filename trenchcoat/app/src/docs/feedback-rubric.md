@@ -34,11 +34,10 @@ criterion has a score. The result is data a team can train and evaluate on – w
 5. **Correction** `.ui-fbr__fix` – the ideal answer: a button that starts it from the answer, then the editor
 6. **Foot** `.ui-fbr__foot` – “What gets sent” and Send; once sent, “Rating sent” and “Edit rating”
 
-## Looks
+## Appearance
 
-Standard puts the heading and the scored count on a gray tray and the rubric on a white card inside it; the failure
-types are gray chips. Clean is one white card with hairline dividers, uppercase section captions and outlined chips.
-Narrow (under 480 px), each scale goes under its criterion and fills the width.
+One white card with hairline dividers, uppercase section captions and outlined chips. Narrow (under 480 px), each
+scale goes under its criterion and fills the width.
 
 ## Keyboard
 

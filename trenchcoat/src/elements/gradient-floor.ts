@@ -100,7 +100,7 @@ let next = 0;
  */
 export class TcGradientFloor extends TcElement {
   static override ui = "gf";
-  static override looks = false;
+  static override scoped = false;
 
   /** Gradient from the crest down: [top, middle, bottom] */
   @property({ attribute: false }) accessor colors: GradientFloorColors = ["#FF7700", "#FF0055", "#0073FF"];

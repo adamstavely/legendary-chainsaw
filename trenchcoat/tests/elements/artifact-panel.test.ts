@@ -49,7 +49,7 @@ describe("tc-artifact-panel", () => {
   test("the host is the root and a region named by the heading; a name the page gives stays", async () => {
     const el = await fixture<TcArtifactPanel>(html`<tc-artifact-panel .artifacts=${artifacts()}></tc-artifact-panel>`);
     expect(el.dataset.ui).toBe("artp");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.getAttribute("role")).toBe("region");
     expect(el.getAttribute("aria-label")).toBe("Artifacts");
     el.heading = "Run outputs";
@@ -60,16 +60,14 @@ describe("tc-artifact-panel", () => {
     expect(named.getAttribute("aria-label")).toBe("Files");
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the caption sits on the tray (Standard) or is the card's last row (Clean)`, async () => {
-      const el = await fixture<TcArtifactPanel>(html`<tc-artifact-panel look=${look} .artifacts=${artifacts()}></tc-artifact-panel>`);
-      expect(el.dataset.look).toBe(look);
-      const foot = el.querySelector(".ui-artp__foot")!;
-      expect(foot.parentElement === el).toBe(look === "standard");
-      expect(foot.textContent!.trim()).toBe("4 files · 8 versions");
-      expect(el.querySelector(".ui-artp__count")!.textContent).toBe("4");
-    });
-  }
+  test(`the caption is the card's last row`, async () => {
+    const el = await fixture<TcArtifactPanel>(html`<tc-artifact-panel .artifacts=${artifacts()}></tc-artifact-panel>`);
+    expect(el.dataset.tc).toBe("");
+    const foot = el.querySelector(".ui-artp__foot")!;
+    expect(foot.parentElement === el).toBe(false);
+    expect(foot.textContent!.trim()).toBe("4 files · 8 versions");
+    expect(el.querySelector(".ui-artp__count")!.textContent).toBe("4");
+  });
 
   test("the list: a listbox, the first artifact picked; names, kinds, sizes and versions", async () => {
     const el = await fixture<TcArtifactPanel>(html`<tc-artifact-panel .artifacts=${artifacts()}></tc-artifact-panel>`);
@@ -377,14 +375,14 @@ describe("tc-artifact-panel", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look – previews and diffs`, async () => {
+    test(`axe (${theme}): no violations – previews and diffs`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="width: 760px; background: var(--tc-surface-base)">
         <tc-artifact-panel .artifacts=${artifacts()}></tc-artifact-panel>
-        <tc-artifact-panel look="clean" heading="Clean" view="diff" .artifacts=${artifacts()}></tc-artifact-panel>
+        <tc-artifact-panel heading="Clean" view="diff" .artifacts=${artifacts()}></tc-artifact-panel>
         <tc-artifact-panel heading="Code" selected="code" view="diff" .artifacts=${artifacts()}></tc-artifact-panel>
-        <tc-artifact-panel look="clean" heading="Table" selected="table" view="diff" .artifacts=${artifacts()}></tc-artifact-panel>
+        <tc-artifact-panel heading="Table" selected="table" view="diff" .artifacts=${artifacts()}></tc-artifact-panel>
         <tc-artifact-panel heading="Image" selected="chart" view="diff" .artifacts=${artifacts()}></tc-artifact-panel>
-        <div style="width: 360px"><tc-artifact-panel look="clean" heading="Narrow" selected="chart" .artifacts=${artifacts()}></tc-artifact-panel></div>
+        <div style="width: 360px"><tc-artifact-panel heading="Narrow" selected="chart" .artifacts=${artifacts()}></tc-artifact-panel></div>
         <tc-artifact-panel heading="Empty"></tc-artifact-panel>
       </div>`);
       const result = await axeRun(wrap);

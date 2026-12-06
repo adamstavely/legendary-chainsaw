@@ -44,7 +44,7 @@
     },
     "caption": {
       "type": "string",
-      "description": "The caption line (Standard: on the tray, Clean: the card's last row); unset, it sums up the branches"
+      "description": "The caption line (the card's last row); unset, it sums up the branches"
     }
   },
   "additionalProperties": false,

@@ -33,11 +33,10 @@ suggestion word by word itself – including a suggestion that is still streamin
 4. **Added words** `.ui-df__ins` – what the suggestion puts in, underlined on green
 5. **Popover** `.ui-df__pop` – Accept and Reject for the change under the pointer or in focus
 
-## Looks
+## Appearance
 
-Standard puts the label on a gray tray above the card and the toolbar at the top of the card. Clean is one white
-card with hairline shadows: the label opens the card, the toolbar is its last row, and the popover's buttons sit
-without a divider. Both mark changes the same way and use the same keys.
+One white card with hairline shadows: the label opens the card, the toolbar is its last row, and the popover's buttons
+sit without a divider.
 
 ## Keyboard
 

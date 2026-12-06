@@ -34,9 +34,10 @@ It's a native modal: the page behind is inert, Escape, Close or a click outside 
 7. **File** `.ui-exd__file` – when ready, above Download
 8. **Footer** `.ui-exd__footer` – Cancel and Export, or the status's buttons, the main one `.ui-exd__primary`
 
-## Looks
+## Appearance
 
-The panel is a card in both Standard and Clean, on a dimmed page. `--tc-exd-w` sets the panel's widest; it never goes past 94% of the window, and the formats and columns rewrap to fit.
+The panel is a card on a dimmed page. `--tc-exd-w` sets the panel's widest; it never goes past 94% of the window, and
+the formats and columns rewrap to fit.
 
 ## Keyboard
 

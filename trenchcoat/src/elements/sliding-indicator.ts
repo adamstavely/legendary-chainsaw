@@ -37,7 +37,7 @@ type Box = { x: number; y: number; w: number; h: number };
  */
 export class TcSlidingIndicator extends TcElement {
   static override ui = "sind";
-  static override looks = false;
+  static override scoped = false;
 
   /** "underline" draws a bar under the selected item (beside it when vertical); "pill" fills its box behind the text */
   @property({ reflect: true }) accessor variant: SlidingIndicatorVariant = "underline";

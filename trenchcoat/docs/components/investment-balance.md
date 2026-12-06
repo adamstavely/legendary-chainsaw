@@ -9,7 +9,7 @@
 Are dollars and people following priority? – each tier's share of items, budget and people side by side as numbers and bars, over- and under-invested tiers flagged in words, and the biggest mismatch said in one line
 
 - **Element:** `<tc-investment-balance>`
-- **Size:** 8.4 KB gzip · 26.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.9 KB gzip · 24.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -57,11 +57,10 @@ budget.” – and the page can write its own.
 4. **Flag** `.ui-invb__flag` – Over or Under, with an arrow, when a share is off balance
 5. **Total** `.ui-invb__total` – the items, budget and people across every tier
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray and medium-weight column names. Clean is one
-white card with the header as its first row. The bars use `--tc-fill-strong` for items, `--tc-chart-1` for budget and
-`--tc-chart-2` for people in both.
+One white card with the header as its first row. The bars use `--tc-fill-strong` for items, `--tc-chart-1` for budget
+and `--tc-chart-2` for people.
 
 ## Usage
 
@@ -183,7 +182,6 @@ export class InvestmentBalanceExample {
 | `threshold` | `threshold` | `number` | `0.1` | How far, as a share from 0 to 1, a budget or people share may sit from the items share before it's marked |
 | `finding` | `finding` | `string \| undefined` | `undefined` | The finding at the top, in place of the one worked out; an empty string hides it |
 | `selected` | `selected` | `string \| null` | `null` | The selected tier's id. Changed by the user unless a tc-selected-change listener calls preventDefault() |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -192,9 +190,9 @@ export class InvestmentBalanceExample {
 | --- | --- | --- | --- |
 | `tc-selected-change` | – | Yes | A tier was selected or cleared ({ selected, tier }: InvestmentSelectedChange); cancelable – prevented, `selected` stays as it was |
 
-#### Design tokens it reads (57)
+#### Design tokens it reads (53)
 
-`--tc-border-default`, `--tc-border-selected`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-chart-1`, `--tc-chart-2`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-selected`, `--tc-fill-strong`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-hairline`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-meter-radius`, `--tc-meter-track`, `--tc-pill-font-weight`, `--tc-pill-radius`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-status-info-bg`, `--tc-status-info-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-inverse`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-on-inverse`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-border-default`, `--tc-border-selected`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-chart-1`, `--tc-chart-2`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-selected`, `--tc-fill-strong`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-hairline`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-meter-radius`, `--tc-meter-track`, `--tc-pill-font-weight`, `--tc-pill-radius`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-status-info-bg`, `--tc-status-info-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-inverse`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-on-inverse`, `--tc-text-primary`, `--tc-text-secondary`
 
 ## Frameworks
 
@@ -379,7 +377,7 @@ cleared”. The column names and bars repeat what the options say, so they're hi
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -403,7 +401,7 @@ cleared”. The column names and bars repeat what the options say, so they're hi
 | color-mix() | 111 | 113 | 16.2 | 16.2 | tokens.css | Tints and washes mixed from the tokens. |
 | Container size queries | 105 | 110 | 16 | 16 | itself | Components adapt to the width they're given, not the window's. |
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit | Focus rings for keyboard users. |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 
 ### Progressive
 
@@ -416,22 +414,21 @@ cleared”. The column names and bars repeat what the options say, so they're hi
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 17.1 KB | 5.7 KB |
-| Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 16.2 KB | 5.6 KB |
+| Lit · the library every element is built on, the parts it uses | 17.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **26.4 KB** | **8.5 KB** |
-| With Lit – the first component on a page | 48.2 KB | 15.7 KB |
+| **Added to a page that already has Lit** | **24.0 KB** | **7.9 KB** |
+| With Lit – the first component on a page | 42.2 KB | 14.3 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -439,13 +436,13 @@ cleared”. The column names and bars repeat what the options say, so they're hi
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.4 ms** | the gallery demo's data, 139 DOM nodes – to layout, median of 7 |
+| First render | **3.7 ms** | the gallery demo's data, 139 DOM nodes – to layout, median of 7 |
 | Typical update | **1.6 ms** | one item of tiers replaced |
-| First on the page | 16 ms | default properties; includes adding its CSS to the document |
-| 100 items | 37 ms | tiers: first render, 2,429 nodes; update 17 ms |
-| 1,000 items | 345 ms | tiers: first render, 24,029 nodes; update 278 ms |
+| First on the page | 17 ms | default properties; includes adding its CSS to the document |
+| 100 items | 37 ms | tiers: first render, 2,429 nodes; update 16 ms |
+| 1,000 items | 350 ms | tiers: first render, 24,029 nodes; update 265 ms |
 
-1,000 items of tiers: 345 ms. It renders every item, so a first render passes 50 ms (a long task) at about 140 items – page or filter longer lists.
+1,000 items of tiers: 350 ms. It renders every item, so a first render passes 50 ms (a long task) at about 140 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

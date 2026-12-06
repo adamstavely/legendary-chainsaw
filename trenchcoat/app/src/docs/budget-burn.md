@@ -35,11 +35,10 @@ and committed, and a small segmented control sorts the rows by budget or by burn
 6. **Pace marker** `.ui-bburn__marker` – where spend should be by now
 7. **People** `.ui-bburn__people` – FTE and the team's initials
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it. Clean is one white card with the
-header as its first row. Bars use the meter tokens; a row ahead of pace fills with `--tc-status-warning-solid`, and
-says so in words.
+One white card with the header as its first row. Bars use the meter tokens; a row ahead of pace fills with
+`--tc-status-warning-solid`, and says so in words.
 
 ## Keyboard
 

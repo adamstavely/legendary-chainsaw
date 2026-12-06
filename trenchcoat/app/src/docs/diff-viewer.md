@@ -38,9 +38,9 @@ what it did, and who made it when. Play shows the edits one after another and st
 8. **Edits** `.ui-dfv__steps` – with `steps`: Previous, Play, Next and the slider `.ui-dfv__range`, the edit's place
    (“2 / 4”), then what it did `.ui-dfv__step-label` and who and when `.ui-dfv__step-meta`
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row.
+One white card with the header as its first row.
 
 ## Keyboard
 

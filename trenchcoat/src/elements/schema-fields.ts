@@ -24,7 +24,7 @@ import { lucide } from "./internal/icons";
  *     description matches, with the fields above them, opened (tc-query-change)
  *   · the fields' buttons are one tab stop: ↑ / ↓ move between fields, → opens a field's children or moves to Copy
  *     link, ← closes or goes to the parent field
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-schema-fields heading="Record" .schema=${recordSchema}></tc-schema-fields>
  */
@@ -489,24 +489,8 @@ export class TcSchemaFields extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="scf"] {
-  position: relative;
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="scf"] {
+/* One quiet white card */
+[data-ui="scf"] {
   position: relative;
   display: block;
   box-sizing: border-box;
@@ -531,7 +515,6 @@ export class TcSchemaFields extends TcElement {
 [data-ui="scf"] button:not(.tc-btn-sm):focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); border-radius: var(--tc-radius-sm); }
 [data-ui="scf"] ul { margin: 0; padding: 0; list-style: none; }
 [data-ui="scf"] svg { display: block; flex: none; }
-:where([data-look="standard"], [data-look="standard"] *).ui-scf__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-scf__total { color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); font-variant-numeric: tabular-nums; }
 .ui-scf__tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-2); padding: var(--tc-space-3) var(--tc-space-4); border-bottom: var(--tc-hairline) solid var(--tc-divider); }
 .ui-scf__search { flex: 1 1 12rem; display: flex; align-items: center; gap: var(--tc-space-2); min-width: 0; height: var(--tc-control-h-sm); padding: 0 var(--tc-space-2); border: var(--tc-hairline) solid var(--tc-border-default); border-radius: var(--tc-control-radius-sm); background: var(--tc-surface-raised); color: var(--tc-text-muted); }

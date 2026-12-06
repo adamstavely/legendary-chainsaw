@@ -76,6 +76,10 @@
         "ended": {
           "type": "number"
         },
+        "context": {
+          "$ref": "#/definitions/TreeAgentContext",
+          "description": "How full its context window is – a thin meter under the task"
+        },
         "children": {
           "type": "array",
           "items": {
@@ -101,6 +105,23 @@
         "stopped",
         "waiting"
       ]
+    },
+    "TreeAgentContext": {
+      "type": "object",
+      "properties": {
+        "used": {
+          "type": "number"
+        },
+        "limit": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "used",
+        "limit"
+      ],
+      "additionalProperties": false,
+      "description": "How full an agent's context window is, in tokens"
     }
   }
 }

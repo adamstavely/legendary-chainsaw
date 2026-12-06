@@ -14,8 +14,7 @@ import { FocusRescueController, SmoothHeightController, rescueFocus } from "./in
  * it's billed in advance or in arrears, then add a discount or a minimum commitment. The phase summary and the
  * totals update as you go; rows glide in and out.
  *
- * Standard puts the title and the totals on a gray tray around a white card; Clean is one white card with hairline
- * shadows, the totals as its last row.
+ * One white card with hairline shadows, the totals as its last row.
  *
  *   <tc-billing-schedule heading="Billing schedule" .catalog=${catalog} @tc-schedule-change=${…}></tc-billing-schedule>
  *
@@ -387,7 +386,6 @@ export class TcBillingSchedule extends TcElement {
 
   protected override render() {
     const { phase, start, duration, lines, currency, disabled } = this;
-    const clean = this.resolvedLook === "clean";
     const durationId = `${this.baseId}-duration`;
     const money = (n: number) => `${currency}${fmtMoney.format(n)}`;
     const fmtDate = (iso: string) => {
@@ -427,7 +425,7 @@ export class TcBillingSchedule extends TcElement {
     const summary = html`<div class="ui-bs__summary">
       <span class="ui-bs__phase-field"
         ><input class="ui-bs__phase" .value=${live(phase)} @input=${(e: Event) => this.change("phase", (e.target as HTMLInputElement).value)} aria-label="Phase name" ?disabled=${disabled} size=${Math.max(6, phase.length)} />${icon(PENCIL)}</span
-      >${clean ? html`<span class="ui-bs__dot" aria-hidden="true">·</span>` : nothing}<span class="ui-bs__date">${fmtDate(start)}</span
+      >${html`<span class="ui-bs__dot" aria-hidden="true">·</span>`}<span class="ui-bs__date">${fmtDate(start)}</span
       ><svg viewBox="0 0 24 24" aria-hidden="true">${svg`<path d="M5 12h14m0 0-5-5m5 5-5 5"></path>`}</svg>${keyed(end, html`<span class="ui-bs__end">${end}</span>`)}
     </div>`;
 
@@ -494,44 +492,21 @@ export class TcBillingSchedule extends TcElement {
 
     const first = money(firstInvoice);
     const totalText = money(total);
-    // First invoice and the phase total – Clean: the card's last row, Standard: the tray under the card
-    const totals = clean
-      ? html`<div class="ui-bs__totals" role="status">
+    // First invoice and the phase total – the card's last row
+    const totals = html`<div class="ui-bs__totals" role="status">
           <span class="ui-bs__total"><span class="ui-bs__total-label">First invoice</span><b>${first}</b></span>
           <span class="ui-bs__total ui-bs__total--phase">${minimumApplies ? html`<em>Minimum applies</em>` : nothing}<span class="ui-bs__total-label">${phaseLabel}</span><b>${totalText}</b></span>
-        </div>`
-      : html`<div class="ui-bs__totals" role="status">
-          <span>First invoice <b>${first}</b></span>
-          <span>${phaseLabel} <b>${totalText}</b>${minimumApplies ? html`<em>minimum applies</em>` : nothing}</span>
         </div>`;
 
     return html`
       ${this.name !== undefined ? html`<input type="hidden" name=${this.name} ?disabled=${disabled} .value=${JSON.stringify({ phase, start, duration, lines })} />` : nothing}
-      ${clean
-        ? html`${title}${summary}${fields}${table}${actions}${totals}`
-        : html`${title}
-            <div class="ui-bs__card">${summary}${fields}${table}${actions}</div>
-            ${totals}`}
+      ${html`${title}${summary}${fields}${table}${actions}${totals}`}
     `;
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="bs"] {
-  box-sizing: border-box;
-  container-type: inline-size;
-  width: 100%;
-  max-width: 560px;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-sunken);
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-lg);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-primary);
-  -webkit-font-smoothing: antialiased;
-}
 /* Colors and motion as variables – override them on [data-ui="bs"] */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="bs"] {
+[data-ui="bs"] {
   /* Strokes are shadows: a 0.5px hairline plus a soft lift */
   position: relative;
   box-sizing: border-box;
@@ -549,45 +524,20 @@ export class TcBillingSchedule extends TcElement {
   -webkit-font-smoothing: antialiased;
 }
 [data-ui="bs"] *, [data-ui="bs"] *::before, [data-ui="bs"] *::after { box-sizing: border-box; }
-/* Resets stay at element specificity, so the buttons' and fields' own type wins */
-:where([data-look="standard"], [data-look="standard"] *):where([data-ui="bs"]) :where(button, select, input) { font: inherit; color: inherit; margin: 0; }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="bs"] button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 [data-ui="bs"] :focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="bs"] svg:where(:not(.tc-head__icon > svg)) { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="standard"], [data-look="standard"] *).ui-bs__card {
-  padding: var(--tc-space-3);
-  border-radius: var(--tc-card-radius);
-  background: var(--tc-surface-raised);
-  box-shadow: var(--tc-card-shadow);
-}
-/* Summary */
-:where([data-look="standard"], [data-look="standard"] *).ui-bs__summary { display: flex; align-items: center; gap: var(--tc-space-2); padding: var(--tc-space-0-5) var(--tc-space-0-5) var(--tc-space-3); font-size: var(--tc-font-size-lg); color: var(--tc-text-secondary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-bs__phase {
-  min-width: 0;
-  padding: var(--tc-space-0-5) var(--tc-space-1);
-  margin-left: -4px !important;
-  border: 0;
-  border-radius: var(--tc-radius-sm);
-  background: none;
-  font-weight: var(--tc-font-weight-medium);
-  color: var(--tc-text-primary) !important;
-  outline: none;
-  transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard);
-}
 .ui-bs__phase:hover { background: var(--tc-field-bg); box-shadow: var(--tc-field-shadow-hover); }
 .ui-bs__phase:focus { background: var(--tc-field-bg); box-shadow: var(--tc-field-shadow-focus); }
 .ui-bs__phase-field { display: inline-flex; align-items: center; gap: var(--tc-space-1); min-width: 0; }
 .ui-bs__phase-field > svg { width: 13px !important; height: 13px !important; color: var(--tc-icon-muted); }
-:where([data-look="standard"], [data-look="standard"] *).ui-bs__summary svg { width: 15px; height: 15px; color: var(--tc-text-muted); }
-:where([data-ui="bs"][data-look="clean"]) button,
-:where([data-ui="bs"][data-look="clean"]) select,
-:where([data-ui="bs"][data-look="clean"]) input { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; }
-:where([data-ui="bs"][data-look="clean"]) button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+:where([data-ui="bs"]) button,
+:where([data-ui="bs"]) select,
+:where([data-ui="bs"]) input { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; }
+:where([data-ui="bs"]) button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 /* 16px icons with thin ~1.1px lines */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="bs"] svg:where(:not(.tc-head__icon > svg)) { display: block; width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+[data-ui="bs"] svg:where(:not(.tc-head__icon > svg)) { display: block; width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
 /* Head: title and the phase summary */
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__summary { display: flex; align-items: center; gap: var(--tc-space-1-5); min-width: 0; padding: 0 var(--tc-space-3-5) var(--tc-space-3); color: var(--tc-text-secondary); white-space: nowrap; }
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__phase {
+.ui-bs__summary { display: flex; align-items: center; gap: var(--tc-space-1-5); min-width: 0; padding: 0 var(--tc-space-3-5) var(--tc-space-3); color: var(--tc-text-secondary); white-space: nowrap; }
+.ui-bs__phase {
   min-width: 0;
   max-width: 100%;
   margin-left: -4px;
@@ -601,44 +551,15 @@ export class TcBillingSchedule extends TcElement {
   field-sizing: content;
   transition: background-color var(--tc-duration-quick) var(--tc-ease-standard), box-shadow var(--tc-duration-quick) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__dot { color: var(--tc-text-disabled); }
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__summary svg { width: 14px; height: 14px; color: var(--tc-text-disabled); }
+.ui-bs__dot { color: var(--tc-text-disabled); }
+.ui-bs__summary svg { width: 14px; height: 14px; color: var(--tc-text-disabled); }
 .ui-bs__end { animation: ui-bs-fade var(--tc-duration-moderate) var(--tc-ease-standard) both; }
 /* Fields */
-:where([data-look="standard"], [data-look="standard"] *).ui-bs__fields { display: grid; grid-template-columns: 1fr 1fr; gap: var(--tc-space-2-5); padding: var(--tc-space-2-5); border-radius: var(--tc-radius-xl); background: var(--tc-surface-sunken); }
-:where([data-look="standard"], [data-look="standard"] *).ui-bs__field { display: grid; gap: var(--tc-space-2); min-width: 0; font-size: var(--tc-font-size-md); color: var(--tc-text-secondary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-bs__input,
-:where([data-look="standard"], [data-look="standard"] *).ui-bs__select {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--tc-space-2);
-  width: 100%;
-  height: var(--tc-field-h);
-  padding: 0 var(--tc-field-px);
-  border: 0;
-  border-radius: var(--tc-field-radius);
-  background: var(--tc-field-bg);
-  box-shadow: var(--tc-field-shadow);
-  font-size: var(--tc-field-font-size);
-  color: var(--tc-text-primary) !important;
-  text-align: left;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-bs__input input {
-  flex: 1;
-  min-width: 0;
-  height: 100%;
-  border: 0;
-  background: none;
-  outline: none;
-}
-/* Fields */
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__fields { display: grid; grid-template-columns: 1fr 1fr; gap: var(--tc-space-2-5); padding: 0 var(--tc-space-3-5) var(--tc-space-3-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__field { display: grid; gap: var(--tc-space-1-5); min-width: 0; }
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__label { font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-secondary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__input,
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__select {
+.ui-bs__fields { display: grid; grid-template-columns: 1fr 1fr; gap: var(--tc-space-2-5); padding: 0 var(--tc-space-3-5) var(--tc-space-3-5); }
+.ui-bs__field { display: grid; gap: var(--tc-space-1-5); min-width: 0; }
+.ui-bs__label { font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-secondary); }
+.ui-bs__input,
+.ui-bs__select {
   position: relative;
   display: flex;
   align-items: center;
@@ -656,7 +577,7 @@ export class TcBillingSchedule extends TcElement {
 }
 .ui-bs__select:hover,
 .ui-bs__input:hover { box-shadow: var(--tc-field-shadow-hover); }
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__input input {
+.ui-bs__input input {
   flex: 1;
   min-width: 0;
   height: 100%;
@@ -665,31 +586,13 @@ export class TcBillingSchedule extends TcElement {
 }
 /* The native picker opens from the whole field; its own icon is hidden behind ours */
 .ui-bs__input input::-webkit-calendar-picker-indicator { position: absolute; inset: 0; width: auto; height: auto; opacity: 0; cursor: pointer; }
-:where([data-look="standard"], [data-look="standard"] *).ui-bs__input svg { color: var(--tc-text-secondary); pointer-events: none; }
 .ui-bs__input:focus-within { box-shadow: var(--tc-field-shadow-focus); }
-:where([data-look="standard"], [data-look="standard"] *).ui-bs__select svg { color: var(--tc-text-muted); transition: transform var(--tc-duration-base) var(--tc-ease-move); }
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__input svg { color: var(--tc-icon-muted); pointer-events: none; }
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__select svg { color: var(--tc-icon-muted); transition: transform var(--tc-duration-base) var(--tc-ease-move); }
+.ui-bs__input svg { color: var(--tc-icon-muted); pointer-events: none; }
+.ui-bs__select svg { color: var(--tc-icon-muted); transition: transform var(--tc-duration-base) var(--tc-ease-move); }
 .ui-bs__select[aria-expanded="true"] svg { transform: rotate(180deg); }
 /* Dropdowns */
 .ui-bs__dd { position: relative; }
-:where([data-look="standard"], [data-look="standard"] *).ui-bs__menu {
-  position: absolute;
-  top: calc(100% + 6px);
-  left: 0;
-  right: 0;
-  z-index: var(--tc-z-dropdown);
-  display: grid;
-  gap: 1px;
-  min-width: 220px;
-  padding: var(--tc-menu-padding);
-  border-radius: var(--tc-menu-radius);
-  background: var(--tc-menu-bg);
-  box-shadow: var(--tc-menu-shadow);
-  animation: ui-bs-menu var(--tc-duration-base) var(--tc-ease-move) both;
-  transform-origin: top;
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__menu {
+.ui-bs__menu {
   position: absolute;
   top: calc(100% + 6px);
   left: 0;
@@ -706,40 +609,11 @@ export class TcBillingSchedule extends TcElement {
   transform-origin: top;
 }
 .ui-bs__menu[data-up] { top: auto; bottom: calc(100% + 6px); right: auto; transform-origin: bottom left; }
-:where([data-look="standard"], [data-look="standard"] *).ui-bs__menu button {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--tc-space-2-5);
-  min-height: var(--tc-menu-item-h);
-  padding: 6px var(--tc-menu-item-px);
-  border: 0;
-  border-radius: var(--tc-menu-item-radius);
-  background: none;
-  font-size: var(--tc-menu-item-font-size);
-  text-align: left;
-}
 .ui-bs__menu button:hover { background: var(--tc-menu-item-hover); }
 /* Menu rows: the ring sits inside the row */
 .ui-bs__menu button:focus-visible { outline-offset: calc(var(--tc-focus-ring-width) * -1); }
 .ui-bs__menu button svg { color: var(--tc-menu-item-selected-fg); }
-:where([data-look="standard"], [data-look="standard"] *).ui-bs__menu small { display: block; margin-top: 1px; font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); }
-/* Table */
-:where([data-look="standard"], [data-look="standard"] *).ui-bs__table { margin-top: var(--tc-space-1-5); }
-:where([data-look="standard"], [data-look="standard"] *).ui-bs__row {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr) 216px;
-  align-items: center;
-  gap: var(--tc-space-3-5);
-  min-height: 52px;
-  padding: var(--tc-space-1-5) var(--tc-space-1) var(--tc-space-1-5) var(--tc-space-1-5);
-  border-bottom: 1px solid var(--tc-border-default);
-  font-size: var(--tc-font-size-lg);
-  animation: ui-bs-row var(--tc-duration-slow) var(--tc-ease-move) both;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-bs__row--head { min-height: 40px; font-size: var(--tc-font-size-md); color: var(--tc-text-muted); animation: none; }
-:where([data-look="standard"], [data-look="standard"] *).ui-bs__right { text-align: right; padding-right: 30px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__menu button {
+.ui-bs__menu button {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -752,10 +626,10 @@ export class TcBillingSchedule extends TcElement {
   color: var(--tc-text-primary);
   transition: background-color var(--tc-duration-instant) var(--tc-ease-decelerate);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__menu small { display: block; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); }
+.ui-bs__menu small { display: block; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); }
 /* Table: hairline rows from edge to edge */
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__table { border-top: 0.5px solid var(--tc-border-default); }
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__row {
+.ui-bs__table { border-top: 0.5px solid var(--tc-border-default); }
+.ui-bs__row {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr) 216px;
   align-items: center;
@@ -766,8 +640,8 @@ export class TcBillingSchedule extends TcElement {
   transition: background-color var(--tc-duration-quick) var(--tc-ease-standard);
   animation: ui-bs-row var(--tc-duration-slow) var(--tc-ease-move) both;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__rows-outer .ui-bs__row:hover { background: var(--tc-fill-subtle); }
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__row--head {
+.ui-bs__rows-outer .ui-bs__row:hover { background: var(--tc-fill-subtle); }
+.ui-bs__row--head {
   min-height: 32px;
   padding-top: var(--tc-space-2);
   padding-bottom: var(--tc-space-2);
@@ -779,40 +653,19 @@ export class TcBillingSchedule extends TcElement {
   color: var(--tc-text-muted);
   animation: none;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__right { text-align: right; padding-right: 36px; }
+.ui-bs__right { text-align: right; padding-right: 36px; }
 .ui-bs__rows-outer { overflow: hidden; }
 .ui-bs__rows-outer[data-smooth] { transition: height var(--tc-duration-slow) var(--tc-ease-move); }
-:where([data-look="standard"], [data-look="standard"] *).ui-bs__empty { margin: 0; padding: var(--tc-space-4) var(--tc-space-1-5); font-size: var(--tc-font-size-md); color: var(--tc-text-muted); }
-:where([data-look="standard"], [data-look="standard"] *).ui-bs__name { display: flex; align-items: center; gap: var(--tc-space-2); min-width: 0; }
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__empty { margin: 0; padding: var(--tc-space-3-5); border-bottom: 0.5px solid var(--tc-border-default); color: var(--tc-text-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__name { display: flex; align-items: center; gap: var(--tc-space-2); min-width: 0; font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); }
+.ui-bs__empty { margin: 0; padding: var(--tc-space-3-5); border-bottom: 0.5px solid var(--tc-border-default); color: var(--tc-text-muted); }
+.ui-bs__name { display: flex; align-items: center; gap: var(--tc-space-2); min-width: 0; font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); }
 .ui-bs__name-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-:where([data-look="standard"], [data-look="standard"] *).ui-bs__tag { display: grid; place-items: center; width: 22px; height: 22px; flex: none; border-radius: var(--tc-radius-sm); background: var(--tc-fill-default); color: var(--tc-text-secondary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-bs__tag svg { width: 13px; height: 13px; }
-:where([data-look="standard"], [data-look="standard"] *).ui-bs__muted { font-size: var(--tc-font-size-md); color: var(--tc-text-muted); white-space: nowrap; }
-:where([data-look="standard"], [data-look="standard"] *).ui-bs__repeat { position: relative; display: inline-flex; align-items: center; gap: var(--tc-space-1-5); color: var(--tc-text-secondary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-bs__repeat select,
-:where([data-look="standard"], [data-look="standard"] *).ui-bs__timing {
-  padding: var(--tc-space-1) var(--tc-space-1);
-  margin-left: -4px !important;
-  border: 0;
-  border-radius: var(--tc-radius-sm);
-  background: none;
-  appearance: none;
-  cursor: pointer;
-  transition: background-color var(--tc-duration-fast) var(--tc-ease-standard);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-bs__repeat select:hover,
-:where([data-look="standard"], [data-look="standard"] *).ui-bs__timing:hover { background: var(--tc-fill-hover); }
-/* Under the amount, right-aligned with it (the remove button's slot stays free) */
-:where([data-look="standard"], [data-look="standard"] *).ui-bs__timing { min-height: 24px; margin: 0 var(--tc-space-7) 0 0 !important; padding: 1px var(--tc-space-1) !important; font-size: var(--tc-font-size-sm); color: var(--tc-text-muted) !important; text-align: right; }
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__tag { display: grid; place-items: center; width: 20px; height: 20px; flex: none; border-radius: var(--tc-radius-badge); background: var(--tc-fill-default); color: var(--tc-icon-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__tag svg { width: 14px; height: 14px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__muted { font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); white-space: nowrap; }
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__repeat { position: relative; display: inline-flex; align-items: center; gap: var(--tc-space-1); color: var(--tc-icon-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__repeat select { color: var(--tc-text-secondary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__repeat select,
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__timing {
+.ui-bs__tag { display: grid; place-items: center; width: 20px; height: 20px; flex: none; border-radius: var(--tc-radius-badge); background: var(--tc-fill-default); color: var(--tc-icon-muted); }
+.ui-bs__tag svg { width: 14px; height: 14px; }
+.ui-bs__muted { font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); white-space: nowrap; }
+.ui-bs__repeat { position: relative; display: inline-flex; align-items: center; gap: var(--tc-space-1); color: var(--tc-icon-muted); }
+.ui-bs__repeat select { color: var(--tc-text-secondary); }
+.ui-bs__repeat select,
+.ui-bs__timing {
   height: 24px;
   padding: 0 var(--tc-space-1-5);
   border-radius: var(--tc-radius-sm);
@@ -820,45 +673,18 @@ export class TcBillingSchedule extends TcElement {
   cursor: pointer;
   transition: background-color var(--tc-duration-quick) var(--tc-ease-standard), color var(--tc-duration-quick) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__repeat select:hover,
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__timing:hover { background: var(--tc-fill-default); color: var(--tc-text-primary); }
+.ui-bs__repeat select:hover,
+.ui-bs__timing:hover { background: var(--tc-fill-default); color: var(--tc-text-primary); }
 /* Under the amount, right-aligned with it (the remove button's slot stays free) */
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__timing { height: 24px; margin: 0 30px 0 0; padding: 0 var(--tc-space-1); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); text-align: right; }
+.ui-bs__timing { height: 24px; margin: 0 30px 0 0; padding: 0 var(--tc-space-1); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); text-align: right; }
 .ui-bs__price { display: grid; justify-items: end; min-width: 0; }
 .ui-bs__price-main { display: flex; align-items: center; gap: var(--tc-space-1); white-space: nowrap; }
-:where([data-look="standard"], [data-look="standard"] *).ui-bs__num { display: inline-flex; align-items: center; color: var(--tc-text-primary); font-variant-numeric: tabular-nums; }
-:where([data-look="standard"], [data-look="standard"] *).ui-bs__num input {
-  padding: var(--tc-space-1) 1px;
-  border: 0;
-  border-radius: var(--tc-radius-sm);
-  background: none;
-  outline: none;
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-  transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-bs__num input:hover { background: var(--tc-fill-hover); }
 .ui-bs__num input:focus { background: var(--tc-field-bg); box-shadow: var(--tc-field-shadow-focus); }
 .ui-bs__num[data-invalid] input { box-shadow: var(--tc-field-shadow-invalid); }
 .ui-bs__num { position: relative; }
 .ui-bs__num-error { position: absolute; top: 100%; right: 0; z-index: 1; margin-top: var(--tc-space-0-5); padding: var(--tc-space-0-5) var(--tc-space-1-5); border-radius: var(--tc-radius-xs); background: var(--tc-surface-overlay); box-shadow: var(--tc-shadow-overlay); font-size: var(--tc-font-size-xs); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-tight); color: var(--tc-status-danger-fg); white-space: nowrap; }
-:where([data-look="standard"], [data-look="standard"] *).ui-bs__remove {
-  display: grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  margin-left: var(--tc-space-1) !important;
-  padding: 0;
-  border: 0;
-  border-radius: var(--tc-radius-sm);
-  background: none;
-  color: var(--tc-text-muted) !important;
-  opacity: 0;
-  transition: opacity var(--tc-duration-fast) var(--tc-ease-standard), background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-bs__remove svg { width: 13px; height: 13px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__num { display: inline-flex; align-items: center; font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); font-variant-numeric: tabular-nums; }
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__num input {
+.ui-bs__num { display: inline-flex; align-items: center; font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); font-variant-numeric: tabular-nums; }
+.ui-bs__num input {
   height: 24px;
   padding: 0 1px;
   border-radius: var(--tc-radius-badge);
@@ -870,9 +696,9 @@ export class TcBillingSchedule extends TcElement {
   min-width: 2ch;
   transition: background-color var(--tc-duration-quick) var(--tc-ease-standard), box-shadow var(--tc-duration-quick) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__num input:hover { background: var(--tc-fill-default); }
+.ui-bs__num input:hover { background: var(--tc-fill-default); }
 /* Ghost icon button – shows on row hover */
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__remove {
+.ui-bs__remove {
   display: grid;
   place-items: center;
   width: 28px;
@@ -884,39 +710,12 @@ export class TcBillingSchedule extends TcElement {
   transition: opacity var(--tc-duration-quick) var(--tc-ease-standard), background-color var(--tc-duration-quick) var(--tc-ease-standard), color var(--tc-duration-quick) var(--tc-ease-standard);
 }
 .ui-bs__row:hover .ui-bs__remove, .ui-bs__remove:focus-visible { opacity: 1; }
-:where([data-look="standard"], [data-look="standard"] *).ui-bs__remove:hover { background: var(--tc-fill-hover); color: var(--tc-text-primary) !important; }
-/* Actions */
-:where([data-look="standard"], [data-look="standard"] *).ui-bs__actions { display: flex; align-items: center; gap: var(--tc-space-2); margin-top: var(--tc-space-3); padding: var(--tc-space-2-5); border-radius: var(--tc-radius-xl); background: var(--tc-surface-sunken); }
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__remove:hover { background: var(--tc-fill-subtle); color: var(--tc-text-primary); }
+.ui-bs__remove:hover { background: var(--tc-fill-subtle); color: var(--tc-text-primary); }
 /* Actions: secondary buttons right under the lines */
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__actions { display: flex; align-items: center; gap: var(--tc-space-2); padding: var(--tc-space-2-5) var(--tc-space-3-5) var(--tc-space-3); }
+.ui-bs__actions { display: flex; align-items: center; gap: var(--tc-space-2); padding: var(--tc-space-2-5) var(--tc-space-3-5) var(--tc-space-3); }
 .ui-bs__spacer { flex: 1; }
-:where([data-look="standard"], [data-look="standard"] *).ui-bs__btn {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--tc-space-2);
-  height: var(--tc-control-h-md);
-  padding: 0 var(--tc-control-px-md);
-  border: 0;
-  border-radius: var(--tc-control-radius-md);
-  background: var(--tc-action-secondary-bg);
-  box-shadow: var(--tc-action-secondary-shadow);
-  font-size: var(--tc-control-font-size);
-  font-weight: var(--tc-control-font-weight);
-  color: var(--tc-action-secondary-fg) !important;
-  white-space: nowrap;
-  transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), opacity var(--tc-duration-base) var(--tc-ease-standard), transform var(--tc-duration-fast) var(--tc-ease-standard);
-}
 .ui-bs__btn:hover:not(:disabled) { box-shadow: var(--tc-action-secondary-shadow-hover); }
-:where([data-look="standard"], [data-look="standard"] *).ui-bs__btn:active:not(:disabled) { transform: scale(0.98); }
-:where([data-look="standard"], [data-look="standard"] *).ui-bs__btn:disabled { opacity: 0.45; cursor: default; }
-:where([data-look="standard"], [data-look="standard"] *).ui-bs__btn svg { color: var(--tc-text-secondary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-bs__select-label { display: inline-flex; align-items: center; gap: var(--tc-space-2); }
-/* Totals */
-:where([data-look="standard"], [data-look="standard"] *).ui-bs__totals { display: flex; justify-content: space-between; gap: var(--tc-space-3); flex-wrap: wrap; padding: var(--tc-space-3) var(--tc-space-2-5) var(--tc-space-1-5); font-size: var(--tc-font-size-md); color: var(--tc-text-muted); }
-:where([data-look="standard"], [data-look="standard"] *).ui-bs__totals b { margin-left: var(--tc-space-1); font-weight: var(--tc-font-weight-semibold); color: var(--tc-text-primary); font-variant-numeric: tabular-nums; }
-:where([data-look="standard"], [data-look="standard"] *).ui-bs__totals em { margin-left: var(--tc-space-1-5); font-style: normal; font-size: var(--tc-font-size-sm); color: var(--tc-accent-text); }
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__btn {
+.ui-bs__btn {
   display: inline-flex;
   align-items: center;
   gap: var(--tc-space-1-5);
@@ -931,16 +730,16 @@ export class TcBillingSchedule extends TcElement {
   white-space: nowrap;
   transition: box-shadow var(--tc-duration-fast) var(--tc-ease-standard), opacity var(--tc-duration-base) var(--tc-ease-standard), transform var(--tc-duration-fast) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__btn:active:not(:disabled) { transform: scale(0.97); }
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__btn:disabled { opacity: 0.4; cursor: default; }
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__btn svg { color: var(--tc-icon-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__select-label { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); min-width: 0; }
+.ui-bs__btn:active:not(:disabled) { transform: scale(0.97); }
+.ui-bs__btn:disabled { opacity: 0.4; cursor: default; }
+.ui-bs__btn svg { color: var(--tc-icon-muted); }
+.ui-bs__select-label { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); min-width: 0; }
 /* Totals: the last row under a hairline */
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__totals { display: flex; align-items: center; justify-content: space-between; gap: var(--tc-space-1-5) var(--tc-space-4); flex-wrap: wrap; padding: var(--tc-space-2-5) var(--tc-space-3-5); border-top: 0.5px solid var(--tc-border-default); }
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__total { display: inline-flex; align-items: baseline; gap: var(--tc-space-2); min-width: 0; white-space: nowrap; }
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__total-label { font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__total b { font-size: var(--tc-font-size-lg-plus); line-height: var(--tc-line-height-loose); font-weight: var(--tc-font-weight-medium); color: var(--tc-text-strong); font-variant-numeric: tabular-nums; }
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__total em {
+.ui-bs__totals { display: flex; align-items: center; justify-content: space-between; gap: var(--tc-space-1-5) var(--tc-space-4); flex-wrap: wrap; padding: var(--tc-space-2-5) var(--tc-space-3-5); border-top: 0.5px solid var(--tc-border-default); }
+.ui-bs__total { display: inline-flex; align-items: baseline; gap: var(--tc-space-2); min-width: 0; white-space: nowrap; }
+.ui-bs__total-label { font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); }
+.ui-bs__total b { font-size: var(--tc-font-size-lg-plus); line-height: var(--tc-line-height-loose); font-weight: var(--tc-font-weight-medium); color: var(--tc-text-strong); font-variant-numeric: tabular-nums; }
+.ui-bs__total em {
   align-self: center;
   padding: var(--tc-space-0-5) var(--tc-space-1-5);
   border-radius: var(--tc-radius-badge);
@@ -955,64 +754,45 @@ export class TcBillingSchedule extends TcElement {
 @keyframes ui-bs-fade { from { opacity: 0; } }
 @keyframes ui-bs-row { from { opacity: 0; transform: translateY(-4px); } }
 @keyframes ui-bs-menu { from { opacity: 0; transform: scale(0.97) translateY(-4px); } }
-@container (max-width: 500px) {
-:where([data-look="standard"], [data-look="standard"] *).ui-bs__fields { grid-template-columns: 1fr; }
-:where([data-look="standard"], [data-look="standard"] *).ui-bs__summary { flex-wrap: wrap; row-gap: var(--tc-space-0-5); }
-  /* Each line stacks: name on top, price and timing below */
-:where([data-look="standard"], [data-look="standard"] *).ui-bs__row { grid-template-columns: minmax(0, 1fr); gap: var(--tc-space-0-5); padding: var(--tc-space-2-5) var(--tc-space-1) var(--tc-space-2-5) var(--tc-space-1-5); }
-:where([data-look="standard"], [data-look="standard"] *).ui-bs__row--head { display: none; }
-:where([data-look="standard"], [data-look="standard"] *).ui-bs__price { justify-items: stretch; }
-:where([data-look="standard"], [data-look="standard"] *).ui-bs__price-main { justify-content: flex-start; }
-:where([data-look="standard"], [data-look="standard"] *).ui-bs__timing { justify-self: start; margin: 0 0 0 -4px !important; }
-:where([data-look="standard"], [data-look="standard"] *).ui-bs__remove { opacity: 1; margin-left: auto !important; }
-:where([data-look="standard"], [data-look="standard"] *).ui-bs__actions { flex-wrap: wrap; }
-:where([data-look="standard"], [data-look="standard"] *).ui-bs__spacer { display: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-:where([data-look="standard"], [data-look="standard"] *).ui-bs__rows-outer[data-smooth] { transition: none; }
-:where([data-look="standard"], [data-look="standard"] *).ui-bs__row,
-:where([data-look="standard"], [data-look="standard"] *).ui-bs__menu,
-:where([data-look="standard"], [data-look="standard"] *).ui-bs__end { animation: none; }
-}
 /* Narrow card (phones): fields stack, each line stacks, buttons wrap */
 @container (max-width: 500px) {
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__fields { grid-template-columns: 1fr; }
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__summary { flex-wrap: wrap; row-gap: 0; }
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__row { grid-template-columns: minmax(0, 1fr); gap: var(--tc-space-0-5); padding: var(--tc-space-2-5) var(--tc-space-2) var(--tc-space-2-5) var(--tc-space-3-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__row--head { display: none; }
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__price { justify-items: stretch; }
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__price-main { justify-content: flex-start; }
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__num { margin-left: -2px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__timing { justify-self: start; margin: 0 0 0 -4px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__remove { opacity: 1; margin-left: auto; }
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__actions { flex-wrap: wrap; }
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__spacer { display: none; }
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__totals { flex-direction: column; align-items: stretch; }
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__total { justify-content: space-between; }
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__total--phase .ui-bs__total-label { margin-right: auto; order: -1; }
+.ui-bs__fields { grid-template-columns: 1fr; }
+.ui-bs__summary { flex-wrap: wrap; row-gap: 0; }
+.ui-bs__row { grid-template-columns: minmax(0, 1fr); gap: var(--tc-space-0-5); padding: var(--tc-space-2-5) var(--tc-space-2) var(--tc-space-2-5) var(--tc-space-3-5); }
+.ui-bs__row--head { display: none; }
+.ui-bs__price { justify-items: stretch; }
+.ui-bs__price-main { justify-content: flex-start; }
+.ui-bs__num { margin-left: -2px; }
+.ui-bs__timing { justify-self: start; margin: 0 0 0 -4px; }
+.ui-bs__remove { opacity: 1; margin-left: auto; }
+.ui-bs__actions { flex-wrap: wrap; }
+.ui-bs__spacer { display: none; }
+.ui-bs__totals { flex-direction: column; align-items: stretch; }
+.ui-bs__total { justify-content: space-between; }
+.ui-bs__total--phase .ui-bs__total-label { margin-right: auto; order: -1; }
 }
 /* Touch screens: bigger targets, the remove button always visible */
 @media (hover: none) and (pointer: coarse) {
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__input,
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__select { height: 40px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__btn { height: 36px; padding: 0 var(--tc-space-3) 0 var(--tc-space-2-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__menu button { min-height: 40px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__remove { width: 36px; height: 36px; opacity: 1; }
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__repeat select { height: 32px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__num input { height: 32px; }
+.ui-bs__input,
+.ui-bs__select { height: 40px; }
+.ui-bs__btn { height: 36px; padding: 0 var(--tc-space-3) 0 var(--tc-space-2-5); }
+.ui-bs__menu button { min-height: 40px; }
+.ui-bs__remove { width: 36px; height: 36px; opacity: 1; }
+.ui-bs__repeat select { height: 32px; }
+.ui-bs__num input { height: 32px; }
 }
 @media (prefers-reduced-motion: reduce) {
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__rows-outer[data-smooth] { transition: none; }
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__row,
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__menu,
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__end,
-:where([data-look="clean"], [data-look="clean"] *).ui-bs__total em { animation: none; }
+.ui-bs__rows-outer[data-smooth] { transition: none; }
+.ui-bs__row,
+.ui-bs__menu,
+.ui-bs__end,
+.ui-bs__total em { animation: none; }
 }
 /* Text fields: their own box (or their wrapper) shows focus with the field ring, so no second outline */
 [data-ui="bs"] input:not([type="checkbox"]):not([type="radio"]):focus-visible,
 [data-ui="bs"] textarea:focus-visible,
 [data-ui="bs"] [contenteditable]:focus-visible { outline: none; }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="bs"] select option { background: var(--tc-surface-raised); color: var(--tc-text-primary); }
+[data-ui="bs"] select option { background: var(--tc-surface-raised); color: var(--tc-text-primary); }
 `;
 }
 

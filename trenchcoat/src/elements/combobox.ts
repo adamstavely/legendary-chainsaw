@@ -16,7 +16,7 @@ import { safeMediaUrl } from "./internal/safe-media";
  * dot or an icon) and can be removed with ×; Backspace in the empty field first highlights the last chip, a second
  * Backspace removes it. The list is grouped, highlights what you typed, marks picked rows with a check and can offer
  * to create what's missing. ↑ ↓ move, ↵ picks, Esc closes, Tab leaves. The field and the list glide to their heights.
- * Clean has no tray – a white field with a hairline shadow and one white popover; its field stays one line, the
+ * A white field with a hairline shadow and one white popover; its field stays one line, the
  * chips that don't fit go into "+N". Above WINDOW_FROM matching options only the rows in view are rendered.
  *
  *   <label for="who">Assignees</label>
@@ -56,7 +56,7 @@ type ListWindow = { top: number; height: number; row: number; label: number };
 
 const CREATE = "\u0000create";
 const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
-/** Room the text input keeps on the line, in px (Clean's one-line field) */
+/** Room the text input keeps on the line, in px (the one-line field) */
 const INPUT_MIN = 72;
 /** From this many matching options on, the list renders only the rows in view (plus the active one) */
 const WINDOW_FROM = 300;
@@ -117,7 +117,7 @@ export class TcCombobox extends TcElement {
   @property({ attribute: false }) accessor createOption: ((text: string) => ComboboxOption | void | Promise<ComboboxOption | void>) | undefined = undefined;
   /** Text of the create row */
   @property({ attribute: false }) accessor createLabel: (text: string) => string = (text) => `Create “${text}”`;
-  /** Show at most this many chips, the rest as "+3" (Clean always stays one line) */
+  /** Show at most this many chips, the rest as "+3" (it always stays one line) */
   @property({ type: Number, attribute: "max-visible-tags" }) accessor maxVisibleTags: number | undefined = undefined;
   /** Visible label above the field (or use a page <label for>) */
   @property() accessor label = "";
@@ -351,7 +351,7 @@ export class TcCombobox extends TcElement {
     this.chipsReady = true;
     const field = this.querySelector<HTMLElement>(".ui-cbx__field")!;
     const inner = this.querySelector<HTMLElement>(".ui-cbx__field-inner")!;
-    // The field glides to the height of its content; Clean refits its one line when the field resizes
+    // The field glides to the height of its content; it refits its one line when the field resizes
     const setHeight = () => (field.style.height = `${inner.offsetHeight}px`);
     setHeight();
     if (typeof ResizeObserver === "function") {
@@ -384,7 +384,7 @@ export class TcCombobox extends TcElement {
     this.popIn.clear();
     this.syncForm();
     this.labelInput();
-    if (changed.has("chips") || changed.has("look")) this.placeLine();
+    if (changed.has("chips")) this.placeLine();
     if (this.open) {
       this.watchList();
       this.placePill();
@@ -415,12 +415,9 @@ export class TcCombobox extends TcElement {
     input.setAttribute("aria-labelledby", labels.map((l) => l.id).join(" "));
   }
 
-  /** Clean – one line only: as many chips as fit next to the input, the rest hide behind "+N" */
+  /** One line only: as many chips as fit next to the input, the rest hide behind "+N" */
   private placeLine() {
-    if (this.resolvedLook !== "clean") {
-      if (this.fit !== Infinity) this.fit = Infinity;
-      return;
-    }
+    
     const inner = this.querySelector<HTMLElement>(".ui-cbx__field-inner");
     const list = this.querySelector<HTMLElement>(".ui-cbx__measure");
     if (!inner || !list) return;
@@ -570,7 +567,6 @@ export class TcCombobox extends TcElement {
   /* ---------- Render ---------- */
 
   protected override render() {
-    const clean = this.resolvedLook === "clean";
     const disabled = this.isDisabled;
     const q = this.query.trim();
     const needle = q.toLowerCase();
@@ -585,8 +581,8 @@ export class TcCombobox extends TcElement {
     const windowed = order.length > WINDOW_FROM;
     const keep = windowed ? this.windowRows(groups, current) : null;
 
-    // Chips past max-visible-tags (Clean: or past the line) hide behind "+N"; leaving chips keep their spot
-    const max = Math.min(this.maxVisibleTags ?? Infinity, clean ? this.fit : Infinity);
+    // Chips past max-visible-tags (or past the line) hide behind "+N"; leaving chips keep their spot
+    const max = Math.min(this.maxVisibleTags ?? Infinity, this.fit);
     let seen = 0;
     const shownChips = this.chips.filter((c) => (c.leaving ? seen < max : seen++ < max));
     const live = this.chips.filter((c) => !c.leaving);
@@ -602,15 +598,15 @@ export class TcCombobox extends TcElement {
       this.countDir = this.value.length > this.lastCount ? "up" : "down";
       this.lastCount = this.value.length;
     }
-    const showChips = clean ? this.chips.length > 0 : shownChips.length > 0 || this.maxVisibleTags !== undefined;
+    const showChips = this.chips.length > 0;
 
     const listbox = this.renderListbox(groups, order, current, q, optionId, keep, canCreate, orderIndex);
     return html`
       ${this.label ? html`<label class="ui-cbx__label" id=${`${this.uid}-label`} for=${`${this.uid}-input`}>${this.label}</label>` : nothing}
       <div class="ui-cbx__field" @mousedown=${this.onFieldDown}>
         <div class="ui-cbx__field-inner">
-          ${clean ? this.renderMeasure() : nothing}
-          ${showChips ? this.renderChips(shownChips, hidden, shownHidden, armedMore, hiddenLabels, clean) : nothing}
+          ${this.renderMeasure()}
+          ${showChips ? this.renderChips(shownChips, hidden, shownHidden, armedMore, hiddenLabels) : nothing}
           <input
             id=${`${this.uid}-input`}
             class="ui-cbx__input"
@@ -655,7 +651,7 @@ export class TcCombobox extends TcElement {
       </div>
       ${this.open && !disabled
         ? html`<div class="ui-cbx__pop" @mousedown=${keepFocus}>
-            ${clean ? listbox : html`<div class="ui-cbx__card">${listbox}</div>`}
+            ${listbox}
             <div class="ui-cbx__foot" aria-hidden="true">
               <span class="ui-cbx__count"
                 ><span class="ui-cbx__roll">${keyed(this.value.length, html`<span data-dir=${this.countDir}>${this.value.length}</span>`)}</span>&nbsp;selected</span
@@ -789,7 +785,7 @@ export class TcCombobox extends TcElement {
     </div>`;
   }
 
-  /** Clean: a hidden copy of the chips plus a "+99" sample, only to measure how many fit on the line */
+  /** A hidden copy of the chips plus a "+99" sample, only to measure how many fit on the line */
   private renderMeasure() {
     return html`<ul class="ui-cbx__measure" aria-hidden="true">
       ${repeat(
@@ -808,7 +804,7 @@ export class TcCombobox extends TcElement {
   }
 
   /** The picked values as chips, and "+N" for those that don't show */
-  private renderChips(shown: Chip[], hidden: number, shownHidden: number, armedMore: boolean, hiddenLabels: string[], clean: boolean) {
+  private renderChips(shown: Chip[], hidden: number, shownHidden: number, armedMore: boolean, hiddenLabels: string[]) {
     const disabled = this.isDisabled;
     return html`<ul class="ui-cbx__chips" role="list" aria-label="Selected">
       ${repeat(
@@ -835,25 +831,23 @@ export class TcCombobox extends TcElement {
           </li>`;
         },
       )}
-      ${clean || this.maxVisibleTags !== undefined
-        ? html`<li class="ui-cbx__chip ui-cbx__more" ?data-hidden=${!hidden} ?data-armed=${armedMore} aria-hidden=${ifDefined(hidden ? undefined : "true")}>
-            <button
-              type="button"
-              class="ui-cbx__chip-body"
-              tabindex="-1"
-              ?disabled=${disabled || !hidden}
-              aria-label=${`${hidden} more selected: ${hiddenLabels.join(", ")}`}
-              title=${hiddenLabels.join(", ")}
-              @mousedown=${keepFocus}
-              @click=${() => {
-                this.input?.focus();
-                this.setOpen(true);
-              }}
-            >
-              +<span class="ui-cbx__roll">${keyed(shownHidden, html`<span data-dir=${this.hiddenDir}>${shownHidden}</span>`)}</span>
-            </button>
-          </li>`
-        : nothing}
+      <li class="ui-cbx__chip ui-cbx__more" ?data-hidden=${!hidden} ?data-armed=${armedMore} aria-hidden=${ifDefined(hidden ? undefined : "true")}>
+        <button
+          type="button"
+          class="ui-cbx__chip-body"
+          tabindex="-1"
+          ?disabled=${disabled || !hidden}
+          aria-label=${`${hidden} more selected: ${hiddenLabels.join(", ")}`}
+          title=${hiddenLabels.join(", ")}
+          @mousedown=${keepFocus}
+          @click=${() => {
+            this.input?.focus();
+            this.setOpen(true);
+          }}
+        >
+          +<span class="ui-cbx__roll">${keyed(shownHidden, html`<span data-dir=${this.hiddenDir}>${shownHidden}</span>`)}</span>
+        </button>
+      </li>
     </ul>`;
   }
 
@@ -872,13 +866,7 @@ export class TcCombobox extends TcElement {
   font-weight: var(--tc-font-weight-regular);
   -webkit-font-smoothing: antialiased;
 }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="cbx"] {
-  /* The chip a second Backspace will remove */
-  --tc-combobox-chip-border-armed: light-dark(#b5b5b5, #5c5c63);
-  font-size: var(--tc-font-size-md);
-  color: var(--tc-text-secondary);
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="cbx"] {
+[data-ui="cbx"] {
   /* The chip a second Backspace will remove */
   --tc-combobox-chip-border-armed: light-dark(rgba(0, 0, 0, 0.27), rgba(255, 255, 255, 0.3));
   --tc-combobox-chip-initial-size: 7px;
@@ -889,12 +877,10 @@ export class TcCombobox extends TcElement {
 :where([data-ui="cbx"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
 :where([data-ui="cbx"]) svg { display: block; flex: none; }
 .ui-cbx__glyph { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="standard"], [data-look="standard"] *).ui-cbx__glyph { stroke-width: 1.8; }
 /* 16px icons with thin ~1.1px lines */
-:where([data-look="clean"], [data-look="clean"] *).ui-cbx__glyph { stroke-width: 1.65; }
+.ui-cbx__glyph { stroke-width: 1.65; }
 .ui-cbx__label { display: block; font-weight: var(--tc-font-weight-medium); }
-:where([data-look="standard"], [data-look="standard"] *).ui-cbx__label { margin: 0 0 var(--tc-space-2) var(--tc-space-0-5); font-size: var(--tc-font-size-md); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cbx__label { margin: 0 0 var(--tc-space-1-5) var(--tc-space-0-5); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-secondary); }
+.ui-cbx__label { margin: 0 0 var(--tc-space-1-5) var(--tc-space-0-5); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-secondary); }
 /* The field (the reference text field): its edge is the control border, focus a ring plus halo on the whole box. Its
    height glides when chips wrap */
 .ui-cbx__field {
@@ -911,12 +897,11 @@ export class TcCombobox extends TcElement {
 [data-ui="cbx"] .ui-cbx__field:focus-within { box-shadow: var(--tc-field-shadow-focus); }
 /* Chips sit 4px in from the edge, so the empty field is exactly --tc-field-h tall; the chevron keeps the right end */
 .ui-cbx__field-inner { display: flex; align-items: center; min-height: var(--tc-field-h); padding: 4px var(--tc-field-h) 4px 4px; }
-:where([data-look="standard"], [data-look="standard"] *).ui-cbx__field-inner { flex-wrap: wrap; row-gap: var(--tc-space-1); }
 /* Always one line: chips that don't fit go into "+N" */
-:where([data-look="clean"], [data-look="clean"] *).ui-cbx__field-inner { position: relative; flex-wrap: nowrap; overflow: hidden; }
-:where([data-look="clean"], [data-look="clean"] *).ui-cbx__measure { position: absolute; top: 0; left: 0; display: flex; width: max-content; margin: 0; padding: 0; list-style: none; visibility: hidden; pointer-events: none; white-space: nowrap; }
-:where([data-look="clean"], [data-look="clean"] *).ui-cbx__chips > .ui-cbx__chip { flex: none; }
-:where([data-look="clean"], [data-look="clean"] *).ui-cbx__measure > .ui-cbx__chip { flex: none; max-width: none; }
+.ui-cbx__field-inner { position: relative; flex-wrap: nowrap; overflow: hidden; }
+.ui-cbx__measure { position: absolute; top: 0; left: 0; display: flex; width: max-content; margin: 0; padding: 0; list-style: none; visibility: hidden; pointer-events: none; white-space: nowrap; }
+.ui-cbx__chips > .ui-cbx__chip { flex: none; }
+.ui-cbx__measure > .ui-cbx__chip { flex: none; max-width: none; }
 .ui-cbx__chips { display: contents; margin: 0; padding: 0; list-style: none; }
 /* Chips: the outer grid folds the width, the body flashes and pops */
 .ui-cbx__chip {
@@ -942,10 +927,8 @@ export class TcCombobox extends TcElement {
   color: var(--tc-text-primary);
   transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard);
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-cbx__chip-body { padding: 0 var(--tc-space-0-5) 0 var(--tc-space-1); box-shadow: inset 0 0 0 1px var(--tc-border-default); font-size: var(--tc-font-size-md); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cbx__chip-body { padding: 0 var(--tc-space-1) 0 var(--tc-space-1); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); font-weight: var(--tc-font-weight-medium); }
-:where([data-look="standard"], [data-look="standard"] *).ui-cbx__chip[data-plain] .ui-cbx__chip-body { padding-left: var(--tc-space-2); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cbx__chip[data-plain] .ui-cbx__chip-body { padding-left: var(--tc-space-2); }
+.ui-cbx__chip-body { padding: 0 var(--tc-space-1) 0 var(--tc-space-1); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); font-weight: var(--tc-font-weight-medium); }
+.ui-cbx__chip[data-plain] .ui-cbx__chip-body { padding-left: var(--tc-space-2); }
 .ui-cbx__chip[data-armed] .ui-cbx__chip-body { background: var(--tc-fill-strong); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-combobox-chip-border-armed); }
 .ui-cbx__chip[data-leaving] .ui-cbx__chip-body { animation: ui-cbx-flash var(--tc-duration-slow) var(--tc-ease-decelerate) both; }
 .ui-cbx__chip-label { min-width: 0; max-width: 168px; overflow: hidden; text-overflow: ellipsis; }
@@ -953,22 +936,16 @@ export class TcCombobox extends TcElement {
 .ui-cbx__chip-x { position: relative; display: grid; place-items: center; flex: none; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-cbx__chip-x::after { content: ""; position: absolute; top: 50%; left: 50%; width: 24px; height: 24px; transform: translate(-50%, -50%); }
 .ui-cbx__chip-x:hover { color: var(--tc-text-primary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-cbx__chip-x { width: 20px; height: 20px; border-radius: var(--tc-radius-sm); color: var(--tc-text-muted); }
-:where([data-look="standard"], [data-look="standard"] *).ui-cbx__chip-x:hover { background: var(--tc-fill-strong); }
-:where([data-look="standard"], [data-look="standard"] *).ui-cbx__chip-x .ui-cbx__glyph { width: 13px; height: 13px; stroke-width: 2; }
-:where([data-look="standard"], [data-look="standard"] *).ui-cbx__chip .ui-cbx__avatar { width: 18px; height: 18px; font-size: var(--tc-combobox-chip-initial-size); }
-:where([data-look="standard"], [data-look="standard"] *).ui-cbx__chip .ui-cbx__dot { margin: 0 var(--tc-space-0-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cbx__chip-x { width: 18px; height: 18px; border-radius: var(--tc-radius-xs); color: var(--tc-icon-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cbx__chip-x:hover { background: var(--tc-fill-default); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cbx__chip-x .ui-cbx__glyph { width: 12px; height: 12px; stroke-width: 1.9; }
-:where([data-look="clean"], [data-look="clean"] *).ui-cbx__chip .ui-cbx__avatar { width: 16px; height: 16px; font-size: var(--tc-combobox-chip-initial-size); background: var(--tc-surface-raised); box-shadow: 0 0 0 var(--tc-hairline) var(--tc-border-default); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cbx__chip .ui-cbx__dot { margin: 0 1px 0 var(--tc-space-0-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cbx__chip .ui-cbx__icon { width: 16px; height: 16px; }
+.ui-cbx__chip-x { width: 18px; height: 18px; border-radius: var(--tc-radius-xs); color: var(--tc-icon-muted); }
+.ui-cbx__chip-x:hover { background: var(--tc-fill-default); }
+.ui-cbx__chip-x .ui-cbx__glyph { width: 12px; height: 12px; stroke-width: 1.9; }
+.ui-cbx__chip .ui-cbx__avatar { width: 16px; height: 16px; font-size: var(--tc-combobox-chip-initial-size); background: var(--tc-surface-raised); box-shadow: 0 0 0 var(--tc-hairline) var(--tc-border-default); }
+.ui-cbx__chip .ui-cbx__dot { margin: 0 1px 0 var(--tc-space-0-5); }
+.ui-cbx__chip .ui-cbx__icon { width: 16px; height: 16px; }
 /* "+3": folds open and closed like a chip, the number rolls; it names the hidden ones and opens the list */
 .ui-cbx__more .ui-cbx__chip-body { color: var(--tc-text-secondary); font-variant-numeric: tabular-nums; }
 .ui-cbx__more .ui-cbx__chip-body:hover { background: var(--tc-fill-strong); }
-:where([data-look="standard"], [data-look="standard"] *).ui-cbx__more .ui-cbx__chip-body { padding: 0 var(--tc-space-2); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cbx__more .ui-cbx__chip-body { padding: 0 var(--tc-space-2); gap: 0; }
+.ui-cbx__more .ui-cbx__chip-body { padding: 0 var(--tc-space-2); gap: 0; }
 .ui-cbx__more { transition-delay: 0ms; }
 .ui-cbx__more[data-hidden] { grid-template-columns: 0fr; margin-right: 0; opacity: 0; }
 .ui-cbx__roll { display: inline-grid; overflow: hidden; }
@@ -992,8 +969,7 @@ export class TcCombobox extends TcElement {
 /* The chevron: a small ghost button */
 .ui-cbx__toggle { position: absolute; top: 4px; right: 4px; display: grid; place-items: center; width: calc(var(--tc-field-h) - 8px); height: calc(var(--tc-field-h) - 8px); border-radius: var(--tc-control-radius-sm); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-cbx__toggle:hover { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-cbx__toggle { color: var(--tc-text-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cbx__toggle { color: var(--tc-icon-muted); }
+.ui-cbx__toggle { color: var(--tc-icon-muted); }
 .ui-cbx__toggle .ui-cbx__glyph { transition: transform var(--tc-duration-moderate) var(--tc-ease-move); }
 [data-ui="cbx"][data-open] .ui-cbx__toggle .ui-cbx__glyph { transform: rotate(180deg); }
 /* Avatars, dots, icons */
@@ -1009,14 +985,12 @@ export class TcCombobox extends TcElement {
   font-weight: var(--tc-avatar-font-weight);
   letter-spacing: var(--tc-tracking-normal);
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-cbx__avatar { width: var(--tc-avatar-md); height: var(--tc-avatar-md); background: var(--tc-fill-strong); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cbx__avatar { width: var(--tc-avatar-sm); height: var(--tc-avatar-sm); background: var(--tc-fill-default); }
+.ui-cbx__avatar { width: var(--tc-avatar-sm); height: var(--tc-avatar-sm); background: var(--tc-fill-default); }
 .ui-cbx__dot { flex: none; width: 8px; height: 8px; margin: 0 var(--tc-space-1); border-radius: 50%; }
 .ui-cbx__icon { display: grid; place-items: center; flex: none; }
-:where([data-look="standard"], [data-look="standard"] *).ui-cbx__icon { width: 18px; height: 18px; color: var(--tc-text-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cbx__icon { width: 20px; height: 20px; color: var(--tc-icon-muted); }
+.ui-cbx__icon { width: 20px; height: 20px; color: var(--tc-icon-muted); }
 .ui-cbx__icon svg { width: 16px; height: 16px; }
-/* The list: a menu popover. Standard sets the menu card on a tray whose last row is the count and keys */
+/* The list: a menu popover. */
 .ui-cbx__pop {
   position: absolute;
   z-index: var(--tc-z-dropdown);
@@ -1027,10 +1001,8 @@ export class TcCombobox extends TcElement {
   transform-origin: top center;
   animation: ui-cbx-open var(--tc-duration-moderate) var(--tc-ease-move) both;
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-cbx__pop { padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); }
-:where([data-look="standard"], [data-look="standard"] *).ui-cbx__card { overflow: hidden; border-radius: calc(var(--tc-tray-radius) - var(--tc-tray-inset)); background: var(--tc-menu-bg); box-shadow: 0 0 0 var(--tc-hairline) var(--tc-border-default); }
-/* Clean: one popover with the count and keys as its last row */
-:where([data-look="clean"], [data-look="clean"] *).ui-cbx__pop { overflow: hidden; border-radius: var(--tc-menu-radius); background: var(--tc-menu-bg); }
+/* One popover with the count and keys as its last row */
+.ui-cbx__pop { overflow: hidden; border-radius: var(--tc-menu-radius); background: var(--tc-menu-bg); }
 .ui-cbx__list { position: relative; max-height: 300px; padding: var(--tc-menu-padding); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; transition: height var(--tc-duration-slow) var(--tc-ease-move); }
 /* The active row – the one ↵ picks. While the keyboard drives the list it also gets the focus ring */
 .ui-cbx__pill {
@@ -1044,8 +1016,8 @@ export class TcCombobox extends TcElement {
   pointer-events: none;
   transition: transform var(--tc-duration-base) var(--tc-ease-move), height var(--tc-duration-base) var(--tc-ease-move), opacity var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard);
 }
-/* Clean: a short, crisp move between rows – no long glide */
-:where([data-look="clean"], [data-look="clean"] *).ui-cbx__pill { transition-duration: var(--tc-duration-instant), var(--tc-duration-instant), var(--tc-duration-fast), var(--tc-duration-fast); }
+/* A short, crisp move between rows – no long glide */
+.ui-cbx__pill { transition-duration: var(--tc-duration-instant), var(--tc-duration-instant), var(--tc-duration-fast), var(--tc-duration-fast); }
 [data-ui="cbx"][data-kbd] .ui-cbx__field:focus-within ~ .ui-cbx__pop .ui-cbx__pill { box-shadow: inset 0 0 0 var(--tc-focus-ring-width) var(--tc-focus-ring); }
 .ui-cbx__group-label {
   padding: 8px var(--tc-menu-item-px) 4px;
@@ -1058,37 +1030,29 @@ export class TcCombobox extends TcElement {
 }
 .ui-cbx__group:first-child .ui-cbx__group-label { padding-top: var(--tc-space-1); }
 .ui-cbx__option { position: relative; display: flex; align-items: center; height: var(--tc-menu-item-h); padding: 0 var(--tc-menu-item-px); border-radius: var(--tc-menu-item-radius); font-size: var(--tc-menu-item-font-size); cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
-:where([data-look="standard"], [data-look="standard"] *).ui-cbx__option { gap: var(--tc-space-2-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cbx__option { gap: var(--tc-space-2); }
+.ui-cbx__option { gap: var(--tc-space-2); }
 .ui-cbx__text { display: flex; flex: 1; align-items: baseline; gap: var(--tc-space-2); min-width: 0; }
 /* The name wins over the hint when space runs out */
 .ui-cbx__name { flex: 0 0 auto; max-width: 100%; min-width: 0; overflow: hidden; color: var(--tc-text-primary); white-space: nowrap; text-overflow: ellipsis; }
 .ui-cbx__hint { flex: 0 100 auto; min-width: 0; overflow: hidden; color: var(--tc-text-muted); white-space: nowrap; text-overflow: ellipsis; }
-:where([data-look="standard"], [data-look="standard"] *).ui-cbx__hint { font-size: var(--tc-font-size-sm); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cbx__hint { font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); }
+.ui-cbx__hint { font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); }
 [data-ui="cbx"] mark { border-radius: var(--tc-radius-2xs); background: var(--tc-accent-highlight); color: inherit; }
 /* Picked: the check in the menu's selected colour. It pops in with a small spring and fades out quickly */
 .ui-cbx__check { width: 16px; height: 16px; margin-left: auto; color: var(--tc-menu-item-selected-fg); opacity: 0; transform: scale(0.4); transition: opacity var(--tc-duration-quick) var(--tc-ease-standard), transform var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="standard"], [data-look="standard"] *).ui-cbx__check { stroke-width: 2.2; }
-:where([data-look="clean"], [data-look="clean"] *).ui-cbx__check { stroke-width: 1.8; }
+.ui-cbx__check { stroke-width: 1.8; }
 .ui-cbx__option[aria-selected="true"] .ui-cbx__check { opacity: 1; transform: none; transition: opacity var(--tc-duration-fast) var(--tc-ease-standard), transform var(--tc-duration-slower) var(--tc-ease-spring); }
 .ui-cbx__empty { text-align: center; color: var(--tc-text-muted); animation: ui-cbx-in var(--tc-duration-moderate) var(--tc-ease-move) both; }
-:where([data-look="standard"], [data-look="standard"] *).ui-cbx__empty { padding: var(--tc-space-3-5) var(--tc-space-2-5) var(--tc-space-2-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cbx__empty { padding: var(--tc-space-3) var(--tc-space-2) var(--tc-space-2-5); }
+.ui-cbx__empty { padding: var(--tc-space-3) var(--tc-space-2) var(--tc-space-2-5); }
 .ui-cbx__create { animation: ui-cbx-in var(--tc-duration-moderate) var(--tc-ease-move) both; }
 .ui-cbx__plus { display: grid; place-items: center; flex: none; }
-:where([data-look="standard"], [data-look="standard"] *).ui-cbx__plus { width: 24px; height: 24px; border-radius: 50%; color: var(--tc-text-muted); box-shadow: inset 0 0 0 1px var(--tc-border-strong); }
-:where([data-look="standard"], [data-look="standard"] *).ui-cbx__plus .ui-cbx__glyph { width: 13px; height: 13px; stroke-width: 2; }
-:where([data-look="clean"], [data-look="clean"] *).ui-cbx__plus { width: 20px; height: 20px; border-radius: var(--tc-radius-sm); color: var(--tc-icon-muted); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-fill-strong); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cbx__plus .ui-cbx__glyph { width: 12px; height: 12px; stroke-width: 1.9; }
-/* Standard: the tray below the card · Clean: the popover's last row, under a hairline */
+.ui-cbx__plus { width: 20px; height: 20px; border-radius: var(--tc-radius-sm); color: var(--tc-icon-muted); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-fill-strong); }
+.ui-cbx__plus .ui-cbx__glyph { width: 12px; height: 12px; stroke-width: 1.9; }
+/* The popover's last row, under a hairline */
 .ui-cbx__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--tc-space-3); height: 32px; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); }
-:where([data-look="standard"], [data-look="standard"] *).ui-cbx__foot { padding: 0 var(--tc-space-2-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cbx__foot { padding: 0 var(--tc-space-3); border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-cbx__foot { padding: 0 var(--tc-space-3); border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-cbx__count { display: inline-flex; font-variant-numeric: tabular-nums; }
 .ui-cbx__keys { display: inline-flex; align-items: center; white-space: nowrap; }
-:where([data-look="standard"], [data-look="standard"] *).ui-cbx__keys { gap: var(--tc-space-1); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cbx__keys { gap: var(--tc-space-0-5); }
+.ui-cbx__keys { gap: var(--tc-space-0-5); }
 [data-ui="cbx"] kbd {
   display: inline-grid;
   place-items: center;
@@ -1119,7 +1083,6 @@ export class TcCombobox extends TcElement {
   .ui-cbx__keys { display: none; }
   .ui-cbx__chip-label { max-width: 132px; }
   .ui-cbx__input { flex-basis: 44px; min-width: 44px; }
-:where([data-look="standard"], [data-look="standard"] *).ui-cbx__hint { font-size: var(--tc-font-size-sm); }
 }
 /* Touch screens: bigger rows, chips and buttons; 16px text so iOS doesn't zoom in */
 @media (hover: none) and (pointer: coarse) {
@@ -1130,8 +1093,7 @@ export class TcCombobox extends TcElement {
   .ui-cbx__option { height: 44px; }
   .ui-cbx__list { max-height: 340px; }
   .ui-cbx__keys { display: none; }
-:where([data-look="standard"], [data-look="standard"] *).ui-cbx__field-inner { min-height: 44px; padding-right: 44px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-cbx__field-inner { min-height: 40px; padding: var(--tc-space-1) var(--tc-space-10) var(--tc-space-1) var(--tc-space-1); }
+.ui-cbx__field-inner { min-height: 40px; padding: var(--tc-space-1) var(--tc-space-10) var(--tc-space-1) var(--tc-space-1); }
 }
 @media (prefers-reduced-motion: reduce) {
   [data-ui="cbx"] *, [data-ui="cbx"] *::before, [data-ui="cbx"] *::after { animation: none !important; transition: none !important; }

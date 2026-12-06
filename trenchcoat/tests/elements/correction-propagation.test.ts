@@ -1,5 +1,5 @@
 /*
- * <tc-correction-propagation> in real browsers: the host and both looks, the correction, grouping and progress, the
+ * <tc-correction-propagation> in real browsers: the host, the correction, grouping and progress, the
  * three actions and Undo (events, states, nothing rewritten), controlled use, focus, the React wrapper and axe.
  */
 import { html } from "lit";
@@ -21,13 +21,11 @@ const LIST: CorrectionCandidate[] = [
   { id: "a2", title: "Board slide" },
   { id: "a3", title: "Team FAQ", state: "reviewed" },
 ];
-const looks = ["standard", "clean"] as const;
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const plain = (s: string | null | undefined) => (s ?? "").replace(/\s+/g, " ").trim();
-const make = (attrs: { look?: string; states?: Record<string, string> } = {}) =>
+const make = (attrs: { states?: Record<string, string> } = {}) =>
   fixture<TcCorrectionPropagation>(
     html`<tc-correction-propagation
-      look=${attrs.look ?? "standard"}
       heading="Reach"
       claim="Capped at 15%"
       correction="Capped at 10%"
@@ -42,16 +40,14 @@ const btn = (el: Element, id: string, kind: string) => row(el, id).querySelector
 const status = (el: Element) => plain(el.querySelector('[role="status"]')!.textContent);
 
 describe("tc-correction-propagation", () => {
-  for (const look of looks) {
-    test(`${look}: the host is the root and a region named by its heading`, async () => {
-      const el = await make({ look });
-      expect(el.dataset.ui).toBe("cpr");
-      expect(el.dataset.look).toBe(look);
-      expect(el.getAttribute("role")).toBe("region");
-      expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("Reach");
-      expect(plain(el.querySelector(".ui-cpr__sum")!.textContent)).toBe("4 cite it 1 released");
-    });
-  }
+  test(`the host is the root and a region named by its heading`, async () => {
+    const el = await make();
+    expect(el.dataset.ui).toBe("cpr");
+    expect(el.dataset.tc).toBe("");
+    expect(el.getAttribute("role")).toBe("region");
+    expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("Reach");
+    expect(plain(el.querySelector(".ui-cpr__sum")!.textContent)).toBe("4 cite it 1 released");
+  });
 
   test("the correction: the old wording struck through, the new one, the reason and who", async () => {
     const el = await make();
@@ -210,11 +206,11 @@ describe("tc-correction-propagation", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe: no violations in either look (${theme})`, async () => {
+    test(`axe: no violations (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style=${theme === "dark" ? "background: #0e0e10; color-scheme: dark" : ""}>
         <tc-correction-propagation heading="Standard" claim="Was" correction="Now" reason="Why" meta="Who" .candidates=${LIST} .states=${{ p1: "superseded", a1: "dismissed" }}></tc-correction-propagation>
-        <tc-correction-propagation look="clean" heading="Clean" claim="Was" correction="Now" .candidates=${LIST} .states=${{ a2: "reviewed" }}></tc-correction-propagation>
-        <tc-correction-propagation look="clean" heading="Empty" .candidates=${[]}></tc-correction-propagation>
+        <tc-correction-propagation heading="Clean" claim="Was" correction="Now" .candidates=${LIST} .states=${{ a2: "reviewed" }}></tc-correction-propagation>
+        <tc-correction-propagation heading="Empty" .candidates=${[]}></tc-correction-propagation>
       </div>`);
       await wait(600);
       document.getAnimations().forEach((a) => a.effect?.getTiming().iterations !== Infinity && a.finish());

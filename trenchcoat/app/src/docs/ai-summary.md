@@ -55,11 +55,10 @@ empty string hides it.
 10. **Sources** `.ui-aism__sources` – every source, numbered as the chips cite it, with its kind and when
 11. **Error** `.ui-aism__error` – what went wrong, with Retry
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it and a stronger selected length. Clean
-is one white card with the header as its first row, roomier summary lines and thinner icons. In both, the sparkle
-icon and the AI-generated tag are violet, so a summary is never mistaken for something a person wrote.
+One white card with the header as its first row, roomier summary lines and thinner icons. The sparkle icon and the
+AI-generated tag are violet, so a summary is never mistaken for something a person wrote.
 
 ## Keyboard
 

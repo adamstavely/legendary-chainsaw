@@ -27,7 +27,7 @@ const FALLBACK_DURATION = 320;
  */
 export class TcSharedElement extends TcElement {
   static override ui = "sel";
-  static override looks = false;
+  static override scoped = false;
 
   /** Whether the detail shows. Changed by the user unless a tc-open-change listener calls preventDefault() */
   @property({ type: Boolean, reflect: true }) accessor open = false;

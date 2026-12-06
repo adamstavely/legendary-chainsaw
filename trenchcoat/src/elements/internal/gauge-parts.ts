@@ -266,10 +266,7 @@ export const gaugePartsCss = (p: string) => /* css */ `
    The page's children stay where the page put them, so the card is ordered first ----- */
 [data-ui="${p}"]:has(> :not(.ui-${p}__card)) { display: flex; flex-direction: column; }
 [data-ui="${p}"] > .ui-${p}__card { order: -1; }
-[data-ui="${p}"][data-look] > :not(.ui-${p}__card) { display: block; padding: 0 var(--tc-space-4) var(--tc-space-4); }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="${p}"][data-look] > :not(.ui-${p}__card) { background: var(--tc-surface-on-tray); }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="${p}"]:has(> :not(.ui-${p}__card)) > .ui-${p}__card { border-bottom-right-radius: 0; border-bottom-left-radius: 0; }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="${p}"][data-look] > :nth-last-child(1 of :not(.ui-${p}__card)) { border-radius: 0 0 var(--tc-card-radius) var(--tc-card-radius); }
+[data-ui="${p}"][data-tc] > :not(.ui-${p}__card) { display: block; padding: 0 var(--tc-space-4) var(--tc-space-4); }
 @media (forced-colors: active) {
   .ui-${p}__part-fill, .ui-${p}__swatch { forced-color-adjust: none; }
 }

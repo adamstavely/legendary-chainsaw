@@ -55,10 +55,6 @@ export class ThreadHeader {
   @Input() set labels(v: TcThreadHeader["labels"]) {
     this.#el.labels = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
-  @Input() set look(v: TcThreadHeader["look"]) {
-    this.#el.look = v;
-  }
   /**
    * The title was renamed ({ title, heading, previous }: ThreadHeaderTitleChange); cancelable – prevented, `heading` stays as it was
    * Types $event; the element dispatches the event itself.

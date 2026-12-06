@@ -25,7 +25,18 @@ const D = {
   meta: "1.7s · 79 tokens",
   text: "RAG = search + write. Search your documents for the passages that match the question, then have the model write the answer from them.\n- Up to date without retraining\n- Sources you can show\n- Less guessing",
 };
-const SPEEDS = [3, 2, 4, 2];
+const E = {
+  model: "Sable",
+  meta: "1.2s · 70 tokens",
+  text: "Before answering, the model searches your documents and reads the best matches. It then answers **from those passages**, so it can point to where each claim came from.\n\nNo retraining when the documents change – just re-index.",
+};
+const F = {
+  model: "Tern",
+  meta: "2.4s · 77 tokens",
+  text: "A librarian and a writer working together: the librarian finds the relevant pages, the writer answers from them.\n- Current answers\n- Checkable sources\n- No model retraining",
+};
+const SPEEDS = [3, 2, 4, 2, 3, 2];
+const SETS = [[A, B], [A, B, C, D], [A, B, C, D, E, F]];
 
 /** Streams the answers together, a few words per tick, at slightly different speeds – then stops */
 function useRace(run: number, texts: string[]) {
@@ -49,20 +60,23 @@ export default function Demo({ ui }: { ui: typeof UI }) {
   const { AnswerArena } = ui;
   const [run, setRun] = useState(0);
   const [vote, setVote] = useState<ArenaVote | null>(null);
-  const [four, setFour] = useState(false);
-  const models = four ? [A, B, C, D] : [A, B];
+  const [set, setSet] = useState(0);
+  const models = SETS[set];
+  const many = models.length > 2;
   const streams = useRace(run, models.map((m) => m.text));
-  const winner = vote && vote.winner !== "tie" && vote.winner !== "bad" ? models["abcd".indexOf(vote.winner)] : undefined;
+  const winner = vote && vote.winner !== "tie" && vote.winner !== "bad" ? models["abcdef".indexOf(vote.winner)] : undefined;
+  const ranking = vote?.ranking?.map((s) => models["abcdef".indexOf(s)]?.model).join(" › ");
   const next = () => {
     setVote(null);
     setRun((r) => r + 1);
   };
 
   return (
-    <div style={{ width: "100%", maxWidth: four ? 1100 : 820, display: "grid", gap: 8 }}>
+    <div style={{ width: "100%", maxWidth: many ? 1100 : 820, display: "grid", gap: 8 }}>
       <AnswerArena
         prompt={PROMPT}
         blind
+        rank={many}
         answers={models.map((m, i) => ({ model: m.model, answer: streams[i]?.text ?? "", streaming: streams[i]?.streaming, meta: m.meta }))}
         value={vote}
         onChange={setVote}
@@ -70,7 +84,7 @@ export default function Demo({ ui }: { ui: typeof UI }) {
       <div style={{ ...caption, textAlign: "center", minHeight: 18 }}>
         {vote ? (
           <>
-            {winner ? `${winner.model} wins` : vote.winner === "bad" ? "All bad" : four ? "All equally good" : "Tie"}
+            {ranking ? ranking : winner ? `${winner.model} wins` : vote.winner === "bad" ? "All bad" : many ? "All equally good" : "Tie"}
             {vote.reason ? ` · ${vote.reason}` : ""} ·{" "}
             <button type="button" style={textButton} onClick={next}>
               Next matchup
@@ -78,16 +92,16 @@ export default function Demo({ ui }: { ui: typeof UI }) {
           </>
         ) : (
           <>
-            Blind mode – the model names show after you vote ·{" "}
+            Blind mode – the model names show after you vote{many ? ", then rank them all" : ""} ·{" "}
             <button
               type="button"
               style={textButton}
               onClick={() => {
-                setFour((f) => !f);
+                setSet((n) => (n + 1) % SETS.length);
                 next();
               }}
             >
-              {four ? "Compare two models" : "Compare four models"}
+              {set === 0 ? "Compare four models" : set === 1 ? "Compare six models" : "Compare two models"}
             </button>
           </>
         )}

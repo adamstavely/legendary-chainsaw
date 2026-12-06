@@ -32,11 +32,10 @@ service's state, availability and last event, and a filter by state. Down and li
 4. **KPIs** `.ui-ovh__kpis` – a chart per number, this period against the last
 5. **Posture** `.ui-ovh__posture` – the services, their filter and their table
 
-## Looks
+## Appearance
 
-The home is a page section, not a card. Its charts and table carry the look – Standard trays with white cards, or
-Clean single cards – and Clean sets the headline and section title in a lighter weight. The focus band is the same in
-both: the warning tint with a boxed icon.
+The home is a page section, not a card. Its charts and table are single cards, and the headline and section title are
+set in a lighter weight. The focus band is the warning tint with a boxed icon.
 
 ## Keyboard
 

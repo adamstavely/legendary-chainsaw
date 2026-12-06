@@ -9,7 +9,7 @@
 Notice cards stacked behind each other – dismiss the front one to reveal the next
 
 - **Element:** `<tc-notification-stack>`
-- **Size:** 8.5 KB gzip · 28.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.8 KB gzip · 22.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -55,11 +55,10 @@ line art in its corner.
 5. **Action** `.ui-ns__card[data-depth="0"] .ui-ns__btn` – one link or button
 6. **Card behind** `.ui-ns__card[data-depth="1"]` – the next notice, peeking out below
 
-## Looks
+## Appearance
 
-Standard gives each card a soft border, an outlined badge and a slightly larger title. Clean draws one white card per
-notice with hairline shadows, a filled gray badge, thinner icons and an accent dot in the line art. Both stack up to
-three cards and slide the front one away the same way.
+One white card per notice with hairline shadows, a filled gray badge, thin icons and an accent dot in the line art. Up
+to three cards stack and the front one slides away.
 
 ## Usage
 
@@ -181,7 +180,6 @@ export class NotificationStackExample {
 | Property | Attribute | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `notices` | – | `Notice[]` | `[]` | The notices to show, front first |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -193,15 +191,13 @@ export class NotificationStackExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-notification-stack-art-stroke` | `light-dark(rgba(0, 0, 0, 0.07), rgba(255, 255, 255, 0.07))` | standard, clean |
-| `--tc-notification-stack-art-dot` | `light-dark(#d4d4d4, rgba(255, 255, 255, 0.22))` | standard |
-| `--tc-notification-stack-art-fill` | `light-dark(#f5f5f5, rgba(255, 255, 255, 0.04))` | standard |
+| Custom property | Value |
+| --- | --- |
+| `--tc-notification-stack-art-stroke` | `light-dark(rgba(0, 0, 0, 0.07), rgba(255, 255, 255, 0.07))` |
 
-#### Design tokens it reads (60)
+#### Design tokens it reads (51)
 
-`--tc-accent`, `--tc-accent-subtle`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-default`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-md`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-eyebrow-tracking`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-weight-regular`, `--tc-icon-muted`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-4-5`, `--tc-space-5`, `--tc-surface-overlay`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-title-color`, `--tc-title-font-size`, `--tc-title-font-weight`, `--tc-title-line-height`, `--tc-title-tracking`
+`--tc-accent`, `--tc-accent-subtle`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-px-md`, `--tc-control-radius-md`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-eyebrow-tracking`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-weight-regular`, `--tc-icon-muted`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-surface-raised`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-title-color`, `--tc-title-font-size`, `--tc-title-font-weight`, `--tc-title-line-height`, `--tc-title-tracking`
 
 ## Frameworks
 
@@ -282,7 +278,7 @@ on Sunday”. A status line says what happened: “Dismissed Scheduled maintenan
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -329,17 +325,16 @@ on Sunday”. A status line says what happened: “Dismissed Scheduled maintenan
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 18.8 KB | 5.7 KB |
-| Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 14.1 KB | 5.3 KB |
+| Lit · the library every element is built on, the parts it uses | 17.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
-| **Added to a page that already has Lit** | **28.5 KB** | **8.6 KB** |
-| With Lit – the first component on a page | 50.2 KB | 15.8 KB |
+| **Added to a page that already has Lit** | **22.3 KB** | **7.8 KB** |
+| With Lit – the first component on a page | 40.6 KB | 14.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -347,15 +342,15 @@ on Sunday”. A status line says what happened: “Dismissed Scheduled maintenan
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.9 ms** | the gallery demo's data, 81 DOM nodes – to layout, median of 7 |
+| First render | **4.0 ms** | the gallery demo's data, 81 DOM nodes – to layout, median of 7 |
 | Typical update | **0.4 ms** | one item of notices replaced |
-| First on the page | 5.2 ms | default properties; includes adding its CSS to the document |
-| 100 items | 10 ms | notices: first render, 2,001 nodes; update 1.4 ms |
-| 1,000 items | 121 ms | notices: first render, 20,001 nodes; update 15 ms |
+| First on the page | 2.2 ms | default properties; includes adding its CSS to the document |
+| 100 items | 24 ms | notices: first render, 2,001 nodes; update 2.1 ms |
+| 1,000 items | 114 ms | notices: first render, 20,001 nodes; update 14 ms |
 
-1,000 items of notices: 121 ms. It renders every item, so a first render passes 50 ms (a long task) at about 410 items – page or filter longer lists.
+1,000 items of notices: 114 ms. It renders every item, so a first render passes 50 ms (a long task) at about 440 items – page or filter longer lists.
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (clean), 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

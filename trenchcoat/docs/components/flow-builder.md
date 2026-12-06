@@ -9,7 +9,7 @@
 An automation built in place as a top-down flow – a + on every line opens a short step menu, If / else forks into named paths that join below, steps renamed, moved and removed with Undo and Redo, and a test run that sends a light down the line into the working step
 
 - **Element:** `<tc-flow-builder>`
-- **Size:** 28.9 KB gzip · 105.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 28.5 KB gzip · 101.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -68,12 +68,12 @@ lay out by hand and pan and zoom.
 7. **Step actions** `.ui-flb__actions` – move up, move down and remove, shown on hover
 8. **Undo, Redo and Test run** `.ui-flb__tools`
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray. Clean is one white card with the header as its
-first row. The step picker floats in the same look. Each kind's icon has its own colour – `--tc-flb-trigger`, `--tc-flb-llm`, `--tc-flb-tool`,
-`--tc-flb-condition`, `--tc-flb-approval`, `--tc-flb-output` and `--tc-flb-wait` – and `--tc-flb-step-w`,
-`--tc-flb-link-h` and `--tc-flb-line` size the cards and the lines. Narrower than 520 px, an If / else's paths stack.
+One white card with the header as its first row. The step picker floats in the same style. Each kind's icon has its
+own colour – `--tc-flb-trigger`, `--tc-flb-llm`, `--tc-flb-tool`, `--tc-flb-condition`, `--tc-flb-approval`,
+`--tc-flb-output` and `--tc-flb-wait` – and `--tc-flb-step-w`, `--tc-flb-link-h` and `--tc-flb-line` size the cards
+and the lines. Narrower than 520 px, an If / else's paths stack.
 
 ## Usage
 
@@ -210,7 +210,6 @@ export class FlowBuilderExample {
 | `statuses` | – | `Record<string, FlowStepStatus>` | `{}` | Each step's state in a test run, by step id – a light runs into the one that's "running" |
 | `statusLabels` | – | `Partial<Record<FlowStepStatus, string>>` | `{}` | The status words, merged over the defaults |
 | `readonly` | `readonly` | `boolean` | `false` | Leaves out the editing controls: no +, renaming, moving or removing |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -232,25 +231,25 @@ export class FlowBuilderExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-flb-trigger` | `var(--tc-tone-amber-solid)` | both |
-| `--tc-flb-llm` | `var(--tc-tone-violet-solid)` | both |
-| `--tc-flb-tool` | `var(--tc-chart-1)` | both |
-| `--tc-flb-condition` | `var(--tc-tone-teal-solid)` | both |
-| `--tc-flb-approval` | `var(--tc-tone-pink-solid)` | both |
-| `--tc-flb-output` | `var(--tc-status-success-solid)` | both |
-| `--tc-flb-wait` | `var(--tc-chart-2)` | both |
-| `--tc-flb-line` | `1.5px` | both |
-| `--tc-flb-step-w` | `260px` | both |
-| `--tc-flb-link-h` | `36px` | both |
-| `--tc-flb-add` | `22px` | both |
-| `--tc-flb-bg` | `var(--tc-surface-raised)` | standard, clean |
-| `--tc-flb-kind` | `var(--tc-icon-muted)` | not set – this fallback applies |
+| Custom property | Value |
+| --- | --- |
+| `--tc-flb-trigger` | `var(--tc-tone-amber-solid)` |
+| `--tc-flb-llm` | `var(--tc-tone-violet-solid)` |
+| `--tc-flb-tool` | `var(--tc-chart-1)` |
+| `--tc-flb-condition` | `var(--tc-tone-teal-solid)` |
+| `--tc-flb-approval` | `var(--tc-tone-pink-solid)` |
+| `--tc-flb-output` | `var(--tc-status-success-solid)` |
+| `--tc-flb-wait` | `var(--tc-chart-2)` |
+| `--tc-flb-line` | `1.5px` |
+| `--tc-flb-step-w` | `260px` |
+| `--tc-flb-link-h` | `36px` |
+| `--tc-flb-add` | `22px` |
+| `--tc-flb-bg` | `var(--tc-surface-raised)` |
+| `--tc-flb-kind` | `var(--tc-icon-muted)` – not set; this fallback applies |
 
-#### Design tokens it reads (78)
+#### Design tokens it reads (74)
 
-`--tc-accent`, `--tc-accent-solid`, `--tc-accent-subtle`, `--tc-action-ghost-bg-hover`, `--tc-border-default`, `--tc-border-strong`, `--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-chart-1`, `--tc-chart-2`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-shimmer`, `--tc-ease-in-out`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-h-sm`, `--tc-field-radius`, `--tc-field-shadow-focus`, `--tc-fill-default`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-semibold`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-shadow-raised`, `--tc-shadow-raised-hover`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-space-6`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-info-fg`, `--tc-status-success-fg`, `--tc-status-success-solid`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-sunken`, `--tc-surface-tray`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-on-accent`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tone-amber-solid`, `--tc-tone-pink-solid`, `--tc-tone-teal-solid`, `--tc-tone-violet-solid`, `--tc-tracking-caps`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent`, `--tc-accent-solid`, `--tc-accent-subtle`, `--tc-action-ghost-bg-hover`, `--tc-border-default`, `--tc-border-strong`, `--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-chart-1`, `--tc-chart-2`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-shimmer`, `--tc-ease-in-out`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-h-sm`, `--tc-field-radius`, `--tc-field-shadow-focus`, `--tc-fill-default`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-semibold`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-shadow-raised`, `--tc-shadow-raised-hover`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-space-6`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-info-fg`, `--tc-status-success-fg`, `--tc-status-success-solid`, `--tc-surface-raised`, `--tc-surface-sunken`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-on-accent`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tone-amber-solid`, `--tc-tone-pink-solid`, `--tc-tone-teal-solid`, `--tc-tone-violet-solid`, `--tc-tracking-caps`
 
 #### Functions
 
@@ -459,7 +458,7 @@ status message.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -487,7 +486,7 @@ status message.
 | Array.prototype.at() | 92 | 90 | 15.4 | 15.4 | step-picker, workflow-canvas | – |
 | inset | 87 | 66 | 14.1 | 14.1 | itself, internal/popover, workflow-canvas | – |
 | translate, scale and rotate properties | 104 | 72 | 14.1 | 14.1 | itself | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, step-picker, internal/base, workflow-canvas, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, workflow-canvas, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | internal/popover, workflow-canvas | – |
 
 ### Progressive
@@ -509,20 +508,19 @@ status message.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 31.9 KB | 9.7 KB |
-| Lit · the library every element is built on, the parts it uses | 21.2 KB | – |
-| `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 31.0 KB | 9.6 KB |
+| Lit · the library every element is built on, the parts it uses | 17.9 KB | – |
+| `internal/popover` · Shared Trenchcoat code | 9.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.0 KB | – |
-| [workflow-canvas](workflow-canvas.md) · Element it renders | 39.2 KB | – |
-| [step-picker](step-picker.md) · Element it renders | 15.3 KB | – |
-| **Added to a page that already has Lit** | **105.1 KB** | **29.1 KB** |
-| With Lit – the first component on a page | 126.9 KB | 36.2 KB |
+| [workflow-canvas](workflow-canvas.md) · Element it renders | 38.2 KB | – |
+| [step-picker](step-picker.md) · Element it renders | 14.7 KB | – |
+| **Added to a page that already has Lit** | **101.3 KB** | **28.5 KB** |
+| With Lit – the first component on a page | 119.7 KB | 34.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -531,10 +529,10 @@ status message.
 | Measure | Time | Details |
 | --- | --- | --- |
 | First render | **2.1 ms** | the gallery demo's data, 259 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of groups replaced |
+| Typical update | **0.4 ms** | one item of groups replaced |
 | First on the page | 11 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.0 ms | groups: first render, 259 nodes; update 0.2 ms |
-| 1,000 items | 2.1 ms | groups: first render, 259 nodes; update 0.3 ms |
+| 100 items | 2.1 ms | groups: first render, 259 nodes; update 0.2 ms |
+| 1,000 items | 2.0 ms | groups: first render, 259 nodes; update 0.2 ms |
 
 What it renders doesn't grow with groups (tested to 1,000 items).
 

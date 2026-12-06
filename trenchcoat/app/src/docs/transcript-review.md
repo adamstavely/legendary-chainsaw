@@ -35,12 +35,10 @@ makes the uncertain parts easy to find, search and send to verification.
 6. **Low-confidence count** `.ui-tsr__pill` – how many segments fall below the threshold
 7. **Segment actions** `.ui-tsr__foot` – the selected segment's time, speaker and confidence, Copy and Send to verification
 
-## Looks
+## Appearance
 
-Standard puts the heading on the gray tray, the player, tools and segments in a white card, and the selected
-segment's actions on the tray below; played bars are the accent colour. Clean is one white card divided by
-hairlines, with thinner icons and the played bars in ink. Both mark uncertainty the same way: an amber flag with the
-score, an amber line under that stretch of the waveform, and a dotted underline under uncertain words.
+One white card divided by hairlines, with thin icons and the played bars in ink. Uncertainty is marked by an amber
+flag with the score, an amber line under that stretch of the waveform, and a dotted underline under uncertain words.
 
 While the recording plays, the playhead moves every frame. Scrolled off-screen, that frame loop pauses (the host
 gets `data-offscreen`); the recording keeps playing and the current segment still follows it, and the playhead

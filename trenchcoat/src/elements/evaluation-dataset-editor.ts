@@ -28,8 +28,9 @@ import { compact } from "./internal/format";
  *     split. Add to dataset adds the case through tc-value-change with `source: { runId }`, opens it and marks its row
  * Nothing is run here: Import and Export fire tc-import and tc-export, and eval-scorecard shows what running the set
  * gave. The table is the WAI-ARIA grid (one tab stop, arrows, Home / End, Ctrl+Home / End, Page Up / Down, Enter opens
- * the case, Escape closes it). Standard puts the header on a gray tray above a white card; Clean is one white card with
- * hairline dividers and caption-style column heads. Wide, the open case sits beside the table; narrow, below it.
+ * the case, Escape closes it). One white card with
+ * hairline dividers
+ and caption-style column heads. Wide, the open case sits beside the table; narrow, below it.
  *
  *   <tc-evaluation-dataset-editor heading="Support replies" .value=${{ cases }} .versions=${[v3]} compare="v3"></tc-evaluation-dataset-editor>
  *
@@ -1261,8 +1262,8 @@ export class TcEvaluationDatasetEditor extends TcElement {
   -webkit-font-smoothing: antialiased;
   container: ui-eds / inline-size;
 }
-/* Clean: no tray – one white card with hairline dividers */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="eds"] {
+/* No tray – one white card with hairline dividers */
+[data-ui="eds"] {
   --tc-evaluation-dataset-editor-row: 38px;
   padding: 0;
   border-radius: var(--tc-card-radius);
@@ -1278,12 +1279,12 @@ export class TcEvaluationDatasetEditor extends TcElement {
 [data-ui="eds"] button:disabled { cursor: not-allowed; opacity: 0.5; }
 .ui-eds__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ui-eds__glyph { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *) .ui-eds__glyph { stroke-width: 1.4; }
+.ui-eds__glyph { stroke-width: 1.4; }
 .ui-eds__muted { color: var(--tc-text-muted); }
 .ui-eds__input-text .ui-eds__muted { color: var(--tc-text-secondary); font-style: italic; }
 .ui-eds__small { font-size: var(--tc-font-size-sm); }
 
-/* ----- The header (cardHead): on the tray in Standard, the card's first row in Clean; problems and the set's actions at
+/* ----- The header (cardHead): the card's first row; problems and the set's actions at
    its right ----- */
 .ui-eds__summary { font-variant-numeric: tabular-nums; }
 .ui-eds__status { display: inline-flex; flex: none; align-items: center; height: var(--tc-pill-h); padding: 0 var(--tc-pill-px); border-radius: var(--tc-pill-radius); font-size: var(--tc-pill-font-size); font-weight: var(--tc-pill-font-weight); white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -1300,7 +1301,7 @@ export class TcEvaluationDatasetEditor extends TcElement {
 
 /* ----- The card ----- */
 .ui-eds__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-eds__card { border-top: var(--tc-hairline) solid var(--tc-divider); border-radius: 0 0 var(--tc-card-radius) var(--tc-card-radius); background: none; box-shadow: none; }
+.ui-eds__card { border-top: var(--tc-hairline) solid var(--tc-divider); border-radius: 0 0 var(--tc-card-radius) var(--tc-card-radius); background: none; box-shadow: none; }
 
 /* ----- Splits: a stacked bar and its legend ----- */
 .ui-eds__splits { display: grid; gap: var(--tc-space-2-5); padding: var(--tc-space-3-5) var(--tc-space-3-5) var(--tc-space-3); border-bottom: var(--tc-hairline) solid var(--tc-divider); }
@@ -1309,7 +1310,7 @@ export class TcEvaluationDatasetEditor extends TcElement {
 .ui-eds__legend { display: flex; flex-wrap: wrap; gap: var(--tc-space-1) var(--tc-space-4); }
 .ui-eds__split { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); font-size: var(--tc-font-size-sm); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .ui-eds__swatch, .ui-eds__dot { flex: none; width: 8px; height: 8px; border-radius: var(--tc-radius-2xs); }
-:where([data-look="clean"], [data-look="clean"] *) :is(.ui-eds__swatch, .ui-eds__dot) { border-radius: 50%; }
+:is(.ui-eds__swatch, .ui-eds__dot) { border-radius: 50%; }
 .ui-eds__split-label { color: var(--tc-text-secondary); }
 .ui-eds__split-n { color: var(--tc-text-primary); font-weight: var(--tc-font-weight-medium); }
 .ui-eds__split-pct { color: var(--tc-text-muted); }
@@ -1352,13 +1353,13 @@ export class TcEvaluationDatasetEditor extends TcElement {
 .ui-eds__grid { position: relative; max-height: var(--tc-evaluation-dataset-editor-max); overflow: auto; overscroll-behavior: contain; overflow-anchor: none; outline: none; }
 .ui-eds__grid:focus-visible:not(:has([data-active])) { outline: var(--tc-focus-outline); outline-offset: calc(-1 * var(--tc-focus-ring-width)); }
 .ui-eds__head { position: sticky; top: 0; z-index: 1; background: var(--tc-surface-on-tray); }
-:where([data-look="clean"], [data-look="clean"] *).ui-eds__head { background: var(--tc-surface-raised); }
+.ui-eds__head { background: var(--tc-surface-raised); }
 .ui-eds__row { display: grid; grid-template-columns: var(--tc-evaluation-dataset-editor-columns); align-items: center; height: var(--tc-evaluation-dataset-editor-row); border-bottom: var(--tc-hairline) solid var(--tc-border-subtle); }
 .ui-eds__head .ui-eds__row { height: 32px; border-bottom-color: var(--tc-divider); color: var(--tc-text-muted); font-size: var(--tc-font-size-xs); font-weight: var(--tc-font-weight-medium); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-eds__head .ui-eds__row { font-size: var(--tc-caption-font-size); font-weight: var(--tc-caption-font-weight); letter-spacing: var(--tc-caption-tracking); text-transform: var(--tc-caption-transform); color: var(--tc-caption-color); }
+.ui-eds__head .ui-eds__row { font-size: var(--tc-caption-font-size); font-weight: var(--tc-caption-font-weight); letter-spacing: var(--tc-caption-tracking); text-transform: var(--tc-caption-transform); color: var(--tc-caption-color); }
 .ui-eds__rows .ui-eds__row:hover { background: var(--tc-fill-subtle); }
 .ui-eds__row[data-open] { background: var(--tc-fill-selected); }
-:where([data-look="clean"], [data-look="clean"] *).ui-eds__row[data-open] { background: var(--tc-accent-subtle); }
+.ui-eds__row[data-open] { background: var(--tc-accent-subtle); }
 .ui-eds__cell { display: flex; align-items: center; gap: var(--tc-space-1-5); min-width: 0; height: 100%; padding: 0 var(--tc-space-2); overflow: hidden; white-space: nowrap; cursor: pointer; }
 .ui-eds__cell.ui-eds__case { padding-left: var(--tc-space-3-5); }
 .ui-eds__head .ui-eds__cell { cursor: default; }
@@ -1370,7 +1371,7 @@ export class TcEvaluationDatasetEditor extends TcElement {
 .ui-eds__chips-row, .ui-eds__case-tags { display: flex; gap: var(--tc-space-1); min-width: 0; overflow: hidden; }
 .ui-eds__case-tags { display: none; }
 .ui-eds__tag { flex: none; max-width: 72px; height: var(--tc-pill-h); padding: 0 var(--tc-space-1-5); overflow: hidden; border-radius: var(--tc-radius-xs); background: var(--tc-fill-subtle); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); color: var(--tc-text-secondary); font-size: var(--tc-font-size-xs); line-height: var(--tc-pill-h); white-space: nowrap; text-overflow: ellipsis; }
-:where([data-look="clean"], [data-look="clean"] *).ui-eds__tag { border-radius: var(--tc-pill-radius); box-shadow: none; }
+.ui-eds__tag { border-radius: var(--tc-pill-radius); box-shadow: none; }
 .ui-eds__tag[data-more] { color: var(--tc-text-muted); }
 .ui-eds__read-meta .ui-eds__tag { max-width: none; }
 
@@ -1393,7 +1394,7 @@ export class TcEvaluationDatasetEditor extends TcElement {
 .ui-eds__row[data-from-run] { box-shadow: inset 2px 0 0 var(--tc-accent); }
 .ui-eds__flag { display: inline-grid; flex: none; place-items: center; }
 .ui-eds__alert { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
-:where([data-look="clean"], [data-look="clean"] *) .ui-eds__alert { stroke-width: 1.4; }
+.ui-eds__alert { stroke-width: 1.4; }
 .ui-eds__flag[data-level="error"] { color: var(--tc-status-danger-fg); }
 .ui-eds__flag[data-level="warning"] { color: var(--tc-status-warning-fg); }
 
@@ -1408,7 +1409,7 @@ export class TcEvaluationDatasetEditor extends TcElement {
 .ui-eds__detail-head .ui-eds__icon-btn { margin: calc(-1 * var(--tc-space-1)) calc(-1 * var(--tc-space-1-5)) calc(-1 * var(--tc-space-1)) 0; }
 .ui-eds__field { display: grid; gap: var(--tc-space-1-5); min-width: 0; }
 .ui-eds__label { color: var(--tc-text-secondary); font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-medium); }
-:where([data-look="clean"], [data-look="clean"] *).ui-eds__label { font-size: var(--tc-caption-font-size); font-weight: var(--tc-caption-font-weight); letter-spacing: var(--tc-caption-tracking); text-transform: var(--tc-caption-transform); color: var(--tc-caption-color); }
+.ui-eds__label { font-size: var(--tc-caption-font-size); font-weight: var(--tc-caption-font-weight); letter-spacing: var(--tc-caption-tracking); text-transform: var(--tc-caption-transform); color: var(--tc-caption-color); }
 .ui-eds__opt-hint { color: var(--tc-text-muted); font-weight: var(--tc-font-weight-regular); text-transform: none; letter-spacing: var(--tc-tracking-normal); }
 /* The field recipe at control height */
 .ui-eds__input { width: 100%; min-width: 0; height: var(--tc-field-h); margin: 0; padding: 0 var(--tc-field-px); border: 0; border-radius: var(--tc-field-radius); outline: 0; background: var(--tc-field-bg); box-shadow: var(--tc-field-shadow); color: var(--tc-text-primary); font: inherit; font-size: var(--tc-field-font-size); transition: box-shadow var(--tc-duration-fast) var(--tc-ease-standard); }
@@ -1449,7 +1450,7 @@ textarea.ui-eds__input { height: auto; min-height: 60px; max-height: 240px; fiel
 .ui-eds__radio { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); height: var(--tc-control-h-sm); padding: 0 var(--tc-space-2-5); border-radius: var(--tc-control-radius-sm); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); color: var(--tc-text-secondary); font-size: var(--tc-control-font-size); font-weight: var(--tc-control-font-weight); }
 [data-ui="eds"] .ui-eds__radio:hover:not(:disabled) { background: var(--tc-fill-hover); }
 [data-ui="eds"] .ui-eds__radio[aria-checked="true"] { background: var(--tc-fill-selected); box-shadow: inset 0 0 0 1px var(--tc-border-strong); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-eds__radio[aria-checked="true"] { background: var(--tc-accent-subtle); box-shadow: inset 0 0 0 1px var(--tc-border-selected); color: var(--tc-accent-text); }
+.ui-eds__radio[aria-checked="true"] { background: var(--tc-accent-subtle); box-shadow: inset 0 0 0 1px var(--tc-border-selected); color: var(--tc-accent-text); }
 .ui-eds__issues { display: grid; gap: var(--tc-space-1); }
 .ui-eds__issue { display: flex; align-items: flex-start; gap: var(--tc-space-1-5); font-size: var(--tc-font-size-sm); }
 .ui-eds__issue .ui-eds__alert { margin-top: var(--tc-space-0-5); }
@@ -1482,7 +1483,7 @@ textarea.ui-eds__input { height: auto; min-height: 60px; max-height: 240px; fiel
 .ui-eds__read:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-eds__read-side { display: grid; align-content: start; gap: var(--tc-space-1-5); min-width: 0; }
 .ui-eds__prompt { margin: 0; padding: var(--tc-space-2-5) var(--tc-space-3); border-radius: var(--tc-radius-md); background: var(--tc-surface-well); box-shadow: inset 2px 0 0 var(--tc-border-strong); color: var(--tc-text-primary); line-height: var(--tc-line-height-relaxed); white-space: pre-wrap; overflow-wrap: anywhere; }
-:where([data-look="clean"], [data-look="clean"] *).ui-eds__prompt { box-shadow: inset 2px 0 0 var(--tc-accent); }
+.ui-eds__prompt { box-shadow: inset 2px 0 0 var(--tc-accent); }
 .ui-eds__prompt[data-empty] { color: var(--tc-text-muted); font-style: italic; }
 .ui-eds__read-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-1); padding-top: var(--tc-space-0-5); }
 .ui-eds__rules { display: grid; gap: var(--tc-space-1); }

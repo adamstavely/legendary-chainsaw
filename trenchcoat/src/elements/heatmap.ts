@@ -24,7 +24,7 @@ import { heatClockCss, heatClocks } from "./internal/heatmap-layouts";
  *   · narrow, the cells keep their size and the grid scrolls sideways under the row labels
  *   · `layout="clock"`: a clock per row, its 24 columns as hours on an AM and a PM ring (internal/heatmap-clock); the
  *     same grid, Page Up / Down swap AM and PM
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-heatmap heading="Instrument use" unit="%" .rows=${["Mon", …]} .columns=${["08:00", …]} .values=${[[…], …]}></tc-heatmap>
  */
@@ -688,25 +688,8 @@ export class TcHeatmap extends TcElement {
   }
 
   static override css = heatClockCss("heat") + /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="heat"] {
-  position: relative;
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="heat"] {
+/* One quiet white card */
+[data-ui="heat"] {
   position: relative;
   display: block;
   box-sizing: border-box;
@@ -726,15 +709,13 @@ export class TcHeatmap extends TcElement {
 }
 /* The inks (high, and low for a diverging scale), the empty track, a cell's size and the row labels' width – override any of them on the element */
 [data-ui="heat"] { --tc-heat-ink: var(--tc-chart-1); --tc-heat-ink-low: var(--tc-chart-3); --tc-heat-track: var(--tc-fill-default); --tc-heat-cell-w: 32px; --tc-heat-cell-h: 28px; --tc-heat-label: 88px; --tc-heat-gap: 2px; }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="heat"] { --tc-heat-bg: var(--tc-surface-on-tray); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="heat"] { --tc-heat-bg: var(--tc-surface-raised); }
+[data-ui="heat"] { --tc-heat-bg: var(--tc-surface-raised); }
 [data-ui="heat"] *, [data-ui="heat"] *::before, [data-ui="heat"] *::after { box-sizing: border-box; }
 [data-ui="heat"] p { margin: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-heat__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-heat__toggle[aria-pressed="true"] { background: var(--tc-surface-inverse); color: var(--tc-text-on-inverse); box-shadow: none; }
 /* ----- The grid: cells keep their size, and narrow it scrolls under the row labels ----- */
 .ui-heat__scroll { overflow-x: auto; padding: var(--tc-space-4) var(--tc-space-4) var(--tc-space-2) 0; scrollbar-width: thin; }
-:where([data-look="clean"], [data-look="clean"] *).ui-heat__scroll { padding-top: var(--tc-space-2); }
+.ui-heat__scroll { padding-top: var(--tc-space-2); }
 .ui-heat__grid { width: 100%; min-width: calc(var(--tc-heat-label) + var(--tc-space-4) + var(--n) * (var(--tc-heat-cell-w) + var(--tc-heat-gap))); table-layout: fixed; border-collapse: separate; border-spacing: var(--tc-heat-gap); }
 .ui-heat__grid th, .ui-heat__grid td { padding: 0; font-weight: inherit; }
 .ui-heat__corner, .ui-heat__rowhead { position: sticky; left: 0; z-index: 1; width: calc(var(--tc-heat-label) + var(--tc-space-4)); padding-left: var(--tc-space-4) !important; padding-right: var(--tc-space-2) !important; background: var(--tc-heat-bg); box-shadow: 0 0 0 var(--tc-heat-gap) var(--tc-heat-bg); }

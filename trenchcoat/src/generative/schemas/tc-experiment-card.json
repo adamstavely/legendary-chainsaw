@@ -61,7 +61,7 @@
     },
     "open": {
       "type": "boolean",
-      "description": "Whether the card is unfolded, showing the metric switch, the variants and the tray"
+      "description": "Whether the card is unfolded, showing the metric switch, the variants and the last row"
     }
   },
   "additionalProperties": false,

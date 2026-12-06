@@ -34,12 +34,11 @@ the score and the comment as one event. Then a thank-you replaces the question, 
 5. **Follow-up** `.ui-ssv__more` – the follow-up question and its textarea, Skip and Submit
 6. **Thank-you** `.ui-ssv__done` – the thanks, the answer given and “Change answer”
 
-## Looks
+## Appearance
 
-Standard puts the heading on a gray tray and the question on a white card inside it. Clean is one white card with the
-heading as its first row. Narrow (under 440 px), the NPS row wraps to 0–5 and 6–10 and the bands become a line of
-words. The band colours are component tokens: `--tc-ssv-band-detractor`, `--tc-ssv-band-passive` and
-`--tc-ssv-band-promoter`.
+One white card with the heading as its first row. Narrow (under 440 px), the NPS row wraps to 0–5 and 6–10 and the
+bands become a line of words. The band colours are component tokens: `--tc-ssv-band-detractor`,
+`--tc-ssv-band-passive` and `--tc-ssv-band-promoter`.
 
 ## Keyboard
 

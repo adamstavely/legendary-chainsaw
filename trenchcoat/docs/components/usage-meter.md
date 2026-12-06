@@ -9,7 +9,7 @@
 Plan usage and AI credits – a stacked credits meter by category, daily sparkline, limits and a button that speaks up near the limit
 
 - **Element:** `<tc-usage-meter>`
-- **Size:** 15.3 KB gzip · 57.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.3 KB gzip · 48.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -57,12 +57,10 @@ card warns with an amber dot and “Running low”; at 100% it says “Limit rea
 6. **Limits** `.ui-um__limits` – thin meters for seats, storage, projects
 7. **Button** `.ui-um__action` – “Upgrade”, or “Add credits” near and at the limit
 
-## Looks
+## Appearance
 
-Standard sets a white card on the gray tray, with what's left and the button on the tray below it; the categories
-are shades of blue, then grays. Clean is one white card with hairline shadows: what's left and the button sit in its
-last row, and the categories are tints of the accent blue. Both have the same parts and keys; `layout="wide"` uses the
-full width and two columns from 640 px.
+One white card with hairline shadows: what's left and the button sit in its last row, and the categories are tints of
+the accent blue. `layout="wide"` uses the full width and two columns from 640 px.
 
 ## Usage
 
@@ -206,7 +204,6 @@ export class UsageMeterExample {
 | `warnAt` | `warn-at` | `number` | `0.8` | Share from which the meter warns (0–1) |
 | `upgradeLabel` | `upgrade-label` | `string` | `"Upgrade"` | Button text while there is room left |
 | `topUpLabel` | `top-up-label` | `string` | `"Add credits"` | Button text near and at the limit |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -220,18 +217,18 @@ export class UsageMeterExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-usage-meter-series-1` | `light-dark(rgba(0, 96, 226, 0.765), #4d8dff)` | standard, clean |
-| `--tc-usage-meter-series-2` | `light-dark(rgba(0, 96, 226, 0.5), rgba(77, 141, 255, 0.62))` | standard, clean |
-| `--tc-usage-meter-series-3` | `light-dark(rgba(0, 96, 226, 0.3), rgba(77, 141, 255, 0.4))` | standard, clean |
-| `--tc-usage-meter-series-4` | `light-dark(rgba(0, 96, 226, 0.16), rgba(77, 141, 255, 0.22))` | standard, clean |
-| `--tc-usage-meter-series-5` | `light-dark(rgba(0, 0, 0, 0.14), rgba(255, 255, 255, 0.16))` | standard, clean |
-| `--tc-usage-meter-spark` | `var(--tc-fill-strong)` | standard, clean |
+| Custom property | Value |
+| --- | --- |
+| `--tc-usage-meter-series-1` | `light-dark(rgba(0, 96, 226, 0.765), #4d8dff)` |
+| `--tc-usage-meter-series-2` | `light-dark(rgba(0, 96, 226, 0.5), rgba(77, 141, 255, 0.62))` |
+| `--tc-usage-meter-series-3` | `light-dark(rgba(0, 96, 226, 0.3), rgba(77, 141, 255, 0.4))` |
+| `--tc-usage-meter-series-4` | `light-dark(rgba(0, 96, 226, 0.16), rgba(77, 141, 255, 0.22))` |
+| `--tc-usage-meter-series-5` | `light-dark(rgba(0, 0, 0, 0.14), rgba(255, 255, 255, 0.16))` |
+| `--tc-usage-meter-spark` | `var(--tc-fill-strong)` |
 
-#### Design tokens it reads (107)
+#### Design tokens it reads (99)
 
-`--tc-accent`, `--tc-action-primary-bg`, `--tc-action-primary-bg-active`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-lg`, `--tc-control-h-md`, `--tc-control-px-md`, `--tc-control-radius-lg`, `--tc-control-radius-md`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-moderate`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-duration-slowest`, `--tc-ease-move`, `--tc-ease-spring`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-hover`, `--tc-fill-strong`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-3xl`, `--tc-font-size-4xl`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-line-height-display`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-meter-fill`, `--tc-meter-h`, `--tc-meter-h-hero`, `--tc-meter-radius`, `--tc-meter-track`, `--tc-pill-font-size-lg`, `--tc-pill-font-weight`, `--tc-pill-h-lg`, `--tc-pill-px-lg`, `--tc-pill-radius`, `--tc-radius-2xs`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-seg-pad`, `--tc-seg-thumb-bg`, `--tc-seg-thumb-shadow`, `--tc-seg-track-bg`, `--tc-seg-track-radius`, `--tc-shadow-overlay`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-10`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-4-5`, `--tc-space-5`, `--tc-space-6`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-status-warning-solid`, `--tc-surface-overlay`, `--tc-surface-raised`, `--tc-surface-sunken`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tracking-snug`, `--tc-tracking-tight`, `--tc-tray-inset`, `--tc-tray-radius`, `--tc-usage-meter-tip-x`
+`--tc-accent`, `--tc-action-primary-bg`, `--tc-action-primary-bg-active`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-lg`, `--tc-control-h-md`, `--tc-control-px-md`, `--tc-control-radius-lg`, `--tc-control-radius-md`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-moderate`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-duration-slowest`, `--tc-ease-move`, `--tc-ease-spring`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-strong`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-3xl`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-line-height-display`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-meter-fill`, `--tc-meter-h`, `--tc-meter-h-hero`, `--tc-meter-radius`, `--tc-meter-track`, `--tc-pill-font-size-lg`, `--tc-pill-font-weight`, `--tc-pill-h-lg`, `--tc-pill-px-lg`, `--tc-pill-radius`, `--tc-radius-2xs`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-seg-pad`, `--tc-seg-thumb-bg`, `--tc-seg-thumb-shadow`, `--tc-seg-track-bg`, `--tc-seg-track-radius`, `--tc-shadow-overlay`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-10`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-4-5`, `--tc-space-5`, `--tc-space-6`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-status-warning-solid`, `--tc-surface-overlay`, `--tc-surface-raised`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tracking-snug`, `--tc-usage-meter-tip-x`
 
 ## Frameworks
 
@@ -424,7 +421,7 @@ the limit” or “at the limit”; an unlimited one is an image named like “P
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -445,7 +442,7 @@ the limit” or “at the limit”; an unlimited one is an image named like “P
 | Feature | Chrome / Edge | Firefox | Safari | iOS | Used in | Why |
 | --- | --- | --- | --- | --- | --- | --- |
 | light-dark() | 123 | 120 | 17.5 | 17.5 | itself, tokens.css | Every colour token is a light / dark pair; without it no colour token resolves. |
-| color-mix() | 111 | 113 | 16.2 | 16.2 | itself, tokens.css | Tints and washes mixed from the tokens. |
+| color-mix() | 111 | 113 | 16.2 | 16.2 | tokens.css | Tints and washes mixed from the tokens. |
 | Container size queries | 105 | 110 | 16 | 16 | itself | Components adapt to the width they're given, not the window's. |
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit | Focus rings for keyboard users. |
 | :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
@@ -469,19 +466,18 @@ the limit” or “at the limit”; an unlimited one is an image named like “P
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 47.1 KB | 12.5 KB |
-| Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 40.3 KB | 11.8 KB |
+| Lit · the library every element is built on, the parts it uses | 18.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/meter` · Shared Trenchcoat code | 0.7 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
 | `src/internal/ease.ts` · Dependency | 0.0 KB | – |
-| **Added to a page that already has Lit** | **57.2 KB** | **15.4 KB** |
-| With Lit – the first component on a page | 79.7 KB | 22.9 KB |
+| **Added to a page that already has Lit** | **48.9 KB** | **14.3 KB** |
+| With Lit – the first component on a page | 68.0 KB | 20.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -489,15 +485,15 @@ the limit” or “at the limit”; an unlimited one is an image named like “P
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.6 ms** | the gallery demo's data, 149 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of daily replaced |
-| First on the page | 10 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.4 ms | daily: first render, 289 nodes; update 0.4 ms |
-| 1,000 items | 15 ms | daily: first render, 2,089 nodes; update 1.5 ms |
+| First render | **2.5 ms** | the gallery demo's data, 149 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of daily replaced |
+| First on the page | 20 ms | default properties; includes adding its CSS to the document |
+| 100 items | 6.7 ms | daily: first render, 289 nodes; update 0.8 ms |
+| 1,000 items | 37 ms | daily: first render, 2,089 nodes; update 3.2 ms |
 
-1,000 items of daily: 15 ms, 2,089 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of daily: 37 ms, 2,089 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 7 React commits (clean), 7 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

@@ -10,7 +10,6 @@ import { flagGlyph, flagGlyphCss, type TeamFlag } from "./internal/team-flag";
  * opens a list of the team's flags, each with what it means, and No flag. The flags come from <tc-team-flag-editor>.
  * A file whose flag has since been removed says so, and keeps its value until someone picks again.
  * ↑ ↓ Home End move through the list, Enter or Space picks, Escape closes.
- * It's an inline control, the same in both looks except for the shared button and menu tokens.
  *
  *   <tc-team-flag-picker file-name="Q3 audit.pdf" .flags=${flags} value="review"></tc-team-flag-picker>
  */
@@ -199,8 +198,7 @@ export class TcTeamFlagPicker extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="tfp"],
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="tfp"] {
+[data-ui="tfp"] {
   display: inline-block;
   max-width: 100%;
   min-width: 0;

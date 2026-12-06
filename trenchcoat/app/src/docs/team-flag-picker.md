@@ -29,10 +29,9 @@ defines the flags in `team-flag-editor`.
 4. **Option** `.ui-tfp__option` – a flag's name and `.ui-tfp__meaning`, with `.ui-tfp__check` on the current one
 5. **Manage** `.ui-tfp__manage` – the link to the team's flags, with `manageable`
 
-## Looks
+## Appearance
 
-The same control in Standard and Clean, drawn from the shared secondary-button and menu tokens. A page can set
-`--tc-tfp-list-width`.
+Drawn from the shared secondary-button and menu tokens. A page can set `--tc-tfp-list-width`.
 
 ## Keyboard
 

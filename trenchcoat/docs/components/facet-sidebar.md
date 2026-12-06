@@ -9,7 +9,7 @@
 Filters beside search results, with counts – checkbox, radio, range and date facets that fold, the filters in use as removable chips with Clear all, Show more and a search box in long facets
 
 - **Element:** `<tc-facet-sidebar>`
-- **Size:** 13.7 KB gzip · 45.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.0 KB gzip · 42.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -42,9 +42,8 @@ the URL or a store.
 - **Long facets** – a facet listing more than 60 options (after "Show more") draws only the options near the
   viewport, with spacers holding the rest of the height, so thousands of options stay quick. ↑ / ↓ / Home / End reach
   any of them, drawn or not.
-- **Clean's chips** stay on one line – as many as fit, then "+N", which shows them all (wrapping) until pressed again.
-  Standard's chips wrap onto as many lines as they need.
-- **`hints`** – a row of key hints under the filters: in the tray in Standard, the card's last row in Clean.
+- **The chips** stay on one line – as many as fit, then "+N", which shows them all (wrapping) until pressed again.
+- **`hints`** – a row of key hints under the filters, as the card's last row.
 
 ### When to use
 
@@ -67,14 +66,13 @@ the URL or a store.
 4. **Option** `.ui-fct__option` – a checkbox or radio, its label and count
 5. **Range** `.ui-fct__range` – a track with two thumbs, and From and To fields
 6. **Show more** `.ui-fct__more` – the rest of a long facet
-7. **More chips** `.ui-fct__chip-more` – Clean: "+N", the chips that don't fit on the line
+7. **More chips** `.ui-fct__chip-more` – "+N", the chips that don't fit on the line
 8. **Hints** `.ui-fct__hints` – the optional row of key hints
 
-## Looks
+## Appearance
 
-Standard puts the header and Clear all on a gray tray above a white card; Clean is one white card. Picked boxes are
-filled (ink in Standard, accent in Clean) with a tick that draws itself, and a facet's badge says how many of its
-options are on. It's made for a sidebar about 280 px wide.
+One white card. Picked boxes are filled with the accent and a tick that draws itself, and a facet's badge says how
+many of its options are on. It's made for a sidebar about 280 px wide.
 
 A page can set `--tc-fct-thumb` (the range thumbs' size).
 
@@ -185,8 +183,7 @@ export class FacetSidebarExample {
 | `searchLabel` | `search-label` | `string \| undefined` | `undefined` | Shows a search box above the filters, labelled with this – "Search topics"; unset, there's none |
 | `query` | `query` | `string` | `""` | The search box's text. Changed by the user, firing tc-query-change |
 | `name` | `name` | `string` | `""` | Name for native form submission: hidden inputs named `name[facetId]` (see above); unset, nothing is submitted |
-| `hints` | `hints` | `boolean` | `false` | Show a row of keyboard hints under the filters (Standard: in the tray; Clean: the card's last row) |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
+| `hints` | `hints` | `boolean` | `false` | Show a row of keyboard hints under the filters (the card's last row) |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -454,13 +451,13 @@ Follows the WAI-ARIA [Disclosure pattern](https://www.w3.org/WAI/ARIA/apg/patter
 - Options are real checkboxes and radios named by their label and count.
 - Range thumbs are sliders: "Length, lowest", with the value and its unit ("5 pages").
 - Chips are a list; each × says what it removes. Changes are announced in a polite status line, and focus moves to
-  the next chip when one goes. Clean's "+N" says "Show 3 more:" and the chips it holds, and whether it's expanded.
+  the next chip when one goes. "+N" says "Show 3 more:" and the chips it holds, and whether it's expanded.
 - The key hints are hidden from screen readers; the keys are the controls' own.
 - The options' own boxes stay out of the form; only the hidden inputs `name` adds are submitted.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -504,17 +501,16 @@ Follows the WAI-ARIA [Disclosure pattern](https://www.w3.org/WAI/ARIA/apg/patter
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 16.5 KB | 6.1 KB |
-| Lit · the library every element is built on, the parts it uses | 19.7 KB | – |
-| `internal/facets` · Shared Trenchcoat code | 18.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 16.3 KB | 6.1 KB |
+| Lit · the library every element is built on, the parts it uses | 16.3 KB | – |
+| `internal/facets` · Shared Trenchcoat code | 17.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.9 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **45.6 KB** | **13.7 KB** |
-| With Lit – the first component on a page | 66.3 KB | 20.4 KB |
+| **Added to a page that already has Lit** | **42.9 KB** | **13.0 KB** |
+| With Lit – the first component on a page | 60.0 KB | 18.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -522,13 +518,13 @@ Follows the WAI-ARIA [Disclosure pattern](https://www.w3.org/WAI/ARIA/apg/patter
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.0 ms** | the gallery demo's data, 288 DOM nodes – to layout, median of 7 |
-| Typical update | **0.7 ms** | one item of facets replaced |
-| First on the page | 16 ms | default properties; includes adding its CSS to the document |
-| 100 items | 24 ms | facets: first render, 3,756 nodes; update 4.6 ms |
-| 1,000 items | 218 ms | facets: first render, 36,606 nodes; update 44 ms |
+| First render | **3.1 ms** | the gallery demo's data, 288 DOM nodes – to layout, median of 7 |
+| Typical update | **0.8 ms** | one item of facets replaced |
+| First on the page | 10 ms | default properties; includes adding its CSS to the document |
+| 100 items | 25 ms | facets: first render, 3,756 nodes; update 4.8 ms |
+| 1,000 items | 228 ms | facets: first render, 36,606 nodes; update 41 ms |
 
-1,000 items of facets: 218 ms. It renders every item, so a first render passes 50 ms (a long task) at about 230 items – page or filter longer lists.
+1,000 items of facets: 228 ms. It renders every item, so a first render passes 50 ms (a long task) at about 220 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

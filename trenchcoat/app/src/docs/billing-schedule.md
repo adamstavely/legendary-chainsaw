@@ -33,11 +33,10 @@ the minimum applies. It is a form field: with `name`, the schedule is submitted 
 5. **Add buttons** `.ui-bs__actions` – Add product (from the catalog), Add discount, Add minimum
 6. **Totals** `.ui-bs__totals` – the first invoice and the phase total
 
-## Looks
+## Appearance
 
-Standard sets the header and the totals on the gray tray around a white card that holds the form. Clean is one white
-card with hairline shadows: the header is its first row with the phase summary under it, and the totals are its last row, each
-with its own label.
+One white card with hairline shadows: the header is its first row with the phase summary under it, and the totals are
+its last row, each with its own label.
 
 ## Keyboard
 

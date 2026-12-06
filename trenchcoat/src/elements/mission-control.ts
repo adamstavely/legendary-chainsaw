@@ -15,7 +15,7 @@ const SPAN = 30 * 60_000;
  * chart of the period stacked by done, failed and needs you, with the totals in words; in the middle, the agents; on
  * the side, what needs you, in the library's Decision Inbox. One filter at the top – All, Running, Waiting, Failed –
  * applies to all three. Narrow, it stacks with what needs you first. A page section, not a card: the middle and the
- * inbox carry the look.
+ * inbox are cards.
  *
  * The middle has two views:
  * - `view="tree"` (default) – who runs under whom, in the library's Agent Tree, from `root`. The filter keeps the
@@ -128,7 +128,6 @@ export class TcMissionControl extends TcMissionBase {
     if (this.view === "lanes") return this.renderLanes(filter);
     const root = this.root ?? { id: "", name: "", task: "", status: "queued" };
     return html`<tc-agent-tree
-      look=${this.resolvedLook}
       heading=${this.l.agents}
       .root=${filterAgentTree(root, filter)}
       .now=${this.now}
@@ -144,7 +143,6 @@ export class TcMissionControl extends TcMissionBase {
     const ids = new Set(agents.map((a) => a.id));
     const tasks = (this.tasks ?? []).filter((t) => ids.has(t.agentId));
     return html`<tc-agent-lanes
-      look=${this.resolvedLook}
       heading=${this.l.agents}
       .agents=${agents}
       .tasks=${tasks}

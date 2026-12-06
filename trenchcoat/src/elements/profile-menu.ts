@@ -4,12 +4,11 @@ import { ifDefined } from "lit/directives/if-defined.js";
 import { repeat } from "lit/directives/repeat.js";
 import { styleMap } from "lit/directives/style-map.js";
 import { TcElement } from "./internal/base";
-import type { Look } from "./internal/look";
 
 /*
  * <tc-profile-menu> – the Lit port of src/components/profile-menu.tsx: an account card with the signed-in user, menu
- * actions and profile setup progress. Clean has no tray – one white menu card with hairline shadows, smaller rows and
- * thinner icons; the setup progress is its last row under a hairline instead of sitting in the tray.
+ * actions and profile setup progress. One white menu card with hairline shadows, smaller rows and
+ * thinner icons; the setup progress is its last row under a hairline.
  *
  *   <tc-profile-menu name="Ada" email="ada@example.com" .setup=${{ done: 2, total: 5, next: "Verify your email" }}>
  *   </tc-profile-menu>
@@ -50,7 +49,7 @@ export type ProfileSetup = {
 
 export type ProfileMenuIconName = "settings" | "language" | "docs" | "apps" | "logout" | "moon" | "sun" | "terms";
 
-/** The icons' shapes; the stroke follows the menu's look through --tc-profile-menu-icon-stroke */
+/** The icons' shapes; the stroke follows through --tc-profile-menu-icon-stroke */
 const iconShapes: Record<ProfileMenuIconName, string> = {
   settings:
     '<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle>',
@@ -83,8 +82,8 @@ export function profileMenuDefaultItems(): ProfileMenuItem[] {
 /** Default avatar: a person icon centered on a soft blue disc */
 const defaultAvatar = html`<svg viewBox="0 0 40 40" aria-hidden="true">${svg`<circle cx="20" cy="20" r="20" fill="currentColor" opacity="0.1"></circle><circle cx="20" cy="16" r="4.75" fill="currentColor"></circle><path d="M11.5 28.25c.9-4 4.3-6.75 8.5-6.75s7.6 2.75 8.5 6.75c.15.7-.4 1.25-1.1 1.25H12.6c-.7 0-1.25-.55-1.1-1.25Z" fill="currentColor"></path>`}</svg>`;
 
-const arrowIcon = (look: Look) =>
-  html`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=${look === "clean" ? "1.1" : "1.6"} stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${svg`<path d="M5 12h14M13 6l6 6-6 6"></path>`}</svg>`;
+const arrowIcon = () =>
+  html`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${svg`<path d="M5 12h14M13 6l6 6-6 6"></path>`}</svg>`;
 
 /**
  * An account card: the signed-in user, actions and profile setup progress.
@@ -160,8 +159,8 @@ export class TcProfileMenu extends TcElement {
     this.emit("tc-setup-continue", { next: setup.next ?? "" });
   }
 
-  /** Compact setup progress in the gray extension (Clean: the last row of the card) */
-  private renderSetup(setup: ProfileSetup, look: Look): TemplateResult {
+  /** Compact setup progress in the last row of the card */
+  private renderSetup(setup: ProfileSetup): TemplateResult {
     const { done, total, next } = setup;
     const ratio = total > 0 ? Math.min(1, Math.max(0, done / total)) : 0;
     const percent = Math.round(ratio * 100);
@@ -185,14 +184,13 @@ export class TcProfileMenu extends TcElement {
       ${open
         ? html`<button type="button" class="ui-pm__next" @click=${() => this.continueSetup(setup)}>
             <span class="ui-pm__next-label" title=${`Next: ${next}`}><span class="ui-pm__next-hint">Next:</span> ${next}</span>
-            ${arrowIcon(look)}
+            ${arrowIcon()}
           </button>`
         : nothing}
     </div>`;
   }
 
   protected override render() {
-    const look = this.resolvedLook;
     const items = this.items ?? (this.defaults ??= profileMenuDefaultItems());
     const setup = this.setup;
     return html`
@@ -222,30 +220,14 @@ export class TcProfileMenu extends TcElement {
             </button>`,
           )}
         </div>
-        ${setup && look === "clean" ? this.renderSetup(setup, look) : nothing}
+        ${setup ? this.renderSetup(setup) : nothing}
       </div>
-      ${setup && look !== "clean" ? this.renderSetup(setup, look) : nothing}
     `;
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="pm"] {
-  /* Stroke width of the menu icons */
-  --tc-profile-menu-icon-stroke: 1.5;
-  box-sizing: border-box;
-  width: 100%;
-  max-width: 320px;
-  /* Like the Chat Composer: the white menu card sits on a gray tray, the setup progress lives in the tray below */
-  background: var(--tc-surface-tray);
-  /* The gray tray frames the white card on every side */
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  font-family: var(--tc-font-sans);
-  color: var(--tc-text-primary);
-  -webkit-font-smoothing: antialiased;
-}
 /* Colors and motion as variables – override them on [data-ui="pm"] */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="pm"] {
+[data-ui="pm"] {
   /* Stroke width of the menu icons */
   --tc-profile-menu-icon-stroke: 1.1;
   /* Strokes are shadows: a 0.5px hairline plus a soft lift, like a popover */
@@ -261,39 +243,17 @@ export class TcProfileMenu extends TcElement {
   -webkit-font-smoothing: antialiased;
 }
 [data-ui="pm"] *, [data-ui="pm"] *::before, [data-ui="pm"] *::after { box-sizing: border-box; }
-:where([data-look="standard"], [data-look="standard"] *).ui-pm__card {
-  padding: var(--tc-space-4) var(--tc-space-2) var(--tc-space-2);
-  background: var(--tc-surface-on-tray);
-  border: 1px solid var(--tc-border-default);
-  border-radius: var(--tc-card-radius);
-  box-shadow: var(--tc-shadow-control);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-pm__user {
-  display: flex;
-  align-items: center;
-  gap: var(--tc-space-3-5);
-  padding: 0 var(--tc-space-2-5) var(--tc-space-3);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-pm__avatar {
-  flex: none;
-  width: 42px;
-  height: 42px;
-  overflow: hidden;
-  border-radius: var(--tc-radius-full);
-  color: var(--tc-accent);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-pm__avatar > * { display: block; width: 100%; height: 100%; object-fit: cover; }
-:where([data-look="clean"], [data-look="clean"] *):where([data-ui="pm"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
-:where([data-look="clean"], [data-look="clean"] *):where([data-ui="pm"]) svg { display: block; flex: none; }
+:where([data-ui="pm"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+:where([data-ui="pm"]) svg { display: block; flex: none; }
 /* One white menu card – the edge is a shadow, not a border */
-:where([data-look="clean"], [data-look="clean"] *).ui-pm__card {
+.ui-pm__card {
   padding: var(--tc-menu-padding);
   border-radius: var(--tc-menu-radius);
   background: var(--tc-menu-bg);
   box-shadow: var(--tc-menu-shadow);
 }
 /* The signed-in user, separated from the actions by a hairline */
-:where([data-look="clean"], [data-look="clean"] *).ui-pm__user {
+.ui-pm__user {
   display: flex;
   align-items: center;
   gap: var(--tc-space-2-5);
@@ -301,7 +261,7 @@ export class TcProfileMenu extends TcElement {
   padding: var(--tc-space-2) var(--tc-space-3) var(--tc-space-2-5);
   border-bottom: var(--tc-hairline) solid var(--tc-divider);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-pm__avatar {
+.ui-pm__avatar {
   flex: none;
   width: 32px;
   height: 32px;
@@ -309,54 +269,10 @@ export class TcProfileMenu extends TcElement {
   border-radius: var(--tc-radius-full);
   color: var(--tc-accent);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-pm__avatar > * { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ui-pm__avatar > * { display: block; width: 100%; height: 100%; object-fit: cover; }
 .ui-pm__who {
   display: grid;
   min-width: 0;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-pm__name {
-  overflow: hidden;
-  font-size: var(--tc-title-font-size);
-  font-weight: var(--tc-title-font-weight);
-  line-height: var(--tc-title-line-height);
-  letter-spacing: var(--tc-title-tracking);
-  color: var(--tc-title-color);
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-pm__email {
-  overflow: hidden;
-  font-size: var(--tc-subtitle-font-size);
-  line-height: var(--tc-subtitle-line-height);
-  color: var(--tc-subtitle-color);
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-pm__items {
-  display: grid;
-  gap: var(--tc-space-0-5);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-pm__item {
-  display: flex;
-  align-items: center;
-  gap: var(--tc-space-3);
-  width: 100%;
-  min-height: 36px;
-  margin: 0;
-  padding: 0 var(--tc-space-3);
-  border: 0;
-  border-radius: var(--tc-radius-xl);
-  background: transparent;
-  font: inherit;
-  text-align: left;
-  color: var(--tc-text-secondary);
-  cursor: pointer;
-  transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-pm__item:hover,
-:where([data-look="standard"], [data-look="standard"] *).ui-pm__item:focus-visible {
-  background: var(--tc-menu-item-hover);
-  color: var(--tc-text-primary);
 }
 /* Focus: the ring, not only the faint fill (2.4.7) */
 .ui-pm__item:focus-visible,
@@ -364,14 +280,14 @@ export class TcProfileMenu extends TcElement {
   outline: var(--tc-focus-outline);
   outline-offset: var(--tc-focus-ring-offset);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-pm__name {
+.ui-pm__name {
   overflow: hidden;
   font-weight: var(--tc-font-weight-medium);
   color: var(--tc-text-strong);
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-pm__email {
+.ui-pm__email {
   overflow: hidden;
   font-size: var(--tc-font-size-sm);
   line-height: var(--tc-line-height-tight);
@@ -380,8 +296,8 @@ export class TcProfileMenu extends TcElement {
   text-overflow: ellipsis;
 }
 /* Actions: quiet rows, a subtle fill on hover that fades out again */
-:where([data-look="clean"], [data-look="clean"] *).ui-pm__items { display: grid; gap: 0; }
-:where([data-look="clean"], [data-look="clean"] *).ui-pm__item {
+.ui-pm__items { display: grid; gap: 0; }
+.ui-pm__item {
   display: flex;
   align-items: center;
   gap: var(--tc-space-2-5);
@@ -392,8 +308,8 @@ export class TcProfileMenu extends TcElement {
   color: var(--tc-text-primary);
   transition: background-color var(--tc-duration-fast) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-pm__item:hover { background: var(--tc-menu-item-hover); transition-duration: var(--tc-duration-instant); }
-:where([data-look="clean"], [data-look="clean"] *).ui-pm__item:focus-visible { background: var(--tc-menu-item-hover); }
+.ui-pm__item:hover { background: var(--tc-menu-item-hover); transition-duration: var(--tc-duration-instant); }
+.ui-pm__item:focus-visible { background: var(--tc-menu-item-hover); }
 .ui-pm__item:active { background: var(--tc-fill-strong); }
 .ui-pm__icon {
   display: grid;
@@ -402,11 +318,9 @@ export class TcProfileMenu extends TcElement {
   color: var(--tc-icon-muted);
   transition: color var(--tc-duration-fast) var(--tc-ease-standard);
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-pm__icon { width: 20px; height: 20px; }
-:where([data-look="standard"], [data-look="standard"] *).ui-pm__icon svg { width: 20px; height: 20px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-pm__icon { width: 16px; height: 16px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-pm__icon svg { width: 16px; height: 16px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-pm__icon svg * { vector-effect: non-scaling-stroke; }
+.ui-pm__icon { width: 16px; height: 16px; }
+.ui-pm__icon svg { width: 16px; height: 16px; }
+.ui-pm__icon svg * { vector-effect: non-scaling-stroke; }
 .ui-pm__item:hover .ui-pm__icon,
 .ui-pm__item:focus-visible .ui-pm__icon { color: var(--tc-text-primary); }
 .ui-pm__label {
@@ -415,10 +329,6 @@ export class TcProfileMenu extends TcElement {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-pm__label {
-  font-size: var(--tc-font-size-lg);
-  line-height: var(--tc-line-height-normal);
 }
 /* The "New" tag: a pill in the rose tone */
 .ui-pm__badge {
@@ -458,25 +368,14 @@ export class TcProfileMenu extends TcElement {
   transition: transform var(--tc-duration-moderate) var(--tc-ease-move);
 }
 .ui-pm__item[aria-checked="true"] .ui-pm__switch > span { transform: translateX(calc(var(--tc-switch-w) - var(--tc-switch-h))); }
-/* Profile setup in the gray extension – kept to two short lines and a bar */
-:where([data-look="standard"], [data-look="standard"] *).ui-pm__setup {
-  padding: var(--tc-space-2-5) var(--tc-space-4-5) var(--tc-space-3);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-pm__setup-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-snug);
-}
 /* Profile setup: the last row of the card, under a hairline */
-:where([data-look="clean"], [data-look="clean"] *).ui-pm__setup {
+.ui-pm__setup {
   margin: var(--tc-space-1) -4px -4px;
   padding: var(--tc-space-2-5) var(--tc-space-3) var(--tc-space-3);
   border-top: var(--tc-hairline) solid var(--tc-divider);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-pm__setup:has(.ui-pm__next) { padding-bottom: var(--tc-space-1-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-pm__setup-head {
+.ui-pm__setup:has(.ui-pm__next) { padding-bottom: var(--tc-space-1-5); }
+.ui-pm__setup-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -496,8 +395,7 @@ export class TcProfileMenu extends TcElement {
   border-radius: var(--tc-meter-radius);
   background: var(--tc-meter-track);
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-pm__track { margin-top: var(--tc-space-2); }
-:where([data-look="clean"], [data-look="clean"] *).ui-pm__track { margin-top: var(--tc-space-2); }
+.ui-pm__track { margin-top: var(--tc-space-2); }
 .ui-pm__fill {
   display: block;
   height: 100%;
@@ -518,29 +416,11 @@ export class TcProfileMenu extends TcElement {
   color: var(--tc-text-primary);
   transition: background-color var(--tc-duration-fast) var(--tc-ease-standard);
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-pm__next {
-  min-height: 26px;
-  padding-block: var(--tc-space-1);
-  border: 0;
-  border-radius: var(--tc-radius-md);
-  background: transparent;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-pm__next:hover,
-:where([data-look="standard"], [data-look="standard"] *).ui-pm__next:focus-visible {
-  background: var(--tc-menu-item-hover);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-pm__next-label {
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-pm__next {
+.ui-pm__next {
   min-height: 28px;
   border-radius: var(--tc-radius-sm);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-pm__next:hover { background: var(--tc-fill-subtle); }
+.ui-pm__next:hover { background: var(--tc-fill-subtle); }
 .ui-pm__next-label {
   flex: 1;
   min-width: 0;
@@ -554,14 +434,13 @@ export class TcProfileMenu extends TcElement {
   color: var(--tc-icon-muted);
   transition: transform var(--tc-duration-base) var(--tc-ease-move), color var(--tc-duration-fast) var(--tc-ease-standard);
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-pm__next svg { width: 14px; height: 14px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-pm__next svg { width: 16px; height: 16px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-pm__next svg * { vector-effect: non-scaling-stroke; }
+.ui-pm__next svg { width: 16px; height: 16px; }
+.ui-pm__next svg * { vector-effect: non-scaling-stroke; }
 .ui-pm__next:hover svg { transform: translateX(2px); color: var(--tc-text-primary); }
 /* Touch screens: taller rows */
 @media (hover: none) and (pointer: coarse) {
-:where([data-look="clean"], [data-look="clean"] *).ui-pm__item { min-height: 40px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-pm__next { min-height: 36px; }
+.ui-pm__item { min-height: 40px; }
+.ui-pm__next { min-height: 36px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ui-pm__item, .ui-pm__icon, .ui-pm__fill, .ui-pm__next, .ui-pm__next svg, .ui-pm__switch, .ui-pm__switch > span { transition: none; }

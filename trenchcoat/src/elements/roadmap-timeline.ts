@@ -19,7 +19,7 @@ import { FocusRescueController } from "./internal/controllers";
  *     ← → move along a lane, ↑ ↓ to the nearest piece of work in the lane above or below, Home / End to a lane's ends;
  *     Enter or Space selects (tc-selected-change) and opens the details under the chart – dates, days, status,
  *     progress, what it waits for and what waits for it; Escape closes them
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-roadmap-timeline .lanes=${[{ id: "data", label: "Data platform" }]} .items=${[{ id: "a", lane: "data", label: "Ingest", start: "2027-01-11", end: "2027-03-05" }]}></tc-roadmap-timeline>
  */
@@ -496,7 +496,7 @@ export class TcRoadmapTimeline extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="clean"], [data-look="standard"] *, [data-look="clean"] *)[data-ui="rdm"] {
+[data-ui="rdm"] {
   --tc-rdm-row: ${ROW}px;
   --tc-rdm-lane-w: 168px;
   --tc-rdm-bar-h: 26px;
@@ -513,10 +513,8 @@ export class TcRoadmapTimeline extends TcElement {
   text-align: left;
   -webkit-font-smoothing: antialiased;
 }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="rdm"] { padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); }
-:where([data-look="standard"], [data-look="standard"] *).ui-rdm__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="rdm"] { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rdm__card { border-top: var(--tc-hairline) solid var(--tc-divider); }
+[data-ui="rdm"] { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+.ui-rdm__card { border-top: var(--tc-hairline) solid var(--tc-divider); }
 [data-ui="rdm"] *, [data-ui="rdm"] *::before, [data-ui="rdm"] *::after { box-sizing: border-box; }
 :where([data-ui="rdm"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 [data-ui="rdm"] :is(button, [tabindex]):focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
@@ -527,7 +525,6 @@ export class TcRoadmapTimeline extends TcElement {
 .ui-rdm__scale { display: inline-flex; flex: none; padding: var(--tc-seg-pad); border-radius: var(--tc-seg-track-radius); background: var(--tc-seg-track-bg); }
 .ui-rdm__scale-opt { height: calc(var(--tc-control-h-sm) - 2 * var(--tc-seg-pad)); padding: 0 var(--tc-space-2-5); border-radius: calc(var(--tc-seg-track-radius) - var(--tc-seg-pad)); font-size: var(--tc-font-size-sm); color: var(--tc-text-secondary); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-rdm__scale-opt[aria-pressed="true"] { background: var(--tc-seg-thumb-bg); box-shadow: var(--tc-seg-thumb-shadow); color: var(--tc-text-primary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-rdm__scale-opt[aria-pressed="true"] { font-weight: var(--tc-font-weight-strong); }
 /* ----- The chart: a sticky lane column and a track that scrolls ----- */
 .ui-rdm__scroll { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; }
 .ui-rdm__grid { position: relative; display: grid; width: calc(var(--tc-rdm-lane-w) + var(--rdm-w)); }
@@ -536,8 +533,7 @@ export class TcRoadmapTimeline extends TcElement {
 .ui-rdm__row--head { height: var(--tc-rdm-head-h); border-bottom: var(--tc-hairline) solid var(--tc-divider); }
 .ui-rdm__body > .ui-rdm__row + .ui-rdm__row { border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-rdm__lane { position: sticky; z-index: 3; left: 0; display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: 0 var(--tc-space-3) 0 var(--tc-space-4); background: inherit; box-shadow: var(--tc-hairline) 0 0 var(--tc-divider); }
-:where([data-look="standard"], [data-look="standard"] *) .ui-rdm__lane { background: var(--tc-surface-on-tray); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-rdm__lane { background: var(--tc-surface-raised); }
+.ui-rdm__lane { background: var(--tc-surface-raised); }
 .ui-rdm__lane--head { font-size: var(--tc-caption-font-size); font-weight: var(--tc-caption-font-weight); letter-spacing: var(--tc-caption-tracking); text-transform: var(--tc-caption-transform); color: var(--tc-caption-color); }
 .ui-rdm__lane-name { overflow: hidden; font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-snug); color: var(--tc-text-primary); text-overflow: ellipsis; white-space: nowrap; }
 .ui-rdm__lane-owner { overflow: hidden; font-size: var(--tc-font-size-xs); line-height: var(--tc-line-height-snug); color: var(--tc-text-muted); text-overflow: ellipsis; white-space: nowrap; }

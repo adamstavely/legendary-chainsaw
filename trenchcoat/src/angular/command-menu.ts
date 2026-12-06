@@ -75,10 +75,6 @@ export class CommandMenu {
   @Input() set inverse(v: TcCommandMenu["inverse"] | "" | "true" | "false") {
     this.#el.inverse = typeof v === "string" ? v !== "false" : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
-  @Input() set look(v: TcCommandMenu["look"]) {
-    this.#el.look = v;
-  }
   /**
    * The search text changes; detail `{ query }`. Cancelable: preventDefault() keeps the current text (controlled use)
    * Types $event; the element dispatches the event itself.

@@ -33,7 +33,7 @@
     },
     "undoFor": {
       "type": "number",
-      "description": "How long Undo stays on the tray (Clean: in the card's last row), in ms. It waits while the pointer or focus is on the tray and starts over after; `Infinity` keeps it until the next forget (WCAG 2.2.1)"
+      "description": "How long Undo stays in the card's last row, in ms. It waits while the pointer or focus is on the tray and starts over after; `Infinity` keeps it until the next forget (WCAG 2.2.1)"
     },
     "addedSource": {
       "type": "string",
@@ -65,6 +65,23 @@
     "hidePersonality": {
       "type": "boolean",
       "description": "Leaves out the Personality section"
+    },
+    "chatTitle": {
+      "type": "string",
+      "description": "The open chat's title, for “This chat” in scopes; set, scopes show"
+    },
+    "projectName": {
+      "type": "string",
+      "description": "The project's name, for “This project” in scopes; set, scopes show"
+    },
+    "scopeFilter": {
+      "type": "string",
+      "enum": [
+        "account",
+        "chat",
+        "project"
+      ],
+      "description": "The scope the list shows; null shows every memory"
     },
     "hideIcon": {
       "type": "boolean",
@@ -102,6 +119,10 @@
         "pending": {
           "type": "boolean",
           "description": "Picked up by the assistant on its own – it waits for the person's OK before it's kept"
+        },
+        "scope": {
+          "$ref": "#/definitions/MemoryScope",
+          "description": "Where it applies: this chat, this project or everywhere (\"account\", the default)"
         }
       },
       "required": [
@@ -110,6 +131,15 @@
         "category"
       ],
       "additionalProperties": false
+    },
+    "MemoryScope": {
+      "type": "string",
+      "enum": [
+        "account",
+        "chat",
+        "project"
+      ],
+      "description": "Where a memory applies: only in this chat, in this project, or everywhere (the account)"
     },
     "AssistantTone": {
       "type": "object",

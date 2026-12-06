@@ -9,7 +9,7 @@
 Pick a colour – a saturation and brightness square, hue and opacity sliders, HEX / RGB / CMYK fields that convert as you type, an eyedropper where the browser has one, swatches, Copy, and the previous colour one press away
 
 - **Element:** `<tc-color-picker>`
-- **Size:** 19.1 KB gzip · 71.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 17.4 KB gzip · 58.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -64,12 +64,12 @@ print tool's colour management.
 8. **Error** `.ui-clp__error` – what's wrong with what was typed
 9. **Swatches** `.ui-clp__swatches` – one `.ui-clp__swatch` per colour, the picked one ticked
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it. Clean is one white card with the header
-as its first row. The picker is at most `--tc-clp-max-w` (360 px) wide; below 300 px the square gets shorter and the
-fields wrap two to a row. Component tokens: `--tc-clp-area-h` (the square's height), `--tc-clp-thumb`,
-`--tc-clp-track-h`, `--tc-clp-chip` and `--tc-clp-check` (the checkerboard behind see-through colours).
+One white card with the header as its first row. The picker is at most `--tc-clp-max-w` (360 px) wide; below 300 px
+the square gets shorter and the fields wrap two to a row. Component tokens: `--tc-clp-area-h` (the square's height),
+`--tc-clp-thumb`, `--tc-clp-track-h`, `--tc-clp-chip` and `--tc-clp-check` (the checkerboard behind see-through
+colours).
 
 ## Usage
 
@@ -191,7 +191,6 @@ export class ColorPickerExample {
 | `disabled` | `disabled` | `boolean` | `false` | Nothing can be changed or focused except Copy |
 | `readonly` | `readonly` | `boolean` | `false` | The colour shows and can be copied, but not changed |
 | `labels` | – | `Partial<ColorPickerLabels>` | `{}` | The picker's words, merged over defaultColorPickerLabels |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -206,19 +205,19 @@ export class ColorPickerExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-clp-max-w` | `360px` | both |
-| `--tc-clp-area-h` | `176px` | both |
-| `--tc-clp-thumb` | `16px` | both |
-| `--tc-clp-track-h` | `12px` | both |
-| `--tc-clp-chip` | `40px` | both |
-| `--tc-clp-check` | `8px` | both |
-| `--tc-clp-ring` | `2px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-clp-max-w` | `360px` |
+| `--tc-clp-area-h` | `176px` |
+| `--tc-clp-thumb` | `16px` |
+| `--tc-clp-track-h` | `12px` |
+| `--tc-clp-chip` | `40px` |
+| `--tc-clp-check` | `8px` |
+| `--tc-clp-ring` | `2px` |
 
-#### Design tokens it reads (53)
+#### Design tokens it reads (50)
 
-`--tc-action-ghost-bg-hover`, `--tc-border-selected`, `--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-quick`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-h-sm`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-field-shadow-invalid`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-radius-full`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-shadow-color-strong`, `--tc-shadow-control`, `--tc-space-1`, `--tc-space-12`, `--tc-space-16`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-status-danger-fg`, `--tc-status-success-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-sunken`, `--tc-surface-tray`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-action-ghost-bg-hover`, `--tc-border-selected`, `--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-quick`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-h-sm`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-field-shadow-invalid`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-radius-full`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-shadow-color-strong`, `--tc-shadow-control`, `--tc-space-1`, `--tc-space-12`, `--tc-space-16`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-status-danger-fg`, `--tc-status-success-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-sunken`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`
 
 #### Functions
 
@@ -468,7 +467,7 @@ the new half an image with the colour's hex. Copy announces what it copied.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -520,18 +519,17 @@ the new half an image with the colour's hex. Copy announces what it copied.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 28.7 KB | 9.8 KB |
-| Lit · the library every element is built on, the parts it uses | 21.3 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 28.0 KB | 9.7 KB |
+| Lit · the library every element is built on, the parts it uses | 18.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.9 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.0 KB | – |
-| [segmented-control](segmented-control.md) · Element it renders | 32.3 KB | – |
-| **Added to a page that already has Lit** | **71.2 KB** | **19.2 KB** |
-| With Lit – the first component on a page | 93.5 KB | 26.6 KB |
+| [segmented-control](segmented-control.md) · Element it renders | 21.7 KB | – |
+| **Added to a page that already has Lit** | **58.4 KB** | **17.4 KB** |
+| With Lit – the first component on a page | 77.2 KB | 23.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -540,10 +538,10 @@ the new half an image with the colour's hex. Copy announces what it copied.
 | Measure | Time | Details |
 | --- | --- | --- |
 | First render | **1.3 ms** | the gallery demo's data, 63 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of swatches replaced |
-| First on the page | 15 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.3 ms | swatches: first render, 63 nodes; update 0.2 ms |
-| 1,000 items | 1.4 ms | swatches: first render, 63 nodes; update 0.2 ms |
+| Typical update | **0.3 ms** | one item of swatches replaced |
+| First on the page | 16 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.2 ms | swatches: first render, 63 nodes; update 0.1 ms |
+| 1,000 items | 1.3 ms | swatches: first render, 63 nodes; update 0.3 ms |
 
 What it renders doesn't grow with swatches (tested to 1,000 items).
 

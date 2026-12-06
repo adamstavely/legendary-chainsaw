@@ -33,12 +33,12 @@ export type ExperimentCardProps = Omit<
   /** Short text next to the status, e.g. "Day 9 of 14" */
   note?: string;
   /**
-   * The button that appears on the tray (Clean: in the last row) once a winner is picked. `label` gets the picked
-   * variant. `onClick` may return a promise: the button waits while it runs, and a rejection says so on the tray and
+   * The button that appears in the card's last row once a winner is picked. `label` gets the picked
+   * variant. `onClick` may return a promise: the button waits while it runs, and a rejection says so in the last row and
    * lets you try again
    */
   action?: { label: string | ((variant: ExperimentVariant) => string); onClick: (variant: ExperimentVariant) => void | Promise<unknown> };
-  /** Replaces the line on the tray (Clean: in the last row) while nothing is hovered or picked */
+  /** Replaces the line in the card's last row while nothing is hovered or picked */
   hint?: React.ReactNode;
   /** "hover" opens under the pointer (taps and the keyboard still toggle), "click" only on click */
   trigger?: "hover" | "click";

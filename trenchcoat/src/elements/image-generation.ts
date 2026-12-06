@@ -16,8 +16,7 @@ import { copyText, clamp } from "./internal/util";
  * done, the image cross-fades in. Failed shows why with Try again; cancelled offers Start again. Under the frame: the
  * prompt (two lines, Show more for a long one), the model and size, and the actions for the state – Cancel while it
  * works; Download, Regenerate and Copy prompt when it's done.
- * Standard: the header on a gray tray, the frame and prompt on a white card, the actions on the tray below. Clean: one
- * white card, the header its first row and the actions its last.
+ * One white card, the header its first row and the actions its last.
  *
  *   <tc-image-generation heading="Report cover" prompt="…" status="generating" progress="0.4" step="12" steps="30"></tc-image-generation>
  *
@@ -432,7 +431,6 @@ export class TcImageGeneration extends TcElement {
   }
 
   protected override render() {
-    const clean = this.resolvedLook === "clean";
     const head = cardHead({
       // Lucide "image"
       icon: svg`<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/>`,
@@ -444,7 +442,7 @@ export class TcImageGeneration extends TcElement {
     const foot = this.renderActions();
     return html`
       <div class="ui-igen__root" role="group" aria-labelledby=${`${this.uid}-title`}>
-        ${clean ? html`<div class="ui-igen__card">${head}${body}${foot}</div>` : html`${head}<div class="ui-igen__card">${body}</div>${foot}`}
+        ${html`<div class="ui-igen__card">${head}${body}${foot}</div>`}
       </div>
       <span class="ui-igen__sr" role="status">${this.said}</span>
     `;
@@ -471,33 +469,23 @@ export class TcImageGeneration extends TcElement {
   text-align: left;
   -webkit-font-smoothing: antialiased;
 }
-/* Standard: a gray tray – the header on it, the white card, the actions below */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="igen"] {
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  color: var(--tc-text-secondary);
-}
-/* Clean: one white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="igen"] { --tc-image-generation-bar: 2px; color: var(--tc-text-primary); }
+/* One white card */
+[data-ui="igen"] { --tc-image-generation-bar: 2px; color: var(--tc-text-primary); }
 [data-ui="igen"] *, [data-ui="igen"] *::before, [data-ui="igen"] *::after { box-sizing: border-box; }
 :where([data-ui="igen"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 :where([data-ui="igen"]) svg { display: block; flex: none; }
 [data-ui="igen"] button:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-igen__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ui-igen__glyph { width: var(--tc-image-generation-glyph); height: var(--tc-image-generation-glyph); fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *).ui-igen__glyph { stroke-width: 1.5; }
-:where([data-look="standard"], [data-look="standard"] *).ui-igen__card { min-width: 0; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-igen__card { min-width: 0; overflow: hidden; border-radius: var(--tc-radius-lg); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); }
+.ui-igen__glyph { stroke-width: 1.5; }
+.ui-igen__card { min-width: 0; overflow: hidden; border-radius: var(--tc-radius-lg); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); }
 /* The header's aside: where the job is */
 .ui-igen__aside { font-size: var(--tc-font-size-sm); font-variant-numeric: tabular-nums; color: var(--tc-text-muted); white-space: nowrap; }
 .ui-igen__aside[data-status="done"] { color: var(--tc-status-success-fg); }
 .ui-igen__aside[data-status="failed"] { color: var(--tc-status-danger-fg); }
-/* ----- The frame: the image's shape from the start ----- */
-:where([data-look="standard"], [data-look="standard"] *).ui-igen__body { display: grid; gap: var(--tc-space-3); padding: var(--tc-space-2); }
-:where([data-look="clean"], [data-look="clean"] *).ui-igen__body { display: grid; gap: var(--tc-space-3); padding: 0 var(--tc-space-3) var(--tc-space-1); }
+.ui-igen__body { display: grid; gap: var(--tc-space-3); padding: 0 var(--tc-space-3) var(--tc-space-1); }
 .ui-igen__frame { position: relative; display: grid; place-items: center; aspect-ratio: var(--tc-igen-ratio, 1 / 1); overflow: hidden; isolation: isolate; border-radius: var(--tc-radius-lg); background: var(--tc-surface-well); }
-:where([data-look="clean"], [data-look="clean"] *).ui-igen__frame { border-radius: var(--tc-radius-md); }
+.ui-igen__frame { border-radius: var(--tc-radius-md); }
 .ui-igen__frame::after { content: ""; position: absolute; inset: 0; z-index: 3; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--tc-border-subtle); pointer-events: none; }
 /* The field: a preview blurred by what's left, or soft colour; the grain clears as it resolves */
 .ui-igen__field { position: absolute; inset: 0; overflow: hidden; }
@@ -530,7 +518,7 @@ export class TcImageGeneration extends TcElement {
 /* The bar along the bottom edge */
 .ui-igen__bar { position: absolute; z-index: 2; left: var(--tc-space-3); right: var(--tc-space-3); bottom: var(--tc-space-3); height: var(--tc-image-generation-bar); overflow: hidden; border-radius: var(--tc-radius-full); background: var(--tc-surface-overlay); }
 .ui-igen__bar > span { position: absolute; inset: 0; border-radius: inherit; background: var(--tc-text-primary); transform-origin: left; transition: transform var(--tc-duration-base) linear; }
-:where([data-look="clean"], [data-look="clean"] *).ui-igen__bar > span { background: var(--tc-accent); }
+.ui-igen__bar > span { background: var(--tc-accent); }
 .ui-igen__bar[data-indeterminate] > span { animation: ui-igen-slide var(--tc-duration-shimmer) var(--tc-ease-in-out) infinite; }
 [data-ui="igen"][data-offscreen] :is(.ui-igen__blobs, .ui-igen__grain, .ui-igen__spark, .ui-igen__bar > span) { animation-play-state: paused; }
 /* ----- The prompt, the model and size ----- */
@@ -541,9 +529,9 @@ export class TcImageGeneration extends TcElement {
 .ui-igen__more:hover { text-decoration: underline; }
 .ui-igen__chips { display: flex; flex-wrap: wrap; gap: var(--tc-space-1); }
 .ui-igen__chip { height: var(--tc-pill-h); padding: 0 var(--tc-pill-px); border-radius: var(--tc-pill-radius); background: var(--tc-fill-default); font-size: var(--tc-pill-font-size); font-weight: var(--tc-pill-font-weight); line-height: var(--tc-pill-h); color: var(--tc-text-secondary); white-space: nowrap; }
-/* ----- The actions: on the tray (Standard), the card's last row (Clean) ----- */
+/* ----- The actions: the card's last row ----- */
 .ui-igen__foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--tc-space-2); min-height: 44px; padding: var(--tc-space-1-5) var(--tc-space-2) var(--tc-space-1-5) var(--tc-space-3); font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-igen__foot { margin-top: var(--tc-space-2); border-top: var(--tc-hairline) solid var(--tc-border-default); }
+.ui-igen__foot { margin-top: var(--tc-space-2); border-top: var(--tc-hairline) solid var(--tc-border-default); }
 .ui-igen__summary { font-variant-numeric: tabular-nums; }
 .ui-igen__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--tc-space-1); margin-left: auto; }
 .ui-igen__btn { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); height: var(--tc-control-h-sm); padding: 0 var(--tc-control-px-sm); border-radius: var(--tc-control-radius-sm); background: var(--tc-action-secondary-bg); box-shadow: var(--tc-action-secondary-shadow); font-size: var(--tc-control-font-size); font-weight: var(--tc-control-font-weight); color: var(--tc-action-secondary-fg); white-space: nowrap; transition: box-shadow var(--tc-duration-quick) var(--tc-ease-standard), background-color var(--tc-duration-fast) var(--tc-ease-standard); }

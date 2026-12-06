@@ -43,14 +43,13 @@ the range, with a Show all button to undo it.
 8. **Axis** `.tc-chart__grid` – the value grid at the right, the dates below
 9. **Tooltip** `.tc-chart__tip` – open, high, low, close, change from the previous close, volume and averages
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row; `bare` drops both, for a chart inside another component. Up and down take the status inks through component
-tokens, `--tc-cdl-up` (`--tc-status-success-solid`) and `--tc-cdl-down` (`--tc-status-danger-solid`); override them
-on the element where rising is bad. The averages are `--tc-cdl-ma-1` … `-3`, solid, dashed and dotted. The close tag
-is outlined rather than filled, so its number stays in the text ink. `still` (or the system's reduced-motion setting)
-draws everything at once.
+One white card with the header as its first row; `bare` drops the card and its header, for a chart inside another
+component. Up and down take the status inks through component tokens, `--tc-cdl-up` (`--tc-status-success-solid`) and
+`--tc-cdl-down` (`--tc-status-danger-solid`); override them on the element where rising is bad. The averages are
+`--tc-cdl-ma-1` … `-3`, solid, dashed and dotted. The close tag is outlined rather than filled, so its number stays in
+the text ink. `still` (or the system's reduced-motion setting) draws everything at once.
 
 ## Keyboard
 

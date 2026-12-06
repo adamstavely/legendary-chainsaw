@@ -32,11 +32,10 @@ never leaves the page: the element hands it to `verify` and nothing else.
 5. **Checks** `.ui-atc__checks` – signature, chain integrity and coverage, each passed, failed or not checked
 6. **Foot** `.ui-atc__foot` – “Checked locally” and Check another
 
-## Looks
+## Appearance
 
-Standard puts the header on a gray tray above the card, with a dashed, recessed drop area; the verdict is a tinted panel with a bold
-title. Clean is one white card with the header as its first row, a hairline-dashed drop area, thinner icons and medium weights.
-Both colour the verdict green or red and mark each check with a tick, a cross or a dash.
+One white card with the header as its first row. The drop area has a hairline dash, with thinner icons and medium
+weights. The verdict is coloured green or red and each check is marked with a tick, a cross or a dash.
 
 ## Keyboard
 

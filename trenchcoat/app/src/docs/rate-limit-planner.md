@@ -37,12 +37,11 @@ proposes start times that lower the peak; the page may accept them or not.
    gray with a lock when fixed
 8. **Spread out** `.ui-rlp__spread`
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray. Clean is one white card with the header as its
-first row. The load uses the accent, the limit and the overflow the danger colour. `--tc-rlp-names` sets the name
-column, `--tc-rlp-chart-h` the chart's height, `--tc-rlp-bar-h` a bar's height and `--tc-rlp-min` the narrowest the
-axis gets before it scrolls sideways.
+One white card with the header as its first row. The load uses the accent, the limit and the overflow the danger
+colour. `--tc-rlp-names` sets the name column, `--tc-rlp-chart-h` the chart's height, `--tc-rlp-bar-h` a bar's height
+and `--tc-rlp-min` the narrowest the axis gets before it scrolls sideways.
 
 ## Keyboard
 

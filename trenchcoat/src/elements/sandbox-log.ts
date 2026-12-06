@@ -7,7 +7,6 @@ import { styleMap } from "lit/directives/style-map.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { FocusRescueController, RowWindowController } from "./internal/controllers";
-import type { Look } from "./internal/look";
 import { parseOutput, type AnsiLine, type AnsiParsed } from "./internal/ansi";
 import { copyText } from "./internal/util";
 
@@ -17,8 +16,7 @@ import { copyText } from "./internal/util";
  * to the theme's tokens. The output streams (pass a longer `output` and only the new lines are parsed), sticks to the
  * bottom while you're at the bottom, and is windowed: a step with 50,000 lines renders the hundred or so near the
  * viewport. Search finds text across every step (↵ / ⇧↵ for the next and previous match), Copy takes a step's plain
- * text (or the whole log). Standard has the gray tray around a white card with a summary below; Clean is one white
- * card with the summary as its last row.
+ * text (or the whole log). One white card with the summary as its last row.
  *
  *   <tc-sandbox-log heading="Sandbox" .steps=${[{ id: "1", command: "npm test", output, exitCode: 1, duration: 8200 }]}></tc-sandbox-log>
  *
@@ -72,27 +70,23 @@ const plural = (n: number, one: string, many = `${one}s`) => `${n.toLocaleString
 
 /* ---------- Icons ---------- */
 
-const spinner = (look: Look) =>
-  html`<svg class="ui-sbl__spinner" viewBox="0 0 16 16" aria-hidden="true">${look === "clean" ? svg`<circle cx="8" cy="8" r="6"></circle><path d="M8 2a6 6 0 0 1 6 6"></path>` : svg`<circle cx="8" cy="8" r="5.75"></circle><path d="M8 2.25a5.75 5.75 0 0 1 5.75 5.75"></path>`}</svg>`;
-const okIcon = (look: Look) =>
-  html`<svg class="ui-sbl__ok" viewBox="0 0 16 16" aria-hidden="true">${look === "clean" ? svg`<circle cx="8" cy="8" r="7"></circle><path d="M5.1 8.2 7.1 10.1 10.9 6"></path>` : svg`<path d="M3.5 8.4 6.6 11.3 12.5 4.9"></path>`}</svg>`;
-const errIcon = (look: Look) =>
-  html`<svg class="ui-sbl__err" viewBox="0 0 16 16" aria-hidden="true">${svg`<circle cx="8" cy="8" r=${look === "clean" ? 7 : 6}></circle><path d=${look === "clean" ? "M8 4.9v3.5M8 10.9v.1" : "M8 5v3.4M8 10.9v.1"}></path>`}</svg>`;
+const spinner = () =>
+  html`<svg class="ui-sbl__spinner" viewBox="0 0 16 16" aria-hidden="true">${svg`<circle cx="8" cy="8" r="6"></circle><path d="M8 2a6 6 0 0 1 6 6"></path>`}</svg>`;
+const okIcon = () =>
+  html`<svg class="ui-sbl__ok" viewBox="0 0 16 16" aria-hidden="true">${svg`<circle cx="8" cy="8" r="7"></circle><path d="M5.1 8.2 7.1 10.1 10.9 6"></path>`}</svg>`;
+const errIcon = () =>
+  html`<svg class="ui-sbl__err" viewBox="0 0 16 16" aria-hidden="true">${svg`<circle cx="8" cy="8" r=${7}></circle><path d="M8 4.9v3.5M8 10.9v.1"></path>`}</svg>`;
 const queuedIcon = html`<svg class="ui-sbl__queued" viewBox="0 0 16 16" aria-hidden="true">${svg`<circle cx="8" cy="8" r="5.75"></circle>`}</svg>`;
-const chevron = (look: Look) =>
-  look === "clean"
-    ? html`<svg class="ui-sbl__chevron" viewBox="0 0 12 12" aria-hidden="true">${svg`<path d="M3.5 5.25 6 7.75l2.5-2.5"></path>`}</svg>`
-    : html`<svg class="ui-sbl__chevron" viewBox="0 0 16 16" aria-hidden="true">${svg`<path d="M4.5 6.25 8 9.75l3.5-3.5"></path>`}</svg>`;
-const copyIcon = (look: Look) =>
-  html`<svg class="ui-sbl__copy-icon" viewBox="0 0 16 16" aria-hidden="true">${look === "clean"
-    ? svg`<rect x="5.5" y="5.5" width="8.5" height="8.5" rx="2"></rect><path d="M10.5 3.75v-.25A1.5 1.5 0 0 0 9 2H3.5A1.5 1.5 0 0 0 2 3.5V9a1.5 1.5 0 0 0 1.5 1.5h.25"></path>`
-    : svg`<rect x="5.25" y="5.25" width="8" height="8" rx="2"></rect><path d="M10.75 5.25v-1a1.5 1.5 0 0 0-1.5-1.5h-4.5a2 2 0 0 0-2 2v4.5a1.5 1.5 0 0 0 1.5 1.5h1"></path>`}</svg>`;
+const chevron = () =>
+  html`<svg class="ui-sbl__chevron" viewBox="0 0 12 12" aria-hidden="true">${svg`<path d="M3.5 5.25 6 7.75l2.5-2.5"></path>`}</svg>`;
+const copyIcon = () =>
+  html`<svg class="ui-sbl__copy-icon" viewBox="0 0 16 16" aria-hidden="true">${svg`<rect x="5.5" y="5.5" width="8.5" height="8.5" rx="2"></rect><path d="M10.5 3.75v-.25A1.5 1.5 0 0 0 9 2H3.5A1.5 1.5 0 0 0 2 3.5V9a1.5 1.5 0 0 0 1.5 1.5h.25"></path>`}</svg>`;
 const copyDone = html`<svg class="ui-sbl__copy-done" viewBox="0 0 16 16" aria-hidden="true">${svg`<path d="M3.5 8.4 6.6 11.3 12.5 4.9"></path>`}</svg>`;
 const searchIcon = html`<svg class="ui-sbl__search-icon" viewBox="0 0 16 16" aria-hidden="true">${svg`<circle cx="7.25" cy="7.25" r="4.5"></circle><path d="m10.5 10.5 3 3"></path>`}</svg>`;
 const upIcon = html`<svg viewBox="0 0 16 16" aria-hidden="true">${svg`<path d="M4.5 9.75 8 6.25l3.5 3.5"></path>`}</svg>`;
 const downIcon = html`<svg viewBox="0 0 16 16" aria-hidden="true">${svg`<path d="M4.5 6.25 8 9.75l3.5-3.5"></path>`}</svg>`;
-const statusIcon = (status: SandboxLogStatus, look: Look) =>
-  status === "running" ? spinner(look) : status === "success" ? okIcon(look) : status === "error" ? errIcon(look) : queuedIcon;
+const statusIcon = (status: SandboxLogStatus) =>
+  status === "running" ? spinner() : status === "success" ? okIcon() : status === "error" ? errIcon() : queuedIcon;
 
 /* ---------- The element ---------- */
 
@@ -509,8 +503,6 @@ export class TcSandboxLog extends TcElement {
   }
 
   protected override render() {
-    const look = this.resolvedLook;
-    const clean = look === "clean";
     const open = new Set(this.openIds);
     const total = this.totalHits;
     const q = this.query.trim();
@@ -531,7 +523,7 @@ export class TcSandboxLog extends TcElement {
         return html`<div class="ui-sbl__step" data-status=${status} ?data-open=${isOpen}>
           <div class="ui-sbl__head">
             <button type="button" class="ui-sbl__toggle" data-focus-key=${`head:${s.id}`} aria-expanded=${isOpen ? "true" : "false"} aria-controls=${bodyId} @click=${() => this.toggle(s.id)} @keydown=${this.onHeadKey}>
-              ${keyed(status, html`<span class="ui-sbl__status">${statusIcon(status, look)}</span>`)}
+              ${keyed(status, html`<span class="ui-sbl__status">${statusIcon(status)}</span>`)}
               <span class="ui-sbl__main">
                 <code class="ui-sbl__cmd" title=${s.command}><span class="ui-sbl__prompt" aria-hidden="true">$</span>${s.command}</code>
                 ${s.label ? html`<span class="ui-sbl__label" title=${s.label}>${s.label}</span>` : nothing}
@@ -540,9 +532,9 @@ export class TcSandboxLog extends TcElement {
                 ${exit ? html`<span class="ui-sbl__exit">${exit}</span>` : nothing}
                 ${s.duration != null ? html`<span class="ui-sbl__time">${formatMs(s.duration)}</span>` : nothing}
               </span>
-              ${chevron(look)}
+              ${chevron()}
             </button>
-            <button type="button" class="ui-sbl__copy" ?data-copied=${copied} ?disabled=${!lines} aria-label=${`Copy output of ${s.command}`} title=${copied ? "Copied" : "Copy output"} @click=${() => this.copy(s.id)}>${copyIcon(look)}${copyDone}</button>
+            <button type="button" class="ui-sbl__copy" ?data-copied=${copied} ?disabled=${!lines} aria-label=${`Copy output of ${s.command}`} title=${copied ? "Copied" : "Copy output"} @click=${() => this.copy(s.id)}>${copyIcon()}${copyDone}</button>
           </div>
           <div class="ui-sbl__body" id=${bodyId} .inert=${!isOpen}>
             <div class="ui-sbl__clip"><div class="ui-sbl__pad">${this.output(s, status)}</div></div>
@@ -551,7 +543,7 @@ export class TcSandboxLog extends TcElement {
       },
     );
 
-    // The header (.tc-head): on the tray in Standard, the card's first row in Clean; the environment under the title,
+    // The header (.tc-head): the card's first row; the environment under the title,
     // the search and Copy all at the right
     const head = cardHead({
       icon: terminalIcon,
@@ -578,7 +570,7 @@ export class TcSandboxLog extends TcElement {
                   <button type="button" class="ui-sbl__nav" aria-label="Next match" title="Next match (↵)" ?disabled=${!total} @click=${() => void this.go(1)}>${downIcon}</button>`
               : nothing}
           </div>
-          <button type="button" class="ui-sbl__copy ui-sbl__copy-all" ?data-copied=${copiedAll} ?disabled=${!this.steps.length} aria-label="Copy the whole log" title=${copiedAll ? "Copied" : "Copy the whole log"} @click=${() => this.copy(null)}>${copyIcon(look)}${copyDone}</button>
+          <button type="button" class="ui-sbl__copy ui-sbl__copy-all" ?data-copied=${copiedAll} ?disabled=${!this.steps.length} aria-label="Copy the whole log" title=${copiedAll ? "Copied" : "Copy the whole log"} @click=${() => this.copy(null)}>${copyIcon()}${copyDone}</button>
         </div>`,
     });
     const card = html`
@@ -589,7 +581,7 @@ export class TcSandboxLog extends TcElement {
 
     return html`
       <span class="ui-sbl__sr" role="status">${this.announcement}</span>
-      ${head}${clean ? card : html`<div class="ui-sbl__card">${card}</div>`}
+      ${head}${card}
       ${this.hideSummary ? nothing : html`<div class="ui-sbl__summary">${this.summary()}</div>`}
     `;
   }
@@ -617,21 +609,9 @@ export class TcSandboxLog extends TcElement {
   -webkit-font-smoothing: antialiased;
 }
 [data-ui="sbl"] *, [data-ui="sbl"] *::before, [data-ui="sbl"] *::after { box-sizing: border-box; }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="sbl"] { --tc-sandbox-log-code-bg: light-dark(#fafafa, #212123); }
-/* Standard: a gray tray around a white card, the summary in the tray */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="sbl"] {
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-}
-.ui-sbl__card {
-  overflow: hidden;
-  border-radius: var(--tc-card-radius);
-  background: var(--tc-surface-on-tray);
-  box-shadow: var(--tc-card-shadow);
-}
-/* Clean: one white card with hairline shadows */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="sbl"] {
+[data-ui="sbl"] { --tc-sandbox-log-code-bg: light-dark(#fafafa, #212123); }
+/* One white card with hairline shadows */
+[data-ui="sbl"] {
   overflow: hidden;
   border-radius: var(--tc-card-radius);
   background: var(--tc-surface-raised);
@@ -680,7 +660,7 @@ export class TcSandboxLog extends TcElement {
   stroke-linecap: round;
   pointer-events: none;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-sbl__search-icon { stroke-width: 1.3; }
+.ui-sbl__search-icon { stroke-width: 1.3; }
 .ui-sbl__input {
   flex: 1;
   min-width: 0;
@@ -708,7 +688,7 @@ export class TcSandboxLog extends TcElement {
   transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard);
 }
 .ui-sbl__nav svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *).ui-sbl__nav svg { stroke-width: 1.3; }
+.ui-sbl__nav svg { stroke-width: 1.3; }
 
 /* Copy: a quiet icon button; the check replaces the icon for a moment */
 .ui-sbl__copy {
@@ -722,7 +702,7 @@ export class TcSandboxLog extends TcElement {
   color: var(--tc-icon-muted);
   transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-sbl__copy-all { background: var(--tc-action-secondary-bg); box-shadow: var(--tc-action-secondary-shadow); }
+.ui-sbl__copy-all { background: var(--tc-action-secondary-bg); box-shadow: var(--tc-action-secondary-shadow); }
 .ui-sbl__copy svg {
   position: absolute;
   width: 14px;
@@ -734,17 +714,17 @@ export class TcSandboxLog extends TcElement {
   stroke-linejoin: round;
   transition: opacity var(--tc-duration-base) var(--tc-ease-standard), transform var(--tc-duration-slow) var(--tc-ease-move);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-sbl__copy svg { width: 16px; height: 16px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-sbl__copy-icon rect { fill: currentColor; stroke: none; }
+.ui-sbl__copy svg { width: 16px; height: 16px; }
+.ui-sbl__copy-icon rect { fill: currentColor; stroke: none; }
 .ui-sbl__copy-done { opacity: 0; transform: scale(0.6); stroke-width: 1.7; }
 .ui-sbl__copy[data-copied] { color: var(--tc-accent-text); }
 .ui-sbl__copy[data-copied] .ui-sbl__copy-icon { opacity: 0; transform: scale(0.6); }
 .ui-sbl__copy[data-copied] .ui-sbl__copy-done { opacity: 1; transform: none; }
 @media (hover: hover) {
   .ui-sbl__nav:not(:disabled):hover, .ui-sbl__copy:not(:disabled):hover { background: var(--tc-fill-hover); color: var(--tc-text-primary); }
-  :where([data-look="clean"], [data-look="clean"] *).ui-sbl__copy-all:not(:disabled):hover { background: var(--tc-action-secondary-bg); box-shadow: var(--tc-action-secondary-shadow-hover); }
+  .ui-sbl__copy-all:not(:disabled):hover { background: var(--tc-action-secondary-bg); box-shadow: var(--tc-action-secondary-shadow-hover); }
   .ui-sbl__toggle:hover { background: var(--tc-fill-hover); }
-  :where([data-look="clean"], [data-look="clean"] *).ui-sbl__toggle:hover { background: var(--tc-fill-subtle); }
+  .ui-sbl__toggle:hover { background: var(--tc-fill-subtle); }
   .ui-sbl__toggle:hover .ui-sbl__chevron { stroke: var(--tc-text-primary); }
 }
 
@@ -769,16 +749,12 @@ export class TcSandboxLog extends TcElement {
 .ui-sbl__status > svg { width: 16px; height: 16px; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .ui-sbl__spinner { animation: ui-sbl-spin var(--tc-sandbox-log-spin) linear infinite; }
 [data-ui="sbl"][data-offscreen] .ui-sbl__spinner { animation-play-state: paused; }
-:where([data-look="standard"], [data-look="standard"] *).ui-sbl__spinner circle { stroke: currentColor; stroke-width: 1.6; opacity: 0.22; }
-:where([data-look="standard"], [data-look="standard"] *).ui-sbl__spinner path { stroke: var(--tc-text-primary); stroke-width: 1.6; }
-:where([data-look="clean"], [data-look="clean"] *).ui-sbl__spinner circle { stroke: var(--tc-border-default); stroke-width: 1.6; }
-:where([data-look="clean"], [data-look="clean"] *).ui-sbl__spinner path { stroke: var(--tc-accent-text); stroke-width: 1.6; }
-:where([data-look="standard"], [data-look="standard"] *).ui-sbl__ok { stroke: var(--tc-status-success-fg); stroke-width: 1.8; }
-:where([data-look="clean"], [data-look="clean"] *).ui-sbl__ok circle { fill: var(--tc-status-success-fg); }
-:where([data-look="clean"], [data-look="clean"] *).ui-sbl__ok path { stroke: var(--tc-text-on-accent); stroke-width: 1.5; }
-:where([data-look="standard"], [data-look="standard"] *).ui-sbl__err { stroke: var(--tc-status-danger-fg); stroke-width: 1.5; }
-:where([data-look="clean"], [data-look="clean"] *).ui-sbl__err circle { fill: var(--tc-status-danger-fg); }
-:where([data-look="clean"], [data-look="clean"] *).ui-sbl__err path { stroke: var(--tc-text-on-accent); stroke-width: 1.6; }
+.ui-sbl__spinner circle { stroke: var(--tc-border-default); stroke-width: 1.6; }
+.ui-sbl__spinner path { stroke: var(--tc-accent-text); stroke-width: 1.6; }
+.ui-sbl__ok circle { fill: var(--tc-status-success-fg); }
+.ui-sbl__ok path { stroke: var(--tc-text-on-accent); stroke-width: 1.5; }
+.ui-sbl__err circle { fill: var(--tc-status-danger-fg); }
+.ui-sbl__err path { stroke: var(--tc-text-on-accent); stroke-width: 1.6; }
 .ui-sbl__queued { stroke: var(--tc-icon-muted); stroke-width: 1.4; stroke-dasharray: 2.4 2.2; }
 .ui-sbl__main { display: flex; align-items: baseline; gap: var(--tc-space-2); flex: 1; min-width: 0; }
 .ui-sbl__cmd {
@@ -795,7 +771,7 @@ export class TcSandboxLog extends TcElement {
 }
 .ui-sbl__prompt { margin-right: 1ch; color: var(--tc-text-muted); font-weight: var(--tc-font-weight-regular); user-select: none; }
 .ui-sbl__label { flex: 1 1 0; min-width: 0; overflow: hidden; color: var(--tc-text-muted); text-overflow: ellipsis; white-space: nowrap; }
-:where([data-look="clean"], [data-look="clean"] *).ui-sbl__label { color: var(--tc-text-secondary); }
+.ui-sbl__label { color: var(--tc-text-secondary); }
 .ui-sbl__meta { display: inline-flex; align-items: center; gap: var(--tc-space-2); flex: none; color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ui-sbl__exit { font-family: var(--tc-font-mono); }
 .ui-sbl__step[data-status="error"] .ui-sbl__exit { color: var(--tc-status-danger-fg); font-weight: var(--tc-font-weight-medium); }
@@ -806,8 +782,7 @@ export class TcSandboxLog extends TcElement {
   stroke-linejoin: round;
   transition: transform var(--tc-duration-slow) var(--tc-ease-move), stroke var(--tc-duration-fast) var(--tc-ease-standard);
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-sbl__chevron { width: 14px; height: 14px; stroke: var(--tc-text-muted); stroke-width: 1.5; }
-:where([data-look="clean"], [data-look="clean"] *).ui-sbl__chevron { width: 12px; height: 12px; stroke: var(--tc-icon-muted); stroke-width: 1.2; }
+.ui-sbl__chevron { width: 12px; height: 12px; stroke: var(--tc-icon-muted); stroke-width: 1.2; }
 .ui-sbl__step[data-open] .ui-sbl__chevron { transform: rotate(180deg); }
 /* Body: grows from 0fr to 1fr, so the height animates without measuring */
 .ui-sbl__body {
@@ -875,10 +850,9 @@ export class TcSandboxLog extends TcElement {
 .ui-sbl__hit { border-radius: var(--tc-radius-2xs); background: var(--tc-sandbox-log-hit); color: inherit; }
 .ui-sbl__hit[data-current] { background: var(--tc-sandbox-log-hit-current); box-shadow: 0 0 0 1px var(--tc-status-warning-fg); }
 
-/* ---------- Summary: in the tray (Standard), the card's last row (Clean) ---------- */
+/* ---------- Summary: the card's last row ---------- */
 .ui-sbl__summary { overflow: hidden; color: var(--tc-text-secondary); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); font-variant-numeric: tabular-nums; text-overflow: ellipsis; white-space: nowrap; }
-:where([data-look="standard"], [data-look="standard"] *).ui-sbl__summary { padding: var(--tc-space-2-5) var(--tc-space-2) var(--tc-space-1-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-sbl__summary { padding: var(--tc-space-2) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); color: var(--tc-text-muted); }
+.ui-sbl__summary { padding: var(--tc-space-2) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); color: var(--tc-text-muted); }
 
 @keyframes ui-sbl-spin { to { transform: rotate(360deg); } }
 @keyframes ui-sbl-in { from { opacity: 0; transform: scale(0.6); } }

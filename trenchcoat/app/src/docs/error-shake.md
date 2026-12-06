@@ -25,9 +25,10 @@ Wraps a field or a short form and shakes it once when it turns invalid. The cont
 2. **Message** `.ui-esk__message` – the error, with an icon, announced as an alert
 3. **Icon** `.ui-esk__icon` – a circle with an exclamation mark
 
-## Looks
+## Appearance
 
-No look of its own. A page can set `--tc-error-shake-color` (the outline), `--tc-error-shake-text` (the message), `--tc-error-shake-distance` (how far it moves) and `--tc-error-shake-ring` (the pulse's reach).
+A page can set `--tc-error-shake-color` (the outline), `--tc-error-shake-text` (the message),
+`--tc-error-shake-distance` (how far it moves) and `--tc-error-shake-ring` (the pulse's reach).
 
 ## Keyboard
 

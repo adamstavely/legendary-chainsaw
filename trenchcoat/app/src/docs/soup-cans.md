@@ -27,10 +27,10 @@ or inventory, a pile to work through. The short can in front wobbles a couple of
 2. **Glow** `.ui-sop-glow` – the soft shadow beneath the heap
 3. **Words** `.ui-sop-caption` – optional; none by default
 
-## Looks
+## Appearance
 
-One look. Colours follow the page theme through `light-dark()`, with a `.dark` class, `data-theme`, `data-tc-theme` or
-the system setting. It has no background of its own, so it takes on whatever it sits on.
+Colours follow the page theme through `light-dark()`, with a `.dark` class, `data-theme`, `data-tc-theme` or the
+system setting. It has no background of its own, so it takes on whatever it sits on.
 
 ## Keyboard
 

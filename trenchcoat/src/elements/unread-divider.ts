@@ -16,7 +16,7 @@ import { PopoverController } from "./internal/popover";
  *   · tc-seen fires once, the first time the line has been on screen – the page can move its last-read point then
  *   · a screen reader hears "3 new messages since you were last here" once, politely, and reads the line as a
  *     separator named "New messages below"
- * Both looks draw the same line; Standard in the accent, Clean quieter, the word in secondary text.
+ * A quiet line, the word in secondary text.
  *
  *   <tc-unread-divider count="3"></tc-unread-divider>
  *
@@ -280,7 +280,7 @@ export class TcUnreadDivider extends TcElement {
 [data-ui="unr"] { --tc-unr-color: var(--tc-accent); --tc-unr-word: var(--tc-accent-text); --tc-unr-wave-h: 6px; --tc-unr-line-w: var(--tc-hairline); --tc-unr-dot: 2px; display: block; margin: var(--tc-space-3) 0; outline: none; }
 [data-ui="unr"][read] { display: none; }
 [data-ui="unr"]:focus-visible .ui-unr__word { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); border-radius: var(--tc-radius-sm); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="unr"] { --tc-unr-word: var(--tc-text-secondary); }
+[data-ui="unr"] { --tc-unr-word: var(--tc-text-secondary); }
 .ui-unr__rule { display: flex; align-items: center; gap: var(--tc-space-3); color: var(--tc-unr-color); }
 .ui-unr__wave { flex: 1 1 0; min-width: var(--tc-space-4); height: var(--tc-unr-wave-h); overflow: visible; }
 .ui-unr__wave path { fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
@@ -289,7 +289,7 @@ export class TcUnreadDivider extends TcElement {
 /* Dots need some weight to read as dots */
 .ui-unr__line[data-style="dotted"] { border-top: var(--tc-unr-dot) dotted currentColor; }
 .ui-unr__word { flex: none; color: var(--tc-unr-word); font-family: var(--tc-font-sans); font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-normal); white-space: nowrap; }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="unr"] .ui-unr__word { font-weight: var(--tc-font-weight-normal); }
+[data-ui="unr"] .ui-unr__word { font-weight: var(--tc-font-weight-normal); }
 .ui-unr__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* The pill: floats at the thread's edge while the line is out of view */

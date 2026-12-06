@@ -10,13 +10,12 @@ import { prefersReducedMotion as reducedMotion } from "./internal/util";
 
 /*
  * <tc-agent-steering> – the Lit port of src/components/agent-steering.tsx: steer an agent while it works, without
- * stopping it. A white card on a soft gray tray: the run on top (title, model, a live clock, Pause) and the plan
- * below it – done steps, the active step with a spinner and its own clock, the steps still to come. Under the card:
+ * stopping it. One white card: the run on top (title, model, a live clock, Pause) and the plan
+ * below it – done steps, the active step with a spinner and its own clock, the steps still to come. Below the plan:
  * the queued notes and the field, "Steer the agent…".
  *   · ↵ queues a note for the next step (`onQueue`)
  *   · when the agent takes a note in (moves it from `queue` to a step's `notes`), the card glides up into the plan
  *   · ⌘↵ (or "Now" on a queued note) interrupts: `onInterrupt`, the note goes to the active step right away
- * Clean is one white card: the queued notes and the field sit inside it, at the bottom.
  *
  *   <tc-agent-steering heading="Migrate users table" agent="Opus 5.5" .steps=${steps} .queue=${queue}
  *     .onQueue=${(text) => …}></tc-agent-steering>
@@ -207,7 +206,7 @@ export class TcAgentSteering extends TcElement {
   /* ---------- Motion ---------- */
 
   private get glideBox(): HTMLElement | null {
-    return this.resolvedLook === "clean" ? this.querySelector<HTMLElement>(".ui-st__card") : this;
+    return this.querySelector<HTMLElement>(".ui-st__card");
   }
 
   private restingPlaces() {
@@ -317,7 +316,7 @@ export class TcAgentSteering extends TcElement {
 
   /** Measures where everything rests after each update, and when the shape changed, glides from before */
   private glide() {
-    const shape = JSON.stringify([this.steps.map((s) => [s.id, s.status, s.title, (s.notes ?? []).map((n) => n.id)]), this.queue.map((n) => n.id), this.resolvedLook]);
+    const shape = JSON.stringify([this.steps.map((s) => [s.id, s.status, s.title, (s.notes ?? []).map((n) => n.id)]), this.queue.map((n) => n.id)]);
     const { at, tracked, height } = this.restingPlaces();
     const changed = this.lastShape !== null && this.lastShape !== shape;
     this.lastShape = shape;
@@ -430,7 +429,6 @@ export class TcAgentSteering extends TcElement {
   }
 
   protected override render() {
-    const look = this.resolvedLook;
     const status = this.status;
     const steps = this.steps;
     const done = steps.filter((s) => s.status === "done").length;
@@ -455,9 +453,8 @@ export class TcAgentSteering extends TcElement {
           : nothing}`,
     });
     return html`
-      ${look === "standard" ? head : nothing}
       <div class="ui-st__card">
-        ${look === "clean" ? head : nothing}
+        ${head}
         <ol class="ui-st__plan" aria-label="Plan">
           ${steps.map((s) => {
             const st = s.status ?? "pending";
@@ -482,36 +479,15 @@ export class TcAgentSteering extends TcElement {
             </li>`;
           })}
         </ol>
-        ${look === "clean" ? this.renderLower() : nothing}
+        ${this.renderLower()}
       </div>
-      ${look === "standard" ? this.renderLower() : nothing}
       <span class="ui-st__sr" role="status">${this.announce}</span>
     `;
   }
 
   static override css = /* css */ `
 /* Colors and motion as variables – override them on [data-ui="st"] */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="st"] {
-  --tc-agent-steering-accent: light-dark(#2f6bff, #5b8cff);
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  max-width: 460px;
-  padding: var(--tc-tray-inset);
-  overflow: hidden;
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-lg);
-  line-height: var(--tc-line-height-normal);
-  letter-spacing: var(--tc-tracking-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Colors and motion as variables – override them on [data-ui="st"] */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="st"] {
+[data-ui="st"] {
   --tc-agent-steering-rail: light-dark(rgba(0, 0, 0, 0.15), rgba(255, 255, 255, 0.16));
   --tc-agent-steering-accent: light-dark(rgba(0, 96, 226, 0.765), #5b9aff);
   /* Strokes are shadows: a 0.5px hairline plus a soft lift */
@@ -536,12 +512,10 @@ export class TcAgentSteering extends TcElement {
 .ui-st__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* The white card holds the run and its plan – the card recipe */
 .ui-st__card { position: relative; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-st__card { overflow: hidden; }
+.ui-st__card { overflow: hidden; }
 /* ----- The run ----- */
 .ui-st__dot { margin: 0 var(--tc-space-1-5); color: var(--tc-text-disabled); }
-/* The run's state: a large status pill in Standard, plain text in Clean */
-:where([data-look="standard"], [data-look="standard"] *).ui-st__state { display: inline-flex; flex: none; align-items: center; gap: var(--tc-space-2); height: var(--tc-pill-h-lg); padding: 0 var(--tc-pill-px-lg); border-radius: var(--tc-pill-radius); background: var(--tc-fill-default); font-size: var(--tc-pill-font-size-lg); font-weight: var(--tc-pill-font-weight); color: var(--tc-text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
-:where([data-look="clean"], [data-look="clean"] *).ui-st__state { display: inline-flex; flex: none; align-items: center; gap: var(--tc-space-2); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-secondary); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ui-st__state { display: inline-flex; flex: none; align-items: center; gap: var(--tc-space-2); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-secondary); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .ui-st__pulse { position: relative; width: 6px; height: 6px; border-radius: 50%; background: var(--tc-agent-steering-accent); }
 /* The live dot pulses a few times, then rests (2.2.2) */
 .ui-st__pulse::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; background: var(--tc-agent-steering-accent); opacity: 0; animation: ui-st-pulse var(--tc-duration-shimmer) var(--tc-ease-decelerate) 3; }
@@ -554,29 +528,19 @@ export class TcAgentSteering extends TcElement {
 /* Pause / Resume: a secondary icon button, like Button */
 .ui-st__icon-btn { display: grid; flex: none; place-items: center; width: var(--tc-control-h-md); height: var(--tc-control-h-md); border-radius: var(--tc-control-radius-md); background: var(--tc-action-secondary-bg); box-shadow: var(--tc-action-secondary-shadow); color: var(--tc-action-secondary-fg); transition: box-shadow var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-st__icon-btn:hover { box-shadow: var(--tc-action-secondary-shadow-hover); }
-/* ----- The plan: a quiet timeline under a divider ----- */
-:where([data-look="standard"], [data-look="standard"] *).ui-st__plan { display: grid; grid-template-columns: minmax(0, 1fr); padding: var(--tc-space-3) var(--tc-space-4) var(--tc-space-3-5) !important; }
-:where([data-look="clean"], [data-look="clean"] *).ui-st__plan { display: grid; grid-template-columns: minmax(0, 1fr); padding: var(--tc-space-2-5) var(--tc-space-3-5) var(--tc-space-3) !important; border-top: var(--tc-hairline) solid var(--tc-divider); }
-:where([data-look="standard"], [data-look="standard"] *).ui-st__step { position: relative; padding: var(--tc-space-1-5) 0; }
-:where([data-look="clean"], [data-look="clean"] *).ui-st__step { position: relative; padding: var(--tc-space-1) 0; }
-/* Short rail segments between the icons, with a little air on both ends */
-:where([data-look="standard"], [data-look="standard"] *).ui-st__step:not(:last-child)::after { content: ""; position: absolute; top: 27px; bottom: -3px; left: 7.5px; width: 1px; background: var(--tc-border-strong); }
-:where([data-look="clean"], [data-look="clean"] *).ui-st__step:not(:last-child)::after { content: ""; position: absolute; top: 25px; bottom: -3px; left: 7.5px; width: 0.5px; background: var(--tc-agent-steering-rail); }
-:where([data-look="standard"], [data-look="standard"] *).ui-st__step-row { display: flex; align-items: center; gap: var(--tc-space-3); min-width: 0; }
-:where([data-look="clean"], [data-look="clean"] *).ui-st__step-row { display: flex; align-items: center; gap: var(--tc-space-2-5); min-width: 0; }
+.ui-st__plan { display: grid; grid-template-columns: minmax(0, 1fr); padding: var(--tc-space-2-5) var(--tc-space-3-5) var(--tc-space-3) !important; border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-st__step { position: relative; padding: var(--tc-space-1) 0; }
+.ui-st__step:not(:last-child)::after { content: ""; position: absolute; top: 25px; bottom: -3px; left: 7.5px; width: 0.5px; background: var(--tc-agent-steering-rail); }
+.ui-st__step-row { display: flex; align-items: center; gap: var(--tc-space-2-5); min-width: 0; }
 .ui-st__step-icon { display: grid; flex: none; place-items: center; width: 16px; height: 16px; color: var(--tc-text-disabled); }
-/* The tick on a done step: the card's surface on an ink disc (Standard), white on the accent disc (Clean) – in both themes */
-:where([data-look="standard"], [data-look="standard"] *).ui-st__step-icon[data-status="done"] { color: var(--tc-text-primary); animation: ui-st-pop var(--tc-duration-slow) var(--tc-ease-emphasized) both; }
-:where([data-look="standard"], [data-look="standard"] *).ui-st__step-check { stroke: var(--tc-surface-raised); }
-:where([data-look="clean"], [data-look="clean"] *).ui-st__step-icon[data-status="done"] { color: var(--tc-agent-steering-accent); animation: ui-st-pop var(--tc-duration-slow) var(--tc-ease-emphasized) both; }
-:where([data-look="clean"], [data-look="clean"] *).ui-st__step-check { stroke: var(--tc-text-on-accent); }
+.ui-st__step-icon[data-status="done"] { color: var(--tc-agent-steering-accent); animation: ui-st-pop var(--tc-duration-slow) var(--tc-ease-emphasized) both; }
+.ui-st__step-check { stroke: var(--tc-text-on-accent); }
 .ui-st__step-icon[data-status="active"] { color: var(--tc-agent-steering-accent); }
 /* The spinner turns a few times, then rests as an arc (2.2.2) */
 .ui-st__step-icon[data-status="active"] svg { animation: ui-st-spin var(--tc-duration-reveal-slow) linear 6; }
 .ui-st__step-title { position: relative; flex: 1; min-width: 0; overflow: hidden; color: var(--tc-text-primary); white-space: nowrap; text-overflow: ellipsis; }
-:where([data-look="clean"], [data-look="clean"] *).ui-st__step-title { transition: color var(--tc-duration-moderate) var(--tc-ease-standard); }
-:where([data-look="standard"], [data-look="standard"] *).ui-st__step[data-status="done"] .ui-st__step-title { color: var(--tc-text-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-st__step[data-status="done"] .ui-st__step-title { color: var(--tc-text-secondary); }
+.ui-st__step-title { transition: color var(--tc-duration-moderate) var(--tc-ease-standard); }
+.ui-st__step[data-status="done"] .ui-st__step-title { color: var(--tc-text-secondary); }
 .ui-st__step[data-status="pending"] .ui-st__step-title { color: var(--tc-text-muted); }
 .ui-st__step[data-status="active"] .ui-st__step-title { font-weight: var(--tc-font-weight-medium); }
 /* The active step shimmers while it runs: a window slides right while the lighter copy inside it slides left by the
@@ -586,61 +550,42 @@ export class TcAgentSteering extends TcElement {
 [data-ui="st"][data-offscreen] .ui-st__shine, [data-ui="st"][data-offscreen] .ui-st__shine > span { animation-play-state: paused; }
 @keyframes ui-st-shine { from { transform: translateX(-100%); } to { transform: translateX(500%); } }
 @keyframes ui-st-shine-copy { from { transform: translateX(20%); } to { transform: translateX(-100%); } }
-:where([data-look="standard"], [data-look="standard"] *).ui-st__step-time { flex: none; font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); font-variant-numeric: tabular-nums; }
-:where([data-look="clean"], [data-look="clean"] *).ui-st__step-time { flex: none; font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); font-variant-numeric: tabular-nums; }
-/* A note the agent took in – attached to its step */
-:where([data-look="standard"], [data-look="standard"] *).ui-st__note { display: flex; align-items: flex-start; gap: var(--tc-space-1-5); margin: var(--tc-space-1-5) 0 var(--tc-space-0-5) var(--tc-space-7); padding: var(--tc-space-1-5) var(--tc-space-2-5) var(--tc-space-1-5) var(--tc-space-2); border-radius: var(--tc-radius-lg); background: var(--tc-fill-default); font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-snug); color: var(--tc-text-primary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-st__note > svg { margin-top: var(--tc-space-1); color: var(--tc-text-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-st__note { display: flex; align-items: flex-start; gap: var(--tc-space-1-5); margin: var(--tc-space-1) 0 var(--tc-space-0-5) 26px; padding: var(--tc-space-1) var(--tc-space-2) var(--tc-space-1) var(--tc-space-1-5); border-radius: var(--tc-radius-sm); background: var(--tc-fill-subtle); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-st__note > svg { margin-top: var(--tc-space-0-5); color: var(--tc-text-muted); }
+.ui-st__step-time { flex: none; font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); font-variant-numeric: tabular-nums; }
+.ui-st__note { display: flex; align-items: flex-start; gap: var(--tc-space-1-5); margin: var(--tc-space-1) 0 var(--tc-space-0-5) 26px; padding: var(--tc-space-1) var(--tc-space-2) var(--tc-space-1) var(--tc-space-1-5); border-radius: var(--tc-radius-sm); background: var(--tc-fill-subtle); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-primary); }
+.ui-st__note > svg { margin-top: var(--tc-space-0-5); color: var(--tc-text-muted); }
 .ui-st__note-text { flex: 1; min-width: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-st__note-tag { display: inline-flex; flex: none; align-items: center; gap: var(--tc-space-1); font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-medium); color: var(--tc-accent-text); white-space: nowrap; }
-:where([data-look="clean"], [data-look="clean"] *).ui-st__note-tag { display: inline-flex; flex: none; align-items: center; gap: var(--tc-space-1); color: var(--tc-accent-text); font-weight: var(--tc-font-weight-medium); white-space: nowrap; }
-:where([data-look="standard"], [data-look="standard"] *).ui-st__note[data-landed] { animation: ui-st-land var(--tc-duration-shimmer) var(--tc-ease-standard) both; }
-:where([data-look="clean"], [data-look="clean"] *).ui-st__note[data-landed] { animation: ui-st-land-clean var(--tc-duration-shimmer) var(--tc-ease-standard) both; }
-/* ----- Queued notes: on the tray (Standard) or at the bottom of the card (Clean) ----- */
-:where([data-look="standard"], [data-look="standard"] *).ui-st__queue { padding: var(--tc-space-3) var(--tc-space-2) 0; }
-:where([data-look="clean"], [data-look="clean"] *).ui-st__queue { padding: var(--tc-space-2-5) var(--tc-space-3) var(--tc-space-0-5) var(--tc-space-3-5); border-top: var(--tc-hairline) solid var(--tc-divider); }
-/* The group label: the caption spec of each look */
+.ui-st__note-tag { display: inline-flex; flex: none; align-items: center; gap: var(--tc-space-1); color: var(--tc-accent-text); font-weight: var(--tc-font-weight-medium); white-space: nowrap; }
+.ui-st__note[data-landed] { animation: ui-st-land-clean var(--tc-duration-shimmer) var(--tc-ease-standard) both; }
+.ui-st__queue { padding: var(--tc-space-2-5) var(--tc-space-3) var(--tc-space-0-5) var(--tc-space-3-5); border-top: var(--tc-hairline) solid var(--tc-divider); }
+/* The group label: the caption spec */
 .ui-st__label { display: flex; align-items: center; gap: var(--tc-space-1-5); font-size: var(--tc-caption-font-size); font-weight: var(--tc-caption-font-weight); line-height: var(--tc-caption-line-height); letter-spacing: var(--tc-caption-tracking); text-transform: var(--tc-caption-transform); color: var(--tc-caption-color); }
-:where([data-look="standard"], [data-look="standard"] *).ui-st__label { margin: 0 var(--tc-space-1) var(--tc-space-2); }
-:where([data-look="clean"], [data-look="clean"] *).ui-st__label { margin-bottom: var(--tc-space-1-5); }
+.ui-st__label { margin-bottom: var(--tc-space-1-5); }
 .ui-st__label span { display: grid; place-items: center; border-radius: var(--tc-radius-badge); letter-spacing: 0; font-variant-numeric: tabular-nums; }
-:where([data-look="standard"], [data-look="standard"] *).ui-st__label span { min-width: 18px; height: 18px; padding: 0 var(--tc-space-1); background: var(--tc-fill-hover); color: var(--tc-text-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-st__label span { min-width: 16px; height: 16px; padding: 0 var(--tc-space-1); background: var(--tc-fill-default); color: var(--tc-text-secondary); }
+.ui-st__label span { min-width: 16px; height: 16px; padding: 0 var(--tc-space-1); background: var(--tc-fill-default); color: var(--tc-text-secondary); }
 .ui-st__queued { display: grid; gap: var(--tc-space-1-5); }
-:where([data-look="standard"], [data-look="standard"] *).ui-st__chip { position: relative; display: flex; align-items: center; gap: var(--tc-space-1-5); min-height: 36px; padding: var(--tc-space-1) var(--tc-space-1) var(--tc-space-1) var(--tc-space-3); border-radius: var(--tc-radius-xl); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); color: var(--tc-text-primary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-st__chip::before { content: ""; position: absolute; top: 9px; bottom: 9px; left: 0; width: 3px; border-radius: 0 var(--tc-radius-2xs) var(--tc-radius-2xs) 0; background: var(--tc-agent-steering-accent); }
-:where([data-look="standard"], [data-look="standard"] *).ui-st__chip-text { flex: 1; min-width: 0; font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-snug); }
-:where([data-look="clean"], [data-look="clean"] *).ui-st__chip { position: relative; display: flex; align-items: center; gap: var(--tc-space-1-5); min-height: 32px; padding: var(--tc-space-1) var(--tc-space-1) var(--tc-space-1) var(--tc-space-2-5); border-radius: var(--tc-radius-md); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-st__chip::before { content: ""; position: absolute; top: 8px; bottom: 8px; left: 0; width: 2px; border-radius: 0 var(--tc-radius-2xs) var(--tc-radius-2xs) 0; background: var(--tc-agent-steering-accent); }
-:where([data-look="clean"], [data-look="clean"] *).ui-st__chip-text { flex: 1; min-width: 0; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); }
+.ui-st__chip { position: relative; display: flex; align-items: center; gap: var(--tc-space-1-5); min-height: 32px; padding: var(--tc-space-1) var(--tc-space-1) var(--tc-space-1) var(--tc-space-2-5); border-radius: var(--tc-radius-md); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); color: var(--tc-text-primary); }
+.ui-st__chip::before { content: ""; position: absolute; top: 8px; bottom: 8px; left: 0; width: 2px; border-radius: 0 var(--tc-radius-2xs) var(--tc-radius-2xs) 0; background: var(--tc-agent-steering-accent); }
+.ui-st__chip-text { flex: 1; min-width: 0; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); }
 /* Now and ✕: small ghost buttons */
 .ui-st__chip-btn { display: inline-flex; flex: none; align-items: center; gap: var(--tc-space-1); height: var(--tc-control-h-sm); padding: 0 var(--tc-control-px-sm) 0 calc(var(--tc-control-px-sm) - 2px); border-radius: var(--tc-control-radius-sm); font-size: var(--tc-control-font-size); font-weight: var(--tc-control-font-weight); color: var(--tc-action-ghost-fg); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-st__chip-btn:hover { background: var(--tc-accent-subtle); color: var(--tc-accent-text); }
 .ui-st__chip-x { display: grid; flex: none; place-items: center; width: var(--tc-control-h-sm); height: var(--tc-control-h-sm); border-radius: var(--tc-control-radius-sm); color: var(--tc-icon-muted); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-st__chip-x:hover { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary); }
-/* ----- Steer: the field recipe (control edge, focus ring + halo on the wrapper) ----- */
-:where([data-look="standard"], [data-look="standard"] *).ui-st__compose { padding: var(--tc-space-2-5) var(--tc-space-2) var(--tc-space-2); }
-:where([data-look="clean"], [data-look="clean"] *).ui-st__compose { padding: var(--tc-space-2-5) var(--tc-space-3) var(--tc-space-2-5) var(--tc-space-3-5); border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-st__compose { padding: var(--tc-space-2-5) var(--tc-space-3) var(--tc-space-2-5) var(--tc-space-3-5); border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-st__field { display: flex; align-items: flex-end; gap: var(--tc-space-2); border-radius: var(--tc-field-radius); background: var(--tc-field-bg); box-shadow: var(--tc-field-shadow); cursor: text; transition: box-shadow var(--tc-duration-fast) var(--tc-ease-standard), background-color var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="standard"], [data-look="standard"] *).ui-st__field { min-height: 42px; padding: var(--tc-space-1) var(--tc-space-1) var(--tc-space-1) var(--tc-space-3-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-st__field { min-height: 36px; padding: var(--tc-space-1) var(--tc-space-1) var(--tc-space-1) var(--tc-space-2-5); background: var(--tc-field-bg-sunken); }
+.ui-st__field { min-height: 36px; padding: var(--tc-space-1) var(--tc-space-1) var(--tc-space-1) var(--tc-space-2-5); background: var(--tc-field-bg-sunken); }
 .ui-st__field:hover { box-shadow: var(--tc-field-shadow-hover); }
 [data-ui="st"] .ui-st__field:focus-within { background: var(--tc-field-bg); box-shadow: var(--tc-field-shadow-focus); }
 .ui-st__field textarea { flex: 1; min-width: 0; height: 20px; padding: 0; border: 0; outline: none; background: none; font: inherit; color: var(--tc-text-primary); resize: none; }
-:where([data-look="standard"], [data-look="standard"] *).ui-st__field textarea { margin: var(--tc-space-1-5) 0; }
-:where([data-look="clean"], [data-look="clean"] *).ui-st__field textarea { margin: var(--tc-space-1) 0; color: var(--tc-text-strong); }
+.ui-st__field textarea { margin: var(--tc-space-1) 0; color: var(--tc-text-strong); }
 .ui-st__field textarea::placeholder { color: var(--tc-text-placeholder); }
 /* Send: the primary action, like Button */
 .ui-st__send { display: grid; flex: none; place-items: center; width: var(--tc-control-h-md); height: var(--tc-control-h-md); border-radius: var(--tc-control-radius-md); background: var(--tc-action-primary-bg); box-shadow: var(--tc-action-primary-shadow); color: var(--tc-action-primary-fg); transition: opacity var(--tc-duration-fast) var(--tc-ease-standard), transform var(--tc-duration-fast) var(--tc-ease-standard), background-color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-st__send:not(:disabled):hover { background: var(--tc-action-primary-bg-hover); }
 .ui-st__send:not(:disabled):active { background: var(--tc-action-primary-bg-active); transform: scale(0.94); }
-:where([data-look="standard"], [data-look="standard"] *).ui-st__send:disabled { opacity: 0.16; cursor: default; }
-:where([data-look="clean"], [data-look="clean"] *).ui-st__send:disabled { opacity: 0.18; cursor: default; }
+.ui-st__send:disabled { opacity: 0.18; cursor: default; }
 .ui-st__hint { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-1) var(--tc-space-3-5); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); }
-:where([data-look="standard"], [data-look="standard"] *).ui-st__hint { margin: var(--tc-space-2) var(--tc-space-1-5) var(--tc-space-0-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-st__hint { margin-top: var(--tc-space-2); }
+.ui-st__hint { margin-top: var(--tc-space-2); }
 .ui-st__hint > span { display: inline-flex; align-items: center; gap: var(--tc-space-1); white-space: nowrap; }
 .ui-st__hint > .ui-st__error { color: var(--tc-status-danger-fg); }
 [data-ui="st"] kbd { display: inline-grid; place-items: center; min-width: var(--tc-kbd-h); height: var(--tc-kbd-h); padding: 0 var(--tc-kbd-px); border-radius: var(--tc-kbd-radius); background: var(--tc-kbd-bg); box-shadow: var(--tc-kbd-shadow); font: inherit; font-size: var(--tc-kbd-font-size); font-weight: var(--tc-kbd-font-weight); line-height: var(--tc-line-height-none); color: var(--tc-kbd-fg); }
@@ -654,22 +599,16 @@ export class TcAgentSteering extends TcElement {
 @container (max-width: 380px) {
   [data-ui="st"] .ui-st__state--aside { display: none; }
   [data-ui="st"] .ui-st__state--sub { display: flex; width: fit-content; margin-top: var(--tc-space-1-5); }
-  :where([data-look="standard"], [data-look="standard"] *).ui-st__plan { padding-left: var(--tc-space-3-5); padding-right: var(--tc-space-3-5); }
-  :where([data-look="clean"], [data-look="clean"] *).ui-st__plan,
-  :where([data-look="clean"], [data-look="clean"] *).ui-st__queue,
-  :where([data-look="clean"], [data-look="clean"] *).ui-st__compose { padding-left: var(--tc-space-3); padding-right: var(--tc-space-3); }
+  .ui-st__plan,
+  .ui-st__queue,
+  .ui-st__compose { padding-left: var(--tc-space-3); padding-right: var(--tc-space-3); }
 }
 @media (pointer: coarse) {
-  :where([data-look="standard"], [data-look="standard"] *).ui-st__icon-btn,
-  :where([data-look="standard"], [data-look="standard"] *).ui-st__send { width: 36px; height: 36px; }
-  :where([data-look="standard"], [data-look="standard"] *).ui-st__chip-btn,
-  :where([data-look="standard"], [data-look="standard"] *).ui-st__chip-x { height: 32px; }
-  :where([data-look="standard"], [data-look="standard"] *).ui-st__chip-x { width: 32px; }
-  :where([data-look="clean"], [data-look="clean"] *).ui-st__icon-btn,
-  :where([data-look="clean"], [data-look="clean"] *).ui-st__send { width: 34px; height: 34px; }
-  :where([data-look="clean"], [data-look="clean"] *).ui-st__chip-btn,
-  :where([data-look="clean"], [data-look="clean"] *).ui-st__chip-x { height: 30px; }
-  :where([data-look="clean"], [data-look="clean"] *).ui-st__chip-x { width: 30px; }
+  .ui-st__icon-btn,
+  .ui-st__send { width: 34px; height: 34px; }
+  .ui-st__chip-btn,
+  .ui-st__chip-x { height: 30px; }
+  .ui-st__chip-x { width: 30px; }
 }
 @media (prefers-reduced-motion: reduce) {
   [data-ui="st"] *, [data-ui="st"] *::before, [data-ui="st"] *::after { animation: none !important; transition: none !important; }

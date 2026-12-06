@@ -16,7 +16,7 @@ import { ToolbarController } from "./internal/controllers";
  *   · the change pins are one tab stop (arrows move); hover or focus shows the change, Enter or a click fires
  *     tc-change-open
  *   · Table swaps the chart for the same days as a table
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-quality-trend .criteria=${[…]} .days=${[…]} .changes=${[…]}></tc-quality-trend>
  *
@@ -503,7 +503,7 @@ export class TcQualityTrend extends TcElement {
   -webkit-font-smoothing: antialiased;
   container: ui-qtr / inline-size;
 }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="qtr"] {
+[data-ui="qtr"] {
   padding: 0;
   border-radius: var(--tc-card-radius);
   background: var(--tc-surface-raised);
@@ -516,7 +516,7 @@ export class TcQualityTrend extends TcElement {
 .ui-qtr__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ui-qtr__glyph { display: block; width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .ui-qtr__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-qtr__card { border-top: var(--tc-hairline) solid var(--tc-divider); border-radius: 0 0 var(--tc-card-radius) var(--tc-card-radius); background: none; box-shadow: none; }
+.ui-qtr__card { border-top: var(--tc-hairline) solid var(--tc-divider); border-radius: 0 0 var(--tc-card-radius) var(--tc-card-radius); background: none; box-shadow: none; }
 /* ----- The summary and the controls ----- */
 .ui-qtr__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--tc-space-2) var(--tc-space-3); padding: var(--tc-space-3) var(--tc-space-3-5) var(--tc-space-2); }
 .ui-qtr__summary { flex: 1 1 260px; min-width: 0; font-size: var(--tc-font-size-md); font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); font-variant-numeric: tabular-nums; }
@@ -563,7 +563,7 @@ export class TcQualityTrend extends TcElement {
 .ui-qtr__table { width: 100%; border-collapse: collapse; font-size: var(--tc-font-size-sm); font-variant-numeric: tabular-nums; }
 .ui-qtr__table :is(th, td) { padding: var(--tc-space-1-5) var(--tc-space-2); border-bottom: var(--tc-hairline) solid var(--tc-border-subtle); text-align: left; white-space: nowrap; }
 .ui-qtr__table thead th { position: sticky; top: 0; background: var(--tc-surface-on-tray); font-size: var(--tc-font-size-xs); font-weight: var(--tc-font-weight-semibold); color: var(--tc-text-primary);  border-bottom: 2px solid var(--tc-border-strong); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-qtr__table thead th { background: var(--tc-surface-raised); }
+.ui-qtr__table thead th { background: var(--tc-surface-raised); }
 .ui-qtr__table tbody th { font-weight: var(--tc-font-weight-regular); color: var(--tc-text-secondary); }
 .ui-qtr__table td { color: var(--tc-text-primary); }
 .ui-qtr__n { color: var(--tc-text-muted); }

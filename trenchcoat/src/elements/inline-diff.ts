@@ -10,7 +10,7 @@ import { commonEnds, editScript, type DiffOp } from "./internal/text-diff";
  * through on a soft red tint, new words underlined on a soft green one. Hover or focus a change and a small popover
  * offers Accept and Reject. Tab moves between changes, Y / Enter / Space accepts, N / Backspace rejects, Esc hides
  * the popover. A toolbar counts what's left, steps to the previous / next pending change, undoes the last decision
- * and turns into "All changes reviewed" with an Undo at the end. Clean drops the tray: one white card with hairline
+ * and turns into "All changes reviewed" with an Undo at the end. One white card with hairline
  * shadows, the label opens the card and the toolbar is its last row.
  *
  *   <tc-inline-diff label="Suggested by AI" original="The quick fox" suggested="The slow fox"></tc-inline-diff>
@@ -204,7 +204,7 @@ export class TcInlineDiff extends TcElement implements InlineDiffHandle {
   /** The verdicts so far. Changed by the user unless a tc-decisions-change listener calls preventDefault(); new text
    *  resets them (reported as {}) */
   @property({ attribute: false }) accessor decisions: InlineDiffDecisions = NO_DECISIONS;
-  /** Small line above the card (Clean: at the top of the card), e.g. "Suggested by AI · Make it shorter" */
+  /** Small line above the card (at the top of the card), e.g. "Suggested by AI · Make it shorter" */
   @property() accessor label = "";
   /** Grow to the container's height: the card fills the rest below the label, the toolbar staying in place */
   @property({ type: Boolean }) accessor fill = false;
@@ -572,7 +572,7 @@ export class TcInlineDiff extends TcElement implements InlineDiffHandle {
   }
 
   /** Accept / Reject for the active change, floating above it */
-  private popFor(active: number | null, clean: boolean) {
+  private popFor(active: number | null) {
     const open = active !== null;
     return html`<div
       class="ui-df__pop"
@@ -585,13 +585,11 @@ export class TcInlineDiff extends TcElement implements InlineDiffHandle {
       @mousedown=${keep}
     >
       <button type="button" tabindex="-1" class="ui-df__pbtn ui-df__pbtn--primary" @click=${() => this.active !== null && this.decide([this.active], "accepted", this.focused === this.active)}><svg viewBox="0 0 16 16" aria-hidden="true">${svg`<path d="M3.75 8.4 6.6 11.1 12.25 5"></path>`}</svg>Accept<kbd aria-hidden="true">Y</kbd></button>
-      ${clean ? nothing : html`<span class="ui-df__sep" aria-hidden="true"></span>`}
       <button type="button" tabindex="-1" class="ui-df__pbtn" @click=${() => this.active !== null && this.decide([this.active], "rejected", this.focused === this.active)}><svg viewBox="0 0 16 16" aria-hidden="true">${svg`<path d="M4.5 4.5l7 7M11.5 4.5l-7 7"></path>`}</svg>Reject<kbd aria-hidden="true">N</kbd></button>
     </div>`;
   }
 
   protected override render() {
-    const clean = this.resolvedLook === "clean";
     const pending = this.pending.length;
     const done = this.list.length > 0 && pending === 0;
     const active = this.active;
@@ -601,43 +599,17 @@ export class TcInlineDiff extends TcElement implements InlineDiffHandle {
     const barEl = this.bar(pending, done);
     const textEl = this.text(active);
     return html`
-      ${clean ? nothing : labelEl}
       <div class="ui-df__card">
-        ${clean
-          ? html`<div class="ui-df__body">${labelEl}${textEl}</div><div class="ui-df__foot">${barEl}</div>`
-          : html`<div class="ui-df__head">${barEl}</div><div class="ui-df__body">${textEl}</div>`}
-        ${this.popFor(active, clean)}
+        ${html`<div class="ui-df__body">${labelEl}${textEl}</div><div class="ui-df__foot">${barEl}</div>`}
+        ${this.popFor(active)}
       </div>
       <span class="ui-df__sr" role="status" aria-live="polite">${this.message}</span>
     `;
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="df"] {
-  --tc-inline-diff-ins-bg-active: light-dark(rgba(34, 160, 90, 0.18), rgba(60, 200, 120, 0.22));
-  --tc-inline-diff-del-bg-active: light-dark(rgba(220, 60, 60, 0.15), rgba(240, 90, 90, 0.2));
-  --tc-inline-diff-strike: light-dark(rgba(180, 35, 24, 0.55), rgba(255, 138, 128, 0.6));
-  /* the suggestion popover is inverted: dark on a light page, light on a dark one */
-  --tc-inline-diff-popover-fill: light-dark(rgba(255, 255, 255, 0.14), rgba(0, 0, 0, 0.08));
-  --tc-inline-diff-popover-kbd-text: light-dark(rgba(255, 255, 255, 0.55), rgba(0, 0, 0, 0.5));
-  position: relative;
-  box-sizing: border-box;
-  container-type: inline-size;
-  display: grid;
-  width: 100%;
-  min-width: 0;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  color: var(--tc-text-secondary);
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  -webkit-font-smoothing: antialiased;
-  text-align: left;
-}
 /* Colors and motion as variables – override them on [data-ui="df"] */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="df"] {
+[data-ui="df"] {
   --tc-inline-diff-ins-bg-active: light-dark(rgba(26, 154, 82, 0.16), rgba(62, 194, 122, 0.22));
   --tc-inline-diff-del-bg-active: light-dark(rgba(229, 72, 77, 0.14), rgba(240, 90, 90, 0.22));
   /* Edits are tinted fills only – no strokes */
@@ -659,18 +631,7 @@ export class TcInlineDiff extends TcElement implements InlineDiffHandle {
   text-align: left;
 }
 [data-ui="df"] *, [data-ui="df"] *::before, [data-ui="df"] *::after { box-sizing: border-box; }
-/* The optional label sits on the gray tray, above the card */
-:where([data-look="standard"], [data-look="standard"] *).ui-df__label {
-  display: flex;
-  align-items: center;
-  gap: var(--tc-space-1-5);
-  min-width: 0;
-  padding: var(--tc-space-1-5) var(--tc-space-2) var(--tc-space-1);
-  color: var(--tc-text-muted);
-  font-size: var(--tc-font-size-sm);
-  line-height: var(--tc-line-height-tight);
-}
-:where([data-look="clean"], [data-look="clean"] *):where([data-ui="df"]) button {
+:where([data-ui="df"]) button {
   appearance: none;
   margin: 0;
   padding: 0;
@@ -681,7 +642,7 @@ export class TcInlineDiff extends TcElement implements InlineDiffHandle {
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
-:where([data-look="clean"], [data-look="clean"] *):where([data-ui="df"]) svg { display: block; flex: none; }
+:where([data-ui="df"]) svg { display: block; flex: none; }
 /* One card – the edge is a shadow, not a border. The popover is positioned relative to it */
 .ui-df__card {
   position: relative;
@@ -692,7 +653,7 @@ export class TcInlineDiff extends TcElement implements InlineDiffHandle {
   container: ui-df-card / inline-size;
 }
 /* The optional label opens the card */
-:where([data-look="clean"], [data-look="clean"] *).ui-df__label {
+.ui-df__label {
   display: flex;
   align-items: center;
   gap: var(--tc-space-1-5);
@@ -703,15 +664,10 @@ export class TcInlineDiff extends TcElement implements InlineDiffHandle {
   line-height: var(--tc-line-height-tight);
 }
 .ui-df__label span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-:where([data-look="standard"], [data-look="standard"] *).ui-df__label svg { flex: none; width: 13px; height: 13px; fill: currentColor; }
-:where([data-look="standard"], [data-look="standard"] *).ui-df__head {
-  padding: var(--tc-space-2-5) var(--tc-space-2-5) var(--tc-space-2-5) var(--tc-space-4);
-  border-bottom: 1px solid var(--tc-border-default);
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-df__label svg { width: 16px; height: 16px; fill: var(--tc-accent); }
+.ui-df__label svg { width: 16px; height: 16px; fill: var(--tc-accent); }
 /* The prose */
-:where([data-look="clean"], [data-look="clean"] *).ui-df__body { padding: var(--tc-space-4) var(--tc-space-4) var(--tc-space-4-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-df__text {
+.ui-df__body { padding: var(--tc-space-4) var(--tc-space-4) var(--tc-space-4-5); }
+.ui-df__text {
   margin: 0;
   color: var(--tc-text-primary);
   font-size: var(--tc-font-size-md);
@@ -719,10 +675,10 @@ export class TcInlineDiff extends TcElement implements InlineDiffHandle {
   white-space: pre-line; /* line breaks stay, doubled spaces around a settled change collapse */
   overflow-wrap: anywhere;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-df__chg { border-radius: var(--tc-radius-xs); cursor: pointer; scroll-margin: 64px 0 72px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-df__chg:not([data-state="pending"]) { cursor: auto; }
-:where([data-look="clean"], [data-look="clean"] *).ui-df__del,
-:where([data-look="clean"], [data-look="clean"] *).ui-df__ins {
+.ui-df__chg { border-radius: var(--tc-radius-xs); cursor: pointer; scroll-margin: 64px 0 72px; }
+.ui-df__chg:not([data-state="pending"]) { cursor: auto; }
+.ui-df__del,
+.ui-df__ins {
   padding: 1px var(--tc-space-0-5);
   border-radius: var(--tc-radius-xs);
   -webkit-box-decoration-break: clone;
@@ -738,7 +694,7 @@ export class TcInlineDiff extends TcElement implements InlineDiffHandle {
     opacity var(--tc-duration-slow) var(--tc-ease-standard);
 }
 /* Removed: a red tint, the words grayed and struck */
-:where([data-look="clean"], [data-look="clean"] *).ui-df__del {
+.ui-df__del {
   background: var(--tc-status-danger-bg);
   color: var(--tc-text-muted);
   text-decoration: line-through;
@@ -746,23 +702,23 @@ export class TcInlineDiff extends TcElement implements InlineDiffHandle {
   text-decoration-thickness: 1px;
 }
 /* Added: a green tint, the words in full ink */
-:where([data-look="clean"], [data-look="clean"] *).ui-df__ins {
+.ui-df__ins {
   background: var(--tc-status-success-bg);
   color: var(--tc-text-primary);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-df__del + .ui-df__ins { margin-left: var(--tc-space-1); }
-:where([data-look="clean"], [data-look="clean"] *).ui-df__chg[data-active] .ui-df__del { background: var(--tc-inline-diff-del-bg-active); }
-:where([data-look="clean"], [data-look="clean"] *).ui-df__chg[data-active] .ui-df__ins { background: var(--tc-inline-diff-ins-bg-active); }
+.ui-df__del + .ui-df__ins { margin-left: var(--tc-space-1); }
+.ui-df__chg[data-active] .ui-df__del { background: var(--tc-inline-diff-del-bg-active); }
+.ui-df__chg[data-active] .ui-df__ins { background: var(--tc-inline-diff-ins-bg-active); }
 /* Accepted: the old words shrink away, the new ones settle into the text */
-:where([data-look="clean"], [data-look="clean"] *).ui-df__chg[data-state="accepted"] .ui-df__del,
-:where([data-look="clean"], [data-look="clean"] *).ui-df__chg[data-state="rejected"] .ui-df__ins {
+.ui-df__chg[data-state="accepted"] .ui-df__del,
+.ui-df__chg[data-state="rejected"] .ui-df__ins {
   font-size: 0;
   padding: 0;
   margin: 0;
   opacity: 0;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-df__chg[data-state="accepted"] .ui-df__ins,
-:where([data-look="clean"], [data-look="clean"] *).ui-df__chg[data-state="rejected"] .ui-df__del {
+.ui-df__chg[data-state="accepted"] .ui-df__ins,
+.ui-df__chg[data-state="rejected"] .ui-df__del {
   padding: 0;
   margin: 0;
   background: transparent;
@@ -770,7 +726,7 @@ export class TcInlineDiff extends TcElement implements InlineDiffHandle {
   text-decoration-color: transparent;
 }
 /* The toolbar: the last row of the card. Its two states share one cell and cross-fade */
-:where([data-look="clean"], [data-look="clean"] *).ui-df__foot {
+.ui-df__foot {
   display: grid;
   align-items: center;
   min-height: 44px;
@@ -804,16 +760,6 @@ export class TcInlineDiff extends TcElement implements InlineDiffHandle {
 @container ui-df-card (max-width: 400px) {
   .ui-df__word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-df__count {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--tc-space-2);
-  color: var(--tc-text-primary);
-  font-size: var(--tc-font-size-md);
-  font-weight: var(--tc-font-weight-medium);
-  line-height: var(--tc-line-height-none);
-  white-space: nowrap;
-}
 /* The count: a badge on the pill tokens */
 .ui-df__num {
   display: inline-grid;
@@ -826,19 +772,7 @@ export class TcInlineDiff extends TcElement implements InlineDiffHandle {
   font-weight: var(--tc-font-weight-strong);
   font-variant-numeric: tabular-nums;
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-df__num { background: var(--tc-status-success-bg); color: var(--tc-status-success-fg); }
-:where([data-look="standard"], [data-look="standard"] *).ui-df__ok {
-  width: 16px;
-  height: 16px;
-  fill: none;
-  stroke: var(--tc-status-success-solid);
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-df__count {
+.ui-df__count {
   display: inline-flex;
   align-items: center;
   gap: var(--tc-space-2);
@@ -847,9 +781,9 @@ export class TcInlineDiff extends TcElement implements InlineDiffHandle {
   line-height: var(--tc-line-height-normal);
   white-space: nowrap;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-df__count--done { gap: var(--tc-space-1-5); color: var(--tc-text-primary); font-weight: var(--tc-font-weight-medium); }
-:where([data-look="clean"], [data-look="clean"] *).ui-df__num { background: var(--tc-fill-default); color: var(--tc-text-primary); font-size: var(--tc-font-size-sm); }
-:where([data-look="clean"], [data-look="clean"] *).ui-df__ok {
+.ui-df__count--done { gap: var(--tc-space-1-5); color: var(--tc-text-primary); font-weight: var(--tc-font-weight-medium); }
+.ui-df__num { background: var(--tc-fill-default); color: var(--tc-text-primary); font-size: var(--tc-font-size-sm); }
+.ui-df__ok {
   width: 16px;
   height: 16px;
   fill: none;
@@ -861,8 +795,6 @@ export class TcInlineDiff extends TcElement implements InlineDiffHandle {
   stroke-dashoffset: 1;
 }
 [data-ui="df"][data-done] .ui-df__ok { animation: ui-df-draw var(--tc-duration-slower) var(--tc-ease-move) var(--tc-duration-base) forwards; }
-:where([data-look="standard"], [data-look="standard"] *).ui-df__actions { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); margin-left: auto; }
-:where([data-look="standard"], [data-look="standard"] *).ui-df__nav { display: inline-flex; gap: var(--tc-space-0-5); margin-right: var(--tc-space-0-5); }
 /* Toolbar buttons: Button's recipe – Reject all / Undo secondary, Accept all primary (flat ink), arrows ghost */
 .ui-df__btn,
 .ui-df__icon {
@@ -883,31 +815,18 @@ export class TcInlineDiff extends TcElement implements InlineDiffHandle {
   transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard), transform var(--tc-duration-fast) var(--tc-ease-move);
   -webkit-tap-highlight-color: transparent;
 }
-/* 28px in both looks: Standard's small control, Clean's medium */
-:where([data-look="standard"], [data-look="standard"] *).ui-df__btn, :where([data-look="standard"], [data-look="standard"] *).ui-df__icon { height: var(--tc-control-h-sm); }
-:where([data-look="clean"], [data-look="clean"] *).ui-df__btn, :where([data-look="clean"], [data-look="clean"] *).ui-df__icon { height: var(--tc-control-h-md); }
+.ui-df__btn, .ui-df__icon { height: var(--tc-control-h-md); }
 .ui-df__btn { padding: 0 var(--tc-control-px-sm); background: var(--tc-action-secondary-bg); box-shadow: var(--tc-action-secondary-shadow); color: var(--tc-action-secondary-fg); }
 .ui-df__btn:has(svg) { padding-left: var(--tc-space-2); }
 .ui-df__btn:hover:not(:disabled) { box-shadow: var(--tc-action-secondary-shadow-hover); }
-:where([data-look="standard"], [data-look="standard"] *).ui-df__icon { width: var(--tc-control-h-sm); }
-:where([data-look="clean"], [data-look="clean"] *).ui-df__icon { width: var(--tc-control-h-md); }
+.ui-df__icon { width: var(--tc-control-h-md); }
 .ui-df__icon { padding: 0; background: transparent; color: var(--tc-action-ghost-fg); }
 .ui-df__icon[hidden] { display: none; }
-:where([data-look="standard"], [data-look="standard"] *).ui-df__btn svg,
-:where([data-look="standard"], [data-look="standard"] *).ui-df__icon svg {
-  width: 14px;
-  height: 14px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-df__actions { display: inline-flex; align-items: center; gap: var(--tc-space-2); margin-left: auto; }
-:where([data-look="clean"], [data-look="clean"] *).ui-df__nav { display: inline-flex; gap: var(--tc-space-0-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-df__btn svg,
-:where([data-look="clean"], [data-look="clean"] *).ui-df__icon svg,
-:where([data-look="clean"], [data-look="clean"] *).ui-df__pbtn svg {
+.ui-df__actions { display: inline-flex; align-items: center; gap: var(--tc-space-2); margin-left: auto; }
+.ui-df__nav { display: inline-flex; gap: var(--tc-space-0-5); }
+.ui-df__btn svg,
+.ui-df__icon svg,
+.ui-df__pbtn svg {
   width: 16px;
   height: 16px;
   fill: none;
@@ -916,7 +835,7 @@ export class TcInlineDiff extends TcElement implements InlineDiffHandle {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-df__btn svg { color: var(--tc-icon-muted); }
+.ui-df__btn svg { color: var(--tc-icon-muted); }
 .ui-df__icon:hover:not(:disabled) { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary); }
 .ui-df__btn--primary { background: var(--tc-action-primary-bg); color: var(--tc-action-primary-fg); box-shadow: var(--tc-action-primary-shadow); }
 .ui-df__btn--primary:hover:not(:disabled) { background: var(--tc-action-primary-bg-hover); box-shadow: var(--tc-action-primary-shadow); }
@@ -927,46 +846,7 @@ export class TcInlineDiff extends TcElement implements InlineDiffHandle {
 .ui-df__icon:disabled { opacity: 0.4; cursor: default; }
 .ui-df__btn:focus-visible,
 .ui-df__icon:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
-/* The prose */
-:where([data-look="standard"], [data-look="standard"] *).ui-df__body { padding: var(--tc-space-4) var(--tc-space-4-5) var(--tc-space-4-5); }
-:where([data-look="standard"], [data-look="standard"] *).ui-df__text {
-  margin: 0;
-  color: var(--tc-text-secondary);
-  font-size: var(--tc-font-size-lg-plus);
-  line-height: var(--tc-line-height-loose);
-  white-space: pre-line; /* line breaks stay, doubled spaces around a settled change collapse */
-  overflow-wrap: anywhere;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-df__chg { border-radius: var(--tc-radius-xs); cursor: pointer; scroll-margin: 64px 0 24px; }
-:where([data-look="standard"], [data-look="standard"] *).ui-df__chg:not([data-state="pending"]) { cursor: auto; }
 .ui-df__chg:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
-:where([data-look="standard"], [data-look="standard"] *).ui-df__del,
-:where([data-look="standard"], [data-look="standard"] *).ui-df__ins {
-  padding: 1px var(--tc-space-0-5);
-  border-radius: var(--tc-radius-xs);
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-  font-size: 1em;
-  transition:
-    background-color var(--tc-duration-slow) var(--tc-ease-standard),
-    color var(--tc-duration-slow) var(--tc-ease-standard),
-    text-decoration-color var(--tc-duration-slow) var(--tc-ease-standard),
-    font-size var(--tc-duration-slower) var(--tc-ease-move),
-    padding var(--tc-duration-slower) var(--tc-ease-move),
-    margin var(--tc-duration-slower) var(--tc-ease-move),
-    opacity var(--tc-duration-slow) var(--tc-ease-standard);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-df__del {
-  background: var(--tc-status-danger-bg);
-  color: var(--tc-status-danger-fg);
-  text-decoration: line-through;
-  text-decoration-color: var(--tc-inline-diff-strike);
-  text-decoration-thickness: 1px;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-df__ins {
-  background: var(--tc-status-success-bg);
-  color: var(--tc-status-success-fg);
-}
 /* New words are underlined, removed ones struck through – the change never rests on colour alone (1.4.1) */
 .ui-df__ins {
   text-decoration: underline;
@@ -974,65 +854,8 @@ export class TcInlineDiff extends TcElement implements InlineDiffHandle {
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-df__del + .ui-df__ins { margin-left: var(--tc-space-1); }
-:where([data-look="standard"], [data-look="standard"] *).ui-df__chg[data-active] .ui-df__del { background: var(--tc-inline-diff-del-bg-active); }
-:where([data-look="standard"], [data-look="standard"] *).ui-df__chg[data-active] .ui-df__ins { background: var(--tc-inline-diff-ins-bg-active); }
-/* Accepted: the old words shrink away, the new ones settle into the text */
-:where([data-look="standard"], [data-look="standard"] *).ui-df__chg[data-state="accepted"] .ui-df__del,
-:where([data-look="standard"], [data-look="standard"] *).ui-df__chg[data-state="rejected"] .ui-df__ins {
-  font-size: 0;
-  padding: 0;
-  margin: 0;
-  opacity: 0;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-df__chg[data-state="accepted"] .ui-df__ins,
-:where([data-look="standard"], [data-look="standard"] *).ui-df__chg[data-state="rejected"] .ui-df__del {
-  padding: 0;
-  margin: 0;
-  background: transparent;
-  color: inherit;
-  text-decoration-color: transparent;
-}
-/* Popover */
-:where([data-look="standard"], [data-look="standard"] *).ui-df__pop {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  gap: var(--tc-space-0-5);
-  padding: var(--tc-space-1);
-  border-radius: var(--tc-radius-lg);
-  background: var(--tc-surface-inverse);
-  color: var(--tc-text-on-inverse);
-  box-shadow: var(--tc-shadow-overlay);
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(4px) scale(0.96);
-  transform-origin: 50% 100%;
-  pointer-events: none;
-  transition:
-    opacity var(--tc-duration-fast) var(--tc-ease-standard),
-    transform var(--tc-duration-moderate) var(--tc-ease-move),
-    left var(--tc-duration-slow) var(--tc-ease-move),
-    top var(--tc-duration-slow) var(--tc-ease-move),
-    visibility 0s var(--tc-duration-moderate);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-df__pop[data-open] {
-  opacity: 1;
-  visibility: visible;
-  transform: none;
-  pointer-events: auto;
-  transition:
-    opacity var(--tc-duration-fast) var(--tc-ease-standard),
-    transform var(--tc-duration-slow) var(--tc-ease-move),
-    left var(--tc-duration-slow) var(--tc-ease-move),
-    top var(--tc-duration-slow) var(--tc-ease-move),
-    visibility 0s;
-}
 /* Popover: white, radius 10 – Accept is the dark chip, Reject the white secondary button */
-:where([data-look="clean"], [data-look="clean"] *).ui-df__pop {
+.ui-df__pop {
   position: absolute;
   top: 0;
   left: 0;
@@ -1057,7 +880,7 @@ export class TcInlineDiff extends TcElement implements InlineDiffHandle {
     top var(--tc-duration-instant) var(--tc-ease-decelerate),
     visibility 0s var(--tc-duration-base);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-df__pop[data-open] {
+.ui-df__pop[data-open] {
   opacity: 1;
   visibility: visible;
   transform: none;
@@ -1070,37 +893,6 @@ export class TcInlineDiff extends TcElement implements InlineDiffHandle {
     visibility 0s;
 }
 .ui-df__pop[data-snap] { transition-property: opacity, transform, visibility; }
-:where([data-look="standard"], [data-look="standard"] *).ui-df__pbtn {
-  appearance: none;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--tc-space-1-5);
-  height: var(--tc-control-h-sm);
-  margin: 0;
-  padding: 0 var(--tc-space-2) 0 var(--tc-space-2);
-  border: 0;
-  border-radius: var(--tc-control-radius-sm);
-  /* On the inverted popover: the control geometry, with no fill until hover */
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  font-size: var(--tc-control-font-size);
-  font-weight: var(--tc-control-font-weight);
-  line-height: var(--tc-line-height-none);
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background-color var(--tc-duration-fast) var(--tc-ease-standard);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-df__pbtn:hover { background: var(--tc-inline-diff-popover-fill); }
-:where([data-look="standard"], [data-look="standard"] *).ui-df__pbtn svg {
-  width: 14px;
-  height: 14px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
 /* Key chips on the kbd tokens */
 .ui-df__pbtn kbd {
   display: inline-grid;
@@ -1114,9 +906,7 @@ export class TcInlineDiff extends TcElement implements InlineDiffHandle {
   font-weight: var(--tc-kbd-font-weight);
   line-height: var(--tc-line-height-none);
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-df__pbtn kbd { background: var(--tc-kbd-on-inverse-bg); color: var(--tc-inline-diff-popover-kbd-text); }
-:where([data-look="standard"], [data-look="standard"] *).ui-df__sep { width: 1px; height: 16px; background: var(--tc-inline-diff-popover-fill); }
-:where([data-look="clean"], [data-look="clean"] *).ui-df__pbtn {
+.ui-df__pbtn {
   display: inline-flex;
   align-items: center;
   gap: var(--tc-space-1-5);
@@ -1132,13 +922,13 @@ export class TcInlineDiff extends TcElement implements InlineDiffHandle {
   white-space: nowrap;
   transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-df__pbtn svg { color: var(--tc-icon-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-df__pbtn:hover { box-shadow: var(--tc-action-secondary-shadow-hover); }
-:where([data-look="clean"], [data-look="clean"] *).ui-df__pbtn--primary { background: var(--tc-action-primary-bg); box-shadow: var(--tc-action-primary-shadow); color: var(--tc-action-primary-fg); }
-:where([data-look="clean"], [data-look="clean"] *).ui-df__pbtn--primary svg { color: currentColor; }
-:where([data-look="clean"], [data-look="clean"] *).ui-df__pbtn--primary:hover { background: var(--tc-action-primary-bg-hover); box-shadow: var(--tc-action-primary-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-df__pbtn kbd { background: var(--tc-fill-default); color: var(--tc-text-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-df__pbtn--primary kbd { background: var(--tc-inline-diff-primary-kbd-bg); color: var(--tc-inline-diff-primary-kbd-text); }
+.ui-df__pbtn svg { color: var(--tc-icon-muted); }
+.ui-df__pbtn:hover { box-shadow: var(--tc-action-secondary-shadow-hover); }
+.ui-df__pbtn--primary { background: var(--tc-action-primary-bg); box-shadow: var(--tc-action-primary-shadow); color: var(--tc-action-primary-fg); }
+.ui-df__pbtn--primary svg { color: currentColor; }
+.ui-df__pbtn--primary:hover { background: var(--tc-action-primary-bg-hover); box-shadow: var(--tc-action-primary-shadow); }
+.ui-df__pbtn kbd { background: var(--tc-fill-default); color: var(--tc-text-muted); }
+.ui-df__pbtn--primary kbd { background: var(--tc-inline-diff-primary-kbd-bg); color: var(--tc-inline-diff-primary-kbd-text); }
 /* fill: the diff takes the height it's given – the card fills it below the label, its text area grows */
 [data-ui="df"][data-fill] { display: flex; flex-direction: column; align-self: stretch; }
 [data-ui="df"][data-fill] > .ui-df__card { display: flex; flex: 1 0 auto; flex-direction: column; }
@@ -1155,32 +945,19 @@ export class TcInlineDiff extends TcElement implements InlineDiffHandle {
   border: 0;
 }
 @keyframes ui-df-draw { to { stroke-dashoffset: 0; } }
-/* Narrow cards: the arrows stay as 24px icon buttons (they used to disappear – 1.4.10) */
-@container ui-df-card (max-width: 400px) {
-:where([data-look="standard"], [data-look="standard"] *).ui-df__icon { width: 24px; height: 24px; }
-:where([data-look="standard"], [data-look="standard"] *).ui-df__head { padding-left: var(--tc-space-3-5); }
-:where([data-look="standard"], [data-look="standard"] *).ui-df__body { padding: var(--tc-space-3-5) var(--tc-space-3-5) var(--tc-space-4); }
-}
-@container (max-width: 400px) {
-:where([data-look="standard"], [data-look="standard"] *).ui-df__label { padding-left: var(--tc-space-1-5); }
-}
-@media (hover: none) and (pointer: coarse) {
-:where([data-look="standard"], [data-look="standard"] *).ui-df__pbtn kbd { display: none; }
-:where([data-look="standard"], [data-look="standard"] *).ui-df__pbtn { height: 34px; padding: 0 var(--tc-space-3) 0 var(--tc-space-2); }
-}
 @container ui-df-card (max-width: 360px) {
-:where([data-look="clean"], [data-look="clean"] *).ui-df__icon { width: 24px; height: 24px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-df__actions { gap: var(--tc-space-1-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-df__body { padding: var(--tc-space-3-5) var(--tc-space-3-5) var(--tc-space-4); }
-:where([data-look="clean"], [data-look="clean"] *).ui-df__foot { padding-left: var(--tc-space-3-5); }
+.ui-df__icon { width: 24px; height: 24px; }
+.ui-df__actions { gap: var(--tc-space-1-5); }
+.ui-df__body { padding: var(--tc-space-3-5) var(--tc-space-3-5) var(--tc-space-4); }
+.ui-df__foot { padding-left: var(--tc-space-3-5); }
 }
 /* Touch screens: taller targets, no key hints */
 @media (hover: none) and (pointer: coarse) {
-:where([data-look="clean"], [data-look="clean"] *).ui-df__pbtn kbd { display: none; }
-:where([data-look="clean"], [data-look="clean"] *).ui-df__pbtn { height: 34px; padding: 0 var(--tc-space-3) 0 var(--tc-space-2-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-df__btn { height: 34px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-df__icon { width: 34px; height: 34px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-df__foot { min-height: 52px; }
+.ui-df__pbtn kbd { display: none; }
+.ui-df__pbtn { height: 34px; padding: 0 var(--tc-space-3) 0 var(--tc-space-2-5); }
+.ui-df__btn { height: 34px; }
+.ui-df__icon { width: 34px; height: 34px; }
+.ui-df__foot { min-height: 52px; }
 }
 @media (prefers-reduced-motion: reduce) {
   [data-ui="df"] *, [data-ui="df"] *::before, [data-ui="df"] *::after {

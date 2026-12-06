@@ -14,7 +14,7 @@ import { AriaForwardController } from "./internal/controllers";
  * natively; the boxes only draw what it holds. The focus ring glides from box to box with a soft blinking caret,
  * digits pop in, a pasted code fills the boxes one after another. Verifying shimmers, a wrong code shakes and clears
  * for retyping, a right one folds the boxes into a single "Verified" pill. A resend link counts down below.
- * Clean has white cells with hairline shadows, a thin blue focus outline and a tab-style "Resend code" button.
+ * The cells are white with hairline shadows, a thin blue focus outline and a tab-style "Resend code" button.
  *
  *   <form><tc-otp-input name="code" required separator></tc-otp-input></form>
  *
@@ -504,7 +504,6 @@ export class TcOtpInput extends TcElement {
   }
 
   protected override render() {
-    const look = this.resolvedLook;
     const code = this.code;
     const status = this.current;
     const active = this.active;
@@ -523,7 +522,7 @@ export class TcOtpInput extends TcElement {
         <div
           class="ui-otp__slots"
           ?data-clearing=${this.clearing}
-          style=${styleMap({ "--n": String(this.length), "--sep-w": sepAt > 0 && sepAt < this.length ? `calc(var(--tc-otp-input-gap) + ${look === "clean" ? 8 : 10}px)` : "0px" })}
+          style=${styleMap({ "--n": String(this.length), "--sep-w": sepAt > 0 && sepAt < this.length ? `calc(var(--tc-otp-input-gap) + ${8}px)` : "0px" })}
         >
           ${this.boxes()}
           <span class="ui-otp__ring" ?data-show=${showRing} aria-hidden="true">
@@ -603,22 +602,7 @@ export class TcOtpInput extends TcElement {
 
   static override css = /* css */ `
 /* Colors, size and motion as variables – override them on [data-ui="otp"] */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="otp"] {
-  --tc-otp-input-box-size: 48px;
-  --tc-otp-input-gap: 8px;
-  box-sizing: border-box;
-  container-type: inline-size;
-  display: grid;
-  justify-self: stretch; /* it sizes the boxes from its own width, so it must never shrink to fit them */
-  width: 100%;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-secondary);
-  -webkit-font-smoothing: antialiased;
-}
-/* Colors, size and motion as variables – override them on [data-ui="otp"] */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="otp"] {
+[data-ui="otp"] {
   --tc-otp-input-box-size: 40px;
   --tc-otp-input-gap: 8px;
   box-sizing: border-box;
@@ -634,41 +618,13 @@ export class TcOtpInput extends TcElement {
   -webkit-font-smoothing: antialiased;
 }
 [data-ui="otp"] *, [data-ui="otp"] *::before, [data-ui="otp"] *::after { box-sizing: border-box; }
-:where([data-look="clean"], [data-look="clean"] *):where([data-ui="otp"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+:where([data-ui="otp"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
 [data-ui="otp"][data-align="center"] { justify-items: center; text-align: center; }
 [data-ui="otp"][data-disabled] { opacity: 0.55; }
-:where([data-look="standard"], [data-look="standard"] *).ui-otp__field { display: flex; min-width: 0; }
-:where([data-look="clean"], [data-look="clean"] *).ui-otp__field { display: flex; min-width: 0; padding: var(--tc-space-1) 0; }
+.ui-otp__field { display: flex; min-width: 0; padding: var(--tc-space-1) 0; }
 [data-ui="otp"][data-align="center"] .ui-otp__field { justify-content: center; }
-/* The boxes scale down to fit their container (phones at 320px), up to --tc-otp-input-box-size */
-:where([data-look="standard"], [data-look="standard"] *).ui-otp__slots {
-  --size: min(var(--tc-otp-input-box-size), calc((100cqi - (var(--n) - 1) * var(--tc-otp-input-gap) - var(--sep-w)) / var(--n)));
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: var(--tc-otp-input-gap);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-otp__box {
-  position: relative;
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: var(--size);
-  height: calc(var(--size) * 1.18);
-  overflow: hidden;
-  border-radius: calc(var(--size) * 0.24);
-  background: var(--tc-fill-subtle);
-  box-shadow: var(--tc-field-shadow);
-  font-size: calc(var(--size) * 0.46);
-  font-weight: var(--tc-font-weight-medium);
-  font-variant-numeric: tabular-nums;
-  color: var(--tc-text-primary);
-  transition: box-shadow var(--tc-duration-base) var(--tc-ease-standard), background-color var(--tc-duration-base) var(--tc-ease-standard), transform var(--tc-duration-slower) var(--tc-ease-move), opacity var(--tc-duration-moderate) var(--tc-ease-standard);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-otp__box[data-filled] { background: var(--tc-surface-raised); }
-:where([data-look="standard"], [data-look="standard"] *).ui-otp__sep { flex: none; width: 10px; height: 2px; border-radius: var(--tc-radius-2xs); background: var(--tc-text-disabled); transition: opacity var(--tc-duration-base) var(--tc-ease-standard); }
 /* The cells scale down to fit their container (phones at 320px), up to --tc-otp-input-box-size */
-:where([data-look="clean"], [data-look="clean"] *).ui-otp__slots {
+.ui-otp__slots {
   --size: min(var(--tc-otp-input-box-size), calc((100cqi - 6px - (var(--n) - 1) * var(--tc-otp-input-gap) - var(--sep-w)) / var(--n)));
   position: relative;
   display: flex;
@@ -676,7 +632,7 @@ export class TcOtpInput extends TcElement {
   gap: var(--tc-otp-input-gap);
 }
 /* White cells with the field edge (≥ 3:1 – the hairline shadow was ~1.2:1) */
-:where([data-look="clean"], [data-look="clean"] *).ui-otp__box {
+.ui-otp__box {
   position: relative;
   display: grid;
   place-items: center;
@@ -694,26 +650,12 @@ export class TcOtpInput extends TcElement {
   color: var(--tc-text-primary);
   transition: box-shadow var(--tc-duration-base) var(--tc-ease-standard), background-color var(--tc-duration-base) var(--tc-ease-standard), color var(--tc-duration-base) var(--tc-ease-standard), transform var(--tc-duration-slower) var(--tc-ease-move), opacity var(--tc-duration-moderate) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-otp__sep { flex: none; width: 8px; height: 1px; border-radius: var(--tc-radius-2xs); background: var(--tc-text-disabled); transition: opacity var(--tc-duration-base) var(--tc-ease-standard); }
+.ui-otp__sep { flex: none; width: 8px; height: 1px; border-radius: var(--tc-radius-2xs); background: var(--tc-text-disabled); transition: opacity var(--tc-duration-base) var(--tc-ease-standard); }
 /* Digits pop in – a small lift out of a blur, no bounce */
 .ui-otp__char { display: block; animation: ui-otp-pop var(--tc-duration-moderate) var(--tc-ease-move) both; }
 .ui-otp__slots[data-clearing] .ui-otp__char { animation: ui-otp-out var(--tc-duration-moderate) var(--tc-ease-standard) both; animation-delay: calc((var(--n) - var(--i)) * 22ms) !important; }
-/* One ring glides from box to box; its caret blinks softly in an empty box */
-:where([data-look="standard"], [data-look="standard"] *).ui-otp__ring {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  border-radius: calc(var(--size) * 0.24);
-  box-shadow: inset 0 0 0 1.5px var(--tc-text-primary), 0 0 0 4px var(--tc-fill-default);
-  opacity: 0;
-  pointer-events: none;
-  transition: transform var(--tc-duration-moderate) var(--tc-ease-move), width var(--tc-duration-moderate) var(--tc-ease-move), opacity var(--tc-duration-base) var(--tc-ease-standard), box-shadow var(--tc-duration-base) var(--tc-ease-standard);
-}
 /* One blue outline glides from cell to cell; its thin caret blinks softly in an empty cell */
-:where([data-look="clean"], [data-look="clean"] *).ui-otp__ring {
+.ui-otp__ring {
   position: absolute;
   top: 0;
   left: 0;
@@ -727,8 +669,7 @@ export class TcOtpInput extends TcElement {
   transition: transform var(--tc-duration-moderate) var(--tc-ease-move), width var(--tc-duration-moderate) var(--tc-ease-move), opacity var(--tc-duration-base) var(--tc-ease-standard), box-shadow var(--tc-duration-base) var(--tc-ease-standard);
 }
 .ui-otp__ring[data-show] { opacity: 1; }
-:where([data-look="standard"], [data-look="standard"] *).ui-otp__caret { width: 1.5px; height: 40%; border-radius: var(--tc-radius-2xs); background: var(--tc-text-primary); opacity: 0; }
-:where([data-look="clean"], [data-look="clean"] *).ui-otp__caret { width: 1px; height: 18px; max-height: 42%; border-radius: var(--tc-radius-2xs); background: var(--tc-accent); opacity: 0; }
+.ui-otp__caret { width: 1px; height: 18px; max-height: 42%; border-radius: var(--tc-radius-2xs); background: var(--tc-accent); opacity: 0; }
 /* The caret blinks a few times, then stays (WCAG 2.2.2) */
 .ui-otp__caret[data-show] { animation: ui-otp-blink 1.1s var(--tc-ease-in-out) 4; }
 /* The real input lies over the boxes, invisible – it takes taps, keys, paste and SMS autofill */
@@ -754,8 +695,6 @@ export class TcOtpInput extends TcElement {
 .ui-otp__input::selection { background: transparent; }
 .ui-otp__input:-webkit-autofill { -webkit-box-shadow: 0 0 0 100px transparent inset; transition: background-color 9999s; }
 .ui-otp__input[readonly], .ui-otp__input:disabled { cursor: default; }
-/* Keyboard focus is shown by the ring – a thin outline joins it for keyboard users */
-:where([data-look="standard"], [data-look="standard"] *).ui-otp__slots:has(.ui-otp__input:focus-visible) .ui-otp__ring { box-shadow: inset 0 0 0 1.5px var(--tc-text-primary), 0 0 0 4px var(--tc-fill-default), 0 0 0 6px var(--tc-focus-ring); }
 /* While verifying (and once verified) the ring is gone but the input still has focus – the field shows it (WCAG 2.4.7) */
 [data-ui="otp"]:is([data-status="verifying"], [data-status="success"]) .ui-otp__slots:has(.ui-otp__input:focus-visible) { outline: var(--tc-focus-outline); outline-offset: 4px; border-radius: var(--tc-radius-md); }
 /* Verifying: a soft light passes over the boxes, one after another */
@@ -769,48 +708,11 @@ export class TcOtpInput extends TcElement {
   pointer-events: none;
 }
 [data-ui="otp"][data-status="verifying"] .ui-otp__box::after { opacity: 1; animation: ui-otp-shimmer 1.3s var(--tc-ease-in-out) infinite; animation-delay: calc(var(--i) * 70ms); }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="otp"][data-status="verifying"] .ui-otp__box { background: var(--tc-fill-default); box-shadow: inset 0 0 0 1px var(--tc-border-default); color: var(--tc-text-secondary); }
-/* Error: only the borders turn red */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="otp"][data-error] .ui-otp__box { box-shadow: inset 0 0 0 1px var(--tc-status-danger-border); }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="otp"][data-error] .ui-otp__ring { box-shadow: inset 0 0 0 1.5px var(--tc-status-danger-solid), 0 0 0 4px var(--tc-status-danger-bg); }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="otp"][data-error] .ui-otp__caret { background: var(--tc-status-danger-solid); }
-/* Success: the boxes slide together and fade while one frame morphs into the "Verified" pill */
-:where([data-look="standard"], [data-look="standard"] *).ui-otp__pill {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  height: calc(var(--size) * 1.18);
-  overflow: hidden;
-  border-radius: calc(var(--size) * 0.24);
-  background: var(--tc-surface-raised);
-  box-shadow: inset 0 0 0 1px var(--tc-border-strong);
-  opacity: 0;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-  transition: width var(--tc-duration-slow) var(--tc-ease-move), height var(--tc-duration-slow) var(--tc-ease-move), border-radius var(--tc-duration-slow) var(--tc-ease-move), opacity var(--tc-duration-fast) var(--tc-ease-standard) var(--tc-duration-fast);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-otp__pill-inner {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--tc-space-1-5);
-  padding: 0 var(--tc-space-4) 0 var(--tc-space-3);
-  font-size: var(--tc-font-size-lg);
-  font-weight: var(--tc-font-weight-medium);
-  line-height: var(--tc-line-height-normal);
-  white-space: nowrap;
-  color: var(--tc-text-primary);
-  opacity: 0;
-  transition: opacity var(--tc-duration-fast) var(--tc-ease-standard);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-otp__check { flex: none; width: 17px; height: 17px; fill: none; stroke: var(--tc-status-success-solid); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="otp"][data-status="verifying"] .ui-otp__box { background: var(--tc-fill-subtle); box-shadow: 0 0 0 0.5px var(--tc-border-default); color: var(--tc-text-secondary); }
+[data-ui="otp"][data-status="verifying"] .ui-otp__box { background: var(--tc-fill-subtle); box-shadow: 0 0 0 0.5px var(--tc-border-default); color: var(--tc-text-secondary); }
 /* Error: no red strokes – the cells get a faint red fill and the digits turn red */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="otp"][data-error] .ui-otp__box { background: var(--tc-status-danger-bg); color: var(--tc-status-danger-fg); }
+[data-ui="otp"][data-error] .ui-otp__box { background: var(--tc-status-danger-bg); color: var(--tc-status-danger-fg); }
 /* Success: the cells slide together and fade while one frame morphs into the "Verified" chip */
-:where([data-look="clean"], [data-look="clean"] *).ui-otp__pill {
+.ui-otp__pill {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -827,7 +729,7 @@ export class TcOtpInput extends TcElement {
   pointer-events: none;
   transition: width var(--tc-duration-slow) var(--tc-ease-move), background-color var(--tc-duration-slow) var(--tc-ease-standard), opacity var(--tc-duration-fast) var(--tc-ease-standard) var(--tc-duration-fast);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-otp__pill-inner {
+.ui-otp__pill-inner {
   display: inline-flex;
   align-items: center;
   gap: var(--tc-space-1-5);
@@ -840,7 +742,7 @@ export class TcOtpInput extends TcElement {
   opacity: 0;
   transition: opacity var(--tc-duration-fast) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-otp__check { width: 16px; height: 16px; flex: none; fill: none; stroke: var(--tc-status-success-solid); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ui-otp__check { width: 16px; height: 16px; flex: none; fill: none; stroke: var(--tc-status-success-solid); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .ui-otp__check path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset var(--tc-duration-quick) var(--tc-ease-standard); }
 [data-ui="otp"][data-status="success"] .ui-otp__box {
   transform: translateX(calc(((var(--n) - 1) / 2 - var(--i)) * (var(--size) + var(--tc-otp-input-gap)))) scale(0.7);
@@ -848,14 +750,7 @@ export class TcOtpInput extends TcElement {
   transition: transform var(--tc-duration-slow) var(--tc-ease-move), opacity var(--tc-duration-base) var(--tc-ease-standard) var(--tc-duration-quick);
 }
 [data-ui="otp"][data-status="success"] .ui-otp__sep { opacity: 0; }
-/* The pill settles at a compact height, not the height of the boxes */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="otp"][data-status="success"] .ui-otp__pill {
-  height: 36px;
-  border-radius: var(--tc-radius-full);
-  opacity: 1;
-  transition: width var(--tc-duration-slower) var(--tc-ease-move) var(--tc-duration-base), height var(--tc-duration-slower) var(--tc-ease-move) var(--tc-duration-base), border-radius var(--tc-duration-slower) var(--tc-ease-move) var(--tc-duration-base), opacity var(--tc-duration-fast) var(--tc-ease-standard) var(--tc-duration-quick);
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="otp"][data-status="success"] .ui-otp__pill {
+[data-ui="otp"][data-status="success"] .ui-otp__pill {
   background: var(--tc-status-success-bg);
   opacity: 1;
   transition: width var(--tc-duration-slower) var(--tc-ease-move) var(--tc-duration-base), background-color var(--tc-duration-slow) var(--tc-ease-standard) var(--tc-duration-slow), opacity var(--tc-duration-fast) var(--tc-ease-standard) var(--tc-duration-quick);
@@ -866,17 +761,7 @@ export class TcOtpInput extends TcElement {
 .ui-otp__msg { display: grid; grid-template-rows: 0fr; width: 100%; transition: grid-template-rows var(--tc-duration-slow) var(--tc-ease-move); }
 .ui-otp__msg[data-show] { grid-template-rows: 1fr; }
 .ui-otp__msg-inner { min-height: 0; overflow: hidden; }
-:where([data-look="standard"], [data-look="standard"] *).ui-otp__msg-text {
-  margin: 0;
-  padding-top: var(--tc-space-2-5);
-  font-size: var(--tc-font-size-md);
-  text-wrap: balance;
-  color: var(--tc-text-secondary);
-  opacity: 0;
-  transform: translateY(-4px);
-  transition: opacity var(--tc-duration-base) var(--tc-ease-standard), transform var(--tc-duration-slow) var(--tc-ease-move);
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-otp__msg-text {
+.ui-otp__msg-text {
   margin: 0;
   padding-top: var(--tc-space-2);
   font-size: var(--tc-font-size-sm);
@@ -889,13 +774,9 @@ export class TcOtpInput extends TcElement {
 }
 .ui-otp__msg[data-show] .ui-otp__msg-text { opacity: 1; transform: none; transition-delay: 60ms; }
 /* The icon sits inline, so a wrapped message stays centered with it */
-:where([data-look="standard"], [data-look="standard"] *).ui-otp__alert { display: inline-block; width: 15px; height: 15px; margin-right: var(--tc-space-1-5); vertical-align: -3px; fill: none; stroke: var(--tc-status-danger-solid); stroke-width: 2; stroke-linecap: round; }
-/* Resend: a countdown that turns into a button */
-:where([data-look="standard"], [data-look="standard"] *).ui-otp__resend { margin-top: var(--tc-space-3-5); font-size: var(--tc-font-size-md); font-variant-numeric: tabular-nums; color: var(--tc-text-muted); transition: opacity var(--tc-duration-base) var(--tc-ease-standard); }
-/* The icon sits inline, so a wrapped message stays centered with it */
-:where([data-look="clean"], [data-look="clean"] *).ui-otp__alert { display: inline-block; width: 14px; height: 14px; margin-right: var(--tc-space-1-5); vertical-align: -3px; fill: none; stroke: var(--tc-status-danger-fg); stroke-width: 1.7; stroke-linecap: round; }
+.ui-otp__alert { display: inline-block; width: 14px; height: 14px; margin-right: var(--tc-space-1-5); vertical-align: -3px; fill: none; stroke: var(--tc-status-danger-fg); stroke-width: 1.7; stroke-linecap: round; }
 /* Resend: a countdown that turns into a tab-style button */
-:where([data-look="clean"], [data-look="clean"] *).ui-otp__resend {
+.ui-otp__resend {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -908,28 +789,12 @@ export class TcOtpInput extends TcElement {
   color: var(--tc-text-muted);
   transition: opacity var(--tc-duration-base) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="otp"][data-align="center"] .ui-otp__resend { justify-content: center; }
+[data-ui="otp"][data-align="center"] .ui-otp__resend { justify-content: center; }
 .ui-otp__resend[data-hidden] { opacity: 0; visibility: hidden; transition: opacity var(--tc-duration-base) var(--tc-ease-standard), visibility 0s var(--tc-duration-base); }
 .ui-otp__swap { display: inline-block; animation: ui-otp-in var(--tc-duration-moderate) var(--tc-ease-move) both; }
 .ui-otp__wait { color: var(--tc-text-secondary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-otp__time { display: inline-block; min-width: 3.4ch; text-align: left; }
-:where([data-look="standard"], [data-look="standard"] *).ui-otp__resend-btn {
-  position: relative;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  font-weight: var(--tc-font-weight-medium);
-  color: var(--tc-accent-text);
-  cursor: pointer;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-otp__resend-btn::before { content: ""; position: absolute; inset: -6px -8px; border-radius: var(--tc-radius-md); }
-:where([data-look="standard"], [data-look="standard"] *).ui-otp__resend-btn:hover { text-decoration: underline; text-underline-offset: 3px; }
-:where([data-look="standard"], [data-look="standard"] *).ui-otp__resend-btn:focus-visible { outline: var(--tc-focus-outline); outline-offset: 3px; border-radius: var(--tc-radius-xs); }
-:where([data-look="standard"], [data-look="standard"] *).ui-otp__resend-btn:disabled { color: var(--tc-text-muted); cursor: default; text-decoration: none; }
-:where([data-look="clean"], [data-look="clean"] *).ui-otp__time { display: inline-block; min-width: 3.4ch; text-align: left; color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-otp__resend-btn {
+.ui-otp__time { display: inline-block; min-width: 3.4ch; text-align: left; color: var(--tc-text-primary); }
+.ui-otp__resend-btn {
   position: relative;
   padding: var(--tc-space-1) var(--tc-space-2-5);
   border-radius: var(--tc-radius-sm);
@@ -940,10 +805,10 @@ export class TcOtpInput extends TcElement {
   color: var(--tc-text-secondary);
   transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-otp__resend-btn:hover { background: var(--tc-fill-subtle); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-otp__resend-btn:active { background: var(--tc-fill-default); }
-:where([data-look="clean"], [data-look="clean"] *).ui-otp__resend-btn:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
-:where([data-look="clean"], [data-look="clean"] *).ui-otp__resend-btn:disabled { color: var(--tc-text-disabled); background: none; cursor: default; }
+.ui-otp__resend-btn:hover { background: var(--tc-fill-subtle); color: var(--tc-text-primary); }
+.ui-otp__resend-btn:active { background: var(--tc-fill-default); }
+.ui-otp__resend-btn:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
+.ui-otp__resend-btn:disabled { color: var(--tc-text-disabled); background: none; cursor: default; }
 .ui-otp__live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @keyframes ui-otp-pop { from { opacity: 0; transform: translateY(4px) scale(0.7); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
 @keyframes ui-otp-out { to { opacity: 0; transform: translateY(-4px) scale(0.8); filter: blur(2px); } }
@@ -953,21 +818,16 @@ export class TcOtpInput extends TcElement {
 /* Narrow containers (phones): tighter gaps, the question before "Resend" drops first */
 @container (max-width: 360px) {
 .ui-otp__slots { --tc-otp-input-gap: 6px; }
-:where([data-look="standard"], [data-look="standard"] *).ui-otp__sep { width: 8px; }
 }
 @container (max-width: 360px) {
-:where([data-look="clean"], [data-look="clean"] *).ui-otp__sep { width: 6px; }
+.ui-otp__sep { width: 6px; }
 }
 @container (max-width: 250px) {
   .ui-otp__resend-q { display: none; }
 }
-/* Touch screens: a bigger target for Resend */
-@media (hover: none) and (pointer: coarse) {
-:where([data-look="standard"], [data-look="standard"] *).ui-otp__resend-btn::before { inset: -11px -12px; }
-}
 /* Touch screens: a taller Resend button */
 @media (hover: none) and (pointer: coarse) {
-:where([data-look="clean"], [data-look="clean"] *).ui-otp__resend-btn { padding: var(--tc-space-2) var(--tc-space-3); }
+.ui-otp__resend-btn { padding: var(--tc-space-2) var(--tc-space-3); }
 }
 @media (prefers-reduced-motion: reduce) {
   [data-ui="otp"] *, [data-ui="otp"] *::before, [data-ui="otp"] *::after { animation: none !important; transition: none !important; }

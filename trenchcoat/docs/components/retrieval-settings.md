@@ -9,7 +9,7 @@
 Chunking, top-k, a score threshold, keyword ↔ vector balance, reranking and metadata filters, edited on a picture of the pipeline, with the app's cost and latency
 
 - **Element:** `<tc-retrieval-settings>`
-- **Size:** 16.3 KB gzip · 62.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 15.8 KB gzip · 60.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -57,12 +57,11 @@ the retrieval, works out the estimates and re-indexes when chunking changes. Wit
 4. **Chunks** `.ui-rset__chunks` – three staggered chunks drawn at the size and overlap set
 5. **Estimate** `.ui-rset__estimate` – the app's latency, cost and context size per query
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray: the pipeline sits in a gray well with raised white stages, and the open stage
-is ringed in ink. Clean is one white card with an accent-tinted pipeline, hairline stages ringed in the accent when
-open, accent range fills and chunks, quieter labels, and the estimate as the card's last row. Below 480 px the
-pipeline runs top to bottom and the settings stack in one column.
+One white card with an accent-tinted pipeline, hairline stages ringed in the accent when open, accent range fills and
+chunks, quieter labels, and the estimate as the card's last row. Below 480 px the pipeline runs top to bottom and the
+settings stack in one column.
 
 ## Usage
 
@@ -192,7 +191,6 @@ export class RetrievalSettingsExample {
 | `flat` | `flat` | `boolean` | `false` | Drops the tray and the card, for settings inside another card |
 | `name` | `name` | `string` | `""` | Submitted with the form: the config as JSON |
 | `disabled` | `disabled` | `boolean` | `false` | Turns every control off and leaves the config out of the form; a disabled fieldset does the same |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -202,9 +200,9 @@ export class RetrievalSettingsExample {
 | `tc-value-change` | – | Yes | The config changed ({ value: RetrievalSettingsValue }); cancelable – prevent it to control `value` |
 | `tc-stage-change` | – | Yes | A stage of the pipeline was opened for editing ({ stage }: RetrievalStageChange); cancelable |
 
-#### Design tokens it reads (81)
+#### Design tokens it reads (77)
 
-`--tc-accent`, `--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-control`, `--tc-border-default`, `--tc-border-strong`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-font-size`, `--tc-field-h`, `--tc-field-px`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-field-shadow-invalid`, `--tc-fill-default`, `--tc-fill-strong`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-radius-2xs`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-shadow-control`, `--tc-shadow-raised`, `--tc-shadow-raised-hover`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-7`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-surface-well`, `--tc-switch-knob-bg`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent`, `--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-control`, `--tc-border-default`, `--tc-border-strong`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-font-size`, `--tc-field-h`, `--tc-field-px`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-field-shadow-invalid`, `--tc-fill-default`, `--tc-fill-strong`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-radius-2xs`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-shadow-control`, `--tc-shadow-raised`, `--tc-shadow-raised-hover`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-7`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-raised`, `--tc-surface-well`, `--tc-switch-knob-bg`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`
 
 #### Functions
 
@@ -471,7 +469,7 @@ than the chunk.”, “Context can't take more chunks than retrieval returns.”
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -516,20 +514,19 @@ than the chunk.”, “Context can't take more chunks than retrieval returns.”
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 35.6 KB | 10.4 KB |
-| Lit · the library every element is built on, the parts it uses | 22.0 KB | – |
-| `internal/settings` · Shared Trenchcoat code | 14.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 34.6 KB | 10.2 KB |
+| Lit · the library every element is built on, the parts it uses | 18.6 KB | – |
+| `internal/settings` · Shared Trenchcoat code | 14.4 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/format` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.0 KB | – |
 | [switch](switch.md) · Element it renders | 2.8 KB | – |
-| **Added to a page that already has Lit** | **62.7 KB** | **16.4 KB** |
-| With Lit – the first component on a page | 85.5 KB | 24.0 KB |
+| **Added to a page that already has Lit** | **60.1 KB** | **15.8 KB** |
+| With Lit – the first component on a page | 79.4 KB | 22.5 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -537,11 +534,11 @@ than the chunk.”, “Context can't take more chunks than retrieval returns.”
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.2 ms** | the gallery demo's data, 95 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of filterFields replaced |
-| First on the page | 22 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.4 ms | filterFields: first render, 95 nodes; update 0.3 ms |
-| 1,000 items | 2.2 ms | filterFields: first render, 95 nodes; update 0.4 ms |
+| First render | **1.3 ms** | the gallery demo's data, 95 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of filterFields replaced |
+| First on the page | 11 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.1 ms | filterFields: first render, 95 nodes; update 0.2 ms |
+| 1,000 items | 1.0 ms | filterFields: first render, 95 nodes; update 0.2 ms |
 
 What it renders doesn't grow with filterFields (tested to 1,000 items).
 

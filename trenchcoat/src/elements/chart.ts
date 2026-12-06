@@ -10,7 +10,7 @@ import { chartType, resolveSpecData, specToElement, validateSpec, type ChartSpec
  * wrong shape or a channel naming a field the rows don't have shows what's wrong instead of a chart – then the chart
  * named by `type` is loaded and drawn inside this element with the spec's fields and options. Only properties the chart
  * declares are set, so a spec from a model or a tool can't reach anything else on the page. { url } data is fetched
- * before drawing. The look, and the chart's events, pass through: listen for tc-mark-click on this element.
+ * before drawing. The chart's events pass through: listen for tc-mark-click on this element.
  *
  *   <tc-chart .spec=${{ type: "bar", title: "Samples processed", data: rows, encoding: { x: "lab", y: "samples" } }}></tc-chart>
  */
@@ -20,7 +20,7 @@ export type ChartSpecCheck = { valid: boolean; errors: SpecIssue[]; warnings: Sp
 
 
 /** Properties a spec never sets, though the chart declares them: its own working state */
-const PRIVATE = new Set(["look", "contextLook", "measured", "active", "via", "onScreen", "zoomed", "brushTick"]);
+const PRIVATE = new Set(["measured", "active", "via", "onScreen", "zoomed", "brushTick"]);
 
 /**
  * Any chart from a JSON spec – checked first, then drawn with the chart the spec names; what's wrong is shown instead
@@ -77,7 +77,6 @@ export class TcChart extends TcElement {
     const el = this.chart as HTMLElement & Record<string, unknown>;
     const declared = (customElements.get(tag) as unknown as { elementProperties?: Map<string, unknown> } | undefined)?.elementProperties;
     for (const [k, v] of Object.entries(props)) if (declared?.has(k) && !PRIVATE.has(k)) el[k] = v;
-    if (this.look) el.look = this.look;
   }
 
   private report(check: ChartSpecCheck) {

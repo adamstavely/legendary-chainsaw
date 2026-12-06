@@ -21,9 +21,7 @@ import "./switch";
  *   · ⌘K / Ctrl K focuses the field from anywhere – change it or turn it off with `hotkey`
  *   · every submit fires tc-submit ({ query, mode, contents, scopes }); the mode and contents switches fire cancelable
  *     changes, so the page can own them
- * Standard: a gray tray holding the white search card, with the switches on the tray below it; the suggestions in a
- * menu on a tray, its key hints on the tray below. Clean: one white card, the switches its last row below a divider;
- * the suggestions in one menu, the key hints its last row. The part of a suggestion that matches what's typed is
+ * One white card, the switches its last row below a divider; the suggestions in one menu, the key hints its last row. The part of a suggestion that matches what's typed is
  * picked out, and the highlighted one shows ↵.
  *
  *   <tc-ai-search .suggestions=${[{ label: "invoice 7741", kind: "recent" }]}></tc-ai-search>
@@ -381,7 +379,7 @@ export class TcAiSearch extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="clean"], [data-look="standard"] *, [data-look="clean"] *)[data-ui="aisr"] {
+[data-ui="aisr"] {
   position: relative;
   box-sizing: border-box;
   display: grid;
@@ -394,12 +392,9 @@ export class TcAiSearch extends TcElement {
   text-align: left;
   -webkit-font-smoothing: antialiased;
 }
-/* Standard: a gray tray holding the white search card; the switches sit on the tray below it */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="aisr"] { padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); }
-:where([data-look="standard"], [data-look="standard"] *).ui-aisr__box { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-/* Clean: one white card; the switches are its last row, below a divider */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="aisr"] { border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-aisr__opts { border-top: var(--tc-hairline) solid var(--tc-divider); }
+/* One white card; the switches are its last row, below a divider */
+[data-ui="aisr"] { border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+.ui-aisr__opts { border-top: var(--tc-hairline) solid var(--tc-divider); }
 [data-ui="aisr"] *, [data-ui="aisr"] *::before, [data-ui="aisr"] *::after { box-sizing: border-box; }
 :where([data-ui="aisr"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 [data-ui="aisr"] button:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
@@ -407,8 +402,7 @@ export class TcAiSearch extends TcElement {
 [data-ui="aisr"] svg { display: block; flex: none; }
 /* The field's focus is the card's: a ring round the whole search card */
 .ui-aisr__box { position: relative; transition: box-shadow var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="standard"], [data-look="standard"] *).ui-aisr__box:has(.ui-aisr__input:focus-visible) { box-shadow: var(--tc-card-shadow), 0 0 0 var(--tc-focus-ring-width) var(--tc-focus-ring), 0 0 0 calc(var(--tc-focus-ring-width) + var(--tc-focus-halo-width)) var(--tc-focus-halo); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="aisr"]:has(.ui-aisr__input:focus-visible) { box-shadow: var(--tc-card-shadow), 0 0 0 var(--tc-focus-ring-width) var(--tc-focus-ring), 0 0 0 calc(var(--tc-focus-ring-width) + var(--tc-focus-halo-width)) var(--tc-focus-halo); }
+[data-ui="aisr"]:has(.ui-aisr__input:focus-visible) { box-shadow: var(--tc-card-shadow), 0 0 0 var(--tc-focus-ring-width) var(--tc-focus-ring), 0 0 0 calc(var(--tc-focus-ring-width) + var(--tc-focus-halo-width)) var(--tc-focus-halo); }
 /* ----- The field: lead icon, scopes, the input or prompt, then keys, Clear and Send ----- */
 .ui-aisr__field { display: flex; align-items: center; gap: var(--tc-space-2); min-height: var(--tc-control-h-lg); padding: var(--tc-space-1-5) var(--tc-space-1-5) var(--tc-space-1-5) var(--tc-space-3); }
 .ui-aisr__box[data-ai] .ui-aisr__field { align-items: flex-start; padding-top: var(--tc-space-2-5); }
@@ -441,12 +435,10 @@ textarea.ui-aisr__input { height: auto; min-height: calc(3 * var(--tc-line-heigh
 .ui-aisr__example svg { color: var(--tc-tone-violet-fg); }
 /* ----- Suggestions: a menu below the card ----- */
 .ui-aisr__pop { position: absolute; z-index: var(--tc-z-dropdown); top: calc(100% + var(--tc-space-1-5)); left: 0; right: 0; box-shadow: var(--tc-menu-shadow); animation: ui-aisr-open var(--tc-duration-moderate) var(--tc-ease-move) both; }
-:where([data-look="standard"], [data-look="standard"] *).ui-aisr__pop { top: calc(100% + var(--tc-tray-inset) + var(--tc-space-1)); left: calc(-1 * var(--tc-tray-inset)); right: calc(-1 * var(--tc-tray-inset)); padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); }
-:where([data-look="clean"], [data-look="clean"] *).ui-aisr__pop { overflow: hidden; border-radius: var(--tc-menu-radius); background: var(--tc-menu-bg); }
+.ui-aisr__pop { overflow: hidden; border-radius: var(--tc-menu-radius); background: var(--tc-menu-bg); }
 .ui-aisr__list { max-height: 320px; padding: var(--tc-menu-padding); overflow-y: auto; overscroll-behavior: contain; }
 .ui-aisr__group { padding: var(--tc-space-1-5) var(--tc-menu-item-px) var(--tc-space-1); font-size: var(--tc-caption-font-size); font-weight: var(--tc-caption-font-weight); line-height: var(--tc-caption-line-height); letter-spacing: var(--tc-caption-tracking); text-transform: var(--tc-caption-transform); color: var(--tc-caption-color); }
 .ui-aisr__option { display: flex; align-items: center; gap: var(--tc-space-2-5); min-height: var(--tc-menu-item-h); padding: 0 var(--tc-menu-item-px); border-radius: var(--tc-menu-item-radius); font-size: var(--tc-menu-item-font-size); color: var(--tc-text-secondary); cursor: pointer; }
-:where([data-look="standard"], [data-look="standard"] *).ui-aisr__option { min-height: calc(var(--tc-menu-item-h) + var(--tc-space-1)); }
 .ui-aisr__option[aria-selected="true"] { background: var(--tc-menu-item-hover); color: var(--tc-text-primary); }
 .ui-aisr__option-icon { display: grid; place-items: center; flex: none; width: var(--tc-space-5); color: var(--tc-icon-muted); }
 .ui-aisr__option[aria-selected="true"] .ui-aisr__option-icon { color: var(--tc-text-primary); }
@@ -457,16 +449,12 @@ textarea.ui-aisr__input { height: auto; min-height: calc(3 * var(--tc-line-heigh
 .ui-aisr__match { background: none; color: inherit; font-weight: var(--tc-font-weight-strong); }
 /* The highlighted suggestion shows ↵ at its end – drawn by CSS, so it's no part of the option's name */
 .ui-aisr__option[aria-selected="true"]::after { content: "↵" / ""; display: inline-grid; flex: none; place-items: center; min-width: var(--tc-kbd-h); height: var(--tc-kbd-h); margin-left: auto; padding: 0 var(--tc-kbd-px); border-radius: var(--tc-kbd-radius); background: var(--tc-kbd-bg); box-shadow: var(--tc-kbd-shadow); font-size: var(--tc-kbd-font-size); font-weight: var(--tc-kbd-font-weight); color: var(--tc-kbd-fg); }
-/* Key hints under the menu: on the tray in Standard, the menu's last row in Clean */
+/* Key hints under the menu: the menu's last row */
 .ui-aisr__foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-1) var(--tc-space-4); font-size: var(--tc-font-size-xs); color: var(--tc-text-muted); }
 .ui-aisr__foot > span { display: inline-flex; align-items: center; gap: var(--tc-space-1); }
-:where([data-look="standard"], [data-look="standard"] *).ui-aisr__foot { padding: var(--tc-space-2) var(--tc-space-2) var(--tc-space-0-5); }
-:where([data-look="standard"], [data-look="standard"] *).ui-aisr__menu { display: contents; }
-:where([data-look="standard"], [data-look="standard"] *).ui-aisr__list { border-radius: var(--tc-card-radius); background: var(--tc-menu-bg); box-shadow: 0 0 0 var(--tc-hairline) var(--tc-border-default); }
-:where([data-look="clean"], [data-look="clean"] *).ui-aisr__foot { padding: var(--tc-space-2) var(--tc-space-3); border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-aisr__foot { padding: var(--tc-space-2) var(--tc-space-3); border-top: var(--tc-hairline) solid var(--tc-divider); }
 /* ----- The switches: AI mode, file contents, and the keys on the right ----- */
 .ui-aisr__opts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-1) var(--tc-space-5); padding: var(--tc-space-1-5) var(--tc-space-3); font-size: var(--tc-font-size-sm); }
-:where([data-look="standard"], [data-look="standard"] *).ui-aisr__opts { padding: var(--tc-space-1-5) var(--tc-space-2-5) var(--tc-space-1); }
 /* The box: the real checkbox, drawn with tokens, the tick laid over it */
 .ui-aisr__hint { display: inline-flex; align-items: center; gap: var(--tc-space-1); margin-left: auto; font-size: var(--tc-font-size-xs); color: var(--tc-text-muted); white-space: nowrap; }
 .ui-aisr__hint kbd { margin-right: var(--tc-space-0-5); }

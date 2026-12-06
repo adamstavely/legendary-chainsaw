@@ -9,7 +9,7 @@
 Where you are in a hierarchy as a trail of links: the current page last, the middle folding into "…" when it doesn't fit or passes `max`, a cancelable `tc-navigate` for routing, and Copy path
 
 - **Element:** `<tc-breadcrumbs>`
-- **Size:** 8.0 KB gzip · 23.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.6 KB gzip · 21.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -59,11 +59,10 @@ button that copies the trail as text.
 7. **Menu** `.ui-crumb__menu` – the folded steps as a list of links
 8. **Copy path** `.ui-crumb__copy` – copies the trail as text
 
-## Looks
+## Appearance
 
-Standard is secondary text with chevrons and a little room between steps. Clean is a size smaller, muted and
-tighter, with the current page in medium weight. Neither is a card. `--tc-crumb-label-max` on `tc-breadcrumbs` sets
-how long a label grows before it's cut (it shows in full on hover).
+Small, muted and tight text, with the current page in medium weight. It isn't a card. `--tc-crumb-label-max` on
+`tc-breadcrumbs` sets how long a label grows before it's cut (it shows in full on hover).
 
 ## Usage
 
@@ -188,7 +187,6 @@ export class BreadcrumbsExample {
 | `copyPath` | `copy-path` | `boolean` | `false` | Adds a button that copies the trail as text |
 | `pathSeparator` | `path-separator` | `string` | `" / "` | What the copied trail is joined with |
 | `label` | `label` | `string` | `"Breadcrumb"` | The navigation landmark's name |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -201,14 +199,14 @@ export class BreadcrumbsExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-crumb-label-max` | `220px` | both |
-| `--tc-crumb-gap` | `var(--tc-space-0-5)` | standard, clean |
+| Custom property | Value |
+| --- | --- |
+| `--tc-crumb-label-max` | `220px` |
+| `--tc-crumb-gap` | `var(--tc-space-0-5)` |
 
-#### Design tokens it reads (32)
+#### Design tokens it reads (31)
 
-`--tc-duration-fast`, `--tc-duration-moderate`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-focus-ring`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-icon-muted`, `--tc-line-height-tight`, `--tc-menu-bg`, `--tc-menu-item-font-size`, `--tc-menu-item-h`, `--tc-menu-item-hover`, `--tc-menu-item-px`, `--tc-menu-item-radius`, `--tc-menu-padding`, `--tc-menu-radius`, `--tc-menu-shadow`, `--tc-radius-sm`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-z-dropdown`
+`--tc-duration-fast`, `--tc-duration-moderate`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-focus-ring`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-icon-muted`, `--tc-line-height-tight`, `--tc-menu-bg`, `--tc-menu-item-font-size`, `--tc-menu-item-h`, `--tc-menu-item-hover`, `--tc-menu-item-px`, `--tc-menu-item-radius`, `--tc-menu-padding`, `--tc-menu-radius`, `--tc-menu-shadow`, `--tc-radius-sm`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-primary`, `--tc-z-dropdown`
 
 #### Functions
 
@@ -303,7 +301,7 @@ page is `aria-current="page"`. Separators are hidden. “…” is named “Show
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -348,18 +346,17 @@ page is `aria-current="page"`. Separators are hidden. “…” is named “Show
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 14.8 KB | 5.4 KB |
-| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 14.5 KB | 5.4 KB |
+| Lit · the library every element is built on, the parts it uses | 15.4 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **23.6 KB** | **8.1 KB** |
-| With Lit – the first component on a page | 43.4 KB | 14.4 KB |
+| **Added to a page that already has Lit** | **21.9 KB** | **7.6 KB** |
+| With Lit – the first component on a page | 38.1 KB | 13.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -367,13 +364,13 @@ page is `aria-current="page"`. Separators are hidden. “…” is named “Show
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.2 ms** | the gallery demo's data, 93 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of items replaced |
-| First on the page | 6.8 ms | default properties; includes adding its CSS to the document |
-| 100 items | 15 ms | items: first render, 761 nodes; update 0.8 ms |
-| 1,000 items | 73 ms | items: first render, 7,061 nodes; update 2.3 ms |
+| First render | **0.7 ms** | the gallery demo's data, 93 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of items replaced |
+| First on the page | 2.6 ms | default properties; includes adding its CSS to the document |
+| 100 items | 5.8 ms | items: first render, 761 nodes; update 0.4 ms |
+| 1,000 items | 56 ms | items: first render, 7,061 nodes; update 2.7 ms |
 
-1,000 items of items: 73 ms. It renders every item, so a first render passes 50 ms (a long task) at about 690 items – page or filter longer lists.
+1,000 items of items: 56 ms. It renders every item, so a first render passes 50 ms (a long task) at about 890 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

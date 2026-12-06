@@ -3,8 +3,8 @@
 // manual review and listed in audit/design-tokens/manual-review.json.
 //   node scripts/apply-tokens.mjs [--dry]
 //
-// Per file (look = standard for <slug>.tsx and single-look files, clean for <slug>-clean.tsx):
-//   · semantic/primitive tokens (high/medium): var(--old) → var(--tc-new, <fallback for this look>) and the
+// Per file:
+//   · semantic/primitive tokens (high/medium): var(--old) → var(--tc-new, <fallback>) and the
 //     local declarations (base + dark) are deleted – light-dark() in the fallback now carries the theme.
 //     Skipped (manual) when the token is also declared in a variant rule ([data-tone], :hover, …) or is set
 //     from JS, because replacing it would lose the variant.
@@ -103,8 +103,7 @@ const manual = [];
 const stats = { files: 0, replaced: 0, renamed: 0, declarationsRemoved: 0, literals: 0, skippedVariant: 0, skippedJs: 0, skippedLow: 0 };
 
 for (const file of new Set([...byFile.keys(), ...hardByFile.keys()])) {
-  const look = file.endsWith("-clean.tsx") ? "clean" : "standard";
-  const fb = FB[look];
+  const fb = FB;
   let source = readFileSync(file, "utf8");
   const before = source;
 

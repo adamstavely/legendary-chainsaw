@@ -26,9 +26,10 @@ Describe an agent in a sentence or two and get a working draft. Generate asks th
 3. **Questions** `.ui-agcr__questions` – each `.ui-agcr__question` with its `.ui-agcr__answer`
 4. **Actions** `.ui-agcr__actions` – `.ui-agcr__start-over` and `.ui-agcr__create`
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row. A page can set `--tc-agcr-track-w` and `--tc-agcr-track-h`, the tool switches' size.
+One white card with the header as its first row. A page can set `--tc-agcr-track-w` and `--tc-agcr-track-h`, the tool
+switches' size.
 
 ## Keyboard
 

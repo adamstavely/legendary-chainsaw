@@ -35,11 +35,10 @@ ever rendered as HTML, and every button and form comes back to the app as one ev
 5. **Callout** `.ui-gui__callout` – a tinted note with its tone's icon, nested blocks and action buttons
 6. **Form** `.ui-gui__form` – stepper-form's fields with a submit button
 
-## Looks
+## Appearance
 
-Standard sets metric tiles on the gray tray colour and the form on a gray tray around a white card, as stepper-form
-does. Clean draws tiles and the form as white cards with hairline shadows, uses medium rather than semibold
-headings and quieter body text. Tables and charts follow the look through their own elements.
+Metric tiles and the form are white cards with hairline shadows, with medium-weight headings and quieter body text.
+Tables and charts follow through their own elements.
 
 ## Keyboard
 

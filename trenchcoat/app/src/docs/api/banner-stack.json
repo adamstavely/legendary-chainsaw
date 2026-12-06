@@ -44,14 +44,6 @@
      "default": null,
      "description": "The banners still in the stack, newest first: children that aren't leaving, dismissed or a leaving copy",
      "readonly": true
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -81,59 +73,35 @@
    "cssProperties": [
     {
      "name": "--tc-bst-peek",
-     "value": "var(--tc-space-2)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-space-2)"
     },
     {
      "name": "--tc-bst-gap",
-     "value": "var(--tc-space-2)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-space-2)"
     },
     {
      "name": "--tc-bst-shrink",
-     "value": "0.05",
-     "looks": [
-      "both"
-     ]
+     "value": "0.05"
     },
     {
      "name": "--tc-bst-dim",
-     "value": "color-mix(in srgb, var(--tc-surface-tray) 55%, transparent)",
-     "looks": [
-      "both"
-     ]
+     "value": "color-mix(in srgb, var(--tc-surface-tray) 55%, transparent)"
     },
     {
      "name": "--tc-bst-front",
-     "value": "0px",
-     "looks": [
-      "both"
-     ]
+     "value": "0px"
     },
     {
      "name": "--tc-bst-total",
-     "value": "0px",
-     "looks": [
-      "both"
-     ]
+     "value": "0px"
     },
     {
      "name": "--tc-bst-n",
-     "value": "0",
-     "looks": [
-      "both"
-     ]
+     "value": "0"
     },
     {
      "name": "--tc-bst-shown",
-     "value": "0",
-     "looks": [
-      "both"
-     ]
+     "value": "0"
     }
    ],
    "tokens": [
@@ -449,7 +417,7 @@
   "windowed": false
  },
  "size": {
-  "min": 19753,
-  "gzip": 6756
+  "min": 18256,
+  "gzip": 6325
  }
 }

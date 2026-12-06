@@ -30,11 +30,11 @@ hover look on demand, for example while a file is dragged over a drop target.
 2. **Document** `.ui-fd-doc--middle` – one of the three sheets that shift when the folder opens
 3. **Pocket** `.ui-fd-front` – the frosted front that tips forward on hover or with `open`
 
-## Looks
+## Appearance
 
-One look. Colours follow the page theme through `light-dark()`: in dark the paper turns charcoal with light lines,
-the folder a deeper blue, and the pocket lets less light through. It works with a `.dark` class, `data-theme`,
-`data-tc-theme` or the system setting.
+Colours follow the page theme through `light-dark()`: in dark the paper turns charcoal with light lines, the folder a
+deeper blue, and the pocket lets less light through. It works with a `.dark` class, `data-theme`, `data-tc-theme` or
+the system setting.
 
 ## Keyboard
 

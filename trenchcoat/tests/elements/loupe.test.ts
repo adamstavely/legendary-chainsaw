@@ -1,7 +1,7 @@
 /*
  * <tc-loupe> in real browsers: on and off (the hotkey, Escape, Close, the start button), finding components and their
  * cards, the breakpoints, the layout scan, following the page, the lists' keys, the helpers, the React wrapper and axe
- * in both looks and both themes.
+ * in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -22,7 +22,7 @@ const text = (el: Element | null | undefined) => (el?.textContent ?? "").replace
 const key = (target: EventTarget, k: string, init: KeyboardEventInit = {}) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true, composed: true, ...init }));
 
 /** A page with two marked components (one in a grid), a library button, and a Loupe looking only at it */
-async function make(opts: { look?: string; active?: boolean; floating?: boolean } = {}) {
+async function make(opts: { active?: boolean; floating?: boolean } = {}) {
   const wrap = await fixture<HTMLElement>(html`<div>
     <section id="page" style="padding: 8px">
       <header data-ds-component="PageHeader" data-ds-path="src/PageHeader.tsx" style="display: flex; gap: 8px; height: 40px">Settings</header>
@@ -33,7 +33,7 @@ async function make(opts: { look?: string; active?: boolean; floating?: boolean 
       <tc-button>Save</tc-button>
       <div data-ds-component="Hidden" style="display: none">x</div>
     </section>
-    <tc-loupe look=${opts.look ?? "standard"} .floating=${opts.floating ?? false} .hotkey=${"mod+shift+l"} ?active=${opts.active ?? false}></tc-loupe>
+    <tc-loupe .floating=${opts.floating ?? false} .hotkey=${"mod+shift+l"} ?active=${opts.active ?? false}></tc-loupe>
   </div>`);
   const el = wrap.querySelector<TcLoupe>("tc-loupe")!;
   el.root = wrap.querySelector("#page");
@@ -56,30 +56,28 @@ describe("tc-loupe", () => {
     expect(breakpointRange({ id: "a", min: 640, max: 1023 })).toBe("640–1023 px");
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: off and in the page, a card with Inspect; on, the panel, its lists and the outlines`, async () => {
-      const { el } = await make({ look });
-      expect(el.dataset.ui).toBe("lpe");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector('[role="region"]')!.getAttribute("aria-labelledby")).toBe(el.querySelector(".tc-head__title")!.id);
-      expect(el.querySelector(".ui-lpe__layer")).toBeNull();
-      el.querySelector<HTMLButtonElement>(".ui-lpe__start")!.click();
-      await settle();
-      await frame();
-      await settle();
-      expect(el.active).toBe(true);
-      // The marked components and the library's button; not the hidden one, not the Loupe
-      expect(names(el)).toEqual(["PageHeader", "StatCard", "StatCard", "Button"]);
-      expect(el.querySelectorAll(".ui-lpe__outline")).toHaveLength(4);
-      expect([...el.querySelectorAll('[role="switch"]')].map((s) => [text(s), s.getAttribute("aria-checked")])).toEqual([
-        ["Components 4", "true"],
-        ["Breakpoints", "true"],
-        ["Layouts", "false"],
-      ]);
-      expect(el.querySelector(".ui-lpe__ruler")).not.toBeNull();
-      expect(text(el.querySelector(".tc-head__sub"))).toMatch(new RegExp(`^${window.innerWidth} × ${window.innerHeight} · `));
-    });
-  }
+  test(`off and in the page, a card with Inspect; on, the panel, its lists and the outlines`, async () => {
+    const { el } = await make({});
+    expect(el.dataset.ui).toBe("lpe");
+    expect(el.dataset.tc).toBe("");
+    expect(el.querySelector('[role="region"]')!.getAttribute("aria-labelledby")).toBe(el.querySelector(".tc-head__title")!.id);
+    expect(el.querySelector(".ui-lpe__layer")).toBeNull();
+    el.querySelector<HTMLButtonElement>(".ui-lpe__start")!.click();
+    await settle();
+    await frame();
+    await settle();
+    expect(el.active).toBe(true);
+    // The marked components and the library's button; not the hidden one, not the Loupe
+    expect(names(el)).toEqual(["PageHeader", "StatCard", "StatCard", "Button"]);
+    expect(el.querySelectorAll(".ui-lpe__outline")).toHaveLength(4);
+    expect([...el.querySelectorAll('[role="switch"]')].map((s) => [text(s), s.getAttribute("aria-checked")])).toEqual([
+      ["Components 4", "true"],
+      ["Breakpoints", "true"],
+      ["Layouts", "false"],
+    ]);
+    expect(el.querySelector(".ui-lpe__ruler")).not.toBeNull();
+    expect(text(el.querySelector(".tc-head__sub"))).toMatch(new RegExp(`^${window.innerWidth} × ${window.innerHeight} · `));
+  });
 
   test("the card: hover a component for its name, path, size and safe links; the outline follows", async () => {
     const { el, page } = await make({ active: true });
@@ -342,11 +340,11 @@ describe("tc-loupe", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, off and on`, async () => {
+    test(`axe (${theme}): no violations, off and on`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <div id="p"><div data-ds-component="Card" style="height: 40px; color: var(--tc-text-primary)">Card</div></div>
         <tc-loupe .floating=${false} .hotkey=${false}></tc-loupe>
-        <tc-loupe look="clean" .floating=${false} .hotkey=${false} active></tc-loupe>
+        <tc-loupe .floating=${false} .hotkey=${false} active></tc-loupe>
       </div>`);
       const [, on] = wrap.querySelectorAll<TcLoupe>("tc-loupe");
       on.root = wrap.querySelector("#p");

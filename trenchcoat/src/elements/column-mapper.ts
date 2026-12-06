@@ -18,7 +18,7 @@ import { cardHead } from "./internal/card-head";
  *
  * `mapping` is the value – column id to field id, null for "Don't import". A column it leaves out falls back to its
  * suggestion. Every change fires a cancelable tc-mapping-change ({ mapping, column, field }) with every column in the
- * mapping. Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * mapping. One white card, the header its first row.
  */
 
 /** Columns with an arrow between them: one thing to another (Lucide arrow-right-left, ISC) */
@@ -248,7 +248,6 @@ export class TcColumnMapper extends TcElement {
 
   protected override render() {
     const w = this.w;
-    const clean = this.resolvedLook === "clean";
     const mapping = this.resolved;
     const { missing, duplicates } = mappingProblems(this.columns, this.fields, mapping);
     const duplicated = new Set(duplicates.map((d) => d.field));
@@ -292,35 +291,14 @@ export class TcColumnMapper extends TcElement {
             ${ready ? nothing : html`<span class="tc-sr-only" id=${`${this.uid}-why`}>${problems.join(". ") || w.noColumns}</span>`}`}
     </div>`;
     return html`
-      ${clean ? html`<div class="ui-cmap__card">${head}${body}${foot}</div>` : html`${head}<div class="ui-cmap__card">${body}</div>${foot}`}
+      ${html`<div class="ui-cmap__card">${head}${body}${foot}</div>`}
       <span class="tc-sr-only" role="status">${this.said}</span>
     `;
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card; the summary and Continue sit on the tray below it */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="cmap"] {
-  --tc-column-mapper-source: minmax(0, 1fr);
-  --tc-column-mapper-target: minmax(0, 1.1fr);
-  box-sizing: border-box;
-  container-type: inline-size;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  width: 100%;
-  max-width: 720px;
-  min-width: 0;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-secondary);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one white card, its last row the summary */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="cmap"] {
+/* One white card, its last row the summary */
+[data-ui="cmap"] {
   --tc-column-mapper-source: minmax(0, 1fr);
   --tc-column-mapper-target: minmax(0, 1.1fr);
   box-sizing: border-box;
@@ -342,11 +320,9 @@ export class TcColumnMapper extends TcElement {
 :where([data-ui="cmap"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 :where([data-ui="cmap"]) svg { display: block; flex: none; }
 [data-ui="cmap"] button:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
-:where([data-look="standard"], [data-look="standard"] *).ui-cmap__glyph { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *).ui-cmap__glyph { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="standard"], [data-look="standard"] *).ui-cmap__card { min-width: 0; overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cmap__card { min-width: 0; overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cmap__card > .tc-head + .ui-cmap__body { border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-cmap__glyph { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.ui-cmap__card { min-width: 0; overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); }
+.ui-cmap__card > .tc-head + .ui-cmap__body { border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-cmap__accept[aria-disabled="true"] { color: var(--tc-text-muted); cursor: default; }
 .ui-cmap__accept .ui-cmap__glyph { width: 14px; height: 14px; }
 .ui-cmap__body { display: grid; gap: var(--tc-space-3); min-width: 0; padding: var(--tc-space-2) var(--tc-space-4) var(--tc-space-4); }
@@ -380,9 +356,9 @@ export class TcColumnMapper extends TcElement {
 .ui-cmap__problems { display: grid; gap: var(--tc-space-1); margin: 0; padding: var(--tc-space-2) var(--tc-space-3); border-radius: var(--tc-radius-md); background: var(--tc-status-warning-bg); list-style: none; }
 .ui-cmap__problems li { display: flex; align-items: start; gap: var(--tc-space-2); font-size: var(--tc-font-size-sm); color: var(--tc-status-warning-fg); }
 .ui-cmap__problems .ui-cmap__glyph { width: 14px; height: 14px; margin-top: var(--tc-space-0-5); }
-/* The tray below the card (Standard) / the card's last row (Clean) */
+/* The card's last row */
 .ui-cmap__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--tc-space-3); min-height: 44px; padding: var(--tc-space-1) var(--tc-space-1) var(--tc-space-1) var(--tc-space-3); font-size: var(--tc-font-size-sm); font-variant-numeric: tabular-nums; color: var(--tc-text-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cmap__foot { min-height: 48px; padding: var(--tc-space-2) var(--tc-space-2) var(--tc-space-2) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-cmap__foot { min-height: 48px; padding: var(--tc-space-2) var(--tc-space-2) var(--tc-space-2) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-cmap__continue { flex: none; height: var(--tc-control-h-md); padding: 0 var(--tc-control-px-md); border-radius: var(--tc-control-radius-md); background: var(--tc-action-primary-bg); box-shadow: var(--tc-action-primary-shadow); font-size: var(--tc-control-font-size); font-weight: var(--tc-control-font-weight); color: var(--tc-action-primary-fg); white-space: nowrap; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-cmap__continue:hover { background: var(--tc-action-primary-bg-hover); }
 .ui-cmap__continue[aria-disabled="true"] { background: var(--tc-fill-strong); box-shadow: none; color: var(--tc-text-muted); cursor: default; }

@@ -19,7 +19,7 @@ const FALLBACK_DURATION = 320;
  */
 export class TcStaggeredReveal extends TcElement {
   static override ui = "srv";
-  static override looks = false;
+  static override scoped = false;
 
   /** The wait between one child and the next, in ms */
   @property({ type: Number }) accessor delay = 60;

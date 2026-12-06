@@ -45,7 +45,7 @@ function toggleImage(host: HTMLElement, label: string) {
  */
 export class TcSideFolder extends TcElement {
   static override ui = "sfo";
-  static override looks = false;
+  static override scoped = false;
 
   /** Describes the scene to assistive tech (role="img"); without it the illustration is decorative and hidden */
   @property() accessor label = "";

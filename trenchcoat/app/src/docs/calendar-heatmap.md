@@ -59,16 +59,15 @@ drawing, so very long ranges stay smooth. Ported from ztd-charts (MIT).
    its date `.ui-clh__num` inside and a check `.ui-clh__check` when it met it
 10. **Month figures** `.ui-clh__stats` – with a goal, in place of the legend: days at goal, best streak, busiest weekday
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row; `bare` drops both (and the legend with the header), for a chart inside another component. The shades are
-`--tc-clh-ink` (by default `--tc-plot-accent`) mixed into `--tc-plot-bg`; empty days take `--tc-clh-empty` (by default
-`--tc-plot-grid`) and the outline `--tc-clh-mark` (by default `--tc-plot-focus`). Set any of them on the element; the
-canvas reads the same tokens. With `color-by="category"` a day takes the chart's categorical ink for its biggest
-category (`--tc-plot-ink-1` to `-6`, in the order the categories first appear) mixed in by the day's total, so a busy
-day is still the strongest. No value is written on a square – they're in the tooltip and the table. `still` (or the
-system's reduced-motion setting) draws everything at once.
+One white card with the header as its first row; `bare` drops the card and header, with the legend, for a chart inside
+another component. The shades are `--tc-clh-ink` (by default `--tc-plot-accent`) mixed into `--tc-plot-bg`; empty days
+take `--tc-clh-empty` (by default `--tc-plot-grid`) and the outline `--tc-clh-mark` (by default `--tc-plot-focus`).
+Set any of them on the element; the canvas reads the same tokens. With `color-by="category"` a day takes the chart's
+categorical ink for its biggest category (`--tc-plot-ink-1` to `-6`, in the order the categories first appear) mixed
+in by the day's total, so a busy day is still the strongest. No value is written on a square – they're in the tooltip
+and the table. `still` (or the system's reduced-motion setting) draws everything at once.
 
 ## Keyboard
 

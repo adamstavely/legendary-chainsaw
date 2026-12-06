@@ -22,7 +22,7 @@ import { initials } from "./internal/util";
  *   · Message fires tc-action ({ id: "message" }), View profile tc-open; Email is a mailto link
  *   · touch: a tap opens the card (a link inside then follows on the second tap), a tap outside closes it
  *   · local time is worked out against `now`, or the element's own clock when the card opens
- * Standard: a raised card with a soft shadow. Clean: a flat card with a hairline.
+ * A flat card with a hairline.
  */
 
 export type HovercardStatus = { state: "available" | "busy" | "away" | "offline"; text?: string };
@@ -456,8 +456,7 @@ export class TcPersonHovercard extends TcElement {
 [data-ui="phc"] > .ui-phc__hit:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 /* ----- The card (internal/popover.ts places it, in the top layer) ----- */
 .tc-pop.ui-phc__pop { display: grid; gap: var(--tc-space-2); width: 300px; padding: var(--tc-space-3) var(--tc-space-3-5); font-family: var(--tc-font-sans); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); color: var(--tc-text-secondary); text-align: left; -webkit-font-smoothing: antialiased; }
-:where([data-look="standard"], [data-look="standard"] *) .tc-pop.ui-phc__pop { border-radius: var(--tc-card-radius); background: var(--tc-surface-overlay); box-shadow: var(--tc-shadow-overlay); }
-:where([data-look="clean"], [data-look="clean"] *) .tc-pop.ui-phc__pop { border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: 0 0 0 var(--tc-hairline) var(--tc-border-default), var(--tc-shadow-raised); }
+.tc-pop.ui-phc__pop { border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: 0 0 0 var(--tc-hairline) var(--tc-border-default), var(--tc-shadow-raised); }
 .ui-phc__pop *, .ui-phc__pop *::before, .ui-phc__pop *::after { box-sizing: border-box; }
 .ui-phc__pop :is(p, ul) { margin: 0; padding: 0; }
 .ui-phc__pop ul { list-style: none; }

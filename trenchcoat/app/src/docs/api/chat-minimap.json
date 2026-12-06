@@ -52,14 +52,6 @@
      "default": "\"left\"",
      "description": "Which side of the rail a message shows on",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -82,66 +74,39 @@
    "cssProperties": [
     {
      "name": "--tc-cmm-pitch",
-     "value": "16px",
-     "looks": [
-      "both"
-     ]
+     "value": "16px"
     },
     {
      "name": "--tc-cmm-sm",
-     "value": "14px",
-     "looks": [
-      "both"
-     ]
+     "value": "14px"
     },
     {
      "name": "--tc-cmm-md",
-     "value": "20px",
-     "looks": [
-      "both"
-     ]
+     "value": "20px"
     },
     {
      "name": "--tc-cmm-lg",
-     "value": "28px",
-     "looks": [
-      "both"
-     ]
+     "value": "28px"
     },
     {
      "name": "--tc-cmm-thick",
-     "value": "3px",
-     "looks": [
-      "both"
-     ]
+     "value": "3px"
     },
     {
      "name": "--tc-cmm-thick-here",
-     "value": "4px",
-     "looks": [
-      "both"
-     ]
+     "value": "4px"
     },
     {
      "name": "--tc-cmm-tip-width",
-     "value": "280px",
-     "looks": [
-      "both"
-     ]
+     "value": "280px"
     },
     {
      "name": "--tc-cmm-tick",
-     "value": "var(--tc-text-muted)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-text-muted)"
     },
     {
      "name": "--tc-cmm-here",
-     "value": "var(--tc-accent-solid)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-accent-solid)"
     }
    ],
    "tokens": [
@@ -345,7 +310,6 @@
     "progressive": false,
     "why": "Every rule is keyed on :where() so the page can override it.",
     "via": [
-     "itself",
      "internal/base",
      "tokens.css"
     ]
@@ -414,7 +378,7 @@
   "windowed": false
  },
  "size": {
-  "min": 19002,
-  "gzip": 6680
+  "min": 17381,
+  "gzip": 6231
  }
 }

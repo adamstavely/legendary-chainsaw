@@ -16,7 +16,7 @@ import "./sparkline";
  * for the period it shows.
  *   · the bars are a WAI-ARIA grid, a row per bar: ← / → move between a bar's segments, ↑ / ↓ between bars, Home /
  *     End to a bar's ends; the segment under the pointer or focus is read out beneath
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-sla-status .split=${{ met: 188, atRisk: 8, breached: 4 }} .rows=${[{ id: "review", label: "Review", met: 90,
  *     atRisk: 3, breached: 1 }]}></tc-sla-status>
@@ -232,7 +232,6 @@ export class TcSlaStatus extends TcElement {
         id: `${id}-title`,
         aside: this.periods.length
           ? html`<tc-segmented-control
-              look=${this.resolvedLook}
               class="ui-sla__periods"
               size="sm"
               aria-label="Period"
@@ -274,24 +273,8 @@ export class TcSlaStatus extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="sla"] {
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="sla"] {
+/* One quiet white card */
+[data-ui="sla"] {
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -313,11 +296,10 @@ export class TcSlaStatus extends TcElement {
 [data-ui="sla"] p { margin: 0; }
 [data-ui="sla"] svg { display: block; flex: none; }
 .ui-sla__sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-sla__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-sla__periods { flex: none; }
 /* ----- The headline, the legend with counts and the trend ----- */
 .ui-sla__summary { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-3) var(--tc-space-5); padding: var(--tc-space-4) var(--tc-space-4) var(--tc-space-3); }
-:where([data-look="clean"], [data-look="clean"] *).ui-sla__summary { padding-top: var(--tc-space-1); }
+.ui-sla__summary { padding-top: var(--tc-space-1); }
 .ui-sla__headline { display: flex; align-items: baseline; gap: var(--tc-space-1-5); }
 .ui-sla__big { font-size: var(--tc-font-size-3xl); font-weight: var(--tc-font-weight-strong); line-height: var(--tc-line-height-tight); letter-spacing: var(--tc-tracking-tight); color: var(--tc-text-primary); font-variant-numeric: tabular-nums; }
 .ui-sla__big-label { font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); }
@@ -336,7 +318,6 @@ tc-sparkline.ui-sla__trend-chart { display: block; height: 100%; --tc-spk-w: 100
 .ui-sla__row { display: grid; grid-template-columns: minmax(6rem, 9rem) minmax(0, 1fr); align-items: center; gap: var(--tc-space-3); }
 .ui-sla__row[data-overall] { padding-bottom: var(--tc-space-1); }
 .ui-sla__row-label { display: flex; justify-content: space-between; gap: var(--tc-space-2); min-width: 0; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); color: var(--tc-text-primary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-sla__row[data-overall] .ui-sla__row-label { font-weight: var(--tc-font-weight-medium); }
 .ui-sla__row-pct { color: var(--tc-text-muted); font-variant-numeric: tabular-nums; }
 .ui-sla__bar { display: flex; gap: var(--tc-hairline); height: 10px; overflow: hidden; border-radius: var(--tc-meter-radius); background: var(--tc-meter-track); }
 .ui-sla__row[data-overall] .ui-sla__bar { height: 14px; }

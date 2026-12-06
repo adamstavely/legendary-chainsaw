@@ -30,10 +30,9 @@ People then choose from these flags on a file with `team-flag-picker`.
 6. **Confirm** `.ui-tfe__confirm` – asked before removing a flag that's on files
 7. **Add** `.ui-tfe__add` – starts a new flag
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row.
-A page can set `--tc-tfe-swatch-size`.
+One white card, with the header as its first row. A page can set `--tc-tfe-swatch-size`.
 
 ## Keyboard
 

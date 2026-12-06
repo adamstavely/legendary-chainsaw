@@ -68,14 +68,6 @@
      "default": "false",
      "description": "Part of another component, which resets it: a form reset leaves it alone (the component draws it again)",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -105,10 +97,7 @@
    "cssProperties": [
     {
      "name": "--tc-switch-stretch",
-     "value": "var(--tc-space-1)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-space-1)"
     }
    ],
    "tokens": [
@@ -416,7 +405,7 @@
   "windowed": false
  },
  "size": {
-  "min": 28458,
-  "gzip": 7739
+  "min": 26918,
+  "gzip": 7313
  }
 }

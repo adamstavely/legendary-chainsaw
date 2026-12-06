@@ -32,11 +32,11 @@ language.
 3. **Card** `.ui-strn__card` – the translation, the detected language and the target select
 4. **Actions** `.ui-strn__acts` – Copy, Replace and Show original
 
-## Looks
+## Appearance
 
-Neither look draws a card around the text; both use the shared popover surface for the toolbar and the card. Standard
-sets the text and the translation a step larger, with Copy as a secondary button and Replace filled. Clean keeps both
-at body size, all its actions as ghost buttons with Replace in the accent colour, and thinner icons.
+No card is drawn around the text; the toolbar and the card use the shared popover surface. The text and the
+translation are at body size, all the actions are ghost buttons with Replace in the accent colour, and the icons are
+thin.
 
 ## Keyboard
 

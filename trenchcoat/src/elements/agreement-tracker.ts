@@ -13,8 +13,7 @@ import { cardHead } from "./internal/card-head";
  *   · layout="card" – a small card: the rate and the run, the record with a key, the warning on the tray below
  *   · layout="inline" – one compact strip for a chat, under the latest answer or in its header
  * Neutral turns neither add to a run nor break it: only a push-back ends a run of agreements.
- * Standard: the header and the warning sit on the gray tray (amber when warned) around a white card. Clean: one white
- * card with a hairline, the warning as its last row and a thin amber rule down the left edge.
+ * One white card with a hairline, the warning as its last row and a thin amber rule down the left edge.
  *
  *   <tc-agreement-tracker .turns=${[{ id: "t1", stance: "agreed" }, { id: "t2", stance: "agreed" }]}></tc-agreement-tracker>
  *
@@ -230,7 +229,6 @@ export class TcAgreementTracker extends TcElement {
     const warned = this.warned;
     const turns = this.turns ?? [];
     const decided = agreed + pushedBack;
-    const clean = this.resolvedLook === "clean";
     const pill = warned
       ? html`<span class="ui-agr__pill" data-tone="warning">${run.length} in a row</span>`
       : html`<span class="ui-agr__pill">${turns.length} ${turns.length === 1 ? "turn" : "turns"}</span>`;
@@ -261,9 +259,8 @@ export class TcAgreementTracker extends TcElement {
           ${this.renderCounter("ui-agr__counter")}
         </div>`
       : nothing;
-    return html`${clean ? nothing : head}
-      <div class="ui-agr__card">${clean ? head : nothing}${body}${clean ? warning : nothing}</div>
-      ${clean ? nothing : warning}
+    return html`${nothing}
+      <div class="ui-agr__card">${head}${body}${warning}</div>
       <span class="ui-agr__sr" role="status">${this.said}</span>`;
   }
 
@@ -292,14 +289,6 @@ export class TcAgreementTracker extends TcElement {
   -webkit-font-smoothing: antialiased;
   container-type: inline-size;
 }
-/* Standard card: the gray tray (amber when warned) around a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="agr"][layout="card"] {
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  transition: background-color var(--tc-duration-moderate) var(--tc-ease-standard), box-shadow var(--tc-duration-moderate) var(--tc-ease-standard);
-}
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="agr"][layout="card"][data-warned] { background: var(--tc-status-warning-bg); box-shadow: inset 0 0 0 1px var(--tc-status-warning-border); }
 /* Inline: as wide as its content */
 [data-ui="agr"][layout="inline"] { display: block; width: fit-content; max-width: 100%; container-type: normal; }
 [data-ui="agr"] *, [data-ui="agr"] *::before, [data-ui="agr"] *::after { box-sizing: border-box; }
@@ -310,36 +299,36 @@ export class TcAgreementTracker extends TcElement {
 [data-ui="agr"] b { font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); }
 .ui-agr__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ui-agr__glyph { display: block; flex: none; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *) .ui-agr__glyph { stroke-width: 1.6; }
+.ui-agr__glyph { stroke-width: 1.6; }
 .ui-agr__dot { color: var(--tc-text-disabled); }
 /* ----- The card ----- */
 .ui-agr__card { position: relative; min-width: 0; overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-agr__card { background: var(--tc-surface-raised); }
-/* Clean, warned: a thin amber rule down the left edge */
-:where([data-look="clean"], [data-look="clean"] *)[data-warned] .ui-agr__card::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; z-index: 1; width: 3px; background: var(--tc-status-warning-solid); }
+.ui-agr__card { background: var(--tc-surface-raised); }
+/* Warned: a thin amber rule down the left edge */
+[data-warned] .ui-agr__card::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; z-index: 1; width: 3px; background: var(--tc-status-warning-solid); }
 .ui-agr__pill { display: inline-flex; align-items: center; height: var(--tc-pill-h); padding: 0 var(--tc-pill-px); border-radius: var(--tc-pill-radius); background: var(--tc-fill-default); font-size: var(--tc-pill-font-size); font-weight: var(--tc-pill-font-weight); color: var(--tc-text-secondary); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ui-agr__pill[data-tone="warning"] { background: var(--tc-surface-raised); box-shadow: inset 0 0 0 1px var(--tc-status-warning-border); color: var(--tc-status-warning-fg); }
-:where([data-look="clean"], [data-look="clean"] *).ui-agr__pill[data-tone="warning"] { background: var(--tc-status-warning-bg); box-shadow: none; }
+.ui-agr__pill[data-tone="warning"] { background: var(--tc-status-warning-bg); box-shadow: none; }
 .ui-agr__body { display: grid; gap: var(--tc-space-3); padding: var(--tc-space-4); }
-:where([data-look="clean"], [data-look="clean"] *).ui-agr__body { padding-top: var(--tc-space-1); }
+.ui-agr__body { padding-top: var(--tc-space-1); }
 /* The rate and the run, side by side */
 .ui-agr__stats { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--tc-space-4); }
 .ui-agr__stat { display: grid; gap: var(--tc-space-0-5); min-width: 0; }
 .ui-agr__stat[data-kind="run"] { justify-items: end; text-align: right; }
 /* A hero figure – display-sized on purpose: the rate is what the card is for */
 .ui-agr__big { font-size: var(--tc-font-size-3xl); font-weight: var(--tc-font-weight-strong); line-height: var(--tc-line-height-display); letter-spacing: var(--tc-tracking-tight); color: var(--tc-text-primary); font-variant-numeric: tabular-nums; }
-:where([data-look="clean"], [data-look="clean"] *).ui-agr__big { font-size: var(--tc-font-size-2xl); color: var(--tc-text-strong); }
+.ui-agr__big { font-size: var(--tc-font-size-2xl); color: var(--tc-text-strong); }
 .ui-agr__under { font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); font-variant-numeric: tabular-nums; }
 .ui-agr__caption { font-size: var(--tc-caption-font-size); font-weight: var(--tc-caption-font-weight); line-height: var(--tc-caption-line-height); letter-spacing: var(--tc-caption-tracking); text-transform: var(--tc-caption-transform); color: var(--tc-caption-color); }
 .ui-agr__runval { font-size: var(--tc-font-size-lg); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-snug); color: var(--tc-text-primary); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .ui-agr__stat[data-warned] .ui-agr__runval { color: var(--tc-status-warning-fg); }
 /* ----- The record: one mark per turn, the run of agreements underlined ----- */
 .ui-agr__track { padding: var(--tc-space-2-5) var(--tc-space-2-5) var(--tc-space-3); border-radius: var(--tc-radius-lg); background: var(--tc-surface-well); }
-:where([data-look="clean"], [data-look="clean"] *).ui-agr__track { padding: var(--tc-space-2) 0 var(--tc-space-2-5); background: none; border-top: var(--tc-hairline) solid var(--tc-divider); border-bottom: var(--tc-hairline) solid var(--tc-divider); border-radius: 0; }
+.ui-agr__track { padding: var(--tc-space-2) 0 var(--tc-space-2-5); background: none; border-top: var(--tc-hairline) solid var(--tc-divider); border-bottom: var(--tc-hairline) solid var(--tc-divider); border-radius: 0; }
 .ui-agr__record { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-1) var(--tc-space-1); }
 .ui-agr__turn { position: relative; display: grid; flex: none; place-items: center; width: var(--tc-agreement-tracker-turn); height: var(--tc-agreement-tracker-turn); border-radius: var(--tc-radius-sm); background: var(--tc-agreement-tracker-agreed-bg); color: var(--tc-agreement-tracker-agreed-fg); animation: ui-agr-in var(--tc-duration-moderate) var(--tc-ease-spring) both; }
 .ui-agr__turn .ui-agr__glyph { width: 11px; height: 11px; stroke-width: 2.4; }
-:where([data-look="clean"], [data-look="clean"] *) .ui-agr__turn .ui-agr__glyph { stroke-width: 2; }
+.ui-agr__turn .ui-agr__glyph { stroke-width: 2; }
 .ui-agr__turn[data-stance="pushed-back"] { background: var(--tc-agreement-tracker-pushed-bg); color: var(--tc-agreement-tracker-pushed-fg); }
 .ui-agr__turn[data-stance="neutral"] { background: none; box-shadow: inset 0 0 0 1px var(--tc-border-default); color: var(--tc-icon-muted); }
 .ui-agr__turn[data-run] { background: var(--tc-status-warning-solid); color: var(--tc-text-on-accent); }
@@ -354,10 +343,9 @@ export class TcAgreementTracker extends TcElement {
 [data-stance="pushed-back"] > .ui-agr__chip { background: var(--tc-agreement-tracker-pushed-bg); color: var(--tc-agreement-tracker-pushed-fg); }
 [data-stance="neutral"] > .ui-agr__chip { background: none; box-shadow: inset 0 0 0 1px var(--tc-border-default); color: var(--tc-icon-muted); }
 .ui-agr__empty { font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); }
-/* ----- The warning: on the amber tray (Standard), the card's last row (Clean) ----- */
+/* ----- The warning: the card's last row ----- */
 .ui-agr__warn { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: var(--tc-space-2) var(--tc-space-2-5); animation: ui-agr-rise var(--tc-duration-moderate) var(--tc-ease-move) both; }
-:where([data-look="standard"], [data-look="standard"] *).ui-agr__warn { padding: var(--tc-space-3) var(--tc-space-2) var(--tc-space-1) var(--tc-space-2-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-agr__warn { padding: var(--tc-space-3) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); background: var(--tc-status-warning-bg); }
+.ui-agr__warn { padding: var(--tc-space-3) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); background: var(--tc-status-warning-bg); }
 .ui-agr__mark { display: grid; flex: none; place-items: center; width: 20px; height: 20px; color: var(--tc-status-warning-fg); }
 .ui-agr__warn-text { font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-normal); color: var(--tc-text-primary); text-wrap: pretty; }
 .ui-agr__warn > .ui-agr__counter { grid-column: 2; justify-self: start; }
@@ -369,8 +357,8 @@ export class TcAgreementTracker extends TcElement {
 /* ----- Inline: one strip ----- */
 .ui-agr__strip { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-1-5) var(--tc-space-2-5); min-width: 0; padding: var(--tc-space-1-5) var(--tc-space-1-5) var(--tc-space-1-5) var(--tc-space-2-5); border-radius: var(--tc-radius-xl); background: var(--tc-fill-subtle); box-shadow: inset 0 0 0 1px var(--tc-border-subtle); transition: background-color var(--tc-duration-moderate) var(--tc-ease-standard), box-shadow var(--tc-duration-moderate) var(--tc-ease-standard); }
 [data-warned] .ui-agr__strip { background: var(--tc-status-warning-bg); box-shadow: inset 0 0 0 1px var(--tc-status-warning-border); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-agr__strip { background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *)[data-warned] .ui-agr__strip { box-shadow: var(--tc-card-shadow), inset 3px 0 0 var(--tc-status-warning-solid); }
+.ui-agr__strip { background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+[data-warned] .ui-agr__strip { box-shadow: var(--tc-card-shadow), inset 3px 0 0 var(--tc-status-warning-solid); }
 .ui-agr__strip:not(:has(.ui-agr__counter)) { padding-right: var(--tc-space-3); }
 .ui-agr__strip .ui-agr__record { flex-wrap: nowrap; padding-bottom: var(--tc-space-0-5); }
 .ui-agr__strip { --tc-agreement-tracker-turn: 16px; }

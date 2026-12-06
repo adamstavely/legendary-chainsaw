@@ -46,12 +46,11 @@ table.
 8. **Runs** `.ui-evs__pick` – the runs as radio buttons, the baseline marked
 9. **Picked run** `.ui-evs__run-detail` – its pass rate, its change in words, Set as baseline and its regressions
 
-## Looks
+## Appearance
 
-Standard puts the header on a gray tray and the scorecard on a white card inside it. Clean is one white card, the header as its first row, with
-hairline dividers, uppercase captions on the grid and the open case, and plain text on its marked words. Wide (from
-860 px), the open case sits beside the grid; narrower, it opens below, the columns tighten and the case's tags give
-way.
+One white card, the header as its first row, with hairline dividers, uppercase captions on the grid and the open case,
+and plain text on its marked words. Wide (from 860 px), the open case sits beside the grid; narrower, it opens below,
+the columns tighten and the case's tags give way.
 
 The run history's bars are grey for a run level with the baseline, green for one that gained and red for one that
 lost points or broke cases; the baseline's own bar and line use `--tc-eval-scorecard-line`. Their height is

@@ -54,7 +54,7 @@ describe("tc-state-machine", () => {
   test("Clean card; states as a list of buttons with kind words, one tab stop on the current state; arrows and a loop", async () => {
     const el = await make();
     expect(el.dataset.ui).toBe("stm");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     const list = el.querySelector("ul.ui-stm__states")!;
     expect(document.getElementById(list.getAttribute("aria-labelledby")!)!.textContent).toBe("Paper");
     expect(el.querySelector(".tc-head__sub")!.textContent).toBe("6 states · 6 transitions · now Under review");

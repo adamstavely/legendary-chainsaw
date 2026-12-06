@@ -1,7 +1,7 @@
 /*
  * <tc-mission-control> in real browsers: the heading and its filter, "Since you looked" counted in words, the tree and
  * the inbox it composes, one filter for all three (tc-filter-change and preventDefault), the tree filter keeping the
- * way down, narrow layout with what needs you first, the React wrapper and axe in both looks and both themes.
+ * way down, narrow layout with what needs you first, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -47,9 +47,9 @@ const DECISIONS: MissionDecision[] = [
   { id: "d2", title: "Send to the print shop?", primary: "Send", secondary: "Wait" },
 ];
 
-const make = (look: "standard" | "clean" = "standard", width = 1100) =>
+const make = (width = 1100) =>
   fixture<TcMissionControl>(
-    html`<tc-mission-control look=${look} style=${`width: ${width}px`} .root=${ROOT} .events=${EVENTS} .decisions=${DECISIONS} .since=${T - 90 * MIN} .now=${T} locale="en-US"></tc-mission-control>`,
+    html`<tc-mission-control style=${`width: ${width}px`} .root=${ROOT} .events=${EVENTS} .decisions=${DECISIONS} .since=${T - 90 * MIN} .now=${T} locale="en-US"></tc-mission-control>`,
   );
 const text = (el: Element | null) => el?.textContent!.replace(/\s+/g, " ").trim();
 const seg = (el: Element) => el.querySelector<TcSegmentedControl>("tc-segmented-control")!;
@@ -58,24 +58,22 @@ const agentIds = (el: Element) => [...el.querySelectorAll<HTMLElement>("tc-agent
 const inbox = (el: Element) => el.querySelector<TcDecisionInbox>("tc-decision-inbox")!;
 
 describe("tc-mission-control", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: heading, filter, since-you-looked, tree and inbox`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("mctl");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector("h2")!.textContent).toBe("Mission control");
-      expect(seg(el).options.map((o) => o.label)).toEqual(["All", "Running", "Waiting", "Failed"]);
-      expect(seg(el).options.map((o) => o.count)).toEqual([undefined, 1, 1, 1]);
-      expect(seg(el).value).toBe("all");
-      expect(text(el.querySelector(".ui-mctl__since-line"))).toMatch(/^Since \d{1,2}:\d{2}\s?[AP]M · 3 done · 1 failed · 1 needs you$/);
-      expect(el.querySelector(".ui-mctl__chart")!.getAttribute("role")).toBe("img");
-      expect(el.querySelectorAll(".ui-mctl__bar").length).toBeGreaterThan(0);
-      expect(agentIds(el)).toEqual(expect.arrayContaining(["lead", "planner", "scheduler", "translator"]));
-      expect(el.querySelector("tc-agent-tree")!.getAttribute("look")).toBe(look);
-      expect(inbox(el).decisions.map((d) => d.id)).toEqual(["d1", "d2"]);
-      expect(el.querySelector(".ui-mctl__side")!.getAttribute("aria-label")).toBe("Needs you");
-    });
-  }
+  test(`heading, filter, since-you-looked, tree and inbox`, async () => {
+    const el = await make();
+    expect(el.dataset.ui).toBe("mctl");
+    expect(el.dataset.tc).toBe("");
+    expect(el.querySelector("h2")!.textContent).toBe("Mission control");
+    expect(seg(el).options.map((o) => o.label)).toEqual(["All", "Running", "Waiting", "Failed"]);
+    expect(seg(el).options.map((o) => o.count)).toEqual([undefined, 1, 1, 1]);
+    expect(seg(el).value).toBe("all");
+    expect(text(el.querySelector(".ui-mctl__since-line"))).toMatch(/^Since \d{1,2}:\d{2}\s?[AP]M · 3 done · 1 failed · 1 needs you$/);
+    expect(el.querySelector(".ui-mctl__chart")!.getAttribute("role")).toBe("img");
+    expect(el.querySelectorAll(".ui-mctl__bar").length).toBeGreaterThan(0);
+    expect(agentIds(el)).toEqual(expect.arrayContaining(["lead", "planner", "scheduler", "translator"]));
+    expect(el.querySelector<HTMLElement>("tc-agent-tree")!.dataset.tc).toBe("");
+    expect(inbox(el).decisions.map((d) => d.id)).toEqual(["d1", "d2"]);
+    expect(el.querySelector(".ui-mctl__side")!.getAttribute("aria-label")).toBe("Needs you");
+  });
 
   test("one filter applies to the tree, the events and the decisions", async () => {
     const el = await make();
@@ -144,7 +142,7 @@ describe("tc-mission-control", () => {
   });
 
   test("narrow: it stacks with what needs you first", async () => {
-    const el = await make("standard", 380);
+    const el = await make(380);
     const side = el.querySelector(".ui-mctl__side")!.getBoundingClientRect();
     const agents = el.querySelector(".ui-mctl__agents")!.getBoundingClientRect();
     expect(side.bottom).toBeLessThanOrEqual(agents.top + 1);
@@ -179,10 +177,10 @@ describe("tc-mission-control", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; width: 1100px; background: var(--tc-surface-base)">
         <tc-mission-control .root=${ROOT} .events=${EVENTS} .decisions=${DECISIONS} .now=${T}></tc-mission-control>
-        <tc-mission-control look="clean" filter="failed" .root=${ROOT} .events=${EVENTS} .decisions=${DECISIONS} .now=${T}></tc-mission-control>
+        <tc-mission-control filter="failed" .root=${ROOT} .events=${EVENTS} .decisions=${DECISIONS} .now=${T}></tc-mission-control>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
@@ -214,9 +212,9 @@ const LEVENTS: MissionEvent[] = [
 ];
 const LDECISIONS: MissionDecision[] = [{ id: "d1", agentId: "scheduler", title: "Publish the earlier run?", primary: "Publish", secondary: "Wait" }];
 
-const makeLanes = (look: "standard" | "clean" = "standard", width = 1100) =>
+const makeLanes = (width = 1100) =>
   fixture<TcMissionControl>(
-    html`<tc-mission-control view="lanes" look=${look} style=${`width: ${width}px`} .agents=${LAGENTS} .tasks=${LTASKS} .events=${LEVENTS} .decisions=${LDECISIONS} .now=${LT}></tc-mission-control>`,
+    html`<tc-mission-control view="lanes" style=${`width: ${width}px`} .agents=${LAGENTS} .tasks=${LTASKS} .events=${LEVENTS} .decisions=${LDECISIONS} .now=${LT}></tc-mission-control>`,
   );
 const lanes = (el: Element) => el.querySelector<TcAgentLanes>("tc-agent-lanes")!;
 
@@ -235,19 +233,16 @@ describe("tc-mission-control view=lanes", () => {
     await expect.poll(() => lanes(el).querySelector(".ui-al__window")?.textContent).toBe("Last 30m");
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: heading, filter counts, lanes and inbox`, async () => {
-      const el = await makeLanes(look);
-      expect(el.dataset.ui).toBe("mctl");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector("h2")!.textContent).toBe("Mission control");
-      expect(seg(el).options.map((o) => o.count)).toEqual([undefined, 1, 1, 1]);
-      expect(lanes(el).agents.map((a) => a.id)).toEqual(["planner", "scheduler", "translator", "access"]);
-      expect(lanes(el).tasks.length).toBe(5);
-      expect(lanes(el).getAttribute("look")).toBe(look);
-      expect(el.querySelector<TcDecisionInbox>("tc-decision-inbox")!.decisions.length).toBe(1);
-    });
-  }
+  test(`heading, filter counts, lanes and inbox`, async () => {
+    const el = await makeLanes();
+    expect(el.dataset.ui).toBe("mctl");
+    expect(el.dataset.tc).toBe("");
+    expect(el.querySelector("h2")!.textContent).toBe("Mission control");
+    expect(seg(el).options.map((o) => o.count)).toEqual([undefined, 1, 1, 1]);
+    expect(lanes(el).agents.map((a) => a.id)).toEqual(["planner", "scheduler", "translator", "access"]);
+    expect(lanes(el).tasks.length).toBe(5);
+    expect(el.querySelector<TcDecisionInbox>("tc-decision-inbox")!.decisions.length).toBe(1);
+  });
 
   test("the filter keeps the lanes, events and decisions of matching agents", async () => {
     const el = await makeLanes();
@@ -272,7 +267,7 @@ describe("tc-mission-control view=lanes", () => {
   });
 
   test("narrow: what needs you comes first", async () => {
-    const el = await makeLanes("standard", 380);
+    const el = await makeLanes(380);
     const side = el.querySelector(".ui-mctl__side")!.getBoundingClientRect();
     const agents = el.querySelector(".ui-mctl__agents")!.getBoundingClientRect();
     expect(side.bottom).toBeLessThanOrEqual(agents.top + 1);
@@ -304,10 +299,10 @@ describe("tc-mission-control view=lanes", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; width: 1100px; background: var(--tc-surface-base)">
         <tc-mission-control view="lanes" .agents=${LAGENTS} .tasks=${LTASKS} .events=${LEVENTS} .decisions=${LDECISIONS} .now=${LT}></tc-mission-control>
-        <tc-mission-control view="lanes" look="clean" .agents=${LAGENTS} .tasks=${LTASKS} .events=${LEVENTS} .decisions=${LDECISIONS} .now=${LT}></tc-mission-control>
+        <tc-mission-control view="lanes" .agents=${LAGENTS} .tasks=${LTASKS} .events=${LEVENTS} .decisions=${LDECISIONS} .now=${LT}></tc-mission-control>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

@@ -39,10 +39,9 @@ import { safeMediaUrl } from "./internal/safe-media";
  * footer link.
  *
  * The grid's columns follow the room: `columns` (default 4) at most, fewer when the viewport (or, as a panel, the
- * host) is narrow – three at 320 px. The popover never leaves the viewport. Standard draws icons as tinted 40 px
- * tiles with medium names; Clean uses smaller, ringed icons and quieter names. As a panel, Standard sets the header
- * on the gray tray above a white card; Clean is one card with the header as its first row. In the popover both use
- * the menu surface and carry no card header.
+ * host) is narrow – three at 320 px. The popover never leaves the viewport. Icons are small and ringed, with
+ * quiet names. As a panel it is one card with the header as its first row; in the popover it uses the menu surface
+ * and carries no card header.
  */
 
 /** The palette for generated initials – each a pair of token colours */
@@ -701,19 +700,18 @@ export class TcAppPicker extends TcElement {
   color: var(--tc-text-primary);
   text-align: left;
   -webkit-font-smoothing: antialiased;
-  /* The icon box per look: Standard's tinted tile, Clean's smaller ringed one */
+  /* The icon box: a small ringed one */
   --apk-icon: 40px;
   --apk-icon-radius: var(--tc-radius-xl);
   --apk-glyph: 22px;
 }
-[data-ui="apk"][data-look="clean"] { --apk-icon: 36px; --apk-icon-radius: var(--tc-radius-lg); --apk-glyph: 20px; }
+[data-ui="apk"][data-ui] { --apk-icon: 36px; --apk-icon-radius: var(--tc-radius-lg); --apk-glyph: 20px; }
 [data-ui="apk"] *, [data-ui="apk"] *::before, [data-ui="apk"] *::after { box-sizing: border-box; }
 :where([data-ui="apk"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; color: inherit; cursor: pointer; }
 [data-ui="apk"] :is(button, a, input):focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-apk__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ui-apk__svg { display: block; flex: none; }
-:where([data-look="standard"], [data-look="standard"] *) .ui-apk__svg { stroke-width: 1.75; }
-:where([data-look="clean"], [data-look="clean"] *) .ui-apk__svg { stroke-width: 1.5; }
+.ui-apk__svg { stroke-width: 1.5; }
 
 /* ---- The button: a ghost icon button with the waffle ---- */
 [data-ui="apk"]:not([layout="panel"]) { display: inline-flex; vertical-align: middle; }
@@ -750,25 +748,15 @@ tc-header-nav[inverse] .ui-apk__trigger { color-scheme: dark; }
 .ui-apk__pop:focus { outline: none; }
 .ui-apk__pop > .ui-apk__body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
 
-/* ---- The panel inline: Standard's tray, Clean's card ---- */
+/* ---- The panel inline: a card ---- */
 [data-ui="apk"][layout="panel"] { display: block; width: 100%; max-width: 420px; }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="apk"][layout="panel"] {
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="apk"][layout="panel"] {
+[data-ui="apk"][layout="panel"] {
   border-radius: var(--tc-card-radius);
   background: var(--tc-surface-raised);
   box-shadow: var(--tc-card-shadow);
 }
 .ui-apk__card { padding: var(--tc-space-1-5); }
-:where([data-look="standard"], [data-look="standard"] *).ui-apk__card {
-  border-radius: var(--tc-card-radius);
-  background: var(--tc-surface-on-tray);
-  box-shadow: var(--tc-card-shadow);
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-apk__card { padding-top: 0; }
+.ui-apk__card { padding-top: 0; }
 
 /* ---- Search ---- */
 .ui-apk__search {
@@ -864,8 +852,8 @@ tc-header-nav[inverse] .ui-apk__trigger { color-scheme: dark; }
 .ui-apk__icon > :is(svg, img) { display: block; width: var(--apk-glyph); height: var(--apk-glyph); }
 .ui-apk__icon[data-kind="image"] { background: var(--tc-surface-raised); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-subtle); }
 .ui-apk__icon[data-kind="image"] > img { width: 100%; height: 100%; object-fit: cover; }
-:where([data-look="clean"], [data-look="clean"] *) .ui-apk__icon { box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-apk__icon[data-kind="initials"] { box-shadow: inset 0 0 0 var(--tc-hairline) color-mix(in srgb, var(--apk-fg) 18%, transparent); font-weight: var(--tc-font-weight-medium); }
+.ui-apk__icon { box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
+.ui-apk__icon[data-kind="initials"] { box-shadow: inset 0 0 0 var(--tc-hairline) color-mix(in srgb, var(--apk-fg) 18%, transparent); font-weight: var(--tc-font-weight-medium); }
 .ui-apk__icon[data-tone="blue"] { --apk-bg: var(--tc-accent-subtle); --apk-fg: var(--tc-accent-text); }
 .ui-apk__icon[data-tone="green"] { --apk-bg: var(--tc-status-success-bg); --apk-fg: var(--tc-status-success-fg); }
 .ui-apk__icon[data-tone="violet"] { --apk-bg: var(--tc-tone-violet-bg); --apk-fg: var(--tc-tone-violet-fg); }
@@ -885,7 +873,7 @@ tc-header-nav[inverse] .ui-apk__trigger { color-scheme: dark; }
   color: var(--tc-text-primary);
   overflow-wrap: anywhere;
 }
-:where([data-look="clean"], [data-look="clean"] *) .ui-apk__name { font-weight: var(--tc-font-weight-regular); color: var(--tc-text-secondary); }
+.ui-apk__name { font-weight: var(--tc-font-weight-regular); color: var(--tc-text-secondary); }
 
 /* Editing pins: each tile is a toggle with a pin badge on its icon */
 .ui-apk__edit-hint { margin: 0; padding: var(--tc-space-1-5) var(--tc-space-2) var(--tc-space-1); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); color: var(--tc-text-secondary); }
@@ -929,8 +917,7 @@ tc-header-nav[inverse] .ui-apk__trigger { color-scheme: dark; }
 .ui-apk__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--tc-space-2); }
 .ui-apk__pop > .ui-apk__foot { margin-top: var(--tc-space-1); padding-top: var(--tc-space-1); border-top: var(--tc-hairline) solid var(--tc-border-subtle); }
 .ui-apk__hint + .ui-apk__foot { border-top: 0; margin-top: 0; padding-top: 0; }
-:where([data-look="standard"], [data-look="standard"] *)[layout="panel"] > .ui-apk__foot { padding: var(--tc-space-1-5) 0 0; }
-:where([data-look="clean"], [data-look="clean"] *)[layout="panel"] > .ui-apk__foot { padding: var(--tc-space-1-5) var(--tc-space-2-5) var(--tc-space-2-5); border-top: var(--tc-hairline) solid var(--tc-border-subtle); }
+[layout="panel"] > .ui-apk__foot { padding: var(--tc-space-1-5) var(--tc-space-2-5) var(--tc-space-2-5); border-top: var(--tc-hairline) solid var(--tc-border-subtle); }
 .ui-apk__more { margin-left: auto; }
 .ui-apk__act {
   display: inline-flex;

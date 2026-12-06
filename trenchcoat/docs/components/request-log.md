@@ -9,7 +9,7 @@
 Every request an app made to a model provider, one line each – time, provider and model, endpoint, status with errors in words ("429 Rate limited"), latency with a bar, tokens in and out, cost and cache hit; status-class and model chips, and a request that opens to its bodies and headers with secrets masked and Copy as cURL
 
 - **Element:** `<tc-request-log>`
-- **Size:** 24.3 KB gzip · 85.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 23.7 KB gzip · 82.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -56,13 +56,13 @@ masked, and Copy as cURL, whose auth header is redacted too.
 5. **Details** `.ui-rqlg__detail` – the Request, Response and Headers tabs `.ui-rqlg__tabs`, Copy as cURL `.ui-rqlg__curl`, Close `.ui-rqlg__close`, header lists `.ui-rqlg__pairs`, and a text body `.ui-rqlg__text` or a JSON Viewer `.ui-rqlg__json`
 6. **Empty** `.ui-rqlg__empty` – "No requests yet", or "No requests match" when the filters hide everything
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row. Successful codes are green; 4xx and rate-limited ones amber, 5xx and no response red – and every error is also
-written in words. Latency bars are scaled to the slowest request shown. Masked values read "[redacted]" in italics. A
-page can set `--tc-rqlg-cols` and `--tc-rqlg-cols-narrow`, the column widths, `--tc-rqlg-bar-h`, the latency bar's
-height, and `--tc-rqlg-icon`. When the card is narrower than 560 px only time, model, status and latency show.
+One white card with the header as its first row. Successful codes are green; 4xx and rate-limited ones amber, 5xx and
+no response red – and every error is also written in words. Latency bars are scaled to the slowest request shown.
+Masked values read "[redacted]" in italics. A page can set `--tc-rqlg-cols` and `--tc-rqlg-cols-narrow`, the column
+widths, `--tc-rqlg-bar-h`, the latency bar's height, and `--tc-rqlg-icon`. When the card is narrower than 560 px only
+time, model, status and latency show.
 
 ## Usage
 
@@ -179,7 +179,6 @@ export class RequestLogExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | Locale for times, numbers and amounts |
 | `maxHeight` | `max-height` | `number` | `360` | Height in px at which the list scrolls |
 | `labels` | – | `Partial<RequestLogLabels>` | `{}` | Renames the words it uses |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -196,16 +195,16 @@ export class RequestLogExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-rqlg-cols` | `5.5rem minmax(7rem, 1.2fr) minmax(6rem, 1fr) 8rem 7rem 7.5rem 4.5rem 3rem` | both |
-| `--tc-rqlg-cols-narrow` | `5rem minmax(0, 1fr) 6.5rem 5rem` | both |
-| `--tc-rqlg-bar-h` | `4px` | both |
-| `--tc-rqlg-icon` | `14px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-rqlg-cols` | `5.5rem minmax(7rem, 1.2fr) minmax(6rem, 1fr) 8rem 7rem 7.5rem 4.5rem 3rem` |
+| `--tc-rqlg-cols-narrow` | `5rem minmax(0, 1fr) 6.5rem 5rem` |
+| `--tc-rqlg-bar-h` | `4px` |
+| `--tc-rqlg-icon` | `14px` |
 
-#### Design tokens it reads (54)
+#### Design tokens it reads (50)
 
-`--tc-accent-solid`, `--tc-border-default`, `--tc-border-selected`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-selected`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-pill-radius`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-seg-pad`, `--tc-seg-thumb-bg`, `--tc-seg-thumb-shadow`, `--tc-seg-track-bg`, `--tc-seg-track-radius`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-6`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-success-fg`, `--tc-status-warning-fg`, `--tc-status-warning-solid`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent-solid`, `--tc-border-default`, `--tc-border-selected`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-selected`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-pill-radius`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-seg-pad`, `--tc-seg-thumb-bg`, `--tc-seg-thumb-shadow`, `--tc-seg-track-bg`, `--tc-seg-track-radius`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-6`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-success-fg`, `--tc-status-warning-fg`, `--tc-status-warning-solid`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`
 
 #### Functions
 
@@ -420,7 +419,7 @@ groups. A `role="status"` says when the cURL command is copied.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -446,7 +445,7 @@ groups. A `role="status"` says when the cURL command is copied.
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, json-viewer, internal/kit | Focus rings for keyboard users. |
 | :has() | 105 | 121 | 15.4 | 15.4 | json-viewer | Layout and state that depend on what's inside a part (an icon present, a focused field). |
 | &lt;dialog> and showModal() | 37 (Edge 79) | 98 | 15.4 | 15.4 | json-viewer, internal/modal | Modals trap focus, close on Escape and sit in the top layer. |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, json-viewer, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | json-viewer, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | Async Clipboard (writeText) | 66 (Edge 79) | 63 | 13.1 | 13.4 | internal/util | Copy buttons. |
 
 ### Progressive
@@ -462,26 +461,25 @@ groups. A `role="status"` says when the cURL command is copied.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 26.2 KB | 8.4 KB |
-| Lit · the library every element is built on, the parts it uses | 20.3 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 25.7 KB | 8.3 KB |
+| Lit · the library every element is built on, the parts it uses | 17.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/modal` · Shared Trenchcoat code | 1.5 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.5 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| [json-viewer](json-viewer.md) · Element it renders | 47.6 KB | – |
-| **Added to a page that already has Lit** | **85.6 KB** | **24.4 KB** |
-| With Lit – the first component on a page | 106.9 KB | 31.3 KB |
+| [json-viewer](json-viewer.md) · Element it renders | 46.5 KB | – |
+| **Added to a page that already has Lit** | **82.6 KB** | **23.7 KB** |
+| With Lit – the first component on a page | 100.4 KB | 29.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -489,11 +487,11 @@ groups. A `role="status"` says when the cURL command is copied.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.2 ms** | the gallery demo's data, 257 DOM nodes – to layout, median of 7 |
-| Typical update | **1.0 ms** | one item of redact replaced |
-| First on the page | 8.3 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.3 ms | redact: first render, 257 nodes; update 0.6 ms |
-| 1,000 items | 2.3 ms | redact: first render, 257 nodes; update 0.7 ms |
+| First render | **2.7 ms** | the gallery demo's data, 257 DOM nodes – to layout, median of 7 |
+| Typical update | **1.1 ms** | one item of redact replaced |
+| First on the page | 15 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.5 ms | redact: first render, 257 nodes; update 0.7 ms |
+| 1,000 items | 2.4 ms | redact: first render, 257 nodes; update 0.7 ms |
 
 What it renders doesn't grow with redact (tested to 1,000 items).
 

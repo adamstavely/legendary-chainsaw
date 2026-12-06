@@ -1,6 +1,6 @@
 /*
  * <tc-biometric-status> in real browsers: a listbox of modalities with icon, detail, status and quality, the count
- * enrolled, the match score, selecting a row, the keyboard, controlled use, the React wrapper and axe in both looks
+ * enrolled, the match score, selecting a row, the keyboard, controlled use, the React wrapper and axe
  * and both themes.
  */
 import { html } from "lit";
@@ -27,27 +27,25 @@ const MODS: BiometricModality[] = [
 
 const row = (el: Element, i: number) => el.querySelector<HTMLElement>(`[data-row="${i}"]`)!;
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
-const make = (look: "standard" | "clean" = "standard", selected: string | null = null) =>
-  fixture<TcBiometricStatus>(html`<tc-biometric-status look=${look} description="Visitor badge." .modalities=${MODS} .match=${{ label: "Photo ID match", value: 0.972 }} .selected=${selected}></tc-biometric-status>`);
+const make = (selected: string | null = null) =>
+  fixture<TcBiometricStatus>(html`<tc-biometric-status description="Visitor badge." .modalities=${MODS} .match=${{ label: "Photo ID match", value: 0.972 }} .selected=${selected}></tc-biometric-status>`);
 
 describe("tc-biometric-status", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: a listbox with a row per modality, its icon, status and quality, one tab stop`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("bios");
-      expect(el.dataset.look).toBe(look);
-      const list = el.querySelector('[role="listbox"]')!;
-      expect(document.getElementById(list.getAttribute("aria-labelledby")!)!.textContent).toBe("Biometrics");
-      const options = list.querySelectorAll('[role="option"]');
-      expect(options).toHaveLength(6);
-      expect(list.querySelectorAll('[tabindex="0"]')).toHaveLength(1);
-      expect([...options].map((o) => o.querySelector(".ui-bios__pill")!.textContent!.replace(", ", ""))).toEqual(["Enrolled", "Partial", "In progress", "On file", "Expired", "Missing"]);
-      expect(row(el, 0).textContent!.replace(/\s+/g, " ").replace(/ ,/g, ",").trim()).toBe("Face, Front and profile, Enrolled, Quality 96%");
-      // Each row has an icon, every status a mark
-      expect(options[0].querySelector(".ui-bios__icon svg")).toBeTruthy();
-      expect(options[5].querySelector(".ui-bios__pill svg")).toBeTruthy();
-    });
-  }
+  test(`a listbox with a row per modality, its icon, status and quality, one tab stop`, async () => {
+    const el = await make();
+    expect(el.dataset.ui).toBe("bios");
+    expect(el.dataset.tc).toBe("");
+    const list = el.querySelector('[role="listbox"]')!;
+    expect(document.getElementById(list.getAttribute("aria-labelledby")!)!.textContent).toBe("Biometrics");
+    const options = list.querySelectorAll('[role="option"]');
+    expect(options).toHaveLength(6);
+    expect(list.querySelectorAll('[tabindex="0"]')).toHaveLength(1);
+    expect([...options].map((o) => o.querySelector(".ui-bios__pill")!.textContent!.replace(", ", ""))).toEqual(["Enrolled", "Partial", "In progress", "On file", "Expired", "Missing"]);
+    expect(row(el, 0).textContent!.replace(/\s+/g, " ").replace(/ ,/g, ",").trim()).toBe("Face, Front and profile, Enrolled, Quality 96%");
+    // Each row has an icon, every status a mark
+    expect(options[0].querySelector(".ui-bios__icon svg")).toBeTruthy();
+    expect(options[5].querySelector(".ui-bios__pill svg")).toBeTruthy();
+  });
 
   test("the count enrolled, the match score and quality: percentages, a row's own label, none when not given", async () => {
     const el = await make();
@@ -119,7 +117,7 @@ describe("tc-biometric-status", () => {
   });
 
   test("controlled: preventDefault() keeps the selection; a selected row going away clears it; empty renders", async () => {
-    const el = await make("standard", "palm");
+    const el = await make("palm");
     el.addEventListener("tc-selected-change", (e) => e.preventDefault());
     row(el, 0).click();
     await settle();
@@ -180,10 +178,10 @@ describe("tc-biometric-status", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
-        <tc-biometric-status look="standard" description="Visitor badge." .modalities=${MODS} .match=${{ label: "Photo ID match", value: 0.972, detail: "Against the passport photo" }} selected="face"></tc-biometric-status>
-        <tc-biometric-status look="clean" description="Visitor badge." .modalities=${MODS} .match=${{ label: "Photo ID match", value: 0.972, detail: "Against the passport photo" }} selected="face"></tc-biometric-status>
+        <tc-biometric-status description="Visitor badge." .modalities=${MODS} .match=${{ label: "Photo ID match", value: 0.972, detail: "Against the passport photo" }} selected="face"></tc-biometric-status>
+        <tc-biometric-status description="Visitor badge." .modalities=${MODS} .match=${{ label: "Photo ID match", value: 0.972, detail: "Against the passport photo" }} selected="face"></tc-biometric-status>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

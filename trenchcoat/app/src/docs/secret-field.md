@@ -22,7 +22,7 @@ Tab and Shift+Tab move through fields and actions. Native inputs, selects and bu
 
 ## Screen readers
 
-Visible labels name native controls. Form panels group their controls under a heading and announce action results through a status region. Standard and Clean use the same semantics.
+Visible labels name native controls. Form panels group their controls under a heading and announce action results through a status region.
 
 ## Content
 

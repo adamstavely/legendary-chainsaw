@@ -17,7 +17,7 @@ import { lucideLight as lucide } from "./internal/icons";
  *   · the titles are one tab stop: ↑ / ↓ move between results, Home / End to the ends, Enter opens
  *   · `pageSize` results show at first, Show more adds the next lot (tc-more – `has-more` keeps the button when the
  *     page loads more itself); `loading` shows placeholder rows
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-results-list query="field notes" .results=${[{ id: "r1", title: "Field notes, March", kind: "Document" }]}></tc-results-list>
  */
@@ -333,7 +333,7 @@ export class TcResultsList extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="clean"], [data-look="standard"] *, [data-look="clean"] *)[data-ui="rsl"] {
+[data-ui="rsl"] {
   --tc-rsl-snippet-lines: 3;
   position: relative;
   box-sizing: border-box;
@@ -347,11 +347,8 @@ export class TcResultsList extends TcElement {
   text-align: left;
   -webkit-font-smoothing: antialiased;
 }
-/* Standard: a gray tray holding a white card. Clean: one white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="rsl"] { padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); }
-:where([data-look="standard"], [data-look="standard"] *).ui-rsl__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="rsl"] { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rsl__card { border-top: var(--tc-hairline) solid var(--tc-divider); }
+[data-ui="rsl"] { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+.ui-rsl__card { border-top: var(--tc-hairline) solid var(--tc-divider); }
 [data-ui="rsl"] *, [data-ui="rsl"] *::before, [data-ui="rsl"] *::after { box-sizing: border-box; }
 :where([data-ui="rsl"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 [data-ui="rsl"] :is(button, a):focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
@@ -362,7 +359,6 @@ export class TcResultsList extends TcElement {
 .ui-rsl__sort { display: inline-flex; flex: none; padding: var(--tc-seg-pad); border-radius: var(--tc-seg-track-radius); background: var(--tc-seg-track-bg); }
 .ui-rsl__sort-opt { display: inline-flex; align-items: center; height: calc(var(--tc-control-h-sm) - 2 * var(--tc-seg-pad)); padding: 0 var(--tc-space-2-5); border-radius: calc(var(--tc-seg-track-radius) - var(--tc-seg-pad)); font-size: var(--tc-font-size-sm); color: var(--tc-text-secondary); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-rsl__sort-opt[aria-pressed="true"] { background: var(--tc-seg-thumb-bg); box-shadow: var(--tc-seg-thumb-shadow); color: var(--tc-text-primary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-rsl__sort-opt[aria-pressed="true"] { font-weight: var(--tc-font-weight-strong); }
 /* ----- Did you mean ----- */
 .ui-rsl__suggest { padding: var(--tc-space-3) var(--tc-space-4) 0; font-size: var(--tc-font-size-sm); color: var(--tc-text-secondary); }
 .ui-rsl__suggest-btn { font-weight: var(--tc-font-weight-medium); font-style: italic; color: var(--tc-accent-text); text-decoration: underline; text-underline-offset: var(--tc-space-0-5); }

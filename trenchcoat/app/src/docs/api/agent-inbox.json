@@ -26,7 +26,7 @@
      "attribute": null,
      "type": "{ label: string; onClick: () => void } | undefined",
      "default": "undefined",
-     "description": "A button in the bar, e.g. { label: \"New task\", onClick } – Standard look only; the Clean bar has no button",
+     "description": "A button in the bar, e.g. { label: \"New task\", onClick }; the bar does not show it",
      "readonly": false
     },
     {
@@ -110,14 +110,6 @@
      "readonly": false
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -157,34 +149,19 @@
    "ui": "ai",
    "cssProperties": [
     {
+     "name": "--tc-agent-inbox-lane-bg",
+     "value": "light-dark(#f4f4f5, #161618)"
+    },
+    {
      "name": "--tc-agent-inbox-curve",
-     "value": "var(--tc-text-disabled)",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "var(--tc-text-disabled)"
     },
     {
      "name": "--tc-agent-inbox-area",
-     "value": "var(--tc-fill-subtle)",
-     "looks": [
-      "standard",
-      "clean"
-     ]
-    },
-    {
-     "name": "--tc-agent-inbox-lane-bg",
-     "value": "light-dark(#f4f4f5, #161618)",
-     "looks": [
-      "clean"
-     ]
+     "value": "var(--tc-fill-subtle)"
     }
    ],
    "tokens": [
-    "--tc-accent-subtle",
-    "--tc-accent-text",
-    "--tc-action-ghost-bg-hover",
-    "--tc-action-ghost-fg",
     "--tc-action-primary-bg",
     "--tc-action-primary-bg-active",
     "--tc-action-primary-bg-hover",
@@ -233,7 +210,6 @@
     "--tc-font-weight-medium",
     "--tc-font-weight-regular",
     "--tc-font-weight-semibold",
-    "--tc-font-weight-strong",
     "--tc-hairline",
     "--tc-line-height-normal",
     "--tc-line-height-snug",
@@ -242,7 +218,6 @@
     "--tc-pill-font-weight",
     "--tc-pill-h",
     "--tc-pill-radius",
-    "--tc-radius-full",
     "--tc-seg-pad",
     "--tc-seg-thumb-bg",
     "--tc-seg-thumb-shadow",
@@ -259,23 +234,16 @@
     "--tc-space-4",
     "--tc-space-4-5",
     "--tc-space-5",
-    "--tc-status-danger-bg",
     "--tc-status-danger-fg",
     "--tc-status-danger-solid",
     "--tc-status-info-solid",
-    "--tc-status-success-bg",
-    "--tc-status-success-fg",
     "--tc-status-success-solid",
-    "--tc-status-warning-bg",
-    "--tc-status-warning-fg",
     "--tc-status-warning-solid",
     "--tc-surface-raised",
-    "--tc-surface-sunken",
     "--tc-text-disabled",
     "--tc-text-muted",
     "--tc-text-primary",
     "--tc-text-secondary",
-    "--tc-tracking-normal",
     "--tc-tray-inset",
     "--tc-tray-radius"
    ]
@@ -671,7 +639,7 @@
   "windowed": false
  },
  "size": {
-  "min": 62848,
-  "gzip": 15842
+  "min": 48371,
+  "gzip": 14460
  }
 }

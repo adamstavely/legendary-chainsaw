@@ -22,6 +22,7 @@ import { bucketSeries, prepSeries, type SeriesModel, type XType } from "./series
 import { insideOut, stack } from "./stack";
 import { dodgeVertical, textWidth, truncate } from "./text";
 import { referenceLabels, referenceLines, type ReferenceLine } from "./reference";
+import { wideTable } from "./table";
 import type { Accessor, Row, TooltipData } from "./types";
 
 export type XYColorMode = "highlight" | "categorical";
@@ -113,16 +114,44 @@ export abstract class XYChart<T = Row> extends TcChartElement<SeriesDraw, T> {
     commit: (r) => this.commitBrush(r),
   });
   private full: SeriesModel<T> | null = null;
-  /** CSV with a column per series: every x in all the data, each series' raw value there, totals last when shown */
-  protected override csvRows() {
+  /**
+   * The table and CSV with a column per series: every x in all the data (not only a zoomed stretch or the thinned
+   * points), each series' value there; a band's low and high edges and the compared period in columns of their own;
+   * each series' total last when totals show
+   */
+  protected override tableModel(limit?: number) {
     const m = this.fullModel;
-    if (!m) return super.csvRows();
+    if (!m) return super.tableModel(limit);
     const many = m.series.length > 1;
-    const names = m.series.map((s, i) => s || (many ? `Series ${i + 1}` : this.words.value));
-    const rows: (string | number | null)[][] = [[this.tableHeader(), ...names]];
-    m.keys.forEach((_, k) => rows.push([m.labels[k], ...m.values.map((v) => (Number.isFinite(v[k]) ? v[k] : null))]));
-    if (this.shownTotal !== null) rows.push([this.words.total, ...m.values.map((v) => v.reduce((a, x) => a + (Number.isFinite(x) ? x : 0), 0))]);
-    return rows;
+    const flat = this.stackMode() === "none";
+    const cs = [...this.hiSet][0] ?? 0;
+    const cmp = flat && this.compare !== undefined;
+    const names: string[] = [];
+    const values: number[][] = [];
+    const sums: boolean[] = [];
+    const add = (name: string, vals: number[], sum: boolean) => {
+      if (!sum && !vals.some(Number.isFinite)) return;
+      names.push(name);
+      values.push(vals);
+      sums.push(sum);
+    };
+    const read = (s: number, get: (r: T, k: number) => number) => m.keys.map((_, k) => (m.rows[s]?.[k] ? get(m.rows[s][k] as T, k) : NaN));
+    m.series.forEach((sn, s) => {
+      const name = sn || (many ? `Series ${s + 1}` : cmp ? this.currentLabel : this.words.value);
+      add(name, m.values[s], true);
+      if (flat && this.lower !== undefined && this.upper !== undefined) {
+        const lo = read(s, numGetter(this.lower, "lower"));
+        const up = read(s, numGetter(this.upper, "upper"));
+        add(many ? `${name} low` : "Low", lo.map((a, k) => Math.min(a, up[k])), false);
+        add(many ? `${name} high` : "High", up.map((b, k) => Math.max(lo[k], b)), false);
+      }
+      if (cmp && s === cs) add(this.compareLabel, read(s, numGetter(this.compare!, "compare")), false);
+    });
+    const fv = this.frame.fv;
+    const t = wideTable({ header: this.tableHeader(), labels: m.labels, series: names, values, text: (v) => fv(v), total: this.shownTotal !== null, limit });
+    // Only the series add up: a band's edges and last period's values leave the Total row empty
+    if (t.total) t.total = t.total.map((c, i) => (sums[i] ? c : { raw: null, text: "" }));
+    return t;
   }
 
   /** The series from all the data, before any zoom or thinning */

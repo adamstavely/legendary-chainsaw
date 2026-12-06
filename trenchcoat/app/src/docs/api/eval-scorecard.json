@@ -86,14 +86,6 @@
      "readonly": false
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -140,47 +132,27 @@
    "cssProperties": [
     {
      "name": "--tc-eval-scorecard-col",
-     "value": "48px",
-     "looks": [
-      "both",
-      "clean"
-     ]
+     "value": "48px"
     },
     {
      "name": "--tc-eval-scorecard-row",
-     "value": "34px",
-     "looks": [
-      "both",
-      "clean"
-     ]
+     "value": "34px"
     },
     {
      "name": "--tc-eval-scorecard-line",
-     "value": "var(--tc-accent)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-accent)"
     },
     {
      "name": "--tc-eval-scorecard-side",
-     "value": "400px",
-     "looks": [
-      "both"
-     ]
+     "value": "400px"
     },
     {
      "name": "--tc-eval-scorecard-history",
-     "value": "72px",
-     "looks": [
-      "both"
-     ]
+     "value": "72px"
     },
     {
      "name": "--tc-eval-scorecard-bar-gap",
-     "value": "6px",
-     "looks": [
-      "both"
-     ]
+     "value": "6px"
     }
    ],
    "tokens": [
@@ -790,7 +762,7 @@
   "windowed": true
  },
  "size": {
-  "min": 105719,
-  "gzip": 26124
+  "min": 90760,
+  "gzip": 24151
  }
 }

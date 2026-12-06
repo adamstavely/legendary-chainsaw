@@ -1,7 +1,7 @@
 /*
  * <tc-panel-dock> in real browsers: the tabs and the page's children as tab panels, showing and closing items with
  * their cancelable events, the splitter by keys and by drag, collapsing to a rail, Escape closing it with focus going
- * back, the React wrapper and axe in both looks and both themes.
+ * back, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -21,11 +21,11 @@ const ITEMS: PanelDockItem[] = [
   { id: "ledger", title: "ledger-q3.csv", kind: "File" },
   { id: "policy", title: "Expense policy §4.2", kind: "Source", closable: false },
 ];
-const make = (look: "standard" | "clean" = "standard") =>
+const make = () =>
   fixture<HTMLElement>(
     html`<div style="display: flex; justify-content: flex-end; width: 900px; height: 360px">
       <button class="launcher">Open panel</button>
-      <tc-panel-dock look=${look} active="draft" .items=${ITEMS} .width=${400}>
+      <tc-panel-dock active="draft" .items=${ITEMS} .width=${400}>
         <article slot="draft"><p>The report draft</p></article>
         <div slot="ledger"><p>1,284 rows</p></div>
         <div slot="policy"><p>Approval within 30 days</p></div>
@@ -37,25 +37,23 @@ const panel = (el: Element, id: string) => el.querySelector<HTMLElement>(`:scope
 const key = (k: string) => document.activeElement!.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
 
 describe("tc-panel-dock", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: tabs with one tab stop; the active child is the tab panel, the rest hidden`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("pdk");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector(".ui-pdk__tabs")!.getAttribute("role")).toBe("tablist");
-      expect(el.querySelectorAll('[role="tab"][tabindex="0"]')).toHaveLength(1);
-      expect(tab(el, "draft").getAttribute("aria-selected")).toBe("true");
-      expect(tab(el, "draft").textContent!.replace(/\s+/g, " ").trim()).toBe("Q3 report draft, Artifact");
-      const draft = panel(el, "draft");
-      expect(draft.getAttribute("role")).toBe("tabpanel");
-      expect(draft.getAttribute("aria-labelledby")).toBe(tab(el, "draft").id);
-      expect(tab(el, "draft").getAttribute("aria-controls")).toBe(draft.id);
-      expect(draft.hidden).toBe(false);
-      expect(panel(el, "ledger").hidden).toBe(true);
-      expect(el.getBoundingClientRect().width).toBe(400);
-      expect(el.querySelector(".ui-pdk__panel")!.getAttribute("aria-labelledby")).toBeTruthy();
-    });
-  }
+  test(`tabs with one tab stop; the active child is the tab panel, the rest hidden`, async () => {
+    const el = await make();
+    expect(el.dataset.ui).toBe("pdk");
+    expect(el.dataset.tc).toBe("");
+    expect(el.querySelector(".ui-pdk__tabs")!.getAttribute("role")).toBe("tablist");
+    expect(el.querySelectorAll('[role="tab"][tabindex="0"]')).toHaveLength(1);
+    expect(tab(el, "draft").getAttribute("aria-selected")).toBe("true");
+    expect(tab(el, "draft").textContent!.replace(/\s+/g, " ").trim()).toBe("Q3 report draft, Artifact");
+    const draft = panel(el, "draft");
+    expect(draft.getAttribute("role")).toBe("tabpanel");
+    expect(draft.getAttribute("aria-labelledby")).toBe(tab(el, "draft").id);
+    expect(tab(el, "draft").getAttribute("aria-controls")).toBe(draft.id);
+    expect(draft.hidden).toBe(false);
+    expect(panel(el, "ledger").hidden).toBe(true);
+    expect(el.getBoundingClientRect().width).toBe(400);
+    expect(el.querySelector(".ui-pdk__panel")!.getAttribute("aria-labelledby")).toBeTruthy();
+  });
 
   test("showing an item swaps the panel, unless prevented", async () => {
     const el = await make();
@@ -259,12 +257,12 @@ describe("tc-panel-dock", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, open and collapsed`, async () => {
+    test(`axe (${theme}): no violations, open and collapsed`, async () => {
       const wrap = document.body.appendChild(document.createElement("div"));
       wrap.style.cssText = `color-scheme: ${theme}; display: flex; gap: 16px; height: 320px; width: 1000px`;
-      wrap.innerHTML = `<tc-panel-dock look="standard" active="draft"><article slot="draft"><p>The draft</p></article><div slot="ledger"><p>Rows</p></div></tc-panel-dock>
-        <tc-panel-dock look="clean" active="ledger"><article slot="draft"><p>The draft</p></article><div slot="ledger"><p>Rows</p></div></tc-panel-dock>
-        <tc-panel-dock look="clean" collapsed></tc-panel-dock>`;
+      wrap.innerHTML = `<tc-panel-dock active="draft"><article slot="draft"><p>The draft</p></article><div slot="ledger"><p>Rows</p></div></tc-panel-dock>
+        <tc-panel-dock active="ledger"><article slot="draft"><p>The draft</p></article><div slot="ledger"><p>Rows</p></div></tc-panel-dock>
+        <tc-panel-dock collapsed></tc-panel-dock>`;
       for (const el of wrap.querySelectorAll<TcPanelDock>("tc-panel-dock")) Object.assign(el, { items: ITEMS, width: 300 });
       await settle(wrap);
       await finish(wrap);

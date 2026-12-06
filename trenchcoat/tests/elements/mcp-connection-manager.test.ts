@@ -43,8 +43,8 @@ const CREDENTIALS = [{ id: "vault/gh", label: "GitHub token", hint: "9f1c" }];
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const on = (el: Element, name: string, fn: (e: CustomEvent<any>) => void) => el.addEventListener(name, fn as EventListener);
-const mount = (look: "standard" | "clean" = "standard") =>
-  fixture<TcMcpConnectionManager>(html`<tc-mcp-connection-manager look=${look} .value=${SERVERS} .connections=${CONNECTIONS} .credentials=${CREDENTIALS}></tc-mcp-connection-manager>`);
+const mount = () =>
+  fixture<TcMcpConnectionManager>(html`<tc-mcp-connection-manager .value=${SERVERS} .connections=${CONNECTIONS} .credentials=${CREDENTIALS}></tc-mcp-connection-manager>`);
 const $ = <T extends Element = HTMLElement>(el: Element, sel: string) => el.querySelector<T>(sel)!;
 const row = (el: Element, i: number) => el.querySelectorAll<HTMLElement>(".ui-mcs__server")[i];
 const action = (el: Element, id: string) => $<HTMLButtonElement>(el, `[data-focus-key="action:${id}"]`);
@@ -61,14 +61,13 @@ const input = (field: HTMLInputElement, value: string) => {
 };
 
 describe("tc-mcp-connection-manager", () => {
-  for (const look of ["standard", "clean"] as const)
-    test(`${look}: the host, and each server's status and what it exposes at a glance`, async () => {
-      const el = await mount(look);
+  test(`the host, and each server's status and what it exposes at a glance`, async () => {
+      const el = await mount();
       expect(el.dataset.ui).toBe("mcs");
-      expect(el.dataset.look).toBe(look);
+      expect(el.dataset.tc).toBe("");
       expect(el.getAttribute("role")).toBe("group");
       expect(el.getAttribute("aria-label")).toBe("MCP servers");
-      // The header first (on the tray in Standard, the card's first row in Clean), the pill at its right
+      // The header first (the card's first row), the pill at its right
       expect(el.querySelector(":scope > .ui-mcs__sr + .tc-head + .ui-mcs__card")).toBeTruthy();
       expect($(el, ".tc-head__aside > .ui-mcs__pill").textContent!.replace(/\s+/g, " ").trim()).toBe("1 of 3 connected, 1 failed");
       const list = $(el, ".ui-mcs__list");
@@ -172,8 +171,7 @@ describe("tc-mcp-connection-manager", () => {
     expect(btn.getAttribute("aria-expanded")).toBe("true");
     const panel = document.getElementById(btn.getAttribute("aria-controls")!)!;
     const tabs = [...panel.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
-    // Standard draws each label twice (an aria-hidden bold copy keeps the width)
-    expect(tabs.map((t) => [t.querySelector(".ui-seg__text")!.textContent, t.querySelector(".ui-seg__count")!.textContent])).toEqual([["Tools", "5"], ["Resources", "1"], ["Prompts", "0"]]);
+    expect(tabs.map((t) => [t.querySelector(".ui-seg__label")!.textContent, t.querySelector(".ui-seg__count")!.textContent])).toEqual([["Tools", "5"], ["Resources", "1"], ["Prompts", "0"]]);
     const tabpanel = $(panel, '[role="tabpanel"]');
     expect(tabs[0].getAttribute("aria-controls")).toBe(tabpanel.id);
     expect(tabpanel.getAttribute("aria-label")).toBe("Tools");
@@ -394,10 +392,10 @@ describe("tc-mcp-connection-manager", () => {
   });
 
   for (const theme of ["light", "dark"] as const)
-    test(`axe: no violations in either look (${theme})`, async () => {
+    test(`axe: no violations (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-mcp-connection-manager .value=${SERVERS} .connections=${CONNECTIONS} .credentials=${CREDENTIALS} description="Engineering"></tc-mcp-connection-manager>
-        <tc-mcp-connection-manager look="clean" heading="Clean" .value=${SERVERS} .connections=${CONNECTIONS} .credentials=${CREDENTIALS}></tc-mcp-connection-manager>
+        <tc-mcp-connection-manager heading="Clean" .value=${SERVERS} .connections=${CONNECTIONS} .credentials=${CREDENTIALS}></tc-mcp-connection-manager>
       </div>`);
       const [a, b] = wrap.querySelectorAll<TcMcpConnectionManager>("tc-mcp-connection-manager");
       inspect(a, "gh").click();

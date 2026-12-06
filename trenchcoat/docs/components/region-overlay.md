@@ -9,7 +9,7 @@
 What a vision model read, drawn on the image – numbered boxes linked to a list with each region's kind, confidence in a word and a percentage and the text it read, filtered by kind and a confidence threshold, with the boxes switched off to see the image plainly
 
 - **Element:** `<tc-region-overlay>`
-- **Size:** 9.9 KB gzip · 33.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.3 KB gzip · 30.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -58,10 +58,9 @@ its full read text in the list.
 5. **Region** `.ui-rgo__option` – the number, label, confidence in a word and a percentage, the kind and a line of read text
 6. **Read text** `.ui-rgo__text` – the selected region's full text, or “No text read”
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card with the tools, the image in a gray well and the list.
-Clean is one white card with hairline dividers, a lighter label weight and the selected region tinted with the accent.
+One white card with hairline dividers, a lighter label weight and the selected region tinted with the accent.
 `--tc-region-overlay-side` sets the list's width and `--tc-region-overlay-image-max` the widest the image grows.
 
 ## Usage
@@ -193,7 +192,6 @@ export class RegionOverlayExample {
 | `kinds` | – | `string[] \| null` | `null` | The kinds shown; null shows every kind |
 | `showBoxes` | `show-boxes` | `boolean` | `true` | Whether the boxes are drawn on the image |
 | `labels` | – | `RegionOverlayLabelsInput` | `{}` | Names the page can change, merged over defaultRegionOverlayLabels |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -209,14 +207,14 @@ export class RegionOverlayExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-region-overlay-side` | `300px` | standard, clean |
-| `--tc-region-overlay-image-max` | `520px` | standard, clean |
+| Custom property | Value |
+| --- | --- |
+| `--tc-region-overlay-side` | `300px` |
+| `--tc-region-overlay-image-max` | `520px` |
 
-#### Design tokens it reads (60)
+#### Design tokens it reads (55)
 
-`--tc-accent`, `--tc-accent-solid`, `--tc-accent-subtle`, `--tc-border-default`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-strong`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-gray-0`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-2xs`, `--tc-radius-full`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-8`, `--tc-status-info-fg`, `--tc-status-warning-fg`, `--tc-surface-inverse`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-surface-well`, `--tc-text-muted`, `--tc-text-on-accent`, `--tc-text-on-inverse`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent`, `--tc-accent-solid`, `--tc-accent-subtle`, `--tc-border-default`, `--tc-card-radius`, `--tc-control-h-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-strong`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-gray-0`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-2xs`, `--tc-radius-full`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-8`, `--tc-status-info-fg`, `--tc-status-warning-fg`, `--tc-surface-inverse`, `--tc-surface-raised`, `--tc-surface-well`, `--tc-text-muted`, `--tc-text-on-accent`, `--tc-text-on-inverse`, `--tc-text-primary`, `--tc-text-secondary`
 
 ## Frameworks
 
@@ -427,7 +425,7 @@ regions are shown (“6 of 9 regions”).
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -473,19 +471,18 @@ regions are shown (“6 of 9 regions”).
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 23.6 KB | 7.1 KB |
-| Lit · the library every element is built on, the parts it uses | 22.0 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 22.2 KB | 6.9 KB |
+| Lit · the library every element is built on, the parts it uses | 18.6 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.0 KB | – |
-| **Added to a page that already has Lit** | **33.3 KB** | **9.9 KB** |
-| With Lit – the first component on a page | 56.3 KB | 17.6 KB |
+| **Added to a page that already has Lit** | **30.4 KB** | **9.3 KB** |
+| With Lit – the first component on a page | 50.0 KB | 16.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -493,13 +490,13 @@ regions are shown (“6 of 9 regions”).
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.5 ms** | the gallery demo's data, 168 DOM nodes – to layout, median of 7 |
+| First render | **1.6 ms** | the gallery demo's data, 168 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | one item of regions replaced |
-| First on the page | 8.8 ms | default properties; includes adding its CSS to the document |
-| 100 items | 7.3 ms | regions: first render, 1,331 nodes; update 1.1 ms |
-| 1,000 items | 66 ms | regions: first render, 12,831 nodes; update 7.4 ms |
+| First on the page | 12 ms | default properties; includes adding its CSS to the document |
+| 100 items | 8.2 ms | regions: first render, 1,331 nodes; update 1.0 ms |
+| 1,000 items | 75 ms | regions: first render, 12,831 nodes; update 8.8 ms |
 
-1,000 items of regions: 66 ms. It renders every item, so a first render passes 50 ms (a long task) at about 760 items – page or filter longer lists.
+1,000 items of regions: 75 ms. It renders every item, so a first render passes 50 ms (a long task) at about 660 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

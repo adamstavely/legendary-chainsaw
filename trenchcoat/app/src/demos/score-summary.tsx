@@ -25,7 +25,7 @@ export default function Demo({ ui }: { ui: typeof UI }) {
         selected={score}
         onScoreSelect={setScore}
       />
-      <ScoreSummary kind="csat" description="Study-room booking · Q3" responses={CSAT} previous={78} comparedTo="Q2" look="clean" />
+      <ScoreSummary kind="csat" description="Study-room booking · Q3" responses={CSAT} previous={78} comparedTo="Q2" />
       <div style={{ ...caption, textAlign: "center", minHeight: 18 }}>
         {score === null ? "Pick a score's bar to filter the comments. " : `Showing comments that scored ${score}. `}
         <button type="button" style={textButton} onClick={() => setQ4((v) => !v)}>

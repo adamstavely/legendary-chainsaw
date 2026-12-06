@@ -35,12 +35,10 @@ puts the finished prompt on the clipboard. Search narrows the list by title, cat
 6. **Caption** `.ui-pli__caption` – the token estimate, the variable being edited, or what just happened
 7. **Use** `.ui-pli__use` – sends the finished prompt; off until every variable is filled
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray, the list and the template on a white card below it, and the caption, Copy
-and Use on the tray under that. Clean drops the tray: one white card whose first row is the header and whose last row
-holds the caption, Copy and Use. Both
-highlight the part that just changed, roll the token count and pulse Use once when the last variable is filled.
+One white card whose first row is the header and whose last row holds the caption, Copy and Use. It highlights the
+part that just changed, rolls the token count and pulses Use once when the last variable is filled.
 
 ## Keyboard
 

@@ -126,14 +126,6 @@
      "readonly": true
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -186,25 +178,15 @@
    "cssProperties": [
     {
      "name": "--tc-evaluation-dataset-editor-row",
-     "value": "38px",
-     "looks": [
-      "both",
-      "clean"
-     ]
+     "value": "38px"
     },
     {
      "name": "--tc-evaluation-dataset-editor-side",
-     "value": "380px",
-     "looks": [
-      "both"
-     ]
+     "value": "380px"
     },
     {
      "name": "--tc-evaluation-dataset-editor-columns",
-     "value": "minmax(0, 1fr) 148px 168px 104px",
-     "looks": [
-      "both"
-     ]
+     "value": "minmax(0, 1fr) 148px 168px 104px"
     }
    ],
    "tokens": [
@@ -838,7 +820,7 @@
   "windowed": true
  },
  "size": {
-  "min": 88898,
-  "gzip": 22811
+  "min": 86719,
+  "gzip": 22358
  }
 }

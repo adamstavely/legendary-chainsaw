@@ -9,7 +9,7 @@
 Who did what and when, for the record – grouped by day, with search, a filter by outcome, details on demand and a safe CSV export
 
 - **Element:** `<tc-audit-trail>`
-- **Size:** 9.1 KB gzip · 28.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.7 KB gzip · 26.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -23,7 +23,7 @@ Who did what and when, for the record – grouped by day, with search, a filter 
 
 ## Example
 
-The live example is in the gallery at `#/blocks/audit-trail`, in both looks; Replay restarts its animations.
+The live example is in the gallery at `#/blocks/audit-trail`; Replay restarts its animations.
 
 ## Overview
 
@@ -55,10 +55,10 @@ when any of them have changes.
 3. **Event** `.ui-aud__event` – `.ui-aud__time`, who did what in `.ui-aud__line`, and `.ui-aud__outcome`
 4. **Details** `.ui-aud__more` – opens `.ui-aud__detail` and `.ui-aud__changes`, the Field / Before / After table, where `.ui-aud__kind` says added or removed
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row.
-At narrow widths the search takes the whole first row and the filters wrap onto the next.
+One white card with the header as its first row. At narrow widths the search takes the whole first row and the filters
+wrap onto the next.
 
 ## Usage
 
@@ -177,7 +177,6 @@ export class AuditTrailExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale for dates and times |
 | `timeZone` | `time-zone` | `string \| undefined` | `undefined` | The time zone for dates and times; by default the browser's |
 | `labels` | – | `Partial<AuditTrailLabels>` | `{}` | Rename any of the words |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -191,9 +190,9 @@ export class AuditTrailExample {
 | `tc-outcome-change` | – | Yes | The outcome filter changed ({ outcome }: AuditOutcomeChange); cancelable – prevented, `outcome` stays as it was |
 | `tc-export` | – | Yes | Export was pressed ({ events, csv }: AuditExport); cancelable – without a listener preventing it, the file downloads |
 
-#### Design tokens it reads (37)
+#### Design tokens it reads (34)
 
-`--tc-border-strong`, `--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-field-bg`, `--tc-field-px`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-radius-xs`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-status-danger-fg`, `--tc-status-warning-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-border-strong`, `--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-field-bg`, `--tc-field-px`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-radius-xs`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-status-danger-fg`, `--tc-status-warning-fg`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`
 
 #### Functions
 
@@ -397,7 +396,7 @@ searching or filtering.
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -440,17 +439,16 @@ searching or filtering.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This piece alone** | 18.6 KB | 6.1 KB |
-| Lit · the library every element is built on, the parts it uses | 19.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This piece alone** | 17.9 KB | 6.1 KB |
+| Lit · the library every element is built on, the parts it uses | 16.1 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | [collapse](../motion/collapse.md) · Element it renders | 0.8 KB | – |
-| **Added to a page that already has Lit** | **28.8 KB** | **9.2 KB** |
-| With Lit – the first component on a page | 49.3 KB | 15.9 KB |
+| **Added to a page that already has Lit** | **26.5 KB** | **8.7 KB** |
+| With Lit – the first component on a page | 43.7 KB | 14.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -458,9 +456,9 @@ searching or filtering.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.7 ms** | default properties, 33 DOM nodes – to layout, median of 7 |
-| Typical update | **0.1 ms** | re-render with the same data |
-| First on the page | 9.4 ms | default properties; includes adding its CSS to the document |
+| First render | **0.8 ms** | default properties, 33 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | re-render with the same data |
+| First on the page | 12 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -40,10 +40,9 @@ Marks content an AI made and says what that means. It comes in two forms.
 9. **Links** `.ui-aid__links` – Talk to a person, How the assistant works and Report a problem
 10. **Close** `.ui-aid__close` – dismisses the notice
 
-## Looks
+## Appearance
 
-In Standard the mark is a tinted pill and the notice a tinted band. In Clean the mark is an outlined pill and the
-notice a white card with a thin accent rule. The card the mark opens is the shared popover surface in both looks.
+The mark is an outlined pill and the notice a white card with a thin accent rule. The card the mark opens is the shared popover surface.
 Two component tokens can be overridden:
 - `--tc-aid-mark-h` sets the mark's height;
 - `--tc-aid-card-w` sets the card's width.

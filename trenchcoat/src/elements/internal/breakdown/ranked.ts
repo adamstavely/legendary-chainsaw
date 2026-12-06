@@ -201,11 +201,9 @@ export class RankedList implements ReactiveController {
 /** The ranked view's CSS, named after the element's prefix */
 export const rankedCss = (p: string) => {
   const ui = `[data-ui="${p}"]`;
-  const clean = `:where([data-look="clean"], [data-look="clean"] *)`;
   return /* css */ `
 ${ui} [hidden] { display: none !important; }
-.ui-${p}__ranked { margin: 0; padding: var(--tc-space-1-5); list-style: none; }
-${clean}.ui-${p}__ranked { padding: var(--tc-space-1) var(--tc-space-2) var(--tc-space-2); }
+.ui-${p}__ranked { margin: 0; padding: var(--tc-space-1) var(--tc-space-2) var(--tc-space-2); list-style: none; }
 .ui-${p}__rank-row { display: grid; grid-template-columns: var(--tc-space-6) minmax(0, 1.4fr) minmax(0, 1fr) minmax(88px, auto) 64px; align-items: center; gap: var(--tc-space-3); min-height: var(--tc-control-h-sm); padding: var(--tc-space-2-5); border-radius: var(--tc-radius-md); cursor: pointer; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-${p}__rank-row + .ui-${p}__rank-row { box-shadow: 0 calc(-1 * var(--tc-hairline)) 0 var(--tc-divider); }
 .ui-${p}__rank-row:hover { background: var(--tc-fill-subtle); }

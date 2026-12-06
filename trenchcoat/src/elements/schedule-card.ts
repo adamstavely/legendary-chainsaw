@@ -17,7 +17,7 @@ import { lucide } from "./internal/icons";
  *     (tc-run-open)
  *   · Pause / Resume fires a cancelable tc-paused-change ({ paused }); Run now fires tc-run-now, Edit tc-edit
  *   · the countdown comes from `now`, or the element's own clock, which ticks once a second while a run is due
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-schedule-card heading="Ledger reconciliation" schedule="Every Monday at 09:00, Europe/London"
  *     .nextRun=${Date.parse("2026-11-16T09:00:00Z")} .runs=${[{ id: "r1", at: …, status: "succeeded", duration: 125000 }]}>
@@ -294,24 +294,8 @@ export class TcScheduleCard extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="scd"] {
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="scd"] {
+/* One quiet white card */
+[data-ui="scd"] {
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -334,8 +318,7 @@ export class TcScheduleCard extends TcElement {
 [data-ui="scd"] ul { margin: 0; padding: 0; list-style: none; }
 [data-ui="scd"] p { margin: 0; }
 [data-ui="scd"] svg { display: block; flex: none; }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="scd"] svg[stroke-width] { stroke-width: 1.6; }
-:where([data-look="standard"], [data-look="standard"] *).ui-scd__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
+[data-ui="scd"] svg[stroke-width] { stroke-width: 1.6; }
 .ui-scd__card { display: grid; gap: var(--tc-space-4); padding: var(--tc-space-4); }
 /* Tones */
 [data-ui="scd"] [data-tone="success"] { --tc-scd-tone: var(--tc-status-success-fg); --tc-scd-tone-bg: var(--tc-status-success-bg); }
@@ -349,7 +332,6 @@ export class TcScheduleCard extends TcElement {
 .ui-scd__next { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--tc-space-1) var(--tc-space-2); }
 .ui-scd__next-label { font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); }
 .ui-scd__next-at { font-size: var(--tc-font-size-lg); color: var(--tc-text-primary); font-variant-numeric: tabular-nums; }
-:where([data-look="standard"], [data-look="standard"] *).ui-scd__next-at { font-weight: var(--tc-font-weight-medium); }
 .ui-scd__countdown { font-size: var(--tc-font-size-sm); color: var(--tc-accent-text); font-variant-numeric: tabular-nums; }
 .ui-scd__countdown[data-due="true"] { color: var(--tc-status-warning-fg); }
 .ui-scd__paused { display: flex; align-items: center; gap: var(--tc-space-2); padding: var(--tc-space-2) var(--tc-space-3); border-radius: var(--tc-radius-md); background: var(--tc-status-warning-bg); color: var(--tc-status-warning-fg); font-size: var(--tc-font-size-sm); }

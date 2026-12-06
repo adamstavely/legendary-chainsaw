@@ -25,8 +25,7 @@ import { safeMediaUrl } from "./internal/safe-media";
  *
  * The list is a popover in the top layer (where the Popover API exists), anchored under the trigger character – or
  * above it when there's more room there – so a field inside a clipped or contained card doesn't cut it off.
- * Standard sets the menu card on a gray tray whose last row holds the keys; Clean is one white popover with hairline
- * shadows and the keys as its last row.
+ * One white popover with hairline shadows and the keys as its last row.
  *
  * Matching ranks a label's start first, then a word's start (in the label or the keywords), then the rest of the
  * label, then the hint and description; the mark sits on the part that matched. A trigger can list `recent` items
@@ -179,7 +178,7 @@ const score = (item: MentionPickerItem, q: string) => {
   return more.includes(q) || keywords.includes(q) ? 1 : 0;
 };
 
-/* Glyphs: Standard draws 24px-grid icons with 1.8px strokes, Clean the same paths thinner */
+/* Glyphs: 24px-grid icons with thin strokes */
 const spinner = html`<span class="ui-mnp__spinner" aria-hidden="true"></span>`;
 const searchGlyph = html`<svg viewBox="0 0 24 24" class="ui-mnp__glyph" aria-hidden="true">${svg`<circle cx="11" cy="11" r="6.5"></circle><path d="m20 20-4.2-4.2"></path>`}</svg>`;
 
@@ -800,7 +799,7 @@ export class TcMentionPicker extends TcElement {
     const chip = this.ownerDocument.createElement("span");
     chip.className = "ui-mnp__chip";
     chip.contentEditable = "false";
-    chip.dataset.look = this.resolvedLook;
+    chip.dataset.tc = "";
     chip.dataset.trigger = trigger;
     chip.dataset.id = item.id;
     chip.textContent = token;
@@ -979,15 +978,15 @@ export class TcMentionPicker extends TcElement {
     return nothing;
   }
 
-  private foot(clean: boolean) {
+  private foot() {
     if (this.argForm)
       return html`<div class="ui-mnp__foot" aria-hidden="true">
         <span class="ui-mnp__keys"><kbd>↵</kbd><span>next</span><kbd>⇧</kbd><kbd>⇥</kbd><span>back</span></span>
-        <span class="ui-mnp__keys ui-mnp__keys--end"><kbd>${clean ? "esc" : "Esc"}</kbd><span>to cancel</span></span>
+        <span class="ui-mnp__keys ui-mnp__keys--end"><kbd>esc</kbd><span>to cancel</span></span>
       </div>`;
     return html`<div class="ui-mnp__foot" aria-hidden="true">
       <span class="ui-mnp__keys"><kbd>↑</kbd><kbd>↓</kbd><span>to move</span><kbd>↵</kbd><span>to insert</span></span>
-      <span class="ui-mnp__keys ui-mnp__keys--end"><kbd>${clean ? "esc" : "Esc"}</kbd><span>to close</span></span>
+      <span class="ui-mnp__keys ui-mnp__keys--end"><kbd>esc</kbd><span>to close</span></span>
     </div>`;
   }
 
@@ -1018,7 +1017,6 @@ export class TcMentionPicker extends TcElement {
   }
 
   protected override render() {
-    const clean = this.resolvedLook === "clean";
     const ctx = this.context;
     const { groups, rows, q, total } = this.view();
     const row = ctx ? this.current(rows) : undefined;
@@ -1078,13 +1076,13 @@ export class TcMentionPicker extends TcElement {
     const top = note && !this.argForm ? html`<div class="ui-mnp__note" aria-hidden="true">${note}</div>` : nothing;
     const body = this.argForm ? html`${this.argsForm()}${listbox}` : listbox;
     return html`<div class="ui-mnp__pop" @pointerdown=${(e: Event) => ((e.target as Element).closest(".ui-mnp__args") ? undefined : e.preventDefault())}>
-        ${clean ? html`${top}${body}` : html`<div class="ui-mnp__card">${top}${body}</div>`} ${this.foot(clean)}
+        ${html`${top}${body}`} ${this.foot()}
       </div>
       <span class="ui-mnp__sr" role="status">${said.text ? said.text + (said.n % 2 ? "" : " ") : ""}</span>`;
   }
 
   static override css = /* css */ `
-/* The host only holds the popover and the status region; its look and tokens reach both */
+/* The host only holds the popover and the status region; its tokens reach both */
 [data-ui="mnp"] { display: contents; }
 [data-ui="mnp"] *, [data-ui="mnp"] *::before, [data-ui="mnp"] *::after { box-sizing: border-box; }
 :where([data-ui="mnp"]) svg { display: block; flex: none; }
@@ -1111,11 +1109,8 @@ export class TcMentionPicker extends TcElement {
 }
 .ui-mnp__pop[data-side="above"] { transform-origin: bottom left; animation-name: ui-mnp-open-up; }
 [data-ui="mnp"]:not([data-open]) .ui-mnp__pop { display: none; }
-/* Standard: the menu card on a gray tray whose last row holds the keys */
-:where([data-look="standard"], [data-look="standard"] *).ui-mnp__pop { padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); }
-:where([data-look="standard"], [data-look="standard"] *).ui-mnp__card { overflow: hidden; border-radius: calc(var(--tc-tray-radius) - var(--tc-tray-inset)); background: var(--tc-menu-bg); box-shadow: 0 0 0 var(--tc-hairline) var(--tc-border-default); }
-/* Clean: one white popover, the keys as its last row */
-:where([data-look="clean"], [data-look="clean"] *).ui-mnp__pop { overflow: hidden; border-radius: var(--tc-menu-radius); background: var(--tc-menu-bg); }
+/* One white popover, the keys as its last row */
+.ui-mnp__pop { overflow: hidden; border-radius: var(--tc-menu-radius); background: var(--tc-menu-bg); }
 .ui-mnp__list { position: relative; max-height: 296px; padding: var(--tc-menu-padding); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 /* The active row – the one ↵ inserts. It glides between rows */
 .ui-mnp__pill {
@@ -1128,8 +1123,8 @@ export class TcMentionPicker extends TcElement {
   pointer-events: none;
   transition: transform var(--tc-duration-base) var(--tc-ease-move), height var(--tc-duration-base) var(--tc-ease-move), opacity var(--tc-duration-fast) var(--tc-ease-standard);
 }
-/* Clean: a short, crisp move between rows – no long glide */
-:where([data-look="clean"], [data-look="clean"] *).ui-mnp__pill { transition-duration: var(--tc-duration-instant), var(--tc-duration-instant), var(--tc-duration-fast); }
+/* A short, crisp move between rows – no long glide */
+.ui-mnp__pill { transition-duration: var(--tc-duration-instant), var(--tc-duration-instant), var(--tc-duration-fast); }
 .ui-mnp__pill[hidden] { display: none; }
 .ui-mnp__inner { position: relative; }
 .ui-mnp__group { display: flex; flex-direction: column; }
@@ -1144,20 +1139,18 @@ export class TcMentionPicker extends TcElement {
 }
 .ui-mnp__group:first-child .ui-mnp__label { padding-top: var(--tc-space-1); }
 .ui-mnp__option { position: relative; display: flex; align-items: center; height: var(--tc-menu-item-h); padding: 0 var(--tc-menu-item-px); border-radius: var(--tc-menu-item-radius); font-size: var(--tc-menu-item-font-size); cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
-:where([data-look="standard"], [data-look="standard"] *).ui-mnp__option { gap: var(--tc-space-2-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-mnp__option { gap: var(--tc-space-2); }
+.ui-mnp__option { gap: var(--tc-space-2); }
 .ui-mnp__text { display: flex; flex: 1; flex-direction: column; justify-content: center; min-width: 0; }
 .ui-mnp__line { display: flex; align-items: baseline; gap: var(--tc-space-2); min-width: 0; }
 /* The name wins over the hint when space runs out */
 .ui-mnp__name { flex: 0 0 auto; max-width: 100%; min-width: 0; overflow: hidden; color: var(--tc-text-primary); white-space: nowrap; text-overflow: ellipsis; }
 .ui-mnp__hint { flex: 0 100 auto; min-width: 0; overflow: hidden; font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); white-space: nowrap; text-overflow: ellipsis; }
-:where([data-look="clean"], [data-look="clean"] *).ui-mnp__hint { line-height: var(--tc-line-height-tight); }
+.ui-mnp__hint { line-height: var(--tc-line-height-tight); }
 /* The trigger character before a command's name ("/translate"), quieter than the name */
 .ui-mnp__char { color: var(--tc-text-muted); }
 /* Two-line rows: the description under the name, one line, cut with an ellipsis */
 .ui-mnp__option[data-two] { height: auto; min-height: var(--tc-menu-item-h); padding-top: var(--tc-space-1-5); padding-bottom: var(--tc-space-1-5); }
 .ui-mnp__desc { overflow: hidden; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); white-space: nowrap; text-overflow: ellipsis; }
-:where([data-look="standard"], [data-look="standard"] *).ui-mnp__desc { margin-top: var(--tc-space-0-5); }
 /* One ranked list: each row's group at its end */
 .ui-mnp__tag { flex: none; max-width: 40%; overflow: hidden; font-size: var(--tc-font-size-xs); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); white-space: nowrap; text-overflow: ellipsis; }
 /* A note over the list ("Picking one replaces /translate") and a count under a list cut at max-results */
@@ -1179,20 +1172,16 @@ export class TcMentionPicker extends TcElement {
   line-height: var(--tc-line-height-none);
   font-weight: var(--tc-avatar-font-weight);
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-mnp__avatar { width: var(--tc-avatar-md); height: var(--tc-avatar-md); background: var(--tc-fill-strong); }
-:where([data-look="clean"], [data-look="clean"] *).ui-mnp__avatar { width: var(--tc-avatar-sm); height: var(--tc-avatar-sm); background: var(--tc-fill-default); }
+.ui-mnp__avatar { width: var(--tc-avatar-sm); height: var(--tc-avatar-sm); background: var(--tc-fill-default); }
 .ui-mnp__icon { display: grid; place-items: center; flex: none; }
-:where([data-look="standard"], [data-look="standard"] *).ui-mnp__icon { width: var(--tc-avatar-md); height: var(--tc-avatar-md); color: var(--tc-text-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-mnp__icon { width: var(--tc-avatar-sm); height: var(--tc-avatar-sm); color: var(--tc-icon-muted); }
+.ui-mnp__icon { width: var(--tc-avatar-sm); height: var(--tc-avatar-sm); color: var(--tc-icon-muted); }
 .ui-mnp__icon svg { width: 16px; height: 16px; }
 .ui-mnp__option[aria-selected="true"] .ui-mnp__icon { color: var(--tc-text-primary); }
 .ui-mnp__glyph { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="standard"], [data-look="standard"] *).ui-mnp__glyph { stroke-width: 1.8; }
-:where([data-look="clean"], [data-look="clean"] *).ui-mnp__glyph { stroke-width: 1.4; }
+.ui-mnp__glyph { stroke-width: 1.4; }
 /* Nothing matches, searching, or the search failed */
 .ui-mnp__empty { display: flex; align-items: center; justify-content: center; gap: var(--tc-space-2); color: var(--tc-text-muted); animation: ui-mnp-in var(--tc-duration-moderate) var(--tc-ease-move) both; }
-:where([data-look="standard"], [data-look="standard"] *).ui-mnp__empty { padding: var(--tc-space-3-5) var(--tc-space-2-5) var(--tc-space-3); }
-:where([data-look="clean"], [data-look="clean"] *).ui-mnp__empty { padding: var(--tc-space-3) var(--tc-space-2) var(--tc-space-3); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); }
+.ui-mnp__empty { padding: var(--tc-space-3) var(--tc-space-2) var(--tc-space-3); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); }
 .ui-mnp__empty[data-state="failed"] { color: var(--tc-status-danger-fg); }
 /* The empty text, and under it a quieter hint: what to try instead */
 .ui-mnp__empty-text { display: flex; flex-direction: column; gap: var(--tc-space-0-5); min-width: 0; }
@@ -1200,14 +1189,12 @@ export class TcMentionPicker extends TcElement {
 .ui-mnp__empty:has(.ui-mnp__empty-hint) { justify-content: flex-start; }
 .ui-mnp__empty:has(.ui-mnp__empty-hint) .ui-mnp__glyph { align-self: flex-start; margin-top: var(--tc-space-0-5); }
 .ui-mnp__spinner { width: 12px; height: 12px; border: 1.5px solid var(--tc-border-default); border-top-color: var(--tc-text-primary); border-radius: var(--tc-radius-full); animation: ui-mnp-spin var(--tc-duration-reveal) linear infinite; }
-:where([data-look="clean"], [data-look="clean"] *).ui-mnp__spinner { border-width: 1.25px; border-top-color: var(--tc-accent); }
-/* Standard: the tray below the card · Clean: the popover's last row, under a hairline */
+.ui-mnp__spinner { border-width: 1.25px; border-top-color: var(--tc-accent); }
+/* The popover's last row, under a hairline */
 .ui-mnp__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--tc-space-3); height: 32px; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); }
-:where([data-look="standard"], [data-look="standard"] *).ui-mnp__foot { padding: 0 var(--tc-space-2-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-mnp__foot { padding: 0 var(--tc-space-3); border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-mnp__foot { padding: 0 var(--tc-space-3); border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-mnp__keys { display: inline-flex; align-items: center; white-space: nowrap; }
-:where([data-look="standard"], [data-look="standard"] *).ui-mnp__keys { gap: var(--tc-space-1); }
-:where([data-look="clean"], [data-look="clean"] *).ui-mnp__keys { gap: var(--tc-space-0-5); }
+.ui-mnp__keys { gap: var(--tc-space-0-5); }
 .ui-mnp__keys > span { margin: 0 var(--tc-space-1-5) 0 var(--tc-space-0-5); }
 .ui-mnp__keys > span:last-child { margin-right: 0; }
 [data-ui="mnp"] kbd {

@@ -31,11 +31,11 @@ widths the tools stack above and below, and the beams bend into their new places
 3. **Product** `.ui-ib__center` – the dark tile with your mark in the middle
 4. **Status** `.ui-ib__chip` – “Syncing…”, “6 connected” or “All paused”, under your product
 
-## Looks
+## Appearance
 
-One look. Colours follow the page theme through `light-dark()`, so it works with a `.dark` class, `data-theme`,
-`data-tc-theme` or the system setting. A paused tool turns grey and its beam turns to a faint dashed line; the beam you
-point at or focus brightens while the others dim.
+Colours follow the page theme through `light-dark()`, so it works with a `.dark` class, `data-theme`, `data-tc-theme`
+or the system setting. A paused tool turns grey and its beam turns to a faint dashed line; the beam you point at or
+focus brightens while the others dim.
 
 ## Keyboard
 

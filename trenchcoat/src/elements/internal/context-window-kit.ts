@@ -9,32 +9,26 @@ import { html, nothing, svg } from "lit";
 
 import { tokenCountPlain as plain } from "./format";
 
-/* ---------- Icons: Standard draws 12px icons with 1.4px strokes, Clean 16px ones with 1.1px strokes ---------- */
+/* ---------- Icons: 16px, 1.1px strokes ---------- */
 
-const stroked = (clean: boolean, d: string, width?: number) =>
-  svg`<path d=${d} stroke="currentColor" stroke-width=${width ?? (clean ? 1.1 : 1.4)} stroke-linecap="round" stroke-linejoin="round"></path>`;
+const stroked = (d: string, width?: number) =>
+  svg`<path d=${d} stroke="currentColor" stroke-width=${width ?? 1.1} stroke-linecap="round" stroke-linejoin="round"></path>`;
 /** The chevron's turn, beside the icon that draws it (dead-css credits a class to the module that renders it) */
 export const chevronCss = /* css */ `
 .ui-cw__chevron { transition: transform var(--tc-duration-slow) var(--tc-ease-move); }
 .ui-cw__open[data-open] .ui-cw__chevron { transform: rotate(180deg); }
 `;
 
-export const chevronIcon = (clean: boolean) =>
-  clean
-    ? html`<svg class="ui-cw__chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">${stroked(clean, "m5 6.75 3 3 3-3")}</svg>`
-    : html`<svg class="ui-cw__chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">${stroked(clean, "m3 4.5 3 3 3-3")}</svg>`;
-export const closeIcon = (clean: boolean) =>
-  clean
-    ? html`<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">${stroked(clean, "m5 5 6 6m0-6-6 6")}</svg>`
-    : html`<svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">${stroked(clean, "m2.5 2.5 5 5m0-5-5 5")}</svg>`;
-export const doneIcon = (clean: boolean) =>
-  html`<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">${stroked(clean, "m2.6 6.3 2.2 2.2 4.6-5", clean ? 1.3 : 1.6)}</svg>`;
-export const compactIcon = (clean: boolean) =>
-  html`<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">${stroked(clean, "M6 1.5v3m0 0L4.6 3.1M6 4.5l1.4-1.4M6 10.5v-3m0 0L4.6 8.9M6 7.5l1.4 1.4M2 6h8")}</svg>`;
-export const arrowIcon = (clean: boolean) =>
-  clean
-    ? html`<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">${stroked(clean, "M3.5 8h9M9 4.5 12.5 8 9 11.5")}</svg>`
-    : html`<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">${stroked(clean, "M2.5 6h7M6.5 3l3 3-3 3")}</svg>`;
+export const chevronIcon = () =>
+  html`<svg class="ui-cw__chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">${stroked("m5 6.75 3 3 3-3")}</svg>`;
+export const closeIcon = () =>
+  html`<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">${stroked("m5 5 6 6m0-6-6 6")}</svg>`;
+export const doneIcon = () =>
+  html`<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">${stroked("m2.6 6.3 2.2 2.2 4.6-5", 1.3)}</svg>`;
+export const compactIcon = () =>
+  html`<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">${stroked("M6 1.5v3m0 0L4.6 3.1M6 4.5l1.4-1.4M6 10.5v-3m0 0L4.6 8.9M6 7.5l1.4 1.4M2 6h8")}</svg>`;
+export const arrowIcon = () =>
+  html`<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">${stroked("M3.5 8h9M9 4.5 12.5 8 9 11.5")}</svg>`;
 
 /* ---------- The last compaction ---------- */
 

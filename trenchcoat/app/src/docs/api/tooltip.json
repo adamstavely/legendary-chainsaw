@@ -22,12 +22,44 @@
      "readonly": false
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
+     "name": "openDelay",
+     "attribute": "open-delay",
+     "type": "number",
+     "default": "500",
+     "description": "Milliseconds the pointer rests on the trigger before the text opens; focus and taps open it at once",
      "readonly": false
+    },
+    {
+     "name": "closeDelay",
+     "attribute": "close-delay",
+     "type": "number",
+     "default": "0",
+     "description": "Milliseconds the text stays after the pointer leaves; 0 closes it at once",
+     "readonly": false
+    },
+    {
+     "name": "skipDelay",
+     "attribute": "skip-delay",
+     "type": "number",
+     "default": "300",
+     "description": "Milliseconds after a tooltip in the group closes during which the next opens with no delay",
+     "readonly": false
+    },
+    {
+     "name": "group",
+     "attribute": "group",
+     "type": "string",
+     "default": "\"\"",
+     "description": "Tooltips with the same group share a warm-up and show one at a time; unset, every ungrouped tooltip is one group",
+     "readonly": false
+    },
+    {
+     "name": "isOpen",
+     "attribute": null,
+     "type": "boolean",
+     "default": null,
+     "description": "Whether the text is showing",
+     "readonly": true
     }
    ],
    "events": [],
@@ -63,6 +95,22 @@
     {
      "name": "text",
      "attribute": "text"
+    },
+    {
+     "name": "openDelay",
+     "attribute": "open-delay"
+    },
+    {
+     "name": "closeDelay",
+     "attribute": "close-delay"
+    },
+    {
+     "name": "skipDelay",
+     "attribute": "skip-delay"
+    },
+    {
+     "name": "group",
+     "attribute": "group"
     }
    ],
    "events": [],
@@ -208,7 +256,9 @@
   ]
  },
  "runtime": {
-  "timers": [],
+  "timers": [
+   "setTimeout"
+  ],
   "frames": [],
   "animations": 0,
   "observers": [
@@ -228,7 +278,7 @@
   "windowed": false
  },
  "size": {
-  "min": 27435,
-  "gzip": 7711
+  "min": 27410,
+  "gzip": 7768
  }
 }

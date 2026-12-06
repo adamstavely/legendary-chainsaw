@@ -34,10 +34,10 @@ Each side is labelled where there's room. Side by side puts the two in labelled 
 5. **Side by side** `.ui-bfa__mode` – the header's switch to two columns
 6. **Columns** `.ui-bfa__pair` – the two images side by side, each with its caption
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card holding the frame. Clean is one white card with the
-header as its first row. `--tc-before-after-handle` sets the handle's size; it grows on touch screens.
+One white card with the header as its first row. `--tc-before-after-handle` sets the handle's size; it grows on touch
+screens.
 
 ## Keyboard
 

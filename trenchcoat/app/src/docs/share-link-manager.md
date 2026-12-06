@@ -27,9 +27,9 @@ The links that already share something: who made each, what it allows, when it e
 5. **Question** `.ui-slm__confirm` – says how many opens it's had before revoking
 6. **Create** `.ui-slm__create` – with `creatable`
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row.
+One white card, with the header as its first row.
 
 ## Keyboard
 

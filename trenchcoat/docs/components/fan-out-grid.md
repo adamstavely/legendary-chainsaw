@@ -9,7 +9,7 @@
 One agent hands a big job to many workers – every task a cell on a live grid that fills in as they get through it, with retries, failures, cost and the time left, and the details of any task on hover
 
 - **Element:** `<tc-fan-out-grid>`
-- **Size:** 16.4 KB gzip · 56.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 15.4 KB gzip · 50.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -61,12 +61,10 @@ People see the shape of a large run at once and can still find the one task that
 7. **Outcome** `.ui-fog__outcome` – once the job has ended with tasks that didn't finish: the `.ui-fog__headline`, then
 8. **Findings** `.ui-fog__findings` – `.ui-fog__totals` by severity, and the `.ui-fog__feed` of `.ui-fog__finding`s,
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above the grid's white card, with the counts and Retry on the tray under it.
-Clean has no tray: one white card, the header as its first row, then the grid with the counts as a quiet line under
-it. The cells, states and keys are the same in both. The outcome and the findings sit in the card under the grid –
-in Standard each behind a hairline. Skipped tasks are faint cells with a dash.
+One white card, the header as its first row, then the grid with the counts as a quiet line under it. The outcome and
+the findings sit in the card under the grid. Skipped tasks are faint cells with a dash.
 
 ## Usage
 
@@ -191,7 +189,6 @@ export class FanOutGridExample {
 | `icon` | – | `Element \| undefined` | `undefined` | The header's icon (cloned); unset shows the default |
 | `findings` | – | `FanoutFinding[]` | `[]` | What the workers found, any order (newest first by `at`) – a feed under the grid, scoped to the kept task |
 | `openFinding` | – | `string \| null` | `null` | The open finding's id (null: none). Changed by the user unless a tc-open-finding-change listener calls preventDefault() |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -207,14 +204,14 @@ export class FanOutGridExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-fan-out-grid-cell` | `12px` | both |
-| `--tc-fan-out-grid-gap` | `12px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-fan-out-grid-cell` | `12px` |
+| `--tc-fan-out-grid-gap` | `12px` |
 
-#### Design tokens it reads (79)
+#### Design tokens it reads (59)
 
-`--tc-action-secondary-bg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-default`, `--tc-border-selected`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-md`, `--tc-control-px-sm`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-shimmer`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-duration-slowest`, `--tc-ease-in-out`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fan-out-grid-status-edge`, `--tc-fan-out-grid-status-fill`, `--tc-fan-out-grid-status-ink`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-radius-2xs`, `--tc-radius-full`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-shadow-raised`, `--tc-shimmer`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-4-5`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-info-bg`, `--tc-status-info-fg`, `--tc-status-info-solid`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-success-solid`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-status-warning-solid`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-border-default`, `--tc-border-selected`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-shimmer`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-duration-slowest`, `--tc-ease-in-out`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fan-out-grid-status-edge`, `--tc-fan-out-grid-status-fill`, `--tc-fan-out-grid-status-ink`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-regular`, `--tc-font-weight-strong`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-radius-2xs`, `--tc-radius-sm`, `--tc-shimmer`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-info-bg`, `--tc-status-info-fg`, `--tc-status-info-solid`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-success-solid`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-status-warning-solid`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`
 
 ## Frameworks
 
@@ -438,7 +435,7 @@ that arrive – one by its title and severity, several as a count – never the 
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -485,19 +482,18 @@ that arrive – one by its title and severity, several as a count – never the 
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 31.1 KB | 9.6 KB |
-| Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
-| `internal/fan-out-report` · Shared Trenchcoat code | 12.8 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 27.2 KB | 9.1 KB |
+| Lit · the library every element is built on, the parts it uses | 18.2 KB | – |
+| `internal/fan-out-report` · Shared Trenchcoat code | 11.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/list-motion` · Shared Trenchcoat code | 1.7 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/format` · Shared Trenchcoat code | 0.3 KB | – |
-| **Added to a page that already has Lit** | **56.5 KB** | **16.4 KB** |
-| With Lit – the first component on a page | 79.0 KB | 23.8 KB |
+| **Added to a page that already has Lit** | **50.1 KB** | **15.4 KB** |
+| With Lit – the first component on a page | 69.1 KB | 22.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -505,15 +501,15 @@ that arrive – one by its title and severity, several as a count – never the 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **5.0 ms** | the gallery demo's data, 180 DOM nodes – to layout, median of 7 |
+| First render | **4.8 ms** | the gallery demo's data, 180 DOM nodes – to layout, median of 7 |
 | Typical update | **0.9 ms** | one item of tasks replaced |
-| First on the page | 9.6 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.7 ms | tasks: first render, 140 nodes; update 0.4 ms |
-| 1,000 items | 32 ms | tasks: first render, 1,040 nodes; update 2.7 ms |
+| First on the page | 9.5 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.5 ms | tasks: first render, 140 nodes; update 0.2 ms |
+| 1,000 items | 30 ms | tasks: first render, 1,040 nodes; update 2.7 ms |
 
-1,000 items of tasks: 32 ms, 1,040 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of tasks: 30 ms, 1,040 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 36 React commits (clean), 36 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

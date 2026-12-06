@@ -9,7 +9,7 @@
 An endpoint's example responses, one tab per status – the code, its reason and its class as a mark, a colour and a word, what the response means, its headers folded behind a disclosure, and the body pretty-printed with syntax colours and Copy, with a media-type pick when there are several
 
 - **Element:** `<tc-response-examples>`
-- **Size:** 27.1 KB gzip · 101.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 24.9 KB gzip · 84.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -54,11 +54,10 @@ has bodies in several media types, a select picks one.
 7. **Body** `.ui-rex__body` – a `tc-code-block` with syntax colours and Copy
 8. **No body** `.ui-rex__nobody` – said when the status has none, such as 304
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row.
-`--tc-rex-indicator` sets the thickness of the chosen tab's underline. The body is a bare `tc-code-block`, so its
-`--tc-code-block-*` properties set the syntax colours.
+One white card with the header as its first row. `--tc-rex-indicator` sets the thickness of the chosen tab's
+underline. The body is a bare `tc-code-block`, so its `--tc-code-block-*` properties set the syntax colours.
 
 ## Usage
 
@@ -174,7 +173,6 @@ export class ResponseExamplesExample {
 | `headersOpen` | `headers-open` | `boolean` | `false` | Shows the headers open |
 | `maxHeight` | `max-height` | `number` | `360` | The tallest the body gets before it scrolls, in px; 0 for no limit |
 | `labels` | – | `Partial<ResponseExamplesLabels>` | `{}` | Rename any of the words, over the defaults |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -188,13 +186,13 @@ export class ResponseExamplesExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-rex-indicator` | `2px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-rex-indicator` | `2px` |
 
-#### Design tokens it reads (43)
+#### Design tokens it reads (39)
 
-`--tc-border-default`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-fill-hover`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-semibold`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-radius-full`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-status-danger-fg`, `--tc-status-info-fg`, `--tc-status-success-fg`, `--tc-status-warning-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-border-default`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-fill-hover`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-semibold`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-radius-full`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-status-danger-fg`, `--tc-status-info-fg`, `--tc-status-success-fg`, `--tc-status-warning-fg`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`
 
 #### Functions
 
@@ -393,7 +391,7 @@ its code, its reason and its class – "404 Not found, Client error". Headers is
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -419,7 +417,7 @@ its code, its reason and its class – "404 Not found, Client error". Headers is
 | inert | 102 | 112 | 15.5 | 15.5 | inline-diff | Closed and leaving parts are out of the tab order and hidden from screen readers. |
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, code-block, internal/kit, inline-diff | Focus rings for keyboard users. |
 | :has() | 105 | 121 | 15.4 | 15.4 | inline-diff | Layout and state that depend on what's inside a part (an icon present, a focused field). |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, code-block, internal/base, inline-diff, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, inline-diff, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | Async Clipboard (writeText) | 66 (Edge 79) | 63 | 13.1 | 13.4 | code-block | Copy buttons. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | inline-diff | – |
 | IntersectionObserver | 51 (Edge 15) | 55 | 12.1 | 12.2 | internal/controllers | – |
@@ -443,20 +441,19 @@ its code, its reason and its class – "404 Not found, Client error". Headers is
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 15.7 KB | 5.5 KB |
-| Lit · the library every element is built on, the parts it uses | 20.0 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 14.9 KB | 5.4 KB |
+| Lit · the library every element is built on, the parts it uses | 16.6 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/text-diff` · Shared Trenchcoat code | 0.8 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.6 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/icons` · Shared Trenchcoat code | 0.4 KB | – |
-| [inline-diff](inline-diff.md) · Element it renders | 41.6 KB | – |
-| [code-block](code-block.md) · Element it renders | 32.3 KB | – |
-| **Added to a page that already has Lit** | **101.0 KB** | **27.2 KB** |
-| With Lit – the first component on a page | 121.5 KB | 34.0 KB |
+| [code-block](code-block.md) · Element it renders | 30.4 KB | – |
+| [inline-diff](inline-diff.md) · Element it renders | 28.9 KB | – |
+| **Added to a page that already has Lit** | **84.2 KB** | **24.9 KB** |
+| With Lit – the first component on a page | 101.2 KB | 30.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -464,11 +461,11 @@ its code, its reason and its class – "404 Not found, Client error". Headers is
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.9 ms** | the gallery demo's data, 219 DOM nodes – to layout, median of 7 |
+| First render | **1.8 ms** | the gallery demo's data, 219 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | one item of examples replaced |
-| First on the page | 9.6 ms | default properties; includes adding its CSS to the document |
-| 100 items | 4.0 ms | examples: first render, 1,017 nodes; update 0.4 ms |
-| 1,000 items | 27 ms | examples: first render, 8,577 nodes; update 7.6 ms |
+| First on the page | 7.9 ms | default properties; includes adding its CSS to the document |
+| 100 items | 4.2 ms | examples: first render, 1,017 nodes; update 0.4 ms |
+| 1,000 items | 27 ms | examples: first render, 8,577 nodes; update 3.6 ms |
 
 1,000 items of examples: 27 ms, 8,577 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 

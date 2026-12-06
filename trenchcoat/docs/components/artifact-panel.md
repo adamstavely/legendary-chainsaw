@@ -9,7 +9,7 @@
 Everything a run produced in one place – files, code, documents and images with a preview for each, versions you can diff, and download
 
 - **Element:** `<tc-artifact-panel>`
-- **Size:** 30.7 KB gzip · 119.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 28.4 KB gzip · 101.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -57,11 +57,10 @@ into its preview.
 5. **Preview** `.ui-artp__preview` – the document, code, image or table
 6. **Caption** `.ui-artp__foot` – how many files and versions, or what's being written
 
-## Looks
+## Appearance
 
-Standard sets a white card on the gray tray, with the list on a gray column and the picked file raised on it; the
-caption (“3 files · 6 versions”) sits on the tray below. Clean is one white card with hairline rows, the picked file
-on a light fill, and the caption as the card's last row. On a narrow card both put the list above the preview.
+One white card with hairline rows, the picked file on a light fill, and the caption (“3 files · 6 versions”) as the
+card's last row. On a narrow card the list sits above the preview.
 
 ## Usage
 
@@ -192,7 +191,6 @@ export class ArtifactPanelExample {
 | `heading` | `heading` | `string` | `"Artifacts"` | The heading, and the region's name |
 | `emptyLabel` | `empty-label` | `string` | `"Nothing produced yet"` | Shown when there is nothing yet |
 | `previewHeight` | `preview-height` | `number` | `360` | The preview's height cap in px; longer content scrolls |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -208,13 +206,13 @@ export class ArtifactPanelExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-artifact-panel-preview-h` | `360px` | not set – this fallback applies |
+| Custom property | Value |
+| --- | --- |
+| `--tc-artifact-panel-preview-h` | `360px` – not set; this fallback applies |
 
-#### Design tokens it reads (84)
+#### Design tokens it reads (76)
 
-`--tc-accent`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-default`, `--tc-border-strong`, `--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-duration-fast`, `--tc-duration-shimmer`, `--tc-ease-in-out`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-hover`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-lg-plus`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xl`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-loose`, `--tc-line-height-normal`, `--tc-line-height-relaxed`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-radius-badge`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-seg-pad`, `--tc-seg-thumb-bg`, `--tc-seg-thumb-shadow`, `--tc-seg-track-bg`, `--tc-seg-track-radius`, `--tc-shadow-raised`, `--tc-shadow-sunken`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-4-5`, `--tc-space-6`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-success-solid`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-sunken`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tone-pink-fg`, `--tc-tone-violet-fg`, `--tc-tracking-normal`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-default`, `--tc-border-strong`, `--tc-border-subtle`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-duration-fast`, `--tc-duration-shimmer`, `--tc-ease-in-out`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-hover`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-lg-plus`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xl`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-loose`, `--tc-line-height-normal`, `--tc-line-height-relaxed`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-radius-badge`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-seg-pad`, `--tc-seg-thumb-bg`, `--tc-seg-thumb-shadow`, `--tc-seg-track-bg`, `--tc-seg-track-radius`, `--tc-shadow-raised`, `--tc-shadow-sunken`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-4-5`, `--tc-space-6`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-success-solid`, `--tc-surface-raised`, `--tc-surface-sunken`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tone-pink-fg`, `--tc-tone-violet-fg`
 
 #### Functions
 
@@ -434,7 +432,7 @@ churn-report.md”, and a status region says “Downloading churn-report.md”. 
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -460,7 +458,7 @@ churn-report.md”, and a status region says “Downloading churn-report.md”. 
 | inert | 102 | 112 | 15.5 | 15.5 | inline-diff, internal/controllers | Closed and leaving parts are out of the tab order and hidden from screen readers. |
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, code-block, internal/kit, inline-diff | Focus rings for keyboard users. |
 | :has() | 105 | 121 | 15.4 | 15.4 | inline-diff | Layout and state that depend on what's inside a part (an icon present, a focused field). |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, code-block, internal/base, inline-diff, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, inline-diff, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | Async Clipboard (writeText) | 66 (Edge 79) | 63 | 13.1 | 13.4 | code-block | Copy buttons. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | inline-diff | – |
 | IntersectionObserver | 51 (Edge 15) | 55 | 12.1 | 12.2 | internal/controllers | – |
@@ -483,21 +481,20 @@ churn-report.md”, and a status region says “Downloading churn-report.md”. 
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 33.4 KB | 9.9 KB |
-| Lit · the library every element is built on, the parts it uses | 21.8 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 31.5 KB | 9.7 KB |
+| Lit · the library every element is built on, the parts it uses | 18.4 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.6 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/text-diff` · Shared Trenchcoat code | 0.8 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| [inline-diff](inline-diff.md) · Element it renders | 41.6 KB | – |
-| [code-block](code-block.md) · Element it renders | 32.3 KB | – |
-| **Added to a page that already has Lit** | **119.5 KB** | **30.9 KB** |
-| With Lit – the first component on a page | 141.9 KB | 38.4 KB |
+| [code-block](code-block.md) · Element it renders | 30.4 KB | – |
+| [inline-diff](inline-diff.md) · Element it renders | 28.9 KB | – |
+| **Added to a page that already has Lit** | **101.6 KB** | **28.4 KB** |
+| With Lit – the first component on a page | 120.5 KB | 35.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -505,13 +502,13 @@ churn-report.md”, and a status region says “Downloading churn-report.md”. 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.4 ms** | the gallery demo's data, 99 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of artifacts replaced |
-| First on the page | 8.4 ms | default properties; includes adding its CSS to the document |
-| 100 items | 4.5 ms | artifacts: first render, 963 nodes; update 0.4 ms |
-| 1,000 items | 40 ms | artifacts: first render, 9,063 nodes; update 4.5 ms |
+| First render | **1.3 ms** | the gallery demo's data, 99 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of artifacts replaced |
+| First on the page | 8.3 ms | default properties; includes adding its CSS to the document |
+| 100 items | 4.3 ms | artifacts: first render, 963 nodes; update 0.5 ms |
+| 1,000 items | 37 ms | artifacts: first render, 9,063 nodes; update 4.4 ms |
 
-1,000 items of artifacts: 40 ms, 9,063 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of artifacts: 37 ms, 9,063 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

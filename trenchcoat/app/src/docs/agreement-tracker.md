@@ -33,11 +33,10 @@ works as a small card beside a conversation or as one compact strip inside it.
 4. **Key** `.ui-agr__key` – what the three marks mean
 5. **Warning** `.ui-agr__warn` – at the threshold: why it turned amber, and Show the other side
 
-## Looks
+## Appearance
 
-Standard puts the header and the warning on the gray tray around a white card; when the tracker is warned the tray
-itself turns amber. Clean is one white card with lighter figures and thinner icons: the warning is its last row on an
-amber tint, with a thin amber rule down the left edge. Inline, Standard is a tinted strip and Clean a white one.
+One white card with lighter figures and thinner icons: the warning is its last row on an amber tint, with a thin amber
+rule down the left edge. Inline, it's a white strip.
 
 ## Keyboard
 

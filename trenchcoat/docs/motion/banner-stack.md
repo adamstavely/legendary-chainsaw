@@ -9,7 +9,7 @@
 Notices that pile up instead of pushing the page down – the newest on top, older ones peeking smaller and dimmed behind it, spreading into a list on hover or focus and sliding away when dismissed
 
 - **Element:** `<tc-banner-stack>`
-- **Size:** 6.6 KB gzip · 19.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 6.2 KB gzip · 17.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -49,9 +49,12 @@ Notices that pile up instead of pushing the page down. The newest sits on top an
 3. **Dismiss** `[data-dismiss]` – any button inside a banner that dismisses it
 4. **Status** `.ui-bst__status` – the polite message that reads out a banner that arrives
 
-## Looks
+## Appearance
 
-No look of its own. The banners keep theirs; give them a background and a radius so the pile reads as cards. A page can override `--tc-bst-peek` and `--tc-bst-gap` (both `--tc-space-2`), `--tc-bst-shrink` (0.05 per step back) and `--tc-bst-dim`, the tray-coloured veil over the ones behind. It follows `--tc-duration-slow` and `--tc-ease-move`. With reduced motion everything changes at once.
+The banners keep their own appearance; give them a background and a radius so the pile reads as cards. A page can
+override `--tc-bst-peek` and `--tc-bst-gap` (both `--tc-space-2`), `--tc-bst-shrink` (0.05 per step back) and
+`--tc-bst-dim`, the tray-coloured veil over the ones behind. It follows `--tc-duration-slow` and `--tc-ease-move`.
+With reduced motion everything changes at once.
 
 ## Usage
 
@@ -182,16 +185,16 @@ export class BannerStackExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-bst-peek` | `var(--tc-space-2)` | both |
-| `--tc-bst-gap` | `var(--tc-space-2)` | both |
-| `--tc-bst-shrink` | `0.05` | both |
-| `--tc-bst-dim` | `color-mix(in srgb, var(--tc-surface-tray) 55%, transparent)` | both |
-| `--tc-bst-front` | `0px` | both |
-| `--tc-bst-total` | `0px` | both |
-| `--tc-bst-n` | `0` | both |
-| `--tc-bst-shown` | `0` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-bst-peek` | `var(--tc-space-2)` |
+| `--tc-bst-gap` | `var(--tc-space-2)` |
+| `--tc-bst-shrink` | `0.05` |
+| `--tc-bst-dim` | `color-mix(in srgb, var(--tc-surface-tray) 55%, transparent)` |
+| `--tc-bst-front` | `0px` |
+| `--tc-bst-total` | `0px` |
+| `--tc-bst-n` | `0` |
+| `--tc-bst-shown` | `0` |
 
 #### Design tokens it reads (15)
 
@@ -378,7 +381,7 @@ The stack is a region named by `label` ("Notices" by default). The banners are r
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -424,16 +427,15 @@ The stack is a region named by `label` ("Notices" by default). The banners are r
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This piece alone** | 10.9 KB | 4.1 KB |
-| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| Lit · the library every element is built on, the parts it uses | 15.4 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **19.3 KB** | **6.6 KB** |
-| With Lit – the first component on a page | 39.1 KB | 13.0 KB |
+| **Added to a page that already has Lit** | **17.8 KB** | **6.2 KB** |
+| With Lit – the first component on a page | 34.1 KB | 11.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -441,9 +443,9 @@ The stack is a region named by `label` ("Notices" by default). The banners are r
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.5 ms** | the gallery demo's data, 1 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | re-render with the same data |
-| First on the page | 3.1 ms | default properties; includes adding its CSS to the document |
+| First render | **0.2 ms** | the gallery demo's data, 1 DOM nodes – to layout, median of 7 |
+| Typical update | **0.1 ms** | re-render with the same data |
+| First on the page | 1.6 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

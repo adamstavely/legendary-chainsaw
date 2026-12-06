@@ -32,11 +32,10 @@ line art in its corner.
 5. **Action** `.ui-ns__card[data-depth="0"] .ui-ns__btn` – one link or button
 6. **Card behind** `.ui-ns__card[data-depth="1"]` – the next notice, peeking out below
 
-## Looks
+## Appearance
 
-Standard gives each card a soft border, an outlined badge and a slightly larger title. Clean draws one white card per
-notice with hairline shadows, a filled gray badge, thinner icons and an accent dot in the line art. Both stack up to
-three cards and slide the front one away the same way.
+One white card per notice with hairline shadows, a filled gray badge, thin icons and an accent dot in the line art. Up
+to three cards stack and the front one slides away.
 
 ## Keyboard
 

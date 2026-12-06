@@ -9,7 +9,7 @@
 Webhook endpoints: address, events, an on/off switch and delivery health in words ("3 of 48 failed in the last 24 hours"), recent deliveries with status, timing, attempt and Retry, Add and Edit in place (https only, events with All events), Send test event, Delete asked in place, and a masked signing secret
 
 - **Element:** `<tc-webhooks>`
-- **Size:** 11.0 KB gzip · 38.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.5 KB gzip · 36.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -58,9 +58,9 @@ The element only shows and asks: the server sends, signs and retries.
 6. **Deliveries** `.ui-whe__deliveries` – each `.ui-whe__delivery` with `.ui-whe__d-result` and `.ui-whe__retry`
 7. **Form** `.ui-whe__form` – `.ui-whe__url-input`, the description, `.ui-whe__all-events` and the event checkboxes
 
-## Looks
+## Appearance
 
-Standard sets the header on a gray tray above a white card; Clean is one white card with the header as its first row. The switch uses the switch tokens; delivery results and health use the status colours with a dot and a word. Narrow, an endpoint's switch drops under its address and each delivery stacks into two lines.
+One white card, with the header as its first row. The switch uses the switch tokens; delivery results and health use the status colours with a dot and a word. Narrow, an endpoint's switch drops under its address and each delivery stacks into two lines.
 
 ## Usage
 
@@ -190,7 +190,6 @@ export class WebhooksExample {
 | `now` | `now` | `number \| undefined` | `undefined` | "Now" in epoch ms; unset, the clock's |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale for times |
 | `labels` | – | `Partial<WebhooksLabels>` | `{}` | Rename any of the words |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -204,9 +203,9 @@ export class WebhooksExample {
 | `tc-endpoint-test` | – | No | Send test event was pressed ({ id }: WebhookEndpointTest) |
 | `tc-delivery-retry` | – | No | Retry was pressed on a failed delivery ({ endpointId, deliveryId }: WebhookDeliveryRetry) |
 
-#### Design tokens it reads (60)
+#### Design tokens it reads (56)
 
-`--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-bg-sunken`, `--tc-field-h-sm`, `--tc-field-px`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-field-shadow-invalid`, `--tc-fill-hover`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-line-height-relaxed`, `--tc-radius-full`, `--tc-radius-sm`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-6`, `--tc-status-danger-fg`, `--tc-status-success-fg`, `--tc-status-warning-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-switch-h`, `--tc-switch-knob`, `--tc-switch-knob-bg`, `--tc-switch-off`, `--tc-switch-on`, `--tc-switch-radius`, `--tc-switch-w`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-bg-sunken`, `--tc-field-h-sm`, `--tc-field-px`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-field-shadow-invalid`, `--tc-fill-hover`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-line-height-relaxed`, `--tc-radius-full`, `--tc-radius-sm`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-6`, `--tc-status-danger-fg`, `--tc-status-success-fg`, `--tc-status-warning-fg`, `--tc-surface-raised`, `--tc-switch-h`, `--tc-switch-knob`, `--tc-switch-knob-bg`, `--tc-switch-off`, `--tc-switch-on`, `--tc-switch-radius`, `--tc-switch-w`, `--tc-text-primary`, `--tc-text-secondary`
 
 #### Functions
 
@@ -308,7 +307,7 @@ Endpoints are a list labelled by the heading. Each switch is a `switch` named wi
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -352,17 +351,16 @@ Endpoints are a list labelled by the heading. Each switch is a `switch` named wi
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 28.5 KB | 8.2 KB |
-| Lit · the library every element is built on, the parts it uses | 21.2 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 27.8 KB | 8.1 KB |
+| Lit · the library every element is built on, the parts it uses | 17.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.5 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **38.2 KB** | **11.1 KB** |
-| With Lit – the first component on a page | 60.5 KB | 18.4 KB |
+| **Added to a page that already has Lit** | **36.0 KB** | **10.5 KB** |
+| With Lit – the first component on a page | 54.8 KB | 17.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -370,11 +368,11 @@ Endpoints are a list labelled by the heading. Each switch is a `switch` named wi
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.7 ms** | the gallery demo's data, 238 DOM nodes – to layout, median of 7 |
-| Typical update | **0.8 ms** | one item of eventTypes replaced |
-| First on the page | 8.9 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.4 ms | eventTypes: first render, 238 nodes; update 0.6 ms |
-| 1,000 items | 1.6 ms | eventTypes: first render, 238 nodes; update 0.5 ms |
+| First render | **1.9 ms** | the gallery demo's data, 238 DOM nodes – to layout, median of 7 |
+| Typical update | **1.0 ms** | one item of eventTypes replaced |
+| First on the page | 13 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.8 ms | eventTypes: first render, 238 nodes; update 0.7 ms |
+| 1,000 items | 1.9 ms | eventTypes: first render, 238 nodes; update 0.6 ms |
 
 What it renders doesn't grow with eventTypes (tested to 1,000 items).
 

@@ -35,10 +35,10 @@ Continue waits until the mapping is complete. Accept all suggestions puts every 
 6. **Accept all suggestions** `.ui-cmap__accept` – in the header; held when every suggestion is in use
 7. **Continue** `.ui-cmap__continue` – with “5 of 7 columns matched · 2 not imported”
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card and the summary below it; Clean is one white card with the
-summary as its last row. `--tc-column-mapper-source` and `--tc-column-mapper-target` set the two columns' widths.
+One white card with the header as its first row and the summary as its last. `--tc-column-mapper-source` and
+`--tc-column-mapper-target` set the two columns' widths.
 
 ## Keyboard
 

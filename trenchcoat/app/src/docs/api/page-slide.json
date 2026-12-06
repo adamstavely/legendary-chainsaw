@@ -44,14 +44,6 @@
      "default": "undefined",
      "description": "Length of the slide in ms; default the --tc-duration-slow token",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [],
@@ -331,7 +323,7 @@
   "windowed": false
  },
  "size": {
-  "min": 16199,
-  "gzip": 6027
+  "min": 14703,
+  "gzip": 5578
  }
 }

@@ -35,10 +35,10 @@ opens a confirmation that names how many chats go and that it can't be undone; a
 6. **Delete all chats** `.ui-dcl__delete` – opens the confirmation (`.ui-dcl__dialog`)
 7. **Delete account** `.ui-dcl__danger-link` – a link, or a button that fires `tc-delete-account`
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray. Clean is one white card with the header as its
-first row. The confirmation is the same modal dialog in both; its width is the component token `--tc-dcl-dialog-w`.
+One white card with the header as its first row. The confirmation is a modal dialog; its width is the component token
+`--tc-dcl-dialog-w`.
 
 ## Keyboard
 

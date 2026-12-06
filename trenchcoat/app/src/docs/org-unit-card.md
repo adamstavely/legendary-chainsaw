@@ -42,10 +42,9 @@ unit's name and one line about it, with the page's actions at the right. Below i
    onto its items
 7. **Item** `.ui-orgu__item` – a team's topic: priority, tag, what's in work, coverage, what's open and momentum
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it. Clean is one white card with the
-header as its first row. The stats, health and team rows are the same in both.
+One white card with the header as its first row.
 
 ## Keyboard
 

@@ -9,7 +9,7 @@
 Which breakpoint the page is at – a corner badge that opens a scale and list of every breakpoint with its media query, and a ruler across the window; follows the window or an element – ⌥⇧O to open it
 
 - **Element:** `<tc-breakpoint-overlay>`
-- **Size:** 10.1 KB gzip · 31.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.6 KB gzip · 29.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -59,15 +59,15 @@ It's Loupe's breakpoint ruler on its own, small enough to leave on while you wor
 4. **Breakpoints** `.ui-bpo__bps` – each breakpoint's name, media query and range, the current one marked
 5. **Ruler** `.ui-bpo__ruler` – breakpoints across the top of the window, with the width, while it's open
 
-## Looks
+## Appearance
 
-Standard puts the panel's header on a gray tray above a white card; Clean is one white card with the header as its
-first row. Floating (the default) the badge and panel sit in the window's `corner` (bottom left by default, so it
-doesn't sit on Loupe's) with an overlay shadow. With `floating` off it's a card in the page, always open, with no badge.
+One white card with the header as its first row. Floating (the default) the badge and panel sit in the window's
+`corner` (bottom left by default, so it doesn't sit on Loupe's) with an overlay shadow. With `floating` off it's a
+card in the page, always open, with no badge.
 
 A breakpoint is min-width only, max-width only, or a range. The one in force is the one that applies with the largest
-min, so a list of min-widths reads as it does in CSS. Breakpoints are coloured from the theme's tones, in order. A page
-can set `--tc-bpo-w` (the panel's width) and `--tc-bpo-ruler-h`.
+min, so a list of min-widths reads as it does in CSS. Breakpoints are coloured from the theme's tones, in order. A
+page can set `--tc-bpo-w` (the panel's width) and `--tc-bpo-ruler-h`.
 
 ## Usage
 
@@ -177,7 +177,6 @@ export class BreakpointOverlayExample {
 | `floating` | `floating` | `boolean` | `true` | The badge and panel float at the window's corner; off, it's a card in the page, always open |
 | `corner` | `corner` | `BreakpointOverlayCorner` | `"bottom-left"` | Which corner of the window it floats in |
 | `target` | – | `Element \| null` | `null` | Follow this element's width instead of the window's |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -191,14 +190,14 @@ export class BreakpointOverlayExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-bpo-w` | `340px` | clean |
-| `--tc-bpo-ruler-h` | `28px` | clean |
+| Custom property | Value |
+| --- | --- |
+| `--tc-bpo-w` | `340px` |
+| `--tc-bpo-ruler-h` | `28px` |
 
-#### Design tokens it reads (54)
+#### Design tokens it reads (50)
 
-`--tc-action-ghost-bg-hover`, `--tc-border-default`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-md`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-icon-muted`, `--tc-kbd-bg`, `--tc-kbd-fg`, `--tc-kbd-font-size`, `--tc-kbd-font-weight`, `--tc-kbd-h`, `--tc-kbd-px`, `--tc-kbd-radius`, `--tc-kbd-shadow`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-radius-full`, `--tc-radius-md`, `--tc-radius-xs`, `--tc-shadow-overlay`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-surface-inverse`, `--tc-surface-on-tray`, `--tc-surface-overlay`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-on-inverse`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`, `--tc-z-toast`
+`--tc-action-ghost-bg-hover`, `--tc-border-default`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-md`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-icon-muted`, `--tc-kbd-bg`, `--tc-kbd-fg`, `--tc-kbd-font-size`, `--tc-kbd-font-weight`, `--tc-kbd-h`, `--tc-kbd-px`, `--tc-kbd-radius`, `--tc-kbd-shadow`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-radius-full`, `--tc-radius-md`, `--tc-radius-xs`, `--tc-shadow-overlay`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-surface-inverse`, `--tc-surface-overlay`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-on-inverse`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-z-toast`
 
 ## Frameworks
 
@@ -385,7 +384,7 @@ Follows the WAI-ARIA [Disclosure pattern](https://www.w3.org/WAI/ARIA/apg/patter
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -432,19 +431,18 @@ Follows the WAI-ARIA [Disclosure pattern](https://www.w3.org/WAI/ARIA/apg/patter
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 19.9 KB | 6.3 KB |
-| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
-| `internal/controllers` · Shared Trenchcoat code | 1.8 KB | – |
+| **This component alone** | 19.3 KB | 6.2 KB |
+| Lit · the library every element is built on, the parts it uses | 15.4 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/controllers` · Shared Trenchcoat code | 1.7 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/breakpoints` · Shared Trenchcoat code | 0.9 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/icons` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **31.9 KB** | **10.1 KB** |
-| With Lit – the first component on a page | 51.6 KB | 16.4 KB |
+| **Added to a page that already has Lit** | **29.8 KB** | **9.6 KB** |
+| With Lit – the first component on a page | 46.1 KB | 15.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -454,11 +452,11 @@ Follows the WAI-ARIA [Disclosure pattern](https://www.w3.org/WAI/ARIA/apg/patter
 | --- | --- | --- |
 | First render | **0.7 ms** | the gallery demo's data, 52 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | one item of breakpoints replaced |
-| First on the page | 7.7 ms | default properties; includes adding its CSS to the document |
-| 100 items | 5.4 ms | breakpoints: first render, 989 nodes; update 0.6 ms |
-| 1,000 items | 57 ms | breakpoints: first render, 9,689 nodes; update 14 ms |
+| First on the page | 8.8 ms | default properties; includes adding its CSS to the document |
+| 100 items | 5.5 ms | breakpoints: first render, 989 nodes; update 0.6 ms |
+| 1,000 items | 54 ms | breakpoints: first render, 9,689 nodes; update 12 ms |
 
-1,000 items of breakpoints: 57 ms. It renders every item, so a first render passes 50 ms (a long task) at about 870 items – page or filter longer lists.
+1,000 items of breakpoints: 54 ms. It renders every item, so a first render passes 50 ms (a long task) at about 930 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -495,7 +493,6 @@ Follows the WAI-ARIA [Disclosure pattern](https://www.w3.org/WAI/ARIA/apg/patter
 ## Related
 
 - [Loupe](loupe.md) – A design-system inspector over the live page – components outlined with a card of their name, path and links, a breakpoint ruler, flex and grid containers listed – ⌘⇧L to turn it on
-- [Look Provider](look-provider.md) – Sets the look, Standard or Clean, for every Trenchcoat element inside it – one wrapper for a whole app, with any element still free to choose its own
 
 ## Changelog
 

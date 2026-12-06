@@ -23,7 +23,6 @@ const PERIODS = [
   { id: "now", label: "This month" },
   { id: "last", label: "Last month" },
 ];
-const looks = ["standard", "clean"] as const;
 const plain = (s: string | null | undefined) => (s ?? "").replace(/ /g, " ");
 /** The count-in takes 1.2 s: waits until every meter at or under `root` has finished rolling and shows its real number */
 const counted = async (root: Element, big = "6,000") => {
@@ -31,8 +30,8 @@ const counted = async (root: Element, big = "6,000") => {
   await expect.poll(() => meters.every((m) => m["frame"] === 0 && m.querySelector(".ui-um__big")?.textContent === big), { timeout: 5000 }).toBe(true);
   await settle();
 };
-const meter = (look: string = "standard") =>
-  fixture<TcUsageMeter>(html`<tc-usage-meter look=${look} total="10000" unit="credits" .used=${USED} .limits=${LIMITS} .daily=${DAILY}></tc-usage-meter>`);
+const meter = () =>
+  fixture<TcUsageMeter>(html`<tc-usage-meter total="10000" unit="credits" .used=${USED} .limits=${LIMITS} .daily=${DAILY}></tc-usage-meter>`);
 const key = async (target: Element, k: string) => {
   target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
   await settle();
@@ -40,52 +39,50 @@ const key = async (target: Element, k: string) => {
 const checked = (el: Element) => el.querySelector('[role="radio"][aria-checked="true"]')?.textContent;
 
 describe("tc-usage-meter", () => {
-  for (const look of looks) {
-    test(`${look}: the host is the root and the region, named by its heading`, async () => {
-      const el = await meter(look);
-      expect(el.dataset.ui).toBe("um");
-      expect(el.dataset.look).toBe(look);
-      expect(el.dataset.state).toBe("ok");
-      expect(el.getAttribute("role")).toBe("region");
-      const title = document.getElementById(el.getAttribute("aria-labelledby")!)!;
-      expect(title.textContent).toBe("Usage");
-      el.heading = "Credits";
-      await settle();
-      expect(title.textContent).toBe("Credits");
-    });
+  test(`the host is the root and the region, named by its heading`, async () => {
+    const el = await meter();
+    expect(el.dataset.ui).toBe("um");
+    expect(el.dataset.tc).toBe("");
+    expect(el.dataset.state).toBe("ok");
+    expect(el.getAttribute("role")).toBe("region");
+    const title = document.getElementById(el.getAttribute("aria-labelledby")!)!;
+    expect(title.textContent).toBe("Usage");
+    el.heading = "Credits";
+    await settle();
+    expect(title.textContent).toBe("Credits");
+  });
 
-    test(`${look}: the count-in ends on the real numbers`, async () => {
-      // Each frame counts as 16 ms, so a slow runner that drops frames still rolls through the same values
-      const realFrame = window.requestAnimationFrame;
-      let clock = 0;
-      window.requestAnimationFrame = (run) => realFrame(() => run((clock += 16)));
-      const seen = new Set<string>();
-      let el: TcUsageMeter;
-      let big: Element;
-      try {
-        el = await meter(look);
-        big = el.querySelector(".ui-um__big")!;
-        // Read it every frame until it lands
-        for (let i = 0; i < 600 && big.textContent !== "6,000"; i++) {
-          seen.add(big.textContent!);
-          await new Promise((r) => requestAnimationFrame(r));
-        }
-      } finally {
-        window.requestAnimationFrame = realFrame;
+  test(`the count-in ends on the real numbers`, async () => {
+    // Each frame counts as 16 ms, so a slow runner that drops frames still rolls through the same values
+    const realFrame = window.requestAnimationFrame;
+    let clock = 0;
+    window.requestAnimationFrame = (run) => realFrame(() => run((clock += 16)));
+    const seen = new Set<string>();
+    let el: TcUsageMeter;
+    let big: Element;
+    try {
+      el = await meter();
+      big = el.querySelector(".ui-um__big")!;
+      // Read it every frame until it lands
+      for (let i = 0; i < 600 && big.textContent !== "6,000"; i++) {
+        seen.add(big.textContent!);
+        await new Promise((r) => requestAnimationFrame(r));
       }
-      await counted(el);
-      // The number rolled through many values
-      expect(seen.size).toBeGreaterThan(5);
-      expect(big.textContent).toBe("6,000");
-      expect(el.querySelector(".ui-um__pct")!.textContent).toContain("60%");
-      // Number and unit are joined by a no-break space
-      expect(el.textContent).toMatch(/4,000 credits left/);
-      expect(el.querySelector(".ui-um__limit-value")!.textContent).toMatch(/^3 of 5/);
-      const segs = [...el.querySelectorAll<HTMLElement>(".ui-um__seg")].map((s) => s.style.width);
-      expect(segs).toEqual(["42%", "18%"]);
-      expect(el.querySelector(".ui-um__share")!.textContent).toBe("70%");
-    });
-  }
+    } finally {
+      window.requestAnimationFrame = realFrame;
+    }
+    await counted(el);
+    // The number rolled through many values
+    expect(seen.size).toBeGreaterThan(5);
+    expect(big.textContent).toBe("6,000");
+    expect(el.querySelector(".ui-um__pct")!.textContent).toContain("60%");
+    // Number and unit are joined by a no-break space
+    expect(el.textContent).toMatch(/4,000 credits left/);
+    expect(el.querySelector(".ui-um__limit-value")!.textContent).toMatch(/^3 of 5/);
+    const segs = [...el.querySelectorAll<HTMLElement>(".ui-um__seg")].map((s) => s.style.width);
+    expect(segs).toEqual(["42%", "18%"]);
+    expect(el.querySelector(".ui-um__share")!.textContent).toBe("70%");
+  });
 
   test("a change tweens to the new numbers", async () => {
     const el = await meter();
@@ -252,27 +249,25 @@ describe("tc-usage-meter", () => {
   });
 
   test("stacked by default; wide drops the max-width and splits into two columns from 640px", async () => {
-    for (const look of looks) {
-      const wrap = await fixture(html`<div style="width: 900px">
-        <tc-usage-meter look=${look} total="10000" .used=${USED} .limits=${LIMITS} .daily=${DAILY}></tc-usage-meter>
-        <tc-usage-meter look=${look} layout="wide" total="10000" .used=${USED} .limits=${LIMITS} .daily=${DAILY}></tc-usage-meter>
-      </div>`);
-      const [stacked, wide] = wrap.querySelectorAll("tc-usage-meter");
-      expect(stacked.hasAttribute("data-layout")).toBe(false);
-      expect(getComputedStyle(stacked).maxWidth).toBe("460px");
-      expect(wide.getAttribute("data-layout")).toBe("wide");
-      expect(getComputedStyle(wide).maxWidth).toBe("none");
-      const inner = wide.querySelector(".ui-um__inner")!;
-      expect(getComputedStyle(inner).display).toBe("grid");
-      expect(getComputedStyle(wide.querySelector(".ui-um__limits")!).gridColumnStart).toBe("2");
-      cleanup();
-    }
+    const wrap = await fixture(html`<div style="width: 900px">
+      <tc-usage-meter total="10000" .used=${USED} .limits=${LIMITS} .daily=${DAILY}></tc-usage-meter>
+      <tc-usage-meter layout="wide" total="10000" .used=${USED} .limits=${LIMITS} .daily=${DAILY}></tc-usage-meter>
+    </div>`);
+    const [stacked, wide] = wrap.querySelectorAll("tc-usage-meter");
+    expect(stacked.hasAttribute("data-layout")).toBe(false);
+    expect(getComputedStyle(stacked).maxWidth).toBe("460px");
+    expect(wide.getAttribute("data-layout")).toBe("wide");
+    expect(getComputedStyle(wide).maxWidth).toBe("none");
+    const inner = wide.querySelector(".ui-um__inner")!;
+    expect(getComputedStyle(inner).display).toBe("grid");
+    expect(getComputedStyle(wide.querySelector(".ui-um__limits")!).gridColumnStart).toBe("2");
+    cleanup();
   });
 
-  test("axe: no violations in either look", async () => {
+  test("axe: no violations", async () => {
     const wrap = await fixture(html`<div>
       <tc-usage-meter total="10000" plan="Pro plan" .now=${0} .resetAt=${9 * 864e5} .used=${USED} .limits=${[...LIMITS, { label: "Projects", used: 4, total: null }]} .daily=${DAILY} .periods=${PERIODS}></tc-usage-meter>
-      <tc-usage-meter look="clean" heading="Clean" total="10000" .used=${USED} .limits=${LIMITS} .daily=${DAILY} .periods=${PERIODS}></tc-usage-meter>
+      <tc-usage-meter heading="Clean" total="10000" .used=${USED} .limits=${LIMITS} .daily=${DAILY} .periods=${PERIODS}></tc-usage-meter>
     </div>`);
     await counted(wrap);
     await finish();

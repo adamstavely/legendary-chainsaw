@@ -34,12 +34,11 @@ all. It is a form control: with `name` it submits the supported values as JSON.
 5. **Feedback** `.ui-mset__issues` – conflicting settings and values the model ignores
 6. **Changes** `.ui-mset__summary` – what differs from the defaults, with Reset all
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray: the signature sits in a gray well, values are in filled chips, the slider
-fill and the picked preset letter are ink. Clean is one white card with hairline dividers: the signature has a
-hairline frame, values are plain text, the slider fill and the picked preset are the accent, and the read-back of
-changes is accent-tinted. In a narrow container the signature puts each name above its track.
+One white card with hairline dividers: the signature has a hairline frame, values are plain text, the slider fill and
+the picked preset are the accent, and the read-back of changes is accent-tinted. In a narrow container the signature
+puts each name above its track.
 
 ## Keyboard
 

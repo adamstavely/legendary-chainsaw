@@ -35,11 +35,10 @@ the app passes it.
 5. **Verification** `.ui-rmf__verify-bar` – the reviewed claims by state, with the counts below
 6. **Actions** `.ui-rmf__tools` – Copy (the whole record as JSON) and Export
 
-## Looks
+## Appearance
 
-Standard sets a white card in the gray tray, with the actions on the tray below; the model badge is set in mono like
-context-window's. Clean is one white card with a shadow: the actions sit in its last row under a hairline, the badge
-is a plain tag and the icons are finer.
+One white card with a shadow: the actions sit in its last row under a hairline, the badge is a plain tag and the icons
+are finer.
 
 ## Keyboard
 

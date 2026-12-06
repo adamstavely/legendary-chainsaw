@@ -39,12 +39,11 @@ run that passes from an agent to a person for approval and on to a tool reads in
 6. **Now** `.ui-al__now > span` – the right edge of the window
 7. **Pause** `.ui-al__pause` – holds the timeline still
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card with the lanes. Clean is one white card with the
-header as its first row. An agent's avatar is a rounded square, a person's a circle, and a tool's a wrench on an outlined tile (or its own
-logo). Both slide the same timeline, use the same colours for running, waiting and failed tasks,
-and open the same decision and details.
+One white card with the header as its first row. An agent's avatar is a rounded square, a person's a circle, and a
+tool's a wrench on an outlined tile (or its own logo). The timeline slides, running, waiting and failed tasks have
+their own colours, and each task opens a decision and details.
 
 ## Keyboard
 

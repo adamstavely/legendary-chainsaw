@@ -52,14 +52,6 @@
      "default": "\"Breadcrumb\"",
      "description": "The navigation landmark's name",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -82,18 +74,11 @@
    "cssProperties": [
     {
      "name": "--tc-crumb-label-max",
-     "value": "220px",
-     "looks": [
-      "both"
-     ]
+     "value": "220px"
     },
     {
      "name": "--tc-crumb-gap",
-     "value": "var(--tc-space-0-5)",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "var(--tc-space-0-5)"
     }
    ],
    "tokens": [
@@ -127,7 +112,6 @@
     "--tc-text-disabled",
     "--tc-text-muted",
     "--tc-text-primary",
-    "--tc-text-secondary",
     "--tc-z-dropdown"
    ]
   }
@@ -426,7 +410,7 @@
   "windowed": false
  },
  "size": {
-  "min": 24208,
-  "gzip": 8238
+  "min": 22393,
+  "gzip": 7799
  }
 }

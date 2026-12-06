@@ -34,12 +34,11 @@ can all be asynchronous; failures say so in place and keep what people entered.
 
 The save bar slides in under the settings once something has changed.
 
-## Looks
+## Appearance
 
-Standard sets the settings in a white card under the header on the gray tray, with a spinner while a key is
-generated. Clean is one white card: the header with the switch on top, the settings in hairline-separated sections
-with their labels, finer icons, a magnifier in the time zone search, and “Generating…” shimmering instead of a
-spinner. In both, switching off folds the settings away.
+One white card: the header with the switch on top, the settings in hairline-separated sections with their labels,
+finer icons, a magnifier in the time zone search, and “Generating…” shimmering while a key is generated. Switching off
+folds the settings away.
 
 ## Keyboard
 

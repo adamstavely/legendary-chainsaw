@@ -79,10 +79,6 @@ export class GuardrailNotice {
   @Input() set dismissible(v: TcGuardrailNotice["dismissible"] | "" | "true" | "false") {
     this.#el.dismissible = typeof v === "string" ? v !== "false" : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
-  @Input() set look(v: TcGuardrailNotice["look"]) {
-    this.#el.look = v;
-  }
   /**
    * "Show what changed" opened or closed the before / after. Cancelable. Detail: GuardrailOpenChange ({ open })
    * Types $event; the element dispatches the event itself.

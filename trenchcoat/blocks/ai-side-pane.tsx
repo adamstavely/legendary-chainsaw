@@ -12,7 +12,7 @@ import { AiSidePane as AiSidePaneElement, type AiSidePaneProps as ElementProps, 
  *
  * Built on the <tc-ai-side-pane> element through `@adamstavely/trenchcoat/react` (install `@adamstavely/trenchcoat` and import its tokens.css):
  * the element holds the layout, focus handling, resizing and shortcut, so the same pane is available to Angular, Vue
- * and plain HTML. It follows the nearest <LookProvider>, or takes a `look` prop.
+ * and plain HTML.
  *
  * The app owns the conversation: it passes `messages`, appends to them in `onSend`, and streams an answer by growing
  * its `text` while `streaming` is set. The pane owns only its own chrome – open, collapsed to a rail, its width – each

@@ -40,13 +40,12 @@ time left. Use it for the one image a person asked for, and Image Grid when they
 7. **Prompt** `.ui-igen__prompt` – the prompt, two lines with `.ui-igen__more` (Show more) when it's long; the model and size as `.ui-igen__chip`
 8. **Actions** `.ui-igen__foot` – the time left, Cancel; or Download, Regenerate and Copy prompt
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray, the frame and the prompt on a white card, and the actions on the tray below
-it. Clean is one white card whose first row is the header and whose last row holds the actions, with an accent bar.
-Both stop at 440 px wide. A page can set `--tc-image-generation-blur` (how blurred the picture starts, 26 px),
-`--tc-image-generation-grain` (how strong the grain starts, 0.42), `--tc-image-generation-cycle` (one drift of the colour
-field, 9 s), `--tc-image-generation-bar` and `--tc-image-generation-glyph`.
+One white card whose first row is the header and whose last row holds the actions, with an accent bar. It stops at 440
+px wide. A page can set `--tc-image-generation-blur` (how blurred the picture starts, 26 px),
+`--tc-image-generation-grain` (how strong the grain starts, 0.42), `--tc-image-generation-cycle` (one drift of the
+colour field, 9 s), `--tc-image-generation-bar` and `--tc-image-generation-glyph`.
 
 ## Keyboard
 

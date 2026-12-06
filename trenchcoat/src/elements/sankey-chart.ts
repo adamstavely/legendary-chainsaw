@@ -19,7 +19,7 @@ import type { Accessor, Row, TooltipData } from "./internal/chart/types";
  * and values sit beside the first and last columns, and on a card-coloured backing over the flows in between. Nodes
  * open from their middles column by column, then the flows draw across from left to right; data changes glide.
  *   · one tab stop: arrows move through the nodes, then the flows, each read with its value
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-sankey-chart heading="Grant funding" .data=${[{ source: "Federal", target: "Genomics", value: 4.2 }]}></tc-sankey-chart>
  */

@@ -68,17 +68,14 @@ now and, when you name one, “Use <fallback>” to answer with another model.
 9. **Notice** `.ui-ans__notice` – an interrupted answer (why, Continue and Retry) or an unavailable model (busy or
    down, the countdown `.ui-ans__notice-when`, Try now and Use <fallback>)
 
-## Looks
+## Appearance
 
-Standard sets the question on a gray tray, the answer on a white card below it and the footer on the tray, and its assistant is
-a small blue cloud whose eyes scan the sources and follow the text. Clean has no tray: one white card holds
-everything, the question as its first row and the footer as its last, and the assistant is a blue sparkle; its icons are smaller and thinner. Both
-stream, cite and preview the same way. The notice is a soft gray panel under the text in both looks, its first button
-the primary one.
+One white card holds everything, the question as its first row and the footer as its last. The assistant is a blue
+sparkle, and its icons are small and thin. Answers stream, cite and preview. The notice is a soft gray panel under the
+text, its first button the primary one.
 
-The passage is a gray well on Standard's card and a small raised card in Clean. The source viewer follows the look:
-Standard puts the document in a white card on a gray sheet, Clean is one sheet with hairlines. It's 560px wide, or the
-whole screen when that's narrower – set `--tc-ai-answer-viewer-w` on the element to change it.
+The passage is a small raised card. The source viewer is one sheet with hairlines. It's 560px wide, or the whole
+screen when that's narrower – set `--tc-ai-answer-viewer-w` on the element to change it.
 
 ## Keyboard
 

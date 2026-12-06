@@ -34,11 +34,9 @@ words and shows no countdown.
 6. **Tally** `.ui-scd__tally` – how many of the finished runs succeeded
 7. **Actions** `.ui-scd__actions` – Run now, Pause or Resume, and Edit
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header and schedule on the tray above it. Clean is one white card
-with the header as its first row. The marks, tooltip and buttons are the same in both. The run marks' width is the
-component token `--tc-scd-mark`.
+One white card with the header as its first row. The run marks' width is the component token `--tc-scd-mark`.
 
 ## Keyboard
 

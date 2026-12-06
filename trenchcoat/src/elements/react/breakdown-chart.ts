@@ -14,7 +14,6 @@ import {
   type BreakdownSliceChange,
   type BreakdownStatusKind,
 } from "../breakdown-chart";
-import type { Look } from "../internal/look";
 import { h, isNode, useStaged } from "./internal";
 import { RawBreakdownChart } from "./raw/breakdown-chart";
 
@@ -156,15 +155,12 @@ const reactAttrs = (attrs: Record<string, string>) => Object.fromEntries(Object.
 export const StatusIcon = ({
   kind,
   color = "currentColor",
-  look,
 }: {
   kind: BreakdownStatusKind;
   color?: string;
-  /** Visual style: "standard" or "clean"; unset follows the chart it's in */
-  look?: Look;
 }) =>
   h(
     "svg",
-    { ...reactAttrs(breakdownStatusFrame(color, look ?? "standard")), [STATUS_KIND_ATTR]: look ? undefined : kind },
-    ...breakdownStatusShapes(kind, color, look ?? "standard").map(([tag, attrs], i) => h(tag, { key: i, ...reactAttrs(attrs) })),
+    { ...reactAttrs(breakdownStatusFrame(color)), [STATUS_KIND_ATTR]: kind },
+    ...breakdownStatusShapes(kind, color).map(([tag, attrs], i) => h(tag, { key: i, ...reactAttrs(attrs) })),
   );

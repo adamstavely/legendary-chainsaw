@@ -12,14 +12,6 @@
      "default": "\"\"",
      "description": "Describes the scene to assistive tech (role=\"img\"); without it the illustration is decorative and hidden",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [],
@@ -29,38 +21,23 @@
    "cssProperties": [
     {
      "name": "--tc-logo-cluster-mid",
-     "value": "light-dark(#ffffff, #2a2a2e)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#ffffff, #2a2a2e)"
     },
     {
      "name": "--tc-logo-cluster-ring",
-     "value": "light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.08))",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.08))"
     },
     {
      "name": "--tc-logo-cluster-shadow",
-     "value": "0 1px 2px light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.4)), 0 8px 20px -8px light-dark(rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.6))",
-     "looks": [
-      "both"
-     ]
+     "value": "0 1px 2px light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.4)), 0 8px 20px -8px light-dark(rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.6))"
     },
     {
      "name": "--tc-logo-cluster-shadow-hover",
-     "value": "0 2px 4px light-dark(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.45)), 0 14px 28px -10px light-dark(rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.7))",
-     "looks": [
-      "both"
-     ]
+     "value": "0 2px 4px light-dark(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.45)), 0 14px 28px -10px light-dark(rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.7))"
     },
     {
      "name": "--tc-logo-cluster-spin",
-     "value": "48s",
-     "looks": [
-      "both"
-     ]
+     "value": "48s"
     }
    ],
    "tokens": [
@@ -361,7 +338,7 @@
   "windowed": false
  },
  "size": {
-  "min": 39653,
-  "gzip": 16645
+  "min": 38157,
+  "gzip": 16210
  }
 }

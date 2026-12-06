@@ -258,7 +258,7 @@
      "attribute": "actions",
      "type": "\"tray\" | \"card\" | undefined",
      "default": "undefined",
-     "description": "Where the buttons sit: on the gray tray below the card or inside the white card. Default: \"tray\" in the Standard look, \"card\" in the Clean look",
+     "description": "Where the buttons sit: on the gray tray below the card or inside the white card. Default: \"card\"",
      "readonly": false
     },
     {
@@ -458,7 +458,55 @@
      "attribute": "locale",
      "type": "string | undefined",
      "default": "undefined",
-     "description": "Locale for the requests' time of day",
+     "description": "Locale for the requests' time of day, and the counts and amounts",
+     "readonly": false
+    },
+    {
+     "name": "blastRadius",
+     "attribute": null,
+     "type": "ApprovalBlastRadius | undefined",
+     "default": "undefined",
+     "description": "What approving touches: `{ groups: [{ label, count }], sample?, sampleOf?, noun?, adjustable? }` – the total goes on Approve and Deny",
+     "readonly": false
+    },
+    {
+     "name": "reversibility",
+     "attribute": "reversibility",
+     "type": "ApprovalReversibility | undefined",
+     "default": "undefined",
+     "description": "Whether it can be undone: a tag beside the risk badge and a line in the card",
+     "readonly": false
+    },
+    {
+     "name": "reversibilityNote",
+     "attribute": "reversibility-note",
+     "type": "string | undefined",
+     "default": "undefined",
+     "description": "The reversibility line's words, in place of the default for the kind",
+     "readonly": false
+    },
+    {
+     "name": "payment",
+     "attribute": null,
+     "type": "ApprovalPayment | undefined",
+     "default": "undefined",
+     "description": "A purchase the action makes, shown as a receipt: `{ merchant, items: [{ label, amount }], currency, total?, card? }`",
+     "readonly": false
+    },
+    {
+     "name": "executeIn",
+     "attribute": "execute-in",
+     "type": "number | undefined",
+     "default": "undefined",
+     "description": "Milliseconds between Approve and the action running: the row shows \"Runs in 10s · Cancel\", then tc-execute fires",
+     "readonly": false
+    },
+    {
+     "name": "extrasLabels",
+     "attribute": null,
+     "type": "Partial<ApprovalExtrasLabels>",
+     "default": "{}",
+     "description": "The words of the blast radius, reversibility, payment and delayed run, merged over defaultApprovalExtrasLabels",
      "readonly": false
     },
     {
@@ -476,14 +524,6 @@
      "default": null,
      "description": "Some argument differs from `args`",
      "readonly": true
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     },
     {
      "name": "hideIcon",
@@ -550,6 +590,24 @@
      "cancelable": false
     },
     {
+     "name": "tc-scope-adjust",
+     "detail": "",
+     "description": "\"Adjust scope\" was pressed; detail `{ groups, total }: ApprovalScopeAdjust`. Cancelable: unless prevented, with `allowChanges` the note opens to say how",
+     "cancelable": true
+    },
+    {
+     "name": "tc-execute",
+     "detail": "",
+     "description": "With `executeIn`: the delay after Approve ran out and the action should run, once; detail: null",
+     "cancelable": false
+    },
+    {
+     "name": "tc-cancel",
+     "detail": "",
+     "description": "With `executeIn`: Cancel was pressed before it ran; detail `{ left }: ApprovalRunCancel`. Cancelable: unless prevented, the status goes back to \"pending\"",
+     "cancelable": true
+    },
+    {
      "name": "tc-requests-change",
      "detail": "",
      "description": "With `requests`: the top request was decided; detail `{ requests, request, status, note?, args?, edited? }: ApprovalRequestsChange`. Cancelable: preventDefault() keeps `requests` (controlled use)",
@@ -562,80 +620,38 @@
    "cssProperties": [
     {
      "name": "--tc-approval-card-primary-kbd-fg",
-     "value": "light-dark(rgba(255, 255, 255, 0.72), rgba(25, 25, 27, 0.72))",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(rgba(255, 255, 255, 0.72), rgba(25, 25, 27, 0.72))"
     },
     {
      "name": "--tc-approval-card-spin",
-     "value": "800ms",
-     "looks": [
-      "both"
-     ]
+     "value": "800ms"
     },
     {
      "name": "--tc-approval-card-code-max",
-     "value": "220px",
-     "looks": [
-      "both"
-     ]
+     "value": "220px"
     }
    ],
    "tokens": [
-    "--tc-action-ghost-bg-hover",
-    "--tc-action-ghost-fg",
-    "--tc-action-primary-bg",
-    "--tc-action-primary-bg-active",
-    "--tc-action-primary-bg-hover",
-    "--tc-action-primary-fg",
-    "--tc-action-primary-shadow",
-    "--tc-action-secondary-bg",
-    "--tc-action-secondary-fg",
-    "--tc-action-secondary-shadow",
-    "--tc-action-secondary-shadow-hover",
     "--tc-border-control",
     "--tc-border-control-hover",
-    "--tc-border-default",
     "--tc-card-radius",
     "--tc-card-shadow",
-    "--tc-control-font-size",
-    "--tc-control-font-weight",
-    "--tc-control-h-md",
-    "--tc-control-h-sm",
-    "--tc-control-px-md",
-    "--tc-control-radius-md",
-    "--tc-control-radius-sm",
     "--tc-divider",
     "--tc-duration-fast",
     "--tc-duration-instant",
     "--tc-duration-moderate",
-    "--tc-duration-quick",
-    "--tc-duration-shimmer",
     "--tc-duration-slow",
     "--tc-duration-slower",
     "--tc-duration-slowest",
     "--tc-ease-move",
     "--tc-ease-standard",
     "--tc-fill-default",
-    "--tc-fill-subtle",
     "--tc-focus-outline",
     "--tc-focus-ring-offset",
-    "--tc-focus-ring-width",
     "--tc-font-sans",
     "--tc-font-size-md",
     "--tc-font-size-sm",
-    "--tc-font-weight-medium",
     "--tc-hairline",
-    "--tc-kbd-bg",
-    "--tc-kbd-fg",
-    "--tc-kbd-font-size",
-    "--tc-kbd-font-weight",
-    "--tc-kbd-h",
-    "--tc-kbd-on-inverse-bg",
-    "--tc-kbd-px",
-    "--tc-kbd-radius",
-    "--tc-kbd-shadow",
     "--tc-line-height-none",
     "--tc-line-height-snug",
     "--tc-line-height-tight",
@@ -644,7 +660,6 @@
     "--tc-pill-h-lg",
     "--tc-pill-px-lg",
     "--tc-pill-radius",
-    "--tc-radius-lg",
     "--tc-radius-xs",
     "--tc-space-0-5",
     "--tc-space-1",
@@ -656,8 +671,6 @@
     "--tc-space-4",
     "--tc-status-danger-bg",
     "--tc-status-danger-fg",
-    "--tc-status-success-bg",
-    "--tc-status-success-fg",
     "--tc-status-warning-bg",
     "--tc-status-warning-fg",
     "--tc-surface-control",
@@ -817,6 +830,24 @@
      "type": "(evidence: ApprovalEvidence, index: number) => void",
      "optional": true,
      "description": "Called when an evidence chip without `href` is pressed"
+    },
+    {
+     "name": "onScopeAdjust",
+     "type": "(change: ApprovalScopeAdjust) => boolean | void",
+     "optional": true,
+     "description": "With `blastRadius`: called when \"Adjust scope\" is pressed. Return true to handle it yourself; otherwise, with\n`allowChanges`, the card opens \"Ask for changes\" to say how"
+    },
+    {
+     "name": "onExecute",
+     "type": "() => void",
+     "optional": true,
+     "description": "With `executeIn`: called once when the delay after Approve runs out – run the action now"
+    },
+    {
+     "name": "onRunCancel",
+     "type": "(change: ApprovalRunCancel) => void",
+     "optional": true,
+     "description": "With `executeIn`: called when Cancel is pressed before it runs (the status goes back to \"pending\")"
     }
    ],
    "hides": [
@@ -842,6 +873,9 @@
     "tc-scope-change": null,
     "tc-revoke": "onRevoke",
     "tc-grant-expire": "onGrantExpire",
+    "tc-scope-adjust": "onScopeAdjust",
+    "tc-execute": "onExecute",
+    "tc-cancel": "onRunCancel",
     "tc-requests-change": "onRequestsChange"
    }
   }
@@ -870,7 +904,10 @@
     "args",
     "argsSchema",
     "requests",
-    "stackLabels"
+    "stackLabels",
+    "blastRadius",
+    "payment",
+    "extrasLabels"
    ],
    "attributes": [
     {
@@ -1042,6 +1079,18 @@
      "attribute": "locale"
     },
     {
+     "name": "reversibility",
+     "attribute": "reversibility"
+    },
+    {
+     "name": "reversibilityNote",
+     "attribute": "reversibility-note"
+    },
+    {
+     "name": "executeIn",
+     "attribute": "execute-in"
+    },
+    {
      "name": "hideIcon",
      "attribute": "hide-icon"
     }
@@ -1082,6 +1131,18 @@
     {
      "name": "tc-grant-expire",
      "cancelable": false
+    },
+    {
+     "name": "tc-scope-adjust",
+     "cancelable": true
+    },
+    {
+     "name": "tc-execute",
+     "cancelable": false
+    },
+    {
+     "name": "tc-cancel",
+     "cancelable": true
     },
     {
      "name": "tc-requests-change",
@@ -1187,7 +1248,8 @@
     "via": [
      "itself",
      "internal/approval-parts",
-     "internal/approval-stack"
+     "internal/approval-stack",
+     "internal/approval-extras"
     ]
    },
    {
@@ -1225,6 +1287,7 @@
      "itself",
      "internal/approval-parts",
      "internal/approval-stack",
+     "internal/approval-extras",
      "internal/kit"
     ]
    },
@@ -1258,9 +1321,6 @@
     "progressive": false,
     "why": "Every rule is keyed on :where() so the page can override it.",
     "via": [
-     "itself",
-     "internal/approval-parts",
-     "internal/approval-stack",
      "internal/base",
      "tokens.css"
     ]
@@ -1313,6 +1373,7 @@
     "without": "In a forced-colours mode the browser's own adjustments apply, without the components' fixes.",
     "via": [
      "internal/approval-parts",
+     "internal/approval-extras",
      "internal/card-head",
      "internal/kit",
      "tokens.css"
@@ -1340,7 +1401,8 @@
  "runtime": {
   "timers": [
    "setInterval, cleared",
-   "setTimeout"
+   "setTimeout",
+   "setTimeout (internal/approval-extras)"
   ],
   "frames": [],
   "animations": 2,
@@ -1362,14 +1424,14 @@
     "itself"
    ],
    "reducedMotion": [
-    "CSS",
+    "CSS (internal/approval-extras)",
     "CSS (internal/kit › kitCss)"
    ]
   },
   "windowed": false
  },
  "size": {
-  "min": 100678,
-  "gzip": 27712
+  "min": 107712,
+  "gzip": 29922
  }
 }

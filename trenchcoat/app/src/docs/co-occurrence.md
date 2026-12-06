@@ -35,10 +35,9 @@ events themselves, grouped by source.
 5. **Strength** `.ui-coc__strength` – Always together, Frequent or Occasional, in words and bars
 6. **Shared events** `.ui-coc__detail` – an open row's events, grouped by source
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it and a bold picked sort. Clean is one
-white card with the header as its first row. The rows, strengths and shared events are the same in both.
+One white card with the header as its first row.
 
 ## Keyboard
 

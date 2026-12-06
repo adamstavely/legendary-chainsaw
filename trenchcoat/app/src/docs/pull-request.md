@@ -38,10 +38,10 @@ Nothing here talks to a server. Every button is an event, and the page changes t
 9. **Reason** `.ui-prq__reason` – why Merge can't be pressed
 10. **Empty** `.ui-prq__empty` – no pull request, and Create pull request
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row.
-`bare` drops the tray and card, for a place that already has one. On a very narrow card the merge method and Merge stack.
+One white card with the header as its first row. `bare` drops the card, for a place that already has one. On a very
+narrow card the merge method and Merge stack.
 
 ## Keyboard
 

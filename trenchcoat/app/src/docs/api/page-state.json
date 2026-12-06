@@ -30,6 +30,22 @@
      "readonly": false
     },
     {
+     "name": "action",
+     "attribute": null,
+     "type": "PageStateAction | undefined",
+     "default": "undefined",
+     "description": "The main call to action under the drawing (\"Retry\", \"Sign in again\"): a primary button, or a link with `href`",
+     "readonly": false
+    },
+    {
+     "name": "secondaryAction",
+     "attribute": null,
+     "type": "PageStateAction | undefined",
+     "default": "undefined",
+     "description": "A second, quieter call to action beside the main one (\"Check the status page\")",
+     "readonly": false
+    },
+    {
      "name": "words",
      "attribute": null,
      "type": "string",
@@ -38,15 +54,22 @@
      "readonly": true
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
+     "name": "hasActions",
+     "attribute": null,
+     "type": "boolean",
+     "default": null,
+     "description": "Whether there's a call to action: the drawing then names itself, so the buttons stay reachable",
+     "readonly": true
     }
    ],
-   "events": [],
+   "events": [
+    {
+     "name": "tc-action",
+     "detail": "",
+     "description": "A call to action was pressed ({ id, action }: PageStateActionEvent); cancelable – prevented, a link isn't followed",
+     "cancelable": true
+    }
+   ],
    "slots": [],
    "methods": [],
    "ui": "pgs",
@@ -75,7 +98,9 @@
    "exported": false,
    "props": [],
    "hides": [],
-   "events": {}
+   "events": {
+    "tc-action": "onTcAction"
+   }
   }
  ],
  "changelog": [],
@@ -84,7 +109,10 @@
    "tag": "tc-page-state",
    "className": "TcPageState",
    "module": "@adamstavely/trenchcoat/page-state",
-   "data": [],
+   "data": [
+    "action",
+    "secondaryAction"
+   ],
    "attributes": [
     {
      "name": "status",
@@ -99,7 +127,12 @@
      "attribute": "label"
     }
    ],
-   "events": [],
+   "events": [
+    {
+     "name": "tc-action",
+     "cancelable": true
+    }
+   ],
    "controlled": [],
    "form": null,
    "slots": []
@@ -180,7 +213,8 @@
     "progressive": false,
     "why": "Focus rings for keyboard users.",
     "via": [
-     "internal/kit"
+     "internal/kit",
+     "internal/page-state-actions"
     ]
    },
    {
@@ -196,7 +230,8 @@
     },
     "progressive": false,
     "via": [
-     "itself"
+     "itself",
+     "internal/page-state-actions"
     ]
    },
    {
@@ -212,7 +247,8 @@
     },
     "progressive": false,
     "via": [
-     "itself"
+     "itself",
+     "internal/page-state-actions"
     ]
    },
    {
@@ -284,6 +320,7 @@
      "itself",
      "internal/card-head",
      "internal/kit",
+     "internal/page-state-actions",
      "tokens.css"
     ]
    }
@@ -296,7 +333,8 @@
   "observers": [
    "MutationObserver (internal/base › TcElement)",
    "MutationObserver (internal/controllers › AriaForwardController)",
-   "IntersectionObserver (internal/controllers › OnScreenController)"
+   "IntersectionObserver (internal/controllers › OnScreenController)",
+   "MutationObserver (internal/page-state-actions › watchSlotted)"
   ],
   "clock": [],
   "listeners": [
@@ -312,13 +350,14 @@
    ],
    "reducedMotion": [
     "CSS",
-    "CSS (internal/kit › kitCss)"
+    "CSS (internal/kit › kitCss)",
+    "CSS (internal/page-state-actions › pageStateActionsCss)"
    ]
   },
   "windowed": false
  },
  "size": {
-  "min": 33556,
-  "gzip": 9379
+  "min": 35995,
+  "gzip": 9897
  }
 }

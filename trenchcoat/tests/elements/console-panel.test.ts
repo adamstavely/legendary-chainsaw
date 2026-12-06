@@ -1,6 +1,6 @@
 /*
  * <tc-console-panel> in real browsers: rows and marks, counts, level chips, the text filter, Clear, stacks folding, the
- * keyboard, empty states, the React wrapper and axe in both looks and both themes.
+ * keyboard, empty states, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -22,7 +22,7 @@ const ENTRIES: ConsoleEntry[] = [
   { id: "d", level: "error", message: "Cannot read properties of undefined", source: "panel.js:142", stack: ["at render (panel.js:142:31)", "at mount (app.js:91:9)"] },
   { id: "e", level: "debug", message: "Router ready" },
 ];
-const make = (look: "standard" | "clean" = "standard", entries: ConsoleEntry[] = ENTRIES) => fixture<TcConsolePanel>(html`<tc-console-panel look=${look} .entries=${entries}></tc-console-panel>`);
+const make = (entries: ConsoleEntry[] = ENTRIES) => fixture<TcConsolePanel>(html`<tc-console-panel .entries=${entries}></tc-console-panel>`);
 const entries = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-dcon__entry")];
 const messages = (el: Element) => [...el.querySelectorAll(".ui-dcon__message")].map((m) => m.textContent);
 const chip = (el: Element, level: string) => el.querySelector<HTMLElement>(`.ui-dcon__chip[data-level="${level}"]`)!;
@@ -33,22 +33,20 @@ const key = async (el: TcConsolePanel, k: string, target: Element = document.act
 };
 
 describe("tc-console-panel", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: rows in order with level words, counts, sources, one tab stop`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("dcon");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector('[role="tree"]')!.getAttribute("aria-label")).toBe("Console");
-      expect(messages(el)).toEqual(["Info: Portal 4.12.0", "Warning: 'unload' is deprecated", "Log: Loaded 24 applications", "Error: Cannot read properties of undefined", "Debug: Router ready"]);
-      expect(el.querySelectorAll('.ui-dcon__row[tabindex="0"]')).toHaveLength(1);
-      expect(entries(el)[2].querySelector(".ui-dcon__count")!.textContent).toBe("3 times");
-      expect(entries(el)[1].querySelector(".ui-dcon__source")!.textContent).toBe("session.js:31");
-      expect(entries(el)[3].getAttribute("aria-expanded")).toBe("false");
-      expect(entries(el)[0].hasAttribute("aria-expanded")).toBe(false);
-      expect([...el.querySelectorAll(".ui-dcon__total")].map((t) => t.textContent!.trim())).toEqual(["1 Errors", "1 Warnings"]);
-      await expect.poll(() => el.querySelector('[role="status"]')!.textContent).toBe("5 messages");
-    });
-  }
+  test(`rows in order with level words, counts, sources, one tab stop`, async () => {
+    const el = await make();
+    expect(el.dataset.ui).toBe("dcon");
+    expect(el.dataset.tc).toBe("");
+    expect(el.querySelector('[role="tree"]')!.getAttribute("aria-label")).toBe("Console");
+    expect(messages(el)).toEqual(["Info: Portal 4.12.0", "Warning: 'unload' is deprecated", "Log: Loaded 24 applications", "Error: Cannot read properties of undefined", "Debug: Router ready"]);
+    expect(el.querySelectorAll('.ui-dcon__row[tabindex="0"]')).toHaveLength(1);
+    expect(entries(el)[2].querySelector(".ui-dcon__count")!.textContent).toBe("3 times");
+    expect(entries(el)[1].querySelector(".ui-dcon__source")!.textContent).toBe("session.js:31");
+    expect(entries(el)[3].getAttribute("aria-expanded")).toBe("false");
+    expect(entries(el)[0].hasAttribute("aria-expanded")).toBe(false);
+    expect([...el.querySelectorAll(".ui-dcon__total")].map((t) => t.textContent!.trim())).toEqual(["1 Errors", "1 Warnings"]);
+    await expect.poll(() => el.querySelector('[role="status"]')!.textContent).toBe("5 messages");
+  });
 
   test("level chips count repeats, toggle, and move with arrows; prevented stays", async () => {
     const el = await make();
@@ -146,7 +144,7 @@ describe("tc-console-panel", () => {
   });
 
   test("times format in the locale; labels rename", async () => {
-    const el = await make("standard", [{ id: "t", level: "log", message: "hi", time: new Date(2026, 0, 2, 9, 4, 5, 67).getTime() }]);
+    const el = await make([{ id: "t", level: "log", message: "hi", time: new Date(2026, 0, 2, 9, 4, 5, 67).getTime() }]);
     el.locale = "en-GB";
     el.labels = { log: "Logbook", messages: "lines", message: "line" };
     await el.updateComplete;
@@ -205,12 +203,11 @@ describe("tc-console-panel", () => {
     await act(async () => root.unmount());
   });
 
-  for (const look of ["standard", "clean"] as const)
-    for (const theme of ["light", "dark"] as const)
-      test(`axe: ${look} ${theme}`, async () => {
+  for (const theme of ["light", "dark"] as const)
+      test(`axe: ${theme}`, async () => {
         document.documentElement.classList.toggle("dark", theme === "dark");
         document.documentElement.style.colorScheme = theme;
-        const el = await make(look);
+        const el = await make();
         el.expanded = ["d"];
         await finish(el.parentElement!);
         const r = await axe.run(el);

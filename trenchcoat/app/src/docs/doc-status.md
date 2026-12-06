@@ -77,10 +77,11 @@ It replaces the eleven illustrations that were each one of these – `released`,
 3. **Mark** `.ui-dst-badge` – the round badge, with the status drawn on it in ink (for `malware-blocked`, a shield `.ui-dst-shield` in front of the file instead; for `preview-unavailable`, a smaller badge over a dashed outline `.ui-dst-ghost`)
 4. **Words** `.ui-dst-caption` – where it stands
 
-## Looks
+## Appearance
 
-One look. Colours follow the page theme through `light-dark()`, with a `.dark` class, `data-theme`, `data-tc-theme` or
-the system setting, and each status has its own badge colour. It has no background of its own, so it takes on whatever it sits on.
+Colours follow the page theme through `light-dark()`, with a `.dark` class, `data-theme`, `data-tc-theme` or the
+system setting, and each status has its own badge colour. It has no background of its own, so it takes on whatever it
+sits on.
 
 ## Keyboard
 

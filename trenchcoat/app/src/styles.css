@@ -159,7 +159,7 @@ section:not(.stage *) + section:not(.stage *) { margin-top: 36px; }
 .card.layout-wide,
 .card.layout-screen { grid-column: 1 / -1; }
 .stage-wide { max-height: 900px; }
-.stage-wide > *, .stage-wide > tc-look-provider > * { width: 100%; }  /* the provider is display: contents, so its child is the one to stretch */
+.stage-wide > * { width: 100%; }
 .stage-screen,
 .stage-screen.tall {
   height: 820px;
@@ -413,8 +413,7 @@ section:not(.stage *) + section:not(.stage *) { margin-top: 36px; }
 .docs-example-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
 .docs-example-bar .ghost.on { background: #eef2ff; color: #4338ca; }
 .docs-example-stage { position: relative; }
-.docs-example-inner[data-narrow] .stage > :not(tc-look-provider),
-.docs-example-inner[data-narrow] .stage > tc-look-provider > * { width: var(--docs-w); max-width: var(--docs-w) !important; }  /* the provider has no box of its own; !important beats a demo's inline maxWidth, so the narrow preview is always that narrow */
+.docs-example-inner[data-narrow] .stage > * { width: var(--docs-w); max-width: var(--docs-w) !important; }  /* !important beats a demo's inline maxWidth, so the narrow preview is always that narrow */
 .cardhead.slim { padding: 6px 10px; border-bottom: 1px solid var(--line); }
 .docs-pin-box { position: absolute; z-index: 5; border: 1.5px dashed #6366f1; border-radius: 6px; pointer-events: none; }
 .docs-pin-box .docs-pin { position: absolute; top: -10px; left: -10px; }

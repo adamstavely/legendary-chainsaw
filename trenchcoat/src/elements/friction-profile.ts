@@ -26,8 +26,7 @@ import type { SegmentOption, SegmentValueChange } from "./segmented-control";
  * Keyboard: the switch is a radio group – arrow keys, Home and End move between modes and preview each; Tab moves on
  * to the reason and end time (in deadline mode), Keep and Apply. Escape anywhere in the card drops the preview and
  * returns to the mode in force.
- * Standard: the header on the gray tray, the white card, the actions on the tray below; the switch is a tray.
- * Clean: one white card, the actions as its last row under a hairline; the switch is separate chips.
+ * One white card, the actions as its last row under a hairline; the switch is separate chips.
  */
 
 export type FrictionState = "on" | "shortened" | "deferred" | "tightened" | "off";
@@ -250,7 +249,6 @@ export class TcFrictionProfile extends TcElement {
     const previewing = this.shown !== this.mode;
     return html`<div class="ui-frp__modes">
       <tc-segmented-control
-        look=${this.resolvedLook}
         class="ui-frp__seg"
         full-width
         aria-label="Mode"
@@ -395,8 +393,6 @@ export class TcFrictionProfile extends TcElement {
 
   protected override render() {
     const current = this.modeOf(this.mode);
-    // The header (.tc-head): on the tray in Standard, the card's first row in Clean
-    const clean = this.resolvedLook === "clean";
     const head = cardHead({
       icon: headIcon,
       title: this.heading,
@@ -405,13 +401,11 @@ export class TcFrictionProfile extends TcElement {
       aside: html`<span class="ui-frp__pill" data-tone=${current?.tone ?? "neutral"}>${current?.label ?? this.mode}</span>`,
     });
     return html`
-      ${clean ? nothing : head}
       <div class="ui-frp__card">
-        ${clean ? head : nothing}
+        ${head}
         <div class="ui-frp__inner">${this.renderSwitch()}${this.renderDiff()}${this.renderSafeguards()}${this.renderFields()}</div>
-        ${clean ? this.renderFoot() : nothing}
+        ${this.renderFoot()}
       </div>
-      ${clean ? nothing : this.renderFoot()}
       <p class="ui-frp__sr" role="status">${this.message}</p>
     `;
   }
@@ -433,9 +427,7 @@ export class TcFrictionProfile extends TcElement {
   text-align: left;
   -webkit-font-smoothing: antialiased;
 }
-/* Standard: the gray tray around a white card · Clean: one white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="frp"] { padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); line-height: var(--tc-line-height-snug); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="frp"] { border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); color: var(--tc-text-primary); }
+[data-ui="frp"] { border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); color: var(--tc-text-primary); }
 [data-ui="frp"] *, [data-ui="frp"] *::before, [data-ui="frp"] *::after { box-sizing: border-box; }
 :where([data-ui="frp"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 :where([data-ui="frp"]) :is(p, ul) { margin: 0; padding: 0; }
@@ -444,12 +436,11 @@ export class TcFrictionProfile extends TcElement {
 [data-ui="frp"] b { font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); }
 .ui-frp__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ui-frp__glyph { display: block; flex: none; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *) .ui-frp__glyph { stroke-width: 1.6; }
+.ui-frp__glyph { stroke-width: 1.6; }
 /* The card */
 .ui-frp__card { min-width: 0; border-radius: var(--tc-card-radius); }
-:where([data-look="standard"], [data-look="standard"] *).ui-frp__card { background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-frp__inner { display: grid; gap: var(--tc-space-3-5); padding: var(--tc-space-4); }
-:where([data-look="clean"], [data-look="clean"] *).ui-frp__inner { padding-top: var(--tc-space-1); }
+.ui-frp__inner { padding-top: var(--tc-space-1); }
 /* The mode in force, at the header's right */
 .ui-frp__pill { display: inline-flex; flex: none; align-items: center; height: var(--tc-pill-h-lg); padding: 0 var(--tc-pill-px-lg); border-radius: var(--tc-pill-radius); background: var(--tc-fill-default); font-size: var(--tc-pill-font-size-lg); font-weight: var(--tc-pill-font-weight); line-height: var(--tc-line-height-tight); color: var(--tc-text-secondary); white-space: nowrap; transition: background-color var(--tc-duration-moderate) var(--tc-ease-standard), color var(--tc-duration-moderate) var(--tc-ease-standard); }
 .ui-frp__pill[data-tone="info"] { background: var(--tc-status-info-bg); color: var(--tc-status-info-fg); }
@@ -461,8 +452,7 @@ export class TcFrictionProfile extends TcElement {
 .ui-frp__tag { display: inline-flex; align-items: center; vertical-align: baseline; height: var(--tc-pill-h); margin-right: var(--tc-space-1-5); padding: 0 var(--tc-pill-px); border-radius: var(--tc-pill-radius); background: var(--tc-accent-subtle); font-size: var(--tc-pill-font-size); font-weight: var(--tc-pill-font-weight); color: var(--tc-accent-text); white-space: nowrap; animation: ui-frp-in var(--tc-duration-base) var(--tc-ease-move) both; }
 /* The diff against the mode in force */
 .ui-frp__diff { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-1) var(--tc-space-2); padding: var(--tc-space-2) var(--tc-space-3); background: var(--tc-surface-well); font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); animation: ui-frp-in var(--tc-duration-base) var(--tc-ease-move) both; }
-:where([data-look="standard"], [data-look="standard"] *).ui-frp__diff { border-radius: var(--tc-radius-lg); }
-:where([data-look="clean"], [data-look="clean"] *).ui-frp__diff { border-radius: var(--tc-radius-md); background: var(--tc-fill-subtle); }
+.ui-frp__diff { border-radius: var(--tc-radius-md); background: var(--tc-fill-subtle); }
 .ui-frp__count { font-weight: var(--tc-font-weight-medium); color: var(--tc-text-secondary); font-variant-numeric: tabular-nums; }
 .ui-frp__count + .ui-frp__count::before { content: "·"; margin-right: var(--tc-space-2); font-weight: var(--tc-font-weight-regular); color: var(--tc-text-disabled); }
 .ui-frp__count[data-kind="eased"] { color: var(--tc-tone-amber-fg); }
@@ -499,10 +489,9 @@ export class TcFrictionProfile extends TcElement {
 .ui-frp__field:focus { box-shadow: var(--tc-field-shadow-focus); }
 .ui-frp__field[aria-invalid="true"] { box-shadow: var(--tc-field-shadow-invalid); }
 .ui-frp__err { grid-column: 2; font-size: var(--tc-font-size-sm); color: var(--tc-status-danger-fg); }
-/* The status and the actions: on the tray below the card (Standard), the card's last row (Clean) */
+/* The status and the actions: the card's last row */
 .ui-frp__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--tc-space-2) var(--tc-space-3); min-height: 44px; font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); }
-:where([data-look="standard"], [data-look="standard"] *).ui-frp__foot { padding: var(--tc-space-1-5) var(--tc-space-0-5) var(--tc-space-0-5) var(--tc-space-3); }
-:where([data-look="clean"], [data-look="clean"] *).ui-frp__foot { padding: var(--tc-space-2) var(--tc-space-2) var(--tc-space-2) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); line-height: var(--tc-line-height-tight); }
+.ui-frp__foot { padding: var(--tc-space-2) var(--tc-space-2) var(--tc-space-2) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); line-height: var(--tc-line-height-tight); }
 .ui-frp__status { display: flex; flex: 1 1 auto; align-items: center; gap: var(--tc-space-2); min-width: 0; }
 .ui-frp__status > span { min-width: 0; overflow-wrap: anywhere; }
 .ui-frp__detail { color: var(--tc-text-muted); }
@@ -518,7 +507,7 @@ export class TcFrictionProfile extends TcElement {
 /* Narrow: tighter gutters; a changed row's states drop under its label */
 @container (max-width: 400px) {
   .ui-frp__inner { padding: var(--tc-space-3-5); }
-  :where([data-look="clean"], [data-look="clean"] *).ui-frp__foot { padding-left: var(--tc-space-3-5); }
+  .ui-frp__foot { padding-left: var(--tc-space-3-5); }
   .ui-frp__item[data-change] { grid-template-columns: minmax(0, 1fr); }
   .ui-frp__item[data-change] .ui-frp__states { justify-self: start; }
   .ui-frp__item[data-change]::before { left: calc(var(--tc-space-2) * -1); }

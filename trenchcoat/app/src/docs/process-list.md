@@ -35,10 +35,10 @@ plain data, listens for the actions and passes the new statuses.
 9. **Buttons** `.ui-rproc__act` – Stop or Start, Restart and View output
 10. **Count** `.ui-rproc__count` – how many are running, beside Stop all in the header
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row.
-`bare` drops the tray and card. A page can set `--tc-rproc-meter`, the CPU meter's width.
+One white card with the header as its first row. `bare` drops the card. A page can set `--tc-rproc-meter`, the CPU
+meter's width.
 
 Below about 34rem the meters hide and the buttons show only their icons; below about 26rem the command hides too and
 the buttons move under the name.

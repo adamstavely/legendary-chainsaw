@@ -25,9 +25,10 @@ Wraps a text input and adds a clear button that shows while the input has text. 
 2. **Clear button** `.ui-dclr__clear` – the ×, shown while there's text
 3. **Ghost** `.ui-dclr__ghost` – the copy of the text that dissolves, made of `.ui-dclr__letter`s
 
-## Looks
+## Appearance
 
-No look of its own: the input keeps the page's styles, with room at its end for the button. A page can set `--tc-dissolve-clear-button` (the button's size) and `--tc-dissolve-clear-room` (the input's end padding).
+The input keeps the page's styles, with room at its end for the button. A page can set `--tc-dissolve-clear-button`
+(the button's size) and `--tc-dissolve-clear-room` (the input's end padding).
 
 ## Keyboard
 

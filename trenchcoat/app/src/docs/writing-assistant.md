@@ -37,12 +37,10 @@ attachments, apps, project or approval).
 4. **Messages** `.ui-wa__messages` – the conversation; the newest reply streams in
 5. **Composer** `tc-chat-composer` – the message box, its voice input and Send
 
-## Looks
+## Appearance
 
-Standard puts the header on a gray tray above a white panel: a large greeting over a strong pink-violet-blue glow, the
-suggestions on their own tray, the composer's card at the bottom, and three dots while a reply is on its way. Clean is
-a quieter white card with a hairline under the header; the greeting is smaller, the glow fainter, and a shimmering
-“Writing…” replaces the dots. The suggestions and the composer follow the card's look.
+A quiet white card with a hairline under the header; a small greeting over a faint glow, the suggestions, the
+composer's card at the bottom, and a shimmering “Writing…” while a reply is on its way.
 
 ## Keyboard
 

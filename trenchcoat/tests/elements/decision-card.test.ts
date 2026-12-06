@@ -2,7 +2,7 @@
  * <tc-decision-card> in real browsers: the header with the agent and how long it waited, numbered options with one
  * recommended (focused first, never picked), 1–9 and the arrow keys, Something else, Send with nothing picked, the
  * receipt with Undo, Approve / Decline with a reason, ⌘ Enter and Escape, the queue, the React wrapper and axe in both
- * looks and both themes.
+ * themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -62,13 +62,10 @@ const active = () => document.activeElement as HTMLElement;
 const status = (el: Element) => el.querySelector('[role="status"]')!.textContent;
 
 describe("tc-decision-card", () => {
-  test("the host is the root in both looks; Clean puts the buttons inside the card", async () => {
-    const el = await card({ look: "standard" });
+  test("the host is the root; the buttons sit inside the card", async () => {
+    const el = await card({});
     expect(el.dataset.ui).toBe("dcd");
-    expect(el.dataset.look).toBe("standard");
-    expect(el.querySelector(".ui-dcd__form > .ui-dcd__foot")).not.toBeNull();
-    el.look = "clean";
-    await settle();
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector(".ui-dcd__card > .ui-dcd__foot")).not.toBeNull();
   });
 
@@ -327,8 +324,8 @@ describe("tc-decision-card", () => {
       { id: "treemap", label: "Treemap", image: "javascript:alert(1)" },
       { id: "donut", label: "Donut" },
     ];
-    const variants = (look = "standard") =>
-      fixture<TcDecisionCard>(html`<tc-decision-card look=${look} kind="variant" agent="Report agent" question="Which chart?" .options=${VARIANTS}></tc-decision-card>`);
+    const variants = () =>
+      fixture<TcDecisionCard>(html`<tc-decision-card kind="variant" agent="Report agent" question="Which chart?" .options=${VARIANTS}></tc-decision-card>`);
 
     test("tiles: an image with its alt, a numbered blank tile without one or with an unsafe link", async () => {
       const el = await variants();
@@ -380,12 +377,11 @@ describe("tc-decision-card", () => {
       await act(async () => root.unmount());
     });
 
-    for (const look of ["standard", "clean"] as const)
-      for (const theme of ["light", "dark"] as const)
-        test(`axe: tiles – ${look}, ${theme}`, async () => {
+    for (const theme of ["light", "dark"] as const)
+        test(`axe: tiles – clean, ${theme}`, async () => {
           const wrap = await fixture(
             html`<div data-tc-theme=${theme} style="padding: 16px; background: ${theme === "dark" ? "#0e0e10" : "#fff"}">
-              <tc-decision-card look=${look} kind="variant" agent="Report agent" question="Which chart?" .options=${VARIANTS} allow-other value="treemap"></tc-decision-card>
+              <tc-decision-card kind="variant" agent="Report agent" question="Which chart?" .options=${VARIANTS} allow-other value="treemap"></tc-decision-card>
             </div>`,
           );
           await finish(wrap);
@@ -394,23 +390,21 @@ describe("tc-decision-card", () => {
         });
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    for (const theme of ["light", "dark"] as const) {
-      test(`axe: no violations – ${look}, ${theme}`, async () => {
-        const wrap = await fixture(
-          html`<div data-tc-theme=${theme} style="padding: 16px; background: ${theme === "dark" ? "#0e0e10" : "#fff"}">
-            <tc-decision-card look=${look} agent="Records agent" question="Which file?" context="Both share a tax ID." .options=${OPTIONS} allow-other .queue=${3} .since=${NOW - 60_000} .now=${NOW} value="other"></tc-decision-card>
-            <tc-decision-card look=${look} kind="approve" agent="Report agent" question="Publish it?"></tc-decision-card>
-            <tc-decision-card look=${look} agent="Records agent" question="Which file?" .options=${OPTIONS} sent .decision=${{ choice: "older" }}></tc-decision-card>
-          </div>`,
-        );
-        const first = wrap.querySelector("tc-decision-card")!;
-        btn(first, "Send")!.click();
-        await settle();
-        await finish(wrap);
-        const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
-        expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
-      });
-    }
+  for (const theme of ["light", "dark"] as const) {
+    test(`axe: no violations – clean, ${theme}`, async () => {
+      const wrap = await fixture(
+        html`<div data-tc-theme=${theme} style="padding: 16px; background: ${theme === "dark" ? "#0e0e10" : "#fff"}">
+          <tc-decision-card agent="Records agent" question="Which file?" context="Both share a tax ID." .options=${OPTIONS} allow-other .queue=${3} .since=${NOW - 60_000} .now=${NOW} value="other"></tc-decision-card>
+          <tc-decision-card kind="approve" agent="Report agent" question="Publish it?"></tc-decision-card>
+          <tc-decision-card agent="Records agent" question="Which file?" .options=${OPTIONS} sent .decision=${{ choice: "older" }}></tc-decision-card>
+        </div>`,
+      );
+      const first = wrap.querySelector("tc-decision-card")!;
+      btn(first, "Send")!.click();
+      await settle();
+      await finish(wrap);
+      const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
+      expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+    });
   }
 });

@@ -50,7 +50,7 @@ describe("tc-decision-table", () => {
   test("Clean card: a table of rules, conditions in words, hits with bars", async () => {
     const el = await make();
     expect(el.dataset.ui).toBe("dtab");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect([...el.querySelectorAll("thead th")].map(text)).toEqual(["Rule#", "Amount", "Category", "Outcome", "Hits"]);
     const cells = rows(el)[2].querySelectorAll(".ui-dtab__cond");
     expect(text(cells[0])).toBe("between $500 and $2,000");

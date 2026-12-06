@@ -55,13 +55,12 @@ and its value. It is the same grid underneath: the same keys, selection, events,
 11. **Clock** `.ui-heat__clock` – `layout="clock"`: a row's clock in the grid `.ui-heat__clocks`, its hours the
     segments `.ui-heat__seg`, the rings named by `.ui-heat__ring-label`, the day or the hour in `.ui-heat__centre`
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it. Clean is one white card with the header
-as its first row. The cells mix `--tc-heat-ink` (by default `--tc-chart-1`) into `--tc-heat-track`; a diverging scale
-uses `--tc-heat-ink-low` (`--tc-chart-3`) below the midpoint. `--tc-heat-cell-w`, `--tc-heat-cell-h`,
-`--tc-heat-label` and `--tc-heat-gap` size the cells, the row labels and the gaps. All can be set on the element.
-The canvas reads the same inks, resolved to real colours when it paints.
+One white card with the header as its first row. The cells mix `--tc-heat-ink` (by default `--tc-chart-1`) into
+`--tc-heat-track`; a diverging scale uses `--tc-heat-ink-low` (`--tc-chart-3`) below the midpoint. `--tc-heat-cell-w`,
+`--tc-heat-cell-h`, `--tc-heat-label` and `--tc-heat-gap` size the cells, the row labels and the gaps. All can be set
+on the element. The canvas reads the same inks, resolved to real colours when it paints.
 
 ## Keyboard
 

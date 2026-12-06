@@ -67,10 +67,6 @@ export class CoverFlow {
   @Input() set label(v: TcCoverFlow["label"]) {
     this.#el.label = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
-  @Input() set look(v: TcCoverFlow["look"]) {
-    this.#el.look = v;
-  }
   /**
    * Cancelable, when a drag, flick, key or click asks for a cover; detail: CoverFlowIndexChange ({ index })
    * Types $event; the element dispatches the event itself.

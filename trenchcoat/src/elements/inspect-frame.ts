@@ -65,7 +65,7 @@ function visibleChildren(el: Element, layers = false) {
  */
 export class TcInspectFrame extends TcElement {
   static override ui = "isp";
-  static override looks = false;
+  static override scoped = false;
 
   /** Accessible name; without it the illustration is decorative and hidden from screen readers */
   @property() accessor label = "";

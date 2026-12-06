@@ -33,11 +33,10 @@ shows what the app reports back.
 4. **Message** `.ui-mmi__message` – the text, growing with what's written
 5. **Totals** `.ui-mmi__totals` – the count, the token estimate against the budget, and why Send waits
 
-## Looks
+## Appearance
 
-Standard is a white box on a gray tray, with the totals on the tray below it, gray tiles and an ink Send button.
-Clean is one white box with hairline-outlined tiles, thinner icons, the totals between the clip and Send, and a smaller
-Send. Kind tiles are tinted per kind in both; a failed tile turns red. In a narrow container the tiles stack one per row.
+One white box with hairline-outlined tiles, thin icons, the totals between the clip and Send, and a small Send. Kind
+tiles are tinted per kind; a failed tile turns red. In a narrow container the tiles stack one per row.
 
 ## Keyboard
 

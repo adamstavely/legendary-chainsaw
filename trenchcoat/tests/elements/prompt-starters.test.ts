@@ -1,7 +1,7 @@
 /*
  * <tc-prompt-starters> in real browsers: groups and icons, the listbox keyboard (move, Enter by mode, → fills,
  * type-ahead), send and fill events, loading and empty states, focus when the list changes, the wrapper, and axe in
- * both looks and both themes.
+ * both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -38,22 +38,20 @@ const options = (el: Element) => [...el.querySelectorAll<HTMLElement>('[role="op
 const press = (target: Element, key: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }));
 const focused = () => (document.activeElement as HTMLElement).querySelector(".ui-pst__label")?.textContent;
 
-async function make(extra: { look?: string; variant?: string } = {}) {
-  return fixture<TcPromptStarters>(html`<tc-prompt-starters look=${extra.look ?? "standard"} variant=${extra.variant ?? "starters"} heading="Start with" .groups=${groups} .items=${items}></tc-prompt-starters>`);
+async function make(extra: { variant?: string } = {}) {
+  return fixture<TcPromptStarters>(html`<tc-prompt-starters variant=${extra.variant ?? "starters"} heading="Start with" .groups=${groups} .items=${items}></tc-prompt-starters>`);
 }
 
 describe("tc-prompt-starters", () => {
-  test("the host is the root in either look; a listbox named by the heading, groups named by theirs", async () => {
-    for (const look of ["standard", "clean"]) {
-      const el = await make({ look });
-      expect(el.dataset.ui).toBe("pst");
-      expect(el.dataset.look).toBe(look);
-      const list = el.querySelector('[role="listbox"]')!;
-      expect(document.getElementById(list.getAttribute("aria-labelledby")!)!.textContent).toBe("Start with");
-      const g = [...el.querySelectorAll('[role="group"]')].map((x) => document.getElementById(x.getAttribute("aria-labelledby")!)!.textContent);
-      expect(g).toEqual(["Analyse", "Write"]);
-      expect(options(el).map((o) => o.querySelector(".ui-pst__label")!.textContent)).toEqual(["Which deals are most at risk?", "Compare churn by plan", "Draft a follow-up…", "Summarise this thread"]);
-    }
+  test("the host is the root; a listbox named by the heading, groups named by theirs", async () => {
+    const el = await make({});
+    expect(el.dataset.ui).toBe("pst");
+    expect(el.dataset.tc).toBe("");
+    const list = el.querySelector('[role="listbox"]')!;
+    expect(document.getElementById(list.getAttribute("aria-labelledby")!)!.textContent).toBe("Start with");
+    const g = [...el.querySelectorAll('[role="group"]')].map((x) => document.getElementById(x.getAttribute("aria-labelledby")!)!.textContent);
+    expect(g).toEqual(["Analyse", "Write"]);
+    expect(options(el).map((o) => o.querySelector(".ui-pst__label")!.textContent)).toEqual(["Which deals are most at risk?", "Compare churn by plan", "Draft a follow-up…", "Summarise this thread"]);
   });
 
   test("icons: a group's built-in icon on a tinted tile; an item's own Element is cloned", async () => {
@@ -196,12 +194,11 @@ describe("tc-prompt-starters", () => {
   });
 
   for (const theme of ["light", "dark"] as const)
-    for (const look of ["standard", "clean"] as const)
-      test(`axe: no violations (${look}, ${theme})`, async () => {
+    test(`axe: no violations (clean, ${theme})`, async () => {
         const wrap = await fixture<HTMLElement>(html`<div data-tc-theme=${theme} style="background: var(--tc-surface-base); padding: 8px">
-          <tc-prompt-starters look=${look} heading="Start with" .groups=${groups} .items=${items}></tc-prompt-starters>
-          <tc-prompt-starters look=${look} variant="follow-ups" heading="Ask next" .items=${items}></tc-prompt-starters>
-          <tc-prompt-starters look=${look} heading="Loading" loading></tc-prompt-starters>
+          <tc-prompt-starters heading="Start with" .groups=${groups} .items=${items}></tc-prompt-starters>
+          <tc-prompt-starters variant="follow-ups" heading="Ask next" .items=${items}></tc-prompt-starters>
+          <tc-prompt-starters heading="Loading" loading></tc-prompt-starters>
         </div>`);
         wrap.querySelector<HTMLElement>('[role="option"]')!.focus();
         wrap.getAnimations({ subtree: true }).filter((a) => a.effect?.getTiming().iterations !== Infinity).forEach((a) => a.finish());

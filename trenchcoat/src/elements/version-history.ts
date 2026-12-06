@@ -6,7 +6,6 @@ import { styleMap } from "lit/directives/style-map.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { RowWindowController, ToolbarController } from "./internal/controllers";
-import type { Look } from "./internal/look";
 
 /*
  * <tc-version-history> – the versions of an agent, a prompt or a workflow, newest first, on a vertical timeline. Each
@@ -25,8 +24,7 @@ import type { Look } from "./internal/look";
  * prevented, makes the draft active and the old active version deprecated in `versions`). It is not a release
  * pipeline (tc-configuration-release-control moves a version through environments) and not a text diff
  * (tc-inline-diff): it is the record of what each version does differently.
- * Standard: the header on the gray tray above a white card, the selected version's detail on a light well. Clean: one
- * white card divided by hairlines, quieter text and thinner icons.
+ * One white card divided by hairlines, quieter text and thinner icons.
  *
  *   <tc-version-history .versions=${versions}></tc-version-history>
  */
@@ -84,8 +82,8 @@ const OVERSCAN = 16;
 const ROW_H = 56;
 let instances = 0;
 
-const icon = (look: Look, d: TemplateResult, size = 16) =>
-  html`<svg viewBox="0 0 16 16" width=${size} height=${size} class="ui-vhist__icon" stroke-width=${look === "clean" ? 1.2 : 1.5} aria-hidden="true">${d}</svg>`;
+const icon = (d: TemplateResult, size = 16) =>
+  html`<svg viewBox="0 0 16 16" width=${size} height=${size} class="ui-vhist__icon" stroke-width=${1.2} aria-hidden="true">${d}</svg>`;
 const compareIcon = svg`<path d="M5 2.5v11M11 2.5v11M2.5 5.5 5 3l2.5 2.5M8.5 10.5 11 13l2.5-2.5"></path>`;
 const restoreIcon = svg`<path d="M2.75 8a5.25 5.25 0 1 0 1.6-3.77L2.75 5.75"></path><path d="M2.75 2.75v3h3"></path>`;
 const checkIcon = svg`<path d="m3.5 8.25 3 3 6-6.5"></path>`;
@@ -452,20 +450,20 @@ export class TcVersionHistory extends TcElement {
     });
   }
 
-  private bar(look: Look) {
+  private bar() {
     const n = this.versions.length;
     const hint = this.comparing ? (this.picks.length === 2 ? "Comparing two versions" : `Pick ${2 - this.picks.length} ${this.picks.length ? "more version" : "versions"}`) : `${n} ${n === 1 ? "version" : "versions"}`;
     return html`<div class="ui-vhist__bar">
       <span class="ui-vhist__count">${hint}</span>
       ${n > 1
         ? html`<button type="button" class="ui-vhist__toggle" aria-pressed=${this.comparing ? "true" : "false"} @click=${() => this.setComparing(!this.comparing)}>
-            ${icon(look, compareIcon, 14)}${this.compareLabel}
+            ${icon(compareIcon, 14)}${this.compareLabel}
           </button>`
         : nothing}
     </div>`;
   }
 
-  private row(v: VersionEntry, i: number, look: Look, top?: number) {
+  private row(v: VersionEntry, i: number, top?: number) {
     const picked = this.picks.includes(v.id);
     const shown = this.current?.id === v.id;
     const selected = this.comparing ? picked : shown;
@@ -492,7 +490,7 @@ export class TcVersionHistory extends TcElement {
       }}
     >
       <span class="ui-vhist__rail" aria-hidden="true"><span class="ui-vhist__dot"></span></span>
-      ${this.comparing ? html`<span class="ui-vhist__check" aria-hidden="true">${picked ? icon(look, checkIcon, 12) : nothing}</span>` : nothing}
+      ${this.comparing ? html`<span class="ui-vhist__check" aria-hidden="true">${picked ? icon(checkIcon, 12) : nothing}</span>` : nothing}
       <span class="ui-vhist__row-main">
         <span class="ui-vhist__row-top">
           <span class="ui-vhist__label">${v.label}</span>
@@ -504,10 +502,10 @@ export class TcVersionHistory extends TcElement {
     </div>`;
   }
 
-  private rows(look: Look) {
+  private rows() {
     const win = this.win;
     const list = this.versions;
-    if (!win.virtual) return repeat(list, (v) => v.id, (v, i) => this.row(v, i, look));
+    if (!win.virtual) return repeat(list, (v) => v.id, (v, i) => this.row(v, i));
     // Two spacers that stay in place, the window between them; the row with the tab stop stays rendered (out of the
     // flow, where it would be) while it's outside the window, so it keeps focus
     const a = this.cursor ? (this.index.get(this.cursor) ?? -1) : -1;
@@ -515,7 +513,7 @@ export class TcVersionHistory extends TcElement {
     const h = win.rowHeight;
     const idx = [...kept, ...Array.from({ length: win.end - win.start }, (_, k) => win.start + k)].sort((x, y) => x - y);
     return html`<div class="ui-vhist__spacer" aria-hidden="true" style=${styleMap({ height: `${win.start * h}px` })}></div>
-      ${repeat(idx, (n) => list[n].id, (n) => this.row(list[n], n, look, n < win.start || n >= win.end ? n * h : undefined))}
+      ${repeat(idx, (n) => list[n].id, (n) => this.row(list[n], n, n < win.start || n >= win.end ? n * h : undefined))}
       <div class="ui-vhist__spacer" aria-hidden="true" style=${styleMap({ height: `${(list.length - win.end) * h}px` })}></div>`;
   }
 
@@ -530,7 +528,7 @@ export class TcVersionHistory extends TcElement {
     </ul>`;
   }
 
-  private detail(look: Look) {
+  private detail() {
     if (this.comparing) return this.comparison();
     const v = this.current;
     if (!v) return nothing;
@@ -546,13 +544,13 @@ export class TcVersionHistory extends TcElement {
         aria-disabled=${this.activateBlocked ? "true" : "false"}
         aria-describedby=${ifDefined(this.activateBlocked ? blockedId : undefined)}
         @click=${(e: Event) => this.ask(v, e.currentTarget as HTMLElement)}
-      >${icon(look, checkIcon, 14)}${this.activateLabel}</button>`);
+      >${icon(checkIcon, 14)}${this.activateLabel}</button>`);
     if (v.status === "deprecated" && this.canRestore)
       actions.push(html`<button type="button" class="ui-vhist__act" aria-disabled=${requested ? "true" : "false"} @click=${() => this.restore(v)}>
-        ${icon(look, restoreIcon, 14)}${requested ? "Restore requested" : this.restoreLabel}
+        ${icon(restoreIcon, 14)}${requested ? "Restore requested" : this.restoreLabel}
       </button>`);
     if (active && active.id !== v.id)
-      actions.push(html`<button type="button" class="ui-vhist__act" @click=${() => this.compareWithActive(v.id)}>${icon(look, compareIcon, 14)}${this.compareLabel} with ${active.label}</button>`);
+      actions.push(html`<button type="button" class="ui-vhist__act" @click=${() => this.compareWithActive(v.id)}>${icon(compareIcon, 14)}${this.compareLabel} with ${active.label}</button>`);
     return html`<section class="ui-vhist__detail" aria-labelledby=${`${this.uid}-dt`} data-status=${v.status}>
       <div class="ui-vhist__dt-head">
         <h4 class="ui-vhist__dt-label" id=${`${this.uid}-dt`}>${v.label}</h4>
@@ -563,9 +561,9 @@ export class TcVersionHistory extends TcElement {
       <h5 class="ui-vhist__caption">Changes</h5>
       ${this.changes(v.changes ?? [], `Changes in ${v.label}`)}
       ${v.status === "draft"
-        ? html`<p class="ui-vhist__callout">${icon(look, infoIcon, 14)}<span>${active ? `${active.label} stays active until this draft is approved.` : "Nothing is active until this draft is approved."}</span></p>`
+        ? html`<p class="ui-vhist__callout">${icon(infoIcon, 14)}<span>${active ? `${active.label} stays active until this draft is approved.` : "Nothing is active until this draft is approved."}</span></p>`
         : nothing}
-      ${requested ? html`<p class="ui-vhist__callout">${icon(look, infoIcon, 14)}<span>A new draft from ${v.label} will appear at the top.</span></p>` : nothing}
+      ${requested ? html`<p class="ui-vhist__callout">${icon(infoIcon, 14)}<span>A new draft from ${v.label} will appear at the top.</span></p>` : nothing}
       ${this.activateBlocked && v.status === "draft" ? html`<p class="ui-vhist__blocked" id=${blockedId}>${this.activateBlocked}</p>` : nothing}
       ${actions.length
         ? html`<div class="ui-vhist__acts" role="toolbar" aria-label=${`${v.label} actions`} @keydown=${this.tools.onKeyDown} @focusin=${this.tools.onFocusIn}>${actions}</div>`
@@ -598,7 +596,7 @@ export class TcVersionHistory extends TcElement {
     </section>`;
   }
 
-  private dialog(look: Look) {
+  private dialog() {
     const v = this.confirming ? this.versions.find((x) => x.id === this.confirming) : null;
     const active = this.activeVersion;
     const id = this.uid;
@@ -623,33 +621,32 @@ export class TcVersionHistory extends TcElement {
             </div>
             <div class="ui-vhist__dlg-actions">
               <button type="button" class="ui-vhist__btn ui-vhist__cancel" @click=${() => this.close()}>${this.cancelLabel}</button>
-              <button type="button" class="ui-vhist__btn ui-vhist__btn--primary ui-vhist__confirm" @click=${() => this.activate()}>${icon(look, checkIcon, 14)}${this.activateLabel}</button>
+              <button type="button" class="ui-vhist__btn ui-vhist__btn--primary ui-vhist__confirm" @click=${() => this.activate()}>${icon(checkIcon, 14)}${this.activateLabel}</button>
             </div>
           </div>`}
     </dialog>`;
   }
 
   protected override render() {
-    const look = this.resolvedLook;
     const list = this.versions;
     return html`
       ${this.head()}
       <div class="ui-vhist__card" ?data-comparing=${this.comparing}>
         ${list.length
           ? html`<div class="ui-vhist__list">
-                ${this.bar(look)}
+                ${this.bar()}
                 <div
                   class="ui-vhist__rows"
                   role="listbox"
                   aria-label=${this.comparing ? "Versions – pick two to compare" : "Versions"}
                   aria-multiselectable=${ifDefined(this.comparing ? "true" : undefined)}
                   @keydown=${this.onListKey}
-                >${this.rows(look)}</div>
+                >${this.rows()}</div>
               </div>
-              ${this.detail(look)}`
+              ${this.detail()}`
           : html`<p class="ui-vhist__empty">No versions yet – the first one appears here once it's saved.</p>`}
       </div>
-      ${this.dialog(look)}
+      ${this.dialog()}
       <span class="ui-vhist__sr" role="status">${this.said}</span>
     `;
   }
@@ -668,8 +665,7 @@ export class TcVersionHistory extends TcElement {
   text-align: left;
   -webkit-font-smoothing: antialiased;
 }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="vhist"] { padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="vhist"] { overflow: hidden; border-radius: var(--tc-radius-lg); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); font-weight: var(--tc-font-weight-regular); }
+[data-ui="vhist"] { overflow: hidden; border-radius: var(--tc-radius-lg); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); font-weight: var(--tc-font-weight-regular); }
 [data-ui="vhist"] *, [data-ui="vhist"] *::before, [data-ui="vhist"] *::after { box-sizing: border-box; }
 :where([data-ui="vhist"]) :is(h4, h5, p, ul) { margin: 0; padding: 0; }
 :where([data-ui="vhist"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -691,8 +687,7 @@ export class TcVersionHistory extends TcElement {
 
 /* ----- The card: the timeline, then the detail (beside it when there's room) ----- */
 .ui-vhist__card { display: grid; min-width: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-vhist__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-vhist__card { border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-vhist__card { border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-vhist__list { min-width: 0; }
 .ui-vhist__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--tc-space-2); min-height: 44px; padding: var(--tc-space-2) var(--tc-space-2) var(--tc-space-2) var(--tc-space-4); border-bottom: var(--tc-hairline) solid var(--tc-divider); }
 .ui-vhist__count { min-width: 0; overflow: hidden; color: var(--tc-caption-color); font-size: var(--tc-caption-font-size); font-weight: var(--tc-caption-font-weight); line-height: var(--tc-caption-line-height); letter-spacing: var(--tc-caption-tracking); text-transform: var(--tc-caption-transform); white-space: nowrap; text-overflow: ellipsis; }
@@ -714,10 +709,10 @@ export class TcVersionHistory extends TcElement {
 .ui-vhist__row[data-last] .ui-vhist__rail::before { bottom: 50%; }
 .ui-vhist__row[data-first][data-last] .ui-vhist__rail::before { display: none; }
 .ui-vhist__dot { position: absolute; top: calc(50% - 5px); left: calc(50% - 5px); width: 10px; height: 10px; border-radius: 50%; background: var(--tc-surface-on-tray); box-shadow: inset 0 0 0 1.5px var(--tc-version-history-fg); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-vhist__dot { background: var(--tc-surface-raised); }
+.ui-vhist__dot { background: var(--tc-surface-raised); }
 .ui-vhist__row[data-status="active"] .ui-vhist__dot { background: var(--tc-version-history-fg); }
 .ui-vhist__row[data-status="draft"] .ui-vhist__dot { box-shadow: inset 0 0 0 1.5px var(--tc-version-history-fg), inset 0 0 0 3px var(--tc-surface-on-tray), inset 0 0 0 5px var(--tc-version-history-fg); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-vhist__row[data-status="draft"] .ui-vhist__dot { box-shadow: inset 0 0 0 1.5px var(--tc-version-history-fg), inset 0 0 0 3px var(--tc-surface-raised), inset 0 0 0 5px var(--tc-version-history-fg); }
+.ui-vhist__row[data-status="draft"] .ui-vhist__dot { box-shadow: inset 0 0 0 1.5px var(--tc-version-history-fg), inset 0 0 0 3px var(--tc-surface-raised), inset 0 0 0 5px var(--tc-version-history-fg); }
 .ui-vhist__check { display: grid; flex: none; place-items: center; width: 16px; height: 16px; border-radius: var(--tc-radius-xs); box-shadow: inset 0 0 0 1px var(--tc-border-strong); color: var(--tc-text-on-accent); }
 .ui-vhist__row[aria-selected="true"] .ui-vhist__check { background: var(--tc-accent); box-shadow: none; }
 .ui-vhist__row-main { display: grid; flex: 1; gap: var(--tc-space-0-5); min-width: 0; }
@@ -733,12 +728,10 @@ export class TcVersionHistory extends TcElement {
 
 /* ----- The detail: the version you're on, or the comparison ----- */
 .ui-vhist__detail { display: grid; align-content: start; gap: var(--tc-space-2); min-width: 0; padding: var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); }
-:where([data-look="standard"], [data-look="standard"] *).ui-vhist__detail { background: var(--tc-surface-well); }
 .ui-vhist__dt-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-2); }
 .ui-vhist__dt-label { font-family: var(--tc-font-mono); font-size: var(--tc-title-font-size); font-weight: var(--tc-title-font-weight); line-height: var(--tc-title-line-height); color: var(--tc-title-color); }
 .ui-vhist__arrow { font-family: var(--tc-font-sans); color: var(--tc-text-muted); }
 .ui-vhist__dt-note { color: var(--tc-text-primary); line-height: var(--tc-line-height-snug); }
-:where([data-look="standard"], [data-look="standard"] *) .ui-vhist__dt-note { font-weight: var(--tc-font-weight-medium); }
 .ui-vhist__meta { color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); font-variant-numeric: tabular-nums; }
 .ui-vhist__caption { margin-top: var(--tc-space-2); color: var(--tc-caption-color); font-size: var(--tc-caption-font-size); font-weight: var(--tc-caption-font-weight); line-height: var(--tc-caption-line-height); letter-spacing: var(--tc-caption-tracking); text-transform: var(--tc-caption-transform); }
 .ui-vhist__changes { display: grid; gap: var(--tc-space-1-5); list-style: none; }
@@ -756,7 +749,7 @@ export class TcVersionHistory extends TcElement {
 @keyframes ui-vhist-spin { to { transform: rotate(1turn); } }
 .ui-vhist__acts { display: flex; flex-wrap: wrap; gap: var(--tc-space-2); margin-top: var(--tc-space-2); }
 .ui-vhist__act, .ui-vhist__btn { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); height: var(--tc-control-h-sm); padding: 0 var(--tc-control-px-sm); border-radius: var(--tc-control-radius-sm); background: var(--tc-action-secondary-bg); box-shadow: var(--tc-action-secondary-shadow); color: var(--tc-action-secondary-fg); font-size: var(--tc-control-font-size); font-weight: var(--tc-control-font-weight); white-space: nowrap; transition: box-shadow var(--tc-duration-fast) var(--tc-ease-standard), background-color var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="clean"], [data-look="clean"] *) :is(.ui-vhist__act, .ui-vhist__btn) { height: var(--tc-control-h-md); padding: 0 var(--tc-control-px-md); border-radius: var(--tc-control-radius-md); }
+:is(.ui-vhist__act, .ui-vhist__btn) { height: var(--tc-control-h-md); padding: 0 var(--tc-control-px-md); border-radius: var(--tc-control-radius-md); }
 .ui-vhist__act:hover, .ui-vhist__btn:hover { box-shadow: var(--tc-action-secondary-shadow-hover); }
 .ui-vhist__act--primary, .ui-vhist__btn--primary { background: var(--tc-action-primary-bg); box-shadow: var(--tc-action-primary-shadow, none); color: var(--tc-action-primary-fg); }
 .ui-vhist__act--primary:hover, .ui-vhist__btn--primary:hover { background: var(--tc-action-primary-bg-hover, var(--tc-action-primary-bg)); box-shadow: var(--tc-action-primary-shadow, none); }

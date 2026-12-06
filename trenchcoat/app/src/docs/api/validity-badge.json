@@ -180,14 +180,6 @@
      "default": null,
      "description": "The band as shown: `band`, else worked out from `observed`, the profile and `now`",
      "readonly": true
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -215,7 +207,6 @@
     "--tc-line-height-tight",
     "--tc-radius-badge",
     "--tc-radius-full",
-    "--tc-radius-sm",
     "--tc-radius-xs",
     "--tc-shadow-overlay",
     "--tc-space-0-5",
@@ -226,7 +217,6 @@
     "--tc-surface-raised",
     "--tc-text-disabled",
     "--tc-text-muted",
-    "--tc-text-primary",
     "--tc-text-secondary",
     "--tc-tooltip-bg",
     "--tc-tooltip-fg",
@@ -586,7 +576,7 @@
   "windowed": false
  },
  "size": {
-  "min": 29188,
-  "gzip": 9644
+  "min": 27138,
+  "gzip": 9166
  }
 }

@@ -24,8 +24,8 @@ import { tokenCountPlain as plain } from "./internal/format";
  * between their buttons, Home / End jump, Delete or Backspace removes the chip in focus, ⌘Z / Ctrl Z undoes the last
  * removal while focus is in the tray.
  *
- * Standard is a white card on a gray tray that holds the header above it and the caption and Undo below; Clean is one white card with hairline
- * shadows, the caption as its last row, quieter chips and thinner icons. The host is the group, named by the heading.
+ * One white card with hairline
+ * shadows, the caption as its last row, quiet chips and thin icons. The host is the group, named by the heading.
  */
 
 /** Paperclip: what's attached to the conversation */
@@ -54,7 +54,7 @@ export type ContextTrayItemsChangeEvent = CustomEvent<ContextTrayItemsChange>;
 const FOLD = 260;
 
 
-/* ---------- Icons: 24px paths; Standard strokes them at 1.8, Clean at 1.3 ---------- */
+/* ---------- Icons: 24px paths, stroked at 1.3 ---------- */
 
 const PATHS: Record<string, string> = {
   file: "M7 3.5h6.5l4.5 4.5v12.5H7zM13.5 3.5V8H18",
@@ -385,7 +385,6 @@ export class TcContextTray extends TcElement {
   }
 
   protected override render() {
-    const clean = this.resolvedLook === "clean";
     const list = this.shown();
     const live = list.filter((s) => !s.leaving);
     const used = this.used;
@@ -440,9 +439,8 @@ export class TcContextTray extends TcElement {
               )}
             </div>`
           : html`<p class="ui-ctt__empty">${this.emptyText}</p>`}
-        ${clean ? foot : nothing}
+        ${foot}
       </div>
-      ${clean ? nothing : foot}
     `;
   }
 
@@ -460,24 +458,15 @@ export class TcContextTray extends TcElement {
   text-align: left;
   -webkit-font-smoothing: antialiased;
 }
-/* The meter's colours per kind – override them on [data-ui="ctt"]. Standard keeps to its blues, Clean to the accent's tints */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="ctt"] {
-  --tc-context-tray-file: var(--tc-chart-1);
-  --tc-context-tray-source: var(--tc-chart-4);
-  --tc-context-tray-mention: var(--tc-chart-5);
-  --tc-context-tray-other: var(--tc-chart-2);
-  --tc-context-tray-reserved: var(--tc-chart-neutral);
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="ctt"] {
+[data-ui="ctt"] {
   --tc-context-tray-file: var(--tc-chart-1);
   --tc-context-tray-source: var(--tc-chart-3);
   --tc-context-tray-mention: var(--tc-chart-2);
   --tc-context-tray-other: var(--tc-chart-4);
   --tc-context-tray-reserved: var(--tc-chart-neutral);
 }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="ctt"] { padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); color: var(--tc-text-secondary); }
 /* Strokes are shadows: a hairline plus a soft lift */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="ctt"] { border-radius: var(--tc-radius-lg); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); color: var(--tc-text-primary); }
+[data-ui="ctt"] { border-radius: var(--tc-radius-lg); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); color: var(--tc-text-primary); }
 [data-ui="ctt"] *, [data-ui="ctt"] *::before, [data-ui="ctt"] *::after { box-sizing: border-box; }
 :where([data-ui="ctt"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 [data-ui="ctt"] button:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
@@ -485,13 +474,10 @@ export class TcContextTray extends TcElement {
 [data-ui="ctt"] b { font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); }
 .ui-ctt__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ui-ctt__glyph { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="standard"], [data-look="standard"] *).ui-ctt__glyph { stroke-width: 1.8; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ctt__glyph { stroke-width: 1.4; }
-/* The white card */
-:where([data-look="standard"], [data-look="standard"] *).ui-ctt__card { position: relative; padding: var(--tc-space-3) var(--tc-space-3) var(--tc-space-3) var(--tc-space-3-5); border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ctt__card { position: relative; padding: 0 var(--tc-space-4); }
+.ui-ctt__glyph { stroke-width: 1.4; }
+.ui-ctt__card { position: relative; padding: 0 var(--tc-space-4); }
 .ui-ctt__card > :first-child { margin-top: 0; }
-/* The header (cardHead) sits above the card – on the tray in Standard, the first row in Clean – with how many and the
+/* The header (cardHead) is the card's first row, with how many and the
    total against the window at its right */
 .ui-ctt__count { display: inline-grid; place-items: center; flex: none; min-width: var(--tc-pill-h); height: var(--tc-pill-h); padding: 0 var(--tc-space-1-5); border-radius: var(--tc-pill-radius); background: var(--tc-fill-default); font-size: var(--tc-pill-font-size); font-weight: var(--tc-pill-font-weight); line-height: var(--tc-line-height-none); color: var(--tc-text-secondary); font-variant-numeric: tabular-nums; }
 .ui-ctt__total { display: inline-flex; align-items: baseline; white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -501,7 +487,7 @@ export class TcContextTray extends TcElement {
 [data-ui="ctt"][data-level="over"] .ui-ctt__used { color: var(--tc-status-danger-fg); }
 /* The meter: the window, filled by the reserved part and then one segment per chip */
 .ui-ctt__meter { display: flex; gap: var(--tc-hairline); height: 6px; margin-top: var(--tc-space-2-5); overflow: hidden; border-radius: var(--tc-meter-radius); background: var(--tc-meter-track); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ctt__meter { height: 4px; }
+.ui-ctt__meter { height: 4px; }
 .ui-ctt__seg { flex: none; min-width: 0; height: 100%; background: var(--tc-context-tray-other); transition: width var(--tc-duration-slow) var(--tc-ease-move), opacity var(--tc-duration-base) var(--tc-ease-standard); }
 .ui-ctt__seg[data-kind="file"] { background: var(--tc-context-tray-file); }
 .ui-ctt__seg[data-kind="mention"] { background: var(--tc-context-tray-mention); }
@@ -511,8 +497,7 @@ export class TcContextTray extends TcElement {
 [data-ui="ctt"][data-level="over"] .ui-ctt__meter { box-shadow: inset 0 0 0 1px var(--tc-status-danger-solid); }
 /* The chips */
 .ui-ctt__chips { display: flex; flex-wrap: wrap; margin-top: var(--tc-space-3); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ctt__chips { row-gap: var(--tc-space-1-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ctt__chips { row-gap: var(--tc-space-1-5); }
+.ui-ctt__chips { row-gap: var(--tc-space-1-5); }
 /* The outer grid folds the width when a chip leaves; the body fades and shrinks */
 .ui-ctt__chip {
   display: grid;
@@ -537,24 +522,21 @@ export class TcContextTray extends TcElement {
   color: var(--tc-text-primary);
   transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard);
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-ctt__chip-body { padding: 0 var(--tc-space-0-5); box-shadow: inset 0 0 0 1px var(--tc-border-default); font-size: var(--tc-font-size-md); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ctt__chip-body { height: 26px; padding: 0 var(--tc-space-0-5); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); font-weight: var(--tc-font-weight-medium); }
+.ui-ctt__chip-body { height: 26px; padding: 0 var(--tc-space-0-5); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); font-weight: var(--tc-font-weight-medium); }
 .ui-ctt__chip[data-hot] .ui-ctt__chip-body { background: var(--tc-fill-strong); }
 /* Pinned: the accent tint, and the pin in place of the kind icon */
 .ui-ctt__chip[data-pinned] .ui-ctt__chip-body { background: var(--tc-accent-subtle); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ctt__chip[data-pinned] .ui-ctt__chip-body { box-shadow: inset 0 0 0 1px var(--tc-border-selected); }
 .ui-ctt__label { min-width: 0; max-width: 180px; overflow: hidden; text-overflow: ellipsis; }
 .ui-ctt__weight { flex: none; margin-left: var(--tc-space-0-5); font-size: var(--tc-font-size-xs); font-weight: var(--tc-font-weight-regular); color: var(--tc-text-muted); font-variant-numeric: tabular-nums; }
 /* The kind icon is the pin button: hovering the chip (or focusing the button) shows the pin it toggles */
 .ui-ctt__pin, .ui-ctt__remove { position: relative; display: grid; place-items: center; flex: none; width: 22px; height: 22px; border-radius: var(--tc-radius-sm); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="clean"], [data-look="clean"] *) :is(.ui-ctt__pin, .ui-ctt__remove) { width: 20px; height: 20px; border-radius: var(--tc-radius-xs); }
+:is(.ui-ctt__pin, .ui-ctt__remove) { width: 20px; height: 20px; border-radius: var(--tc-radius-xs); }
 /* Their targets are 24 × 24 (2.5.8) */
 :is(.ui-ctt__pin, .ui-ctt__remove)::after { content: ""; position: absolute; top: 50%; left: 50%; width: 24px; height: 24px; transform: translate(-50%, -50%); }
 .ui-ctt__pin > * { grid-area: 1 / 1; transition: opacity var(--tc-duration-fast) var(--tc-ease-standard), transform var(--tc-duration-base) var(--tc-ease-spring); }
 .ui-ctt__kind { display: grid; place-items: center; width: 16px; height: 16px; }
 .ui-ctt__kind > svg:not(.ui-ctt__glyph) { width: 14px; height: 14px; }
-:where([data-look="standard"], [data-look="standard"] *) :is(.ui-ctt__pin, .ui-ctt__remove) { color: var(--tc-text-muted); }
-:where([data-look="clean"], [data-look="clean"] *) :is(.ui-ctt__pin, .ui-ctt__remove) { color: var(--tc-icon-muted); }
+:is(.ui-ctt__pin, .ui-ctt__remove) { color: var(--tc-icon-muted); }
 .ui-ctt__pin-glyph { opacity: 0; transform: scale(0.6); }
 .ui-ctt__chip:hover .ui-ctt__pin .ui-ctt__kind, .ui-ctt__pin:focus-visible .ui-ctt__kind, .ui-ctt__chip[data-pinned] .ui-ctt__kind { opacity: 0; transform: scale(0.6); }
 .ui-ctt__chip:hover .ui-ctt__pin-glyph, .ui-ctt__pin:focus-visible .ui-ctt__pin-glyph, .ui-ctt__chip[data-pinned] .ui-ctt__pin-glyph { opacity: 1; transform: none; }
@@ -563,23 +545,19 @@ export class TcContextTray extends TcElement {
 .ui-ctt__chip[data-pinned] .ui-ctt__pin-glyph { fill: currentColor; }
 .ui-ctt__remove:hover { background: var(--tc-status-danger-bg); color: var(--tc-status-danger-fg); }
 .ui-ctt__x { width: 12px; height: 12px; }
-:where([data-look="standard"], [data-look="standard"] *).ui-ctt__x { stroke-width: 2; }
 .ui-ctt__empty { margin: var(--tc-space-3) 0 0; font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); }
-/* Standard: the tray below the card · Clean: the card's last row, under a hairline */
+/* The card's last row, under a hairline */
 .ui-ctt__foot { display: flex; align-items: center; gap: var(--tc-space-2); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ctt__foot { min-height: 36px; padding: var(--tc-space-0-5) var(--tc-space-1) 0 var(--tc-space-2-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ctt__foot { min-height: 40px; margin: var(--tc-space-3-5) calc(-1 * var(--tc-space-4)) 0; padding: 0 var(--tc-space-2) 0 var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-ctt__foot { min-height: 40px; margin: var(--tc-space-3-5) calc(-1 * var(--tc-space-4)) 0; padding: 0 var(--tc-space-2) 0 var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-ctt__caption { display: grid; flex: 1; min-width: 0; }
 .ui-ctt__line { grid-area: 1 / 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-variant-numeric: tabular-nums; animation: ui-ctt-swap var(--tc-duration-slow) var(--tc-ease-standard) both; }
 .ui-ctt__line-text { overflow: hidden; text-overflow: ellipsis; }
 .ui-ctt__line[data-tone="warn"], .ui-ctt__line[data-tone="warn"] b { color: var(--tc-status-warning-fg); }
 .ui-ctt__line[data-tone="danger"], .ui-ctt__line[data-tone="danger"] b { color: var(--tc-status-danger-fg); }
-/* Undo: the ghost button (Standard), the secondary button (Clean) */
+/* Undo: the secondary button */
 .ui-ctt__undo { display: inline-flex; flex: none; align-items: center; gap: var(--tc-space-1); font-size: var(--tc-control-font-size); font-weight: var(--tc-control-font-weight); white-space: nowrap; animation: ui-ctt-swap var(--tc-duration-slow) var(--tc-ease-standard) both; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ctt__undo { height: var(--tc-control-h-sm); padding: 0 var(--tc-space-2) 0 var(--tc-space-1-5); border-radius: var(--tc-control-radius-sm); color: var(--tc-action-ghost-fg); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ctt__undo:hover { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ctt__undo { height: var(--tc-control-h-sm); padding: 0 var(--tc-space-2) 0 var(--tc-space-1-5); border-radius: var(--tc-control-radius-sm); background: var(--tc-action-secondary-bg); box-shadow: var(--tc-action-secondary-shadow); color: var(--tc-action-secondary-fg); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ctt__undo:hover { box-shadow: var(--tc-action-secondary-shadow-hover); }
+.ui-ctt__undo { height: var(--tc-control-h-sm); padding: 0 var(--tc-space-2) 0 var(--tc-space-1-5); border-radius: var(--tc-control-radius-sm); background: var(--tc-action-secondary-bg); box-shadow: var(--tc-action-secondary-shadow); color: var(--tc-action-secondary-fg); }
+.ui-ctt__undo:hover { box-shadow: var(--tc-action-secondary-shadow-hover); }
 .ui-ctt__undo-glyph { width: 14px; height: 14px; }
 @keyframes ui-ctt-in { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: none; } }
 @keyframes ui-ctt-swap { from { opacity: 0; filter: blur(2px); } }

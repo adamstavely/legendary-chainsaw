@@ -9,7 +9,7 @@
 All your background agent tasks in one calm list – live clocks and status tags, filter tabs with rolling counts, rows that unfold to the last steps with Approve, Reject, Retry or Open, and glide to their new place – or a recap of what changed while you were away, with Undo
 
 - **Element:** `<tc-agent-inbox>`
-- **Size:** 15.5 KB gzip · 61.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.1 KB gzip · 47.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -60,13 +60,11 @@ Reject, Retry, and Undo on done tasks marked `undoable` – so the morning's dec
 5. **Details** `.ui-ai__fold` – the agent, the last four steps and the card's buttons
 6. **Recap** `.ui-ai__recap` – “While you were away”, the period and its counts, the chart `.ui-ai__chart` with a peak
 
-## Looks
+## Appearance
 
-Both set white cards in quiet gray columns. Standard shows each card's state as a tinted pill (“Waiting for you ·
-4m 12s”) and can put an action button (“New task”) in the header. Clean has no header button, writes the column names in
-small capitals and the state as plain text beside its glyph. The recap's chart sits on a white card in Standard and in a
-quiet gray panel in Clean. In both, List stacks the columns one after another, and
-a container narrower than 620px stacks them whichever layout is picked.
+White cards in quiet gray columns. Column names are in small capitals and each card's state is plain text beside its
+glyph; there is no header button. The recap's chart sits in a quiet gray panel. List stacks the columns one after
+another, and a container narrower than 620px stacks them whichever layout is picked.
 
 ## Usage
 
@@ -188,7 +186,7 @@ export class AgentInboxExample {
 | --- | --- | --- | --- | --- |
 | `tasks` | – | `AgentTask[]` | `[]` | The tasks – always the source of truth. After Approve, Reject or Retry the card shows the result right away; as soon as you pass that task with a new status (or steps, start or elapsed time), your version wins |
 | `heading` | `heading` | `string` | `"Agent inbox"` | Heading on the left of the bar |
-| `action` | – | `{ label: string; onClick: () => void } \| undefined` | `undefined` | A button in the bar, e.g. { label: "New task", onClick } – Standard look only; the Clean bar has no button |
+| `action` | – | `{ label: string; onClick: () => void } \| undefined` | `undefined` | A button in the bar, e.g. { label: "New task", onClick }; the bar does not show it |
 | `view` | `view` | `AgentInboxView` | `"board"` | The layout: "board", "list" or "recap" (what changed since `since`) |
 | `expanded` | – | `string \| null` | `null` | The id of the unfolded card, or null |
 | `openable` | `openable` | `boolean` | `false` | Shows an Open button on running and done tasks (fires tc-open) |
@@ -199,7 +197,6 @@ export class AgentInboxExample {
 | `since` | `since` | `number \| undefined` | `undefined` | The start of the recap's period, in epoch ms – when you left. Set, Recap joins the layout switch |
 | `now` | `now` | `number \| undefined` | `undefined` | The time now, in epoch ms – the recap's period ends here and the clocks of waiting and running tasks hold at it; unset reads the clock |
 | `locale` | `locale` | `string` | `"en-US"` | Locale for the recap's times of day |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -215,15 +212,15 @@ export class AgentInboxExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-agent-inbox-curve` | `var(--tc-text-disabled)` | standard, clean |
-| `--tc-agent-inbox-area` | `var(--tc-fill-subtle)` | standard, clean |
-| `--tc-agent-inbox-lane-bg` | `light-dark(#f4f4f5, #161618)` | clean |
+| Custom property | Value |
+| --- | --- |
+| `--tc-agent-inbox-lane-bg` | `light-dark(#f4f4f5, #161618)` |
+| `--tc-agent-inbox-curve` | `var(--tc-text-disabled)` |
+| `--tc-agent-inbox-area` | `var(--tc-fill-subtle)` |
 
-#### Design tokens it reads (97)
+#### Design tokens it reads (84)
 
-`--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-primary-bg`, `--tc-action-primary-bg-active`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-default`, `--tc-border-selected`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-card-shadow-hover`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-px-md`, `--tc-control-radius-md`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-moderate`, `--tc-duration-reveal-slow`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-radius`, `--tc-radius-full`, `--tc-seg-pad`, `--tc-seg-thumb-bg`, `--tc-seg-thumb-shadow`, `--tc-seg-track-bg`, `--tc-seg-track-radius`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-4-5`, `--tc-space-5`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-info-solid`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-success-solid`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-status-warning-solid`, `--tc-surface-raised`, `--tc-surface-sunken`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tracking-normal`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-action-primary-bg`, `--tc-action-primary-bg-active`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-default`, `--tc-border-selected`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-card-shadow-hover`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-px-md`, `--tc-control-radius-md`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-moderate`, `--tc-duration-reveal-slow`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-radius`, `--tc-seg-pad`, `--tc-seg-thumb-bg`, `--tc-seg-thumb-shadow`, `--tc-seg-track-bg`, `--tc-seg-track-radius`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-4-5`, `--tc-space-5`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-info-solid`, `--tc-status-success-solid`, `--tc-status-warning-solid`, `--tc-surface-raised`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
 
 ## Frameworks
 
@@ -440,7 +437,7 @@ its task (“Undo Tagged new datasets”); after it, the card says “Undone” 
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -486,17 +483,16 @@ its task (“Undo Tagged new datasets”); after it, the card says “Undone” 
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 51.0 KB | 12.5 KB |
-| Lit · the library every element is built on, the parts it uses | 21.4 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 38.3 KB | 11.5 KB |
+| Lit · the library every element is built on, the parts it uses | 18.1 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **61.4 KB** | **15.6 KB** |
-| With Lit – the first component on a page | 83.9 KB | 23.0 KB |
+| **Added to a page that already has Lit** | **47.2 KB** | **14.1 KB** |
+| With Lit – the first component on a page | 66.3 KB | 20.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -505,14 +501,14 @@ its task (“Undo Tagged new datasets”); after it, the card says “Undone” 
 | Measure | Time | Details |
 | --- | --- | --- |
 | First render | **2.0 ms** | the gallery demo's data, 268 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of tasks replaced |
-| First on the page | 10 ms | default properties; includes adding its CSS to the document |
-| 100 items | 21 ms | tasks: first render, 4,372 nodes; update 2.4 ms |
-| 1,000 items | 223 ms | tasks: first render, 43,252 nodes; update 17 ms |
+| Typical update | **0.5 ms** | one item of tasks replaced |
+| First on the page | 11 ms | default properties; includes adding its CSS to the document |
+| 100 items | 19 ms | tasks: first render, 4,372 nodes; update 2.4 ms |
+| 1,000 items | 203 ms | tasks: first render, 43,252 nodes; update 18 ms |
 
-1,000 items of tasks: 223 ms. It renders every item, so a first render passes 50 ms (a long task) at about 220 items – page or filter longer lists.
+1,000 items of tasks: 203 ms. It renders every item, so a first render passes 50 ms (a long task) at about 250 items – page or filter longer lists.
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 3 React commits (clean), 3 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

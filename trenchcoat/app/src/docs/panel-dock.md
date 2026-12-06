@@ -32,12 +32,11 @@ close it. When the space it docks in is narrower than `breakpoint` (640 px), it 
 6. **Rail** `.ui-pdk__rail` – collapsed: `.ui-pdk__expand` and a `.ui-pdk__rail-item` per item
 7. **Empty** `.ui-pdk__empty` – no items open
 
-## Looks
+## Appearance
 
-Standard puts the tabs on the gray tray above a white card holding the content; Clean is one white panel with the tabs
-as its first row. `side="left"` docks it on the left, with the handle on its right edge. The element sizes itself from
-`width`; give it a height through its container. Component tokens: `--tc-pdk-rail` (the rail's width),
-`--tc-pdk-handle` (the splitter's hit area) and `--tc-pdk-tab-max`.
+One white panel with the tabs as its first row. `side="left"` docks it on the left, with the handle on its right edge.
+The element sizes itself from `width`; give it a height through its container. Component tokens: `--tc-pdk-rail` (the
+rail's width), `--tc-pdk-handle` (the splitter's hit area) and `--tc-pdk-tab-max`.
 
 ## Keyboard
 

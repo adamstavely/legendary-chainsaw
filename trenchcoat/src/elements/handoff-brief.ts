@@ -30,8 +30,7 @@ import { FocusRescueController, RequestController } from "./internal/controllers
  *
  *   <tc-handoff-brief .run=${{ id: "r1", title: "Reconcile Q3 ledger", status: "running", step: "Matching invoices" }}
  *     .people=${[{ id: "priya", name: "Priya Shah" }]} summary="…"></tc-handoff-brief>
- * Standard: the header on the gray tray, the white card, the Accept row on the tray. Clean: one white card – the header
- * its first row, the Accept row its last under a hairline.
+ * One white card – the header its first row, the Accept row its last under a hairline.
  * Keyboard: Tab reaches each section's Acknowledge toggle (Enter or Space), Request access, and Accept.
  */
 
@@ -488,7 +487,6 @@ export class TcHandoffBrief extends TcElement {
       .filter(Boolean)
       .join(" · ");
     const head = cardHead({ icon: headIcon, title: this.heading, subtitle: who || undefined, id: `${this.uid}-title`, aside });
-    const clean = this.resolvedLook === "clean";
     const remaining = present.length - this.done.length;
     const hint = blocked
       ? "Blocked until you can open everything it refers to."
@@ -515,9 +513,9 @@ export class TcHandoffBrief extends TcElement {
             ${this.acceptLabel}
           </button>
         </div>`;
-    return html`${clean ? nothing : head}
+    return html`
       <div class="ui-hob__card">
-        ${clean ? head : nothing}
+        ${head}
         <div class="ui-hob__body">
           ${run ? this.renderRun(run) : this.renderState()}
           ${present.length
@@ -527,9 +525,8 @@ export class TcHandoffBrief extends TcElement {
               ? nothing
               : html`<p class="ui-hob__empty">Nothing in this handoff yet.</p>`}
         </div>
-        ${clean ? foot : nothing}
+        ${foot}
       </div>
-      ${clean ? nothing : foot}
       <span class="tc-sr-only" role="status">${this.announce}</span>`;
   }
 
@@ -548,16 +545,15 @@ export class TcHandoffBrief extends TcElement {
   text-align: left;
   -webkit-font-smoothing: antialiased;
 }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="hob"] { padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); }
 [data-ui="hob"] *, [data-ui="hob"] *::before, [data-ui="hob"] *::after { box-sizing: border-box; }
 :where([data-ui="hob"]) :is(p, ul, h4) { margin: 0; padding: 0; }
 :where([data-ui="hob"]) ul { list-style: none; }
 [data-ui="hob"] b { font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); }
 [data-ui="hob"] svg { display: block; flex: none; }
 .ui-hob__card { min-width: 0; overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-hob__card { background: var(--tc-surface-raised); }
+.ui-hob__card { background: var(--tc-surface-raised); }
 .ui-hob__body { display: grid; gap: var(--tc-space-4); padding: var(--tc-space-4); }
-:where([data-look="clean"], [data-look="clean"] *).ui-hob__body { padding-top: var(--tc-space-1); }
+.ui-hob__body { padding-top: var(--tc-space-1); }
 .ui-hob__pill { display: inline-flex; align-items: center; height: var(--tc-pill-h); padding: 0 var(--tc-pill-px); border-radius: var(--tc-pill-radius); font-size: var(--tc-pill-font-size); font-weight: var(--tc-pill-font-weight); line-height: var(--tc-line-height-tight); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .ui-hob__pill[data-tone="neutral"] { background: var(--tc-fill-default); color: var(--tc-text-secondary); }
 .ui-hob__pill[data-tone="success"] { background: var(--tc-status-success-bg); color: var(--tc-status-success-fg); }
@@ -612,9 +608,9 @@ export class TcHandoffBrief extends TcElement {
 /* Acknowledge: a small toggle (.tc-btn-sm) – secondary when off, success when on */
 .ui-hob__ack[aria-pressed="true"] { background: var(--tc-status-success-bg); box-shadow: none; color: var(--tc-status-success-fg); }
 .ui-hob__ack > svg { width: 14px; height: 14px; }
-/* The Accept row: on the tray (Standard), the card's last row (Clean) */
+/* The Accept row: the card's last row */
 .ui-hob__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--tc-space-2) var(--tc-space-3); padding: var(--tc-space-3) var(--tc-space-2) var(--tc-space-2); }
-:where([data-look="clean"], [data-look="clean"] *).ui-hob__foot { padding: var(--tc-space-3) var(--tc-space-4) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-hob__foot { padding: var(--tc-space-3) var(--tc-space-4) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-hob__hint { flex: 1 1 200px; min-width: 0; font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); }
 .ui-hob__btn { display: inline-flex; align-items: center; justify-content: center; margin: 0; border: 0; font: inherit; font-size: var(--tc-control-font-size); font-weight: var(--tc-control-font-weight); white-space: nowrap; cursor: pointer; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard), transform var(--tc-duration-quick) var(--tc-ease-standard); }
 .ui-hob__btn--primary { height: var(--tc-control-h-md); padding: 0 var(--tc-control-px-md); border-radius: var(--tc-control-radius-md); background: var(--tc-action-primary-bg); box-shadow: var(--tc-action-primary-shadow); color: var(--tc-action-primary-fg); }

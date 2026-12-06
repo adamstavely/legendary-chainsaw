@@ -1,7 +1,7 @@
 /*
  * <tc-json-viewer> in real browsers: the two views, keys in words, tables and chips, values drawn as what they are,
  * search across views, flags with notes, copy and download, syntax errors, the modal, side by side, the helpers,
- * controlled use, the React wrapper and axe in both looks and both themes.
+ * controlled use, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -31,9 +31,9 @@ const DOC: JsonValue = {
   "a/b": 1,
 };
 
-const make = (opts: { look?: string; view?: string; flags?: JsonFlag[]; value?: JsonValue; source?: string } = {}) =>
+const make = (opts: { view?: string; flags?: JsonFlag[]; value?: JsonValue; source?: string } = {}) =>
   fixture<TcJsonViewer>(
-    html`<tc-json-viewer look=${opts.look ?? "standard"} view=${opts.view ?? "document"} heading="Invoice" .value=${opts.source === undefined ? (opts.value ?? DOC) : undefined} .source=${opts.source} .flags=${opts.flags ?? []}></tc-json-viewer>`,
+    html`<tc-json-viewer view=${opts.view ?? "document"} heading="Invoice" .value=${opts.source === undefined ? (opts.value ?? DOC) : undefined} .source=${opts.source} .flags=${opts.flags ?? []}></tc-json-viewer>`,
   );
 const text = (el: Element | null | undefined) => (el?.textContent ?? "").replace(/\s+/g, " ").trim();
 const rowOf = (el: Element, path: string) => el.querySelector<HTMLElement>(`.ui-jsv__row[data-path="${path}"]`)!;
@@ -69,22 +69,20 @@ describe("tc-json-viewer", () => {
     expect(firstJsonError('{"a":tru}')).toBe(8);
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the header with its views, the toolbar, and Document by default`, async () => {
-      const el = await make({ look });
-      expect(el.dataset.ui).toBe("jsv");
-      expect(el.dataset.look).toBe(look);
-      expect(text(el.querySelector(".tc-head__title"))).toBe("Invoice");
-      // The size and the number of values, by default
-      expect(text(el.querySelector(".tc-head__sub"))).toMatch(/^\d+ B · 22 values$/);
-      const tabs = [...el.querySelectorAll('[role="tab"]')];
-      expect(tabs.map(text)).toEqual(["Document", "Raw"]);
-      expect(tabs.map((t) => t.getAttribute("aria-selected"))).toEqual(["true", "false"]);
-      expect(tabs.filter((t) => t.getAttribute("tabindex") === "0")).toHaveLength(1);
-      expect(el.querySelector('[role="tabpanel"]')!.getAttribute("aria-labelledby")).toBe(tabs[0].id);
-      expect(el.querySelector(".ui-jsv__doc")).not.toBeNull();
-    });
-  }
+  test(`the header with its views, the toolbar, and Document by default`, async () => {
+    const el = await make({});
+    expect(el.dataset.ui).toBe("jsv");
+    expect(el.dataset.tc).toBe("");
+    expect(text(el.querySelector(".tc-head__title"))).toBe("Invoice");
+    // The size and the number of values, by default
+    expect(text(el.querySelector(".tc-head__sub"))).toMatch(/^\d+ B · 22 values$/);
+    const tabs = [...el.querySelectorAll('[role="tab"]')];
+    expect(tabs.map(text)).toEqual(["Document", "Raw"]);
+    expect(tabs.map((t) => t.getAttribute("aria-selected"))).toEqual(["true", "false"]);
+    expect(tabs.filter((t) => t.getAttribute("tabindex") === "0")).toHaveLength(1);
+    expect(el.querySelector('[role="tabpanel"]')!.getAttribute("aria-labelledby")).toBe(tabs[0].id);
+    expect(el.querySelector(".ui-jsv__doc")).not.toBeNull();
+  });
 
   test("Document: keys in words, values drawn as what they are, sections, a table and chips", async () => {
     const el = await make();
@@ -463,14 +461,14 @@ describe("tc-json-viewer", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, in each view`, async () => {
+    test(`axe (${theme}): no violations, in each view`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-json-viewer heading="Invoice" .value=${DOC} .flags=${[{ path: "/supplier", note: "Check the VAT ID" }]}></tc-json-viewer>
-        <tc-json-viewer look="clean" view="raw" heading="Invoice raw, searched" .value=${DOC} filter="HL"></tc-json-viewer>
+        <tc-json-viewer view="raw" heading="Invoice raw, searched" .value=${DOC} filter="HL"></tc-json-viewer>
         <tc-json-viewer view="raw" heading="Invoice raw" .value=${DOC}></tc-json-viewer>
-        <tc-json-viewer look="clean" heading="Broken" source='{"a": }'></tc-json-viewer>
+        <tc-json-viewer heading="Broken" source='{"a": }'></tc-json-viewer>
         <tc-json-viewer layout="split" heading="Invoice side by side" .value=${DOC}></tc-json-viewer>
-        <tc-json-viewer look="clean" layout="split" heading="Clean side by side" .value=${DOC} filter="HL"></tc-json-viewer>
+        <tc-json-viewer layout="split" heading="Clean side by side" .value=${DOC} filter="HL"></tc-json-viewer>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

@@ -46,18 +46,17 @@ tile isolates its ring, and pointing at a ring marks its tile. Values are plain 
 8. **Tile** `.ui-rbr__tile` – rings: one per ring under the chart, its name `.ui-rbr__tile-name` and its value against
    its target `.ui-rbr__tile-value`
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row; `bare` drops both, for a chart inside another component. Inks come from the chart tokens through overridable
-component tokens on the element: `--tc-plot-accent` and `--tc-plot-rest` for emphasis, and `--tc-rbr-track` (the
-grid ink) for the tracks. Names are written in the text inks beside the rings rather than on them, so they stay
-legible whatever the inks are. `still` (or the system's reduced-motion setting) draws everything at once.
+One white card with the header as its first row; `bare` drops the card, for a chart inside another component. Inks
+come from the chart tokens through overridable component tokens on the element: `--tc-plot-accent` and
+`--tc-plot-rest` for emphasis, and `--tc-rbr-track` (the grid ink) for the tracks. Names are written in the text inks
+beside the rings rather than on them, so they stay legible whatever the inks are. `still` (or the system's
+reduced-motion setting) draws everything at once.
 
-Activity rings take `--tc-plot-ink-1` onwards; `--tc-rbr-ring-tint` sets how much of a ring's ink tints its track,
-and `--tc-rbr-lap-mix` and `--tc-rbr-lap-ink` the darker lap past the target. Tiles are white tiles on the Standard
-tray and wells in the Clean card, at least `--tc-rbr-tile-min` wide and wrapping on narrow cards; the active tile is
-outlined in its ring's ink.
+Activity rings take `--tc-plot-ink-1` onwards; `--tc-rbr-ring-tint` sets how much of a ring's ink tints its track, and
+`--tc-rbr-lap-mix` and `--tc-rbr-lap-ink` the darker lap past the target. Tiles are wells in the card, at least
+`--tc-rbr-tile-min` wide and wrapping on narrow cards; the active tile is outlined in its ring's ink.
 
 ## Keyboard
 

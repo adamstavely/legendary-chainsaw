@@ -23,9 +23,9 @@ A small tick that draws itself once, for moments like shared or saved, then rest
 1. **Ring** `.ui-sck-ring` – the circle, drawn first
 2. **Tick** `.ui-sck-tick` – drawn after it
 
-## Looks
+## Appearance
 
-No look of its own. A page can set `--tc-success-check-size` and `--tc-success-check-color`.
+It has no surface of its own. A page can set `--tc-success-check-size` and `--tc-success-check-color`.
 
 ## Keyboard
 

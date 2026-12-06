@@ -35,11 +35,10 @@ stays visible side by side, so a disagreement is seen rather than settled silent
 5. **Warning** `.ui-kpro__warning` – the recommended conditions not met, once the required ones are
 6. **Actions** `.ui-kpro__foot` – what Promote waits on, Dispute and Promote
 
-## Looks
+## Appearance
 
-Standard sets the header on the gray tray, the fact and checklist on a white card, and the status and actions on
-the tray below. Clean is one white card with a shadow: the actions become its last row under a hairline, the
-version labels are small captions, and the check marks are thinner.
+One white card with a shadow: the actions are its last row under a hairline, the version labels are small captions,
+and the check marks are thin.
 
 ## Keyboard
 

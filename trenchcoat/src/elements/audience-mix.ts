@@ -10,7 +10,7 @@ import { cardHead } from "./internal/card-head";
  * percentages are worked out from its own total. The rows are one tab stop: ↑ / ↓ move between them (Home / End to
  * the ends) and a readout under the groups names the row under the pointer or focus in full.
  * `embedded` drops the card, for use inside another component (publication-impact uses it this way).
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-audience-mix .sectors=${[{ label: "Academic", value: 54 }, …]} .split=${{ internal: 6, external: 94 }}></tc-audience-mix>
  */
@@ -213,17 +213,8 @@ export class TcAudienceMix extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="audm"]:not([embedded]) {
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="audm"]:not([embedded]) {
+/* One quiet white card */
+[data-ui="audm"]:not([embedded]) {
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -247,9 +238,8 @@ export class TcAudienceMix extends TcElement {
 [data-ui="audm"] ul { margin: 0; padding: 0; list-style: none; }
 [data-ui="audm"] h4, [data-ui="audm"] p { margin: 0; }
 [data-ui="audm"] svg { display: block; flex: none; }
-:where([data-look="standard"], [data-look="standard"] *).ui-audm__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-audm__body { padding: var(--tc-space-4); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="audm"]:not([embedded]) .ui-audm__body { padding-top: var(--tc-space-1); }
+[data-ui="audm"]:not([embedded]) .ui-audm__body { padding-top: var(--tc-space-1); }
 [data-ui="audm"][embedded] .ui-audm__body { padding: 0; }
 /* ----- The groups: side by side when there's room ----- */
 .ui-audm__groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--tc-space-4) var(--tc-space-6); }

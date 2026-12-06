@@ -1,5 +1,5 @@
 /*
- * <tc-threat-model>'s styles, kept apart so the element stays inside its size budget. One look: a white card with the
+ * <tc-threat-model>'s styles, kept apart so the element stays inside its size budget. A white card with the
  * header as its first row. Wide, the diagram is on the left and the threat list beside it; narrow, the list comes
  * first and the diagram scrolls sideways under it.
  */

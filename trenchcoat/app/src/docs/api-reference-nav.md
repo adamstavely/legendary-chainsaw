@@ -37,11 +37,11 @@ becomes `current`.
    neutral
 8. **Deprecated** `.ui-arn__deprecated` – the word after a deprecated endpoint's struck-through name
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row, and tints the current endpoint in the accent. `--tc-arn-max-h` on `tc-api-reference-nav` sets how tall the tree
-grows before it scrolls (520px by default), and `--tc-arn-method-w` the badges' width.
+One white card with the header as its first row. The current endpoint is tinted in the accent. `--tc-arn-max-h` on
+`tc-api-reference-nav` sets how tall the tree grows before it scrolls (520px by default), and `--tc-arn-method-w` the
+badges' width.
 
 ## Keyboard
 

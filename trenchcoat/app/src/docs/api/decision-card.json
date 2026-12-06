@@ -142,14 +142,6 @@
      "readonly": false
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -196,18 +188,11 @@
    "cssProperties": [
     {
      "name": "--tc-dcd-num",
-     "value": "20px",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "20px"
     },
     {
      "name": "--tc-dcd-tile",
-     "value": "132px",
-     "looks": [
-      "both"
-     ]
+     "value": "132px"
     }
    ],
    "tokens": [
@@ -232,7 +217,6 @@
     "--tc-border-default",
     "--tc-border-selected",
     "--tc-card-radius",
-    "--tc-card-shadow",
     "--tc-control-font-size",
     "--tc-control-font-weight",
     "--tc-control-h-md",
@@ -300,18 +284,14 @@
     "--tc-status-success-bg",
     "--tc-status-success-fg",
     "--tc-status-warning-fg",
-    "--tc-surface-on-tray",
     "--tc-surface-raised",
     "--tc-surface-sunken",
-    "--tc-surface-tray",
     "--tc-text-disabled",
     "--tc-text-muted",
     "--tc-text-on-accent",
     "--tc-text-placeholder",
     "--tc-text-primary",
-    "--tc-text-secondary",
-    "--tc-tray-inset",
-    "--tc-tray-radius"
+    "--tc-text-secondary"
    ]
   }
  ],
@@ -850,7 +830,7 @@
   "windowed": false
  },
  "size": {
-  "min": 41749,
-  "gzip": 12102
+  "min": 38456,
+  "gzip": 11431
  }
 }

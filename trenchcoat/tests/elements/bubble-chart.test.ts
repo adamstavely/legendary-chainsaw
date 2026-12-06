@@ -38,9 +38,9 @@ function many(n: number) {
   });
 }
 
-const make = (o: { look?: "standard" | "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
+const make = (o: { bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
   fixture<TcBubbleChart>(
-    html`<div style="width: 600px"><tc-bubble-chart look=${o.look ?? "standard"} ?bare=${o.bare} ?still=${o.still} heading="Labs by size and output"
+    html`<div style="width: 600px"><tc-bubble-chart ?bare=${o.bare} ?still=${o.still} heading="Labs by size and output"
       .data=${o.data ?? LABS} .x=${"staff"} .y=${"papers"} .size=${"budget"}></tc-bubble-chart></div>`,
   ).then((w) => w.querySelector("tc-bubble-chart")!);
 const circles = (el: Element) => [...el.querySelectorAll<SVGCircleElement>(".ui-bbl__dot")];
@@ -226,9 +226,9 @@ const STATS = [
   { label: "Findings", value: 212, change: 8.5 },
   { label: "Per hour", value: "0.61", change: -2 },
 ];
-const grouped = (o: { look?: "standard" | "clean"; still?: boolean; data?: Record<string, unknown>[]; canvas?: boolean } = {}) =>
+const grouped = (o: { still?: boolean; data?: Record<string, unknown>[]; canvas?: boolean } = {}) =>
   fixture<TcBubbleChart>(
-    html`<div style="width: 600px"><tc-bubble-chart look=${o.look ?? "standard"} ?still=${o.still} heading="Review hours and findings" canvas-threshold=${o.canvas ? 2 : 1500}
+    html`<div style="width: 600px"><tc-bubble-chart ?still=${o.still} heading="Review hours and findings" canvas-threshold=${o.canvas ? 2 : 1500}
       .data=${o.data ?? TEAMS} .x=${"hours"} .y=${"findings"} .group=${"team"} .stats=${STATS}></tc-bubble-chart></div>`,
   ).then((w) => w.querySelector("tc-bubble-chart")!);
 const keys = (el: Element) => [...el.querySelectorAll<HTMLButtonElement>(".ui-bbl__key")];
@@ -249,7 +249,10 @@ describe("tc-bubble-chart: groups and stat tiles", () => {
     expect(el.querySelector(".tc-chart__value[data-strong]")).toBeNull();
     expect(document.getElementById(plot(el).getAttribute("aria-describedby")!)!.textContent).toMatch(/^5 points\. 3 groups\. /);
     // The table names each point's group
-    expect([...el.querySelectorAll(".tc-sr-only table th[scope=row]")].map((t) => t.textContent)).toContain("R1 · Fraud");
+    const table = el.querySelector(".tc-sr-only table")!;
+    expect([...table.querySelectorAll("thead th")].map((t) => t.textContent)[1]).toBe("Group");
+    const r1 = [...table.querySelectorAll("tbody tr")].find((r) => r.querySelector("th")!.textContent === "R1")!;
+    expect(r1.querySelector("td")!.textContent).toBe("Fraud");
     // The tooltip names it too
     key(plot(el), "ArrowRight");
     await settle();
@@ -384,10 +387,9 @@ describe("tc-bubble-chart: groups and stat tiles", () => {
     host.remove();
   });
 
-  for (const look of ["standard", "clean"] as const)
-    test(`axe: ${look}, light and dark, grouped with a group hidden, isolated and stat tiles`, async () => {
+  test(`axe: clean, light and dark, grouped with a group hidden, isolated and stat tiles`, async () => {
       for (const scheme of ["light", "dark"]) {
-        const el = await drawn(await grouped({ look, still: true }));
+        const el = await drawn(await grouped({ still: true }));
         const wrap = el.parentElement!;
         wrap.style.colorScheme = scheme;
         keys(el)[2].click();

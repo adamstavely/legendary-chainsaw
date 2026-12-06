@@ -22,9 +22,9 @@ const LABS = [
   { label: "Neuro", start: 69, end: 84 },
   { label: "Field ecology", start: 81, end: 78 },
 ];
-const make = (o: { look?: "standard" | "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
+const make = (o: { bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
   fixture<TcDumbbellChart>(
-    html`<div style="width: 600px"><tc-dumbbell-chart look=${o.look ?? "standard"} ?bare=${o.bare} ?still=${o.still} heading="Audit score" .data=${o.data ?? LABS}></tc-dumbbell-chart></div>`,
+    html`<div style="width: 600px"><tc-dumbbell-chart ?bare=${o.bare} ?still=${o.still} heading="Audit score" .data=${o.data ?? LABS}></tc-dumbbell-chart></div>`,
   ).then((w) => w.querySelector("tc-dumbbell-chart")!);
 const bars = (el: Element) => [...el.querySelectorAll<SVGLineElement>(".ui-dmb__bar")];
 const values = (el: Element) => [...el.querySelectorAll(".tc-chart__value")].map((t) => t.textContent);

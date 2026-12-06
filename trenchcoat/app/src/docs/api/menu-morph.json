@@ -44,14 +44,6 @@
      "default": "undefined",
      "description": "Length of the morph in ms; default the --tc-duration-base token",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -377,7 +369,7 @@
   "windowed": false
  },
  "size": {
-  "min": 21804,
-  "gzip": 7836
+  "min": 20302,
+  "gzip": 7435
  }
 }

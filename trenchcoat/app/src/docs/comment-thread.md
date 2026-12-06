@@ -34,12 +34,10 @@ fails, the thread says so and offers Try again. Times read as “12min ago” an
 3. **Status line** `.ui-ct__status-btn` – what the assistant did; folds open its details
 4. **Reply field** `.ui-ct__composer` – the input and the send button; left out with `readonly`
 
-## Looks
+## Appearance
 
-Standard is a gray tray: the header and the reply field sit on the tray and the messages in a white card between
-them, with 24 px avatars. Clean is one white panel with hairline rules, 20 px avatars, thinner icons and a
-shimmering “Thinking…”. Both fold details the same way and keep the card's height while the
-conversation scrolls.
+One white panel with hairline rules, 20 px avatars, thinner icons and a shimmering “Thinking…”. Details fold, and the
+card keeps its height while the conversation scrolls.
 
 ## Keyboard
 

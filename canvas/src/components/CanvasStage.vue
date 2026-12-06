@@ -28,7 +28,7 @@ import { similarLayout } from "../canvas/similarity";
 import { useReducedMotion } from "../composables/media";
 import { LINKS, compositionText } from "../data/composition";
 import { SIMILARITY, compared, lookAlikesOf, neighboursOf } from "../data/lookalikes";
-import { CATEGORIES, PIECES, type Look, type Piece, type Theme } from "../data/pieces";
+import { CATEGORIES, PIECES, type Piece, type Theme } from "../data/pieces";
 import { keepVariant, keptVariants, removeVariant, requestVariants, type RiffSetup } from "../riff/api";
 import { propsOf } from "../riff/apply";
 import { addRound, discard, riffsOf, shownVariants, type Round } from "../riff/session";
@@ -40,7 +40,6 @@ const props = defineProps<{
   pieces: readonly Piece[];
   layout: LayoutName;
   theme: Theme;
-  look: Look;
   summary: string;
   /** The components a model can riff on, and its name (dev server only) */
   riffSetup: RiffSetup;
@@ -577,7 +576,6 @@ const worldStyle = computed(() => ({ transform: `translate(${view.value.x}px, ${
               :tools="view.zoom >= 1"
               :composition="props.layout === 'graph' ? compositionText(piece.id) : ''"
               :theme="theme"
-              :look="look"
               @select="current = piece.id"
               @open="opened === piece.id ? close() : open(piece.id)"
               @move="(d) => move(piece.id, d)"

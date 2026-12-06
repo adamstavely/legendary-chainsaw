@@ -9,7 +9,7 @@
 A gallery tile – a large preview above a one-line title and a two-line description; a picture or a live component scaled down from its design width, a badge, a horizontal list form and a loading skeleton, the whole card one link
 
 - **Element:** `<tc-preview-card>`
-- **Size:** 6.8 KB gzip · 21.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 6.3 KB gzip · 18.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -52,19 +52,18 @@ The title is a link (`href`) or a button that fires `tc-open`, and its hit area 
 
 *Turn on “Show anatomy” on the example to see each part numbered on the live component.*
 
-1. **Stage** `.ui-pvc__stage` – the area behind the preview: the tray in Standard, a well in Clean
+1. **Stage** `.ui-pvc__stage` – the area behind the preview, a sunken well
 2. **Frame** `.ui-pvc__frame` – the rounded frame, holding the picture `.ui-pvc__img` or under the live preview
 3. **Badge** `.ui-pvc__badge` – the optional tag at the top right
-4. **Body** `.ui-pvc__body` – the words: in Standard, a white card on the tray
+4. **Body** `.ui-pvc__body` – the words
 5. **Title** `.ui-pvc__title` – a heading holding the link `.ui-pvc__link`, on one line
 6. **Description** `.ui-pvc__description` – up to two lines
 
-## Looks
+## Appearance
 
-Standard sets the preview on a gray tray and the words on a white card below it. Clean is one white card, with the
-preview on a sunken well above a hairline. Both lift a little on hover and ring the whole card on focus. A page can set
-`--tc-pvc-pad`, the preview's margin, `--tc-pvc-ratio`, the frame's shape (16 / 10 by default), and `--tc-pvc-side`,
-the preview's width when horizontal (40%).
+One white card, with the preview on a sunken well above a hairline. It lifts a little on hover and rings the whole
+card on focus. A page can set `--tc-pvc-pad`, the preview's margin, `--tc-pvc-ratio`, the frame's shape (16 / 10 by
+default), and `--tc-pvc-side`, the preview's width when horizontal (40%).
 
 ## Usage
 
@@ -166,7 +165,6 @@ export class PreviewCardExample {
 | `href` | `href` | `string` | `""` | Where the card goes; without it the card is a button that fires tc-open |
 | `orientation` | `orientation` | `PreviewCardOrientation` | `"vertical"` | "vertical" puts the preview above the words; "horizontal" beside them, for a list |
 | `loading` | `loading` | `boolean` | `false` | Shows a placeholder while the card's content loads |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -178,19 +176,19 @@ export class PreviewCardExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-pvc-pad` | `var(--tc-space-4)` | both |
-| `--tc-pvc-ratio` | `16 / 10` | both |
-| `--tc-pvc-side` | `40%` | both |
-| `--tc-pvc-lift` | `calc(var(--tc-space-0-5) * -1)` | both |
-| `--tc-pvc-w` | `1024px` | not set – this fallback applies |
-| `--tc-pvc-h` | `640px` | not set – this fallback applies |
-| `--tc-pvc-k` | `1` | not set – this fallback applies |
+| Custom property | Value |
+| --- | --- |
+| `--tc-pvc-pad` | `var(--tc-space-4)` |
+| `--tc-pvc-ratio` | `16 / 10` |
+| `--tc-pvc-side` | `40%` |
+| `--tc-pvc-lift` | `calc(var(--tc-space-0-5) * -1)` |
+| `--tc-pvc-w` | `1024px` – not set; this fallback applies |
+| `--tc-pvc-h` | `640px` – not set; this fallback applies |
+| `--tc-pvc-k` | `1` – not set; this fallback applies |
 
-#### Design tokens it reads (41)
+#### Design tokens it reads (37)
 
-`--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-card-shadow-hover`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-shimmer`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-semibold`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-2xs`, `--tc-radius-md`, `--tc-shimmer`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-surface-inverse`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-sunken`, `--tc-surface-tray`, `--tc-text-on-inverse`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-card-shadow-hover`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-shimmer`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-semibold`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-2xs`, `--tc-radius-md`, `--tc-shimmer`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-surface-inverse`, `--tc-surface-raised`, `--tc-surface-sunken`, `--tc-text-on-inverse`, `--tc-text-primary`, `--tc-text-secondary`
 
 ## Frameworks
 
@@ -267,7 +265,7 @@ be reached or read. While `loading`, the card is `aria-busy`.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -314,16 +312,15 @@ be reached or read. While `loading`, the card is `aria-busy`.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 12.3 KB | 4.2 KB |
-| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 11.2 KB | 4.1 KB |
+| Lit · the library every element is built on, the parts it uses | 15.3 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.7 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **21.2 KB** | **6.8 KB** |
-| With Lit – the first component on a page | 40.9 KB | 13.2 KB |
+| **Added to a page that already has Lit** | **18.6 KB** | **6.3 KB** |
+| With Lit – the first component on a page | 34.9 KB | 11.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -331,8 +328,8 @@ be reached or read. While `loading`, the card is `aria-busy`.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.1 ms** | the gallery demo's data, 8 DOM nodes – to layout, median of 7 |
-| Typical update | **0.1 ms** | re-render with the same data |
+| First render | **1.7 ms** | the gallery demo's data, 8 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | re-render with the same data |
 | First on the page | 11 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*

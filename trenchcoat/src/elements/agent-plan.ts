@@ -656,7 +656,7 @@ export class TcAgentPlan extends TcElement {
     </li>`;
   }
 
-  private renderFoot(clean: boolean) {
+  private renderFoot() {
     const steps = this.steps;
     const n = steps.length;
     const statusOf = (s: AgentPlanStep): AgentPlanStepStatus => s.status ?? "pending";
@@ -680,7 +680,7 @@ export class TcAgentPlan extends TcElement {
         label = `Running · ${activeAt >= 0 ? activeAt + 1 : Math.min(finished + 1, n)} of ${n}`;
       }
     }
-    const quiet = clean ? "ui-pl__btn--secondary" : "ui-pl__btn--quiet";
+    const quiet = "ui-pl__btn--secondary";
 
     const body =
       phase === "draft"
@@ -693,10 +693,10 @@ export class TcAgentPlan extends TcElement {
               <span class="ui-pl__status-icon" aria-hidden="true"
                 >${phase === "running"
                   ? spinner
-                  : footMark(phase === "done", clean)}</span
+                  : footMark(phase === "done")}</span
               >
-              <span class=${clean && phase === "running" ? "ui-pl__status-label ui-pl__shimmer" : "ui-pl__status-label"}
-                >${label}${clean && phase === "running" ? keyed(label, html`<span class="ui-pl__shine" aria-hidden="true"><span>${label}</span></span>`) : nothing}</span
+              <span class=${phase === "running" ? "ui-pl__status-label ui-pl__shimmer" : "ui-pl__status-label"}
+                >${label}${phase === "running" ? keyed(label, html`<span class="ui-pl__shine" aria-hidden="true"><span>${label}</span></span>`) : nothing}</span
               >
             </span>
             ${phase === "running"
@@ -713,11 +713,10 @@ export class TcAgentPlan extends TcElement {
     const steps = this.steps;
     const n = steps.length;
     const draft = this.draft;
-    const clean = this.resolvedLook === "clean";
     if (this.compact)
-      return html`${trail({ ...this.parts, steps, heading: this.heading, icon: planIcon, clean, collapsed: this.collapsed, uid: this.uid, toggle: this.toggle, retry: this.retryable ? (id) => this.retry(id) : undefined })}
+      return html`${trail({ ...this.parts, steps, heading: this.heading, icon: planIcon, collapsed: this.collapsed, uid: this.uid, toggle: this.toggle, retry: this.retryable ? (id) => this.retry(id) : undefined })}
         <p class="ui-pl__sr" role="status" aria-live="polite">${this.message}</p>`;
-    const foot = this.renderFoot(clean);
+    const foot = this.renderFoot();
     const estimate = draft ? this.estimate : "";
     const count = html`<span class="ui-pl__state-label">Plan · ${n} ${n === 1 ? "step" : "steps"}</span>`;
     // The goal is the title and the step count the line under it; with no goal, the count is the title
@@ -727,11 +726,10 @@ export class TcAgentPlan extends TcElement {
       subtitle: this.heading ? count : undefined,
       aside: estimate ? html`<span class="ui-pl__estimate">${clockIcon}<span><span class="ui-pl__sr">Estimated time </span>${estimate}</span></span>` : undefined,
     });
-    // Standard: the header on the tray above the white card. Clean: the card's first row
+    // The header is the card's first row
     return html`
-      ${clean ? nothing : head}
       <div class="ui-pl__card">
-        ${clean ? head : nothing}
+        ${head}
         <p id=${this.hintId} class="ui-pl__sr">Press Enter to rename, Alt plus arrow keys to move, Delete to remove.</p>
         <ol class="ui-pl__list" aria-label=${this.heading ? `Plan: ${this.heading}` : "Plan"}>
           ${repeat(
@@ -755,52 +753,15 @@ export class TcAgentPlan extends TcElement {
             </label>
           </div>
         </div>
-        ${clean ? foot : nothing}
+        ${foot}
       </div>
-      ${clean ? nothing : foot}
       <p class="ui-pl__sr" role="status" aria-live="polite">${this.message}</p>
     `;
   }
 
   static override css = /* css */ `
 /* Colors and motion as variables – override them on [data-ui="pl"] */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="pl"] {
-  /* Lifted rows and fields: white on the gray tray, a step lighter in dark */
-  --tc-agent-plan-raise-bg: light-dark(#ffffff, #1f1f22);
-  /* The rail that links the steps */
-  --tc-agent-plan-rail: light-dark(#c4c4c8, #4a4a50);
-  --tc-agent-plan-lift: 0 1px 2px light-dark(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.4)), 0 12px 28px -10px light-dark(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.7));
-  --tc-agent-plan-inset: 30px;
-
-  container-type: inline-size;
-  position: relative;
-  box-sizing: border-box;
-  display: grid;
-  width: 100%;
-  max-width: 460px;
-  padding: var(--tc-space-1);
-  border-radius: var(--tc-radius-3xl);
-  background: var(--tc-surface-sunken);
-  color: var(--tc-text-muted);
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-lg);
-  line-height: var(--tc-line-height-normal);
-  letter-spacing: var(--tc-tracking-normal);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* The white card holds the goal and the steps */
-:where([data-look="standard"], [data-look="standard"] *).ui-pl__card {
-  position: relative;
-  border-radius: var(--tc-card-radius);
-  background: var(--tc-surface-raised);
-  box-shadow: var(--tc-card-shadow);
-}
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="pl"]:not([data-status="draft"]) {
-  --tc-agent-plan-inset: 14px;
-}
-/* Colors and motion as variables – override them on [data-ui="pl"] */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="pl"] {
+[data-ui="pl"] {
   /* Strokes are shadows: a 0.5px hairline plus a soft lift */
   --tc-agent-plan-rail: light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.1));
   --tc-agent-plan-shine: light-dark(rgba(255, 255, 255, 0.82), #ffffff);
@@ -823,13 +784,13 @@ export class TcAgentPlan extends TcElement {
   -webkit-font-smoothing: antialiased;
 }
 /* One white card – the edge is a shadow, not a border */
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__card {
+.ui-pl__card {
   position: relative;
   border-radius: var(--tc-radius-lg);
   background: var(--tc-surface-raised);
   box-shadow: var(--tc-shadow-raised);
 }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="pl"]:not([data-status="draft"]) {
+[data-ui="pl"]:not([data-status="draft"]) {
   --tc-agent-plan-inset: 10px;
 }
 [data-ui="pl"][data-dragging] {
@@ -876,63 +837,7 @@ export class TcAgentPlan extends TcElement {
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-pl__status-icon {
-  flex: none;
-  width: 13px;
-  height: 13px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-pl__estimate {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--tc-space-1);
-  font-size: var(--tc-font-size-sm);
-  line-height: var(--tc-line-height-snug);
-  color: var(--tc-text-muted);
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-pl__estimate svg {
-  width: 13px;
-  height: 13px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-/* Steps */
-:where([data-look="standard"], [data-look="standard"] *).ui-pl__list {
-  position: relative;
-  margin: 0;
-  padding: var(--tc-space-0-5) var(--tc-space-1-5) var(--tc-space-1-5);
-  list-style: none;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-pl__step {
-  position: relative;
-  display: grid;
-  grid-template-columns: 22px minmax(0, 1fr) auto;
-  column-gap: var(--tc-space-3);
-  align-items: start;
-  padding: 10px 10px 10px var(--tc-agent-plan-inset);
-  border-radius: var(--tc-radius-lg);
-  outline: none;
-  transition:
-    transform var(--tc-duration-slower) var(--tc-ease-move),
-    padding var(--tc-duration-slower) var(--tc-ease-move),
-    height var(--tc-duration-moderate) var(--tc-ease-move),
-    opacity var(--tc-duration-base) var(--tc-ease-standard),
-    background-color var(--tc-duration-fast) var(--tc-ease-standard),
-    box-shadow var(--tc-duration-base) var(--tc-ease-standard);
-}
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="pl"][data-status="draft"] .ui-pl__step:hover {
-  background: var(--tc-fill-hover);
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__estimate {
+.ui-pl__estimate {
   display: inline-flex;
   align-items: center;
   gap: var(--tc-space-1-5);
@@ -942,7 +847,7 @@ export class TcAgentPlan extends TcElement {
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__estimate svg {
+.ui-pl__estimate svg {
   width: 16px;
   height: 16px;
   color: var(--tc-icon-muted);
@@ -953,13 +858,13 @@ export class TcAgentPlan extends TcElement {
   stroke-linejoin: round;
 }
 /* Steps */
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__list {
+.ui-pl__list {
   position: relative;
   margin: 0;
   padding: 0 var(--tc-space-1-5) var(--tc-space-1-5);
   list-style: none;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__step {
+.ui-pl__step {
   position: relative;
   display: grid;
   grid-template-columns: 20px minmax(0, 1fr) auto;
@@ -976,20 +881,14 @@ export class TcAgentPlan extends TcElement {
     background-color var(--tc-duration-fast) var(--tc-ease-standard),
     box-shadow var(--tc-duration-base) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="pl"][data-status="draft"] .ui-pl__step:hover {
+[data-ui="pl"][data-status="draft"] .ui-pl__step:hover {
   background: var(--tc-fill-subtle);
 }
 .ui-pl__step:focus-visible {
   outline: var(--tc-focus-outline);
   outline-offset: 0;
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-pl__step[data-dragging] {
-  z-index: 2;
-  background: var(--tc-agent-plan-raise-bg) !important;
-  box-shadow: inset 0 0 0 1px var(--tc-border-default), var(--tc-agent-plan-lift);
-  transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-base) var(--tc-ease-standard);
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__step[data-dragging] {
+.ui-pl__step[data-dragging] {
   z-index: 2;
   background: var(--tc-surface-raised) !important;
   box-shadow: var(--tc-shadow-overlay);
@@ -1007,29 +906,7 @@ export class TcAgentPlan extends TcElement {
   animation: ui-pl-enter var(--tc-duration-slower) var(--tc-ease-move) both;
 }
 /* Grip: in the left gutter, shows on hover and focus */
-:where([data-look="standard"], [data-look="standard"] *).ui-pl__grip {
-  position: absolute;
-  top: 10px;
-  left: 6px;
-  display: grid;
-  place-items: center;
-  width: 18px;
-  height: 22px;
-  margin-top: -1px;
-  border-radius: var(--tc-radius-xs);
-  color: var(--tc-icon-muted);
-  fill: currentColor;
-  cursor: grab;
-  touch-action: none;
-  opacity: 0;
-  transition: opacity var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard), background-color var(--tc-duration-fast) var(--tc-ease-standard);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-pl__grip svg {
-  width: 14px;
-  height: 14px;
-}
-/* Grip: in the left gutter, shows on hover and focus */
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__grip {
+.ui-pl__grip {
   position: absolute;
   top: 8px;
   left: 6px;
@@ -1045,7 +922,7 @@ export class TcAgentPlan extends TcElement {
   opacity: 0;
   transition: opacity var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard), background-color var(--tc-duration-fast) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__grip svg {
+.ui-pl__grip svg {
   width: 16px;
   height: 16px;
 }
@@ -1054,40 +931,16 @@ export class TcAgentPlan extends TcElement {
 .ui-pl__step[data-dragging] .ui-pl__grip {
   opacity: 1;
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-pl__grip:hover,
-:where([data-look="standard"], [data-look="standard"] *).ui-pl__step[data-dragging] .ui-pl__grip {
-  color: var(--tc-text-muted);
-  background: var(--tc-fill-hover);
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__grip:hover,
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__step[data-dragging] .ui-pl__grip {
+.ui-pl__grip:hover,
+.ui-pl__step[data-dragging] .ui-pl__grip {
   color: var(--tc-icon-muted);
   background: var(--tc-fill-default);
 }
 .ui-pl__step[data-dragging] .ui-pl__grip {
   cursor: grabbing;
 }
-/* Marker: a quiet ring with the number → spinner → check */
-:where([data-look="standard"], [data-look="standard"] *).ui-pl__marker {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  justify-self: center;
-  width: 20px;
-  height: 20px;
-  border-radius: var(--tc-radius-full);
-  background: var(--tc-surface-raised);
-  box-shadow: inset 0 0 0 1px var(--tc-border-default);
-  color: var(--tc-text-muted);
-  font-size: var(--tc-font-size-xs);
-  font-weight: var(--tc-font-weight-medium);
-  line-height: var(--tc-line-height-none);
-  font-variant-numeric: tabular-nums;
-  transition: background-color var(--tc-duration-slow) var(--tc-ease-standard), color var(--tc-duration-slow) var(--tc-ease-standard), box-shadow var(--tc-duration-slow) var(--tc-ease-standard);
-}
 /* Marker: a number in a hairline ring → spinner → a blue check */
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__marker {
+.ui-pl__marker {
   position: relative;
   z-index: 1;
   display: grid;
@@ -1111,38 +964,11 @@ export class TcAgentPlan extends TcElement {
 .ui-pl__num {
   animation: none !important;
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-pl__marker .ui-pl__spinner {
-  width: 13px;
-  height: 13px;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-pl__mark {
-  width: 11px !important;
-  height: 11px !important;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.9;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-pl__step[data-step="active"] .ui-pl__marker {
-  box-shadow: none;
-  color: var(--tc-text-primary);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-pl__step[data-step="done"] .ui-pl__marker {
-  background: var(--tc-fill-default);
-  box-shadow: none;
-  color: var(--tc-text-primary);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-pl__step[data-step="failed"] .ui-pl__marker {
-  background: var(--tc-status-danger-bg);
-  box-shadow: inset 0 0 0 1px var(--tc-status-danger-border);
-  color: var(--tc-status-danger-fg);
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__marker .ui-pl__spinner {
+.ui-pl__marker .ui-pl__spinner {
   width: 14px;
   height: 14px;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__mark {
+.ui-pl__mark {
   width: 12px !important;
   height: 12px !important;
   fill: none;
@@ -1151,16 +977,16 @@ export class TcAgentPlan extends TcElement {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__step[data-step="active"] .ui-pl__marker {
+.ui-pl__step[data-step="active"] .ui-pl__marker {
   box-shadow: none;
   color: var(--tc-agent-plan-accent);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__step[data-step="done"] .ui-pl__marker {
+.ui-pl__step[data-step="done"] .ui-pl__marker {
   background: var(--tc-agent-plan-accent);
   box-shadow: none;
   color: var(--tc-text-on-accent);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__step[data-step="failed"] .ui-pl__marker {
+.ui-pl__step[data-step="failed"] .ui-pl__marker {
   background: var(--tc-status-danger-bg);
   box-shadow: none;
   color: var(--tc-status-danger-fg);
@@ -1176,14 +1002,7 @@ export class TcAgentPlan extends TcElement {
   stroke-dashoffset: 1;
   animation: ui-pl-draw var(--tc-duration-slower) var(--tc-ease-move) var(--tc-duration-instant) forwards;
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-pl__spinner line {
-  stroke: currentColor;
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  opacity: 0.18;
-  animation: ui-pl-ray var(--tc-duration-reveal) linear infinite;
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__spinner line {
+.ui-pl__spinner line {
   stroke: currentColor;
   stroke-width: 1.4;
   stroke-linecap: round;
@@ -1205,10 +1024,7 @@ export class TcAgentPlan extends TcElement {
 [data-ui="pl"][data-status="draft"] .ui-pl__name {
   cursor: text;
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-pl__step[data-step="pending"] .ui-pl__name {
-  color: var(--tc-text-muted);
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__step[data-step="pending"] .ui-pl__name {
+.ui-pl__step[data-step="pending"] .ui-pl__name {
   color: var(--tc-text-secondary);
 }
 .ui-pl__step[data-step="skipped"] .ui-pl__name {
@@ -1216,17 +1032,7 @@ export class TcAgentPlan extends TcElement {
   text-decoration: line-through;
   text-decoration-color: var(--tc-text-disabled);
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-pl__sub {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--tc-space-1) var(--tc-space-2);
-  min-width: 0;
-  color: var(--tc-text-muted);
-  font-size: var(--tc-font-size-sm);
-  line-height: var(--tc-line-height-snug);
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__sub {
+.ui-pl__sub {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1240,33 +1046,7 @@ export class TcAgentPlan extends TcElement {
   min-width: 0;
   overflow-wrap: anywhere;
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-pl__tool {
-  padding: 1px var(--tc-space-1-5);
-  border-radius: var(--tc-radius-sm);
-  background: var(--tc-fill-default);
-  color: var(--tc-text-secondary);
-  font-family: var(--tc-font-mono);
-  font-size: var(--tc-font-size-xs);
-  line-height: var(--tc-line-height-tight);
-  letter-spacing: 0;
-  white-space: nowrap;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-pl__edit {
-  width: calc(100% + 14px);
-  height: 26px;
-  margin: -3px -7px;
-  padding: 0 var(--tc-space-1-5);
-  border: 0;
-  border-radius: var(--tc-radius-md);
-  background: var(--tc-agent-plan-raise-bg);
-  box-shadow: var(--tc-field-shadow-focus);
-  color: var(--tc-text-primary);
-  font: inherit;
-  font-weight: var(--tc-font-weight-medium);
-  letter-spacing: inherit;
-  outline: none;
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__tool {
+.ui-pl__tool {
   padding: 0 var(--tc-space-1);
   border-radius: var(--tc-radius-badge);
   background: var(--tc-fill-default);
@@ -1277,7 +1057,7 @@ export class TcAgentPlan extends TcElement {
   letter-spacing: 0;
   white-space: nowrap;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__edit {
+.ui-pl__edit {
   width: calc(100% + 14px);
   height: 28px;
   margin: -4px -7px;
@@ -1300,52 +1080,7 @@ export class TcAgentPlan extends TcElement {
   margin-top: var(--tc-space-1);
   animation: ui-pl-fade var(--tc-duration-slow) var(--tc-ease-move) both;
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-pl__error {
-  color: var(--tc-status-danger-fg);
-  font-size: var(--tc-font-size-sm);
-  line-height: var(--tc-line-height-snug);
-  overflow-wrap: anywhere;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-pl__retry {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--tc-space-1-5);
-  height: 28px;
-  padding: 0 var(--tc-space-2-5) 0 var(--tc-space-2);
-  border-radius: var(--tc-radius-md);
-  background: var(--tc-agent-plan-raise-bg);
-  box-shadow: inset 0 0 0 1px var(--tc-border-default), var(--tc-shadow-control);
-  color: var(--tc-text-primary);
-  font-size: var(--tc-font-size-sm);
-  font-weight: var(--tc-font-weight-medium);
-  transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), transform var(--tc-duration-fast) var(--tc-ease-move);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-pl__retry svg {
-  width: 13px;
-  height: 13px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-pl__retry:hover {
-  background: var(--tc-fill-hover);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-pl__retry:active {
-  transform: scale(0.97);
-}
-/* Right column: remove, live timer, duration */
-:where([data-look="standard"], [data-look="standard"] *).ui-pl__aside {
-  display: flex;
-  align-items: center;
-  min-height: 20px;
-  color: var(--tc-text-muted);
-  font-size: var(--tc-font-size-sm);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__error {
+.ui-pl__error {
   color: var(--tc-status-danger-fg);
   font-size: var(--tc-font-size-sm);
   line-height: var(--tc-line-height-tight);
@@ -1373,20 +1108,18 @@ export class TcAgentPlan extends TcElement {
 }
 .ui-pl__btn--primary:hover:not(:disabled) { background: var(--tc-action-primary-bg-hover); }
 .ui-pl__btn--primary:active:not(:disabled) { background: var(--tc-action-primary-bg-active); }
-.ui-pl__btn--quiet { color: var(--tc-action-ghost-fg); }
-.ui-pl__btn--quiet:hover { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__retry,
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__btn--secondary {
+.ui-pl__retry,
+.ui-pl__btn--secondary {
   background: var(--tc-action-secondary-bg);
   box-shadow: var(--tc-action-secondary-shadow);
   color: var(--tc-action-secondary-fg);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__retry,
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__again {
+.ui-pl__retry,
+.ui-pl__again {
   padding: 0 var(--tc-space-2-5) 0 var(--tc-space-2);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__retry svg,
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__btn--secondary svg {
+.ui-pl__retry svg,
+.ui-pl__btn--secondary svg {
   width: 16px;
   height: 16px;
   color: var(--tc-icon-muted);
@@ -1396,16 +1129,16 @@ export class TcAgentPlan extends TcElement {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__retry:hover,
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__btn--secondary:hover {
+.ui-pl__retry:hover,
+.ui-pl__btn--secondary:hover {
   box-shadow: var(--tc-action-secondary-shadow-hover);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__retry:active,
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__btn:active {
+.ui-pl__retry:active,
+.ui-pl__btn:active {
   transform: scale(0.97);
 }
 /* Right column: remove, live timer, duration */
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__aside {
+.ui-pl__aside {
   display: flex;
   align-items: center;
   min-height: 20px;
@@ -1420,26 +1153,7 @@ export class TcAgentPlan extends TcElement {
 .ui-pl__step[data-step="active"] .ui-pl__time {
   color: var(--tc-text-primary);
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-pl__remove {
-  display: grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  margin: -2px -4px 0 0;
-  border-radius: var(--tc-control-radius-sm);
-  color: var(--tc-icon-muted);
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  opacity: 0;
-  transition: opacity var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard), background-color var(--tc-duration-fast) var(--tc-ease-standard);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-pl__remove svg {
-  width: 14px;
-  height: 14px;
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__remove {
+.ui-pl__remove {
   display: grid;
   place-items: center;
   width: 28px;
@@ -1454,7 +1168,7 @@ export class TcAgentPlan extends TcElement {
   opacity: 0;
   transition: opacity var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard), background-color var(--tc-duration-fast) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__remove svg {
+.ui-pl__remove svg {
   width: 16px;
   height: 16px;
 }
@@ -1463,11 +1177,7 @@ export class TcAgentPlan extends TcElement {
 .ui-pl__remove:focus-visible {
   opacity: 1;
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-pl__remove:hover {
-  color: var(--tc-text-primary);
-  background: var(--tc-fill-hover);
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__remove:hover {
+.ui-pl__remove:hover {
   color: var(--tc-text-primary);
   background: var(--tc-fill-subtle);
 }
@@ -1477,21 +1187,8 @@ export class TcAgentPlan extends TcElement {
   outline: var(--tc-focus-outline);
   outline-offset: var(--tc-focus-ring-offset);
 }
-/* Progress line: a segment under each marker that fills when the step finishes */
-:where([data-look="standard"], [data-look="standard"] *).ui-pl__rail {
-  position: absolute;
-  top: 35px;
-  bottom: -5px;
-  left: calc(var(--tc-agent-plan-inset) + 10.5px);
-  width: 1px;
-  overflow: hidden;
-  background: var(--tc-border-default);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity var(--tc-duration-slow) var(--tc-ease-standard);
-}
 /* Progress line: a segment under each marker that fills blue when the step finishes */
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__rail {
+.ui-pl__rail {
   position: absolute;
   top: 31px;
   bottom: -5px;
@@ -1507,16 +1204,7 @@ export class TcAgentPlan extends TcElement {
   opacity: 1;
   transition-delay: var(--tc-duration-moderate);
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-pl__rail::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--tc-agent-plan-rail);
-  transform: scaleY(0);
-  transform-origin: top;
-  transition: transform var(--tc-duration-slowest) var(--tc-ease-move);
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__rail::after {
+.ui-pl__rail::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -1543,52 +1231,7 @@ export class TcAgentPlan extends TcElement {
   min-height: 0;
   overflow: hidden;
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-pl__add {
-  display: grid;
-  grid-template-columns: 22px minmax(0, 1fr);
-  column-gap: var(--tc-space-3);
-  align-items: center;
-  margin: 0 var(--tc-space-1-5) var(--tc-space-2);
-  padding: 7px 10px 7px var(--tc-agent-plan-inset);
-  border-radius: var(--tc-radius-lg);
-  cursor: text;
-  transition: background-color var(--tc-duration-fast) var(--tc-ease-standard);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-pl__add:hover,
-:where([data-look="standard"], [data-look="standard"] *).ui-pl__add:focus-within {
-  background: var(--tc-fill-hover);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-pl__add-icon {
-  display: grid;
-  place-items: center;
-  width: 22px;
-  height: 22px;
-  border-radius: var(--tc-radius-full);
-  outline: 1px dashed var(--tc-text-disabled);
-  outline-offset: -1px;
-  color: var(--tc-text-muted);
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.6;
-  stroke-linecap: round;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-pl__add-icon svg {
-  width: 12px;
-  height: 12px;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-pl__add input {
-  width: 100%;
-  min-width: 0;
-  height: 22px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--tc-text-primary);
-  font: inherit;
-  letter-spacing: inherit;
-  outline: none;
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__add {
+.ui-pl__add {
   display: grid;
   grid-template-columns: 20px minmax(0, 1fr);
   column-gap: var(--tc-space-2-5);
@@ -1599,11 +1242,11 @@ export class TcAgentPlan extends TcElement {
   cursor: text;
   transition: background-color var(--tc-duration-fast) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__add:hover,
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__add:focus-within {
+.ui-pl__add:hover,
+.ui-pl__add:focus-within {
   background: var(--tc-fill-subtle);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__add-icon {
+.ui-pl__add-icon {
   display: grid;
   place-items: center;
   width: 20px;
@@ -1614,11 +1257,11 @@ export class TcAgentPlan extends TcElement {
   stroke-width: 1.1;
   stroke-linecap: round;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__add-icon svg {
+.ui-pl__add-icon svg {
   width: 16px;
   height: 16px;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__add input {
+.ui-pl__add input {
   width: 100%;
   min-width: 0;
   height: 20px;
@@ -1677,27 +1320,8 @@ export class TcAgentPlan extends TcElement {
   color: var(--tc-text-muted);
   opacity: 1;
 }
-/* The tray below the card */
-:where([data-look="standard"], [data-look="standard"] *).ui-pl__foot {
-  display: flex;
-  align-items: center;
-  gap: var(--tc-space-3);
-  min-height: 46px;
-  padding: 0 var(--tc-space-1-5) 0 var(--tc-space-3);
-  font-size: var(--tc-font-size-sm);
-  color: var(--tc-text-muted);
-  animation: ui-pl-fade var(--tc-duration-slow) var(--tc-ease-move) both;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-pl__hint {
-  min-width: 0;
-  overflow: hidden;
-  color: var(--tc-text-muted);
-  font-size: var(--tc-font-size-sm);
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
 /* The card's last row: hint and actions, then the run's status */
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__foot {
+.ui-pl__foot {
   display: flex;
   align-items: center;
   gap: var(--tc-space-3);
@@ -1708,10 +1332,10 @@ export class TcAgentPlan extends TcElement {
   font-size: var(--tc-font-size-sm);
   line-height: var(--tc-line-height-tight);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__foot > * {
+.ui-pl__foot > * {
   animation: ui-pl-fade var(--tc-duration-slow) var(--tc-ease-move) both;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__hint {
+.ui-pl__hint {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1727,44 +1351,19 @@ export class TcAgentPlan extends TcElement {
   gap: var(--tc-space-2);
   margin-left: auto;
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-pl__btn:active {
-  transform: scale(0.97);
-}
 /* Primary: the dark chip */
 .ui-pl__btn--primary:disabled {
   opacity: 0.4;
   cursor: default;
   transform: none;
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-pl__btn--primary svg {
-  width: 12px;
-  height: 12px;
-  fill: currentColor;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-pl__btn--quiet svg {
-  width: 13px;
-  height: 13px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-/* Status on the tray while running and after */
-:where([data-look="standard"], [data-look="standard"] *).ui-pl__status {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--tc-space-2);
-  min-width: 0;
-  color: var(--tc-text-primary);
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__btn--primary svg {
+.ui-pl__btn--primary svg {
   width: 16px;
   height: 16px;
   fill: currentColor;
 }
 /* Status in the last row while running and after */
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__status {
+.ui-pl__status {
   display: inline-flex;
   align-items: center;
   gap: var(--tc-space-2);
@@ -1773,61 +1372,49 @@ export class TcAgentPlan extends TcElement {
   font-size: var(--tc-font-size-md);
   line-height: var(--tc-line-height-normal);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__status-icon {
+.ui-pl__status-icon {
   flex: none;
   width: 16px;
   height: 16px;
   color: var(--tc-agent-plan-accent);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__status-icon .ui-pl__spinner {
+.ui-pl__status-icon .ui-pl__spinner {
   width: 14px;
   height: 14px;
   margin: 1px;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__badge circle {
+.ui-pl__badge circle {
   fill: currentColor;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__badge path {
+.ui-pl__badge path {
   fill: none;
   stroke: var(--tc-text-on-accent);
   stroke-width: 1.4;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__foot[data-phase="failed"] .ui-pl__status-icon {
+.ui-pl__foot[data-phase="failed"] .ui-pl__status-icon {
   color: var(--tc-status-danger-bg);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__foot[data-phase="failed"] .ui-pl__badge path {
+.ui-pl__foot[data-phase="failed"] .ui-pl__badge path {
   stroke: var(--tc-status-danger-fg);
   stroke-width: 1.6;
 }
 .ui-pl__foot[data-phase="failed"] .ui-pl__status {
   color: var(--tc-status-danger-fg);
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-pl__status-label {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-pl__elapsed {
-  margin-left: auto;
-  padding-right: var(--tc-space-1-5);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__status-label {
+.ui-pl__status-label {
   position: relative;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__foot[data-phase="done"] .ui-pl__status-label {
+.ui-pl__foot[data-phase="done"] .ui-pl__status-label {
   font-weight: var(--tc-font-weight-medium);
 }
 /* Running: gray text with a light band sweeping through */
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__shimmer {
+.ui-pl__shimmer {
   position: relative;
   color: var(--tc-text-muted);
 }
@@ -1854,7 +1441,7 @@ export class TcAgentPlan extends TcElement {
   from { transform: translateX(100%); }
   to { transform: translateX(-100%); }
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__elapsed {
+.ui-pl__elapsed {
   margin-left: auto;
   padding-right: var(--tc-space-1-5);
   color: var(--tc-text-muted);
@@ -1869,11 +1456,11 @@ export class TcAgentPlan extends TcElement {
   }
 }
 @media (pointer: coarse) {
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__foot { min-height: 56px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__btn,
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__retry { height: 36px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__remove { width: 36px; height: 36px; margin: -8px -10px -8px 0; }
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__grip::after { content: ""; position: absolute; inset: -8px -6px; }
+.ui-pl__foot { min-height: 56px; }
+.ui-pl__btn,
+.ui-pl__retry { height: 36px; }
+.ui-pl__remove { width: 36px; height: 36px; margin: -8px -10px -8px 0; }
+.ui-pl__grip::after { content: ""; position: absolute; inset: -8px -6px; }
 }
 /* Narrow: drop the hint, tighten the gutters */
 @container (max-width: 400px) {
@@ -1882,37 +1469,18 @@ export class TcAgentPlan extends TcElement {
   }
 }
 @container (max-width: 340px) {
-:where([data-look="standard"], [data-look="standard"] *).ui-pl__list {
+.ui-pl__list {
     padding-inline: var(--tc-space-1);
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-pl__step,
-:where([data-look="standard"], [data-look="standard"] *).ui-pl__add {
-    column-gap: var(--tc-space-2-5);
-    padding-right: var(--tc-space-2);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-pl__add {
-    margin-inline: var(--tc-space-1);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-pl__foot {
-    padding-left: var(--tc-space-2-5);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-pl__btn {
-    padding: 0 var(--tc-space-3);
-}
-}
-@container (max-width: 340px) {
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__list {
-    padding-inline: var(--tc-space-1);
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__step,
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__add {
+.ui-pl__step,
+.ui-pl__add {
     column-gap: var(--tc-space-2);
     padding-right: var(--tc-space-2);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__add {
+.ui-pl__add {
     margin-inline: var(--tc-space-1);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__foot {
+.ui-pl__foot {
     padding-left: var(--tc-space-3-5);
 }
 }
@@ -1936,31 +1504,18 @@ export class TcAgentPlan extends TcElement {
   100% { opacity: 0.18; }
 }
 @media (prefers-reduced-motion: reduce) {
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="pl"] *,
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="pl"] *::before,
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="pl"] *::after {
+[data-ui="pl"] *,
+[data-ui="pl"] *::before,
+[data-ui="pl"] *::after {
     animation-duration: 1ms !important;
     animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 1ms !important;
     transition-delay: 0ms !important;
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-pl__spinner line { opacity: 0.6; }
-:where([data-look="standard"], [data-look="standard"] *).ui-pl__draw { stroke-dashoffset: 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="pl"] *,
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="pl"] *::before,
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="pl"] *::after {
-    animation-duration: 1ms !important;
-    animation-delay: 0ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 1ms !important;
-    transition-delay: 0ms !important;
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__spinner line { opacity: 0.6; }
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__draw { stroke-dashoffset: 0; }
-:where([data-look="clean"], [data-look="clean"] *).ui-pl__shimmer::after { display: none; }
+.ui-pl__spinner line { opacity: 0.6; }
+.ui-pl__draw { stroke-dashoffset: 0; }
+.ui-pl__shimmer::after { display: none; }
 }
 ` + trailCss("pl");
 }

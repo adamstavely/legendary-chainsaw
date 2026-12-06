@@ -59,10 +59,6 @@ export class SelectionToolbar {
   @Input() set quickRewrites(v: TcSelectionToolbar["quickRewrites"]) {
     this.#el.quickRewrites = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
-  @Input() set look(v: TcSelectionToolbar["look"]) {
-    this.#el.look = v;
-  }
   /**
    * A control was used: a button ({ id }), a toggle ({ id, value: on }) or a menu option ({ id, value }) (SelectionToolbarCommand)
    * Types $event; the element dispatches the event itself.

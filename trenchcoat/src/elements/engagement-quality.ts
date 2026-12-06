@@ -24,8 +24,7 @@ import { cardHead } from "./internal/card-head";
  *
  * Keyboard: Tab reaches each signal's "Example" disclosure (Enter or Space opens it) and, with `browsable`, the
  * "Show these reviews" button inside, which fires tc-signal-open ({ id }). The element reads no clock and calls nothing.
- * Standard: the header on the gray tray above a white card, the shared note on the tray below. Clean: one white card,
- * the note as its last row under a hairline, thinner meters and strokes.
+ * One white card, the note as its last row under a hairline, thinner meters and strokes.
  */
 
 export type EngagementSignalKind = "boilerplate" | "source-time" | "batch-dismissal" | "repeated-commitment";
@@ -354,8 +353,6 @@ export class TcEngagementQuality extends TcElement {
   protected override render() {
     const v = this.value;
     const band = v === undefined ? undefined : this.bandOf(v);
-    // The header (.tc-head): on the tray in Standard, the card's first row in Clean
-    const clean = this.resolvedLook === "clean";
     const head = cardHead({
       icon: headIcon,
       title: this.heading,
@@ -364,13 +361,11 @@ export class TcEngagementQuality extends TcElement {
       aside: band ? html`<span class="ui-egq__pill" data-band=${band}>${this.bandName(band)}</span>` : undefined,
     });
     return html`
-      ${clean ? nothing : head}
       <div class="ui-egq__card">
-        ${clean ? head : nothing}
+        ${head}
         <div class="ui-egq__inner">${this.renderFigure(v)}${this.renderSignals()}</div>
-        ${clean ? this.renderNote() : nothing}
+        ${this.renderNote()}
       </div>
-      ${clean ? nothing : this.renderNote()}
     `;
   }
 
@@ -391,9 +386,7 @@ export class TcEngagementQuality extends TcElement {
   text-align: left;
   -webkit-font-smoothing: antialiased;
 }
-/* Standard: the gray tray around a white card · Clean: one white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="egq"] { padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); line-height: var(--tc-line-height-snug); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="egq"] { border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); color: var(--tc-text-primary); }
+[data-ui="egq"] { border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); color: var(--tc-text-primary); }
 [data-ui="egq"] *, [data-ui="egq"] *::before, [data-ui="egq"] *::after { box-sizing: border-box; }
 :where([data-ui="egq"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 :where([data-ui="egq"]) :is(p, ul) { margin: 0; padding: 0; }
@@ -404,12 +397,11 @@ export class TcEngagementQuality extends TcElement {
 .ui-egq__muted { color: var(--tc-text-muted); }
 .ui-egq__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ui-egq__glyph { display: block; flex: none; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *) .ui-egq__glyph { stroke-width: 1.6; }
+.ui-egq__glyph { stroke-width: 1.6; }
 /* The card */
 .ui-egq__card { min-width: 0; border-radius: var(--tc-card-radius); }
-:where([data-look="standard"], [data-look="standard"] *).ui-egq__card { background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-egq__inner { display: grid; gap: var(--tc-space-4); padding: var(--tc-space-4); }
-:where([data-look="clean"], [data-look="clean"] *).ui-egq__inner { padding-top: var(--tc-space-1); }
+.ui-egq__inner { padding-top: var(--tc-space-1); }
 /* The band's pill, at the header's right – quality, so the low band is amber, never red */
 .ui-egq__pill { display: inline-flex; flex: none; align-items: center; height: var(--tc-pill-h-lg); padding: 0 var(--tc-pill-px-lg); border-radius: var(--tc-pill-radius); background: var(--tc-fill-default); font-size: var(--tc-pill-font-size-lg); font-weight: var(--tc-pill-font-weight); line-height: var(--tc-line-height-tight); color: var(--tc-text-secondary); white-space: nowrap; transition: background-color var(--tc-duration-moderate) var(--tc-ease-standard), color var(--tc-duration-moderate) var(--tc-ease-standard); }
 .ui-egq__pill[data-band="strong"] { background: var(--tc-status-success-bg); color: var(--tc-status-success-fg); }
@@ -419,8 +411,7 @@ export class TcEngagementQuality extends TcElement {
 .ui-egq__score { display: flex; align-items: baseline; gap: var(--tc-space-1); }
 /* A hero figure – display-sized on purpose: the index is what the card is for */
 .ui-egq__index { font-weight: var(--tc-font-weight-strong); line-height: var(--tc-line-height-display); font-variant-numeric: tabular-nums; color: var(--tc-text-primary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-egq__index { font-size: var(--tc-font-size-3xl); letter-spacing: var(--tc-tracking-tight); }
-:where([data-look="clean"], [data-look="clean"] *).ui-egq__index { font-size: var(--tc-font-size-2xl); letter-spacing: var(--tc-tracking-snug); color: var(--tc-text-strong); }
+.ui-egq__index { font-size: var(--tc-font-size-2xl); letter-spacing: var(--tc-tracking-snug); color: var(--tc-text-strong); }
 .ui-egq__of { font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); }
 .ui-egq__read { display: grid; gap: var(--tc-space-0-5); min-width: 0; }
 .ui-egq__title { font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); }
@@ -432,7 +423,6 @@ export class TcEngagementQuality extends TcElement {
 .ui-egq__scale[data-band="low"] .ui-egq__fill { background: var(--tc-tone-amber-solid); }
 /* Where the bands start: a cut through the track */
 .ui-egq__cut { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--tc-surface-raised); transform: translateX(-50%); }
-:where([data-look="standard"], [data-look="standard"] *) .ui-egq__cut { background: var(--tc-surface-on-tray); }
 .ui-egq__bands { display: flex; margin-top: var(--tc-space-1-5); font-size: var(--tc-font-size-xs); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); }
 .ui-egq__bands > span { min-width: 0; overflow: hidden; padding-right: var(--tc-space-1); text-overflow: ellipsis; white-space: nowrap; }
 .ui-egq__bands > span:last-child { padding-right: 0; text-align: right; }
@@ -458,8 +448,7 @@ export class TcEngagementQuality extends TcElement {
 .ui-egq__signal-value { font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); font-variant-numeric: tabular-nums; }
 .ui-egq__signal[data-band="low"] .ui-egq__signal-value { color: var(--tc-tone-amber-fg); }
 .ui-egq__thin { position: relative; grid-column: 1 / -1; display: block; height: var(--tc-meter-h); overflow: hidden; border-radius: var(--tc-meter-radius); background: var(--tc-meter-track); }
-:where([data-look="standard"], [data-look="standard"] *).ui-egq__thin { margin-top: var(--tc-space-2); }
-:where([data-look="clean"], [data-look="clean"] *).ui-egq__thin { margin-top: var(--tc-space-1-5); }
+.ui-egq__thin { margin-top: var(--tc-space-1-5); }
 .ui-egq__thin-fill { position: absolute; top: 0; bottom: 0; left: 0; border-radius: inherit; background: var(--tc-chart-neutral); transition: width var(--tc-duration-moderate) var(--tc-ease-move), background-color var(--tc-duration-moderate) var(--tc-ease-standard); }
 .ui-egq__signal[data-band="strong"] .ui-egq__thin-fill { background: var(--tc-status-success-solid); }
 .ui-egq__signal[data-band="low"] .ui-egq__thin-fill { background: var(--tc-tone-amber-solid); }
@@ -471,22 +460,19 @@ export class TcEngagementQuality extends TcElement {
 .ui-egq__chev { width: 14px; height: 14px; transform: rotate(-90deg); transition: transform var(--tc-duration-fast) var(--tc-ease-move); }
 .ui-egq__toggle[aria-expanded="true"] .ui-egq__chev { transform: none; }
 .ui-egq__example { grid-column: 1 / -1; display: grid; gap: var(--tc-space-2); margin-top: var(--tc-space-2); padding: var(--tc-space-2-5) var(--tc-space-3); background: var(--tc-surface-well); animation: ui-egq-in var(--tc-duration-base) var(--tc-ease-move) both; }
-:where([data-look="standard"], [data-look="standard"] *).ui-egq__example { border-radius: var(--tc-radius-lg); }
-:where([data-look="clean"], [data-look="clean"] *).ui-egq__example { border-radius: var(--tc-radius-md); background: var(--tc-fill-subtle); }
+.ui-egq__example { border-radius: var(--tc-radius-md); background: var(--tc-fill-subtle); }
 .ui-egq__quote { padding-left: var(--tc-space-2-5); border-left: 2px solid var(--tc-border-strong); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); color: var(--tc-text-secondary); overflow-wrap: anywhere; }
 .ui-egq__btn { justify-self: start; display: inline-flex; align-items: center; height: var(--tc-control-h-sm); padding: 0 var(--tc-control-px-sm); border-radius: var(--tc-control-radius-sm); background: var(--tc-action-secondary-bg); box-shadow: var(--tc-action-secondary-shadow); color: var(--tc-action-secondary-fg); font-size: var(--tc-control-font-size); font-weight: var(--tc-control-font-weight); white-space: nowrap; transition: box-shadow var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-egq__btn:hover { box-shadow: var(--tc-action-secondary-shadow-hover); }
-/* Who else sees it – on the tray below the card (Standard), the card's last row (Clean) */
+/* Who else sees it – the card's last row */
 .ui-egq__note { display: flex; align-items: flex-start; gap: var(--tc-space-2); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); color: var(--tc-text-muted); }
 .ui-egq__note .ui-egq__glyph { margin-top: var(--tc-space-0-5); }
-:where([data-look="standard"], [data-look="standard"] *).ui-egq__note { padding: var(--tc-space-2-5) var(--tc-space-3) var(--tc-space-1-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-egq__note { padding: var(--tc-space-3) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-egq__note { padding: var(--tc-space-3) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); }
 @keyframes ui-egq-in { from { opacity: 0; transform: translateY(-2px); } to { opacity: 1; transform: none; } }
 /* Narrow: tighter gutters, the index above its sentence */
 @container (max-width: 400px) {
   .ui-egq__inner { padding: var(--tc-space-3-5); }
-  :where([data-look="clean"], [data-look="clean"] *).ui-egq__note { padding: var(--tc-space-3) var(--tc-space-3-5); }
-  :where([data-look="standard"], [data-look="standard"] *).ui-egq__index { font-size: var(--tc-font-size-2xl); }
+  .ui-egq__note { padding: var(--tc-space-3) var(--tc-space-3-5); }
 }
 @container (max-width: 300px) {
   .ui-egq__figure { grid-template-columns: minmax(0, 1fr); }

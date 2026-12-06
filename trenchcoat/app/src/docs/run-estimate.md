@@ -39,10 +39,9 @@ The sums are `estimateRun()`, exported for the page to use in its own checks.
 8. **Choices** `.ui-rest__options` – run on a sample first, and the spend cap
 9. **Footer** `.ui-rest__foot` – the expected cost (or the sample's) and Start
 
-## Looks
+## Appearance
 
-Standard sets the header on the gray tray above a white card, with Start on the tray below. Clean is one white card
-with a shadow, the header its first row and the footer its last. Both show the same figures, table, budget and choices.
+One white card with a shadow, the header its first row and the footer its last.
 
 ## Keyboard
 

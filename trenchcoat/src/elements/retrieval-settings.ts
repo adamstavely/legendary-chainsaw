@@ -26,7 +26,7 @@ import "./switch";
  * Tab goes on into its settings; the ranges take ← → Home End Page Up / Down; the switch takes Space and Enter.
  * Removing a filter moves focus to the next filter's field, else the one before, else Add filter. A stage with a
  * problem carries a red dot.
- * Standard is a white card on a gray tray, the pipeline on a gray well with raised stages; Clean is one white card, an
+ * One white card, an
  * accent-tinted pipeline with hairline stages and quieter labels.
  *
  *   <tc-retrieval-settings .value=${settings} .filterFields=${fields} .rerankModels=${models}></tc-retrieval-settings>
@@ -574,17 +574,16 @@ export class TcRetrievalSettings extends TcElement {
   }
 
   protected override render() {
-    const clean = this.resolvedLook === "clean";
     const problem = this.isDisabled ? null : retrievalSettingsProblem(this.value);
     const at = (part: string) => (problem && problem[1] === part ? problem[0] : null);
-    // The header (.tc-head): on the tray in Standard, the card's first row in Clean; none when flat
+    // The header (.tc-head): the card's first row; none when flat
     const head = this.flat ? nothing : cardHead({ icon: mark, title: this.heading, subtitle: this.description || undefined });
     const body = html`
       ${this.renderFlow(problem ? this.stageOf(problem[1]) : null)}
       ${this.renderPanel(at)}
       ${this.renderEstimate()}
     `;
-    return clean || this.flat ? html`${head}${body}` : html`${head}<div class="ui-rset__card">${body}</div>`;
+    return html`${head}${body}`;
   }
 
   static override css = /* css */ `
@@ -607,15 +606,12 @@ export class TcRetrievalSettings extends TcElement {
 :where([data-ui="rset"]) :is(p, ol) { margin: 0; padding: 0; }
 :where([data-ui="rset"]) ol { list-style: none; }
 [data-ui="rset"] svg { display: block; flex: none; }
-/* Standard: a gray tray around a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="rset"]:not([flat]) { padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); }
-.ui-rset__card { display: flow-root; padding-top: var(--tc-space-4); border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-/* Clean: one white card with hairline shadows */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="rset"]:not([flat]) { border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+/* One white card with hairline shadows */
+[data-ui="rset"]:not([flat]) { border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
 [data-ui="rset"][flat] { max-width: none; }
 .ui-rset__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ui-rset__glyph { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *) .ui-rset__glyph { stroke-width: 1.6; }
+.ui-rset__glyph { stroke-width: 1.6; }
 .ui-rset__icon-btn, .ui-rset__add { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 [data-ui="rset"] :is(button, input[type="range"]):focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 [data-ui="rset"] :is(button, input, select):disabled { cursor: not-allowed; opacity: 0.55; }
@@ -623,10 +619,10 @@ export class TcRetrievalSettings extends TcElement {
 
 /* ---------- The pipeline: five stages and the arrows between them ---------- */
 .ui-rset__flow { display: flex; align-items: stretch; gap: var(--tc-space-1); margin: 0 var(--tc-space-4); padding: var(--tc-space-2); border-radius: var(--tc-radius-lg); background: var(--tc-surface-well); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rset__flow { border-radius: var(--tc-radius-md); background: var(--tc-accent-subtle); }
+.ui-rset__flow { border-radius: var(--tc-radius-md); background: var(--tc-accent-subtle); }
 [data-ui="rset"][flat] .ui-rset__flow { margin: 0; }
 .ui-rset__stage { display: grid; flex: 1 1 0; align-content: start; gap: var(--tc-space-0-5); min-width: 0; padding: var(--tc-space-1-5) var(--tc-space-2); border-radius: var(--tc-radius-md); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); transition: opacity var(--tc-duration-base) var(--tc-ease-standard); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rset__stage { border-radius: var(--tc-radius-sm); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
+.ui-rset__stage { border-radius: var(--tc-radius-sm); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
 .ui-rset__stage[data-stage="query"] { flex: 0.8 1 0; }
 .ui-rset__stage[data-off] { background: none; box-shadow: inset 0 0 0 1px var(--tc-border-default); }
 .ui-rset__stage[data-off] :is(.ui-rset__stage-title, .ui-rset__stage-sub) { color: var(--tc-text-muted); }
@@ -641,8 +637,8 @@ export class TcRetrievalSettings extends TcElement {
 button.ui-rset__stage { position: relative; margin: 0; border: 0; font: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: box-shadow var(--tc-duration-fast) var(--tc-ease-standard), background-color var(--tc-duration-fast) var(--tc-ease-standard); }
 button.ui-rset__stage:hover { box-shadow: var(--tc-shadow-raised-hover); }
 button.ui-rset__stage[aria-selected="true"] { box-shadow: inset 0 0 0 1.5px var(--tc-text-primary), var(--tc-shadow-raised); }
-:where([data-look="clean"], [data-look="clean"] *) button.ui-rset__stage:hover { box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-strong); }
-:where([data-look="clean"], [data-look="clean"] *) button.ui-rset__stage[aria-selected="true"] { box-shadow: inset 0 0 0 1.5px var(--tc-accent); }
+button.ui-rset__stage:hover { box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-strong); }
+button.ui-rset__stage[aria-selected="true"] { box-shadow: inset 0 0 0 1.5px var(--tc-accent); }
 .ui-rset__stage-alert { position: absolute; top: var(--tc-space-1-5); right: var(--tc-space-1-5); width: 6px; height: 6px; border-radius: 50%; background: var(--tc-status-danger-solid); }
 
 /* ---------- The open stage's settings ---------- */
@@ -651,13 +647,13 @@ button.ui-rset__stage[aria-selected="true"] { box-shadow: inset 0 0 0 1.5px var(
 .ui-rset__field { display: grid; align-content: start; gap: var(--tc-space-1-5); min-width: 0; }
 .ui-rset__field[data-wide] { grid-column: 1 / -1; }
 .ui-rset__label { color: var(--tc-text-secondary); font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-snug); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rset__label { color: var(--tc-text-muted); }
+.ui-rset__label { color: var(--tc-text-muted); }
 .ui-rset__control { display: grid; justify-items: start; gap: var(--tc-space-2); min-width: 0; }
 /* Context: the k retrieved, the first n lit */
 .ui-rset__cells { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-0-5); max-width: 100%; }
 .ui-rset__cells > span:not(.ui-rset__more) { width: 8px; height: 12px; border-radius: var(--tc-radius-2xs); background: var(--tc-fill-strong); }
 .ui-rset__cells > span[data-on] { background: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-rset__cells > span[data-on] { background: var(--tc-accent); }
+.ui-rset__cells > span[data-on] { background: var(--tc-accent); }
 .ui-rset__more { margin-left: var(--tc-space-1); color: var(--tc-text-muted); font-size: var(--tc-font-size-xs); }
 @keyframes ui-rset-in { from { opacity: 0; transform: translateY(-2px); } }
 .ui-rset__hint { color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); }
@@ -682,7 +678,7 @@ button.ui-rset__stage[aria-selected="true"] { box-shadow: inset 0 0 0 1.5px var(
 /* Chunks: three chunks, staggered, so the stretch each shares with the next lines up */
 .ui-rset__chunks { position: relative; display: block; width: min(100%, 304px); height: 18px; }
 .ui-rset__chunk { position: absolute; top: 0; height: 8px; border-radius: var(--tc-radius-xs); background: var(--tc-fill-strong); box-shadow: inset 0 0 0 1px var(--tc-border-strong); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-rset__chunk { background: var(--tc-accent-subtle); box-shadow: inset 0 0 0 1px var(--tc-accent); }
+.ui-rset__chunk { background: var(--tc-accent-subtle); box-shadow: inset 0 0 0 1px var(--tc-accent); }
 .ui-rset__chunk:nth-child(2) { top: 10px; }
 
 /* The balance and the threshold: native ranges on the meter track */
@@ -691,7 +687,7 @@ button.ui-rset__stage[aria-selected="true"] { box-shadow: inset 0 0 0 1.5px var(
 .ui-rset__readout { color: var(--tc-text-primary); font-weight: var(--tc-font-weight-medium); font-variant-numeric: tabular-nums; }
 .ui-rset__ends { display: flex; justify-content: space-between; color: var(--tc-text-muted); font-size: var(--tc-font-size-xs); }
 .ui-rset__range { --track: var(--tc-fill-strong); --on: var(--tc-text-secondary); width: 100%; height: 20px; margin: 0; background: none; cursor: pointer; appearance: none; -webkit-appearance: none; }
-:where([data-look="clean"], [data-look="clean"] *) .ui-rset__range { --on: var(--tc-accent); }
+.ui-rset__range { --on: var(--tc-accent); }
 /* Hybrid has no "more": both ends are a choice, so the track is one tone */
 .ui-rset__hybrid { --on: var(--tc-fill-strong); }
 .ui-rset__range::-webkit-slider-runnable-track { height: 4px; border-radius: var(--tc-radius-full); background: linear-gradient(to right, var(--on) var(--fill), var(--track) var(--fill)); }
@@ -713,7 +709,7 @@ button.ui-rset__stage[aria-selected="true"] { box-shadow: inset 0 0 0 1.5px var(
 
 /* ---------- What a query costs, from the app ---------- */
 .ui-rset__estimate { display: grid; gap: var(--tc-space-1-5); margin: 0 var(--tc-space-4) var(--tc-space-4); padding: var(--tc-space-2-5) var(--tc-space-3); border-radius: var(--tc-radius-lg); background: var(--tc-fill-subtle); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rset__estimate { margin: 0; padding: var(--tc-space-3) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); border-radius: 0 0 var(--tc-card-radius) var(--tc-card-radius); background: none; }
+.ui-rset__estimate { margin: 0; padding: var(--tc-space-3) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); border-radius: 0 0 var(--tc-card-radius) var(--tc-card-radius); background: none; }
 [data-ui="rset"][flat] .ui-rset__estimate { margin: 0; }
 .ui-rset__facts { display: flex; flex-wrap: wrap; gap: var(--tc-space-1) var(--tc-space-4); }
 .ui-rset__fact { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); color: var(--tc-text-primary); font-size: var(--tc-font-size-sm); font-variant-numeric: tabular-nums; }

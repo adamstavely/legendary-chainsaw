@@ -18,8 +18,7 @@ import { plural } from "./internal/util";
  *     (Inline Diff's diffWords)
  *   · "What gets sent" shows the payload as JSON; Send fires tc-submit with all of it, after checking every
  *     required criterion has a score
- * Standard is a gray tray with the header on it and the rubric on a white card; Clean is one white card with hairline
- * dividers, the header its first row.
+ * One white card with hairline dividers, the header its first row.
  *
  *   <tc-feedback-rubric .answer=${text} .meta=${{ messageId: "msg_81" }}></tc-feedback-rubric>
  *
@@ -417,8 +416,8 @@ export class TcFeedbackRubric extends TcElement {
   -webkit-font-smoothing: antialiased;
   container: ui-fbr / inline-size;
 }
-/* Clean: no tray – one white card with hairline dividers */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="fbr"] {
+/* No tray – one white card with hairline dividers */
+[data-ui="fbr"] {
   padding: 0;
   border-radius: var(--tc-card-radius);
   background: var(--tc-surface-raised);
@@ -433,14 +432,14 @@ export class TcFeedbackRubric extends TcElement {
 [data-ui="fbr"] button:disabled { cursor: default; }
 .ui-fbr__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ui-fbr__glyph { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *) .ui-fbr__glyph { stroke-width: 1.6; }
-/* ----- The header (cardHead): on the tray in Standard, the card's first row in Clean; how many are scored at its right ----- */
+.ui-fbr__glyph { stroke-width: 1.6; }
+/* ----- The header (cardHead): the card's first row; how many are scored at its right ----- */
 .ui-fbr__progress { flex: none; color: var(--tc-text-muted); font-variant-numeric: tabular-nums; }
 /* ----- The card ----- */
 .ui-fbr__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-fbr__card { border-top: var(--tc-hairline) solid var(--tc-divider); border-radius: 0 0 var(--tc-card-radius) var(--tc-card-radius); background: none; box-shadow: none; }
+.ui-fbr__card { border-top: var(--tc-hairline) solid var(--tc-divider); border-radius: 0 0 var(--tc-card-radius) var(--tc-card-radius); background: none; box-shadow: none; }
 .ui-fbr__label { display: block; margin-bottom: var(--tc-space-1-5); font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-fbr__label { font-size: var(--tc-caption-font-size); font-weight: var(--tc-caption-font-weight); line-height: var(--tc-caption-line-height); letter-spacing: var(--tc-caption-tracking); text-transform: var(--tc-caption-transform); color: var(--tc-caption-color); }
+.ui-fbr__label { font-size: var(--tc-caption-font-size); font-weight: var(--tc-caption-font-weight); line-height: var(--tc-caption-line-height); letter-spacing: var(--tc-caption-tracking); text-transform: var(--tc-caption-transform); color: var(--tc-caption-color); }
 .ui-fbr__optional { font-weight: var(--tc-font-weight-regular); color: var(--tc-text-muted); text-transform: none; letter-spacing: normal; }
 /* The answer, quoted in a well; long ones fold to three lines */
 .ui-fbr__answer { padding: var(--tc-space-3) var(--tc-space-4); border-bottom: var(--tc-hairline) solid var(--tc-divider); }
@@ -470,7 +469,7 @@ export class TcFeedbackRubric extends TcElement {
 .ui-fbr__chips { display: flex; flex-wrap: wrap; gap: var(--tc-space-1-5); }
 /* The reasons look of Message Actions: gray chips; a picked one tinted, with a ring */
 .ui-fbr__chip { height: var(--tc-control-h-sm); padding: 0 var(--tc-control-px-sm); border-radius: var(--tc-control-radius-sm); background: var(--tc-fill-default); font-size: var(--tc-font-size-sm); color: var(--tc-text-secondary); white-space: nowrap; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="clean"], [data-look="clean"] *).ui-fbr__chip { background: none; box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); font-weight: var(--tc-font-weight-medium); }
+.ui-fbr__chip { background: none; box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); font-weight: var(--tc-font-weight-medium); }
 [data-ui="fbr"] .ui-fbr__chip:hover:not(:disabled) { background: var(--tc-fill-strong); color: var(--tc-text-primary); }
 [data-ui="fbr"] .ui-fbr__chip[aria-pressed="true"] { background: var(--tc-fill-selected); box-shadow: inset 0 0 0 1px var(--tc-border-selected); color: var(--tc-accent-text); }
 .ui-fbr__start { display: inline-flex; align-items: center; gap: var(--tc-space-2); height: var(--tc-control-h-sm); padding: 0 var(--tc-control-px-sm); border-radius: var(--tc-control-radius-sm); background: var(--tc-action-secondary-bg); box-shadow: var(--tc-action-secondary-shadow); font-size: var(--tc-control-font-size); font-weight: var(--tc-control-font-weight); color: var(--tc-action-secondary-fg); transition: box-shadow var(--tc-duration-fast) var(--tc-ease-standard); }

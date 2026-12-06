@@ -86,14 +86,6 @@
      "readonly": true
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -129,24 +121,15 @@
    "cssProperties": [
     {
      "name": "--tc-output-schema-builder-key",
-     "value": "var(--tc-syntax-property)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-syntax-property)"
     },
     {
      "name": "--tc-output-schema-builder-indent",
-     "value": "var(--tc-space-5)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-space-5)"
     },
     {
      "name": "--tc-output-schema-builder-guide",
-     "value": "var(--tc-border-default)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-border-default)"
     }
    ],
    "tokens": [
@@ -228,7 +211,6 @@
     "--tc-status-warning-fg",
     "--tc-surface-on-tray",
     "--tc-surface-raised",
-    "--tc-surface-tray",
     "--tc-surface-well",
     "--tc-syntax-keyword",
     "--tc-syntax-number",
@@ -239,9 +221,7 @@
     "--tc-text-muted",
     "--tc-text-placeholder",
     "--tc-text-primary",
-    "--tc-text-secondary",
-    "--tc-tray-inset",
-    "--tc-tray-radius"
+    "--tc-text-secondary"
    ]
   }
  ],
@@ -620,7 +600,6 @@
     "why": "Every rule is keyed on :where() so the page can override it.",
     "via": [
      "itself",
-     "code-block",
      "internal/base",
      "inline-diff",
      "segmented-control",
@@ -827,7 +806,7 @@
   "windowed": false
  },
  "size": {
-  "min": 184423,
-  "gzip": 45156
+  "min": 155613,
+  "gzip": 41768
  }
 }

@@ -9,7 +9,7 @@
 The formatting bar that floats over selected text: quick actions, toggles like bold and italic that show what's on, menus for text style, colour and list, and a link – it fires commands for the page's editor to apply.
 
 - **Element:** `<tc-selection-toolbar>`
-- **Size:** 14.7 KB gzip · 46.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.3 KB gzip · 44.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -61,14 +61,14 @@ or try again. Accepting fires `tc-rewrite-accept`; the editor puts the text in p
 6. **Menu** `.ui-stb__menu` – a menu's options, `.ui-stb__option`, with `.ui-stb__swatch` for a colour and `.ui-stb__check` on the chosen one
 7. **Rewrite panel** `.ui-stb__rewrite` – with `rewritable`: the instruction field (`.ui-stb__rw-field`), the quick
 
-## Looks
+## Appearance
 
-Both looks use the shared menu surface. Standard adds a hairline round the bar and shows a pressed toggle in gray with an
-edge; Clean has a rounder bar and shows a pressed toggle in the accent. A page can set `--tc-stb-size`, a control's size,
-`--tc-stb-glyph`, its icon's, `--tc-stb-swatch`, a colour swatch's, and `--tc-stb-menu`, a menu's least width.
+It uses the shared menu surface, with a rounder bar, and shows a pressed toggle in the accent. A page can set
+`--tc-stb-size`, a control's size, `--tc-stb-glyph`, its icon's, `--tc-stb-swatch`, a colour swatch's, and
+`--tc-stb-menu`, a menu's least width.
 
-The rewrite panel opens as a row under the tools, inside the bar, in both looks. Removed words are struck through on a
-red tint and added ones underlined on a green tint, so the change reads without colour too.
+The rewrite panel opens as a row under the tools, inside the bar. Removed words are struck through on a red tint and
+added ones underlined on a green tint, so the change reads without colour too.
 
 ## Usage
 
@@ -234,7 +234,6 @@ export class SelectionToolbarExample {
 | `selectedText` | `selected-text` | `string` | `""` | The text a rewrite works on – read from the page's selection when empty |
 | `rewrite` | – | `SelectionToolbarRewriter \| string \| null` | `null` | The rewrite's answer: a function the bar calls after tc-rewrite, or the new text the page sets in reply to it |
 | `quickRewrites` | – | `SelectionToolbarQuickRewrite[]` | `[ { label: "Shorter", instruction: "Make it shorter" }, { label: "Clearer", instruction: "Make it clearer" }, { label: "More formal", instruction: "Make it more formal" }, { label: "Fix grammar", instruction: "Fix spelling and grammar" }, ]` | The chips under the rewrite field |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -257,16 +256,16 @@ export class SelectionToolbarExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-stb-size` | `var(--tc-control-h-sm)` | both |
-| `--tc-stb-glyph` | `var(--tc-space-4)` | both |
-| `--tc-stb-swatch` | `var(--tc-space-3-5)` | both |
-| `--tc-stb-menu` | `calc(var(--tc-space-16) * 2.5)` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-stb-size` | `var(--tc-control-h-sm)` |
+| `--tc-stb-glyph` | `var(--tc-space-4)` |
+| `--tc-stb-swatch` | `var(--tc-space-3-5)` |
+| `--tc-stb-menu` | `calc(var(--tc-space-16) * 2.5)` |
 
-#### Design tokens it reads (73)
+#### Design tokens it reads (72)
 
-`--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-default`, `--tc-border-subtle`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-field-bg`, `--tc-field-font-size`, `--tc-field-h`, `--tc-field-px`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-fill-default`, `--tc-fill-strong`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-line-height-relaxed`, `--tc-menu-bg`, `--tc-menu-item-font-size`, `--tc-menu-item-h`, `--tc-menu-item-hover`, `--tc-menu-item-px`, `--tc-menu-item-radius`, `--tc-menu-item-selected-fg`, `--tc-menu-padding`, `--tc-menu-radius`, `--tc-menu-shadow`, `--tc-radius-2xs`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-radius-sm`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-16`, `--tc-space-2`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-surface-inverse`, `--tc-surface-well`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-on-inverse`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-z-dropdown`
+`--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-default`, `--tc-border-subtle`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-field-bg`, `--tc-field-font-size`, `--tc-field-h`, `--tc-field-px`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-fill-default`, `--tc-fill-strong`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-line-height-relaxed`, `--tc-menu-bg`, `--tc-menu-item-font-size`, `--tc-menu-item-h`, `--tc-menu-item-hover`, `--tc-menu-item-px`, `--tc-menu-item-radius`, `--tc-menu-item-selected-fg`, `--tc-menu-padding`, `--tc-menu-radius`, `--tc-menu-shadow`, `--tc-radius-2xs`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-radius-sm`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-16`, `--tc-space-2`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-surface-inverse`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-on-inverse`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-z-dropdown`
 
 #### Functions
 
@@ -489,7 +488,7 @@ changes. Accept or reject it” (focus moves to Accept) or “Couldn't rewrite t
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -538,17 +537,16 @@ changes. Accept or reject it” (focus moves to Accept) or “Couldn't rewrite t
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 28.4 KB | 9.1 KB |
-| Lit · the library every element is built on, the parts it uses | 19.7 KB | – |
-| `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 27.9 KB | 9.0 KB |
+| Lit · the library every element is built on, the parts it uses | 16.3 KB | – |
+| `internal/popover` · Shared Trenchcoat code | 9.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **46.7 KB** | **14.9 KB** |
-| With Lit – the first component on a page | 67.3 KB | 21.5 KB |
+| **Added to a page that already has Lit** | **44.8 KB** | **14.3 KB** |
+| With Lit – the first component on a page | 62.0 KB | 20.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -556,11 +554,11 @@ changes. Accept or reject it” (focus moves to Accept) or “Couldn't rewrite t
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.6 ms** | the gallery demo's data, 0 DOM nodes – to layout, median of 7 |
-| Typical update | **0.0 ms** | one item of items replaced |
-| First on the page | 8.6 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.6 ms | items: first render, 0 nodes; update 0.0 ms |
-| 1,000 items | 14 ms | items: first render, 0 nodes; update 0.0 ms |
+| First render | **0.7 ms** | the gallery demo's data, 0 DOM nodes – to layout, median of 7 |
+| Typical update | **0.1 ms** | one item of items replaced |
+| First on the page | 8.2 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.5 ms | items: first render, 0 nodes; update 0.0 ms |
+| 1,000 items | 11 ms | items: first render, 0 nodes; update 0.0 ms |
 
 What it renders doesn't grow with items (tested to 1,000 items).
 

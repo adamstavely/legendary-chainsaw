@@ -216,7 +216,6 @@ export abstract class TcMissionBase extends TcElement {
     return html`<header class=${`ui-${p}__intro`}>
         <h2 class=${`ui-${p}__headline`}>${this.heading}</h2>
         <tc-segmented-control
-          look=${this.resolvedLook}
           size="sm"
           aria-label=${l.filter}
           .options=${options}
@@ -234,7 +233,6 @@ export abstract class TcMissionBase extends TcElement {
         <div class=${`ui-${p}__agents`}>${this.renderAgents(filter)}</div>
         <aside class=${`ui-${p}__side`} aria-label=${l.needsYouTitle}>
           <tc-decision-inbox
-            look=${this.resolvedLook}
             heading=${l.needsYouTitle}
             .decisions=${decisions}
             .answers=${this.answers}
@@ -268,13 +266,12 @@ export function missionCss(p: string) {
 [data-ui="${p}"] *, [data-ui="${p}"] *::before, [data-ui="${p}"] *::after { box-sizing: border-box; }
 .ui-${p}__intro { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--tc-space-3); }
 .ui-${p}__headline { margin: 0; color: var(--tc-text-strong); font-size: var(--tc-font-size-2xl); font-weight: var(--tc-font-weight-semibold); line-height: var(--tc-line-height-display-sm); letter-spacing: var(--tc-tracking-tight); }
-[data-ui="${p}"][data-look="clean"] .ui-${p}__headline { font-weight: var(--tc-font-weight-medium); }
+[data-ui="${p}"][data-ui] .ui-${p}__headline { font-weight: var(--tc-font-weight-medium); }
 .ui-${p}__section-title { margin: 0; color: var(--tc-title-color); font-size: var(--tc-title-font-size); font-weight: var(--tc-title-font-weight); line-height: var(--tc-title-line-height); letter-spacing: var(--tc-title-tracking); }
 
 /* Since you looked: the line in words beside a small chart of the period */
 .ui-${p}__since { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: end; gap: var(--tc-space-2) var(--tc-space-5); padding: var(--tc-space-4); }
-:where([data-look="standard"], [data-look="standard"] *) .ui-${p}__since { border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-${p}__since { border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+.ui-${p}__since { border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
 .ui-${p}__since-text { display: grid; gap: var(--tc-space-1); min-width: 0; }
 .ui-${p}__since-line { margin: 0; color: var(--tc-text-secondary); font-size: var(--tc-font-size-sm); font-variant-numeric: tabular-nums; }
 .ui-${p}__chart { display: block; width: 100%; height: var(--tc-space-14); }

@@ -4,7 +4,7 @@ import { RawTeamInvite } from "./raw/team-invite";
 
 export type { TeamInviteAvatar } from "../team-invite";
 
-export type TeamInviteProps = Omit<React.ComponentProps<typeof RawTeamInvite>, "children" | "look" | "avatars"> & {
+export type TeamInviteProps = Omit<React.ComponentProps<typeof RawTeamInvite>, "children" | "avatars"> & {
   /** The two teammates that are already connected, then the one being invited */
   avatars: [TeamInviteAvatar, TeamInviteAvatar, TeamInviteAvatar];
 };

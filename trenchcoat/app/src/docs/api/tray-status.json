@@ -36,14 +36,6 @@
      "default": "\"\"",
      "description": "Accessible description, when it should say more than the words",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [],
@@ -329,7 +321,7 @@
   "windowed": false
  },
  "size": {
-  "min": 31265,
-  "gzip": 8254
+  "min": 29768,
+  "gzip": 7852
  }
 }

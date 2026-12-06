@@ -26,8 +26,7 @@ import { cardHead } from "./internal/card-head";
  *
  * Keyboard: Tab through the buttons; Promote stays focusable while unavailable and says what it waits on. In the
  * dispute form, Escape cancels and returns focus to Dispute; Ctrl/⌘ + Enter sends it.
- * Standard: the header on the gray tray, the white card, the actions on the tray below. Clean: one white card, the
- * actions as its last row under a hairline, thinner strokes.
+ * One white card, the actions as its last row under a hairline, thinner strokes.
  */
 
 export type KnowledgeFact = {
@@ -415,17 +414,13 @@ export class TcKnowledgePromotion extends TcElement {
         : !blocking
           ? html`<span class="ui-kpro__pill" data-tone="success">Ready</span>`
           : html`<span class="ui-kpro__pill">${required - blocking} of ${required} required</span>`;
-    // The header (.tc-head): on the tray in Standard, the card's first row in Clean
-    const clean = this.resolvedLook === "clean";
     const head = cardHead({ icon: headIcon, title: this.heading, subtitle: this.scope || undefined, id: `${this.uid}-title`, aside: pill });
     return html`
-      ${clean ? nothing : head}
       <div class="ui-kpro__card">
-        ${clean ? head : nothing}
+        ${head}
         <div class="ui-kpro__inner">${this.renderFact()}${this.renderChecklist()}${this.renderForm()}</div>
-        ${clean ? this.renderFoot() : nothing}
+        ${this.renderFoot()}
       </div>
-      ${clean ? nothing : this.renderFoot()}
       <p class="ui-kpro__sr" role="status">${this.message}</p>
     `;
   }
@@ -447,9 +442,7 @@ export class TcKnowledgePromotion extends TcElement {
   text-align: left;
   -webkit-font-smoothing: antialiased;
 }
-/* Standard: the gray tray around a white card · Clean: one white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="kpro"] { padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); line-height: var(--tc-line-height-snug); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="kpro"] { border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); color: var(--tc-text-primary); }
+[data-ui="kpro"] { border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); color: var(--tc-text-primary); }
 [data-ui="kpro"] *, [data-ui="kpro"] *::before, [data-ui="kpro"] *::after { box-sizing: border-box; }
 :where([data-ui="kpro"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 :where([data-ui="kpro"]) :is(p, ul, figure, blockquote, form) { margin: 0; padding: 0; }
@@ -458,12 +451,11 @@ export class TcKnowledgePromotion extends TcElement {
 .ui-kpro__muted { color: var(--tc-text-muted); }
 .ui-kpro__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ui-kpro__glyph { display: block; flex: none; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *) .ui-kpro__glyph { stroke-width: 1.6; }
+.ui-kpro__glyph { stroke-width: 1.6; }
 /* The card */
 .ui-kpro__card { min-width: 0; border-radius: var(--tc-card-radius); }
-:where([data-look="standard"], [data-look="standard"] *).ui-kpro__card { background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-kpro__inner { display: grid; gap: var(--tc-space-4); padding: var(--tc-space-4); }
-:where([data-look="clean"], [data-look="clean"] *).ui-kpro__inner { padding-top: var(--tc-space-1); }
+.ui-kpro__inner { padding-top: var(--tc-space-1); }
 /* The state's pill, at the header's right */
 .ui-kpro__pill { display: inline-flex; flex: none; align-items: center; height: var(--tc-pill-h-lg); padding: 0 var(--tc-pill-px-lg); border-radius: var(--tc-pill-radius); background: var(--tc-fill-default); font-size: var(--tc-pill-font-size-lg); font-weight: var(--tc-pill-font-weight); line-height: var(--tc-line-height-tight); color: var(--tc-text-secondary); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .ui-kpro__pill[data-tone="success"] { background: var(--tc-status-success-bg); color: var(--tc-status-success-fg); }
@@ -475,8 +467,7 @@ export class TcKnowledgePromotion extends TcElement {
 .ui-kpro__versions > [role="listitem"] { display: grid; min-width: 0; }
 .ui-kpro__version { display: grid; align-content: start; gap: var(--tc-space-1-5); min-width: 0; }
 .ui-kpro__fact[data-disputed] .ui-kpro__version { padding: var(--tc-space-3); background: var(--tc-surface-well); }
-:where([data-look="standard"], [data-look="standard"] *) .ui-kpro__fact[data-disputed] .ui-kpro__version { border-radius: var(--tc-radius-lg); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-kpro__fact[data-disputed] .ui-kpro__version { border-radius: var(--tc-radius-md); background: var(--tc-fill-subtle); }
+.ui-kpro__fact[data-disputed] .ui-kpro__version { border-radius: var(--tc-radius-md); background: var(--tc-fill-subtle); }
 .ui-kpro__fact[data-disputed] .ui-kpro__version[data-kind="disputed"] { box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-status-warning-border); }
 .ui-kpro__vhead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--tc-space-1) var(--tc-space-2); font-size: var(--tc-font-size-sm); }
 .ui-kpro__vlabel { font-size: var(--tc-caption-font-size); font-weight: var(--tc-caption-font-weight); line-height: var(--tc-caption-line-height); letter-spacing: var(--tc-caption-tracking); text-transform: var(--tc-caption-transform); color: var(--tc-caption-color); }
@@ -492,7 +483,7 @@ export class TcKnowledgePromotion extends TcElement {
 .ui-kpro__checks { display: grid; gap: var(--tc-space-2-5); }
 .ui-kpro__check { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; column-gap: var(--tc-space-2-5); row-gap: var(--tc-space-0-5); min-width: 0; }
 .ui-kpro__mark { align-self: start; width: 16px; height: 16px; margin-top: var(--tc-space-0-5); color: var(--tc-text-disabled); fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; transition: color var(--tc-duration-moderate) var(--tc-ease-standard); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-kpro__mark { stroke-width: 1.4; }
+.ui-kpro__mark { stroke-width: 1.4; }
 .ui-kpro__check[data-state="met"] .ui-kpro__mark { color: var(--tc-status-success-fg); }
 .ui-kpro__check[data-state="warn"] .ui-kpro__mark { color: var(--tc-status-warning-fg); }
 .ui-kpro__check-label { min-width: 0; overflow-wrap: anywhere; color: var(--tc-text-primary); }
@@ -501,8 +492,7 @@ export class TcKnowledgePromotion extends TcElement {
 .ui-kpro__check-meta { grid-column: 2 / -1; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); color: var(--tc-text-muted); }
 .ui-kpro__warning { display: flex; align-items: flex-start; gap: var(--tc-space-2); margin-top: var(--tc-space-1); padding: var(--tc-space-2-5) var(--tc-space-3); background: var(--tc-status-warning-bg); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-status-warning-border); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); color: var(--tc-status-warning-fg); animation: ui-kpro-in var(--tc-duration-moderate) var(--tc-ease-move) both; }
 .ui-kpro__warning .ui-kpro__glyph { margin-top: var(--tc-space-0-5); }
-:where([data-look="standard"], [data-look="standard"] *).ui-kpro__warning { border-radius: var(--tc-radius-lg); }
-:where([data-look="clean"], [data-look="clean"] *).ui-kpro__warning { border-radius: var(--tc-radius-md); }
+.ui-kpro__warning { border-radius: var(--tc-radius-md); }
 /* The dispute form */
 .ui-kpro__form { display: grid; gap: var(--tc-space-1-5); padding-top: var(--tc-space-3-5); border-top: var(--tc-hairline) solid var(--tc-divider); animation: ui-kpro-in var(--tc-duration-base) var(--tc-ease-move) both; }
 .ui-kpro__label { font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); }
@@ -514,10 +504,9 @@ export class TcKnowledgePromotion extends TcElement {
 .ui-kpro__field[aria-invalid="true"] { box-shadow: var(--tc-field-shadow-invalid); }
 .ui-kpro__err { font-size: var(--tc-font-size-sm); color: var(--tc-status-danger-fg); }
 .ui-kpro__form-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--tc-space-2); margin-top: var(--tc-space-2); }
-/* The actions: on the tray below the card (Standard), the card's last row (Clean) */
+/* The actions: the card's last row */
 .ui-kpro__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--tc-space-2) var(--tc-space-3); min-height: 44px; font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); }
-:where([data-look="standard"], [data-look="standard"] *).ui-kpro__foot { padding: var(--tc-space-1-5) var(--tc-space-0-5) var(--tc-space-0-5) var(--tc-space-3); }
-:where([data-look="clean"], [data-look="clean"] *).ui-kpro__foot { padding: var(--tc-space-2) var(--tc-space-2) var(--tc-space-2) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); line-height: var(--tc-line-height-tight); }
+.ui-kpro__foot { padding: var(--tc-space-2) var(--tc-space-2) var(--tc-space-2) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); line-height: var(--tc-line-height-tight); }
 .ui-kpro__error { flex: 1 0 100%; padding-right: var(--tc-space-2); color: var(--tc-status-danger-fg); }
 .ui-kpro__status { display: flex; flex: 1 1 160px; align-items: center; gap: var(--tc-space-1-5); min-width: 0; overflow-wrap: anywhere; }
 .ui-kpro__status[data-state="promoted"] { color: var(--tc-status-success-fg); font-weight: var(--tc-font-weight-medium); }
@@ -537,7 +526,7 @@ export class TcKnowledgePromotion extends TcElement {
 /* Narrow: tighter gutters; the actions take their own line */
 @container (max-width: 400px) {
   .ui-kpro__inner { padding: var(--tc-space-3-5); }
-  :where([data-look="clean"], [data-look="clean"] *).ui-kpro__foot { padding-left: var(--tc-space-3-5); }
+  .ui-kpro__foot { padding-left: var(--tc-space-3-5); }
   .ui-kpro__check { grid-template-columns: auto minmax(0, 1fr); }
   .ui-kpro__kind { grid-column: 2; }
 }

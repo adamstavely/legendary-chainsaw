@@ -43,15 +43,14 @@ the paths in words.
 8. **Escalations** `.ui-org__wire` – dashed arrows between cards; `.ui-org__legend` tells them from reporting lines, and
    `.ui-org__esc-list` says each in words
 
-## Looks
+## Appearance
 
-Standard sets the header on a gray tray above a white card; Clean is one white card with the header as its first row.
-People's cards are raised; a vacant role is a dashed outline with a plus where the picture would be; the picked person
-is tinted; search matches get an amber ring. An agent's mark is a rounded square (people are circles) with a blue
-"Agent" tag. Escalation arrows are dashed, in `--tc-org-escalation` (the warning colour), and are drawn only while both
-ends show – in the outline, the paths are listed in words instead. A page can set `--tc-org-card-w` (196px), `--tc-org-gap` (the space a
-reporting line crosses), `--tc-org-line` (its colour) and `--tc-org-view-h` (how tall the drawing grows before it
-scrolls).
+One white card with the header as its first row. People's cards are raised; a vacant role is a dashed outline with a
+plus where the picture would be; the picked person is tinted; search matches get an amber ring. An agent's mark is a
+rounded square (people are circles) with a blue "Agent" tag. Escalation arrows are dashed, in `--tc-org-escalation`
+(the warning colour), and are drawn only while both ends show – in the outline, the paths are listed in words instead.
+A page can set `--tc-org-card-w` (196px), `--tc-org-gap` (the space a reporting line crosses), `--tc-org-line` (its
+colour) and `--tc-org-view-h` (how tall the drawing grows before it scrolls).
 
 ## Keyboard
 

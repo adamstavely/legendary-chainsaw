@@ -40,12 +40,10 @@ keep the four marks.
 6. **Marks** `.ui-vq__marks` – Verified, Can't verify, Incorrect and Dismiss with their keys – or the claim's own source type's verdicts
 7. **Export gate** `.ui-vq__foot` – why the export is blocked, or that it's ready, and Export
 
-## Looks
+## Appearance
 
-Standard puts the heading and progress on the gray tray, the list and the claim you're on in a white card – the
-claim on a light gray well – and the export gate on the tray below. Clean is one white card divided by hairlines,
-with the heading in the strong text colour and thinner icons. Both mark statuses with the same shapes: a dashed
-ring to review, a check, a question mark, a cross and a dash.
+One white card divided by hairlines, with the heading in the strong text colour and thin icons. Statuses are marked
+with distinct shapes: a dashed ring to review, a check, a question mark, a cross and a dash.
 
 ## Keyboard
 

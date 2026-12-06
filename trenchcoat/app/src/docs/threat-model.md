@@ -49,7 +49,7 @@ diagram scrolls sideways under it.
 
 ## Looks
 
-One look, Clean: a white card with the header as its first row. The diagram sits on a sunken panel, and the list is
+A white card with the header as its first row. The diagram sits on a sunken panel, and the list is
 beside it. Set these on the element to change the colours and the list's width: `--tc-threat-model-zone` (boundary
 dashes), `--tc-threat-model-line` (arrows), `--tc-threat-model-lit` (the picked threat's target) and
 `--tc-threat-model-list-w`.

@@ -28,7 +28,7 @@ import { TcElement } from "./internal/base";
  */
 export class TcTiltCard extends TcElement {
   static override ui = "tlt";
-  static override looks = false;
+  static override scoped = false;
 
   /** Maximum tilt in degrees */
   @property({ type: Number, attribute: "max-tilt" }) accessor maxTilt = 10;

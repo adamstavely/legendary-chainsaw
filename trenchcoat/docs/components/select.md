@@ -9,7 +9,7 @@
 A plain single-choice dropdown – a secondary-button trigger with the chosen option opens a list with a check on it, optional descriptions and disabled options, arrow keys and type-ahead
 
 - **Element:** `<tc-select>`
-- **Size:** 8.9 KB gzip · 28.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.4 KB gzip · 26.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -53,11 +53,10 @@ optional description line under each. Options can be disabled: they show, but ca
 3. **List** `.ui-select__list` – the options, in a popover under the trigger, or above it when there's too little room
 4. **Option** `.ui-select__option` – label, optional description, and a check on the chosen one
 
-## Looks
+## Appearance
 
-Both looks use the same trigger, list and keys. The trigger takes the secondary button's tokens and the list the menu
-pattern's, so Standard's is a white button with a ring and a 32 px height, Clean's a 28 px button with a hairline
-shadow; the visible label follows the fields' labels in each look.
+The trigger takes the secondary button's tokens and the list the menu pattern's, so it is a 28 px button with a
+hairline shadow; the visible label follows the fields' labels.
 
 ## Usage
 
@@ -180,7 +179,6 @@ export class SelectExample {
 | `placement` | `placement` | `"auto" \| "bottom" \| "top"` | `"auto"` | Which side of the trigger the list opens on: "auto" (default) opens below unless there's more room above and too little below, as near the bottom of the window |
 | `disabled` | `disabled` | `boolean` | `false` | Turns the control off; the hidden form input is disabled too |
 | `name` | `name` | `string \| undefined` | `undefined` | Submits the chosen value with a native form, through a hidden input |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -189,9 +187,9 @@ export class SelectExample {
 | `tc-value-change` | – | Yes | An option was picked (`{ value: string }`: SelectValueChange); cancelable – prevent it to keep `value` (controlled use) |
 | `tc-open-change` | – | Yes | The list opens or closes (`{ open: boolean }`: SelectOpenChange); cancelable |
 
-#### Design tokens it reads (56)
+#### Design tokens it reads (54)
 
-`--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-lg`, `--tc-control-h-md`, `--tc-control-px-md`, `--tc-control-radius-md`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-slow`, `--tc-ease-decelerate`, `--tc-ease-emphasized`, `--tc-ease-standard`, `--tc-focus-outline`, `--tc-focus-ring`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-menu-bg`, `--tc-menu-item-font-size`, `--tc-menu-item-h`, `--tc-menu-item-hover`, `--tc-menu-item-px`, `--tc-menu-item-radius`, `--tc-menu-item-selected-fg`, `--tc-menu-padding`, `--tc-menu-radius`, `--tc-menu-shadow`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tracking-snug`, `--tc-z-dropdown`
+`--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-lg`, `--tc-control-h-md`, `--tc-control-px-md`, `--tc-control-radius-md`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-slow`, `--tc-ease-decelerate`, `--tc-ease-emphasized`, `--tc-ease-standard`, `--tc-focus-outline`, `--tc-focus-ring`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-menu-bg`, `--tc-menu-item-font-size`, `--tc-menu-item-h`, `--tc-menu-item-hover`, `--tc-menu-item-px`, `--tc-menu-item-radius`, `--tc-menu-item-selected-fg`, `--tc-menu-padding`, `--tc-menu-radius`, `--tc-menu-shadow`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-text-disabled`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-z-dropdown`
 
 ## Frameworks
 
@@ -439,7 +437,7 @@ disabled ones carry `aria-disabled`. Option ids come from their position, never 
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -464,7 +462,7 @@ disabled ones carry `aria-disabled`. Option ids come from their position, never 
 | inert | 102 | 112 | 15.5 | 15.5 | itself | Closed and leaving parts are out of the tab order and hidden from screen readers. |
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit | Focus rings for keyboard users. |
 | translate, scale and rotate properties | 104 | 72 | 14.1 | 14.1 | itself | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 
 ### Progressive
 
@@ -485,16 +483,15 @@ disabled ones carry `aria-disabled`. Option ids come from their position, never 
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 19.6 KB | 6.6 KB |
-| Lit · the library every element is built on, the parts it uses | 19.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 19.1 KB | 6.5 KB |
+| Lit · the library every element is built on, the parts it uses | 16.3 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **28.0 KB** | **8.9 KB** |
-| With Lit – the first component on a page | 48.6 KB | 15.7 KB |
+| **Added to a page that already has Lit** | **26.0 KB** | **8.4 KB** |
+| With Lit – the first component on a page | 43.1 KB | 14.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -504,9 +501,9 @@ disabled ones carry `aria-disabled`. Option ids come from their position, never 
 | --- | --- | --- |
 | First render | **0.8 ms** | the gallery demo's data, 35 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | one item of options replaced |
-| First on the page | 7.7 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.6 ms | options: first render, 441 nodes; update 0.3 ms |
-| 1,000 items | 18 ms | options: first render, 4,341 nodes; update 1.6 ms |
+| First on the page | 8.4 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.8 ms | options: first render, 441 nodes; update 0.2 ms |
+| 1,000 items | 18 ms | options: first render, 4,341 nodes; update 1.7 ms |
 
 1,000 items of options: 18 ms, 4,341 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 

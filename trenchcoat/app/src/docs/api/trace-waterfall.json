@@ -150,14 +150,6 @@
      "readonly": true
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -198,200 +190,91 @@
    "cssProperties": [
     {
      "name": "--tc-trace-waterfall-guide",
-     "value": "light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.1))",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.1))"
     },
     {
      "name": "--tc-trace-waterfall-now",
-     "value": "light-dark(rgba(0, 96, 226, 0.45), rgba(91, 154, 255, 0.55))",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "light-dark(rgba(0, 96, 226, 0.45), rgba(91, 154, 255, 0.55))"
     },
     {
      "name": "--tc-trace-waterfall-tick-zero",
-     "value": "light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.12))",
-     "looks": [
-      "standard",
-      "clean"
-     ]
-    },
-    {
-     "name": "--tc-trace-waterfall-agent-bg",
-     "value": "light-dark(#eef0f3, #2c2f35)",
-     "looks": [
-      "standard"
-     ]
-    },
-    {
-     "name": "--tc-trace-waterfall-agent-edge",
-     "value": "light-dark(#d3d8e0, #41464f)",
-     "looks": [
-      "standard"
-     ]
-    },
-    {
-     "name": "--tc-trace-waterfall-agent-ink",
-     "value": "light-dark(#4b5363, #b8c0cc)",
-     "looks": [
-      "standard"
-     ]
+     "value": "light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.12))"
     },
     {
      "name": "--tc-trace-waterfall-agent-mark",
-     "value": "light-dark(rgba(0, 0, 0, 0.3), rgba(255, 255, 255, 0.4))",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "light-dark(rgba(0, 0, 0, 0.3), rgba(255, 255, 255, 0.4))"
     },
     {
      "name": "--tc-trace-waterfall-llm-bg",
-     "value": "light-dark(rgba(91, 91, 214, 0.1), rgba(130, 130, 255, 0.16))",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "light-dark(rgba(91, 91, 214, 0.1), rgba(130, 130, 255, 0.16))"
     },
     {
      "name": "--tc-trace-waterfall-llm-edge",
-     "value": "light-dark(rgba(91, 91, 214, 0.3), rgba(130, 130, 255, 0.38))",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "light-dark(rgba(91, 91, 214, 0.3), rgba(130, 130, 255, 0.38))"
     },
     {
      "name": "--tc-trace-waterfall-llm-ink",
-     "value": "light-dark(#4a4ac2, #b1a9ff)",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "light-dark(#4a4ac2, #b1a9ff)"
     },
     {
      "name": "--tc-trace-waterfall-llm-mark",
-     "value": "light-dark(rgba(91, 91, 214, 0.72), rgba(140, 140, 255, 0.8))",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "light-dark(rgba(91, 91, 214, 0.72), rgba(140, 140, 255, 0.8))"
     },
     {
      "name": "--tc-trace-waterfall-tool-bg",
-     "value": "light-dark(rgba(0, 123, 172, 0.085), rgba(0, 170, 220, 0.13))",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "light-dark(rgba(0, 123, 172, 0.085), rgba(0, 170, 220, 0.13))"
     },
     {
      "name": "--tc-trace-waterfall-tool-edge",
-     "value": "light-dark(rgba(0, 123, 172, 0.28), rgba(0, 170, 220, 0.34))",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "light-dark(rgba(0, 123, 172, 0.28), rgba(0, 170, 220, 0.34))"
     },
     {
      "name": "--tc-trace-waterfall-tool-ink",
-     "value": "light-dark(#006a94, #4ccce6)",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "light-dark(#006a94, #4ccce6)"
     },
     {
      "name": "--tc-trace-waterfall-tool-mark",
-     "value": "light-dark(rgba(0, 123, 172, 0.62), rgba(40, 180, 225, 0.75))",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "light-dark(rgba(0, 123, 172, 0.62), rgba(40, 180, 225, 0.75))"
     },
     {
      "name": "--tc-trace-waterfall-row",
-     "value": "30px",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "30px"
     },
     {
      "name": "--tc-trace-waterfall-bar",
-     "value": "14px",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "14px"
     },
     {
      "name": "--tc-trace-waterfall-bar-radius",
-     "value": "var(--tc-radius-xs)",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "var(--tc-radius-xs)"
     },
     {
      "name": "--tc-trace-waterfall-axis",
-     "value": "30px",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "30px"
     },
     {
      "name": "--tc-trace-waterfall-name",
-     "value": "232px",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "232px"
     },
     {
      "name": "--tc-trace-waterfall-pad",
-     "value": "10px",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "10px"
     },
     {
      "name": "--tc-trace-waterfall-gap",
-     "value": "14px",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "14px"
     },
     {
      "name": "--tc-trace-waterfall-end",
-     "value": "16px",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "16px"
     },
     {
      "name": "--tc-trace-waterfall-indent",
-     "value": "14px",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "14px"
     },
     {
      "name": "--tc-trace-waterfall-range",
-     "value": "10000",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "10000"
     }
    ],
    "tokens": [
@@ -433,20 +316,15 @@
     "--tc-focus-ring-offset",
     "--tc-focus-ring-width",
     "--tc-font-sans",
-    "--tc-font-size-lg",
     "--tc-font-size-lg-plus",
     "--tc-font-size-md",
     "--tc-font-size-sm",
-    "--tc-font-size-xl",
-    "--tc-font-size-xs",
     "--tc-font-weight-medium",
     "--tc-font-weight-regular",
-    "--tc-font-weight-semibold",
     "--tc-font-weight-strong",
     "--tc-hairline",
     "--tc-line-height-loose",
     "--tc-line-height-normal",
-    "--tc-line-height-relaxed",
     "--tc-line-height-snug",
     "--tc-line-height-tight",
     "--tc-pill-font-size",
@@ -457,7 +335,6 @@
     "--tc-pill-px",
     "--tc-pill-px-lg",
     "--tc-pill-radius",
-    "--tc-radius-2xl",
     "--tc-radius-2xs",
     "--tc-radius-lg",
     "--tc-radius-md",
@@ -486,7 +363,6 @@
     "--tc-status-warning-fg",
     "--tc-surface-overlay",
     "--tc-surface-raised",
-    "--tc-surface-sunken",
     "--tc-text-muted",
     "--tc-text-primary",
     "--tc-text-secondary",
@@ -496,10 +372,7 @@
     "--tc-trace-waterfall-span-edge",
     "--tc-trace-waterfall-span-ink",
     "--tc-trace-waterfall-span-mark",
-    "--tc-tracking-normal",
-    "--tc-tracking-snug",
-    "--tc-tray-inset",
-    "--tc-tray-radius"
+    "--tc-tracking-normal"
    ]
   }
  ],
@@ -1001,7 +874,7 @@
   "windowed": true
  },
  "size": {
-  "min": 91959,
-  "gzip": 24177
+  "min": 80749,
+  "gzip": 22656
  }
 }

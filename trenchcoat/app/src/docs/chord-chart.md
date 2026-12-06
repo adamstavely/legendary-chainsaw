@@ -38,13 +38,13 @@ glide to their new angles. Ported from ztd-charts (MIT).
 4. **Name** `.tc-chart__value` – the group's name outside its arc
 5. **Tooltip** `.tc-chart__tip` – a group's sent and received, or a pair's two directions
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row; `bare` drops both, for a chart inside another component. The emphasised group and its ribbons take
-`--tc-plot-accent`; the other ribbons `--tc-plot-rest`, the other arcs `--tc-plot-line-rest` – override any of them
-on the element. Ribbons are parted by a hairline of the card's colour. `pad-angle` sets the gap between groups in
-radians. `still` (or the system's reduced-motion setting) draws everything at once.
+One white card with the header as its first row; `bare` drops the card and its header, for a chart inside another
+component. The emphasised group and its ribbons take `--tc-plot-accent`; the other ribbons `--tc-plot-rest`, the other
+arcs `--tc-plot-line-rest` – override any of them on the element. Ribbons are parted by a hairline of the card's
+colour. `pad-angle` sets the gap between groups in radians. `still` (or the system's reduced-motion setting) draws
+everything at once.
 
 ## Keyboard
 

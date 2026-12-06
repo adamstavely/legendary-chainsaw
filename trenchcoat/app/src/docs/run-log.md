@@ -36,13 +36,13 @@ rows the reader is looking at – until they're let in.
 7. **Footer** `.ui-runl__foot` – how many runs show, how many failed and what they cost
 8. **Empty** `.ui-runl__empty` – "No runs yet", or "No runs match" with Clear filters `.ui-runl__clear`
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row. Each status has a mark and a word as well as a colour: a check for Succeeded, a cross for Failed, a dot for
-Running and Queued, a slash for Cancelled. Failed runs have a chevron that turns when their error is open, and the error
-sits on a red-tinted row in a monospace face. A page can set `--tc-runl-cols` and `--tc-runl-cols-narrow`, the column
-widths, and `--tc-runl-icon`. When the card is narrower than 560 px only status, agent, started and cost show.
+One white card with the header as its first row. Each status has a mark and a word as well as a colour: a check for
+Succeeded, a cross for Failed, a dot for Running and Queued, a slash for Cancelled. Failed runs have a chevron that
+turns when their error is open, and the error sits on a red-tinted row in a monospace face. A page can set
+`--tc-runl-cols` and `--tc-runl-cols-narrow`, the column widths, and `--tc-runl-icon`. When the card is narrower than
+560 px only status, agent, started and cost show.
 
 ## Keyboard
 

@@ -35,7 +35,6 @@ export type TrailOptions<S extends Step> = PlanParts & {
   steps: S[];
   heading: string;
   icon: TemplateResult<2>;
-  clean: boolean;
   collapsed: boolean;
   uid: string;
   toggle: () => void;
@@ -132,7 +131,7 @@ function trailStep<S extends Step>(o: TrailOptions<S>, s: S) {
 
 /** The compact plan: the header, and the trail in a card the header folds */
 export function trail<S extends Step>(o: TrailOptions<S>) {
-  const { p, steps, clean, uid } = o;
+  const { p, steps, uid } = o;
   const total = steps.length;
   const done = steps.filter((s) => statusOf(s) === "done").length;
   const folded = o.collapsed && total > 0;
@@ -150,21 +149,14 @@ export function trail<S extends Step>(o: TrailOptions<S>) {
   const body = total
     ? html`<ol class=${`ui-${p}__trail`} aria-labelledby=${titleId}>${steps.map((s) => trailStep(o, s))}</ol>`
     : html`<p class=${`ui-${p}__none`}>No steps yet.</p>`;
-  // Standard: the header on the tray above the white card, which folds away. Clean: the card's first row, the rest folds
-  return clean
-    ? html`<div class=${`ui-${p}__card`}>${head}<div class=${`ui-${p}__tcard`} id=${listId} ?hidden=${folded}>${body}</div></div>`
-    : html`${head}<div class=${`ui-${p}__card`} id=${listId} ?hidden=${folded}><div class=${`ui-${p}__tcard`}>${body}</div></div>`;
+  // The header is the card's first row, the rest folds
+  return html`<div class=${`ui-${p}__card`}>${head}<div class=${`ui-${p}__tcard`} id=${listId} ?hidden=${folded}>${body}</div></div>`;
 }
 
-/** The trail's CSS, and the sub-steps' and the decision's in either presentation */
+/** The trail's CSS, and the sub-steps' and the decision's */
 export const trailCss = (p: string) => /* css */ `
 [data-ui="${p}"] { --tc-${p}-tmark: var(--tc-space-4); --tc-${p}-submark: var(--tc-space-2-5); --tc-${p}-light: calc(var(--tc-duration-slow) * 4); }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="${p}"][compact] {
-  display: block; max-width: none; padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray);
-  color: var(--tc-text-primary); font-size: var(--tc-font-size-sm);
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="${p}"][compact] { display: block; max-width: none; font-size: var(--tc-font-size-sm); }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="${p}"][compact] .ui-${p}__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
+[data-ui="${p}"][compact] { display: block; max-width: none; font-size: var(--tc-font-size-sm); }
 [data-ui="${p}"][compact] [hidden] { display: none !important; }
 [data-ui="${p}"] :where(.ui-${p}__trail, .ui-${p}__subs, .ui-${p}__tdetail) { margin: 0; padding: 0; list-style: none; }
 .ui-${p}__tcard { padding: var(--tc-space-3) var(--tc-space-4); }

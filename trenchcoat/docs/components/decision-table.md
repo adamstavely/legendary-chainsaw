@@ -9,7 +9,7 @@
 a policy as rules, with hit policy and hit counts: test a case, see which rules match and why, and get warnings about overlaps, rules that never fire and gaps
 
 - **Element:** `<tc-decision-table>`
-- **Size:** 15.5 KB gzip · 51.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 15.0 KB gzip · 49.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -54,11 +54,6 @@ cases that no rule covers, with an example case.
 5. **Handle** `.ui-dtab__grip` – moves a rule, with `editable`
 6. **Warnings** `.ui-dtab__warnings` – overlaps, dead rules and gaps
 7. **Test** `.ui-dtab__test` – the test case's fields and the result
-
-## Looks
-
-One look, Clean: a single raised card with the header as its first row. The rule that wins is filled and has an accent
-bar, and its met conditions have a check mark, so colour is never the only cue.
 
 ## Usage
 
@@ -179,7 +174,6 @@ export class DecisionTableExample {
 | `hideTest` | `hide-test` | `boolean` | `false` | Leaves out the test fields |
 | `locale` | `locale` | `string \| undefined` | `undefined` | Locale for numbers and money; the page's by default |
 | `labels` | – | `Partial<DecisionTableLabels>` | `{}` | Renames the words it uses |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -388,7 +382,7 @@ condition is read with "met", "not met" or "no value", and a flagged rule has th
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -413,7 +407,7 @@ condition is read with "met", "not met" or "no value", and a flagged rule has th
 | inert | 102 | 112 | 15.5 | 15.5 | select | Closed and leaving parts are out of the tab order and hidden from screen readers. |
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, select, internal/kit | Focus rings for keyboard users. |
 | translate, scale and rotate properties | 104 | 72 | 14.1 | 14.1 | select | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | select, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 
 ### Progressive
 
@@ -435,17 +429,16 @@ condition is read with "met", "not met" or "no value", and a flagged rule has th
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This component alone** | 21.5 KB | 7.5 KB |
-| Lit · the library every element is built on, the parts it uses | 20.3 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| Lit · the library every element is built on, the parts it uses | 17.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
 | `internal/decision-kit` · Shared Trenchcoat code | 3.3 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| [select](select.md) · Element it renders | 17.4 KB | – |
-| **Added to a page that already has Lit** | **51.6 KB** | **15.5 KB** |
-| With Lit – the first component on a page | 72.8 KB | 22.5 KB |
+| [select](select.md) · Element it renders | 16.9 KB | – |
+| **Added to a page that already has Lit** | **49.6 KB** | **15.1 KB** |
+| With Lit – the first component on a page | 67.3 KB | 21.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -453,13 +446,13 @@ condition is read with "met", "not met" or "no value", and a flagged rule has th
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.3 ms** | the gallery demo's data, 291 DOM nodes – to layout, median of 7 |
-| Typical update | **0.8 ms** | one item of rules replaced |
-| First on the page | 8.7 ms | default properties; includes adding its CSS to the document |
-| 100 items | 21 ms | rules: first render, 4,965 nodes; update 8.6 ms |
-| 1,000 items | 304 ms | rules: first render, 49,245 nodes; update 180 ms |
+| First render | **4.6 ms** | the gallery demo's data, 291 DOM nodes – to layout, median of 7 |
+| Typical update | **1.4 ms** | one item of rules replaced |
+| First on the page | 12 ms | default properties; includes adding its CSS to the document |
+| 100 items | 27 ms | rules: first render, 4,965 nodes; update 8.2 ms |
+| 1,000 items | 297 ms | rules: first render, 49,245 nodes; update 171 ms |
 
-1,000 items of rules: 304 ms. It renders every item, so a first render passes 50 ms (a long task) at about 160 items – page or filter longer lists.
+1,000 items of rules: 297 ms. It renders every item, so a first render passes 50 ms (a long task) at about 170 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

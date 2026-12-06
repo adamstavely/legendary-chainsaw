@@ -60,14 +60,6 @@
      "default": "undefined",
      "description": "The day new cards are created, as epoch ms – today by default",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -84,10 +76,7 @@
    "cssProperties": [
     {
      "name": "--tc-tb-scrim",
-     "value": "light-dark(rgba(23, 23, 23, 0.08), rgba(0, 0, 0, 0.4))",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(rgba(23, 23, 23, 0.08), rgba(0, 0, 0, 0.4))"
     }
    ],
    "tokens": [
@@ -590,7 +579,7 @@
   "windowed": false
  },
  "size": {
-  "min": 61171,
-  "gzip": 16776
+  "min": 58809,
+  "gzip": 16258
  }
 }

@@ -9,7 +9,7 @@
 AI chat input that types itself over a glass keyboard – every key press sends a wave up the gradient floor; after typing each prompt once the scene rests
 
 - **Element:** `<tc-glow-keyboard>`
-- **Size:** 12.9 KB gzip · 38.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.5 KB gzip · 37.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -225,7 +225,7 @@ No slots: everything it shows comes from its properties.
 | --- | --- | --- |
 | `onSubmit` | `(text: string) => void` | Called when a prompt is sent with Enter – by the demo or by the user |
 
-*Renamed or hidden on the wrapper: `children`, `look`, `onSubmit`*
+*Renamed or hidden on the wrapper: `children`, `onSubmit`*
 
 ## Accessibility
 
@@ -245,7 +245,7 @@ are hidden. Reduced motion keeps the scene still and skips the self-typing; typi
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -295,16 +295,15 @@ are hidden. Reduced motion keeps the scene still and skips the self-typing; typi
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This piece alone** | 30.2 KB | 10.5 KB |
-| Lit · the library every element is built on, the parts it uses | 19.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| Lit · the library every element is built on, the parts it uses | 16.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **38.6 KB** | **13.0 KB** |
-| With Lit – the first component on a page | 59.2 KB | 19.8 KB |
+| **Added to a page that already has Lit** | **37.1 KB** | **12.5 KB** |
+| With Lit – the first component on a page | 54.3 KB | 18.5 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -312,19 +311,19 @@ are hidden. Reduced motion keeps the scene still and skips the self-typing; typi
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.6 ms** | the gallery demo's data, 117 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of prompts replaced |
-| First on the page | 15 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.6 ms | prompts: first render, 117 nodes; update 0.3 ms |
-| 1,000 items | 2.4 ms | prompts: first render, 117 nodes; update 0.3 ms |
+| First render | **2.4 ms** | the gallery demo's data, 117 DOM nodes – to layout, median of 7 |
+| Typical update | **0.7 ms** | one item of prompts replaced |
+| First on the page | 14 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.2 ms | prompts: first render, 117 nodes; update 0.3 ms |
+| 1,000 items | 2.2 ms | prompts: first render, 117 nodes; update 0.3 ms |
 
 What it renders doesn't grow with prompts (tested to 1,000 items).
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 
-- At rest with the demo's data: **47 frames/s** on screen, **0 timer callbacks/s** scrolled away, **nothing** under reduced motion (measured).
+- At rest with the demo's data: **51 frames/s** on screen, **0 timer callbacks/s** scrolled away, **nothing** under reduced motion (measured).
 - Animation frames: `requestAnimationFrame, cancelled`.
 - Timers: `setTimeout`.
 - 5 infinite CSS animations.

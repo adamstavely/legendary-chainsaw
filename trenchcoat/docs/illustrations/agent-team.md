@@ -9,7 +9,7 @@
 A prompt types itself and branches out into three agents, each with a role and overlapping tool logos – three times, then the team stays
 
 - **Element:** `<tc-agent-team>`
-- **Size:** 13.1 KB gzip · 37.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.8 KB gzip · 35.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -163,24 +163,24 @@ export class AgentTeamExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-agent-team-u` | `calc(100cqw / 600)` | both |
-| `--tc-agent-team-ring` | `light-dark(rgba(10, 10, 10, 0.06), rgba(255, 255, 255, 0.08))` | both |
-| `--tc-agent-team-accent` | `#2f6bff` | both |
-| `--tc-agent-team-caret` | `light-dark(#171717, #ededed)` | both |
-| `--tc-agent-team-halo-from` | `light-dark(rgba(221, 6, 116, 0.18), rgba(244, 114, 182, 0.16))` | both |
-| `--tc-agent-team-halo-to` | `light-dark(rgba(94, 62, 224, 0.18), rgba(167, 139, 250, 0.16))` | both |
-| `--tc-agent-team-dash` | `light-dark(#e4e7ec, rgba(255, 255, 255, 0.14))` | both |
-| `--tc-agent-team-face` | `light-dark(#eef0f4, #2e2e33)` | both |
-| `--tc-agent-team-online` | `light-dark(#34c46a, #3fd17a)` | both |
-| `--tc-agent-team-dot-ring` | `light-dark(#e2f6e9, #24392c)` | both |
-| `--tc-agent-team-dot-edge` | `light-dark(rgba(52, 196, 106, 0.1), rgba(63, 209, 122, 0.12))` | both |
-| `--tc-agent-team-tool-ring` | `light-dark(#e5e5e5, rgba(255, 255, 255, 0.12))` | both |
-| `--tc-agent-team-tool` | `light-dark(var(--tc-surface-overlay, light-dark(#ffffff, #232326)), #f4f4f5)` | both |
-| `--tc-agent-team-tool-shadow` | `rgba(0, 0, 0, 0.08)` | both |
-| `--tc-agent-team-stagger` | `160ms` | both |
-| `--tc-agent-team-shadow` | `0 calc(10 * var(--tc-agent-team-u)) calc(24 * var(--tc-agent-team-u)) light-dark(rgba(0, 0, 0, 0.07), rgba(0, 0, 0, 0.4)), 0 calc(2 * var(--tc-agent-team-u)) calc(5 * var(--tc-agent-team-u)) light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.3))` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-agent-team-u` | `calc(100cqw / 600)` |
+| `--tc-agent-team-ring` | `light-dark(rgba(10, 10, 10, 0.06), rgba(255, 255, 255, 0.08))` |
+| `--tc-agent-team-accent` | `#2f6bff` |
+| `--tc-agent-team-caret` | `light-dark(#171717, #ededed)` |
+| `--tc-agent-team-halo-from` | `light-dark(rgba(221, 6, 116, 0.18), rgba(244, 114, 182, 0.16))` |
+| `--tc-agent-team-halo-to` | `light-dark(rgba(94, 62, 224, 0.18), rgba(167, 139, 250, 0.16))` |
+| `--tc-agent-team-dash` | `light-dark(#e4e7ec, rgba(255, 255, 255, 0.14))` |
+| `--tc-agent-team-face` | `light-dark(#eef0f4, #2e2e33)` |
+| `--tc-agent-team-online` | `light-dark(#34c46a, #3fd17a)` |
+| `--tc-agent-team-dot-ring` | `light-dark(#e2f6e9, #24392c)` |
+| `--tc-agent-team-dot-edge` | `light-dark(rgba(52, 196, 106, 0.1), rgba(63, 209, 122, 0.12))` |
+| `--tc-agent-team-tool-ring` | `light-dark(#e5e5e5, rgba(255, 255, 255, 0.12))` |
+| `--tc-agent-team-tool` | `light-dark(var(--tc-surface-overlay, light-dark(#ffffff, #232326)), #f4f4f5)` |
+| `--tc-agent-team-tool-shadow` | `rgba(0, 0, 0, 0.08)` |
+| `--tc-agent-team-stagger` | `160ms` |
+| `--tc-agent-team-shadow` | `0 calc(10 * var(--tc-agent-team-u)) calc(24 * var(--tc-agent-team-u)) light-dark(rgba(0, 0, 0, 0.07), rgba(0, 0, 0, 0.4)), 0 calc(2 * var(--tc-agent-team-u)) calc(5 * var(--tc-agent-team-u)) light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.3))` |
 
 #### Design tokens it reads (16)
 
@@ -244,7 +244,7 @@ No slots: everything it shows comes from its properties.
 | --- | --- | --- |
 | `members` | `[AgentTeamMember, AgentTeamMember, AgentTeamMember]` | Exactly three agents, left to right |
 
-*Renamed or hidden on the wrapper: `children`, `look`, `members`*
+*Renamed or hidden on the wrapper: `children`, `members`*
 
 ## Accessibility
 
@@ -260,7 +260,7 @@ typing and the agents themselves are hidden, so the name is read once and the an
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -309,18 +309,17 @@ typing and the agents themselves are hidden, so the name is read once and the an
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This piece alone** | 28.0 KB | 10.3 KB |
-| Lit · the library every element is built on, the parts it uses | 20.2 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| Lit · the library every element is built on, the parts it uses | 16.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.7 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **37.3 KB** | **13.3 KB** |
-| With Lit – the first component on a page | 58.4 KB | 20.4 KB |
+| **Added to a page that already has Lit** | **35.8 KB** | **12.8 KB** |
+| With Lit – the first component on a page | 53.5 KB | 19.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -328,15 +327,15 @@ typing and the agents themselves are hidden, so the name is read once and the an
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.2 ms** | the gallery demo's data, 74 DOM nodes – to layout, median of 7 |
-| Typical update | **0.1 ms** | one item of members replaced |
-| First on the page | 7.5 ms | default properties; includes adding its CSS to the document |
-| 100 items | 13 ms | members: first render, 1,846 nodes; update 0.8 ms |
-| 1,000 items | 155 ms | members: first render, 18,346 nodes; update 6.0 ms |
+| First render | **1.3 ms** | the gallery demo's data, 74 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of members replaced |
+| First on the page | 8.4 ms | default properties; includes adding its CSS to the document |
+| 100 items | 14 ms | members: first render, 1,846 nodes; update 0.8 ms |
+| 1,000 items | 129 ms | members: first render, 18,346 nodes; update 6.1 ms |
 
-1,000 items of members: 155 ms. It renders every item, so a first render passes 50 ms (a long task) at about 320 items – page or filter longer lists.
+1,000 items of members: 129 ms. It renders every item, so a first render passes 50 ms (a long task) at about 390 items – page or filter longer lists.
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

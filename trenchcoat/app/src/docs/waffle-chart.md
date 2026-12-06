@@ -34,14 +34,13 @@ changes the cells change ink and the share glides. Ported from ztd-charts (MIT).
 4. **Name** `.ui-wff__name` – the words under the share; the other categories' values under those
 5. **Tooltip** `.tc-chart__tip` – the category's value, share and number of cells
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row; `bare` drops both, for a chart inside another component. Inks come from the chart tokens through overridable
-component tokens on the element: `--tc-plot-accent` for the emphasised category, `--tc-plot-ink-2` … `-6` for the
-others (`--tc-plot-rest` when there's only one), and `--tc-wff-empty` for the cells left over. `--tc-wff-stagger` sets
-the delay between cells as they pop in. The share and its words sit beside the grid, never on it. `still` (or the
-system's reduced-motion setting) draws everything at once.
+One white card, with the header as its first row. `bare` drops the card, for a chart inside another component. Inks
+come from the chart tokens through overridable component tokens on the element: `--tc-plot-accent` for the emphasised
+category, `--tc-plot-ink-2` … `-6` for the others (`--tc-plot-rest` when there's only one), and `--tc-wff-empty` for
+the cells left over. `--tc-wff-stagger` sets the delay between cells as they pop in. The share and its words sit
+beside the grid, never on it. `still` (or the system's reduced-motion setting) draws everything at once.
 
 ## Keyboard
 

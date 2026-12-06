@@ -82,15 +82,7 @@
      "attribute": "hints",
      "type": "boolean",
      "default": "false",
-     "description": "Show a row of keyboard hints under the filters (Standard: in the tray; Clean: the card's last row)",
-     "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
+     "description": "Show a row of keyboard hints under the filters (the card's last row)",
      "readonly": false
     },
     {
@@ -475,7 +467,7 @@
   "windowed": false
  },
  "size": {
-  "min": 46725,
-  "gzip": 13983
+  "min": 43921,
+  "gzip": 13348
  }
 }

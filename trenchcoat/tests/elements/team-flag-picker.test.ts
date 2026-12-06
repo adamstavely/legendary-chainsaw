@@ -1,6 +1,6 @@
 /*
  * <tc-team-flag-picker> in real browsers: picking on a file by mouse and keyboard, a flag that's gone, a team with no
- * flags, controlled use, the React wrapper and axe in both looks and both themes.
+ * flags, controlled use, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -146,15 +146,13 @@ describe("React", () => {
 });
 
 describe("accessibility", () => {
-  for (const look of ["standard", "clean"]) {
-    for (const scheme of ["light", "dark"]) {
-      test(`no axe violations, ${look} ${scheme}`, async () => {
-        const wrap = await fixture<HTMLElement>(html`<div data-look=${look} style=${`color-scheme: ${scheme}`}><tc-team-flag-picker .flags=${FLAGS} value="review" file-name="Q3.pdf"></tc-team-flag-picker></div>`);
-        await openPicker(wrap.querySelector<TcTeamFlagPicker>("tc-team-flag-picker")!);
-        await finish(wrap);
-        const { violations } = await axe.run(wrap);
-        expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
-      });
-    }
+  for (const scheme of ["light", "dark"]) {
+    test(`no axe violations, ${scheme}`, async () => {
+      const wrap = await fixture<HTMLElement>(html`<div data-tc style=${`color-scheme: ${scheme}`}><tc-team-flag-picker .flags=${FLAGS} value="review" file-name="Q3.pdf"></tc-team-flag-picker></div>`);
+      await openPicker(wrap.querySelector<TcTeamFlagPicker>("tc-team-flag-picker")!);
+      await finish(wrap);
+      const { violations } = await axe.run(wrap);
+      expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
+    });
   }
 });

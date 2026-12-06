@@ -1,7 +1,7 @@
 /*
  * <tc-region-overlay> in real browsers: boxes on the image linked to the list, confidence in words, the kind chips,
  * the threshold slider and Show boxes as cancelable changes, the listbox keyboard, the narrow layout, the React wrapper
- * and axe in both looks and both themes.
+ * and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -53,17 +53,11 @@ const slide = async (el: Element, value: number) => {
 };
 
 describe("tc-region-overlay", () => {
-  test("the host is the root, in both looks; Clean puts the header inside the card", async () => {
+  test("the host is the root; the header sits inside the card", async () => {
     const el = await overlay();
     expect(el.dataset.ui).toBe("rgo");
-    expect(el.dataset.look).toBe("clean"); // Clean is the default look
-    el.look = "standard";
-    await settle();
-    expect(el.dataset.look).toBe("standard");
-    expect(el.querySelector(":scope > .tc-head")).not.toBeNull();
-    el.look = "clean";
-    await settle();
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
+    expect(el.querySelector(":scope > .tc-head")).toBeNull();
     expect(el.querySelector(":scope > .ui-rgo__card > .tc-head")).not.toBeNull();
   });
 
@@ -304,22 +298,20 @@ describe("tc-region-overlay", () => {
     await act(async () => root.unmount());
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    for (const theme of ["light", "dark"] as const) {
-      test(`axe: no violations – ${look}, ${theme}`, async () => {
-        const wrap = await fixture(
-          html`<div data-tc-theme=${theme} style="padding: 16px; background: ${theme === "dark" ? "#0e0e10" : "#fff"}">
-            <tc-region-overlay look=${look} heading="Scan" description="form.png" src=${SRC} alt="Scanned form" .regions=${REGIONS} selected="table"></tc-region-overlay>
-            <div style="width: 360px"><tc-region-overlay look=${look} src=${SRC} alt="Scanned form" .regions=${REGIONS} threshold="0.6"></tc-region-overlay></div>
-          </div>`,
-        );
-        const first = wrap.querySelector("tc-region-overlay")!;
-        option(first, "sign").focus();
-        await settle();
-        await finish(wrap);
-        const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
-        expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
-      });
-    }
+  for (const theme of ["light", "dark"] as const) {
+    test(`axe: no violations – ${theme}`, async () => {
+      const wrap = await fixture(
+        html`<div data-tc-theme=${theme} style="padding: 16px; background: ${theme === "dark" ? "#0e0e10" : "#fff"}">
+          <tc-region-overlay heading="Scan" description="form.png" src=${SRC} alt="Scanned form" .regions=${REGIONS} selected="table"></tc-region-overlay>
+          <div style="width: 360px"><tc-region-overlay src=${SRC} alt="Scanned form" .regions=${REGIONS} threshold="0.6"></tc-region-overlay></div>
+        </div>`,
+      );
+      const first = wrap.querySelector("tc-region-overlay")!;
+      option(first, "sign").focus();
+      await settle();
+      await finish(wrap);
+      const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
+      expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+    });
   }
 });

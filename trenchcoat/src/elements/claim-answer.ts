@@ -5,7 +5,6 @@ import { keyed } from "lit/directives/keyed.js";
 import { TcElement } from "./internal/base";
 import { sourceSwatch } from "./internal/source-line";
 import { FocusRescueController, rescueFocus } from "./internal/controllers";
-import type { Look } from "./internal/look";
 import "./validity-badge";
 import type { ValidityInfo } from "./validity-badge";
 import { safeUrl } from "./internal/safe-url";
@@ -128,16 +127,8 @@ const DEFAULT_UNCERTAINTY_NOTES: Record<ClaimUncertainty, string> = {
 type Confidence = "high" | "medium" | "low";
 const DEFAULT_CONFIDENCE_LABELS: Record<Confidence, string> = { high: "High", medium: "Medium", low: "Low" };
 
-/* ---------- Icons – Standard: 12px with 1.4px lines; Clean: 16px, thin 1.1px lines with round caps ---------- */
+/* ---------- Icons – 16px, thin 1.1px lines with round caps ---------- */
 
-const stroke = (d: string, w = 1.4) => svg`<path d=${d} stroke="currentColor" stroke-width=${w} stroke-linecap="round" stroke-linejoin="round"></path>`;
-const standardIcons = {
-  close: html`<svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">${stroke("m2.5 2.5 5 5m0-5-5 5")}</svg>`,
-  queue: html`<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">${stroke("M2 3h8M2 6h5M2 9h4M8.5 7.5l1.5 1.5L12 6.5")}</svg>`,
-  done: html`<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">${stroke("m2.6 6.3 2.2 2.2 4.6-5", 1.6)}</svg>`,
-  chevron: html`<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">${stroke("m4.5 3 3 3-3 3")}</svg>`,
-  scale: html`<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">${stroke("M6 2v8M3.5 10h5M2 4h8M2 4 1 7h2L2 4ZM10 4 9 7h2l-1-3Z")}</svg>`,
-};
 const cleanIcons = {
   close: "M4.75 4.75l6.5 6.5m0-6.5-6.5 6.5",
   queue: "M3 4.5h10M3 8h6M3 11.5h4.5M10 10.5l1.6 1.6L14 9.25",
@@ -145,8 +136,8 @@ const cleanIcons = {
   chevron: "m6.25 4.5 3.5 3.5-3.5 3.5",
   scale: "M8 3v10M5 13h6M3 5h10M3 5l-1.5 4h3L3 5ZM13 5l-1.5 4h3L13 5Z",
 };
-const icon = (name: keyof typeof cleanIcons, look: Look) =>
-  look === "clean" ? html`<svg viewBox="0 0 16 16" class="ui-cla__icon" aria-hidden="true">${svg`<path d=${cleanIcons[name]}></path>`}</svg>` : standardIcons[name];
+const icon = (name: keyof typeof cleanIcons) =>
+  html`<svg viewBox="0 0 16 16" class="ui-cla__icon" aria-hidden="true">${svg`<path d=${cleanIcons[name]}></path>`}</svg>`;
 
 const MEDIA = new Set<ClaimSourceType>(["transcript", "video", "audio", "image", "ocr"]);
 
@@ -460,7 +451,7 @@ export class TcClaimAnswer extends TcElement {
     return html`<p class="ui-cla__dt-note ui-cla__cap"><b>Capped at ${at}</b> – the model said ${said}, but ${why}.</p>`;
   }
 
-  private detail(claim: AnswerClaim, look: Look) {
+  private detail(claim: AnswerClaim) {
     const type = claim.source!;
     const sources = this.sourcesOf(claim);
     const queued = this.queued.includes(claim.id);
@@ -470,7 +461,7 @@ export class TcClaimAnswer extends TcElement {
       <div class="ui-cla__dt-head">
         <span class="ui-cla__type" data-source=${type}>${sourceSwatch(type, "ui-cla__swatch")}${this.sourceLabel(type)}${claim.recognition !== undefined ? html`<span class="ui-cla__recog">${this.pctOf(claim.recognition)}</span>` : nothing}</span>
         ${shown ? this.meter(shown.value, !!shown.capped) : html`<span class="ui-cla__spacer"></span>`}
-        <button type="button" class="ui-cla__close" aria-label="Close claim" @click=${() => this.close()}>${icon("close", look)}</button>
+        <button type="button" class="ui-cla__close" aria-label="Close claim" @click=${() => this.close()}>${icon("close")}</button>
       </div>
       <p class="ui-cla__dt-note">${note}</p>
       ${shown ? this.capNote(claim, shown) : nothing}
@@ -492,7 +483,6 @@ export class TcClaimAnswer extends TcElement {
                   ? html`<tc-validity-badge
                       class="ui-cla__validity"
                       hide-age
-                      .look=${look}
                       .observed=${s.validity.observed}
                       .profile=${s.validity.profile ?? "standard"}
                       .band=${s.validity.band}
@@ -511,20 +501,20 @@ export class TcClaimAnswer extends TcElement {
         : nothing}
       <div class="ui-cla__dt-actions">
         <button type="button" class="ui-cla__btn" ?data-done=${queued} aria-disabled=${ifDefined(queued ? "true" : undefined)} @click=${() => this.send(claim)}>
-          ${keyed(queued ? "done" : "idle", html`<span class="ui-cla__btn-icon">${icon(queued ? "done" : "queue", look)}</span>`)}${queued ? this.queuedLabel : this.verifyLabel}
+          ${keyed(queued ? "done" : "idle", html`<span class="ui-cla__btn-icon">${icon(queued ? "done" : "queue")}</span>`)}${queued ? this.queuedLabel : this.verifyLabel}
         </button>
       </div>
     </div>`;
   }
 
-  private counterPart(look: Look) {
+  private counterPart() {
     if (!this.counter) return nothing;
     const id = `${this.uid}-counter`;
     return html`<div class="ui-cla__counter" ?data-open=${this.counterOpen}>
       <button type="button" class="ui-cla__counter-toggle" aria-expanded=${this.counterOpen ? "true" : "false"} aria-controls=${id} @click=${() => (this.counterOpen = !this.counterOpen)}>
-        <span class="ui-cla__counter-icon">${icon("scale", look)}</span>
+        <span class="ui-cla__counter-icon">${icon("scale")}</span>
         <span class="ui-cla__counter-label">${this.counterLabel}</span>
-        <span class="ui-cla__chev">${icon("chevron", look)}</span>
+        <span class="ui-cla__chev">${icon("chevron")}</span>
       </button>
       <div id=${id} class="ui-cla__fold" ?data-open=${this.counterOpen} .inert=${!this.counterOpen}>
         <div class="ui-cla__clip"><p class="ui-cla__counter-text">${this.counter}</p></div>
@@ -547,19 +537,17 @@ export class TcClaimAnswer extends TcElement {
   }
 
   protected override render() {
-    const look = this.resolvedLook;
-    const clean = look === "clean";
     const detailId = `${this.uid}-detail`;
     const open = this.openClaim;
     const shown = open ?? this.marked.find((c) => c.id === this.lastOpen) ?? null;
     return html`
-      <div class=${clean ? "ui-cla__body" : "ui-cla__card"}>
+      <div class="ui-cla__body">
         ${this.head()}
         ${this.answerText(detailId)}
         <div id=${detailId} class="ui-cla__fold" ?data-open=${!!open} .inert=${!open} role="region" aria-label=${shown ? `Claim: ${shown.text.trim()}` : "Claim"}>
-          <div class="ui-cla__clip">${shown ? keyed(shown.id, this.detail(shown, look)) : nothing}</div>
+          <div class="ui-cla__clip">${shown ? keyed(shown.id, this.detail(shown)) : nothing}</div>
         </div>
-        ${this.counterPart(look)}
+        ${this.counterPart()}
       </div>
       <div class="ui-cla__foot">
         <span class="tc-sr-only" role="status">${this.said}</span>
@@ -569,23 +557,7 @@ export class TcClaimAnswer extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="cla"] {
-  box-sizing: border-box;
-  width: 100%;
-  max-width: 520px;
-  min-width: 0;
-  container-type: inline-size;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-secondary);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="cla"] {
+[data-ui="cla"] {
   box-sizing: border-box;
   width: 100%;
   max-width: 520px;
@@ -617,8 +589,7 @@ export class TcClaimAnswer extends TcElement {
 [data-ui="cla"] :is([data-source="transcript"], [data-source="video"], [data-source="audio"], [data-source="image"], [data-source="ocr"]) { --tc-claim-answer-fg: var(--tc-source-media-fg); --tc-claim-answer-bg: var(--tc-source-media-bg); --tc-claim-answer-line: double; }
 [data-ui="cla"] :is([data-source="session"], [data-source="team"], [data-source="agent"]) { --tc-claim-answer-fg: var(--tc-source-memory-fg); --tc-claim-answer-bg: var(--tc-source-memory-bg); --tc-claim-answer-line: wavy; }
 
-:where([data-look="standard"], [data-look="standard"] *).ui-cla__card { padding: var(--tc-space-3) var(--tc-space-4) var(--tc-space-3-5); border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cla__body { padding: var(--tc-space-4) var(--tc-space-5); }
+.ui-cla__body { padding: var(--tc-space-4) var(--tc-space-5); }
 
 /* ----- Head: the count and the key ----- */
 .ui-cla__head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-1) var(--tc-space-2); min-height: 24px; }
@@ -635,12 +606,11 @@ export class TcClaimAnswer extends TcElement {
 .ui-cla__swatch [data-line="double"] { stroke-width: 1.2; }
 .ui-cla__swatch [data-line="wavy"] { stroke-width: 1.5; stroke-linecap: round; }
 
-:where([data-look="clean"], [data-look="clean"] *).ui-cla__key { height: 22px; padding: 0 var(--tc-space-1-5); }
+.ui-cla__key { height: 22px; padding: 0 var(--tc-space-1-5); }
 
 /* ----- Answer ----- */
 .ui-cla__text { margin-top: var(--tc-space-2); }
-:where([data-look="standard"], [data-look="standard"] *).ui-cla__text { color: var(--tc-text-secondary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cla__text { margin-top: var(--tc-space-3); color: var(--tc-text-primary); }
+.ui-cla__text { margin-top: var(--tc-space-3); color: var(--tc-text-primary); }
 .ui-cla__p { margin: 0; font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-loose); }
 .ui-cla__p + .ui-cla__p { margin-top: var(--tc-space-2-5); }
 .ui-cla__claim {
@@ -669,10 +639,9 @@ export class TcClaimAnswer extends TcElement {
 .ui-cla__fold { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows var(--tc-duration-slower) var(--tc-ease-move), opacity var(--tc-duration-base) var(--tc-ease-standard); }
 .ui-cla__fold[data-open] { grid-template-rows: 1fr; opacity: 1; transition: grid-template-rows var(--tc-duration-slower) var(--tc-ease-move), opacity var(--tc-duration-slow) var(--tc-ease-standard) var(--tc-duration-instant); }
 .ui-cla__clip { min-height: 0; overflow: hidden; }
-:where([data-look="clean"], [data-look="clean"] *).ui-cla__clip { margin: 0 calc(var(--tc-space-1) * -1) calc(var(--tc-space-1) * -1); padding: 0 var(--tc-space-1) var(--tc-space-1); }
+.ui-cla__clip { margin: 0 calc(var(--tc-space-1) * -1) calc(var(--tc-space-1) * -1); padding: 0 var(--tc-space-1) var(--tc-space-1); }
 .ui-cla__detail { margin-top: var(--tc-space-3); padding: var(--tc-space-2-5) var(--tc-space-3) var(--tc-space-3); animation: ui-cla-in var(--tc-duration-slow) var(--tc-ease-standard) both; }
-:where([data-look="standard"], [data-look="standard"] *).ui-cla__detail { border-radius: var(--tc-radius-xl); background: var(--tc-surface-well); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cla__detail { border-radius: var(--tc-radius-md); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); }
+.ui-cla__detail { border-radius: var(--tc-radius-md); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); }
 .ui-cla__dt-head { display: flex; align-items: center; gap: var(--tc-space-2); min-height: 24px; }
 .ui-cla__type { display: inline-flex; flex: none; align-items: center; gap: var(--tc-space-1-5); height: var(--tc-pill-h-lg); padding: 0 var(--tc-pill-px); border-radius: var(--tc-pill-radius); background: var(--tc-claim-answer-bg); font-size: var(--tc-pill-font-size-lg); font-weight: var(--tc-pill-font-weight); line-height: var(--tc-line-height-tight); color: var(--tc-claim-answer-fg); white-space: nowrap; }
 .ui-cla__type .ui-cla__swatch { width: 11px; height: 5px; }
@@ -703,12 +672,12 @@ export class TcClaimAnswer extends TcElement {
 .ui-cla__dt-actions { display: flex; flex-wrap: wrap; gap: var(--tc-space-1-5); margin-top: var(--tc-space-3); }
 /* Send to verification: the library's secondary button */
 .ui-cla__btn { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); height: var(--tc-control-h-sm); padding: 0 var(--tc-space-2-5) 0 var(--tc-space-2); border-radius: var(--tc-control-radius-sm); background: var(--tc-action-secondary-bg); box-shadow: var(--tc-action-secondary-shadow); font-size: var(--tc-control-font-size); font-weight: var(--tc-control-font-weight); color: var(--tc-action-secondary-fg); white-space: nowrap; transition: box-shadow var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cla__btn { height: var(--tc-control-h-md); border-radius: var(--tc-control-radius-md); }
+.ui-cla__btn { height: var(--tc-control-h-md); border-radius: var(--tc-control-radius-md); }
 .ui-cla__btn:hover { box-shadow: var(--tc-action-secondary-shadow-hover); }
 .ui-cla__btn[data-done] { box-shadow: none; background: var(--tc-fill-subtle); color: var(--tc-status-success-fg); cursor: default; }
 .ui-cla__btn-icon { display: grid; place-items: center; animation: ui-cla-in var(--tc-duration-moderate) var(--tc-ease-standard) both; }
-:where([data-look="clean"], [data-look="clean"] *).ui-cla__btn .ui-cla__icon { color: var(--tc-icon-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cla__btn[data-done] .ui-cla__icon { color: inherit; }
+.ui-cla__btn .ui-cla__icon { color: var(--tc-icon-muted); }
+.ui-cla__btn[data-done] .ui-cla__icon { color: inherit; }
 
 /* ----- Counter-position: folded under the answer ----- */
 .ui-cla__counter { margin-top: var(--tc-space-3); padding-top: var(--tc-space-2); border-top: var(--tc-hairline) solid var(--tc-divider); }
@@ -720,15 +689,12 @@ export class TcClaimAnswer extends TcElement {
 .ui-cla__counter[data-open] .ui-cla__chev { transform: rotate(90deg); }
 .ui-cla__counter-text { margin: var(--tc-space-1) 0 var(--tc-space-1); padding-left: var(--tc-space-6); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-normal); color: var(--tc-text-secondary); }
 
-/* ----- The line under the answer ----- */
-:where([data-look="standard"], [data-look="standard"] *).ui-cla__foot { display: flex; align-items: center; gap: var(--tc-space-2); min-height: 36px; padding: var(--tc-space-0-5) var(--tc-space-1) 0 var(--tc-space-2-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cla__foot { display: flex; align-items: center; gap: var(--tc-space-3); height: 44px; padding: 0 var(--tc-space-5); border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-cla__foot { display: flex; align-items: center; gap: var(--tc-space-3); height: 44px; padding: 0 var(--tc-space-5); border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-cla__caption { flex: 1; min-width: 0; overflow: hidden; font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); white-space: nowrap; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
 @keyframes ui-cla-in { from { opacity: 0; filter: blur(2px); } }
 @container (max-width: 400px) {
-:where([data-look="standard"], [data-look="standard"] *).ui-cla__card { padding: var(--tc-space-3) var(--tc-space-3-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cla__body { padding: var(--tc-space-3-5) var(--tc-space-4); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cla__foot { padding: 0 var(--tc-space-4); }
+.ui-cla__body { padding: var(--tc-space-3-5) var(--tc-space-4); }
+.ui-cla__foot { padding: 0 var(--tc-space-4); }
   .ui-cla__conf-label { display: none; }
   .ui-cla__keys { flex-basis: 100%; }
 }

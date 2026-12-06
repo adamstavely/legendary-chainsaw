@@ -35,13 +35,12 @@ valid JSON” – and copies the value as JSON or as a TypeScript literal.
 4. **Field** `.ui-so__row` – one key and its value, coloured by type and indented by depth
 5. **Issue** `.ui-so__issue` – why a field breaks the schema, under its row
 
-## Looks
+## Appearance
 
-Standard sets the head on the gray tray and the tree on a white card below it. Clean is one white card with a
-hairline under the head, thinner icons and thinner tree guides. Both use the same syntax colours (`--tc-syntax-*`),
-so they match `code-block` in both themes. In both, objects and lists show their size in place of brackets
-(“{ 3 fields }”, “[ 2 items ]”), a folded one that hides problems says “2 issues inside”, and where there is room
-each row ends with its type – string, integer, object.
+One white card with a hairline under the head, thin icons and thin tree guides. It uses the same syntax colours
+(`--tc-syntax-*`) as `code-block`, so they match in both themes. Objects and lists show their size in place of
+brackets (“{ 3 fields }”, “[ 2 items ]”), a folded one that hides problems says “2 issues inside”, and where there is
+room each row ends with its type – string, integer, object.
 
 ## Keyboard
 

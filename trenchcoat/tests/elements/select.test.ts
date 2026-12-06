@@ -1,5 +1,5 @@
 /*
- * <tc-select> in real browsers: structure per look, picking by click and keyboard, controlled value, Escape, disabled
+ * <tc-select> in real browsers: structure, picking by click and keyboard, controlled value, Escape, disabled
  * options, type-ahead and the placeholder. Kept light – one fixture per test, no React suite of its own.
  */
 import { html } from "lit";
@@ -27,34 +27,32 @@ const active = (el: Element) => el.querySelector<HTMLElement>('[role="option"][d
 const frame = () => new Promise((r) => requestAnimationFrame(() => r(null)));
 const text = (el: Element) => el.textContent!.replace(/\s+/g, " ").trim();
 
-for (const look of ["standard", "clean"] as const) {
-  describe(`tc-select ${look}`, () => {
-    test("the host is the root; trigger, listbox and options carry their roles; ids don't contain values", async () => {
-      const el = await fixture<TcSelect>(html`<tc-select look=${look} label="Period" value="this-quarter" .options=${periods}></tc-select>`);
-      expect(el.dataset.ui).toBe("select");
-      expect(el.dataset.look).toBe(look);
-      expect(trigger(el).getAttribute("aria-haspopup")).toBe("listbox");
-      expect(trigger(el).getAttribute("aria-expanded")).toBe("false");
-      expect(document.getElementById(trigger(el).getAttribute("aria-controls")!)).toBe(list(el));
-      expect(text(trigger(el))).toBe("Period: This quarter");
-      expect(options(el).map((o) => o.getAttribute("aria-selected"))).toEqual(["false", "false", "true", "false", "false"]);
-      expect(options(el)[2].querySelector(".ui-select__check")).toBeTruthy();
-      expect(options(el)[1].getAttribute("aria-disabled")).toBe("true");
-      for (const o of options(el)) expect(o.id).not.toMatch(/month|quarter|year/);
-      expect(new Set(options(el).map((o) => o.id)).size).toBe(5);
-    });
-
-    test("axe: no violations, open, with and without a visible label", async () => {
-      const wrap = await fixture(html`<div style="display: grid; gap: 300px; padding-bottom: 300px">
-        <div><tc-select look=${look} open label="Period" value="this-quarter" .options=${periods}></tc-select></div>
-        <div><tc-select look=${look} label="Team" label-visible .options=${periods}></tc-select></div>
-      </div>`);
-      await finish(wrap);
-      const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
-      expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
-    });
+describe(`tc-select`, () => {
+  test("the host is the root; trigger, listbox and options carry their roles; ids don't contain values", async () => {
+    const el = await fixture<TcSelect>(html`<tc-select label="Period" value="this-quarter" .options=${periods}></tc-select>`);
+    expect(el.dataset.ui).toBe("select");
+    expect(el.dataset.tc).toBe("");
+    expect(trigger(el).getAttribute("aria-haspopup")).toBe("listbox");
+    expect(trigger(el).getAttribute("aria-expanded")).toBe("false");
+    expect(document.getElementById(trigger(el).getAttribute("aria-controls")!)).toBe(list(el));
+    expect(text(trigger(el))).toBe("Period: This quarter");
+    expect(options(el).map((o) => o.getAttribute("aria-selected"))).toEqual(["false", "false", "true", "false", "false"]);
+    expect(options(el)[2].querySelector(".ui-select__check")).toBeTruthy();
+    expect(options(el)[1].getAttribute("aria-disabled")).toBe("true");
+    for (const o of options(el)) expect(o.id).not.toMatch(/month|quarter|year/);
+    expect(new Set(options(el).map((o) => o.id)).size).toBe(5);
   });
-}
+
+  test("axe: no violations, open, with and without a visible label", async () => {
+    const wrap = await fixture(html`<div style="display: grid; gap: 300px; padding-bottom: 300px">
+      <div><tc-select open label="Period" value="this-quarter" .options=${periods}></tc-select></div>
+      <div><tc-select label="Team" label-visible .options=${periods}></tc-select></div>
+    </div>`);
+    await finish(wrap);
+    const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
+    expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+  });
+});
 
 describe("tc-select", () => {
   test("without a value, or with an unknown one, the placeholder shows", async () => {

@@ -18,7 +18,7 @@ import { copyText, formatDate } from "./internal/util";
  *   · with `secret`, an endpoint's signing secret shows masked, with Show and Copy
  *   · times are epoch ms; the element reads the clock when it updates unless `now` is given
  * It only shows and asks: the server sends, signs and retries.
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-webhooks .endpoints=${endpoints} .eventTypes=${eventTypes}></tc-webhooks>
  */
@@ -523,12 +523,7 @@ export class TcWebhooks extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="whe"] {
-  position: relative; display: block; box-sizing: border-box; width: 100%;
-  padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray);
-  container-type: inline-size; font-family: var(--tc-font-sans); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-normal); color: var(--tc-text-primary); text-align: left; -webkit-font-smoothing: antialiased;
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="whe"] {
+[data-ui="whe"] {
   position: relative; display: block; box-sizing: border-box; width: 100%;
   border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow);
   container-type: inline-size; font-family: var(--tc-font-sans); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-normal); color: var(--tc-text-primary); text-align: left; -webkit-font-smoothing: antialiased;
@@ -536,7 +531,6 @@ export class TcWebhooks extends TcElement {
 [data-ui="whe"] *, [data-ui="whe"] *::before, [data-ui="whe"] *::after { box-sizing: border-box; }
 [data-ui="whe"] :where(p, ul, ol, fieldset) { margin: 0; }
 [data-ui="whe"] :where(ul, ol) { padding: 0; list-style: none; }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="whe"] .ui-whe__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); overflow: hidden; }
 .ui-whe__count { color: var(--tc-text-secondary); font-size: var(--tc-font-size-xs); font-variant-numeric: tabular-nums; }
 .ui-whe__list { display: grid; }
 .ui-whe__endpoint { display: grid; gap: var(--tc-space-2); padding: var(--tc-space-3) var(--tc-space-4); }

@@ -16,7 +16,7 @@ import type { Accessor, Row, TooltipData } from "./internal/chart/types";
  * after it, named in the legend; under each column its name and its share of the whole. The blocks rise column after
  * column when the chart comes on screen and glide – widths and heights – when the data changes.
  *   · one tab stop: arrows move block to block, column by column, each read with its share in the column and value
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-marimekko-chart heading="Spend by lab" .data=${[{ x: "Genomics", series: "Staff", value: 420 }, …]}></tc-marimekko-chart>
  */
@@ -151,6 +151,11 @@ export class TcMarimekkoChart<T = Row> extends TcChartElement<Seg<T>, T> {
     return html`<ul class="tc-chart__legend" aria-label="Series">
       ${this.seriesNames.map((s, si) => html`<li class="tc-chart__key"><span class="tc-chart__swatch" aria-hidden="true" style=${`background: ${this.inks[si]}`}></span>${s}</li>`)}
     </ul>`;
+  }
+
+  /** Several series: the table and CSV have a row per category and a column per series */
+  protected override pivotSeries() {
+    return true;
   }
 
   protected override tableHeader() {

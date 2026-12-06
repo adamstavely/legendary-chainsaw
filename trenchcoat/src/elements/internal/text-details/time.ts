@@ -271,10 +271,8 @@ export const timeTip = (p: string, l: ReturnType<typeof timeLocal>, labels: Time
 /** The time marks and the tooltip: a dotted underline, and a small card above the mark */
 export const timeCss = (p: string) => /* css */ `
 .ui-${p}__mark[data-kind="time"] { display: inline; padding: 0; color: inherit; font-family: inherit; font-variant-numeric: tabular-nums; white-space: normal; text-decoration: underline dotted; text-decoration-thickness: 1.5px; cursor: help; }
-:where([data-look="standard"], [data-look="standard"] *).ui-${p}__mark[data-kind="time"] { background: none; text-decoration-color: var(--tc-accent-text); }
-:where([data-look="standard"], [data-look="standard"] *).ui-${p}__mark[data-kind="time"]:is(:hover, [data-open]) { background: var(--tc-accent-subtle); }
-:where([data-look="clean"], [data-look="clean"] *).ui-${p}__mark[data-kind="time"] { text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
-:where([data-look="clean"], [data-look="clean"] *).ui-${p}__mark[data-kind="time"]:is(:hover, [data-open]) { background: none; text-decoration-color: currentColor; }
+.ui-${p}__mark[data-kind="time"] { text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
+.ui-${p}__mark[data-kind="time"]:is(:hover, [data-open]) { background: none; text-decoration-color: currentColor; }
 .tc-pop.ui-${p}__pop[data-kind="time"] { gap: var(--tc-space-0-5); width: auto; max-width: 280px; padding: var(--tc-space-2) var(--tc-space-3); font-size: var(--tc-font-size-sm); }
 .ui-${p}__label, .ui-${p}__same { color: var(--tc-text-muted); }
 .ui-${p}__time { color: var(--tc-text-primary); font-size: var(--tc-font-size-lg); font-weight: var(--tc-font-weight-strong); font-variant-numeric: tabular-nums; }

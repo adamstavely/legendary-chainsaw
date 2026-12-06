@@ -17,7 +17,7 @@ import { PopoverController, type PopoverCloseReason, type PopoverRect } from "./
  * the bar doesn't take focus from the editor, so the selection stays. One tab stop: ← → Home End move along it; a
  * menu opens with Enter, Space or ↓ and closes with Escape back to its button. Escape on the bar closes it and puts
  * focus back in `editor`; so does a click outside the bar and the editor.
- * Standard: a white bar with a hairline, toggles pressed in gray. Clean: a softer bar, toggles pressed in the accent.
+ * A softer bar, toggles pressed in the accent.
  *
  *   <tc-selection-toolbar open .anchor=${selectionRect()} .editor=${editorEl} .pressed=${["bold"]}></tc-selection-toolbar>
  *
@@ -661,8 +661,7 @@ export class TcSelectionToolbar extends TcElement {
   color: var(--tc-text-primary);
   font-family: var(--tc-font-sans);
 }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="stb"] .ui-stb__bar { box-shadow: var(--tc-menu-shadow), inset 0 0 0 1px var(--tc-border-subtle); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="stb"] .ui-stb__bar { padding: var(--tc-space-1-5); border-radius: var(--tc-radius-lg); }
+[data-ui="stb"] .ui-stb__bar { padding: var(--tc-space-1-5); border-radius: var(--tc-radius-lg); }
 
 .ui-stb__slot { position: relative; display: inline-flex; }
 .ui-stb__tool {
@@ -685,8 +684,7 @@ export class TcSelectionToolbar extends TcElement {
 .ui-stb__tool:hover:not(:disabled) { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary); }
 .ui-stb__tool:disabled { color: var(--tc-text-disabled); cursor: not-allowed; }
 .ui-stb__tool:focus-visible, .ui-stb__option:focus-visible { outline: var(--tc-focus-outline); outline-offset: calc(var(--tc-focus-ring-width) * -1); }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="stb"] .ui-stb__tool:is([aria-pressed="true"], [aria-expanded="true"]) { background: var(--tc-surface-well); color: var(--tc-text-primary); box-shadow: inset 0 0 0 1px var(--tc-border-default); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="stb"] .ui-stb__tool:is([aria-pressed="true"], [aria-expanded="true"]) { background: var(--tc-accent-subtle); color: var(--tc-accent-text); }
+[data-ui="stb"] .ui-stb__tool:is([aria-pressed="true"], [aria-expanded="true"]) { background: var(--tc-accent-subtle); color: var(--tc-accent-text); }
 .ui-stb__glyph { width: var(--tc-stb-glyph); height: var(--tc-stb-glyph); flex: none; }
 .ui-stb__chevron { width: var(--tc-space-3); height: var(--tc-space-3); flex: none; color: var(--tc-text-muted); }
 .ui-stb__swatch { display: inline-block; flex: none; width: var(--tc-stb-swatch); height: var(--tc-stb-swatch); border-radius: var(--tc-radius-full); box-shadow: inset 0 0 0 1px var(--tc-border-default); }

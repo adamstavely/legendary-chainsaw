@@ -63,10 +63,6 @@ export class BackgroundTasks {
   @Input() set pausable(v: TcBackgroundTasks["pausable"] | "" | "true" | "false") {
     this.#el.pausable = typeof v === "string" ? v !== "false" : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
-  @Input() set look(v: TcBackgroundTasks["look"]) {
-    this.#el.look = v;
-  }
   /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
   @Input() set hideIcon(v: TcBackgroundTasks["hideIcon"] | "" | "true" | "false") {
     this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;

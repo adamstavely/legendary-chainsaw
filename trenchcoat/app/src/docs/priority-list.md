@@ -52,10 +52,9 @@ the code badge instead; a failed logo isn't retried, so it never flickers, and t
 10. **Work** `.ui-prl__work` – how much work is in flight
 11. **Figure** `.ui-prl__fig` – a value in one of the page's `figures` columns
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header and the filters on the tray above it. Clean is one white
-card with the header as its first row. The rows are the same in both.
+One white card with the header as its first row.
 
 The columns fold on the list's own width, not the window's, so it works in a side column as well as a full page, and
 the name always keeps at least 140px from 300px up. As the list narrows, the momentum line folds to just its change

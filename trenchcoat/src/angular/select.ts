@@ -59,10 +59,6 @@ export class Select {
   @Input() set name(v: TcSelect["name"]) {
     this.#el.name = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
-  @Input() set look(v: TcSelect["look"]) {
-    this.#el.look = v;
-  }
   /**
    * An option was picked (`{ value: string }`: SelectValueChange); cancelable – prevent it to keep `value` (controlled use)
    * Types $event; the element dispatches the event itself.

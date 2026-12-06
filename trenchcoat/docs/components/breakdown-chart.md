@@ -9,7 +9,7 @@
 Stacked bar chart with measure, slice and segment pickers, a hover breakdown and a linked table
 
 - **Element:** `<tc-breakdown-chart>`
-- **Size:** 23.0 KB gzip · 85.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 21.7 KB gzip · 75.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -69,13 +69,12 @@ the cost; the period is the page's – pass that period's `records` (and the per
 5. **Table** `.ui-bc__table` – the same numbers, one row per bar and one column per segment
 6. **Legend** `.ui-bc__foot` – a chip per segment value to hide or show it, wrapping onto more rows when narrow, and Show all
 
-## Looks
+## Appearance
 
-Standard sets the pickers, chart and table on a white card in the gray tray, with the legend on the tray below.
-Clean has no tray: one white card with the title and total on top, quiet white pickers, hairline gridlines and the
-legend as the card's last row. Each look has its own segment palette, every colour at least 3:1 against the
-surface in both themes. In both looks the legend wraps onto more rows when the chips don't fit, so none is cut off on
-a phone. Both stop at 560 px wide; set `fill` to let the chart take its container's whole width on a dashboard.
+One white card with the title and total on top, quiet white pickers, hairline gridlines and the legend as the card's
+last row. The segment palette keeps every colour at least 3:1 against the surface in both themes. The legend wraps
+onto more rows when the chips don't fit, so none is cut off on a phone. The chart stops at 560 px wide; set `fill` to
+let it take its container's whole width on a dashboard.
 
 ## Usage
 
@@ -233,7 +232,6 @@ export class BreakdownChartExample {
 | `limit` | `limit` | `number` | `8` | Ranked rows shown before the rest fold into "and N others" |
 | `trend` | `trend` | `string \| undefined` | `undefined` | Dimension key each ranked row's sparkline runs along, e.g. "date"; unset draws none |
 | `selected` | `selected` | `string \| null` | `null` | The ranked row picked as the filter, or null. Changed by picking unless tc-slice-select is prevented |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -247,9 +245,9 @@ export class BreakdownChartExample {
 | `tc-row-open` | – | Yes | A ranked row was opened ({ dimension, value, total }: BreakdownRowOpen); cancelable – prevented, it isn't picked |
 | `tc-slice-select` | – | Yes | A ranked row was picked or cleared as the filter ({ dimension, selected }: BreakdownSliceSelect); cancelable – prevented, `selected` stays |
 
-#### Design tokens it reads (76)
+#### Design tokens it reads (65)
 
-`--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-border-default`, `--tc-border-strong`, `--tc-border-subtle`, `--tc-breakdown-chart-tip-gap`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-duration-slowest`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-lg-plus`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-loose`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-menu-bg`, `--tc-menu-radius`, `--tc-menu-shadow`, `--tc-radius-2xs`, `--tc-radius-full`, `--tc-radius-sm`, `--tc-shadow-control`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-4-5`, `--tc-space-5`, `--tc-space-7`, `--tc-surface-on-tray`, `--tc-surface-overlay`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-border-strong`, `--tc-border-subtle`, `--tc-breakdown-chart-tip-gap`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-duration-slowest`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-lg-plus`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-loose`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-menu-bg`, `--tc-menu-radius`, `--tc-menu-shadow`, `--tc-radius-2xs`, `--tc-radius-sm`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-4-5`, `--tc-space-5`, `--tc-space-7`, `--tc-surface-overlay`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`
 
 ## Frameworks
 
@@ -464,7 +462,7 @@ sparkline are hidden from assistive technology – the sentence says the same.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -491,7 +489,7 @@ sparkline are hidden from assistive technology – the sentence says the same.
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, select, internal/kit, internal/breakdown/ranked, sparkline | Focus rings for keyboard users. |
 | inset | 87 | 66 | 14.1 | 14.1 | itself | – |
 | translate, scale and rotate properties | 104 | 72 | 14.1 | 14.1 | select | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, select, internal/base, internal/breakdown/ranked, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, internal/breakdown/ranked, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | itself, internal/controllers | – |
 
 ### Progressive
@@ -514,20 +512,19 @@ sparkline are hidden from assistive technology – the sentence says the same.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 33.7 KB | 8.8 KB |
-| Lit · the library every element is built on, the parts it uses | 21.5 KB | – |
-| `internal/breakdown/ranked` · Shared Trenchcoat code | 8.4 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 26.2 KB | 8.0 KB |
+| Lit · the library every element is built on, the parts it uses | 18.1 KB | – |
+| `internal/breakdown/ranked` · Shared Trenchcoat code | 8.3 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/breakdown/status` · Shared Trenchcoat code | 1.3 KB | – |
+| `internal/breakdown/status` · Shared Trenchcoat code | 1.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.6 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| [select](select.md) · Element it renders | 17.4 KB | – |
+| [select](select.md) · Element it renders | 16.9 KB | – |
 | [sparkline](sparkline.md) · Element it renders | 14.3 KB | – |
-| **Added to a page that already has Lit** | **85.1 KB** | **23.1 KB** |
-| With Lit – the first component on a page | 107.0 KB | 30.4 KB |
+| **Added to a page that already has Lit** | **75.4 KB** | **21.7 KB** |
+| With Lit – the first component on a page | 93.9 KB | 28.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -535,15 +532,15 @@ sparkline are hidden from assistive technology – the sentence says the same.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.0 ms** | the gallery demo's data, 263 DOM nodes – to layout, median of 7 |
+| First render | **1.8 ms** | the gallery demo's data, 263 DOM nodes – to layout, median of 7 |
 | Typical update | **0.9 ms** | one item of records replaced |
-| First on the page | 12 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.2 ms | records: first render, 262 nodes; update 0.4 ms |
-| 1,000 items | 2.3 ms | records: first render, 263 nodes; update 0.6 ms |
+| First on the page | 13 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.0 ms | records: first render, 262 nodes; update 0.5 ms |
+| 1,000 items | 2.1 ms | records: first render, 263 nodes; update 0.6 ms |
 
-1,000 items of records: 2.3 ms, 263 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of records: 2.1 ms, 263 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (clean), 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

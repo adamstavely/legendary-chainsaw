@@ -7,7 +7,6 @@ import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { adoptCommentStyles, ago, commentAvatar, commentMeta, commentText, isEditCommand } from "./internal/comment";
 import { FocusRescueController, rescueFocus, SmoothHeightController } from "./internal/controllers";
-import type { Look } from "./internal/look";
 
 /*
  * <tc-comments-panel> – the Lit port of src/components/comments-panel.tsx: a comment feed with filters, runnable /edit
@@ -61,17 +60,9 @@ const TABS: [CommentsFilter, string][] = [
   ["edits", "Edits"],
 ];
 
-/* ---------- Icons – Standard: 1.5px lines drawn by attributes; Clean: 16px, thin lines with round caps or solid glyphs ---------- */
+/* ---------- Icons – 16px, thin lines with round caps or solid glyphs ---------- */
 
 type IconName = "close" | "sort" | "check" | "resolve" | "done" | "play" | "up";
-const standardIcons: Record<Exclude<IconName, "play">, [d: string, size: number]> = {
-  close: ["m4 4 8 8M12 4l-8 8", 16],
-  sort: ["M2.5 4.5h11M4.5 8h7M6.5 11.5h3", 16],
-  check: ["m3.5 8.5 3 3 6-7", 14],
-  resolve: ["m3.5 8.5 3 3 6-7", 14],
-  done: ["m3.5 8.5 3 3 6-7", 14],
-  up: ["M8 13V3M3.5 7.5 8 3l4.5 4.5", 14],
-};
 const cleanIcons: Record<IconName, [d: string, solid?: boolean, className?: string]> = {
   close: ["M4.5 4.5l7 7M11.5 4.5l-7 7"],
   sort: ["M2.5 4.5h11M4.5 8h7M6.5 11.5h3"],
@@ -81,13 +72,9 @@ const cleanIcons: Record<IconName, [d: string, solid?: boolean, className?: stri
   play: ["M5 3.6a.8.8 0 0 1 1.2-.7l6.3 3.9a1.4 1.4 0 0 1 0 2.4l-6.3 3.9a.8.8 0 0 1-1.2-.7V3.6Z", true],
   up: ["M8 12.5v-9M4 7.5l4-4 4 4"],
 };
-const icon = (name: IconName, look: Look) => {
-  if (look === "clean" || name === "play") {
-    const [d, solid, className] = cleanIcons[name];
+const icon = (name: IconName) => {
+  const [d, solid, className] = cleanIcons[name];
     return html`<svg viewBox="0 0 16 16" class=${["ui-cp__glyph", className].filter(Boolean).join(" ")} ?data-solid=${solid} aria-hidden="true">${svg`<path d=${d}></path>`}</svg>`;
-  }
-  const [d, size] = standardIcons[name];
-  return html`<svg viewBox="0 0 16 16" width=${size} height=${size} fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${svg`<path d=${d}></path>`}</svg>`;
 };
 
 let uidCount = 0;
@@ -371,8 +358,7 @@ export class TcCommentsPanel extends TcElement {
    * All · Questions · Edits (toggle buttons – they filter one list, so no tab pattern), and the sort menu (APG menu
    * button: focus moves onto the checked item, ↑/↓/Home/End move, Esc returns to the button, Tab closes)
    */
-  private bar(editCount: number, look: Look) {
-    const clean = look === "clean";
+  private bar(editCount: number) {
     const onMenuKey = (e: KeyboardEvent) => {
       const last = SORTS.length - 1;
       const move = (i: number) => {
@@ -395,9 +381,7 @@ export class TcCommentsPanel extends TcElement {
         ${TABS.map(
           ([t, label]) =>
             html`<button type="button" aria-pressed=${this.filter === t ? "true" : "false"} class="ui-cp__tab" @click=${() => this.setFilter(t)}>${label}${t === "edits" && editCount > 0
-              ? clean
-                ? keyed(editCount, html`<span class="ui-cp__count">${badge}</span>`)
-                : html`<span class="ui-cp__badge">${badge}</span>`
+              ? keyed(editCount, html`<span class="ui-cp__count">${badge}</span>`)
               : nothing}</button>`,
         )}
       </div>
@@ -416,7 +400,7 @@ export class TcCommentsPanel extends TcElement {
             }
           }}
         >
-          ${icon("sort", look)}
+          ${icon("sort")}
         </button>
         ${this.menu
           ? html`<div class="ui-cp__menu" role="menu" aria-label="Sort comments" @keydown=${onMenuKey}>
@@ -432,7 +416,7 @@ export class TcCommentsPanel extends TcElement {
                       this.newest = o.value;
                       this.closeMenu();
                     }}
-                  >${o.label}${this.newest === o.value ? icon("check", look) : nothing}</button>`,
+                  >${o.label}${this.newest === o.value ? icon("check") : nothing}</button>`,
               )}
             </div>`
           : nothing}
@@ -441,17 +425,14 @@ export class TcCommentsPanel extends TcElement {
   }
 
   /** One comment: who and when, the text – and for an /edit, Run edit or "Edit applied" with Undo */
-  private item(c: PanelComment, resolved: boolean, look: Look, canUndo: boolean) {
-    const clean = look === "clean";
+  private item(c: PanelComment, resolved: boolean, canUndo: boolean) {
     const edit = isEdit(c);
     const st = this.edits[c.id] ?? "idle";
     const pending = this.adding.has(c.id);
     const failure = this.failures[c.id];
-    const running = clean
-      ? html`<span class="ui-cp__spinner" aria-hidden="true"></span><span class="ui-cp__shimmer">Running…<span class="ui-cp__shine" aria-hidden="true"><span>Running…</span></span></span>`
-      : html`<span class="ui-cp__spinner" aria-hidden="true"></span> Running…`;
+    const running = html`<span class="ui-cp__spinner" aria-hidden="true"></span><span class="ui-cp__shimmer">Running…<span class="ui-cp__shine" aria-hidden="true"><span>Running…</span></span></span>`;
     return html`<li class="ui-cp__item" data-id=${c.id} ?data-resolved=${resolved} ?data-pending=${pending} aria-busy=${ifDefined(pending ? "true" : undefined)}>
-      ${commentMeta(c.author, look, {
+      ${commentMeta(c.author, {
         time: c.createdAt,
         now: this.now,
         aside: html`<button
@@ -462,14 +443,14 @@ export class TcCommentsPanel extends TcElement {
           title=${resolved ? "Reopen" : "Resolve"}
           @click=${() => this.toggleResolved(c.id)}
         >
-          ${icon("resolve", look)}
+          ${icon("resolve")}
         </button>`,
       })}
-      ${commentText(c.text, look)}
+      ${commentText(c.text)}
       ${edit && !resolved
         ? html`<div class="ui-cp__actions">
             ${st === "done" || st === "undoing"
-              ? html`<span class="ui-cp__done">${icon("done", look)}Edit applied</span>${canUndo
+              ? html`<span class="ui-cp__done">${icon("done")}Edit applied</span>${canUndo
                     ? html`<button
                         type="button"
                         class="ui-cp__link"
@@ -484,7 +465,7 @@ export class TcCommentsPanel extends TcElement {
                   data-focus-key="edit-${c.id}"
                   aria-disabled=${ifDefined(st === "running" ? "true" : undefined)}
                   @click=${() => st !== "running" && void this.run(c)}
-                >${st === "running" ? running : clean ? html`${icon("play", look)}Run edit` : "Run edit"}</button>`}
+                >${st === "running" ? running : html`${icon("play")}Run edit`}</button>`}
             ${failure ? html`<span class="ui-cp__error" role="alert">${failure}</span>` : nothing}
           </div>`
         : nothing}
@@ -492,8 +473,6 @@ export class TcCommentsPanel extends TcElement {
   }
 
   protected override render() {
-    const look = this.resolvedLook;
-    const clean = look === "clean";
     const comments = this.feed;
     const resolved = new Set(this.resolved);
     const open = comments.filter((c) => !resolved.has(c.id));
@@ -502,11 +481,11 @@ export class TcCommentsPanel extends TcElement {
     const shown = comments.filter((c) => tab === "all" || (tab === "questions" ? isQuestion(c) : isEdit(c))).sort((a, b) => (+b.createdAt - +a.createdAt) * (this.newest ? 1 : -1));
     // Undo only where it can be honoured: the edit was simulated, or onUndoEdit takes it back
     const canUndo = !!this.onUndoEdit || !this.onRunEdit;
-    const rows = html`${this.bar(editCount, look)}
+    const rows = html`${this.bar(editCount)}
       <div class="ui-cp__morph">
         <ul class="ui-cp__list">
           ${shown.length === 0 ? html`<li class="ui-cp__empty">${tab === "questions" ? "No open questions." : "No edits to run."}</li>` : nothing}
-          ${repeat(shown, (c) => c.id, (c) => this.item(c, resolved.has(c.id), look, canUndo))}
+          ${repeat(shown, (c) => c.id, (c) => this.item(c, resolved.has(c.id), canUndo))}
         </ul>
       </div>`;
     return html`
@@ -514,10 +493,10 @@ export class TcCommentsPanel extends TcElement {
         icon: commentsIcon,
         title: this.heading,
         aside: this.closable
-          ? html`<button type="button" class="ui-cp__icon-btn" aria-label=${`Close ${this.heading.toLowerCase()}`} @click=${() => this.emit("tc-close", null)}>${icon("close", look)}</button>`
+          ? html`<button type="button" class="ui-cp__icon-btn" aria-label=${`Close ${this.heading.toLowerCase()}`} @click=${() => this.emit("tc-close", null)}>${icon("close")}</button>`
           : nothing,
       })}
-      ${clean ? rows : html`<div class="ui-cp__card">${rows}</div>`}
+      ${rows}
       <form
         class="ui-cp__composer"
         @submit=${(e: Event) => {
@@ -528,7 +507,7 @@ export class TcCommentsPanel extends TcElement {
           this.add();
         }}
       >
-        ${commentAvatar(this.currentUser, look)}
+        ${commentAvatar(this.currentUser)}
         <input
           class="ui-cp__input"
           .value=${this.draft}
@@ -543,7 +522,7 @@ export class TcCommentsPanel extends TcElement {
           placeholder="Add a comment or /edit…"
           aria-label="Add a comment"
         />
-        <button type="submit" class="ui-cp__send" aria-label="Send comment" ?disabled=${!this.draft.trim()}>${icon("up", look)}</button>
+        <button type="submit" class="ui-cp__send" aria-label="Send comment" ?disabled=${!this.draft.trim()}>${icon("up")}</button>
       </form>
       ${this.addError ? html`<p class="ui-cp__error ui-cp__add-error" role="alert">${this.addError}</p>` : nothing}
       <span class="ui-cp__sr" role="status">${this.announce}</span>
@@ -551,25 +530,8 @@ export class TcCommentsPanel extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="cp"] {
-  --tc-comments-panel-initials-bg: light-dark(#eef3ff, rgba(47, 107, 255, 0.16));
-  --tc-comments-panel-avatar-ring: light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.08));
-  --tc-comment-initials-bg: var(--tc-comments-panel-initials-bg);
-  --tc-comment-avatar-ring: var(--tc-comments-panel-avatar-ring);
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  max-width: 400px;
-  /* The tray pattern: heading and composer on the tray, the white card sits on top of it */
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  font-family: var(--tc-font-sans);
-  color: var(--tc-text-primary);
-  -webkit-font-smoothing: antialiased;
-}
 /* Colors and motion as variables – override them on [data-ui="cp"] */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="cp"] {
+[data-ui="cp"] {
   /* the shimmer band over the label: brighter than --tc-shimmer, so it reads on light text in dark mode */
   --tc-comments-panel-shimmer: light-dark(rgba(255, 255, 255, 0.82), #ffffff);
   --tc-comments-panel-avatar-ring: light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.14));
@@ -594,35 +556,7 @@ export class TcCommentsPanel extends TcElement {
   -webkit-font-smoothing: antialiased;
 }
 [data-ui="cp"] *, [data-ui="cp"] *::before, [data-ui="cp"] *::after { box-sizing: border-box; }
-/* The reset stays at element specificity, so the buttons' own type wins */
-:where([data-look="standard"], [data-look="standard"] *):where([data-ui="cp"]) button { margin: 0; font: inherit; color: inherit; cursor: pointer; }
 [data-ui="cp"] button:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
-:where([data-look="standard"], [data-look="standard"] *).ui-cp__icon-btn {
-  display: grid;
-  place-items: center;
-  width: var(--tc-control-h-sm);
-  height: var(--tc-control-h-sm);
-  padding: 0;
-  border: 0;
-  border-radius: var(--tc-control-radius-sm);
-  background: transparent;
-  color: var(--tc-action-ghost-fg) !important;
-  transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-cp__icon-btn:hover { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary) !important; }
-:where([data-look="standard"], [data-look="standard"] *).ui-cp__card {
-  overflow: hidden;
-  border-radius: var(--tc-card-radius);
-  background: var(--tc-surface-on-tray);
-  box-shadow: var(--tc-card-shadow);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-cp__bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: var(--tc-space-3) var(--tc-space-3) var(--tc-space-3) var(--tc-space-3-5);
-  border-bottom: var(--tc-hairline) solid var(--tc-divider);
-}
 /* Filter: the segmented pattern – a track with a raised thumb; selected also carries a ≥3:1 ring */
 .ui-cp__tabs { display: flex; min-width: 0; padding: var(--tc-seg-pad); border-radius: var(--tc-seg-track-radius); background: var(--tc-seg-track-bg); }
 .ui-cp__tab {
@@ -649,25 +583,6 @@ export class TcCommentsPanel extends TcElement {
   box-shadow: var(--tc-seg-thumb-shadow), inset 0 0 0 1px var(--tc-border-selected);
   color: var(--tc-text-primary) !important;
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-cp__tab[aria-pressed="true"] { font-weight: var(--tc-font-weight-strong); }
-:where([data-look="standard"], [data-look="standard"] *).ui-cp__badge {
-  position: absolute;
-  top: -5px;
-  right: -5px;
-  display: grid;
-  place-items: center;
-  min-width: 16px;
-  height: 16px;
-  padding: 0 var(--tc-space-1);
-  border-radius: var(--tc-radius-full);
-  background: var(--tc-surface-inverse);
-  box-shadow: 0 0 0 2px var(--tc-surface-on-tray);
-  font-size: var(--tc-font-size-2xs);
-  font-weight: var(--tc-font-weight-semibold);
-  line-height: var(--tc-line-height-none);
-  color: var(--tc-text-on-inverse);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-cp__sort { position: relative; }
 /* Sort menu: the menu pattern */
 .ui-cp__menu {
   position: absolute;
@@ -703,26 +618,12 @@ export class TcCommentsPanel extends TcElement {
 .ui-cp__menu-item:hover,
 .ui-cp__menu-item:focus-visible { background: var(--tc-menu-item-hover); }
 .ui-cp__menu-item[aria-checked="true"] { color: var(--tc-menu-item-selected-fg) !important; }
-:where([data-look="standard"], [data-look="standard"] *).ui-cp__list {
-  max-height: var(--tc-comments-panel-max-height, 360px);
-  margin: 0;
-  padding: 0;
-  overflow-y: auto;
-  list-style: none;
-  scrollbar-width: thin;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-cp__item {
-  padding: var(--tc-space-3-5) var(--tc-space-4) var(--tc-space-4);
-  border-top: var(--tc-hairline) solid var(--tc-divider);
-  animation: ui-cp-in var(--tc-duration-slow) var(--tc-ease-move) both;
-  transition: opacity var(--tc-duration-base) var(--tc-ease-standard);
-}
-:where([data-look="clean"], [data-look="clean"] *):where([data-ui="cp"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
-:where([data-look="clean"], [data-look="clean"] *):where([data-ui="cp"]) svg { display: block; flex: none; }
-:where([data-look="clean"], [data-look="clean"] *).ui-cp__glyph { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *).ui-cp__glyph[data-solid] { fill: currentColor; stroke: none; }
+:where([data-ui="cp"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+:where([data-ui="cp"]) svg { display: block; flex: none; }
+.ui-cp__glyph { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
+.ui-cp__glyph[data-solid] { fill: currentColor; stroke: none; }
 /* Ghost icon button */
-:where([data-look="clean"], [data-look="clean"] *).ui-cp__icon-btn {
+.ui-cp__icon-btn {
   display: grid;
   place-items: center;
   flex: none;
@@ -732,10 +633,10 @@ export class TcCommentsPanel extends TcElement {
   color: var(--tc-icon-muted);
   transition: background-color var(--tc-duration-quick) var(--tc-ease-standard), color var(--tc-duration-quick) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-cp__icon-btn:hover,
-:where([data-look="clean"], [data-look="clean"] *).ui-cp__icon-btn[aria-expanded="true"] { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary); }
+.ui-cp__icon-btn:hover,
+.ui-cp__icon-btn[aria-expanded="true"] { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary); }
 /* Filter tabs: the button-switch look */
-:where([data-look="clean"], [data-look="clean"] *).ui-cp__bar {
+.ui-cp__bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -743,7 +644,7 @@ export class TcCommentsPanel extends TcElement {
   padding: var(--tc-space-2-5) var(--tc-space-3) var(--tc-space-3) var(--tc-space-4);
   border-bottom: var(--tc-hairline) solid var(--tc-divider);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-cp__count {
+.ui-cp__count {
   display: inline-grid;
   place-items: center;
   min-width: 16px;
@@ -759,12 +660,12 @@ export class TcCommentsPanel extends TcElement {
   color: var(--tc-text-secondary);
   animation: ui-cp-pop var(--tc-duration-base) var(--tc-ease-move) both;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-cp__tab[aria-pressed="true"] .ui-cp__count { background: var(--tc-fill-default); color: var(--tc-text-primary); }
+.ui-cp__tab[aria-pressed="true"] .ui-cp__count { background: var(--tc-fill-default); color: var(--tc-text-primary); }
 /* Sort menu: the popover */
-:where([data-look="clean"], [data-look="clean"] *).ui-cp__sort { position: relative; flex: none; }
-:where([data-look="clean"], [data-look="clean"] *).ui-cp__menu-check { stroke-width: 1.4; }
+.ui-cp__sort { position: relative; flex: none; }
+.ui-cp__menu-check { stroke-width: 1.4; }
 /* The feed */
-:where([data-look="clean"], [data-look="clean"] *).ui-cp__list {
+.ui-cp__list {
   max-height: var(--tc-comments-panel-max-height, 360px);
   margin: 0;
   padding: 0;
@@ -773,29 +674,15 @@ export class TcCommentsPanel extends TcElement {
   scrollbar-width: thin;
   scrollbar-color: var(--tc-fill-strong) transparent;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-cp__item {
+.ui-cp__item {
   padding: var(--tc-space-3) var(--tc-space-4) var(--tc-space-3-5);
   border-top: var(--tc-hairline) solid var(--tc-divider);
   animation: ui-cp-in var(--tc-duration-slow) var(--tc-ease-move) both;
   transition: opacity var(--tc-duration-base) var(--tc-ease-standard);
 }
 .ui-cp__item:first-child { border-top: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-cp__resolve {
-  display: grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  margin-right: -4px;
-  padding: 0;
-  border: 0;
-  border-radius: var(--tc-radius-sm);
-  background: transparent;
-  color: var(--tc-text-muted) !important;
-  opacity: 0;
-  transition: opacity var(--tc-duration-fast) var(--tc-ease-standard), background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard);
-}
 /* Resolve: a ghost icon button that shows on hover, a soft green fill when resolved */
-:where([data-look="clean"], [data-look="clean"] *).ui-cp__resolve {
+.ui-cp__resolve {
   display: grid;
   place-items: center;
   flex: none;
@@ -810,14 +697,11 @@ export class TcCommentsPanel extends TcElement {
 .ui-cp__item:hover .ui-cp__resolve,
 .ui-cp__resolve:focus-visible,
 .ui-cp__resolve[aria-pressed="true"] { opacity: 1; }
-:where([data-look="standard"], [data-look="standard"] *).ui-cp__resolve:hover { background: var(--tc-status-success-bg); color: var(--tc-status-success-fg) !important; }
-:where([data-look="standard"], [data-look="standard"] *).ui-cp__resolve[aria-pressed="true"] { color: var(--tc-status-success-fg) !important; }
-:where([data-look="clean"], [data-look="clean"] *).ui-cp__resolve:hover { background: var(--tc-fill-subtle); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cp__resolve[aria-pressed="true"] { background: var(--tc-status-success-bg); color: var(--tc-status-success-fg); }
+.ui-cp__resolve:hover { background: var(--tc-fill-subtle); color: var(--tc-text-primary); }
+.ui-cp__resolve[aria-pressed="true"] { background: var(--tc-status-success-bg); color: var(--tc-status-success-fg); }
 /* Resolved: the text turns muted (still ≥4.5:1) and is struck through, the resolve button stays checked */
 .ui-cp__item[data-resolved] .tc-comment__text,
 .ui-cp__item[data-resolved] .tc-comment__command { color: var(--tc-text-muted); text-decoration: line-through; text-decoration-color: var(--tc-text-muted); }
-:where([data-look="standard"], [data-look="standard"] *).ui-cp__actions { display: flex; align-items: center; gap: var(--tc-space-2-5); margin-top: var(--tc-space-3); }
 /* Run edit: looks exactly like Button secondary */
 .ui-cp__btn {
   display: inline-flex;
@@ -837,18 +721,10 @@ export class TcCommentsPanel extends TcElement {
 }
 .ui-cp__btn:hover:not([aria-disabled="true"]) { box-shadow: var(--tc-action-secondary-shadow-hover); }
 .ui-cp__btn[aria-disabled="true"] { color: var(--tc-text-muted) !important; cursor: progress; }
-:where([data-look="standard"], [data-look="standard"] *).ui-cp__spinner {
-  width: 12px;
-  height: 12px;
-  border: 2px solid var(--tc-border-strong);
-  border-top-color: var(--tc-text-primary);
-  border-radius: 50%;
-  animation: ui-cp-spin var(--tc-duration-reveal) linear infinite;
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-cp__actions { display: flex; align-items: center; gap: var(--tc-space-2-5); margin: var(--tc-space-2-5) 0 0 var(--tc-space-7); }
+.ui-cp__actions { display: flex; align-items: center; gap: var(--tc-space-2-5); margin: var(--tc-space-2-5) 0 0 var(--tc-space-7); }
 /* Run edit: the white button with the hairline shadow */
-:where([data-look="clean"], [data-look="clean"] *).ui-cp__btn .ui-cp__glyph { color: var(--tc-icon-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cp__spinner {
+.ui-cp__btn .ui-cp__glyph { color: var(--tc-icon-muted); }
+.ui-cp__spinner {
   flex: none;
   width: 12px;
   height: 12px;
@@ -859,10 +735,10 @@ export class TcCommentsPanel extends TcElement {
   animation: ui-cp-spin var(--tc-duration-reveal) linear infinite;
 }
 /* "Running…": a lighter band sweeps across the gray text */
-:where([data-look="clean"], [data-look="clean"] *).ui-cp__shimmer { position: relative; display: inline-block; }
+.ui-cp__shimmer { position: relative; display: inline-block; }
 /* The window and the copy inside it move in opposite directions, so the copy stays on the label – transform only,
    three passes and done */
-:where([data-look="clean"], [data-look="clean"] *).ui-cp__shine {
+.ui-cp__shine {
   position: absolute;
   inset: 0 auto 0 0;
   width: 40%;
@@ -870,7 +746,7 @@ export class TcCommentsPanel extends TcElement {
   pointer-events: none;
   animation: ui-cp-window var(--tc-duration-shimmer) linear 3 both;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-cp__shine > span {
+.ui-cp__shine > span {
   display: block;
   white-space: nowrap;
   color: var(--tc-text-primary);
@@ -879,48 +755,7 @@ export class TcCommentsPanel extends TcElement {
 .ui-cp__error { font-size: var(--tc-font-size-md); color: var(--tc-status-danger-fg); }
 .ui-cp__add-error { margin: var(--tc-space-1-5) var(--tc-space-3) 0; }
 .ui-cp__item[data-pending] { opacity: 0.6; }
-:where([data-look="standard"], [data-look="standard"] *).ui-cp__done {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--tc-space-1);
-  height: 26px;
-  padding: 0 var(--tc-space-2-5) 0 var(--tc-space-2);
-  border-radius: var(--tc-radius-md);
-  background: var(--tc-status-success-bg);
-  font-size: var(--tc-font-size-md);
-  font-weight: var(--tc-font-weight-medium);
-  color: var(--tc-status-success-fg);
-  animation: ui-cp-in var(--tc-duration-slow) var(--tc-ease-move);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-cp__link {
-  padding: 0;
-  border: 0;
-  background: none;
-  font-size: var(--tc-font-size-md) !important;
-  color: var(--tc-text-muted) !important;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-cp__link:hover { color: var(--tc-text-primary) !important; }
 .ui-cp__link[aria-disabled="true"] { cursor: progress; }
-:where([data-look="standard"], [data-look="standard"] *).ui-cp__empty { padding: var(--tc-space-7) var(--tc-space-4); font-size: var(--tc-font-size-md); text-align: center; color: var(--tc-text-muted); }
-/* Composer in the gray extension */
-:where([data-look="standard"], [data-look="standard"] *).ui-cp__composer {
-  display: flex;
-  align-items: center;
-  gap: var(--tc-space-2-5);
-  padding: var(--tc-space-2) var(--tc-space-2) var(--tc-space-2) var(--tc-space-4);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-cp__input {
-  flex: 1;
-  min-width: 0;
-  height: 32px;
-  border: 0;
-  background: transparent;
-  font: inherit;
-  font-size: var(--tc-font-size-lg);
-  color: var(--tc-text-primary);
-}
 .ui-cp__input::placeholder { color: var(--tc-text-placeholder); opacity: 1; }
 /* Send: an icon-only Button primary */
 .ui-cp__send {
@@ -938,7 +773,7 @@ export class TcCommentsPanel extends TcElement {
   transition: opacity var(--tc-duration-fast) var(--tc-ease-standard), transform var(--tc-duration-fast) var(--tc-ease-move), background-color var(--tc-duration-fast) var(--tc-ease-standard);
 }
 .ui-cp__send:hover:not(:disabled) { background: var(--tc-action-primary-bg-hover); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cp__done {
+.ui-cp__done {
   display: inline-flex;
   align-items: center;
   gap: var(--tc-space-1-5);
@@ -952,7 +787,7 @@ export class TcCommentsPanel extends TcElement {
   color: var(--tc-status-success-fg);
   animation: ui-cp-in var(--tc-duration-slow) var(--tc-ease-move);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-cp__link {
+.ui-cp__link {
   height: 28px;
   padding: 0 var(--tc-space-1);
   border-radius: var(--tc-radius-sm);
@@ -961,17 +796,17 @@ export class TcCommentsPanel extends TcElement {
   color: var(--tc-text-muted);
   transition: color var(--tc-duration-quick) var(--tc-ease-standard), background-color var(--tc-duration-quick) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-cp__link:hover { background: var(--tc-fill-subtle); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cp__empty { padding: var(--tc-space-7) var(--tc-space-4); font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-normal); text-align: center; color: var(--tc-text-muted); }
+.ui-cp__link:hover { background: var(--tc-fill-subtle); color: var(--tc-text-primary); }
+.ui-cp__empty { padding: var(--tc-space-7) var(--tc-space-4); font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-normal); text-align: center; color: var(--tc-text-muted); }
 /* The last row: composer under a hairline */
-:where([data-look="clean"], [data-look="clean"] *).ui-cp__composer {
+.ui-cp__composer {
   display: flex;
   align-items: center;
   gap: var(--tc-space-2);
   padding: var(--tc-space-2) var(--tc-space-2) var(--tc-space-2) var(--tc-space-4);
   border-top: var(--tc-hairline) solid var(--tc-divider);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-cp__input {
+.ui-cp__input {
   flex: 1;
   min-width: 0;
   height: 28px;
@@ -986,60 +821,52 @@ export class TcCommentsPanel extends TcElement {
   caret-color: var(--tc-accent-text);
 }
 /* Send: the dark chip */
-:where([data-look="clean"], [data-look="clean"] *).ui-cp__send .ui-cp__glyph { stroke-width: 1.5; }
+.ui-cp__send .ui-cp__glyph { stroke-width: 1.5; }
 .ui-cp__send:disabled { opacity: 0.4; cursor: default; }
 .ui-cp__send:not(:disabled):active { transform: scale(0.94); }
 @keyframes ui-cp-in { from { opacity: 0; transform: translateY(3px); } }
 @keyframes ui-cp-drop { from { opacity: 0; transform: translateY(-4px) scale(0.98); } }
 @keyframes ui-cp-pop { from { opacity: 0; transform: scale(0.8); } }
 @keyframes ui-cp-spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) {
-:where([data-look="standard"], [data-look="standard"] *).ui-cp__item,
-:where([data-look="standard"], [data-look="standard"] *).ui-cp__menu,
-:where([data-look="standard"], [data-look="standard"] *).ui-cp__done { animation: none; }
-}
 @keyframes ui-cp-window { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
 @keyframes ui-cp-window-copy { from { transform: translateX(40%); } to { transform: translateX(-100%); } }
 /* Height changes glide instead of jumping */
 .ui-cp__morph { overflow: hidden; }
 .ui-cp__morph[data-smooth] { transition: height var(--tc-duration-slower) var(--tc-ease-move); }
-@media (prefers-reduced-motion: reduce) {
-:where([data-look="standard"], [data-look="standard"] *).ui-cp__morph[data-smooth] { transition: none; }
-}
 /* Narrow: tighter edges, smaller tab gaps */
 @container (max-width: 360px) {
-:where([data-look="clean"], [data-look="clean"] *).ui-cp__bar { padding-left: var(--tc-space-3-5); padding-right: var(--tc-space-2-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cp__tabs { gap: var(--tc-space-1); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cp__tab { padding: var(--tc-space-1) var(--tc-space-2); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cp__item { padding-left: var(--tc-space-3-5); padding-right: var(--tc-space-3-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cp__composer { padding-left: var(--tc-space-3-5); }
+.ui-cp__bar { padding-left: var(--tc-space-3-5); padding-right: var(--tc-space-2-5); }
+.ui-cp__tabs { gap: var(--tc-space-1); }
+.ui-cp__tab { padding: var(--tc-space-1) var(--tc-space-2); }
+.ui-cp__item { padding-left: var(--tc-space-3-5); padding-right: var(--tc-space-3-5); }
+.ui-cp__composer { padding-left: var(--tc-space-3-5); }
 }
 @container (max-width: 300px) {
-:where([data-look="clean"], [data-look="clean"] *).ui-cp__item > .tc-comment__text,
-:where([data-look="clean"], [data-look="clean"] *).ui-cp__actions { margin-left: 0; }
+.ui-cp__item > .tc-comment__text,
+.ui-cp__actions { margin-left: 0; }
 }
 /* Touch screens: taller targets, resolve always visible */
 @media (hover: none) and (pointer: coarse) {
-:where([data-look="clean"], [data-look="clean"] *).ui-cp__icon-btn,
-:where([data-look="clean"], [data-look="clean"] *).ui-cp__send { width: 36px; height: 36px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-cp__tab { padding: var(--tc-space-1-5) var(--tc-space-3); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cp__menu-item { height: 36px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-cp__btn,
-:where([data-look="clean"], [data-look="clean"] *).ui-cp__done,
-:where([data-look="clean"], [data-look="clean"] *).ui-cp__link { height: 34px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-cp__input { height: 36px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-cp__resolve { width: 32px; height: 32px; margin: -6px -6px -6px 0; opacity: 1; }
+.ui-cp__icon-btn,
+.ui-cp__send { width: 36px; height: 36px; }
+.ui-cp__tab { padding: var(--tc-space-1-5) var(--tc-space-3); }
+.ui-cp__menu-item { height: 36px; }
+.ui-cp__btn,
+.ui-cp__done,
+.ui-cp__link { height: 34px; }
+.ui-cp__input { height: 36px; }
+.ui-cp__resolve { width: 32px; height: 32px; margin: -6px -6px -6px 0; opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="cp"] *,
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="cp"] *::before,
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="cp"] *::after { animation: none !important; transition: none !important; }
+[data-ui="cp"] *,
+[data-ui="cp"] *::before,
+[data-ui="cp"] *::after { animation: none !important; transition: none !important; }
 }
 /* The composer is the field: its row shows the field focus ring (focus ring + halo) while the input has focus */
 .ui-cp__composer { border-radius: var(--tc-field-radius); transition: box-shadow var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-cp__input:focus { outline: none; }
 .ui-cp__composer:has(.ui-cp__input:focus) { box-shadow: var(--tc-field-shadow-focus); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cp__composer { border-radius: 0 0 var(--tc-radius-lg) var(--tc-radius-lg); }
+.ui-cp__composer { border-radius: 0 0 var(--tc-radius-lg) var(--tc-radius-lg); }
 /* Announcements for screen readers only */
 .ui-cp__sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 `;

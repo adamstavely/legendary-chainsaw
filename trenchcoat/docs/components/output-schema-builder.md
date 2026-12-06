@@ -9,7 +9,7 @@
 Build a structured-output schema as a tree beside a rendered preview of the answer – types visible, problems flagged on their rows – with raw JSON and the JSON Schema as tabs
 
 - **Element:** `<tc-output-schema-builder>`
-- **Size:** 44.1 KB gzip · 180.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 40.8 KB gzip · 152.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -59,14 +59,12 @@ checks a model's answer against the same schema as it streams in.
 5. **Preview** `.ui-osb__preview` – Output, JSON or Schema
 6. **Answer** `.ui-osb__out` – the sample answer as a card: each key, its value and its type
 
-## Looks
+## Appearance
 
-Standard puts the head on the gray tray above one white card: the tree on white, the preview on a sunken well with the
-answer as a raised card, square type glyphs and a gray selected row. Clean is one white card with the head as its
-first row: hairlines under the head and between the panes, the answer in a hairline frame, round outlined glyphs, an
-accent-tinted selected row, a caption-style “Preview” label and thinner icons. Wide (640 px and up) the tree and the
-preview sit side by side; narrower, the preview goes below and the tree's type names, descriptions and key hint give
-way – the glyph and the preview still show the type. `flat` drops the tray and the card in either look.
+One white card with the head as its first row: hairlines under the head and between the panes, the answer in a
+hairline frame, round outlined glyphs, an accent-tinted selected row, a caption-style “Preview” label and thin icons.
+Wide (640 px and up) the tree and the preview sit side by side; narrower, the preview goes below and the tree's type
+names, descriptions and key hint give way – the glyph and the preview still show the type. `flat` drops the card.
 
 ## Usage
 
@@ -191,7 +189,6 @@ export class OutputSchemaBuilderExample {
 | `schema` | – | `OutputJsonSchema` | – | The JSON Schema the fields generate |
 | `sample` | – | `Record<string, unknown>` | – | A sample object of the schema's shape |
 | `issues` | – | `OutputSchemaIssue[]` | – | Every problem with the fields, errors and warnings |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -211,15 +208,15 @@ export class OutputSchemaBuilderExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-output-schema-builder-key` | `var(--tc-syntax-property)` | both |
-| `--tc-output-schema-builder-indent` | `var(--tc-space-5)` | both |
-| `--tc-output-schema-builder-guide` | `var(--tc-border-default)` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-output-schema-builder-key` | `var(--tc-syntax-property)` |
+| `--tc-output-schema-builder-indent` | `var(--tc-space-5)` |
+| `--tc-output-schema-builder-guide` | `var(--tc-border-default)` |
 
-#### Design tokens it reads (92)
+#### Design tokens it reads (89)
 
-`--tc-accent`, `--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-border-default`, `--tc-border-subtle`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-font-size`, `--tc-field-h`, `--tc-field-px`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-fill-default`, `--tc-fill-hover`, `--tc-fill-selected`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-h-lg`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-xs`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-space-6`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-warning-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-surface-well`, `--tc-syntax-keyword`, `--tc-syntax-number`, `--tc-syntax-property`, `--tc-syntax-punctuation`, `--tc-syntax-string`, `--tc-syntax-type`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent`, `--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-border-default`, `--tc-border-subtle`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-font-size`, `--tc-field-h`, `--tc-field-px`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-fill-default`, `--tc-fill-hover`, `--tc-fill-selected`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-h-lg`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-xs`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-space-6`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-warning-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-well`, `--tc-syntax-keyword`, `--tc-syntax-number`, `--tc-syntax-property`, `--tc-syntax-punctuation`, `--tc-syntax-string`, `--tc-syntax-type`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`
 
 #### Functions
 
@@ -491,7 +488,7 @@ item reads its key, value and type, with “?” after an optional key.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -521,7 +518,7 @@ item reads its key, value and type, with “?” after an optional key.
 | Object.hasOwn() | 93 | 92 | 15.4 | 15.4 | itself | – |
 | structuredClone() | 98 | 94 | 15.4 | 15.4 | internal/settings | – |
 | translate, scale and rotate properties | 104 | 72 | 14.1 | 14.1 | segmented-control | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, code-block, internal/base, inline-diff, segmented-control, internal/settings, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, inline-diff, segmented-control, internal/settings, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | Async Clipboard (writeText) | 66 (Edge 79) | 63 | 13.1 | 13.4 | code-block | Copy buttons. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | inline-diff, segmented-control | – |
 | IntersectionObserver | 51 (Edge 15) | 55 | 12.1 | 12.2 | internal/controllers | – |
@@ -547,23 +544,22 @@ item reads its key, value and type, with “?” after an optional key.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 42.6 KB | 12.1 KB |
-| Lit · the library every element is built on, the parts it uses | 22.5 KB | – |
-| `internal/settings` · Shared Trenchcoat code | 14.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| **This component alone** | 41.2 KB | 12.0 KB |
+| Lit · the library every element is built on, the parts it uses | 19.2 KB | – |
+| `internal/settings` · Shared Trenchcoat code | 14.4 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 3.3 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/text-diff` · Shared Trenchcoat code | 0.8 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.0 KB | – |
-| [inline-diff](inline-diff.md) · Element it renders | 41.6 KB | – |
-| [code-block](code-block.md) · Element it renders | 32.3 KB | – |
-| [segmented-control](segmented-control.md) · Element it renders | 32.3 KB | – |
+| [code-block](code-block.md) · Element it renders | 30.4 KB | – |
+| [inline-diff](inline-diff.md) · Element it renders | 28.9 KB | – |
+| [segmented-control](segmented-control.md) · Element it renders | 21.7 KB | – |
 | [switch](switch.md) · Element it renders | 2.8 KB | – |
-| **Added to a page that already has Lit** | **180.1 KB** | **44.3 KB** |
-| With Lit – the first component on a page | 202.7 KB | 51.8 KB |
+| **Added to a page that already has Lit** | **152.0 KB** | **40.8 KB** |
+| With Lit – the first component on a page | 171.2 KB | 47.5 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -571,13 +567,13 @@ item reads its key, value and type, with “?” after an optional key.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.9 ms** | the gallery demo's data, 264 DOM nodes – to layout, median of 7 |
-| Typical update | **1.0 ms** | one item of value replaced |
-| First on the page | 24 ms | default properties; includes adding its CSS to the document |
-| 100 items | 27 ms | value: first render, 3,350 nodes; update 3.6 ms |
-| 1,000 items | 161 ms | value: first render, 33,471 nodes; update 20 ms |
+| First render | **2.6 ms** | the gallery demo's data, 264 DOM nodes – to layout, median of 7 |
+| Typical update | **0.6 ms** | one item of value replaced |
+| First on the page | 22 ms | default properties; includes adding its CSS to the document |
+| 100 items | 22 ms | value: first render, 3,350 nodes; update 3.3 ms |
+| 1,000 items | 151 ms | value: first render, 33,471 nodes; update 20 ms |
 
-1,000 items of value: 161 ms. It renders every item, so a first render passes 50 ms (a long task) at about 310 items – page or filter longer lists.
+1,000 items of value: 151 ms. It renders every item, so a first render passes 50 ms (a long task) at about 330 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

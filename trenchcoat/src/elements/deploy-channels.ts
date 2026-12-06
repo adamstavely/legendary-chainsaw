@@ -13,7 +13,7 @@ import "./sparkline";
  *   · names are generic and the icons are Lucide's; a page with its own mark passes it as `icon`
  *   · Pause and Resume change the row's status themselves (tc-channels-change) unless a listener prevents it
  *   · narrow, a row's numbers and actions move under its name
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-deploy-channels .channels=${[{ id: "web", kind: "widget", name: "Intranet widget", status: "live" }]}></tc-deploy-channels>
  */
@@ -215,24 +215,8 @@ export class TcDeployChannels extends TcElement {
   --tc-dpc-icon: 18px;
   container-type: inline-size;
 }
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="dpc"] {
-  position: relative;
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-secondary);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="dpc"] {
+/* One quiet white card */
+[data-ui="dpc"] {
   position: relative;
   display: block;
   box-sizing: border-box;
@@ -252,7 +236,6 @@ export class TcDeployChannels extends TcElement {
 :where([data-ui="dpc"]) button { margin: 0; border: 0; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 [data-ui="dpc"] button:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 [data-ui="dpc"] ul { margin: 0; padding: 0; list-style: none; }
-:where([data-look="standard"], [data-look="standard"] *).ui-dpc__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-dpc__summary { color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); white-space: nowrap; }
 .ui-dpc__summary-alert { color: var(--tc-status-danger-fg); }
 .ui-dpc__list { display: grid; }

@@ -34,11 +34,10 @@ agent, and “Hand back” returns the task with what was done and what's still 
 6. **What I need** `.ui-hand__section[data-kind="needs"]` – numbered while waiting, a checklist once you take over
 7. **Main button** `.ui-hand__btn--primary` – “Take over”, then “Hand back to Scout”, with the ⌘↵ hint
 
-## Looks
+## Appearance
 
-Standard puts the header on a gray tray, then the white card, then the main button on the tray below it. Clean is one
-quiet white card with the header as its first row and the buttons in its last row under a hairline. Both fold to the same one-line result when the task is handed
-back, and grow back when someone takes over again.
+One quiet white card with the header as its first row and the buttons in its last row under a hairline. It folds to a
+one-line result when the task is handed back, and grows back when someone takes over again.
 
 ## Keyboard
 

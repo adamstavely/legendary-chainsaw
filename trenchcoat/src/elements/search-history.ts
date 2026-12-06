@@ -18,7 +18,7 @@ import { formatDate } from "./internal/util";
  * Each search leads with an icon for how it ran – a sparkle for AI mode, a funnel for the builder, a magnifier
  * otherwise – and its scopes, results and time read as one quiet line. Pointer users see a row's Schedule, star and
  * Remove when they hover it (a saved search keeps its star); keyboard and touch users always have them.
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-search-history .searches=${[{ id: "s1", query: "invoice 7741", scopes: ["Files"], results: 12, at: ranAt }]}></tc-search-history>
  */
@@ -412,24 +412,8 @@ export class TcSearchHistory extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="shis"] {
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="shis"] {
+/* One quiet white card */
+[data-ui="shis"] {
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -452,16 +436,14 @@ export class TcSearchHistory extends TcElement {
 [data-ui="shis"] ul { margin: 0; padding: 0; list-style: none; }
 [data-ui="shis"] p, [data-ui="shis"] h4 { margin: 0; }
 [data-ui="shis"] svg { display: block; flex: none; }
-:where([data-look="standard"], [data-look="standard"] *).ui-shis__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 /* ----- Tabs in the header ----- */
 .ui-shis__tabs { display: inline-flex; flex: none; padding: var(--tc-seg-pad); border-radius: var(--tc-seg-track-radius); background: var(--tc-seg-track-bg); }
 .ui-shis__tab { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); height: calc(var(--tc-control-h-sm) - 2 * var(--tc-seg-pad)); padding: 0 var(--tc-space-2-5); border-radius: calc(var(--tc-seg-track-radius) - var(--tc-seg-pad)); font-size: var(--tc-font-size-sm); color: var(--tc-text-secondary); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-shis__tab[aria-selected="true"] { background: var(--tc-seg-thumb-bg); box-shadow: var(--tc-seg-thumb-shadow); color: var(--tc-text-primary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-shis__tab[aria-selected="true"] { font-weight: var(--tc-font-weight-strong); }
 .ui-shis__count { font-size: var(--tc-font-size-xs); color: var(--tc-text-muted); font-variant-numeric: tabular-nums; }
 /* ----- The filter ----- */
 .ui-shis__filter { position: relative; display: block; margin: var(--tc-space-3) var(--tc-space-3) var(--tc-space-1); }
-:where([data-look="clean"], [data-look="clean"] *).ui-shis__filter { margin-top: var(--tc-space-1); }
+.ui-shis__filter { margin-top: var(--tc-space-1); }
 .ui-shis__filter-icon { position: absolute; top: 50%; left: var(--tc-space-2-5); color: var(--tc-icon-muted); transform: translateY(-50%); pointer-events: none; }
 /* A quiet field: a soft fill at rest, the field's own ring only on focus */
 .ui-shis__filter-input { width: 100%; height: var(--tc-control-h-md); padding: 0 var(--tc-field-px) 0 calc(var(--tc-space-2-5) + var(--tc-space-5)); border: 0; border-radius: var(--tc-field-radius); background: var(--tc-fill-subtle); font: inherit; font-size: var(--tc-font-size-sm); color: var(--tc-text-primary); outline: none; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard); }

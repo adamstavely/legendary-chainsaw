@@ -15,7 +15,7 @@ import { safeMediaUrl } from "./internal/safe-media";
  *   · "Add pin" and "Add box" drop a mark in the middle, so the whole task works from the keyboard
  *   · marks can be dragged to move them; the list is controllable (`marks`, tc-marks-change)
  *   · `busy` holds everything while the page answers
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-point-and-ask src="report-page.png" alt="Page 4 of the annual report"></tc-point-and-ask>
  */
@@ -431,25 +431,8 @@ export class TcPointAndAsk extends TcElement {
   --tc-paq-pin: var(--tc-space-6);
   --tc-paq-side-min: 260px;
 }
-/* Standard: the header on a gray tray, above a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="paq"] {
-  position: relative;
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-secondary);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one white card, the header its first row */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="paq"] {
+/* One white card, the header its first row */
+[data-ui="paq"] {
   position: relative;
   display: block;
   box-sizing: border-box;
@@ -470,8 +453,7 @@ export class TcPointAndAsk extends TcElement {
 [data-ui="paq"] *, [data-ui="paq"] *::before, [data-ui="paq"] *::after { box-sizing: border-box; }
 [data-ui="paq"] p, [data-ui="paq"] h4, [data-ui="paq"] ol { margin: 0; }
 .ui-paq__card { padding: var(--tc-space-4); }
-:where([data-look="standard"], [data-look="standard"] *).ui-paq__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-paq__card { padding-top: 0; }
+.ui-paq__card { padding-top: 0; }
 .ui-paq__ico { width: var(--tc-space-4); height: var(--tc-space-4); flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .ui-paq__count { display: inline-flex; align-items: center; justify-content: center; min-width: var(--tc-space-6); height: var(--tc-space-6); padding: 0 var(--tc-space-2); border-radius: var(--tc-radius-full); background: var(--tc-surface-sunken); font-size: var(--tc-font-size-xs); font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); font-variant-numeric: tabular-nums; }
 .ui-paq__layout { display: grid; gap: var(--tc-space-4); }

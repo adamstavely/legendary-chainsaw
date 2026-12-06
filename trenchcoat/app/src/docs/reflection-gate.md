@@ -42,11 +42,11 @@ which version was used. Reformulate skips its comparison step; prior still hides
 4. **Choices** `.ui-rg__choices` – a radio group: cards with a hint, a segmented row, or the claims to pick from
 5. **Buttons** `.ui-rg__foot` – Skip (when allowed) or “Edit mine”, and Continue or Compare
 
-## Looks
+## Appearance
 
-Standard puts the heading on a gray tray and the prompt on a white card inside it, with Skip as a quiet text
-button. Clean is one white card: the buttons sit under a hairline, Skip is a secondary button, and the choice cards
-use hairline shadows instead of borders. The short version's tag is the same warning-toned pill in both. Both stack the choice cards and the comparison when the gate is narrow.
+One white card: the buttons sit under a hairline, Skip is a secondary button, and the choice cards use hairline
+shadows instead of borders. The short version's tag is a warning-toned pill. The gate stacks the choice cards and the
+comparison when the gate is narrow.
 
 ## Keyboard
 

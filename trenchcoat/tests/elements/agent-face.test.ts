@@ -19,7 +19,7 @@ describe("tc-agent-face", () => {
     const el = await fixture<TcAgentFace>(html`<tc-agent-face state="thinking" motion="reduced"></tc-agent-face>`);
     await settle(el);
     expect(el.dataset.ui).toBe("afc");
-    expect(el.dataset.look).toBeUndefined();
+    expect(el.dataset.tc).toBeUndefined();
     expect(inner(el).classList.contains("ui-afc__face")).toBe(true);
     expect(label(el)).toBe("Donovan is thinking");
     expect(el.getBoundingClientRect().width).toBe(64);

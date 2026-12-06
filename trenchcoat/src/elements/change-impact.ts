@@ -13,7 +13,7 @@ import { cardHead } from "./internal/card-head";
  *     standard error comes from its own spread, its pass counts, or the element's `spread`
  *   · the segment switch reads the same change for one slice of the traffic (a topic, a language)
  *   · each row's before and after buttons fire tc-examples-open, for the page to show example chats
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-change-impact .change=${{ label: "Prompt v13 → v14", before: "v13", after: "v14" }} .criteria=${[…]}></tc-change-impact>
  *
@@ -319,7 +319,7 @@ export class TcChangeImpact extends TcElement {
   -webkit-font-smoothing: antialiased;
   container: ui-chi / inline-size;
 }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="chi"] {
+[data-ui="chi"] {
   padding: 0;
   border-radius: var(--tc-card-radius);
   background: var(--tc-surface-raised);
@@ -333,7 +333,7 @@ export class TcChangeImpact extends TcElement {
 .ui-chi__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ui-chi__glyph { display: block; flex: none; width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
 .ui-chi__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-chi__card { border-top: var(--tc-hairline) solid var(--tc-divider); border-radius: 0 0 var(--tc-card-radius) var(--tc-card-radius); background: none; box-shadow: none; }
+.ui-chi__card { border-top: var(--tc-hairline) solid var(--tc-divider); border-radius: 0 0 var(--tc-card-radius) var(--tc-card-radius); background: none; box-shadow: none; }
 .ui-chi__overall { height: var(--tc-pill-h); padding: 0 var(--tc-pill-px); border-radius: var(--tc-pill-radius); font-size: var(--tc-pill-font-size); font-weight: var(--tc-pill-font-weight); line-height: var(--tc-pill-h); white-space: nowrap; }
 .ui-chi__overall[data-verdict="better"] { background: var(--tc-status-success-bg); color: var(--tc-status-success-fg); }
 .ui-chi__overall[data-verdict="worse"] { background: var(--tc-status-danger-bg); color: var(--tc-status-danger-fg); }

@@ -30,11 +30,10 @@ lets people ask for a person to look at the decision again, so a guardrail that 
 4. **What changed** `.ui-grn__changes` – the original and what went out, side by side, with removed, added and masked runs marked
 5. **Actions** `.ui-grn__actions` – Show what changed, and Request review (then “Review requested”)
 
-## Looks
+## Appearance
 
-Standard sets the notice on a white card in the gray tray with the buttons on the tray below it; as a banner it is
-one band in the action's tone. Clean is one white card with a thin rule in the action's tone down its left edge,
-lighter type and thinner icons; inline, its buttons sit in its last row.
+One white card with a thin rule in the action's tone down its left edge, lighter type and thinner icons; inline, its
+buttons sit in its last row. As a banner it is one band in the action's tone.
 
 ## Keyboard
 

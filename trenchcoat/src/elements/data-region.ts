@@ -15,7 +15,7 @@ import { lucide } from "./internal/icons";
  *   5. Progress – the migration's steps from `progress`, each with a mark and a word, the active one announced
  * Each step is checked before the next and says what's missing in words. The step is controllable: every move fires a
  * cancelable tc-step-change ({ step, previous }), and picking a region a cancelable tc-target-change ({ target }).
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-data-region workspace="Halvorsen Research" current="eu-fra" .regions=${regions} .stored=${stored}>
  *   </tc-data-region>
@@ -461,24 +461,8 @@ export class TcDataRegion extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="drg"] {
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="drg"] {
+/* One quiet white card */
+[data-ui="drg"] {
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -500,8 +484,7 @@ export class TcDataRegion extends TcElement {
 [data-ui="drg"] p, [data-ui="drg"] h4, [data-ui="drg"] dl, [data-ui="drg"] dd { margin: 0; }
 [data-ui="drg"] fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 [data-ui="drg"] svg { display: block; flex: none; }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="drg"] svg[stroke-width] { stroke-width: 1.6; }
-:where([data-look="standard"], [data-look="standard"] *).ui-drg__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
+[data-ui="drg"] svg[stroke-width] { stroke-width: 1.6; }
 .ui-drg__card { display: grid; gap: var(--tc-space-4); padding: var(--tc-space-4); color: var(--tc-text-secondary); }
 /* ----- Where the data lives ----- */
 .ui-drg__current { display: grid; gap: var(--tc-space-2); padding-bottom: var(--tc-space-4); border-bottom: var(--tc-hairline) solid var(--tc-divider); }

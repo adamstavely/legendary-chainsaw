@@ -60,14 +60,6 @@
      "default": "\"span\"",
      "description": "What the text is: inline text, a paragraph or a heading (h1, h2: the host becomes a heading of that level)",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [],
@@ -77,45 +69,27 @@
    "cssProperties": [
     {
      "name": "--tc-gradient-text-c1",
-     "value": "light-dark(#dd0674, #f472b6)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#dd0674, #f472b6)"
     },
     {
      "name": "--tc-gradient-text-c2",
-     "value": "light-dark(#5e3ee0, #a78bfa)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#5e3ee0, #a78bfa)"
     },
     {
      "name": "--tc-gradient-text-c3",
-     "value": "light-dark(#ec4899, #f9a8d4)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#ec4899, #f9a8d4)"
     },
     {
      "name": "--tc-gradient-text-c4",
-     "value": "light-dark(#7c5cff, #c4b5fd)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#7c5cff, #c4b5fd)"
     },
     {
      "name": "--tc-gradient-text-sweep",
-     "value": "1100ms",
-     "looks": [
-      "both"
-     ]
+     "value": "1100ms"
     },
     {
      "name": "--tc-gradient-text-passes",
      "value": "infinite",
-     "looks": [
-      "both"
-     ],
      "fallback": true
     }
    ],
@@ -483,7 +457,7 @@
   "windowed": false
  },
  "size": {
-  "min": 17116,
-  "gzip": 6161
+  "min": 15619,
+  "gzip": 5734
  }
 }

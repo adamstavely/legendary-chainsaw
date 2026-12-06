@@ -59,7 +59,7 @@ function watchOnScreen(el: Element, onChange: (active: boolean) => void) {
  */
 export class TcGridBackground extends TcElement {
   static override ui = "gb";
-  static override looks = false;
+  static override scoped = false;
 
   /** Cell size in px */
   @property({ type: Number }) accessor size = 48;

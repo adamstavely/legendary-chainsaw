@@ -37,7 +37,7 @@
     },
     "maxVisibleTags": {
       "type": "number",
-      "description": "Show at most this many chips, the rest as \"+3\" (Clean always stays one line)"
+      "description": "Show at most this many chips, the rest as \"+3\" (it always stays one line)"
     },
     "label": {
       "type": "string",

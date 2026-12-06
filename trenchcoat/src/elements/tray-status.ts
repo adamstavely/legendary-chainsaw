@@ -444,7 +444,7 @@ ${statuses.map((s) => scope(s, SCENES[s].motion(p, v).trim())).join("\n")}
  */
 export class TcTrayStatus extends TcElement {
   static override ui = "trs";
-  static override looks = false;
+  static override scoped = false;
   static override css = trayCss({ ui: "trs", name: "tray-status", statuses: ["all-done", "upload-failed", "empty", "import-complete", "export-ready", "storage-full", "drop-to-upload", "new-items", "paused", "sync-complete", "importing", "import-errors", "no-matches"] });
 
   /** The scene: "all-done", "empty", "drop-to-upload", "new-items", "import-complete", "export-ready", "sync-complete", "paused", "importing", "import-errors", "no-matches", "upload-failed" or "storage-full" */

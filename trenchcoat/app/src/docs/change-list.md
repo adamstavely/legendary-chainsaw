@@ -30,10 +30,10 @@ removed, and how its checks went. It works from plain data and doesn't talk to a
 6. **More** `.ui-chl__more` – opens `.ui-chl__menu`
 7. **Show more** `.ui-chl__toggle` – the rest of the list
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row.
-`bare` drops the tray and card. In a narrow place the numbers drop under the title.
+One white card with the header as its first row. `bare` drops the card. In a narrow place the numbers drop under the
+title.
 
 ## Keyboard
 

@@ -1,7 +1,7 @@
 "use client";
 
 import type { ComponentPropsWithoutRef, Ref } from "react";
-import { UncertaintyMix as TcUncertaintyMix, defaultUncertaintyKinds, type Look, type UncertaintyKind, type UncertaintySource } from "@adamstavely/trenchcoat/react";
+import { UncertaintyMix as TcUncertaintyMix, defaultUncertaintyKinds, type UncertaintyKind, type UncertaintySource } from "@adamstavely/trenchcoat/react";
 
 /*
  * Uncertainty Mix – where an answer's uncertainty comes from. Not all uncertainty is the same: some would shrink with
@@ -9,7 +9,7 @@ import { UncertaintyMix as TcUncertaintyMix, defaultUncertaintyKinds, type Look,
  * different. A reading card (the whole answer's mix, what each kind means and what to do) beside the library's
  * Breakdown Chart of the same mix per part of the answer – hide a kind in the chart's legend and the reading follows.
  * The block is the <tc-uncertainty-mix> element through `@adamstavely/trenchcoat/react` – the same component Angular, Vue and
- * plain HTML get – kept here with its original props. The look follows the nearest <LookProvider>, or the `look` prop.
+ * plain HTML get – kept here with its original props.
  */
 
 export type { UncertaintyKind, UncertaintySource } from "@adamstavely/trenchcoat/react";
@@ -34,8 +34,6 @@ type OwnProps = {
   subtitle?: string;
   /** The chart's heading – "By part of the answer" by default */
   chartTitle?: string;
-  /** "standard" or "clean"; unset follows the nearest LookProvider */
-  look?: Look;
   className?: string;
   /** The root element – the <tc-uncertainty-mix> element */
   ref?: Ref<HTMLDivElement>;
@@ -56,7 +54,7 @@ export function UncertaintyMix({
   title,
   subtitle,
   chartTitle = "By part of the answer",
-  look,
+ 
   className,
   ref,
   ...rest
@@ -67,7 +65,6 @@ export function UncertaintyMix({
       {...(rest as object)}
       ref={ref as Ref<never>}
       className={["ui-umix", className].filter(Boolean).join(" ")}
-      look={look}
       sources={sources}
       kinds={kinds}
       parts={parts}

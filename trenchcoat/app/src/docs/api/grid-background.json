@@ -60,14 +60,6 @@
      "default": "70",
      "description": "Radius of the edge fade, in % of the distance to the corners",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [],
@@ -77,25 +69,16 @@
    "cssProperties": [
     {
      "name": "--tc-grid-background-reveal",
-     "value": "1.6s",
-     "looks": [
-      "both"
-     ]
+     "value": "1.6s"
     },
     {
      "name": "--tc-grid-background-line",
      "value": "var(--tc-fill-default, light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.07)))",
-     "looks": [
-      "both"
-     ],
      "fallback": true
     },
     {
      "name": "--tc-grid-background-passes",
      "value": "infinite",
-     "looks": [
-      "both"
-     ],
      "fallback": true
     }
    ],
@@ -524,7 +507,7 @@
   "windowed": false
  },
  "size": {
-  "min": 17130,
-  "gzip": 6093
+  "min": 15633,
+  "gzip": 5665
  }
 }

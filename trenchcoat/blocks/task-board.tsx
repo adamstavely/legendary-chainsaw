@@ -14,7 +14,7 @@ import {
  * card to change its status, priority, labels and title, search, filter by label and switch to a compact view.
  * Built on the <tc-task-board> element through `@adamstavely/trenchcoat/react` (install `@adamstavely/trenchcoat` and import its tokens.css):
  * the element holds the layout, styles, drag and drop and keyboard model, so the same board is available to Angular,
- * Vue and plain HTML. It follows the nearest <LookProvider>, or takes a `look` prop.
+ * Vue and plain HTML.
  *
  * Keyboard: every card opens with Enter or Space; the detail panel changes status (the alternative to dragging),
  * Esc closes it and focus returns to the card. The label menu follows the menu pattern (arrows, Home/End, Esc).

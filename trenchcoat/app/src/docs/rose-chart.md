@@ -38,13 +38,12 @@ when the data changes.
 5. **Name** `.tc-chart__value` – each wedge's name outside the rim; thinned when the wedges are narrow
 6. **Tooltip** `.tc-chart__tip` – the wedge's value, or each series' part and the total
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row; `bare` drops both. A single series takes `--tc-plot-accent` and `--tc-plot-rest`; series take the chart inks
-`--tc-plot-ink-1` to `-6`. Wedges are parted by a line of `--tc-plot-bg`, the rings drawn in `--tc-plot-grid`. No text
-sits on a wedge: names are outside the rim and ring values on chips. `still` (or the system's reduced-motion setting)
-draws everything at once.
+One white card with the header as its first row; `bare` drops the card. A single series takes `--tc-plot-accent` and
+`--tc-plot-rest`; series take the chart inks `--tc-plot-ink-1` to `-6`. Wedges are parted by a line of `--tc-plot-bg`,
+the rings drawn in `--tc-plot-grid`. No text sits on a wedge: names are outside the rim and ring values on chips.
+`still` (or the system's reduced-motion setting) draws everything at once.
 
 ## Keyboard
 

@@ -34,11 +34,11 @@ Quantities are shown as cooks write them – ½, 1⅓, 250 g – and read as wor
 5. **Step** `.ui-rcpe__step` – its number (pick it to make it current) and its words
 6. **Timer** `.ui-rcpe__timer` – Start, Pause or Resume, the countdown and Reset
 
-## Looks
+## Appearance
 
-Standard sets the header on a gray tray above a white card; Clean is one white card with the header as its first
-row. Wide, the ingredients sit beside the method; narrow, above it. The current step has a tinted background with an
-accent edge and a filled number. Ticked ingredients are struck through in a muted colour.
+One white card with the header as its first row. Wide, the ingredients sit beside the method; narrow, above it. The
+current step has a tinted background with an accent edge and a filled number. Ticked ingredients are struck through in
+a muted colour.
 
 ## Keyboard
 

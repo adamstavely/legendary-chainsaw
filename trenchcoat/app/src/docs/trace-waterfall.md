@@ -61,12 +61,10 @@ boxes catch up when spans start or end, not on every tick of the clock.
 11. **Breadcrumb** `.ui-tw__crumbs` – the spans zoomed through, back to the run
 12. **Readout** `.ui-tw__flame-info` – the hovered or focused span's name, kind, total and self
 
-## Looks
+## Appearance
 
-Standard sets the header on the gray tray above a white card, and tints every bar by kind – agents, LLM calls and
-tool calls each in their own colour. Clean puts everything in one card, draws agent and sub-agent bars in neutral
-gray so the LLM and tool calls stand out, and uses slightly larger axis and duration labels. Both fold, rescale and
-open details the same way.
+Everything sits in one card. Agent and sub-agent bars are neutral gray so the LLM and tool calls stand out, and the
+axis and duration labels are slightly large. It folds, rescales and opens details.
 
 ## Keyboard
 

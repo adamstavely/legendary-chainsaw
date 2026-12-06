@@ -17,7 +17,7 @@ import { lucideLight as lucide } from "./internal/icons";
  * the hash recorded at each step, copyable, and a line saying whether the hashes agree.
  *   · rows are buttons with one tab stop: ↑ / ↓ / Home / End move, Enter, Space or a click opens an exhibit's custody
  *     (or closes it), Escape closes it; opening fires a cancelable tc-selected-change
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-evidence-list .exhibits=${[{ id: "e1", ref: "E-101", title: "Signed lease", type: "document", status: "sealed" }]}></tc-evidence-list>
  */
@@ -366,25 +366,8 @@ export class TcEvidenceList extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="evl"] {
-  position: relative;
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="evl"] {
+/* One quiet white card */
+[data-ui="evl"] {
   position: relative;
   display: block;
   box-sizing: border-box;
@@ -410,10 +393,9 @@ export class TcEvidenceList extends TcElement {
 [data-ui="evl"] ul, [data-ui="evl"] ol { margin: 0; padding: 0; list-style: none; }
 [data-ui="evl"] p, [data-ui="evl"] h4 { margin: 0; }
 .ui-evl__sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-evl__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-evl__count { font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ui-evl__note { margin: var(--tc-space-3) var(--tc-space-4) 0 !important; padding: var(--tc-space-2) var(--tc-space-3) !important; border-radius: var(--tc-radius-md); background: var(--tc-fill-subtle); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); color: var(--tc-text-secondary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-evl__note { margin-top: var(--tc-space-1) !important; }
+.ui-evl__note { margin-top: var(--tc-space-1) !important; }
 /* ----- Rows ----- */
 .ui-evl__list { padding: var(--tc-space-1-5) !important; }
 .ui-evl__item + .ui-evl__item { border-top: var(--tc-hairline) solid var(--tc-divider); }

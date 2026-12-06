@@ -9,7 +9,7 @@ import { FocusRescueController, rescueFocus } from "./internal/controllers";
 /*
  * <tc-smart-recommendation> – the Lit port of src/components/smart-recommendation.tsx: a suggestion card with a
  * confidence signal, alternatives and one-click accept. Fold it away, pick an alternative instead, accept and undo.
- * Clean drops the tray: one white card with hairline shadows, a solid blue sparkle as the mark, the signal and the
+ * One white card with hairline shadows, a solid blue sparkle as the mark, the signal and the
  * actions in the card's last row, and thin icons on the Alternatives and Undo buttons.
  *
  *   <tc-smart-recommendation heading="Recommended" .options=${options}></tc-smart-recommendation>
@@ -35,9 +35,9 @@ let uidCount = 0;
 
 /* The header's icon: a sparkle with a small one beside it */
 const sparkIcon = svg`<path d="M10 3.5c.5 3.6 2 5.1 5.6 5.6-3.6.5-5.1 2-5.6 5.6-.5-3.6-2-5.1-5.6-5.6 3.6-.5 5.1-2 5.6-5.6Z"></path><path d="M18 14v6M15 17h6"></path>`;
-/** Line icons – Clean draws them thinner */
-const icon = (d: string, clean: boolean, size = 16) =>
-  html`<svg viewBox="0 0 16 16" width=${size} height=${size} fill="none" stroke="currentColor" stroke-width=${clean ? "1.1" : "1.5"} stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${svg`<path d=${d}></path>`}</svg>`;
+/** Line icons – drawn thin */
+const icon = (d: string, size = 16) =>
+  html`<svg viewBox="0 0 16 16" width=${size} height=${size} fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${svg`<path d=${d}></path>`}</svg>`;
 
 /**
  * A suggestion with a confidence signal, alternatives and one-click accept and undo.
@@ -181,11 +181,11 @@ export class TcSmartRecommendation extends TcElement {
     }
   }
 
-  private renderMenu(chosen: string, clean: boolean) {
+  private renderMenu(chosen: string) {
     return html`<div class="ui-sr__alt">
       <button
         type="button"
-        class=${clean ? "ui-sr__btn ui-sr__btn--icon" : "ui-sr__btn"}
+        class="ui-sr__btn ui-sr__btn--icon"
         aria-haspopup="menu"
         aria-expanded=${this.menu ? "true" : "false"}
         aria-controls=${ifDefined(this.menu ? this.menuId : undefined)}
@@ -197,7 +197,7 @@ export class TcSmartRecommendation extends TcElement {
           } else if (e.key === "Escape" && this.menu) this.closeMenu();
         }}
       >
-        ${clean ? icon("M5 12.5v-9M2.75 5.75 5 3.5l2.25 2.25M11 3.5v9M8.75 10.25 11 12.5l2.25-2.25", true) : nothing}Alternatives
+        ${icon("M5 12.5v-9M2.75 5.75 5 3.5l2.25 2.25M11 3.5v9M8.75 10.25 11 12.5l2.25-2.25")}Alternatives
       </button>
       ${this.menu
         ? html`<div class="ui-sr__menu" role="menu" id=${this.menuId} aria-label="Alternatives" @keydown=${this.onMenuKey}>
@@ -231,7 +231,6 @@ export class TcSmartRecommendation extends TcElement {
   }
 
   protected override render() {
-    const clean = this.resolvedLook === "clean";
     const current = this.current;
     const chosen = current?.id ?? "";
     const isRecommended = !current || current.id === this.options[0]?.id;
@@ -239,7 +238,7 @@ export class TcSmartRecommendation extends TcElement {
     const signal = current?.signal ?? 0;
     const busy = this.pending ? "true" : null;
 
-    // The header (.tc-head): on the tray in Standard, the card's first row in Clean. "Alternative" and the fold at the right
+    // The header (.tc-head): the card's first row. "Alternative" and the fold at the right
     const head = cardHead({
       icon: sparkIcon,
       title: this.heading,
@@ -251,7 +250,7 @@ export class TcSmartRecommendation extends TcElement {
           aria-controls=${this.whyId}
           @click=${() => this.setOpen(!this.open)}
         >
-          <span class="ui-sr__chevron">${icon("m4.5 6.25 3.5 3.5 3.5-3.5", clean)}</span>
+          <span class="ui-sr__chevron">${icon("m4.5 6.25 3.5 3.5 3.5-3.5")}</span>
         </button>`,
     });
     const reason = current ? (typeof current.reason === "string" ? current.reason : current.reason.cloneNode(true)) : "No recommendation right now.";
@@ -260,7 +259,7 @@ export class TcSmartRecommendation extends TcElement {
     </div>`;
 
     return html`
-      ${head}${clean ? body : html`<div class="ui-sr__card" ?data-open=${this.open}>${body}</div>`}
+      ${head}${body}
       <footer class="ui-sr__foot">
         ${this.failed
           ? html`<span class="ui-sr__signal ui-sr__error" role="alert">${this.failed}</span>`
@@ -268,19 +267,19 @@ export class TcSmartRecommendation extends TcElement {
               <span class="ui-sr__bars" aria-hidden="true">${[1, 2, 3].map((n) => html`<span ?data-on=${signal >= n}></span>`)}</span>${signalText[signal]}
             </span>`}
         <div class="ui-sr__actions">
-          ${current && this.options.length > 1 && !done ? this.renderMenu(chosen, clean) : nothing}
+          ${current && this.options.length > 1 && !done ? this.renderMenu(chosen) : nothing}
           ${!current
             ? nothing
             : done
-              ? html`<span class="ui-sr__done" role="status">${icon("m3.5 8.5 3 3 6-7", clean, clean ? 16 : 14)}<span class="ui-sr__done-text">${current.label} accepted</span></span>
+              ? html`<span class="ui-sr__done" role="status">${icon("m3.5 8.5 3 3 6-7", 16)}<span class="ui-sr__done-text">${current.label} accepted</span></span>
                   <button
                     type="button"
-                    class=${clean ? "ui-sr__btn ui-sr__btn--icon" : "ui-sr__btn"}
+                    class="ui-sr__btn ui-sr__btn--icon"
                     .ariaBusy=${busy}
                     .ariaDisabled=${busy}
                     @click=${() => this.run(() => this.undoOption?.(current), () => this.setAccepted(null), "undo")}
                   >
-                    ${clean ? icon("M3.5 6.5h6.25a2.75 2.75 0 0 1 0 5.5H8M5.75 4.25 3.5 6.5l2.25 2.25", true) : nothing}Undo
+                    ${icon("M3.5 6.5h6.25a2.75 2.75 0 0 1 0 5.5H8M5.75 4.25 3.5 6.5l2.25 2.25")}Undo
                   </button>`
               : html`<button
                   type="button"
@@ -300,22 +299,8 @@ export class TcSmartRecommendation extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="sr"] {
-  box-sizing: border-box;
-  width: 100%;
-  max-width: 440px;
-  container-type: inline-size;
-  /* Like the Chat Composer: the white card on a gray tray, the actions live in the tray below */
-  background: var(--tc-surface-sunken);
-  /* The gray tray frames the white card on every side – the tray recipe */
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  font-family: var(--tc-font-sans);
-  color: var(--tc-text-primary);
-  -webkit-font-smoothing: antialiased;
-}
 /* Colors and motion as variables – override them on [data-ui="sr"] */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="sr"] {
+[data-ui="sr"] {
   /* Strokes are shadows: a 0.5px hairline plus a soft lift */
   box-sizing: border-box;
   container-type: inline-size;
@@ -334,33 +319,13 @@ export class TcSmartRecommendation extends TcElement {
   -webkit-font-smoothing: antialiased;
 }
 [data-ui="sr"] *, [data-ui="sr"] *::before, [data-ui="sr"] *::after { box-sizing: border-box; }
-:where([data-look="standard"], [data-look="standard"] *):where([data-ui="sr"]) button { margin: 0; font: inherit; color: inherit; cursor: pointer; }
 [data-ui="sr"] button:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
-:where([data-look="standard"], [data-look="standard"] *).ui-sr__card {
-  /* The card on the tray; folded, it has nothing to show */
-  background: var(--tc-surface-on-tray);
-  border-radius: var(--tc-card-radius);
-  box-shadow: var(--tc-card-shadow);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-sr__card:not([data-open]) { box-shadow: none; }
 /* The fold: a ghost icon button at the header's right */
 .ui-sr__toggle { display: grid; flex: none; place-items: center; width: var(--tc-control-h-sm); height: var(--tc-control-h-sm); padding: 0; border: 0; border-radius: var(--tc-control-radius-sm); background: none; color: var(--tc-icon-muted); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-sr__toggle:hover { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-sr__pill {
-  display: inline-flex;
-  align-items: center;
-  height: var(--tc-pill-h);
-  padding: 0 var(--tc-pill-px);
-  border-radius: var(--tc-pill-radius);
-  background: var(--tc-tone-violet-bg);
-  font-size: var(--tc-pill-font-size);
-  font-weight: var(--tc-pill-font-weight);
-  color: var(--tc-tone-violet-fg);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-sr__chevron { display: grid; transition: transform var(--tc-duration-moderate) var(--tc-ease-move); }
-:where([data-look="clean"], [data-look="clean"] *):where([data-ui="sr"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-:where([data-look="clean"], [data-look="clean"] *):where([data-ui="sr"]) svg { display: block; flex: none; }
-:where([data-look="clean"], [data-look="clean"] *).ui-sr__pill {
+:where([data-ui="sr"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+:where([data-ui="sr"]) svg { display: block; flex: none; }
+.ui-sr__pill {
   display: inline-flex;
   flex: none;
   align-items: center;
@@ -374,7 +339,7 @@ export class TcSmartRecommendation extends TcElement {
   color: var(--tc-tone-violet-fg);
   animation: ui-sr-swap var(--tc-duration-slow) var(--tc-ease-move);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-sr__chevron {
+.ui-sr__chevron {
   display: grid;
   place-items: center;
   flex: none;
@@ -389,18 +354,7 @@ export class TcSmartRecommendation extends TcElement {
   transition: grid-template-rows var(--tc-duration-slow) var(--tc-ease-move);
 }
 .ui-sr__body[data-open] { grid-template-rows: 1fr; }
-:where([data-look="standard"], [data-look="standard"] *).ui-sr__reason {
-  min-height: 0;
-  overflow: hidden;
-  margin: 0;
-  padding: 0 var(--tc-space-4);
-  font-size: var(--tc-font-size-lg);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-secondary);
-  animation: ui-sr-swap var(--tc-duration-slow) var(--tc-ease-move);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-sr__body[data-open] .ui-sr__reason { padding-block: var(--tc-space-3); }
-:where([data-look="clean"], [data-look="clean"] *).ui-sr__reason {
+.ui-sr__reason {
   min-height: 0;
   overflow: hidden;
   margin: 0;
@@ -410,28 +364,10 @@ export class TcSmartRecommendation extends TcElement {
   color: var(--tc-text-secondary);
   animation: ui-sr-swap var(--tc-duration-slow) var(--tc-ease-move);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-sr__body[data-open] .ui-sr__reason { padding-bottom: var(--tc-space-3-5); }
+.ui-sr__body[data-open] .ui-sr__reason { padding-bottom: var(--tc-space-3-5); }
 .ui-sr__reason strong { font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-sr__foot {
-  display: flex;
-  align-items: center;
-  /* Narrow containers: the actions move below the signal instead of running out of the tray */
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--tc-space-2) var(--tc-space-2-5);
-  min-height: 50px;
-  padding: var(--tc-space-2) var(--tc-space-2) var(--tc-space-2) var(--tc-space-4);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-sr__signal {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--tc-space-2);
-  font-size: var(--tc-font-size-md);
-  white-space: nowrap;
-  color: var(--tc-text-muted);
-}
 /* The last row: the signal on the left, the actions on the right */
-:where([data-look="clean"], [data-look="clean"] *).ui-sr__foot {
+.ui-sr__foot {
   display: flex;
   align-items: center;
   /* Narrow cards: the actions move below the signal instead of running out of the card */
@@ -442,7 +378,7 @@ export class TcSmartRecommendation extends TcElement {
   padding: var(--tc-space-2-5) var(--tc-space-2-5) var(--tc-space-2-5) var(--tc-space-4);
   border-top: var(--tc-hairline) solid var(--tc-divider);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-sr__signal {
+.ui-sr__signal {
   display: inline-flex;
   align-items: center;
   gap: var(--tc-space-2);
@@ -454,81 +390,31 @@ export class TcSmartRecommendation extends TcElement {
 /* A failed accept or undo takes the signal's place until the next try */
 .ui-sr__signal.ui-sr__error { color: var(--tc-status-danger-fg); white-space: normal; }
 .ui-sr__bars, .ui-sr__mini { display: inline-flex; align-items: flex-end; gap: var(--tc-space-0-5); }
-:where([data-look="standard"], [data-look="standard"] *).ui-sr__bars span,
-:where([data-look="standard"], [data-look="standard"] *).ui-sr__mini span {
-  width: 3px;
-  border-radius: var(--tc-radius-2xs);
-  background: var(--tc-border-strong);
-  transition: background-color var(--tc-duration-moderate) var(--tc-ease-standard);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-sr__bars span:nth-child(1),
-:where([data-look="standard"], [data-look="standard"] *).ui-sr__mini span:nth-child(1) { height: 6px; }
-:where([data-look="standard"], [data-look="standard"] *).ui-sr__bars span:nth-child(2),
-:where([data-look="standard"], [data-look="standard"] *).ui-sr__mini span:nth-child(2) { height: 9px; }
-:where([data-look="standard"], [data-look="standard"] *).ui-sr__bars span:nth-child(3),
-:where([data-look="standard"], [data-look="standard"] *).ui-sr__mini span:nth-child(3) { height: 12px; }
-:where([data-look="standard"], [data-look="standard"] *) [data-level="1"] span[data-on] { background: var(--tc-status-warning-solid); }
-:where([data-look="standard"], [data-look="standard"] *) [data-level="2"] span[data-on] { background: var(--tc-accent); }
-:where([data-look="standard"], [data-look="standard"] *) [data-level="3"] span[data-on] { background: var(--tc-status-success-solid); }
-:where([data-look="standard"], [data-look="standard"] *).ui-sr__signal[data-level="0"] .ui-sr__bars span:first-child { background: var(--tc-icon-muted); }
 /* The actions wrap and shrink instead of running out of the card at 320px */
 .ui-sr__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: var(--tc-space-1-5); min-width: 0; max-width: 100%; margin-left: auto; }
-/* Secondary and primary: exactly like Button – the control geometry, flat ink for the primary (decision 1) */
-:where([data-look="standard"], [data-look="standard"] *).ui-sr__btn {
-  max-width: 100%;
-  height: var(--tc-control-h-md);
-  padding: 0 var(--tc-control-px-md);
-  overflow: hidden;
-  border: 0;
-  border-radius: var(--tc-control-radius-md);
-  background: var(--tc-action-secondary-bg);
-  box-shadow: var(--tc-action-secondary-shadow);
-  font-size: var(--tc-control-font-size) !important;
-  font-weight: var(--tc-control-font-weight);
-  color: var(--tc-action-secondary-fg);
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard), transform var(--tc-duration-fast) var(--tc-ease-standard);
-}
 .ui-sr__btn:hover { box-shadow: var(--tc-action-secondary-shadow-hover); }
-:where([data-look="standard"], [data-look="standard"] *).ui-sr__btn:active { transform: scale(0.98); }
-:where([data-look="standard"], [data-look="standard"] *).ui-sr__btn--primary {
-  background: var(--tc-action-primary-bg);
-  box-shadow: var(--tc-action-primary-shadow);
-  color: var(--tc-action-primary-fg) !important;
-}
 .ui-sr__btn--primary:hover { background: var(--tc-action-primary-bg-hover); box-shadow: var(--tc-action-primary-shadow); }
 .ui-sr__btn--primary:active { background: var(--tc-action-primary-bg-active); }
-:where([data-look="standard"], [data-look="standard"] *).ui-sr__done {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--tc-space-1-5);
-  padding-right: var(--tc-space-1);
-  font-size: var(--tc-font-size-md);
-  font-weight: var(--tc-font-weight-medium);
-  color: var(--tc-status-success-fg);
-  animation: ui-sr-swap var(--tc-duration-slow) var(--tc-ease-move);
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-sr__bars span,
-:where([data-look="clean"], [data-look="clean"] *).ui-sr__mini span {
+.ui-sr__bars span,
+.ui-sr__mini span {
   width: 3px;
   border-radius: var(--tc-radius-2xs);
   background: var(--tc-fill-strong);
   transition: background-color var(--tc-duration-moderate) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-sr__bars span:nth-child(1),
-:where([data-look="clean"], [data-look="clean"] *).ui-sr__mini span:nth-child(1) { height: 5px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-sr__bars span:nth-child(2),
-:where([data-look="clean"], [data-look="clean"] *).ui-sr__mini span:nth-child(2) { height: 8px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-sr__bars span:nth-child(3),
-:where([data-look="clean"], [data-look="clean"] *).ui-sr__mini span:nth-child(3) { height: 11px; }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="sr"] [data-level="1"] span[data-on] { background: var(--tc-status-warning-solid); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="sr"] [data-level="2"] span[data-on] { background: var(--tc-accent); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="sr"] [data-level="3"] span[data-on] { background: var(--tc-status-success-solid); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="sr"] :is([data-level="0"], [data-level="0"] .ui-sr__bars) > span:first-child:not(.ui-sr__bars) { background: var(--tc-text-disabled); }
-:where([data-look="clean"], [data-look="clean"] *).ui-sr__actions { gap: var(--tc-space-2); }
+.ui-sr__bars span:nth-child(1),
+.ui-sr__mini span:nth-child(1) { height: 5px; }
+.ui-sr__bars span:nth-child(2),
+.ui-sr__mini span:nth-child(2) { height: 8px; }
+.ui-sr__bars span:nth-child(3),
+.ui-sr__mini span:nth-child(3) { height: 11px; }
+[data-ui="sr"] [data-level="1"] span[data-on] { background: var(--tc-status-warning-solid); }
+[data-ui="sr"] [data-level="2"] span[data-on] { background: var(--tc-accent); }
+[data-ui="sr"] [data-level="3"] span[data-on] { background: var(--tc-status-success-solid); }
+[data-ui="sr"] :is([data-level="0"], [data-level="0"] .ui-sr__bars) > span:first-child:not(.ui-sr__bars) { background: var(--tc-text-disabled); }
+.ui-sr__actions { gap: var(--tc-space-2); }
 /* Secondary: white with the card's hairline shadow */
-:where([data-look="clean"], [data-look="clean"] *).ui-sr__btn {
+.ui-sr__btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -545,15 +431,15 @@ export class TcSmartRecommendation extends TcElement {
   text-overflow: ellipsis;
   transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard), transform var(--tc-duration-fast) var(--tc-ease-move);
 }
-:where([data-ui="sr"]) :where([data-look="clean"], [data-look="clean"] *).ui-sr__btn { background: var(--tc-action-secondary-bg); box-shadow: var(--tc-action-secondary-shadow); color: var(--tc-action-secondary-fg); }
-:where([data-look="clean"], [data-look="clean"] *).ui-sr__btn--icon { padding: 0 var(--tc-space-2-5) 0 var(--tc-space-2); }
-:where([data-look="clean"], [data-look="clean"] *).ui-sr__btn--icon svg { color: var(--tc-icon-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-sr__btn[aria-expanded="true"] { background: var(--tc-fill-subtle); }
-:where([data-look="clean"], [data-look="clean"] *).ui-sr__btn:active { transform: scale(0.97); }
+:where([data-ui="sr"]) .ui-sr__btn { background: var(--tc-action-secondary-bg); box-shadow: var(--tc-action-secondary-shadow); color: var(--tc-action-secondary-fg); }
+.ui-sr__btn--icon { padding: 0 var(--tc-space-2-5) 0 var(--tc-space-2); }
+.ui-sr__btn--icon svg { color: var(--tc-icon-muted); }
+.ui-sr__btn[aria-expanded="true"] { background: var(--tc-fill-subtle); }
+.ui-sr__btn:active { transform: scale(0.97); }
 /* Primary: a dark chip */
-:where([data-ui="sr"]) :where([data-look="clean"], [data-look="clean"] *).ui-sr__btn--primary { background: var(--tc-action-primary-bg); box-shadow: var(--tc-action-primary-shadow); color: var(--tc-action-primary-fg); }
+:where([data-ui="sr"]) .ui-sr__btn--primary { background: var(--tc-action-primary-bg); box-shadow: var(--tc-action-primary-shadow); color: var(--tc-action-primary-fg); }
 /* Accepted: a minimal green fill in the place of the button */
-:where([data-look="clean"], [data-look="clean"] *).ui-sr__done {
+.ui-sr__done {
   display: inline-flex;
   align-items: center;
   gap: var(--tc-space-1-5);
@@ -568,7 +454,7 @@ export class TcSmartRecommendation extends TcElement {
   color: var(--tc-status-success-fg);
   animation: ui-sr-swap var(--tc-duration-slow) var(--tc-ease-move);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-sr__done-text { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ui-sr__done-text { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .ui-sr__alt { position: relative; }
 /* The menu pattern */
 .ui-sr__menu {
@@ -585,25 +471,6 @@ export class TcSmartRecommendation extends TcElement {
   box-shadow: var(--tc-menu-shadow);
   animation: ui-sr-drop var(--tc-duration-base) var(--tc-ease-move);
 }
-/* Narrow: the actions sit on their own row – the menu lines up with its right edge so it stays inside */
-@container (max-width: 420px) {
-:where([data-look="standard"], [data-look="standard"] *).ui-sr__actions { position: relative; }
-:where([data-look="standard"], [data-look="standard"] *).ui-sr__alt { position: static; }
-:where([data-look="standard"], [data-look="standard"] *).ui-sr__menu { width: min(260px, 100cqw - 24px); }
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-sr__option {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--tc-space-2-5);
-  min-height: var(--tc-menu-item-h);
-  padding: 0 var(--tc-menu-item-px);
-  border: 0;
-  border-radius: var(--tc-menu-item-radius);
-  background: transparent;
-  font-size: var(--tc-menu-item-font-size) !important;
-  text-align: left;
-}
 .ui-sr__option:hover { background: var(--tc-menu-item-hover); }
 /* Selected: the accent text and a check (menu pattern) – not a faint fill alone */
 .ui-sr__option[aria-checked="true"] { color: var(--tc-menu-item-selected-fg); }
@@ -611,16 +478,14 @@ export class TcSmartRecommendation extends TcElement {
 .ui-sr__option[aria-checked="true"] .ui-sr__check { opacity: 1; }
 .ui-sr__option:focus-visible { outline-offset: calc(var(--tc-focus-ring-width) * -1) !important; }
 .ui-sr__sr, .ui-sr__mini > .ui-sr__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; background: none; }
-:where([data-look="standard"], [data-look="standard"] *).ui-sr__option-label { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); }
-:where([data-look="standard"], [data-look="standard"] *).ui-sr__tag { padding: 0 var(--tc-pill-px); border-radius: var(--tc-pill-radius); background: var(--tc-accent-subtle); font-size: var(--tc-pill-font-size); font-weight: var(--tc-pill-font-weight); line-height: var(--tc-line-height-tight); color: var(--tc-accent-text); }
-:where([data-look="clean"], [data-look="clean"] *).ui-sr__menu { bottom: calc(100% + 6px); width: 248px; }
+.ui-sr__menu { bottom: calc(100% + 6px); width: 248px; }
 /* Narrow: the actions sit on their own row – the menu lines up with its right edge so it stays inside */
 @container (max-width: 420px) {
-:where([data-look="clean"], [data-look="clean"] *).ui-sr__actions { position: relative; }
-:where([data-look="clean"], [data-look="clean"] *).ui-sr__alt { position: static; }
-:where([data-look="clean"], [data-look="clean"] *).ui-sr__menu { width: min(248px, 100cqw - 20px); }
+.ui-sr__actions { position: relative; }
+.ui-sr__alt { position: static; }
+.ui-sr__menu { width: min(248px, 100cqw - 20px); }
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-sr__option {
+.ui-sr__option {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -634,11 +499,11 @@ export class TcSmartRecommendation extends TcElement {
   color: var(--tc-text-primary);
   transition: background-color var(--tc-duration-instant) var(--tc-ease-decelerate);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-sr__option[aria-checked="true"] { color: var(--tc-menu-item-selected-fg); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="sr"] button.ui-sr__option:focus-visible { outline-offset: -2px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-sr__option-label { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); min-width: 0; }
-:where([data-look="clean"], [data-look="clean"] *).ui-sr__option-name { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-:where([data-look="clean"], [data-look="clean"] *).ui-sr__tag {
+.ui-sr__option[aria-checked="true"] { color: var(--tc-menu-item-selected-fg); }
+[data-ui="sr"] button.ui-sr__option:focus-visible { outline-offset: -2px; }
+.ui-sr__option-label { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); min-width: 0; }
+.ui-sr__option-name { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ui-sr__tag {
   flex: none;
   padding: 0 var(--tc-space-1);
   border-radius: var(--tc-pill-radius);
@@ -650,35 +515,28 @@ export class TcSmartRecommendation extends TcElement {
 }
 @keyframes ui-sr-swap { from { opacity: 0; transform: translateY(2px); } }
 @keyframes ui-sr-drop { from { opacity: 0; transform: translateY(4px) scale(0.98); } }
-@media (prefers-reduced-motion: reduce) {
-:where([data-look="standard"], [data-look="standard"] *).ui-sr__reason,
-:where([data-look="standard"], [data-look="standard"] *).ui-sr__done,
-:where([data-look="standard"], [data-look="standard"] *).ui-sr__menu { animation: none; }
-:where([data-look="standard"], [data-look="standard"] *).ui-sr__body,
-:where([data-look="standard"], [data-look="standard"] *).ui-sr__chevron { transition: none; }
-}
 /* Narrow cards (phones) */
 @container (max-width: 340px) {
-:where([data-look="clean"], [data-look="clean"] *).ui-sr__reason { padding: 0 var(--tc-space-3-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-sr__foot { padding: var(--tc-space-2-5) var(--tc-space-2-5) var(--tc-space-2-5) var(--tc-space-3-5); }
+.ui-sr__reason { padding: 0 var(--tc-space-3-5); }
+.ui-sr__foot { padding: var(--tc-space-2-5) var(--tc-space-2-5) var(--tc-space-2-5) var(--tc-space-3-5); }
 }
 /* Touch screens: bigger tap targets */
 @media (pointer: coarse) {
-:where([data-look="clean"], [data-look="clean"] *).ui-sr__toggle { width: 36px; height: 36px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-sr__btn,
-:where([data-look="clean"], [data-look="clean"] *).ui-sr__done { height: 36px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-sr__btn { padding: 0 var(--tc-space-3-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-sr__btn--icon,
-:where([data-look="clean"], [data-look="clean"] *).ui-sr__done { padding: 0 var(--tc-space-3-5) 0 var(--tc-space-3); }
-:where([data-look="clean"], [data-look="clean"] *).ui-sr__option { height: 40px; }
+.ui-sr__toggle { width: 36px; height: 36px; }
+.ui-sr__btn,
+.ui-sr__done { height: 36px; }
+.ui-sr__btn { padding: 0 var(--tc-space-3-5); }
+.ui-sr__btn--icon,
+.ui-sr__done { padding: 0 var(--tc-space-3-5) 0 var(--tc-space-3); }
+.ui-sr__option { height: 40px; }
 }
 @media (prefers-reduced-motion: reduce) {
-:where([data-look="clean"], [data-look="clean"] *).ui-sr__reason,
-:where([data-look="clean"], [data-look="clean"] *).ui-sr__done,
-:where([data-look="clean"], [data-look="clean"] *).ui-sr__menu,
-:where([data-look="clean"], [data-look="clean"] *).ui-sr__pill { animation: none; }
-:where([data-look="clean"], [data-look="clean"] *).ui-sr__body,
-:where([data-look="clean"], [data-look="clean"] *).ui-sr__chevron { transition: none; }
+.ui-sr__reason,
+.ui-sr__done,
+.ui-sr__menu,
+.ui-sr__pill { animation: none; }
+.ui-sr__body,
+.ui-sr__chevron { transition: none; }
 }
 `;
 }

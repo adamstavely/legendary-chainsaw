@@ -61,7 +61,7 @@ describe("tc-trace-waterfall", () => {
   test("the host is the root; the tree is named by the heading", async () => {
     const el = await fixture<TcTraceWaterfall>(html`<tc-trace-waterfall .root=${done} elapsed="3000" heading="Agent trace"></tc-trace-waterfall>`);
     expect(el.dataset.ui).toBe("tw");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector('[role="tree"]')!.getAttribute("aria-label")).toBe("Agent trace");
     expect(el.querySelector(".tc-head__title")!.textContent).toBe("Agent trace");
     expect(el.querySelector(".ui-tw__pill")!.textContent).toBe("Done");
@@ -312,10 +312,10 @@ describe("tc-trace-waterfall", () => {
     expect(logo.isConnected).toBe(false);
   });
 
-  test("axe: no violations in either look", async () => {
+  test("axe: no violations", async () => {
     const wrap = await fixture(html`<div>
       <tc-trace-waterfall .root=${done} elapsed="3000" open-id="b"></tc-trace-waterfall>
-      <tc-trace-waterfall look="clean" heading="Clean trace" .root=${running} elapsed="1500"></tc-trace-waterfall>
+      <tc-trace-waterfall heading="Clean trace" .root=${running} elapsed="1500"></tc-trace-waterfall>
     </div>`);
     // An animation cancelled by a re-render rejects `finished` (WebKit); that one is done too
     await Promise.all(document.getAnimations().filter((a) => a.effect?.getTiming().iterations !== Infinity).map((a) => a.finished.catch(() => {})));
@@ -472,12 +472,12 @@ describe("tc-trace-waterfall", () => {
   });
 
   for (const theme of ["light", "dark"] as const)
-    test(`axe: the critical path and the cost list in both looks (${theme})`, async () => {
+    test(`axe: the critical path and the cost list (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme}>
         <tc-trace-waterfall critical-path .root=${branchy} elapsed="10000" heading="Critical"></tc-trace-waterfall>
-        <tc-trace-waterfall look="clean" critical-path .root=${branchy} elapsed="10000" heading="Critical clean"></tc-trace-waterfall>
+        <tc-trace-waterfall critical-path .root=${branchy} elapsed="10000" heading="Critical clean"></tc-trace-waterfall>
         <tc-trace-waterfall sort="cost" critical-path .root=${branchy} elapsed="10000" heading="Costs"></tc-trace-waterfall>
-        <tc-trace-waterfall look="clean" sort="cost" .root=${branchy} elapsed="10000" heading="Costs clean"></tc-trace-waterfall>
+        <tc-trace-waterfall sort="cost" .root=${branchy} elapsed="10000" heading="Costs clean"></tc-trace-waterfall>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
@@ -513,7 +513,7 @@ describe("tc-trace-waterfall", () => {
   const text = (n: Element | null | undefined) => (n?.textContent ?? "").replace(/\s+/g, " ").trim();
   const flame = (attrs: { aggregate?: boolean; metric?: string; critical?: boolean } = {}) =>
     fixture<TcTraceWaterfall>(
-      html`<tc-trace-waterfall look="clean" view="flame" heading="Trace" .root=${nested} ?aggregate=${!!attrs.aggregate} metric=${attrs.metric ?? "time"} ?critical-path=${!!attrs.critical}></tc-trace-waterfall>`,
+      html`<tc-trace-waterfall view="flame" heading="Trace" .root=${nested} ?aggregate=${!!attrs.aggregate} metric=${attrs.metric ?? "time"} ?critical-path=${!!attrs.critical}></tc-trace-waterfall>`,
     );
   const box = (el: Element, id: string) => el.querySelector<HTMLElement>(`.ui-tw__flame-node[data-id="${CSS.escape(id)}"]`)!;
   const pct = (el: HTMLElement, prop: "left" | "width") => Math.round(parseFloat(el.style[prop]) * 100) / 100;
@@ -543,7 +543,7 @@ describe("tc-trace-waterfall", () => {
   });
 
   test("flame: the header's switch flips the view – a radio group, tc-view-change cancelable", async () => {
-    const el = await fixture<TcTraceWaterfall>(html`<tc-trace-waterfall look="clean" views="waterfall flame" .root=${nested}></tc-trace-waterfall>`);
+    const el = await fixture<TcTraceWaterfall>(html`<tc-trace-waterfall views="waterfall flame" .root=${nested}></tc-trace-waterfall>`);
     const seen: TraceViewChange[] = [];
     el.addEventListener("tc-view-change", (e) => seen.push((e as CustomEvent<TraceViewChange>).detail));
     const group = el.querySelector('.tc-head [role="radiogroup"][aria-label="View"]')!;
@@ -565,7 +565,7 @@ describe("tc-trace-waterfall", () => {
     expect(el.view).toBe("waterfall");
     expect(seen.map((d) => d.view)).toEqual(["flame", "waterfall", "flame"]);
     // Without both views there's no switch
-    const one = await fixture<TcTraceWaterfall>(html`<tc-trace-waterfall look="clean" .root=${nested}></tc-trace-waterfall>`);
+    const one = await fixture<TcTraceWaterfall>(html`<tc-trace-waterfall .root=${nested}></tc-trace-waterfall>`);
     expect(one.querySelector(".ui-tw__views")).toBeNull();
   });
 
@@ -641,7 +641,7 @@ describe("tc-trace-waterfall", () => {
     expect(box(crit, "d1").dataset.critical).toBe("on");
     expect(box(crit, "w").getAttribute("aria-label")).toContain("on the critical path");
     // A metric nothing has recorded says so
-    const none = await fixture<TcTraceWaterfall>(html`<tc-trace-waterfall look="clean" view="flame" metric="cost" .root=${done}></tc-trace-waterfall>`);
+    const none = await fixture<TcTraceWaterfall>(html`<tc-trace-waterfall view="flame" metric="cost" .root=${done}></tc-trace-waterfall>`);
     expect(text(none.querySelector(".ui-tw__flame-empty"))).toBe("No costs recorded for this run.");
   });
 
@@ -654,8 +654,8 @@ describe("tc-trace-waterfall", () => {
     await act(async () =>
       root.render(
         React.createElement(React.Fragment, null, [
-          React.createElement(TraceWaterfall, { key: "a", root: nested as ReactSpan, look: "clean", views: ["waterfall", "flame"], view: "waterfall", onViewChange: (v: string) => void picked.push(v) } as React.ComponentProps<typeof TraceWaterfall>),
-          React.createElement(TraceWaterfall, { key: "b", root: nested as ReactSpan, look: "clean", views: ["waterfall", "flame"], defaultView: "flame" } as React.ComponentProps<typeof TraceWaterfall>),
+          React.createElement(TraceWaterfall, { key: "a", root: nested as ReactSpan, views: ["waterfall", "flame"], view: "waterfall", onViewChange: (v: string) => void picked.push(v) } as React.ComponentProps<typeof TraceWaterfall>),
+          React.createElement(TraceWaterfall, { key: "b", root: nested as ReactSpan, views: ["waterfall", "flame"], defaultView: "flame" } as React.ComponentProps<typeof TraceWaterfall>),
         ]),
       ),
     );
@@ -675,8 +675,8 @@ describe("tc-trace-waterfall", () => {
   for (const theme of ["light", "dark"] as const) {
     test(`axe: the flame graph in Clean, zoomed and not (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
-        <tc-trace-waterfall look="clean" view="flame" views="waterfall flame" critical-path .root=${nested} heading="Flame"></tc-trace-waterfall>
-        <tc-trace-waterfall look="clean" view="flame" aggregate metric="cost" .root=${nested} heading="Flame by cost"></tc-trace-waterfall>
+        <tc-trace-waterfall view="flame" views="waterfall flame" critical-path .root=${nested} heading="Flame"></tc-trace-waterfall>
+        <tc-trace-waterfall view="flame" aggregate metric="cost" .root=${nested} heading="Flame by cost"></tc-trace-waterfall>
       </div>`);
       await finish(wrap);
       const second = wrap.querySelectorAll<TcTraceWaterfall>("tc-trace-waterfall")[1];

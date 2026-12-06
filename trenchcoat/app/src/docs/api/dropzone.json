@@ -84,14 +84,6 @@
      "default": "false",
      "description": "Demo mode: files dropped without onUpload are simulated silently",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -107,27 +99,12 @@
    "ui": "dz",
    "cssProperties": [
     {
-     "name": "--tc-dropzone-area-bg",
-     "value": "light-dark(#fafafa, #1d1d20)",
-     "looks": [
-      "standard"
-     ]
+     "name": "--tc-dropzone-area-border-hover",
+     "value": "light-dark(rgba(0, 0, 0, 0.2), rgba(255, 255, 255, 0.26))"
     },
     {
      "name": "--tc-dropzone-badge-font-size",
-     "value": "6.5px",
-     "looks": [
-      "standard",
-      "clean"
-     ]
-    },
-    {
-     "name": "--tc-dropzone-area-border-hover",
-     "value": "light-dark(rgba(0, 0, 0, 0.2), rgba(255, 255, 255, 0.26))",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "6.5px"
     }
    ],
    "tokens": [
@@ -148,7 +125,6 @@
     "--tc-control-h-md",
     "--tc-control-h-sm",
     "--tc-control-px-md",
-    "--tc-control-px-sm",
     "--tc-control-radius-md",
     "--tc-control-radius-sm",
     "--tc-duration-base",
@@ -163,12 +139,10 @@
     "--tc-ease-spring",
     "--tc-ease-standard",
     "--tc-fill-default",
-    "--tc-fill-strong",
     "--tc-fill-subtle",
     "--tc-focus-outline",
     "--tc-focus-ring-offset",
     "--tc-font-sans",
-    "--tc-font-size-lg",
     "--tc-font-size-md",
     "--tc-font-size-sm",
     "--tc-font-weight-medium",
@@ -176,12 +150,8 @@
     "--tc-icon-muted",
     "--tc-line-height-normal",
     "--tc-line-height-tight",
-    "--tc-radius-2xl",
-    "--tc-radius-2xs",
-    "--tc-radius-3xl",
     "--tc-radius-lg",
     "--tc-radius-sm",
-    "--tc-radius-xl",
     "--tc-shadow-raised",
     "--tc-shimmer",
     "--tc-space-0-5",
@@ -191,16 +161,13 @@
     "--tc-space-2-5",
     "--tc-space-3",
     "--tc-space-4",
-    "--tc-space-4-5",
     "--tc-space-5",
     "--tc-space-6",
     "--tc-status-danger-fg",
     "--tc-status-danger-solid",
     "--tc-status-success-fg",
     "--tc-status-warning-fg",
-    "--tc-surface-overlay",
     "--tc-surface-raised",
-    "--tc-surface-sunken",
     "--tc-text-disabled",
     "--tc-text-muted",
     "--tc-text-primary",
@@ -716,7 +683,7 @@
   "windowed": false
  },
  "size": {
-  "min": 58962,
-  "gzip": 15930
+  "min": 43763,
+  "gzip": 14304
  }
 }

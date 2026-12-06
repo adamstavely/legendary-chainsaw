@@ -108,14 +108,6 @@
      "default": null,
      "description": "\"12 sources\": every source the searches turned up, the folded ones too; empty without searches",
      "readonly": true
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -144,11 +136,7 @@
    "cssProperties": [
     {
      "name": "--tc-thinking-state-shimmer",
-     "value": "light-dark(rgba(255, 255, 255, 0.82), #ffffff)",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "light-dark(rgba(255, 255, 255, 0.82), #ffffff)"
     }
    ],
    "tokens": [
@@ -170,13 +158,10 @@
     "--tc-ease-spring",
     "--tc-ease-standard",
     "--tc-fill-default",
-    "--tc-fill-hover",
     "--tc-fill-subtle",
     "--tc-focus-outline",
     "--tc-focus-ring-offset",
     "--tc-font-sans",
-    "--tc-font-size-lg",
-    "--tc-font-size-lg-plus",
     "--tc-font-size-md",
     "--tc-font-size-sm",
     "--tc-font-weight-medium",
@@ -584,7 +569,7 @@
   "windowed": false
  },
  "size": {
-  "min": 54701,
-  "gzip": 13804
+  "min": 42137,
+  "gzip": 12569
  }
 }

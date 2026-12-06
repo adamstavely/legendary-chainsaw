@@ -2,7 +2,7 @@
  * <tc-heatmap> in real browsers: the grid of rows and columns, shading on a sequential or diverging scale in bins or
  * continuously, no-data cells, the legend and the highest and lowest cells, the tooltip, the grid keyboard, selecting
  * a cell, the crosshair, the table view, words at the legend's ends, the canvas for big matrices, data that changes under a selection, controlled use, the React wrapper and
- * axe in both looks and both themes.
+ * axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -31,28 +31,26 @@ const key = (target: Element, k: string, init: KeyboardEventInit = {}) => target
 /** A cell's name: the words read for it */
 const said = (c: Element) => c.querySelector(".tc-sr-only")!.textContent;
 const text = (el: Element | null | undefined) => (el?.textContent ?? "").replace(/\s+/g, " ").trim();
-const make = (look: "standard" | "clean" = "standard") =>
-  fixture<TcHeatmap>(html`<tc-heatmap look=${look} heading="Instrument use" unit="%" .rows=${ROWS} .columns=${COLUMNS} .values=${VALUES}></tc-heatmap>`);
+const make = () =>
+  fixture<TcHeatmap>(html`<tc-heatmap heading="Instrument use" unit="%" .rows=${ROWS} .columns=${COLUMNS} .values=${VALUES}></tc-heatmap>`);
 
 describe("tc-heatmap", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: a grid named by the heading, a row per label, one tab stop`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("heat");
-      expect(el.dataset.look).toBe(look);
-      const grid = el.querySelector('[role="grid"]')!;
-      expect(document.getElementById(grid.getAttribute("aria-labelledby")!)!.textContent).toBe("Instrument use");
-      expect([...grid.querySelectorAll('[role="rowheader"]')].map(text)).toEqual(ROWS);
-      expect([...grid.querySelectorAll('[role="columnheader"]')].map(text)).toEqual(COLUMNS);
-      expect(grid.querySelectorAll('[role="gridcell"]')).toHaveLength(12);
-      expect(grid.querySelectorAll('[tabindex="0"]')).toHaveLength(1);
-      expect(cell(el, 0, 0).tabIndex).toBe(0);
-      expect(said(cell(el, 2, 3))).toBe("Wed · 14:00: 100%");
-      expect(said(cell(el, 1, 2))).toBe("Tue · 12:00: No data");
-      const described = grid.getAttribute("aria-describedby")!.split(" ").map((id) => document.getElementById(id)!.textContent!.replace(/\s+/g, " ").trim());
-      expect(described).toEqual(["Arrow keys move between cells; Enter selects the cell", "Highest Wed · 14:00 100% Lowest Mon · 08:00 0%"]);
-    });
-  }
+  test(`a grid named by the heading, a row per label, one tab stop`, async () => {
+    const el = await make();
+    expect(el.dataset.ui).toBe("heat");
+    expect(el.dataset.tc).toBe("");
+    const grid = el.querySelector('[role="grid"]')!;
+    expect(document.getElementById(grid.getAttribute("aria-labelledby")!)!.textContent).toBe("Instrument use");
+    expect([...grid.querySelectorAll('[role="rowheader"]')].map(text)).toEqual(ROWS);
+    expect([...grid.querySelectorAll('[role="columnheader"]')].map(text)).toEqual(COLUMNS);
+    expect(grid.querySelectorAll('[role="gridcell"]')).toHaveLength(12);
+    expect(grid.querySelectorAll('[tabindex="0"]')).toHaveLength(1);
+    expect(cell(el, 0, 0).tabIndex).toBe(0);
+    expect(said(cell(el, 2, 3))).toBe("Wed · 14:00: 100%");
+    expect(said(cell(el, 1, 2))).toBe("Tue · 12:00: No data");
+    const described = grid.getAttribute("aria-describedby")!.split(" ").map((id) => document.getElementById(id)!.textContent!.replace(/\s+/g, " ").trim());
+    expect(described).toEqual(["Arrow keys move between cells; Enter selects the cell", "Highest Wed · 14:00 100% Lowest Mon · 08:00 0%"]);
+  });
 
   test("sequential, in five bins: the shade steps with the value; no data is hatched", async () => {
     const el = await make();
@@ -443,8 +441,8 @@ describe("tc-heatmap", () => {
     /** Two days of bench use by hour: quiet nights, busy afternoons; Tuesday 3 AM has no data */
     const DAYS = ["Mon 2", "Tue 3"];
     const USE = DAYS.map((_, d) => HOURS.map((_, h) => (d === 1 && h === 3 ? null : h < 7 ? 0 : (h % 12) + d * 4)));
-    const clocks = (look: "standard" | "clean" = "standard") =>
-      fixture<TcHeatmap>(html`<tc-heatmap look=${look} layout="clock" heading="Bench use" unit="min" .rows=${DAYS} .columns=${HOURS} .values=${USE}></tc-heatmap>`);
+    const clocks = () =>
+      fixture<TcHeatmap>(html`<tc-heatmap layout="clock" heading="Bench use" unit="min" .rows=${DAYS} .columns=${HOURS} .values=${USE}></tc-heatmap>`);
     const centre = (el: Element, r: number) => text(el.querySelectorAll(".ui-heat__clock")[r].querySelector(".ui-heat__centre"));
 
     test("a grid with a row per clock, 24 segments each, shaded like the grid's cells; no data outlined; one tab stop", async () => {
@@ -523,10 +521,10 @@ describe("tc-heatmap", () => {
     });
 
     for (const theme of ["light", "dark"] as const)
-      test(`axe (${theme}): no violations in either look`, async () => {
+      test(`axe (${theme}): no violations`, async () => {
         const wrap = await fixture(html`<div data-tc-theme=${theme} style="display: grid; gap: 16px; padding: 16px; background: var(--tc-surface-base)">
           <tc-heatmap layout="clock" heading="Bench use" unit="min" .rows=${DAYS} .columns=${HOURS} .values=${USE} .selected=${{ row: 1, column: 14 }}></tc-heatmap>
-          <tc-heatmap look="clean" layout="clock" heading="Bench use" unit="min" .rows=${DAYS} .columns=${HOURS} .values=${USE}></tc-heatmap>
+          <tc-heatmap layout="clock" heading="Bench use" unit="min" .rows=${DAYS} .columns=${HOURS} .values=${USE}></tc-heatmap>
         </div>`);
         cell(wrap.querySelector("tc-heatmap")!, 0, 2).focus();
         await settle();
@@ -537,10 +535,10 @@ describe("tc-heatmap", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="display: grid; gap: 16px; padding: 16px; background: var(--tc-surface-base)">
         <tc-heatmap heading="Instrument use" description="Share of hours booked" unit="%" show-values crosshair .rows=${ROWS} .columns=${COLUMNS} .values=${VALUES} .selected=${{ row: 2, column: 1 }}></tc-heatmap>
-        <tc-heatmap look="clean" scale="diverging" .steps=${0} show-values .rows=${["A"]} .columns=${["1", "2", "3"]} .values=${[[-5, 0, 5]]}></tc-heatmap>
+        <tc-heatmap scale="diverging" .steps=${0} show-values .rows=${["A"]} .columns=${["1", "2", "3"]} .values=${[[-5, 0, 5]]}></tc-heatmap>
         <tc-heatmap view="table" unit="%" .rows=${ROWS} .columns=${COLUMNS} .values=${VALUES}></tc-heatmap>
         <tc-heatmap heading="Detector" unit="counts" crosshair .legendLabels=${["Fewer", "More"]} .canvasThreshold=${10} .rows=${ROWS} .columns=${COLUMNS} .values=${VALUES} .selected=${{ row: 0, column: 1 }}></tc-heatmap>
       </div>`);

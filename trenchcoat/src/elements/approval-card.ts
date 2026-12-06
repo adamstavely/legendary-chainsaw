@@ -3,6 +3,7 @@ import { property, state } from "lit/decorators.js";
 import { ifDefined } from "lit/directives/if-defined.js";
 import { live } from "lit/directives/live.js";
 import { ApprovalArgsEditor, approvalPartsCss, checkIcon, infoIcon, initials, MINUTE, offeredScopes, pencilIcon, renderApprovalArgs, renderConsequences, renderDrain, renderEvidence, renderNote, renderScopes, renderApprovalDiff, span, timeLeft } from "./internal/approval-parts";
+import { ApprovalDelay, approvalCardTailCss, approvalExtrasCss, blastTotal, defaultApprovalExtrasLabels, fill, renderBlast, renderButtonTotal, renderPayment, renderReversibility, renderReversibilityNote, type ApprovalBlastRadius, type ApprovalExtrasLabels, type ApprovalPayment, type ApprovalReversibility, type ApprovalRunCancel, type ApprovalScopeAdjust } from "./internal/approval-extras";
 import { ApprovalStack, approvalStackCss } from "./internal/approval-stack";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
@@ -12,17 +13,19 @@ import { CONFIRM_KEYS, confirmHint, decisionKey, platformMod } from "./internal/
 
 export { renderApprovalArgs, renderApprovalDiff } from "./internal/approval-parts";
 export { defaultApprovalStackLabels } from "./internal/approval-stack";
+export { defaultApprovalExtrasLabels } from "./internal/approval-extras";
+export type { ApprovalBlastGroup, ApprovalBlastRadius, ApprovalExtrasLabels, ApprovalPayment, ApprovalPaymentItem, ApprovalReversibility, ApprovalRunCancel, ApprovalScopeAdjust } from "./internal/approval-extras";
 
 /*
  * <tc-approval-card> – the Lit port of the former React approval-card component: an AI agent asks before it does something
  * consequential. A header with the action, a risk badge and a preview (recipients, key-value details), then "Always
- * allow this action" in a white card; Approve / Deny (⌘↵ / Esc) sit on the gray tray below it. An optional countdown
- * ("Expires in 0:42") sits quietly in the tray and pauses while you hover or focus the card (or the tab is hidden);
- * "Stop" turns it off. After a decision the tray footer folds away into a compact row.
+ * allow this action" in a white card; Approve / Deny (⌘↵ / Esc) sit in its last row. An optional countdown
+ * ("Expires in 0:42") sits quietly in the footer and pauses while you hover or focus the card (or the tab is hidden);
+ * "Stop" turns it off. After a decision the footer folds away into a compact row.
  *
  *   <tc-approval-card heading="Send campaign email" risk="high" expires-in="45"></tc-approval-card>
  *
- * The host is the group (role="group"), named by the heading (by the resolved row once decided). Clean is one white
+ * The host is the group (role="group"), named by the heading (by the resolved row once decided). One white
  * card: a risk tag, the preview as plain rows under a hairline, and – by default (actions="card") – a last row holding
  * "Always allow this action" and Deny / Approve; with actions="tray" the buttons sit on a gray tray below the card.
  *
@@ -30,7 +33,8 @@ export { defaultApprovalStackLabels } from "./internal/approval-stack";
  * and `editableArgs` (internal/approval-parts.ts draws them). `agent` puts who asks in the header. `scopes` swaps
  * "Always allow" for "How long" – once, `duration` minutes, always – and a timed approval's row counts down with a
  * draining bar and Revoke. `allowChanges` adds "Ask for changes" with a note. `requests` turns the card into the stack
- * of one run's requests, the top one a card of its own (internal/approval-stack.ts).
+ * of one run's requests, the top one a card of its own (internal/approval-stack.ts). `blastRadius`, `reversibility`,
+ * `payment` and `executeIn` (a "Runs in 10s · Cancel" window after Approve) are drawn by internal/approval-extras.ts.
  */
 
 // The header icon: a shield with a check – a request to approve
@@ -160,6 +164,9 @@ let uid = 0;
  * @fires tc-scope-change - A "How long" choice was picked; detail `{ scope }: ApprovalScopeChange`. Cancelable: preventDefault() keeps `scope`
  * @fires tc-revoke - Revoke was pressed on a timed or always approval; detail `{ scope }: ApprovalRevoke`. Cancelable: prevented, it stays approved; else the status goes back to "pending"
  * @fires tc-grant-expire - A timed approval ran out, once; detail `{ until }: ApprovalGrantExpire`
+ * @fires tc-scope-adjust - "Adjust scope" was pressed; detail `{ groups, total }: ApprovalScopeAdjust`. Cancelable: unless prevented, with `allowChanges` the note opens to say how
+ * @fires tc-execute - With `executeIn`: the delay after Approve ran out and the action should run, once; detail: null
+ * @fires tc-cancel - With `executeIn`: Cancel was pressed before it ran; detail `{ left }: ApprovalRunCancel`. Cancelable: unless prevented, the status goes back to "pending"
  * @fires tc-requests-change - With `requests`: the top request was decided; detail `{ requests, request, status, note?, args?, edited? }: ApprovalRequestsChange`. Cancelable: preventDefault() keeps `requests` (controlled use)
  */
 export class TcApprovalCard extends TcElement {
@@ -230,7 +237,7 @@ export class TcApprovalCard extends TcElement {
   @property({ converter: onByDefault }) accessor shortcuts = true;
   /** Small label on the gray tray above the card, e.g. "Step 4 · gmail.send": text, or an element (cloned) */
   @property({ attribute: false }) accessor label: string | Element | undefined = undefined;
-  /** Where the buttons sit: on the gray tray below the card or inside the white card. Default: "tray" in the Standard look, "card" in the Clean look */
+  /** Where the buttons sit: on the gray tray below the card or inside the white card. Default: "card" */
   @property() accessor actions: "tray" | "card" | undefined = undefined;
   /** "Why you're seeing this": one line on what made the agent ask, e.g. the rule or threshold it met */
   @property() accessor why: string | undefined = undefined;
@@ -280,8 +287,20 @@ export class TcApprovalCard extends TcElement {
   @property({ attribute: false }) accessor stackLabels: Partial<ApprovalStackLabels> = {};
   /** The clock, epoch ms, for the requests' "6m ago" and a timed approval's countdown – unset, request times show the time of day and the card keeps its own */
   @property({ type: Number }) accessor now: number | undefined = undefined;
-  /** Locale for the requests' time of day */
+  /** Locale for the requests' time of day, and the counts and amounts */
   @property() accessor locale: string | undefined = undefined;
+  /** What approving touches: `{ groups: [{ label, count }], sample?, sampleOf?, noun?, adjustable? }` – the total goes on Approve and Deny */
+  @property({ attribute: false }) accessor blastRadius: ApprovalBlastRadius | undefined = undefined;
+  /** Whether it can be undone: a tag beside the risk badge and a line in the card */
+  @property() accessor reversibility: ApprovalReversibility | undefined = undefined;
+  /** The reversibility line's words, in place of the default for the kind */
+  @property({ attribute: "reversibility-note" }) accessor reversibilityNote: string | undefined = undefined;
+  /** A purchase the action makes, shown as a receipt: `{ merchant, items: [{ label, amount }], currency, total?, card? }` */
+  @property({ attribute: false }) accessor payment: ApprovalPayment | undefined = undefined;
+  /** Milliseconds between Approve and the action running: the row shows "Runs in 10s · Cancel", then tc-execute fires */
+  @property({ type: Number, attribute: "execute-in" }) accessor executeIn: number | undefined = undefined;
+  /** The words of the blast radius, reversibility, payment and delayed run, merged over defaultApprovalExtrasLabels */
+  @property({ attribute: false }) accessor extrasLabels: Partial<ApprovalExtrasLabels> = {};
 
   /** @internal */ @state() accessor always = false;
   /** @internal */ @state() accessor busy = false;
@@ -327,6 +346,16 @@ export class TcApprovalCard extends TcElement {
     say: (text) => (this.announce = text),
   }));
   private readonly stack = new ApprovalStack(this, this.uid);
+  private readonly delay = new ApprovalDelay(this, () => ({
+    active: this.status === "approved" && !this.requests,
+    ms: this.executeIn ?? 0,
+    now: this.now,
+    wall: () => this.wall(),
+    fire: () => {
+      this.announce = `${this.words.running}: ${this.heading}`;
+      this.emit("tc-execute", null);
+    },
+  }));
   private prevStatus: ApprovalStatus | undefined = undefined;
   private alive = false;
   private expired = false;
@@ -362,6 +391,23 @@ export class TcApprovalCard extends TcElement {
   private get argsEditable() {
     const a = this.args;
     return this.editableArgs && !!a && typeof a === "object" && !Array.isArray(a) && Object.keys(a).length > 0;
+  }
+
+  private get words(): ApprovalExtrasLabels {
+    return { ...defaultApprovalExtrasLabels, ...this.extrasLabels };
+  }
+  /** "Adjust scope": the page narrows it; unless it says otherwise, "Ask for changes" opens to say how */
+  private adjustScope() {
+    const b = this.blastRadius;
+    if (this.busy || !b || !this.emit<ApprovalScopeAdjust>("tc-scope-adjust", { groups: b.groups, total: blastTotal(b) }, { cancelable: true }) || !this.allowChanges) return;
+    this.noteText ||= this.words.narrowNote;
+    this.openNote(true);
+  }
+  /** Cancel before it runs: it never runs for this approval, and the request waits again */
+  private cancelRun() {
+    if (!this.emit<ApprovalRunCancel>("tc-cancel", { left: this.delay.left }, { cancelable: true })) return;
+    this.delay.stop();
+    this.setStatus("pending");
   }
 
   /** @internal */
@@ -598,7 +644,7 @@ export class TcApprovalCard extends TcElement {
         this.entering = false;
         this.failed = false;
         this.decidedAt = null;
-        this.announce = `${this.statusWord()}: ${this.heading}`;
+        this.announce = `${this.statusWord()}: ${this.heading}${status === "approved" && this.executeIn ? `. ${fill(this.words.runsInSr, { s: Math.ceil(this.executeIn / 1000) })}` : ""}`;
       }
     }
     // A fresh request gets the full time again
@@ -609,7 +655,7 @@ export class TcApprovalCard extends TcElement {
     }
     this.prevStatus = status;
 
-    const actions = this.actions ?? (this.resolvedLook === "clean" ? "card" : "tray");
+    const actions = this.actions ?? "card";
     const total = this.total;
     const describedBy = [this.ownDescribedBy, this.description ? `${this.uid}-desc` : null, this.why && !this.resolved && !this.requests ? `${this.uid}-why` : null, total && !this.resolved && !this.timerOff ? `${this.uid}-timer` : null].filter(Boolean).join(" ");
     this.setAttribute("aria-labelledby", this.resolved ? `${this.uid}-row` : `${this.uid}-title`);
@@ -762,7 +808,7 @@ export class TcApprovalCard extends TcElement {
             >${this.editLabel}</button>`
           : nothing}
         <button type="button" class="ui-ap__btn ui-ap__btn--quiet ui-ap__deny" aria-keyshortcuts="Escape" aria-disabled=${ifDefined(busy ? "true" : undefined)} @click=${() => this.deny("user")}>
-          ${this.denyLabel}${this.shortcuts ? html`<kbd class="ui-ap__kbd" aria-hidden="true">Esc</kbd>` : nothing}
+          ${this.denyLabel}${renderButtonTotal(this.blastRadius, this.words, this.locale)}${this.shortcuts ? html`<kbd class="ui-ap__kbd" aria-hidden="true">Esc</kbd>` : nothing}
         </button>
         <button
           type="button"
@@ -771,7 +817,7 @@ export class TcApprovalCard extends TcElement {
           aria-disabled=${ifDefined(busy ? "true" : undefined)}
           @click=${() => void this.approve()}
         >
-          ${this.argsEditable && this.argsEdited ? this.approveEditedLabel : this.approveLabel}${busy
+          ${this.argsEditable && this.argsEdited ? this.approveEditedLabel : this.approveLabel}${renderButtonTotal(this.blastRadius, this.words, this.locale)}${busy
             ? html`<svg class="ui-ap__spinner" viewBox="0 0 16 16" aria-hidden="true">${svg`<circle cx="8" cy="8" r="6"></circle>`}</svg>`
             : this.shortcuts
               ? confirmHint("ap", this.mod)
@@ -789,7 +835,10 @@ export class TcApprovalCard extends TcElement {
     const body = this.preview;
     const risk = this.risk;
     const agent = this.agent;
-    const clean = this.resolvedLook === "clean";
+    const words = this.words;
+    const blast = renderBlast(this.blastRadius, words, { id: `${id}-blast`, locale: this.locale, busy: this.busy, adjust: () => this.adjustScope() });
+    const pay = renderPayment(this.payment, words, this.locale);
+    const revNote = renderReversibilityNote(this.reversibility, this.reversibilityNote, words);
     const desc = this.description ? html`<span id=${ifDefined(leaving ? undefined : `${id}-desc`)}>${content(this.description)}</span>` : nothing;
     const head = cardHead({
       icon: this.icon ? svg`${this.icon.cloneNode(true)}` : shieldIcon,
@@ -797,9 +846,12 @@ export class TcApprovalCard extends TcElement {
       title: this.heading,
       id: leaving ? undefined : `${id}-title`,
       subtitle: agent ? html`<span class="ui-ap__agent">${[agent.name, agent.model].filter(Boolean).join(" · ")}</span>${desc === nothing ? nothing : " · "}${desc}` : desc,
-      aside: risk
-        ? html`<span class="ui-ap__risk" data-risk=${risk}><span class="ui-ap__risk-dot" aria-hidden="true"></span>${RISK_LABEL[risk]}<span class="ui-ap__risk-word"> risk</span></span>`
-        : nothing,
+      aside:
+        risk || this.reversibility
+          ? html`<span class="ui-ap__aside">${renderReversibility(this.reversibility, words)}${risk
+              ? html`<span class="ui-ap__risk" data-risk=${risk}><span class="ui-ap__risk-dot" aria-hidden="true"></span>${RISK_LABEL[risk]}<span class="ui-ap__risk-word"> risk</span></span>`
+              : nothing}</span>`
+          : nothing,
     });
     const why = this.why
       ? html`<div class="ui-ap__why">
@@ -810,10 +862,12 @@ export class TcApprovalCard extends TcElement {
     const diff = this.diff?.lines.length ? this.diff : undefined;
     const args = this.args;
     const preview =
-      body || details?.length || diff || args
+      body || details?.length || diff || args || blast !== nothing || pay !== nothing
         ? html`<div class="ui-ap__preview">
             ${body ? html`<div class="ui-ap__custom">${content(body)}</div>` : nothing}
+            ${blast}
             ${details?.length ? this.renderDetails(details, leaving) : nothing}
+            ${pay}
             ${diff ? renderApprovalDiff(diff, this.diffLabel) : nothing}
             ${args ? (this.argsEditable ? this.argsEditor.render(args, leaving) : renderApprovalArgs(args, this.argsLabel)) : nothing}
           </div>`
@@ -821,7 +875,7 @@ export class TcApprovalCard extends TcElement {
     const outcomes = renderConsequences(this.consequences, this.ifApproveLabel, this.ifDenyLabel);
     const evidence = renderEvidence(this.evidence, this.evidenceLabel, `${id}-evidence`, (ev, index) => this.emit<ApprovalEvidenceSelect>("tc-evidence-select", { evidence: ev, index }));
     // The white card holds the request's content; with none (no preview, no checkbox, buttons on the tray) it's left out
-    const hasBody = [why, preview, outcomes, evidence, alwaysBox].some((part) => part !== nothing) || actions === "card";
+    const hasBody = [revNote, why, preview, outcomes, evidence, alwaysBox].some((part) => part !== nothing) || actions === "card";
     return html`<div
       class="ui-ap__pending"
       data-leaving=${ifDefined(leaving ? "" : undefined)}
@@ -834,12 +888,11 @@ export class TcApprovalCard extends TcElement {
         if (this.entering) this.entering = false;
       }}
     >
-      ${clean ? nothing : head}
-      ${clean || hasBody
-        ? html`<div class="ui-ap__card">
-            ${clean ? head : nothing}
+      ${html`<div class="ui-ap__card">
+            ${head}
             ${hasBody
               ? html`<div class="ui-ap__body">
+                  ${revNote}
                   ${why}
                   ${preview}
                   ${outcomes}
@@ -848,8 +901,7 @@ export class TcApprovalCard extends TcElement {
                   ${actions === "card" ? foot : nothing}
                 </div>`
               : nothing}
-          </div>`
-        : nothing}
+          </div>`}
 
       ${actions === "tray" ? foot : nothing}
 
@@ -905,10 +957,12 @@ export class TcApprovalCard extends TcElement {
     const ended = this.grantEnded;
     const at = this.now ?? this.clockAt;
     const ticking = !!g?.until && !ended;
+    const run = this.delay.counting ? Math.ceil(this.delay.left / 1000) : 0;
     return html`<div
       class="ui-ap__card ui-ap__resolved"
       tabindex="-1"
       data-status=${status}
+      ?data-running=${!!run}
       ?data-expired=${ended}
       @focus=${() => (this.rowFocused = true)}
       @blur=${(e: FocusEvent) => {
@@ -929,6 +983,11 @@ export class TcApprovalCard extends TcElement {
         : this.decidedAt !== null
           ? html`<span class="ui-ap__row-time"> · ${ago(this.decidedAt, this.clockAt)}</span>`
           : nothing}</span>
+      ${run
+        ? html`<span class="ui-ap__row-status ui-ap__runs" aria-hidden="true">${fill(this.words.runsIn, { s: run })}</span>
+            <button type="button" class="ui-ap__btn ui-ap__btn--ghost ui-ap__cancel-run" @click=${() => this.cancelRun()}>${this.words.cancelRun}</button>
+            ${renderDrain(this.delay.left / (this.executeIn ?? 1))}`
+        : nothing}
       ${g && g.scope !== "once" && !ended ? html`<button type="button" class="ui-ap__btn ui-ap__btn--ghost ui-ap__revoke" @click=${() => this.revoke()}>${this.revokeLabel}</button>` : nothing}
       ${ticking ? renderDrain((g!.until! - at) / (g!.minutes * MINUTE)) : nothing}
     </div>`;
@@ -938,9 +997,9 @@ export class TcApprovalCard extends TcElement {
     const regions = html`<span class="ui-ap__sr" role="status" aria-live="polite">${this.announce}</span>
       <span class="ui-ap__sr" role="status" aria-live="polite">${this.warn}</span>`;
     if (this.requests) return html`${this.stack.render()}${regions}`;
-    const actions = this.actions ?? (this.resolvedLook === "clean" ? "card" : "tray");
-    // Clean puts the checkbox in the bottom row with the buttons when they sit inside the card
-    const alwaysInFoot = this.resolvedLook === "clean" && actions === "card";
+    const actions = this.actions ?? "card";
+    // The checkbox goes in the bottom row with the buttons when they sit inside the card
+    const alwaysInFoot = actions === "card";
     const offered = this.offered;
     const alwaysBox = this.scopes
       ? offered.length > 1
@@ -966,8 +1025,8 @@ export class TcApprovalCard extends TcElement {
   }
 
   static override css = /* css */ `
-/* Colors and motion as variables – override them on [data-ui="ap"]. The card sits on the gray tray (Standard, and Clean
-   with actions="tray"); Clean's default actions="card" drops the tray. */
+/* Colors and motion as variables – override them on [data-ui="ap"]. The card sits on the gray tray with
+   actions="tray"; the default actions="card" drops the tray. */
 [data-ui="ap"] {
   /* The shortcut chip's text inside the ink primary button */
   --tc-approval-card-primary-kbd-fg: light-dark(rgba(255, 255, 255, 0.72), rgba(25, 25, 27, 0.72));
@@ -1011,8 +1070,8 @@ export class TcApprovalCard extends TcElement {
 .ui-ap__body > :first-child {
   margin-top: 0;
 }
-/* Clean: the header is the card's first row, so the content starts right under it */
-:where([data-look="clean"], [data-look="clean"] *).ui-ap__card > .ui-ap__body {
+/* The header is the card's first row, so the content starts right under it */
+.ui-ap__card > .ui-ap__body {
   padding-top: 0;
 }
 .ui-ap__pending[data-leaving] {
@@ -1029,7 +1088,7 @@ export class TcApprovalCard extends TcElement {
 [data-ui="ap"][data-busy] .ui-ap__pending {
   pointer-events: none;
 }
-/* The risk badge: a status pill with its dot in both looks */
+/* The risk badge: a status pill with its dot */
 .ui-ap__risk {
   display: inline-flex;
   align-items: center;
@@ -1061,18 +1120,8 @@ export class TcApprovalCard extends TcElement {
   background: var(--tc-status-danger-bg);
   color: var(--tc-status-danger-fg);
 }
-/* Preview: custom content and key-value rows in one soft panel */
-:where([data-look="standard"], [data-look="standard"] *).ui-ap__preview {
-  display: grid;
-  gap: var(--tc-space-3);
-  margin-top: var(--tc-space-3-5);
-  padding: var(--tc-space-3);
-  border-radius: var(--tc-radius-lg);
-  background: var(--tc-fill-subtle);
-  box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default);
-}
 /* Preview: custom content and key-value rows, plain on the card under one hairline – no second gray panel */
-:where([data-look="clean"], [data-look="clean"] *).ui-ap__preview {
+.ui-ap__preview {
   display: grid;
   gap: var(--tc-space-3);
   margin-top: var(--tc-space-3-5);
@@ -1082,11 +1131,7 @@ export class TcApprovalCard extends TcElement {
 .ui-ap__custom {
   min-width: 0;
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-ap__custom + .ui-ap__details {
-  padding-top: var(--tc-space-3);
-  border-top: var(--tc-hairline) solid var(--tc-divider);
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-ap__custom + .ui-ap__details {
+.ui-ap__custom + .ui-ap__details {
   padding-top: var(--tc-space-0-5);
 }
 .ui-ap__details {
@@ -1188,16 +1233,14 @@ export class TcApprovalCard extends TcElement {
 }
 /* The leaving request is laid over the resolved row – below the label when there is one */
 [data-ui="ap"][data-label] .ui-ap__pending[data-leaving] { top: 30px; }
-/* actions="card": the buttons close the white card instead of sitting on the tray */
-:where([data-look="standard"], [data-look="standard"] *).ui-ap__body > .ui-ap__foot { min-height: 0; margin-top: var(--tc-space-3-5); padding: 0; }
 /* actions="card" (the default): one clean white card – no gray tray around it, the decision is its last row */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="ap"][data-actions="card"] { padding: 0; border-radius: var(--tc-card-radius); background: transparent; }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="ap"][data-actions="card"] .ui-ap__card { background: var(--tc-surface-raised); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="ap"][data-actions="card"] .ui-ap__pending[data-leaving] { top: 0; left: 0; right: 0; }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="ap"][data-actions="card"][data-label] .ui-ap__pending[data-leaving] { top: 26px; }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="ap"][data-actions="card"] .ui-ap__label { padding-left: var(--tc-space-0-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ap__body > .ui-ap__foot { min-height: 0; margin-top: var(--tc-space-4); padding: var(--tc-space-3-5) 0 0; border-top: var(--tc-hairline) solid var(--tc-divider); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ap__body > .ui-ap__foot .ui-ap__always { margin-top: 0; }
+[data-ui="ap"][data-actions="card"] { padding: 0; border-radius: var(--tc-card-radius); background: transparent; }
+[data-ui="ap"][data-actions="card"] .ui-ap__card { background: var(--tc-surface-raised); }
+[data-ui="ap"][data-actions="card"] .ui-ap__pending[data-leaving] { top: 0; left: 0; right: 0; }
+[data-ui="ap"][data-actions="card"][data-label] .ui-ap__pending[data-leaving] { top: 26px; }
+[data-ui="ap"][data-actions="card"] .ui-ap__label { padding-left: var(--tc-space-0-5); }
+.ui-ap__body > .ui-ap__foot { min-height: 0; margin-top: var(--tc-space-4); padding: var(--tc-space-3-5) 0 0; border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-ap__body > .ui-ap__foot .ui-ap__always { margin-top: 0; }
 /* The tray below the card: countdown on the left, buttons on the right */
 .ui-ap__foot {
   display: flex;
@@ -1250,244 +1293,7 @@ export class TcApprovalCard extends TcElement {
   gap: var(--tc-space-1);
   margin-left: auto;
 }
-/* Buttons: the control pattern, primary/secondary/ghost exactly like Button */
-.ui-ap__btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--tc-space-2);
-  height: var(--tc-control-h-md);
-  padding: 0 var(--tc-control-px-md);
-  border: 0;
-  border-radius: var(--tc-control-radius-md);
-  font: inherit;
-  font-size: var(--tc-control-font-size);
-  font-weight: var(--tc-control-font-weight);
-  line-height: var(--tc-line-height-none);
-  white-space: nowrap;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard), transform var(--tc-duration-fast) var(--tc-ease-move), opacity var(--tc-duration-fast) var(--tc-ease-standard);
-}
-.ui-ap__btn:active {
-  transform: scale(0.97);
-}
-.ui-ap__btn:focus-visible {
-  outline: var(--tc-focus-outline);
-  outline-offset: var(--tc-focus-ring-offset);
-}
-.ui-ap__btn--primary {
-  padding-right: var(--tc-space-2);
-  background: var(--tc-action-primary-bg);
-  color: var(--tc-action-primary-fg);
-  box-shadow: var(--tc-action-primary-shadow);
-}
-.ui-ap__btn--primary:hover {
-  background: var(--tc-action-primary-bg-hover);
-}
-.ui-ap__btn--primary:active {
-  background: var(--tc-action-primary-bg-active);
-}
-/* Deny – Standard: quiet on the tray, a soft fill on hover; Clean: the secondary button */
-.ui-ap__btn--quiet {
-  padding-right: var(--tc-space-2);
-  background: transparent;
-  color: var(--tc-text-primary);
-}
-.ui-ap__btn--quiet:hover {
-  background: var(--tc-action-ghost-bg-hover);
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-ap__btn--quiet {
-  background: var(--tc-action-secondary-bg);
-  color: var(--tc-action-secondary-fg);
-  box-shadow: var(--tc-action-secondary-shadow);
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-ap__btn--quiet:hover {
-  background: var(--tc-action-secondary-bg);
-  box-shadow: var(--tc-action-secondary-shadow-hover);
-}
-.ui-ap__btn--ghost {
-  background: transparent;
-  color: var(--tc-action-ghost-fg);
-}
-.ui-ap__btn--ghost:hover {
-  background: var(--tc-action-ghost-bg-hover);
-  color: var(--tc-text-primary);
-}
-/* "Stop": a small ghost button next to the countdown */
-.ui-ap__stop {
-  height: var(--tc-control-h-sm);
-  padding: 0 var(--tc-space-1-5);
-  border-radius: var(--tc-control-radius-sm);
-  font-size: var(--tc-font-size-sm);
-}
-[data-ui="ap"][data-busy] .ui-ap__btn:not(.ui-ap__approve),
-[data-ui="ap"][data-busy] .ui-ap__always {
-  opacity: 0.5;
-}
-[data-ui="ap"][data-busy] .ui-ap__approve {
-  cursor: progress;
-}
-.ui-ap__kbd {
-  display: inline-grid;
-  place-items: center;
-  min-width: var(--tc-kbd-h);
-  height: var(--tc-kbd-h);
-  padding: 0 var(--tc-kbd-px);
-  border-radius: var(--tc-kbd-radius);
-  background: var(--tc-kbd-bg);
-  box-shadow: var(--tc-kbd-shadow);
-  color: var(--tc-kbd-fg);
-  font: inherit;
-  font-size: var(--tc-kbd-font-size);
-  font-weight: var(--tc-kbd-font-weight);
-  line-height: var(--tc-line-height-none);
-}
-.ui-ap__btn--primary .ui-ap__kbd {
-  background: var(--tc-kbd-on-inverse-bg);
-  box-shadow: none;
-  color: var(--tc-approval-card-primary-kbd-fg);
-}
-.ui-ap__spinner {
-  width: 20px;
-  height: 14px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-dasharray: 26 38;
-  transform-origin: 50% 50%;
-  animation: ui-ap-spin var(--tc-approval-card-spin) linear infinite;
-}
-/* ---------- Resolved row ---------- */
-.ui-ap__resolved {
-  display: flex;
-  align-items: center;
-  gap: var(--tc-space-2-5);
-  min-height: 48px;
-  padding: var(--tc-space-3) var(--tc-space-3-5);
-  animation: ui-ap-in var(--tc-duration-slower) var(--tc-ease-move) var(--tc-duration-quick) both;
-}
-.ui-ap__resolved:focus-visible {
-  outline: var(--tc-focus-outline);
-  outline-offset: calc(-1 * var(--tc-focus-ring-width));
-}
-.ui-ap__mark {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: var(--tc-status-success-bg);
-  color: var(--tc-status-success-fg);
-  animation: ui-ap-pop var(--tc-duration-slower) var(--tc-ease-move) var(--tc-duration-fast) both;
-}
-.ui-ap__resolved[data-status="denied"] .ui-ap__mark {
-  background: var(--tc-fill-default);
-  color: var(--tc-text-muted);
-}
-.ui-ap__mark svg {
-  width: 14px;
-  height: 14px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.9;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.ui-ap__mark path {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: ui-ap-draw var(--tc-duration-slower) var(--tc-ease-move) var(--tc-duration-slow) forwards;
-}
-.ui-ap__row-title {
-  flex: 1 1 auto;
-  min-width: 0;
-  overflow: hidden;
-  color: var(--tc-text-primary);
-  font-size: var(--tc-font-size-md);
-  font-weight: var(--tc-font-weight-medium);
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-.ui-ap__row-status {
-  flex: none;
-  color: var(--tc-text-muted);
-  white-space: nowrap;
-}
-.ui-ap__sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-  border: 0;
-}
-/* Narrow cards: buttons share the full width, the hints go */
-@container (max-width: 400px) {
-  .ui-ap__actions {
-    flex: 1 1 100%;
-    margin-left: 0;
-  }
-  .ui-ap__foot {
-    padding-left: var(--tc-space-0-5);
-  }
-  .ui-ap__timer {
-    padding-left: var(--tc-space-2);
-  }
-  .ui-ap__actions .ui-ap__btn {
-    flex: 1 1 0;
-    min-width: 0;
-    padding: 0 var(--tc-space-2-5);
-  }
-  .ui-ap__kbd {
-    display: none;
-  }
-}
-@container (max-width: 340px) {
-  .ui-ap__body { padding: var(--tc-space-3-5); }
-  .ui-ap__risk-word { display: none; }
-  .ui-ap__row-time { display: none; }
-  .ui-ap__details { column-gap: var(--tc-space-3); }
-}
-/* Touch screens have no shortcuts */
-@media (hover: none) {
-  .ui-ap__kbd { display: none; }
-}
-@keyframes ui-ap-out {
-  to { opacity: 0; transform: translateY(-6px) scale(0.985); filter: blur(2px); }
-}
-@keyframes ui-ap-in {
-  from { opacity: 0; transform: translateY(4px); filter: blur(2px); }
-  to { opacity: 1; transform: none; filter: none; }
-}
-@keyframes ui-ap-pop {
-  from { opacity: 0; transform: scale(0.5); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes ui-ap-draw {
-  to { stroke-dashoffset: 0; }
-}
-@keyframes ui-ap-spin {
-  to { transform: rotate(360deg); }
-}
-@media (prefers-reduced-motion: reduce) {
-  [data-ui="ap"],
-  [data-ui="ap"] *,
-  [data-ui="ap"] *::before,
-  [data-ui="ap"] *::after {
-    animation-duration: 1ms !important;
-    animation-delay: 0ms !important;
-    transition-duration: 1ms !important;
-  }
-  .ui-ap__spinner { animation: ui-ap-spin var(--tc-duration-shimmer) linear infinite !important; }
-  .ui-ap__mark path { stroke-dashoffset: 0; }
-}
-` + approvalPartsCss + approvalStackCss;
+` + approvalCardTailCss + approvalExtrasCss + approvalPartsCss + approvalStackCss;
 }
 
 if (!customElements.get("tc-approval-card")) customElements.define("tc-approval-card", TcApprovalCard);

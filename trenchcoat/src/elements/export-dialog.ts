@@ -16,7 +16,7 @@ import { ModalController } from "./internal/modal";
  *   · "failed" – what went wrong (`error`), Retry (tc-export again) and Close
  * Each change of status is announced and moves focus to its main button. It's a native modal: the page behind is
  * inert, Escape, Close or a click outside close it, and focus goes back to what opened it. `open`, `format`, `rows`,
- * `selectedColumns` and `emailMe` are the page's to own. The panel is a card in both looks.
+ * `selectedColumns` and `emailMe` are the page's to own. The panel is a card.
  *
  *   <tc-export-dialog open .counts=${{ selected: 12, filtered: 340, all: 12480 }} .columns=${columns}></tc-export-dialog>
  */

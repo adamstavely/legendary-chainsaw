@@ -76,14 +76,6 @@
      "default": "{}",
      "description": "The words, merged over defaultCopyPageLabels",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -131,31 +123,19 @@
    "cssProperties": [
     {
      "name": "--tc-cpm-menu-w",
-     "value": "264px",
-     "looks": [
-      "both"
-     ]
+     "value": "264px"
     },
     {
      "name": "--tc-cpm-dialog-w",
-     "value": "720px",
-     "looks": [
-      "both"
-     ]
+     "value": "720px"
     },
     {
      "name": "--tc-cpm-dialog-h",
-     "value": "70vh",
-     "looks": [
-      "both"
-     ]
+     "value": "70vh"
     },
     {
      "name": "--tc-cpm-icon",
-     "value": "15px",
-     "looks": [
-      "both"
-     ]
+     "value": "15px"
     }
    ],
    "tokens": [
@@ -549,7 +529,7 @@
   "windowed": false
  },
  "size": {
-  "min": 28505,
-  "gzip": 9449
+  "min": 27001,
+  "gzip": 9076
  }
 }

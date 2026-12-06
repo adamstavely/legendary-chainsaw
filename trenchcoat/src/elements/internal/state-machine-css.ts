@@ -1,5 +1,5 @@
 /*
- * <tc-state-machine>'s styles, kept apart so the element stays inside its size budget. One look: a white card with the header as
+ * <tc-state-machine>'s styles, kept apart so the element stays inside its size budget. A white card with the header as
  * its first row; states as boxes over an SVG of the arrows. The stage keeps its size and scrolls sideways when the card is narrower.
  */
 export const stateMachineCss = /* css */ `

@@ -1,7 +1,7 @@
 /*
  * <tc-priority-list> in real browsers: rows with priority, health, momentum, coverage, open and work, the health
  * filters, grouping by priority, the row keyboard, controlled use, narrow layouts, the React wrapper and axe in both
- * looks and both themes.
+ * themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -42,27 +42,25 @@ const said = (el: Element) => {
 };
 const ids = (el: Element) => [...el.querySelectorAll<HTMLElement>("[data-row]")].map((r) => r.dataset.row);
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
-const make = (look: "standard" | "clean" = "standard", extra: Partial<TcPriorityList> = {}) =>
-  fixture<TcPriorityList>(html`<tc-priority-list look=${look} description="This quarter." .items=${ITEMS} .grouped=${extra.grouped ?? false} .filter=${extra.filter ?? "all"}></tc-priority-list>`);
+const make = (extra: Partial<TcPriorityList> = {}) =>
+  fixture<TcPriorityList>(html`<tc-priority-list description="This quarter." .items=${ITEMS} .grouped=${extra.grouped ?? false} .filter=${extra.filter ?? "all"}></tc-priority-list>`);
 
 describe("tc-priority-list", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: one row per item in order, one tab stop, each reading the whole row`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("prl");
-      expect(el.dataset.look).toBe(look);
-      expect(ids(el)).toEqual(["climate", "neuro", "carbon", "edge"]);
-      expect(el.querySelectorAll('[data-row][tabindex="0"]')).toHaveLength(1);
-      const text = row(el, "climate").textContent!.replace(/\s+/g, " ");
-      expect(text).toContain("Priority 2, High.");
-      expect(text).toContain("Arjun Mehta · Climate");
-      expect(text).toContain("At risk");
-      expect(text).toContain("Momentum down 14%");
-      expect(text).toContain("Coverage 33%");
-      expect(text).toContain("5 gaps");
-      expect(text).toContain("3 work items");
-    });
-  }
+  test(`one row per item in order, one tab stop, each reading the whole row`, async () => {
+    const el = await make();
+    expect(el.dataset.ui).toBe("prl");
+    expect(el.dataset.tc).toBe("");
+    expect(ids(el)).toEqual(["climate", "neuro", "carbon", "edge"]);
+    expect(el.querySelectorAll('[data-row][tabindex="0"]')).toHaveLength(1);
+    const text = row(el, "climate").textContent!.replace(/\s+/g, " ");
+    expect(text).toContain("Priority 2, High.");
+    expect(text).toContain("Arjun Mehta · Climate");
+    expect(text).toContain("At risk");
+    expect(text).toContain("Momentum down 14%");
+    expect(text).toContain("Coverage 33%");
+    expect(text).toContain("5 gaps");
+    expect(text).toContain("3 work items");
+  });
 
   test("momentum: a line when there's a trend, the change's direction and tone; coverage low below the threshold; open pill wording", async () => {
     const el = await make();
@@ -133,7 +131,7 @@ describe("tc-priority-list", () => {
   });
 
   test("grouped: rows under a header per priority, in priority order, each counting what's at risk", async () => {
-    const el = await make("standard", { grouped: true });
+    const el = await make({ grouped: true });
     const heads = [...el.querySelectorAll(".ui-prl__group-head")].map((h) => h.textContent!.replace(/\s+/g, " ").trim());
     expect(heads).toEqual(["1 Top priority 2 1 at risk", "2 High 1 1 at risk", "4 Watching 1"]);
     expect(ids(el)).toEqual(["neuro", "carbon", "climate", "edge"]);
@@ -144,7 +142,7 @@ describe("tc-priority-list", () => {
   });
 
   test("keyboard: ↑ ↓ Home End move one tab stop across groups; Enter or a click fires tc-open", async () => {
-    const el = await make("standard", { grouped: true });
+    const el = await make({ grouped: true });
     const opened: string[] = [];
     el.addEventListener("tc-open", (e) => opened.push((e as CustomEvent<PriorityOpen>).detail.id));
     row(el, "neuro").focus();
@@ -162,7 +160,7 @@ describe("tc-priority-list", () => {
   });
 
   test("controlled: preventDefault() keeps the filter; a filter whose health is gone resets to all; empty text", async () => {
-    const el = await make("standard", { filter: "watch" });
+    const el = await make({ filter: "watch" });
     el.addEventListener("tc-filter-change", (e) => e.preventDefault());
     expect(ids(el)).toEqual(["edge"]);
     el.querySelector<HTMLButtonElement>('[data-filter="at-risk"]')!.click();
@@ -330,21 +328,19 @@ describe("tc-priority-list", () => {
   for (const width of [300, 400, 600]) {
     test(`at ${width}px the name keeps at least 140px, with or without figures; the rest folds away instead`, async () => {
       for (const figures of [[], FIGURES]) {
-        for (const look of ["standard", "clean"] as const) {
-          const wrap = await fixture(html`<div style=${`width: ${width}px`}><tc-priority-list look=${look} .items=${[...ITEMS, ...CENTRES]} .figures=${figures}></tc-priority-list></div>`);
-          const el = wrap.querySelector("tc-priority-list")!;
-          await settle();
-          for (const id of ["climate", "energy"]) {
-            const who = row(el, id).querySelector(".ui-prl__who")!.getBoundingClientRect();
-            expect(who.width, `${id}, ${look}, ${figures.length} figures`).toBeGreaterThanOrEqual(140);
-            expect(row(el, id).querySelector(".ui-prl__name")!.getBoundingClientRect().width).toBeGreaterThan(0);
-          }
-          // The headings still line up with the rows
-          const name = el.querySelector(".ui-prl__col--name")!.getBoundingClientRect();
-          expect(name.left).toBeCloseTo(row(el, "climate").querySelector(".ui-prl__cell--badge")!.getBoundingClientRect().left, 0);
-          expect(el.scrollWidth).toBeLessThanOrEqual(el.clientWidth + 1);
-          wrap.remove();
+        const wrap = await fixture(html`<div style=${`width: ${width}px`}><tc-priority-list .items=${[...ITEMS, ...CENTRES]} .figures=${figures}></tc-priority-list></div>`);
+        const el = wrap.querySelector("tc-priority-list")!;
+        await settle();
+        for (const id of ["climate", "energy"]) {
+          const who = row(el, id).querySelector(".ui-prl__who")!.getBoundingClientRect();
+          expect(who.width, `${id}, clean, ${figures.length} figures`).toBeGreaterThanOrEqual(140);
+          expect(row(el, id).querySelector(".ui-prl__name")!.getBoundingClientRect().width).toBeGreaterThan(0);
         }
+        // The headings still line up with the rows
+        const name = el.querySelector(".ui-prl__col--name")!.getBoundingClientRect();
+        expect(name.left).toBeCloseTo(row(el, "climate").querySelector(".ui-prl__cell--badge")!.getBoundingClientRect().left, 0);
+        expect(el.scrollWidth).toBeLessThanOrEqual(el.clientWidth + 1);
+        wrap.remove();
       }
     });
   }
@@ -566,10 +562,10 @@ describe("tc-priority-list", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-priority-list description="This quarter." .items=${ITEMS}></tc-priority-list>
-        <tc-priority-list look="clean" grouped .items=${ITEMS}></tc-priority-list>
+        <tc-priority-list grouped .items=${ITEMS}></tc-priority-list>
         <tc-priority-list heading="Centres" grouped .items=${[...ITEMS, ...CENTRES]} .figures=${FIGURES}></tc-priority-list>
       </div>`);
       await finish(wrap);

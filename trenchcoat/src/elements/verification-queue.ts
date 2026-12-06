@@ -8,7 +8,6 @@ import { TcElement } from "./internal/base";
 import { sourceSwatch } from "./internal/source-line";
 import { cardHead } from "./internal/card-head";
 import { FocusRescueController, RowWindowController, ToolbarController } from "./internal/controllers";
-import type { Look } from "./internal/look";
 import "./validity-badge";
 import { safeUrl } from "./internal/safe-url";
 
@@ -27,7 +26,7 @@ import { safeUrl } from "./internal/safe-url";
  *
  * Every mark fires a cancelable `tc-claims-change` with the whole list (preventDefault() to own `claims`), then
  * `tc-review`. Export fires `tc-export` only once the gate is open: no more than `allowUnreviewed` claims left to
- * review. Standard sits in a gray tray with a white card; Clean is one white card.
+ * review. One white card.
  *
  * A source type can have its own verdicts (`verdicts`): a transcript claim might be "Verified against recording",
  * "Transcript may be inaccurate" or "Dismiss". Each counts under one of the four statuses, so the progress, the
@@ -103,8 +102,8 @@ let instances = 0;
 
 /* ---------- Status glyphs: a different shape for each, so they read without colour ---------- */
 
-const glyph = (status: VerificationStatus, look: Look) => {
-  const w = look === "clean" ? 1.2 : 1.5;
+const glyph = (status: VerificationStatus) => {
+  const w = 1.2;
   const cut = (d: string) => svg`<path d=${d} class="ui-vq__cut" stroke-width=${w + 0.1} stroke-linecap="round" stroke-linejoin="round" fill="none"></path>`;
   const inner =
     status === "pending" ? svg`<circle cx="8" cy="8" r="5.6" fill="none" stroke="currentColor" stroke-width=${w} stroke-dasharray="2.2 2"></circle>`
@@ -114,14 +113,10 @@ const glyph = (status: VerificationStatus, look: Look) => {
     : svg`<circle cx="8" cy="8" r="5.8" fill="none" stroke="currentColor" stroke-width=${w}></circle><path d="M5.4 8h5.2" stroke="currentColor" stroke-width=${w} stroke-linecap="round"></path>`;
   return html`<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">${inner}</svg>`;
 };
-const exportIcon = (look: Look) =>
-  look === "clean"
-    ? html`<svg viewBox="0 0 16 16" class="ui-vq__icon" aria-hidden="true">${svg`<path d="M8 2.75v7M5.25 5.5 8 2.75l2.75 2.75M3.25 9.5v2.25c0 .83.67 1.5 1.5 1.5h6.5c.83 0 1.5-.67 1.5-1.5V9.5"></path>`}</svg>`
-    : html`<svg viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true">${svg`<path d="M6 1.75v5.5M3.75 4 6 1.75 8.25 4M2 7.5v1.75c0 .55.45 1 1 1h6c.55 0 1-.45 1-1V7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>`}</svg>`;
-const lockIcon = (look: Look) =>
-  look === "clean"
-    ? html`<svg viewBox="0 0 16 16" class="ui-vq__icon" aria-hidden="true">${svg`<path d="M4.75 7.25h6.5c.55 0 1 .45 1 1v4c0 .55-.45 1-1 1h-6.5c-.55 0-1-.45-1-1v-4c0-.55.45-1 1-1ZM5.75 7.25V5.5a2.25 2.25 0 0 1 4.5 0v1.75"></path>`}</svg>`
-    : html`<svg viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true">${svg`<path d="M3 5.25h6c.41 0 .75.34.75.75v3.25c0 .41-.34.75-.75.75H3a.75.75 0 0 1-.75-.75V6c0-.41.34-.75.75-.75ZM4 5.25V3.75a2 2 0 1 1 4 0v1.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>`}</svg>`;
+const exportIcon = () =>
+  html`<svg viewBox="0 0 16 16" class="ui-vq__icon" aria-hidden="true">${svg`<path d="M8 2.75v7M5.25 5.5 8 2.75l2.75 2.75M3.25 9.5v2.25c0 .83.67 1.5 1.5 1.5h6.5c.83 0 1.5-.67 1.5-1.5V9.5"></path>`}</svg>`;
+const lockIcon = () =>
+  html`<svg viewBox="0 0 16 16" class="ui-vq__icon" aria-hidden="true">${svg`<path d="M4.75 7.25h6.5c.55 0 1 .45 1 1v4c0 .55-.45 1-1 1h-6.5c-.55 0-1-.45-1-1v-4c0-.55.45-1 1-1ZM5.75 7.25V5.5a2.25 2.25 0 0 1 4.5 0v1.75"></path>`}</svg>`;
 
 const statusOf = (c: VerificationClaim): VerificationStatus => c.status ?? "pending";
 
@@ -380,7 +375,7 @@ export class TcVerificationQueue extends TcElement {
     const counts = this.counts;
     const reviewed = total - counts.pending;
     const pct = total ? Math.round((reviewed / total) * 100) : 0;
-    // The header (.tc-head): on the tray in Standard, the card's first row in Clean; under the title, how many are
+    // The header (.tc-head): the card's first row; under the title, how many are
     // reviewed, as a bar coloured by verdict and in words
     return cardHead({
       icon: headIcon,
@@ -408,7 +403,7 @@ export class TcVerificationQueue extends TcElement {
     )}</div>`;
   }
 
-  private row(c: VerificationClaim, i: number, look: Look, top?: number) {
+  private row(c: VerificationClaim, i: number, top?: number) {
     const status = statusOf(c);
     const selected = this.active === c.id;
     return html`<div
@@ -428,7 +423,7 @@ export class TcVerificationQueue extends TcElement {
         this.focusRow = c.id;
       }}
     >
-      <span class="ui-vq__status" data-status=${status}>${glyph(status, look)}</span>
+      <span class="ui-vq__status" data-status=${status}>${glyph(status)}</span>
       <span class="ui-vq__text">${c.text.trim()}</span>
       ${c.origin ? html`<span class="ui-vq__origin">${c.origin}</span>` : nothing}
       ${c.source ? html`<span class="ui-vq__src" data-source=${c.source} title=${this.sourceLabels[c.source] ?? DEFAULT_SOURCE_LABELS[c.source]}>${sourceSwatch(c.source, "ui-vq__swatch")}</span>` : nothing}
@@ -436,10 +431,10 @@ export class TcVerificationQueue extends TcElement {
     </div>`;
   }
 
-  private rows(look: Look) {
+  private rows() {
     const win = this.win;
     const shown = this.shown;
-    if (!win.virtual) return repeat(shown, (c) => c.id, (c, i) => this.row(c, i, look));
+    if (!win.virtual) return repeat(shown, (c) => c.id, (c, i) => this.row(c, i));
     // Two spacers that stay in place, the window between them; the active row stays rendered (out of the flow,
     // where it would be) while it's outside the window, so it keeps focus
     const a = this.active ? (this.shownIndex.get(this.active) ?? -1) : -1;
@@ -447,7 +442,7 @@ export class TcVerificationQueue extends TcElement {
     const h = win.rowHeight;
     const idx = [...kept, ...Array.from({ length: win.end - win.start }, (_, k) => win.start + k)].sort((x, y) => x - y);
     return html`<div class="ui-vq__spacer" aria-hidden="true" style=${styleMap({ height: `${win.start * h}px` })}></div>
-      ${repeat(idx, (n) => shown[n].id, (n) => this.row(shown[n], n, look, n < win.start || n >= win.end ? n * h : undefined))}
+      ${repeat(idx, (n) => shown[n].id, (n) => this.row(shown[n], n, n < win.start || n >= win.end ? n * h : undefined))}
       <div class="ui-vq__spacer" aria-hidden="true" style=${styleMap({ height: `${(shown.length - win.end) * h}px` })}></div>`;
   }
 
@@ -460,7 +455,7 @@ export class TcVerificationQueue extends TcElement {
     return html`<p class="ui-vq__empty">${text}</p>`;
   }
 
-  private detail(look: Look): TemplateResult | typeof nothing {
+  private detail(): TemplateResult | typeof nothing {
     const c = this.active ? this.claims.find((x) => x.id === this.active) : null;
     if (!c) return nothing;
     const status = statusOf(c);
@@ -474,7 +469,7 @@ export class TcVerificationQueue extends TcElement {
         ${c.source ? html`<span class="ui-vq__type" data-source=${c.source}>${sourceSwatch(c.source, "ui-vq__type-swatch")}${typeLabel}${c.recognition !== undefined ? html`<span class="ui-vq__recog">${Math.round(c.recognition * 100)}%</span>` : nothing}</span>` : nothing}
         ${c.confidence !== undefined ? html`<span class="ui-vq__meta-text">${Math.round(c.confidence * 100)}% confidence</span>` : nothing}
         ${c.origin ? html`<span class="ui-vq__meta-text"><span class="ui-vq__dot">·</span> ${c.origin}</span>` : nothing}
-        <span class="ui-vq__now" data-status=${status}>${glyph(status, look)}${this.markLabel(c)}</span>
+        <span class="ui-vq__now" data-status=${status}>${glyph(status)}${this.markLabel(c)}</span>
       </div>
       <p class="ui-vq__claim">${c.text.trim()}</p>
       ${c.note ? html`<p class="ui-vq__note">${c.note}</p>` : nothing}
@@ -486,7 +481,6 @@ export class TcVerificationQueue extends TcElement {
                 ${s.validity
                   ? html`<tc-validity-badge
                       hide-age
-                      .look=${look}
                       .observed=${s.validity.observed}
                       .profile=${s.validity.profile ?? "standard"}
                       .band=${s.validity.band}
@@ -514,13 +508,13 @@ export class TcVerificationQueue extends TcElement {
             aria-pressed=${pressed ? "true" : "false"}
             aria-keyshortcuts=${ifDefined(key)}
             @click=${() => (pressed ? this.mark(c.id, "pending", "toolbar") : this.mark(c.id, o.status, "toolbar", o.own ? o : undefined))}
-          ><span class="ui-vq__mark-glyph" data-status=${o.status}>${glyph(o.status, look)}</span>${o.label}${key ? html`<kbd class="ui-vq__kbd" aria-hidden="true">${key}</kbd>` : nothing}</button>`;
+          ><span class="ui-vq__mark-glyph" data-status=${o.status}>${glyph(o.status)}</span>${o.label}${key ? html`<kbd class="ui-vq__kbd" aria-hidden="true">${key}</kbd>` : nothing}</button>`;
         })}
       </div>
     </section>`;
   }
 
-  private foot(look: Look) {
+  private foot() {
     const counts = this.counts;
     const ready = this.exportReady;
     const left = Math.max(0, counts.pending - this.allowUnreviewed);
@@ -534,18 +528,16 @@ export class TcVerificationQueue extends TcElement {
           : `All reviewed${summary.length ? ` – ${summary.join(", ")}` : ""}`
         : `Review ${left} more ${left === 1 ? "claim" : "claims"} to export`;
     return html`<div class="ui-vq__foot" ?data-ready=${ready}>
-      <span class="ui-vq__gate" id=${gateId}>${ready ? nothing : html`<span class="ui-vq__lock">${lockIcon(look)}</span>`}<span class="ui-vq__gate-text">${message}</span></span>
-      <button type="button" class="ui-vq__export" aria-disabled=${ready ? "false" : "true"} aria-describedby=${gateId} @click=${() => this.exportNow()}>${exportIcon(look)}${this.exportLabel}</button>
+      <span class="ui-vq__gate" id=${gateId}>${ready ? nothing : html`<span class="ui-vq__lock">${lockIcon()}</span>`}<span class="ui-vq__gate-text">${message}</span></span>
+      <button type="button" class="ui-vq__export" aria-disabled=${ready ? "false" : "true"} aria-describedby=${gateId} @click=${() => this.exportNow()}>${exportIcon()}${this.exportLabel}</button>
     </div>`;
   }
 
   protected override render() {
-    const look = this.resolvedLook;
-    const clean = look === "clean";
     const shown = this.shown;
     return html`
       ${this.head()}
-      <div class=${clean ? "ui-vq__body" : "ui-vq__card"}>
+      <div class="ui-vq__body">
         ${this.filters()}
         ${shown.length
           ? html`<div
@@ -553,11 +545,11 @@ export class TcVerificationQueue extends TcElement {
               role="listbox"
               aria-label=${`Claims – ${FILTER_LABELS[this.filter].toLowerCase()}`}
               @keydown=${this.onListKey}
-            >${this.rows(look)}</div>`
+            >${this.rows()}</div>`
           : this.empty()}
-        ${this.detail(look)}
+        ${this.detail()}
       </div>
-      ${this.foot(look)}
+      ${this.foot()}
       <span class="tc-sr-only" role="status">${this.said}</span>
     `;
   }
@@ -576,8 +568,7 @@ export class TcVerificationQueue extends TcElement {
   text-align: left;
   -webkit-font-smoothing: antialiased;
 }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="vq"] { padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="vq"] { overflow: hidden; border-radius: var(--tc-radius-lg); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); font-weight: var(--tc-font-weight-regular); }
+[data-ui="vq"] { overflow: hidden; border-radius: var(--tc-radius-lg); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); font-weight: var(--tc-font-weight-regular); }
 [data-ui="vq"] *, [data-ui="vq"] *::before, [data-ui="vq"] *::after { box-sizing: border-box; }
 :where([data-ui="vq"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 [data-ui="vq"] :is(button, a, [role="option"]):focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
@@ -603,18 +594,15 @@ export class TcVerificationQueue extends TcElement {
 :is(.ui-vq__swatch, .ui-vq__type-swatch) [data-line="wavy"] { stroke-width: 1.5; stroke-linecap: round; }
 /* The glyphs' marks are cut out in the colour of the surface under them */
 .ui-vq__cut { stroke: var(--tc-surface-raised); }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="vq"] .ui-vq__cut { stroke: var(--tc-surface-on-tray); }
 
 /* ----- The header's line under the title: the progress bar and how many are reviewed ----- */
 .ui-vq__reviewed { display: flex; align-items: center; gap: var(--tc-space-2-5); }
 .ui-vq__progress-text { flex: none; font-variant-numeric: tabular-nums; white-space: nowrap; }
-:where([data-look="clean"], [data-look="clean"] *).ui-vq__body { border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-vq__body { border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-vq__progress { flex: 1; display: flex; gap: var(--tc-space-0-5); height: 4px; overflow: hidden; border-radius: var(--tc-radius-full); background: var(--tc-fill-default); }
 .ui-vq__progress-part { flex: 0 1 0; min-width: 2px; background: var(--tc-verification-queue-fg); transition: flex-grow var(--tc-duration-slow) var(--tc-ease-move); }
 .ui-vq__progress-rest { flex: 0 1 0; }
 
-/* ----- The card ----- */
-:where([data-look="standard"], [data-look="standard"] *).ui-vq__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-vq__filters { display: flex; gap: var(--tc-space-1); padding: var(--tc-space-2) var(--tc-space-2-5); border-bottom: var(--tc-hairline) solid var(--tc-divider); }
 .ui-vq__filter { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); height: var(--tc-control-h-sm); padding: 0 var(--tc-control-px-sm); border-radius: var(--tc-control-radius-sm); font-size: var(--tc-control-font-size); font-weight: var(--tc-control-font-weight); color: var(--tc-action-ghost-fg); white-space: nowrap; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-vq__filter:hover { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary); }
@@ -639,7 +627,6 @@ export class TcVerificationQueue extends TcElement {
 
 /* ----- The claim you're on ----- */
 .ui-vq__detail { padding: var(--tc-space-3) var(--tc-space-4) var(--tc-space-3-5); border-top: var(--tc-hairline) solid var(--tc-divider); }
-:where([data-look="standard"], [data-look="standard"] *).ui-vq__detail { background: var(--tc-surface-well); }
 .ui-vq__dt-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-1) var(--tc-space-2); min-height: 22px; font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); }
 .ui-vq__type { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); height: var(--tc-pill-h); padding: 0 var(--tc-pill-px); border-radius: var(--tc-pill-radius); background: var(--tc-verification-queue-src-bg); font-size: var(--tc-pill-font-size); font-weight: var(--tc-pill-font-weight); color: var(--tc-verification-queue-src); white-space: nowrap; }
 .ui-vq__type .ui-vq__type-swatch { width: 11px; height: 5px; }
@@ -647,7 +634,6 @@ export class TcVerificationQueue extends TcElement {
 .ui-vq__meta-text { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .ui-vq__now { display: inline-flex; align-items: center; gap: var(--tc-space-1); margin-left: auto; font-weight: var(--tc-font-weight-medium); color: var(--tc-verification-queue-fg); white-space: nowrap; }
 .ui-vq__claim { margin: var(--tc-space-2) 0 0; font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-relaxed); color: var(--tc-text-primary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-vq__claim { font-weight: var(--tc-font-weight-medium); }
 .ui-vq__note { margin: var(--tc-space-1) 0 0; font-size: var(--tc-font-size-sm); color: var(--tc-text-secondary); }
 .ui-vq__passages { display: grid; gap: var(--tc-space-2-5); margin: var(--tc-space-2-5) 0 0; padding: 0; list-style: none; }
 .ui-vq__passage { min-width: 0; }
@@ -659,7 +645,7 @@ export class TcVerificationQueue extends TcElement {
 /* The four marks: a toolbar of toggle buttons, the chosen one tinted in its status colour */
 .ui-vq__marks { display: flex; flex-wrap: wrap; gap: var(--tc-space-1-5); margin-top: var(--tc-space-3); }
 .ui-vq__mark { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); height: var(--tc-control-h-sm); padding: 0 var(--tc-space-2) 0 var(--tc-space-1-5); border-radius: var(--tc-control-radius-sm); background: var(--tc-action-secondary-bg); box-shadow: var(--tc-action-secondary-shadow); font-size: var(--tc-control-font-size); font-weight: var(--tc-control-font-weight); color: var(--tc-action-secondary-fg); white-space: nowrap; transition: box-shadow var(--tc-duration-fast) var(--tc-ease-standard), background-color var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="clean"], [data-look="clean"] *).ui-vq__mark { height: var(--tc-control-h-md); border-radius: var(--tc-control-radius-md); }
+.ui-vq__mark { height: var(--tc-control-h-md); border-radius: var(--tc-control-radius-md); }
 .ui-vq__mark:hover { box-shadow: var(--tc-action-secondary-shadow-hover); }
 .ui-vq__mark[aria-pressed="true"] { background: var(--tc-verification-queue-bg); box-shadow: inset 0 0 0 1px var(--tc-verification-queue-fg); color: var(--tc-text-primary); }
 .ui-vq__mark-glyph { display: grid; place-items: center; color: var(--tc-verification-queue-fg); }
@@ -668,8 +654,7 @@ export class TcVerificationQueue extends TcElement {
 
 /* ----- The export gate ----- */
 .ui-vq__foot { display: flex; align-items: center; gap: var(--tc-space-3); }
-:where([data-look="standard"], [data-look="standard"] *).ui-vq__foot { min-height: 44px; padding: var(--tc-space-1-5) var(--tc-space-1) 0 var(--tc-space-2-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-vq__foot { min-height: 52px; padding: var(--tc-space-2) var(--tc-space-2) var(--tc-space-2) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-vq__foot { min-height: 52px; padding: var(--tc-space-2) var(--tc-space-2) var(--tc-space-2) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-vq__gate { display: flex; flex: 1; align-items: center; gap: var(--tc-space-1-5); min-width: 0; font-size: var(--tc-font-size-sm); color: var(--tc-text-secondary); }
 .ui-vq__gate-text { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .ui-vq__lock { display: grid; flex: none; place-items: center; color: var(--tc-text-muted); }

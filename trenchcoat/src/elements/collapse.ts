@@ -17,7 +17,7 @@ import { TcElement } from "./internal/base";
  */
 export class TcCollapse extends TcElement {
   static override ui = "cps";
-  static override looks = false;
+  static override scoped = false;
 
   /** Whether the content shows */
   @property({ type: Boolean, reflect: true }) accessor open = false;

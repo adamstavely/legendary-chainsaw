@@ -29,9 +29,9 @@ assistant only suggests. Its suggestion is labelled, nothing is chosen for you, 
 5. **Reason** `.ui-csr__note` – required
 6. **Record** `.ui-csr__record` – records the decision, or says what's missing
 
-## Looks
+## Appearance
 
-The composed components follow Standard or Clean. On a narrow page, the read and decision come before the evidence.
+On a narrow page, the read and decision come before the evidence.
 
 ## Keyboard
 

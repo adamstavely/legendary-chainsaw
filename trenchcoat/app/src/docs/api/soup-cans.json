@@ -20,14 +20,6 @@
      "default": "\"\"",
      "description": "Accessible name without visible words; with neither, it's decorative",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [],
@@ -37,66 +29,39 @@
    "cssProperties": [
     {
      "name": "--tc-soup-cans-tin",
-     "value": "light-dark(#e3e9f2, #2f3846)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#e3e9f2, #2f3846)"
     },
     {
      "name": "--tc-soup-cans-shade",
-     "value": "light-dark(#cdd7e5, #262d39)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#cdd7e5, #262d39)"
     },
     {
      "name": "--tc-soup-cans-lid",
-     "value": "light-dark(#f1f4f9, #46526a)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#f1f4f9, #46526a)"
     },
     {
      "name": "--tc-soup-cans-well",
-     "value": "light-dark(#dfe6f0, #36404f)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#dfe6f0, #36404f)"
     },
     {
      "name": "--tc-soup-cans-edge",
-     "value": "light-dark(#a7b6cc, #8293ad)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#a7b6cc, #8293ad)"
     },
     {
      "name": "--tc-soup-cans-ink",
-     "value": "light-dark(#4a5d7a, #d6dfec)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#4a5d7a, #d6dfec)"
     },
     {
      "name": "--tc-soup-cans-glow",
-     "value": "light-dark(rgba(130, 150, 190, 0.26), rgba(130, 150, 190, 0.13))",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(rgba(130, 150, 190, 0.26), rgba(130, 150, 190, 0.13))"
     },
     {
      "name": "--tc-soup-cans-soft",
-     "value": "12px",
-     "looks": [
-      "both"
-     ]
+     "value": "12px"
     },
     {
      "name": "--tc-soup-cans-beat",
-     "value": "3.2s",
-     "looks": [
-      "both"
-     ]
+     "value": "3.2s"
     }
    ],
    "tokens": [
@@ -358,7 +323,7 @@
   "windowed": false
  },
  "size": {
-  "min": 17648,
-  "gzip": 5972
+  "min": 16152,
+  "gzip": 5546
  }
 }

@@ -14,10 +14,10 @@ afterEach(() => {
 });
 
 describe("tc-enrichment-orbit", () => {
-  test("the host is the root (no data-look: one look); classes and attributes stay on it", async () => {
+  test("the host is the root; classes and attributes stay on it", async () => {
     const el = await fixture<TcEnrichmentOrbit>(html`<tc-enrichment-orbit class="mine" data-x="1" style="width: 300px"></tc-enrichment-orbit>`);
     expect(el.dataset.ui).toBe("eo");
-    expect(el.hasAttribute("data-look")).toBe(false);
+    expect(el.hasAttribute("data-tc")).toBe(false);
     expect(el.classList.contains("mine")).toBe(true);
     expect(el.dataset.x).toBe("1");
     expect(el.getBoundingClientRect().height).toBe(200);

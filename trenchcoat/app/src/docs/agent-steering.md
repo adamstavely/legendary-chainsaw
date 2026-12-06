@@ -36,11 +36,10 @@ to the active step right away.
 5. **Field** `.ui-st__field` – “Steer the agent…” and the send button
 6. **Hint** `.ui-st__hint` – the keys, or why a note didn't go through
 
-## Looks
+## Appearance
 
-Standard puts the header on a soft gray tray above a white card with the plan, with the queue and the field on the tray below
-it. Clean is one white card with the header as its first row: the queued notes and the field sit inside it, at the bottom. Both glide a taken-in note
-from the queue into the plan the same way.
+One white card with the header as its first row. The plan comes first, then the queued notes and the field inside the
+card, at the bottom. A taken-in note glides from the queue into the plan.
 
 ## Keyboard
 

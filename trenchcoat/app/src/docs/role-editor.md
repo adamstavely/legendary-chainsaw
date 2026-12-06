@@ -37,10 +37,9 @@ how many members have the role, and a summary lists what changed since the last 
 8. **Changes** `.ui-rle__summary` – every difference from what was saved
 9. **Save** `.ui-rle__answer` – Discard and Save, with the number of changes
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with Discard and Save sitting on the tray below it. Clean is one white card with
-the buttons in its last row. The grid works the same in both; the permission column stays put while roles scroll sideways.
+One white card with the buttons in its last row. The permission column stays put while roles scroll sideways.
 
 ## Keyboard
 

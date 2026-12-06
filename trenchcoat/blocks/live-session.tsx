@@ -8,7 +8,6 @@ import {
   type LiveSessionParticipant,
   type LiveSessionSend,
   type LiveSessionStep,
-  type Look,
 } from "@adamstavely/trenchcoat/react";
 
 /*
@@ -16,8 +15,7 @@ import {
  * Collaboration Stream with its composer; the team's plan ticking off beside it; how full the shared context is under
  * the plan, in the library's Meter Row. Picking an agent points at its steps in the plan and its messages in the
  * stream. Narrow, the plan goes under the stream.
- * The block is the <tc-live-session> element through `@adamstavely/trenchcoat/react`. The look follows the nearest
- * <LookProvider>, or the `look` prop.
+ * The block is the <tc-live-session> element through `@adamstavely/trenchcoat/react`.
  */
 
 export type { LiveSessionLabels, LiveSessionMessage, LiveSessionParticipant, LiveSessionSend, LiveSessionStep } from "@adamstavely/trenchcoat/react";
@@ -47,8 +45,6 @@ type OwnProps = {
   title?: string;
   /** Rename any of the words */
   labels?: Partial<LiveSessionLabels>;
-  /** "standard" or "clean"; unset follows the nearest LookProvider */
-  look?: Look;
   className?: string;
   /** The root element – the <tc-live-session> element */
   ref?: Ref<HTMLDivElement>;
@@ -56,13 +52,12 @@ type OwnProps = {
 
 export type LiveSessionProps = Omit<ComponentPropsWithoutRef<"div">, keyof OwnProps> & OwnProps;
 
-export function LiveSession({ participants, messages, steps, you, onSend, context, contextText, agent, defaultAgent, onAgentChange, title, labels, look, className, ref, ...rest }: LiveSessionProps) {
+export function LiveSession({ participants, messages, steps, you, onSend, context, contextText, agent, defaultAgent, onAgentChange, title, labels, className, ref, ...rest }: LiveSessionProps) {
   return (
     <TcLiveSession
       {...(rest as object)}
       ref={ref as Ref<never>}
       className={["ui-lses", className].filter(Boolean).join(" ")}
-      look={look}
       participants={participants}
       messages={messages}
       steps={steps}

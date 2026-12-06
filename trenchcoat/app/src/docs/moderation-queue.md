@@ -38,10 +38,10 @@ shortcut, shown on its button.
 8. **Decisions** `.ui-mdq__decisions` – Keep, Remove reply, Restrict user, Escalate, each with its key
 9. **Navigation** `.ui-mdq__nav` – Previous, Next and Undo
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray with the header on the tray. Clean is one white card with the header as its first
-row. The conversation sits on a quiet panel; the reported reply is outlined in the danger colour and labelled in both.
+One white card with the header as its first row. The conversation sits on a quiet panel; the reported reply is
+outlined in the danger colour and labelled.
 
 ## Keyboard
 

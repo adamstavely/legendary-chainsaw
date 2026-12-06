@@ -1,6 +1,6 @@
 ---
 name: new-component
-description: Build new Trenchcoat components end to end, the way the library's existing ~500 were built. Covers each component as a Lit element with both looks, plus its React wrapper, gallery demo, docs page and browser tests, then the gallery, Angular, generative-UI and docs integration, checks, and the PR. Use this whenever someone asks for a new component, widget, card, chart, panel or "a component like this screenshot / this app" in trenchcoat or legendary-chainsaw, even if they don't say "component" – and when adding several at once from a review of another app.
+description: Build new Trenchcoat components end to end, the way the library's existing ~500 were built. Covers each component as a Lit element, plus its React wrapper, gallery demo, docs page and browser tests, then the gallery, Angular, generative-UI and docs integration, checks, and the PR. Use this whenever someone asks for a new component, widget, card, chart, panel or "a component like this screenshot / this app" in trenchcoat or legendary-chainsaw, even if they don't say "component" – and when adding several at once from a review of another app.
 ---
 
 # Building a Trenchcoat component
@@ -48,14 +48,14 @@ Work from `trenchcoat/` (the package root). Paths below are relative to it.
 
 | File | What it is |
 |---|---|
-| `src/elements/<slug>.ts` | The Lit element: both looks, tokens only, keyboard, cancelable change events |
+| `src/elements/<slug>.ts` | The Lit element: tokens only, keyboard, cancelable change events |
 | `src/elements/react/<slug>.ts` | The React wrapper: the generated `Raw<Name>` (`node scripts/gen-react.mjs`) + `useControlled` for controllable state |
 | `app/src/demos/<slug>.tsx` | The gallery demo, using the wrapper |
 | `app/src/docs/<slug>.md` | The docs page, with every required section |
 | `tests/elements/<slug>.test.ts` | Browser tests: structure, behaviour, keyboard, controlled use, React, axe |
 
 Read `references/conventions.md` before writing the element. It holds:
-- the element skeleton (looks CSS, cardHead, events);
+- the element skeleton (CSS, cardHead, events);
 - the accessibility patterns;
 - the docs-page format;
 - the test checklist.
@@ -115,8 +115,7 @@ When a fork reports back, note:
 ## 4. Look at it
 
 The tests can't judge layout. Start the gallery: `npx vite --port 5200` from `trenchcoat/`, or reuse a running one.
-Check each new component at `http://localhost:5200/#/<slug>` in Standard and Clean, light and dark, full width and
-narrow.
+Check each new component at `http://localhost:5200/#/<slug>` in light and dark, full width and narrow.
 
 Tile the light thumbnails from `app/src/thumbs/components/<slug>.light.webp` into one sheet to compare them at a
 glance. Things that have needed fixing before:

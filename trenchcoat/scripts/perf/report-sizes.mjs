@@ -12,21 +12,20 @@ for (const r of top) {
   console.log(`| ${r.lib}/${r.file} | ${k(r.src)} | ${k(r.full.min)} | ${k(r.full.gz)} | ${k(r.full.br)} | ${k(r.css.min)} / ${k(r.css.gz)} | ${k(r.fbAll.min)} / ${k(r.fbAll.gz)} | ${k(r.internals.min)} / ${k(r.internals.gz)} | ${k(jsLogic)} | ${r.deps.join(" ")} |`);
 }
 console.log("\n## Per library");
-console.log("| lib | files | src | min | gz | br | median min | median gz | CSS share min | fallback min | fallback-block min | internals min | css-min save min/gz | one-look save min/gz | lean min/gz |");
+console.log("| lib | files | src | min | gz | br | median min | median gz | CSS share min | fallback min | fallback-block min | internals min | css-min save min/gz | lean min/gz |");
 for (const lib of ["components", "blocks", "screens", "illustrations", "motion", "ALL"]) {
   const R = lib === "ALL" ? rows : rows.filter((r) => r.lib === lib);
   const s = (f) => sum(R.map(f));
-  console.log(`| ${lib} | ${R.length} | ${k(s((r) => r.src))} | ${k(s((r) => r.full.min))} | ${k(s((r) => r.full.gz))} | ${k(s((r) => r.full.br))} | ${k(med(R.map((r) => r.full.min)))} | ${k(med(R.map((r) => r.full.gz)))} | ${((100 * s((r) => r.css.min)) / s((r) => r.full.min)).toFixed(0)}% | ${k(s((r) => r.fbAll.min))} (${((100 * s((r) => r.fbAll.min)) / s((r) => r.full.min)).toFixed(0)}%) | ${k(s((r) => r.fbBlock.min))} | ${k(s((r) => r.internals.min))} | ${k(s((r) => r.cssMinSave.min))} / ${k(s((r) => r.cssMinSave.gz))} | ${k(s((r) => r.oneLookSave.min))} / ${k(s((r) => r.oneLookSave.gz))} | ${k(s((r) => r.lean.min))} / ${k(s((r) => r.lean.gz))} |`);
+  console.log(`| ${lib} | ${R.length} | ${k(s((r) => r.src))} | ${k(s((r) => r.full.min))} | ${k(s((r) => r.full.gz))} | ${k(s((r) => r.full.br))} | ${k(med(R.map((r) => r.full.min)))} | ${k(med(R.map((r) => r.full.gz)))} | ${((100 * s((r) => r.css.min)) / s((r) => r.full.min)).toFixed(0)}% | ${k(s((r) => r.fbAll.min))} (${((100 * s((r) => r.fbAll.min)) / s((r) => r.full.min)).toFixed(0)}%) | ${k(s((r) => r.fbBlock.min))} | ${k(s((r) => r.internals.min))} | ${k(s((r) => r.cssMinSave.min))} / ${k(s((r) => r.cssMinSave.gz))} | ${k(s((r) => r.lean.min))} / ${k(s((r) => r.lean.gz))} |`);
 }
-// Standard-only components (what one consumer of one look sees)
-const std = rows.filter((r) => r.lib === "components" && !r.file.endsWith("-clean.tsx"));
+// Components
+const std = rows.filter((r) => r.lib === "components");
 const s = (f) => sum(std.map(f));
-console.log(`\n## Components, standard files only (64): min ${k(s((r) => r.full.min))} gz ${k(s((r) => r.full.gz))} br ${k(s((r) => r.full.br))}; median min ${k(med(std.map((r) => r.full.min)))} gz ${k(med(std.map((r) => r.full.gz)))} br ${k(med(std.map((r) => r.full.br)))}`);
+console.log(`\n## Components: min ${k(s((r) => r.full.min))} gz ${k(s((r) => r.full.gz))} br ${k(s((r) => r.full.br))}; median min ${k(med(std.map((r) => r.full.min)))} gz ${k(med(std.map((r) => r.full.gz)))} br ${k(med(std.map((r) => r.full.br)))}`);
 console.log(`css ${k(s((r) => r.css.min))} (${((100 * s((r) => r.css.min)) / s((r) => r.full.min)).toFixed(1)}%), css gz ${k(s((r) => r.css.gz))} (${((100 * s((r) => r.css.gz)) / s((r) => r.full.gz)).toFixed(1)}%)`);
 console.log(`fallbacks all ${k(s((r) => r.fbAll.min))} gz ${k(s((r) => r.fbAll.gz))}; block ${k(s((r) => r.fbBlock.min))} gz ${k(s((r) => r.fbBlock.gz))}`);
 console.log(`internals ${k(s((r) => r.internals.min))} gz ${k(s((r) => r.internals.gz))}`);
 console.log(`cssMin save ${k(s((r) => r.cssMinSave.min))} gz ${k(s((r) => r.cssMinSave.gz))} br ${k(s((r) => r.cssMinSave.br))}`);
-console.log(`oneLook save ${k(s((r) => r.oneLookSave.min))} gz ${k(s((r) => r.oneLookSave.gz))} br ${k(s((r) => r.oneLookSave.br))}`);
 console.log(`lean ${k(s((r) => r.lean.min))} gz ${k(s((r) => r.lean.gz))} br ${k(s((r) => r.lean.br))}`);
 console.log(`median lean min ${k(med(std.map((r) => r.lean.min)))} gz ${k(med(std.map((r) => r.lean.gz)))}`);
 console.log(`files with internals: ${std.filter((r) => r.internals.min > 0).length}; devWarn total ${s((r) => r.devWarn)}; files with console.*: ${std.filter((r) => r.devWarn).map((r) => r.file + ":" + r.devWarn).join(" ")}`);

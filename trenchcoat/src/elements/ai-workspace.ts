@@ -5,7 +5,6 @@ import { keyed } from "lit/directives/keyed.js";
 import { live } from "lit/directives/live.js";
 import { repeat } from "lit/directives/repeat.js";
 import { TcElement } from "./internal/base";
-import type { Look } from "./internal/look";
 import { safeMediaUrl } from "./internal/safe-media";
 import { copyText, prefersReducedMotion as reduced } from "./internal/util";
 import "./button";
@@ -15,8 +14,7 @@ import "./chat-composer";
  * <tc-ai-workspace> – the Lit port of blocks/ai-workspace.tsx: a complete assistant app – sidebar, new-chat welcome,
  * conversations that stream in, and a projects overview, built on <tc-chat-composer>. Search chats, pin and rename
  * projects, create new ones, collapse the sidebar. Set `respond` to your model call.
- * Standard: the sidebar on a gray frame, the main panel a white card on it. Clean: the same frame, quieter – hairline
- * shadows and the Clean controls.
+ * The sidebar on a gray frame, the main panel a white card on it, with hairline shadows.
  *
  *   <tc-ai-workspace user-name="Lena" .respond=${(message, history) => callModel(message, history)}></tc-ai-workspace>
  *
@@ -416,7 +414,6 @@ export class TcAiWorkspace extends TcElement {
   /* ---------- Render ---------- */
 
   protected override render() {
-    const look = this.resolvedLook;
     const q = this.search.trim().toLowerCase();
     const recents = this.conversations.filter((c) => !q || c.title.toLowerCase().includes(q));
     const pinned = [...this.pinned, ...this.projects.filter((p) => p.pinned).map((p) => p.name)].filter((p) => !q || p.toLowerCase().includes(q));
@@ -425,11 +422,11 @@ export class TcAiWorkspace extends TcElement {
     const chat = this.chat;
     const crumb = this.view.kind === "projects" ? "All projects" : (chat?.title ?? "New chat");
     return html`
-      ${this.renderSidebar(look, pinned, recents)}
+      ${this.renderSidebar(pinned, recents)}
       <main class="ui-aw__main">
         <header class="ui-aw__bar">
           ${this.collapsed
-            ? html`<tc-button look=${look} variant="ghost" size="sm" data-sidebar-open label="Open sidebar" hide-label @click=${() => this.toggleSidebar(false)}
+            ? html`<tc-button variant="ghost" size="sm" data-sidebar-open label="Open sidebar" hide-label @click=${() => this.toggleSidebar(false)}
                 >${icon("panel", 16, "icon")}</tc-button
               >`
             : nothing}
@@ -470,7 +467,6 @@ export class TcAiWorkspace extends TcElement {
           </div>
           <div class="ui-aw__more" data-popover>
             <tc-button
-              look=${look}
               variant="ghost"
               size="sm"
               label="More"
@@ -512,23 +508,23 @@ export class TcAiWorkspace extends TcElement {
               : nothing}
           </div>
         </header>
-        ${this.view.kind === "welcome" ? keyed("welcome", this.renderWelcome(look)) : nothing}
-        ${chat ? keyed(chat.id, this.renderChat(chat, look)) : nothing}
-        ${this.view.kind === "projects" ? this.renderProjects(look) : nothing}
+        ${this.view.kind === "welcome" ? keyed("welcome", this.renderWelcome()) : nothing}
+        ${chat ? keyed(chat.id, this.renderChat(chat)) : nothing}
+        ${this.view.kind === "projects" ? this.renderProjects() : nothing}
         <p class="tc-sr-only" role="status">${this.announcement}</p>
-        ${this.renderDialog(look)}
+        ${this.renderDialog()}
       </main>
     `;
   }
 
   /** The sidebar: search, New chat and Projects, pinned items, recent chats and the signed-in person */
-  private renderSidebar(look: Look, pinned: string[], recents: AiWorkspaceConversation[]) {
+  private renderSidebar(pinned: string[], recents: AiWorkspaceConversation[]) {
     const v = this.view;
     const avatar = safeMediaUrl(this.userAvatar);
     return html`<aside class="ui-aw__side" aria-label="Workspace" .inert=${this.collapsed}>
       <div class="ui-aw__side-head">
         <span class="ui-aw__ws">${this.workspace}</span>
-        <tc-button look=${look} variant="ghost" size="sm" data-sidebar-collapse label="Collapse sidebar" hide-label @click=${() => this.toggleSidebar(true)}
+        <tc-button variant="ghost" size="sm" data-sidebar-collapse label="Collapse sidebar" hide-label @click=${() => this.toggleSidebar(true)}
           >${icon("chevronLeft", 16, "icon")}</tc-button
         >
       </div>
@@ -571,17 +567,17 @@ export class TcAiWorkspace extends TcElement {
       <div class="ui-aw__user">
         ${avatar ? html`<img src=${avatar} alt="" width="24" height="24" />` : html`<span class="ui-aw__user-dot" aria-hidden="true">${this.userName.charAt(0)}</span>`}
         <span>${this.userName}</span>
-        <tc-button look=${look} variant="ghost" size="sm" label="Settings" hide-label>${icon("settings", 16, "icon")}</tc-button>
+        <tc-button variant="ghost" size="sm" label="Settings" hide-label>${icon("settings", 16, "icon")}</tc-button>
       </div>
     </aside>`;
   }
 
-  private renderWelcome(look: Look) {
+  private renderWelcome() {
     return html`<section class="ui-aw__welcome">
       <h2 class="ui-aw__hello">Hello ${this.userName}</h2>
       <p class="ui-aw__sub">What can I help you with today?</p>
       <div class="ui-aw__composer">
-        <tc-chat-composer look=${look} placeholder="How can I help you today?" .onSend=${(text: string) => this.send(text)}></tc-chat-composer>
+        <tc-chat-composer placeholder="How can I help you today?" .onSend=${(text: string) => this.send(text)}></tc-chat-composer>
       </div>
       <div class="ui-aw__starters">
         ${starters.map((s) => html`<button type="button" class="ui-aw__starter" @click=${() => this.send(s)}>${s}</button>`)}
@@ -590,7 +586,7 @@ export class TcAiWorkspace extends TcElement {
     </section>`;
   }
 
-  private renderChat(chat: AiWorkspaceConversation, look: Look) {
+  private renderChat(chat: AiWorkspaceConversation) {
     const lastAsk = () => chat.messages.filter((x) => x.role === "user").at(-1)?.text ?? "";
     return html`<section class="ui-aw__chat">
       <div class="ui-aw__messages">
@@ -608,7 +604,6 @@ export class TcAiWorkspace extends TcElement {
                       ? nothing
                       : html`<div class="ui-aw__actions">
                           <tc-button
-                            look=${look}
                             variant="ghost"
                             size="sm"
                             label="Copy answer"
@@ -621,7 +616,7 @@ export class TcAiWorkspace extends TcElement {
                             }}
                             >${icon(this.copied === m.id ? "check" : "copy", 15, "icon")}</tc-button
                           >
-                          <tc-button look=${look} variant="ghost" size="sm" label="Ask again" hide-label @click=${() => this.send(lastAsk())}>${icon("retry", 15, "icon")}</tc-button>
+                          <tc-button variant="ghost" size="sm" label="Ask again" hide-label @click=${() => this.send(lastAsk())}>${icon("retry", 15, "icon")}</tc-button>
                           <span class="tc-sr-only" role="status">${this.copied === m.id ? "Copied" : ""}</span>
                         </div>`}
                   </div>
@@ -639,21 +634,21 @@ export class TcAiWorkspace extends TcElement {
               <div class="ui-aw__ai-body">
                 <p class="ui-aw__error">No answer – ${this.failed.error}</p>
                 <div class="ui-aw__actions">
-                  <tc-button look=${look} variant="secondary" size="sm" label="Try again" @click=${() => this.failed && this.send(this.failed.message)}></tc-button>
+                  <tc-button variant="secondary" size="sm" label="Try again" @click=${() => this.failed && this.send(this.failed.message)}></tc-button>
                 </div>
               </div>
             </div>`
           : nothing}
       </div>
       <div class="ui-aw__composer ui-aw__composer--dock">
-        <tc-chat-composer look=${look} placeholder="Reply…" .onSend=${(text: string) => this.send(text)}></tc-chat-composer>
+        <tc-chat-composer placeholder="Reply…" .onSend=${(text: string) => this.send(text)}></tc-chat-composer>
         <p class="ui-aw__disclaimer">AI can make mistakes – please double-check important answers.</p>
       </div>
     </section>`;
   }
 
   /** The projects overview: search, sort, and a card per project with rename and pin */
-  private renderProjects(look: Look) {
+  private renderProjects() {
     const pq = this.projectQuery.trim().toLowerCase();
     const shown = this.projects
       .filter((p) => !pq || `${p.name} ${p.description}`.toLowerCase().includes(pq))
@@ -665,7 +660,7 @@ export class TcAiWorkspace extends TcElement {
           <h2 class="ui-aw__title">Projects</h2>
           <p class="ui-aw__sub ui-aw__sub--left">Keep chats, files and notes for each piece of work together.</p>
         </div>
-        <tc-button look=${look} class="ui-aw__create" data-create-project label="Create project" @click=${() => (this.modal = true)}>${icon("plus", 14, "icon")}</tc-button>
+        <tc-button class="ui-aw__create" data-create-project label="Create project" @click=${() => (this.modal = true)}>${icon("plus", 14, "icon")}</tc-button>
       </div>
       <label class="ui-aw__search ui-aw__search--wide">
         ${icon("search", 15)}
@@ -731,7 +726,6 @@ export class TcAiWorkspace extends TcElement {
                 ${p.pinned ? html`<span class="ui-aw__pinned">${icon("pin", 15)}</span>` : nothing}
                 <div class="ui-aw__card-menu" data-popover>
                   <tc-button
-                    look=${look}
                     variant="ghost"
                     size="sm"
                     class="ui-aw__dots"
@@ -783,7 +777,7 @@ export class TcAiWorkspace extends TcElement {
   }
 
   /** The Create project dialog – it stays in the page so it can fade in and out; Tab stays inside */
-  private renderDialog(look: Look) {
+  private renderDialog() {
     const titleId = `${this.uid}-dialog`;
     const create = () => {
       const name = this.projectName.trim();
@@ -819,14 +813,14 @@ export class TcAiWorkspace extends TcElement {
           />
         </div>
         <div class="ui-aw__dialog-foot">
-          <tc-button look=${look} variant="secondary" label="Cancel" @click=${() => (this.modal = false)}></tc-button>
-          <tc-button look=${look} label="Create" ?disabled=${!this.projectName.trim()} @click=${create}></tc-button>
+          <tc-button variant="secondary" label="Cancel" @click=${() => (this.modal = false)}></tc-button>
+          <tc-button label="Create" ?disabled=${!this.projectName.trim()} @click=${create}></tc-button>
         </div>
       </div>`;
   }
 
   static override css = /* css */ `
-/* Standard: the sidebar on a sunken frame, the main panel a white card on it. Clean: the same, with hairline shadows */
+/* The sidebar on a sunken frame, the main panel a white card on it, with hairline shadows */
 [data-ui="aw"] {
   --tc-aw-side: 240px;
   --tc-aw-h: 640px;
@@ -853,7 +847,7 @@ export class TcAiWorkspace extends TcElement {
   -webkit-font-smoothing: antialiased;
   transition: grid-template-columns var(--tc-duration-slower) var(--tc-ease-move), padding var(--tc-duration-slower) var(--tc-ease-move);
 }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="aw"] { background: var(--tc-surface-tray); border-radius: var(--tc-card-radius); box-shadow: var(--tc-card-shadow); }
+[data-ui="aw"] { background: var(--tc-surface-tray); border-radius: var(--tc-card-radius); box-shadow: var(--tc-card-shadow); }
 [data-ui="aw"][data-collapsed] { grid-template-columns: 0px minmax(0, 1fr); padding-left: var(--tc-space-2); }
 [data-ui="aw"] *, [data-ui="aw"] *::before, [data-ui="aw"] *::after { box-sizing: border-box; }
 /* Only this element's own buttons – the Chat Composer and Button style themselves */
@@ -861,7 +855,7 @@ export class TcAiWorkspace extends TcElement {
 [data-ui="aw"] button[class^="ui-aw__"]:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 :where([data-ui="aw"]) :where(p, h2, h3) { margin: 0; }
 .ui-aw__icon { display: block; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *) .ui-aw__icon { stroke-width: 1.6; }
+.ui-aw__icon { stroke-width: 1.6; }
 .ui-aw__ellipsis { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; min-width: 0; }
 .ui-aw__muted { color: var(--tc-text-muted); }
 
@@ -894,7 +888,7 @@ export class TcAiWorkspace extends TcElement {
 
 /* Main panel */
 .ui-aw__main { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; background: var(--tc-surface-raised); border: var(--tc-hairline) solid var(--tc-border-default); border-radius: var(--tc-radius-2xl); box-shadow: var(--tc-shadow-control); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-aw__main { border: 0; border-radius: var(--tc-radius-xl); box-shadow: var(--tc-card-shadow); }
+.ui-aw__main { border: 0; border-radius: var(--tc-radius-xl); box-shadow: var(--tc-card-shadow); }
 .ui-aw__bar { display: flex; align-items: center; gap: var(--tc-space-2); height: 48px; padding: 0 var(--tc-space-2-5) 0 var(--tc-space-3); border-bottom: var(--tc-hairline) solid var(--tc-divider); }
 .ui-aw__crumbs, .ui-aw__more, .ui-aw__sort, .ui-aw__card-menu { position: relative; }
 .ui-aw__crumbs { min-width: 0; }

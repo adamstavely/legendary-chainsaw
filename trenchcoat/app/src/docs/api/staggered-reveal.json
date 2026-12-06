@@ -28,14 +28,6 @@
      "default": "undefined",
      "description": "Change this to play it again",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [],
@@ -255,7 +247,7 @@
   "windowed": false
  },
  "size": {
-  "min": 12573,
-  "gzip": 4824
+  "min": 11078,
+  "gzip": 4380
  }
 }

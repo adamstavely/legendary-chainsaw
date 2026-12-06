@@ -34,11 +34,10 @@ view.
 6. **Output** `.ui-sbl__step[data-open] .ui-sbl__out` – the output in colour, with line numbers, scrolling past `max-height`
 7. **Summary** `.ui-sbl__summary` – the step that's running, or how many ran, failed and how long they took
 
-## Looks
+## Appearance
 
-Standard sets the log in a white card on a gray tray, with the summary on the tray below and a check mark for a
-step that passed. Clean is one white card with the summary as its last row under a hairline, and filled status
-icons. Both colour the output from the theme's tokens, so it follows light and dark.
+One white card with the summary as its last row under a hairline, and filled status icons. It colours the output from
+the theme's tokens, so it follows light and dark.
 
 ## Keyboard
 

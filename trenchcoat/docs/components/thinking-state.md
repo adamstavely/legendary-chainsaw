@@ -9,7 +9,7 @@
 AI working panel with a live timer, searched sources and thinking steps that appear one by one
 
 - **Element:** `<tc-thinking-state>`
-- **Size:** 13.5 KB gzip · 53.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.3 KB gzip · 41.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -66,12 +66,10 @@ the header.
 5. **Summary** `.ui-think__summary` – with `variant="summary"`, once finished: time per step `.ui-think__times`, the
 6. **Outline** `.ui-think__outline` – with `sections`: a section `.ui-think__section` per part of the report, its
 
-## Looks
+## Appearance
 
-Standard has no card: a chevron before the title, and the steps below it as an open list. Clean sits in one white
-card with hairline shadows, with a 3×3 pixel mark that twinkles while it thinks in place of the chevron (which
-moves to the end of the header), and shows the first step from the start instead of after a pause. In both, a thin
-line joins the steps.
+One white card with hairline shadows, with a 3×3 pixel mark that twinkles while it thinks, and a chevron at the end of
+the header. It shows the first step from the start instead of after a pause. A thin line joins the steps.
 
 ## Usage
 
@@ -206,7 +204,6 @@ export class ThinkingStateExample {
 | `sectionsLabel` | `sections-label` | `string` | `"Report outline"` | The heading over `sections` |
 | `variant` | `variant` | `"trace" \| "summary"` | `"trace"` | "trace" shows every step; "summary", once finished, adds a small card – time per step, the models used and the sources – and folds the steps away, a click on the header from the full trace |
 | `tally` | – | `string` | – | "12 sources": every source the searches turned up, the folded ones too; empty without searches |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -220,13 +217,13 @@ export class ThinkingStateExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-thinking-state-shimmer` | `light-dark(rgba(255, 255, 255, 0.82), #ffffff)` | standard, clean |
+| Custom property | Value |
+| --- | --- |
+| `--tc-thinking-state-shimmer` | `light-dark(rgba(255, 255, 255, 0.82), #ffffff)` |
 
-#### Design tokens it reads (61)
+#### Design tokens it reads (58)
 
-`--tc-accent`, `--tc-accent-subtle`, `--tc-accent-text`, `--tc-border-default`, `--tc-border-selected`, `--tc-border-strong`, `--tc-control-h-sm`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-shimmer`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-duration-slowest`, `--tc-ease-move`, `--tc-ease-spring`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-hover`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-lg-plus`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-shadow-overlay`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-status-success-fg`, `--tc-surface-raised`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-on-accent`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tooltip-bg`, `--tc-tooltip-fg`, `--tc-tooltip-font-size`, `--tc-tooltip-px`, `--tc-tooltip-py`, `--tc-tooltip-radius`
+`--tc-accent`, `--tc-accent-subtle`, `--tc-accent-text`, `--tc-border-default`, `--tc-border-selected`, `--tc-border-strong`, `--tc-control-h-sm`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-shimmer`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-duration-slowest`, `--tc-ease-move`, `--tc-ease-spring`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-shadow-overlay`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-status-success-fg`, `--tc-surface-raised`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-on-accent`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tooltip-bg`, `--tc-tooltip-fg`, `--tc-tooltip-font-size`, `--tc-tooltip-px`, `--tc-tooltip-py`, `--tc-tooltip-radius`
 
 ## Frameworks
 
@@ -430,7 +427,7 @@ Aims, Methods”. The summary's times are a list named “Time per step”; its 
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -476,18 +473,17 @@ Aims, Methods”. The summary's times are a list named “Time per step”; its 
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 44.3 KB | 10.8 KB |
-| Lit · the library every element is built on, the parts it uses | 19.9 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 33.5 KB | 10.0 KB |
+| Lit · the library every element is built on, the parts it uses | 16.5 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.7 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.0 KB | – |
-| **Added to a page that already has Lit** | **53.4 KB** | **13.5 KB** |
-| With Lit – the first component on a page | 74.4 KB | 20.4 KB |
+| **Added to a page that already has Lit** | **41.1 KB** | **12.3 KB** |
+| With Lit – the first component on a page | 58.7 KB | 18.3 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -495,11 +491,11 @@ Aims, Methods”. The summary's times are a list named “Time per step”; its 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.7 ms** | the gallery demo's data, 26 DOM nodes – to layout, median of 7 |
+| First render | **0.8 ms** | the gallery demo's data, 26 DOM nodes – to layout, median of 7 |
 | Typical update | **0.1 ms** | one item of steps replaced |
-| First on the page | 9.2 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.5 ms | steps: first render, 26 nodes; update 0.0 ms |
-| 1,000 items | 1.0 ms | steps: first render, 26 nodes; update 0.2 ms |
+| First on the page | 8.8 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.9 ms | steps: first render, 26 nodes; update 0.0 ms |
+| 1,000 items | 1.2 ms | steps: first render, 26 nodes; update 0.1 ms |
 
 What it renders doesn't grow with steps (tested to 1,000 items).
 

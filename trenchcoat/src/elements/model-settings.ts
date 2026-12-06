@@ -26,8 +26,8 @@ import type { SegmentOption, SegmentValueChange } from "./segmented-control";
  * one cancelable tc-value-change ({ value, changed }) – call preventDefault() to control `value`. With `name` it's a form
  * control that submits the supported values as JSON.
  * Keyboard: the sliders are native ranges (arrows, Page Up/Down, Home/End); presets and choices are radio groups
- * (arrows); everything else is a button. Standard is a white card on a gray tray, values in filled chips and an ink
- * preset pill. Clean is one white card with hairline dividers, plain values and an accent-tinted read-back.
+ * (arrows); everything else is a button. One white card with hairline dividers, plain values and an accent-tinted
+ * read-back.
  */
 
 /** A value a parameter can take */
@@ -314,7 +314,7 @@ export class TcModelSettings extends TcElement {
 
   /* ---------- Rendering ---------- */
 
-  private renderPresets(look: "standard" | "clean") {
+  private renderPresets() {
     const presets = this.usablePresets;
     if (!presets.length) return nothing;
     const picked = this.preset;
@@ -324,7 +324,6 @@ export class TcModelSettings extends TcElement {
     return html`<div class="ui-mset__presets">
       <span class="ui-mset__section-label" id=${`${this.uid}-pre`}>Preset</span>
       <tc-segmented-control
-        look=${look}
         class="ui-mset__seg"
         size="sm"
         aria-labelledby=${`${this.uid}-pre`}
@@ -392,11 +391,10 @@ export class TcModelSettings extends TcElement {
     </div>`;
   }
 
-  private renderControl(p: ModelParam, v: ModelParamValue, look: "standard" | "clean") {
+  private renderControl(p: ModelParam, v: ModelParamValue) {
     const id = `${this.uid}-p-${p.id}`;
     if (p.kind === "choice")
       return html`<tc-segmented-control
-        look=${look}
         class="ui-mset__seg"
         size="sm"
         aria-labelledby=${`${id}-l`}
@@ -434,7 +432,7 @@ export class TcModelSettings extends TcElement {
       ${p.ends ? html`<div class="ui-mset__ends" aria-hidden="true"><span>${p.ends[0]}</span><span>${p.ends[1]}</span></div>` : nothing}`;
   }
 
-  private renderParam(p: ModelParam, look: "standard" | "clean") {
+  private renderParam(p: ModelParam) {
     const v = this.value[p.id] ?? this.defaultOf(p);
     const changed = this.value[p.id] !== undefined && !same(this.value[p.id], this.defaultOf(p));
     const flagged = this.issues.some((i) => i.kind === "conflict" && i.params.includes(p.id));
@@ -452,7 +450,7 @@ export class TcModelSettings extends TcElement {
           : nothing}
       </div>
       ${p.description ? html`<p class="ui-mset__desc" id=${`${id}-d`}>${p.description}</p>` : nothing}
-      ${this.renderControl(p, v, look)}
+      ${this.renderControl(p, v)}
     </li>`;
   }
 
@@ -495,11 +493,9 @@ export class TcModelSettings extends TcElement {
   }
 
   protected override render() {
-    const look = this.resolvedLook;
-    const clean = look === "clean";
     const shown = this.supported;
     const hidden = this.model ? this.parameters.filter((p) => !this.model!.supports.includes(p.id)) : [];
-    // The header (.tc-head): on the tray above the card in Standard, the card's first row in Clean
+    // The header (.tc-head): the card's first row
     const head = cardHead({
       icon: slidersIcon,
       title: this.heading,
@@ -507,20 +503,20 @@ export class TcModelSettings extends TcElement {
       subtitle: this.model ? html`<span class="ui-mset__model-name">${this.model.label}</span>${this.model.description ? html` · ${this.model.description}` : nothing}` : undefined,
     });
     const body = html`
-      ${this.signature ? this.renderProfile() : nothing} ${this.renderPresets(look)}
+      ${this.signature ? this.renderProfile() : nothing} ${this.renderPresets()}
       ${shown.length
         ? html`<ul class="ui-mset__params" aria-label="Parameters">
             ${repeat(
               shown,
               (p) => p.id,
-              (p) => this.renderParam(p, look),
+              (p) => this.renderParam(p),
             )}
           </ul>`
         : html`<p class="ui-mset__empty">${this.model?.label ?? "This model"} has no settings to change.</p>`}
       ${hidden.length ? html`<p class="ui-mset__unsupported">Not available for ${this.model!.label}: ${list(hidden.map((p) => p.label.toLowerCase()))}.</p>` : nothing}
       ${this.renderIssues()} ${this.renderSummary()}
     `;
-    return html`<span class="ui-mset__sr" role="status">${this.announcement}</span>${head}${clean ? body : html`<div class="ui-mset__card">${body}</div>`}`;
+    return html`<span class="ui-mset__sr" role="status">${this.announcement}</span>${head}${body}`;
   }
 
   static override css = /* css */ `
@@ -545,21 +541,18 @@ export class TcModelSettings extends TcElement {
 :where([data-ui="mset"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 [data-ui="mset"] button:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 [data-ui="mset"] button:disabled { cursor: not-allowed; opacity: 0.55; }
-/* Standard: a gray tray around a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="mset"] { padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); }
-.ui-mset__card { display: flow-root; padding-top: var(--tc-space-1); border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-/* Clean: one white card with hairline shadows */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="mset"] { border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+/* One white card with hairline shadows */
+[data-ui="mset"] { border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
 .ui-mset__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ui-mset__btn-icon, .ui-mset__issue-icon { flex: none; width: 14px; height: 14px; stroke-width: 1.75; }
-:where([data-look="clean"], [data-look="clean"] *) :is(.ui-mset__btn-icon, .ui-mset__issue-icon) { stroke-width: 1.5; }
+:is(.ui-mset__btn-icon, .ui-mset__issue-icon) { stroke-width: 1.5; }
 
 /* ---------- In the header's subtitle: the model's name stands out ---------- */
 .ui-mset__model-name { color: var(--tc-text-primary); font-weight: var(--tc-font-weight-medium); }
 
 /* ---------- The signature: values against their ranges ---------- */
 .ui-mset__profile { display: grid; gap: var(--tc-space-2); margin: var(--tc-space-3) var(--tc-space-4) 0; padding: var(--tc-space-3) var(--tc-space-3-5) var(--tc-space-2-5); border-radius: var(--tc-radius-lg); background: var(--tc-surface-well); }
-:where([data-look="clean"], [data-look="clean"] *).ui-mset__profile { border-radius: var(--tc-radius-md); background: none; box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
+.ui-mset__profile { border-radius: var(--tc-radius-md); background: none; box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
 .ui-mset__sig-row { display: grid; grid-template-columns: minmax(0, 7.5rem) minmax(0, 1fr) minmax(4.5rem, auto); align-items: end; gap: var(--tc-space-3); min-height: var(--tc-space-7); }
 .ui-mset__sig-name { overflow: hidden; color: var(--tc-text-secondary); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); white-space: nowrap; text-overflow: ellipsis; }
 .ui-mset__sig-val { color: var(--tc-text-primary); font-family: var(--tc-font-mono); font-size: var(--tc-font-size-xs); line-height: var(--tc-line-height-snug); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
@@ -568,19 +561,19 @@ export class TcModelSettings extends TcElement {
 .ui-mset__sig-track { position: relative; height: var(--tc-space-5); }
 .ui-mset__sig-track::before { content: ""; position: absolute; right: 0; bottom: var(--tc-space-1); left: 0; height: var(--tc-meter-h); border-radius: var(--tc-meter-radius); background: var(--tc-meter-track); }
 .ui-mset__sig-fill { position: absolute; bottom: var(--tc-space-1); left: 0; width: calc(var(--at) * 100%); height: var(--tc-meter-h); border-radius: var(--tc-meter-radius); background: var(--tc-meter-fill); transition: width var(--tc-duration-moderate) var(--tc-ease-move); }
-:where([data-look="clean"], [data-look="clean"] *).ui-mset__sig-fill { background: var(--tc-accent); }
+.ui-mset__sig-fill { background: var(--tc-accent); }
 .ui-mset__sig-default { position: absolute; bottom: 0; left: calc(var(--at) * 100%); width: 1px; height: calc(var(--tc-meter-h) + var(--tc-space-2)); background: var(--tc-text-muted); }
 .ui-mset__sig-dot { position: absolute; bottom: calc(var(--tc-space-1) + var(--tc-meter-h) / 2); left: calc(var(--at) * 100%); width: 10px; height: 10px; border-radius: 50%; background: var(--tc-switch-knob-bg); box-shadow: 0 0 0 2px var(--tc-accent), var(--tc-shadow-control); transform: translate(-50%, 50%); transition: left var(--tc-duration-moderate) var(--tc-ease-move); }
 .ui-mset__mk { display: inline-grid; place-items: center; min-width: var(--tc-space-3-5); height: var(--tc-space-3-5); padding: 0 var(--tc-space-0-5); border-radius: var(--tc-radius-xs); background: var(--tc-fill-default); color: var(--tc-text-muted); font-size: var(--tc-font-size-2xs); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-none); }
 .ui-mset__mk[data-on] { background: var(--tc-surface-inverse); color: var(--tc-text-on-inverse); }
-:where([data-look="clean"], [data-look="clean"] *).ui-mset__mk[data-on] { background: var(--tc-accent); color: var(--tc-text-on-accent); }
+.ui-mset__mk[data-on] { background: var(--tc-accent); color: var(--tc-text-on-accent); }
 .ui-mset__mk--on-track { position: absolute; bottom: calc(var(--tc-space-1) + var(--tc-meter-h) + var(--tc-space-1)); left: calc(var(--at) * 100%); transform: translateX(-50%); }
 /* A choice: one cell per option, the current one filled */
 .ui-mset__pips { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; gap: var(--tc-space-1); }
 .ui-mset__pip { position: relative; display: grid; justify-items: center; align-content: end; gap: var(--tc-space-1); height: var(--tc-space-5); }
 .ui-mset__pip::after { content: ""; align-self: end; width: 100%; height: var(--tc-meter-h); margin-bottom: var(--tc-space-1); border-radius: var(--tc-meter-radius); background: var(--tc-meter-track); }
 .ui-mset__pip[data-on]::after { background: var(--tc-meter-fill); }
-:where([data-look="clean"], [data-look="clean"] *).ui-mset__pip[data-on]::after { background: var(--tc-accent); }
+.ui-mset__pip[data-on]::after { background: var(--tc-accent); }
 .ui-mset__pip-marks { display: flex; gap: var(--tc-space-0-5); }
 .ui-mset__legend { display: flex; flex-wrap: wrap; gap: var(--tc-space-1) var(--tc-space-3); padding-top: var(--tc-space-1); color: var(--tc-text-muted); font-size: var(--tc-font-size-xs); line-height: var(--tc-line-height-snug); }
 .ui-mset__key { display: inline-flex; align-items: center; gap: var(--tc-space-1); }
@@ -599,12 +592,10 @@ export class TcModelSettings extends TcElement {
 .ui-mset__param + .ui-mset__param { border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-mset__param-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-1) var(--tc-space-2); min-height: var(--tc-control-h-sm); }
 .ui-mset__label { color: var(--tc-text-primary); font-weight: var(--tc-font-weight-medium); }
-:where([data-look="clean"], [data-look="clean"] *).ui-mset__label { font-weight: var(--tc-font-weight-regular); }
+.ui-mset__label { font-weight: var(--tc-font-weight-regular); }
 .ui-mset__value { padding: 0 var(--tc-space-1-5); border-radius: var(--tc-radius-sm); color: var(--tc-text-primary); font-family: var(--tc-font-mono); font-size: var(--tc-font-size-sm); font-variant-numeric: tabular-nums; white-space: nowrap; }
-:where([data-look="standard"], [data-look="standard"] *).ui-mset__value { background: var(--tc-fill-default); }
-:where([data-look="clean"], [data-look="clean"] *).ui-mset__value { padding: 0; color: var(--tc-text-secondary); }
+.ui-mset__value { padding: 0; color: var(--tc-text-secondary); }
 .ui-mset__param[data-changed] .ui-mset__value { color: var(--tc-accent-text); }
-:where([data-look="standard"], [data-look="standard"] *).ui-mset__param[data-changed] .ui-mset__value { background: var(--tc-accent-subtle); }
 .ui-mset__is-default { margin-left: auto; color: var(--tc-text-muted); font-size: var(--tc-font-size-xs); }
 .ui-mset__reset { display: inline-flex; align-items: center; justify-content: center; gap: var(--tc-space-1); height: var(--tc-control-h-sm); padding: 0 var(--tc-control-px-sm); border-radius: var(--tc-control-radius-sm); color: var(--tc-action-ghost-fg); font-size: var(--tc-control-font-size); font-weight: var(--tc-control-font-weight); white-space: nowrap; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); margin-right: calc(-1 * var(--tc-space-2)); }
 .ui-mset__reset:hover:not(:disabled) { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary); }
@@ -616,8 +607,8 @@ export class TcModelSettings extends TcElement {
 .ui-mset__range:disabled { cursor: not-allowed; opacity: 0.55; }
 .ui-mset__range::-webkit-slider-runnable-track { height: var(--tc-meter-h); border-radius: var(--tc-meter-radius); background: linear-gradient(to right, var(--tc-meter-fill) var(--fill), var(--tc-meter-track) var(--fill)); }
 .ui-mset__range::-moz-range-track { height: var(--tc-meter-h); border-radius: var(--tc-meter-radius); background: linear-gradient(to right, var(--tc-meter-fill) var(--fill), var(--tc-meter-track) var(--fill)); }
-:where([data-look="clean"], [data-look="clean"] *).ui-mset__range::-webkit-slider-runnable-track { background: linear-gradient(to right, var(--tc-accent) var(--fill), var(--tc-meter-track) var(--fill)); }
-:where([data-look="clean"], [data-look="clean"] *).ui-mset__range::-moz-range-track { background: linear-gradient(to right, var(--tc-accent) var(--fill), var(--tc-meter-track) var(--fill)); }
+.ui-mset__range::-webkit-slider-runnable-track { background: linear-gradient(to right, var(--tc-accent) var(--fill), var(--tc-meter-track) var(--fill)); }
+.ui-mset__range::-moz-range-track { background: linear-gradient(to right, var(--tc-accent) var(--fill), var(--tc-meter-track) var(--fill)); }
 .ui-mset__range::-webkit-slider-thumb { width: 16px; height: 16px; margin-top: calc((var(--tc-meter-h) - var(--tc-space-4)) / 2); border: 0; border-radius: 50%; background: var(--tc-switch-knob-bg); box-shadow: var(--tc-shadow-control), 0 0 0 1px var(--tc-border-control); appearance: none; -webkit-appearance: none; }
 .ui-mset__range::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 50%; background: var(--tc-switch-knob-bg); box-shadow: var(--tc-shadow-control), 0 0 0 1px var(--tc-border-control); }
 .ui-mset__range:focus-visible { outline: none; }
@@ -639,8 +630,8 @@ export class TcModelSettings extends TcElement {
 
 /* ---------- What differs from the defaults ---------- */
 .ui-mset__summary { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-2) var(--tc-space-3); margin: 0 var(--tc-space-4) var(--tc-space-4); padding: var(--tc-space-2-5) var(--tc-space-3); border-radius: var(--tc-radius-lg); background: var(--tc-fill-subtle); }
-:where([data-look="clean"], [data-look="clean"] *).ui-mset__summary { border-radius: var(--tc-radius-md); }
-:where([data-look="clean"], [data-look="clean"] *).ui-mset__summary[data-state="changed"] { background: var(--tc-accent-subtle); }
+.ui-mset__summary { border-radius: var(--tc-radius-md); }
+.ui-mset__summary[data-state="changed"] { background: var(--tc-accent-subtle); }
 .ui-mset__summary-text { flex: 1 1 16rem; min-width: 0; color: var(--tc-text-secondary); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); }
 .ui-mset__summary-lead { color: var(--tc-text-primary); }
 .ui-mset__summary[data-state="default"] .ui-mset__summary-lead { color: var(--tc-text-muted); }

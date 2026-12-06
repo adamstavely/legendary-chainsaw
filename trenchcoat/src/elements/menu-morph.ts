@@ -44,7 +44,7 @@ let next = 0;
  */
 export class TcMenuMorph extends TcElement {
   static override ui = "mmo";
-  static override looks = false;
+  static override scoped = false;
 
   /** Whether the menu is open. Changed by the user unless a tc-open-change listener calls preventDefault() */
   @property({ type: Boolean, reflect: true }) accessor open = false;

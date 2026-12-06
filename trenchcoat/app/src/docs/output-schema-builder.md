@@ -36,14 +36,12 @@ checks a model's answer against the same schema as it streams in.
 5. **Preview** `.ui-osb__preview` – Output, JSON or Schema
 6. **Answer** `.ui-osb__out` – the sample answer as a card: each key, its value and its type
 
-## Looks
+## Appearance
 
-Standard puts the head on the gray tray above one white card: the tree on white, the preview on a sunken well with the
-answer as a raised card, square type glyphs and a gray selected row. Clean is one white card with the head as its
-first row: hairlines under the head and between the panes, the answer in a hairline frame, round outlined glyphs, an
-accent-tinted selected row, a caption-style “Preview” label and thinner icons. Wide (640 px and up) the tree and the
-preview sit side by side; narrower, the preview goes below and the tree's type names, descriptions and key hint give
-way – the glyph and the preview still show the type. `flat` drops the tray and the card in either look.
+One white card with the head as its first row: hairlines under the head and between the panes, the answer in a
+hairline frame, round outlined glyphs, an accent-tinted selected row, a caption-style “Preview” label and thin icons.
+Wide (640 px and up) the tree and the preview sit side by side; narrower, the preview goes below and the tree's type
+names, descriptions and key hint give way – the glyph and the preview still show the type. `flat` drops the card.
 
 ## Keyboard
 

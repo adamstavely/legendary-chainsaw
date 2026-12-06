@@ -32,11 +32,10 @@ once the text needs Unicode – an emoji, a curly quote, most non-Latin scripts 
 4. **Actions** `.ui-mdr__actions` – Copy, Open in Messages and Send
 5. **Receipt** `.ui-mdr__sent` – after Send: who it went to, the message, and Write another
 
-## Looks
+## Appearance
 
-Standard sets the header (the recipient and number) on a gray tray above a white card; Clean is one white card with
-the header as its first row. The length turns to the warning colour once the message takes more than one SMS. Narrow,
-the actions fill the width.
+One white card with the header (the recipient and number) as its first row. The length turns to the warning colour
+once the message takes more than one SMS. Narrow, the actions fill the width.
 
 ## Keyboard
 

@@ -14,8 +14,7 @@ import type { MentionPickerItem, MentionPickerPick, MentionPickerTrigger } from 
  * a run of messages from one person groups under one name. Joins and leaves are quiet rows in the conversation, and a
  * presence strip above it shows who's here and who's typing. The model answers only when someone @-mentions it, or
  * every message when the mode switch says so; its reply says whose message it answers ("Replying to Priya").
- * Standard: the header and presence strip on a gray tray, the conversation in a white card, the composer on the tray.
- * Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  * The page owns the conversation: `items` is the source of truth. Sending fires a cancelable tc-send with the text,
  * the ids it mentions and whether the model will answer; the field clears unless the listener prevents it, and the
@@ -399,7 +398,6 @@ export class TcMultiplayerThread extends TcElement {
 
   protected override render() {
     const w = this.words;
-    const clean = this.resolvedLook === "clean";
     const items = this.items;
     const typingNames = this.typing.filter((id) => id !== this.currentUser);
     const conversation = html`<div class="ui-mpt__log" role="log" aria-label=${w.messages} tabindex="0">
@@ -419,16 +417,13 @@ export class TcMultiplayerThread extends TcElement {
     </div>`;
     return html`
       ${cardHead({ icon: usersIcon, title: this.heading })}
-      ${clean ? nothing : this.renderPresence()}
       <div class="ui-mpt__card">
-        ${clean ? this.renderPresence() : nothing}
+        ${this.renderPresence()}
         ${conversation}
-        ${clean ? this.renderComposer() : nothing}
+        ${this.renderComposer()}
       </div>
-      ${clean ? nothing : this.renderComposer()}
       <span class="ui-mpt__sr" role="status">${this.typingSaid}</span>
       <tc-mention-picker
-        look=${this.resolvedLook}
         .target=${this.field}
         .triggers=${this.triggers}
         @tc-pick=${(e: CustomEvent<MentionPickerPick>) => e.stopPropagation()}
@@ -495,27 +490,20 @@ export class TcMultiplayerThread extends TcElement {
 :where([data-ui="mpt"]) button { appearance: none; margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
 [data-ui="mpt"] button:focus-visible, .ui-mpt__log:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-mpt__log:focus-visible { outline-offset: calc(var(--tc-focus-ring-width) * -1); }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="mpt"] {
-  gap: var(--tc-space-2);
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-mpt__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="mpt"] {
+[data-ui="mpt"] {
   --tc-mpt-gutter: var(--tc-avatar-sm);
   overflow: hidden;
   border-radius: var(--tc-card-radius);
   background: var(--tc-surface-raised);
   box-shadow: var(--tc-card-shadow);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-mpt__card { border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-mpt__card { border-top: var(--tc-hairline) solid var(--tc-divider); }
 /* ---------- Presence ---------- */
 .ui-mpt__presence { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-2) var(--tc-space-3); padding: 0 var(--tc-space-1); }
-:where([data-look="clean"], [data-look="clean"] *).ui-mpt__presence { padding: var(--tc-space-2-5) var(--tc-space-4); border-bottom: var(--tc-hairline) solid var(--tc-divider); }
+.ui-mpt__presence { padding: var(--tc-space-2-5) var(--tc-space-4); border-bottom: var(--tc-hairline) solid var(--tc-divider); }
 .ui-mpt__faces { display: flex; align-items: center; }
 .ui-mpt__face { position: relative; display: grid; margin-left: calc(var(--tc-space-1-5) * -1); border-radius: 50%; box-shadow: 0 0 0 2px var(--tc-surface-tray); }
-:where([data-look="clean"], [data-look="clean"] *).ui-mpt__face { box-shadow: 0 0 0 2px var(--tc-surface-raised); }
+.ui-mpt__face { box-shadow: 0 0 0 2px var(--tc-surface-raised); }
 .ui-mpt__face:first-child { margin-left: 0; }
 /* Typing: a small accent dot on the face */
 .ui-mpt__face[data-typing]::after {
@@ -567,10 +555,10 @@ export class TcMultiplayerThread extends TcElement {
 .ui-mpt__list > :first-child { margin-top: 0; }
 .ui-mpt__avatar { display: grid; place-items: center; width: var(--tc-avatar-md); height: var(--tc-avatar-md); border-radius: 50%; object-fit: cover; overflow: hidden; }
 .ui-mpt__avatar--sm { width: var(--tc-avatar-sm); height: var(--tc-avatar-sm); }
-:where([data-look="clean"], [data-look="clean"] *).ui-mpt__msg > .ui-mpt__avatar { width: var(--tc-avatar-sm); height: var(--tc-avatar-sm); }
+.ui-mpt__msg > .ui-mpt__avatar { width: var(--tc-avatar-sm); height: var(--tc-avatar-sm); }
 .ui-mpt__avatar svg { width: 62%; height: 62%; }
 .ui-mpt__avatar--initials { background: var(--tc-accent-subtle); font-size: var(--tc-avatar-font-size); font-weight: var(--tc-avatar-font-weight); line-height: var(--tc-line-height-none); color: var(--tc-accent-text); }
-:where([data-look="clean"], [data-look="clean"] *).ui-mpt__avatar--initials { background: var(--tc-fill-default); color: var(--tc-text-secondary); }
+.ui-mpt__avatar--initials { background: var(--tc-fill-default); color: var(--tc-text-secondary); }
 .ui-mpt__avatar--model { background: var(--tc-surface-inverse); color: var(--tc-text-inverse); }
 .ui-mpt__body { min-width: 0; }
 .ui-mpt__reply-to { margin: 0 0 var(--tc-space-0-5); font-size: var(--tc-font-size-xs); color: var(--tc-text-muted); }
@@ -590,7 +578,7 @@ export class TcMultiplayerThread extends TcElement {
 .ui-mpt__dots span:nth-child(3) { animation-delay: calc(var(--tc-mpt-dot-step) * 2); }
 /* ---------- Composer ---------- */
 .ui-mpt__composer { display: grid; gap: var(--tc-space-1); }
-:where([data-look="clean"], [data-look="clean"] *).ui-mpt__composer { padding: var(--tc-space-2) var(--tc-space-3) var(--tc-space-3); border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-mpt__composer { padding: var(--tc-space-2) var(--tc-space-3) var(--tc-space-3); border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-mpt__row { display: flex; align-items: flex-end; gap: var(--tc-space-2); padding: var(--tc-space-1-5) var(--tc-space-1-5) var(--tc-space-1-5) var(--tc-space-3); border-radius: var(--tc-field-radius); background: var(--tc-field-bg); box-shadow: var(--tc-field-shadow); }
 .ui-mpt__row:has(.ui-mpt__input:focus-visible) { box-shadow: var(--tc-field-shadow-focus); }
 .ui-mpt__input {

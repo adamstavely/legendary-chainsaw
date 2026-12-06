@@ -1,7 +1,7 @@
 /*
  * <tc-column-mapper> in real browsers: suggestions prefilled with their confidence in words, a cancelable change per
  * column with every column in the mapping, Use suggestion and Accept all, required and duplicate problems in words
- * holding Continue, the React wrapper and axe in both looks and both themes.
+ * holding Continue, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -68,10 +68,10 @@ describe("tc-column-mapper", () => {
     expect(mappingProblems(COLUMNS, FIELDS, { supplier: "email", mail: "email", ctry: null, notes: null })).toEqual({ missing: ["name"], duplicates: [{ field: "email", columns: ["supplier", "mail"] }] });
   });
 
-  test("the host is the root, in both looks; a labelled select per column, prefilled from its suggestion", async () => {
+  test("the host is the root,; a labelled select per column, prefilled from its suggestion", async () => {
     const el = await make();
     expect(el.dataset.ui).toBe("cmap");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelectorAll("li.ui-cmap__row")).toHaveLength(4);
     expect(select(el, "Supplier").value).toBe("name");
     expect(select(el, "Notes").value).toBe("");
@@ -81,7 +81,6 @@ describe("tc-column-mapper", () => {
     expect(describedBy(select(el, "E-mail address"))).toBe("Suggested · Medium confidence");
     expect(describedBy(select(el, "Ctry"))).toBe("Suggested · Low confidence");
     expect(el.querySelector(".ui-cmap__summary")!.textContent).toBe("3 of 4 columns matched · 1 not imported");
-    el.look = "clean";
     await settle();
     expect(el.querySelector(":scope > .ui-cmap__card > .ui-cmap__foot")).not.toBeNull();
   });
@@ -182,19 +181,17 @@ describe("tc-column-mapper", () => {
     await act(async () => root.unmount());
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    for (const theme of ["light", "dark"] as const) {
-      test(`axe: no violations – ${look}, ${theme}`, async () => {
-        const wrap = await fixture(
-          html`<div data-tc-theme=${theme} style="padding: 16px; background: ${theme === "dark" ? "#0e0e10" : "#fff"}">
-            <tc-column-mapper look=${look} description="vendors.csv → Purchasing ledger" .columns=${COLUMNS} .fields=${FIELDS} .suggestions=${SUGGESTIONS} .mapping=${{ supplier: "email", ctry: null }}></tc-column-mapper>
-            <div style="width: 340px"><tc-column-mapper look=${look} .columns=${COLUMNS} .fields=${FIELDS} .suggestions=${SUGGESTIONS}></tc-column-mapper></div>
-          </div>`,
-        );
-        await finish(wrap);
-        const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
-        expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
-      });
-    }
+  for (const theme of ["light", "dark"] as const) {
+    test(`axe: no violations – clean, ${theme}`, async () => {
+      const wrap = await fixture(
+        html`<div data-tc-theme=${theme} style="padding: 16px; background: ${theme === "dark" ? "#0e0e10" : "#fff"}">
+          <tc-column-mapper description="vendors.csv → Purchasing ledger" .columns=${COLUMNS} .fields=${FIELDS} .suggestions=${SUGGESTIONS} .mapping=${{ supplier: "email", ctry: null }}></tc-column-mapper>
+          <div style="width: 340px"><tc-column-mapper .columns=${COLUMNS} .fields=${FIELDS} .suggestions=${SUGGESTIONS}></tc-column-mapper></div>
+        </div>`,
+      );
+      await finish(wrap);
+      const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
+      expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+    });
   }
 });

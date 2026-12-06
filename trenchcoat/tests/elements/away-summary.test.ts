@@ -1,7 +1,7 @@
 /*
  * <tc-away-summary> in real browsers: how long the person was away, the Needs you / Failed / Done groups, newest first,
  * the actions as a cancelable tc-item-action (links included), the Done disclosure, Mark all seen, the empty line, the
- * React wrapper and axe in both looks and both themes.
+ * React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -45,16 +45,11 @@ const listen = <T>(el: Element, name: string, prevent = false) => {
 };
 
 describe("tc-away-summary", () => {
-  test("the host is the root in both looks", async () => {
+  test("the host is the root; the header sits inside the card", async () => {
     const el = await summary();
     expect(el.dataset.ui).toBe("aws");
-    expect(el.dataset.look).toBe("clean");
-    el.look = "standard";
-    await settle();
-    expect(el.dataset.look).toBe("standard");
-    expect(el.querySelector(".ui-aws__root > .tc-head")).not.toBeNull();
-    el.look = "clean";
-    await settle();
+    expect(el.dataset.tc).toBe("");
+    expect(el.querySelector(".ui-aws__root > .tc-head")).toBeNull();
     expect(el.querySelector(".ui-aws__card > .tc-head")).not.toBeNull();
   });
 
@@ -201,20 +196,18 @@ describe("tc-away-summary", () => {
     await act(async () => root.unmount());
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    for (const theme of ["light", "dark"] as const) {
-      test(`axe: no violations – ${look}, ${theme}`, async () => {
-        const wrap = await fixture(
-          html`<div data-tc-theme=${theme} style="padding: 16px; background: ${theme === "dark" ? "#0e0e10" : "#fff"}">
-            <tc-away-summary look=${look} .since=${NOW - 90 * MIN} .now=${NOW} .items=${ITEMS} expanded></tc-away-summary>
-            <tc-away-summary look=${look} .since=${NOW - 90 * MIN} .now=${NOW}></tc-away-summary>
-            <tc-away-summary look=${look} .items=${ITEMS} seen></tc-away-summary>
-          </div>`,
-        );
-        await finish(wrap);
-        const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
-        expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
-      });
-    }
+  for (const theme of ["light", "dark"] as const) {
+    test(`axe: no violations – clean, ${theme}`, async () => {
+      const wrap = await fixture(
+        html`<div data-tc-theme=${theme} style="padding: 16px; background: ${theme === "dark" ? "#0e0e10" : "#fff"}">
+          <tc-away-summary .since=${NOW - 90 * MIN} .now=${NOW} .items=${ITEMS} expanded></tc-away-summary>
+          <tc-away-summary .since=${NOW - 90 * MIN} .now=${NOW}></tc-away-summary>
+          <tc-away-summary .items=${ITEMS} seen></tc-away-summary>
+        </div>`,
+      );
+      await finish(wrap);
+      const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
+      expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+    });
   }
 });

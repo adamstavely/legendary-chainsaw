@@ -40,26 +40,25 @@ const HEALTH: Record<string, RouteTargetHealth> = {
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- event details differ per test
 const on = (el: Element, name: string, fn: (e: CustomEvent<Record<string, any>>) => void) => el.addEventListener(name, fn as EventListener);
-const mount = (look: "standard" | "clean" = "standard", value = VALUE) =>
-  fixture<TcModelRouting>(html`<tc-model-routing look=${look} .targets=${TARGETS} .value=${value} .health=${HEALTH} .residency=${["EU"]}></tc-model-routing>`);
+const mount = (value = VALUE) =>
+  fixture<TcModelRouting>(html`<tc-model-routing .targets=${TARGETS} .value=${value} .health=${HEALTH} .residency=${["EU"]}></tc-model-routing>`);
 const rules = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-mrt__rule")];
 const handle = (el: Element, list: "rules" | "fallbacks", i: number) => el.querySelector<HTMLButtonElement>(`[data-list="${list}"] > [data-at="${i}"] .ui-mrt__handle`)!;
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
 
 describe("tc-model-routing", () => {
-  test("the host is a group named by the heading; both looks; the header counts and health pill", async () => {
+  test("the host is a group named by the heading; the header counts and health pill", async () => {
     const el = await mount();
     expect(el.dataset.ui).toBe("mrt");
     expect(el.getAttribute("role")).toBe("group");
     expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("Model routing");
-    // Standard: the header on the tray, above the card
-    expect(el.querySelector(":scope > .tc-head + .ui-mrt__card")).toBeTruthy();
+    // The host is the card; the header sits straight inside it
+    expect(el.querySelector(":scope > .tc-head")).toBeTruthy();
+    expect(el.querySelector(".ui-mrt__card")).toBeNull();
     expect(el.querySelector(".tc-head__sub")!.textContent!.replace(/\s+/g, " ").trim()).toBe("3 rules · 2 fallbacks · Stays in EU");
     expect(el.querySelector(".ui-mrt__pill")!.textContent).toBe("1 target unavailable");
-    el.look = "clean";
     el.health = { long: { status: "healthy" }, main: { status: "healthy" } };
     await settle();
-    expect(el.querySelector(".ui-mrt__card")).toBeNull();
     expect(el.querySelector(".ui-mrt__pill")!.textContent).toBe("All targets healthy");
   });
 
@@ -277,11 +276,11 @@ describe("tc-model-routing", () => {
   });
 
   for (const theme of ["light", "dark"] as const)
-    test(`axe: no violations in either look (${theme})`, async () => {
+    test(`axe: no violations (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme}>
         <tc-model-routing .targets=${TARGETS} .value=${VALUE} .health=${HEALTH} .residency=${["EU"]} .testResult=${{ input: "a", rule: "r1", target: "main", reasons: ["Because."], skipped: ["long"] }}></tc-model-routing>
-        <tc-model-routing look="clean" heading="Clean" .targets=${TARGETS} .value=${VALUE} .health=${HEALTH}></tc-model-routing>
-        <tc-model-routing look="clean" heading="Empty" .targets=${TARGETS} .testResult=${{ input: "b", rule: null, target: null, reasons: [] }}></tc-model-routing>
+        <tc-model-routing heading="Clean" .targets=${TARGETS} .value=${VALUE} .health=${HEALTH}></tc-model-routing>
+        <tc-model-routing heading="Empty" .targets=${TARGETS} .testResult=${{ input: "b", rule: null, target: null, reasons: [] }}></tc-model-routing>
       </div>`);
       await settle();
       for (const a of document.getAnimations()) if (a.effect?.getTiming().iterations !== Infinity) a.finish();
@@ -306,8 +305,8 @@ describe("tc-model-routing", () => {
     mini: { requests: 600, cost: 3, quality: 0.8 },
     clause: { requests: 100, cost: 15, quality: 0.95 },
   };
-  const mountMixed = (look: "standard" | "clean" = "standard", extra: Partial<TcModelRouting> = {}) =>
-    fixture<TcModelRouting>(html`<tc-model-routing look=${look} .targets=${MIXED} .value=${ESCALATING} .traffic=${extra.traffic ?? TRAFFIC} view=${extra.view ?? "volume"}></tc-model-routing>`);
+  const mountMixed = (extra: Partial<TcModelRouting> = {}) =>
+    fixture<TcModelRouting>(html`<tc-model-routing .targets=${MIXED} .value=${ESCALATING} .traffic=${extra.traffic ?? TRAFFIC} view=${extra.view ?? "volume"}></tc-model-routing>`);
   const shares = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-mrt__share")].map((r) => [r.dataset.id, r.querySelector(".ui-mrt__share-figure")!.textContent]);
 
   test("targets can be agents or people: drawn with their own mark and named in words", async () => {
@@ -464,11 +463,11 @@ describe("tc-model-routing", () => {
   });
 
   for (const theme of ["light", "dark"] as const)
-    test(`axe: agents, escalation and traffic in both looks (${theme})`, async () => {
+    test(`axe: agents, escalation and traffic (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme}>
         <tc-model-routing heading="Mixed" .targets=${MIXED} .value=${ESCALATING} .traffic=${TRAFFIC} .testResult=${{ input: "a", rule: null, target: "team", escalated: true, reasons: [] }}></tc-model-routing>
-        <tc-model-routing look="clean" heading="Mixed clean" view="cost" .targets=${MIXED} .value=${ESCALATING} .traffic=${TRAFFIC}></tc-model-routing>
-        <tc-model-routing look="clean" heading="Quality" view="quality" .targets=${MIXED} .value=${ESCALATING} .traffic=${TRAFFIC} .testResult=${{ input: "b", rule: "r1", target: "long", reasons: [] }}></tc-model-routing>
+        <tc-model-routing heading="Mixed clean" view="cost" .targets=${MIXED} .value=${ESCALATING} .traffic=${TRAFFIC}></tc-model-routing>
+        <tc-model-routing heading="Quality" view="quality" .targets=${MIXED} .value=${ESCALATING} .traffic=${TRAFFIC} .testResult=${{ input: "b", rule: "r1", target: "long", reasons: [] }}></tc-model-routing>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

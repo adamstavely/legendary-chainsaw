@@ -9,7 +9,7 @@
 a data-flow diagram of an AI feature with trust boundaries, personal-data and secret marks, and STRIDE threats as numbered badges and a filterable list
 
 - **Element:** `<tc-threat-model>`
-- **Size:** 10.8 KB gzip · 37.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.3 KB gzip · 35.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -69,13 +69,6 @@ diagram scrolls sideways under it.
 7. **Mark** `.ui-tmod__mark` – Personal, Secret, or the boundary crossing
 8. **Badge** `.ui-tmod__badge` – a threat's number on what it threatens
 9. **Legend** `.ui-tmod__legend` – what the dashes and marks mean
-
-## Looks
-
-One look, Clean: a white card with the header as its first row. The diagram sits on a sunken panel, and the list is
-beside it. Set these on the element to change the colours and the list's width: `--tc-threat-model-zone` (boundary
-dashes), `--tc-threat-model-line` (arrows), `--tc-threat-model-lit` (the picked threat's target) and
-`--tc-threat-model-list-w`.
 
 ## Usage
 
@@ -215,7 +208,6 @@ export class ThreatModelExample {
 | `threats` | – | `Threat[]` | `[]` | The threats, numbered in this order |
 | `selected` | `selected` | `string \| null` | `null` | The picked threat's id: its target lights up on the diagram |
 | `statusFilter` | `status-filter` | `ThreatStatusFilter` | `"all"` | Which threats the list and the badges show, by status |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -417,7 +409,7 @@ polite status message.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -462,16 +454,15 @@ polite status message.
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This component alone** | 16.1 KB | 5.8 KB |
-| Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
+| Lit · the library every element is built on, the parts it uses | 17.2 KB | – |
 | `internal/threat-model-css` · Shared Trenchcoat code | 11.8 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **37.1 KB** | **10.8 KB** |
-| With Lit – the first component on a page | 58.8 KB | 18.1 KB |
+| **Added to a page that already has Lit** | **35.6 KB** | **10.4 KB** |
+| With Lit – the first component on a page | 53.9 KB | 16.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -479,13 +470,13 @@ polite status message.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.1 ms** | the gallery demo's data, 218 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of elements replaced |
+| First render | **2.8 ms** | the gallery demo's data, 218 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of elements replaced |
 | First on the page | 32 ms | default properties; includes adding its CSS to the document |
-| 100 items | 5.4 ms | elements: first render, 586 nodes; update 0.8 ms |
-| 1,000 items | 24 ms | elements: first render, 4,186 nodes; update 3.8 ms |
+| 100 items | 7.0 ms | elements: first render, 586 nodes; update 1.0 ms |
+| 1,000 items | 28 ms | elements: first render, 4,186 nodes; update 6.7 ms |
 
-1,000 items of elements: 24 ms, 4,186 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of elements: 28 ms, 4,186 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

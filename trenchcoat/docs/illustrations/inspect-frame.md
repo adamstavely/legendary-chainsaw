@@ -9,7 +9,7 @@
 Any component seen like a selection in a design tool – tilted back, a cursor walks through its rows while a frame with handles, padding numbers on guide lines and a W Fill width chip draw round each; twice through, then it rests on the first row
 
 - **Element:** `<tc-inspect-frame>`
-- **Size:** 8.1 KB gzip · 24.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.7 KB gzip · 23.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -56,11 +56,10 @@ It wraps any Trenchcoat component, so the same illustration shows an agent card,
 5. **Width chip** `.ui-isp-chip` – width and sizing: Fill when the row spans its parent's content box, Hug otherwise
 6. **Cursor** `.ui-isp-cursor`
 
-## Looks
+## Appearance
 
-One look. The selection and chip use `--tc-inspect-frame-select` (blue by default), the guides
-`--tc-inspect-frame-guide` (red); both follow the page theme. The content keeps its own look – put a
-`<tc-look-provider>` round it to show it in Clean.
+The selection and chip use `--tc-inspect-frame-select` (blue by default), the guides `--tc-inspect-frame-guide` (red);
+both follow the page theme. The content keeps its own appearance.
 
 ## Usage
 
@@ -170,22 +169,22 @@ export class InspectFrameExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-inspect-frame-select` | `var(--tc-blue-600, #2456d6)` | both |
-| `--tc-inspect-frame-on-select` | `var(--tc-text-on-accent, #ffffff)` | both |
-| `--tc-inspect-frame-guide` | `var(--tc-action-danger-bg, var(--tc-red-600))` | both |
-| `--tc-inspect-frame-on-guide` | `var(--tc-action-danger-fg, #ffffff)` | both |
-| `--tc-inspect-frame-handle-fill` | `var(--tc-surface-raised, light-dark(#ffffff, var(--tc-zinc-875)))` | both |
-| `--tc-inspect-frame-cursor` | `var(--tc-text-primary, light-dark(rgba(0, 0, 0, 0.88), rgba(255, 255, 255, 0.9)))` | both |
-| `--tc-inspect-frame-cursor-edge` | `var(--tc-surface-raised, light-dark(#ffffff, var(--tc-zinc-875)))` | both |
-| `--tc-inspect-frame-tilt` | `rotateX(22deg) rotateY(-16deg) rotateZ(5deg)` | both |
-| `--tc-inspect-frame-tilt-mirror` | `rotateX(22deg) rotateY(16deg) rotateZ(-5deg)` | both |
-| `--tc-inspect-frame-perspective` | `1100px` | both |
-| `--tc-inspect-frame-width` | `300px` | both |
-| `--tc-inspect-frame-fade` | `linear-gradient(to right, #000 55%, transparent 98%)` | both |
-| `--tc-inspect-frame-fade-mirror` | `linear-gradient(to left, #000 55%, transparent 98%)` | both |
-| `--tc-inspect-frame-fade-y` | `linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent)` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-inspect-frame-select` | `var(--tc-blue-600, #2456d6)` |
+| `--tc-inspect-frame-on-select` | `var(--tc-text-on-accent, #ffffff)` |
+| `--tc-inspect-frame-guide` | `var(--tc-action-danger-bg, var(--tc-red-600))` |
+| `--tc-inspect-frame-on-guide` | `var(--tc-action-danger-fg, #ffffff)` |
+| `--tc-inspect-frame-handle-fill` | `var(--tc-surface-raised, light-dark(#ffffff, var(--tc-zinc-875)))` |
+| `--tc-inspect-frame-cursor` | `var(--tc-text-primary, light-dark(rgba(0, 0, 0, 0.88), rgba(255, 255, 255, 0.9)))` |
+| `--tc-inspect-frame-cursor-edge` | `var(--tc-surface-raised, light-dark(#ffffff, var(--tc-zinc-875)))` |
+| `--tc-inspect-frame-tilt` | `rotateX(22deg) rotateY(-16deg) rotateZ(5deg)` |
+| `--tc-inspect-frame-tilt-mirror` | `rotateX(22deg) rotateY(16deg) rotateZ(-5deg)` |
+| `--tc-inspect-frame-perspective` | `1100px` |
+| `--tc-inspect-frame-width` | `300px` |
+| `--tc-inspect-frame-fade` | `linear-gradient(to right, #000 55%, transparent 98%)` |
+| `--tc-inspect-frame-fade-mirror` | `linear-gradient(to left, #000 55%, transparent 98%)` |
+| `--tc-inspect-frame-fade-y` | `linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent)` |
 
 #### Design tokens it reads (23)
 
@@ -269,7 +268,7 @@ say what the picture shows, e.g. "An agent card with its header selected and its
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -318,16 +317,15 @@ say what the picture shows, e.g. "An agent card with its header selected and its
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This piece alone** | 15.7 KB | 5.5 KB |
-| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| Lit · the library every element is built on, the parts it uses | 15.4 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.7 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **24.6 KB** | **8.2 KB** |
-| With Lit – the first component on a page | 44.3 KB | 14.6 KB |
+| **Added to a page that already has Lit** | **23.1 KB** | **7.7 KB** |
+| With Lit – the first component on a page | 39.4 KB | 13.3 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -337,7 +335,7 @@ say what the picture shows, e.g. "An agent card with its header selected and its
 | --- | --- | --- |
 | First render | **0.3 ms** | the gallery demo's data, 1 DOM nodes – to layout, median of 7 |
 | Typical update | **0.1 ms** | re-render with the same data |
-| First on the page | 2.2 ms | default properties; includes adding its CSS to the document |
+| First on the page | 2.1 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -12,7 +12,7 @@ import { safeUrl } from "./internal/safe-url";
  *   · the legend rows are one tab stop: ↑ / ↓ move between them, Home / End to the ends
  *   · the page may put its own source name or logo on top (`source`, `logo`); there is no brand line otherwise
  *   · `href` adds a "See more details" link under the caption; `openable` makes it a button firing tc-open
- * Standard: a white card with a soft shadow. Clean: a hairline card.
+ * A hairline card.
  *
  *   <tc-citation-sections .counts=${{ intro: 107, methods: 13, results: 11, discussion: 114, other: 120 }}></tc-citation-sections>
  */
@@ -225,8 +225,7 @@ export class TcCitationSections extends TcElement {
 [data-ui="cts"] p, [data-ui="cts"] ul { margin: 0; padding: 0; list-style: none; }
 [data-ui="cts"] svg { display: block; flex: none; }
 .ui-cts__card { display: grid; gap: var(--tc-space-2); padding: var(--tc-space-3) var(--tc-space-4) var(--tc-space-3-5); border-radius: var(--tc-radius-lg); background: var(--tc-surface-raised); }
-:where([data-look="standard"], [data-look="standard"] *).ui-cts__card { box-shadow: var(--tc-shadow-control); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cts__card { border: var(--tc-hairline) solid var(--tc-border-default); }
+.ui-cts__card { border: var(--tc-hairline) solid var(--tc-border-default); }
 .ui-cts__source { font-size: var(--tc-font-size-xl); font-weight: var(--tc-font-weight-semibold); line-height: var(--tc-line-height-tight); letter-spacing: var(--tc-tracking-tight); }
 .ui-cts__source[data-logo] > * { max-height: 24px; width: auto; }
 .ui-cts__body { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-4) var(--tc-space-6); }

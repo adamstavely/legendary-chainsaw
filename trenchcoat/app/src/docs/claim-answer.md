@@ -43,13 +43,11 @@ analytical, predictive or opinion – so people know how much uncertainty to exp
 6. **Counter-position** `.ui-cla__counter` – the strongest case against the answer, folded
 7. **Caption** `.ui-cla__caption` – how many claims rest on a source or a medium, or what the pointer is on
 
-## Looks
+## Appearance
 
-Standard sets the answer on a white card in a gray tray, with the caption on the tray and the open claim on a light
-gray well. Clean is one white card: the caption is its last row under a hairline, the open claim is a raised card of
-its own and the key's buttons are smaller. Both use the same underlines – solid for sourced, dashed for model
-knowledge, dotted for inferred, double for the media types and wavy for the memory types – so the families read
-without colour, and the label names each type.
+One white card: the caption is its last row under a hairline, the open claim is a raised card of its own and the key's
+buttons are small. The underlines are solid for sourced, dashed for model knowledge, dotted for inferred, double for
+the media types and wavy for the memory types, so the families read without colour, and the label names each type.
 
 ## Keyboard
 

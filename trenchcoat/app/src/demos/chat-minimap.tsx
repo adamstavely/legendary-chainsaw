@@ -26,7 +26,7 @@ export default function Demo({ ui }: { ui: typeof UI }) {
   const chat = useRef<HTMLDivElement>(null);
   const [scroller, setScroller] = useState<HTMLDivElement | null>(null);
   const [current, setCurrent] = useState<string | null>(null);
-  // Each copy of the demo (the gallery can show both looks) points at its own chat's messages
+  // Each copy of the demo points at its own chat's messages
   const prefix = `cmm${useId().replace(/:/g, "")}`;
   const items = ASKED.map((text, i) => ({ id: `ask-${i + 1}`, text, target: `${prefix}-ask-${i + 1}` }));
   const bubble = { padding: "8px 12px", borderRadius: 12, fontSize: 13, lineHeight: 1.45, maxWidth: "80%" } as const;

@@ -34,9 +34,10 @@ When the tabs don't fit, they scroll sideways with soft edges, the open one kept
 4. **Edited bar** `.ui-svw__dirty` – `.ui-svw__dirty-note` and Reset, Save as new view and `.ui-svw__save`, or `.ui-svw__naming` while a name is given
 5. **Rename** `.ui-svw__rename` – the name field that takes a tab's place while it's renamed
 
-## Looks
+## Appearance
 
-Standard: the strip sits on the gray tray and the open view is a white card on it. Clean: one white bar, the open view filled with an accent underline. `--tc-svw-min` and `--tc-svw-max` bound a tab's width, `--tc-svw-menu-w` sets the menu's.
+One white bar, the open view filled with an accent underline. `--tc-svw-min` and `--tc-svw-max` bound a tab's width,
+`--tc-svw-menu-w` sets the menu's.
 
 ## Keyboard
 

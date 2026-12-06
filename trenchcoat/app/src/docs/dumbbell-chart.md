@@ -36,13 +36,13 @@ into view and glide when the data changes. Ported from ztd-charts (MIT).
 6. **Axis** `.tc-chart__grid` – the grid lines and their values; the item names on the left
 7. **Tooltip** `.tc-chart__tip` – both values and the difference
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row; `bare` drops both, and draws the legend above the rows instead. Inks come from the chart tokens through
-overridable component tokens on the element: `--tc-plot-accent` for the emphasised item, `--tc-plot-rest` for the
-quiet bars and `--tc-plot-line-rest` for the dots. `--tc-dmb-bar` sets the bar's width. Values are written in the text
-inks beside the dots, never on them. `still` (or the system's reduced-motion setting) draws everything at once.
+One white card with the header as its first row; `bare` drops the card, and draws the legend above the rows instead.
+Inks come from the chart tokens through overridable component tokens on the element: `--tc-plot-accent` for the
+emphasised item, `--tc-plot-rest` for the quiet bars and `--tc-plot-line-rest` for the dots. `--tc-dmb-bar` sets the
+bar's width. Values are written in the text inks beside the dots, never on them. `still` (or the system's
+reduced-motion setting) draws everything at once.
 
 ## Keyboard
 

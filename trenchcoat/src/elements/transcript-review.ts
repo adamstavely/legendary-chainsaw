@@ -28,8 +28,7 @@ import { safeMediaUrl } from "./internal/safe-media";
  *   · a polite live region names the speaker when it changes during playback
  *   · long transcripts render only the rows near the viewport (RowWindowController) – 5,000 segments stay smooth;
  *     windowed rows are one height, so their text stops at two lines
- * Standard: the header on the gray tray, a white card with the player, the tools and the list, then the segment's
- * actions on the tray. Clean: one white card, divided by hairlines, with thinner icons.
+ * One white card, divided by hairlines, with thinner icons.
  *
  *   <tc-transcript-review src="call.mp3" .peaks=${peaks} .segments=${segments}></tc-transcript-review>
  */
@@ -1077,10 +1076,9 @@ export class TcTranscriptReview extends TcElement {
   }
 
   protected override render() {
-    const clean = this.resolvedLook === "clean";
     return html`
       ${this.head()}
-      <div class=${clean ? "ui-tsr__body" : "ui-tsr__card"}>
+      <div class="ui-tsr__body">
         <div class="ui-tsr__player" role="group" aria-label="Player">${this.screen()}${this.wave()}${this.controls()}</div>
         ${this.tools()} ${this.speakerChips()} ${this.list()}
       </div>
@@ -1103,14 +1101,13 @@ export class TcTranscriptReview extends TcElement {
   text-align: left;
   -webkit-font-smoothing: antialiased;
 }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="tsr"] { padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="tsr"] { overflow: hidden; border-radius: var(--tc-radius-lg); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); font-weight: var(--tc-font-weight-regular); }
+[data-ui="tsr"] { overflow: hidden; border-radius: var(--tc-radius-lg); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); font-weight: var(--tc-font-weight-regular); }
 [data-ui="tsr"] *, [data-ui="tsr"] *::before, [data-ui="tsr"] *::after { box-sizing: border-box; }
 :where([data-ui="tsr"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 [data-ui="tsr"] :is(button, a, [role="option"], [role="slider"]):focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-tsr__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ui-tsr__icon { display: block; flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="tsr"] .ui-tsr__icon { stroke-width: 1.4; }
+[data-ui="tsr"] .ui-tsr__icon { stroke-width: 1.4; }
 /* Speaker colours */
 [data-ui="tsr"] [data-tone="blue"] { --tc-transcript-review-fg: var(--tc-accent-text); --tc-transcript-review-bg: var(--tc-accent-subtle); }
 [data-ui="tsr"] [data-tone="violet"] { --tc-transcript-review-fg: var(--tc-tone-violet-fg); --tc-transcript-review-bg: var(--tc-tone-violet-bg); }
@@ -1124,9 +1121,7 @@ export class TcTranscriptReview extends TcElement {
 .ui-tsr__pill { display: inline-flex; align-items: center; gap: var(--tc-space-1); height: var(--tc-pill-h); padding: 0 var(--tc-pill-px); border-radius: var(--tc-pill-radius); background: var(--tc-status-warning-bg); font-size: var(--tc-pill-font-size); font-weight: var(--tc-pill-font-weight); color: var(--tc-status-warning-fg); white-space: nowrap; }
 .ui-tsr__pill .ui-tsr__icon { width: 12px; height: 12px; }
 
-/* ----- The card ----- */
-:where([data-look="standard"], [data-look="standard"] *).ui-tsr__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-tsr__body { border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-tsr__body { border-top: var(--tc-hairline) solid var(--tc-divider); }
 
 /* ----- The player: the picture, the waveform and the controls ----- */
 .ui-tsr__player { display: grid; gap: var(--tc-space-2); padding: var(--tc-space-3) var(--tc-space-3) var(--tc-space-2); }
@@ -1138,7 +1133,7 @@ export class TcTranscriptReview extends TcElement {
 .ui-tsr__bar { flex: 1 1 0; min-width: 1px; min-height: 2px; border-radius: var(--tc-radius-full); background: var(--tc-fill-strong); }
 .ui-tsr__bars--played { clip-path: inset(0 calc((1 - var(--at)) * 100%) 0 0); }
 .ui-tsr__bars--played .ui-tsr__bar { background: var(--tc-accent); }
-:where([data-look="clean"], [data-look="clean"] *).ui-tsr__bars--played .ui-tsr__bar { background: var(--tc-text-primary); }
+.ui-tsr__bars--played .ui-tsr__bar { background: var(--tc-text-primary); }
 .ui-tsr__now { position: absolute; top: 0; bottom: 0; border-radius: var(--tc-radius-xs); background: var(--tc-fill-subtle); pointer-events: none; }
 .ui-tsr__lowband { position: absolute; bottom: 0; height: 3px; border-radius: var(--tc-radius-full); background: var(--tc-status-warning-solid); pointer-events: none; }
 /* How much of the stretch is uncertain, when segments are denser than the waveform can show one by one */
@@ -1195,7 +1190,7 @@ export class TcTranscriptReview extends TcElement {
 .ui-tsr__row:hover { background: var(--tc-fill-subtle); }
 .ui-tsr__row[aria-selected="true"] { background: var(--tc-fill-default); }
 .ui-tsr__row[data-playing]::before { content: ""; position: absolute; top: var(--tc-space-2); bottom: var(--tc-space-2); left: 0; width: 2px; border-radius: var(--tc-radius-full); background: var(--tc-accent); }
-:where([data-look="clean"], [data-look="clean"] *).ui-tsr__row[data-playing]::before { background: var(--tc-text-primary); }
+.ui-tsr__row[data-playing]::before { background: var(--tc-text-primary); }
 .ui-tsr__meta { display: grid; justify-items: start; gap: var(--tc-space-1); min-width: 0; }
 .ui-tsr__time { padding-top: var(--tc-space-0-5); font-family: var(--tc-font-mono); font-size: var(--tc-font-size-xs); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); font-variant-numeric: tabular-nums; }
 .ui-tsr__row[data-playing] .ui-tsr__time { color: var(--tc-text-primary); }
@@ -1223,15 +1218,14 @@ export class TcTranscriptReview extends TcElement {
 
 /* ----- The segment you're on, and its actions ----- */
 .ui-tsr__foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-2) var(--tc-space-3); }
-:where([data-look="standard"], [data-look="standard"] *).ui-tsr__foot { min-height: 44px; padding: var(--tc-space-1-5) var(--tc-space-1) 0 var(--tc-space-2-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-tsr__foot { min-height: 52px; padding: var(--tc-space-2) var(--tc-space-2) var(--tc-space-2) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-tsr__foot { min-height: 52px; padding: var(--tc-space-2) var(--tc-space-2) var(--tc-space-2) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-tsr__seg { display: flex; flex: 1 1 200px; align-items: center; gap: var(--tc-space-2); min-width: 0; }
 .ui-tsr__seg-text { min-width: 0; overflow: hidden; font-size: var(--tc-font-size-sm); color: var(--tc-text-secondary); white-space: nowrap; text-overflow: ellipsis; }
 .ui-tsr__seg-when { font-family: var(--tc-font-mono); color: var(--tc-text-primary); font-variant-numeric: tabular-nums; }
 .ui-tsr__seg-conf[data-low] { color: var(--tc-status-warning-fg); }
 .ui-tsr__acts { display: flex; flex: none; align-items: center; gap: var(--tc-space-1-5); margin-left: auto; }
 .ui-tsr__act { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); height: var(--tc-control-h-sm); padding: 0 var(--tc-control-px-sm); border-radius: var(--tc-control-radius-sm); background: var(--tc-action-secondary-bg); box-shadow: var(--tc-action-secondary-shadow); font-size: var(--tc-control-font-size); font-weight: var(--tc-control-font-weight); color: var(--tc-action-secondary-fg); white-space: nowrap; transition: box-shadow var(--tc-duration-fast) var(--tc-ease-standard), background-color var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="clean"], [data-look="clean"] *).ui-tsr__act { height: var(--tc-control-h-md); border-radius: var(--tc-control-radius-md); }
+.ui-tsr__act { height: var(--tc-control-h-md); border-radius: var(--tc-control-radius-md); }
 .ui-tsr__act:hover { box-shadow: var(--tc-action-secondary-shadow-hover); }
 .ui-tsr__act--verify { background: var(--tc-action-primary-bg); box-shadow: var(--tc-action-primary-shadow, none); color: var(--tc-action-primary-fg); }
 .ui-tsr__act--verify:hover { background: var(--tc-action-primary-bg-hover, var(--tc-action-primary-bg)); box-shadow: var(--tc-action-primary-shadow, none); }

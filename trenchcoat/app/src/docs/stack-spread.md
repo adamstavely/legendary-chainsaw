@@ -25,9 +25,9 @@ An overlapping row that fans apart: the reviewers on a case as initials, a pile 
 2. **Item** `[data-sspr-item]` – your own items; the ones past `max` have `data-sspr-over` and are hidden
 3. **Count** `.ui-sspr__more` – "+N" for the items past `max`
 
-## Looks
+## Appearance
 
-No look of its own. The items keep theirs; a ring in the surface colour (`box-shadow: 0 0 0 2px var(--tc-surface-raised)`) separates overlapping avatars. A page can override `--tc-sspr-overlap` (`--tc-space-2-5`), `--tc-sspr-gap` (`--tc-space-1`) and `--tc-sspr-lift` (`--tc-space-0-5`). It follows `--tc-duration-moderate` and `--tc-ease-move`. Spreading moves the items towards the end of the line without moving anything around it, so leave room after it. With reduced motion nothing fans: the items sit apart with a small gap. Right to left, it fans to the left.
+The items keep their own styling; a ring in the surface colour (`box-shadow: 0 0 0 2px var(--tc-surface-raised)`) separates overlapping avatars. A page can override `--tc-sspr-overlap` (`--tc-space-2-5`), `--tc-sspr-gap` (`--tc-space-1`) and `--tc-sspr-lift` (`--tc-space-0-5`). It follows `--tc-duration-moderate` and `--tc-ease-move`. Spreading moves the items towards the end of the line without moving anything around it, so leave room after it. With reduced motion nothing fans: the items sit apart with a small gap. Right to left, it fans to the left.
 
 ## Keyboard
 

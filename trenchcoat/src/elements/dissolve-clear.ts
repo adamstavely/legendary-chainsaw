@@ -32,7 +32,7 @@ const drift = (i: number) => [Math.round(Math.sin(i * 12.9898) * 6), Math.round(
  */
 export class TcDissolveClear extends TcElement {
   static override ui = "dclr";
-  static override looks = false;
+  static override scoped = false;
 
   /** The clear button's name */
   @property({ attribute: "clear-label" }) accessor clearLabel = "Clear";

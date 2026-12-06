@@ -1,6 +1,6 @@
 /*
  * <tc-trigger-list> in real browsers: rows in words, switches, errors, Edit, the Add trigger menu by keyboard, controlled
- * use, the React wrapper and axe in both looks and both themes.
+ * use, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -187,10 +187,9 @@ describe("React", () => {
 });
 
 describe("accessibility", () => {
-  for (const look of ["standard", "clean"] as const)
-    for (const theme of ["light", "dark"] as const)
-      test(`no axe violations, ${look} ${theme} – with the menu open`, async () => {
-        const wrap = await fixture<HTMLElement>(html`<div data-look=${look} data-tc-theme=${theme}><tc-trigger-list .triggers=${TRIGGERS} .now=${NOW}></tc-trigger-list></div>`);
+  for (const theme of ["light", "dark"] as const)
+      test(`no axe violations, ${theme} – with the menu open`, async () => {
+        const wrap = await fixture<HTMLElement>(html`<div data-tc data-tc-theme=${theme}><tc-trigger-list .triggers=${TRIGGERS} .now=${NOW}></tc-trigger-list></div>`);
         wrap.querySelector<HTMLButtonElement>(".ui-trl__add")!.click();
         await settle();
         await finish(wrap);
