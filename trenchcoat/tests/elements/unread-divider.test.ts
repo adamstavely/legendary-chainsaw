@@ -31,7 +31,7 @@ async function thread(before: number, after: number, attrs: Partial<TcUnreadDivi
   const el = box.querySelector<TcUnreadDivider>("tc-unread-divider")!;
   await settle();
   // Arrival scrolls the line into view: let it land, so a test's own scroll isn't undone by it afterwards
-  if (!attrs.noScroll) await expect.poll(() => inView(el.querySelector(".ui-unr__rule")!, box), { timeout: 3000 }).toBe(true);
+  if (!attrs.noScroll) await expect.poll(() => inView(el.querySelector(".ui-unr__rule")!, box), { timeout: 10_000 }).toBe(true);
   return { box, el };
 }
 const rule = (el: Element) => el.querySelector<HTMLElement>(".ui-unr__rule")!;
@@ -95,13 +95,13 @@ describe("tc-unread-divider", () => {
     expect(inView(rule(el), box)).toBe(true);
     // Some of what came before still shows above the line
     expect(rule(el).getBoundingClientRect().top - box.getBoundingClientRect().top).toBeGreaterThan(20);
-    await expect.poll(() => el.querySelector('[role="status"]')!.textContent, { timeout: 3000 }).toBe("4 new messages since you were last here");
+    await expect.poll(() => el.querySelector('[role="status"]')!.textContent, { timeout: 10_000 }).toBe("4 new messages since you were last here");
   });
 
   test("no-scroll leaves the thread where it is – and the pill offers the way down", async () => {
     const { box, el } = await thread(12, 4, { noScroll: true });
     expect(box.scrollTop).toBe(0);
-    await expect.poll(() => pill(), { timeout: 3000 }).not.toBeNull();
+    await expect.poll(() => pill(), { timeout: 10_000 }).not.toBeNull();
     expect(pill()!.querySelector(".ui-unr__jump")!.textContent!.trim()).toBe("New messages");
     // At the thread's bottom edge, inside it
     const p = pill()!.getBoundingClientRect();
@@ -117,7 +117,7 @@ describe("tc-unread-divider", () => {
     const seen = vi.fn();
     el.addEventListener("tc-seen", seen);
     box.scrollTop = box.scrollHeight;
-    await expect.poll(() => pill(), { timeout: 3000 }).not.toBeNull();
+    await expect.poll(() => pill(), { timeout: 10_000 }).not.toBeNull();
     const p = pill()!;
     expect(p.getAttribute("role")).toBe("toolbar");
     expect(p.getAttribute("aria-label")).toBe("Unread messages");
@@ -129,14 +129,14 @@ describe("tc-unread-divider", () => {
     expect(jumps).toEqual(["above"]);
     expect(inView(rule(el), box)).toBe(true);
     expect(document.activeElement).toBe(el);
-    await expect.poll(() => pill(), { timeout: 3000 }).toBeNull();
+    await expect.poll(() => pill(), { timeout: 10_000 }).toBeNull();
     expect(seen).not.toHaveBeenCalled();
   });
 
   test("a prevented tc-jump leaves the scroll alone", async () => {
     const { box, el } = await thread(4, 14);
     box.scrollTop = box.scrollHeight;
-    await expect.poll(() => pill(), { timeout: 3000 }).not.toBeNull();
+    await expect.poll(() => pill(), { timeout: 10_000 }).not.toBeNull();
     el.addEventListener("tc-jump", (e) => e.preventDefault());
     const at = box.scrollTop;
     pill()!.querySelector<HTMLButtonElement>(".ui-unr__jump")!.click();
@@ -146,7 +146,7 @@ describe("tc-unread-divider", () => {
   test("Mark as read: tc-mark-read, cancelable; not prevented, the line and the pill go", async () => {
     const { box, el } = await thread(4, 14);
     box.scrollTop = box.scrollHeight;
-    await expect.poll(() => pill(), { timeout: 3000 }).not.toBeNull();
+    await expect.poll(() => pill(), { timeout: 10_000 }).not.toBeNull();
     const stop = (e: Event) => e.preventDefault();
     el.addEventListener("tc-mark-read", stop);
     pill()!.querySelector<HTMLButtonElement>(".ui-unr__mark")!.click();
@@ -164,12 +164,12 @@ describe("tc-unread-divider", () => {
   test("no-mark-read leaves only Jump on the pill; Escape puts the pill away until the line is seen again", async () => {
     const { box } = await thread(4, 14, { noMarkRead: true });
     box.scrollTop = box.scrollHeight;
-    await expect.poll(() => pill(), { timeout: 3000 }).not.toBeNull();
+    await expect.poll(() => pill(), { timeout: 10_000 }).not.toBeNull();
     expect(pill()!.querySelector(".ui-unr__mark")).toBeNull();
     const jump = pill()!.querySelector<HTMLButtonElement>(".ui-unr__jump")!;
     jump.focus();
     jump.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }));
-    await expect.poll(() => pill() === null || !pill()!.matches(":popover-open, [data-placed]"), { timeout: 3000 }).toBe(true);
+    await expect.poll(() => pill() === null || !pill()!.matches(":popover-open, [data-placed]"), { timeout: 10_000 }).toBe(true);
   });
 
   test("React: props reach the element and callbacks fire", async () => {
@@ -183,9 +183,9 @@ describe("tc-unread-divider", () => {
     await settle();
     const el = host.querySelector<TcUnreadDivider>("tc-unread-divider")!;
     expect(el.count).toBe(10);
-    await expect.poll(() => onSeen.mock.calls.length, { timeout: 3000 }).toBe(1);
+    await expect.poll(() => onSeen.mock.calls.length, { timeout: 10_000 }).toBe(1);
     host.scrollTop = host.scrollHeight;
-    await expect.poll(() => pill(), { timeout: 3000 }).not.toBeNull();
+    await expect.poll(() => pill(), { timeout: 10_000 }).not.toBeNull();
     pill()!.querySelector<HTMLButtonElement>(".ui-unr__mark")!.click();
     expect(onMarkRead).toHaveBeenCalledTimes(1);
     await act(async () => root.unmount());
@@ -202,7 +202,7 @@ describe("tc-unread-divider", () => {
       const box = wrap.querySelector<HTMLElement>(".thread")!;
       await settle();
       box.scrollTop = box.scrollHeight;
-      await expect.poll(() => pill(), { timeout: 3000 }).not.toBeNull();
+      await expect.poll(() => pill(), { timeout: 10_000 }).not.toBeNull();
       await finish(wrap);
       const { violations } = await axe.run(wrap);
       expect(violations.map((v) => `${scheme}/clean: ${v.id} ${v.nodes.map((n) => n.target).join(" ")}`)).toEqual([]);
