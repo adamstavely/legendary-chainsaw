@@ -15,6 +15,7 @@ import "./model-settings";
 import type { ModelSettingsChange, ModelSettingsModel, ModelSettingsValue } from "./model-settings";
 import "./prompt-library";
 import type { PromptTemplate, PromptValues } from "./prompt-library";
+import { ComposerQueue, composerQueueCss, type ChatQueuedChange, type ChatQueuedMessage } from "./internal/composer-queue";
 import { FocusRescueController, ToolbarController, rescueFocus } from "./internal/controllers";
 import { compact } from "./internal/format";
 import { PopoverController } from "./internal/popover";
@@ -24,6 +25,7 @@ import { prefersReducedMotion as reducedMotion } from "./internal/util";
 // The detail types of the events it passes on from the elements it renders
 export type { ContextTrayItemsChange } from "./context-tray";
 export type { MentionPickerPick } from "./mention-picker";
+export type { ChatQueuedChange, ChatQueuedChangeKind, ChatQueuedMessage } from "./internal/composer-queue";
 
 /*
  * <tc-chat-composer> – the message box of an AI chat, with a model
@@ -182,6 +184,8 @@ export type ChatSend = {
   activeTools: string[];
   /** Whether the chat is temporary – not to be saved to history or memory */
   temporary: boolean;
+  /** A queued message sent with "Send now": it cuts the reply short */
+  interrupt?: boolean;
 };
 /** What onSend gets after the message */
 export type ChatSendDetails = Omit<ChatSend, "message">;
@@ -356,6 +360,7 @@ let uid = 0;
  * @fires tc-limit-action - The limit notice's action was pressed – upgrade, learn more (`ChatLimitAction`: `{ limit }`)
  * @fires tc-trial-action - The trial-ended notice's action was pressed (`ChatLimitAction`: `{ limit }`)
  * @fires tc-active-tools-change - A tool was switched on or off in the Tools menu or by its chip (`ChatActiveToolsChange`: `{ activeTools, tool, active }`); cancelable – prevent it to control `activeTools`
+ * @fires tc-queued-change - The queue changed – a message added while `busy`, edited, moved, removed, or taken off to be sent (`ChatQueuedChange`: `{ queued, change, message }`); cancelable – prevent it to control `queued`
  * @fires tc-temporary-change - The temporary-chat toggle was pressed (`ChatTemporaryChange`: `{ temporary }`); cancelable – prevent it to control `temporary`
  * @fires tc-items-change - The context tray's items are about to change, bubbled from tc-context-tray (detail: ContextTrayItemsChange)
  * @fires tc-pick - Something was picked in the @-mention picker, bubbled from tc-mention-picker (detail: MentionPickerPick)
@@ -451,6 +456,14 @@ export class TcChatComposer extends TcElement {
   @property({ type: Boolean }) accessor temporary = false;
   /** Show the temporary-chat toggle at the end of the toolbar row */
   @property({ type: Boolean, attribute: "show-temporary" }) accessor showTemporary = false;
+  /** Queues what's sent while `busy` instead of sending it: a "Queued" stack above the composer to edit, reorder, remove or send now */
+  @property({ type: Boolean }) accessor queue = false;
+  /** The reply is still coming – with `queue`, Send adds to the queue; when it turns false the first queued message is sent */
+  @property({ type: Boolean }) accessor busy = false;
+  /** The queued messages, first to go first (tc-queued-change) */
+  @property({ attribute: false }) accessor queued: ChatQueuedMessage[] = [];
+  /** Sends the first queued message when `busy` turns false; off, they wait for "Send now" */
+  @property({ type: Boolean, attribute: "auto-send-queued" }) accessor autoSendQueued = true;
 
   /** @internal The open toolbar popover */
   @state() accessor sheet: Panel = "";
@@ -484,6 +497,15 @@ export class TcChatComposer extends TcElement {
   @state() accessor remembered: string[] = [];
 
   private uid = `tc-cc-${++uid}`;
+  private q = new ComposerQueue({
+    queued: () => this.queued,
+    change: (d: ChatQueuedChange) => this.emit<ChatQueuedChange>("tc-queued-change", d, { cancelable: true }),
+    setQueued: (next) => (this.queued = next),
+    deliver: (text, interrupt) => this.deliver(text, interrupt),
+    say: (text) => (this.status = text),
+    update: () => this.requestUpdate(),
+    root: () => this,
+  });
   private timers: number[] = [];
   private clockTimer = 0;
   private speaking: number[] = [];
@@ -797,6 +819,11 @@ export class TcChatComposer extends TcElement {
     if (!this.canSend) return;
     const text = this.message;
     const message = text.trim();
+    if (this.queue && this.busy) {
+      this.q.add(message);
+      this.clearSent();
+      return;
+    }
     const picked = this.pickedSkill;
     const skill = picked && hasToken(text, picked) ? picked : null;
     const details: ChatSendDetails = {
@@ -829,6 +856,14 @@ export class TcChatComposer extends TcElement {
     } finally {
       if (this.isConnected) this.sending = false;
     }
+  }
+
+  /** A queued message going out: tc-send and onSend, with the composer's model and tools */
+  private deliver(message: string, interrupt: boolean) {
+    const details: ChatSendDetails = { model: this.current.id, skill: null, args: message, activeTools: [...this.activeTools], temporary: this.temporary, ...(interrupt ? { interrupt } : {}) };
+    this.emit<ChatSend>("tc-send", { message, ...details });
+    this.status = interrupt ? "Sent now." : "Queued message sent.";
+    void Promise.resolve(this.onSend?.(message, details)).catch(() => this.isConnected && this.fail("A queued message wasn't sent. Try again."));
   }
 
   /** After a send: the message is cleared, and its skill with it */
@@ -1306,6 +1341,8 @@ export class TcChatComposer extends TcElement {
     const pc = this.pageContext;
     if (changed.has("pageContext") && before && pc && before.connected !== pc.connected) this.status = pc.connected ? `Page context on: ${pc.title}.` : "Page context off.";
     // Turning the temporary chat on or off is said, whoever does it (the toggle, or the page through `temporary`)
+    // The reply finished: the first queued message goes
+    if (changed.get("busy") === true && !this.busy && this.queue && this.autoSendQueued) this.q.next();
     if (changed.has("temporary") && this.hasUpdated)
       this.status = this.temporary ? "Temporary chat on. This chat won't be saved to history or memory." : "Temporary chat off.";
   }
@@ -1891,6 +1928,7 @@ export class TcChatComposer extends TcElement {
             @tc-items-change=${this.onContextChange}
           ></tc-context-tray>`
         : nothing}
+      ${this.queue ? this.q.render("Send now") : nothing}
       <section
         class="ui-chat-composer__body"
         data-apps=${this.appsDone ? "done" : this.apps}
@@ -2565,42 +2603,7 @@ export class TcChatComposer extends TcElement {
   .ui-chat-composer__chip, .ui-chat-composer__temp-btn[aria-pressed="true"] { outline: var(--tc-hairline) solid CanvasText; }
   .ui-chat-composer__tool-item[aria-checked="true"] .ui-chat-composer__tool-item-check { color: CanvasText; }
 }
-
-/* ---------- Tools: the menu's switches and the chosen tools' chips ---------- */
-.ui-chat-composer__chip { min-width: 0; max-width: 100%; border-radius: var(--tc-radius-full); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
-.ui-chat-composer__chip .ui-chat-composer__tool-icon { width: 14px; height: 14px; }
-.ui-chat-composer__chip-icon { display: inline-flex; flex: none; }
-.ui-chat-composer__chip-icon > * { width: 16px; height: 16px; }
-.ui-chat-composer__chip-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--tc-text-primary); }
-.ui-chat-composer__chip { background: var(--tc-surface-control); box-shadow: var(--tc-shadow-raised); }
-.ui-chat-composer__chip .ui-chat-composer__chip-icon { color: var(--tc-accent); }
-.ui-chat-composer__tool-item { height: auto; min-height: var(--tc-menu-item-h); padding-block: var(--tc-space-1-5); }
-.ui-chat-composer__pop[data-panel="tools"] { min-width: 240px; max-width: min(320px, calc(100vw - var(--tc-space-4))); }
-.ui-chat-composer__tool-item-icon { display: inline-flex; flex: none; color: var(--tc-icon-muted); }
-.ui-chat-composer__tool-item-icon > * { width: 16px; height: 16px; }
-.ui-chat-composer__tool-item-text { display: grid; flex: 1 1 auto; min-width: 0; }
-.ui-chat-composer__tool-item-name { color: var(--tc-text-primary); }
-.ui-chat-composer__tool-item-desc { font-size: var(--tc-font-size-xs); line-height: var(--tc-line-height-normal); color: var(--tc-text-muted); }
-.ui-chat-composer__tool-item-check { display: inline-flex; flex: none; color: var(--tc-accent); visibility: hidden; }
-.ui-chat-composer__tool-item[aria-checked="true"] .ui-chat-composer__tool-item-check { visibility: visible; }
-
-/* ---------- Temporary chat: the toggle with its tooltip, the line above the composer and the dashed edge ---------- */
-.ui-chat-composer__temp-btn { position: relative; margin-left: auto; }
-.ui-chat-composer__page ~ .ui-chat-composer__temp-btn { margin-left: 0; }
-.ui-chat-composer__extras .ui-chat-composer__temp-btn { width: var(--tc-control-h-sm); padding: 0; justify-content: center; }
-.ui-chat-composer__temp-btn[aria-pressed="true"] { background: var(--tc-fill-selected); color: var(--tc-text-primary); }
-.ui-chat-composer__temp-btn[aria-pressed="true"] .ui-chat-composer__tool-icon { color: var(--tc-text-primary); }
-.ui-chat-composer__tip { position: absolute; right: 0; bottom: calc(100% + var(--tc-space-1)); z-index: var(--tc-z-dropdown); width: max-content; max-width: min(280px, 80vw); padding: var(--tc-tooltip-py) var(--tc-tooltip-px); border-radius: var(--tc-tooltip-radius); background: var(--tc-tooltip-bg); color: var(--tc-tooltip-fg); font-family: var(--tc-font-sans); font-size: var(--tc-tooltip-font-size); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-tight); white-space: normal; text-align: left; pointer-events: none; visibility: hidden; opacity: 0; transform: translateY(2px); transition: opacity var(--tc-duration-fast) var(--tc-ease-standard), transform var(--tc-duration-base) var(--tc-ease-move), visibility 0s linear var(--tc-duration-base); }
-.ui-chat-composer__temp-btn:focus-visible:not([data-hush]) .ui-chat-composer__tip { visibility: visible; opacity: 1; transform: none; transition-delay: 0ms; }
-@media (hover: hover) {
-  .ui-chat-composer__temp-btn:hover:not([data-hush]) .ui-chat-composer__tip { visibility: visible; opacity: 1; transform: none; transition-delay: var(--tc-duration-slower); }
-}
-.ui-chat-composer__temp { display: flex; align-items: center; gap: var(--tc-space-1-5); margin: 0 0 var(--tc-space-2); font-family: var(--tc-font-sans); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-normal); color: var(--tc-text-secondary); }
-.ui-chat-composer__temp .ui-chat-composer__tool-icon { color: var(--tc-icon-muted); }
-.ui-chat-composer__temp-name { font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); }
-.ui-chat-composer__body[data-temporary] { outline: max(1px, var(--tc-hairline)) dashed var(--tc-border-control-hover); outline-offset: -1px; }
-@media (prefers-reduced-motion: reduce) { .ui-chat-composer__tip { transition: none; } }
-`;
+`+ composerQueueCss;
 }
 
 if (!customElements.get("tc-chat-composer")) customElements.define("tc-chat-composer", TcChatComposer);

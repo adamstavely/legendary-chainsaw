@@ -9,7 +9,7 @@
 Prompt composer with model picker, voice input, app connections and approval request; an optional toolbar row switches the model, opens model settings and the prompt library, connects or disconnects the page context, and adds a disclaimer line – folding to fit a side pane
 
 - **Element:** `<tc-chat-composer>`
-- **Size:** 79.7 KB gzip · 302.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 82.2 KB gzip · 313.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -49,6 +49,11 @@ With `limit` set, sending is held back but nothing is lost: the field stays edit
 “You've reached your message limit · resets at 14:00 (in 2 h 10 min)” – the countdown kept fresh – with an optional
 action such as Upgrade; a trial that's over says so, with Upgrade as its primary action.
 
+With `queue` set, what people send while the reply is still coming (`busy`) waits instead of being sent: a
+“Queued” stack above the box lists the follow-ups in order. Each can be edited in place, moved up or down, removed,
+or sent now – which cuts the reply short (`interrupt` rides on the send). When `busy` turns false the first one goes
+on its own, unless `auto-send-queued` is off; every change to the stack is a cancelable `tc-queued-change`.
+
 ### When to use
 
 - The prompt field at the bottom of an AI chat or assistant.
@@ -64,6 +69,7 @@ action such as Upgrade; a trial that's over says so, with Upgrade as its primary
   choose per message: set `tools` (`exclusive-tools` when only one mode can run at a time).
 - When people should be able to ask something without it being kept – set `show-temporary` and honour `temporary`
   on the send.
+- A chat where replies take a while – set `queue` and `busy`, so people can line up follow-ups instead of waiting.
 - A plan with a message limit, or a free trial – set `limit` when people can't send right now, so they keep their
   draft and know when they can.
 
@@ -75,6 +81,7 @@ action such as Upgrade; a trial that's over says so, with Upgrade as its primary
 - Commands that act on the app rather than on the message (open a file, switch a page) – use [Command Menu](command-menu.md).
 - Deciding which tools an agent may use across a workspace, with allow / ask / deny – use [Tool Permissions](tool-permissions.md).
 - Showing or editing what the assistant already remembers – use [Memory Panel](memory-panel.md).
+- Steering an agent's run step by step, with notes for the next step – use [Agent Steering](agent-steering.md).
 
 ## Anatomy
 
@@ -90,6 +97,7 @@ action such as Upgrade; a trial that's over says so, with Upgrade as its primary
 8. **Limit** `.ui-chat-composer__limit` – with `limit` set, the notice above the composer: why sending is held back,
 9. **Tools** `.ui-chat-composer__tool[data-tool="tools"]` – with `tools` set, opens the menu of tool switches
 10. **Temporary chat** `.ui-chat-composer__temp-btn` – with `show-temporary`, the toggle at the end of the row; while
+11. **Queue** `.ui-chat-composer__queue` – with `queue` set, the queued follow-ups above the composer: each numbered,
 
 ## Appearance
 
@@ -148,6 +156,12 @@ mention-picker's, one white popover. The token is an accent tint.
   composer.showTemporary = true;
   composer.addEventListener("tc-active-tools-change", (e) => console.log("tools", e.detail.activeTools));
   composer.addEventListener("tc-temporary-change", (e) => console.log("temporary", e.detail.temporary));
+
+  // While a reply streams, what's sent waits in a queue; the first one goes when busy turns false
+  composer.queue = true;
+  composer.busy = true;
+  composer.addEventListener("tc-queued-change", (e) => console.log("queue", e.detail.change, e.detail.queued.length));
+  composer.addEventListener("tc-send", (e) => e.detail.interrupt && console.log("cut the reply short"));
 </script>
 ```
 
@@ -330,6 +344,10 @@ export class ChatComposerExample {
 | `exclusiveTools` | `exclusive-tools` | `boolean` | `false` | One tool at a time: switching one on switches the others off |
 | `temporary` | `temporary` | `boolean` | `false` | A temporary chat – not saved to history or memory: a line above the composer says so and its edge turns dashed |
 | `showTemporary` | `show-temporary` | `boolean` | `false` | Show the temporary-chat toggle at the end of the toolbar row |
+| `queue` | `queue` | `boolean` | `false` | Queues what's sent while `busy` instead of sending it: a "Queued" stack above the composer to edit, reorder, remove or send now |
+| `busy` | `busy` | `boolean` | `false` | The reply is still coming – with `queue`, Send adds to the queue; when it turns false the first queued message is sent |
+| `queued` | – | `ChatQueuedMessage[]` | `[]` | The queued messages, first to go first (tc-queued-change) |
+| `autoSendQueued` | `auto-send-queued` | `boolean` | `true` | Sends the first queued message when `busy` turns false; off, they wait for "Send now" |
 | `pickedSkill` | – | `ChatSkill \| null` | – | The message's skill, from its id – a skill the composer hasn't seen is named by its id |
 
 #### Events
@@ -350,6 +368,7 @@ export class ChatComposerExample {
 | `tc-limit-action` | – | No | The limit notice's action was pressed – upgrade, learn more (`ChatLimitAction`: `{ limit }`) |
 | `tc-trial-action` | – | No | The trial-ended notice's action was pressed (`ChatLimitAction`: `{ limit }`) |
 | `tc-active-tools-change` | – | Yes | A tool was switched on or off in the Tools menu or by its chip (`ChatActiveToolsChange`: `{ activeTools, tool, active }`); cancelable – prevent it to control `activeTools` |
+| `tc-queued-change` | – | Yes | The queue changed – a message added while `busy`, edited, moved, removed, or taken off to be sent (`ChatQueuedChange`: `{ queued, change, message }`); cancelable – prevent it to control `queued` |
 | `tc-temporary-change` | – | Yes | The temporary-chat toggle was pressed (`ChatTemporaryChange`: `{ temporary }`); cancelable – prevent it to control `temporary` |
 | `tc-items-change` | – | No | The context tray's items are about to change, bubbled from tc-context-tray (detail: ContextTrayItemsChange) |
 | `tc-pick` | – | No | Something was picked in the @-mention picker, bubbled from tc-mention-picker (detail: MentionPickerPick) |
@@ -364,9 +383,9 @@ export class ChatComposerExample {
 | `--tc-chat-composer-load` | `650ms` |
 | `--tc-chat-composer-lines` | `1` – not set; this fallback applies |
 
-#### Design tokens it reads (99)
+#### Design tokens it reads (91)
 
-`--tc-accent`, `--tc-accent-subtle`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-control-hover`, `--tc-border-default`, `--tc-border-strong`, `--tc-card-radius`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-moderate`, `--tc-duration-quick`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-duration-slowest`, `--tc-ease-decelerate`, `--tc-ease-emphasized`, `--tc-ease-in`, `--tc-ease-in-out`, `--tc-ease-move`, `--tc-ease-spring`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-selected`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-menu-bg`, `--tc-menu-item-font-size`, `--tc-menu-item-h`, `--tc-menu-item-hover`, `--tc-menu-item-px`, `--tc-menu-item-radius`, `--tc-menu-item-selected-fg`, `--tc-menu-padding`, `--tc-menu-radius`, `--tc-menu-shadow`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-12`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-8`, `--tc-status-danger-bg`, `--tc-status-danger-border`, `--tc-status-danger-fg`, `--tc-surface-control`, `--tc-surface-raised`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tooltip-bg`, `--tc-tooltip-fg`, `--tc-tooltip-font-size`, `--tc-tooltip-px`, `--tc-tooltip-py`, `--tc-tooltip-radius`, `--tc-z-dropdown`
+`--tc-accent`, `--tc-accent-subtle`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-default`, `--tc-border-strong`, `--tc-card-radius`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-moderate`, `--tc-duration-quick`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-duration-slowest`, `--tc-ease-decelerate`, `--tc-ease-emphasized`, `--tc-ease-in`, `--tc-ease-in-out`, `--tc-ease-move`, `--tc-ease-spring`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-menu-bg`, `--tc-menu-item-font-size`, `--tc-menu-item-h`, `--tc-menu-item-hover`, `--tc-menu-item-px`, `--tc-menu-item-radius`, `--tc-menu-item-selected-fg`, `--tc-menu-padding`, `--tc-menu-radius`, `--tc-menu-shadow`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-12`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-8`, `--tc-status-danger-bg`, `--tc-status-danger-border`, `--tc-status-danger-fg`, `--tc-surface-control`, `--tc-surface-raised`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-z-dropdown`
 
 #### Functions
 
@@ -411,8 +430,9 @@ export class ChatComposerExample {
 | `limit` | `el.limit = …;` | `<… limit={…} />` | `<tc-chat-composer :limit="…">` | `<tc-chat-composer [limit]="…">` | `<tc-chat-composer {limit}>` |
 | `tools` | `el.tools = …;` | `<… tools={…} />` | `<tc-chat-composer :tools="…">` | `<tc-chat-composer [tools]="…">` | `<tc-chat-composer {tools}>` |
 | `activeTools` | `el.activeTools = …;` | `<… activeTools={…} />` | `<tc-chat-composer :activeTools="…">` | `<tc-chat-composer [activeTools]="…">` | `<tc-chat-composer {activeTools}>` |
+| `queued` | `el.queued = …;` | `<… queued={…} />` | `<tc-chat-composer :queued="…">` | `<tc-chat-composer [queued]="…">` | `<tc-chat-composer {queued}>` |
 
-*Also attributes: `hide-connect-apps`, `hide-project`, `hide-approval`, `hide-attach`, `placeholder`, `value`, `model`, `load-ms` and 13 more – see the API table.*
+*Also attributes: `hide-connect-apps`, `hide-project`, `hide-approval`, `hide-attach`, `placeholder`, `value`, `model`, `load-ms` and 16 more – see the API table.*
 
 ### Events
 
@@ -432,6 +452,7 @@ export class ChatComposerExample {
 | `tc-limit-action` | No | `el.addEventListener("tc-limit-action", (e) => …)` | `onLimitAction={…}` | `@tc-limit-action="…"` | `(tc-limit-action)="…($event)"` | `el.addEventListener("tc-limit-action", …)` |
 | `tc-trial-action` | No | `el.addEventListener("tc-trial-action", (e) => …)` | `onTrialAction={…}` | `@tc-trial-action="…"` | `(tc-trial-action)="…($event)"` | `el.addEventListener("tc-trial-action", …)` |
 | `tc-active-tools-change` | Yes | `el.addEventListener("tc-active-tools-change", (e) => …)` | `ref.current.addEventListener("tc-active-tools-change", …)` | `@tc-active-tools-change="…"` | `(tc-active-tools-change)="…($event)"` | `el.addEventListener("tc-active-tools-change", …)` |
+| `tc-queued-change` | Yes | `el.addEventListener("tc-queued-change", (e) => …)` | `ref.current.addEventListener("tc-queued-change", …)` | `@tc-queued-change="…"` | `(tc-queued-change)="…($event)"` | `el.addEventListener("tc-queued-change", …)` |
 | `tc-temporary-change` | Yes | `el.addEventListener("tc-temporary-change", (e) => …)` | `ref.current.addEventListener("tc-temporary-change", …)` | `@tc-temporary-change="…"` | `(tc-temporary-change)="…($event)"` | `el.addEventListener("tc-temporary-change", …)` |
 | `tc-items-change` | No | `el.addEventListener("tc-items-change", (e) => …)` | `ref.current.addEventListener("tc-items-change", …)` | `@tc-items-change="…"` | `(tc-items-change)="…($event)"` | `el.addEventListener("tc-items-change", …)` |
 | `tc-pick` | No | `el.addEventListener("tc-pick", (e) => …)` | `onMentionPick={…}` | `@tc-pick="…"` | `(tc-pick)="…($event)"` | `el.addEventListener("tc-pick", …)` |
@@ -440,7 +461,7 @@ export class ChatComposerExample {
 
 ### Controlled
 
-The element changes `value`, `model`, `skill`, `settings`, `pageContext`, `activeTools` and `temporary` itself unless a listener calls `preventDefault()` on `tc-value-change`, `tc-model-change`, `tc-skill-change`, `tc-settings-change`, `tc-page-context-change`, `tc-active-tools-change` or `tc-temporary-change` – then the app decides and sets it. In React, the wrapper does that for you when you pass the value.
+The element changes `value`, `model`, `skill`, `settings`, `pageContext`, `activeTools`, `temporary` and `queued` itself unless a listener calls `preventDefault()` on `tc-value-change`, `tc-model-change`, `tc-skill-change`, `tc-settings-change`, `tc-page-context-change`, `tc-active-tools-change`, `tc-temporary-change` or `tc-queued-change` – then the app decides and sets it. In React, the wrapper does that for you when you pass the value.
 
 #### HTML
 
@@ -655,8 +676,11 @@ No slots: everything it shows comes from its properties.
 | `temporary` | `boolean` | Whether the chat is temporary – not saved to history or memory (controlled). Leave undefined to let the composer keep it |
 | `defaultTemporary` | `boolean` | Whether the chat starts temporary when uncontrolled |
 | `onTemporaryChange` | `(temporary: boolean) => void` | The temporary-chat toggle was pressed |
+| `queued` | `ChatQueuedMessage[]` | The queued messages, with `queue` on (controlled). Leave undefined to let the composer keep them |
+| `defaultQueued` | `ChatQueuedMessage[]` | The queue at first when uncontrolled |
+| `onQueuedChange` | `(queued: ChatQueuedMessage[], change: Omit<ChatQueuedChange, "queued">) => void` | The queue changed: the queue now, what changed and the message it changed |
 
-*Renamed or hidden on the wrapper: `value`, `models`, `model`, `context`, `settings`, `pageContext`, `skills`, `searchSkills`, `skill`, `onSend`, `tools`, `activeTools`, `temporary`*
+*Renamed or hidden on the wrapper: `value`, `models`, `model`, `context`, `settings`, `pageContext`, `skills`, `searchSkills`, `skill`, `onSend`, `tools`, `activeTools`, `temporary`, `queued`*
 
 ## Accessibility
 
@@ -681,12 +705,20 @@ No slots: everything it shows comes from its properties.
 | ↓ / ↑, Enter / Tab, Escape | In the skills list: move, pick, close – the message keeps focus (`mention-picker`) |
 | Backspace | Right after a skill's token (or the space after it): removes the token whole |
 | Delete | Before a skill's token: removes it whole |
+| Enter | With `queue` and `busy`: adds the message to the queue instead of sending it |
+| Alt ↑ / Alt ↓ | On a queued message's buttons: moves it up or down the queue |
+| Enter / Escape | Editing a queued message: saves or cancels |
 
 A key typed inside the token lands after it. With `mentions` set, typing @ (or another trigger) opens the same
 picker, which has its own keys (`mention-picker`). The toolbar's model switch, settings and prompt library keep
 their own keys inside their popovers (`model-picker`, `model-settings`, `prompt-library`).
 
 ### Screen readers
+
+With `queue` set, the stack is an ordered list named “Queued messages, 2”. Its buttons name the message they act on
+(“Move up: “Also compare it…””, “Edit: …”, “Send now: …”, “Remove …”); the edit field is “Edit queued message 1”.
+Queuing, removing and moving are said in the live region (“Queued: … It's sent when the reply finishes.”, “Moved to
+1 of 2”).
 
 With `limit` set, the notice is a group named by its sentence; it's said once in the live region when it appears
 (“You've reached your message limit. It resets at 14:00.” – the countdown isn't read, so it can't go stale), and
@@ -753,13 +785,13 @@ the token's tint is hidden from screen readers.
 | Form association (ElementInternals) | 77 (Edge 79) | 98 | 16.4 | 16.4 | model-settings | The element's value is submitted with its form, and it takes part in form validation and reset. |
 | color-mix() | 111 | 113 | 16.2 | 16.2 | prompt-library, tokens.css | Tints and washes mixed from the tokens. |
 | Container query units (cqi, cqw…) | 105 | 110 | 16 | 16 | itself | Sizes relative to the component's own width. |
-| Container size queries | 105 | 110 | 16 | 16 | itself, context-tray, model-picker, model-settings, prompt-library | Components adapt to the width they're given, not the window's. |
+| Container size queries | 105 | 110 | 16 | 16 | itself, context-tray, model-picker, model-settings, prompt-library, internal/composer-queue | Components adapt to the width they're given, not the window's. |
 | inert | 102 | 112 | 15.5 | 15.5 | itself, context-tray, internal/controllers, model-picker, prompt-library, internal/popover | Closed and leaving parts are out of the tab order and hidden from screen readers. |
-| :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, context-tray, internal/kit, mention-picker, model-picker, model-settings, segmented-control, prompt-library | Focus rings for keyboard users. |
+| :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, context-tray, internal/kit, mention-picker, model-picker, model-settings, segmented-control, prompt-library, internal/composer-queue | Focus rings for keyboard users. |
 | :has() | 105 | 121 | 15.4 | 15.4 | itself, mention-picker | Layout and state that depend on what's inside a part (an icon present, a focused field). |
 | inset | 87 | 66 | 14.1 | 14.1 | itself, mention-picker, prompt-library, internal/popover | – |
 | translate, scale and rotate properties | 104 | 72 | 14.1 | 14.1 | model-picker, segmented-control | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, context-tray, internal/base, mention-picker, model-picker, model-settings, segmented-control, prompt-library, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | itself, context-tray, internal/base, mention-picker, model-picker, model-settings, segmented-control, prompt-library, internal/composer-queue, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | Async Clipboard (writeText) | 66 (Edge 79) | 63 | 13.1 | 13.4 | prompt-library | Copy buttons. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | itself, mention-picker, segmented-control, prompt-library, internal/popover | – |
 | CSS masks (with the -webkit- prefix) | Any (Edge 79) | 53 | 4 | 3.2 | itself, segmented-control | – |
@@ -774,7 +806,7 @@ the token's tint is hidden from screen readers.
 | Popover API | 114 | 125 | 17 | 18.3 | mention-picker, internal/popover | Lists open fixed to the window instead of in the top layer, so a clipping ancestor or a modal can cover them. |
 | @property | 85 | 128 | 16.4 | 16.4 | segmented-control | The registered custom properties don't interpolate, so the transitions and spins they drive jump to their end state. |
 | adoptedStyleSheets | 73 (Edge 79) | 101 | 16.4 | 16.4 | internal/styles | Each element type's CSS goes into one &lt;style> element in &lt;head> instead – it looks and works the same. |
-| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | itself, internal/card-head, internal/kit, mention-picker, internal/popover, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
+| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | itself, internal/card-head, internal/kit, mention-picker, internal/composer-queue, internal/popover, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
 | overscroll-behavior: contain | 63 (Edge 18) | 59 | 16 | 16 | itself, mention-picker, segmented-control | Scrolling past the end of a list carries on scrolling the page. |
 
 ## Performance
@@ -785,14 +817,16 @@ the token's tint is hidden from screen readers.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 106.4 KB | 29.4 KB |
+| **This component alone** | 103.6 KB | 29.2 KB |
 | Lit · the library every element is built on, the parts it uses | 18.9 KB | – |
+| `internal/composer-queue` · Shared Trenchcoat code | 12.5 KB | – |
 | `internal/popover` · Shared Trenchcoat code | 9.2 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 3.8 KB | – |
 | `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 1.2 KB | – |
+| `internal/queued-notes` · Shared Trenchcoat code | 1.0 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/format` · Shared Trenchcoat code | 0.3 KB | – |
@@ -806,8 +840,8 @@ the token's tint is hidden from screen readers.
 | [segmented-control](segmented-control.md) · Element it renders | 21.7 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
 | `src/internal/ease.ts` · Dependency | 0.0 KB | – |
-| **Added to a page that already has Lit** | **302.2 KB** | **79.7 KB** |
-| With Lit – the first component on a page | 320.0 KB | 85.8 KB |
+| **Added to a page that already has Lit** | **313.1 KB** | **82.5 KB** |
+| With Lit – the first component on a page | 330.7 KB | 88.5 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -815,11 +849,11 @@ the token's tint is hidden from screen readers.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.2 ms** | the gallery demo's data, 303 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of skills replaced |
-| First on the page | 14 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.2 ms | skills: first render, 303 nodes; update 0.1 ms |
-| 1,000 items | 3.1 ms | skills: first render, 303 nodes; update 0.2 ms |
+| First render | **5.6 ms** | the gallery demo's data, 303 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of skills replaced |
+| First on the page | 24 ms | default properties; includes adding its CSS to the document |
+| 100 items | 5.1 ms | skills: first render, 303 nodes; update 0.3 ms |
+| 1,000 items | 4.8 ms | skills: first render, 303 nodes; update 0.3 ms |
 
 What it renders doesn't grow with skills (tested to 1,000 items).
 
@@ -876,6 +910,8 @@ What it renders doesn't grow with skills (tested to 1,000 items).
 - Give `limit.resetsAt` whenever the limit resets on its own, and clear `limit` the moment people can send again.
 - Read `activeTools` and `temporary` from `onSend`'s details, and keep a temporary chat out of history, memory and
   training on your side – the composer only says it.
+- Set `busy` while the reply streams and clear it when it ends; with `queue`, read `interrupt` on the send to stop the
+  reply a "Send now" cut short.
 
 ### Don't
 
@@ -890,6 +926,7 @@ What it renders doesn't grow with skills (tested to 1,000 items).
 - Don't hide the / button unless your product teaches the shortcut somewhere else.
 - Don't clear or disable the message field when a limit is reached – the draft is people's work; `limit` keeps it.
 - Don't offer the temporary toggle unless your app really keeps those chats out of history and memory.
+- Don't leave `busy` on once the reply has finished – queued messages wait until it turns false.
 - Don't switch tools on behind people's backs – set `activeTools` from what they chose, or from a mode they picked.
 
 ## Related

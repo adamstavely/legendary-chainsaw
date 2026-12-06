@@ -28,6 +28,11 @@ With `limit` set, sending is held back but nothing is lost: the field stays edit
 “You've reached your message limit · resets at 14:00 (in 2 h 10 min)” – the countdown kept fresh – with an optional
 action such as Upgrade; a trial that's over says so, with Upgrade as its primary action.
 
+With `queue` set, what people send while the reply is still coming (`busy`) waits instead of being sent: a
+“Queued” stack above the box lists the follow-ups in order. Each can be edited in place, moved up or down, removed,
+or sent now – which cuts the reply short (`interrupt` rides on the send). When `busy` turns false the first one goes
+on its own, unless `auto-send-queued` is off; every change to the stack is a cancelable `tc-queued-change`.
+
 ## When to use
 
 - The prompt field at the bottom of an AI chat or assistant.
@@ -43,6 +48,7 @@ action such as Upgrade; a trial that's over says so, with Upgrade as its primary
   choose per message: set `tools` (`exclusive-tools` when only one mode can run at a time).
 - When people should be able to ask something without it being kept – set `show-temporary` and honour `temporary`
   on the send.
+- A chat where replies take a while – set `queue` and `busy`, so people can line up follow-ups instead of waiting.
 - A plan with a message limit, or a free trial – set `limit` when people can't send right now, so they keep their
   draft and know when they can.
 
@@ -54,6 +60,7 @@ action such as Upgrade; a trial that's over says so, with Upgrade as its primary
 - Commands that act on the app rather than on the message (open a file, switch a page) – use `command-menu`.
 - Deciding which tools an agent may use across a workspace, with allow / ask / deny – use `tool-permissions`.
 - Showing or editing what the assistant already remembers – use `memory-panel`.
+- Steering an agent's run step by step, with notes for the next step – use `agent-steering`.
 
 ## Anatomy
 
@@ -70,6 +77,8 @@ action such as Upgrade; a trial that's over says so, with Upgrade as its primary
    `.ui-chat-composer__tool-item`; the tools that are on follow it as chips `.ui-chat-composer__chip`
 10. **Temporary chat** `.ui-chat-composer__temp-btn` – with `show-temporary`, the toggle at the end of the row; while
     it's on, the line `.ui-chat-composer__temp` above the composer and a dashed edge on the box
+11. **Queue** `.ui-chat-composer__queue` – with `queue` set, the queued follow-ups above the composer: each numbered,
+    with move up and down `.ui-chat-composer__q-btn`, edit, “Send now” `.ui-chat-composer__q-now` and remove
 
 Under the row, `disclaimer` adds one quiet line. Once a skill is picked, its token `.ui-chat-composer__token` – a
 tint behind “/name” at the start of the message – and its argument hint `.ui-chat-composer__arg` show in the text
@@ -109,12 +118,20 @@ mention-picker's, one white popover. The token is an accent tint.
 | ↓ / ↑, Enter / Tab, Escape | In the skills list: move, pick, close – the message keeps focus (`mention-picker`) |
 | Backspace | Right after a skill's token (or the space after it): removes the token whole |
 | Delete | Before a skill's token: removes it whole |
+| Enter | With `queue` and `busy`: adds the message to the queue instead of sending it |
+| Alt ↑ / Alt ↓ | On a queued message's buttons: moves it up or down the queue |
+| Enter / Escape | Editing a queued message: saves or cancels |
 
 A key typed inside the token lands after it. With `mentions` set, typing @ (or another trigger) opens the same
 picker, which has its own keys (`mention-picker`). The toolbar's model switch, settings and prompt library keep
 their own keys inside their popovers (`model-picker`, `model-settings`, `prompt-library`).
 
 ## Screen readers
+
+With `queue` set, the stack is an ordered list named “Queued messages, 2”. Its buttons name the message they act on
+(“Move up: “Also compare it…””, “Edit: …”, “Send now: …”, “Remove …”); the edit field is “Edit queued message 1”.
+Queuing, removing and moving are said in the live region (“Queued: … It's sent when the reply finishes.”, “Moved to
+1 of 2”).
 
 With `limit` set, the notice is a group named by its sentence; it's said once in the live region when it appears
 (“You've reached your message limit. It resets at 14:00.” – the countdown isn't read, so it can't go stale), and
@@ -191,6 +208,8 @@ the token's tint is hidden from screen readers.
 - Give `limit.resetsAt` whenever the limit resets on its own, and clear `limit` the moment people can send again.
 - Read `activeTools` and `temporary` from `onSend`'s details, and keep a temporary chat out of history, memory and
   training on your side – the composer only says it.
+- Set `busy` while the reply streams and clear it when it ends; with `queue`, read `interrupt` on the send to stop the
+  reply a "Send now" cut short.
 
 ## Don't
 
@@ -205,6 +224,7 @@ the token's tint is hidden from screen readers.
 - Don't hide the / button unless your product teaches the shortcut somewhere else.
 - Don't clear or disable the message field when a limit is reached – the draft is people's work; `limit` keeps it.
 - Don't offer the temporary toggle unless your app really keeps those chats out of history and memory.
+- Don't leave `busy` on once the reply has finished – queued messages wait until it turns false.
 - Don't switch tools on behind people's backs – set `activeTools` from what they chose, or from a mode they picked.
 
 ## Example
@@ -253,6 +273,12 @@ the token's tint is hidden from screen readers.
   composer.showTemporary = true;
   composer.addEventListener("tc-active-tools-change", (e) => console.log("tools", e.detail.activeTools));
   composer.addEventListener("tc-temporary-change", (e) => console.log("temporary", e.detail.temporary));
+
+  // While a reply streams, what's sent waits in a queue; the first one goes when busy turns false
+  composer.queue = true;
+  composer.busy = true;
+  composer.addEventListener("tc-queued-change", (e) => console.log("queue", e.detail.change, e.detail.queued.length));
+  composer.addEventListener("tc-send", (e) => e.detail.interrupt && console.log("cut the reply short"));
 </script>
 ```
 

@@ -62,10 +62,10 @@
         "data": {
           "type": "string"
         },
-        "disagreement": {
+        "time": {
           "type": "string"
         },
-        "time": {
+        "disagreement": {
           "type": "string"
         }
       },

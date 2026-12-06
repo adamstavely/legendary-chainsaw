@@ -71,13 +71,13 @@
         "contains": {
           "type": "string"
         },
-        "starts-with": {
-          "type": "string"
-        },
         "gt": {
           "type": "string"
         },
         "lt": {
+          "type": "string"
+        },
+        "starts-with": {
           "type": "string"
         },
         "between": {

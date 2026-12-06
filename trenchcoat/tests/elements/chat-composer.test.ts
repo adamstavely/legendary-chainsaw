@@ -1448,3 +1448,202 @@ describe("tc-chat-composer: limits – a message limit or a trial that's over", 
       expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
     });
 });
+
+describe("tc-chat-composer: the message queue", () => {
+  const QUEUED = [
+    { id: "a", text: "Also compare it with last quarter" },
+    { id: "b", text: "Keep it under 100 words" },
+  ];
+  const composer = async (queued = QUEUED, extra: Partial<TcChatComposer> = {}) => {
+    const el = await fixture<TcChatComposer>(html`<tc-chat-composer queue busy hide-connect-apps hide-project hide-approval .queued=${queued}></tc-chat-composer>`);
+    Object.assign(el, extra);
+    await settle();
+    return el;
+  };
+  const chips = (el: Element) => [...el.querySelectorAll(".ui-chat-composer__queue li")].map((li) => li.querySelector(".ui-chat-composer-q__chip-text")!.textContent);
+  const listen = <T>(el: Element, name: string, prevent = false) => {
+    const seen: T[] = [];
+    el.addEventListener(name, (e) => {
+      seen.push((e as CustomEvent<T>).detail);
+      if (prevent) e.preventDefault();
+    });
+    return seen;
+  };
+  const status = (el: Element) => el.querySelector(".ui-chat-composer__sr-only")!.textContent;
+
+  test("off unless asked for: busy alone still sends, and there's no stack", async () => {
+    const el = await fixture<TcChatComposer>(html`<tc-chat-composer busy></tc-chat-composer>`);
+    const sent = listen<{ message: string }>(el, "tc-send");
+    type(el, "Hello");
+    await settle();
+    key(message(el), "Enter");
+    await settle();
+    expect(sent.map((s) => s.message)).toEqual(["Hello"]);
+    expect(el.querySelector(".ui-chat-composer__queue")).toBeNull();
+  });
+
+  test("while busy, Enter queues the message instead of sending it, and says so", async () => {
+    const el = await composer([]);
+    const sent = listen(el, "tc-send");
+    const changes = listen<{ queued: { text: string }[]; change: string; message: { text: string } }>(el, "tc-queued-change");
+    type(el, "Summarise the risks");
+    await settle();
+    key(message(el), "Enter");
+    await settle();
+    expect(sent).toHaveLength(0);
+    expect(changes).toHaveLength(1);
+    expect(changes[0].change).toBe("add");
+    expect(changes[0].queued.map((q) => q.text)).toEqual(["Summarise the risks"]);
+    expect(el.queued.map((q) => q.text)).toEqual(["Summarise the risks"]);
+    expect(message(el).value).toBe("");
+    expect(chips(el)).toEqual(["Summarise the risks"]);
+    expect(el.querySelector(".ui-chat-composer__q-head")!.textContent).toContain("1");
+    expect(el.querySelector("ol")!.getAttribute("aria-label")).toBe("Queued messages, 1");
+    expect(status(el)).toContain("Queued: Summarise the risks");
+  });
+
+  test("a prevented change keeps the queue as it was", async () => {
+    const el = await composer([]);
+    listen(el, "tc-queued-change", true);
+    type(el, "One more thing");
+    await settle();
+    key(message(el), "Enter");
+    await settle();
+    expect(el.queued).toEqual([]);
+    expect(el.querySelector(".ui-chat-composer__queue")).toBeNull();
+  });
+
+  test("move up and down with the buttons and Alt ↑ ↓; the ends are disabled; focus stays on the button", async () => {
+    const el = await composer();
+    const changes = listen<{ change: string; message: { id: string } }>(el, "tc-queued-change");
+    expect(button(el, `Move up: “${QUEUED[0].text}”`)!.disabled).toBe(true);
+    expect(button(el, `Move down: “${QUEUED[1].text}”`)!.disabled).toBe(true);
+    button(el, `Move down: “${QUEUED[0].text}”`)!.click();
+    await settle();
+    expect(chips(el)).toEqual([QUEUED[1].text, QUEUED[0].text]);
+    expect(changes[0]).toMatchObject({ change: "move", message: { id: "a" } });
+    await expect.poll(() => (document.activeElement as HTMLElement | null)?.getAttribute("aria-label")).toBe(`Move up: “${QUEUED[0].text}”`);
+    key(document.activeElement!, "ArrowUp", { altKey: true });
+    await settle();
+    expect(chips(el)).toEqual([QUEUED[0].text, QUEUED[1].text]);
+    expect(status(el)).toBe("Moved to 1 of 2");
+  });
+
+  test("edit in place: Enter saves, Escape cancels", async () => {
+    const el = await composer();
+    const changes = listen<{ change: string; message: { text: string } }>(el, "tc-queued-change");
+    button(el, `Edit: “${QUEUED[1].text}”`)!.click();
+    await settle();
+    const input = el.querySelector<HTMLInputElement>(".ui-chat-composer__q-input")!;
+    await expect.poll(() => document.activeElement).toBe(input);
+    expect(input.getAttribute("aria-label")).toBe("Edit queued message 2");
+    input.value = "Keep it under 50 words";
+    input.dispatchEvent(new InputEvent("input", { bubbles: true }));
+    key(input, "Enter");
+    await settle();
+    expect(changes[0]).toMatchObject({ change: "edit", message: { text: "Keep it under 50 words" } });
+    expect(chips(el)).toEqual([QUEUED[0].text, "Keep it under 50 words"]);
+    await expect.poll(() => (document.activeElement as HTMLElement | null)?.getAttribute("aria-label")).toBe("Edit: “Keep it under 50 words”");
+    button(el, `Edit: “${QUEUED[0].text}”`)!.click();
+    await settle();
+    const again = el.querySelector<HTMLInputElement>(".ui-chat-composer__q-input")!;
+    again.value = "Something else";
+    again.dispatchEvent(new InputEvent("input", { bubbles: true }));
+    key(again, "Escape");
+    await settle();
+    expect(changes).toHaveLength(1);
+    expect(chips(el)[0]).toBe(QUEUED[0].text);
+  });
+
+  test("✕ removes a message; focus moves to the next ✕", async () => {
+    const el = await composer();
+    const changes = listen<{ change: string; queued: unknown[] }>(el, "tc-queued-change");
+    const x = button(el, `Remove “${QUEUED[0].text}”`)!;
+    x.focus();
+    x.click();
+    await settle();
+    expect(changes[0]).toMatchObject({ change: "remove" });
+    expect(chips(el)).toEqual([QUEUED[1].text]);
+    expect(document.activeElement?.getAttribute("aria-label")).toBe(`Remove “${QUEUED[1].text}”`);
+  });
+
+  test("Send now interrupts: it's taken off the queue and sent with interrupt", async () => {
+    const onSend = vi.fn();
+    const el = await composer(QUEUED, { onSend });
+    const sent = listen<{ message: string; interrupt?: boolean }>(el, "tc-send");
+    const changes = listen<{ change: string }>(el, "tc-queued-change");
+    button(el, `Send now: “${QUEUED[1].text}”`)!.click();
+    await settle();
+    expect(sent).toEqual([expect.objectContaining({ message: QUEUED[1].text, interrupt: true })]);
+    expect(onSend).toHaveBeenCalledWith(QUEUED[1].text, expect.objectContaining({ interrupt: true, skill: null }));
+    expect(changes[0].change).toBe("send");
+    expect(chips(el)).toEqual([QUEUED[0].text]);
+  });
+
+  test("when busy turns false, the first queued message goes on its own – unless auto-send-queued is off", async () => {
+    const el = await composer();
+    const sent = listen<{ message: string; interrupt?: boolean }>(el, "tc-send");
+    el.busy = false;
+    await settle();
+    expect(sent.map((s) => s.message)).toEqual([QUEUED[0].text]);
+    expect(sent[0].interrupt).toBeUndefined();
+    expect(chips(el)).toEqual([QUEUED[1].text]);
+    // Not busy: Enter sends straight away
+    type(el, "Thanks");
+    await settle();
+    key(message(el), "Enter");
+    await settle();
+    expect(sent.map((s) => s.message)).toEqual([QUEUED[0].text, "Thanks"]);
+
+    const off = await composer(QUEUED, { autoSendQueued: false });
+    const none = listen(off, "tc-send");
+    off.busy = false;
+    await settle();
+    expect(none).toHaveLength(0);
+    expect(chips(off)).toHaveLength(2);
+  });
+
+  test("React: uncontrolled survives re-renders; controlled stays with the app", async () => {
+    const host = document.body.appendChild(document.createElement("div"));
+    const root = createRoot(host);
+    const onQueuedChange = vi.fn();
+    const draw = (n: number) => root.render(React.createElement(ChatComposer, { queue: true, busy: true, defaultQueued: QUEUED, onQueuedChange, placeholder: `Run ${n}`, hideConnectApps: true, hideProject: true, hideApproval: true }));
+    await act(async () => draw(1));
+    await settle();
+    const el = host.querySelector("tc-chat-composer")!;
+    await act(async () => button(el, `Remove “${QUEUED[0].text}”`)!.click());
+    expect(onQueuedChange).toHaveBeenCalledWith([QUEUED[1]], { change: "remove", message: QUEUED[0] });
+    await act(async () => draw(2));
+    await settle();
+    expect(chips(el)).toEqual([QUEUED[1].text]);
+    await act(async () => root.unmount());
+
+    const host2 = document.body.appendChild(document.createElement("div"));
+    const root2 = createRoot(host2);
+    const controlled = vi.fn();
+    await act(async () => root2.render(React.createElement(ChatComposer, { queue: true, busy: true, queued: QUEUED, onQueuedChange: controlled })));
+    await settle();
+    const el2 = host2.querySelector("tc-chat-composer")!;
+    await act(async () => button(el2, `Remove “${QUEUED[1].text}”`)!.click());
+    await settle();
+    expect(controlled).toHaveBeenCalledWith([QUEUED[0]], { change: "remove", message: QUEUED[1] });
+    expect(chips(el2)).toEqual([QUEUED[0].text, QUEUED[1].text]);
+    await act(async () => root2.unmount());
+  });
+
+  for (const theme of ["light", "dark"] as const) {
+    test(`axe: the queue, one message being edited (clean, ${theme})`, async () => {
+      const wrap = await fixture(
+        html`<div data-tc-theme=${theme} style="padding: 16px; background: ${theme === "dark" ? "#0e0e10" : "#fff"}">
+          <tc-chat-composer queue busy hide-connect-apps hide-project hide-approval .queued=${QUEUED}></tc-chat-composer>
+        </div>`,
+      );
+      const el = wrap.querySelector<TcChatComposer>("tc-chat-composer")!;
+      button(el, `Edit: “${QUEUED[1].text}”`)!.click();
+      await settle();
+      await finish(wrap);
+      const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
+      expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+    });
+  }
+});

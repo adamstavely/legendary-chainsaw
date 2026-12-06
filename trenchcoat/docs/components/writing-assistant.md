@@ -9,7 +9,7 @@
 AI chat card with a soft gradient glow, suggestions, streaming replies and live voice dictation
 
 - **Element:** `<tc-writing-assistant>`
-- **Size:** 89.5 KB gzip · 335.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 91.9 KB gzip · 345.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -428,13 +428,13 @@ recognition. New chat moves focus to the field. A message sent while a reply is 
 | Form association (ElementInternals) | 77 (Edge 79) | 98 | 16.4 | 16.4 | model-settings | The element's value is submitted with its form, and it takes part in form validation and reset. |
 | color-mix() | 111 | 113 | 16.2 | 16.2 | prompt-library, tokens.css | Tints and washes mixed from the tokens. |
 | Container query units (cqi, cqw…) | 105 | 110 | 16 | 16 | chat-composer | Sizes relative to the component's own width. |
-| Container size queries | 105 | 110 | 16 | 16 | itself, chat-composer, context-tray, model-picker, model-settings, prompt-library, prompt-starters | Components adapt to the width they're given, not the window's. |
+| Container size queries | 105 | 110 | 16 | 16 | itself, chat-composer, context-tray, model-picker, model-settings, prompt-library, internal/composer-queue, prompt-starters | Components adapt to the width they're given, not the window's. |
 | inert | 102 | 112 | 15.5 | 15.5 | chat-composer, context-tray, internal/controllers, model-picker, prompt-library, internal/popover | Closed and leaving parts are out of the tab order and hidden from screen readers. |
-| :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, chat-composer, context-tray, internal/kit, mention-picker, model-picker, model-settings, segmented-control, prompt-library, prompt-starters | Focus rings for keyboard users. |
+| :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, chat-composer, context-tray, internal/kit, mention-picker, model-picker, model-settings, segmented-control, prompt-library, internal/composer-queue, prompt-starters | Focus rings for keyboard users. |
 | :has() | 105 | 121 | 15.4 | 15.4 | chat-composer, mention-picker | Layout and state that depend on what's inside a part (an icon present, a focused field). |
 | inset | 87 | 66 | 14.1 | 14.1 | itself, chat-composer, mention-picker, prompt-library, internal/popover | – |
 | translate, scale and rotate properties | 104 | 72 | 14.1 | 14.1 | model-picker, segmented-control | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, chat-composer, context-tray, internal/base, mention-picker, model-picker, model-settings, segmented-control, prompt-library, prompt-starters, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | itself, chat-composer, context-tray, internal/base, mention-picker, model-picker, model-settings, segmented-control, prompt-library, internal/composer-queue, prompt-starters, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | Async Clipboard (writeText) | 66 (Edge 79) | 63 | 13.1 | 13.4 | prompt-library | Copy buttons. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | itself, chat-composer, mention-picker, segmented-control, prompt-library, internal/popover | – |
 | IntersectionObserver | 51 (Edge 15) | 55 | 12.1 | 12.2 | internal/controllers | – |
@@ -450,7 +450,7 @@ recognition. New chat moves focus to the field. A message sent while a reply is 
 | Popover API | 114 | 125 | 17 | 18.3 | mention-picker, internal/popover | Lists open fixed to the window instead of in the top layer, so a clipping ancestor or a modal can cover them. |
 | @property | 85 | 128 | 16.4 | 16.4 | segmented-control | The registered custom properties don't interpolate, so the transitions and spins they drive jump to their end state. |
 | adoptedStyleSheets | 73 (Edge 79) | 101 | 16.4 | 16.4 | internal/styles | Each element type's CSS goes into one &lt;style> element in &lt;head> instead – it looks and works the same. |
-| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | chat-composer, internal/card-head, internal/kit, mention-picker, internal/popover, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
+| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | chat-composer, internal/card-head, internal/kit, mention-picker, internal/composer-queue, internal/popover, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
 | overscroll-behavior: contain | 63 (Edge 18) | 59 | 16 | 16 | chat-composer, mention-picker, segmented-control | Scrolling past the end of a list carries on scrolling the page. |
 
 ## Performance
@@ -463,18 +463,20 @@ recognition. New chat moves focus to the field. A message sent while a reply is 
 | --- | --- | --- |
 | **This component alone** | 19.5 KB | 7.6 KB |
 | Lit · the library every element is built on, the parts it uses | 18.9 KB | – |
+| `internal/composer-queue` · Shared Trenchcoat code | 12.5 KB | – |
 | `internal/popover` · Shared Trenchcoat code | 9.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 4.2 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
 | `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 1.2 KB | – |
+| `internal/queued-notes` · Shared Trenchcoat code | 1.0 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/format` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/trigger-tip` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| [chat-composer](chat-composer.md) · Element it renders | 103.6 KB | – |
+| [chat-composer](chat-composer.md) · Element it renders | 100.7 KB | – |
 | [mention-picker](mention-picker.md) · Element it renders | 37.6 KB | – |
 | [prompt-library](prompt-library.md) · Element it renders | 32.2 KB | – |
 | [model-settings](model-settings.md) · Element it renders | 29.4 KB | – |
@@ -484,8 +486,8 @@ recognition. New chat moves focus to the field. A message sent while a reply is 
 | [prompt-starters](prompt-starters.md) · Element it renders | 14.7 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
 | `src/internal/ease.ts` · Dependency | 0.0 KB | – |
-| **Added to a page that already has Lit** | **335.0 KB** | **89.5 KB** |
-| With Lit – the first component on a page | 352.3 KB | 95.4 KB |
+| **Added to a page that already has Lit** | **345.9 KB** | **92.2 KB** |
+| With Lit – the first component on a page | 363.0 KB | 98.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -493,13 +495,13 @@ recognition. New chat moves focus to the field. A message sent while a reply is 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.6 ms** | the gallery demo's data, 116 DOM nodes – to layout, median of 7 |
+| First render | **2.0 ms** | the gallery demo's data, 116 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | one item of suggestions replaced |
-| First on the page | 14 ms | default properties; includes adding its CSS to the document |
-| 100 items | 7.7 ms | suggestions: first render, 1,280 nodes; update 0.8 ms |
-| 1,000 items | 81 ms | suggestions: first render, 12,080 nodes; update 6.1 ms |
+| First on the page | 25 ms | default properties; includes adding its CSS to the document |
+| 100 items | 12 ms | suggestions: first render, 1,280 nodes; update 1.1 ms |
+| 1,000 items | 88 ms | suggestions: first render, 12,080 nodes; update 5.6 ms |
 
-1,000 items of suggestions: 81 ms. It renders every item, so a first render passes 50 ms (a long task) at about 620 items – page or filter longer lists.
+1,000 items of suggestions: 88 ms. It renders every item, so a first render passes 50 ms (a long task) at about 570 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

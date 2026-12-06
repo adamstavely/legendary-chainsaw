@@ -355,6 +355,18 @@
     ]
   },
   {
+    "tag": "tc-assistant-setup",
+    "name": "AssistantSetup",
+    "description": "First-run setup for an assistant: a goal, a role, then a review of the persona, templates and tools it sets up.",
+    "events": [
+      "tc-step-change",
+      "tc-answers-change",
+      "tc-recommend",
+      "tc-complete",
+      "tc-skip"
+    ]
+  },
+  {
     "tag": "tc-atomic-design",
     "name": "AtomicDesign",
     "description": "Atomic design, one stage at a time – from the five stages in a row to atoms, a molecule, an organism, a template and a page.",
@@ -759,12 +771,28 @@
     ]
   },
   {
+    "tag": "tc-chat-message",
+    "name": "ChatMessage",
+    "description": "One chat message: author, time, the text or rendered content, file chips, a sending status with Retry, and a slot",
+    "events": [
+      "tc-retry"
+    ]
+  },
+  {
     "tag": "tc-chat-minimap",
     "name": "ChatMinimap",
     "description": "A rail of ticks beside a long chat, one per message the person sent – the one in view lit, the message on hover, a",
     "events": [
       "tc-jump",
       "tc-current-change"
+    ]
+  },
+  {
+    "tag": "tc-chat-thread",
+    "name": "ChatThread",
+    "description": "A scrolling chat conversation that stays at the latest message while the reader is there, with a Jump to latest",
+    "events": [
+      "tc-load-earlier"
     ]
   },
   {
@@ -956,6 +984,19 @@
       "tc-resolved-change",
       "tc-filter-change",
       "tc-close"
+    ]
+  },
+  {
+    "tag": "tc-commit-history",
+    "name": "CommitHistory",
+    "description": "The commits on a branch, newest first and grouped by day, with checks, refs, copyable hashes, merges that fold, picking two to compare, and Load more.",
+    "events": [
+      "tc-selected-change",
+      "tc-expanded-change",
+      "tc-compare",
+      "tc-open",
+      "tc-copy",
+      "tc-load-more"
     ]
   },
   {
@@ -1249,6 +1290,19 @@
       "tc-drag-start",
       "tc-drag-end",
       "tc-drag-cancel"
+    ]
+  },
+  {
+    "tag": "tc-dry-run",
+    "name": "DryRun",
+    "description": "A dry run: an action's simulated effects grouped by kind, with warnings, totals and Run for real.",
+    "events": [
+      "tc-run",
+      "tc-status-change",
+      "tc-expanded-change",
+      "tc-resimulate",
+      "tc-edit",
+      "tc-cancel"
     ]
   },
   {
@@ -2097,6 +2151,14 @@
     ]
   },
   {
+    "tag": "tc-markdown",
+    "name": "Markdown",
+    "description": "Markdown rendered as prose, safe to stream: only the last block is parsed again, nothing half-typed flashes, raw HTML is escaped and links are checked.",
+    "events": [
+      "tc-link-click"
+    ]
+  },
+  {
     "tag": "tc-mcp-connection-manager",
     "name": "McpConnectionManager",
     "description": "MCP servers and their status: add one (transport, auth, test), inspect the tools, resources and prompts it exposes,",
@@ -2282,6 +2344,15 @@
     ]
   },
   {
+    "tag": "tc-nl-filter",
+    "name": "NlFilter",
+    "description": "Filtering by description: the words become editable filter chips, with a line saying how they were read.",
+    "events": [
+      "tc-filters-change",
+      "tc-parse"
+    ]
+  },
+  {
     "tag": "tc-notification-stack",
     "name": "NotificationStack",
     "description": "Notices stacked behind each other; dismissing the front one brings up the next.",
@@ -2420,6 +2491,15 @@
       "tc-mark-click",
       "tc-export",
       "tc-period-change"
+    ]
+  },
+  {
+    "tag": "tc-pdf-viewer",
+    "name": "PdfViewer",
+    "description": "A document with the passages an answer cites highlighted on its pages: page through, zoom, and jump to each passage.",
+    "events": [
+      "tc-page-change",
+      "tc-active-highlight-change"
     ]
   },
   {
@@ -2600,6 +2680,17 @@
     "name": "ProjectFlow",
     "description": "Cards for a task, its subtasks, roles and tech stack build up one after another.",
     "events": []
+  },
+  {
+    "tag": "tc-prompt-enhancer",
+    "name": "PromptEnhancer",
+    "description": "A rough prompt made better: Enhance shows a rewrite against the draft, with reasons, and Use this / Edit / Keep mine.",
+    "events": [
+      "tc-value-change",
+      "tc-enhance",
+      "tc-use",
+      "tc-dismiss"
+    ]
   },
   {
     "tag": "tc-prompt-library",
@@ -3509,6 +3600,15 @@
     "name": "StackSpread",
     "description": "An overlapping stack – avatars, file chips, tags – that fans apart on hover or focus, with \"+N\" past `max`.",
     "events": []
+  },
+  {
+    "tag": "tc-stack-trace",
+    "name": "StackTrace",
+    "description": "An error and its stack: the message, the project's own frames with file:line buttons, library frames folded, source lines, and the \"Caused by\" chain.",
+    "events": [
+      "tc-open",
+      "tc-copy"
+    ]
   },
   {
     "tag": "tc-staggered-reveal",

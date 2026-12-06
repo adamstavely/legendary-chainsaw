@@ -6,19 +6,19 @@ Each component page has a **Performance** section: what the component costs to d
 and update, how far it scales, and what it does when nobody's using it. The numbers come from `npm run measure:perf`
 and live in `app/src/docs/perf.json`; each page says when it was measured.
 
-*448 components measured, on 2026-12-06, in headless Chromium 156.0.8078.4 on Apple M4 Pro.*
+*458 components measured, on 2026-12-06, in headless Chromium 156.0.8078.4 on Apple M4 Pro.*
 
 ### Largest, on a page that has Lit
 
 | Component | Gzip | Minified | Own code (gzip) |
 | --- | --- | --- | --- |
-| [generated-ui](../components/generated-ui.md) | 2725.4 KB | 10340.7 KB | 10.5 KB |
+| [generated-ui](../components/generated-ui.md) | 2789.6 KB | 10582.3 KB | 10.5 KB |
 | [small-multiples](../components/small-multiples.md) | 202.4 KB | 625.3 KB | 5.9 KB |
 | [chart](../components/chart.md) | 199.0 KB | 616.0 KB | 2.4 KB |
-| [ai-side-pane](../blocks/ai-side-pane.md) | 161.8 KB | 616.2 KB | 11.1 KB |
-| [ai-workspace](../blocks/ai-workspace.md) | 94.8 KB | 362.9 KB | 13.6 KB |
-| [writing-assistant](../components/writing-assistant.md) | 89.5 KB | 335.0 KB | 7.6 KB |
-| [chat-composer](../components/chat-composer.md) | 79.7 KB | 302.2 KB | 29.4 KB |
+| [ai-side-pane](../blocks/ai-side-pane.md) | 164.6 KB | 627.1 KB | 11.1 KB |
+| [ai-workspace](../blocks/ai-workspace.md) | 97.6 KB | 373.9 KB | 13.6 KB |
+| [writing-assistant](../components/writing-assistant.md) | 92.2 KB | 345.9 KB | 7.6 KB |
+| [chat-composer](../components/chat-composer.md) | 82.5 KB | 313.1 KB | 29.2 KB |
 | [embed-configurator](../components/embed-configurator.md) | 48.5 KB | 175.6 KB | 7.4 KB |
 
 ### Slowest first render
@@ -31,8 +31,8 @@ and live in `app/src/docs/perf.json`; each page says when it was measured.
 | [retrieval-inspector](../components/retrieval-inspector.md) | 7.9 ms | 0.7 ms | 1336 |
 | [evaluation-dataset-editor](../components/evaluation-dataset-editor.md) | 7 ms | 1.8 ms | 1049 |
 | [network-graph](../components/network-graph.md) | 6.9 ms | 4.1 ms | 206 |
+| [chat-composer](../components/chat-composer.md) | 5.6 ms | 0.3 ms | 303 |
 | [memory-panel](../components/memory-panel.md) | 5.1 ms | 1 ms | 345 |
-| [fan-out-grid](../components/fan-out-grid.md) | 4.8 ms | 0.9 ms | 180 |
 
 ## Bundle
 

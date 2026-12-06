@@ -1,0 +1,558 @@
+{
+ "elements": [
+  {
+   "tag": "tc-nl-filter",
+   "className": "TcNlFilter",
+   "description": "Filtering by description: the words become editable filter chips, with a line saying how they were read.",
+   "properties": [
+    {
+     "name": "heading",
+     "attribute": "heading",
+     "type": "string",
+     "default": "\"Filter\"",
+     "description": "The heading",
+     "readonly": false
+    },
+    {
+     "name": "description",
+     "attribute": "description",
+     "type": "string | undefined",
+     "default": "undefined",
+     "description": "One line under the heading",
+     "readonly": false
+    },
+    {
+     "name": "fields",
+     "attribute": null,
+     "type": "NlFilterField[]",
+     "default": "[]",
+     "description": "The fields a filter can test",
+     "readonly": false
+    },
+    {
+     "name": "filters",
+     "attribute": null,
+     "type": "NlFilterItem[]",
+     "default": "[]",
+     "description": "The filters. Changed by the user unless tc-filters-change is prevented",
+     "readonly": false
+    },
+    {
+     "name": "query",
+     "attribute": "query",
+     "type": "string",
+     "default": "\"\"",
+     "description": "The words in the field",
+     "readonly": false
+    },
+    {
+     "name": "interpreted",
+     "attribute": "interpreted",
+     "type": "string | undefined",
+     "default": "undefined",
+     "description": "The words the filters were read from – shown as \"Interpreted “…”\"; set by a parse, cleared once the filters are edited",
+     "readonly": false
+    },
+    {
+     "name": "parser",
+     "attribute": null,
+     "type": "NlFilterParser | undefined",
+     "default": "undefined",
+     "description": "Reads the words into filters; without it, answer tc-parse yourself or get one free-text chip",
+     "readonly": false
+    },
+    {
+     "name": "pending",
+     "attribute": "pending",
+     "type": "boolean",
+     "default": "false",
+     "description": "Shows Reading… – set it while your own tc-parse handler works",
+     "readonly": false
+    },
+    {
+     "name": "error",
+     "attribute": "error",
+     "type": "string",
+     "default": "\"\"",
+     "description": "An error to show under the field, with Try again; set \"\" to clear it",
+     "readonly": false
+    },
+    {
+     "name": "disabled",
+     "attribute": "disabled",
+     "type": "boolean",
+     "default": "false",
+     "description": "Turns the field and the chips off",
+     "readonly": false
+    },
+    {
+     "name": "locale",
+     "attribute": "locale",
+     "type": "string | undefined",
+     "default": "undefined",
+     "description": "The language for numbers and dates, e.g. \"en-GB\"; by default the browser's",
+     "readonly": false
+    },
+    {
+     "name": "name",
+     "attribute": "name",
+     "type": "string | undefined",
+     "default": "undefined",
+     "description": "The form field name; a hidden input holds the filters as JSON",
+     "readonly": false
+    },
+    {
+     "name": "labels",
+     "attribute": null,
+     "type": "Partial<NlFilterLabels>",
+     "default": "{}",
+     "description": "Words to use instead of the defaults, the conditions' names included",
+     "readonly": false
+    },
+    {
+     "name": "hideIcon",
+     "attribute": "hide-icon",
+     "type": "boolean",
+     "default": "false",
+     "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it",
+     "readonly": false
+    }
+   ],
+   "events": [
+    {
+     "name": "tc-filters-change",
+     "detail": "",
+     "description": "The filters changed – read from words, edited, added, removed or cleared ({ filters, reason }: NlFiltersChange); cancelable – prevented, `filters` stays as it was (set it from the detail to control it)",
+     "cancelable": true
+    },
+    {
+     "name": "tc-parse",
+     "detail": "",
+     "description": "Enter was pressed on the words ({ query }: NlFilterParse); cancelable – prevented, the page reads them and sets `filters` itself",
+     "cancelable": true
+    }
+   ],
+   "slots": [],
+   "methods": [
+    {
+     "name": "describe",
+     "params": "f: NlFilterItem | Omit<NlFilterItem, \"id\">",
+     "returns": "string",
+     "description": "A filter in words: \"Amount > $500\", \"contains “coastal”\""
+    },
+    {
+     "name": "submit",
+     "params": "",
+     "returns": "void",
+     "description": "Reads the words in the field into filters – what Enter does"
+    }
+   ],
+   "ui": "nlf",
+   "cssProperties": [],
+   "tokens": []
+  }
+ ],
+ "functions": [
+  {
+   "name": "nlFilterOps",
+   "signature": "nlFilterOps: Record<NlFilterFieldType, NlFilterOp[]>",
+   "description": "The conditions each type offers, in order"
+  }
+ ],
+ "react": [
+  {
+   "component": "NlFilter",
+   "exported": true,
+   "props": [
+    {
+     "name": "title",
+     "type": "string",
+     "optional": true,
+     "description": "The heading"
+    },
+    {
+     "name": "filters",
+     "type": "NlFilterItem[]",
+     "optional": true,
+     "description": "The filters – controlled when given: every change reports the next list through onFiltersChange"
+    },
+    {
+     "name": "defaultFilters",
+     "type": "NlFilterItem[]",
+     "optional": true,
+     "description": "The filters on mount when `filters` isn't controlled"
+    },
+    {
+     "name": "onFiltersChange",
+     "type": "(filters: NlFilterItem[], reason: NlFiltersChange[\"reason\"]) => void",
+     "optional": true,
+     "description": "The filters changed – read from words, edited, added, removed or cleared"
+    },
+    {
+     "name": "query",
+     "type": "string",
+     "optional": true,
+     "description": "The words in the field. Left out (undefined), the element keeps what's typed"
+    },
+    {
+     "name": "interpreted",
+     "type": "string",
+     "optional": true,
+     "description": "The words the filters were read from. Left out (undefined), the element keeps the line a parse wrote"
+    },
+    {
+     "name": "parse",
+     "type": "NlFilterParser",
+     "optional": true,
+     "description": "Reads the words into filters; Enter again (or unmounting) aborts `signal`. Reject to show the error"
+    },
+    {
+     "name": "onParse",
+     "type": "(query: string) => boolean | void",
+     "optional": true,
+     "description": "Enter was pressed on the words; return false to read them yourself and set `filters`"
+    }
+   ],
+   "hides": [
+    "submit",
+    "describe",
+    "heading",
+    "filters",
+    "parser",
+    "query",
+    "interpreted",
+    "children"
+   ],
+   "events": {
+    "tc-filters-change": "onFiltersChange",
+    "tc-parse": "onParse"
+   }
+  }
+ ],
+ "changelog": [],
+ "frameworks": [
+  {
+   "tag": "tc-nl-filter",
+   "className": "TcNlFilter",
+   "module": "@adamstavely/trenchcoat/nl-filter",
+   "data": [
+    "fields",
+    "filters",
+    "parser",
+    "labels"
+   ],
+   "attributes": [
+    {
+     "name": "heading",
+     "attribute": "heading"
+    },
+    {
+     "name": "description",
+     "attribute": "description"
+    },
+    {
+     "name": "query",
+     "attribute": "query"
+    },
+    {
+     "name": "interpreted",
+     "attribute": "interpreted"
+    },
+    {
+     "name": "pending",
+     "attribute": "pending"
+    },
+    {
+     "name": "error",
+     "attribute": "error"
+    },
+    {
+     "name": "disabled",
+     "attribute": "disabled"
+    },
+    {
+     "name": "locale",
+     "attribute": "locale"
+    },
+    {
+     "name": "name",
+     "attribute": "name"
+    },
+    {
+     "name": "hideIcon",
+     "attribute": "hide-icon"
+    }
+   ],
+   "events": [
+    {
+     "name": "tc-filters-change",
+     "cancelable": true
+    },
+    {
+     "name": "tc-parse",
+     "cancelable": true
+    }
+   ],
+   "controlled": [
+    {
+     "property": "filters",
+     "event": "tc-filters-change"
+    }
+   ],
+   "form": null,
+   "slots": []
+  }
+ ],
+ "browser": {
+  "floor": {
+   "chrome": "123",
+   "edge": "123",
+   "firefox": "120",
+   "safari": "17.5",
+   "safari_ios": "17.5"
+  },
+  "setBy": {
+   "chrome": [
+    "light-dark"
+   ],
+   "edge": [
+    "light-dark"
+   ],
+   "firefox": [
+    "light-dark"
+   ],
+   "safari": [
+    "light-dark"
+   ],
+   "safari_ios": [
+    "light-dark"
+   ]
+  },
+  "features": [
+   {
+    "id": "light-dark",
+    "name": "light-dark()",
+    "bcd": "css.types.color.light-dark",
+    "versions": {
+     "chrome": "123",
+     "edge": "123",
+     "firefox": "120",
+     "safari": "17.5",
+     "safari_ios": "17.5"
+    },
+    "progressive": false,
+    "why": "Every colour token is a light / dark pair; without it no colour token resolves.",
+    "via": [
+     "tokens.css"
+    ]
+   },
+   {
+    "id": "color-mix",
+    "name": "color-mix()",
+    "bcd": "css.types.color.color-mix",
+    "versions": {
+     "chrome": "111",
+     "edge": "111",
+     "firefox": "113",
+     "safari": "16.2",
+     "safari_ios": "16.2"
+    },
+    "progressive": false,
+    "why": "Tints and washes mixed from the tokens.",
+    "via": [
+     "tokens.css"
+    ]
+   },
+   {
+    "id": "container-size",
+    "name": "Container size queries",
+    "bcd": "css.at-rules.container",
+    "versions": {
+     "chrome": "105",
+     "edge": "105",
+     "firefox": "110",
+     "safari": "16",
+     "safari_ios": "16"
+    },
+    "progressive": false,
+    "why": "Components adapt to the width they're given, not the window's.",
+    "via": [
+     "internal/nl-filter-css"
+    ]
+   },
+   {
+    "id": "inert",
+    "name": "inert",
+    "bcd": "api.HTMLElement.inert",
+    "versions": {
+     "chrome": "102",
+     "edge": "102",
+     "firefox": "112",
+     "safari": "15.5",
+     "safari_ios": "15.5"
+    },
+    "progressive": false,
+    "why": "Closed and leaving parts are out of the tab order and hidden from screen readers.",
+    "via": [
+     "select"
+    ]
+   },
+   {
+    "id": "focus-visible",
+    "name": ":focus-visible",
+    "bcd": "css.selectors.focus-visible",
+    "versions": {
+     "chrome": "86",
+     "edge": "86",
+     "firefox": "85",
+     "safari": "15.4",
+     "safari_ios": "15.4"
+    },
+    "progressive": false,
+    "why": "Focus rings for keyboard users.",
+    "via": [
+     "select",
+     "internal/kit",
+     "internal/nl-filter-css"
+    ]
+   },
+   {
+    "id": "individual-transforms",
+    "name": "translate, scale and rotate properties",
+    "bcd": "css.properties.translate",
+    "versions": {
+     "chrome": "104",
+     "edge": "104",
+     "firefox": "72",
+     "safari": "14.1",
+     "safari_ios": "14.1"
+    },
+    "progressive": false,
+    "via": [
+     "select"
+    ]
+   },
+   {
+    "id": "is-where",
+    "name": ":is() and :where()",
+    "bcd": "css.selectors.where",
+    "versions": {
+     "chrome": "88",
+     "edge": "88",
+     "firefox": "78",
+     "safari": "14",
+     "safari_ios": "14"
+    },
+    "progressive": false,
+    "why": "Every rule is keyed on :where() so the page can override it.",
+    "via": [
+     "internal/base",
+     "internal/nl-filter-css",
+     "tokens.css"
+    ]
+   },
+   {
+    "id": "starting-style",
+    "name": "@starting-style",
+    "bcd": "css.at-rules.starting-style",
+    "versions": {
+     "chrome": "117",
+     "edge": "117",
+     "firefox": "129",
+     "safari": "17.5",
+     "safari_ios": "17.5"
+    },
+    "progressive": true,
+    "without": "Parts appear without their entry transition.",
+    "via": [
+     "select"
+    ]
+   },
+   {
+    "id": "adopted-stylesheets",
+    "name": "adoptedStyleSheets",
+    "bcd": "api.Document.adoptedStyleSheets",
+    "versions": {
+     "chrome": "73",
+     "edge": "79",
+     "firefox": "101",
+     "safari": "16.4",
+     "safari_ios": "16.4"
+    },
+    "progressive": true,
+    "without": "Each element type's CSS goes into one <style> element in <head> instead – it looks and works the same.",
+    "via": [
+     "internal/styles"
+    ]
+   },
+   {
+    "id": "forced-colors",
+    "name": "forced-colors media query",
+    "bcd": "css.at-rules.media.forced-colors",
+    "versions": {
+     "chrome": "89",
+     "edge": "79",
+     "firefox": "89",
+     "safari": "16",
+     "safari_ios": "16"
+    },
+    "progressive": true,
+    "without": "In a forced-colours mode the browser's own adjustments apply, without the components' fixes.",
+    "via": [
+     "select",
+     "internal/card-head",
+     "internal/kit",
+     "internal/nl-filter-css",
+     "tokens.css"
+    ]
+   },
+   {
+    "id": "overscroll-contain",
+    "name": "overscroll-behavior: contain",
+    "bcd": "css.properties.overscroll-behavior.contain",
+    "versions": {
+     "chrome": "63",
+     "edge": "18",
+     "firefox": "59",
+     "safari": "16",
+     "safari_ios": "16"
+    },
+    "progressive": true,
+    "without": "Scrolling past the end of a list carries on scrolling the page.",
+    "via": [
+     "select"
+    ]
+   }
+  ]
+ },
+ "runtime": {
+  "timers": [],
+  "frames": [
+   "requestAnimationFrame (select)"
+  ],
+  "animations": 1,
+  "observers": [
+   "MutationObserver (internal/base › TcElement)",
+   "MutationObserver (internal/controllers › AriaForwardController)"
+  ],
+  "clock": [],
+  "listeners": [
+   "document pointerdown (select)",
+   "window resize (select)"
+  ],
+  "pauses": {
+   "offscreen": [],
+   "hidden": [],
+   "reducedMotion": [
+    "CSS (select)",
+    "CSS (internal/kit › kitCss)",
+    "CSS (internal/nl-filter-css › nlFilterCss)"
+   ]
+  },
+  "windowed": false
+ },
+ "size": {
+  "min": 51863,
+  "gzip": 14797
+ }
+}

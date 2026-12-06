@@ -2,7 +2,7 @@
 
 # Changelog
 
-## Unreleased – Maps, cohort and horizon charts; chart annotations, a live line, PNG download and a period switcher
+## Unreleased – Maps, cohort and horizon charts; chart annotations, a live line, PNG download and a period switcher; Chat Message and Chat Thread, streaming Markdown, Stack Trace, Prompt Enhancer, NL Filter, Assistant Setup, Dry Run, Commit History, PDF Viewer; a message queue in Chat Composer
 
 - **New maps** on the chart base (⋮ menu, table view, CSV, SVG, alt text, locale), with a shared GeoJSON module (`internal/geo.ts`: projections, paths, centroids, neighbours for the arrow keys) – pages pass their own `regions`:
   - **[Choropleth Map](../components/choropleth-map.md)** (`tc-choropleth-map`): regions shaded in steps by value (quantize, quantile or `thresholds`; sequential or diverging), a stepped legend, hatched no-data regions, the highest and lowest ranked beside the map, arrow keys between neighbouring regions and a selectable region (`tc-region-select`).
@@ -19,6 +19,16 @@
 - **Every chart:**
   - "Download as PNG" in the ⋮ menu – the same picture as Download as SVG at `pngScale` (2×) on the card's own background. `toPng()` returns a Blob, and `tc-export` carries `format: "png"` with Blob `content` (`ChartExport.content` is now `string | Blob`). If the picture can't be made the item says so and picking it again retries.
   - A period switcher in the header: set `periodOptions` and `currentPeriod`, and swap `data` when the cancelable `tc-period-change` fires. React chart wrappers take `period`, `defaultPeriod` and `onPeriodChange`.
+- **New [Chat Message](../components/chat-message.md) and [Chat Thread](../components/chat-thread.md).** Chat Message is one message bubble per sender (user, assistant, system, tool), with author, a shared-clock time, attachments, Sending…/Not sent with a cancelable `tc-retry`, a streaming caret and `slot="actions"`; in React it's `ChatBubble`, because Writing Assistant's React module already exports a `ChatMessage` type. Chat Thread is a scrolling `log` that follows the latest message while you're at the bottom, keeps your place and shows "Jump to latest · N new" when you're not, with date lines, grouping, `unread-from` and a cancelable `tc-load-earlier` that keeps your place when earlier messages arrive.
+- **New [Markdown](../components/markdown.md):** streaming-safe Markdown prose (headings, lists and task lists, tables, quotes, fenced code via Code Block) that re-parses only the last block and never injects HTML.
+- **New [Stack Trace](../components/stack-trace.md):** an error and its stack from V8, Firefox/Safari, Python or Java, with own frames emphasised, library frames folded, source snippets, cause chains, `tc-open` and Copy.
+- **New [Prompt Enhancer](../components/prompt-enhancer.md):** rewrite a prompt with a word diff and reasons; Use this / Edit / Keep mine, with Undo (⌘E).
+- **New [NL Filter](../components/nl-filter.md):** natural-language filtering into editable chips, with the reading shown, Search as text instead and Clear all.
+- **New [Assistant Setup](../components/assistant-setup.md):** first-run setup – a goal, a role, then a review of the recommended persona, templates and tools (`recommend` / `tc-recommend`, `tc-complete`).
+- **New [Dry Run](../components/dry-run.md):** an action's simulated effects grouped by kind, with diffs, field tables, receipts, warnings and totals, then Run for real (`tc-run`) and Re-run simulation.
+- **New [Commit History](../components/commit-history.md):** a branch's commits by day with checks, refs, copyable hashes, foldable merges, compare-two and Load more.
+- **New [PDF Viewer](../components/pdf-viewer.md):** a document's pages (images or text), one at a time or as one scroll, with page navigation, zoom, thumbnails and the cited passages boxed, plus a list that jumps to each.
+- **[Chat Composer](../components/chat-composer.md):** an opt-in message queue (`queue`, `busy`, `queued`, `tc-queued-change`). Messages sent while a reply is running are queued; they can be edited in place, removed, reordered, or sent at once with "Send now" (`tc-send` with `interrupt`). The first one sends when `busy` turns false, unless `auto-send-queued` is off.
 
 ## 0.40.1 – Charts: the table view matches Download as CSV
 

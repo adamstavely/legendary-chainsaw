@@ -4,7 +4,7 @@
 
 A UI kit for AI-native products. Components, illustrations and motion are moving to Lit web components that any framework can use, packaged with one stylesheet, `tokens.css`. Blocks are single React files you can copy.
 
-- [Components](components/README.md): 370
+- [Components](components/README.md): 380
 - [Blocks](blocks/README.md): 17
 - [Illustrations](illustrations/README.md): 32
 - [Motion](motion/README.md): 29
@@ -17,7 +17,7 @@ Motion → Components → Blocks, + Illustrations
 
 ### [Components](components/README.md)
 
-370 items · 370 files
+380 items · 380 files
 
 **Interactive building blocks for AI-native products**
 
