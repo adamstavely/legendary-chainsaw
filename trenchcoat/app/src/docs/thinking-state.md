@@ -1,7 +1,7 @@
 ---
 pattern: disclosure
 status: react-twin
-related: thinking-loader, ai-answer, cited-answer, agent-plan
+related: thinking-loader, ai-answer, agent-plan
 ---
 
 ## Overview
@@ -30,8 +30,8 @@ the header.
 ## When not to use
 
 - A short wait with nothing to report – use `thinking-loader`.
-- The answer itself, with its sources and follow-ups – use `ai-answer`, or `cited-answer` when each sentence links
-  to its source.
+- The answer itself, with its sources and follow-ups – use `ai-answer` (its passages link each sentence to its
+  source).
 - A plan people should review or edit before the agent runs it – use `agent-plan`.
 
 ## Anatomy

@@ -479,24 +479,27 @@ No slots: everything it shows comes from its properties.
 
 ## Performance
 
-*Measured 2026-11-22 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This component alone** | 8.8 KB | 3.9 KB |
-| Lit · the library every element is built on, the parts it uses | 18.6 KB | – |
-| `internal/chart/element` · Shared Trenchcoat code | 19.1 KB | – |
+| Lit · the library every element is built on, the parts it uses | 18.8 KB | – |
+| `internal/chart/element` · Shared Trenchcoat code | 27.2 KB | – |
+| `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
 | `internal/chart/motion` · Shared Trenchcoat code | 5.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/chart/svg-export` · Shared Trenchcoat code | 3.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/chart/motion-controller` · Shared Trenchcoat code | 1.9 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
 | `internal/chart/text` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/chart/format` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/chart/accessor` · Shared Trenchcoat code | 1.0 KB | – |
 | `internal/chart/scale` · Shared Trenchcoat code | 0.8 KB | – |
+| `internal/csv` · Shared Trenchcoat code | 0.7 KB | – |
 | `internal/chart/geometry` · Shared Trenchcoat code | 0.6 KB | – |
 | `internal/chart/highlight` · Shared Trenchcoat code | 0.6 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
@@ -505,8 +508,8 @@ No slots: everything it shows comes from its properties.
 | `internal/chart/parse` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **48.5 KB** | **17.1 KB** |
-| With Lit – the first component on a page | 67.9 KB | 23.3 KB |
+| **Added to a page that already has Lit** | **71.2 KB** | **24.4 KB** |
+| With Lit – the first component on a page | 90.8 KB | 30.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -514,13 +517,13 @@ No slots: everything it shows comes from its properties.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.0 ms** | the gallery demo's data, 34 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of data replaced |
-| First on the page | 19 ms | default properties; includes adding its CSS to the document |
-| 100 items | 6.1 ms | data: first render, 204 nodes; update 1.2 ms |
-| 1,000 items | 13 ms | data: first render, 204 nodes; update 4.3 ms |
+| First render | **0.7 ms** | the gallery demo's data, 38 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of data replaced |
+| First on the page | 8.8 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.6 ms | data: first render, 208 nodes; update 0.4 ms |
+| 1,000 items | 5.8 ms | data: first render, 208 nodes; update 2.1 ms |
 
-1,000 items of data: 13 ms, 204 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of data: 5.8 ms, 208 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

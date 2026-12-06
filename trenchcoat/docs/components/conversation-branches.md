@@ -443,7 +443,7 @@ ready” and “Couldn't write a reply”.
 
 ## Performance
 
-*Measured 2026-11-23 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -451,16 +451,17 @@ ready” and “Couldn't write a reply”.
 | --- | --- | --- |
 | **This component alone** | 25.9 KB | 7.6 KB |
 | Lit · the library every element is built on, the parts it uses | 20.8 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.3 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
+| `internal/util` · Shared Trenchcoat code | 0.0 KB | – |
 | [message-actions](message-actions.md) · Element it renders | 56.5 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **91.0 KB** | **22.8 KB** |
-| With Lit – the first component on a page | 112.7 KB | 30.0 KB |
+| **Added to a page that already has Lit** | **92.6 KB** | **23.2 KB** |
+| With Lit – the first component on a page | 114.3 KB | 30.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -468,13 +469,13 @@ ready” and “Couldn't write a reply”.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **5.9 ms** | the gallery demo's data, 140 DOM nodes – to layout, median of 7 |
+| First render | **5.1 ms** | the gallery demo's data, 139 DOM nodes – to layout, median of 7 |
 | Typical update | **0.4 ms** | one item of messages replaced |
-| First on the page | 16 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.6 ms | messages: first render, 24 nodes; update 0.3 ms |
-| 1,000 items | 2.3 ms | messages: first render, 24 nodes; update 0.3 ms |
+| First on the page | 12 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.2 ms | messages: first render, 23 nodes; update 0.2 ms |
+| 1,000 items | 1.1 ms | messages: first render, 23 nodes; update 0.1 ms |
 
-1,000 items of messages: 2.3 ms, 24 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of messages: 1.1 ms, 23 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

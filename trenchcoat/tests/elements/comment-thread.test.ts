@@ -16,7 +16,7 @@ afterEach(() => {
 const you = { name: "You" };
 const bot = { name: "Assistant", assistant: true };
 const msg = (id: string, text: string): ThreadMessage => ({ id, author: { name: "Mia" }, createdAt: 0, text });
-const texts = (el: Element) => [...el.querySelectorAll(".ui-ct__msg .ui-ct__text")].map((p) => p.textContent!.trim());
+const texts = (el: Element) => [...el.querySelectorAll(".ui-ct__msg .tc-comment__text")].map((p) => p.textContent!.trim());
 const input = (el: Element) => el.querySelector<HTMLInputElement>(".ui-ct__input")!;
 const sendBtn = (el: Element) => el.querySelector<HTMLButtonElement>(".ui-ct__send")!;
 const retry = (el: Element) => el.querySelector<HTMLButtonElement>(".ui-ct__retry");
@@ -185,12 +185,20 @@ for (const look of ["standard", "clean"] as const) {
       expect(details.hasAttribute("data-open")).toBe(true);
     });
 
+    test("a message starting with /edit shows the command as a tag; initials stand in for a missing avatar", async () => {
+      const el = await fixture<TcCommentThread>(html`<tc-comment-thread look=${look} .messages=${[msg("a", "/edit fix the totals")]} .currentUser=${you}></tc-comment-thread>`);
+      expect(el.querySelector(".tc-comment__command")!.textContent).toBe(look === "clean" ? "/edit" : "/Edit");
+      expect(texts(el)).toEqual([`${look === "clean" ? "/edit" : "/Edit"} fix the totals`]);
+      expect(el.querySelector(".tc-comment__avatar--initials")!.textContent).toBe("M");
+      expect(el.querySelector(".tc-comment__time")!.getAttribute("datetime")).toBe(new Date(0).toISOString());
+    });
+
     test("an avatar element is cloned, with its ids made unique", async () => {
       const mark = document.createElementNS("http://www.w3.org/2000/svg", "svg");
       mark.innerHTML = '<defs><linearGradient id="g"></linearGradient></defs><circle fill="url(#g)"></circle>';
       const a = { name: "Assistant", assistant: true, avatar: mark };
       const el = await fixture<TcCommentThread>(html`<tc-comment-thread look=${look} .messages=${[{ ...msg("a", "x"), author: a }, { ...msg("b", "y"), author: a }]} .currentUser=${you}></tc-comment-thread>`);
-      const copies = [...el.querySelectorAll(".ui-ct__avatar svg")];
+      const copies = [...el.querySelectorAll(".tc-comment__avatar svg")];
       expect(copies).toHaveLength(2);
       const ids = copies.map((c) => c.querySelector("linearGradient")!.id);
       expect(new Set(ids).size).toBe(2);

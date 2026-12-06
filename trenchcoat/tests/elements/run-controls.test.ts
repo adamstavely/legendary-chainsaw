@@ -98,7 +98,8 @@ describe("tc-run-controls", () => {
     expect(seen.shift()).toEqual(["tc-queue-change", { queue: ["Then shorten it"] }]);
     expect(el.queue).toEqual(["Then shorten it"]);
     expect(plain(el.querySelector(".ui-runc__status")!.textContent)).toBe("Answering… · 1 queued");
-    expect([...el.querySelectorAll(".ui-runc__chip")].map((c) => plain(c.textContent))).toEqual(["1Then shorten it Remove Then shorten it"]);
+    expect([...el.querySelectorAll(".ui-runc__chip")].map((c) => plain(c.textContent))).toEqual(["1Then shorten it"]);
+    expect(el.querySelector(".ui-runc__chip-x")!.getAttribute("aria-label")).toBe("Remove Then shorten it");
     field(el).focus();
     await userEvent.keyboard("{Escape}");
     await settle(el);
@@ -153,9 +154,12 @@ describe("tc-run-controls", () => {
     const el = await make({ state: "streaming", queue: ["One", "Two"] });
     const x = () => [...el.querySelectorAll<HTMLButtonElement>(".ui-runc__chip-x")];
     expect(el.querySelector(".ui-runc__queue")!.getAttribute("aria-label")).toBe("2 queued");
+    x()[0].focus();
     x()[0].click();
     await settle(el);
     expect(el.queue).toEqual(["Two"]);
+    // Focus went to the next ask's ✕ before the chip went
+    expect(document.activeElement).toBe(x()[0]);
     el.addEventListener("tc-queue-change", (e) => e.preventDefault());
     x()[0].click();
     await settle(el);

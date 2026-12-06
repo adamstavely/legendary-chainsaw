@@ -9,7 +9,7 @@
 Complete assistant app – sidebar, welcome, streaming chat and projects, built on the Chat Composer (uses `chat-composer`, `button`)
 
 - **Element:** `<tc-ai-workspace>`
-- **Size:** 105.4 KB gzip · 450.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 105.5 KB gzip · 450.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -474,38 +474,38 @@ typing isn't read word by word; a failed answer is an alert. The dialog is modal
 
 ## Performance
 
-*Measured 2026-11-30 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This piece alone** | 50.2 KB | 13.7 KB |
+| **This piece alone** | 50.1 KB | 13.7 KB |
 | Lit · the library every element is built on, the parts it uses | 22.3 KB | – |
 | `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 4.2 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
-| `internal/util` · Shared Trenchcoat code | 1.4 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| `internal/util` · Shared Trenchcoat code | 1.5 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
+| `internal/format` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/trigger-tip` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| `internal/format` · Shared Trenchcoat code | 0.1 KB | – |
 | [chat-composer](../components/chat-composer.md) · Element it renders | 148.2 KB | – |
 | [prompt-library](../components/prompt-library.md) · Element it renders | 47.7 KB | – |
 | [mention-picker](../components/mention-picker.md) · Element it renders | 39.8 KB | – |
 | [model-picker](../components/model-picker.md) · Element it renders | 36.3 KB | – |
 | [segmented-control](../components/segmented-control.md) · Element it renders | 32.3 KB | – |
 | [model-settings](../components/model-settings.md) · Element it renders | 30.7 KB | – |
-| [context-tray](../components/context-tray.md) · Element it renders | 25.2 KB | – |
+| [context-tray](../components/context-tray.md) · Element it renders | 25.0 KB | – |
 | [button](../components/button.md) · Element it renders | 12.7 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
 | `src/internal/ease.ts` · Dependency | 0.0 KB | – |
-| **Added to a page that already has Lit** | **448.4 KB** | **105.5 KB** |
-| With Lit – the first component on a page | 469.1 KB | 112.5 KB |
+| **Added to a page that already has Lit** | **450.2 KB** | **106.0 KB** |
+| With Lit – the first component on a page | 470.9 KB | 113.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -513,9 +513,9 @@ typing isn't read word by word; a failed answer is an alert. The dialog is modal
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **5.0 ms** | default properties, 265 DOM nodes – to layout, median of 7 |
+| First render | **3.1 ms** | default properties, 266 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | re-render with the same data |
-| First on the page | 41 ms | default properties; includes adding its CSS to the document |
+| First on the page | 20 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

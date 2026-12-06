@@ -433,7 +433,7 @@ confirmation is a group named by its own sentence, and a reclaim is confirmed po
 
 ## Performance
 
-*Measured 2026-11-13 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -441,15 +441,15 @@ confirmation is a group named by its own sentence, and a reclaim is confirmed po
 | --- | --- | --- |
 | **This component alone** | 21.0 KB | 6.4 KB |
 | Lit · the library every element is built on, the parts it uses | 21.2 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **28.7 KB** | **8.7 KB** |
-| With Lit – the first component on a page | 51.1 KB | 16.1 KB |
+| **Added to a page that already has Lit** | **30.5 KB** | **9.3 KB** |
+| With Lit – the first component on a page | 52.8 KB | 16.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -457,13 +457,13 @@ confirmation is a group named by its own sentence, and a reclaim is confirmed po
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.5 ms** | the gallery demo's data, 119 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of idle replaced |
-| First on the page | 19 ms | default properties; includes adding its CSS to the document |
-| 100 items | 5.1 ms | idle: first render, 974 nodes; update 1.2 ms |
-| 1,000 items | 39 ms | idle: first render, 9,074 nodes; update 10 ms |
+| First render | **1.2 ms** | the gallery demo's data, 119 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of idle replaced |
+| First on the page | 9.3 ms | default properties; includes adding its CSS to the document |
+| 100 items | 4.8 ms | idle: first render, 974 nodes; update 1.3 ms |
+| 1,000 items | 40 ms | idle: first render, 9,074 nodes; update 9.5 ms |
 
-1,000 items of idle: 39 ms, 9,074 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of idle: 40 ms, 9,074 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

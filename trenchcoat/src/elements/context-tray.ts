@@ -8,6 +8,7 @@ import { reducedMotion } from "../internal/reduced-motion";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { FocusRescueController, RollingController, rescueFocus } from "./internal/controllers";
+import { tokenCountPlain as plain } from "./internal/format";
 
 /*
  * <tc-context-tray> – what the model can see, as chips: files, @-mentions and sources, each with its token weight.
@@ -52,14 +53,6 @@ export type ContextTrayItemsChangeEvent = CustomEvent<ContextTrayItemsChange>;
 /** How long a removed chip folds before it goes, in ms (--tc-duration-moderate) */
 const FOLD = 260;
 
-const tokens = (n: number) => {
-  const v = Math.max(0, n);
-  if (v >= 999_950) return `${(v / 1_000_000).toFixed(1)}M`;
-  if (v >= 1000) return `${(v / 1000).toFixed(1)}K`;
-  return `${Math.round(v)}`;
-};
-/** For numbers that stand still: 200K instead of 200.0K */
-const plain = (n: number) => tokens(n).replace(/\.0(?=[KM]$)/, "");
 
 /* ---------- Icons: 24px paths; Standard strokes them at 1.8, Clean at 1.3 ---------- */
 

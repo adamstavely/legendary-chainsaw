@@ -489,7 +489,7 @@ Follows the WAI-ARIA [Disclosure pattern](https://www.w3.org/WAI/ARIA/apg/patter
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -497,14 +497,14 @@ Follows the WAI-ARIA [Disclosure pattern](https://www.w3.org/WAI/ARIA/apg/patter
 | --- | --- | --- |
 | **This component alone** | 26.3 KB | 8.0 KB |
 | Lit · the library every element is built on, the parts it uses | 19.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **33.8 KB** | **10.1 KB** |
-| With Lit – the first component on a page | 54.5 KB | 16.8 KB |
+| **Added to a page that already has Lit** | **35.6 KB** | **10.7 KB** |
+| With Lit – the first component on a page | 56.2 KB | 17.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -512,13 +512,13 @@ Follows the WAI-ARIA [Disclosure pattern](https://www.w3.org/WAI/ARIA/apg/patter
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.6 ms** | the gallery demo's data, 208 DOM nodes – to layout, median of 7 |
-| Typical update | **0.7 ms** | one item of facets replaced |
-| First on the page | 19 ms | default properties; includes adding its CSS to the document |
-| 100 items | 31 ms | facets: first render, 3,305 nodes; update 5.6 ms |
-| 1,000 items | 166 ms | facets: first render, 32,645 nodes; update 30 ms |
+| First render | **1.9 ms** | the gallery demo's data, 208 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of facets replaced |
+| First on the page | 9.3 ms | default properties; includes adding its CSS to the document |
+| 100 items | 22 ms | facets: first render, 3,305 nodes; update 4.5 ms |
+| 1,000 items | 155 ms | facets: first render, 32,645 nodes; update 35 ms |
 
-1,000 items of facets: 166 ms. It renders every item, so a first render passes 50 ms (a long task) at about 300 items – page or filter longer lists.
+1,000 items of facets: 155 ms. It renders every item, so a first render passes 50 ms (a long task) at about 320 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

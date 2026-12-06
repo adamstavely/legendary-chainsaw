@@ -4,12 +4,12 @@
 
 # Comments Panel
 
-**AI & chat**
+**Workspace & sessions**
 
 Comment feed with filters, runnable /edit commands, resolve and a composer
 
 - **Element:** `<tc-comments-panel>`
-- **Size:** 14.2 KB gzip · 54.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.7 KB gzip · 55.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -37,6 +37,9 @@ the composer at the bottom. Times read “4min ago” and stay current while the
 - Review on a page or a draft, where reviewers leave notes and some of them ask for changes.
 - Letting people turn a comment into an edit the assistant makes, and take it back.
 - A feed of a few to a few dozen comments that one panel can hold.
+- Which one: `comments-panel` for every comment on a document – filters, resolve, `/edit` commands and a field for new
+  comments; `comment-thread` for one comment and its replies, with an assistant answering. Both draw a comment the
+  same way (avatar, name, time, text, the `/edit` tag), so a comment looks alike in either.
 
 ### When not to use
 
@@ -50,7 +53,7 @@ the composer at the bottom. Times read “4min ago” and stay current while the
 
 2. **Filters** `.ui-cp__tabs` – All, Questions and Edits, with the number of edits to run
 3. **Sort** `.ui-cp__sort` – a menu with Newest first and Oldest first
-4. **Comment** `.ui-cp__item` – avatar, name, time, Resolve and the text
+4. **Comment** `.ui-cp__item` – avatar, name, time, Resolve and the text; the shared comment pieces
 5. **Run edit** `.ui-cp__actions` – Run edit, or “Edit applied” with Undo
 6. **Composer** `.ui-cp__composer` – your avatar, the field and Send
 
@@ -60,7 +63,8 @@ Standard puts the heading and the composer on a gray tray with the feed on a whi
 a segmented track with a raised thumb and Run edit looks like a secondary button. Clean is one white card with
 hairline shadows: the filters are separate buttons, the composer is the card's last row under a hairline, Run edit is
 the white button with a hairline shadow and a play glyph, and “Running…” shimmers. In both, Resolve shows on hover
-(always on touch screens) and a resolved comment is struck through.
+(always on touch screens) and a resolved comment is struck through. Avatars are 24 px in Standard and 20 px in Clean,
+where `/edit` is a small gray tag – the same as in `comment-thread`.
 
 ## Usage
 
@@ -211,13 +215,15 @@ export class CommentsPanelExample {
 | Custom property | Value | Look |
 | --- | --- | --- |
 | `--tc-comments-panel-initials-bg` | `light-dark(#eef3ff, rgba(47, 107, 255, 0.16))` | standard |
-| `--tc-comments-panel-avatar-ring` | `light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.08))` | standard |
+| `--tc-comments-panel-avatar-ring` | `light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.14))` | standard, clean |
+| `--tc-comment-initials-bg` | `var(--tc-comments-panel-initials-bg)` | standard |
+| `--tc-comment-avatar-ring` | `var(--tc-comments-panel-avatar-ring)` | standard, clean |
 | `--tc-comments-panel-shimmer` | `light-dark(rgba(255, 255, 255, 0.82), #ffffff)` | clean |
 | `--tc-comments-panel-max-height` | `360px` | not set – this fallback applies |
 
-#### Design tokens it reads (103)
+#### Design tokens it reads (100)
 
-`--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-avatar-font-size`, `--tc-avatar-font-weight`, `--tc-border-selected`, `--tc-border-strong`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-md`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-quick`, `--tc-duration-reveal`, `--tc-duration-shimmer`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-radius`, `--tc-field-shadow-focus`, `--tc-fill-default`, `--tc-fill-strong`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-menu-bg`, `--tc-menu-item-font-size`, `--tc-menu-item-h`, `--tc-menu-item-hover`, `--tc-menu-item-px`, `--tc-menu-item-radius`, `--tc-menu-item-selected-fg`, `--tc-menu-padding`, `--tc-menu-radius`, `--tc-menu-shadow`, `--tc-radius-badge`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-seg-pad`, `--tc-seg-thumb-bg`, `--tc-seg-thumb-shadow`, `--tc-seg-track-bg`, `--tc-seg-track-radius`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-7`, `--tc-status-danger-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-surface-inverse`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-on-inverse`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tray-inset`, `--tc-tray-radius`, `--tc-z-dropdown`
+`--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-selected`, `--tc-border-strong`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-md`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-quick`, `--tc-duration-reveal`, `--tc-duration-shimmer`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-radius`, `--tc-field-shadow-focus`, `--tc-fill-default`, `--tc-fill-strong`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-menu-bg`, `--tc-menu-item-font-size`, `--tc-menu-item-h`, `--tc-menu-item-hover`, `--tc-menu-item-px`, `--tc-menu-item-radius`, `--tc-menu-item-selected-fg`, `--tc-menu-padding`, `--tc-menu-radius`, `--tc-menu-shadow`, `--tc-radius-badge`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-seg-pad`, `--tc-seg-thumb-bg`, `--tc-seg-thumb-shadow`, `--tc-seg-track-bg`, `--tc-seg-track-radius`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-7`, `--tc-status-danger-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-surface-inverse`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-on-inverse`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tray-inset`, `--tc-tray-radius`, `--tc-z-dropdown`
 
 ## Frameworks
 
@@ -445,7 +451,7 @@ alerts: “The edit couldn't be applied.”, “The edit couldn't be undone.”,
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit | Focus rings for keyboard users. |
 | :has() | 105 | 121 | 15.4 | 15.4 | itself | Layout and state that depend on what's inside a part (an icon present, a focused field). |
 | inset | 87 | 66 | 14.1 | 14.1 | itself | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, internal/comment, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | internal/controllers | – |
 | IntersectionObserver | 51 (Edge 15) | 55 | 12.1 | 12.2 | itself | – |
 
@@ -462,24 +468,25 @@ alerts: “The edit couldn't be applied.”, “The edit couldn't be undone.”,
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 43.1 KB | 10.8 KB |
+| **This component alone** | 39.8 KB | 10.3 KB |
 | Lit · the library every element is built on, the parts it uses | 20.8 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/comment` · Shared Trenchcoat code | 4.3 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **52.5 KB** | **13.7 KB** |
-| With Lit – the first component on a page | 74.4 KB | 20.8 KB |
+| **Added to a page that already has Lit** | **55.2 KB** | **14.8 KB** |
+| With Lit – the first component on a page | 77.0 KB | 22.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -487,13 +494,13 @@ alerts: “The edit couldn't be applied.”, “The edit couldn't be undone.”,
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.6 ms** | the gallery demo's data, 85 DOM nodes – to layout, median of 7 |
+| First render | **3.4 ms** | the gallery demo's data, 88 DOM nodes – to layout, median of 7 |
 | Typical update | **0.7 ms** | one item of comments replaced |
-| First on the page | 24 ms | default properties; includes adding its CSS to the document |
-| 100 items | 16 ms | comments: first render, 1,054 nodes; update 1.6 ms |
-| 1,000 items | 78 ms | comments: first render, 10,234 nodes; update 6.1 ms |
+| First on the page | 17 ms | default properties; includes adding its CSS to the document |
+| 100 items | 18 ms | comments: first render, 1,133 nodes; update 1.8 ms |
+| 1,000 items | 97 ms | comments: first render, 11,033 nodes; update 6.5 ms |
 
-1,000 items of comments: 78 ms. It renders every item, so a first render passes 50 ms (a long task) at about 640 items – page or filter longer lists.
+1,000 items of comments: 97 ms. It renders every item, so a first render passes 50 ms (a long task) at about 520 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (clean), 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -515,7 +522,7 @@ alerts: “The edit couldn't be applied.”, “The edit couldn't be undone.”,
 - Keep the heading to what's being commented on, or “Comments”.
 - Start an instruction with `/edit` and say the change plainly: “/edit Shorten the intro paragraph to two sentences”.
 - End questions with a question mark – that is how the Questions filter finds them.
-- Use real names for authors; without an avatar the panel shows their initials.
+- Use real names for authors; without an avatar (an image URL or an element) the panel shows their initials.
 
 ## Do and don't
 

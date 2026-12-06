@@ -422,24 +422,24 @@ name includes the flag it acts on. A refused name is tied to its field with `ari
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 19.3 KB | 6.0 KB |
+| **This component alone** | 19.3 KB | 6.1 KB |
 | Lit · the library every element is built on, the parts it uses | 22.0 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/list-motion` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/team-flag` · Shared Trenchcoat code | 0.8 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **29.2 KB** | **9.2 KB** |
-| With Lit – the first component on a page | 52.3 KB | 16.8 KB |
+| **Added to a page that already has Lit** | **31.0 KB** | **9.7 KB** |
+| With Lit – the first component on a page | 54.0 KB | 17.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -447,13 +447,13 @@ name includes the flag it acts on. A refused name is tied to its field with `ari
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.0 ms** | the gallery demo's data, 118 DOM nodes – to layout, median of 7 |
-| Typical update | **0.7 ms** | one item of palette replaced |
-| First on the page | 21 ms | default properties; includes adding its CSS to the document |
-| 100 items | 6.6 ms | palette: first render, 394 nodes; update 1.4 ms |
-| 1,000 items | 28 ms | palette: first render, 3,094 nodes; update 6.6 ms |
+| First render | **1.1 ms** | the gallery demo's data, 118 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of palette replaced |
+| First on the page | 8.0 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.5 ms | palette: first render, 394 nodes; update 0.7 ms |
+| 1,000 items | 14 ms | palette: first render, 3,094 nodes; update 4.0 ms |
 
-1,000 items of palette: 28 ms, 3,094 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of palette: 14 ms, 3,094 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -495,22 +495,23 @@ queue”; the stepper is a group named “Workers” whose count is announced as
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 90.6 KB | 20.3 KB |
+| **This component alone** | 90.5 KB | 20.4 KB |
 | Lit · the library every element is built on, the parts it uses | 23.9 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **99.1 KB** | **23.1 KB** |
-| With Lit – the first component on a page | 124.1 KB | 31.1 KB |
+| `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
+| **Added to a page that already has Lit** | **101.0 KB** | **23.7 KB** |
+| With Lit – the first component on a page | 125.9 KB | 31.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -518,13 +519,13 @@ queue”; the stepper is a group named “Workers” whose count is announced as
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.1 ms** | the gallery demo's data, 196 DOM nodes – to layout, median of 7 |
-| Typical update | **1.4 ms** | one item of jobs replaced |
-| First on the page | 24 ms | default properties; includes adding its CSS to the document |
-| 100 items | 17 ms | jobs: first render, 755 nodes; update 1.3 ms |
-| 1,000 items | 68 ms | jobs: first render, 4,059 nodes; update 4.2 ms |
+| First render | **2.7 ms** | the gallery demo's data, 188 DOM nodes – to layout, median of 7 |
+| Typical update | **1.1 ms** | one item of jobs replaced |
+| First on the page | 19 ms | default properties; includes adding its CSS to the document |
+| 100 items | 11 ms | jobs: first render, 802 nodes; update 1.1 ms |
+| 1,000 items | 72 ms | jobs: first render, 4,599 nodes; update 4.8 ms |
 
-1,000 items of jobs: 68 ms. It renders every item, so a first render passes 50 ms (a long task) at about 740 items – page or filter longer lists.
+1,000 items of jobs: 72 ms. It renders every item, so a first render passes 50 ms (a long task) at about 690 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 14 React commits (clean), 16 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

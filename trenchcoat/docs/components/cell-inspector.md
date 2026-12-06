@@ -44,7 +44,7 @@ It's built to sit in a side panel beside the table: Escape, with nothing open in
 ### When not to use
 
 - Every chunk retrieval returned for one query – use [Retrieval Inspector](retrieval-inspector.md).
-- An answer in a chat with its citations – use [Cited Answer](cited-answer.md).
+- An answer in a chat with its citations – use [AI Answer](ai-answer.md).
 - The table itself – use [Data Table](data-table.md).
 - The versions of a prompt or an agent – use [Version History](version-history.md).
 
@@ -520,7 +520,7 @@ report whether their form is open. While the cell runs again its value is `aria-
 
 ## Performance
 
-*Measured 2026-11-13 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -528,15 +528,15 @@ report whether their form is open. While the cell runs again its value is `aria-
 | --- | --- | --- |
 | **This component alone** | 29.2 KB | 8.4 KB |
 | Lit · the library every element is built on, the parts it uses | 19.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **36.9 KB** | **10.6 KB** |
-| With Lit – the first component on a page | 57.6 KB | 17.3 KB |
+| **Added to a page that already has Lit** | **38.8 KB** | **11.1 KB** |
+| With Lit – the first component on a page | 59.4 KB | 17.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -544,13 +544,13 @@ report whether their form is open. While the cell runs again its value is `aria-
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.3 ms** | the gallery demo's data, 93 DOM nodes – to layout, median of 7 |
+| First render | **1.2 ms** | the gallery demo's data, 93 DOM nodes – to layout, median of 7 |
 | Typical update | **0.4 ms** | one item of sources replaced |
-| First on the page | 12 ms | default properties; includes adding its CSS to the document |
-| 100 items | 5.4 ms | sources: first render, 730 nodes; update 0.5 ms |
-| 1,000 items | 36 ms | sources: first render, 6,580 nodes; update 2.9 ms |
+| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| 100 items | 4.5 ms | sources: first render, 730 nodes; update 0.5 ms |
+| 1,000 items | 35 ms | sources: first render, 6,580 nodes; update 3.0 ms |
 
-1,000 items of sources: 36 ms, 6,580 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of sources: 35 ms, 6,580 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -589,6 +589,6 @@ report whether their form is open. While the cell runs again its value is `aria-
 ## Related
 
 - [Retrieval Inspector](retrieval-inspector.md) – What the model was given to answer with – every retrieved chunk with its score, source, freshness, and whether the answer used it
-- [Cited Answer](cited-answer.md) – An AI answer wired to its sources – point at a citation to light up its sentence and source, click to unfold the quoted passage with the matching words marked
+- [AI Answer](ai-answer.md) – Streamed answer with source cards, citation chips that preview their source, copy, regenerate, feedback and follow-ups
 - [Data Table](data-table.md) – Spreadsheet-style table: select cells and ranges, edit in place, copy and paste, undo and sort
 - [Version History](version-history.md) – The versions of an agent, prompt or workflow – draft, active or deprecated, who and when, and what changed in behaviour

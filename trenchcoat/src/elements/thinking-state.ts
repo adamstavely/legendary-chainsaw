@@ -9,7 +9,7 @@ import { safeUrl } from "./internal/safe-url";
 import { plural } from "./internal/util";
 
 /*
- * <tc-thinking-state> – the Lit port of src/components/thinking-state.tsx: the "working…" panel of an AI chat. A
+ * <tc-thinking-state> – the Lit port of the former React thinking-state component: the "working…" panel of an AI chat. A
  * header with a live timer, then searches with their sources and the thinking steps appear one after another; at
  * the end a check, and the header turns into "Worked for …", followed by how many sources it searched ("· 12 sources")
  * unless `hide-tally`. Clean is one white card with hairline shadows: a 3×3

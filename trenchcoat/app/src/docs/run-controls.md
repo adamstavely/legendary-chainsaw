@@ -33,7 +33,8 @@ Every button is an event: the app streams, stops and resumes, and owns the state
 ## When not to use
 
 - A plain prompt box with a model picker, attachments and voice – use `chat-composer`.
-- Steering a multi-step plan, with the note landing in a step – use `agent-steering`.
+- Use `agent-steering` instead when the agent works through a visible plan and a note should land in the step
+  that used it. This one is the composer for one streamed answer – stop, resume, retry, steer, queue the next ask.
 - Actions on an answer that's finished (copy, regenerate, rate) – use `message-actions`.
 
 ## Anatomy

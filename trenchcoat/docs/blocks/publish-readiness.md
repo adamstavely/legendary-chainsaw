@@ -456,7 +456,7 @@ off”). Blocker links read the blocker and where it is.
 
 ## Performance
 
-*Measured 2026-11-30 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -465,19 +465,20 @@ off”). Blocker links read the blocker and where it is.
 | **This piece alone** | 17.5 KB | 6.1 KB |
 | Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
 | `internal/settings` · Shared Trenchcoat code | 14.3 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.9 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
 | `internal/modal` · Shared Trenchcoat code | 1.5 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| [progress-tracker](../components/progress-tracker.md) · Element it renders | 20.9 KB | – |
+| `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
+| [progress-tracker](../components/progress-tracker.md) · Element it renders | 20.8 KB | – |
 | [button](../components/button.md) · Element it renders | 12.7 KB | – |
-| [dialog](../components/dialog.md) · Element it renders | 5.1 KB | – |
+| [dialog](../components/dialog.md) · Element it renders | 5.4 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **81.9 KB** | **21.2 KB** |
-| With Lit – the first component on a page | 104.1 KB | 28.7 KB |
+| **Added to a page that already has Lit** | **84.1 KB** | **21.9 KB** |
+| With Lit – the first component on a page | 106.2 KB | 29.3 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -485,9 +486,9 @@ off”). Blocker links read the blocker and where it is.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.3 ms** | default properties, 57 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | re-render with the same data |
-| First on the page | 25 ms | default properties; includes adding its CSS to the document |
+| First render | **1.5 ms** | default properties, 57 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | re-render with the same data |
+| First on the page | 24 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

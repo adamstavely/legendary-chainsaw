@@ -20,3 +20,16 @@ export function dollars(n: number) {
 export function compact(n: number) {
   return n < 1000 ? String(n) : n < 10_000 ? `${(n / 1000).toFixed(1)}k` : `${Math.round(n / 1000)}k`;
 }
+
+/** A token count as the context views write it, one decimal: 940 · 18.6K · 200.0K · 1.2M (for numbers that roll) */
+export function tokenCount(n: number) {
+  const v = Math.max(0, n);
+  if (v >= 999_950) return `${(v / 1_000_000).toFixed(1)}M`;
+  if (v >= 1000) return `${(v / 1000).toFixed(1)}K`;
+  return `${Math.round(v)}`;
+}
+
+/** The same for numbers that stand still: 200K instead of 200.0K */
+export function tokenCountPlain(n: number) {
+  return tokenCount(n).replace(/\.0(?=[KM]$)/, "");
+}

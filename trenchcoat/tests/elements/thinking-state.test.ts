@@ -61,6 +61,17 @@ for (const look of ["standard", "clean"] as const) {
       expect(labels(el)).not.toContain(B.label);
     });
 
+    test("a new array with the same steps, set on every parent render, doesn't restart the timeline (H3)", async () => {
+      const onDone = vi.fn();
+      const el = await fixture<TcThinkingState>(html`<tc-thinking-state look=${look} step-ms="400" .steps=${[A, B]} @tc-done=${onDone}></tc-thinking-state>`);
+      // A parent re-rendering for unrelated reasons (e.g. streaming tokens) passes a fresh inline array each time
+      for (let t = 0; t < 6000; t += 200) {
+        el.steps = [{ ...A }, { ...B }];
+        await advance(el, 200);
+      }
+      expect(onDone).toHaveBeenCalled();
+    });
+
     test("controlled progress shows exactly that many steps and the timeline leaves them alone", async () => {
       const el = await fixture<TcThinkingState>(html`<tc-thinking-state look=${look} .steps=${[A, B, C]} progress="1"></tc-thinking-state>`);
       await advance(el, 5000);

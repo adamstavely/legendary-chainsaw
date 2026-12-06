@@ -5,9 +5,9 @@ import { keyed } from "lit/directives/keyed.js";
 import { repeat } from "lit/directives/repeat.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
+import { adoptCommentStyles, ago, commentAvatar, commentMeta, commentText, isEditCommand } from "./internal/comment";
 import { FocusRescueController, rescueFocus, SmoothHeightController } from "./internal/controllers";
 import type { Look } from "./internal/look";
-import { safeMediaUrl } from "./internal/safe-media";
 
 /*
  * <tc-comments-panel> – the Lit port of src/components/comments-panel.tsx: a comment feed with filters, runnable /edit
@@ -21,7 +21,11 @@ import { safeMediaUrl } from "./internal/safe-media";
  * and `filter` fire cancelable `tc-resolved-change` / `tc-filter-change`. The host is the region, named by the heading.
  */
 
-export type CommentAuthor = { name: string; avatar?: string };
+export type CommentAuthor = {
+  name: string;
+  /** An image URL, or an element (cloned) – as in comment-thread; unset shows initials */
+  avatar?: string | Element;
+};
 
 export type PanelComment = {
   id: string;
@@ -44,18 +48,8 @@ const warnSimulatedEdit = () => {
   );
 };
 
-const isEdit = (c: PanelComment) => /^\/edit\b/i.test(c.text.trim());
+const isEdit = (c: PanelComment) => isEditCommand(c.text);
 const isQuestion = (c: PanelComment) => !isEdit(c) && c.text.trim().endsWith("?");
-
-function ago(time: number, now: number) {
-  const s = Math.max(0, Math.round((now - time) / 1000));
-  if (s < 45) return "just now";
-  const m = Math.round(s / 60);
-  if (m < 60) return `${m}min ago`;
-  const h = Math.round(m / 60);
-  if (h < 24) return `${h}h ago`;
-  return `${Math.round(h / 24)}d ago`;
-}
 
 const SORTS = [
   { label: "Newest first", value: true },
@@ -94,18 +88,6 @@ const icon = (name: IconName, look: Look) => {
   }
   const [d, size] = standardIcons[name];
   return html`<svg viewBox="0 0 16 16" width=${size} height=${size} fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${svg`<path d=${d}></path>`}</svg>`;
-};
-
-const avatar = (author: CommentAuthor, look: Look) => {
-  const size = look === "clean" ? 20 : 22;
-  const initials = author.name
-    .split(" ")
-    .map((p) => p[0])
-    .slice(0, 2)
-    .join("");
-  return author.avatar
-    ? html`<img class="ui-cp__avatar" src=${ifDefined(safeMediaUrl(author.avatar))} alt="" width=${size} height=${size} loading="lazy" />`
-    : html`<span class="ui-cp__avatar ui-cp__avatar--initials" aria-hidden="true">${initials}</span>`;
 };
 
 let uidCount = 0;
@@ -205,6 +187,7 @@ export class TcCommentsPanel extends TcElement {
   }
 
   override connectedCallback() {
+    adoptCommentStyles(this);
     super.connectedCallback();
     if (!this.hasAttribute("role")) this.setAttribute("role", "region");
     this.ownName ||= (this.hasAttribute("aria-label") && this.getAttribute("aria-label") !== this.heading) || this.hasAttribute("aria-labelledby");
@@ -468,11 +451,10 @@ export class TcCommentsPanel extends TcElement {
       ? html`<span class="ui-cp__spinner" aria-hidden="true"></span><span class="ui-cp__shimmer">Running…<span class="ui-cp__shine" aria-hidden="true"><span>Running…</span></span></span>`
       : html`<span class="ui-cp__spinner" aria-hidden="true"></span> Running…`;
     return html`<li class="ui-cp__item" data-id=${c.id} ?data-resolved=${resolved} ?data-pending=${pending} aria-busy=${ifDefined(pending ? "true" : undefined)}>
-      <div class="ui-cp__meta">
-        ${avatar(c.author, look)}
-        <span class="ui-cp__name">${c.author.name}</span>
-        <time class="ui-cp__time" datetime=${new Date(c.createdAt).toISOString()}>${ago(+c.createdAt, this.now)}</time>
-        <button
+      ${commentMeta(c.author, look, {
+        time: c.createdAt,
+        now: this.now,
+        aside: html`<button
           type="button"
           class="ui-cp__resolve"
           aria-pressed=${resolved ? "true" : "false"}
@@ -481,9 +463,9 @@ export class TcCommentsPanel extends TcElement {
           @click=${() => this.toggleResolved(c.id)}
         >
           ${icon("resolve", look)}
-        </button>
-      </div>
-      <p class="ui-cp__text">${edit ? html`<span class="ui-cp__command">/Edit</span> ${c.text.trim().replace(/^\/edit\s*/i, "")}` : c.text}</p>
+        </button>`,
+      })}
+      ${commentText(c.text, look)}
       ${edit && !resolved
         ? html`<div class="ui-cp__actions">
             ${st === "done" || st === "undoing"
@@ -546,7 +528,7 @@ export class TcCommentsPanel extends TcElement {
           this.add();
         }}
       >
-        ${avatar(this.currentUser, look)}
+        ${commentAvatar(this.currentUser, look)}
         <input
           class="ui-cp__input"
           .value=${this.draft}
@@ -572,6 +554,8 @@ export class TcCommentsPanel extends TcElement {
 :where([data-look="standard"], [data-look="standard"] *)[data-ui="cp"] {
   --tc-comments-panel-initials-bg: light-dark(#eef3ff, rgba(47, 107, 255, 0.16));
   --tc-comments-panel-avatar-ring: light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.08));
+  --tc-comment-initials-bg: var(--tc-comments-panel-initials-bg);
+  --tc-comment-avatar-ring: var(--tc-comments-panel-avatar-ring);
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -588,6 +572,8 @@ export class TcCommentsPanel extends TcElement {
 :where([data-look="clean"], [data-look="clean"] *)[data-ui="cp"] {
   /* the shimmer band over the label: brighter than --tc-shimmer, so it reads on light text in dark mode */
   --tc-comments-panel-shimmer: light-dark(rgba(255, 255, 255, 0.82), #ffffff);
+  --tc-comments-panel-avatar-ring: light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.14));
+  --tc-comment-avatar-ring: var(--tc-comments-panel-avatar-ring);
   /* Strokes are shadows: a 0.5px hairline plus a soft lift */
   position: relative;
   box-sizing: border-box;
@@ -794,25 +780,6 @@ export class TcCommentsPanel extends TcElement {
   transition: opacity var(--tc-duration-base) var(--tc-ease-standard);
 }
 .ui-cp__item:first-child { border-top: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-cp__meta { display: flex; align-items: center; gap: var(--tc-space-2); }
-:where([data-look="standard"], [data-look="standard"] *).ui-cp__avatar {
-  flex: none;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  object-fit: cover;
-  box-shadow: 0 0 0 1px var(--tc-comments-panel-avatar-ring);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-cp__avatar--initials {
-  display: grid;
-  place-items: center;
-  background: var(--tc-comments-panel-initials-bg);
-  font-size: var(--tc-avatar-font-size);
-  font-weight: var(--tc-avatar-font-weight);
-  color: var(--tc-accent-text);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-cp__name { font-size: var(--tc-font-size-lg); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-normal); }
-:where([data-look="standard"], [data-look="standard"] *).ui-cp__time { margin-left: auto; font-size: var(--tc-font-size-sm); font-variant-numeric: tabular-nums; color: var(--tc-text-muted); }
 :where([data-look="standard"], [data-look="standard"] *).ui-cp__resolve {
   display: grid;
   place-items: center;
@@ -826,43 +793,6 @@ export class TcCommentsPanel extends TcElement {
   color: var(--tc-text-muted) !important;
   opacity: 0;
   transition: opacity var(--tc-duration-fast) var(--tc-ease-standard), background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard);
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-cp__meta { display: flex; align-items: center; gap: var(--tc-space-2); min-width: 0; }
-:where([data-look="clean"], [data-look="clean"] *).ui-cp__avatar {
-  flex: none;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  object-fit: cover;
-  box-shadow: 0 0 0 0.5px light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.14));
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-cp__avatar--initials {
-  display: grid;
-  place-items: center;
-  background: var(--tc-fill-default);
-  font-size: var(--tc-avatar-font-size);
-  font-weight: var(--tc-avatar-font-weight);
-  line-height: var(--tc-line-height-none);
-  color: var(--tc-text-secondary);
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-cp__name {
-  min-width: 0;
-  overflow: hidden;
-  font-size: var(--tc-font-size-md);
-  font-weight: var(--tc-font-weight-medium);
-  line-height: var(--tc-line-height-normal);
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  color: var(--tc-text-strong);
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-cp__time {
-  flex: none;
-  margin-left: auto;
-  font-size: var(--tc-font-size-sm);
-  line-height: var(--tc-line-height-tight);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-  color: var(--tc-text-muted);
 }
 /* Resolve: a ghost icon button that shows on hover, a soft green fill when resolved */
 :where([data-look="clean"], [data-look="clean"] *).ui-cp__resolve {
@@ -882,25 +812,11 @@ export class TcCommentsPanel extends TcElement {
 .ui-cp__resolve[aria-pressed="true"] { opacity: 1; }
 :where([data-look="standard"], [data-look="standard"] *).ui-cp__resolve:hover { background: var(--tc-status-success-bg); color: var(--tc-status-success-fg) !important; }
 :where([data-look="standard"], [data-look="standard"] *).ui-cp__resolve[aria-pressed="true"] { color: var(--tc-status-success-fg) !important; }
-:where([data-look="standard"], [data-look="standard"] *).ui-cp__text {
-  margin: var(--tc-space-2) 0 0;
-  font-size: var(--tc-font-size-lg);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-secondary);
-}
 :where([data-look="clean"], [data-look="clean"] *).ui-cp__resolve:hover { background: var(--tc-fill-subtle); color: var(--tc-text-primary); }
 :where([data-look="clean"], [data-look="clean"] *).ui-cp__resolve[aria-pressed="true"] { background: var(--tc-status-success-bg); color: var(--tc-status-success-fg); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cp__text {
-  margin: var(--tc-space-1-5) 0 0 var(--tc-space-7);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-primary);
-  overflow-wrap: anywhere;
-}
 /* Resolved: the text turns muted (still ≥4.5:1) and is struck through, the resolve button stays checked */
-.ui-cp__item[data-resolved] .ui-cp__text,
-.ui-cp__item[data-resolved] .ui-cp__command { color: var(--tc-text-muted); text-decoration: line-through; text-decoration-color: var(--tc-text-muted); }
-:where([data-look="standard"], [data-look="standard"] *).ui-cp__command { color: var(--tc-text-muted); }
+.ui-cp__item[data-resolved] .tc-comment__text,
+.ui-cp__item[data-resolved] .tc-comment__command { color: var(--tc-text-muted); text-decoration: line-through; text-decoration-color: var(--tc-text-muted); }
 :where([data-look="standard"], [data-look="standard"] *).ui-cp__actions { display: flex; align-items: center; gap: var(--tc-space-2-5); margin-top: var(--tc-space-3); }
 /* Run edit: looks exactly like Button secondary */
 .ui-cp__btn {
@@ -929,7 +845,6 @@ export class TcCommentsPanel extends TcElement {
   border-radius: 50%;
   animation: ui-cp-spin var(--tc-duration-reveal) linear infinite;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-cp__command { font-weight: var(--tc-font-weight-medium); color: var(--tc-text-muted); }
 :where([data-look="clean"], [data-look="clean"] *).ui-cp__actions { display: flex; align-items: center; gap: var(--tc-space-2-5); margin: var(--tc-space-2-5) 0 0 var(--tc-space-7); }
 /* Run edit: the white button with the hairline shadow */
 :where([data-look="clean"], [data-look="clean"] *).ui-cp__btn .ui-cp__glyph { color: var(--tc-icon-muted); }
@@ -1100,7 +1015,7 @@ export class TcCommentsPanel extends TcElement {
 :where([data-look="clean"], [data-look="clean"] *).ui-cp__composer { padding-left: var(--tc-space-3-5); }
 }
 @container (max-width: 300px) {
-:where([data-look="clean"], [data-look="clean"] *).ui-cp__text,
+:where([data-look="clean"], [data-look="clean"] *).ui-cp__item > .tc-comment__text,
 :where([data-look="clean"], [data-look="clean"] *).ui-cp__actions { margin-left: 0; }
 }
 /* Touch screens: taller targets, resolve always visible */

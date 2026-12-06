@@ -419,7 +419,7 @@ Each progress bar is a `progressbar` named for its agent. The findings are one t
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -427,16 +427,16 @@ Each progress bar is a `progressbar` named for its agent. The findings are one t
 | --- | --- | --- |
 | **This component alone** | 22.0 KB | 6.6 KB |
 | Lit · the library every element is built on, the parts it uses | 22.0 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/list-motion` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.2 KB | – |
-| **Added to a page that already has Lit** | **32.2 KB** | **9.9 KB** |
-| With Lit – the first component on a page | 55.3 KB | 17.5 KB |
+| **Added to a page that already has Lit** | **34.0 KB** | **10.4 KB** |
+| With Lit – the first component on a page | 57.1 KB | 18.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -444,13 +444,13 @@ Each progress bar is a `progressbar` named for its agent. The findings are one t
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **4.0 ms** | the gallery demo's data, 136 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of agents replaced |
-| First on the page | 25 ms | default properties; includes adding its CSS to the document |
-| 100 items | 20 ms | agents: first render, 2,141 nodes; update 2.1 ms |
-| 1,000 items | 101 ms | agents: first render, 20,741 nodes; update 9.6 ms |
+| First render | **1.4 ms** | the gallery demo's data, 136 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of agents replaced |
+| First on the page | 12 ms | default properties; includes adding its CSS to the document |
+| 100 items | 9.1 ms | agents: first render, 2,141 nodes; update 1.6 ms |
+| 1,000 items | 86 ms | agents: first render, 20,741 nodes; update 13 ms |
 
-1,000 items of agents: 101 ms. It renders every item, so a first render passes 50 ms (a long task) at about 500 items – page or filter longer lists.
+1,000 items of agents: 86 ms. It renders every item, so a first render passes 50 ms (a long task) at about 580 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
