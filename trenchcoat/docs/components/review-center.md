@@ -45,7 +45,6 @@ and the last decision can be undone.
 - A single approval inside a chat or a run – use [Approval Card](approval-card.md).
 - An inbox of decisions with more context per item and no single-key flow – use [Decision Inbox](decision-inbox.md).
 - Messages and updates from agents rather than proposals to approve – use [Agent Inbox](agent-inbox.md).
-- Asking for access to a tool or scope at run time – use [Permission Request](permission-request.md).
 
 ## Anatomy
 
@@ -591,4 +590,3 @@ queue.” when saving fails.
 - [Approval Card](approval-card.md) – An agent asks before it acts – risk badge, preview with an optional diff or arguments, Approve and Deny with shortcuts, a pausing countdown, and a smooth morph into a resolved row
 - [Decision Inbox](decision-inbox.md) – Open decisions with two quick answers each – answered ones confirm and fold away
 - [Agent Inbox](agent-inbox.md) – All your background agent tasks in one calm list – live clocks and status tags, filter tabs with rolling counts, rows that unfold to the last steps with Approve, Reject, Retry or Open, and glide to their new place – or a recap of what changed while you were away, with Undo
-- [Permission Request](permission-request.md) – An agent asks for one specific right – who, why and exactly what will happen – and you allow it once, for an hour or always; then it folds into one line with the time left and Revoke

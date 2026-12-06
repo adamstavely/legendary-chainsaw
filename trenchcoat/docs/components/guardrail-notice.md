@@ -41,7 +41,6 @@ lets people ask for a person to look at the decision again, so a guardrail that 
 ### When not to use
 
 - Asking before an agent does something consequential – use [Approval Card](approval-card.md).
-- An agent asking for a right it doesn't have yet – use [Permission Request](permission-request.md).
 - Showing an edit a person can accept or reject – use [Inline Diff](inline-diff.md).
 
 ## Anatomy
@@ -517,7 +516,6 @@ is read with “Masked: ” before what the app gave (“Masked: •••• 48
 ## Related
 
 - [Approval Card](approval-card.md) – An agent asks before it acts – risk badge, preview with an optional diff or arguments, Approve and Deny with shortcuts, a pausing countdown, and a smooth morph into a resolved row
-- [Permission Request](permission-request.md) – An agent asks for one specific right – who, why and exactly what will happen – and you allow it once, for an hour or always; then it folds into one line with the time left and Revoke
 - [Inline Diff](inline-diff.md) – AI edits to prose shown inline – struck and added words you accept or reject one by one, with keys, a popover and undo
 
 ## Changelog

@@ -18,7 +18,7 @@ visible, and starts over when it comes back; with reduced motion it shows the fi
 
 ## When not to use
 
-- Showing a real team's live work – use `agent-lanes` or `agent-graph`.
+- Showing a real team's live work – use `agent-lanes`.
 - Inviting people (not agents) to a workspace – use `team-invite`.
 - Showing one message fanning out to several channels – use `outreach-branches`.
 

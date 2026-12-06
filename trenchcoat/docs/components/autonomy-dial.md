@@ -43,7 +43,6 @@ before they live with it.
 ### When not to use
 
 - Allow, ask or deny per tool and scope for several agents at once – use [Tool Permissions](tool-permissions.md).
-- Asking for one permission at the moment the agent needs it – use [Permission Request](permission-request.md).
 - Approving one action an agent is about to take – use [Approval Card](approval-card.md).
 - A plain choice between a few options with no actions to show – use [Segmented Control](segmented-control.md).
 
@@ -496,6 +495,5 @@ stays on its lock.
 ## Related
 
 - [Tool Permissions](tool-permissions.md) – Which agent may use which tools – allow, ask or deny per cell, presets for the common setups, and a summary of what you changed
-- [Permission Request](permission-request.md) – An agent asks for one specific right – who, why and exactly what will happen – and you allow it once, for an hour or always; then it folds into one line with the time left and Revoke
 - [Approval Card](approval-card.md) – An agent asks before it acts – risk badge, preview with an optional diff or arguments, Approve and Deny with shortcuts, a pausing countdown, and a smooth morph into a resolved row
 - [Segmented Control](segmented-control.md) – Switch between two to six options – a raised pill or underline that glides, stretches a little and can be dragged across, with icons, counts and badges

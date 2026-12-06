@@ -48,7 +48,6 @@ usual announcement says it finished. `notify` holds the watched tasks. Give `not
 
 ### When not to use
 
-- Watching a pool of agent workers and their throughput – use [Agent Queue](agent-queue.md).
 - A one-off message that something happened – use [Toaster](toaster.md); a stack of notices to read – use [Notification Stack](notification-stack.md).
 - Steps the person ticks off themselves – use [Progress Tracker](progress-tracker.md).
 
@@ -574,7 +573,6 @@ Windowed: 10,000 items of tasks render 10 nodes in 4.7 ms – only the rows near
 
 ## Related
 
-- [Agent Queue](agent-queue.md) – The work waiting for your agents, and how fast it moves – jobs drop into a live queue, glide into free worker slots as growing bars and land in Done or Failed, while a depth chart shows the backlog build up when a rate limit pauses the workers and drain when they resume
 - [Notification Stack](notification-stack.md) – Notice cards stacked behind each other – dismiss the front one to reveal the next
 - [Progress Tracker](progress-tracker.md) – Onboarding checklist with an animated progress bar, ticks that draw themselves and auto play
 - [Toaster](toaster.md) – Calm toasts from anywhere – a stack that fans out on hover, promise toasts that morph from spinner to check, swipe to dismiss

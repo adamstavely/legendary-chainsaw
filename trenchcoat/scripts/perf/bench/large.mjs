@@ -83,21 +83,6 @@ for (const n of [100, 1000, 5000]) {
   const clickFirst = await traced(() => page.evaluate(() => { const c = H.q("[role=checkbox]"); return c ? H.click(c) : null; }));
   log(`filter-menu n=${n}`, { mount: m.ret, mountTrace: m.trace, checkboxesInDom: cnt, buttons: btns, toggleOption: clickFirst.ret, toggleTrace: clickFirst.trace });
 }
-// ---------- agent-graph ----------
-for (const [nn, nc] of [[20, 200], [80, 1000], [200, 5000]]) {
-  const props = `({ now: 1000000, height: 480, nodes: Array.from({ length: ${nn} }, (_, j) => ({ id: "n" + j, name: "Node " + j, kind: j === 0 ? "user" : j % 3 ? "agent" : "tool", status: ["idle","working","waiting","done"][j % 4], lead: j === 1 })), calls: Array.from({ length: ${nc} }, (_, j) => ({ id: "c" + j, from: "n" + (j % ${nn}), to: "n" + ((j * 7 + 1) % ${nn}), at: 1000000 - (${nc} - j) * 50, ms: 400, status: "ok" })) })`;
-  const m = await traced(() => mountWith("agent-graph", "AgentGraph", props));
-  const tick = await traced(() => page.evaluate((s) => { const p = eval(s); p.now += 1000; return window.__set(p); }, props));
-  const clickNode = await traced(() => page.evaluate(() => { const b = document.querySelectorAll("#host button")[3]; return b ? H.click(b) : null; }));
-  log(`agent-graph nodes=${nn} calls=${nc}`, { mount: m.ret, mountTrace: m.trace, tick: tick.ret, tickTrace: tick.trace, clickNode: clickNode.ret, clickTrace: clickNode.trace });
-}
-// ---------- agent-queue ----------
-for (const n of [100, 1000, 4000]) {
-  const props = `({ now: 1000000, workers: Array.from({ length: 8 }, (_, j) => ({ id: "w" + j, name: "Worker " + j })), jobs: Array.from({ length: ${n} }, (_, j) => { const s = j < 8 ? "running" : j < ${n} / 2 ? "queued" : j % 7 ? "done" : "failed"; return { id: "j" + j, name: "Job " + j, kind: ["llm","tool","agent","human"][j % 4], status: s, enqueuedAt: 1000000 - (${n} - j) * 100, startedAt: s !== "queued" ? 1000000 - (${n} - j) * 50 : undefined, endedAt: s === "done" || s === "failed" ? 1000000 - (${n} - j) * 20 : undefined, worker: s === "running" ? "w" + j : undefined, progress: 0.4 }; }) })`;
-  const m = await traced(() => mountWith("agent-queue", "AgentQueue", props));
-  const tick = await traced(() => page.evaluate((s) => { const p = eval(s); p.now += 1000; return window.__set(p); }, props));
-  log(`agent-queue n=${n}`, { mount: m.ret, mountTrace: m.trace, tick: tick.ret, tickTrace: tick.trace });
-}
 // ---------- trace-waterfall ----------
 for (const n of [100, 1000, 4000]) {
   const props = `(() => { let k = 0; const mk = (d, start) => { const id = "s" + (k++); const kids = []; if (d < 3) for (let i = 0; i < Math.ceil(Math.cbrt(${n})) && k < ${n}; i++) kids.push(mk(d + 1, start + i * 10)); return { id, name: "Span " + id, kind: d === 0 ? "agent" : d === 1 ? "subagent" : d === 2 ? "llm" : "tool", status: "done", start, end: start + 500 - d * 50, children: kids.length ? kids : undefined }; }; const root = mk(0, 0); return { root, elapsed: 2000, now: 2000, startedAt: 0, __count: k }; })()`;

@@ -170,13 +170,13 @@
     "confidenceLabels": {
       "type": "object",
       "properties": {
-        "low": {
+        "high": {
           "type": "string"
         },
         "medium": {
           "type": "string"
         },
-        "high": {
+        "low": {
           "type": "string"
         }
       },

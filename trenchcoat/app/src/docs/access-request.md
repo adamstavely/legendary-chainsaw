@@ -1,7 +1,7 @@
 ---
 pattern: form
 status: new
-related: permission-request, approval-card, data-handling-policy, tool-permissions
+related: approval-card, data-handling-policy, tool-permissions
 ---
 
 ## Overview
@@ -35,7 +35,6 @@ an icon:
 ## When not to use
 
 - The approver's side, deciding on a request – use `approval-card`.
-- An agent asking a person for a right – use `permission-request`.
 - Setting rules for how data may be used – use `data-handling-policy`.
 - Granting many tools at once – use `tool-permissions`.
 

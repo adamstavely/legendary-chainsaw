@@ -511,7 +511,7 @@ with none running, all of them. Pass `now` to hold their clocks still.
 
 ### Do
 
-- Listen for `tc-section-open` and open your details, such as `tc-context-map`, `tc-artifact-panel` or `tc-background-tasks`.
+- Listen for `tc-section-open` and open your details, such as `tc-context-window`, `tc-artifact-panel` or `tc-background-tasks`.
 - Listen for the contained elements' events here: `tc-selected-change`, `tc-toggles-change`, `tc-action`, `tc-open`.
 - Listen for `tc-subagent-change` to open the chosen subagent's transcript – the list's own `tc-selected-change` stops at
   the panel, so it's never mistaken for the rail's.

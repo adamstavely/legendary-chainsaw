@@ -9,7 +9,7 @@
 What fills the model's context, as a field of cells – hover a part to light it up, remove files, and compact the conversation while its cells shimmer and clear
 
 - **Element:** `<tc-context-window>`
-- **Size:** 14.5 KB gzip · 57.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 15.2 KB gzip · 60.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -31,21 +31,24 @@ What fills an AI model's context right now, and what someone can do about it. Th
 each a slice of the token limit, coloured by what sits in it – the system prompt, tools, files, the conversation,
 memory – with the empty cells as the room that's left. People can open a part to remove single files or tools, and
 compact the conversation: its cells shimmer while it works, then most of them clear. The percentage turns amber as
-the window nears its limit, and the caption says how much is left.
+the window nears its limit, and the caption says how much is left. When an agent works on its own, `status` says what
+it's doing ("Reading files", "Compacting"), and after a compaction `compaction` adds it up under the parts: how big the
+window was and is now, and how much was kept, folded into a summary or dropped.
 
 ### When to use
 
 - A chat or agent screen where long sessions run out of context and people need to see why.
 - Letting people free room themselves – dropping a large file, a tool they don't need, or compacting the history.
 - A settings or debug panel that explains what a model is being sent.
+- Long-running agents that compact their context, where people want to see what the compaction cost.
 
 ### When not to use
 
 - Use [Context Tray](context-tray.md) instead when what matters is the attachments to the conversation, as chips in the composer
   with their weights, to pin or remove. This one shows the whole window, part by part, with compaction.
-- Explaining what a compaction kept and dropped – use [Compact Breakdown](compact-breakdown.md).
+- Going through what a compaction kept and dropped item by item – use [Compact Breakdown](compact-breakdown.md); `compaction` here is one line.
 - Usage against a plan or a billing limit – use [Usage Meter](usage-meter.md).
-- A map of which sources an answer drew on – use [Context Map](context-map.md).
+- Spend and token caps that stop a run – use [Budget Guard](budget-guard.md).
 
 ## Anatomy
 
@@ -55,8 +58,9 @@ the window nears its limit, and the caption says how much is left.
 2. **Figure** `.ui-cw__figure` – tokens used, “of 200K tokens” and the percentage
 3. **Field** `.ui-cw__field` – the cells, coloured by part, empty for the room left
 4. **Parts** `.ui-cw__parts` – one row per part, with its swatch, Compact and size
-5. **Caption** `.ui-cw__caption` – what's left, what was saved, or the hovered part's share
-6. **Action** `.ui-cw__action` – an optional button such as “New chat”
+5. **Compaction line** `.ui-cw__fates` – with `compaction`: before → now, then kept, summarized and dropped
+6. **Caption** `.ui-cw__caption` – the `status`, what's left, what was saved, or the hovered part's share
+7. **Action** `.ui-cw__action` – an optional button such as “New chat”
 
 ## Looks
 
@@ -86,6 +90,8 @@ container both lay the field out with two thirds as many columns.
     await fetch(`/api/compact/${partId}`, { method: "POST", signal });
   };
   ctx.addEventListener("tc-remove-item", (e) => console.log(e.detail.partId, e.detail.itemId));
+  // After the agent compacted on its own: what it was, and where things went
+  ctx.compaction = { before: 186000, summarized: [{ id: "r1", label: "run_tests", tokens: 26400 }], summary: 8600 };
 </script>
 ```
 
@@ -197,6 +203,8 @@ export class ContextWindowExample {
 | `cells` | `cells` | `number` | `216` | Number of cells and how many sit in one row |
 | `columns` | `columns` | `number` | `36` | How many cells sit in one row (two thirds of it, at least 8, in a narrow container) |
 | `onCompact` | – | `ContextCompactAction \| undefined` | `undefined` | Called when Compact is pressed; the cells shimmer until the returned promise settles, and a rejection says so and leaves Compact to press again. The signal aborts when the element is removed. Once it settles the part shows its `compact` share at once, until `parts` brings a new size for it |
+| `status` | `status` | `string` | `""` | What the agent is doing, a word or two – e.g. "Compacting", "Reading files"; shown in the tray and announced |
+| `compaction` | – | `ContextCompactionSummary \| null \| undefined` | `undefined` | The last compaction, added up under the parts: before → now, and what was kept, summarized and dropped |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
@@ -246,8 +254,9 @@ export class ContextWindowExample {
 | `parts` | `el.parts = …;` | `<… parts={…} />` | `<tc-context-window :parts="…">` | `<tc-context-window [parts]="…">` | `<tc-context-window {parts}>` |
 | `modelIcon` | `el.modelIcon = …;` | `<… modelIcon={…} />` | `<tc-context-window :modelIcon="…">` | `<tc-context-window [modelIcon]="…">` | `<tc-context-window {modelIcon}>` |
 | `onCompact` | `el.onCompact = …;` | `<… onCompact={…} />` | `<tc-context-window :onCompact="…">` | `<tc-context-window [onCompact]="…">` | `<tc-context-window {onCompact}>` |
+| `compaction` | `el.compaction = …;` | `<… compaction={…} />` | `<tc-context-window :compaction="…">` | `<tc-context-window [compaction]="…">` | `<tc-context-window {compaction}>` |
 
-*Also attributes: `heading`, `limit`, `model`, `action-label`, `warn-at`, `cells`, `columns`, `hide-icon` – see the API table.*
+*Also attributes: `heading`, `limit`, `model`, `action-label`, `warn-at`, `cells`, `columns`, `status` and 1 more – see the API table.*
 
 ### Events
 
@@ -318,7 +327,9 @@ percent”; the field, the rolling numbers and the hover caption are hidden. Par
 `aria-expanded` and `aria-controls`; closed item lists are inert. Compact is named “Compact Conversation”, then
 “Conversation is compacted”, and is `aria-disabled` while another compaction runs. A status region announces results
 and warnings: “Compacting Conversation…”, “Saved 18K tokens”, “Couldn't compact Conversation – try again”, “Removed
-billing-spec.md”, “Context window is almost full” and “Context window is full”.
+billing-spec.md”, “Context window is almost full” and “Context window is full”. It also reads out `status` while it's
+set, and a new `compaction` once, in words: “Last compaction: 186K to 54K tokens, 7 kept (112K), 3 summarized (66K into
+8.6K), 1 dropped (15.6K)”. The compaction line is a note with that same name.
 
 ### Every component
 
@@ -364,15 +375,16 @@ billing-spec.md”, “Context window is almost full” and “Context window is
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 46.4 KB | 11.2 KB |
+| **This component alone** | 45.7 KB | 11.1 KB |
 | Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/context-window-kit` · Shared Trenchcoat code | 3.4 KB | – |
 | `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.8 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
@@ -381,8 +393,8 @@ billing-spec.md”, “Context window is almost full” and “Context window is
 | `internal/format` · Shared Trenchcoat code | 0.2 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/meter` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **57.5 KB** | **14.5 KB** |
-| With Lit – the first component on a page | 80.0 KB | 22.0 KB |
+| **Added to a page that already has Lit** | **60.1 KB** | **15.2 KB** |
+| With Lit – the first component on a page | 82.6 KB | 22.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -390,13 +402,13 @@ billing-spec.md”, “Context window is almost full” and “Context window is
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **4.9 ms** | the gallery demo's data, 359 DOM nodes – to layout, median of 7 |
-| Typical update | **1.3 ms** | one item of parts replaced |
-| First on the page | 27 ms | default properties; includes adding its CSS to the document |
-| 100 items | 19 ms | parts: first render, 2,468 nodes; update 2.6 ms |
-| 1,000 items | 117 ms | parts: first render, 22,448 nodes; update 10 ms |
+| First render | **2.8 ms** | the gallery demo's data, 359 DOM nodes – to layout, median of 7 |
+| Typical update | **0.9 ms** | one item of parts replaced |
+| First on the page | 15 ms | default properties; includes adding its CSS to the document |
+| 100 items | 12 ms | parts: first render, 2,468 nodes; update 2.1 ms |
+| 1,000 items | 116 ms | parts: first render, 22,448 nodes; update 11 ms |
 
-1,000 items of parts: 117 ms. It renders every item, so a first render passes 50 ms (a long task) at about 430 items – page or filter longer lists.
+1,000 items of parts: 116 ms. It renders every item, so a first render passes 50 ms (a long task) at about 430 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 3 React commits (clean), 3 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -419,6 +431,7 @@ billing-spec.md”, “Context window is almost full” and “Context window is
 - Label items by the file or tool name people attached – “billing-spec.md”, “GitHub”.
 - Keep `model` to the model's short name, e.g. “Opus 5.5”.
 - Make the action a next step in two words or fewer: “New chat”.
+- Keep `status` to a word or two in the present: “Compacting”, “Reading files”. Clear it when the agent is idle.
 
 ## Do and don't
 
@@ -430,6 +443,7 @@ billing-spec.md”, “Context window is almost full” and “Context window is
 - Return a promise from `onCompact` and reject it on failure – the cells shimmer until it settles and the caption says
   when it failed.
 - Update `parts` when an item is removed or a compaction finishes; the card keeps its own change only until you do.
+- When the agent compacts on its own, set `status` while it runs, then pass the new `parts` and the `compaction` together.
 
 ### Don't
 
@@ -442,7 +456,7 @@ billing-spec.md”, “Context window is almost full” and “Context window is
 - [Context Tray](context-tray.md) – What the model can see, as chips – files, @-mentions and sources, each with its token weight; pin or remove them and watch the total against the window
 - [Compact Breakdown](compact-breakdown.md) – A total split into its parts in one small card – numbers roll, the bar glides and the ranked rows trade places when the period changes
 - [Usage Meter](usage-meter.md) – Plan usage and AI credits – a stacked credits meter by category, daily sparkline, limits and a button that speaks up near the limit
-- [Context Map](context-map.md) – What fills an agent's context window, as a living treemap – system prompt, tools, memory, every file, the chat and tool results as tiles that glide as it grows, the free space dashed, and compaction squeezing old turns into a summary
+- [Budget Guard](budget-guard.md) – Spend and token limits for a live run – progress against the cap, a warning as it nears it, a hard stop at it, and raising the cap right from the warning
 
 ## Changelog
 

@@ -1,7 +1,7 @@
 ---
 pattern: none
 status: react-twin
-related: approval-gates, permission-request, autonomy-dial, handoff, tool-call-card
+related: autonomy-dial, handoff, tool-call-card, tool-permissions
 ---
 
 ## Overview
@@ -28,6 +28,23 @@ object, becomes JSON that's checked as it's typed. A changed argument says "Edit
 shows each change, the agent's value removed and the person's added. Approve becomes "Approve with changes", and
 `onApprove` and `tc-status-change` carry `args` (as they'll run) and `edited`. Reset puts every argument back.
 
+When the request is for a right rather than one action – push to main, send email, spend money – `scopes` lets people
+say how long the yes holds: “Just once”, a while (`duration` minutes) or “Always”, in place of the “Always allow”
+checkbox. A high-risk request is never offered “Always”. A timed approval's row says the time left, with a thin bar
+that drains until it runs out, and Revoke takes it back early. `agent` says who is asking: their avatar (or initials)
+in the header and their name and model before the description.
+
+`allowChanges` adds **Ask for changes**: a note in the buttons' place, and Send makes the status
+`"changes-requested"` with the note – for requests that are nearly right and should go back rather than be denied.
+
+`requests` turns the card into the approval requests of one agent run, as a stack. The first pending one is on top –
+a card of its own, with everything above: the diff, the arguments (editable with `editable-args`), why, the
+consequences, Ask for changes – and up to two more peek out behind it, with “1 of 2”. A line above it says who asked,
+what kind of request it is and when, and whether it blocks the run; a line under it the steps it holds back. A strip
+says where the run stands in words: “Waiting on you 2 · Decided 1/3 · Paused – 3 steps wait on 2 requests”. A decision
+drops the request into the Decided list while the next rises; decided rows fold open to show what was decided, the
+note, and the arguments as approved and as asked.
+
 ## When to use
 
 - An agent is about to send, pay, delete or publish, and a person must say yes first.
@@ -39,14 +56,16 @@ shows each change, the agent's value removed and the person's added. Approve bec
 - A tool call whose JSON arguments a person may fix before it runs (a smaller batch, a dry run first) – set
   `editable-args`, with `argsSchema` for types and choices.
 - Changes people should read line by line before saying yes – a file edit as `diff`, a command or migration as `args`.
+- An agent asking for a right for a while – pushing to a branch, sending email – set `scopes` and `agent`.
+- Requests that are nearly right and should go back with a note – set `allow-changes`.
+- An agent run that pauses at several points needing a person, decided one at a time in order – set `requests`.
 
 ## When not to use
 
-- Granting an agent access to a tool, scope or account – use `permission-request`.
-- Setting in advance what the agent may do without asking – use `autonomy-dial`.
+- Setting in advance what the agent may do without asking – use `autonomy-dial`, or `tool-permissions` per tool.
 - Handing a task to a person to do, not just approve – use `handoff`.
 - Showing a tool call that has already run – use `tool-call-card`.
-- Several requests from one run that hold up its next steps – use `approval-gates`.
+- Quick yes/no questions from several agents, not tied to one run – use `decision-inbox`.
 
 ## Anatomy
 
@@ -60,7 +79,13 @@ shows each change, the agent's value removed and the person's added. Approve bec
    - **Edit / Reset** `.ui-ap__args-tools` – Edit (Done while editing) and, once something changed, Reset
 4. **Always allow** `.ui-ap__always` – approve this action from now on
 5. **Countdown** `.ui-ap__timer` – the time left, and Stop
-6. **Buttons** `.ui-ap__actions` – Edit, Deny and Approve, with their shortcuts
+6. **Buttons** `.ui-ap__actions` – Ask for changes, Edit, Deny and Approve, with their shortcuts
+7. **How long** `.ui-ap__scopes` – with `scopes`, in place of “Always allow”: once, a while or always
+8. **Note** `.ui-ap__note` – with `allowChanges`, what should change, before Ask for changes is sent
+9. **Resolved row** `.ui-ap__resolved` – what was decided and when; a timed approval's time left, Revoke and the drain bar
+10. **Stack** `.ui-ap__stack` – with `requests`: the strip `.ui-ap__stats`, a meta line `.ui-ap__meta`, the top
+    request `.ui-ap__top` (a `tc-approval-card`), what it holds `.ui-ap__holds`, and the decided list `.ui-ap__decided`
+    with a row `.ui-ap__row` per decision, folding open to `.ui-ap__fold`
 
 ## Looks
 
@@ -69,6 +94,11 @@ and buttons on the tray below it. In Standard the preview sits in its own gray b
 as plain rows under a hairline, then “Always allow” and the countdown, with Edit, Deny and Approve at the bottom. `actions="tray"` or `actions="card"` moves the buttons
 in either look. The diff and the arguments sit in a white box on Standard's gray preview and on a soft fill in
 Clean; `--tc-approval-card-code-max` (220px) is the height they scroll past.
+
+“How long” is a segmented track in Standard, the chosen option raised in white, and separate chips in Clean. With
+`requests`, Standard puts the header on the tray above a white card holding the strip, the stack and the decided list;
+Clean is one white card with the header as its first row. The top request is an approval card in the same look, with
+up to two cards peeking out under it by `--tc-approval-card-peek` (6px).
 
 ## Keyboard
 
@@ -84,6 +114,14 @@ Clean; `--tc-approval-card-code-max` (220px) is the height they scroll past.
 | Enter / Space | On the arguments' Edit, turns them into fields and focuses the first; on Done, back to the code block |
 | Escape | In an argument field, leaves editing (keeping the changes) and returns focus to Edit – it doesn't deny |
 | ⌘ Enter / Ctrl Enter | In an argument field, approves with the changes – unless a JSON field doesn't parse, which is then focused |
+| ← / → / ↑ / ↓ | In “How long”, picks the previous or next scope, wrapping round |
+| ⌘ Enter / Ctrl Enter | In the note, sends Ask for changes |
+| Escape | In the note, closes it and returns focus to Ask for changes |
+| ↓ / ↑, Home / End | With `requests`, in the Decided list: moves to the next, previous, first or last row (one tab stop) |
+| Enter / Space | On a decided row, folds it open or shut |
+
+With `requests`, the top request has the single card's keys. After a decision, focus moves to the next request's card
+– not onto its Approve, so a second ⌘↵ can't approve it by accident – or to the decided row when none is left.
 
 ## Screen readers
 
@@ -107,6 +145,15 @@ changed field says “Edited”; a JSON field that doesn't parse is `aria-invali
 Approving then is held back: a status message says which field to fix, and focus goes to it. Reset is announced
 (“Arguments put back as the agent asked”), and the changes are a region named “Your changes: arguments”.
 
+“How long” is a radiogroup named by `scopesLabel`, each scope a radio with `aria-checked`. The status region says the
+outcome once – “Approved for 1 hour: Push to main”, “Changes asked: …”, and when a timed approval runs out, “Access
+expired: …” – the minutes left are on screen, not announced. The note is a labelled text area.
+
+With `requests`, the card is a group named by the heading and described by the run. The top request is a card of its
+own – a group named by its heading. The Decided list is a list named “Decided”, its rows disclosure buttons
+(`aria-expanded`, `aria-controls`). The status region says each decision and what comes next: “Approved: Move the
+embargo forward a week. Next: Run the station ID migration.”
+
 ## Content
 
 - Write the heading as the action in plain words: “Send campaign email”, not the tool's name.
@@ -119,6 +166,9 @@ Approving then is held back: a status message says which field to fix, and focus
 - Keep a diff to the lines that change and two or three around them; link to the full file elsewhere.
 - Pass the arguments the call will actually run with, not a summary – that is what people are approving.
 - Label evidence chips by what they are (“Invoice INV-2291”), with the type or age in `detail`.
+- With `scopes`, write the heading as the right – “Push to main” – and put where in `description` (“acme/web”).
+- With `requests`, write each request's `heading` as the action, name the run in `description`, and list in `holds`
+  the run's steps that wait on it. Mark `blocking` only on requests that stop the whole run.
 
 ## Do
 
@@ -132,6 +182,9 @@ Approving then is held back: a status message says which field to fix, and focus
 - With `editable-args`, run the call with `args` from `onApprove` or `tc-status-change` – and record `edited`, so the
   run's history says a person changed it.
 - Give `argsSchema` `title`s and `enum`s for arguments people should pick rather than type.
+- With `scopes`, listen to `tc-grant-expire` to stop the agent when a timed right runs out, and to `tc-revoke`.
+- With `requests`, keep the decided ones in the list, pass `now` when the page has a clock, and run each call with the
+  `args` from `tc-requests-change`.
 
 ## Don't
 
@@ -140,6 +193,8 @@ Approving then is held back: a status message says which field to fix, and focus
 - Don't turn off `allow-stop-timer` unless the deadline is real and can't be extended.
 - Don't fill `why` and `consequences` with boilerplate on every card – they lose their weight.
 - Don't offer `editable-args` for arguments a person can't judge, like ids or hashes – mark those calls read-only.
+- Don't offer “always” for anything that spends money or sends messages on someone's behalf.
+- Don't use `requests` for one request, and don't reorder them while someone is deciding.
 
 ## Example
 
@@ -167,8 +222,9 @@ Approving then is held back: a status message says which field to fix, and focus
 ```
 
 ```tsx
-import { ApprovalCard } from "@adamstavely/trenchcoat/react";
+import { ApprovalCard, type ApprovalRequest } from "@adamstavely/trenchcoat/react";
 import "@adamstavely/trenchcoat/tokens.css";
+import { useState } from "react";
 
 export function SendCampaign({ send }: { send: (always: boolean) => Promise<void> }) {
   return (
@@ -206,6 +262,38 @@ export function MoveEmbargo() {
         ],
       }}
       args={{ branch: "survey-2026", commit: true }}
+    />
+  );
+}
+
+export function PushRequest({ onGrant }: { onGrant: (until?: number) => void }) {
+  return (
+    <ApprovalCard
+      title="Push to main"
+      agent={{ name: "Coder", model: "Claude Sonnet" }}
+      description="acme/web"
+      risk="medium"
+      scopes={["once", "timed", "always"]}
+      defaultScope="timed"
+      duration={60}
+      onStatusChange={(status, change) => status === "approved" && onGrant(change?.until)}
+      onGrantExpire={() => console.log("Coder may no longer push to main")}
+    />
+  );
+}
+
+export function RunApprovals({ initial, send }: { initial: ApprovalRequest[]; send: (id: string, status: string, note?: string) => void }) {
+  const [requests, setRequests] = useState(initial);
+  return (
+    <ApprovalCard
+      title="Approvals"
+      description="Publish the 2026 field-survey report"
+      requests={requests}
+      editableArgs
+      onRequestsChange={(next, { request, status, note }) => {
+        setRequests(next);
+        send(request.id, status, note);
+      }}
     />
   );
 }

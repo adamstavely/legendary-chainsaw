@@ -4,7 +4,7 @@
 
 # Request Log
 
-**Agents** · New
+**Workspace & sessions** · New
 
 Every request an app made to a model provider, one line each – time, provider and model, endpoint, status with errors in words ("429 Rate limited"), latency with a bar, tokens in and out, cost and cache hit; status-class and model chips, and a request that opens to its bodies and headers with secrets masked and Copy as cURL
 

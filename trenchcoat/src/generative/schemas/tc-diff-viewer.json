@@ -60,9 +60,6 @@
         "deleted": {
           "type": "string"
         },
-        "play": {
-          "type": "string"
-        },
         "modified": {
           "type": "string"
         },
@@ -82,6 +79,9 @@
           "type": "string"
         },
         "nextEdit": {
+          "type": "string"
+        },
+        "play": {
           "type": "string"
         }
       },

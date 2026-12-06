@@ -53,7 +53,6 @@ automation with If / else paths that join again, built top to bottom without arr
 - A linear automation – a trigger, steps in order and If / else paths that join again – use [Flow Builder](flow-builder.md), which lays
   it out for you and has undo and a test run.
 - A playbook set out phase by phase, without a free layout – use [Playbook Canvas](playbook-canvas.md).
-- Agents calling tools as a live network, laid out for you – use [Agent Graph](agent-graph.md).
 - Adding a step from a catalogue – use [Step Picker](step-picker.md), opened from this canvas's `tc-add-request`.
 - Editing one step's inputs – use [Step Inspector](step-inspector.md) for the selected step.
 
@@ -499,13 +498,13 @@ is a numbered list of the same steps.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 41.4 KB | 12.3 KB |
+| **This component alone** | 41.6 KB | 12.3 KB |
 | Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
 | `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
@@ -514,8 +513,8 @@ is a numbered list of the same steps.
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.0 KB | – |
-| **Added to a page that already has Lit** | **50.7 KB** | **15.0 KB** |
-| With Lit – the first component on a page | 72.4 KB | 22.3 KB |
+| **Added to a page that already has Lit** | **50.9 KB** | **15.1 KB** |
+| With Lit – the first component on a page | 72.6 KB | 22.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -524,12 +523,12 @@ is a numbered list of the same steps.
 | Measure | Time | Details |
 | --- | --- | --- |
 | First render | **1.7 ms** | the gallery demo's data, 184 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of nodes replaced |
-| First on the page | 9.0 ms | default properties; includes adding its CSS to the document |
-| 100 items | 7.3 ms | nodes: first render, 1,421 nodes; update 0.8 ms |
-| 1,000 items | 87 ms | nodes: first render, 13,379 nodes; update 20 ms |
+| Typical update | **0.3 ms** | one item of nodes replaced |
+| First on the page | 10 ms | default properties; includes adding its CSS to the document |
+| 100 items | 7.0 ms | nodes: first render, 1,421 nodes; update 0.8 ms |
+| 1,000 items | 85 ms | nodes: first render, 13,379 nodes; update 19 ms |
 
-1,000 items of nodes: 87 ms. It renders every item, so a first render passes 50 ms (a long task) at about 580 items – page or filter longer lists.
+1,000 items of nodes: 85 ms. It renders every item, so a first render passes 50 ms (a long task) at about 590 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

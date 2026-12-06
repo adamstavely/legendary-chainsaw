@@ -1,7 +1,7 @@
 ---
 pattern: combobox
 status: new
-related: access-request, team-flag-editor, permission-request, tool-permissions
+related: access-request, team-flag-editor, tool-permissions
 ---
 
 ## Overview
@@ -18,7 +18,7 @@ the share.
 ## When not to use
 
 - Someone asking for access themselves – use `access-request`.
-- Allowing an agent to use a tool – use `permission-request` or `tool-permissions`.
+- Allowing an agent to use a tool – use or `tool-permissions`.
 - Data anyone may see, with no check to run – a plain share link is enough.
 
 ## Anatomy

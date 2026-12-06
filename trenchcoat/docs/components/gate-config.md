@@ -41,7 +41,6 @@ control: with `name` it submits the config as JSON.
 
 ### When not to use
 
-- Asking a person to allow one specific action right now – use [Permission Request](permission-request.md).
 - Testing an action against the policy set without running it – use [Policy Simulator](policy-simulator.md).
 - Choosing one option from two to five – use [Segmented Control](segmented-control.md).
 
@@ -581,7 +580,6 @@ a form, a gate without any action is invalid (“Allow at least one action.”).
 ## Related
 
 - [Playbook Canvas](playbook-canvas.md) – An agent workflow, phase by phase – triggers, intake, context, analysis and review as steps you add and order, with review gates, versions and a dry run
-- [Permission Request](permission-request.md) – An agent asks for one specific right – who, why and exactly what will happen – and you allow it once, for an hour or always; then it folds into one line with the time left and Revoke
 - [Policy Simulator](policy-simulator.md) – Try an action against the policy before it's real – allow, needs approval, deny or hard stop, the rule that decided it and why
 - [Segmented Control](segmented-control.md) – Switch between two to six options – a raised pill or underline that glides, stretches a little and can be dragged across, with icons, counts and badges
 

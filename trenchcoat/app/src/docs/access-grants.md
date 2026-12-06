@@ -1,7 +1,7 @@
 ---
 pattern: tabs
 status: new
-related: permission-request, tool-permissions, data-controls, memory-panel
+related: tool-permissions, data-controls, memory-panel
 ---
 
 ## Overview
@@ -26,7 +26,6 @@ narrow the list to grants that changed since someone agreed to them, or that exp
 
 ## When not to use
 
-- Asking for one specific right at the moment it's needed – use `permission-request`.
 - Setting which tools each agent may use (allow, ask, deny) – use `tool-permissions`.
 - A person's own training, history and memory settings – use `data-controls`.
 - What the assistant remembers – use `memory-panel`.

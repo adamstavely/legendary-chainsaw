@@ -9,7 +9,7 @@
 Which agent may use which tools – allow, ask or deny per cell, presets for the common setups, and a summary of what you changed
 
 - **Element:** `<tc-tool-permissions>`
-- **Size:** 12.7 KB gzip · 47.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.2 KB gzip · 48.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -31,17 +31,19 @@ The setup screen for what each agent may do with each tool, decided ahead of tim
 Tools and their scopes are the rows (“GitHub · Push to main”), agents are the columns, and every cell is Allow, Ask
 or Deny. Presets such as “Read only” and “Ask first” set the whole matrix in one click, risky and destructive
 scopes are marked, and a destructive scope never offers Allow. A summary lists every cell that differs from what
-was last saved – “Coder · Slack post in channels, Ask → Allow” – with Reset and Save.
+was last saved – “Coder · Slack post in channels, Ask → Allow” – with Reset and Save. Give it `usage` and each cell
+also says how much that agent has used the scope – “9× · Nov 27”, or “Unused” – so a right nobody uses can be
+taken away.
 
 ### When to use
 
 - An admin or settings page where people decide which agents may read, write or act in connected tools.
 - Several agents that share the same tools but need different limits.
 - Reviewing and saving a batch of permission changes together, with a clear list of what will change.
+- Narrowing an agent's reach: with `usage`, the scopes it's allowed but never calls stand out.
 
 ### When not to use
 
-- An agent asking for a right in the middle of a run – use [Permission Request](permission-request.md).
 - One overall setting for how much an agent does on its own – use [Autonomy Dial](autonomy-dial.md).
 - Approving a single action an agent is about to take – use [Approval Card](approval-card.md).
 - A general table of values people edit and sort – use [Data Table](data-table.md).
@@ -55,8 +57,9 @@ was last saved – “Coder · Slack post in channels, Ask → Allow” – with
 3. **Tool** `.ui-tperm__group` – a row heading with the tool's mark and name
 4. **Scope** `.ui-tperm__scope` – a row: what the agent may do, its risk and a quiet description
 5. **Cell** `.ui-tperm__cell` – Allow, Ask and Deny as a small segmented control
-6. **Changes** `.ui-tperm__summary` – every cell that differs from what was saved
-7. **Save** `.ui-tperm__answer` – Reset and Save, with the number of changes
+6. **Use** `.ui-tperm__use` – with `usage`, under the cell: how many calls and the latest, or “Unused”
+7. **Changes** `.ui-tperm__summary` – every cell that differs from what was saved
+8. **Save** `.ui-tperm__answer` – Reset and Save, with the number of changes
 
 ## Looks
 
@@ -87,6 +90,7 @@ with Reset and Save in its last row. The cells, presets and summary work the sam
     },
   ];
   perms.value = { coder: { "github/read": "allow", "github/push": "ask" } };
+  perms.usage = { coder: { "github/read": { calls: 214, last: Date.UTC(2026, 10, 28) } } };
   perms.addEventListener("tc-save", (e) => fetch("/api/permissions", { method: "PUT", body: JSON.stringify(e.detail.value) }));
 </script>
 ```
@@ -201,6 +205,8 @@ export class ToolPermissionsExample {
 | `changesLimit` | `changes-limit` | `number` | `4` | Changes listed before "N more" |
 | `saveLabel` | `save-label` | `string` | `"Save"` | The Save button's text; the number of changes is shown beside it |
 | `resetLabel` | `reset-label` | `string` | `"Reset"` | The text of the button that puts back what was last saved |
+| `usage` | – | `ToolPermissionUsage \| undefined` | `undefined` | How much each agent used each scope, shown under its cell; unset shows none |
+| `locale` | `locale` | `string \| undefined` | `undefined` | Locale for the dates in `usage` |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
@@ -246,8 +252,9 @@ export class ToolPermissionsExample {
 | `value` | `el.value = …;` | `<… value={…} />` | `<tc-tool-permissions :value="…">` | `<tc-tool-permissions [value]="…">` | `<tc-tool-permissions {value}>` |
 | `saved` | `el.saved = …;` | `<… saved={…} />` | `<tc-tool-permissions :saved="…">` | `<tc-tool-permissions [saved]="…">` | `<tc-tool-permissions {saved}>` |
 | `presets` | `el.presets = …;` | `<… presets={…} />` | `<tc-tool-permissions :presets="…">` | `<tc-tool-permissions [presets]="…">` | `<tc-tool-permissions {presets}>` |
+| `usage` | `el.usage = …;` | `<… usage={…} />` | `<tc-tool-permissions :usage="…">` | `<tc-tool-permissions [usage]="…">` | `<tc-tool-permissions {usage}>` |
 
-*Also attributes: `heading`, `description`, `default-level`, `changes-limit`, `save-label`, `reset-label`, `hide-icon` – see the API table.*
+*Also attributes: `heading`, `description`, `default-level`, `changes-limit`, `save-label`, `reset-label`, `locale`, `hide-icon` – see the API table.*
 
 ### Events
 
@@ -474,7 +481,8 @@ In the presets, ← / → / ↑ / ↓ move to the next or previous preset and ap
 
 The matrix is a `grid` named by the heading, with agents as column headers and each scope as a row header that
 includes its tool (“GitHub · Push to main”). A cell reads its choice and, if it differs from what was saved,
-“changed from” the old one – “Allow, changed from Ask” – and is described by “Space changes it, 1 Allow, 2 Ask, 3
+“changed from” the old one – “Allow, changed from Ask” – then, with `usage`, how it's been used – “Allow, 9 calls,
+last Nov 27, 2026” or “Ask, never used” – and is described by “Space changes it, 1 Allow, 2 Ask, 3
 Deny”. Every change is confirmed in a polite status message: “Coder, Slack Post in channels: Allow”, “Ask first
 applied”, “Changes undone”, “Saved 2 changes”. Presets are a `radiogroup` labelled “Presets”. The summary is a
 section headed “Changes” or “No changes”; Reset and Save are `aria-disabled` while nothing has changed.
@@ -521,23 +529,24 @@ section headed “Changes” or “No changes”; Reset and Save are `aria-disab
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 36.7 KB | 9.6 KB |
+| **This component alone** | 36.4 KB | 9.5 KB |
 | Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
 | `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| `internal/tool-usage` · Shared Trenchcoat code | 1.4 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
+| `internal/util` · Shared Trenchcoat code | 0.5 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **47.0 KB** | **12.7 KB** |
-| With Lit – the first component on a page | 68.7 KB | 19.9 KB |
+| **Added to a page that already has Lit** | **48.4 KB** | **13.2 KB** |
+| With Lit – the first component on a page | 70.0 KB | 20.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -545,13 +554,13 @@ section headed “Changes” or “No changes”; Reset and Save are `aria-disab
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **4.6 ms** | the gallery demo's data, 515 DOM nodes – to layout, median of 7 |
-| Typical update | **0.8 ms** | one item of presets replaced |
-| First on the page | 17 ms | default properties; includes adding its CSS to the document |
-| 100 items | 6.3 ms | presets: first render, 611 nodes; update 1.5 ms |
-| 1,000 items | 17 ms | presets: first render, 1,511 nodes; update 6.1 ms |
+| First render | **3.9 ms** | the gallery demo's data, 539 DOM nodes – to layout, median of 7 |
+| Typical update | **1.6 ms** | one item of presets replaced |
+| First on the page | 9.5 ms | default properties; includes adding its CSS to the document |
+| 100 items | 4.8 ms | presets: first render, 635 nodes; update 1.6 ms |
+| 1,000 items | 12 ms | presets: first render, 1,535 nodes; update 5.6 ms |
 
-1,000 items of presets: 17 ms, 1,511 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of presets: 12 ms, 1,535 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -573,6 +582,8 @@ section headed “Changes” or “No changes”; Reset and Save are `aria-disab
 - Mark `risk` honestly – “risky” for anything others see, “destructive” for anything hard to undo.
 - Give presets short names and a one-line `description`; it's the preset's tooltip.
 - Use `description` on the element to say when changes take effect (“Runs pick this up at their next step”).
+- Fill `usage` over a stated window and say which in `description` (“Use over the last 30 days”); it's keyed like
+  `value`, agent → `"tool/scope"` → `{ calls, last }`, with `last` in epoch ms.
 
 ## Do and don't
 
@@ -581,6 +592,7 @@ section headed “Changes” or “No changes”; Reset and Save are `aria-disab
 - Keep `saved` in step with what your server stored, so the summary shows only real changes.
 - Handle `tc-save` and store the value; call `preventDefault()` if the save fails, so the changes stay listed.
 - Set `levels` on a scope when only some choices make sense, rather than explaining it in the label.
+- Leave a scope out of `usage` when it hasn't been called; it reads “Unused”.
 
 ### Don't
 
@@ -588,10 +600,10 @@ section headed “Changes” or “No changes”; Reset and Save are `aria-disab
   and the cells further right are easy to miss.
 - Don't use it to grant one-off permissions mid-run; people expect those inline, at the moment of asking.
 - Don't hide the summary – it's how people check what a preset changed before saving.
+- Don't use it to watch a run – live calls, failures and replays belong in `trace-waterfall` or `tool-call-card`.
 
 ## Related
 
-- [Permission Request](permission-request.md) – An agent asks for one specific right – who, why and exactly what will happen – and you allow it once, for an hour or always; then it folds into one line with the time left and Revoke
 - [Autonomy Dial](autonomy-dial.md) – How much an agent may do on its own – a three-stop dial, and its real actions gliding between “Runs on its own” and “Asks you first”, with a lock for what always asks
 - [Approval Card](approval-card.md) – An agent asks before it acts – risk badge, preview with an optional diff or arguments, Approve and Deny with shortcuts, a pausing countdown, and a smooth morph into a resolved row
 - [Data Table](data-table.md) – Spreadsheet-style table: select cells and ranges, edit in place, copy and paste, undo and sort

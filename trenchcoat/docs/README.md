@@ -4,7 +4,7 @@
 
 A UI kit for AI-native products. Components, illustrations and motion are moving to Lit web components that any framework can use, packaged with one stylesheet, `tokens.css`. Blocks are single React files you can copy.
 
-- [Components](components/README.md): 424
+- [Components](components/README.md): 402
 - [Blocks](blocks/README.md): 27
 - [Illustrations](illustrations/README.md): 32
 - [Motion](motion/README.md): 29
@@ -17,13 +17,13 @@ Motion → Components → Blocks, + Illustrations
 
 ### [Components](components/README.md)
 
-424 items · 424 files
+402 items · 402 files
 
 **Interactive building blocks for AI-native products**
 
 Self-contained UI pieces – agent views, chat and answer UIs, charts, inputs and feedback. Each one ships in a Standard and a Clean style with the same props. Start here when you need a single control or widget.
 
-Access Grants · Agent Create · Agent Cursors · Agent Face · Agent Findings …
+Access Grants · Agent Create · Agent Face · Agent Fleet · Agent Inbox …
 
 ### [Blocks](blocks/README.md)
 

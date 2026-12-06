@@ -42,7 +42,6 @@ agent, and “Hand back” returns the task with what was done and what's still 
 ### When not to use
 
 - A yes or no on something the agent wants to do – use [Approval Card](approval-card.md).
-- Allowing a tool or a scope before it runs – use [Permission Request](permission-request.md).
 - Redirecting a running agent without stopping it – use [Agent Steering](agent-steering.md).
 - Watching and taking over the agent's screen – use [Live View](live-view.md).
 
@@ -526,7 +525,6 @@ control, Hand back is described by “2 still open – Scout will see which” (
 ## Related
 
 - [Approval Card](approval-card.md) – An agent asks before it acts – risk badge, preview with an optional diff or arguments, Approve and Deny with shortcuts, a pausing countdown, and a smooth morph into a resolved row
-- [Permission Request](permission-request.md) – An agent asks for one specific right – who, why and exactly what will happen – and you allow it once, for an hour or always; then it folds into one line with the time left and Revoke
 - [Agent Steering](agent-steering.md) – Steer an agent while it works – queue a note for the next step and watch it glide into the plan when the agent picks it up, or interrupt right away
 - [Live View](live-view.md) – Watch the agent's screen as it works – its clicks and typing drawn on top, a caption for each step, and Pause or Take over at any moment
 

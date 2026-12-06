@@ -1,7 +1,7 @@
 ---
 pattern: disclosure
 status: new
-related: approval-card, permission-request, inline-diff
+related: approval-card, inline-diff
 ---
 
 ## Overview
@@ -20,7 +20,6 @@ lets people ask for a person to look at the decision again, so a guardrail that 
 ## When not to use
 
 - Asking before an agent does something consequential – use `approval-card`.
-- An agent asking for a right it doesn't have yet – use `permission-request`.
 - Showing an edit a person can accept or reject – use `inline-diff`.
 
 ## Anatomy
