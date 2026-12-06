@@ -10,5 +10,7 @@ beforeAll(parkPointer);
 declare module "vitest/browser" {
   interface BrowserCommands {
     emulateMedia(media: "print" | "screen" | null): Promise<void>;
+    /** Arms (or with null, disarms) the Node-side watchdog that ends the run if the page freezes after this step */
+    watchdog(step: string | null): Promise<void>;
   }
 }

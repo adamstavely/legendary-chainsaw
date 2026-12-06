@@ -12,6 +12,8 @@ import { afterEach, describe, expect, test } from "vitest";
 import "../../src/elements/ai-search";
 import type { AiSearchScope, AiSearchSubmit, AiSearchSuggestion, TcAiSearch } from "../../src/elements/ai-search";
 import { AiSearch } from "../../src/elements/react/ai-search";
+import "../../src/elements/command-menu";
+import type { TcCommandMenu } from "../../src/elements/command-menu";
 import { cleanup, finish, fixture, settle } from "./helpers";
 
 afterEach(cleanup);
@@ -211,6 +213,30 @@ describe("tc-ai-search", () => {
     el.querySelector<HTMLButtonElement>(".ui-aisr__clear")!.click();
     await settle();
     expect(field(el).value).toBe("");
+  });
+
+  test("beside a command menu on ⌘K, only the element that holds the key shows its hint, and it moves back", async () => {
+    const el = await make();
+    expect(el.querySelector(".ui-aisr__keys")).not.toBeNull();
+    // A command menu connected later takes ⌘K; the search hides its now-dead hint
+    const menu = document.createElement("tc-command-menu") as TcCommandMenu;
+    document.body.append(menu);
+    await settle();
+    expect(el.querySelector(".ui-aisr__keys")).toBeNull();
+    expect(menu.querySelector(".ui-cm__foot-right kbd")).not.toBeNull();
+    document.body.dispatchEvent(new KeyboardEvent("keydown", { key: "k", ctrlKey: true, metaKey: true, bubbles: true, cancelable: true }));
+    await settle();
+    expect(document.activeElement).not.toBe(field(el));
+    // The menu goes: the search holds ⌘K again and shows its hint
+    menu.remove();
+    await settle();
+    expect(el.querySelector(".ui-aisr__keys")).not.toBeNull();
+    // Moving the menu to another combination leaves both with working, shown hints
+    menu.hotkey = "mod+shift+p";
+    document.body.append(menu);
+    await settle();
+    expect(el.querySelector(".ui-aisr__keys")).not.toBeNull();
+    expect(menu.querySelector(".ui-cm__foot-right kbd")).not.toBeNull();
   });
 
   test("the hotkey focuses the field from anywhere; hotkey false turns it off; prevented mode stays", async () => {

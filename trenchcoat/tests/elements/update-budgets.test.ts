@@ -7,12 +7,15 @@
  * rewrites tests/elements/update-budgets.json after an intended change.
  */
 import { commands } from "vitest/browser";
-import { afterEach, describe, expect, test } from "vitest";
+import { afterAll, afterEach, describe, expect, test } from "vitest";
 import { TcElement } from "../../src/elements/internal/base";
 import budgets from "./update-budgets.json";
 import { cleanup, settle } from "./helpers";
 
 afterEach(cleanup);
+// Linux WebKit on CI has now and then frozen part way through this file, where no test timeout can fire: each step is
+// reported to the watchdog in vite.config.ts, which ends the run naming the last one if the page goes quiet
+afterAll(() => commands.watchdog(null));
 
 const IDLE_MS = 3000;
 const ENTRANCE_MS = 2000;
@@ -46,16 +49,22 @@ async function measure(batch: string[]) {
     original.call(this, changed);
   };
   try {
+    // One at a time, with a report between: the round trip lets each one's first update run, so a freeze names its tag
     for (const tag of batch) {
+      await commands.watchdog(`mounting ${tag}`);
       counts[tag] = 0;
       document.body.append(document.createElement(tag));
     }
+    await commands.watchdog(`settling ${batch[0]}…${batch.at(-1)}`);
     await settle();
     // On screen now, charts play their entrance (a delay, then up to a second of easing): let it end before counting
+    await commands.watchdog(`the entrance of ${batch[0]}…${batch.at(-1)}`);
     await new Promise((r) => setTimeout(r, ENTRANCE_MS));
+    await commands.watchdog(`the idle count of ${batch[0]}…${batch.at(-1)}`);
     counting = true;
     await new Promise((r) => setTimeout(r, IDLE_MS));
     counting = false;
+    await commands.watchdog(`clearing ${batch[0]}…${batch.at(-1)}`);
   } finally {
     proto.update = original;
   }

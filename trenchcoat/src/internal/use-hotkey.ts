@@ -18,7 +18,8 @@ const comboMatches = (e: globalThis.KeyboardEvent, c: Combo) => {
 
 /** A handler may return false to say it didn't act – the next one (older instance) gets a turn */
 type Handler = () => boolean | void;
-type Entry = { handlers: Handler[]; listener: (e: globalThis.KeyboardEvent) => void };
+/** `watchers`: Lit elements on the same combination, told when the handlers change so they can update their key hints */
+type Entry = { handlers: Handler[]; listener: (e: globalThis.KeyboardEvent) => void; watchers?: Set<() => void> };
 // Kept on globalThis so every published file shares it: two menus from two files still mean one listener
 const registry = ((globalThis as { [k: symbol]: Map<string, Entry> })[Symbol.for("trenchcoat.hotkeys")] ??= new Map<string, Entry>());
 
@@ -51,8 +52,10 @@ export function useHotkey(combo: string | false | null | undefined, run: Handler
     const own = entry;
     const handler: Handler = () => latest.current();
     own.handlers.push(handler);
+    own.watchers?.forEach((watch) => watch());
     return () => {
       own.handlers.splice(own.handlers.indexOf(handler), 1);
+      own.watchers?.forEach((watch) => watch());
       if (!own.handlers.length) {
         window.removeEventListener("keydown", own.listener);
         registry.delete(name);
