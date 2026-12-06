@@ -10,6 +10,9 @@ import { getter, numGetter } from "./internal/chart/accessor";
 import { fitDomain, scaleLinear, timeTicks } from "./internal/chart/scale";
 import { textWidth } from "./internal/chart/text";
 import type { Accessor, Row, TooltipData } from "./internal/chart/types";
+import { referenceLabels, referenceLines, type ReferenceLine } from "./internal/chart/reference";
+import { maPeriods, mergeCandles, movingAverage, type Candle } from "./internal/chart/candles";
+import { annotate, annotationsBehind, annotationsOver, bandAxis, noAnnotations, noteText, numberAxis, zoomAndList, type ChartAnnotation } from "./internal/chart/annotations";
 
 /*
  * <tc-candlestick-chart> – a reading's open, high, low and close for each period, as candles: the wick from low to
@@ -20,6 +23,7 @@ import type { Accessor, Row, TooltipData } from "./internal/chart/types";
  * on the right-hand axis. Too many periods for the width merge into fewer candles. Candles sweep in from left to right
  * when the chart comes on screen and glide when the data changes.
  *   · one tab stop: arrows move candle to candle, each read with its open, high, low and close
+ *   · `annotations` (periods, events, a forecast), `reference-lines` and `shade-weekends`
  * One white card, the header its first row.
  *
  *   <tc-candlestick-chart heading="Freezer B temperature" unit=" °C" .data=${[{ date: "2026-10-01", open: -79.8, high: -78.9, low: -80.2, close: -79.4 }, …]}></tc-candlestick-chart>
@@ -59,72 +63,10 @@ export const defaultCandlestickLabels: CandlestickLabels = {
   ohlc: "open {open}, high {high}, low {low}, close {close}",
 };
 
-type Candle<T> = {
-  /** The first row's place in the sorted rows */
-  i: number;
-  /** How many rows it merges */
-  span: number;
-  key: string;
-  label: string;
-  t: number;
-  o: number;
-  h: number;
-  l: number;
-  c: number;
-  v: number;
-  datum: T;
-};
-
-/** At most three moving averages, each with its own ink and dash */
-const MA_MAX = 3;
 const fill = (s: string, vars: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? ""));
 
 /** Details of tc-brush */
 export type CandlestickBrushChange = { range: XRange | null };
-
-/** The moving-average periods to draw: 2 or more, fewer than the candles, the first three */
-function maPeriods(ma: readonly number[] | undefined, count: number): number[] {
-  return (ma ?? []).filter((d) => d >= 2 && d < count).slice(0, MA_MAX);
-}
-
-/** A simple moving average; the first period − 1 are NaN */
-function movingAverage(values: readonly number[], period: number): number[] {
-  const out = new Array<number>(values.length).fill(NaN);
-  if (period < 1) return out;
-  let sum = 0;
-  for (let k = 0; k < values.length; k++) {
-    sum += values[k];
-    if (k >= period) sum -= values[k - period];
-    if (k >= period - 1) out[k] = sum / period;
-  }
-  return out;
-}
-
-/** Neighbouring candles merged so there are at most `max`: the first open, the last close, the extreme high and low */
-function mergeCandles<T>(cs: Candle<T>[], max: number): Candle<T>[] {
-  if (cs.length <= max || max < 2) return cs;
-  const size = Math.ceil(cs.length / max);
-  const out: Candle<T>[] = [];
-  for (let a = 0; a < cs.length; a += size) {
-    const g = cs.slice(a, a + size);
-    const first = g[0];
-    const last = g[g.length - 1];
-    let h = -Infinity;
-    let l = Infinity;
-    let v = 0;
-    let hasV = false;
-    for (const q of g) {
-      h = Math.max(h, q.h);
-      l = Math.min(l, q.l);
-      if (Number.isFinite(q.v)) {
-        v += q.v;
-        hasV = true;
-      }
-    }
-    out.push({ i: first.i, span: g.reduce((s, q) => s + q.span, 0), key: first.key, label: g.length > 1 ? `${first.label} – ${last.label}` : first.label, t: first.t, o: first.o, h, l, c: last.c, v: hasV ? v : NaN, datum: last.datum });
-  }
-  return out;
-}
 
 /**
  * A reading's open, high, low and close per period as candles – hollow when it rose, solid when it fell – with moving
@@ -160,6 +102,12 @@ export class TcCandlestickChart<T = Row> extends TcChartElement<number, T> {
   @property({ attribute: false }) accessor candleLabels: Partial<CandlestickLabels> = {};
   /** Dragging across the candles (or Shift+arrows, then Enter) picks a range: "select" shows its change, high and low; "zoom" narrows the chart to it */
   @property() accessor brush: BrushMode = "none";
+  /** Notes on x: shaded periods, events and where a forecast starts (ChartAnnotation) */
+  @property({ attribute: false }) accessor annotations: ChartAnnotation[] = [];
+  /** Dashed lines at a value, with an optional label: [{ y: 100, label: "Limit" }] */
+  @property({ attribute: false }) accessor referenceLines: ReferenceLine[] = [];
+  /** Shades candles on a Saturday or Sunday */
+  @property({ type: Boolean, attribute: "shade-weekends" }) accessor shadeWeekends = false;
 
   /** @internal The zoomed range, in rows before merging, with the data it was picked on */
   @state() accessor zoomed: { sig: string; range: [number, number] } | null = null;
@@ -181,7 +129,9 @@ export class TcCandlestickChart<T = Row> extends TcChartElement<number, T> {
   protected override readonly icon = candleIcon;
   protected override defaultDuration = 700;
   protected override defaultFormat = "number" as const;
-  protected override modelKeys = ["x", "open", "high", "low", "close", "volume", "ma", "maxCandles", "yDomain", "candleLabels", "zoomed"];
+  protected override modelKeys = ["x", "open", "high", "low", "close", "volume", "ma", "maxCandles", "yDomain", "candleLabels", "zoomed", "annotations", "referenceLines", "shadeWeekends"];
+  private ann = noAnnotations;
+  private annItems: string[] = [];
 
 
 
@@ -289,7 +239,8 @@ export class TcCandlestickChart<T = Row> extends TcChartElement<number, T> {
     const volH = hasVolume ? Math.max(28, (H - top - bottom) * 0.18) : 0;
     const priceBottom = H - bottom - (hasVolume ? volH + 8 : 0);
     const yCount = Math.max(2, Math.round((priceBottom - top) / 60));
-    const dom: [number, number] = this.yDomain ?? fitDomain(lo, hi, yCount, { zero: false });
+    const ry = this.referenceLines.map((r) => r.y);
+    const dom: [number, number] = this.yDomain ?? fitDomain(Math.min(lo, ...ry), Math.max(hi, ...ry), yCount, { zero: false });
     // The value axis in full, unshortened numbers (unless `format` says otherwise)
     const tickFmt = makeTickFormatter(this.format, f.locale, 0);
     const yTicks = scaleLinear(dom, [0, 1]).ticks(yCount);
@@ -329,6 +280,9 @@ export class TcCandlestickChart<T = Row> extends TcChartElement<number, T> {
       }
     }
     this.geo.xTicks = fitTickLabels(xTicks, 0, x1 + 2);
+    const px = cs.map((_, k) => this.cx(k));
+    const axis = this.dated ? numberAxis(cs.map((q) => q.t), px, true, step / 2) : bandAxis(cs.map((q) => q.key), cs.map((q) => q.label), px, step / 2);
+    ({ ann: this.ann, items: this.annItems } = annotate(this.annotations, axis, { labels: cs.map((q) => q.label), x0, x1, weekends: this.shadeWeekends, refs: this.referenceLines, fv: f.fv }));
 
     const vy = (v: number) => H - bottom - (vmax > 0 && Number.isFinite(v) ? (v / vmax) * volH : 0);
     const marks = cs.map((q, k) => {
@@ -337,11 +291,11 @@ export class TcCandlestickChart<T = Row> extends TcChartElement<number, T> {
       return { key: q.key, to: [y(q.o), y(q.c), y(q.h), y(q.l), vy(q.v)], from: [mid, mid, mid, mid, base], enter: [mid, mid, mid, mid, base], delay: n > 1 ? (k / (n - 1)) * sweep : 0, data: k };
     });
     const w = this.candleWords;
-    const events = cs.map((q, k) => ({ datum: q.datum, index: k, key: q.key, label: q.label, value: q.c, formatted: fill(w.ohlc, { open: f.fv(q.o), high: f.fv(q.h), low: f.fv(q.l), close: f.fv(q.c) }) }));
+    const events = cs.map((q, k) => ({ datum: q.datum, index: k, key: q.key, label: q.label, value: q.c, formatted: fill(w.ohlc, { open: f.fv(q.o), high: f.fv(q.h), low: f.fv(q.l), close: f.fv(q.c) }) + noteText(this.ann, k) }));
     let summary = "";
     if (n) {
       const ch = changeRatio(cs[0].o, cs[n - 1].c);
-      summary = `${cs[0].label} to ${cs[n - 1].label}, ${n} candles. First open ${f.fv(cs[0].o)}, last close ${f.fv(cs[n - 1].c)}${ch !== null ? ` (${signedPercent(ch, f.locale)})` : ""}; high ${f.fv(hi)}, low ${f.fv(lo)}`;
+      summary = `${cs[0].label} to ${cs[n - 1].label}, ${n} candles. First open ${f.fv(cs[0].o)}, last close ${f.fv(cs[n - 1].c)}${ch !== null ? ` (${signedPercent(ch, f.locale)})` : ""}; high ${f.fv(hi)}, low ${f.fv(lo)}${this.annItems.length ? `; ${this.annItems.length} annotations` : ""}`;
     }
     return { marks, events, summary };
   }
@@ -409,9 +363,9 @@ export class TcCandlestickChart<T = Row> extends TcChartElement<number, T> {
   }
 
   protected override overlay() {
-    if (!this.zoomed) return nothing;
-    return html`<button type="button" class="tc-btn-sm tc-chart__reset" @click=${() => (this.zoomed = null)}>${defaultBrushWords.reset}<span class="tc-sr-only"> (reset zoom)</span></button>`;
+    return zoomAndList(this.zoomed ? () => (this.zoomed = null) : null, defaultBrushWords.reset, this.annItems);
   }
+
 
   private brushLayer(f: ChartFrame) {
     const p = this.picked(f);
@@ -502,7 +456,9 @@ export class TcCandlestickChart<T = Row> extends TcChartElement<number, T> {
     const maFade = m.fade(sweep, 400);
 
     return svg`
+      ${annotationsBehind(this.ann, top, priceBottom)}
       ${gridY({ ticks: yTicks, y, x0, x1, fmt: tickFmt, labels: false, side: "right", locale: f.locale })}
+      ${referenceLines(this.referenceLines, y, x0, x1)}
       <g>${labels.map((label, i) => (tagY !== null && Math.abs(y(yTicks[i]) - tagY) < 14 ? nothing : txt(x1 + 6, Math.round(y(yTicks[i])) + 0.5, label)))}</g>
       <rect class="tc-chart__hit" x=${x0} y=${top} width=${Math.max(0, x1 - x0)} height=${Math.max(0, H - bottom - top)} @click=${() => this.active !== null && this.clickMark(this.active)}></rect>
       ${hasVolume ? svg`<line class="tc-chart__grid" x1=${x0} x2=${x1} y1=${H - bottom + 0.5} y2=${H - bottom + 0.5}></line>` : nothing}
@@ -519,7 +475,7 @@ export class TcCandlestickChart<T = Row> extends TcChartElement<number, T> {
         const focus = this.active === k && this.via === "keyboard";
         // A hollow body's outline is drawn inside its box, so up and down candles are the same width
         const inset = dir === "up" && bodyW >= 4 ? 0.75 : 0;
-        return svg`<g class="ui-cdl__candle" data-dir=${dir} opacity=${it.exiting ? 0.3 : dimmed} @click=${() => this.clickMark(k)}>
+        return svg`<g class="ui-cdl__candle" data-dir=${dir} ?data-ahead=${this.ann.ahead[k]} opacity=${it.exiting ? 0.3 : dimmed} @click=${() => this.clickMark(k)}>
           ${hasVolume && Number.isFinite(q.v) ? svg`<rect class="ui-cdl__volume" x=${xx - bodyW / 2} y=${yv} width=${bodyW} height=${Math.max(0, H - bottom - yv)}></rect>` : nothing}
           <line class="ui-cdl__wick" x1=${xx} x2=${xx} y1=${yh} y2=${dir === "up" && bodyW >= 4 ? bodyTop : yl}></line>
           ${dir === "up" && bodyW >= 4 ? svg`<line class="ui-cdl__wick" x1=${xx} x2=${xx} y1=${bodyTop + bodyH} y2=${yl}></line>` : nothing}
@@ -529,6 +485,8 @@ export class TcCandlestickChart<T = Row> extends TcChartElement<number, T> {
       })}
       <g pointer-events="none" opacity=${maFade}>${maPaths.map((d, mi) => (d ? svg`<path class="ui-cdl__ma" data-ma=${mi + 1} d=${d}></path>` : nothing))}</g>
       ${this.mas.length ? svg`<g pointer-events="none" opacity=${maFade}>${maLabels}</g>` : nothing}
+      ${annotationsOver(this.ann, top, priceBottom)}
+      ${referenceLabels(this.referenceLines, y, x1)}
       ${lastTag}
       ${this.brushLayer(f)}
       ${this.active !== null && cs[this.active] ? svg`<line class="ui-cdl__cursor" x1=${this.cx(this.active)} x2=${this.cx(this.active)} y1=${top} y2=${H - bottom}></line>` : nothing}

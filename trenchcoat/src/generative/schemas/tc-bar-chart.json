@@ -88,6 +88,29 @@
       "type": "string",
       "description": "The words after a live value (default \"so far\")"
     },
+    "annotations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/ChartAnnotation"
+      },
+      "description": "Notes on the categories, upright bars only: shaded periods ({ kind: \"period\", from, to, label }), events ({ kind: \"event\", at, label }) and where a forecast starts ({ kind: \"forecast\", from }) – paler, hatched bars from there"
+    },
+    "trend": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "string",
+          "const": "linear"
+        }
+      ],
+      "description": "A least-squares trend line through the bars (the emphasised series'), upright bars only: true or \"linear\""
+    },
+    "shadeWeekends": {
+      "type": "boolean",
+      "description": "Shades categories that are dates on a Saturday or Sunday"
+    },
     "heading": {
       "type": "string",
       "description": "The heading, and the chart's name"
@@ -264,6 +287,18 @@
         "downloadSvg": {
           "type": "string"
         },
+        "downloadPng": {
+          "type": "string"
+        },
+        "pngPending": {
+          "type": "string"
+        },
+        "pngFailed": {
+          "type": "string"
+        },
+        "period": {
+          "type": "string"
+        },
         "options": {
           "type": "string"
         },
@@ -289,6 +324,21 @@
         "on"
       ],
       "description": "The overall total above the plot and as the table's last row: \"auto\" shows it where the values add up (amounts such as counts or spend, not percentages, prices or scores), \"on\" always, \"off\" never"
+    },
+    "periodOptions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/ChartPeriod"
+      },
+      "description": "Periods the chart can show – a menu button at the right of the header (\"Last 30 days ▾\"); picking one fires tc-period-change"
+    },
+    "currentPeriod": {
+      "type": "string",
+      "description": "The id of the period showing, of `periodOptions` (the first when unset). Changed by the period menu unless a tc-period-change listener calls preventDefault()"
+    },
+    "pngScale": {
+      "type": "number",
+      "description": "Device pixels per CSS pixel in Download as PNG and toPng()"
     },
     "hideIcon": {
       "type": "boolean",
@@ -317,6 +367,80 @@
       "additionalProperties": false,
       "description": "A dashed line at a value, with an optional label: { y: 40, label: \"Goal\" }"
     },
+    "ChartAnnotation": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/EventAnnotation"
+        },
+        {
+          "$ref": "#/definitions/ForecastAnnotation"
+        },
+        {
+          "$ref": "#/definitions/PeriodAnnotation"
+        }
+      ],
+      "description": "A note on the x axis: a period, an event or the start of a forecast"
+    },
+    "PeriodAnnotation": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "const": "period"
+        },
+        "from": {},
+        "to": {},
+        "label": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "from",
+        "to"
+      ],
+      "additionalProperties": false,
+      "description": "A shaded stretch of x, from one x to another (both included): { kind: \"period\", from: \"2026-03\", to: \"2026-05\", label: \"Promo\" }"
+    },
+    "EventAnnotation": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "const": "event"
+        },
+        "at": {},
+        "label": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "at",
+        "label"
+      ],
+      "additionalProperties": false,
+      "description": "A moment on x, drawn as a line with a labelled flag: { kind: \"event\", at: \"2026-04-02\", label: \"Launch\" }"
+    },
+    "ForecastAnnotation": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "const": "forecast"
+        },
+        "from": {},
+        "label": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "from"
+      ],
+      "additionalProperties": false,
+      "description": "Where a forecast starts: lines are dashed and paler from here, bars paler and hatched"
+    },
     "Row": {
       "type": "object",
       "additionalProperties": {}
@@ -338,6 +462,23 @@
     "Intl.NumberFormatOptionsCurrencyDisplay": {},
     "Intl.NumberFormatOptionsUseGrouping": {
       "type": "boolean"
+    },
+    "ChartPeriod": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "label"
+      ],
+      "additionalProperties": false,
+      "description": "One period a chart can show: `id` is what tc-period-change carries, `label` what the button and menu say"
     }
   }
 }

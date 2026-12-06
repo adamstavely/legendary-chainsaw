@@ -363,13 +363,13 @@ messages…".
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.3 ms** | the gallery demo's data, 63 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of messages replaced |
+| First render | **3.7 ms** | the gallery demo's data, 63 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of messages replaced |
 | First on the page | 15 ms | default properties; includes adding its CSS to the document |
-| 100 items | 12 ms | messages: first render, 860 nodes; update 1.5 ms |
-| 1,000 items | 88 ms | messages: first render, 8,575 nodes; update 7.5 ms |
+| 100 items | 20 ms | messages: first render, 860 nodes; update 1.9 ms |
+| 1,000 items | 93 ms | messages: first render, 8,575 nodes; update 7.1 ms |
 
-1,000 items of messages: 88 ms. It renders every item, so a first render passes 50 ms (a long task) at about 570 items – page or filter longer lists.
+1,000 items of messages: 93 ms. It renders every item, so a first render passes 50 ms (a long task) at about 540 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

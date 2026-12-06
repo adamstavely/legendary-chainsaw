@@ -511,7 +511,7 @@ typing isn't read word by word; a failed answer is an alert. The dialog is modal
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.6 ms** | default properties, 266 DOM nodes – to layout, median of 7 |
+| First render | **3.9 ms** | default properties, 266 DOM nodes – to layout, median of 7 |
 | Typical update | **0.4 ms** | re-render with the same data |
 | First on the page | 36 ms | default properties; includes adding its CSS to the document |
 

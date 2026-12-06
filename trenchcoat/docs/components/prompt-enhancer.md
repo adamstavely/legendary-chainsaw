@@ -538,11 +538,11 @@ No slots: everything it shows comes from its properties.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.4 ms** | the gallery demo's data, 62 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of reasons replaced |
-| First on the page | 20 ms | default properties; includes adding its CSS to the document |
-| 100 items | 5.4 ms | reasons: first render, 450 nodes; update 0.6 ms |
-| 1,000 items | 28 ms | reasons: first render, 4,050 nodes; update 2.8 ms |
+| First render | **3.5 ms** | the gallery demo's data, 62 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of reasons replaced |
+| First on the page | 21 ms | default properties; includes adding its CSS to the document |
+| 100 items | 7.9 ms | reasons: first render, 450 nodes; update 0.7 ms |
+| 1,000 items | 28 ms | reasons: first render, 4,050 nodes; update 3.0 ms |
 
 1,000 items of reasons: 28 ms, 4,050 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 

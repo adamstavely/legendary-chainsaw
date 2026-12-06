@@ -495,13 +495,13 @@ recognition. New chat moves focus to the field. A message sent while a reply is 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.2 ms** | the gallery demo's data, 116 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of suggestions replaced |
+| First render | **2.0 ms** | the gallery demo's data, 116 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of suggestions replaced |
 | First on the page | 25 ms | default properties; includes adding its CSS to the document |
-| 100 items | 14 ms | suggestions: first render, 1,280 nodes; update 1.2 ms |
-| 1,000 items | 91 ms | suggestions: first render, 12,080 nodes; update 5.8 ms |
+| 100 items | 12 ms | suggestions: first render, 1,280 nodes; update 1.1 ms |
+| 1,000 items | 88 ms | suggestions: first render, 12,080 nodes; update 5.6 ms |
 
-1,000 items of suggestions: 91 ms. It renders every item, so a first render passes 50 ms (a long task) at about 550 items – page or filter longer lists.
+1,000 items of suggestions: 88 ms. It renders every item, so a first render passes 50 ms (a long task) at about 570 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

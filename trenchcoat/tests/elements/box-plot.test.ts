@@ -12,7 +12,8 @@ import "../../src/elements/box-plot";
 import type { TcBoxPlot } from "../../src/elements/box-plot";
 import { BoxPlot } from "../../src/elements/react/box-plot";
 import { chartBasics, chartMenu, drawn, key, plot } from "./chart-kit";
-import { cleanup, fixture, settle } from "./helpers";
+import axe from "axe-core";
+import { cleanup, finish, fixture, settle } from "./helpers";
 
 afterEach(cleanup);
 
@@ -75,6 +76,52 @@ describe("tc-box-plot", () => {
     // Box-only extras are gone: no whisker caps
     expect(el.querySelectorAll(".ui-bxp__whisker").length).toBe(6);
   });
+
+  test("raincloud: half a curve, a thin box and a dot per value, laid out the same every time; thinned past maxDots with a note", async () => {
+    const el = await drawn(await make({ still: true }));
+    el.variant = "raincloud";
+    el.heading = "";
+    await settle();
+    expect(el.querySelector(".tc-head")!.textContent).toContain("Raincloud plot");
+    expect(el.querySelectorAll(".ui-bxp__violin").length).toBe(3);
+    expect(boxes(el).every((b) => b.hasAttribute("data-inner"))).toBe(true);
+    const dots = () => [...el.querySelectorAll(".ui-bxp__rain circle")].map((c) => `${c.getAttribute("cx")},${c.getAttribute("cy")}`);
+    expect(dots()).toHaveLength(DATA.length);
+    // Every value is a dot, so no outlier rings and no note
+    expect(el.querySelectorAll(".ui-bxp__outlier").length).toBe(0);
+    expect(el.querySelector(".ui-bxp__note")).toBeNull();
+    expect(el.querySelector(".ui-bxp__rain[data-hi]")).not.toBeNull();
+    // The rain sits left of the box, the cloud right of it
+    const first = el.querySelector(".tc-chart__mark")!;
+    const box = first.querySelector<SVGGraphicsElement>(".ui-bxp__box")!.getBBox();
+    expect(first.querySelector<SVGGraphicsElement>(".ui-bxp__rain")!.getBBox().x + first.querySelector<SVGGraphicsElement>(".ui-bxp__rain")!.getBBox().width).toBeLessThan(box.x);
+    expect(first.querySelector<SVGGraphicsElement>(".ui-bxp__violin")!.getBBox().x).toBeGreaterThan(box.x);
+    const before = dots();
+    el.data = [...DATA];
+    await settle();
+    expect(dots()).toEqual(before);
+    el.maxDots = 3;
+    await settle();
+    expect(dots()).toHaveLength(9);
+    expect(el.querySelector(".ui-bxp__note")!.textContent).toBe("Dots show 9 of 20 values");
+    expect(document.getElementById(plot(el).getAttribute("aria-describedby")!)!.textContent).toContain("Dots show 9 of 20 values");
+    el.boxLabels = { thinned: "{shown}/{count}" };
+    await settle();
+    expect(el.querySelector(".ui-bxp__note")!.textContent).toBe("9/20");
+  });
+
+  for (const scheme of ["light", "dark"])
+    test(`raincloud axe: clean, ${scheme}, thinned, with a group active`, async () => {
+      const el = await drawn(await make({ still: true }));
+      const wrap = el.parentElement!;
+      wrap.setAttribute("data-tc-theme", scheme);
+      el.variant = "raincloud";
+      el.maxDots = 4;
+      key(plot(el), "ArrowRight");
+      await finish(wrap);
+      const r = await axe.run(wrap);
+      expect(r.violations.flatMap((v) => v.nodes.map((n) => `${v.id} ${n.html.slice(0, 90)}`))).toEqual([]);
+    });
 
   test("the entrance opens the boxes from their medians, then a data change glides", async () => {
     const el = await drawn(await make());

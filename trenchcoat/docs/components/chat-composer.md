@@ -849,11 +849,11 @@ the token's tint is hidden from screen readers.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **5.8 ms** | the gallery demo's data, 303 DOM nodes – to layout, median of 7 |
+| First render | **5.6 ms** | the gallery demo's data, 303 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | one item of skills replaced |
-| First on the page | 21 ms | default properties; includes adding its CSS to the document |
-| 100 items | 5.5 ms | skills: first render, 303 nodes; update 0.3 ms |
-| 1,000 items | 4.6 ms | skills: first render, 303 nodes; update 0.4 ms |
+| First on the page | 24 ms | default properties; includes adding its CSS to the document |
+| 100 items | 5.1 ms | skills: first render, 303 nodes; update 0.3 ms |
+| 1,000 items | 4.8 ms | skills: first render, 303 nodes; update 0.3 ms |
 
 What it renders doesn't grow with skills (tested to 1,000 items).
 

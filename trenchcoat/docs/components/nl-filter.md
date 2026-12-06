@@ -496,10 +496,10 @@ Follows the WAI-ARIA [Toolbar pattern](https://www.w3.org/WAI/ARIA/apg/patterns/
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.1 ms** | the gallery demo's data, 62 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of fields replaced |
+| First render | **1.5 ms** | the gallery demo's data, 62 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of fields replaced |
 | First on the page | 18 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.8 ms | fields: first render, 62 nodes; update 0.4 ms |
+| 100 items | 2.8 ms | fields: first render, 62 nodes; update 0.4 ms |
 | 1,000 items | 2.4 ms | fields: first render, 62 nodes; update 0.4 ms |
 
 What it renders doesn't grow with fields (tested to 1,000 items).

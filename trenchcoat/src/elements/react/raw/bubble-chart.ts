@@ -3,6 +3,7 @@ import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import { TcBubbleChart, type BubbleGroupsChange } from "../../bubble-chart";
 import type { ChartExport, ChartMarkClick, ChartMarkHover, ChartViewChange } from "../../internal/chart/element";
+import type { ChartPeriodChange } from "../../internal/chart/period";
 
 /** <tc-bubble-chart> as React sees it: every property a prop, every event an on… prop */
 export const RawBubbleChart = createComponent({
@@ -15,5 +16,6 @@ export const RawBubbleChart = createComponent({
     onTcMarkClick: "tc-mark-click" as EventName<CustomEvent<ChartMarkClick>>,
     onTcGroupsChange: "tc-groups-change" as EventName<CustomEvent<BubbleGroupsChange>>,
     onTcExport: "tc-export" as EventName<CustomEvent<ChartExport>>,
+    onTcPeriodChange: "tc-period-change" as EventName<CustomEvent<ChartPeriodChange>>,
   },
 });

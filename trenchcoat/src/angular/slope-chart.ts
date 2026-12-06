@@ -126,6 +126,18 @@ export class SlopeChart {
   @Input() set overallTotal(v: TcSlopeChart["overallTotal"]) {
     this.#el.overallTotal = v;
   }
+  /** Periods the chart can show – a menu button at the right of the header ("Last 30 days ▾"); picking one fires tc-period-change */
+  @Input() set periodOptions(v: TcSlopeChart["periodOptions"]) {
+    this.#el.periodOptions = v;
+  }
+  /** The id of the period showing, of `periodOptions` (the first when unset). Changed by the period menu unless a tc-period-change listener calls preventDefault() */
+  @Input() set currentPeriod(v: TcSlopeChart["currentPeriod"]) {
+    this.#el.currentPeriod = v;
+  }
+  /** Device pixels per CSS pixel in Download as PNG and toPng() */
+  @Input() set pngScale(v: TcSlopeChart["pngScale"] | `${number}`) {
+    this.#el.pngScale = typeof v === "string" ? Number(v) : v;
+  }
   /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
   @Input() set hideIcon(v: TcSlopeChart["hideIcon"] | "" | "true" | "false") {
     this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
@@ -146,8 +158,13 @@ export class SlopeChart {
    */
   @Output("tc-mark-click") readonly tcMarkClick = new EventEmitter<CustomEvent<{ event: unknown }>>();
   /**
-   * Download CSV (table view) or Download SVG (chart view) was pressed ({ format, content, filename }: ChartExport); cancelable – without a listener preventing it, the file downloads
+   * Download as CSV, SVG or PNG was picked in the ⋮ menu ({ format, content, filename }: ChartExport – `content` is text for CSV and SVG, a Blob for PNG); cancelable – without a listener preventing it, the file downloads
    * Types $event; the element dispatches the event itself.
    */
   @Output("tc-export") readonly tcExport = new EventEmitter<CustomEvent<{ format: TcSlopeChart["format"]; content: unknown; filename: unknown }>>();
+  /**
+   * A period was picked in the header's period menu ({ period }: ChartPeriodChange); cancelable – prevented, `currentPeriod` stays as it was. Swap `data` for the new period
+   * Types $event; the element dispatches the event itself.
+   */
+  @Output("tc-period-change") readonly tcPeriodChange = new EventEmitter<CustomEvent<{ period: unknown }>>();
 }

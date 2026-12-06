@@ -366,7 +366,7 @@ attachments are a list named Attachments. The avatar and the caret are hidden.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.9 ms** | the gallery demo's data, 10 DOM nodes – to layout, median of 7 |
+| First render | **1.1 ms** | the gallery demo's data, 10 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | re-render with the same data |
 | First on the page | 17 ms | default properties; includes adding its CSS to the document |
 

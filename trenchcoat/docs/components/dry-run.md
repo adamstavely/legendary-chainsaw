@@ -467,13 +467,13 @@ Follows the WAI-ARIA [Disclosure pattern](https://www.w3.org/WAI/ARIA/apg/patter
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.5 ms** | the gallery demo's data, 149 DOM nodes – to layout, median of 7 |
-| Typical update | **0.9 ms** | one item of effects replaced |
-| First on the page | 20 ms | default properties; includes adding its CSS to the document |
-| 100 items | 11 ms | effects: first render, 786 nodes; update 2.5 ms |
-| 1,000 items | 47 ms | effects: first render, 6,956 nodes; update 11 ms |
+| First render | **3.1 ms** | the gallery demo's data, 149 DOM nodes – to layout, median of 7 |
+| Typical update | **0.7 ms** | one item of effects replaced |
+| First on the page | 19 ms | default properties; includes adding its CSS to the document |
+| 100 items | 5.5 ms | effects: first render, 786 nodes; update 1.4 ms |
+| 1,000 items | 39 ms | effects: first render, 6,956 nodes; update 11 ms |
 
-1,000 items of effects: 47 ms, 6,956 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of effects: 39 ms, 6,956 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

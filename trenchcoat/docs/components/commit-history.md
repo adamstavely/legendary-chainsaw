@@ -470,13 +470,13 @@ failed"). The message and merge toggles report `aria-expanded`. Copying, compari
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.7 ms** | the gallery demo's data, 136 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of commits replaced |
-| First on the page | 16 ms | default properties; includes adding its CSS to the document |
-| 100 items | 27 ms | commits: first render, 2,944 nodes; update 3.2 ms |
-| 1,000 items | 141 ms | commits: first render, 29,269 nodes; update 15 ms |
+| First render | **3.1 ms** | the gallery demo's data, 136 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of commits replaced |
+| First on the page | 17 ms | default properties; includes adding its CSS to the document |
+| 100 items | 17 ms | commits: first render, 2,944 nodes; update 2.5 ms |
+| 1,000 items | 134 ms | commits: first render, 29,269 nodes; update 15 ms |
 
-1,000 items of commits: 141 ms. It renders every item, so a first render passes 50 ms (a long task) at about 360 items – page or filter longer lists.
+1,000 items of commits: 134 ms. It renders every item, so a first render passes 50 ms (a long task) at about 370 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

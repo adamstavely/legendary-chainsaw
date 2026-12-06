@@ -92,7 +92,7 @@ export function chartBasics(o: { tag: string; ui: string; kind: string; make: Ma
     const menu = el.querySelector<HTMLElement>(".tc-chart__menu")!;
     expect(menu.getAttribute("role")).toBe("menu");
     expect(more.getAttribute("aria-controls")).toBe(menu.id);
-    expect([...menu.querySelectorAll("[role='menuitem']")].map((b) => b.textContent!.trim())).toEqual(["View table", "Download as CSV", "Download as SVG"]);
+    expect([...menu.querySelectorAll("[role='menuitem']")].map((b) => b.textContent!.trim())).toEqual(["View table", "Download as CSV", "Download as SVG", "Download as PNG"]);
     expect(document.activeElement).toBe(menu.querySelector("[role='menuitem']"));
     const stop = (e: Event) => e.preventDefault();
     el.addEventListener("tc-view-change", stop);
@@ -122,8 +122,8 @@ export function chartBasics(o: { tag: string; ui: string; kind: string; make: Ma
     const items = () => [...el.querySelectorAll<HTMLElement>(".tc-chart__menu [role='menuitem']")];
     expect(document.activeElement).toBe(items()[0]);
     key(items()[0], "ArrowUp");
-    expect(document.activeElement).toBe(items()[2]);
-    key(items()[2], "Home");
+    expect(document.activeElement).toBe(items().at(-1));
+    key(items().at(-1)!, "Home");
     expect(document.activeElement).toBe(items()[0]);
     key(items()[0], "Escape");
     await settle();

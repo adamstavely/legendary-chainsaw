@@ -472,11 +472,11 @@ No slots: everything it shows comes from its properties.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.4 ms** | the gallery demo's data, 88 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of goals replaced |
-| First on the page | 20 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.7 ms | goals: first render, 88 nodes; update 0.2 ms |
-| 1,000 items | 2.8 ms | goals: first render, 88 nodes; update 0.3 ms |
+| First render | **3.1 ms** | the gallery demo's data, 88 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of goals replaced |
+| First on the page | 21 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.4 ms | goals: first render, 88 nodes; update 0.1 ms |
+| 1,000 items | 1.1 ms | goals: first render, 88 nodes; update 0.2 ms |
 
 What it renders doesn't grow with goals (tested to 1,000 items).
 

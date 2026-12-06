@@ -107,6 +107,38 @@ export class LineChart {
   @Input() set brush(v: TcLineChart["brush"]) {
     this.#el.brush = v;
   }
+  /** Notes on x: shaded periods ({ kind: "period", from, to, label }), events ({ kind: "event", at, label }) and where a forecast starts ({ kind: "forecast", from }) – listed for screen readers after the chart and read with each point */
+  @Input() set annotations(v: TcLineChart["annotations"]) {
+    this.#el.annotations = v;
+  }
+  /** A least-squares trend line through the emphasised series: true or "linear". Not for stacked areas */
+  @Input() set trend(v: TcLineChart["trend"]) {
+    this.#el.trend = v;
+  }
+  /** Shades Saturdays and Sundays, on a date axis with a point a day or closer */
+  @Input() set shadeWeekends(v: TcLineChart["shadeWeekends"] | "" | "true" | "false") {
+    this.#el.shadeWeekends = typeof v === "string" ? v !== "false" : v;
+  }
+  /** Colours the emphasised line (or area) one way above this y value and another below it, named in the legend. Not for stacked areas */
+  @Input() set baselineSplit(v: TcLineChart["baselineSplit"] | `${number}`) {
+    this.#el.baselineSplit = typeof v === "string" ? Number(v) : v;
+  }
+  /** Streams: new points – from `push()` or a growing `data` – glide in from the right, the y axis eases to fit, and a Live badge shows; the pointer or focus on the chart pauses it */
+  @Input() set live(v: TcLineChart["live"] | "" | "true" | "false") {
+    this.#el.live = typeof v === "string" ? v !== "false" : v;
+  }
+  /** The live badge's words (default "Live") */
+  @Input() set liveLabel(v: TcLineChart["liveLabel"]) {
+    this.#el.liveLabel = v;
+  }
+  /** With `live`, how much x stays in view: ms on a date axis, units on a number axis, points on categories; by default all of it */
+  @Input() set window(v: TcLineChart["window"] | `${number}`) {
+    this.#el.window = typeof v === "string" ? Number(v) : v;
+  }
+  /** With `live`, the fewest seconds between the status region's readings of the newest point (default 10) */
+  @Input() set announceEvery(v: TcLineChart["announceEvery"] | `${number}`) {
+    this.#el.announceEvery = typeof v === "string" ? Number(v) : v;
+  }
   /** The heading, and the chart's name */
   @Input() set heading(v: TcLineChart["heading"]) {
     this.#el.heading = v;
@@ -186,6 +218,18 @@ export class LineChart {
   @Input() set overallTotal(v: TcLineChart["overallTotal"]) {
     this.#el.overallTotal = v;
   }
+  /** Periods the chart can show – a menu button at the right of the header ("Last 30 days ▾"); picking one fires tc-period-change */
+  @Input() set periodOptions(v: TcLineChart["periodOptions"]) {
+    this.#el.periodOptions = v;
+  }
+  /** The id of the period showing, of `periodOptions` (the first when unset). Changed by the period menu unless a tc-period-change listener calls preventDefault() */
+  @Input() set currentPeriod(v: TcLineChart["currentPeriod"]) {
+    this.#el.currentPeriod = v;
+  }
+  /** Device pixels per CSS pixel in Download as PNG and toPng() */
+  @Input() set pngScale(v: TcLineChart["pngScale"] | `${number}`) {
+    this.#el.pngScale = typeof v === "string" ? Number(v) : v;
+  }
   /**
    * The Table button was pressed ({ view }: ChartViewChange); cancelable – prevented, `view` stays as it was
    * Types $event; the element dispatches the event itself.
@@ -207,8 +251,13 @@ export class LineChart {
    */
   @Output("tc-brush") readonly tcBrush = new EventEmitter<CustomEvent<{ range: unknown }>>();
   /**
-   * Download CSV (table view) or Download SVG (chart view) was pressed ({ format, content, filename }: ChartExport); cancelable – without a listener preventing it, the file downloads
+   * Download as CSV, SVG or PNG was picked in the ⋮ menu ({ format, content, filename }: ChartExport – `content` is text for CSV and SVG, a Blob for PNG); cancelable – without a listener preventing it, the file downloads
    * Types $event; the element dispatches the event itself.
    */
   @Output("tc-export") readonly tcExport = new EventEmitter<CustomEvent<{ format: TcLineChart["format"]; content: unknown; filename: unknown }>>();
+  /**
+   * A period was picked in the header's period menu ({ period }: ChartPeriodChange); cancelable – prevented, `currentPeriod` stays as it was. Swap `data` for the new period
+   * Types $event; the element dispatches the event itself.
+   */
+  @Output("tc-period-change") readonly tcPeriodChange = new EventEmitter<CustomEvent<{ period: unknown }>>();
 }

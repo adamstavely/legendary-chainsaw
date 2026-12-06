@@ -248,6 +248,18 @@
         "downloadSvg": {
           "type": "string"
         },
+        "downloadPng": {
+          "type": "string"
+        },
+        "pngPending": {
+          "type": "string"
+        },
+        "pngFailed": {
+          "type": "string"
+        },
+        "period": {
+          "type": "string"
+        },
         "options": {
           "type": "string"
         },
@@ -273,6 +285,21 @@
         "on"
       ],
       "description": "The overall total above the plot and as the table's last row: \"auto\" shows it where the values add up (amounts such as counts or spend, not percentages, prices or scores), \"on\" always, \"off\" never"
+    },
+    "periodOptions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/ChartPeriod"
+      },
+      "description": "Periods the chart can show – a menu button at the right of the header (\"Last 30 days ▾\"); picking one fires tc-period-change"
+    },
+    "currentPeriod": {
+      "type": "string",
+      "description": "The id of the period showing, of `periodOptions` (the first when unset). Changed by the period menu unless a tc-period-change listener calls preventDefault()"
+    },
+    "pngScale": {
+      "type": "number",
+      "description": "Device pixels per CSS pixel in Download as PNG and toPng()"
     },
     "hideIcon": {
       "type": "boolean",
@@ -302,6 +329,23 @@
     "Intl.NumberFormatOptionsCurrencyDisplay": {},
     "Intl.NumberFormatOptionsUseGrouping": {
       "type": "boolean"
+    },
+    "ChartPeriod": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "label"
+      ],
+      "additionalProperties": false,
+      "description": "One period a chart can show: `id` is what tc-period-change carries, `label` what the button and menu say"
     }
   }
 }
