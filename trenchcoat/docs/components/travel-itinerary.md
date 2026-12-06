@@ -42,8 +42,8 @@ become journeys headed by their whole route and dates.
 ### When not to use
 
 - Events of every kind in order – use [Entity Timeline](entity-timeline.md).
-- Where someone lives or works – use [Place List](place-list.md).
-- The documents themselves – use [Document List](document-list.md).
+- Where someone lives or works – use [Record List](record-list.md).
+- The documents themselves – use [Record List](record-list.md).
 
 ## Anatomy
 
@@ -394,9 +394,8 @@ in words (“99% confidence, high”), the source and grade, and each flag's wor
 ## Related
 
 - [Entity Timeline](entity-timeline.md) – What happened to a person, account or case, in order – events under month headers, each with a category, its source and Admiralty grade tinted by confidence, an optional flag and a detail that opens in place, filtered by category chips with counts
-- [Place List](place-list.md) – The places on record – type with an icon, Confirmed / Unverified / Vacated in words, address, coordinates and when each applies, with a place picked for a map
+- [Record List](record-list.md) – The records on file for a person or a company – accounts, assets, documents, contact points, places or a watchlist – with identifiers masked until shown one at a time, statuses in words, groups, stats, filters and selection
 - [Fact Sheet](fact-sheet.md) – What's known and how far to trust it – facts in sections, each value tagged with its source and an Admiralty grade, tinted and marked by confidence, with conflicting readings side by side and unknowns said plainly
-- [Document List](document-list.md) – Identity and record documents at a glance – type, country, masked numbers shown one at a time, expiry and a status each (Verified, Expired, Flagged, Fraudulent or your own), counted in the header, with View per row
 
 ## Changelog
 

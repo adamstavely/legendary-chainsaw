@@ -39,6 +39,14 @@ export class SegmentedBar {
   @Input() set colorMode(v: TcSegmentedBar["colorMode"]) {
     this.#el.colorMode = v;
   }
+  /** Shows the sum as a big headline in the header, with this label under it (e.g. "Total"); hovering a part rolls it to that part's value */
+  @Input() set total(v: TcSegmentedBar["total"]) {
+    this.#el.total = v;
+  }
+  /** The change on the period before in percent, e.g. 12.4 or -3 – a pill beside the headline (needs `total`) */
+  @Input() set delta(v: TcSegmentedBar["delta"] | `${number}`) {
+    this.#el.delta = typeof v === "string" ? Number(v) : v;
+  }
   /** The heading, and the chart's name */
   @Input() set heading(v: TcSegmentedBar["heading"]) {
     this.#el.heading = v;

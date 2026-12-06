@@ -41,7 +41,7 @@ Reclaim, or a row's own Reclaim seat; a confirmation says who loses access and w
 
 ### When not to use
 
-- Who is spending the most – use [Top Spenders](top-spenders.md).
+- Who is spending the most – use [Breakdown Chart](breakdown-chart.md).
 - One plan's usage against its limit – use [Usage Meter](usage-meter.md).
 - A directory of the team – use [Team Roster](team-roster.md).
 
@@ -433,7 +433,7 @@ confirmation is a group named by its own sentence, and a reclaim is confirmed po
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -458,12 +458,12 @@ confirmation is a group named by its own sentence, and a reclaim is confirmed po
 | Measure | Time | Details |
 | --- | --- | --- |
 | First render | **1.2 ms** | the gallery demo's data, 119 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of idle replaced |
-| First on the page | 9.3 ms | default properties; includes adding its CSS to the document |
-| 100 items | 4.8 ms | idle: first render, 974 nodes; update 1.3 ms |
-| 1,000 items | 40 ms | idle: first render, 9,074 nodes; update 9.5 ms |
+| Typical update | **0.5 ms** | one item of idle replaced |
+| First on the page | 8.7 ms | default properties; includes adding its CSS to the document |
+| 100 items | 5.0 ms | idle: first render, 974 nodes; update 1.3 ms |
+| 1,000 items | 37 ms | idle: first render, 9,074 nodes; update 9.5 ms |
 
-1,000 items of idle: 40 ms, 9,074 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of idle: 37 ms, 9,074 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -498,7 +498,7 @@ confirmation is a group named by its own sentence, and a reclaim is confirmed po
 
 ## Related
 
-- [Top Spenders](top-spenders.md) – Who is behind most of the AI spend, ranked – members, teams, API keys and agents with their share as a bar, the amount, the change on the previous period in words ("Up 42%"), the model they used most and a daily sparkline; kind chips, the long tail folded into "and 38 others – $1,204", and a row that opens
+- [Breakdown Chart](breakdown-chart.md) – Stacked bar chart with measure, slice and segment pickers, a hover breakdown and a linked table
 - [Usage Meter](usage-meter.md) – Plan usage and AI credits – a stacked credits meter by category, daily sparkline, limits and a button that speaks up near the limit
 - [Team Roster](team-roster.md) – A team directory with everyone's local time – status, role and team, how far ahead or behind you they are, whether they're working, skills – grouped and filtered as a list or a grid, with the team's best hour to meet
-- [Cost Anomaly](cost-anomaly.md) – One spend spike and what caused it – how far over expected and when, daily spend with the normal range as a band and the spike marked (or as a table), what drove the extra cost with each one's share, the costliest runs as evidence, and Set a limit, Investigate and Mark as expected with Undo
+- [Anomaly Card](anomaly-card.md) – One value outside its expected range – a cost spike or a quality drop – with the deviation in words, a chart of the expected band, the likely cause and the others, evidence, remedies, and Mark as expected with Undo

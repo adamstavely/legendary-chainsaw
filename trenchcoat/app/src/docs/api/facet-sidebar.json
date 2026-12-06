@@ -70,6 +70,22 @@
      "readonly": false
     },
     {
+     "name": "name",
+     "attribute": "name",
+     "type": "string",
+     "default": "\"\"",
+     "description": "Name for native form submission: hidden inputs named `name[facetId]` (see above); unset, nothing is submitted",
+     "readonly": false
+    },
+    {
+     "name": "hints",
+     "attribute": "hints",
+     "type": "boolean",
+     "default": "false",
+     "description": "Show a row of keyboard hints under the filters (Standard: in the tray; Clean: the card's last row)",
+     "readonly": false
+    },
+    {
      "name": "look",
      "attribute": "look",
      "type": "Look | undefined",
@@ -109,85 +125,8 @@
    "slots": [],
    "methods": [],
    "ui": "fct",
-   "cssProperties": [
-    {
-     "name": "--tc-fct-thumb",
-     "value": "var(--tc-space-4)",
-     "looks": [
-      "clean"
-     ]
-    }
-   ],
-   "tokens": [
-    "--tc-accent",
-    "--tc-accent-text",
-    "--tc-border-control",
-    "--tc-border-control-hover",
-    "--tc-card-radius",
-    "--tc-card-shadow",
-    "--tc-control-h-md",
-    "--tc-control-h-sm",
-    "--tc-divider",
-    "--tc-duration-fast",
-    "--tc-duration-moderate",
-    "--tc-ease-move",
-    "--tc-ease-standard",
-    "--tc-field-bg",
-    "--tc-field-font-size",
-    "--tc-field-h",
-    "--tc-field-px",
-    "--tc-field-radius",
-    "--tc-field-shadow",
-    "--tc-field-shadow-focus",
-    "--tc-field-shadow-hover",
-    "--tc-fill-selected",
-    "--tc-fill-strong",
-    "--tc-fill-subtle",
-    "--tc-focus-outline",
-    "--tc-focus-ring-offset",
-    "--tc-font-sans",
-    "--tc-font-size-md",
-    "--tc-font-size-sm",
-    "--tc-font-size-xs",
-    "--tc-font-weight-medium",
-    "--tc-font-weight-strong",
-    "--tc-hairline",
-    "--tc-icon-muted",
-    "--tc-line-height-normal",
-    "--tc-menu-item-hover",
-    "--tc-menu-item-radius",
-    "--tc-meter-h",
-    "--tc-meter-radius",
-    "--tc-meter-track",
-    "--tc-pill-h",
-    "--tc-pill-h-lg",
-    "--tc-radius-full",
-    "--tc-radius-xs",
-    "--tc-shadow-control",
-    "--tc-space-0-5",
-    "--tc-space-1",
-    "--tc-space-1-5",
-    "--tc-space-2",
-    "--tc-space-2-5",
-    "--tc-space-3",
-    "--tc-space-4",
-    "--tc-space-5",
-    "--tc-space-6",
-    "--tc-surface-control",
-    "--tc-surface-inverse",
-    "--tc-surface-on-tray",
-    "--tc-surface-raised",
-    "--tc-surface-tray",
-    "--tc-switch-knob-bg",
-    "--tc-text-muted",
-    "--tc-text-on-accent",
-    "--tc-text-on-inverse",
-    "--tc-text-placeholder",
-    "--tc-text-primary",
-    "--tc-text-secondary",
-    "--tc-tray-inset",
-    "--tc-tray-radius"
-   ]
+   "cssProperties": [],
+   "tokens": []
   }
  ],
  "functions": [
@@ -294,6 +233,14 @@
      "attribute": "query"
     },
     {
+     "name": "name",
+     "attribute": "name"
+    },
+    {
+     "name": "hints",
+     "attribute": "hints"
+    },
+    {
      "name": "hideIcon",
      "attribute": "hide-icon"
     }
@@ -391,6 +338,23 @@
     ]
    },
    {
+    "id": "container-size",
+    "name": "Container size queries",
+    "bcd": "css.at-rules.container",
+    "versions": {
+     "chrome": "105",
+     "edge": "105",
+     "firefox": "110",
+     "safari": "16",
+     "safari_ios": "16"
+    },
+    "progressive": false,
+    "why": "Components adapt to the width they're given, not the window's.",
+    "via": [
+     "internal/facets"
+    ]
+   },
+   {
     "id": "focus-visible",
     "name": ":focus-visible",
     "bcd": "css.selectors.focus-visible",
@@ -404,8 +368,8 @@
     "progressive": false,
     "why": "Focus rings for keyboard users.",
     "via": [
-     "itself",
-     "internal/kit"
+     "internal/kit",
+     "internal/facets"
     ]
    },
    {
@@ -422,9 +386,25 @@
     "progressive": false,
     "why": "Every rule is keyed on :where() so the page can override it.",
     "via": [
-     "itself",
      "internal/base",
+     "internal/facets",
      "tokens.css"
+    ]
+   },
+   {
+    "id": "resize-observer",
+    "name": "ResizeObserver",
+    "bcd": "api.ResizeObserver",
+    "versions": {
+     "chrome": "64",
+     "edge": "79",
+     "firefox": "69",
+     "safari": "13.1",
+     "safari_ios": "13.4"
+    },
+    "progressive": false,
+    "via": [
+     "internal/facets"
     ]
    },
    {
@@ -458,9 +438,9 @@
     "progressive": true,
     "without": "In a forced-colours mode the browser's own adjustments apply, without the components' fixes.",
     "via": [
-     "itself",
      "internal/card-head",
      "internal/kit",
+     "internal/facets",
      "tokens.css"
     ]
    }
@@ -468,26 +448,34 @@
  },
  "runtime": {
   "timers": [],
-  "frames": [],
+  "frames": [
+   "requestAnimationFrame, cancelled (internal/controllers › RowWindowController)"
+  ],
   "animations": 0,
   "observers": [
    "MutationObserver (internal/base › TcElement)",
-   "MutationObserver (internal/controllers › AriaForwardController)"
+   "MutationObserver (internal/controllers › AriaForwardController)",
+   "ResizeObserver (internal/facets › ChipLineController)"
   ],
-  "clock": [],
-  "listeners": [],
+  "clock": [
+   "performance.now() (internal/controllers › RowWindowController)"
+  ],
+  "listeners": [
+   "window scroll (internal/controllers › RowWindowController)",
+   "window resize (internal/controllers › RowWindowController)"
+  ],
   "pauses": {
    "offscreen": [],
    "hidden": [],
    "reducedMotion": [
-    "CSS",
-    "CSS (internal/kit › kitCss)"
+    "CSS (internal/kit › kitCss)",
+    "CSS (internal/facets › facetCss)"
    ]
   },
   "windowed": false
  },
  "size": {
-  "min": 36480,
-  "gzip": 10866
+  "min": 46725,
+  "gzip": 13983
  }
 }

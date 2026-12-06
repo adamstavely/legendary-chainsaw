@@ -1,7 +1,7 @@
 ---
 pattern: none
 status: stable
-related: stepper-form, setup-guide, button
+related: stepper-form, progress-tracker, button
 ---
 
 ## Overview

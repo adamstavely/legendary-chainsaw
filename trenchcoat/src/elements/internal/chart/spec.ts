@@ -47,6 +47,10 @@ export type ChartTypeDef = {
   adapt?: (rows: Record<string, unknown>[], encoding: Record<string, string | string[]>) => Record<string, unknown>;
   /** Drawn only in a page – renderChartToSVG can't draw it */
   pageOnly?: boolean;
+  /** Properties set before the spec's own options – a type drawn by another type's chart (a donut is a pie with a hole) */
+  defaults?: Record<string, unknown>;
+  /** Channel → the chart's property, where they differ (a lollipop's label is the bar chart's x) */
+  rename?: Record<string, string>;
 };
 
 const ch = (name: string, type: FieldType, required: boolean, description: string, multi = false): ChannelDef => ({ name, type, required, description, ...(multi ? { multi } : {}) });
@@ -107,10 +111,10 @@ const adaptSparkline = (rows: Record<string, unknown>[], enc: Record<string, str
 export const chartTypes: readonly ChartTypeDef[] = [
   def("bar", "tc-bar-chart", "Bar chart", "basic", "comparison", "Grouped, stacked, 100% and horizontal bars", "Comparing sizes across categories precisely", "The flow over time is the point (a line works better)", [ch("x", "string", true, "Category field"), ch("y", "number", true, "Value field; a list for a wide table", true), ch("series", "string", false, "Series field (long table)")]),
   def("line", "tc-line-chart", "Line chart", "basic", "trend", "Change over time", "A measure over time, alone or against other series", "x is a category with no order", [ch("x", "any", true, "x field – dates, numbers or categories"), ch("y", "number", true, "y field; a list for a wide table", true), ch("series", "string", false, "Series field (long table)")]),
-  def("area", "tc-area-chart", "Area chart", "basic", "trend", "Running totals and a changing mix (stacked, 100% stacked)", "How each part's share changes within the total", "The exact value of each series matters", [ch("x", "any", true, "x field"), ch("y", "number", true, "y field; a list for a wide table", true), ch("series", "string", false, "Series field")]),
+  def("area", "tc-line-chart", "Area chart", "basic", "trend", "Running totals and a changing mix (stacked, 100% stacked)", "How each part's share changes within the total", "The exact value of each series matters", [ch("x", "any", true, "x field"), ch("y", "number", true, "y field; a list for a wide table", true), ch("series", "string", false, "Series field")], { defaults: { fill: "area" } }),
   def("pie", "tc-pie-chart", "Pie chart", "basic", "proportion", "Each item's share of the whole", "2 to 4 items that add up to 100%", "More than 4 items, or values close to each other", [LABEL, VALUE]),
-  def("donut", "tc-donut-chart", "Donut chart", "basic", "proportion", "A share chart with the total in the centre", "The total matters as much as the shares", "More than 6 items", [LABEL, VALUE]),
-  def("lollipop", "tc-lollipop-chart", "Lollipop chart", "basic", "comparison", "A stem and dot per item; stays light with many items", "Rankings of 7 to 20 items", "The differences between values are very small", [LABEL, VALUE]),
+  def("donut", "tc-pie-chart", "Donut chart", "basic", "proportion", "A share chart with the total in the centre", "The total matters as much as the shares", "More than 6 items", [LABEL, VALUE], { defaults: { innerRadius: 0.62 } }),
+  def("lollipop", "tc-bar-chart", "Lollipop chart", "basic", "comparison", "A stem and dot per item; stays light with many items", "Rankings of 7 to 20 items", "The differences between values are very small", [LABEL, VALUE], { defaults: { mark: "lollipop", orientation: "horizontal", sort: true, x: "label", y: "value" }, rename: { label: "x", value: "y" } }),
   def("dumbbell", "tc-dumbbell-chart", "Dumbbell chart", "intermediate", "comparison", "The gap between two values per item", "Before and after, or target and actual, by item", "There is only one value", [LABEL, ch("start", "number", true, "Before value"), ch("end", "number", true, "After value")]),
   def("slope", "tc-slope-chart", "Slope chart", "intermediate", "comparison", "Change in size and rank between two moments", "Comparing just two points in time", "3 or more points in time (use a line or bump chart)", [LABEL, ch("x", "string", false, "Period field (long table)"), ch("value", "number", false, "Value field (long table)")]),
   def("bump", "tc-bump-chart", "Bump chart", "intermediate", "trend", "Rank changes over time", "What matters is the rank", "The value gaps between ranks matter", [ch("x", "any", true, "Period field"), ch("series", "string", true, "Item field"), ch("rank", "number", false, "Rank field (1 is first)"), ch("value", "number", false, "Value field, instead of rank – the largest first")]),
@@ -132,7 +136,7 @@ export const chartTypes: readonly ChartTypeDef[] = [
   def("box", "tc-box-plot", "Box plot", "advanced", "distribution", "A distribution summary by group – quartiles, median, outliers", "Spread and outliers together, by group", "The audience isn't used to quartiles (a beeswarm is easier)", [ch("group", "string", true, "Group field"), VALUE]),
   def("ridgeline", "tc-ridgeline-chart", "Ridgeline chart", "advanced", "distribution", "Group distributions as overlapping curves", "Comparing distributions across 5 to 12 groups", "3 or fewer groups (a box plot is simpler)", [ch("group", "string", true, "Group field"), VALUE]),
   def("candlestick", "tc-candlestick-chart", "Candlestick chart", "advanced", "trend", "Open, high, low and close for each period", "Readings where the swing within each period matters", "A trend with one value per period (a line is cleaner)", [ch("x", "date", true, "Period field"), ch("open", "number", true, "Open field"), ch("high", "number", true, "High field"), ch("low", "number", true, "Low field"), ch("close", "number", true, "Close field"), ch("volume", "number", false, "Volume field")]),
-  def("stream", "tc-stream-graph", "Stream graph", "advanced", "trend", "Many series as flowing bands round a moving centre", "5 or more series where the rhythm of the flow matters", "You need to read exact values", [ch("x", "any", true, "x field"), ch("y", "number", true, "y field; a list for a wide table", true), ch("series", "string", false, "Series field")]),
+  def("stream", "tc-line-chart", "Stream graph", "advanced", "trend", "Many series as flowing bands round a moving centre", "5 or more series where the rhythm of the flow matters", "You need to read exact values", [ch("x", "any", true, "x field"), ch("y", "number", true, "y field; a list for a wide table", true), ch("series", "string", false, "Series field")], { defaults: { stack: "stream" } }),
   def("radialBar", "tc-radial-bar-chart", "Radial bar chart", "intermediate", "kpi", "Ratios such as progress towards goals, as rings", "Progress on 3 to 6 goals in one view", "Comparing values precisely (outer rings look longer)", [LABEL, VALUE]),
   // Not in ztd-charts: the library's own Histogram, Combo Chart and Venn Diagram
   def("histogram", "tc-histogram", "Histogram", "basic", "distribution", "Raw values binned into touching bars", "The shape of one measure from many raw values", "Comparing several groups (a box plot or ridgeline is clearer)", [VALUE]),
@@ -151,7 +155,8 @@ export const chartTypes: readonly ChartTypeDef[] = [
 const byType = new Map<string, ChartTypeDef>();
 for (const d of chartTypes) {
   byType.set(d.type.toLowerCase(), d);
-  byType.set(d.tag, d);
+  // A tag names the type the chart is drawn as by default: tc-line-chart is "line", not "area"
+  if (!byType.has(d.tag)) byType.set(d.tag, d);
 }
 /** ztd's names for the same charts */
 for (const [alias, type] of [["radial-bar", "radialBar"], ["streamgraph", "stream"], ["violin", "box"], ["scatter", "bubble"], ["column", "bar"], ["polar", "rose"], ["nightingale", "rose"], ["graph", "network"]] as const) byType.set(alias, byType.get(type.toLowerCase())!);
@@ -185,6 +190,10 @@ const OPTION_ALIASES: Record<string, Rename> = {
   },
   periodLabels: (v, out) => Array.isArray(v) && ([out.startLabel, out.endLabel] = v),
   ariaLabel: (v, out) => (out.heading ??= v),
+  // Line Chart's old soft fill under the line
+  area: (v, out) => {
+    if (v === true) out.fill = "under";
+  },
 };
 /** Options that only shaped ztd's React output, with nothing to set here */
 const IGNORED = new Set(["width", "reducedMotion", "animateOnView", "stagger", "replayKey", "className", "style", "theme"]);
@@ -233,14 +242,14 @@ export function specToElement(spec: ChartSpec): SpecElement {
   if (!def) throw new Error(`Unknown chart type "${spec.type}"`);
   const rows = inlineRows(spec.data);
   if (!rows) throw new Error("data.url must be fetched first – resolveSpecData(spec)");
-  const props: Record<string, unknown> = {};
+  const props: Record<string, unknown> = { ...def.defaults };
   for (const [k, v] of Object.entries(spec.options ?? {})) {
     if (IGNORED.has(k)) continue;
     if (OPTION_ALIASES[k]) OPTION_ALIASES[k](v, props);
     else props[k] = v;
   }
   if (def.adapt) Object.assign(props, def.adapt(rows, spec.encoding ?? {}));
-  else for (const [k, v] of Object.entries(spec.encoding ?? {})) props[k] = v;
+  else for (const [k, v] of Object.entries(spec.encoding ?? {})) props[def.rename?.[k] ?? k] = v;
   if (spec.title !== undefined) props.heading = spec.title;
   if (spec.description !== undefined) props.description = spec.description;
   if (!def.adapt) props.data = rows;

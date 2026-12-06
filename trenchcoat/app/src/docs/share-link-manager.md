@@ -1,7 +1,7 @@
 ---
 pattern: list
 status: new
-related: share-panel, access-review, audit-trail, file-details
+related: share-panel, access-grants, audit-trail, file-details
 ---
 
 ## Overview
@@ -15,7 +15,7 @@ The links that already share something: who made each, what it allows, when it e
 ## When not to use
 
 - Sharing with named people and groups – use `share-panel`.
-- Reviewing everyone's access – use `access-review`.
+- Reviewing everyone's access – use `access-grants`.
 - Secrets such as API keys – use `secret-field`.
 
 ## Anatomy

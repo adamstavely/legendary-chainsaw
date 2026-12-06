@@ -7,7 +7,8 @@ import { caption, surface, textButton } from "../demo-kit";
    upload and an agent run are going; a reindex waits its turn. The upload drops its connection and fails; a moment
    later it's retried (or press Retry yourself) and finishes. The export finishes with a file to open. Everything
    stops once the last task is done. The bell on a running or queued task asks to be told when it finishes; in the
-   inline panel it offers In app, Email or Push. */
+   inline panel it offers In app, Email or Push. Below, the agents' side: one waits on you, one is paused, two run –
+   Pause, Resume, Review and Stop. */
 
 const TICK = 700;
 
@@ -17,6 +18,15 @@ const START: BackgroundTask[] = [
   { id: "agent", label: "Summarise support tickets", kind: "agent", status: "running", detail: "1,240 tickets from October", elapsed: 2100 },
   { id: "reindex", label: "Reindex help center", kind: "index", status: "queued", detail: "3,400 articles" },
   { id: "invoices", label: "Download September invoices", kind: "download", status: "done", detail: "86 PDFs", elapsed: 42000, result: { label: "invoices-september.zip" } },
+];
+
+/** A fixed "now" for the agents' elapsed times, so the picture is stable */
+const NOW = Date.UTC(2026, 10, 10, 9, 0, 0);
+const AGENTS: BackgroundTask[] = [
+  { id: "draft", label: "Draft the audit report", agent: "Report agent", kind: "agent", status: "needs-you", detail: "Two sources disagree on Q3 totals", started: NOW - 14 * 60_000 },
+  { id: "vendors", label: "Check vendor records", agent: "Records agent", kind: "agent", status: "running", progress: 0.42, started: NOW - 6 * 60_000 },
+  { id: "classify", label: "Classify contracts", agent: "Legal agent", kind: "agent", status: "paused", progress: 0.3, started: NOW - 9 * 60_000 },
+  { id: "dedupe", label: "Find duplicate customers", agent: "Records agent", kind: "agent", status: "running", started: NOW - 45_000 },
 ];
 
 /** How far each task moves per tick, while running */
@@ -139,6 +149,17 @@ export default function Demo({ ui }: { ui: typeof UI }) {
         onOpen={onOpen}
         {...notifyProps}
         notifyChannels={["In app", "Email", "Push"]}
+      />
+      <BackgroundTasks
+        layout="panel"
+        title="Agents"
+        defaultTasks={AGENTS}
+        now={NOW}
+        pausable
+        onTaskAction={(action, t) => {
+          setLast(`${action[0].toUpperCase()}${action.slice(1)} ${t.label}`);
+          return action === "pause" || action === "resume";
+        }}
       />
       <p style={{ ...caption, margin: 0, textAlign: "center" }}>
         {last || (busy ? "Tasks progress on their own – open the indicator in the header" : "All done")}{" "}

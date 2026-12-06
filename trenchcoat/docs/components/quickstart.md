@@ -44,7 +44,7 @@ a warning. Run it hands the request to the page, which sends it and passes the r
 - A single code sample with nothing to set up – use [Code Block](code-block.md).
 - One endpoint's heading on a reference page – use [Endpoint Bar](endpoint-bar.md).
 - Entering or storing a secret – use [Secret Field](secret-field.md).
-- A checklist of setup tasks across a product – use [Setup Guide](setup-guide.md).
+- A checklist of setup tasks across a product – use [Progress Tracker](progress-tracker.md).
 
 ## Anatomy
 
@@ -473,7 +473,7 @@ the warning.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -498,13 +498,13 @@ the warning.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.9 ms** | the gallery demo's data, 80 DOM nodes – to layout, median of 7 |
+| First render | **1.0 ms** | the gallery demo's data, 80 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | one item of languages replaced |
-| First on the page | 11 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.6 ms | languages: first render, 176 nodes; update 0.1 ms |
-| 1,000 items | 7.1 ms | languages: first render, 1,076 nodes; update 1.2 ms |
+| First on the page | 14 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.7 ms | languages: first render, 176 nodes; update 0.3 ms |
+| 1,000 items | 7.2 ms | languages: first render, 1,076 nodes; update 1.3 ms |
 
-1,000 items of languages: 7.1 ms, 1,076 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of languages: 7.2 ms, 1,076 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -544,4 +544,4 @@ the warning.
 - [Code Block](code-block.md) – Code that streams in with syntax colours from the theme – Copy, Apply, and a diff against the current file before you apply it
 - [Endpoint Bar](endpoint-bar.md) – One API endpoint on one line – the method as a badge in its colour and its word, the base URL or an environment select, the path with each {param} picked out and described on hover and focus, Deprecated and Beta badges, Copy URL and Try it
 - [Secret Field](secret-field.md) – A masked credential input with an explicit reveal control
-- [Setup Guide](setup-guide.md) – Onboarding panel with a progress bar and collapsible task groups that strike through when done
+- [Progress Tracker](progress-tracker.md) – Onboarding checklist with an animated progress bar, ticks that draw themselves and auto play

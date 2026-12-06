@@ -45,7 +45,7 @@ and the page does the adding. Pressing a skill's name opens it, usually in `skil
 - Everything about one skill – its tools, files and runs – use [Skill Detail](skill-detail.md).
 - MCP servers and the tools they expose – use [MCP connection manager](mcp-connection-manager.md).
 - Which agents may call which tools – use [Tool Permissions](tool-permissions.md).
-- A catalogue of integrations to browse and connect – use the [App Directory](../blocks/app-directory.md) block.
+- A catalogue of integrations to browse and connect – use the [Integration Picker](integration-picker.md) block.
 
 ## Anatomy
 
@@ -470,7 +470,7 @@ runs:", and Update says which skill ("Update to 1.5.0 – Contract reviewer"). F
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -494,13 +494,13 @@ runs:", and Update says which skill ("Update to 1.5.0 – Contract reviewer"). F
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.6 ms** | the gallery demo's data, 172 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of skills replaced |
-| First on the page | 11 ms | default properties; includes adding its CSS to the document |
-| 100 items | 14 ms | skills: first render, 1,479 nodes; update 2.0 ms |
-| 1,000 items | 74 ms | skills: first render, 14,075 nodes; update 12 ms |
+| First render | **1.6 ms** | the gallery demo's data, 172 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of skills replaced |
+| First on the page | 8.7 ms | default properties; includes adding its CSS to the document |
+| 100 items | 7.8 ms | skills: first render, 1,479 nodes; update 1.5 ms |
+| 1,000 items | 92 ms | skills: first render, 14,075 nodes; update 13 ms |
 
-1,000 items of skills: 74 ms. It renders every item, so a first render passes 50 ms (a long task) at about 680 items – page or filter longer lists.
+1,000 items of skills: 92 ms. It renders every item, so a first render passes 50 ms (a long task) at about 540 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

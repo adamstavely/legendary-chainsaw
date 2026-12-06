@@ -9,7 +9,7 @@
 A few shares of a whole as slices, each in its own ink or one emphasised, the shares written beside them and the pointed-at slice lifting out
 
 - **Element:** `<tc-pie-chart>`
-- **Size:** 24.6 KB gzip · 71.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 24.9 KB gzip · 72.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -31,19 +31,25 @@ A few shares of a whole as slices. Each slice takes the next chart ink; `color-m
 largest (or `highlight`) and leaves the rest quiet. Shares are written beside the slices, outside the circle, nudged so
 none overlap – `label-mode` writes values or names instead, or nothing.
 
-The slices sweep round from twelve o'clock (`start-angle` turns them) when the chart scrolls into view; the pointed-at
-slice lifts out. Ported from ztd-charts (MIT).
+`inner-radius` (0.2 to 0.9; 0, the default, is a pie) makes it a donut: the hole holds the total, with
+`center-label` under it, and a legend lists every slice and its share. The legend sits beside the donut when there's
+room and under it when narrow (`legend` fixes it, or `legend="none"` drops it); `center-value` shows the highlighted
+slice's value, a number of the page's, or nothing instead of the total. A donut leaves the shares to its legend, so
+its slices aren't labelled unless `label-mode` says so.
+
+The slices sweep round from twelve o'clock (`start-angle` turns them) when the chart scrolls into view, a donut's
+total counting up with them; the pointed-at slice lifts out. Ported from ztd-charts (MIT).
 
 ### When to use
 
 - Two to five shares of one whole.
 - Showing that one part dominates.
+- A breakdown where the total matters as much as the parts: a donut (`inner-radius="0.62"`) for a dashboard tile.
 
 ### When not to use
 
 - Many categories, or comparing close values – use [Bar Chart](bar-chart.md).
-- A total in the middle with a legend – use [Donut Chart](donut-chart.md).
-- One share at a glance – use [Coverage Ring](coverage-ring.md).
+- One share at a glance – use [Gauge](gauge.md).
 
 ## Anatomy
 
@@ -51,8 +57,10 @@ slice lifts out. Ported from ztd-charts (MIT).
 
 1. **Header** `.tc-head` – the icon, heading, description and the ⋮ Chart options menu (View table, Download as CSV, Download as SVG)
 2. **Slice** `.tc-pie__slice` – one per item, parted by the card's colour
-3. **Label** `.tc-chart__value` – each slice's share beside it
-4. **Tooltip** `.tc-chart__tip` – the item's value and share
+3. **Label** `.tc-chart__value` – each slice's share beside it (a donut's legend names and shares too)
+4. **Total** `.tc-pie__total` – a donut's number in the middle, with its label under it
+5. **Legend** `.tc-pie__swatch` – a donut's key: each item's ink, name and share
+6. **Tooltip** `.tc-chart__tip` – the item's value and share
 
 ## Looks
 
@@ -68,15 +76,18 @@ they stay legible whatever the inks are. `still` (or the system's reduced-motion
 
 ```html
 <tc-pie-chart heading="Funding by source"></tc-pie-chart>
+<!-- A donut: the total in the middle and a legend -->
+<tc-pie-chart heading="Funding by source" inner-radius="0.62" center-label="$ millions"></tc-pie-chart>
 
 <script type="module">
   import "@adamstavely/trenchcoat/pie-chart";
   import "@adamstavely/trenchcoat/tokens.css";
-  document.querySelector("tc-pie-chart").data = [
+  const data = [
     { label: "Federal grants", value: 48 },
     { label: "Foundations", value: 21 },
     { label: "Industry", value: 14 },
   ];
+  for (const el of document.querySelectorAll("tc-pie-chart")) el.data = data;
 </script>
 ```
 
@@ -93,7 +104,12 @@ const data = [
 ];
 
 export function Funding() {
-  return <PieChart title="Funding by source" data={data} />;
+  return (
+    <>
+      <PieChart title="Funding by source" data={data} />
+      <PieChart title="Funding by source" innerRadius={0.62} centerLabel="$ millions" data={data} />
+    </>
+  );
 }
 ```
 
@@ -105,12 +121,12 @@ import "@adamstavely/trenchcoat/pie-chart";
 import "@adamstavely/trenchcoat/tokens.css";
 import type { TcPieChart } from "@adamstavely/trenchcoat/pie-chart";
 
-defineProps<{ data: TcPieChart["data"]; highlight: TcPieChart["highlight"] }>();
+defineProps<{ centerValue: TcPieChart["centerValue"]; data: TcPieChart["data"] }>();
 const onViewChange = (e: CustomEvent) => console.log(e.detail);
 </script>
 
 <template>
-  <tc-pie-chart :data="data" :highlight="highlight" @tc-view-change="onViewChange"></tc-pie-chart>
+  <tc-pie-chart :centerValue="centerValue" :data="data" @tc-view-change="onViewChange"></tc-pie-chart>
 </template>
 ```
 
@@ -126,11 +142,11 @@ import type { TcPieChart } from "@adamstavely/trenchcoat/pie-chart";
 @Component({
   selector: "app-pie-chart-example",
   imports: [PieChart],
-  template: `<tc-pie-chart [data]="data()" [highlight]="highlight()" (tc-view-change)="onViewChange($event)"></tc-pie-chart>`,
+  template: `<tc-pie-chart [centerValue]="centerValue()" [data]="data()" (tc-view-change)="onViewChange($event)"></tc-pie-chart>`,
 })
 export class PieChartExample {
+  readonly centerValue = input.required<TcPieChart["centerValue"]>();
   readonly data = input.required<TcPieChart["data"]>();
-  readonly highlight = input.required<TcPieChart["highlight"]>();
   onViewChange(e: CustomEvent) {
     console.log(e.detail);
   }
@@ -147,7 +163,7 @@ export class PieChartExample {
   import "@adamstavely/trenchcoat/tokens.css";
   import type { TcPieChart } from "@adamstavely/trenchcoat/pie-chart";
 
-  let { data, highlight }: { data: TcPieChart["data"]; highlight: TcPieChart["highlight"] } = $props();
+  let { centerValue, data }: { centerValue: TcPieChart["centerValue"]; data: TcPieChart["data"] } = $props();
   let el: TcPieChart;
   // Event names with dashes are listened to on the element
   $effect(() => {
@@ -157,7 +173,7 @@ export class PieChartExample {
   });
 </script>
 
-<tc-pie-chart bind:this={el} {data} {highlight}></tc-pie-chart>
+<tc-pie-chart bind:this={el} {centerValue} {data}></tc-pie-chart>
 ```
 
 *Generated from the element's API and compiled in `examples/svelte` by `npm run check:snippets`. The Frameworks section below covers events, control, slots, server rendering and types.*
@@ -168,7 +184,11 @@ export class PieChartExample {
 
 | Property | Attribute | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `labelMode` | `label-mode` | `PieLabelMode` | `"percent"` | What each slice's label says: "percent", "value", "label" or "none" |
+| `innerRadius` | `inner-radius` | `number` | `0` | The hole's share of the radius: 0 (the default) is a pie; 0.2 to 0.9 makes a donut – 0.62 is the usual one |
+| `centerValue` | – | `DonutCenter` | `"total"` | What a donut's middle shows: "total" (the default), "highlight", a number, or null for nothing |
+| `centerLabel` | `center-label` | `string \| undefined` | `undefined` | The words under a donut's middle number: "Findings" |
+| `legend` | `legend` | `DonutLegend` | `"auto"` | Where a donut's legend goes: "auto" (beside when there's room, else under – the default), "right", "bottom" or "none" |
+| `labelMode` | `label-mode` | `PieLabelMode \| undefined` | `undefined` | What each slice's label says, outside the circle: "percent", "value", "label" or "none"; by default "percent" for a pie and "none" for a donut (its legend has the shares) |
 | `heading` | `heading` | `string` | `""` | The heading, and the chart's name |
 | `description` | `description` | `string \| undefined` | `undefined` | One line under the heading |
 | `altText` | `alt-text` | `string` | `""` | Your own words for what the chart shows – the point it makes ("Genomics processed nearly twice as many samples as Imaging"). Screen readers hear it with the chart, before the summary made from the data; Download as SVG keeps it |
@@ -226,12 +246,13 @@ export class PieChartExample {
 
 | Property | HTML | React / Next.js | Vue / Nuxt | Angular | Svelte |
 | --- | --- | --- | --- | --- | --- |
+| `centerValue` | `el.centerValue = …;` | `<… centerValue={…} />` | `<tc-pie-chart :centerValue="…">` | `<tc-pie-chart [centerValue]="…">` | `<tc-pie-chart {centerValue}>` |
 | `data` | `el.data = …;` | `<… data={…} />` | `<tc-pie-chart :data="…">` | `<tc-pie-chart [data]="…">` | `<tc-pie-chart {data}>` |
 | `highlight` | `el.highlight = …;` | `<… highlight={…} />` | `<tc-pie-chart :highlight="…">` | `<tc-pie-chart [highlight]="…">` | `<tc-pie-chart {highlight}>` |
 | `format` | `el.format = …;` | `<… format={…} />` | `<tc-pie-chart :format="…">` | `<tc-pie-chart [format]="…">` | `<tc-pie-chart {format}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-pie-chart :labels="…">` | `<tc-pie-chart [labels]="…">` | `<tc-pie-chart {labels}>` |
 
-*Also attributes: `label-mode`, `heading`, `description`, `alt-text`, `unit`, `locale`, `height`, `still` and 8 more – see the API table.*
+*Also attributes: `inner-radius`, `center-label`, `legend`, `label-mode`, `heading`, `description`, `alt-text`, `unit` and 11 more – see the API table.*
 
 ### Events
 
@@ -355,8 +376,8 @@ No slots: everything it shows comes from its properties.
 
 - **HTML:** With TypeScript or `// @ts-check`, `document.querySelector("tc-pie-chart")` returns a `TcPieChart` (the module adds the tag to `HTMLElementTagNameMap`). The class: `import type { TcPieChart } from "@adamstavely/trenchcoat/pie-chart";`
 - **React / Next.js:** Props: `import type { PieChartProps } from "@adamstavely/trenchcoat/react";` – or `ComponentProps<typeof PieChart>`. The element class, for refs: `import type { TcPieChart } from "@adamstavely/trenchcoat/pie-chart";`
-- **Vue / Nuxt:** Add `import type {} from "@adamstavely/trenchcoat/vue";` to a `.d.ts` file: `vue-tsc` then checks the tag's props and `@tc-…` events in templates. A property's type: `TcPieChart["data"]` with `import type { TcPieChart } from "@adamstavely/trenchcoat/pie-chart";`
-- **Angular:** The directive types the template: `[data]` takes `TcPieChart["data"]`, and `$event` is the event's `CustomEvent<…>`, so a misspelt input or a wrong type fails the build. For the element itself, `#ref` with `exportAs` gives the directive and its `element`. `import type { TcPieChart } from "@adamstavely/trenchcoat/pie-chart";`
+- **Vue / Nuxt:** Add `import type {} from "@adamstavely/trenchcoat/vue";` to a `.d.ts` file: `vue-tsc` then checks the tag's props and `@tc-…` events in templates. A property's type: `TcPieChart["centerValue"]` with `import type { TcPieChart } from "@adamstavely/trenchcoat/pie-chart";`
+- **Angular:** The directive types the template: `[centerValue]` takes `TcPieChart["centerValue"]`, and `$event` is the event's `CustomEvent<…>`, so a misspelt input or a wrong type fails the build. For the element itself, `#ref` with `exportAs` gives the directive and its `element`. `import type { TcPieChart } from "@adamstavely/trenchcoat/pie-chart";`
 - **Svelte:** Add `import type {} from "@adamstavely/trenchcoat/svelte";` to a `.d.ts` file: `svelte-check` then knows the tag's props. Type `bind:this` with `import type { TcPieChart } from "@adamstavely/trenchcoat/pie-chart";`
 
 ### React props
@@ -446,13 +467,13 @@ No slots: everything it shows comes from its properties.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 2.7 KB | 1.5 KB |
+| **This component alone** | 3.7 KB | 1.9 KB |
 | Lit · the library every element is built on, the parts it uses | 18.8 KB | – |
 | `internal/chart/element` · Shared Trenchcoat code | 27.3 KB | – |
 | `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
@@ -475,8 +496,8 @@ No slots: everything it shows comes from its properties.
 | `internal/chart/parse` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **71.7 KB** | **24.7 KB** |
-| With Lit – the first component on a page | 91.2 KB | 31.0 KB |
+| **Added to a page that already has Lit** | **72.7 KB** | **25.0 KB** |
+| With Lit – the first component on a page | 92.2 KB | 31.3 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -484,13 +505,13 @@ No slots: everything it shows comes from its properties.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.2 ms** | the gallery demo's data, 47 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of data replaced |
-| First on the page | 11 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.2 ms | data: first render, 214 nodes; update 0.4 ms |
-| 1,000 items | 3.7 ms | data: first render, 214 nodes; update 1.8 ms |
+| First render | **1.9 ms** | the gallery demo's data, 47 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of data replaced |
+| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| 100 items | 5.9 ms | data: first render, 214 nodes; update 1.3 ms |
+| 1,000 items | 7.8 ms | data: first render, 214 nodes; update 3.4 ms |
 
-1,000 items of data: 3.7 ms, 214 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of data: 7.8 ms, 214 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -510,6 +531,7 @@ No slots: everything it shows comes from its properties.
 
 - Keep to five slices or fewer; group the rest as "Other".
 - Give values in their own unit; shares are worked out for you.
+- Write a donut's `center-label` as what's counted ("Findings"), not a sentence.
 
 ## Do and don't
 
@@ -517,6 +539,7 @@ No slots: everything it shows comes from its properties.
 
 - Sort with `sort` when the items have no natural order.
 - Use emphasis to make one share the point.
+- Use a donut's middle for the one number people look for.
 
 ### Don't
 
@@ -525,10 +548,10 @@ No slots: everything it shows comes from its properties.
 
 ## Related
 
-- [Donut Chart](donut-chart.md) – Shares of a whole round a hole holding the total, with a legend of every slice and its share beside or under it, slices that sweep round and a total that counts up
 - [Bar Chart](bar-chart.md) – Values by category as bars – grouped, stacked or stacked to 100%, upright or lying down – the highest one emphasised, values at the bars' ends, bars that grow in and glide when the data changes, and a table view
-- [Coverage Ring](coverage-ring.md) – One share at a glance – a large ring with the percentage and a caption, a title and a line, and a bar from healthiest to needs attention that reads out each segment
+- [Gauge](gauge.md) – One value against its range as a 270° dial, a half dial or a bar – the value in big type with the band it's in, bands and ticks round it, a target line and the change since last time; optionally a slider you drag or move with the keys
 - [Citation Sections](citation-sections.md) – Where a work is cited – a donut of citing sections (Intro, Methods, Results, Discussion, Other) shaded darkest first, a legend with letter chips and counts, and the section under the pointer or focus with its share
+- [Segmented Bar](segmented-bar.md) – Shares of one whole as a single bar cut into parts, with a list of names, values and shares – largest first in the accent, the rest in quiet shades or chart inks, tall or thin, parts that grow and glide
 
 ## Changelog
 

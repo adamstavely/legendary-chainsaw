@@ -38,7 +38,7 @@ one needs a written reason, and says how many items it frees.
 ### When not to use
 
 - A quick marker on a file – use [Team Flag Picker](team-flag-picker.md).
-- Who may see something – use [Access Review](../blocks/access-review.md).
+- Who may see something – use [Access Grants](access-grants.md).
 - The history of what happened – use [Audit Trail](../blocks/audit-trail.md).
 
 ## Anatomy
@@ -475,5 +475,5 @@ Write `reason` so someone can tell in a year why it exists. Pass `now`: without 
 
 - [Team Flag Editor](team-flag-editor.md) – Where a team decides what its flags mean – each flag's colour, name, meaning and order, with a check on names and a question before removing a flag that's on files.
 - [Audit Trail](../blocks/audit-trail.md) – Who did what and when, for the record – grouped by day, with search, a filter by outcome, details on demand and a safe CSV export
-- [Access Review](../blocks/access-review.md) – A periodic check of who can see what – keep or remove each one, with anyone flagged first and a written reason for keeping them
+- [Access Grants](access-grants.md) – The standing access an assistant or agent has, by source – scope in words, Can read / edit / act, who granted it, last use and expiry – with a "changed since you agreed" notice to review, Renew for what's running out, and Revoke behind an inline confirm
 - [File Details](../blocks/file-details.md) – One file in one place – what it is, the team's flag on it, what's in it, its versions, and who it's shared with after their entitlements are checked (uses `team-flag-picker`, `file-summary`, `version-history`, `share-panel`)

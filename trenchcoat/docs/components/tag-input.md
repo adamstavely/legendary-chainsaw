@@ -497,7 +497,7 @@ count (“Added Tides. 3 tags”), and a refused tag's reason is announced and l
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -520,11 +520,11 @@ count (“Added Tides. 3 tags”), and a refused tag's reason is announced and l
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.8 ms** | the gallery demo's data, 26 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of suggestions replaced |
-| First on the page | 14 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.7 ms | suggestions: first render, 26 nodes; update 0.0 ms |
-| 1,000 items | 0.8 ms | suggestions: first render, 26 nodes; update 0.1 ms |
+| First render | **0.4 ms** | the gallery demo's data, 26 DOM nodes – to layout, median of 7 |
+| Typical update | **0.1 ms** | one item of suggestions replaced |
+| First on the page | 7.1 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.4 ms | suggestions: first render, 26 nodes; update 0.0 ms |
+| 1,000 items | 0.4 ms | suggestions: first render, 26 nodes; update 0.1 ms |
 
 What it renders doesn't grow with suggestions (tested to 1,000 items).
 

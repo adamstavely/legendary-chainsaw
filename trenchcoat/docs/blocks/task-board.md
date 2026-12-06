@@ -445,7 +445,7 @@ details", inert while closed; its choices are toggle buttons.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -472,7 +472,7 @@ details", inert while closed; its choices are toggle buttons.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.7 ms** | default properties, 40 DOM nodes – to layout, median of 7 |
+| First render | **0.6 ms** | default properties, 40 DOM nodes – to layout, median of 7 |
 | Typical update | **0.1 ms** | re-render with the same data |
 | First on the page | 10 ms | default properties; includes adding its CSS to the document |
 
@@ -513,7 +513,7 @@ details", inert while closed; its choices are toggle buttons.
 
 - [Progress Tracker](../components/progress-tracker.md) – Onboarding checklist with an animated progress bar, ticks that draw themselves and auto play
 - [Coverage Matrix](../components/coverage-matrix.md) – Which checks cover which parts – covered, partial and gaps across a grid, with totals and each cell's detail
-- [Filter Menu](../components/filter-menu.md) – Grouped filters with removable chips, collapsible checkbox groups, Clear all and full keyboard control
+- [Facet Sidebar](../components/facet-sidebar.md) – Filters beside search results, with counts – checkbox, radio, range and date facets that fold, the filters in use as removable chips with Clear all, Show more and a search box in long facets
 - [Data Table](../components/data-table.md) – Spreadsheet-style table: select cells and ranges, edit in place, copy and paste, undo and sort
 
 ## Changelog

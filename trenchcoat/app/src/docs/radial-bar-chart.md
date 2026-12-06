@@ -1,7 +1,7 @@
 ---
 pattern: none
 status: new
-related: gauge, pie-chart, bar-chart, stream-graph
+related: gauge, pie-chart, bar-chart, line-chart
 ---
 
 ## Overview

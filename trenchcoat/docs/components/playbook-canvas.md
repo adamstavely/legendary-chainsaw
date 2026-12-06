@@ -544,7 +544,7 @@ dry run's result, “Dry run: 4 of 6 steps run · 1 skipped · pauses at Lead si
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -552,6 +552,7 @@ dry run's result, “Dry run: 4 of 6 steps run · 1 skipped · pauses at Lead si
 | --- | --- | --- |
 | **This component alone** | 48.2 KB | 13.4 KB |
 | Lit · the library every element is built on, the parts it uses | 22.2 KB | – |
+| `internal/settings` · Shared Trenchcoat code | 14.5 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 2.8 KB | – |
 | `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
@@ -560,9 +561,10 @@ dry run's result, “Dry run: 4 of 6 steps run · 1 skipped · pauses at Lead si
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
 | [segmented-control](segmented-control.md) · Element it renders | 32.3 KB | – |
-| [gate-config](gate-config.md) · Element it renders | 23.4 KB | – |
-| **Added to a page that already has Lit** | **116.2 KB** | **28.8 KB** |
-| With Lit – the first component on a page | 139.0 KB | 36.3 KB |
+| [gate-config](gate-config.md) · Element it renders | 21.5 KB | – |
+| [switch](switch.md) · Element it renders | 2.8 KB | – |
+| **Added to a page that already has Lit** | **131.7 KB** | **31.9 KB** |
+| With Lit – the first component on a page | 154.3 KB | 39.3 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -570,13 +572,13 @@ dry run's result, “Dry run: 4 of 6 steps run · 1 skipped · pauses at Lead si
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **4.1 ms** | the gallery demo's data, 418 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of stepTypes replaced |
-| First on the page | 13 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.7 ms | stepTypes: first render, 470 nodes; update 0.3 ms |
-| 1,000 items | 10 ms | stepTypes: first render, 985 nodes; update 3.0 ms |
+| First render | **4.8 ms** | the gallery demo's data, 428 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of stepTypes replaced |
+| First on the page | 21 ms | default properties; includes adding its CSS to the document |
+| 100 items | 5.0 ms | stepTypes: first render, 480 nodes; update 0.4 ms |
+| 1,000 items | 13 ms | stepTypes: first render, 995 nodes; update 3.6 ms |
 
-1,000 items of stepTypes: 10 ms, 985 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of stepTypes: 13 ms, 995 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

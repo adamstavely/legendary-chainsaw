@@ -427,7 +427,7 @@
     "progressive": false,
     "why": "Every colour token is a light / dark pair; without it no colour token resolves.",
     "via": [
-     "progress-tracker",
+     "internal/progress-css",
      "tokens.css"
     ]
    },
@@ -465,7 +465,26 @@
     "why": "Components adapt to the width they're given, not the window's.",
     "via": [
      "itself",
-     "progress-tracker"
+     "internal/progress-css"
+    ]
+   },
+   {
+    "id": "inert",
+    "name": "inert",
+    "bcd": "api.HTMLElement.inert",
+    "versions": {
+     "chrome": "102",
+     "edge": "102",
+     "firefox": "112",
+     "safari": "15.5",
+     "safari_ios": "15.5"
+    },
+    "progressive": false,
+    "why": "Closed and leaving parts are out of the tab order and hidden from screen readers.",
+    "via": [
+     "progress-tracker",
+     "internal/controllers",
+     "internal/progress-steps"
     ]
    },
    {
@@ -486,7 +505,8 @@
      "button",
      "internal/kit",
      "internal/settings",
-     "progress-tracker"
+     "internal/progress-css",
+     "internal/progress-steps"
     ]
    },
    {
@@ -540,7 +560,7 @@
     "via": [
      "button",
      "dialog",
-     "progress-tracker"
+     "internal/progress-css"
     ]
    },
    {
@@ -561,7 +581,7 @@
      "internal/base",
      "dialog",
      "internal/settings",
-     "progress-tracker",
+     "internal/progress-css",
      "tokens.css"
     ]
    },
@@ -648,6 +668,7 @@
      "itself",
      "internal/card-head",
      "internal/kit",
+     "internal/progress-steps",
      "tokens.css"
     ]
    }
@@ -665,6 +686,7 @@
    "MutationObserver (internal/base › TcElement)",
    "MutationObserver (internal/controllers › AriaForwardController)",
    "IntersectionObserver (internal/controllers › OffScreenController)",
+   "MutationObserver (internal/controllers › FocusRescueController)",
    "IntersectionObserver (internal/controllers › OnScreenController)"
   ],
   "clock": [],
@@ -686,13 +708,14 @@
     "CSS (button)",
     "CSS (internal/kit › kitCss)",
     "CSS (internal/settings › rawSettingsCss)",
-    "CSS (progress-tracker)"
+    "CSS (internal/progress-css › progressCss)",
+    "CSS (internal/progress-steps › progressStepsCss)"
    ]
   },
   "windowed": false
  },
  "size": {
-  "min": 86208,
-  "gzip": 22357
+  "min": 99374,
+  "gzip": 25765
  }
 }

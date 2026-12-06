@@ -42,7 +42,7 @@ sample sizes and a line that sums it all up. A segment switch reads the same cha
 ### When not to use
 
 - Scores day by day with every change on the axis – use [Quality Trend](quality-trend.md).
-- One drop that needs a decision now – use [Quality Drop](quality-drop.md).
+- One drop that needs a decision now – use [Anomaly Card](anomaly-card.md).
 - Two single runs step by step – use [Run Compare](run-compare.md).
 - Before and after for many items with no verdict – use [Dumbbell Chart](dumbbell-chart.md).
 
@@ -444,7 +444,7 @@ status region.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -467,13 +467,13 @@ status region.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.7 ms** | the gallery demo's data, 142 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of criteria replaced |
+| First render | **3.0 ms** | the gallery demo's data, 142 DOM nodes – to layout, median of 7 |
+| Typical update | **0.8 ms** | one item of criteria replaced |
 | First on the page | 17 ms | default properties; includes adding its CSS to the document |
-| 100 items | 13 ms | criteria: first render, 2,422 nodes; update 4.8 ms |
-| 1,000 items | 139 ms | criteria: first render, 23,797 nodes; update 41 ms |
+| 100 items | 26 ms | criteria: first render, 2,422 nodes; update 6.5 ms |
+| 1,000 items | 143 ms | criteria: first render, 23,797 nodes; update 39 ms |
 
-1,000 items of criteria: 139 ms. It renders every item, so a first render passes 50 ms (a long task) at about 360 items – page or filter longer lists.
+1,000 items of criteria: 143 ms. It renders every item, so a first render passes 50 ms (a long task) at about 350 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -510,6 +510,6 @@ status region.
 ## Related
 
 - [Quality Trend](quality-trend.md) – Judge scores on live chats day by day – a line per criterion with a band from its sample size, the changes pinned on the time axis, a sentence saying what moved since the latest one, a 7 / 30 / 90-day switch, criterion toggles and a table view
-- [Quality Drop](quality-drop.md) – One drop in a judge score on live chats – what fell and since when, a small chart round it, the likely cause with how sure in words and failing chats as quotes, the topics it clusters in, and Roll back (after saying what reverts), Investigate or Dismiss as expected
+- [Anomaly Card](anomaly-card.md) – One value outside its expected range – a cost spike or a quality drop – with the deviation in words, a chart of the expected band, the likely cause and the others, evidence, remedies, and Mark as expected with Undo
 - [Run Compare](run-compare.md) – Two runs or two prompt versions side by side – outputs, steps, cost and time, with every difference highlighted
 - [Dumbbell Chart](dumbbell-chart.md) – Two values per item, before and after or target and actual, as a hollow and a solid dot joined by a bar, ordered by the second, the biggest move emphasised, bars that stretch in, and a table view

@@ -9,7 +9,7 @@
 An assistant docked beside a page with a chat about what's on it – resizable, collapses to a rail, opens with ⌘. and becomes a sheet on narrow screens; model, settings, prompts and page context in the composer (uses `chat-composer`, `ai-answer`, `claim-answer`, `message-actions`, `prompt-starters`, `chat-history`, `reflection-gate`, `button`)
 
 - **Element:** `<tc-ai-side-pane>`
-- **Size:** 175.2 KB gzip · 737.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 177.1 KB gzip · 743.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -546,12 +546,12 @@ The launcher and Close name the shortcut through `aria-keyshortcuts`.
 | Container size queries | 105 | 110 | 16 | 16 | itself, ai-answer, message-actions, internal/answer-passage, chat-composer, context-tray, model-picker, model-settings, prompt-library, chat-history, claim-answer, prompt-starters, reflection-gate | Components adapt to the width they're given, not the window's. |
 | inert | 102 | 112 | 15.5 | 15.5 | itself, ai-answer, message-actions, internal/controllers, chat-composer, context-tray, model-picker, prompt-library, internal/popover, claim-answer | Closed and leaving parts are out of the tab order and hidden from screen readers. |
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, ai-answer, message-actions, internal/kit, internal/answer-passage, button, chat-composer, context-tray, mention-picker, model-picker, model-settings, segmented-control, prompt-library, chat-history, claim-answer, validity-badge, prompt-starters, reflection-gate | Focus rings for keyboard users. |
-| :has() | 105 | 121 | 15.4 | 15.4 | button, chat-composer, mention-picker | Layout and state that depend on what's inside a part (an icon present, a focused field). |
+| :has() | 105 | 121 | 15.4 | 15.4 | button, chat-composer, mention-picker, internal/chat-rows | Layout and state that depend on what's inside a part (an icon present, a focused field). |
 | &lt;dialog> and showModal() | 37 (Edge 79) | 98 | 15.4 | 15.4 | internal/answer-passage, internal/modal | Modals trap focus, close on Escape and sit in the top layer. |
 | inset | 87 | 66 | 14.1 | 14.1 | itself, ai-answer, button, chat-composer, mention-picker, prompt-library, internal/popover, claim-answer, reflection-gate | – |
 | translate, scale and rotate properties | 104 | 72 | 14.1 | 14.1 | model-picker, segmented-control, claim-answer | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | ai-answer, message-actions, internal/base, internal/answer-passage, button, chat-composer, context-tray, mention-picker, model-picker, model-settings, segmented-control, prompt-library, chat-history, claim-answer, validity-badge, prompt-starters, reflection-gate, tokens.css | Every rule is keyed on :where() so the page can override it. |
-| Intl.RelativeTimeFormat | 71 (Edge 79) | 65 | 14 | 14 | validity-badge | – |
+| :is() and :where() | 88 | 78 | 14 | 14 | ai-answer, message-actions, internal/base, internal/answer-passage, button, chat-composer, context-tray, mention-picker, model-picker, model-settings, segmented-control, prompt-library, chat-history, internal/chat-rows, claim-answer, validity-badge, prompt-starters, reflection-gate, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| Intl.RelativeTimeFormat | 71 (Edge 79) | 65 | 14 | 14 | internal/chat-rows, validity-badge | – |
 | Async Clipboard (writeText) | 66 (Edge 79) | 63 | 13.1 | 13.4 | ai-answer, message-actions, prompt-library | Copy buttons. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | itself, ai-answer, message-actions, button, chat-composer, mention-picker, segmented-control, prompt-library, internal/popover, validity-badge | – |
 | IntersectionObserver | 51 (Edge 15) | 55 | 12.1 | 12.2 | internal/controllers | – |
@@ -571,12 +571,12 @@ The launcher and Close name the shortcut through `aria-keyshortcuts`.
 | Popover API | 114 | 125 | 17 | 18.3 | mention-picker, internal/popover | Lists open fixed to the window instead of in the top layer, so a clipping ancestor or a modal can cover them. |
 | @property | 85 | 128 | 16.4 | 16.4 | segmented-control | The registered custom properties don't interpolate, so the transitions and spins they drive jump to their end state. |
 | adoptedStyleSheets | 73 (Edge 79) | 101 | 16.4 | 16.4 | internal/styles | Each element type's CSS goes into one &lt;style> element in &lt;head> instead – it looks and works the same. |
-| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | itself, ai-answer, message-actions, internal/card-head, internal/kit, internal/answer-passage, chat-composer, mention-picker, internal/popover, validity-badge, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
+| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | itself, ai-answer, message-actions, internal/card-head, internal/kit, internal/answer-passage, chat-composer, mention-picker, internal/popover, internal/chat-rows, internal/agent-status, validity-badge, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
 | overscroll-behavior: contain | 63 (Edge 18) | 59 | 16 | 16 | itself, internal/answer-passage, chat-composer, mention-picker, segmented-control, chat-history | Scrolling past the end of a list carries on scrolling the page. |
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -586,13 +586,15 @@ The launcher and Close name the shortcut through `aria-keyshortcuts`.
 | Lit · the library every element is built on, the parts it uses | 22.3 KB | – |
 | `internal/answer-passage` · Shared Trenchcoat code | 27.8 KB | – |
 | `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
+| `internal/chat-rows` · Shared Trenchcoat code | 6.7 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 6.5 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
 | `internal/answer-mark` · Shared Trenchcoat code | 3.8 KB | – |
 | `internal/answer-text` · Shared Trenchcoat code | 2.3 KB | – |
 | `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| `internal/agent-status` · Shared Trenchcoat code | 1.6 KB | – |
+| `internal/util` · Shared Trenchcoat code | 1.6 KB | – |
 | `internal/modal` · Shared Trenchcoat code | 1.5 KB | – |
-| `internal/util` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/source-line` · Shared Trenchcoat code | 0.5 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
@@ -605,7 +607,7 @@ The launcher and Close name the shortcut through `aria-keyshortcuts`.
 | [ai-answer](../components/ai-answer.md) · Element it renders | 57.6 KB | – |
 | [message-actions](../components/message-actions.md) · Element it renders | 56.5 KB | – |
 | [prompt-library](../components/prompt-library.md) · Element it renders | 47.7 KB | – |
-| [chat-history](../components/chat-history.md) · Element it renders | 45.2 KB | – |
+| [chat-history](../components/chat-history.md) · Element it renders | 42.6 KB | – |
 | [mention-picker](../components/mention-picker.md) · Element it renders | 39.8 KB | – |
 | [model-picker](../components/model-picker.md) · Element it renders | 36.3 KB | – |
 | [reflection-gate](../components/reflection-gate.md) · Element it renders | 34.2 KB | – |
@@ -618,8 +620,8 @@ The launcher and Close name the shortcut through `aria-keyshortcuts`.
 | [button](../components/button.md) · Element it renders | 12.7 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
 | `src/internal/ease.ts` · Dependency | 0.0 KB | – |
-| **Added to a page that already has Lit** | **737.6 KB** | **176.2 KB** |
-| With Lit – the first component on a page | 756.0 KB | 182.5 KB |
+| **Added to a page that already has Lit** | **743.6 KB** | **178.1 KB** |
+| With Lit – the first component on a page | 761.9 KB | 184.3 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -627,8 +629,8 @@ The launcher and Close name the shortcut through `aria-keyshortcuts`.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.8 ms** | default properties, 198 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | re-render with the same data |
+| First render | **2.6 ms** | default properties, 198 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | re-render with the same data |
 | First on the page | 24 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
@@ -638,7 +640,7 @@ The launcher and Close name the shortcut through `aria-keyshortcuts`.
 - At rest with the demo's data: **nothing** on screen, **nothing** scrolled away, **nothing** under reduced motion (measured).
 - Animation frames: `requestAnimationFrame`, `requestAnimationFrame, cancelled` (ai-answer), `requestAnimationFrame, cancelled` (chat-composer), `requestAnimationFrame, cancelled` (internal/controllers – RollingController), `requestAnimationFrame, cancelled` (mention-picker), `requestAnimationFrame` (model-picker), `requestAnimationFrame, cancelled` (segmented-control), `requestAnimationFrame, cancelled` (prompt-library), `requestAnimationFrame, cancelled` (internal/popover – PopoverController), `requestAnimationFrame, cancelled` (internal/controllers – RowWindowController), `requestAnimationFrame, cancelled` (validity-badge).
 - Timers: `setInterval, cleared` (ai-answer), `setTimeout` (ai-answer), `setTimeout` (message-actions), `setInterval, cleared` (chat-composer), `setTimeout` (chat-composer), `setTimeout` (context-tray), `setTimeout` (model-picker), `setTimeout` (segmented-control), `setTimeout` (prompt-library), `setTimeout` (internal/popover – PopoverController), `setTimeout` (chat-history), `setTimeout` (prompt-starters).
-- 16 infinite CSS animations.
+- 17 infinite CSS animations.
 - Stops or pauses off screen, in a hidden tab and under reduced motion.
 - Observers: `ResizeObserver`, `ResizeObserver` (ai-answer), `ResizeObserver` (message-actions), `MutationObserver` (message-actions), `MutationObserver` (internal/base – TcElement), `MutationObserver` (internal/controllers – AriaForwardController), `MutationObserver` (internal/controllers – FocusRescueController), `IntersectionObserver` (internal/controllers – OnScreenController), `ResizeObserver` (button), `MutationObserver` (button), `IntersectionObserver` (internal/controllers – OffScreenController), `ResizeObserver` (chat-composer), `ResizeObserver` (mention-picker), `ResizeObserver` (segmented-control), `ResizeObserver` (prompt-library), `ResizeObserver` (internal/popover – PopoverController), `ResizeObserver` (validity-badge), `MutationObserver` (validity-badge).
 - Listens on the page: `window keydown`, `document keydown` (ai-answer), `document visibilitychange` (internal/controllers – OnScreenController), `document pointerdown` (chat-composer), `document pointerdown` (model-picker), `window resize` (model-picker), `document pointerdown` (chat-history), `window resize` (chat-history), `window scroll` (internal/controllers – RowWindowController), `window resize` (internal/controllers – RowWindowController).

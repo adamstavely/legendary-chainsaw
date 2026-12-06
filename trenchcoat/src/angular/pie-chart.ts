@@ -4,7 +4,7 @@ import type { TcPieChart } from "@adamstavely/trenchcoat/pie-chart";
 import "@adamstavely/trenchcoat/pie-chart";
 
 /**
- * <tc-pie-chart> for Angular: A few shares of a whole as slices, each in its own ink or one emphasised, with the shares beside them and a table
+ * <tc-pie-chart> for Angular: A few shares of a whole as slices – or, with `inner-radius`, a donut with the total in the middle and a legend –
  * 
  * imports: [PieChart] in a standalone component – no CUSTOM_ELEMENTS_SCHEMA, and bindings are type-checked.
  */
@@ -15,7 +15,23 @@ export class PieChart {
   get element(): TcPieChart {
     return this.#el;
   }
-  /** What each slice's label says: "percent", "value", "label" or "none" */
+  /** The hole's share of the radius: 0 (the default) is a pie; 0.2 to 0.9 makes a donut – 0.62 is the usual one */
+  @Input() set innerRadius(v: TcPieChart["innerRadius"] | `${number}`) {
+    this.#el.innerRadius = typeof v === "string" ? Number(v) : v;
+  }
+  /** What a donut's middle shows: "total" (the default), "highlight", a number, or null for nothing */
+  @Input() set centerValue(v: TcPieChart["centerValue"]) {
+    this.#el.centerValue = v;
+  }
+  /** The words under a donut's middle number: "Findings" */
+  @Input() set centerLabel(v: TcPieChart["centerLabel"]) {
+    this.#el.centerLabel = v;
+  }
+  /** Where a donut's legend goes: "auto" (beside when there's room, else under – the default), "right", "bottom" or "none" */
+  @Input() set legend(v: TcPieChart["legend"]) {
+    this.#el.legend = v;
+  }
+  /** What each slice's label says, outside the circle: "percent", "value", "label" or "none"; by default "percent" for a pie and "none" for a donut (its legend has the shares) */
   @Input() set labelMode(v: TcPieChart["labelMode"]) {
     this.#el.labelMode = v;
   }

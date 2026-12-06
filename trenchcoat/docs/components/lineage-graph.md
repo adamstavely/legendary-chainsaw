@@ -9,7 +9,7 @@
 Where an output came from – run, turns, queries and tools, source chunks, claims and artifacts in columns, every node's record a click away
 
 - **Element:** `<tc-lineage-graph>`
-- **Size:** 14.1 KB gzip · 51.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.8 KB gzip · 54.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -33,11 +33,18 @@ any step and its whole lineage lights up – everything it came from and everyth
 context was truncated and a source may not have reached the model in full, is dashed and named. Click a step for its
 record; switch to the event chain to read the same steps in the order they happened.
 
+The column set is data, so the same component draws a traceability spine – questions → gaps → work in flight →
+papers → cited by, one column per stage. A step can carry a short `status` pill (“Open”, “Blocked”) in a
+`statusTone`, and a column can end in a “+N more” footer (`more` on the column) that fires
+`tc-action { action: "more", column }`. Picking a step lights its whole path, and `tc-selected-change` carries it as
+`path`.
+
 ### When to use
 
 - Answering “where did this sentence in the report come from?” for a finished AI output.
 - Auditing which sources actually reached the model, and which only partly did.
 - Following a claim forward to every document that carries it, before you correct it.
+- Tracing a research topic from its open questions to the work that cited its papers, stage by stage.
 
 ### When not to use
 
@@ -53,8 +60,10 @@ record; switch to the event chain to read the same steps in the order they happe
 2. **View** `.ui-lng__tabs` – Graph or Event chain
 3. **Column** `.ui-lng__head` – a column's heading and how many steps it holds
 4. **Step** `.ui-lng__node` – one node: its column's mark, what it is and a quieter detail
-5. **Legend** `.ui-lng__legend` – a link, a weak link and the lit lineage
-6. **Record** `.ui-lng__record` – the open step: its fields and passage, what it came from and what it feeds
+5. **Status** `.ui-lng__status` – a step's optional status pill, beside its label
+6. **More** `.ui-lng__more` – a column's optional “+N more” footer, under its last step
+7. **Legend** `.ui-lng__legend` – a link, a weak link and the lit lineage
+8. **Record** `.ui-lng__record` – the open step: its fields and passage, what it came from and what it feeds
 
 ## Looks
 
@@ -85,7 +94,7 @@ and links and icons are drawn thinner. Both colour each column's mark the same w
     { from: "q1", to: "c1" },
     { from: "c1", to: "k1", weak: true, note: "4 of 11 rows fit the context" },
   ];
-  graph.addEventListener("tc-selected-change", (e) => console.log(e.detail.node?.label));
+  graph.addEventListener("tc-selected-change", (e) => console.log(e.detail.node?.label, e.detail.path));
 </script>
 ```
 
@@ -200,23 +209,7 @@ export class LineageGraphExample {
 | --- | --- | --- | --- |
 | `tc-selected-change` | – | Yes | A node's record was opened or closed ({ selected, node }: LineageSelectedChange; selected is null when closed); cancelable |
 | `tc-view-change` | – | Yes | The Graph or Event chain tab was picked ({ view }: LineageViewChange); cancelable |
-
-#### Component tokens
-
-*Custom properties on the element – set them on the element or an ancestor to adjust it.*
-
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-lineage-graph-tray-bg` | `var(--tc-surface-tray)` | standard |
-| `--tc-lineage-graph-panel-bg` | `var(--tc-surface-raised)` | standard, clean |
-| `--tc-lineage-graph-node-bg` | `var(--tc-surface-raised)` | standard, clean |
-| `--tc-lineage-graph-edge` | `var(--tc-border-strong)` | standard, clean |
-| `--tc-lineage-graph-edge-lit` | `var(--tc-accent-text)` | standard, clean |
-| `--tc-lineage-graph-tone` | `var(--tc-border-strong)` | not set – this fallback applies |
-
-#### Design tokens it reads (107)
-
-`--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-border-default`, `--tc-border-selected`, `--tc-border-strong`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-selected`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-lg-plus`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-relaxed`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-lineage-graph-tone-bg`, `--tc-lineage-graph-tone-fg`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-seg-pad`, `--tc-seg-thumb-bg`, `--tc-seg-thumb-shadow`, `--tc-seg-track-bg`, `--tc-seg-track-radius`, `--tc-shadow-raised`, `--tc-shadow-raised-hover`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-8`, `--tc-status-info-bg`, `--tc-status-info-fg`, `--tc-status-info-solid`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-success-solid`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-surface-well`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tone-amber-bg`, `--tc-tone-amber-fg`, `--tc-tone-amber-solid`, `--tc-tone-pink-bg`, `--tc-tone-pink-fg`, `--tc-tone-pink-solid`, `--tc-tone-rose-bg`, `--tc-tone-rose-fg`, `--tc-tone-rose-solid`, `--tc-tone-teal-bg`, `--tc-tone-teal-fg`, `--tc-tone-teal-solid`, `--tc-tone-violet-bg`, `--tc-tone-violet-fg`, `--tc-tone-violet-solid`, `--tc-tray-inset`, `--tc-tray-radius`
+| `tc-action` | – | No | A column's "+N more" was pressed ({ action: "more", column }: LineageAction) |
 
 #### Functions
 
@@ -256,6 +249,7 @@ export class LineageGraphExample {
 | --- | --- | --- | --- | --- | --- | --- |
 | `tc-selected-change` | Yes | `el.addEventListener("tc-selected-change", (e) => …)` | `ref.current.addEventListener("tc-selected-change", …)` | `@tc-selected-change="…"` | `(tc-selected-change)="…($event)"` | `el.addEventListener("tc-selected-change", …)` |
 | `tc-view-change` | Yes | `el.addEventListener("tc-view-change", (e) => …)` | `ref.current.addEventListener("tc-view-change", …)` | `@tc-view-change="…"` | `(tc-view-change)="…($event)"` | `el.addEventListener("tc-view-change", …)` |
+| `tc-action` | No | `el.addEventListener("tc-action", (e) => …)` | `onMore={…}` | `@tc-action="…"` | `(tc-action)="…($event)"` | `el.addEventListener("tc-action", …)` |
 
 *React: events without a prop are listened to on the element through a ref.*
 
@@ -383,10 +377,11 @@ No slots: everything it shows comes from its properties.
 | `title` | `string` | The heading in the bar, and the graph's name |
 | `selected` | `string \| null` | The id of the node whose record is open. Controlled when defined (null = none); otherwise the component keeps it, starting at `defaultSelected` |
 | `defaultSelected` | `string \| null` | The open record when uncontrolled |
-| `onSelectedChange` | `(id: string \| null, node?: LineageNode) => void` | Called with the node whose record opened, or null when it closed |
+| `onSelectedChange` | `(id: string \| null, node?: LineageNode, path?: string[]) => void` | Called with the node whose record opened, or null when it closed; `path` is every id on its lineage, itself first |
 | `view` | `LineageView` | "graph" or "chain" (the event chain). Controlled when defined; otherwise the component keeps it |
 | `defaultView` | `LineageView` | The first view when uncontrolled |
 | `onViewChange` | `(view: LineageView) => void` | Called when the Graph or Event chain tab is picked |
+| `onMore` | `(column: string) => void` | A column's "+N more" was pressed, with the column's id |
 
 *Renamed or hidden on the wrapper: `heading`, `selected`, `view`*
 
@@ -417,7 +412,9 @@ controlling one tabpanel. The graph is a grid named by the heading: its first ro
 feeds – “Missed the SLA, Claims, Sourced · 0.86. From SLA report, Incident log (weak link: 4 of 11 rows fit). Feeds
 Risk memo.” – and the open step is `aria-selected`. The event chain is a listbox of the same steps, each option adding
 “at 2.1s”. The record is a section named by its step's label, with lists headed “Came from” and “Feeds”; a weak link
-in them reads “, weak link: 4 of 11 rows fit”. The close button is “Close record”.
+in them reads “, weak link: 4 of 11 rows fit”. The close button is “Close record”. A step's status is read after its
+column (“Gaps, Critical.”); the pill itself is hidden. The “+N more” buttons sit in a last row of the grid, one per
+column, each named with its column (“+80 more cited by”).
 
 ### Every component
 
@@ -443,11 +440,11 @@ in them reads “, weak link: 4 of 11 rows fit”. The close button is “Close 
 | --- | --- | --- | --- | --- | --- | --- |
 | light-dark() | 123 | 120 | 17.5 | 17.5 | tokens.css | Every colour token is a light / dark pair; without it no colour token resolves. |
 | color-mix() | 111 | 113 | 16.2 | 16.2 | tokens.css | Tints and washes mixed from the tokens. |
-| Container size queries | 105 | 110 | 16 | 16 | itself | Components adapt to the width they're given, not the window's. |
+| Container size queries | 105 | 110 | 16 | 16 | internal/lineage | Components adapt to the width they're given, not the window's. |
 | inert | 102 | 112 | 15.5 | 15.5 | internal/controllers | Closed and leaving parts are out of the tab order and hidden from screen readers. |
-| :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit | Focus rings for keyboard users. |
+| :focus-visible | 86 | 85 | 15.4 | 15.4 | internal/kit, internal/lineage | Focus rings for keyboard users. |
 | Array.prototype.at() | 92 | 90 | 15.4 | 15.4 | itself | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, internal/lineage, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | itself | – |
 
 ### Progressive
@@ -456,21 +453,22 @@ in them reads “, weak link: 4 of 11 rows fit”. The close button is “Close 
 
 | Feature | Chrome / Edge | Firefox | Safari | iOS | Used in | Without it |
 | --- | --- | --- | --- | --- | --- | --- |
-| scrollbar-width | 121 | 64 | 18.2 | 18.2 | itself | Scrollbars keep the browser's default width. |
+| scrollbar-width | 121 | 64 | 18.2 | 18.2 | internal/lineage | Scrollbars keep the browser's default width. |
 | adoptedStyleSheets | 73 (Edge 79) | 101 | 16.4 | 16.4 | internal/styles | Each element type's CSS goes into one &lt;style> element in &lt;head> instead – it looks and works the same. |
-| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | itself, internal/card-head, internal/kit, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
-| overscroll-behavior: contain | 63 (Edge 18) | 59 | 16 | 16 | itself | Scrolling past the end of a list carries on scrolling the page. |
+| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | internal/card-head, internal/kit, internal/lineage, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
+| overscroll-behavior: contain | 63 (Edge 18) | 59 | 16 | 16 | internal/lineage | Scrolling past the end of a list carries on scrolling the page. |
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 40.1 KB | 10.5 KB |
+| **This component alone** | 21.0 KB | 7.1 KB |
 | Lit · the library every element is built on, the parts it uses | 21.4 KB | – |
+| `internal/lineage` · Shared Trenchcoat code | 22.1 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
 | `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/layered-graph` · Shared Trenchcoat code | 1.3 KB | – |
@@ -479,8 +477,8 @@ in them reads “, weak link: 4 of 11 rows fit”. The close button is “Close 
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/format` · Shared Trenchcoat code | 0.2 KB | – |
-| **Added to a page that already has Lit** | **51.8 KB** | **14.2 KB** |
-| With Lit – the first component on a page | 74.3 KB | 21.7 KB |
+| **Added to a page that already has Lit** | **54.8 KB** | **14.9 KB** |
+| With Lit – the first component on a page | 77.3 KB | 22.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -488,11 +486,11 @@ in them reads “, weak link: 4 of 11 rows fit”. The close button is “Close 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.1 ms** | the gallery demo's data, 83 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of columns replaced |
+| First render | **2.9 ms** | the gallery demo's data, 83 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of columns replaced |
 | First on the page | 17 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.4 ms | columns: first render, 83 nodes; update 0.3 ms |
-| 1,000 items | 2.5 ms | columns: first render, 83 nodes; update 0.4 ms |
+| 100 items | 1.9 ms | columns: first render, 83 nodes; update 0.3 ms |
+| 1,000 items | 2.2 ms | columns: first render, 83 nodes; update 0.3 ms |
 
 What it renders doesn't grow with columns (tested to 1,000 items).
 
@@ -515,6 +513,9 @@ What it renders doesn't grow with columns (tested to 1,000 items).
 - Put the locator or the outcome in `detail` – the file and page, “6 results”, “Sourced · 0.86”.
 - Give a weak link a `note` that says how much got through (“4 of 11 rows fit the context”); without one it reads `weakLabel`, “Truncated context”.
 - Name columns in your product's words through `columns` – the defaults are Run, Turns, Queries & tools, Source chunks, Claims and Artifacts.
+- Keep `status` to a word or two – “Open”, “Critical”, “In review”; colour it with `statusTone` (amber for a warning,
+  rose for a block), never colour alone.
+- Set a column's `more` to the items it holds but doesn't show; its heading counts them, and the footer asks for them.
 
 ## Do and don't
 
@@ -535,6 +536,7 @@ What it renders doesn't grow with columns (tested to 1,000 items).
 - [Provenance Summary](provenance-summary.md) – What a document is made of – how much came from sources, from AI and from its authors, section by section
 - [Claim Answer](claim-answer.md) – An answer you can check claim by claim – where each came from (a source, the model's knowledge, an inference), how sure it is, and the strongest case against it
 - [Trace Waterfall](trace-waterfall.md) – Where the time and money of an agent run go – every LLM call, tool call and sub-agent as a bar on a live timeline, with tokens and cost per step, the slowest call marked and branches that fold into their parent
+- [Sankey Chart](sankey-chart.md) – How an amount flows between stages – nodes in columns by step, flows as bands as wide as their value, one node and its flows in the accent, a node's or flow's path lit on hover, and a table view
 
 ## Changelog
 

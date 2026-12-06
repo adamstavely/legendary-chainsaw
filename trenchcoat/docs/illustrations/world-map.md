@@ -411,22 +411,23 @@ region: the new name reaches screen readers through the trigger when focus retur
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This piece alone** | 48.0 KB | 16.6 KB |
-| Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
+| **This piece alone** | 38.7 KB | 14.2 KB |
+| Lit · the library every element is built on, the parts it uses | 21.4 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
 | `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.7 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **56.8 KB** | **19.3 KB** |
-| With Lit – the first component on a page | 78.6 KB | 26.5 KB |
+| [select](../components/select.md) · Element it renders | 17.4 KB | – |
+| **Added to a page that already has Lit** | **65.2 KB** | **21.7 KB** |
+| With Lit – the first component on a page | 87.5 KB | 28.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -434,9 +435,9 @@ region: the new name reaches screen readers through the trigger when focus retur
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.9 ms** | the gallery demo's data, 68 DOM nodes – to layout, median of 7 |
+| First render | **0.8 ms** | the gallery demo's data, 65 DOM nodes – to layout, median of 7 |
 | Typical update | **0.1 ms** | re-render with the same data |
-| First on the page | 7.3 ms | default properties; includes adding its CSS to the document |
+| First on the page | 9.7 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

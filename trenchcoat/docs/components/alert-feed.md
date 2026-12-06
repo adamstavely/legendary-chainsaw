@@ -45,7 +45,7 @@ someone reading it. New alerts slide in and are announced politely, several at o
 
 - Messages for the person using the app – use [Notifications](notifications.md).
 - A short toast that something happened – use [Notification Stack](notification-stack.md).
-- People or accounts to keep an eye on, rather than events – use [Watchlist](watchlist.md).
+- People or accounts to keep an eye on, rather than events – use [Record List](record-list.md).
 - Work assigned to agents – use [Agent Inbox](agent-inbox.md).
 
 ## Anatomy
@@ -440,7 +440,7 @@ waiting”. Acknowledging is confirmed with “Acknowledged: …”. Pause feed 
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -464,13 +464,13 @@ waiting”. Acknowledging is confirmed with “Acknowledged: …”. Pause feed 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.1 ms** | the gallery demo's data, 96 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of items replaced |
-| First on the page | 10 ms | default properties; includes adding its CSS to the document |
-| 100 items | 7.6 ms | items: first render, 1,824 nodes; update 1.0 ms |
-| 1,000 items | 70 ms | items: first render, 18,024 nodes; update 7.5 ms |
+| First render | **2.7 ms** | the gallery demo's data, 96 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of items replaced |
+| First on the page | 19 ms | default properties; includes adding its CSS to the document |
+| 100 items | 20 ms | items: first render, 1,824 nodes; update 1.8 ms |
+| 1,000 items | 95 ms | items: first render, 18,024 nodes; update 7.7 ms |
 
-1,000 items of items: 70 ms. It renders every item, so a first render passes 50 ms (a long task) at about 720 items – page or filter longer lists.
+1,000 items of items: 95 ms. It renders every item, so a first render passes 50 ms (a long task) at about 530 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -509,7 +509,7 @@ waiting”. Acknowledging is confirmed with “Acknowledged: …”. Pause feed 
 
 ## Related
 
-- [Watchlist](watchlist.md) – The people, accounts or entities a team is watching, most at risk first – avatar, reference, case tag and a risk badge in words, with a count, filters by risk and View all
+- [Record List](record-list.md) – The records on file for a person or a company – accounts, assets, documents, contact points, places or a watchlist – with identifiers masked until shown one at a time, statuses in words, groups, stats, filters and selection
 - [Notifications](notifications.md) – The notification center – a bell with an unread badge that opens a panel of notifications grouped by day, with tabs, read state, inline actions, Mark all as read and Load more
 - [Notification Stack](notification-stack.md) – Notice cards stacked behind each other – dismiss the front one to reveal the next
 - [Agent Inbox](agent-inbox.md) – All your background agent tasks in one calm list – live clocks and status tags, filter tabs with rolling counts, rows that unfold to the last steps with Approve, Reject, Retry or Open, and glide to their new place – or a recap of what changed while you were away, with Undo

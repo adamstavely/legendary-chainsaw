@@ -433,7 +433,7 @@ are confirmed in a polite status message.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -447,7 +447,7 @@ are confirmed in a polite status message.
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **29.4 KB** | **9.4 KB** |
+| **Added to a page that already has Lit** | **29.4 KB** | **9.3 KB** |
 | With Lit – the first component on a page | 51.1 KB | 16.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
@@ -456,13 +456,13 @@ are confirmed in a polite status message.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.7 ms** | the gallery demo's data, 87 DOM nodes – to layout, median of 7 |
-| Typical update | **0.7 ms** | one item of alerts replaced |
-| First on the page | 9.0 ms | default properties; includes adding its CSS to the document |
+| First render | **1.6 ms** | the gallery demo's data, 87 DOM nodes – to layout, median of 7 |
+| Typical update | **0.6 ms** | one item of alerts replaced |
+| First on the page | 11 ms | default properties; includes adding its CSS to the document |
 | 100 items | 20 ms | alerts: first render, 1,736 nodes; update 11 ms |
-| 1,000 items | 198 ms | alerts: first render, 17,036 nodes; update 119 ms |
+| 1,000 items | 213 ms | alerts: first render, 17,036 nodes; update 124 ms |
 
-1,000 items of alerts: 198 ms. It renders every item, so a first render passes 50 ms (a long task) at about 250 items – page or filter longer lists.
+1,000 items of alerts: 213 ms. It renders every item, so a first render passes 50 ms (a long task) at about 230 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -496,6 +496,6 @@ are confirmed in a polite status message.
 ## Related
 
 - [Spend Limits](spend-limits.md) – Spend caps per member, team or API key – the workspace default on top, each row's spent of its cap in words and a meter, over-limit rows first, the cap edited in place, Block / Warn / Notify at the cap, Remove and Add limit
-- [Spend Breakdown](spend-breakdown.md) – AI spend split by model, feature, user or team for a period – a ranked list with each slice's cost, share and change on the period before in words, a stacked bar per day, or a table, with picking a slice to filter and the total in the header
+- [Breakdown Chart](breakdown-chart.md) – Stacked bar chart with measure, slice and segment pickers, a hover breakdown and a linked table
 - [Budget Guard](budget-guard.md) – Spend and token limits for a live run – progress against the cap, a warning as it nears it, a hard stop at it, and raising the cap right from the warning
 - [Quality Alerts](quality-alerts.md) – Alert rules that read as sentences – "Alert #ops-quality when Correctness drops below 3.5 over 24 hours on at least 50 chats", each slot a labelled field, with an on/off switch, when it last fired, how often it would have fired in the last 30 days, and problems in words

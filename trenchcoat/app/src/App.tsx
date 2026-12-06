@@ -352,7 +352,7 @@ function CategoryPage({ category, mode }: { category: string; mode: Mode }) {
 /** Three recognisable pieces per library for the home page's cards */
 const TEASERS: Record<string, string[]> = {
   components: ["agent-plan", "kpi-chart", "chat-composer"],
-  blocks: ["kpi-board", "pricing-plans", "task-board"],
+  blocks: ["oversight-home", "session-panel", "task-board"],
   illustrations: ["voice-orb", "world-map", "glass-folder"],
   motion: ["number-ticker", "gradient-text", "tilt-card"],
 };

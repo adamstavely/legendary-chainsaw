@@ -30,11 +30,27 @@
      "readonly": false
     },
     {
+     "name": "mark",
+     "attribute": "mark",
+     "type": "BarMark",
+     "default": "\"bar\"",
+     "description": "Each value as a rounded bar (\"bar\") or a stem with a dot at its end (\"lollipop\" – lighter with many items; grouped only)",
+     "readonly": false
+    },
+    {
+     "name": "referenceLines",
+     "attribute": null,
+     "type": "BarReferenceLine[]",
+     "default": "[]",
+     "description": "Dashed lines at a value, with an optional label: a goal, a limit – [{ y: 400, label: \"Goal 400\" }]",
+     "readonly": false
+    },
+    {
      "name": "layout",
      "attribute": "layout",
      "type": "BarLayout",
      "default": "\"grouped\"",
-     "description": "Several series side by side (\"grouped\"), on top of each other (\"stacked\") or stacked to 100% (\"percent\")",
+     "description": "Several series side by side (\"grouped\"), on top of each other (\"stacked\") or stacked to 100% (\"percent\"); lollipops are always grouped",
      "readonly": false
     },
     {
@@ -316,7 +332,15 @@
     }
    ],
    "ui": "brc",
-   "cssProperties": [],
+   "cssProperties": [
+    {
+     "name": "--tc-brc-stem",
+     "value": "2.2",
+     "looks": [
+      "both"
+     ]
+    }
+   ],
    "tokens": [
     "--tc-duration-shimmer",
     "--tc-ease-standard",
@@ -393,6 +417,7 @@
     "x",
     "y",
     "series",
+    "referenceLines",
     "yDomain",
     "compare",
     "data",
@@ -401,6 +426,10 @@
     "labels"
    ],
    "attributes": [
+    {
+     "name": "mark",
+     "attribute": "mark"
+    },
     {
      "name": "layout",
      "attribute": "layout"
@@ -863,7 +892,7 @@
   "windowed": false
  },
  "size": {
-  "min": 83638,
-  "gzip": 29339
+  "min": 86222,
+  "gzip": 30153
  }
 }

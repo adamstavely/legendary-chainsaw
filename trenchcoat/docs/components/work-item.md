@@ -49,7 +49,6 @@ button, and either way opening it fires tc-open.
 ### When not to use
 
 - A whole unit and its teams – use [Org Unit Card](org-unit-card.md).
-- A project with its subtasks and a status you change in place – use [Project Card](project-card.md).
 - Use against a plan's limit – use [Usage Meter](usage-meter.md).
 - Long-running jobs with cancel and retry – use [Background Tasks](background-tasks.md).
 
@@ -348,7 +347,7 @@ is always in words.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -374,13 +373,13 @@ is always in words.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.7 ms** | the gallery demo's data, 40 DOM nodes – to layout, median of 7 |
+| First render | **0.8 ms** | the gallery demo's data, 40 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | one item of people replaced |
-| First on the page | 8.6 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.7 ms | people: first render, 43 nodes; update 0.1 ms |
-| 1,000 items | 0.9 ms | people: first render, 43 nodes; update 0.1 ms |
+| First on the page | 8.5 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.8 ms | people: first render, 43 nodes; update 0.1 ms |
+| 1,000 items | 1.0 ms | people: first render, 43 nodes; update 0.0 ms |
 
-1,000 items of people: 0.9 ms, 43 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of people: 1.0 ms, 43 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -419,7 +418,6 @@ is always in words.
 ## Related
 
 - [Org Unit Card](org-unit-card.md) – An organisational unit at a glance – code, name, lead, On track / Watch / At risk counts, the page's stats with a spent-of-budget bar, and teams that fold open onto their topics' priority, coverage, open gaps and momentum
-- [Project Card](project-card.md) – A two-line project summary that quietly unfolds on hover – a progress ring with one segment per subtask, a people filter and a status picker, all linked by hover
 - [Usage Meter](usage-meter.md) – Plan usage and AI credits – a stacked credits meter by category, daily sparkline, limits and a button that speaks up near the limit
 - [Background Tasks](background-tasks.md) – Your long-running jobs at a glance – a header indicator with overall progress, and a panel of running, queued, done and failed tasks with cancel, retry and open
 

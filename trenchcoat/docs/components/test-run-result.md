@@ -443,7 +443,7 @@ through `role="status"`. While running, Re-run failed is `aria-disabled`.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -466,11 +466,11 @@ through `role="status"`. While running, Re-run failed is `aria-disabled`.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.1 ms** | the gallery demo's data, 133 DOM nodes – to layout, median of 7 |
+| First render | **1.0 ms** | the gallery demo's data, 133 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | one item of tests replaced |
-| First on the page | 8.6 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.9 ms | tests: first render, 1,599 nodes; update 0.9 ms |
-| 1,000 items | 31 ms | tests: first render, 15,399 nodes; update 7.4 ms |
+| First on the page | 8.7 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.7 ms | tests: first render, 1,599 nodes; update 0.8 ms |
+| 1,000 items | 31 ms | tests: first render, 15,399 nodes; update 7.9 ms |
 
 1,000 items of tests: 31 ms, 15,399 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 

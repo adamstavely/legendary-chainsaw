@@ -453,7 +453,7 @@ the label's word, so colour is never the only cue. The reason is `aria-required`
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -477,13 +477,13 @@ the label's word, so colour is never the only cue. The reason is `aria-required`
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.9 ms** | the gallery demo's data, 9 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of options replaced |
-| First on the page | 17 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.8 ms | options: first render, 105 nodes; update 0.4 ms |
-| 1,000 items | 14 ms | options: first render, 1,005 nodes; update 1.7 ms |
+| First render | **0.3 ms** | the gallery demo's data, 9 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of options replaced |
+| First on the page | 8.7 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.0 ms | options: first render, 105 nodes; update 0.1 ms |
+| 1,000 items | 4.9 ms | options: first render, 1,005 nodes; update 0.8 ms |
 
-1,000 items of options: 14 ms, 1,005 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of options: 4.9 ms, 1,005 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -518,4 +518,4 @@ Use `description` to say who a label is for. Set `level` so higher means more se
 - [Team Flag Picker](team-flag-picker.md) – Picks one of a team's flags for a file – a small button with the flag's colour and name, opening a list of flags with what each one means.
 - [Share Panel](share-panel.md) – Share with people and groups at a level for each – every recipient checked for entitlement first, with anyone not authorized flagged, the person sharing told, and left out of the share.
 - [File Details](../blocks/file-details.md) – One file in one place – what it is, the team's flag on it, what's in it, its versions, and who it's shared with after their entitlements are checked (uses `team-flag-picker`, `file-summary`, `version-history`, `share-panel`)
-- [Access Review](../blocks/access-review.md) – A periodic check of who can see what – keep or remove each one, with anyone flagged first and a written reason for keeping them
+- [Access Grants](access-grants.md) – The standing access an assistant or agent has, by source – scope in words, Can read / edit / act, who granted it, last use and expiry – with a "changed since you agreed" notice to review, Renew for what's running out, and Revoke behind an inline confirm

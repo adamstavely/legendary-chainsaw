@@ -41,7 +41,6 @@ has bodies in several media types, a select picks one.
 
 - The fields of a response, with types and meaning – use [Schema Fields](schema-fields.md) beside it.
 - A response someone actually received, to review – use [JSON Viewer](json-viewer.md).
-- The requests a page made – use [Network Log](network-log.md).
 
 ## Anatomy
 
@@ -438,7 +437,7 @@ its code, its reason and its class – "404 Not found, Client error". Headers is
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -465,13 +464,13 @@ its code, its reason and its class – "404 Not found, Client error". Headers is
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.6 ms** | the gallery demo's data, 219 DOM nodes – to layout, median of 7 |
+| First render | **1.9 ms** | the gallery demo's data, 219 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | one item of examples replaced |
-| First on the page | 7.5 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.8 ms | examples: first render, 1,017 nodes; update 0.3 ms |
-| 1,000 items | 25 ms | examples: first render, 8,577 nodes; update 3.1 ms |
+| First on the page | 9.6 ms | default properties; includes adding its CSS to the document |
+| 100 items | 4.0 ms | examples: first render, 1,017 nodes; update 0.4 ms |
+| 1,000 items | 27 ms | examples: first render, 8,577 nodes; update 7.6 ms |
 
-1,000 items of examples: 25 ms, 8,577 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of examples: 27 ms, 8,577 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -511,4 +510,3 @@ its code, its reason and its class – "404 Not found, Client error". Headers is
 - [Schema Fields](schema-fields.md) – The fields of an API's request or response from a JSON Schema – each field's name, type in words ("string · email", "array of Tag"), Required, Optional or Deprecated, allowed values, default and limits, and its meaning with code and links; nested objects folding under their field, Expand all, a filter, and a link to every field
 - [Code Block](code-block.md) – Code that streams in with syntax colours from the theme – Copy, Apply, and a diff against the current file before you apply it
 - [JSON Viewer](json-viewer.md) – A JSON document laid out for review – Document, Tree and Raw views, search across them, flags with notes on fields, Copy and Download – inline or as a dialog
-- [Network Log](network-log.md) – The requests a web page made: status, method, name, size, time and a waterfall, with type chips and a detail of headers and response.

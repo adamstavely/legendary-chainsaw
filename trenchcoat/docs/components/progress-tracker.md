@@ -9,7 +9,7 @@
 Onboarding checklist with an animated progress bar, ticks that draw themselves and auto play
 
 - **Element:** `<tc-progress-tracker>`
-- **Size:** 9.6 KB gzip · 33.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.0 KB gzip · 45.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -33,6 +33,12 @@ it. With `auto-play` it ticks the open steps one after another on its own – us
 state – and stops as soon as someone interacts. Set `readonly` and it becomes a status list for work the product
 does itself: steps can be done, `failed` or `pending`, and say so in words.
 
+Longer lists split into `groups`: collapsible sections, each with its own count, under one bar. With `sequential`
+the steps unlock one after another and a finished group folds away, unfolding the next – a setup guide. A step with
+an `action` (and a `description`) is a row with its own button instead of a checkbox: pressing it fires
+`tc-step-action` and marks the step done, showing its `doneLabel` – a panel of tips. `minimizable` and `closable` add
+Minimize and Close to the header.
+
 ### When to use
 
 - A short list of set-up tasks for a new account or workspace, where order doesn't matter much.
@@ -40,10 +46,13 @@ does itself: steps can be done, `failed` or `pending`, and say so in words.
 - A product tour or landing page that shows the checklist filling up (`auto-play`).
 - The stages of a job the product runs – an import, a publish – shown read only, with a stage that failed or is under
   way (`readonly`, `state`).
+- An onboarding guide in sections that unlock in order (`groups`, `sequential`), which people can minimize or close.
+- Tips or suggestions, each with one action that marks it done (`action`, `description`, `doneLabel`).
 
 ### When not to use
 
-- Set-up tasks that each need instructions, a button and their own content – use [Setup Guide](setup-guide.md).
+- A numbered walkthrough with code to copy – use [Quickstart](quickstart.md).
+- People's own to-dos they add and remove – use [To-do List](todo-list.md).
 - Steps that must be done in order, each with a form – use [Stepper Form](stepper-form.md).
 - Usage against a limit or a quota – use [Usage Meter](usage-meter.md).
 
@@ -56,6 +65,10 @@ does itself: steps can be done, `failed` or `pending`, and say so in words.
 3. **Bar** `.ui-progress__bar` – the progress, with a shine each time it grows
 4. **Step** `.ui-progress__step` – a check (a cross when failed, a turning ring when pending), the label, the state
 5. **Pause / Play** `.ui-progress__play` – only with `auto-play`; stops and restarts it
+6. **Group** `.ui-progress__group` – with `groups`: a header button (title, its own count, a chevron) over its steps
+7. **Description** `.ui-progress__desc` – a line under a step's label
+8. **Action** `.ui-progress__act` – a step's button; once taken, its done mark `.ui-progress__done`
+9. **Minimize / Close** `.ui-progress__tool` – with `minimizable` / `closable`
 
 ## Looks
 
@@ -92,6 +105,19 @@ bar is thin and blue and the checks blue. Both lines through done steps unless `
     { id: "index", label: "Build the index", state: "pending" },
   ];
   document.body.append(job);
+
+  // A setup guide in sections that unlock in order, and tips with one action each
+  const guide = document.createElement("tc-progress-tracker");
+  Object.assign(guide, { heading: "Setup guide", sequential: true, minimizable: true, closable: true });
+  guide.groups = [
+    { id: "basics", title: "Set up your store", steps: [{ id: "name", label: "Name your store" }, { id: "logo", label: "Upload a logo" }] },
+    { id: "launch", title: "Launch", steps: [{ id: "pay", label: "Set up payments" }] },
+  ];
+  const tips = document.createElement("tc-progress-tracker");
+  tips.heading = "Tips";
+  tips.steps = [{ id: "digest", label: "Daily digest", description: "One summary each morning", action: "Turn on", doneLabel: "Enabled" }];
+  tips.addEventListener("tc-step-action", (e) => console.log("turn on", e.detail.id));
+  document.body.append(guide, tips);
 </script>
 ```
 
@@ -194,6 +220,12 @@ export class ProgressTrackerExample {
 | `readonly` | `readonly` | `boolean` | `false` | A status list: every step shows its state as text, nothing can be ticked and auto play stays off |
 | `doneStyle` | `done-style` | `ProgressDoneStyle` | `"strike"` | How done steps look: "strike" draws a line through them, "plain" only grays them |
 | `fit` | `fit` | `ProgressFit` | `"compact"` | The card's width: "compact" (up to 360 px), "wide" (up to 560 px) or "fill" (no maximum) |
+| `groups` | – | `ProgressGroup[] \| undefined` | `undefined` | Collapsible sections of steps, each with its own count; when set, they're the checklist in place of `steps` |
+| `openGroups` | – | `string[] \| undefined` | `undefined` | Ids of the unfolded groups; unset, the tracker keeps its own (every group, or with `sequential` the first unfinished one) |
+| `sequential` | `sequential` | `boolean` | `false` | Steps unlock in order – one waits until the steps before it are done – and a finished group folds away |
+| `minimizable` | `minimizable` | `boolean` | `false` | Shows a Minimize / Expand button in the header |
+| `minimized` | `minimized` | `boolean` | `false` | The body is folded away under the header |
+| `closable` | `closable` | `boolean` | `false` | Shows a Close button in the header (fires tc-close) |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
@@ -201,19 +233,11 @@ export class ProgressTrackerExample {
 
 | Event | Detail | Cancelable | Description |
 | --- | --- | --- | --- |
-| `tc-done-change` | – | Yes | A step was ticked or cleared (by a click or auto play); detail `{ done: string[], steps }` – the ticked ids and every step with its new `done` flag. Cancelable: preventDefault() leaves the ticks as they are (controlled use) |
-
-#### Component tokens
-
-*Custom properties on the element – set them on the element or an ancestor to adjust it.*
-
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-progress-tracker-shine` | `light-dark(rgba(255, 255, 255, 0.82), #ffffff)` | standard, clean |
-
-#### Design tokens it reads (63)
-
-`--tc-accent`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-border-control`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-quick`, `--tc-duration-reveal`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-duration-slowest`, `--tc-ease-decelerate`, `--tc-ease-in`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-hover`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-lg-plus`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-relaxed`, `--tc-line-height-tight`, `--tc-meter-fill`, `--tc-meter-h`, `--tc-meter-h-hero`, `--tc-meter-radius`, `--tc-meter-track`, `--tc-radius-sm`, `--tc-radius-xl`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-surface-inverse`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-on-accent`, `--tc-text-on-inverse`, `--tc-text-primary`, `--tc-tray-inset`, `--tc-tray-radius`
+| `tc-done-change` | – | Yes | A step was ticked or cleared (by a click, an action or auto play); detail `{ done: string[], steps }: ProgressDoneChange` – the ticked ids and every step with its new `done` flag. Cancelable: preventDefault() leaves the ticks as they are (controlled use) |
+| `tc-step-action` | – | Yes | A step's action button was pressed; detail `{ id, step }: ProgressStepAction`. Cancelable: preventDefault() leaves the step open |
+| `tc-open-groups-change` | – | Yes | A group unfolded or folded, also when a finished group folds away on its own; detail `{ openGroups: string[] }: ProgressOpenGroupsChange`. Cancelable |
+| `tc-minimized-change` | – | Yes | Minimize or Expand was pressed; detail `{ minimized: boolean }: ProgressMinimizedChange`. Cancelable |
+| `tc-close` | – | No | The Close button was pressed (with `closable`); detail: null |
 
 ## Frameworks
 
@@ -236,18 +260,24 @@ export class ProgressTrackerExample {
 | `steps` | `el.steps = …;` | `<… steps={…} />` | `<tc-progress-tracker :steps="…">` | `<tc-progress-tracker [steps]="…">` | `<tc-progress-tracker {steps}>` |
 | `done` | `el.done = …;` | `<… done={…} />` | `<tc-progress-tracker :done="…">` | `<tc-progress-tracker [done]="…">` | `<tc-progress-tracker {done}>` |
 | `defaultDone` | `el.defaultDone = …;` | `<… defaultDone={…} />` | `<tc-progress-tracker :defaultDone="…">` | `<tc-progress-tracker [defaultDone]="…">` | `<tc-progress-tracker {defaultDone}>` |
+| `groups` | `el.groups = …;` | `<… groups={…} />` | `<tc-progress-tracker :groups="…">` | `<tc-progress-tracker [groups]="…">` | `<tc-progress-tracker {groups}>` |
+| `openGroups` | `el.openGroups = …;` | `<… openGroups={…} />` | `<tc-progress-tracker :openGroups="…">` | `<tc-progress-tracker [openGroups]="…">` | `<tc-progress-tracker {openGroups}>` |
 
-*Also attributes: `heading`, `auto-play`, `interval`, `readonly`, `done-style`, `fit`, `hide-icon` – see the API table.*
+*Also attributes: `heading`, `auto-play`, `interval`, `readonly`, `done-style`, `fit`, `sequential`, `minimizable` and 3 more – see the API table.*
 
 ### Events
 
 | Event | Cancelable | HTML | React / Next.js | Vue / Nuxt | Angular | Svelte |
 | --- | --- | --- | --- | --- | --- | --- |
 | `tc-done-change` | Yes | `el.addEventListener("tc-done-change", (e) => …)` | `onDoneChange={…}` | `@tc-done-change="…"` | `(tc-done-change)="…($event)"` | `el.addEventListener("tc-done-change", …)` |
+| `tc-step-action` | Yes | `el.addEventListener("tc-step-action", (e) => …)` | `onStepAction={…}` | `@tc-step-action="…"` | `(tc-step-action)="…($event)"` | `el.addEventListener("tc-step-action", …)` |
+| `tc-open-groups-change` | Yes | `el.addEventListener("tc-open-groups-change", (e) => …)` | `onOpenGroupsChange={…}` | `@tc-open-groups-change="…"` | `(tc-open-groups-change)="…($event)"` | `el.addEventListener("tc-open-groups-change", …)` |
+| `tc-minimized-change` | Yes | `el.addEventListener("tc-minimized-change", (e) => …)` | `onMinimizedChange={…}` | `@tc-minimized-change="…"` | `(tc-minimized-change)="…($event)"` | `el.addEventListener("tc-minimized-change", …)` |
+| `tc-close` | No | `el.addEventListener("tc-close", (e) => …)` | `onClose={…}` | `@tc-close="…"` | `(tc-close)="…($event)"` | `el.addEventListener("tc-close", …)` |
 
 ### Controlled
 
-The element changes `done` itself unless a listener calls `preventDefault()` on `tc-done-change` – then the app decides and sets it. In React, the wrapper does that for you when you pass the value.
+The element changes `done`, `openGroups` and `minimized` itself unless a listener calls `preventDefault()` on `tc-done-change`, `tc-open-groups-change` or `tc-minimized-change` – then the app decides and sets it. In React, the wrapper does that for you when you pass the value.
 
 #### HTML
 
@@ -380,12 +410,20 @@ No slots: everything it shows comes from its properties.
 | --- | --- | --- |
 | `title` | `string` | The heading, and the progress bar's name |
 | `steps` | `ProgressStep[]` | The checklist. Each step's `done` flag is where it starts; when the flags change, the tracker follows them |
+| `groups` | `ProgressGroup[]` | Collapsible sections of steps, each with its own count – in place of `steps` |
 | `done` | `string[]` | Ids of the ticked steps. Controlled when defined – pair it with `onDoneChange` |
 | `defaultDone` | `string[]` | Ids ticked on mount when `done` isn't controlled – defaults to the steps marked `done` |
 | `onDoneChange` | `(done: string[]) => void` | Called with the ticked ids whenever a step is ticked or cleared |
 | `onChange` | `(steps: ProgressStep[]) => void` | Called with every step and its new `done` flag whenever a step is ticked or cleared |
+| `onStepAction` | `(id: string, step: ProgressStep) => boolean \| void` | Called when a step's action button is pressed; return false to leave the step open |
+| `openGroups` | `string[]` | Ids of the unfolded groups. Controlled when defined – pair it with `onOpenGroupsChange` |
+| `onOpenGroupsChange` | `(openGroups: string[]) => void` | Called with the unfolded group ids whenever a group folds or unfolds |
+| `minimized` | `boolean` | The body is folded under the header. Controlled when defined – pair it with `onMinimizedChange` |
+| `defaultMinimized` | `boolean` | Folded on mount when `minimized` isn't controlled |
+| `onMinimizedChange` | `(minimized: boolean) => void` | Called when Minimize or Expand is pressed |
+| `onClose` | `() => void` | Called when Close is pressed (shown with `closable`) |
 
-*Renamed or hidden on the wrapper: `heading`, `steps`, `done`, `defaultDone`, `onChange`*
+*Renamed or hidden on the wrapper: `heading`, `steps`, `groups`, `done`, `defaultDone`, `openGroups`, `minimized`, `onChange`*
 
 ## Accessibility
 
@@ -396,9 +434,10 @@ Follows the WAI-ARIA [Checkbox pattern](https://www.w3.org/WAI/ARIA/apg/patterns
 | Key | What it does |
 |---|---|
 | Tab | Moves through Pause / Play (with `auto-play`), then each step |
-| Space / Enter | On a step, ticks or clears it (not a `disabled` one); on Pause / Play, stops or restarts auto play |
+| Space / Enter | On a step, ticks or clears it (not a `disabled` or locked one); on a group header, folds or unfolds it; on an action, takes it; on Pause / Play, stops or restarts auto play |
 
-Failed, pending and read-only steps aren't controls, so Tab passes them; a `disabled` step stays in the tab order.
+Taking an action moves focus onto the step's done mark. When a finished group folds away, focus moves to its header
+first. Failed, pending and read-only steps aren't controls, so Tab passes them; a `disabled` step stays in the tab order.
 
 Any key press or pointer press inside the tracker, other than on Pause / Play, stops auto play.
 
@@ -410,6 +449,12 @@ with `role="checkbox"` and `aria-checked`, named by its label; a `disabled` step
 index, In progress”, “Upload the files, done” (the last two words for screen readers only). Step icons are hidden. With auto play, the button is
 named “Pause auto-play” while it runs and “Play auto-play” when stopped. The visible count is hidden, since the bar
 says the same.
+
+A group header is a button with `aria-expanded` and `aria-controls`, named by its title and “2 of 3 done” (or “done”);
+a folded group is inert. A locked step (`sequential`) has `aria-disabled="true"` and says “finish the step before it
+first”. A step's description describes its checkbox or action button (`aria-describedby`). After an action, one
+persistent `role="status"` line says which step was done and the new count. Minimize and Close are named after the
+heading (“Minimize Setup guide”), and Minimize controls the body.
 
 ### Every component
 
@@ -433,12 +478,13 @@ says the same.
 
 | Feature | Chrome / Edge | Firefox | Safari | iOS | Used in | Why |
 | --- | --- | --- | --- | --- | --- | --- |
-| light-dark() | 123 | 120 | 17.5 | 17.5 | itself, tokens.css | Every colour token is a light / dark pair; without it no colour token resolves. |
+| light-dark() | 123 | 120 | 17.5 | 17.5 | internal/progress-css, tokens.css | Every colour token is a light / dark pair; without it no colour token resolves. |
 | color-mix() | 111 | 113 | 16.2 | 16.2 | tokens.css | Tints and washes mixed from the tokens. |
-| Container size queries | 105 | 110 | 16 | 16 | itself | Components adapt to the width they're given, not the window's. |
-| :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit | Focus rings for keyboard users. |
-| inset | 87 | 66 | 14.1 | 14.1 | itself | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| Container size queries | 105 | 110 | 16 | 16 | internal/progress-css | Components adapt to the width they're given, not the window's. |
+| inert | 102 | 112 | 15.5 | 15.5 | itself, internal/controllers, internal/progress-steps | Closed and leaving parts are out of the tab order and hidden from screen readers. |
+| :focus-visible | 86 | 85 | 15.4 | 15.4 | internal/kit, internal/progress-css, internal/progress-steps | Focus rings for keyboard users. |
+| inset | 87 | 66 | 14.1 | 14.1 | internal/progress-css | – |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, internal/progress-css, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | IntersectionObserver | 51 (Edge 15) | 55 | 12.1 | 12.2 | internal/controllers | – |
 
 ### Progressive
@@ -448,27 +494,29 @@ says the same.
 | Feature | Chrome / Edge | Firefox | Safari | iOS | Used in | Without it |
 | --- | --- | --- | --- | --- | --- | --- |
 | adoptedStyleSheets | 73 (Edge 79) | 101 | 16.4 | 16.4 | internal/styles | Each element type's CSS goes into one &lt;style> element in &lt;head> instead – it looks and works the same. |
-| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | internal/card-head, internal/kit, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
+| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | internal/card-head, internal/kit, internal/progress-steps, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 23.2 KB | 6.8 KB |
+| **This component alone** | 12.1 KB | 4.8 KB |
 | Lit · the library every element is built on, the parts it uses | 19.9 KB | – |
+| `internal/progress-css` · Shared Trenchcoat code | 13.8 KB | – |
+| `internal/progress-steps` · Shared Trenchcoat code | 9.1 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
 | `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| `internal/controllers` · Shared Trenchcoat code | 1.8 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/controllers` · Shared Trenchcoat code | 0.7 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **33.0 KB** | **9.7 KB** |
-| With Lit – the first component on a page | 54.0 KB | 16.6 KB |
+| **Added to a page that already has Lit** | **45.9 KB** | **13.1 KB** |
+| With Lit – the first component on a page | 66.7 KB | 19.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -476,13 +524,13 @@ says the same.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.1 ms** | the gallery demo's data, 77 DOM nodes – to layout, median of 7 |
+| First render | **1.4 ms** | the gallery demo's data, 77 DOM nodes – to layout, median of 7 |
 | Typical update | **0.4 ms** | one item of steps replaced |
-| First on the page | 9.3 ms | default properties; includes adding its CSS to the document |
-| 100 items | 6.4 ms | steps: first render, 923 nodes; update 1.4 ms |
-| 1,000 items | 45 ms | steps: first render, 9,023 nodes; update 12 ms |
+| First on the page | 8.9 ms | default properties; includes adding its CSS to the document |
+| 100 items | 4.9 ms | steps: first render, 923 nodes; update 1.3 ms |
+| 1,000 items | 52 ms | steps: first render, 9,023 nodes; update 15 ms |
 
-1,000 items of steps: 45 ms, 9,023 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of steps: 52 ms. It renders every item, so a first render passes 50 ms (a long task) at about 960 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 3 React commits (clean), 3 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -493,7 +541,7 @@ says the same.
 - Timers: `setTimeout`.
 - 1 infinite CSS animation.
 - Stops or pauses off screen, in a hidden tab and under reduced motion.
-- Observers: `MutationObserver` (internal/base – TcElement), `MutationObserver` (internal/controllers – AriaForwardController), `IntersectionObserver` (internal/controllers – OnScreenController).
+- Observers: `MutationObserver` (internal/base – TcElement), `MutationObserver` (internal/controllers – AriaForwardController), `MutationObserver` (internal/controllers – FocusRescueController), `IntersectionObserver` (internal/controllers – OnScreenController).
 - Listens on the page: `document visibilitychange` (internal/controllers – OnScreenController).
 - Doesn't read the clock.
 
@@ -520,12 +568,13 @@ says the same.
 ### Don't
 
 - Don't tick steps people haven't done to make progress look better.
-- Don't put links or buttons in step labels – the whole row is the checkbox.
+- Don't put links or buttons in step labels – the whole row is the checkbox; give the step an `action` instead.
 - Don't mark a step `disabled` without saying, nearby, why it can't be ticked yet.
 - Don't use it for a single task; a list of one is a button.
 
 ## Related
 
-- [Setup Guide](setup-guide.md) – Onboarding panel with a progress bar and collapsible task groups that strike through when done
 - [Stepper Form](stepper-form.md) – A multi-step flow for onboarding and setup – steps that fill and check off, sliding steps, a card that morphs to each step, inline validation and a success state
 - [Usage Meter](usage-meter.md) – Plan usage and AI credits – a stacked credits meter by category, daily sparkline, limits and a button that speaks up near the limit
+- [To-do List](todo-list.md) – A to-do list people keep themselves – add, tick off, edit in place, move with Alt + arrows and remove with Undo, with All / To do / Done tabs, progress and Clear done
+- [Quickstart](quickstart.md) – A first API request with the key filled in – cURL, Python, TypeScript and Go tabs over four numbered steps (Install, Set your key, Send a request, See the response), the key in an environment variable shown masked until revealed, Copy that warns when it copies the key, and Run it with the response the page passes back

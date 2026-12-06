@@ -521,7 +521,7 @@ going live. The test's result is in a status region.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -544,11 +544,11 @@ going live. The test's result is in a status region.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.4 ms** | the gallery demo's data, 69 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of timeZones replaced |
-| First on the page | 20 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.9 ms | timeZones: first render, 69 nodes; update 0.3 ms |
-| 1,000 items | 2.3 ms | timeZones: first render, 69 nodes; update 0.2 ms |
+| First render | **1.9 ms** | the gallery demo's data, 69 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of timeZones replaced |
+| First on the page | 19 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.0 ms | timeZones: first render, 69 nodes; update 0.5 ms |
+| 1,000 items | 1.4 ms | timeZones: first render, 69 nodes; update 0.2 ms |
 
 What it renders doesn't grow with timeZones (tested to 1,000 items).
 

@@ -1,7 +1,7 @@
 ---
 pattern: none
 status: new
-related: pull-request, person-hovercard, isbn-details, check-status
+related: pull-request, person-hovercard, text-details, check-status
 ---
 
 ## Overview

@@ -1,7 +1,7 @@
 ---
 pattern: none
 status: stable
-related: toaster, tips-panel, setup-guide
+related: toaster, progress-tracker
 ---
 
 ## Overview
@@ -20,8 +20,8 @@ line art in its corner.
 ## When not to use
 
 - Brief confirmations of something the person just did (“Saved”) – use `toaster`.
-- Advice and how-tos people can browse – use `tips-panel`.
-- Onboarding steps with progress – use `setup-guide`.
+- Advice and how-tos people can browse – use `progress-tracker`.
+- Onboarding steps with progress – use `progress-tracker`.
 
 ## Anatomy
 

@@ -321,7 +321,7 @@ with each new state. The canvas is hidden from assistive tech.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -345,9 +345,9 @@ with each new state. The canvas is hidden from assistive tech.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.4 ms** | the gallery demo's data, 2 DOM nodes – to layout, median of 7 |
-| Typical update | **0.1 ms** | re-render with the same data |
-| First on the page | 7.7 ms | default properties; includes adding its CSS to the document |
+| First render | **0.2 ms** | the gallery demo's data, 2 DOM nodes – to layout, median of 7 |
+| Typical update | **0.0 ms** | re-render with the same data |
+| First on the page | 7.1 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

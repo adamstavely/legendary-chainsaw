@@ -2,9 +2,43 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "@adamstavely/trenchcoat/generative/schemas/tc-pie-chart.json",
   "title": "tc-pie-chart",
-  "description": "A few shares of a whole as slices, each in its own ink or one emphasised, with the shares beside them and a table\nview.",
+  "description": "A few shares of a whole as slices – or, with `inner-radius`, a donut with the total in the middle and a legend –\neach in its own ink or one emphasised, with a table view.",
   "type": "object",
   "properties": {
+    "innerRadius": {
+      "type": "number",
+      "description": "The hole's share of the radius: 0 (the default) is a pie; 0.2 to 0.9 makes a donut – 0.62 is the usual one"
+    },
+    "centerValue": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "string",
+          "const": "highlight"
+        },
+        {
+          "type": "string",
+          "const": "total"
+        }
+      ],
+      "description": "What a donut's middle shows: \"total\" (the default), \"highlight\", a number, or null for nothing"
+    },
+    "centerLabel": {
+      "type": "string",
+      "description": "The words under a donut's middle number: \"Findings\""
+    },
+    "legend": {
+      "type": "string",
+      "enum": [
+        "auto",
+        "bottom",
+        "none",
+        "right"
+      ],
+      "description": "Where a donut's legend goes: \"auto\" (beside when there's room, else under – the default), \"right\", \"bottom\" or \"none\""
+    },
     "labelMode": {
       "type": "string",
       "enum": [
@@ -13,7 +47,7 @@
         "percent",
         "value"
       ],
-      "description": "What each slice's label says: \"percent\", \"value\", \"label\" or \"none\""
+      "description": "What each slice's label says, outside the circle: \"percent\", \"value\", \"label\" or \"none\"; by default \"percent\" for a pie and \"none\" for a donut (its legend has the shares)"
     },
     "label": {
       "type": "string",

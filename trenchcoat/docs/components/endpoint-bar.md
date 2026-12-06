@@ -42,7 +42,6 @@ at the end. Deprecated and Beta show as badges in words, and a short summary can
 
 - A first request with code to copy – use [Quickstart](quickstart.md).
 - A full request or response example – use [Code Block](code-block.md) or [JSON Viewer](json-viewer.md).
-- An app's own routes, not an API's – use [Route Map](route-map.md).
 
 ## Anatomy
 
@@ -441,7 +440,7 @@ are read after the name; the tooltip itself is hidden from screen readers. The e
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -467,13 +466,13 @@ are read after the name; the tooltip itself is hidden from screen readers. The e
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.3 ms** | the gallery demo's data, 30 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of environments replaced |
-| First on the page | 18 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.2 ms | environments: first render, 128 nodes; update 0.3 ms |
-| 1,000 items | 12 ms | environments: first render, 1,028 nodes; update 1.1 ms |
+| First render | **0.7 ms** | the gallery demo's data, 30 DOM nodes – to layout, median of 7 |
+| Typical update | **0.1 ms** | one item of environments replaced |
+| First on the page | 9.9 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.4 ms | environments: first render, 128 nodes; update 0.1 ms |
+| 1,000 items | 6.7 ms | environments: first render, 1,028 nodes; update 0.8 ms |
 
-1,000 items of environments: 12 ms, 1,028 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of environments: 6.7 ms, 1,028 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -512,5 +511,4 @@ are read after the name; the tooltip itself is hidden from screen readers. The e
 
 - [Quickstart](quickstart.md) – A first API request with the key filled in – cURL, Python, TypeScript and Go tabs over four numbered steps (Install, Set your key, Send a request, See the response), the key in an environment variable shown masked until revealed, Copy that warns when it copies the key, and Run it with the response the page passes back
 - [Code Block](code-block.md) – Code that streams in with syntax colours from the theme – Copy, Apply, and a diff against the current file before you apply it
-- [Route Map](route-map.md) – An app's routes as an indented list with :params picked out, a status mark and word, load time and last visit; status chips filter it, and pressing a route opens it.
 - [JSON Viewer](json-viewer.md) – A JSON document laid out for review – Document, Tree and Raw views, search across them, flags with notes on fields, Copy and Download – inline or as a dialog

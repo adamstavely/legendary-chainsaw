@@ -44,7 +44,7 @@ quality, pattern, when and on what it was captured, and a note – opens below t
 
 - Every biometric at once – face, iris, voice and the rest – use [Biometric Status](biometric-status.md).
 - Which checks cover which parts – use [Coverage Matrix](coverage-matrix.md).
-- Guiding someone through capture step by step – use [Setup Guide](setup-guide.md).
+- Guiding someone through capture step by step – use [Progress Tracker](progress-tracker.md).
 - A gallery of images to browse – use [Image Grid](image-grid.md).
 
 ## Anatomy
@@ -433,7 +433,7 @@ detail”. The drawn prints, marks and quality bars are hidden; the words read.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -459,11 +459,11 @@ detail”. The drawn prints, marks and quality bars are hidden; the words read.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.8 ms** | the gallery demo's data, 276 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of prints replaced |
-| First on the page | 12 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.0 ms | prints: first render, 276 nodes; update 0.3 ms |
-| 1,000 items | 1.7 ms | prints: first render, 276 nodes; update 0.4 ms |
+| First render | **1.9 ms** | the gallery demo's data, 276 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of prints replaced |
+| First on the page | 11 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.8 ms | prints: first render, 276 nodes; update 0.3 ms |
+| 1,000 items | 1.8 ms | prints: first render, 276 nodes; update 0.3 ms |
 
 What it renders doesn't grow with prints (tested to 1,000 items).
 
@@ -505,7 +505,7 @@ What it renders doesn't grow with prints (tested to 1,000 items).
 
 - [Biometric Status](biometric-status.md) – Where someone's biometric enrolment stands – face, fingerprints, iris, voice and more, each with its status, detail and quality meter, the count enrolled and an optional match score
 - [Coverage Matrix](coverage-matrix.md) – Which checks cover which parts – covered, partial and gaps across a grid, with totals and each cell's detail
-- [Setup Guide](setup-guide.md) – Onboarding panel with a progress bar and collapsible task groups that strike through when done
+- [Progress Tracker](progress-tracker.md) – Onboarding checklist with an animated progress bar, ticks that draw themselves and auto play
 - [Image Grid](image-grid.md) – Generated images as a grid of variations – upscale, regenerate one tile, compare two, download, and alt text for every image
 
 ## Changelog

@@ -27,7 +27,11 @@ export class FunnelChart {
   @Input() set hideRates(v: TcFunnelChart["hideRates"] | "" | "true" | "false") {
     this.#el.hideRates = typeof v === "string" ? v !== "false" : v;
   }
-  /** What each rate is measured against: "previous" (the step before) or "first" */
+  /** Centred bars joined by necks ("funnel"), or a list of left-aligned pills sized to their share of the first step ("list") */
+  @Input() set layout(v: TcFunnelChart["layout"]) {
+    this.#el.layout = v;
+  }
+  /** What each rate is measured against: "previous" (the step before) or "first"; by default the step before, or the first in a list */
   @Input() set rateBase(v: TcFunnelChart["rateBase"]) {
     this.#el.rateBase = v;
   }

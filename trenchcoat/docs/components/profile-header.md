@@ -42,8 +42,8 @@ scroll sideways.
 ### When not to use
 
 - The signed-in user's own menu in an app bar – use [Profile Menu](profile-menu.md).
-- A project's summary in a grid of cards – use [Project Card](project-card.md).
-- What changed for a person since you last looked – use [Stories](stories.md).
+- A project's summary in a grid of cards – use [Work Item](work-item.md).
+- What changed for a person since you last looked – use [Digest](digest.md).
 - The people linked to this one – put [Person Links](person-links.md) under the header.
 
 ## Anatomy
@@ -439,7 +439,7 @@ reads its label and count, and the selected tab is `aria-selected`. Give a tab `
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -465,13 +465,13 @@ reads its label and count, and the selected tab is `aria-selected`. Give a tab `
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.1 ms** | the gallery demo's data, 52 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of tabs replaced |
-| First on the page | 2.5 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.1 ms | tabs: first render, 190 nodes; update 0.4 ms |
-| 1,000 items | 13 ms | tabs: first render, 1,540 nodes; update 1.9 ms |
+| First render | **0.8 ms** | the gallery demo's data, 52 DOM nodes – to layout, median of 7 |
+| Typical update | **0.1 ms** | one item of tabs replaced |
+| First on the page | 2.1 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.8 ms | tabs: first render, 190 nodes; update 0.1 ms |
+| 1,000 items | 12 ms | tabs: first render, 1,540 nodes; update 1.7 ms |
 
-1,000 items of tabs: 13 ms, 1,540 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of tabs: 12 ms, 1,540 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -511,8 +511,8 @@ reads its label and count, and the selected tab is `aria-selected`. Give a tab `
 
 - [Person Links](person-links.md) – The people linked to a person or an account – role, an ID or second line, and how strong each link is in words and bars, with a count, a "View network" action and "Show all"
 - [Profile Menu](profile-menu.md) – Account card with the signed-in user, menu actions and profile setup progress
-- [Project Card](project-card.md) – A two-line project summary that quietly unfolds on hover – a progress ring with one segment per subtask, a people filter and a status picker, all linked by hover
-- [Stories](stories.md) – Avatars for people and accounts with a gradient ring for something new – open one for a "what changed" brief: a bento grid of metric, status, note, list, image and link tiles
+- [Work Item](work-item.md) – One piece of work as a card – status in words, a note, progress, a due date marked when overdue, people, what it delivers, spent against budget, effort and a "Synced · read-only" source, the whole card opening it
+- [Digest](digest.md) – A one-minute digest of a pile of information, arranged around what the reader needs – what matters, what to do (ticked off as you go), what changed and what's safe to ignore, with a reading-time estimate and points that cite their sources
 
 ## Changelog
 

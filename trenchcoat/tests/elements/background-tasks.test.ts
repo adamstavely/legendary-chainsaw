@@ -26,6 +26,12 @@ const TASKS: BackgroundTask[] = [
   { id: "sum", label: "Summarise tickets", kind: "agent", status: "running", progress: 0.2 },
 ];
 const looks = ["standard", "clean"] as const;
+const AGENT_AXE: BackgroundTask[] = [
+  { id: "n", label: "Draft the report", agent: "Report agent", kind: "agent", status: "needs-you", started: Date.UTC(2025, 11, 31, 23) },
+  { id: "p", label: "Index the archive", status: "paused", progress: 0.3 },
+  { id: "r", label: "Check vendors", agent: "Records agent", kind: "agent", status: "running", progress: 0.4 },
+  { id: "c", label: "Classify", status: "running" },
+];
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const webkit = /AppleWebKit/.test(navigator.userAgent) && !/Chrome/.test(navigator.userAgent);
 const plain = (s: string | null | undefined) => (s ?? "").replace(/\s+/g, " ").trim();
@@ -505,6 +511,154 @@ describe("tc-background-tasks", () => {
     });
   });
 
+  describe("agent work (was Running Now)", () => {
+    const NOW = Date.UTC(2026, 10, 10, 9, 0, 0);
+    const AGENTS: BackgroundTask[] = [
+      { id: "vendors", label: "Check vendor records", agent: "Records agent", kind: "agent", status: "running", progress: 0.42, started: NOW - 6 * 60_000 },
+      { id: "draft", label: "Draft the audit report", agent: "Report agent", kind: "agent", status: "needs-you", started: NOW - 14 * 60_000 },
+      { id: "export", label: "Export log sample", agent: "Records agent", status: "done", started: NOW - 31 * 60_000, ended: NOW - 24 * 60_000 },
+      { id: "classify", label: "Classify contracts", status: "running", started: NOW - 45_000 },
+      { id: "hold", label: "Index the archive", status: "paused", progress: 0.3 },
+    ];
+    const agents = (o: { look?: string; tasks?: BackgroundTask[]; now?: number | null; pausable?: boolean; layout?: string } = {}) =>
+      fixture<TcBackgroundTasks>(
+        html`<tc-background-tasks look=${o.look ?? "standard"} layout=${o.layout ?? "indicator"} ?pausable=${o.pausable} .tasks=${o.tasks ?? AGENTS} .now=${o.now === null ? undefined : (o.now ?? NOW)}></tc-background-tasks>`,
+      );
+    const meta = (el: Element, id: string) => plain(row(el, id).querySelector(".ui-bgt__meta")!.textContent);
+
+    for (const look of looks)
+      test(`${look}: needs-you and paused sort first in their own sections; the indicator turns to attention and counts them`, async () => {
+        const el = await agents({ look });
+        expect(trigger(el).dataset.state).toBe("attention");
+        expect(trigger(el).getAttribute("aria-label")).toBe("Background tasks, 4 active (1 needs you, 1 paused, 2 running), 1 done");
+        expect(plain(trigger(el).querySelector(".ui-bgt__badge")!.textContent)).toBe("4");
+        await openPanel(el);
+        expect([...pop(el)!.querySelectorAll(".ui-bgt__label")].map((l) => plain(l.textContent))).toEqual(["Needs you 1", "Paused 1", "Running 2", "Done 1"]);
+        expect(rows(el).map((r) => r.dataset.id)).toEqual(["draft", "hold", "vendors", "classify", "export"]);
+        await expect.poll(() => document.activeElement).toBe(row(el, "draft"));
+        const icon = getComputedStyle(row(el, "draft").querySelector(".ui-bgt__icon")!).color;
+        expect(icon).not.toBe(getComputedStyle(row(el, "classify").querySelector(".ui-bgt__icon")!).color);
+      });
+
+    test("each line: the agent first, then progress or the status, and elapsed from `started` and `now`", async () => {
+      const el = await agents({ layout: "panel" });
+      expect(meta(el, "vendors")).toBe("Records agent · 42% · 6m 00s elapsed");
+      expect(meta(el, "classify")).toBe("Working… · 45s elapsed");
+      expect(meta(el, "draft")).toBe("Report agent · Needs you · 14m 00s elapsed");
+      expect(meta(el, "export")).toBe("Records agent · Done · took 7m 00s");
+      expect(meta(el, "hold")).toBe("Paused");
+    });
+
+    test("actions by status: Review on needs-you, Stop (not Cancel) on an agent's running task, Resume on paused", async () => {
+      const el = await agents({ layout: "panel" });
+      const names = (id: string) => [...row(el, id).querySelectorAll<HTMLElement>("[data-act]")].map((b) => `${b.dataset.act}:${b.getAttribute("aria-label")}`);
+      expect(names("draft")).toEqual(["review:Review Draft the audit report"]);
+      expect(names("vendors")).toEqual(["stop:Stop Check vendor records"]);
+      expect(names("classify")).toEqual(["cancel:Cancel Classify contracts"]);
+      expect(names("hold")).toEqual(["resume:Resume Index the archive"]);
+      expect(el.querySelector(".ui-bgt__pause")).toBeNull();
+    });
+
+    test("tc-task-action is cancelable; Review closes the panel unless prevented, Stop keeps it and changes nothing", async () => {
+      const el = await agents();
+      const seen: unknown[] = [];
+      el.addEventListener("tc-task-action", (e) => seen.push((({ id, action }) => ({ id, action }))((e as CustomEvent).detail)));
+      await openPanel(el);
+      actOf(el, "vendors", "stop")!.click();
+      await settle();
+      expect(el.open).toBe(true);
+      expect(el.tasks.find((t) => t.id === "vendors")!.status).toBe("running");
+      const block = (e: Event) => e.preventDefault();
+      el.addEventListener("tc-task-action", block);
+      actOf(el, "draft", "review")!.click();
+      await settle();
+      expect(el.open).toBe(true);
+      el.removeEventListener("tc-task-action", block);
+      actOf(el, "draft", "review")!.click();
+      await settle();
+      expect(el.open).toBe(false);
+      expect(seen).toEqual([{ id: "vendors", action: "stop" }, { id: "draft", action: "review" }, { id: "draft", action: "review" }]);
+    });
+
+    for (const look of looks)
+      test(`${look}: with pausable, Pause moves a running task to Paused and Resume back; focus follows; announced`, async () => {
+        const el = await agents({ look, pausable: true, layout: "panel" });
+        const actions: string[] = [];
+        el.addEventListener("tc-task-action", (e) => actions.push(`${(e as CustomEvent).detail.action}:${(e as CustomEvent).detail.id}`));
+        const pause = actOf(el, "classify", "pause")!;
+        expect(plain(pause.textContent)).toBe("Pause Classify contracts");
+        pause.click();
+        await settle();
+        expect(el.tasks.find((t) => t.id === "classify")!.status).toBe("paused");
+        expect(row(el, "classify").closest<HTMLElement>(".ui-bgt__section")!.dataset.status).toBe("paused");
+        expect(meta(el, "classify")).toBe("Paused · 45s elapsed");
+        await expect.poll(() => document.activeElement).toBe(actOf(el, "classify", "resume"));
+        expect(status(el)).toBe("Classify contracts paused");
+        actOf(el, "classify", "resume")!.click();
+        await settle();
+        expect(el.tasks.find((t) => t.id === "classify")!.status).toBe("running");
+        await expect.poll(() => document.activeElement).toBe(actOf(el, "classify", "pause"));
+        expect(actions).toEqual(["pause:classify", "resume:classify"]);
+      });
+
+    test("Pause prevented: the task keeps its status – the page owns it", async () => {
+      const el = await agents({ pausable: true, layout: "panel" });
+      el.addEventListener("tc-task-action", (e) => e.preventDefault());
+      actOf(el, "classify", "pause")!.click();
+      await settle();
+      expect(el.tasks.find((t) => t.id === "classify")!.status).toBe("running");
+    });
+
+    test("its own clock: without `now`, elapsed times count while the list shows", async () => {
+      const started = Date.now() - 65_000;
+      const el = await agents({ now: null, layout: "panel", tasks: [{ id: "a", label: "A", status: "running", progress: 0.5, started }] });
+      expect(meta(el, "a")).toMatch(/^50% · 1m 0[5-9]s elapsed$/);
+      const first = meta(el, "a");
+      await expect.poll(() => meta(el, "a"), { timeout: 4000 }).not.toBe(first);
+    });
+
+    test("announced: a task that comes to need the person; a watched one is a bell like running", async () => {
+      const el = await agents({ layout: "panel" });
+      el.notifiable = true;
+      el.tasks = AGENTS.map((t) => (t.id === "vendors" ? { ...t, status: "needs-you" as const } : t));
+      await settle();
+      expect(status(el)).toBe("Check vendor records needs you");
+      expect(row(el, "vendors").querySelector(".ui-bgt__bell")).not.toBeNull();
+      expect(row(el, "hold").querySelector(".ui-bgt__bell")).not.toBeNull();
+    });
+
+    test("the wrapper: onTaskAction returning false keeps the status; Pause otherwise flows through onTasksChange", async () => {
+      const host = document.createElement("div");
+      document.body.append(host);
+      const root = createRoot(host);
+      const calls: string[] = [];
+      let allow = false;
+      await act(async () =>
+        root.render(
+          React.createElement(BackgroundTasks, {
+            layout: "panel",
+            defaultTasks: AGENTS,
+            now: NOW,
+            pausable: true,
+            onTaskAction: (a, t) => (calls.push(`${a}:${t.id}`), allow),
+            onTasksChange: (_, c) => calls.push(`change:${c.action}:${c.task?.id}`),
+          }),
+        ),
+      );
+      await settle();
+      const el = host.querySelector<TcBackgroundTasks>("tc-background-tasks")!;
+      actOf(el, "classify", "pause")!.click();
+      await act(async () => settle());
+      expect(row(el, "classify").dataset.status).toBe("running");
+      allow = true;
+      actOf(el, "classify", "pause")!.click();
+      await act(async () => settle());
+      expect(row(el, "classify").dataset.status).toBe("paused");
+      expect(calls).toEqual(["pause:classify", "pause:classify", "change:pause:classify"]);
+      await act(async () => root.unmount());
+    });
+  });
+
   for (const theme of ["light", "dark"] as const) {
     test(`axe: no violations in either look, the indicator with its panel open and the panel inline (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style=${theme === "dark" ? "background: #0e0e10; color-scheme: dark" : ""}>
@@ -515,6 +669,9 @@ describe("tc-background-tasks", () => {
         <tc-background-tasks layout="panel" .tasks=${[]}></tc-background-tasks>
         <tc-background-tasks layout="panel" notifiable .notify=${["exp"]} .tasks=${TASKS}></tc-background-tasks>
         <tc-background-tasks layout="panel" look="clean" notifiable .notifyChannels=${["In app", "Email"]} .notifyVia=${{ exp: ["Email"] }} .notify=${["exp"]} .tasks=${TASKS}></tc-background-tasks>
+        <tc-background-tasks layout="panel" pausable .now=${Date.UTC(2026, 0, 1)} .tasks=${AGENT_AXE}></tc-background-tasks>
+        <tc-background-tasks layout="panel" look="clean" pausable .now=${Date.UTC(2026, 0, 1)} .tasks=${AGENT_AXE}></tc-background-tasks>
+        <tc-background-tasks look="clean" .tasks=${AGENT_AXE}></tc-background-tasks>
       </div>`);
       const chans = [...wrap.querySelectorAll<TcBackgroundTasks>("tc-background-tasks")][6];
       chans.querySelector<HTMLButtonElement>('.ui-bgt__row[data-id="exp"] .ui-bgt__bell')!.click();

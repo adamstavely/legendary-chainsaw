@@ -43,7 +43,7 @@ Rows can be selected, so the page can show more about one.
 ### When not to use
 
 - Each finger of a ten-print card – use [Fingerprint Card](fingerprint-card.md).
-- Steps someone works through to set something up – use [Setup Guide](setup-guide.md).
+- Steps someone works through to set something up – use [Progress Tracker](progress-tracker.md).
 - Usage against a limit – use [Usage Meter](usage-meter.md).
 - Progress through a long-running job – use [Progress Tracker](progress-tracker.md).
 
@@ -429,7 +429,7 @@ meters are hidden; the words read.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -452,13 +452,13 @@ meters are hidden; the words read.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.2 ms** | the gallery demo's data, 181 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of modalities replaced |
-| First on the page | 16 ms | default properties; includes adding its CSS to the document |
-| 100 items | 6.3 ms | modalities: first render, 2,219 nodes; update 0.7 ms |
-| 1,000 items | 61 ms | modalities: first render, 21,886 nodes; update 6.7 ms |
+| First render | **2.8 ms** | the gallery demo's data, 181 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of modalities replaced |
+| First on the page | 17 ms | default properties; includes adding its CSS to the document |
+| 100 items | 17 ms | modalities: first render, 2,219 nodes; update 1.5 ms |
+| 1,000 items | 84 ms | modalities: first render, 21,886 nodes; update 6.7 ms |
 
-1,000 items of modalities: 61 ms. It renders every item, so a first render passes 50 ms (a long task) at about 820 items – page or filter longer lists.
+1,000 items of modalities: 84 ms. It renders every item, so a first render passes 50 ms (a long task) at about 590 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -497,9 +497,8 @@ meters are hidden; the words read.
 ## Related
 
 - [Fingerprint Card](fingerprint-card.md) – A ten-print card – each finger's print and status in ANSI/NIST positions, captured with its NFIQ quality, poor, not captured, unable to print or bandaged, and a finger's detail
-- [Setup Guide](setup-guide.md) – Onboarding panel with a progress bar and collapsible task groups that strike through when done
-- [Usage Meter](usage-meter.md) – Plan usage and AI credits – a stacked credits meter by category, daily sparkline, limits and a button that speaks up near the limit
 - [Progress Tracker](progress-tracker.md) – Onboarding checklist with an animated progress bar, ticks that draw themselves and auto play
+- [Usage Meter](usage-meter.md) – Plan usage and AI credits – a stacked credits meter by category, daily sparkline, limits and a button that speaks up near the limit
 
 ## Changelog
 

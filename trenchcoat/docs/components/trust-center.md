@@ -48,7 +48,7 @@ may give a certification its own image.
 - Your organisation's own data-handling rules – use [Data handling policy](data-handling-policy.md).
 - Checking that a signed evidence package is genuine – use [Attestation Check](attestation-check.md).
 - Agreeing to terms before using a product – use [Terms Dialog](terms-dialog.md).
-- A person's identity or record documents – use [Document List](document-list.md).
+- A person's identity or record documents – use [Record List](record-list.md).
 
 ## Anatomy
 
@@ -456,7 +456,7 @@ headings, controlling their answers. Requesting access is confirmed in a polite 
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -482,13 +482,13 @@ headings, controlling their answers. Requesting access is confirmed in a polite 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.6 ms** | the gallery demo's data, 203 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of certifications replaced |
-| First on the page | 15 ms | default properties; includes adding its CSS to the document |
-| 100 items | 5.5 ms | certifications: first render, 1,475 nodes; update 0.6 ms |
-| 1,000 items | 46 ms | certifications: first render, 13,400 nodes; update 4.8 ms |
+| First render | **1.3 ms** | the gallery demo's data, 203 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of certifications replaced |
+| First on the page | 7.8 ms | default properties; includes adding its CSS to the document |
+| 100 items | 5.3 ms | certifications: first render, 1,475 nodes; update 0.7 ms |
+| 1,000 items | 45 ms | certifications: first render, 13,400 nodes; update 4.8 ms |
 
-1,000 items of certifications: 46 ms, 13,400 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of certifications: 45 ms, 13,400 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -529,4 +529,4 @@ headings, controlling their answers. Requesting access is confirmed in a polite 
 - [Data handling policy](data-handling-policy.md) – Organization data handling as a lifecycle – retention, logs and redaction, memory, training, deletion – led by the effective policy, with locked stages and deletion requests
 - [Attestation Check](attestation-check.md) – Verify a signed evidence package by its hash or file – signature, chain integrity and what it covers, checked locally
 - [Terms Dialog](terms-dialog.md) – Agreeing to terms in a modal designed for reading – version and date, a jump list, what changed since you last agreed, required and optional consents, and Accept that says why it waits
-- [Document List](document-list.md) – Identity and record documents at a glance – type, country, masked numbers shown one at a time, expiry and a status each (Verified, Expired, Flagged, Fraudulent or your own), counted in the header, with View per row
+- [Record List](record-list.md) – The records on file for a person or a company – accounts, assets, documents, contact points, places or a watchlist – with identifiers masked until shown one at a time, statuses in words, groups, stats, filters and selection

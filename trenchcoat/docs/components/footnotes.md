@@ -312,7 +312,7 @@ notes there's no region to land on.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -337,10 +337,10 @@ notes there's no region to land on.
 | Measure | Time | Details |
 | --- | --- | --- |
 | First render | **0.6 ms** | the gallery demo's data, 22 DOM nodes – to layout, median of 7 |
-| Typical update | **0.1 ms** | one item of notes replaced |
-| First on the page | 4.5 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.4 ms | notes: first render, 262 nodes; update 0.2 ms |
-| 1,000 items | 17 ms | notes: first render, 2,512 nodes; update 1.5 ms |
+| Typical update | **0.2 ms** | one item of notes replaced |
+| First on the page | 1.1 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.5 ms | notes: first render, 262 nodes; update 0.1 ms |
+| 1,000 items | 17 ms | notes: first render, 2,512 nodes; update 1.7 ms |
 
 1,000 items of notes: 17 ms, 2,512 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
@@ -378,7 +378,6 @@ notes there's no region to land on.
 ## Related
 
 - [Guardrail Notice](guardrail-notice.md) – When a policy blocks, redacts or rewrites content – which policy, why, what changed with personal data masked, and a way to ask for review
-- [Metrics Dashboard](../blocks/metrics-dashboard.md) – Sales overview – KPI cards pick the metric, one chart switches between dotted line and bars, with top products and channels (uses `button`, `segmented-control`)
 - [Bar Chart](bar-chart.md) – Values by category as bars – grouped, stacked or stacked to 100%, upright or lying down – the highest one emphasised, values at the bars' ends, bars that grow in and glide when the data changes, and a table view
 - [Citation Sections](citation-sections.md) – Where a work is cited – a donut of citing sections (Intro, Methods, Results, Discussion, Other) shaded darkest first, a legend with letter chips and counts, and the section under the pointer or focus with its share
 

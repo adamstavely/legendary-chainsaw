@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "@adamstavely/trenchcoat/generative/schemas/tc-line-chart.json",
   "title": "tc-line-chart",
-  "description": "Values over time or along x as lines – one emphasised or each in its own ink – with names at their ends, reference\nlines, the nearest point read across series, and a table view.",
+  "description": "Values over time or along x as lines or filled areas – overlapping, stacked, stacked to 100% or as a streamgraph –\none emphasised or each in its own ink, with names at their ends, reference lines, the nearest point read across\nseries, and a table view.",
   "type": "object",
   "properties": {
     "dots": {
@@ -15,11 +15,38 @@
           "const": "auto"
         }
       ],
-      "description": "Marks the points: always, never, or \"auto\" – when there are 16 or fewer"
+      "description": "Marks the points of lines: always, never, or \"auto\" – when there are 16 or fewer"
     },
-    "area": {
+    "fill": {
+      "type": "string",
+      "enum": [
+        "area",
+        "none",
+        "under"
+      ],
+      "description": "\"none\" draws lines; \"under\" a soft fill under the emphasised line; \"area\" fills every series (several stack unless `stack=\"none\"`)"
+    },
+    "stack": {
+      "type": "string",
+      "enum": [
+        "none",
+        "percent",
+        "stacked",
+        "stream"
+      ],
+      "description": "\"none\" overlaps the series, \"stacked\" piles them up, \"percent\" stacks them to 100%, \"stream\" makes a streamgraph round a moving centre; any stack fills them. By default stacked when `fill=\"area\"` and there are several, else none"
+    },
+    "offset": {
+      "type": "string",
+      "enum": [
+        "silhouette",
+        "wiggle"
+      ],
+      "description": "A streamgraph's centre (`stack=\"stream\"`): \"wiggle\" keeps the layers from swaying; \"silhouette\" centres them on a straight line"
+    },
+    "reorder": {
       "type": "boolean",
-      "description": "A soft fill under the emphasised line"
+      "description": "Reorders a streamgraph's layers inside-out (early peaks in the middle); `reorder=\"false\"` keeps the data's order"
     },
     "x": {
       "type": "string",
@@ -93,7 +120,7 @@
     "referenceLines": {
       "type": "array",
       "items": {
-        "$ref": "#/definitions/XYReferenceLine"
+        "$ref": "#/definitions/ReferenceLine"
       },
       "description": "Dashed horizontal lines, with an optional label: a target, a limit"
     },
@@ -339,7 +366,7 @@
       "type": "string",
       "description": "A field name (dot paths allowed) or a function"
     },
-    "XYReferenceLine": {
+    "ReferenceLine": {
       "type": "object",
       "properties": {
         "y": {
@@ -352,7 +379,8 @@
       "required": [
         "y"
       ],
-      "additionalProperties": false
+      "additionalProperties": false,
+      "description": "A dashed line at a value, with an optional label: { y: 40, label: \"Goal\" }"
     },
     "Row": {
       "type": "object",

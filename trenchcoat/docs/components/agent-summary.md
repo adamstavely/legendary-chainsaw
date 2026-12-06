@@ -331,7 +331,7 @@ The chart is drawn for the eye and hidden from screen readers; its caption says 
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -355,10 +355,10 @@ The chart is drawn for the eye and hidden from screen readers; its caption says 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.6 ms** | the gallery demo's data, 173 DOM nodes – to layout, median of 7 |
+| First render | **1.5 ms** | the gallery demo's data, 173 DOM nodes – to layout, median of 7 |
 | Typical update | **0.7 ms** | one item of days replaced |
-| First on the page | 9.3 ms | default properties; includes adding its CSS to the document |
-| 100 items | 4.3 ms | days: first render, 689 nodes; update 2.6 ms |
+| First on the page | 9.4 ms | default properties; includes adding its CSS to the document |
+| 100 items | 4.2 ms | days: first render, 689 nodes; update 2.5 ms |
 | 1,000 items | 31 ms | days: first render, 6,089 nodes; update 23 ms |
 
 1,000 items of days: 31 ms, 6,089 nodes. It renders every item – past a few thousand, page through them or use a windowed list.

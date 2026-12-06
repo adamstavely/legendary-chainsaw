@@ -9,7 +9,7 @@
 A matrix of rows by columns shaded by value – sequential or diverging, binned or continuous – with a legend, the highest and lowest cells, a tooltip per cell, an optional crosshair, selection and a table view
 
 - **Element:** `<tc-heatmap>`
-- **Size:** 12.8 KB gzip · 42.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.3 KB gzip · 48.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -40,16 +40,23 @@ width, as ztd-charts does (MIT, © 2026 Junhan2). The interaction layer stays on
 crosshair, selection and the Table view work as before, but only the focused cell is an element, the row and column
 labels thin out to what fits, and `show-values` is off because the cells are too small to write in.
 
+`layout="clock"` draws each row as a clock instead – for when in the day something happens. The 24 columns are the
+hours from midnight on two rings of twelve segments, the inner ring AM and the outer PM, with 12 at the top so the
+3 PM segment sits where 3 is on a clock face. Each segment is shaded as its cell would be, on the same scale; an hour
+with no data is outlined. The middle of a clock shows the row's name – the day – or the hour under the pointer or focus
+and its value. It is the same grid underneath: the same keys, selection, events, legend, summary and Table view.
+
 ### When to use
 
 - Patterns across two dimensions: busy hours in the week, hot spots by region and service.
 - Comparing many cells at once, where the shape matters more than any one number.
 - A change or difference against a baseline – with the diverging scale.
+- When in the day something happens, day by day – with `layout="clock"`, a row per day and a column per hour.
 
 ### When not to use
 
-- A year of activity by day – use [Activity Calendar](activity-calendar.md).
-- When in the day something happens, as a ring – use [Activity Clock](activity-clock.md).
+- An amount per day over months or years – use [Calendar Heatmap](calendar-heatmap.md).
+- What each hour of a day was spent on, rather than how much happened – use [Day Rhythm](day-rhythm.md).
 - Which checks cover which parts, with a status per cell – use [Coverage Matrix](coverage-matrix.md).
 - Exact values people will sort, filter and compare row by row – use [Data Table](data-table.md).
 
@@ -67,6 +74,7 @@ labels thin out to what fits, and `show-values` is off because the cells are too
 8. **Legend** `.ui-heat__legend` – the scale's ends and its shades, and no data when some cells have none
 9. **Data table** `.ui-heat__table` – the table view
 10. **Plot** `.ui-heat__plot` – canvas mode: the painted cells under the focused cell `.ui-heat__vcell` and the
+11. **Clock** `.ui-heat__clock` – `layout="clock"`: a row's clock in the grid `.ui-heat__clocks`, its hours the
 
 ## Looks
 
@@ -122,6 +130,12 @@ export function InstrumentUse({ values }: { values: (number | null)[][] }) {
       onSelectedChange={setSelected}
     />
   );
+}
+
+/** When in the day the bench is busy: a clock per day, the inner ring AM and the outer PM */
+export function BenchHours({ days, minutes }: { days: string[]; minutes: (number | null)[][] }) {
+  const hours = Array.from({ length: 24 }, (_, h) => `${h % 12 || 12} ${h < 12 ? "AM" : "PM"}`);
+  return <Heatmap title="Bench use" unit="min" layout="clock" rows={days} columns={hours} values={minutes} legendLabels={["Less", "More"]} />;
 }
 ```
 
@@ -216,6 +230,7 @@ export class HeatmapExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for numbers, e.g. "de"; by default the browser's |
 | `legendLabels` | – | `[string, string] \| undefined` | `undefined` | Words at the two ends of the legend, low then high, e.g. ["Fewer", "More"]; by default the end values |
 | `canvasThreshold` | `canvas-threshold` | `number` | `2500` | Above this many cells (rows × columns) they're painted on a canvas; the focused cell stays in the DOM |
+| `layout` | `layout` | `HeatmapLayout` | `"grid"` | "grid", or "clock": a clock per row, its 24 columns the hours on an AM and a PM ring |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
@@ -241,9 +256,9 @@ export class HeatmapExample {
 | `--tc-heat-gap` | `2px` | both |
 | `--tc-heat-bg` | `var(--tc-surface-raised)` | standard, clean |
 
-#### Design tokens it reads (50)
+#### Design tokens it reads (49)
 
-`--tc-border-default`, `--tc-border-strong`, `--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-chart-1`, `--tc-chart-3`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-ease-out`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-focus-outline`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-font-weight-strong`, `--tc-heat-min`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-radius-2xs`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-surface-inverse`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-on-inverse`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tooltip-bg`, `--tc-tooltip-fg`, `--tc-tooltip-font-size`, `--tc-tooltip-px`, `--tc-tooltip-py`, `--tc-tooltip-radius`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-border-default`, `--tc-border-strong`, `--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-chart-1`, `--tc-chart-3`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-ease-out`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-focus-outline`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-font-weight-strong`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-radius-2xs`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-surface-inverse`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-on-inverse`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tooltip-bg`, `--tc-tooltip-fg`, `--tc-tooltip-font-size`, `--tc-tooltip-px`, `--tc-tooltip-py`, `--tc-tooltip-radius`, `--tc-tray-inset`, `--tc-tray-radius`
 
 ## Frameworks
 
@@ -270,7 +285,7 @@ export class HeatmapExample {
 | `selected` | `el.selected = …;` | `<… selected={…} />` | `<tc-heatmap :selected="…">` | `<tc-heatmap [selected]="…">` | `<tc-heatmap {selected}>` |
 | `legendLabels` | `el.legendLabels = …;` | `<… legendLabels={…} />` | `<tc-heatmap :legendLabels="…">` | `<tc-heatmap [legendLabels]="…">` | `<tc-heatmap {legendLabels}>` |
 
-*Also attributes: `heading`, `description`, `scale`, `midpoint`, `steps`, `min`, `max`, `unit` and 7 more – see the API table.*
+*Also attributes: `heading`, `description`, `scale`, `midpoint`, `steps`, `min`, `max`, `unit` and 8 more – see the API table.*
 
 ### Events
 
@@ -430,7 +445,8 @@ The chart is one tab stop, on the selected cell or else the first; inside it the
 | Escape | Clears the selection, or hides the tooltip |
 | Tab | Leaves the chart |
 
-A cell moved to off the edge of the scrolling area scrolls into view. Canvas mode keeps the same keys.
+A cell moved to off the edge of the scrolling area scrolls into view. Canvas mode keeps the same keys. In
+`layout="clock"` ↑ / ↓ move a day and ← / → an hour, and Page Up / Page Down swap between the same hour AM and PM.
 
 ### Screen readers
 
@@ -440,6 +456,9 @@ column headers; each cell reads “Wed · 14:00: 96%”, or “No data”, and t
 is confirmed politely, “Selected Wed · 14:00: 96%”. The Table button is a toggle (`aria-pressed`), and the table view
 is a plain data table captioned by the heading. With `legendLabels` the legend's ends read as the word and the value,
 “Fewer (0%)”.
+
+In `layout="clock"` the grid's rows are the clocks, each named by its row's label, and each segment is a gridcell read
+as “Mon 2 · 3 PM: 42 min”; the drawn ring labels and the middle are hidden, since the cells say the same.
 
 In canvas mode the grid holds only the focused cell, with `aria-rowcount` and `aria-colcount` for the whole matrix and
 `aria-rowindex` / `aria-colindex` for where the cell is, and that cell's row and column headers; it reads the same
@@ -470,7 +489,9 @@ In canvas mode the grid holds only the focused cell, with `aria-rowcount` and `a
 | light-dark() | 123 | 120 | 17.5 | 17.5 | tokens.css | Every colour token is a light / dark pair; without it no colour token resolves. |
 | color-mix() | 111 | 113 | 16.2 | 16.2 | itself, tokens.css | Tints and washes mixed from the tokens. |
 | Container size queries | 105 | 110 | 16 | 16 | itself | Components adapt to the width they're given, not the window's. |
-| :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit | Focus rings for keyboard users. |
+| :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit, internal/heatmap-layouts | Focus rings for keyboard users. |
+| aspect-ratio | 88 | 89 | 15 | 15 | internal/heatmap-layouts | – |
+| inset | 87 | 66 | 14.1 | 14.1 | internal/heatmap-layouts | – |
 | translate, scale and rotate properties | 104 | 72 | 14.1 | 14.1 | itself | – |
 | :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | itself | – |
@@ -483,18 +504,19 @@ In canvas mode the grid holds only the focused cell, with `aria-rowcount` and `a
 | --- | --- | --- | --- | --- | --- | --- |
 | scrollbar-width | 121 | 64 | 18.2 | 18.2 | itself | Scrollbars keep the browser's default width. |
 | adoptedStyleSheets | 73 (Edge 79) | 101 | 16.4 | 16.4 | internal/styles | Each element type's CSS goes into one &lt;style> element in &lt;head> instead – it looks and works the same. |
-| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | itself, internal/card-head, internal/kit, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
+| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | itself, internal/card-head, internal/kit, internal/heatmap-layouts, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 32.4 KB | 9.7 KB |
-| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
+| **This component alone** | 31.3 KB | 9.7 KB |
+| Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
+| `internal/heatmap-layouts` · Shared Trenchcoat code | 6.8 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
 | `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
@@ -503,8 +525,8 @@ In canvas mode the grid holds only the focused cell, with `aria-rowcount` and `a
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **42.4 KB** | **12.8 KB** |
-| With Lit – the first component on a page | 62.1 KB | 19.2 KB |
+| **Added to a page that already has Lit** | **48.0 KB** | **14.3 KB** |
+| With Lit – the first component on a page | 69.7 KB | 21.5 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -512,10 +534,10 @@ In canvas mode the grid holds only the focused cell, with `aria-rowcount` and `a
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **4.7 ms** | the gallery demo's data, 251 DOM nodes – to layout, median of 7 |
-| Typical update | **2.1 ms** | one item of columns replaced |
-| First on the page | 16 ms | default properties; includes adding its CSS to the document |
-| 100 items | 11 ms | columns: first render, 1,659 nodes; update 2.5 ms |
+| First render | **2.6 ms** | the gallery demo's data, 251 DOM nodes – to layout, median of 7 |
+| Typical update | **1.1 ms** | one item of columns replaced |
+| First on the page | 8.0 ms | default properties; includes adding its CSS to the document |
+| 100 items | 9.9 ms | columns: first render, 1,659 nodes; update 2.3 ms |
 | 1,000 items | 2.6 ms | columns: first render, 155 nodes; update 0.5 ms |
 
 1,000 items of columns: 2.6 ms, 155 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
@@ -539,6 +561,8 @@ In canvas mode the grid holds only the focused cell, with `aria-rowcount` and `a
 - Set `unit` or `format` so the tooltip, legend and summary read as values.
 - Use null for a cell you have no data for: it's hatched and read as “No data”, not as zero.
 - For a change, use `scale="diverging"` with `midpoint` at no change (usually 0), and `min` / `max` equal either side.
+- For `layout="clock"`, give exactly 24 columns, the hours from midnight, named as people say them (“3 PM”), and a
+  row per day; the row's label sits in the middle of its clock, so keep it to a few characters (“Tue 3”).
 - Legend words are short and plain – “Fewer” / “More”, “Quieter” / “Busier” – low first.
 
 ## Do and don't
@@ -558,8 +582,8 @@ In canvas mode the grid holds only the focused cell, with `aria-rowcount` and `a
 
 ## Related
 
-- [Activity Calendar](activity-calendar.md) – A year of activity at a glance – a square per day in a column per week, shaded by how much happened, with month and weekday names, the total, and any day's value on hover or focus
-- [Activity Clock](activity-clock.md) – When activity happens, a clock per day – an AM ring and a PM ring of hour segments shaded by how busy each hour was, the weekday and date in the middle, and any hour's value there on hover or focus
+- [Calendar Heatmap](calendar-heatmap.md) – An amount per day on a grid of weeks, each day shaded from light to the full accent, the busiest outlined, a year per row over several years, a scale legend, weeks that fade in, a canvas for long ranges, and a table view
+- [Day Rhythm](day-rhythm.md) – A typical day as a strip of blocks by kind of place or activity – Home, Work, Transit – one row per kind of day, with hour ticks, a now marker, a legend and the block under the pointer named in full
 - [Coverage Matrix](coverage-matrix.md) – Which checks cover which parts – covered, partial and gaps across a grid, with totals and each cell's detail
 - [Data Table](data-table.md) – Spreadsheet-style table: select cells and ranges, edit in place, copy and paste, undo and sort
 

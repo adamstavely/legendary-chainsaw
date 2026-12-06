@@ -45,7 +45,7 @@ data changes the bars re-sort and glide. `keep-order` keeps the rows' order, and
 
 - Comparing categories with no whole to share – use [Bar Chart](bar-chart.md).
 - Explaining how a total moved from a start to an end – use [Waterfall Chart](waterfall-chart.md).
-- A share of a whole with a handful of parts – use [Donut Chart](donut-chart.md).
+- A share of a whole with a handful of parts – use [Pie Chart](pie-chart.md).
 
 ## Anatomy
 
@@ -464,7 +464,7 @@ No slots: everything it shows comes from its properties.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -502,19 +502,19 @@ No slots: everything it shows comes from its properties.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.6 ms** | the gallery demo's data, 56 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of data replaced |
-| First on the page | 9.5 ms | default properties; includes adding its CSS to the document |
-| 100 items | 4.6 ms | data: first render, 217 nodes; update 1.1 ms |
-| 1,000 items | 8.3 ms | data: first render, 217 nodes; update 3.9 ms |
+| First render | **0.6 ms** | the gallery demo's data, 56 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of data replaced |
+| First on the page | 8.7 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.9 ms | data: first render, 217 nodes; update 0.4 ms |
+| 1,000 items | 3.3 ms | data: first render, 217 nodes; update 1.7 ms |
 
-1,000 items of data: 8.3 ms, 217 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of data: 3.3 ms, 217 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 
-- At rest with the demo's data: **59 frames/s** on screen, **nothing** scrolled away, **nothing** under reduced motion (measured).
+- At rest with the demo's data: **58 frames/s** on screen, **nothing** scrolled away, **nothing** under reduced motion (measured).
 - Animation frames: `requestAnimationFrame` (internal/chart/motion – subscribeTick), `requestAnimationFrame` (internal/chart/motion – loop), `requestAnimationFrame, cancelled` (internal/popover – PopoverController).
 - Timers: `setTimeout` (internal/popover – PopoverController), `setTimeout` (internal/csv – saveText).
 - Stops or pauses off screen and under reduced motion.
@@ -547,7 +547,7 @@ No slots: everything it shows comes from its properties.
 - [Bar Chart](bar-chart.md) – Values by category as bars – grouped, stacked or stacked to 100%, upright or lying down – the highest one emphasised, values at the bars' ends, bars that grow in and glide when the data changes, and a table view
 - [Waterfall Chart](waterfall-chart.md) – How a starting figure becomes an ending one – steps up and down bridged by dashed connectors, totals on the baseline, rises and falls in the status inks with a legend, signed changes beside each bar and a table view
 - [Breakdown Chart](breakdown-chart.md) – Stacked bar chart with measure, slice and segment pickers, a hover breakdown and a linked table
-- [Donut Chart](donut-chart.md) – Shares of a whole round a hole holding the total, with a legend of every slice and its share beside or under it, slices that sweep round and a total that counts up
+- [Pie Chart](pie-chart.md) – A few shares of a whole as slices, each in its own ink or one emphasised, the shares written beside them and the pointed-at slice lifting out
 
 ## Changelog
 

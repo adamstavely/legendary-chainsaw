@@ -9,7 +9,7 @@
 What must pass before something is released – a summary card that opens a dialog with the checks as a progress tracker, sign-offs to give, and each blocker linked (uses `@adamstavely/trenchcoat/react`: `dialog`, `progress-tracker`, `button`)
 
 - **Element:** `<tc-publish-readiness>`
-- **Size:** 21.8 KB gzip · 84.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 25.2 KB gzip · 97.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -433,14 +433,15 @@ off”). Blocker links read the blocker and where it is.
 
 | Feature | Chrome / Edge | Firefox | Safari | iOS | Used in | Why |
 | --- | --- | --- | --- | --- | --- | --- |
-| light-dark() | 123 | 120 | 17.5 | 17.5 | progress-tracker, tokens.css | Every colour token is a light / dark pair; without it no colour token resolves. |
+| light-dark() | 123 | 120 | 17.5 | 17.5 | internal/progress-css, tokens.css | Every colour token is a light / dark pair; without it no colour token resolves. |
 | color-mix() | 111 | 113 | 16.2 | 16.2 | button, internal/settings, tokens.css | Tints and washes mixed from the tokens. |
-| Container size queries | 105 | 110 | 16 | 16 | itself, progress-tracker | Components adapt to the width they're given, not the window's. |
-| :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, button, internal/kit, internal/settings, progress-tracker | Focus rings for keyboard users. |
+| Container size queries | 105 | 110 | 16 | 16 | itself, internal/progress-css | Components adapt to the width they're given, not the window's. |
+| inert | 102 | 112 | 15.5 | 15.5 | progress-tracker, internal/controllers, internal/progress-steps | Closed and leaving parts are out of the tab order and hidden from screen readers. |
+| :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, button, internal/kit, internal/settings, internal/progress-css, internal/progress-steps | Focus rings for keyboard users. |
 | :has() | 105 | 121 | 15.4 | 15.4 | button, dialog | Layout and state that depend on what's inside a part (an icon present, a focused field). |
 | &lt;dialog> and showModal() | 37 (Edge 79) | 98 | 15.4 | 15.4 | dialog, internal/modal | Modals trap focus, close on Escape and sit in the top layer. |
-| inset | 87 | 66 | 14.1 | 14.1 | button, dialog, progress-tracker | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | button, internal/base, dialog, internal/settings, progress-tracker, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| inset | 87 | 66 | 14.1 | 14.1 | button, dialog, internal/progress-css | – |
+| :is() and :where() | 88 | 78 | 14 | 14 | button, internal/base, dialog, internal/settings, internal/progress-css, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | button | – |
 | IntersectionObserver | 51 (Edge 15) | 55 | 12.1 | 12.2 | internal/controllers | – |
 | CSS masks (with the -webkit- prefix) | Any (Edge 79) | 53 | 4 | 3.2 | button | – |
@@ -452,11 +453,11 @@ off”). Blocker links read the blocker and where it is.
 | Feature | Chrome / Edge | Firefox | Safari | iOS | Used in | Without it |
 | --- | --- | --- | --- | --- | --- | --- |
 | adoptedStyleSheets | 73 (Edge 79) | 101 | 16.4 | 16.4 | internal/styles | Each element type's CSS goes into one &lt;style> element in &lt;head> instead – it looks and works the same. |
-| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | itself, internal/card-head, internal/kit, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
+| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | itself, internal/card-head, internal/kit, internal/progress-steps, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -464,21 +465,23 @@ off”). Blocker links read the blocker and where it is.
 | --- | --- | --- |
 | **This piece alone** | 17.5 KB | 6.1 KB |
 | Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
-| `internal/settings` · Shared Trenchcoat code | 14.3 KB | – |
+| `internal/settings` · Shared Trenchcoat code | 14.5 KB | – |
+| `internal/progress-css` · Shared Trenchcoat code | 13.8 KB | – |
+| `internal/progress-steps` · Shared Trenchcoat code | 9.1 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/controllers` · Shared Trenchcoat code | 3.0 KB | – |
 | `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
-| `internal/controllers` · Shared Trenchcoat code | 1.9 KB | – |
 | `internal/modal` · Shared Trenchcoat code | 1.5 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| [progress-tracker](../components/progress-tracker.md) · Element it renders | 20.8 KB | – |
 | [button](../components/button.md) · Element it renders | 12.7 KB | – |
+| [progress-tracker](../components/progress-tracker.md) · Element it renders | 9.4 KB | – |
 | [dialog](../components/dialog.md) · Element it renders | 5.4 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **84.1 KB** | **21.9 KB** |
-| With Lit – the first component on a page | 106.2 KB | 29.3 KB |
+| **Added to a page that already has Lit** | **97.0 KB** | **25.2 KB** |
+| With Lit – the first component on a page | 119.0 KB | 32.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -486,9 +489,9 @@ off”). Blocker links read the blocker and where it is.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.5 ms** | default properties, 57 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | re-render with the same data |
-| First on the page | 24 ms | default properties; includes adding its CSS to the document |
+| First render | **1.1 ms** | default properties, 57 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | re-render with the same data |
+| First on the page | 12 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -499,7 +502,7 @@ off”). Blocker links read the blocker and where it is.
 - Timers: `setTimeout` (progress-tracker).
 - 4 infinite CSS animations.
 - Stops or pauses off screen, in a hidden tab and under reduced motion.
-- Observers: `ResizeObserver` (button), `MutationObserver` (button), `MutationObserver` (internal/base – TcElement), `MutationObserver` (internal/controllers – AriaForwardController), `IntersectionObserver` (internal/controllers – OffScreenController), `IntersectionObserver` (internal/controllers – OnScreenController).
+- Observers: `ResizeObserver` (button), `MutationObserver` (button), `MutationObserver` (internal/base – TcElement), `MutationObserver` (internal/controllers – AriaForwardController), `IntersectionObserver` (internal/controllers – OffScreenController), `MutationObserver` (internal/controllers – FocusRescueController), `IntersectionObserver` (internal/controllers – OnScreenController).
 - Listens on the page: `document visibilitychange` (internal/controllers – OnScreenController).
 - Doesn't read the clock.
 

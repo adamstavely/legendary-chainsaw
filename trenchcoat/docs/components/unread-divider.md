@@ -46,7 +46,7 @@ where it is while the reader is in the thread: it marks where "new" began on thi
 
 - While the reader is still in the thread and scrolled up: Collaboration Stream's "New messages" pill takes them down
   to what just arrived – use [Collaboration Stream](collaboration-stream.md).
-- Showing which chats have something unread: use the unread dots in [Session List](session-list.md) or [Session Tabs](session-tabs.md).
+- Showing which chats have something unread: use the unread dots in [Chat History](chat-history.md) or [Session Tabs](session-tabs.md).
 - A list of alerts with read state: use [Notifications](notifications.md).
 
 ## Anatomy
@@ -346,23 +346,23 @@ with the first unread message. The waves are hidden.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 10.8 KB | 4.3 KB |
-| Lit · the library every element is built on, the parts it uses | 18.5 KB | – |
+| **This component alone** | 11.2 KB | 4.5 KB |
+| Lit · the library every element is built on, the parts it uses | 18.8 KB | – |
 | `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.3 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **26.6 KB** | **9.3 KB** |
-| With Lit – the first component on a page | 46.2 KB | 15.6 KB |
+| **Added to a page that already has Lit** | **28.6 KB** | **9.9 KB** |
+| With Lit – the first component on a page | 48.4 KB | 16.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -370,9 +370,9 @@ with the first unread message. The waves are hidden.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.3 ms** | the gallery demo's data, 14 DOM nodes – to layout, median of 7 |
-| Typical update | **0.1 ms** | re-render with the same data |
-| First on the page | 13 ms | default properties; includes adding its CSS to the document |
+| First render | **0.2 ms** | the gallery demo's data, 14 DOM nodes – to layout, median of 7 |
+| Typical update | **0.0 ms** | re-render with the same data |
+| First on the page | 7.3 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -412,7 +412,7 @@ with the first unread message. The waves are hidden.
 
 - [Collaboration Stream](collaboration-stream.md) – What agents say to each other in a run, as a quiet chat – who to whom on every message, handoffs as slim rows, questions for you with an answer box, files that preview, details with tool calls, filter tabs and an @-composer
 - [Multiplayer Thread](multiplayer-thread.md) – One chat thread shared by several people and one model – grouped messages with names, joins and leaves, who's here and typing, @-mentions, a switch for whether the model answers every message or only when mentioned, and "Replying to" on its answers
-- [Session List](session-list.md) – sessions in a sidebar, pinned first and grouped by project or status, with status, unread dot, branch, time, Pin and Archive.
+- [Chat History](chat-history.md) – Your conversations, grouped by date – search, pin, folders, rename and delete with undo, smooth with thousands of chats
 - [Notifications](notifications.md) – The notification center – a bell with an unread badge that opens a panel of notifications grouped by day, with tabs, read state, inline actions, Mark all as read and Load more
 
 ## Changelog

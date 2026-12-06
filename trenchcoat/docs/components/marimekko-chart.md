@@ -44,7 +44,7 @@ changes. Ported from ztd-charts (MIT).
 ### When not to use
 
 - Only the mix matters, not the columns' sizes – use [Bar Chart](bar-chart.md) with `layout="percent"`.
-- The make-up changing over time – use [Area Chart](area-chart.md).
+- The make-up changing over time – use [Line Chart](line-chart.md).
 - One split of a whole – use [Waffle Chart](waffle-chart.md).
 
 ## Anatomy
@@ -544,7 +544,7 @@ What it renders doesn't grow with data (tested to 1,000 items).
 ## Related
 
 - [Bar Chart](bar-chart.md) – Values by category as bars – grouped, stacked or stacked to 100%, upright or lying down – the highest one emphasised, values at the bars' ends, bars that grow in and glide when the data changes, and a table view
-- [Area Chart](area-chart.md) – Totals and their make-up over time as filled areas – stacked, stacked to 100% or overlapping – with names at their ends, the nearest month read across every series, and a table view
+- [Line Chart](line-chart.md) – Values over time as lines – one emphasised against quiet others or each in its own ink – with names at their ends, reference lines and the nearest point read across every series
 - [Waffle Chart](waffle-chart.md) – Shares of a whole as a grid of 100 cells, one category emphasised with its share written large beside it, the rest in the chart inks with a legend, cells that pop in one by one and a share that counts up, and a table view
 - [Funnel Chart](funnel-chart.md) – How many are left at each step of a process as centred bars narrowing down the page, joined by curved necks, each step's rate against the one before or the first, the biggest drop emphasised, and a table view
 - [Breakdown Chart](breakdown-chart.md) – Stacked bar chart with measure, slice and segment pickers, a hover breakdown and a linked table

@@ -1,7 +1,7 @@
 ---
 pattern: listbox
 status: new
-related: team-flag-picker, share-panel, file-details, access-review
+related: team-flag-picker, share-panel, file-details, access-grants
 ---
 
 ## Overview

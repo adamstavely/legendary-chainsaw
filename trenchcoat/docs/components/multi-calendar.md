@@ -48,7 +48,7 @@ two of their own calendars, both events are marked as a conflict, which no singl
 ### When not to use
 
 - An empty state that invites someone to connect their first calendar – use [Empty Calendar](../illustrations/empty-calendar.md).
-- How much happened each day over a year – use [Activity Calendar](activity-calendar.md).
+- How much happened each day over a year – use [Calendar Heatmap](calendar-heatmap.md).
 - Picking a date range for a filter or a report – use [Date Range Picker](date-range-picker.md).
 - One trip's flights, hotels and meetings in order – use [Travel Itinerary](travel-itinerary.md).
 
@@ -534,7 +534,7 @@ reason, such as "This calendar is read-only: Audit Summit (iCal feed)".
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -562,13 +562,13 @@ reason, such as "This calendar is read-only: Audit Summit (iCal feed)".
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **8.5 ms** | the gallery demo's data, 1,368 DOM nodes – to layout, median of 7 |
-| Typical update | **1.4 ms** | one item of events replaced |
-| First on the page | 28 ms | default properties; includes adding its CSS to the document |
-| 100 items | 16 ms | events: first render, 2,008 nodes; update 1.7 ms |
-| 1,000 items | 84 ms | events: first render, 9,208 nodes; update 8.5 ms |
+| First render | **8.4 ms** | the gallery demo's data, 1,368 DOM nodes – to layout, median of 7 |
+| Typical update | **1.5 ms** | one item of events replaced |
+| First on the page | 21 ms | default properties; includes adding its CSS to the document |
+| 100 items | 15 ms | events: first render, 2,008 nodes; update 2.1 ms |
+| 1,000 items | 85 ms | events: first render, 9,208 nodes; update 8.6 ms |
 
-1,000 items of events: 84 ms. It renders every item, so a first render passes 50 ms (a long task) at about 600 items – page or filter longer lists.
+1,000 items of events: 85 ms. It renders every item, so a first render passes 50 ms (a long task) at about 590 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -612,7 +612,7 @@ reason, such as "This calendar is read-only: Audit Summit (iCal feed)".
 ## Related
 
 - [Empty Calendar](../illustrations/empty-calendar.md) – Stack of calendar cards marked empty, fanning out on hover; the shimmer runs a few cycles and rests
-- [Activity Calendar](activity-calendar.md) – A year of activity at a glance – a square per day in a column per week, shaded by how much happened, with month and weekday names, the total, and any day's value on hover or focus
+- [Calendar Heatmap](calendar-heatmap.md) – An amount per day on a grid of weeks, each day shaded from light to the full accent, the busiest outlined, a year per row over several years, a scale legend, weeks that fade in, a canvas for long ranges, and a table view
 - [Date Range Picker](date-range-picker.md) – Presets and two calendars with a hover preview, comparison with the previous period or year, full keyboard control
 - [Travel Itinerary](travel-itinerary.md) – Trips as legs for a travel or expense audit – route codes, mode and carrier, the document used, confidence as a meter and %, source and grade, flags such as No record or Cash ticket in words, and connecting legs grouped into journeys
 

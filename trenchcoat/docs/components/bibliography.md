@@ -47,7 +47,7 @@ translators. The formatters are exported too, for a page or a server: `formatRef
 
 - Where one work is cited, by section – use [Citation Sections](citation-sections.md).
 - A badge for one source in running text – use [Citation Badge](citation-badge.md).
-- Files people open, not cite – use [Document List](document-list.md).
+- Files people open, not cite – use [Record List](record-list.md).
 
 ## Anatomy
 
@@ -504,7 +504,7 @@ No slots: everything it shows comes from its properties.
 - [Citation Badge](citation-badge.md) – A small badge of how a work is cited – publications, supporting, mentioning and contrasting counts with their marks, labelled or compact, a tooltip saying what each means and an optional link to the details
 - [Citation Sections](citation-sections.md) – Where a work is cited – a donut of citing sections (Intro, Methods, Results, Discussion, Other) shaded darkest first, a legend with letter chips and counts, and the section under the pointer or focus with its share
 - [Publication Impact](publication-impact.md) – One paper's impact on one card – venue, topic, grade and authors, downloads, views, citations and attention with a reads sparkline, mentions, who is reading, and peer, reader and sponsor feedback with a sentiment each
-- [Document List](document-list.md) – Identity and record documents at a glance – type, country, masked numbers shown one at a time, expiry and a status each (Verified, Expired, Flagged, Fraudulent or your own), counted in the header, with View per row
+- [Record List](record-list.md) – The records on file for a person or a company – accounts, assets, documents, contact points, places or a watchlist – with identifiers masked until shown one at a time, statuses in words, groups, stats, filters and selection
 
 ## Changelog
 

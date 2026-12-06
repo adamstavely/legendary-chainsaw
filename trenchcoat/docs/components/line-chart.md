@@ -9,7 +9,7 @@
 Values over time as lines – one emphasised against quiet others or each in its own ink – with names at their ends, reference lines and the nearest point read across every series
 
 - **Element:** `<tc-line-chart>`
-- **Size:** 34.0 KB gzip · 97.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 35.1 KB gzip · 100.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -27,13 +27,25 @@ The live example is in the gallery at `#/line-chart`, at 320 px, 480 px or full 
 
 ## Overview
 
-Values over time – or along any x – as lines. The emphasised series takes the accent and the rest stay quiet
+Values over time – or along any x – as lines or filled areas. The emphasised series takes the accent and the rest stay quiet
 (`highlight` picks which); `color-mode="categorical"` gives each its own ink instead. With several series their names
 sit at the lines' ends, nudged apart so they never overlap. Dates, numbers and categories on x are recognised; long
 series are thinned to about two points per pixel without losing their peaks.
 
 The pointer reads the nearest x across every series; dashed `referenceLines` mark a target or a limit. Lines draw
 themselves in when the chart scrolls into view and glide when the data changes. Ported from ztd-charts (MIT).
+
+`fill` says what's filled: `"none"` (the default) draws lines, `"under"` lays a soft glow under the emphasised line,
+and `"area"` fills every series. Several filled series stack by default, each in the next chart ink
+(`color-mode="highlight"` paints one and leaves the rest quiet); `stack` chooses how series pile up – `"none"`
+overlaps them, `"stacked"` piles them up, `"percent"` stacks them to 100% (the tooltip gives each layer's share) – and
+any stack fills them. Areas rise from the floor when the chart comes on screen.
+
+`stack="stream"` makes a streamgraph: the series flow round a moving centre line rather than a floor, with no y axis.
+The series with the largest total takes the accent and the rest are shades of the quiet ink. `offset="wiggle"` (the
+default) keeps the layers from swaying; `"silhouette"` centres them on a straight line. The layers are reordered
+inside-out so early peaks sit in the middle; `reorder="false"` keeps the data's order. Long stacked series are
+averaged into buckets about two pixels apart, so every layer keeps the same x.
 
 `lower` and `upper` shade a band round each line – a forecast's range or a measurement's uncertainty – in the
 line's own ink, faint, drawn under it; the axis grows to hold it, the band glides with its line, and each value with
@@ -57,11 +69,13 @@ keyboard keeps its own place. It works on every chart.
 
 - A trend over time, with one series to watch against others.
 - Comparing a measure against a target or a limit.
+- How a total and its make-up change over time: `fill="area"`, stacked or to 100%.
+- The rhythm of five or more series flowing over time, where exact values matter less: `stack="stream"`.
 
 ### When not to use
 
 - Few categories with no order – use [Bar Chart](bar-chart.md).
-- How a total splits over time – use [Area Chart](area-chart.md).
+- The same measure for many groups side by side – use [Small Multiples](small-multiples.md).
 - A trend inside a sentence or a table cell – use [Sparkline](sparkline.md).
 
 ## Anatomy
@@ -70,11 +84,12 @@ keyboard keeps its own place. It works on every chart.
 
 1. **Header** `.tc-head` – the icon, heading, description and the ⋮ Chart options menu (View table, Download as CSV, Download as SVG)
 2. **Line** `.tc-xy__line` – one per series; the emphasised one thicker, in the accent
-3. **Dot** `.tc-xy__dot` – the points, when there are few
-4. **Band** `.tc-xy__band` – the range round a line, from `lower` to `upper`
-5. **Reference line** `.tc-xy__ref` – a dashed target or limit with its label
-6. **Cursor** `.tc-xy__cursor` – the line at the pointed-at x, with a point on every series
-7. **Tooltip** `.tc-chart__tip` – the x and every series' value there
+3. **Area** `.tc-xy__area` – a filled series (`fill="area"` or a stack), with its edge `.tc-xy__edge`
+4. **Dot** `.tc-xy__dot` – the points, when there are few
+5. **Band** `.tc-xy__band` – the range round a line, from `lower` to `upper`
+6. **Reference line** `.tc-xy__ref` – a dashed target or limit with its label
+7. **Cursor** `.tc-xy__cursor` – the line at the pointed-at x, with a point on every series
+8. **Tooltip** `.tc-chart__tip` – the x and every series' value there
 
 ## Looks
 
@@ -90,6 +105,8 @@ they stay legible whatever the inks are. `still` (or the system's reduced-motion
 
 ```html
 <tc-line-chart heading="Median queue time" unit=" min"></tc-line-chart>
+<!-- Stacked areas: every series filled -->
+<tc-line-chart id="tiers" heading="Storage by tier" unit=" TB" fill="area"></tc-line-chart>
 
 <script type="module">
   import "@adamstavely/trenchcoat/line-chart";
@@ -98,6 +115,13 @@ they stay legible whatever the inks are. `still` (or the system's reduced-motion
     { x: "2026-01", y: 42 },
     { x: "2026-02", y: 48 },
     { x: "2026-03", y: 61 },
+  ];
+  const tiers = document.querySelector("#tiers");
+  tiers.x = "month";
+  tiers.y = ["hot", "warm", "archive"];
+  tiers.data = [
+    { month: "2026-01", hot: 100, warm: 300, archive: 600 },
+    { month: "2026-02", hot: 120, warm: 330, archive: 650 },
   ];
 </script>
 ```
@@ -115,7 +139,12 @@ const data = [
 ];
 
 export function QueueTime() {
-  return <LineChart title="Median queue time" unit=" min" data={data} referenceLines={[{ y: 45, label: "Target 45 min" }]} />;
+  return (
+    <>
+      <LineChart title="Median queue time" unit=" min" data={data} referenceLines={[{ y: 45, label: "Target 45 min" }]} />
+      <LineChart title="Queue time, as an area" unit=" min" data={data} fill="area" />
+    </>
+  );
 }
 ```
 
@@ -190,8 +219,11 @@ export class LineChartExample {
 
 | Property | Attribute | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `dots` | – | `boolean \| "auto"` | `"auto"` | Marks the points: always, never, or "auto" – when there are 16 or fewer |
-| `area` | `area` | `boolean` | `false` | A soft fill under the emphasised line |
+| `dots` | – | `boolean \| "auto"` | `"auto"` | Marks the points of lines: always, never, or "auto" – when there are 16 or fewer |
+| `fill` | `fill` | `LineFill` | `"none"` | "none" draws lines; "under" a soft fill under the emphasised line; "area" fills every series (several stack unless `stack="none"`) |
+| `stack` | `stack` | `LineStack \| undefined` | `undefined` | "none" overlaps the series, "stacked" piles them up, "percent" stacks them to 100%, "stream" makes a streamgraph round a moving centre; any stack fills them. By default stacked when `fill="area"` and there are several, else none |
+| `offset` | `offset` | `StreamOffset` | `"wiggle"` | A streamgraph's centre (`stack="stream"`): "wiggle" keeps the layers from swaying; "silhouette" centres them on a straight line |
+| `reorder` | `reorder` | `boolean` | `true` | Reorders a streamgraph's layers inside-out (early peaks in the middle); `reorder="false"` keeps the data's order |
 | `heading` | `heading` | `string` | `""` | The heading, and the chart's name |
 | `description` | `description` | `string \| undefined` | `undefined` | One line under the heading |
 | `altText` | `alt-text` | `string` | `""` | Your own words for what the chart shows – the point it makes ("Genomics processed nearly twice as many samples as Imaging"). Screen readers hear it with the chart, before the summary made from the data; Download as SVG keeps it |
@@ -256,7 +288,7 @@ export class LineChartExample {
 | `format` | `el.format = …;` | `<… format={…} />` | `<tc-line-chart :format="…">` | `<tc-line-chart [format]="…">` | `<tc-line-chart {format}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-line-chart :labels="…">` | `<tc-line-chart [labels]="…">` | `<tc-line-chart {labels}>` |
 
-*Also attributes: `area`, `heading`, `description`, `alt-text`, `unit`, `locale`, `height`, `still` and 8 more – see the API table.*
+*Also attributes: `fill`, `stack`, `offset`, `reorder`, `heading`, `description`, `alt-text`, `unit` and 11 more – see the API table.*
 
 ### Events
 
@@ -474,16 +506,16 @@ No slots: everything it shows comes from its properties.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 2.8 KB | 1.6 KB |
+| **This component alone** | 4.3 KB | 2.1 KB |
 | Lit · the library every element is built on, the parts it uses | 18.8 KB | – |
 | `internal/chart/element` · Shared Trenchcoat code | 27.3 KB | – |
-| `internal/chart/xy` · Shared Trenchcoat code | 18.4 KB | – |
+| `internal/chart/xy` · Shared Trenchcoat code | 18.7 KB | – |
 | `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
 | `internal/chart/motion` · Shared Trenchcoat code | 5.1 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
@@ -498,8 +530,9 @@ No slots: everything it shows comes from its properties.
 | `internal/chart/axis` · Shared Trenchcoat code | 1.4 KB | – |
 | `internal/chart/geometry` · Shared Trenchcoat code | 1.4 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/chart/stack` · Shared Trenchcoat code | 1.0 KB | – |
+| `internal/chart/stack` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/chart/accessor` · Shared Trenchcoat code | 0.9 KB | – |
+| `internal/chart/reference` · Shared Trenchcoat code | 0.8 KB | – |
 | `internal/chart/parse` · Shared Trenchcoat code | 0.7 KB | – |
 | `internal/csv` · Shared Trenchcoat code | 0.7 KB | – |
 | `internal/chart/highlight` · Shared Trenchcoat code | 0.6 KB | – |
@@ -508,8 +541,8 @@ No slots: everything it shows comes from its properties.
 | `internal/chart/lazy` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **97.6 KB** | **34.2 KB** |
-| With Lit – the first component on a page | 117.0 KB | 40.5 KB |
+| **Added to a page that already has Lit** | **100.5 KB** | **35.3 KB** |
+| With Lit – the first component on a page | 119.9 KB | 41.5 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -517,11 +550,11 @@ No slots: everything it shows comes from its properties.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.0 ms** | the gallery demo's data, 55 DOM nodes – to layout, median of 7 |
-| Typical update | **0.8 ms** | one item of data replaced |
-| First on the page | 17 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.2 ms | data: first render, 55 nodes; update 0.6 ms |
-| 1,000 items | 3.5 ms | data: first render, 55 nodes; update 1.5 ms |
+| First render | **1.9 ms** | the gallery demo's data, 55 DOM nodes – to layout, median of 7 |
+| Typical update | **0.7 ms** | one item of data replaced |
+| First on the page | 9.5 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.0 ms | data: first render, 55 nodes; update 0.6 ms |
+| 1,000 items | 3.1 ms | data: first render, 55 nodes; update 1.3 ms |
 
 What it renders doesn't grow with data (tested to 1,000 items).
 
@@ -544,6 +577,7 @@ What it renders doesn't grow with data (tested to 1,000 items).
 - Pass dates as ISO strings ("2026-03") or epoch ms; they're placed in time, not evenly.
 - Name series in a word or two; they're written at the lines' ends.
 - Label reference lines with what they mean ("Target 45 min"), not just the number.
+- Stack only series that add up to something meaningful.
 
 ## Do and don't
 
@@ -555,14 +589,15 @@ What it renders doesn't grow with data (tested to 1,000 items).
 ### Don't
 
 - Draw more than five or six lines in categorical mode.
+- Use a streamgraph when people need to read exact values.
 - Use it for categories with no order between them.
 
 ## Related
 
-- [Area Chart](area-chart.md) – Totals and their make-up over time as filled areas – stacked, stacked to 100% or overlapping – with names at their ends, the nearest month read across every series, and a table view
 - [Bar Chart](bar-chart.md) – Values by category as bars – grouped, stacked or stacked to 100%, upright or lying down – the highest one emphasised, values at the bars' ends, bars that grow in and glide when the data changes, and a table view
 - [KPI Chart](kpi-chart.md) – Metric card with a multi-line chart and a tooltip that follows the pointer
 - [Sparkline](sparkline.md) – A small trend chart that sits in text or a table cell – line, area, bars or win-loss, sized from the text – with markers, a reference line, a tone for which way it went and, when interactive, a tooltip per point
+- [Small Multiples](small-multiples.md) – One chart repeated in a grid, a panel per value of a field – any chart a spec can draw – on a shared scale, with one legend, linked pointing and columns that fit the width.
 
 ## Changelog
 

@@ -401,7 +401,7 @@ Each span is a button named "Redacted", its reason and its status, and the picke
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -426,9 +426,9 @@ Each span is a button named "Redacted", its reason and its status, and the picke
 | --- | --- | --- |
 | First render | **0.8 ms** | the gallery demo's data, 52 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | one item of redactions replaced |
-| First on the page | 8.4 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.0 ms | redactions: first render, 532 nodes; update 0.4 ms |
-| 1,000 items | 20 ms | redactions: first render, 5,032 nodes; update 3.0 ms |
+| First on the page | 8.7 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.1 ms | redactions: first render, 532 nodes; update 0.5 ms |
+| 1,000 items | 20 ms | redactions: first render, 5,032 nodes; update 3.5 ms |
 
 1,000 items of redactions: 20 ms, 5,032 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 

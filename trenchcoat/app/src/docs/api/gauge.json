@@ -98,7 +98,7 @@
      "attribute": "variant",
      "type": "GaugeVariant",
      "default": "\"arc\"",
-     "description": "The shape: a 270° dial, a half dial, a straight bar, or a 270° ring of tick marks lit up to the value (\"ticks\")",
+     "description": "The shape: a 270° dial, a half dial, a straight bar, a 270° ring of tick marks lit up to the value (\"ticks\"), or a ring of `parts` (\"segments\")",
      "readonly": false
     },
     {
@@ -166,6 +166,38 @@
      "readonly": false
     },
     {
+     "name": "parts",
+     "attribute": null,
+     "type": "GaugePart[]",
+     "default": "[]",
+     "description": "With `variant=\"segments\"`: the parts, each as long as its weight, filled to its value; `value` is their weighted average",
+     "readonly": false
+    },
+    {
+     "name": "selected",
+     "attribute": "selected",
+     "type": "string | null",
+     "default": "null",
+     "description": "The selected part's id; a tc-selected-change listener can preventDefault()",
+     "readonly": false
+    },
+    {
+     "name": "metrics",
+     "attribute": null,
+     "type": "GaugeMetric[]",
+     "default": "[]",
+     "description": "Rows of facts under the dial: a label, a value, a change",
+     "readonly": false
+    },
+    {
+     "name": "caption",
+     "attribute": "caption",
+     "type": "string | undefined",
+     "default": "undefined",
+     "description": "A line under the reading: \"covered\", \"out of 100\"",
+     "readonly": false
+    },
+    {
      "name": "look",
      "attribute": "look",
      "type": "Look | undefined",
@@ -180,9 +212,20 @@
      "detail": "",
      "description": "The value was moved, when editable ({ value }: GaugeValueChange); cancelable – prevented, `value` stays as it was",
      "cancelable": true
+    },
+    {
+     "name": "tc-selected-change",
+     "detail": "",
+     "description": "A part was selected or cleared ({ selected, item }: GaugePartChange); cancelable – prevented, `selected` stays as it was",
+     "cancelable": true
     }
    ],
-   "slots": [],
+   "slots": [
+    {
+     "name": "(default)",
+     "description": "Content at the foot of the card, under the dial: a split bar, more rows"
+    }
+   ],
    "methods": [],
    "ui": "gau",
    "cssProperties": [
@@ -302,14 +345,39 @@
      "type": "(value: number) => void",
      "optional": true,
      "description": "The value was moved, when editable"
+    },
+    {
+     "name": "selected",
+     "type": "string | null",
+     "optional": true,
+     "description": "With variant=\"segments\": the selected part's id – controlled when given (null for none)"
+    },
+    {
+     "name": "defaultSelected",
+     "type": "string | null",
+     "optional": true,
+     "description": "The part selected on mount when `selected` isn't controlled"
+    },
+    {
+     "name": "onSelectedChange",
+     "type": "(selected: string | null, item?: GaugePart) => void",
+     "optional": true,
+     "description": "A part was selected or cleared; `item` is the part"
+    },
+    {
+     "name": "children",
+     "type": "React.ReactNode",
+     "optional": true,
+     "description": "Content at the foot of the card, under the dial: a split bar, more rows"
     }
    ],
    "hides": [
     "value",
-    "children"
+    "selected"
    ],
    "events": {
-    "tc-value-change": null
+    "tc-value-change": null,
+    "tc-selected-change": null
    }
   }
  ],
@@ -323,7 +391,9 @@
    "module": "@adamstavely/trenchcoat/gauge",
    "data": [
     "bands",
-    "format"
+    "format",
+    "parts",
+    "metrics"
    ],
    "attributes": [
     {
@@ -397,11 +467,23 @@
     {
      "name": "locale",
      "attribute": "locale"
+    },
+    {
+     "name": "selected",
+     "attribute": "selected"
+    },
+    {
+     "name": "caption",
+     "attribute": "caption"
     }
    ],
    "events": [
     {
      "name": "tc-value-change",
+     "cancelable": true
+    },
+    {
+     "name": "tc-selected-change",
      "cancelable": true
     }
    ],
@@ -409,6 +491,10 @@
     {
      "property": "value",
      "event": "tc-value-change"
+    },
+    {
+     "property": "selected",
+     "event": "tc-selected-change"
     }
    ],
    "form": {
@@ -416,14 +502,16 @@
     "event": "tc-value-change",
     "formAssociated": false
    },
-   "slots": []
+   "slots": [
+    "(default)"
+   ]
   }
  ],
  "browser": {
   "floor": {
    "chrome": "123",
    "edge": "123",
-   "firefox": "120",
+   "firefox": "121",
    "safari": "17.5",
    "safari_ios": "17.5"
   },
@@ -435,7 +523,7 @@
     "light-dark"
    ],
    "firefox": [
-    "light-dark"
+    "has"
    ],
    "safari": [
     "light-dark"
@@ -476,6 +564,7 @@
     "progressive": false,
     "why": "Tints and washes mixed from the tokens.",
     "via": [
+     "internal/gauge-parts",
      "tokens.css"
     ]
    },
@@ -511,7 +600,25 @@
     "why": "Focus rings for keyboard users.",
     "via": [
      "itself",
-     "internal/kit"
+     "internal/kit",
+     "internal/gauge-parts"
+    ]
+   },
+   {
+    "id": "has",
+    "name": ":has()",
+    "bcd": "css.selectors.has",
+    "versions": {
+     "chrome": "105",
+     "edge": "105",
+     "firefox": "121",
+     "safari": "15.4",
+     "safari_ios": "15.4"
+    },
+    "progressive": false,
+    "why": "Layout and state that depend on what's inside a part (an icon present, a focused field).",
+    "via": [
+     "internal/gauge-parts"
     ]
    },
    {
@@ -546,6 +653,7 @@
     "via": [
      "itself",
      "internal/base",
+     "internal/gauge-parts",
      "tokens.css"
     ]
    },
@@ -583,6 +691,7 @@
      "itself",
      "internal/card-head",
      "internal/kit",
+     "internal/gauge-parts",
      "tokens.css"
     ]
    }
@@ -609,7 +718,7 @@
   "windowed": false
  },
  "size": {
-  "min": 31302,
-  "gzip": 9691
+  "min": 41546,
+  "gzip": 12371
  }
 }

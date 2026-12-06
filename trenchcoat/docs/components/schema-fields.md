@@ -458,7 +458,7 @@ how many fields match, and Copy link announces "Link copied" through `role="stat
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -484,11 +484,11 @@ how many fields match, and Copy link announces "Link copied" through `role="stat
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.1 ms** | the gallery demo's data, 212 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of expanded replaced |
-| First on the page | 9.4 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.0 ms | expanded: first render, 212 nodes; update 0.3 ms |
-| 1,000 items | 2.1 ms | expanded: first render, 212 nodes; update 0.3 ms |
+| First render | **3.7 ms** | the gallery demo's data, 212 DOM nodes – to layout, median of 7 |
+| Typical update | **0.6 ms** | one item of expanded replaced |
+| First on the page | 10 ms | default properties; includes adding its CSS to the document |
+| 100 items | 4.1 ms | expanded: first render, 212 nodes; update 0.6 ms |
+| 1,000 items | 3.5 ms | expanded: first render, 212 nodes; update 0.6 ms |
 
 What it renders doesn't grow with expanded (tested to 1,000 items).
 

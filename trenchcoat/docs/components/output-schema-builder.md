@@ -541,14 +541,15 @@ item reads its key, value and type, with “?” after an optional key.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 43.7 KB | 12.3 KB |
+| **This component alone** | 42.6 KB | 12.1 KB |
 | Lit · the library every element is built on, the parts it uses | 22.5 KB | – |
+| `internal/settings` · Shared Trenchcoat code | 14.5 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 3.3 KB | – |
 | `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
@@ -560,8 +561,9 @@ item reads its key, value and type, with “?” after an optional key.
 | [inline-diff](inline-diff.md) · Element it renders | 41.6 KB | – |
 | [code-block](code-block.md) · Element it renders | 32.3 KB | – |
 | [segmented-control](segmented-control.md) · Element it renders | 32.3 KB | – |
-| **Added to a page that already has Lit** | **163.7 KB** | **41.2 KB** |
-| With Lit – the first component on a page | 186.6 KB | 48.8 KB |
+| [switch](switch.md) · Element it renders | 2.8 KB | – |
+| **Added to a page that already has Lit** | **180.1 KB** | **44.3 KB** |
+| With Lit – the first component on a page | 202.7 KB | 51.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -569,11 +571,11 @@ item reads its key, value and type, with “?” after an optional key.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **4.1 ms** | the gallery demo's data, 264 DOM nodes – to layout, median of 7 |
+| First render | **3.9 ms** | the gallery demo's data, 264 DOM nodes – to layout, median of 7 |
 | Typical update | **1.0 ms** | one item of value replaced |
-| First on the page | 13 ms | default properties; includes adding its CSS to the document |
-| 100 items | 21 ms | value: first render, 3,350 nodes; update 3.3 ms |
-| 1,000 items | 161 ms | value: first render, 33,471 nodes; update 21 ms |
+| First on the page | 24 ms | default properties; includes adding its CSS to the document |
+| 100 items | 27 ms | value: first render, 3,350 nodes; update 3.6 ms |
+| 1,000 items | 161 ms | value: first render, 33,471 nodes; update 20 ms |
 
 1,000 items of value: 161 ms. It renders every item, so a first render passes 50 ms (a long task) at about 310 items – page or filter longer lists.
 

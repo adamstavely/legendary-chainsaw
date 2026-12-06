@@ -1,5 +1,6 @@
 import * as React from "react";
 import {
+  type ChatArchiveDetail,
   type ChatContextChange,
   type ChatContextItem,
   type ChatConversation,
@@ -13,7 +14,7 @@ import {
 import { h, useControlled } from "./internal";
 import { RawChatHistory } from "./raw/chat-history";
 
-export type { ChatContextChange, ChatContextItem, ChatConversation, ChatFolder, ChatSummaryItem } from "../chat-history";
+export type { ChatArchiveDetail, ChatContextChange, ChatContextItem, ChatConversation, ChatFolder, ChatGroupBy, ChatStatus, ChatSummaryItem } from "../chat-history";
 
 const NO_CHATS: ChatConversation[] = [];
 const NO_CONTEXT: ChatContextItem[] = [];
@@ -34,6 +35,7 @@ export type ChatHistoryProps = Omit<
   | "onTcMove"
   | "onTcDelete"
   | "onTcRestore"
+  | "onTcArchive"
   | "onTcNewChat"
   | "context"
   | "onTcContextChange"
@@ -62,6 +64,8 @@ export type ChatHistoryProps = Omit<
   onDelete?: (id: string, conversation: ChatConversation) => void;
   /** Called when Undo brings a deleted chat back */
   onRestore?: (id: string, conversation: ChatConversation) => void;
+  /** Called when a chat is archived (with `archivable`), before it leaves the list – return false to keep it */
+  onArchive?: (id: string, conversation: ChatConversation) => void | false;
   /** Called when New chat is pressed */
   onNewChat?: () => void;
   /** What's loaded as context now. Controlled when defined; otherwise the list keeps it, starting at `defaultContext` */
@@ -86,6 +90,7 @@ export function ChatHistory({
   onMove,
   onDelete,
   onRestore,
+  onArchive,
   onNewChat,
   context,
   defaultContext = NO_CONTEXT,
@@ -108,6 +113,9 @@ export function ChatHistory({
     onTcMove: (e: CustomEvent<ChatMoveDetail>) => onMove?.(e.detail.id, e.detail.folder),
     onTcDelete: (e: CustomEvent<ChatDeleteDetail>) => onDelete?.(e.detail.id, e.detail.conversation),
     onTcRestore: (e: CustomEvent<ChatDeleteDetail>) => onRestore?.(e.detail.id, e.detail.conversation),
+    onTcArchive: (e: CustomEvent<ChatArchiveDetail>) => {
+      if (onArchive?.(e.detail.id, e.detail.conversation) === false) e.preventDefault();
+    },
     onTcNewChat: () => onNewChat?.(),
     context: ctx.value,
     onTcContextChange: (e: CustomEvent<ChatContextChange>) => {

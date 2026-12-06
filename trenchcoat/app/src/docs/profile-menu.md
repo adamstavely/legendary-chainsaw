@@ -1,7 +1,7 @@
 ---
 pattern: none
 status: stable
-related: setup-guide, command-menu, usage-meter
+related: progress-tracker, command-menu, usage-meter
 ---
 
 ## Overview
@@ -25,7 +25,7 @@ it fires `tc-item-select` with `checked` as it should become; the card doesn't f
 ## When not to use
 
 - Searching for and running commands across the app – use `command-menu`.
-- A full onboarding checklist with descriptions for each step – use `setup-guide`.
+- A full onboarding checklist with descriptions for each step – use `progress-tracker`.
 - Showing plan usage and limits – use `usage-meter`.
 
 ## Anatomy

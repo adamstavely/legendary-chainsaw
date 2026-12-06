@@ -454,7 +454,7 @@ cap and starting are said once in a polite live region.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -479,11 +479,11 @@ cap and starting are said once in a polite live region.
 | --- | --- | --- |
 | First render | **1.0 ms** | the gallery demo's data, 89 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | one item of columns replaced |
-| First on the page | 8.1 ms | default properties; includes adding its CSS to the document |
+| First on the page | 8.8 ms | default properties; includes adding its CSS to the document |
 | 100 items | 1.1 ms | columns: first render, 89 nodes; update 0.1 ms |
-| 1,000 items | 1.7 ms | columns: first render, 96 nodes; update 0.2 ms |
+| 1,000 items | 1.6 ms | columns: first render, 96 nodes; update 0.2 ms |
 
-1,000 items of columns: 1.7 ms, 96 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of columns: 1.6 ms, 96 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

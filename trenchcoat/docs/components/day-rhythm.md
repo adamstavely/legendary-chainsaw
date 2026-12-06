@@ -42,8 +42,8 @@ full: “Work · 08:00–18:00 · Harbour office”.
 
 ### When not to use
 
-- How busy each hour was, rather than what it was spent on – use [Activity Clock](activity-clock.md).
-- Activity across months – use [Activity Calendar](activity-calendar.md).
+- How busy each hour was, rather than what it was spent on – use [Heatmap](heatmap.md).
+- Activity across months – use [Calendar Heatmap](calendar-heatmap.md).
 - One number over time – use [KPI Chart](kpi-chart.md).
 - Shares of a whole by category – use [Breakdown Chart](breakdown-chart.md).
 
@@ -345,7 +345,7 @@ readout repeat what the buttons say, so they're hidden from screen readers; the 
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -368,13 +368,13 @@ readout repeat what the buttons say, so they're hidden from screen readers; the 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.1 ms** | the gallery demo's data, 85 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of kinds replaced |
-| First on the page | 17 ms | default properties; includes adding its CSS to the document |
-| 100 items | 5.4 ms | kinds: first render, 275 nodes; update 0.7 ms |
-| 1,000 items | 19 ms | kinds: first render, 2,075 nodes; update 5.1 ms |
+| First render | **1.1 ms** | the gallery demo's data, 85 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of kinds replaced |
+| First on the page | 15 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.6 ms | kinds: first render, 275 nodes; update 0.2 ms |
+| 1,000 items | 9.2 ms | kinds: first render, 2,075 nodes; update 3.4 ms |
 
-1,000 items of kinds: 19 ms, 2,075 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of kinds: 9.2 ms, 2,075 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -412,8 +412,8 @@ readout repeat what the buttons say, so they're hidden from screen readers; the 
 
 ## Related
 
-- [Activity Clock](activity-clock.md) – When activity happens, a clock per day – an AM ring and a PM ring of hour segments shaded by how busy each hour was, the weekday and date in the middle, and any hour's value there on hover or focus
-- [Activity Calendar](activity-calendar.md) – A year of activity at a glance – a square per day in a column per week, shaded by how much happened, with month and weekday names, the total, and any day's value on hover or focus
+- [Heatmap](heatmap.md) – A matrix of rows by columns shaded by value – sequential or diverging, binned or continuous – with a legend, the highest and lowest cells, a tooltip per cell, an optional crosshair, selection and a table view
+- [Calendar Heatmap](calendar-heatmap.md) – An amount per day on a grid of weeks, each day shaded from light to the full accent, the busiest outlined, a year per row over several years, a scale legend, weeks that fade in, a canvas for long ranges, and a table view
 - [KPI Chart](kpi-chart.md) – Metric card with a multi-line chart and a tooltip that follows the pointer
 - [Breakdown Chart](breakdown-chart.md) – Stacked bar chart with measure, slice and segment pickers, a hover breakdown and a linked table
 

@@ -293,7 +293,7 @@ It's a `toolbar` with a name. `role="status"` announces the count as it changes,
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -316,13 +316,13 @@ It's a `toolbar` with a name. `role="status"` announces the count as it changes,
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.3 ms** | the gallery demo's data, 10 DOM nodes – to layout, median of 7 |
+| First render | **0.5 ms** | the gallery demo's data, 10 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | one item of actions replaced |
-| First on the page | 1.6 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.2 ms | actions: first render, 107 nodes; update 0.3 ms |
-| 1,000 items | 12 ms | actions: first render, 1,007 nodes; update 7.9 ms |
+| First on the page | 1.8 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.5 ms | actions: first render, 107 nodes; update 0.2 ms |
+| 1,000 items | 15 ms | actions: first render, 1,007 nodes; update 8.5 ms |
 
-1,000 items of actions: 12 ms, 1,007 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of actions: 15 ms, 1,007 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -357,6 +357,6 @@ Name actions with a plain verb. Say `confirm` on anything hard to undo. Set `und
 ## Related
 
 - [Data Table](data-table.md) – Spreadsheet-style table: select cells and ranges, edit in place, copy and paste, undo and sort
-- [Access Review](../blocks/access-review.md) – A periodic check of who can see what – keep or remove each one, with anyone flagged first and a written reason for keeping them
+- [Access Grants](access-grants.md) – The standing access an assistant or agent has, by source – scope in words, Can read / edit / act, who granted it, last use and expiry – with a "changed since you agreed" notice to review, Renew for what's running out, and Revoke behind an inline confirm
 - [Team Flag Picker](team-flag-picker.md) – Picks one of a team's flags for a file – a small button with the flag's colour and name, opening a list of flags with what each one means.
 - [Toaster](toaster.md) – Calm toasts from anywhere – a stack that fans out on hover, promise toasts that morph from spinner to check, swipe to dismiss

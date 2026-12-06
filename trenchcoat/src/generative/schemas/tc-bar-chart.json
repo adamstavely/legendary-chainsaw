@@ -27,6 +27,21 @@
       "type": "string",
       "description": "The series field, for a long table with one row per category and series"
     },
+    "mark": {
+      "type": "string",
+      "enum": [
+        "bar",
+        "lollipop"
+      ],
+      "description": "Each value as a rounded bar (\"bar\") or a stem with a dot at its end (\"lollipop\" – lighter with many items; grouped only)"
+    },
+    "referenceLines": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/ReferenceLine"
+      },
+      "description": "Dashed lines at a value, with an optional label: a goal, a limit – [{ y: 400, label: \"Goal 400\" }]"
+    },
     "layout": {
       "type": "string",
       "enum": [
@@ -34,7 +49,7 @@
         "percent",
         "stacked"
       ],
-      "description": "Several series side by side (\"grouped\"), on top of each other (\"stacked\") or stacked to 100% (\"percent\")"
+      "description": "Several series side by side (\"grouped\"), on top of each other (\"stacked\") or stacked to 100% (\"percent\"); lollipops are always grouped"
     },
     "orientation": {
       "type": "string",
@@ -285,6 +300,22 @@
     "Accessor<Row,number>": {
       "type": "string",
       "description": "A field name (dot paths allowed) or a function"
+    },
+    "ReferenceLine": {
+      "type": "object",
+      "properties": {
+        "y": {
+          "type": "number"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "y"
+      ],
+      "additionalProperties": false,
+      "description": "A dashed line at a value, with an optional label: { y: 40, label: \"Goal\" }"
     },
     "Row": {
       "type": "object",

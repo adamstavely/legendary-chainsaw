@@ -468,7 +468,7 @@ announces a pick.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -493,11 +493,11 @@ announces a pick.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.4 ms** | the gallery demo's data, 7 DOM nodes – to layout, median of 7 |
+| First render | **0.2 ms** | the gallery demo's data, 7 DOM nodes – to layout, median of 7 |
 | Typical update | **0.1 ms** | one item of flags replaced |
-| First on the page | 7.4 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.3 ms | flags: first render, 7 nodes; update 0.0 ms |
-| 1,000 items | 0.2 ms | flags: first render, 7 nodes; update 0.1 ms |
+| First on the page | 7.7 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.0 ms | flags: first render, 7 nodes; update 0.1 ms |
+| 1,000 items | 0.2 ms | flags: first render, 7 nodes; update 0.0 ms |
 
 What it renders doesn't grow with flags (tested to 1,000 items).
 

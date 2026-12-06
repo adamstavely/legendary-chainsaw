@@ -9,7 +9,7 @@
 Filters beside search results, with counts – checkbox, radio, range and date facets that fold, the filters in use as removable chips with Clear all, Show more and a search box in long facets
 
 - **Element:** `<tc-facet-sidebar>`
-- **Size:** 10.6 KB gzip · 35.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.7 KB gzip · 45.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -35,6 +35,17 @@ be picked. A long facet shows five options and "Show 7 more", and one with more 
 Every change fires one cancelable `tc-value-change` with the whole value as it will be, so the filters can live in
 the URL or a store.
 
+- **`name`** – the filters are submitted with the surrounding form as hidden inputs: `name[facetId]` once per picked
+  option, `name[facetId][min]` and `[max]` for a range in use, `name[facetId][from]` and `[to]` for a date.
+- **`chipPrefix`** on a facet – put in front of its chips, e.g. "Score: " → "Score: 80–90". A range's or date's chip
+  uses it in place of "Length: ".
+- **Long facets** – a facet listing more than 60 options (after "Show more") draws only the options near the
+  viewport, with spacers holding the rest of the height, so thousands of options stay quick. ↑ / ↓ / Home / End reach
+  any of them, drawn or not.
+- **Clean's chips** stay on one line – as many as fit, then "+N", which shows them all (wrapping) until pressed again.
+  Standard's chips wrap onto as many lines as they need.
+- **`hints`** – a row of key hints under the filters: in the tray in Standard, the card's last row in Clean.
+
 ### When to use
 
 - Narrowing a results page: by kind, owner, programme, size or date.
@@ -42,7 +53,7 @@ the URL or a store.
 
 ### When not to use
 
-- A compact dropdown of filters above a list – use [Filter Menu](filter-menu.md).
+- Picking one value from a long list on its own – use [Combobox](combobox.md).
 - Conditions joined with AND / OR – use [Query Builder](query-builder.md).
 - Picking a date range on its own – use [Date Range Picker](date-range-picker.md).
 
@@ -56,6 +67,8 @@ the URL or a store.
 4. **Option** `.ui-fct__option` – a checkbox or radio, its label and count
 5. **Range** `.ui-fct__range` – a track with two thumbs, and From and To fields
 6. **Show more** `.ui-fct__more` – the rest of a long facet
+7. **More chips** `.ui-fct__chip-more` – Clean: "+N", the chips that don't fit on the line
+8. **Hints** `.ui-fct__hints` – the optional row of key hints
 
 ## Looks
 
@@ -171,6 +184,8 @@ export class FacetSidebarExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for numbers and dates, e.g. "en-GB"; by default the browser's |
 | `searchLabel` | `search-label` | `string \| undefined` | `undefined` | Shows a search box above the filters, labelled with this – "Search topics"; unset, there's none |
 | `query` | `query` | `string` | `""` | The search box's text. Changed by the user, firing tc-query-change |
+| `name` | `name` | `string` | `""` | Name for native form submission: hidden inputs named `name[facetId]` (see above); unset, nothing is submitted |
+| `hints` | `hints` | `boolean` | `false` | Show a row of keyboard hints under the filters (Standard: in the tray; Clean: the card's last row) |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
@@ -181,18 +196,6 @@ export class FacetSidebarExample {
 | `tc-value-change` | – | Yes | A filter changed ({ value, facet }: FacetValueChange); cancelable – prevented, `value` stays as it was |
 | `tc-collapsed-change` | – | Yes | A facet was folded or opened ({ collapsed }: FacetCollapsedChange); cancelable – prevented, `collapsed` stays as it was |
 | `tc-query-change` | – | No | The search box's text changed ({ query }: FacetQueryChange), on every keystroke and on Clear all |
-
-#### Component tokens
-
-*Custom properties on the element – set them on the element or an ancestor to adjust it.*
-
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-fct-thumb` | `var(--tc-space-4)` | clean |
-
-#### Design tokens it reads (68)
-
-`--tc-accent`, `--tc-accent-text`, `--tc-border-control`, `--tc-border-control-hover`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-font-size`, `--tc-field-h`, `--tc-field-px`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-fill-selected`, `--tc-fill-strong`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-menu-item-hover`, `--tc-menu-item-radius`, `--tc-meter-h`, `--tc-meter-radius`, `--tc-meter-track`, `--tc-pill-h`, `--tc-pill-h-lg`, `--tc-radius-full`, `--tc-radius-xs`, `--tc-shadow-control`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-space-6`, `--tc-surface-control`, `--tc-surface-inverse`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-switch-knob-bg`, `--tc-text-muted`, `--tc-text-on-accent`, `--tc-text-on-inverse`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
 
 #### Functions
 
@@ -224,7 +227,7 @@ export class FacetSidebarExample {
 | `value` | `el.value = …;` | `<… value={…} />` | `<tc-facet-sidebar :value="…">` | `<tc-facet-sidebar [value]="…">` | `<tc-facet-sidebar {value}>` |
 | `collapsed` | `el.collapsed = …;` | `<… collapsed={…} />` | `<tc-facet-sidebar :collapsed="…">` | `<tc-facet-sidebar [collapsed]="…">` | `<tc-facet-sidebar {collapsed}>` |
 
-*Also attributes: `heading`, `show-count`, `locale`, `search-label`, `query`, `hide-icon` – see the API table.*
+*Also attributes: `heading`, `show-count`, `locale`, `search-label`, `query`, `name`, `hints`, `hide-icon` – see the API table.*
 
 ### Events
 
@@ -438,6 +441,8 @@ Follows the WAI-ARIA [Disclosure pattern](https://www.w3.org/WAI/ARIA/apg/patter
 | --- | --- |
 | Enter / Space on a facet's name | Folds or opens it |
 | Space on an option | Picks or drops it |
+| ↑ / ↓ in checkboxes | Moves to the next or previous option – in a long facet, one not drawn yet too |
+| Home / End in checkboxes | The facet's first or last option |
 | ↑ / ↓ in radios | Moves the choice |
 | ← / → on a range thumb | One step (Shift: ten) |
 | Page Up / Page Down | A tenth of the range |
@@ -449,7 +454,9 @@ Follows the WAI-ARIA [Disclosure pattern](https://www.w3.org/WAI/ARIA/apg/patter
 - Options are real checkboxes and radios named by their label and count.
 - Range thumbs are sliders: "Length, lowest", with the value and its unit ("5 pages").
 - Chips are a list; each × says what it removes. Changes are announced in a polite status line, and focus moves to
-  the next chip when one goes.
+  the next chip when one goes. Clean's "+N" says "Show 3 more:" and the chips it holds, and whether it's expanded.
+- The key hints are hidden from screen readers; the keys are the controls' own.
+- The options' own boxes stay out of the form; only the hidden inputs `name` adds are submitted.
 
 ### Every component
 
@@ -475,8 +482,10 @@ Follows the WAI-ARIA [Disclosure pattern](https://www.w3.org/WAI/ARIA/apg/patter
 | --- | --- | --- | --- | --- | --- | --- |
 | light-dark() | 123 | 120 | 17.5 | 17.5 | tokens.css | Every colour token is a light / dark pair; without it no colour token resolves. |
 | color-mix() | 111 | 113 | 16.2 | 16.2 | tokens.css | Tints and washes mixed from the tokens. |
-| :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit | Focus rings for keyboard users. |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| Container size queries | 105 | 110 | 16 | 16 | internal/facets | Components adapt to the width they're given, not the window's. |
+| :focus-visible | 86 | 85 | 15.4 | 15.4 | internal/kit, internal/facets | Focus rings for keyboard users. |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, internal/facets, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | internal/facets | – |
 
 ### Progressive
 
@@ -485,26 +494,27 @@ Follows the WAI-ARIA [Disclosure pattern](https://www.w3.org/WAI/ARIA/apg/patter
 | Feature | Chrome / Edge | Firefox | Safari | iOS | Used in | Without it |
 | --- | --- | --- | --- | --- | --- | --- |
 | adoptedStyleSheets | 73 (Edge 79) | 101 | 16.4 | 16.4 | internal/styles | Each element type's CSS goes into one &lt;style> element in &lt;head> instead – it looks and works the same. |
-| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | itself, internal/card-head, internal/kit, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
+| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | internal/card-head, internal/kit, internal/facets, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 26.3 KB | 8.0 KB |
-| Lit · the library every element is built on, the parts it uses | 19.5 KB | – |
+| **This component alone** | 16.5 KB | 6.1 KB |
+| Lit · the library every element is built on, the parts it uses | 19.7 KB | – |
+| `internal/facets` · Shared Trenchcoat code | 18.1 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
 | `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| `internal/controllers` · Shared Trenchcoat code | 1.9 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **35.6 KB** | **10.7 KB** |
-| With Lit – the first component on a page | 56.2 KB | 17.4 KB |
+| **Added to a page that already has Lit** | **45.6 KB** | **13.7 KB** |
+| With Lit – the first component on a page | 66.3 KB | 20.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -512,24 +522,25 @@ Follows the WAI-ARIA [Disclosure pattern](https://www.w3.org/WAI/ARIA/apg/patter
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.9 ms** | the gallery demo's data, 208 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of facets replaced |
-| First on the page | 9.3 ms | default properties; includes adding its CSS to the document |
-| 100 items | 22 ms | facets: first render, 3,305 nodes; update 4.5 ms |
-| 1,000 items | 155 ms | facets: first render, 32,645 nodes; update 35 ms |
+| First render | **3.0 ms** | the gallery demo's data, 288 DOM nodes – to layout, median of 7 |
+| Typical update | **0.7 ms** | one item of facets replaced |
+| First on the page | 16 ms | default properties; includes adding its CSS to the document |
+| 100 items | 24 ms | facets: first render, 3,756 nodes; update 4.6 ms |
+| 1,000 items | 218 ms | facets: first render, 36,606 nodes; update 44 ms |
 
-1,000 items of facets: 155 ms. It renders every item, so a first render passes 50 ms (a long task) at about 320 items – page or filter longer lists.
+1,000 items of facets: 218 ms. It renders every item, so a first render passes 50 ms (a long task) at about 230 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 
 - At rest with the demo's data: **nothing** on screen, **nothing** scrolled away, **nothing** under reduced motion (measured).
-- No animation-frame loop.
+- Animation frames: `requestAnimationFrame, cancelled` (internal/controllers – RowWindowController).
 - No timers.
 - Stops or pauses under reduced motion.
-- Observers: `MutationObserver` (internal/base – TcElement), `MutationObserver` (internal/controllers – AriaForwardController).
-- Doesn't read the clock.
+- Observers: `MutationObserver` (internal/base – TcElement), `MutationObserver` (internal/controllers – AriaForwardController), `ResizeObserver` (internal/facets – ChipLineController).
+- Listens on the page: `window scroll` (internal/controllers – RowWindowController), `window resize` (internal/controllers – RowWindowController).
+- Reads the clock: `performance.now()` (internal/controllers – RowWindowController).
 
 *Found in its source and the shared code it uses (gen-docs); “measured” rows come from `measure:perf`.*
 
@@ -538,6 +549,7 @@ Follows the WAI-ARIA [Disclosure pattern](https://www.w3.org/WAI/ARIA/apg/patter
 - Name facets with one noun: "Kind", "Programme", "Updated".
 - Order options by count or by meaning, not alphabetically, unless the list is long.
 - Give the range a unit people read naturally: "pages", "MB", "%".
+- Use `chipPrefix` when an option's label means little on its own as a chip: "80–90" → "Score: 80–90".
 
 ## Do and don't
 
@@ -545,6 +557,7 @@ Follows the WAI-ARIA [Disclosure pattern](https://www.w3.org/WAI/ARIA/apg/patter
 
 - Keep the counts up to date with the results, so a choice never leads to nothing without warning.
 - Put the most used facets first and fold the rest.
+- Set `name` when the filters belong to a search form, so the page works without script reading `value`.
 
 ### Don't
 
@@ -554,9 +567,9 @@ Follows the WAI-ARIA [Disclosure pattern](https://www.w3.org/WAI/ARIA/apg/patter
 ## Related
 
 - [Results List](results-list.md) – Search results to read and open – kind, title, a snippet with the query's words marked, source and date, grouped by kind with counts, Relevance / Date, “Did you mean” and Show more
-- [Filter Menu](filter-menu.md) – Grouped filters with removable chips, collapsible checkbox groups, Clear all and full keyboard control
 - [Query Builder](query-builder.md) – A search query built from conditions – a field, an operator that fits its type and a value per condition, AND / OR per group with one level of nesting, and the query read back in words and as a query string with Copy and Run
 - [Date Range Picker](date-range-picker.md) – Presets and two calendars with a hover preview, comparison with the previous period or year, full keyboard control
+- [Data Table](data-table.md) – Spreadsheet-style table: select cells and ranges, edit in place, copy and paste, undo and sort
 
 ## Changelog
 

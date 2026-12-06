@@ -1,7 +1,7 @@
 ---
 pattern: list
 status: new
-related: progress-tracker, checkbox, setup-guide, search-history
+related: progress-tracker, checkbox, search-history
 ---
 
 ## Overview
@@ -23,7 +23,7 @@ list in your own store by handling it, or let the element keep it.
 ## When not to use
 
 - A fixed series of setup steps the product sets – use [Progress Tracker](#/progress-tracker) or
-  [Setup Guide](#/setup-guide).
+  [Progress Tracker](#/progress-tracker).
 - Work moving through stages with owners and dates – use a task board.
 - One yes/no choice – use [Checkbox](#/checkbox).
 

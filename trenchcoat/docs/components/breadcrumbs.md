@@ -43,7 +43,7 @@ button that copies the trail as text.
 
 - The app's main sections – use [Header Nav](../blocks/header-nav.md).
 - Choosing a place in a hierarchy – use [Tree Select](tree-select.md).
-- A list of documents in a folder – use [Document List](document-list.md).
+- A list of documents in a folder – use [Record List](record-list.md).
 - Jumping anywhere by name – use [Command Menu](command-menu.md).
 
 ## Anatomy
@@ -342,7 +342,7 @@ page is `aria-current="page"`. Separators are hidden. “…” is named “Show
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -367,13 +367,13 @@ page is `aria-current="page"`. Separators are hidden. “…” is named “Show
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.8 ms** | the gallery demo's data, 93 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of items replaced |
-| First on the page | 2.5 ms | default properties; includes adding its CSS to the document |
-| 100 items | 5.6 ms | items: first render, 761 nodes; update 0.4 ms |
-| 1,000 items | 47 ms | items: first render, 7,061 nodes; update 2.2 ms |
+| First render | **2.2 ms** | the gallery demo's data, 93 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of items replaced |
+| First on the page | 6.8 ms | default properties; includes adding its CSS to the document |
+| 100 items | 15 ms | items: first render, 761 nodes; update 0.8 ms |
+| 1,000 items | 73 ms | items: first render, 7,061 nodes; update 2.3 ms |
 
-1,000 items of items: 47 ms, 7,061 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of items: 73 ms. It renders every item, so a first render passes 50 ms (a long task) at about 690 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -411,7 +411,7 @@ page is `aria-current="page"`. Separators are hidden. “…” is named “Show
 
 - [Header Nav](../blocks/header-nav.md) – The right end of an app header – notifications bell, app picker and the person's avatar, which opens their account card; one popover at a time, the three as one set of round buttons, and it fits a 320 px header (uses `@adamstavely/trenchcoat/react`: `notifications`, `app-picker`, `profile-menu`)
 - [Tree Select](tree-select.md) – Pick one or many from a nested hierarchy: the picked path in the field, a filterable tree with the parents of every match kept, ARIA tree keys, and parent checkboxes that check what's beneath them
-- [Document List](document-list.md) – Identity and record documents at a glance – type, country, masked numbers shown one at a time, expiry and a status each (Verified, Expired, Flagged, Fraudulent or your own), counted in the header, with View per row
+- [Record List](record-list.md) – The records on file for a person or a company – accounts, assets, documents, contact points, places or a watchlist – with identifiers masked until shown one at a time, statuses in words, groups, stats, filters and selection
 - [Command Menu](command-menu.md) – Search and run anything from one field – tool actions with logos and ⌘1–⌘5, everyday commands with icons
 
 ## Changelog

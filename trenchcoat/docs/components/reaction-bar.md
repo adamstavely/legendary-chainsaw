@@ -313,7 +313,7 @@ counts of 1,000 or more also get a tooltip with the full number (“1,299 likes�
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -336,13 +336,13 @@ counts of 1,000 or more also get a tooltip with the full number (“1,299 likes�
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.7 ms** | the gallery demo's data, 37 DOM nodes – to layout, median of 7 |
+| First render | **0.8 ms** | the gallery demo's data, 37 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | one item of actions replaced |
-| First on the page | 7.7 ms | default properties; includes adding its CSS to the document |
-| 100 items | 9.1 ms | actions: first render, 925 nodes; update 1.0 ms |
-| 1,000 items | 471 ms | actions: first render, 9,250 nodes; update 6.6 ms |
+| First on the page | 8.0 ms | default properties; includes adding its CSS to the document |
+| 100 items | 11 ms | actions: first render, 925 nodes; update 1.0 ms |
+| 1,000 items | 477 ms | actions: first render, 9,250 nodes; update 6.8 ms |
 
-1,000 items of actions: 471 ms. It renders every item, so a first render passes 50 ms (a long task) at about 110 items – page or filter longer lists.
+1,000 items of actions: 477 ms. It renders every item, so a first render passes 50 ms (a long task) at about 100 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (clean), 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -381,4 +381,4 @@ counts of 1,000 or more also get a tooltip with the full number (“1,299 likes�
 
 - [Message Actions](message-actions.md) – The quiet bar under an AI message – copy turns into a check, regenerate spins and unfolds a version switcher, thumbs pop and ask why, read aloud becomes a tiny equalizer
 - [Comment Thread](comment-thread.md) – One comment with replies – an assistant reports what it did, folds open details and answers @mentions
-- [Project Card](project-card.md) – A two-line project summary that quietly unfolds on hover – a progress ring with one segment per subtask, a people filter and a status picker, all linked by hover
+- [Work Item](work-item.md) – One piece of work as a card – status in words, a note, progress, a due date marked when overdue, people, what it delivers, spent against budget, effort and a "Synced · read-only" source, the whole card opening it

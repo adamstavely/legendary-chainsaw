@@ -1,7 +1,7 @@
 ---
 pattern: none
 status: new
-related: guardrail-notice, metrics-dashboard, bar-chart, citation-sections
+related: guardrail-notice, bar-chart, citation-sections
 ---
 
 ## Overview

@@ -432,7 +432,7 @@ over the window” when the level changes. The meter itself is hidden; Undo carr
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -457,13 +457,13 @@ over the window” when the level changes. The meter itself is hidden; Undo carr
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.5 ms** | the gallery demo's data, 78 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of items replaced |
-| First on the page | 18 ms | default properties; includes adding its CSS to the document |
-| 100 items | 17 ms | items: first render, 1,423 nodes; update 2.4 ms |
-| 1,000 items | 106 ms | items: first render, 14,023 nodes; update 12 ms |
+| First render | **2.7 ms** | the gallery demo's data, 78 DOM nodes – to layout, median of 7 |
+| Typical update | **0.7 ms** | one item of items replaced |
+| First on the page | 20 ms | default properties; includes adding its CSS to the document |
+| 100 items | 12 ms | items: first render, 1,423 nodes; update 1.9 ms |
+| 1,000 items | 91 ms | items: first render, 14,023 nodes; update 13 ms |
 
-1,000 items of items: 106 ms. It renders every item, so a first render passes 50 ms (a long task) at about 470 items – page or filter longer lists.
+1,000 items of items: 91 ms. It renders every item, so a first render passes 50 ms (a long task) at about 550 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

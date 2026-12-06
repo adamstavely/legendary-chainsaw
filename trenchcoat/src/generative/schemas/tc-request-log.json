@@ -118,18 +118,6 @@
         "request": {
           "type": "string"
         },
-        "requestHeaders": {
-          "type": "string"
-        },
-        "responseHeaders": {
-          "type": "string"
-        },
-        "noHeaders": {
-          "type": "string"
-        },
-        "noBody": {
-          "type": "string"
-        },
         "endpoint": {
           "type": "string"
         },
@@ -158,6 +146,18 @@
           "type": "string"
         },
         "headersTab": {
+          "type": "string"
+        },
+        "requestHeaders": {
+          "type": "string"
+        },
+        "responseHeaders": {
+          "type": "string"
+        },
+        "noHeaders": {
+          "type": "string"
+        },
+        "noBody": {
           "type": "string"
         },
         "copyCurl": {

@@ -445,7 +445,7 @@ is read with “Masked: ” before what the app gave (“Masked: •••• 48
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -469,13 +469,13 @@ is read with “Masked: ” before what the app gave (“Masked: •••• 48
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.5 ms** | the gallery demo's data, 35 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of original replaced |
-| First on the page | 11 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.0 ms | original: first render, 99 nodes; update 0.2 ms |
-| 1,000 items | 4.8 ms | original: first render, 699 nodes; update 0.9 ms |
+| First render | **0.8 ms** | the gallery demo's data, 35 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of original replaced |
+| First on the page | 8.5 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.9 ms | original: first render, 99 nodes; update 0.1 ms |
+| 1,000 items | 1.9 ms | original: first render, 699 nodes; update 0.4 ms |
 
-1,000 items of original: 4.8 ms, 699 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of original: 1.9 ms, 699 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

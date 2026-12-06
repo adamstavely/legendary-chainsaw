@@ -506,14 +506,15 @@ a form, a gate without any action is invalid (“Allow at least one action.”).
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 25.9 KB | 8.1 KB |
+| **This component alone** | 23.9 KB | 7.8 KB |
 | Lit · the library every element is built on, the parts it uses | 21.3 KB | – |
+| `internal/settings` · Shared Trenchcoat code | 14.5 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
 | `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
@@ -521,8 +522,9 @@ a form, a gate without any action is invalid (“Allow at least one action.”).
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | [segmented-control](segmented-control.md) · Element it renders | 32.3 KB | – |
-| **Added to a page that already has Lit** | **68.4 KB** | **17.1 KB** |
-| With Lit – the first component on a page | 90.6 KB | 24.4 KB |
+| [switch](switch.md) · Element it renders | 2.8 KB | – |
+| **Added to a page that already has Lit** | **83.9 KB** | **20.2 KB** |
+| With Lit – the first component on a page | 105.9 KB | 27.5 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -530,13 +532,13 @@ a form, a gate without any action is invalid (“Allow at least one action.”).
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.9 ms** | the gallery demo's data, 125 DOM nodes – to layout, median of 7 |
+| First render | **2.2 ms** | the gallery demo's data, 135 DOM nodes – to layout, median of 7 |
 | Typical update | **0.4 ms** | one item of conditions replaced |
-| First on the page | 15 ms | default properties; includes adding its CSS to the document |
-| 100 items | 6.9 ms | conditions: first render, 695 nodes; update 0.6 ms |
-| 1,000 items | 43 ms | conditions: first render, 6,095 nodes; update 3.8 ms |
+| First on the page | 16 ms | default properties; includes adding its CSS to the document |
+| 100 items | 12 ms | conditions: first render, 895 nodes; update 0.4 ms |
+| 1,000 items | 436 ms | conditions: first render, 8,095 nodes; update 2.8 ms |
 
-1,000 items of conditions: 43 ms, 6,095 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of conditions: 436 ms. It renders every item, so a first render passes 50 ms (a long task) at about 110 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

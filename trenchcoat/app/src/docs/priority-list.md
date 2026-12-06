@@ -1,7 +1,7 @@
 ---
 pattern: list
 status: new
-related: gap-exposure, coverage-ring, data-table, kpi-chart
+related: gap-exposure, gauge, data-table, kpi-chart
 ---
 
 ## Overview
@@ -33,7 +33,7 @@ the code badge instead; a failed logo isn't retried, so it never flickers, and t
 ## When not to use
 
 - The gaps or risks themselves – use `gap-exposure`.
-- One share across the whole portfolio – use `coverage-ring`.
+- One share across the whole portfolio – use `gauge`.
 - Many columns people sort, filter and edit – use `data-table`.
 - One number and its trend in detail – use `kpi-chart`.
 

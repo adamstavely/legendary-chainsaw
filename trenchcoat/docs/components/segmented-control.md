@@ -45,7 +45,7 @@ written to `values`, with `min` keeping that many on.
 ### When not to use
 
 - More than six options, or options that don't fit in one row – use [Combobox](combobox.md).
-- Filters across more than one facet, or more choices than fit in a row – use [Filter Menu](filter-menu.md).
+- Filters across more than one facet, or more choices than fit in a row – use [Facet Sidebar](facet-sidebar.md).
 - Turning one setting on and off – use a checkbox or a switch.
 - Actions (“Export”, “Share”) rather than a choice – use a [Button](button.md) for each.
 
@@ -503,7 +503,7 @@ toggle button, not pressed”.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -526,13 +526,13 @@ toggle button, not pressed”.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.5 ms** | the gallery demo's data, 17 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of options replaced |
-| First on the page | 9.8 ms | default properties; includes adding its CSS to the document |
-| 100 items | 16 ms | options: first render, 353 nodes; update 0.8 ms |
-| 1,000 items | 73 ms | options: first render, 3,503 nodes; update 2.7 ms |
+| First render | **0.8 ms** | the gallery demo's data, 17 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of options replaced |
+| First on the page | 5.0 ms | default properties; includes adding its CSS to the document |
+| 100 items | 5.8 ms | options: first render, 353 nodes; update 0.4 ms |
+| 1,000 items | 50 ms | options: first render, 3,503 nodes; update 2.7 ms |
 
-1,000 items of options: 73 ms. It renders every item, so a first render passes 50 ms (a long task) at about 690 items – page or filter longer lists.
+1,000 items of options: 50 ms, 3,503 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (clean), 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -574,7 +574,7 @@ toggle button, not pressed”.
 ## Related
 
 - [Combobox](combobox.md) – Pick one or many from a searchable, grouped list – chips with avatars, highlighted matches, create-on-the-fly and full keyboard support
-- [Filter Menu](filter-menu.md) – Grouped filters with removable chips, collapsible checkbox groups, Clear all and full keyboard control
+- [Facet Sidebar](facet-sidebar.md) – Filters beside search results, with counts – checkbox, radio, range and date facets that fold, the filters in use as removable chips with Clear all, Show more and a search box in long facets
 - [Data Table](data-table.md) – Spreadsheet-style table: select cells and ranges, edit in place, copy and paste, undo and sort
 
 ## Changelog

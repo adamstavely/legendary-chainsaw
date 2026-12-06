@@ -42,7 +42,7 @@ with the hash recorded at each step – copyable – and a line saying whether t
 
 ### When not to use
 
-- Identity or record documents with their numbers and expiry – use [Document List](document-list.md).
+- Identity or record documents with their numbers and expiry – use [Record List](record-list.md).
 - Facts with their sources and grades – use [Fact Sheet](fact-sheet.md).
 - Versions of one document over time – use [Version History](version-history.md).
 - Who appears together across events – use [Co-Occurrence](co-occurrence.md).
@@ -510,7 +510,7 @@ Opening, closing and copying are confirmed in a polite status message.
 ## Related
 
 - [Fact Sheet](fact-sheet.md) – What's known and how far to trust it – facts in sections, each value tagged with its source and an Admiralty grade, tinted and marked by confidence, with conflicting readings side by side and unknowns said plainly
-- [Document List](document-list.md) – Identity and record documents at a glance – type, country, masked numbers shown one at a time, expiry and a status each (Verified, Expired, Flagged, Fraudulent or your own), counted in the header, with View per row
+- [Record List](record-list.md) – The records on file for a person or a company – accounts, assets, documents, contact points, places or a watchlist – with identifiers masked until shown one at a time, statuses in words, groups, stats, filters and selection
 - [Co-Occurrence](co-occurrence.md) – Who keeps turning up alongside a subject – accounts, cards, devices or people ranked by shared events, each with a strength in words and bars, a score, the share of events, a count per source and when last seen, opening onto the shared events themselves
 - [Version History](version-history.md) – The versions of an agent, prompt or workflow – draft, active or deprecated, who and when, and what changed in behaviour
 

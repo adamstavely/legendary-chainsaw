@@ -1,7 +1,7 @@
 ---
 pattern: list
 status: new
-related: priority-list, coverage-ring, coverage-matrix, data-table
+related: priority-list, gauge, coverage-matrix, data-table
 ---
 
 ## Overview
@@ -22,7 +22,7 @@ priority or by severity, and can show only the uncovered gaps.
 ## When not to use
 
 - The items themselves, ranked by priority – use `priority-list`.
-- One share of coverage across everything – use `coverage-ring`.
+- One share of coverage across everything – use `gauge`.
 - Which checks cover which parts, as a grid – use `coverage-matrix`.
 - Many columns to sort, filter and edit – use `data-table`.
 

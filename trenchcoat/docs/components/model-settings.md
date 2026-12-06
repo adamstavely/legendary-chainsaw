@@ -502,7 +502,7 @@ step.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -526,11 +526,11 @@ step.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.3 ms** | the gallery demo's data, 92 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of parameters replaced |
-| First on the page | 27 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.5 ms | parameters: first render, 92 nodes; update 0.4 ms |
-| 1,000 items | 4.2 ms | parameters: first render, 92 nodes; update 0.4 ms |
+| First render | **1.7 ms** | the gallery demo's data, 92 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of parameters replaced |
+| First on the page | 17 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.7 ms | parameters: first render, 92 nodes; update 0.1 ms |
+| 1,000 items | 2.4 ms | parameters: first render, 92 nodes; update 0.4 ms |
 
 What it renders doesn't grow with parameters (tested to 1,000 items).
 

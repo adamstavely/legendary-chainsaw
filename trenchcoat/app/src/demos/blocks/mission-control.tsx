@@ -44,6 +44,22 @@ const EVENTS: UI.MissionEvent[] = [
   { at: T - 4 * MIN, kind: "failed", agentId: "access", label: "One PDF has no tags" },
 ];
 
+/* The same agents on one clock, for view="lanes" */
+const AGENTS: UI.MissionLaneAgent[] = [
+  { id: "planner", name: "Planner", model: "Sonnet 5.5" },
+  { id: "scheduler", name: "Scheduler", model: "Opus 5.5" },
+  { id: "translator", name: "Translator", model: "Sonnet 5.5" },
+  { id: "access", name: "Accessibility reviewer", model: "Haiku 5.5" },
+];
+
+const TASKS: UI.MissionLaneTask[] = [
+  { id: "p1", agentId: "planner", title: "List changed stops", status: "done", start: T - 28 * MIN, end: T - 19 * MIN, handoffTo: "s1" },
+  { id: "s1", agentId: "scheduler", title: "Draft timetables", status: "done", start: T - 18 * MIN, end: T - 9 * MIN, handoffTo: "s2" },
+  { id: "s2", agentId: "scheduler", title: "Route 31 last run", status: "waiting", start: T - 8 * MIN, ask: "Publish 23:10 instead of 23:40?" },
+  { id: "t1", agentId: "translator", title: "Spanish notice", status: "failed", start: T - 17 * MIN, end: T - 12 * MIN },
+  { id: "a1", agentId: "access", title: "Check the PDFs", status: "running", start: T - 6 * MIN },
+];
+
 const DECISIONS: UI.MissionDecision[] = [
   { id: "d1", agentId: "scheduler", title: "Publish route 31's earlier last run?", detail: "23:40 becomes 23:10 from 8 December", primary: "Publish", secondary: "Ask the depot" },
   { id: "d2", agentId: "lead", title: "Which date goes on the posters?", detail: "The change starts Monday 8 December", primary: "8 December", secondary: "Week of 8 December" },
@@ -52,13 +68,21 @@ const DECISIONS: UI.MissionDecision[] = [
 export default function Demo({ ui }: { ui: typeof UI }) {
   const { MissionControl } = ui;
   const [filter, setFilter] = useState<UI.MissionFilter>("all");
+  const [view, setView] = useState<UI.MissionView>("tree");
   return (
     <div style={{ display: "grid", gap: "var(--tc-space-3)" }}>
-      <MissionControl root={ROOT} events={EVENTS} decisions={DECISIONS} since={T - 100 * MIN} now={T} filter={filter} onFilterChange={setFilter} />
+      {view === "tree" ? (
+        <MissionControl root={ROOT} events={EVENTS} decisions={DECISIONS} since={T - 100 * MIN} now={T} filter={filter} onFilterChange={setFilter} />
+      ) : (
+        <MissionControl view="lanes" agents={AGENTS} tasks={TASKS} events={EVENTS} decisions={DECISIONS} since={T - 100 * MIN} now={T} filter={filter} onFilterChange={setFilter} />
+      )}
       <p style={caption}>
-        One filter for the chart, the tree and what needs you.{" "}
+        One filter for the chart, the agents and what needs you.{" "}
         <button type="button" style={textButton} onClick={() => setFilter(filter === "failed" ? "all" : "failed")}>
           {filter === "failed" ? "Show all agents" : "Show only failed"}
+        </button>{" "}
+        <button type="button" style={textButton} onClick={() => setView(view === "tree" ? "lanes" : "tree")}>
+          {view === "tree" ? "Show on lanes" : "Show as a tree"}
         </button>
       </p>
     </div>

@@ -41,10 +41,10 @@ picks it as the winner, and an action – “Ship One-page checkout” – appea
 
 ### When not to use
 
-- A project with subtasks and people – use [Project Card](project-card.md).
+- A project with subtasks and people – use [Work Item](work-item.md).
 - One metric over time – use [KPI Chart](kpi-chart.md).
 - Several metrics that moved since last time, without variants – use [Change Summary](change-summary.md).
-- A total split into its parts – use [Compact Breakdown](compact-breakdown.md).
+- A total split into its parts – use [Segmented Bar](segmented-bar.md).
 
 ## Anatomy
 
@@ -465,7 +465,7 @@ try again” when the action's promise rejects; while it runs the action button 
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -490,13 +490,13 @@ try again” when the action's promise rejects; while it runs the action button 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.5 ms** | the gallery demo's data, 68 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of variants replaced |
-| First on the page | 8.2 ms | default properties; includes adding its CSS to the document |
-| 100 items | 10 ms | variants: first render, 1,263 nodes; update 1.3 ms |
-| 1,000 items | 106 ms | variants: first render, 12,363 nodes; update 22 ms |
+| First render | **2.6 ms** | the gallery demo's data, 68 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of variants replaced |
+| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| 100 items | 21 ms | variants: first render, 1,263 nodes; update 2.3 ms |
+| 1,000 items | 123 ms | variants: first render, 12,363 nodes; update 21 ms |
 
-1,000 items of variants: 106 ms. It renders every item, so a first render passes 50 ms (a long task) at about 470 items – page or filter longer lists.
+1,000 items of variants: 123 ms. It renders every item, so a first render passes 50 ms (a long task) at about 410 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (clean), 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -537,7 +537,7 @@ try again” when the action's promise rejects; while it runs the action button 
 
 ## Related
 
-- [Project Card](project-card.md) – A two-line project summary that quietly unfolds on hover – a progress ring with one segment per subtask, a people filter and a status picker, all linked by hover
+- [Work Item](work-item.md) – One piece of work as a card – status in words, a note, progress, a due date marked when overdue, people, what it delivers, spent against budget, effort and a "Synced · read-only" source, the whole card opening it
 - [KPI Chart](kpi-chart.md) – Metric card with a multi-line chart and a tooltip that follows the pointer
 - [Change Summary](change-summary.md) – What moved since last time – one metric per row with a colored trend
-- [Compact Breakdown](compact-breakdown.md) – A total split into its parts in one small card – numbers roll, the bar glides and the ranked rows trade places when the period changes
+- [Segmented Bar](segmented-bar.md) – Shares of one whole as a single bar cut into parts, with a list of names, values and shares – largest first in the accent, the rest in quiet shades or chart inks, tall or thin, parts that grow and glide

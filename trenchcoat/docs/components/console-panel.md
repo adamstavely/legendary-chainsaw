@@ -42,7 +42,6 @@ Nothing here reads a real console: the page passes `entries` and decides what Cl
 
 - Raw command output with colours – use [Terminal](terminal.md).
 - Findings from a type check or linter, grouped by file – use [Problem List](problem-list.md).
-- The page's requests – use [Network Log](network-log.md).
 - Steps an agent took in a sandbox – use [Sandbox Log](sandbox-log.md).
 
 ## Anatomy
@@ -437,7 +436,7 @@ read properties of undefined", and a repeat badge as "4 times". The level chips 
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -460,13 +459,13 @@ read properties of undefined", and a repeat badge as "4 times". The level chips 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.8 ms** | the gallery demo's data, 154 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of entries replaced |
-| First on the page | 9.6 ms | default properties; includes adding its CSS to the document |
-| 100 items | 12 ms | entries: first render, 1,150 nodes; update 1.6 ms |
-| 1,000 items | 64 ms | entries: first render, 10,793 nodes; update 5.9 ms |
+| First render | **1.3 ms** | the gallery demo's data, 154 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of entries replaced |
+| First on the page | 9.7 ms | default properties; includes adding its CSS to the document |
+| 100 items | 4.6 ms | entries: first render, 1,150 nodes; update 0.9 ms |
+| 1,000 items | 36 ms | entries: first render, 10,793 nodes; update 6.0 ms |
 
-1,000 items of entries: 64 ms. It renders every item, so a first render passes 50 ms (a long task) at about 780 items – page or filter longer lists.
+1,000 items of entries: 36 ms, 10,793 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -504,7 +503,6 @@ read properties of undefined", and a repeat badge as "4 times". The level chips 
 
 ## Related
 
-- [Network Log](network-log.md) – The requests a web page made: status, method, name, size, time and a waterfall, with type chips and a detail of headers and response.
 - [Preview Frame](preview-frame.md) – a browser pane around a page the app supplies: address, back, forward and reload, phone, tablet and desktop widths zoomed to fit, a console count, tabs, and loading, error and empty states.
 - [Problem List](problem-list.md) – diagnostics from a build, type check or linter, grouped by file, with a severity filter with counts, a text filter, severity marks that aren't colour alone, and quick fixes.
 - [Terminal](terminal.md) – A command line for a panel – output in colour above a prompt with history, Ctrl+C and Ctrl+L; the page runs the commands

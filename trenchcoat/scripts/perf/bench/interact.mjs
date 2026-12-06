@@ -13,7 +13,7 @@ async function traced(fn) {
   const tasks = on.filter((e) => e.name === "RunTask").map((e) => e.dur / 1000);
   return { ret, forcedLayouts: forced.length, forcedMs: +(forced.reduce((a, e) => a + e.dur, 0) / 1000).toFixed(1), layouts: L.length, layoutMs: +(L.reduce((a, e) => a + e.dur, 0) / 1000).toFixed(1), maxTaskMs: +Math.max(0, ...tasks).toFixed(1), busyMs: +tasks.reduce((a, b) => a + b, 0).toFixed(1) };
 }
-const OPENERS = ["profile-menu", "filter-menu", "date-range-picker", "model-picker", "combobox", "message-actions", "segmented-control", "reaction-bar", "command-menu", "integration-picker"];
+const OPENERS = ["profile-menu", "facet-sidebar", "date-range-picker", "model-picker", "combobox", "message-actions", "segmented-control", "reaction-bar", "command-menu", "integration-picker"];
 for (const id of OPENERS) {
   await page.evaluate((id) => window.bench.mountDemo(id), id);
   await page.waitForTimeout(300);

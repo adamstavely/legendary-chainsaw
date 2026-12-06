@@ -426,7 +426,7 @@ Follows the WAI-ARIA [Disclosure pattern](https://www.w3.org/WAI/ARIA/apg/patter
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -436,15 +436,15 @@ Follows the WAI-ARIA [Disclosure pattern](https://www.w3.org/WAI/ARIA/apg/patter
 | Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
 | `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
-| `internal/controllers` · Shared Trenchcoat code | 1.5 KB | – |
+| `internal/controllers` · Shared Trenchcoat code | 1.8 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/breakpoints` · Shared Trenchcoat code | 0.9 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/icons` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **31.6 KB** | **10.0 KB** |
-| With Lit – the first component on a page | 51.3 KB | 16.4 KB |
+| **Added to a page that already has Lit** | **31.9 KB** | **10.1 KB** |
+| With Lit – the first component on a page | 51.6 KB | 16.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -452,13 +452,13 @@ Follows the WAI-ARIA [Disclosure pattern](https://www.w3.org/WAI/ARIA/apg/patter
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.6 ms** | the gallery demo's data, 52 DOM nodes – to layout, median of 7 |
-| Typical update | **0.1 ms** | one item of breakpoints replaced |
-| First on the page | 7.5 ms | default properties; includes adding its CSS to the document |
-| 100 items | 5.3 ms | breakpoints: first render, 989 nodes; update 0.6 ms |
-| 1,000 items | 46 ms | breakpoints: first render, 9,689 nodes; update 9.7 ms |
+| First render | **0.7 ms** | the gallery demo's data, 52 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of breakpoints replaced |
+| First on the page | 7.7 ms | default properties; includes adding its CSS to the document |
+| 100 items | 5.4 ms | breakpoints: first render, 989 nodes; update 0.6 ms |
+| 1,000 items | 57 ms | breakpoints: first render, 9,689 nodes; update 14 ms |
 
-1,000 items of breakpoints: 46 ms, 9,689 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of breakpoints: 57 ms. It renders every item, so a first render passes 50 ms (a long task) at about 870 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

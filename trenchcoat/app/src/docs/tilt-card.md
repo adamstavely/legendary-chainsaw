@@ -1,7 +1,7 @@
 ---
 pattern: none
 status: stable
-related: project-card, gradient-floor, blur-crossfade
+related: work-item, gradient-floor, blur-crossfade
 ---
 
 ## Overview
@@ -19,7 +19,7 @@ it, keyboard focus inside it gives a slight lift instead, and with reduced motio
 
 ## When not to use
 
-- Cards in a dense grid or list people scan and click through – the movement distracts; use `project-card` on
+- Cards in a dense grid or list people scan and click through – the movement distracts; use `work-item` on
   its own.
 - Cards holding forms or controls people type into – a surface that moves under the pointer is harder to use.
 - Swapping one piece of content for another – use `blur-crossfade`.

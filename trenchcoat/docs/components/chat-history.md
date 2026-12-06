@@ -9,8 +9,8 @@
 Your conversations, grouped by date – search, pin, folders, rename and delete with undo, smooth with thousands of chats
 
 - **Element:** `<tc-chat-history>`
-- **Size:** 16.8 KB gzip · 59.5 KB min, on a page that has Lit · [Performance](#performance)
-- **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
+- **Size:** 18.5 KB gzip · 65.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
 | --- | --- |
@@ -37,18 +37,28 @@ current chat as context. Loading is always the person's choice, from the chat's 
 context” section under the list then shows exactly which items are active, grouped by the chat they came from, each
 with Remove. The element only reports the change; the app decides what it actually sends with the next message.
 
+It also lists an agent's sessions. Each chat can carry a `status` – running, waiting (needs you), idle, done or
+failed – shown as a mark before the title and said in words, an `unread` dot, and a `branch` and `detail` on a second
+line with how long ago it changed. `group-by` picks what the chats under Pinned are grouped by: `"date"` (the
+default: the folders, then by date), `"folder"` (the folders, then No folder), `"project"` (one group per `project`,
+A–Z, then Other) or `"status"` (needs you, running, failed, idle, done, then Other). `archivable` adds Archive to each
+chat's menu and hover actions: a cancelable `tc-archive`, after which the chat leaves the list.
+
 ### When to use
 
 - The sidebar of a chat or assistant product, listing past conversations.
 - Any list of sessions or threads that people revisit by recency and want to organise themselves.
 - Carrying what an earlier session established into a new one, where people need to see and trim what the model is
   given.
+- The sidebar of a coding agent's sessions, with what needs you standing out from what's only running – set
+  `status`, `branch` and `detail`, and `group-by="project"` or `"status"`.
 
 ### When not to use
 
 - Switching between versions of one conversation after an edit – use [Conversation Branches](conversation-branches.md).
 - A library of saved prompts to reuse – use [Prompt Library](prompt-library.md).
-- Filtering a table or a long list by several facets – use [Filter Menu](filter-menu.md).
+- Open chats as tabs above the thread – use [Session Tabs](session-tabs.md).
+- One session's status and controls – use [Session State](session-state.md).
 
 ## Anatomy
 
@@ -56,7 +66,7 @@ with Remove. The element only reports the change; the app decides what it actual
 
 2. **Search** `.ui-chh__search` – filters by title and marks the match
 3. **Group** `.ui-chh__head-row` – a date, a folder or Pinned, with its count; folds and opens
-4. **Chat** `.ui-chh__item` – one conversation; the open one is highlighted, Pin and More show on hover
+4. **Chat** `.ui-chh__item` – one conversation; the open one is highlighted, Pin, Archive (with `archivable`) and More show on hover
 5. **In context** `.ui-chh__ctx` – the summary items loaded from earlier chats, each with Remove
 6. **Footer** `.ui-chh__foot` – the keyboard hints, or Undo after a delete
 
@@ -216,6 +226,8 @@ export class ChatHistoryExample {
 | `hints` | `hints` | `boolean` | `true` | Show the keyboard hints (hints="false" hides them) |
 | `locale` | `locale` | `string \| undefined` | `undefined` | Locale for the month names; unset uses the page's |
 | `context` | – | `ChatContextItem[]` | `[]` | What's loaded into the current chat as context – summary items from earlier chats. The app decides what's sent |
+| `groupBy` | `group-by` | `ChatGroupBy` | `"date"` | How the chats under Pinned are grouped: "date" (the folders, then by date), "folder", "project" or "status" |
+| `archivable` | `archivable` | `boolean` | `false` | Adds Archive to each chat's menu and hover actions: a cancelable tc-archive, then the chat leaves the list |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
@@ -230,6 +242,7 @@ export class ChatHistoryExample {
 | `tc-move` | – | No | A chat was moved to a folder, or out of one (`folder: null`); detail `{ id, folder }: ChatMoveDetail` |
 | `tc-delete` | – | No | A chat was deleted (Undo may still bring it back); detail `{ id, conversation }: ChatDeleteDetail` |
 | `tc-restore` | – | No | Undo brought a deleted chat back; detail `{ id, conversation }: ChatDeleteDetail` |
+| `tc-archive` | – | Yes | Archive was pressed (`archivable`); detail `{ id, conversation }: ChatArchiveDetail`. Cancelable: prevented, the chat stays in the list |
 | `tc-new-chat` | – | No | New chat was pressed; detail: null |
 | `tc-context-change` | – | Yes | A chat's summary was loaded as context, or items were removed; detail `{ context, action, chat, items }`: ChatContextChange. Cancelable: prevent it to control `context` |
 
@@ -268,7 +281,7 @@ export class ChatHistoryExample {
 | `now` | `el.now = …;` | `<… now={…} />` | `<tc-chat-history :now="…">` | `<tc-chat-history [now]="…">` | `<tc-chat-history {now}>` |
 | `context` | `el.context = …;` | `<… context={…} />` | `<tc-chat-history :context="…">` | `<tc-chat-history [context]="…">` | `<tc-chat-history {context}>` |
 
-*Also attributes: `value`, `heading`, `max-height`, `undo-for`, `hints`, `locale`, `hide-icon` – see the API table.*
+*Also attributes: `value`, `heading`, `max-height`, `undo-for`, `hints`, `locale`, `group-by`, `archivable` and 1 more – see the API table.*
 
 ### Events
 
@@ -281,6 +294,7 @@ export class ChatHistoryExample {
 | `tc-move` | No | `el.addEventListener("tc-move", (e) => …)` | `onMove={…}` | `@tc-move="…"` | `(tc-move)="…($event)"` | `el.addEventListener("tc-move", …)` |
 | `tc-delete` | No | `el.addEventListener("tc-delete", (e) => …)` | `onDelete={…}` | `@tc-delete="…"` | `(tc-delete)="…($event)"` | `el.addEventListener("tc-delete", …)` |
 | `tc-restore` | No | `el.addEventListener("tc-restore", (e) => …)` | `onRestore={…}` | `@tc-restore="…"` | `(tc-restore)="…($event)"` | `el.addEventListener("tc-restore", …)` |
+| `tc-archive` | Yes | `el.addEventListener("tc-archive", (e) => …)` | `onArchive={…}` | `@tc-archive="…"` | `(tc-archive)="…($event)"` | `el.addEventListener("tc-archive", …)` |
 | `tc-new-chat` | No | `el.addEventListener("tc-new-chat", (e) => …)` | `onNewChat={…}` | `@tc-new-chat="…"` | `(tc-new-chat)="…($event)"` | `el.addEventListener("tc-new-chat", …)` |
 | `tc-context-change` | Yes | `el.addEventListener("tc-context-change", (e) => …)` | `onContextChange={…}` | `@tc-context-change="…"` | `(tc-context-change)="…($event)"` | `el.addEventListener("tc-context-change", …)` |
 
@@ -478,6 +492,7 @@ No slots: everything it shows comes from its properties.
 | `onMove` | `(id: string, folder: string \| null) => void` | Called when a chat is moved to a folder, or out of one (null) |
 | `onDelete` | `(id: string, conversation: ChatConversation) => void` | Called when a chat is deleted – Undo may still bring it back (onRestore) |
 | `onRestore` | `(id: string, conversation: ChatConversation) => void` | Called when Undo brings a deleted chat back |
+| `onArchive` | `(id: string, conversation: ChatConversation) => void \| false` | Called when a chat is archived (with `archivable`), before it leaves the list – return false to keep it |
 | `onNewChat` | `() => void` | Called when New chat is pressed |
 | `context` | `ChatContextItem[]` | What's loaded as context now. Controlled when defined; otherwise the list keeps it, starting at `defaultContext` |
 | `defaultContext` | `ChatContextItem[]` | The starting context when `context` is not controlled |
@@ -500,7 +515,7 @@ Follows the WAI-ARIA [Tree view pattern](https://www.w3.org/WAI/ARIA/apg/pattern
 | Enter / Space | Opens the chat, or folds and opens the group |
 | F2 | Renames the chat in place – Enter saves, Escape cancels |
 | Delete / Backspace | Deletes the chat; Undo appears below the list |
-| Shift+F10 / Context menu | Opens the chat's actions: Rename, Pin, Load as context (or Remove from context) for a chat with a summary, Move to a folder, Delete |
+| Shift+F10 / Context menu | Opens the chat's actions: Rename, Pin, Load as context (or Remove from context) for a chat with a summary, Move to a folder, Archive (with `archivable`), Delete |
 | Tab (in context) | Moves through the Remove buttons; removing one moves focus to the next, and the last back to the list |
 | ↓ / ↑, Home / End (in the menu) | Moves through the actions |
 | Escape / Tab (in the menu) | Closes the menu and goes back to the chat |
@@ -515,7 +530,11 @@ chats are tree items named by their title with `aria-selected` on the open one. 
 position and set size, so the count stays right while long lists render only part of the rows. The actions menu
 is labelled “Actions for “…””, with the folders as a group of radio items, “Move to folder”. A status region
 announces each change: “Pinned “Q3 roadmap””, “Renamed to “…””, “Moved “…” to Work”, “Deleted “…”. Undo is below
-the list”, “Restored “…””, and the result of a search (“3 chats match”, “No chats match”).
+the list”, “Restored “…””, “Archived “…””, and the result of a search (“3 chats match”, “No chats match”).
+
+A session's row is named with what it shows, in order – the title, then the branch, detail and time – and then its
+status in words (“Needs you”) and “unread”: “Booking calendar, feature/booking-calendar, 2m ago, Needs you, unread”. The status mark and the dot are
+decoration; the spinner stops with reduced motion, and the word still says it's running.
 
 The In context section is named by its heading (“In context” and the count). Each chat's items are a list named
 “From “…””, and every Remove button says what it removes: “Remove “Send the SSO timeline” from context”, or the whole
@@ -534,7 +553,7 @@ items from “Summarize the Acme call” as context”, “Removed “…” fro
 | Browser | Works fully from | Set by |
 | --- | --- | --- |
 | Chrome / Edge | **123** | light-dark() |
-| Firefox | **120** | light-dark() |
+| Firefox | **121** | :has() |
 | Safari (macOS) | **17.5** | light-dark() |
 | Safari (iOS, iPadOS) | **17.5** | light-dark() |
 
@@ -549,7 +568,9 @@ items from “Summarize the Acme call” as context”, “Removed “…” fro
 | Container size queries | 105 | 110 | 16 | 16 | itself | Components adapt to the width they're given, not the window's. |
 | inert | 102 | 112 | 15.5 | 15.5 | internal/controllers | Closed and leaving parts are out of the tab order and hidden from screen readers. |
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit | Focus rings for keyboard users. |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :has() | 105 | 121 | 15.4 | 15.4 | internal/chat-rows | Layout and state that depend on what's inside a part (an icon present, a focused field). |
+| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, internal/chat-rows, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| Intl.RelativeTimeFormat | 71 (Edge 79) | 65 | 14 | 14 | internal/chat-rows | – |
 
 ### Progressive
 
@@ -560,27 +581,30 @@ items from “Summarize the Acme call” as context”, “Removed “…” fro
 | scrollbar-color | 121 | 64 | 26.2 | 26.2 | itself | Scrollbars keep the browser's default colours. |
 | scrollbar-width | 121 | 64 | 18.2 | 18.2 | itself | Scrollbars keep the browser's default width. |
 | adoptedStyleSheets | 73 (Edge 79) | 101 | 16.4 | 16.4 | internal/styles | Each element type's CSS goes into one &lt;style> element in &lt;head> instead – it looks and works the same. |
-| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | internal/card-head, internal/kit, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
+| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | internal/card-head, internal/kit, internal/chat-rows, internal/agent-status, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
 | overscroll-behavior: contain | 63 (Edge 18) | 59 | 16 | 16 | itself | Scrolling past the end of a list carries on scrolling the page. |
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 47.6 KB | 13.1 KB |
+| **This component alone** | 45.2 KB | 11.9 KB |
 | Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
+| `internal/chat-rows` · Shared Trenchcoat code | 6.7 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 2.9 KB | – |
 | `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| `internal/agent-status` · Shared Trenchcoat code | 1.6 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **59.5 KB** | **17.0 KB** |
-| With Lit – the first component on a page | 82.2 KB | 24.3 KB |
+| `internal/util` · Shared Trenchcoat code | 0.2 KB | – |
+| **Added to a page that already has Lit** | **65.6 KB** | **18.7 KB** |
+| With Lit – the first component on a page | 88.1 KB | 26.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -588,12 +612,12 @@ items from “Summarize the Acme call” as context”, “Removed “…” fro
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.0 ms** | the gallery demo's data, 371 DOM nodes – to layout, median of 7 |
+| First render | **2.1 ms** | the gallery demo's data, 371 DOM nodes – to layout, median of 7 |
 | Typical update | **0.6 ms** | one item of conversations replaced |
-| First on the page | 19 ms | default properties; includes adding its CSS to the document |
-| 10,000 items | 14 ms | conversations: first render, 610 nodes; update 8.1 ms |
+| First on the page | 10 ms | default properties; includes adding its CSS to the document |
+| 10,000 items | 6.2 ms | conversations: first render, 610 nodes; update 3.8 ms |
 
-Windowed: 10,000 items of conversations render 610 nodes in 14 ms – only the rows near the viewport are in the page.
+Windowed: 10,000 items of conversations render 610 nodes in 6.2 ms – only the rows near the viewport are in the page.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -602,6 +626,7 @@ Windowed: 10,000 items of conversations render 610 nodes in 14 ms – only the r
 - At rest with the demo's data: **nothing** on screen, **nothing** scrolled away, **nothing** under reduced motion (measured).
 - Animation frames: `requestAnimationFrame, cancelled` (internal/controllers – RowWindowController).
 - Timers: `setTimeout`.
+- 1 infinite CSS animation.
 - Stops or pauses under reduced motion.
 - Observers: `MutationObserver` (internal/base – TcElement), `MutationObserver` (internal/controllers – AriaForwardController), `MutationObserver` (internal/controllers – FocusRescueController).
 - Listens on the page: `document pointerdown`, `window resize`, `window scroll` (internal/controllers – RowWindowController), `window resize` (internal/controllers – RowWindowController).
@@ -625,7 +650,8 @@ Windowed: 10,000 items of conversations render 610 nodes in 14 ms – only the r
 
 - Pass `now` when the server and the browser may disagree about the date, so the groups match what people expect.
 - Keep `hints` on where people are new to the list – the footer teaches F2 and Shift+F10.
-- Use the granular events (`tc-rename`, `tc-delete`, `tc-restore` …) to call your API per action.
+- Use the granular events (`tc-rename`, `tc-delete`, `tc-restore`, `tc-archive` …) to call your API per action.
+- Keep `detail` to a few words about what the session is doing now (“Running tests”, “Wants to run the migrations”).
 - Send exactly what's in `context` with the next message, and nothing the person has removed. Prevent
   `tc-context-change` when your app has to check a load first (access, size), then pass `context` back.
 
@@ -641,7 +667,8 @@ Windowed: 10,000 items of conversations render 610 nodes in 14 ms – only the r
 - [Conversation Branches](conversation-branches.md) – Edit a past message and the conversation forks – a 2 / 3 switcher on the edited message, and each branch's replies below it
 - [Chat Composer](chat-composer.md) – Prompt composer with model picker, voice input, app connections and approval request; an optional toolbar row switches the model, opens model settings and the prompt library, connects or disconnects the page context, and adds a disclaimer line – folding to fit a side pane
 - [Prompt Library](prompt-library.md) – Saved prompt templates with variables – type straight into the sentence, watch the finished prompt assemble below, and use it once every variable is filled
-- [Filter Menu](filter-menu.md) – Grouped filters with removable chips, collapsible checkbox groups, Clear all and full keyboard control
+- [Session Tabs](session-tabs.md) – Open chats as tabs above a thread – status as a mark and a word, unread dots, close, drag or Alt+Shift+arrows to reorder, and a menu of the tabs scrolled out of view
+- [Session State](session-state.md) – Where a long LLM session stands – a health pill, tiles for the primary goal, open loops, pending artifacts and context pressure with a meter that warns as it fills, and status chips, the tiles optionally opening what they count
 
 ## Changelog
 

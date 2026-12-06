@@ -428,7 +428,7 @@ A verify that throws shows an alert, “Couldn't check this package.”, with Tr
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -453,10 +453,10 @@ A verify that throws shows an alert, “Couldn't check this package.”, with Tr
 | Measure | Time | Details |
 | --- | --- | --- |
 | First render | **0.7 ms** | the gallery demo's data, 30 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of accept replaced |
-| First on the page | 22 ms | default properties; includes adding its CSS to the document |
+| Typical update | **0.1 ms** | one item of accept replaced |
+| First on the page | 15 ms | default properties; includes adding its CSS to the document |
 | 100 items | 0.7 ms | accept: first render, 30 nodes; update 0.0 ms |
-| 1,000 items | 0.6 ms | accept: first render, 30 nodes; update 0.1 ms |
+| 1,000 items | 0.6 ms | accept: first render, 30 nodes; update 0.0 ms |
 
 What it renders doesn't grow with accept (tested to 1,000 items).
 

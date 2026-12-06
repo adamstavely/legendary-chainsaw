@@ -409,7 +409,7 @@ The steps are an ordered list named by the heading, and the current one has `ari
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -435,11 +435,11 @@ The steps are an ordered list named by the heading, and the current one has `ari
 | --- | --- | --- |
 | First render | **0.8 ms** | the gallery demo's data, 54 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | one item of steps replaced |
-| First on the page | 9.2 ms | default properties; includes adding its CSS to the document |
-| 100 items | 6.1 ms | steps: first render, 990 nodes; update 2.1 ms |
-| 1,000 items | 62 ms | steps: first render, 9,765 nodes; update 28 ms |
+| First on the page | 8.0 ms | default properties; includes adding its CSS to the document |
+| 100 items | 6.3 ms | steps: first render, 990 nodes; update 2.4 ms |
+| 1,000 items | 71 ms | steps: first render, 9,765 nodes; update 36 ms |
 
-1,000 items of steps: 62 ms. It renders every item, so a first render passes 50 ms (a long task) at about 810 items – page or filter longer lists.
+1,000 items of steps: 71 ms. It renders every item, so a first render passes 50 ms (a long task) at about 710 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -473,6 +473,6 @@ Give `role`, so people know why someone's in the chain. Set `actor` to the perso
 ## Related
 
 - [Approval Card](approval-card.md) – An agent asks before it acts – risk badge, preview with an optional diff or arguments, Approve and Deny with shortcuts, a pausing countdown, and a smooth morph into a resolved row
-- [Access Review](../blocks/access-review.md) – A periodic check of who can see what – keep or remove each one, with anyone flagged first and a written reason for keeping them
+- [Access Grants](access-grants.md) – The standing access an assistant or agent has, by source – scope in words, Can read / edit / act, who granted it, last use and expiry – with a "changed since you agreed" notice to review, Renew for what's running out, and Revoke behind an inline confirm
 - [Case Review](../blocks/case-review.md) – One case ready for a person to decide – evidence, a timeline, the assistant's labelled suggestion, and a decision that needs a written reason (uses `fact-sheet`, `entity-timeline`, `agent-face`)
 - [Status Tracker](status-tracker.md) – Where work stands in a fixed sequence of steps – gates or stages on a line, each cleared, pending, blocked or not reached in words and marks, the line filling as they clear, the current step marked, a legend, and a step's evidence record on click

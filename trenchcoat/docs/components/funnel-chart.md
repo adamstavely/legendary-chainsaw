@@ -9,7 +9,7 @@
 How many are left at each step of a process as centred bars narrowing down the page, joined by curved necks, each step's rate against the one before or the first, the biggest drop emphasised, and a table view
 
 - **Element:** `<tc-funnel-chart>`
-- **Size:** 23.5 KB gzip · 68.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 24.0 KB gzip · 70.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -32,6 +32,11 @@ narrowing down the page, joined by curved necks so the losses read as a flow. Ea
 left and its conversion rate at the right, measured against the step before (or the first, `rate-base="first"`). The
 step with the lowest rate – where most are lost – takes the accent and the rest stay quiet; `highlight` picks another.
 
+`layout="list"` writes the funnel as a list instead, for a card where a funnel's shape would be too tall: one row per
+step, its name in a column as wide as the longest name, a rounded pill on a faint track as long as its share of the
+first step, then the count and the rate. A list measures rates against the first step unless `rate-base` says
+otherwise.
+
 The bars widen out step after step when the chart scrolls into view and glide to new counts when the data changes.
 Ported from ztd-charts (MIT).
 
@@ -39,6 +44,7 @@ Ported from ztd-charts (MIT).
 
 - A process people pass through in order, where the question is where they drop out.
 - Comparing one round of a process with another (this year against last).
+- A compact pipeline in a dashboard card, each stage's share of the first: `layout="list"`.
 
 ### When not to use
 
@@ -51,11 +57,12 @@ Ported from ztd-charts (MIT).
 *Turn on “Show anatomy” on the example to see each part numbered on the live component.*
 
 1. **Header** `.tc-head` – the icon, heading and description, and the ⋮ Chart options menu (View table, Download as CSV, Download as SVG)
-2. **Bar** `.ui-fnl__bar` – one per step, as wide as its count; the emphasised one in the accent
+2. **Bar** `.ui-fnl__bar` – one per step, as wide as its count; the emphasised one in the accent (a pill in a list)
 3. **Neck** `.ui-fnl__neck` – the curve joining a step to the next
-4. **Name and count** `.tc-chart__value` – at the left of each bar; the rate at the right
-5. **Rate heading** `.tc-chart__tick` – what the rates are measured against
-6. **Tooltip** `.tc-chart__tip` – the step's count, rate and drop-off from the step before
+4. **Track** `.ui-fnl__track` – a list's faint full-length track behind each pill
+5. **Name and count** `.tc-chart__value` – at the left of each bar (a list's count after its pill); the rate at the right
+6. **Rate heading** `.tc-chart__tick` – what the rates are measured against
+7. **Tooltip** `.tc-chart__tip` – the step's count, rate and drop-off from the step before
 
 ## Looks
 
@@ -71,16 +78,19 @@ setting) draws everything at once.
 
 ```html
 <tc-funnel-chart heading="Grant proposals" description="This year's round"></tc-funnel-chart>
+<!-- The same steps as a list of pills -->
+<tc-funnel-chart heading="Grant proposals" layout="list"></tc-funnel-chart>
 
 <script type="module">
   import "@adamstavely/trenchcoat/funnel-chart";
   import "@adamstavely/trenchcoat/tokens.css";
-  document.querySelector("tc-funnel-chart").data = [
+  const data = [
     { label: "Drafted", value: 148 },
     { label: "Submitted", value: 104 },
     { label: "Shortlisted", value: 39 },
     { label: "Funded", value: 27 },
   ];
+  for (const el of document.querySelectorAll("tc-funnel-chart")) el.data = data;
 </script>
 ```
 
@@ -98,7 +108,12 @@ const data = [
 ];
 
 export function Proposals() {
-  return <FunnelChart title="Grant proposals" description="This year's round" rateBase="first" data={data} onMarkClick={(e) => console.log(e.label)} />;
+  return (
+    <>
+      <FunnelChart title="Grant proposals" description="This year's round" rateBase="first" data={data} onMarkClick={(e) => console.log(e.label)} />
+      <FunnelChart title="Grant proposals" layout="list" data={data} />
+    </>
+  );
 }
 ```
 
@@ -176,7 +191,8 @@ export class FunnelChartExample {
 | `label` | – | `Accessor<T, string> \| undefined` | `undefined` | The step's name field; by default "label" |
 | `value` | – | `Accessor<T, number> \| undefined` | `undefined` | The count field; by default "value" |
 | `hideRates` | `hide-rates` | `boolean` | `false` | Leaves out the rates at the right |
-| `rateBase` | `rate-base` | `FunnelRateBase` | `"previous"` | What each rate is measured against: "previous" (the step before) or "first" |
+| `layout` | `layout` | `FunnelLayout` | `"funnel"` | Centred bars joined by necks ("funnel"), or a list of left-aligned pills sized to their share of the first step ("list") |
+| `rateBase` | `rate-base` | `FunnelRateBase \| undefined` | `undefined` | What each rate is measured against: "previous" (the step before) or "first"; by default the step before, or the first in a list |
 | `rateLabel` | `rate-label` | `string \| undefined` | `undefined` | The rates' column heading; by default "vs. previous" or "vs. first" |
 | `heading` | `heading` | `string` | `""` | The heading, and the chart's name |
 | `description` | `description` | `string \| undefined` | `undefined` | One line under the heading |
@@ -218,9 +234,9 @@ export class FunnelChartExample {
 | `toCsv()` | `void` | The table's numbers as CSV text – what Download CSV saves |
 | `toSvg()` | `void` | The drawing as SVG text, styles inlined, with the heading, total and legend above it – what Download SVG saves. Empty until the chart has drawn |
 
-#### Design tokens it reads (1)
+#### Design tokens it reads (2)
 
-`--tc-plot-rest`
+`--tc-plot-grid`, `--tc-plot-rest`
 
 ## Frameworks
 
@@ -247,7 +263,7 @@ export class FunnelChartExample {
 | `format` | `el.format = …;` | `<… format={…} />` | `<tc-funnel-chart :format="…">` | `<tc-funnel-chart [format]="…">` | `<tc-funnel-chart {format}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-funnel-chart :labels="…">` | `<tc-funnel-chart [labels]="…">` | `<tc-funnel-chart {labels}>` |
 
-*Also attributes: `hide-rates`, `rate-base`, `rate-label`, `heading`, `description`, `alt-text`, `unit`, `locale` and 11 more – see the API table.*
+*Also attributes: `hide-rates`, `layout`, `rate-base`, `rate-label`, `heading`, `description`, `alt-text`, `unit` and 12 more – see the API table.*
 
 ### Events
 
@@ -463,13 +479,13 @@ No slots: everything it shows comes from its properties.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 7.3 KB | 3.5 KB |
+| **This component alone** | 9.1 KB | 4.0 KB |
 | Lit · the library every element is built on, the parts it uses | 18.8 KB | – |
 | `internal/chart/element` · Shared Trenchcoat code | 27.3 KB | – |
 | `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
@@ -491,8 +507,8 @@ No slots: everything it shows comes from its properties.
 | `internal/chart/parse` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **68.7 KB** | **23.6 KB** |
-| With Lit – the first component on a page | 88.3 KB | 29.8 KB |
+| **Added to a page that already has Lit** | **70.6 KB** | **24.1 KB** |
+| With Lit – the first component on a page | 90.2 KB | 30.3 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -502,17 +518,17 @@ No slots: everything it shows comes from its properties.
 | --- | --- | --- |
 | First render | **0.8 ms** | the gallery demo's data, 42 DOM nodes – to layout, median of 7 |
 | Typical update | **0.4 ms** | one item of data replaced |
-| First on the page | 18 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.8 ms | data: first render, 206 nodes; update 0.5 ms |
-| 1,000 items | 4.8 ms | data: first render, 206 nodes; update 1.9 ms |
+| First on the page | 9.9 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.7 ms | data: first render, 206 nodes; update 0.4 ms |
+| 1,000 items | 4.7 ms | data: first render, 206 nodes; update 1.9 ms |
 
-1,000 items of data: 4.8 ms, 206 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of data: 4.7 ms, 206 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 
-- At rest with the demo's data: **59 frames/s** on screen, **nothing** scrolled away, **nothing** under reduced motion (measured).
+- At rest with the demo's data: **60 frames/s** on screen, **nothing** scrolled away, **nothing** under reduced motion (measured).
 - Animation frames: `requestAnimationFrame` (internal/chart/motion – subscribeTick), `requestAnimationFrame` (internal/chart/motion – loop), `requestAnimationFrame, cancelled` (internal/popover – PopoverController).
 - Timers: `setTimeout` (internal/popover – PopoverController), `setTimeout` (internal/csv – saveText).
 - Stops or pauses off screen and under reduced motion.

@@ -46,7 +46,7 @@ it fires `tc-item-select` with `checked` as it should become; the card doesn't f
 ### When not to use
 
 - Searching for and running commands across the app – use [Command Menu](command-menu.md).
-- A full onboarding checklist with descriptions for each step – use [Setup Guide](setup-guide.md).
+- A full onboarding checklist with descriptions for each step – use [Progress Tracker](progress-tracker.md).
 - Showing plan usage and limits – use [Usage Meter](usage-meter.md).
 
 ## Anatomy
@@ -347,7 +347,7 @@ adds something the name doesn't.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -370,13 +370,13 @@ adds something the name doesn't.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.6 ms** | the gallery demo's data, 58 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of items replaced |
-| First on the page | 8.9 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.1 ms | items: first render, 668 nodes; update 1.5 ms |
-| 1,000 items | 22 ms | items: first render, 6,518 nodes; update 13 ms |
+| First render | **0.7 ms** | the gallery demo's data, 58 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of items replaced |
+| First on the page | 9.4 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.7 ms | items: first render, 668 nodes; update 1.4 ms |
+| 1,000 items | 21 ms | items: first render, 6,518 nodes; update 16 ms |
 
-1,000 items of items: 22 ms, 6,518 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of items: 21 ms, 6,518 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (clean), 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -415,7 +415,7 @@ adds something the name doesn't.
 
 ## Related
 
-- [Setup Guide](setup-guide.md) – Onboarding panel with a progress bar and collapsible task groups that strike through when done
+- [Progress Tracker](progress-tracker.md) – Onboarding checklist with an animated progress bar, ticks that draw themselves and auto play
 - [Command Menu](command-menu.md) – Search and run anything from one field – tool actions with logos and ⌘1–⌘5, everyday commands with icons
 - [Usage Meter](usage-meter.md) – Plan usage and AI credits – a stacked credits meter by category, daily sparkline, limits and a button that speaks up near the limit
 

@@ -9,8 +9,8 @@
 One value against its range as a 270° dial, a half dial or a bar – the value in big type with the band it's in, bands and ticks round it, a target line and the change since last time; optionally a slider you drag or move with the keys
 
 - **Element:** `<tc-gauge>`
-- **Size:** 9.5 KB gzip · 30.6 KB min, on a page that has Lit · [Performance](#performance)
-- **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
+- **Size:** 12.1 KB gzip · 40.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
 | --- | --- |
@@ -35,6 +35,23 @@ the change under it, coloured by whether it went the good way. A new value sweep
 marks light (or go out) one after another from the old value to the new. With `editable` it's a slider the user can
 drag or move with the arrow keys – on every shape, the ticks ring included.
 
+`variant="segments"` is one score made of weighted parts: a full ring cut into a segment per part (`parts`), each as
+long as its weight and filled as far as its own value, with the parts' weighted average in the middle (and its band
+word, and a `caption` such as “out of 100”). A row per part sits under the ring – its swatch, name, share of the whole
+and value; pointing at a segment or its row, or focusing the row, isolates it, the other segments going quiet and the
+middle reading that part. Enter or a click selects the part (`selected`, with a cancelable `tc-selected-change`); again, or
+Escape, clears it.
+
+`metrics` adds rows of plain facts under the dial – a label, a value and its change, coloured by whether it's good
+news – and the element's children (the default slot) sit at the foot of the card. A share of a whole with a breakdown
+beneath is a gauge with a `caption` and a split bar inside it:
+
+```html
+<tc-gauge label="Gap coverage" unit="%" value="61" caption="covered" tone="success">
+  <tc-segmented-bar bare variant="thin" heading="Topics by coverage" sort="false" color-mode="categorical"></tc-segmented-bar>
+</tc-gauge>
+```
+
 ### When to use
 
 - A reading against limits: a temperature, a pressure, a load, a fill level.
@@ -42,10 +59,12 @@ drag or move with the arrow keys – on every shape, the ticks ring included.
 - Setting a threshold by feel, with `editable`, where the bands give context.
 - A progress-like reading on a dashboard tile, where the ticks ring reads at a glance and looks quieter than a solid
   arc.
+- An overall score made of weighted parts – data quality, readiness, health – with `variant="segments"`.
+- A share of a whole with its breakdown beneath – a gauge with a `caption` and a `tc-segmented-bar` in its default slot.
 
 ### When not to use
 
-- A share of a whole, with a breakdown beneath – use [Coverage Ring](coverage-ring.md).
+- A share of a whole on its own, where the parts matter more than the total – use [Segmented Bar](segmented-bar.md).
 - Whether trust in a model matches how it performs – use [Reliance Gauge](reliance-gauge.md).
 - Usage against a quota or plan, with what's left – use [Usage Meter](usage-meter.md).
 - Entering an exact number in a form – use [Slider Field](slider-field.md).
@@ -64,6 +83,10 @@ drag or move with the arrow keys – on every shape, the ticks ring included.
 8. **Bar** `.ui-gau__rail` – the track, fill, bands and target for `bar`
 9. **Change** `.ui-gau__change` – the change since `previous`
 10. **Target text** `.ui-gau__target-text` – the target's name and value
+11. **Parts** `.ui-gau__part` – for `segments`, a segment per part: its track `.ui-gau__part-track` and its fill
+12. **Part rows** `.ui-gau__parts` – a `.ui-gau__row` per part: swatch, name, share of the whole and value
+13. **Caption** `.ui-gau__caption` – the line under the reading
+14. **Metrics** `.ui-gau__metrics` – a `.ui-gau__metric` per fact: label, value, unit and change
 
 ## Looks
 
@@ -73,6 +96,10 @@ current band's solid status colour (`--tc-gau-ink` without bands, from `tone`), 
 colour and the unlit ones the meter's track; `ticks` sets how many marks there are (2–120), and by default the count
 fits `size` – about one per 8 px of ring, 25 at `sm`, 38 at `md` and 48 at `lg`. With reduced motion the marks change
 at once.
+
+The segments take the chart palette in turn (`--tc-chart-1` to `-6`), or each part's `color`; the parts not in focus
+mix most of the way into the track. The default slot's content is padded to the card's inset and, in Standard, sits on
+the card's colour at its foot.
 
 ## Usage
 
@@ -100,12 +127,39 @@ at once.
 
 ```tsx
 import { useState } from "react";
-import { Gauge } from "@adamstavely/trenchcoat/react";
+import { Gauge, SegmentedBar } from "@adamstavely/trenchcoat/react";
 import "@adamstavely/trenchcoat/tokens.css";
 
 export function AlarmLevel() {
   const [value, setValue] = useState(-70);
   return <Gauge label="Alarm level" variant="bar" unit="°C" min={-90} max={-60} step={0.5} editable value={value} onValueChange={setValue} />;
+}
+
+export function DataQuality() {
+  const [selected, setSelected] = useState<string | null>(null);
+  return (
+    <Gauge
+      label="Data quality"
+      variant="segments"
+      caption="out of 100"
+      parts={[
+        { id: "complete", label: "Completeness", value: 91, weight: 4 },
+        { id: "accurate", label: "Accuracy", value: 84, weight: 3 },
+        { id: "fresh", label: "Freshness", value: 62, weight: 2 },
+      ]}
+      metrics={[{ label: "Records checked", value: 48210, change: "+2,140" }]}
+      selected={selected}
+      onSelectedChange={setSelected}
+    />
+  );
+}
+
+export function GapCoverage() {
+  return (
+    <Gauge label="Gap coverage" unit="%" value={61} caption="covered" tone="success">
+      <SegmentedBar bare variant="thin" title="Topics by coverage" sort={false} colorMode="categorical" data={[{ label: "Well covered", value: 5 }, { label: "Thin", value: 2 }]} />
+    </Gauge>
+  );
 }
 
 export function SequencerRun() {
@@ -195,7 +249,7 @@ export class GaugeExample {
 | `previous` | `previous` | `number \| undefined` | `undefined` | The value before, for the change under the dial |
 | `previousLabel` | `previous-label` | `string` | `"last time"` | When the previous value was, after "from": "the last reading" |
 | `good` | `good` | `"up" \| "down" \| undefined` | `undefined` | Which way is good, to colour the change: "up" or "down"; unset leaves it neutral |
-| `variant` | `variant` | `GaugeVariant` | `"arc"` | The shape: a 270° dial, a half dial, a straight bar, or a 270° ring of tick marks lit up to the value ("ticks") |
+| `variant` | `variant` | `GaugeVariant` | `"arc"` | The shape: a 270° dial, a half dial, a straight bar, a 270° ring of tick marks lit up to the value ("ticks"), or a ring of `parts` ("segments") |
 | `size` | `size` | `"sm" \| "md" \| "lg"` | `"md"` | The size of the dial |
 | `ticks` | `ticks` | `number \| undefined` | `undefined` | How many tick marks the ticks ring has (2–120); by default as many as fit the size |
 | `tone` | `tone` | `GaugeTone` | `"info"` | The colour without bands |
@@ -204,6 +258,10 @@ export class GaugeExample {
 | `editable` | `editable` | `boolean` | `false` | Makes it a slider the user can move |
 | `step` | `step` | `number` | `1` | How far an arrow key moves it, when editable |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for numbers, e.g. "de"; by default the browser's |
+| `parts` | – | `GaugePart[]` | `[]` | With `variant="segments"`: the parts, each as long as its weight, filled to its value; `value` is their weighted average |
+| `selected` | `selected` | `string \| null` | `null` | The selected part's id; a tc-selected-change listener can preventDefault() |
+| `metrics` | – | `GaugeMetric[]` | `[]` | Rows of facts under the dial: a label, a value, a change |
+| `caption` | `caption` | `string \| undefined` | `undefined` | A line under the reading: "covered", "out of 100" |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
@@ -211,6 +269,13 @@ export class GaugeExample {
 | Event | Detail | Cancelable | Description |
 | --- | --- | --- | --- |
 | `tc-value-change` | – | Yes | The value was moved, when editable ({ value }: GaugeValueChange); cancelable – prevented, `value` stays as it was |
+| `tc-selected-change` | – | Yes | A part was selected or cleared ({ selected, item }: GaugePartChange); cancelable – prevented, `selected` stays as it was |
+
+#### Slots
+
+| Slot | Description |
+| --- | --- |
+| `(default)` | Content at the foot of the card, under the dial: a split bar, more rows |
 
 #### Component tokens
 
@@ -248,20 +313,23 @@ export class GaugeExample {
 | --- | --- | --- | --- | --- | --- |
 | `bands` | `el.bands = …;` | `<… bands={…} />` | `<tc-gauge :bands="…">` | `<tc-gauge [bands]="…">` | `<tc-gauge {bands}>` |
 | `format` | `el.format = …;` | `<… format={…} />` | `<tc-gauge :format="…">` | `<tc-gauge [format]="…">` | `<tc-gauge {format}>` |
+| `parts` | `el.parts = …;` | `<… parts={…} />` | `<tc-gauge :parts="…">` | `<tc-gauge [parts]="…">` | `<tc-gauge {parts}>` |
+| `metrics` | `el.metrics = …;` | `<… metrics={…} />` | `<tc-gauge :metrics="…">` | `<tc-gauge [metrics]="…">` | `<tc-gauge {metrics}>` |
 
-*Also attributes: `label`, `description`, `value`, `min`, `max`, `target`, `target-label`, `previous` and 10 more – see the API table.*
+*Also attributes: `label`, `description`, `value`, `min`, `max`, `target`, `target-label`, `previous` and 12 more – see the API table.*
 
 ### Events
 
 | Event | Cancelable | HTML | React / Next.js | Vue / Nuxt | Angular | Svelte |
 | --- | --- | --- | --- | --- | --- | --- |
 | `tc-value-change` | Yes | `el.addEventListener("tc-value-change", (e) => …)` | `ref.current.addEventListener("tc-value-change", …)` | `@tc-value-change="…"` | `(tc-value-change)="…($event)"` | `el.addEventListener("tc-value-change", …)` |
+| `tc-selected-change` | Yes | `el.addEventListener("tc-selected-change", (e) => …)` | `ref.current.addEventListener("tc-selected-change", …)` | `@tc-selected-change="…"` | `(tc-selected-change)="…($event)"` | `el.addEventListener("tc-selected-change", …)` |
 
 *React: events without a prop are listened to on the element through a ref.*
 
 ### Controlled
 
-The element changes `value` itself unless a listener calls `preventDefault()` on `tc-value-change` – then the app decides and sets it. In React, the wrapper does that for you when you pass the value.
+The element changes `value` and `selected` itself unless a listener calls `preventDefault()` on `tc-value-change` or `tc-selected-change` – then the app decides and sets it. In React, the wrapper does that for you when you pass the value.
 
 #### HTML
 
@@ -400,7 +468,10 @@ $effect(() => {
 
 ### Slots and children
 
-No slots: everything it shows comes from its properties.
+Put children inside the tag with a `slot` attribute: `no slot attribute`. The element renders into itself (no shadow root) and leaves them where you put them.
+
+- **React:** pass them as children with the same attribute.
+- **Vue / Nuxt:** it's the HTML attribute, not Vue's `<template #name>`.
 
 ### Server rendering
 
@@ -427,8 +498,12 @@ No slots: everything it shows comes from its properties.
 | `value` | `number` | The value – controlled when given |
 | `defaultValue` | `number` | The value on mount when `value` isn't controlled |
 | `onValueChange` | `(value: number) => void` | The value was moved, when editable |
+| `selected` | `string \| null` | With variant="segments": the selected part's id – controlled when given (null for none) |
+| `defaultSelected` | `string \| null` | The part selected on mount when `selected` isn't controlled |
+| `onSelectedChange` | `(selected: string \| null, item?: GaugePart) => void` | A part was selected or cleared; `item` is the part |
+| `children` | `React.ReactNode` | Content at the foot of the card, under the dial: a split bar, more rows |
 
-*Renamed or hidden on the wrapper: `value`, `children`*
+*Renamed or hidden on the wrapper: `value`, `selected`*
 
 ## Accessibility
 
@@ -445,11 +520,23 @@ Only when `editable`, where it's one tab stop.
 
 Pressing or dragging along the dial, the ticks ring or the bar sets the value too.
 
+With `variant="segments"` the part rows are one tab stop (`editable` doesn't apply):
+
+| Key | What it does |
+|---|---|
+| ↑ / ↓ / ← / → | Moves to the previous or next part, isolating it |
+| Home / End | Moves to the first or last part |
+| Enter / Space | Selects the part, or clears it if it's selected |
+| Escape | Clears the selection |
+
 ### Screen readers
 
 It's a `meter` – a `slider` when editable – named by its label, with `aria-valuemin`, `aria-valuemax` and
 `aria-valuenow`, and the value read with its band: “72%, Warning”. The drawing and the big number repeat that, so
 they're hidden; the change (“Up 4% from last time”) and the target (“Target 80%”) are plain text after it.
+With `segments` the meter reads the weighted average (“81.3, Good”); the part rows are a group named “Parts”, each a
+toggle button read with its name, share of the whole and value (“Accuracy 25% of the whole 80”), and selecting is
+confirmed politely (“Selected Accuracy”). The metrics are a list of terms and values.
 
 ### Every component
 
@@ -463,7 +550,7 @@ they're hidden; the change (“Up 4% from last time”) and the target (“Targe
 | Browser | Works fully from | Set by |
 | --- | --- | --- |
 | Chrome / Edge | **123** | light-dark() |
-| Firefox | **120** | light-dark() |
+| Firefox | **121** | :has() |
 | Safari (macOS) | **17.5** | light-dark() |
 | Safari (iOS, iPadOS) | **17.5** | light-dark() |
 
@@ -474,11 +561,12 @@ they're hidden; the change (“Up 4% from last time”) and the target (“Targe
 | Feature | Chrome / Edge | Firefox | Safari | iOS | Used in | Why |
 | --- | --- | --- | --- | --- | --- | --- |
 | light-dark() | 123 | 120 | 17.5 | 17.5 | tokens.css | Every colour token is a light / dark pair; without it no colour token resolves. |
-| color-mix() | 111 | 113 | 16.2 | 16.2 | tokens.css | Tints and washes mixed from the tokens. |
+| color-mix() | 111 | 113 | 16.2 | 16.2 | internal/gauge-parts, tokens.css | Tints and washes mixed from the tokens. |
 | Container size queries | 105 | 110 | 16 | 16 | itself | Components adapt to the width they're given, not the window's. |
-| :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit | Focus rings for keyboard users. |
+| :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit, internal/gauge-parts | Focus rings for keyboard users. |
+| :has() | 105 | 121 | 15.4 | 15.4 | internal/gauge-parts | Layout and state that depend on what's inside a part (an icon present, a focused field). |
 | inset | 87 | 66 | 14.1 | 14.1 | itself | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, internal/gauge-parts, tokens.css | Every rule is keyed on :where() so the page can override it. |
 
 ### Progressive
 
@@ -487,18 +575,19 @@ they're hidden; the change (“Up 4% from last time”) and the target (“Targe
 | Feature | Chrome / Edge | Firefox | Safari | iOS | Used in | Without it |
 | --- | --- | --- | --- | --- | --- | --- |
 | adoptedStyleSheets | 73 (Edge 79) | 101 | 16.4 | 16.4 | internal/styles | Each element type's CSS goes into one &lt;style> element in &lt;head> instead – it looks and works the same. |
-| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | itself, internal/card-head, internal/kit, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
+| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | itself, internal/card-head, internal/kit, internal/gauge-parts, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 21.9 KB | 7.0 KB |
-| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
+| **This component alone** | 22.9 KB | 7.3 KB |
+| Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
+| `internal/gauge-parts` · Shared Trenchcoat code | 9.0 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
 | `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
@@ -506,8 +595,8 @@ they're hidden; the change (“Up 4% from last time”) and the target (“Targe
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/chart/geometry` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **30.6 KB** | **9.5 KB** |
-| With Lit – the first component on a page | 50.3 KB | 15.9 KB |
+| **Added to a page that already has Lit** | **40.6 KB** | **12.1 KB** |
+| With Lit – the first component on a page | 62.2 KB | 19.3 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -517,11 +606,11 @@ they're hidden; the change (“Up 4% from last time”) and the target (“Targe
 | --- | --- | --- |
 | First render | **0.6 ms** | the gallery demo's data, 22 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | one item of bands replaced |
-| First on the page | 9.2 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.6 ms | bands: first render, 24 nodes; update 0.1 ms |
-| 1,000 items | 0.8 ms | bands: first render, 24 nodes; update 0.4 ms |
+| First on the page | 8.5 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.8 ms | bands: first render, 24 nodes; update 0.1 ms |
+| 1,000 items | 1.0 ms | bands: first render, 24 nodes; update 0.2 ms |
 
-1,000 items of bands: 0.8 ms, 24 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of bands: 1.0 ms, 24 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -542,6 +631,9 @@ they're hidden; the change (“Up 4% from last time”) and the target (“Targe
 - List bands from `min` upwards; each runs to its `to`, and the last one to `max`.
 - Set `unit` – “%”, “°C”, “GB” – or `format` for anything else.
 - Name when `previous` was with `previous-label`: “the last reading”, “last month”.
+- Give parts short names and values in the gauge's range (0–100 by default); `weight` is how much each counts – the
+  overall is their average weighted the same way, so `value` isn't set for segments.
+- Keep `caption` to a word or two under the number: “covered”, “out of 100”.
 
 ## Do and don't
 
@@ -562,7 +654,7 @@ they're hidden; the change (“Up 4% from last time”) and the target (“Targe
 
 ## Related
 
-- [Coverage Ring](coverage-ring.md) – One share at a glance – a large ring with the percentage and a caption, a title and a line, and a bar from healthiest to needs attention that reads out each segment
+- [Segmented Bar](segmented-bar.md) – Shares of one whole as a single bar cut into parts, with a list of names, values and shares – largest first in the accent, the rest in quiet shades or chart inks, tall or thin, parts that grow and glide
 - [Reliance Gauge](reliance-gauge.md) – Whether trust in the AI matches how it performs – a reliance index with its trend, signals against review thresholds, and overtrust and undertrust caught
 - [Usage Meter](usage-meter.md) – Plan usage and AI credits – a stacked credits meter by category, daily sparkline, limits and a button that speaks up near the limit
 - [Slider Field](slider-field.md) – A synchronized slider and numeric input

@@ -292,6 +292,7 @@
     "progressive": false,
     "why": "Tints and washes mixed from the tokens.",
     "via": [
+     "sparkline",
      "tokens.css"
     ]
    },
@@ -310,7 +311,8 @@
     "why": "Components adapt to the width they're given, not the window's.",
     "via": [
      "itself",
-     "breakdown-chart"
+     "breakdown-chart",
+     "internal/breakdown/ranked"
     ]
    },
    {
@@ -346,7 +348,9 @@
     "via": [
      "breakdown-chart",
      "select",
-     "internal/kit"
+     "internal/kit",
+     "internal/breakdown/ranked",
+     "sparkline"
     ]
    },
    {
@@ -398,6 +402,7 @@
      "breakdown-chart",
      "select",
      "internal/base",
+     "internal/breakdown/ranked",
      "tokens.css"
     ]
    },
@@ -487,6 +492,8 @@
      "select",
      "internal/card-head",
      "internal/kit",
+     "internal/breakdown/ranked",
+     "sparkline",
      "tokens.css"
     ]
    },
@@ -535,13 +542,15 @@
     "CSS",
     "CSS (breakdown-chart)",
     "CSS (select)",
-    "CSS (internal/kit › kitCss)"
+    "CSS (internal/kit › kitCss)",
+    "CSS (internal/breakdown/ranked)",
+    "CSS (sparkline)"
    ]
   },
   "windowed": false
  },
  "size": {
-  "min": 72398,
-  "gzip": 19158
+  "min": 96626,
+  "gzip": 26074
  }
 }

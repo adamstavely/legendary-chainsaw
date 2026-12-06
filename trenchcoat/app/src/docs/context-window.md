@@ -1,7 +1,7 @@
 ---
 pattern: disclosure
 status: stable
-related: context-tray, compact-breakdown, usage-meter, budget-guard
+related: context-tray, segmented-bar, usage-meter, budget-guard
 ---
 
 ## Overview
@@ -25,7 +25,7 @@ window was and is now, and how much was kept, folded into a summary or dropped.
 
 - Use `context-tray` instead when what matters is the attachments to the conversation, as chips in the composer
   with their weights, to pin or remove. This one shows the whole window, part by part, with compaction.
-- Going through what a compaction kept and dropped item by item – use `compact-breakdown`; `compaction` here is one line.
+- Explaining what a compaction kept and dropped – use `segmented-bar`.
 - Usage against a plan or a billing limit – use `usage-meter`.
 - Spend and token caps that stop a run – use `budget-guard`.
 

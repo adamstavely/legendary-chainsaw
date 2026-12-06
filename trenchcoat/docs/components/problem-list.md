@@ -453,7 +453,7 @@ problems are shown, or that a check is running, and the list is `aria-busy` whil
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -468,7 +468,7 @@ problems are shown, or that a check is running, and the list is `aria-busy` whil
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | **Added to a page that already has Lit** | **32.8 KB** | **10.1 KB** |
-| With Lit – the first component on a page | 54.2 KB | 17.1 KB |
+| With Lit – the first component on a page | 54.2 KB | 17.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -476,13 +476,13 @@ problems are shown, or that a check is running, and the list is `aria-busy` whil
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.0 ms** | the gallery demo's data, 201 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of problems replaced |
-| First on the page | 10 ms | default properties; includes adding its CSS to the document |
-| 100 items | 16 ms | problems: first render, 1,857 nodes; update 2.0 ms |
-| 1,000 items | 66 ms | problems: first render, 17,607 nodes; update 9.2 ms |
+| First render | **1.9 ms** | the gallery demo's data, 201 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of problems replaced |
+| First on the page | 16 ms | default properties; includes adding its CSS to the document |
+| 100 items | 16 ms | problems: first render, 1,857 nodes; update 2.3 ms |
+| 1,000 items | 78 ms | problems: first render, 17,607 nodes; update 7.6 ms |
 
-1,000 items of problems: 66 ms. It renders every item, so a first render passes 50 ms (a long task) at about 750 items – page or filter longer lists.
+1,000 items of problems: 78 ms. It renders every item, so a first render passes 50 ms (a long task) at about 640 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -1,7 +1,7 @@
 ---
 pattern: none
 status: new
-related: chord-chart, bar-chart, money-flow, traceability-spine
+related: chord-chart, bar-chart, money-flow, lineage-graph
 ---
 
 ## Overview
@@ -27,7 +27,7 @@ changes, nodes and bands glide to their new sizes. Ported from ztd-charts (MIT).
 ## When not to use
 
 - Tracing who paid whom, with entity kinds, flags and a list of transfers – use [Money Flow](#/money-flow).
-- A chain of linked items from questions to outcomes, one card per item – use [Traceability Spine](#/traceability-spine).
+- A chain of linked items from questions to outcomes, one card per item – use [Lineage Graph](#/lineage-graph).
 - Exchanges both ways between the same groups – use [Chord Chart](#/chord-chart).
 - One split of a total with no steps – use [Bar Chart](#/bar-chart).
 

@@ -5,8 +5,9 @@ import { repeat } from "lit/directives/repeat.js";
 import { styleMap } from "lit/directives/style-map.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
+import type { AgentStatus } from "./internal/agent-status";
+import { chatGroups, chatIcons, extrasCss, extrasDot, extrasLead, extrasText, extrasWords, hasMeta, markMatches, msOf, type ChatGroup, type ChatGroupBy, type ChatIconName as IconName } from "./internal/chat-rows";
 import { FocusRescueController, RowWindowController } from "./internal/controllers";
-import type { Look } from "./internal/look";
 
 /*
  * <tc-chat-history> – your conversations, grouped by date: Pinned, then your folders, then Today, Yesterday,
@@ -19,6 +20,8 @@ import type { Look } from "./internal/look";
  *     chat, F2 renames, Delete / Backspace deletes, Shift+F10 or the context-menu key opens the actions menu, and
  *     typing jumps to a title
  *   · long lists render only the rows near the viewport (RowWindowController); 10,000 chats stay smooth
+ *   · agent sessions: `status` (a mark, said in words), `unread`, and `branch` / `detail` on a second line;
+ *     group-by="project" | "status" | "folder" regroups them, and `archivable` adds Archive (cancelable tc-archive)
  *
  *   <tc-chat-history .conversations=${chats} .folders=${[{ id: "work", label: "Work" }]} value="c-12"></tc-chat-history>
  *
@@ -42,7 +45,19 @@ export type ChatConversation = {
   folder?: string | null;
   /** The session's structured summary – findings, open questions, next steps – which can be loaded as context */
   summary?: ChatSummaryItem[];
+  /** An agent session's status: a mark before the title, said in words; group-by="status" groups by it */
+  status?: ChatStatus;
+  /** The project or repository it belongs to; group-by="project" groups by it */
+  project?: string;
+  /** The branch it works on, on the row's second line */
+  branch?: string;
+  /** One quiet line, such as what it's doing now, on the row's second line */
+  detail?: string;
+  /** Something new since it was last opened: a dot, and said in words */
+  unread?: boolean;
 };
+export type ChatStatus = AgentStatus;
+export type { ChatGroupBy };
 
 /** One part of a session's structured summary */
 export type ChatSummaryItem = {
@@ -63,11 +78,11 @@ export type ChatRenameDetail = { id: string; title: string };
 export type ChatPinDetail = { id: string; pinned: boolean };
 export type ChatMoveDetail = { id: string; folder: string | null };
 export type ChatDeleteDetail = { id: string; conversation: ChatConversation };
+export type ChatArchiveDetail = ChatDeleteDetail;
 /** What's loaded as context now, and what changed: a chat's summary loaded, or items removed */
 export type ChatContextChange = { context: ChatContextItem[]; action: "load" | "remove"; chat: string; items: ChatContextItem[] };
 
-type GroupKind = "pinned" | "folder" | "date";
-type Group = { key: string; label: string; kind: GroupKind; items: ChatConversation[]; total: number };
+type Group = ChatGroup<ChatConversation>;
 type Row = { kind: "head"; key: string; group: Group; pos: number } | { kind: "chat"; key: string; group: Group; chat: ChatConversation; pos: number };
 
 /** More rows than this render only the ones near the viewport */
@@ -77,53 +92,8 @@ let instances = 0;
 
 /** The wall clock, read when the element connects – never while it renders */
 const readClock = (): number => Date.now();
-const msOf = (v: number | string | Date) => (typeof v === "number" ? v : v instanceof Date ? v.getTime() : Date.parse(v));
 const typeahead = /^\S$/u;
-
-/* ---------- Icons: Standard 24-unit outlines at 16px, Clean thin 16px glyphs ---------- */
-
-type IconName = "search" | "close" | "compose" | "pin" | "more" | "chevron" | "folder" | "undo" | "context";
-const outline = (d: string) => html`<svg viewBox="0 0 24 24" class="ui-chh__glyph" aria-hidden="true">${svg`<path d=${d}></path>`}</svg>`;
-const thin = (d: string, solid = false) => html`<svg viewBox="0 0 16 16" class="ui-chh__glyph" ?data-solid=${solid} aria-hidden="true">${svg`<path d=${d}></path>`}</svg>`;
-const ICONS: Record<Look, Record<IconName, TemplateResult>> = {
-  standard: {
-    search: outline("M10.8 17.6a6.8 6.8 0 1 0 0-13.6 6.8 6.8 0 0 0 0 13.6ZM15.8 15.8 20 20"),
-    close: outline("m7.5 7.5 9 9m0-9-9 9"),
-    compose: outline("M11 4.5H6.5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V13M17.6 4.4a1.9 1.9 0 0 1 2.7 2.7L12.5 15l-3.5.8.8-3.5 7.8-7.9Z"),
-    pin: outline("M9.5 4.5h5M10.5 4.5v5.2L7.5 13v1.5h9V13l-3-3.3V4.5M12 14.5v5"),
-    more: outline("M6 12h.01M12 12h.01M18 12h.01"),
-    chevron: outline("M6.5 9.5 12 15l5.5-5.5"),
-    folder: outline("M4 7.5A1.5 1.5 0 0 1 5.5 6h3.8l2 2h7.2A1.5 1.5 0 0 1 20 9.5v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5v-10Z"),
-    undo: outline("M8 6 4.5 9.5 8 13M5 9.5h9a4.5 4.5 0 0 1 0 9h-3"),
-    context: outline("M12 4 4 8l8 4 8-4-8-4ZM4 12l8 4 8-4M4 16l8 4 8-4"),
-  },
-  clean: {
-    search: thin("M7.2 11.9a4.7 4.7 0 1 0 0-9.4 4.7 4.7 0 0 0 0 9.4ZM10.6 10.6l2.9 2.9"),
-    close: thin("m4.5 4.5 7 7m0-7-7 7"),
-    compose: thin("M7.5 2.5h-4a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-4M11.8 2.2a1.3 1.3 0 0 1 1.9 1.9L8.2 9.6l-2.4.6.6-2.4 5.4-5.6Z"),
-    pin: thin("M6 2.5h4M6.8 2.5v3.6L4.8 8.5v1h6.4v-1l-2-2.4V2.5M8 9.5v4"),
-    more: thin("M3.5 9.25a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5Zm4.5 0a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5Zm4.5 0a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5Z", true),
-    chevron: thin("M4.5 6.25 8 9.75l3.5-3.5"),
-    folder: thin("M2 4.5a1 1 0 0 1 1-1h3l1.5 1.5H13a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-7.5Z"),
-    undo: thin("M5.5 3.5 3 6l2.5 2.5M3.2 6h6.3a3.5 3.5 0 0 1 0 7H7"),
-    context: thin("M8 2.5 2.5 5.25 8 8l5.5-2.75L8 2.5ZM2.5 8 8 10.75 13.5 8M2.5 10.75 8 13.5l5.5-2.75"),
-  },
-};
-
-/** The title with every match of `query` marked */
-const marked = (text: string, query: string) => {
-  if (!query) return text;
-  const lower = text.toLowerCase();
-  const parts: (string | TemplateResult)[] = [];
-  let at = 0;
-  for (let i = lower.indexOf(query); i >= 0; i = lower.indexOf(query, i + query.length)) {
-    if (i > at) parts.push(text.slice(at, i));
-    parts.push(html`<mark class="ui-chh__mark">${text.slice(i, i + query.length)}</mark>`);
-    at = i + query.length;
-  }
-  parts.push(text.slice(at));
-  return parts;
-};
+const ICONS = chatIcons("chh");
 
 // The header icon: a clock with a back-turning arrow (past chats)
 const historyIcon = svg`<path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l3 2"></path>`;
@@ -138,6 +108,7 @@ const historyIcon = svg`<path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3
  * @fires tc-move - A chat was moved to a folder, or out of one (`folder: null`); detail `{ id, folder }: ChatMoveDetail`
  * @fires tc-delete - A chat was deleted (Undo may still bring it back); detail `{ id, conversation }: ChatDeleteDetail`
  * @fires tc-restore - Undo brought a deleted chat back; detail `{ id, conversation }: ChatDeleteDetail`
+ * @fires tc-archive - Archive was pressed (`archivable`); detail `{ id, conversation }: ChatArchiveDetail`. Cancelable: prevented, the chat stays in the list
  * @fires tc-new-chat - New chat was pressed; detail: null
  * @fires tc-context-change - A chat's summary was loaded as context, or items were removed; detail `{ context, action, chat, items }`: ChatContextChange. Cancelable: prevent it to control `context`
  */
@@ -167,6 +138,10 @@ export class TcChatHistory extends TcElement {
   @property() accessor locale: string | undefined = undefined;
   /** What's loaded into the current chat as context – summary items from earlier chats. The app decides what's sent */
   @property({ attribute: false }) accessor context: ChatContextItem[] = [];
+  /** How the chats under Pinned are grouped: "date" (the folders, then by date), "folder", "project" or "status" */
+  @property({ attribute: "group-by" }) accessor groupBy: ChatGroupBy = "date";
+  /** Adds Archive to each chat's menu and hover actions: a cancelable tc-archive, then the chat leaves the list */
+  @property({ type: Boolean }) accessor archivable = false;
 
   /** @internal */ @state() accessor query = "";
   /** @internal Folded groups */
@@ -190,7 +165,6 @@ export class TcChatHistory extends TcElement {
   private rows: Row[] = [];
   private rowIndex = new Map<string, number>();
   private builtFrom: unknown[] = [];
-  private months?: { locale: string | undefined; sameYear: Intl.DateTimeFormat; otherYear: Intl.DateTimeFormat };
   /** A row to focus once it's rendered */
   private focusKey: string | null = null;
   private undoTimer = 0;
@@ -237,71 +211,21 @@ export class TcChatHistory extends TcElement {
 
   /* ---------- Grouping ---------- */
 
-  private monthLabel(ms: number, now: number) {
-    if (!this.months || this.months.locale !== this.locale)
-      this.months = {
-        locale: this.locale,
-        sameYear: new Intl.DateTimeFormat(this.locale, { month: "long" }),
-        otherYear: new Intl.DateTimeFormat(this.locale, { month: "long", year: "numeric" }),
-      };
-    const d = new Date(ms);
-    return (d.getFullYear() === new Date(now).getFullYear() ? this.months.sameYear : this.months.otherYear).format(d);
-  }
-
-  /** @internal The groups, in order: Pinned, the folders, then by date */
+  /** @internal The groups, in order: Pinned, then by `groupBy` */
   buildGroups(): Group[] {
-    const now = this.nowMs;
-    const n = new Date(now);
-    const day = (back: number) => new Date(n.getFullYear(), n.getMonth(), n.getDate() - back).getTime();
-    const [today, yesterday, week, month] = [day(0), day(1), day(7), day(30)];
-    const q = this.query.trim().toLowerCase();
-    const folderIds = new Set(this.folders.map((f) => f.id));
-    const sorted = this.conversations.map((c) => ({ c, t: msOf(c.updatedAt) || 0 })).sort((a, b) => b.t - a.t);
-    const pinned: ChatConversation[] = [];
-    const inFolder = new Map<string, ChatConversation[]>();
-    const totals = new Map<string, number>();
-    const dated = new Map<string, Group>();
-    const add = (key: string, label: string, kind: GroupKind, c: ChatConversation, match: boolean) => {
-      totals.set(key, (totals.get(key) ?? 0) + 1);
-      if (!match) return;
-      if (kind === "pinned") pinned.push(c);
-      else if (kind === "folder") inFolder.set(key, [...(inFolder.get(key) ?? []), c]);
-      else {
-        const g = dated.get(key) ?? { key, label, kind, items: [], total: 0 };
-        g.items.push(c);
-        dated.set(key, g);
-      }
-    };
-    for (const { c, t } of sorted) {
-      const match = !q || c.title.toLowerCase().includes(q);
-      if (c.pinned) add("pinned", "Pinned", "pinned", c, match);
-      else if (c.folder && folderIds.has(c.folder)) add(`folder:${c.folder}`, "", "folder", c, match);
-      else if (t >= today) add("today", "Today", "date", c, match);
-      else if (t >= yesterday) add("yesterday", "Yesterday", "date", c, match);
-      else if (t >= week) add("week", "Previous 7 days", "date", c, match);
-      else if (t >= month) add("month", "Previous 30 days", "date", c, match);
-      else {
-        const d = new Date(t);
-        // Keys sort newest first: month groups follow the dated ones in the order they're met
-        add(`m:${d.getFullYear()}-${d.getMonth()}`, this.monthLabel(t, now), "date", c, match);
-      }
-    }
-    const groups: Group[] = [];
-    if (pinned.length) groups.push({ key: "pinned", label: "Pinned", kind: "pinned", items: pinned, total: totals.get("pinned") ?? 0 });
-    for (const f of this.folders) {
-      const key = `folder:${f.id}`;
-      const items = inFolder.get(key) ?? [];
-      // Searching hides folders without a match; otherwise an empty folder still shows
-      if (!q || items.length) groups.push({ key, label: f.label, kind: "folder", items, total: totals.get(key) ?? 0 });
-    }
-    for (const g of dated.values()) groups.push({ ...g, total: totals.get(g.key) ?? 0 });
-    return groups;
+    return chatGroups({ chats: this.conversations, folders: this.folders, query: this.query, now: this.nowMs, by: this.groupBy, locale: this.locale });
   }
 
   private build() {
-    const from = [this.conversations, this.folders, this.nowMs, this.query, this.folded, this.locale];
+    const from = [this.conversations, this.folders, this.nowMs, this.query, this.folded, this.locale, this.groupBy];
     if (from.length === this.builtFrom.length && from.every((v, i) => v === this.builtFrom[i])) return;
     this.builtFrom = from;
+    // A row with a second line makes every row as tall, so the window can still place them
+    const rich = this.conversations.some(hasMeta);
+    if (rich !== this.hasAttribute("data-rich")) {
+      this.toggleAttribute("data-rich", rich);
+      this.win.rowHeight = rich ? 46 : 34;
+    }
     const searching = !!this.query.trim();
     this.groups = this.buildGroups();
     const rows: Row[] = [];
@@ -391,24 +315,35 @@ export class TcChatHistory extends TcElement {
     this.announce(`Renamed to “${title}”`);
   }
 
-  private deleteChat(id: string) {
-    const index = this.conversations.findIndex((c) => c.id === id);
-    if (index < 0) return;
-    const chat = this.conversations[index];
-    // Focus goes to the row that takes its place, else the one before
+  /** Takes a chat out of the list; focus goes to the row that takes its place, else the one before */
+  private drop(id: string, then: () => void) {
     const at = this.rowIndex.get(`c:${id}`) ?? 0;
     const rows = this.rows;
     const next = rows.slice(at + 1).find((r) => r.kind === "chat") ?? rows.slice(0, at).reverse().find((r) => r.kind === "chat") ?? rows[Math.max(0, at - 1)];
-    clearTimeout(this.undoTimer);
-    this.undoTimer = 0;
-    this.deleted = { chat, index, key: ++this.deletes };
     this.commit(this.conversations.filter((c) => c.id !== id));
-    this.emit<ChatDeleteDetail>("tc-delete", { id, conversation: chat });
-    this.announce(`Deleted “${chat.title}”. Undo is below the list`);
+    then();
     if (next && next.key !== `c:${id}`) {
       this.follow(next.key);
       if (this.focusKey) this.active = next.key;
     }
+  }
+
+  private deleteChat(id: string) {
+    const index = this.conversations.findIndex((c) => c.id === id);
+    if (index < 0) return;
+    const chat = this.conversations[index];
+    clearTimeout(this.undoTimer);
+    this.undoTimer = 0;
+    this.deleted = { chat, index, key: ++this.deletes };
+    this.drop(id, () => {
+      this.emit<ChatDeleteDetail>("tc-delete", { id, conversation: chat });
+      this.announce(`Deleted “${chat.title}”. Undo is below the list`);
+    });
+  }
+
+  private archive(id: string) {
+    const chat = this.find(id);
+    if (chat && this.emit<ChatArchiveDetail>("tc-archive", { id, conversation: chat }, { cancelable: true })) this.drop(id, () => this.announce(`Archived “${chat.title}”`));
   }
 
   private undo() {
@@ -717,7 +652,7 @@ export class TcChatHistory extends TcElement {
       aria-posinset=${row.pos}
       aria-setsize=${row.group.items.length}
       aria-selected=${selected ? "true" : "false"}
-      aria-label=${this.inContext(chat.id) ? `${chat.title}, loaded as context` : chat.title}
+      aria-label=${[chat.title, ...extrasWords(chat, this.nowMs, this.locale), this.inContext(chat.id) ? "loaded as context" : ""].filter(Boolean).join(", ")}
       ?data-renaming=${renaming}
       ?data-menu=${this.menu?.id === chat.id}
       tabindex=${this.active === row.key ? 0 : -1}
@@ -730,6 +665,7 @@ export class TcChatHistory extends TcElement {
         this.openMenu(chat.id, { x: e.clientX, y: e.clientY });
       }}
     >
+      ${extrasLead("chh", chat)}
       ${chat.pinned && row.group.kind !== "pinned" ? html`<span class="ui-chh__pin-mark" aria-hidden="true">${icons.pin}</span>` : nothing}
       ${renaming
         ? html`<input
@@ -746,7 +682,7 @@ export class TcChatHistory extends TcElement {
             }}
             @blur=${() => this.renaming === chat.id && this.endRename(true, false)}
           />`
-        : html`<span class="ui-chh__title">${marked(chat.title, this.query.trim().toLowerCase())}</span>
+        : html`${extrasText("chh", chat, markMatches("chh", chat.title, this.query.trim().toLowerCase()), this.nowMs, this.locale)}${extrasDot("chh", chat)}
             ${this.inContext(chat.id) ? html`<span class="ui-chh__ctx-mark" aria-hidden="true" title="Loaded as context">${icons.context}</span>` : nothing}
             <span class="ui-chh__acts" aria-hidden="true">
               <button
@@ -758,6 +694,7 @@ export class TcChatHistory extends TcElement {
                 @mousedown=${(e: Event) => e.preventDefault()}
                 @click=${() => this.togglePin(chat.id)}
               >${icons.pin}</button>
+              ${this.archivable ? html`<button type="button" tabindex="-1" class="ui-chh__act" title="Archive" @mousedown=${(e: Event) => e.preventDefault()} @click=${() => this.archive(chat.id)}>${icons.archive}</button>` : nothing}
               <button
                 type="button"
                 tabindex="-1"
@@ -826,6 +763,7 @@ export class TcChatHistory extends TcElement {
             </div>`
         : nothing}
       <div class="ui-chh__menu-sep" role="separator"></div>
+      ${this.archivable ? item("Archive", () => this.archive(chat.id)) : nothing}
       ${item("Delete", () => this.deleteChat(chat.id), { kbd: "⌫", danger: true })}
     </div>`;
   }
@@ -1104,7 +1042,7 @@ export class TcChatHistory extends TcElement {
 .ui-chh__menu-item[data-danger]:hover, .ui-chh__menu-item[data-danger]:focus-visible { background: var(--tc-status-danger-bg); }
 .ui-chh__menu-label { padding: var(--tc-space-1) var(--tc-menu-item-px) var(--tc-space-0-5); font-size: var(--tc-font-size-xs); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); }
 .ui-chh__menu-sep { height: 1px; margin: var(--tc-space-0-5) var(--tc-space-1); background: var(--tc-divider); }
-.ui-chh__menu-check { color: var(--tc-menu-item-selected-fg); }
+${extrasCss("chh")}.ui-chh__menu-check { color: var(--tc-menu-item-selected-fg); }
 @keyframes ui-chh-in { from { opacity: 0; filter: blur(2px); } }
 @keyframes ui-chh-drop { from { opacity: 0; transform: translateY(-4px) scale(0.98); } }
 /* Narrow: the third hint goes */

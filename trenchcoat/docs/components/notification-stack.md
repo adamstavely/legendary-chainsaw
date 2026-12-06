@@ -41,8 +41,8 @@ line art in its corner.
 ### When not to use
 
 - Brief confirmations of something the person just did (“Saved”) – use [Toaster](toaster.md).
-- Advice and how-tos people can browse – use [Tips Panel](tips-panel.md).
-- Onboarding steps with progress – use [Setup Guide](setup-guide.md).
+- Advice and how-tos people can browse – use [Progress Tracker](progress-tracker.md).
+- Onboarding steps with progress – use [Progress Tracker](progress-tracker.md).
 
 ## Anatomy
 
@@ -323,7 +323,7 @@ on Sunday”. A status line says what happened: “Dismissed Scheduled maintenan
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -347,11 +347,11 @@ on Sunday”. A status line says what happened: “Dismissed Scheduled maintenan
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.2 ms** | the gallery demo's data, 81 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of notices replaced |
-| First on the page | 2.2 ms | default properties; includes adding its CSS to the document |
-| 100 items | 16 ms | notices: first render, 2,001 nodes; update 1.9 ms |
-| 1,000 items | 121 ms | notices: first render, 20,001 nodes; update 14 ms |
+| First render | **1.9 ms** | the gallery demo's data, 81 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of notices replaced |
+| First on the page | 5.2 ms | default properties; includes adding its CSS to the document |
+| 100 items | 10 ms | notices: first render, 2,001 nodes; update 1.4 ms |
+| 1,000 items | 121 ms | notices: first render, 20,001 nodes; update 15 ms |
 
 1,000 items of notices: 121 ms. It renders every item, so a first render passes 50 ms (a long task) at about 410 items – page or filter longer lists.
 
@@ -392,5 +392,4 @@ on Sunday”. A status line says what happened: “Dismissed Scheduled maintenan
 ## Related
 
 - [Toaster](toaster.md) – Calm toasts from anywhere – a stack that fans out on hover, promise toasts that morph from spinner to check, swipe to dismiss
-- [Tips Panel](tips-panel.md) – Grid of short tips with one action each – taken tips turn into a done state
-- [Setup Guide](setup-guide.md) – Onboarding panel with a progress bar and collapsible task groups that strike through when done
+- [Progress Tracker](progress-tracker.md) – Onboarding checklist with an animated progress bar, ticks that draw themselves and auto play

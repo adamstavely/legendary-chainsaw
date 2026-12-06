@@ -6,10 +6,10 @@
 
 **Blocks** · New
 
-The home of an agent product – what happened since you looked as a small chart and a line in words, who runs under whom, and what needs you on the side, with one status filter (All, Running, Waiting, Failed) for all three; narrow, what needs you comes first (uses `agent-tree`, `decision-inbox`, `segmented-control`)
+The home of an agent product – what happened since you looked as a small chart and a line in words, who runs under whom as a tree, or every agent on its own lane of a live timeline (`view="lanes"`), and what needs you on the side, with one status filter (All, Running, Waiting, Failed) for all three; narrow, what needs you comes first (uses `agent-tree`, `agent-lanes`, `decision-inbox`, `segmented-control`)
 
 - **Element:** `<tc-mission-control>`
-- **Size:** 29.5 KB gzip · 120.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 39.3 KB gzip · 158.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -28,21 +28,24 @@ The live example is in the gallery at `#/blocks/mission-control`, in both looks;
 ## Overview
 
 The home of an agent product: every agent at a glance. On top, “Since you looked” – a small chart of the period
-stacked by done, failed and needs you, with the totals in a line of words. In the middle, who runs under whom, in the
-library's Agent Tree. On the side, what needs you, in the library's Decision Inbox. One filter at the top – All,
-Running, Waiting, Failed – applies to all three: the tree keeps the agents with that status and the agents above
-them, and the events and decisions keep the ones whose `agentId` it kept. Narrow, it stacks with what needs you first.
+stacked by done, failed and needs you, with the totals in a line of words. In the middle, the agents – who runs under
+whom, in the library's Agent Tree, or every agent on its own lane of a live timeline, in the library's Agent Lanes. On
+the side, what needs you, in the library's Decision Inbox. One filter at the top – All, Running, Waiting, Failed –
+applies to all three, and the events and decisions keep the ones whose `agentId` it kept. Narrow, it stacks with what
+needs you first.
 
 ### When to use
 
 - The landing page of a product where agents run under an orchestrator.
 - Catching up after time away: what finished, what failed and what waits on you, in one place.
 - Answering the decisions agents are waiting on beside the tree they come from.
+- With `view="lanes"`: several agents working side by side and handing work to each other – who is busy now, who
+  waits on whom, and where a hand-off went.
 
 ### When not to use
 
-- When each agent was busy over time matters more than who started whom – use [Mission Timeline](mission-timeline.md).
-- One run's tree on its own, without the period or the decisions – use [Agent Tree](../components/agent-tree.md).
+- One run's tree on its own, without the period or the decisions – use [Agent Tree](../components/agent-tree.md); the lanes on their own – use
+  [Agent Lanes](../components/agent-lanes.md).
 - Only the decisions – use [Decision Inbox](../components/decision-inbox.md).
 - Only what happened while you were away – use [Agent Inbox](../components/agent-inbox.md) with `view="recap"`.
 
@@ -51,13 +54,12 @@ them, and the events and decisions keep the ones whose `agentId` it kept. Narrow
 1. **Intro** `[data-ui="mctl"] > header` – the heading and the status filter
 2. **Since you looked** `[data-ui="mctl"] > section` – the title, the line in words, the chart and its legend
 3. **Chart** `[data-ui="mctl"] > section > svg` – the period in bins, stacked by done, failed and needs you
-4. **Agents** `tc-agent-tree` – who runs under whom, filtered
 5. **Needs you** `[data-ui="mctl"] > div > aside` – the Decision Inbox, filtered
 
 ## Looks
 
 The block is a page section, not a card. “Since you looked” sits on the gray tray in Standard and on a white card in
-Clean; the tree and the inbox carry the look the rest of the way. Clean sets the heading in a lighter weight.
+Clean; the tree or the lanes and the inbox carry the look the rest of the way. Clean sets the heading in a lighter weight.
 
 ## Usage
 
@@ -213,10 +215,18 @@ export class MissionControlExample {
 
 | Property | Attribute | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `root` | – | `TreeAgent` | `{ id: "", name: "", task: "", status: "queued" }` | The orchestrator, with its sub-agents as `children` – the Agent Tree's `root` |
-| `selectable` | `selectable` | `boolean` | `false` | Agent cards are buttons that fire tc-select |
-| `resolver` | – | `((agent: TreeAgent, action: AgentTreeResolution) => void \| Promise<unknown>) \| undefined` | `undefined` | Answers from the tree's "needs you" and "failed" windows; it may return a promise – the Agent Tree's `resolver` |
-| `formatCost` | – | `(amount: number) => string` | `dollars` | Formats every cost – dollars by default, e.g. "$0.42" |
+| `view` | `view` | `MissionView` | `"tree"` | The middle: "tree" – the Agent Tree from `root` (default) – or "lanes" – the Agent Lanes from `agents` and `tasks` |
+| `root` | – | `TreeAgent` | `{ id: "", name: "", task: "", status: "queued" }` | Tree view: the orchestrator, with its sub-agents as `children` – the Agent Tree's `root` |
+| `selectable` | `selectable` | `boolean` | `false` | Tree view: agent cards are buttons that fire tc-select |
+| `resolver` | – | `((agent: TreeAgent, action: AgentTreeResolution) => void \| Promise<unknown>) \| undefined` | `undefined` | Tree view: answers from the tree's "needs you" and "failed" windows; it may return a promise – the Agent Tree's `resolver` |
+| `formatCost` | – | `(amount: number) => string` | `dollars` | Tree view: formats every cost – dollars by default, e.g. "$0.42" |
+| `agents` | – | `LaneAgent[]` | `[]` | Lanes view: one lane per agent – Agent Lanes' `agents` |
+| `tasks` | – | `LaneTask[]` | `[]` | Lanes view: the agents' tasks – Agent Lanes' `tasks` |
+| `span` | `span` | `number \| undefined` | `SPAN` | Lanes view: how much time the timeline shows, in ms – 30 minutes by default, also when set to undefined |
+| `rate` | `rate` | `number \| undefined` | `undefined` | Lanes view: how fast the timeline's clock runs against real time, for demos – Agent Lanes' `rate` |
+| `onApprove` | – | `LaneTaskHandler \| undefined` | `undefined` | Lanes view: Approve on a waiting task; it may return a promise |
+| `onReject` | – | `LaneTaskHandler \| undefined` | `undefined` | Lanes view: Reject on a waiting task; it may return a promise |
+| `openable` | `openable` | `boolean` | `false` | Lanes view: a task's details show Open, which fires tc-open |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
@@ -225,6 +235,7 @@ export class MissionControlExample {
 | --- | --- | --- | --- |
 | `tc-filter-change` | – | Yes | The status filter changed ({ filter }: MissionFilterChange); cancelable – prevented, `filter` stays as it was |
 | `tc-select` | – | No | An agent was picked in the tree, bubbled from tc-agent-tree (detail: { agent: TreeAgent }) |
+| `tc-open` | – | No | Lanes view: Open was pressed in a task's details (with `openable`), bubbled from tc-agent-lanes ({ task }: LanesOpen) |
 
 #### Functions
 
@@ -233,6 +244,7 @@ export class MissionControlExample {
 | Function | Description |
 | --- | --- |
 | `filterAgentTree(root: TreeAgent, filter: MissionFilter): TreeAgent` | The agents of `root` with the filter's status, and every agent above one of them |
+| `laneAgentStatuses(agents: LaneAgent[], tasks: LaneTask[]): void` | Each lane agent's status from its tasks: running, waiting, failed (its latest task) or done |
 
 ## Frameworks
 
@@ -255,8 +267,12 @@ export class MissionControlExample {
 | `root` | `el.root = …;` | `<… root={…} />` | `<tc-mission-control :root="…">` | `<tc-mission-control [root]="…">` | `<tc-mission-control {root}>` |
 | `resolver` | `el.resolver = …;` | `<… resolver={…} />` | `<tc-mission-control :resolver="…">` | `<tc-mission-control [resolver]="…">` | `<tc-mission-control {resolver}>` |
 | `formatCost` | `el.formatCost = …;` | `<… formatCost={…} />` | `<tc-mission-control :formatCost="…">` | `<tc-mission-control [formatCost]="…">` | `<tc-mission-control {formatCost}>` |
+| `agents` | `el.agents = …;` | `<… agents={…} />` | `<tc-mission-control :agents="…">` | `<tc-mission-control [agents]="…">` | `<tc-mission-control {agents}>` |
+| `tasks` | `el.tasks = …;` | `<… tasks={…} />` | `<tc-mission-control :tasks="…">` | `<tc-mission-control [tasks]="…">` | `<tc-mission-control {tasks}>` |
+| `onApprove` | `el.onApprove = …;` | `<… onApprove={…} />` | `<tc-mission-control :onApprove="…">` | `<tc-mission-control [onApprove]="…">` | `<tc-mission-control {onApprove}>` |
+| `onReject` | `el.onReject = …;` | `<… onReject={…} />` | `<tc-mission-control :onReject="…">` | `<tc-mission-control [onReject]="…">` | `<tc-mission-control {onReject}>` |
 
-*Also attributes: `selectable` – see the API table.*
+*Also attributes: `view`, `selectable`, `span`, `rate`, `openable` – see the API table.*
 
 ### Events
 
@@ -264,6 +280,7 @@ export class MissionControlExample {
 | --- | --- | --- | --- | --- | --- | --- |
 | `tc-filter-change` | Yes | `el.addEventListener("tc-filter-change", (e) => …)` | `onFilterChange={…}` | `@tc-filter-change="…"` | `(tc-filter-change)="…($event)"` | `el.addEventListener("tc-filter-change", …)` |
 | `tc-select` | No | `el.addEventListener("tc-select", (e) => …)` | `onSelectAgent={…}` | `@tc-select="…"` | `(tc-select)="…($event)"` | `el.addEventListener("tc-select", …)` |
+| `tc-open` | No | `el.addEventListener("tc-open", (e) => …)` | `onOpenTask={…}` | `@tc-open="…"` | `(tc-open)="…($event)"` | `el.addEventListener("tc-open", …)` |
 
 ### Controlled
 
@@ -299,11 +316,12 @@ No slots: everything it shows comes from its properties.
 | `filter` | `MissionFilter` | Which agents show: "all", "running", "waiting" or "failed". Controlled when defined |
 | `defaultFilter` | `MissionFilter` | The filter at first when uncontrolled – "all" by default |
 | `onFilterChange` | `(filter: MissionFilter) => void` | Called with the new filter |
-| `onSelectAgent` | `(agent: TreeAgent) => void` | A click on an agent card – the cards are buttons when given |
-| `onResolve` | `TcMissionControl["resolver"]` | An answer from the tree's "needs you" or "failed" window; it may return a promise |
+| `onSelectAgent` | `(agent: TreeAgent) => void` | Tree view: a click on an agent card – the cards are buttons when given |
+| `onResolve` | `TcMissionControl["resolver"]` | Tree view: an answer from the tree's "needs you" or "failed" window; it may return a promise |
+| `onOpenTask` | `(task: LaneTask) => void` | Lanes view: "Open" in a task's details – shown when given |
 | `onDecide` | `TcMissionControl["decide"]` | A decision on the side was answered; it may return a promise |
 
-*Renamed or hidden on the wrapper: `heading`, `filter`, `resolver`, `decide`, `selectable`, `onSelect`, `children`*
+*Renamed or hidden on the wrapper: `heading`, `filter`, `resolver`, `decide`, `selectable`, `openable`, `onSelect`, `children`*
 
 ## Accessibility
 
@@ -318,7 +336,7 @@ Follows the WAI-ARIA [Radio group pattern](https://www.w3.org/WAI/ARIA/apg/patte
 | Enter / Space | Picks a status, folds a branch, opens “needs you” or “failed” in the tree, or gives an answer |
 | Escape | In the tree's window: closes it and returns focus to the button that opened it |
 
-The tree and the inbox keep their own keys.
+The tree, the lanes and the inbox keep their own keys.
 
 ### Screen readers
 
@@ -349,18 +367,19 @@ The tree and the inbox announce their own changes.
 
 | Feature | Chrome / Edge | Firefox | Safari | iOS | Used in | Why |
 | --- | --- | --- | --- | --- | --- | --- |
-| light-dark() | 123 | 120 | 17.5 | 17.5 | agent-tree, tokens.css | Every colour token is a light / dark pair; without it no colour token resolves. |
-| color-mix() | 111 | 113 | 16.2 | 16.2 | tokens.css | Tints and washes mixed from the tokens. |
+| light-dark() | 123 | 120 | 17.5 | 17.5 | agent-tree, agent-lanes, tokens.css | Every colour token is a light / dark pair; without it no colour token resolves. |
+| color-mix() | 111 | 113 | 16.2 | 16.2 | agent-lanes, tokens.css | Tints and washes mixed from the tokens. |
 | Container query units (cqi, cqw…) | 105 | 110 | 16 | 16 | agent-tree | Sizes relative to the component's own width. |
-| Container size queries | 105 | 110 | 16 | 16 | agent-tree, internal/mission, decision-inbox | Components adapt to the width they're given, not the window's. |
+| Container size queries | 105 | 110 | 16 | 16 | agent-tree, agent-lanes, internal/mission, decision-inbox | Components adapt to the width they're given, not the window's. |
 | inert | 102 | 112 | 15.5 | 15.5 | agent-tree, internal/controllers, decision-inbox | Closed and leaving parts are out of the tab order and hidden from screen readers. |
-| :focus-visible | 86 | 85 | 15.4 | 15.4 | agent-tree, internal/kit, decision-inbox, segmented-control | Focus rings for keyboard users. |
-| :has() | 105 | 121 | 15.4 | 15.4 | agent-tree | Layout and state that depend on what's inside a part (an icon present, a focused field). |
-| translate, scale and rotate properties | 104 | 72 | 14.1 | 14.1 | agent-tree, segmented-control | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | agent-tree, internal/base, internal/mission, decision-inbox, segmented-control, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :focus-visible | 86 | 85 | 15.4 | 15.4 | agent-tree, internal/kit, agent-lanes, decision-inbox, segmented-control | Focus rings for keyboard users. |
+| :has() | 105 | 121 | 15.4 | 15.4 | agent-tree, agent-lanes | Layout and state that depend on what's inside a part (an icon present, a focused field). |
+| inset | 87 | 66 | 14.1 | 14.1 | agent-lanes | – |
+| translate, scale and rotate properties | 104 | 72 | 14.1 | 14.1 | agent-tree, agent-lanes, segmented-control | – |
+| :is() and :where() | 88 | 78 | 14 | 14 | agent-tree, internal/base, agent-lanes, internal/mission, decision-inbox, segmented-control, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | agent-tree, segmented-control | – |
-| IntersectionObserver | 51 (Edge 15) | 55 | 12.1 | 12.2 | internal/controllers | – |
-| CSS masks (with the -webkit- prefix) | Any (Edge 79) | 53 | 4 | 3.2 | segmented-control | – |
+| IntersectionObserver | 51 (Edge 15) | 55 | 12.1 | 12.2 | internal/controllers, agent-lanes | – |
+| CSS masks (with the -webkit- prefix) | Any (Edge 79) | 53 | 4 | 3.2 | agent-lanes, segmented-control | – |
 
 ### Progressive
 
@@ -376,14 +395,14 @@ The tree and the inbox announce their own changes.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This piece alone** | 3.6 KB | 1.8 KB |
-| Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
+| **This piece alone** | 5.4 KB | 2.4 KB |
+| Lit · the library every element is built on, the parts it uses | 21.7 KB | – |
 | `internal/mission` · Shared Trenchcoat code | 8.5 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 2.6 KB | – |
@@ -393,11 +412,12 @@ The tree and the inbox announce their own changes.
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/format` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| [agent-tree](../components/agent-tree.md) · Element it renders | 47.1 KB | – |
+| [agent-tree](../components/agent-tree.md) · Element it renders | 47.0 KB | – |
+| [agent-lanes](../components/agent-lanes.md) · Element it renders | 35.6 KB | – |
 | [segmented-control](../components/segmented-control.md) · Element it renders | 32.3 KB | – |
 | [decision-inbox](../components/decision-inbox.md) · Element it renders | 16.2 KB | – |
-| **Added to a page that already has Lit** | **120.4 KB** | **29.6 KB** |
-| With Lit – the first component on a page | 142.4 KB | 37.0 KB |
+| **Added to a page that already has Lit** | **158.1 KB** | **39.5 KB** |
+| With Lit – the first component on a page | 179.8 KB | 46.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -405,22 +425,22 @@ The tree and the inbox announce their own changes.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.4 ms** | default properties, 83 DOM nodes – to layout, median of 7 |
+| First render | **1.9 ms** | default properties, 83 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | re-render with the same data |
-| First on the page | 30 ms | default properties; includes adding its CSS to the document |
+| First on the page | 15 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 
 - At rest with the demo's data: **42 frames/s** on screen, **nothing** scrolled away, **42 frames/s** under reduced motion (measured).
-- Animation frames: `requestAnimationFrame, cancelled` (agent-tree), `requestAnimationFrame, cancelled` (segmented-control).
-- Timers: `setInterval, cleared` (agent-tree), `setTimeout` (agent-tree), `setTimeout` (decision-inbox), `setTimeout` (segmented-control).
-- 1 infinite CSS animation.
+- Animation frames: `requestAnimationFrame, cancelled` (agent-tree), `requestAnimationFrame, cancelled` (agent-lanes), `requestAnimationFrame, cancelled` (segmented-control).
+- Timers: `setInterval, cleared` (agent-tree), `setTimeout` (agent-tree), `setTimeout` (agent-lanes), `setTimeout` (decision-inbox), `setTimeout` (segmented-control).
+- 4 infinite CSS animations.
 - Stops or pauses off screen, in a hidden tab and under reduced motion.
-- Observers: `ResizeObserver` (agent-tree), `MutationObserver` (internal/base – TcElement), `MutationObserver` (internal/controllers – AriaForwardController), `MutationObserver` (internal/controllers – FocusRescueController), `IntersectionObserver` (internal/controllers – OnScreenController), `ResizeObserver` (segmented-control).
-- Listens on the page: `document visibilitychange` (agent-tree), `document pointerdown` (agent-tree), `document visibilitychange` (internal/controllers – OnScreenController).
-- Reads the clock: `Date.now()` (agent-tree), `performance.now()` (agent-tree).
+- Observers: `ResizeObserver` (agent-tree), `MutationObserver` (internal/base – TcElement), `MutationObserver` (internal/controllers – AriaForwardController), `MutationObserver` (internal/controllers – FocusRescueController), `IntersectionObserver` (internal/controllers – OnScreenController), `IntersectionObserver` (agent-lanes), `ResizeObserver` (segmented-control).
+- Listens on the page: `document visibilitychange` (agent-tree), `document pointerdown` (agent-tree), `document visibilitychange` (internal/controllers – OnScreenController), `document visibilitychange` (agent-lanes), `document pointerdown` (agent-lanes).
+- Reads the clock: `Date.now()` (agent-tree), `performance.now()` (agent-tree), `Date.now()` (agent-lanes).
 
 *Found in its source and the shared code it uses (gen-docs); “measured” rows come from `measure:perf`.*
 
@@ -442,6 +462,7 @@ The tree and the inbox announce their own changes.
   React).
 - Return a promise from `decide` (`onDecide`) and `resolver` (`onResolve`) so answers wait and a failure is shown.
 - Set `selectable` (`onSelectAgent` in React) when a card opens the agent's log, and listen for `tc-select`.
+- In the lanes view, set `handoffTo` on a task to draw where its work went next.
 
 ### Don't
 
@@ -452,7 +473,6 @@ The tree and the inbox announce their own changes.
 ## Related
 
 - [Agent Tree](../components/agent-tree.md) – Who started whom – an orchestrator and its sub-agents as a live tree, with status, cost and time on every card, costs rolling up each branch, and branches that fold to one line
+- [Agent Lanes](../components/agent-lanes.md) – Where every agent is right now – a live timeline with a lane per agent, tasks growing into “now”, hand-offs drawn between agents and approvals right on the block
 - [Decision Inbox](../components/decision-inbox.md) – Open decisions with two quick answers each – answered ones confirm and fold away
 - [Agent Inbox](../components/agent-inbox.md) – All your background agent tasks in one calm list – live clocks and status tags, filter tabs with rolling counts, rows that unfold to the last steps with Approve, Reject, Retry or Open, and glide to their new place – or a recap of what changed while you were away, with Undo
-- [Mission Timeline](mission-timeline.md) – The home of an agent product on one clock – what happened since you looked, every agent on its own lane of a live timeline, and what needs you, under one status filter for all three (uses `agent-lanes`, `decision-inbox`, `segmented-control`)
-- [Agent Lanes](../components/agent-lanes.md) – Where every agent is right now – a live timeline with a lane per agent, tasks growing into “now”, hand-offs drawn between agents and approvals right on the block

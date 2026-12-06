@@ -44,7 +44,7 @@ note and attachments in place.
 - Facts about something, not events – use [Fact Sheet](fact-sheet.md).
 - Trips with routes and documents – use [Travel Itinerary](travel-itinerary.md).
 - Versions of one document or setting – use [Version History](version-history.md).
-- Places rather than events – use [Place List](place-list.md).
+- Places rather than events – use [Record List](record-list.md).
 
 ## Anatomy
 
@@ -429,7 +429,7 @@ confirmed in a polite status message, “2 events, Payment”.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -456,13 +456,13 @@ confirmed in a polite status message, “2 events, Payment”.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.3 ms** | the gallery demo's data, 179 DOM nodes – to layout, median of 7 |
+| First render | **2.0 ms** | the gallery demo's data, 179 DOM nodes – to layout, median of 7 |
 | Typical update | **0.8 ms** | one item of events replaced |
-| First on the page | 10 ms | default properties; includes adding its CSS to the document |
-| 100 items | 15 ms | events: first render, 2,140 nodes; update 5.4 ms |
-| 1,000 items | 121 ms | events: first render, 20,890 nodes; update 49 ms |
+| First on the page | 8.3 ms | default properties; includes adding its CSS to the document |
+| 100 items | 14 ms | events: first render, 2,140 nodes; update 5.2 ms |
+| 1,000 items | 139 ms | events: first render, 20,890 nodes; update 47 ms |
 
-1,000 items of events: 121 ms. It renders every item, so a first render passes 50 ms (a long task) at about 410 items – page or filter longer lists.
+1,000 items of events: 139 ms. It renders every item, so a first render passes 50 ms (a long task) at about 360 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -502,7 +502,7 @@ confirmed in a polite status message, “2 events, Payment”.
 
 - [Fact Sheet](fact-sheet.md) – What's known and how far to trust it – facts in sections, each value tagged with its source and an Admiralty grade, tinted and marked by confidence, with conflicting readings side by side and unknowns said plainly
 - [Travel Itinerary](travel-itinerary.md) – Trips as legs for a travel or expense audit – route codes, mode and carrier, the document used, confidence as a meter and %, source and grade, flags such as No record or Cash ticket in words, and connecting legs grouped into journeys
-- [Place List](place-list.md) – The places on record – type with an icon, Confirmed / Unverified / Vacated in words, address, coordinates and when each applies, with a place picked for a map
+- [Record List](record-list.md) – The records on file for a person or a company – accounts, assets, documents, contact points, places or a watchlist – with identifiers masked until shown one at a time, statuses in words, groups, stats, filters and selection
 - [Version History](version-history.md) – The versions of an agent, prompt or workflow – draft, active or deprecated, who and when, and what changed in behaviour
 
 ## Changelog

@@ -41,7 +41,7 @@ in mono, with Copy and Run. A condition without a value is left out of both unti
 
 ### When not to use
 
-- A few quick filters on a list – use [Filter Menu](filter-menu.md).
+- A few quick filters on a list – use [Facet Sidebar](facet-sidebar.md).
 - Free-text or natural-language search – use [AI Search](ai-search.md).
 - Re-running earlier searches – use [Search History](search-history.md).
 - Filtering inside a table – use [Data Table](data-table.md).
@@ -552,7 +552,7 @@ polite status message, as is Copy. The query string is labelled “Query string�
 
 - [Search History](search-history.md) – Recent and saved searches – tabs with counts, a filter, searches grouped by day with scope chips, result counts and times, and Run again, a save star and Remove with Undo on each
 - [AI Search](ai-search.md) – One search box with an AI mode – recent and suggested searches as you type, a multi-line prompt with example prompts in AI mode, Search within file contents, removable scope chips, Clear and ⌘K
-- [Filter Menu](filter-menu.md) – Grouped filters with removable chips, collapsible checkbox groups, Clear all and full keyboard control
+- [Facet Sidebar](facet-sidebar.md) – Filters beside search results, with counts – checkbox, radio, range and date facets that fold, the filters in use as removable chips with Clear all, Show more and a search box in long facets
 - [Data Table](data-table.md) – Spreadsheet-style table: select cells and ranges, edit in place, copy and paste, undo and sort
 
 ## Changelog

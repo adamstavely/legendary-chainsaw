@@ -46,7 +46,7 @@ words, with no links and no map.
 
 ### When not to use
 
-- A list of addresses with their status and dates – use [Place List](place-list.md), and pair it with this for the picked place.
+- A list of addresses with their status and dates – use [Record List](record-list.md), and pair it with this for the picked place.
 - Many points at once on one drawing – use [World Map Continental](../illustrations/world-map.md).
 - Journeys between places – use [Travel Itinerary](travel-itinerary.md).
 
@@ -461,7 +461,7 @@ names the place, and the map's iframe is titled "Map of …". Bad coordinates ar
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -487,13 +487,13 @@ names the place, and the map's iframe is titled "Map of …". Bad coordinates ar
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.9 ms** | the gallery demo's data, 76 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of providers replaced |
-| First on the page | 18 ms | default properties; includes adding its CSS to the document |
-| 100 items | 6.6 ms | providers: first render, 748 nodes; update 0.9 ms |
-| 1,000 items | 33 ms | providers: first render, 7,048 nodes; update 4.5 ms |
+| First render | **0.9 ms** | the gallery demo's data, 76 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of providers replaced |
+| First on the page | 8.3 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.0 ms | providers: first render, 748 nodes; update 0.6 ms |
+| 1,000 items | 23 ms | providers: first render, 7,048 nodes; update 5.4 ms |
 
-1,000 items of providers: 33 ms, 7,048 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of providers: 23 ms, 7,048 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -531,10 +531,9 @@ names the place, and the map's iframe is titled "Map of …". Bad coordinates ar
 
 ## Related
 
-- [Place List](place-list.md) – The places on record – type with an icon, Confirmed / Unverified / Vacated in words, address, coordinates and when each applies, with a place picked for a map
+- [Record List](record-list.md) – The records on file for a person or a company – accounts, assets, documents, contact points, places or a watchlist – with identifiers masked until shown one at a time, statuses in words, groups, stats, filters and selection
 - [World Map Continental](../illustrations/world-map.md) – World map with one highlighted continent and a pastel band along its coastline, switchable between all six
 - [Travel Itinerary](travel-itinerary.md) – Trips as legs for a travel or expense audit – route codes, mode and carrier, the document used, confidence as a meter and %, source and grade, flags such as No record or Cash ticket in words, and connecting legs grouped into journeys
-- [Contact Channels](contact-channels.md) – The ways to reach a person or an account, grouped as Email, Phone, Messaging and Address – each masked until shown, with its role, when it was last used, how far it's verified, Copy and the page's own actions
 
 ## Changelog
 

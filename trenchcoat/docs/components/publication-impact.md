@@ -448,14 +448,14 @@ reads its kind, who and where, its sentiment in words, the quote and its date.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 23.6 KB | 6.9 KB |
-| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
+| **This component alone** | 23.3 KB | 6.8 KB |
+| Lit · the library every element is built on, the parts it uses | 18.8 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
 | `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
@@ -465,9 +465,10 @@ reads its kind, who and where, its sentiment in words, the quote and its date.
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
+| [sparkline](sparkline.md) · Element it renders | 14.3 KB | – |
 | [audience-mix](audience-mix.md) · Element it renders | 11.8 KB | – |
-| **Added to a page that already has Lit** | **45.5 KB** | **12.5 KB** |
-| With Lit – the first component on a page | 65.1 KB | 18.8 KB |
+| **Added to a page that already has Lit** | **59.6 KB** | **16.3 KB** |
+| With Lit – the first component on a page | 79.1 KB | 22.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -475,11 +476,11 @@ reads its kind, who and where, its sentiment in words, the quote and its date.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.5 ms** | the gallery demo's data, 173 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of reads replaced |
-| First on the page | 6.0 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.3 ms | reads: first render, 173 nodes; update 0.5 ms |
-| 1,000 items | 2.6 ms | reads: first render, 173 nodes; update 0.5 ms |
+| First render | **4.1 ms** | the gallery demo's data, 175 DOM nodes – to layout, median of 7 |
+| Typical update | **0.8 ms** | one item of reads replaced |
+| First on the page | 4.2 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.7 ms | reads: first render, 175 nodes; update 0.7 ms |
+| 1,000 items | 4.1 ms | reads: first render, 175 nodes; update 0.9 ms |
 
 What it renders doesn't grow with reads (tested to 1,000 items).
 

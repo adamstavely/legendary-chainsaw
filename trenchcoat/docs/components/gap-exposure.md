@@ -43,7 +43,7 @@ priority or by severity, and can show only the uncovered gaps.
 ### When not to use
 
 - The items themselves, ranked by priority – use [Priority List](priority-list.md).
-- One share of coverage across everything – use [Coverage Ring](coverage-ring.md).
+- One share of coverage across everything – use [Gauge](gauge.md).
 - Which checks cover which parts, as a grid – use [Coverage Matrix](coverage-matrix.md).
 - Many columns to sort, filter and edit – use [Data Table](data-table.md).
 
@@ -447,14 +447,15 @@ switch. Each group is a region named by its tier or severity.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 23.8 KB | 7.0 KB |
-| Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
+| **This component alone** | 22.8 KB | 6.9 KB |
+| Lit · the library every element is built on, the parts it uses | 21.2 KB | – |
+| `internal/settings` · Shared Trenchcoat code | 14.5 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
 | `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
@@ -462,8 +463,9 @@ switch. Each group is a region named by its tier or severity.
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **33.2 KB** | **9.7 KB** |
-| With Lit – the first component on a page | 55.0 KB | 16.9 KB |
+| [switch](switch.md) · Element it renders | 2.8 KB | – |
+| **Added to a page that already has Lit** | **49.6 KB** | **12.8 KB** |
+| With Lit – the first component on a page | 71.7 KB | 20.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -471,13 +473,13 @@ switch. Each group is a region named by its tier or severity.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.0 ms** | the gallery demo's data, 289 DOM nodes – to layout, median of 7 |
+| First render | **2.3 ms** | the gallery demo's data, 293 DOM nodes – to layout, median of 7 |
 | Typical update | **0.5 ms** | one item of gaps replaced |
-| First on the page | 9.5 ms | default properties; includes adding its CSS to the document |
-| 100 items | 10 ms | gaps: first render, 2,413 nodes; update 2.0 ms |
-| 1,000 items | 92 ms | gaps: first render, 23,653 nodes; update 18 ms |
+| First on the page | 9.7 ms | default properties; includes adding its CSS to the document |
+| 100 items | 11 ms | gaps: first render, 2,417 nodes; update 2.2 ms |
+| 1,000 items | 96 ms | gaps: first render, 23,657 nodes; update 19 ms |
 
-1,000 items of gaps: 92 ms. It renders every item, so a first render passes 50 ms (a long task) at about 540 items – page or filter longer lists.
+1,000 items of gaps: 96 ms. It renders every item, so a first render passes 50 ms (a long task) at about 520 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -516,7 +518,7 @@ switch. Each group is a region named by its tier or severity.
 ## Related
 
 - [Priority List](priority-list.md) – A portfolio's topics or projects by priority – a tier badge, owner and team, health in words, momentum as a line with its change, coverage as a bar, what's open and the work in flight, with health filters and groups per priority
-- [Coverage Ring](coverage-ring.md) – One share at a glance – a large ring with the percentage and a caption, a title and a line, and a bar from healthiest to needs attention that reads out each segment
+- [Gauge](gauge.md) – One value against its range as a 270° dial, a half dial or a bar – the value in big type with the band it's in, bands and ticks round it, a target line and the change since last time; optionally a slider you drag or move with the keys
 - [Coverage Matrix](coverage-matrix.md) – Which checks cover which parts – covered, partial and gaps across a grid, with totals and each cell's detail
 - [Data Table](data-table.md) – Spreadsheet-style table: select cells and ranges, edit in place, copy and paste, undo and sort
 

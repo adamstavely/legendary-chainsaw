@@ -46,7 +46,7 @@ where the forecast starts; the tooltip reads forecast points as “Forecast · 1
 
 ### When not to use
 
-- Breaking a total down by category rather than over time – use [Breakdown Chart](breakdown-chart.md), or [Compact Breakdown](compact-breakdown.md) in a small
+- Breaking a total down by category rather than over time – use [Breakdown Chart](breakdown-chart.md), or [Segmented Bar](segmented-bar.md) in a small
   space.
 - Usage against a plan limit – use [Usage Meter](usage-meter.md).
 - The result of an A/B test, with its confidence – use [Experiment Card](experiment-card.md).
@@ -457,7 +457,7 @@ where it starts (“…; the forecast starts at May”), and forecast points are
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -480,11 +480,11 @@ where it starts (“…; the forecast starts at May”), and forecast points are
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.7 ms** | the gallery demo's data, 63 DOM nodes – to layout, median of 7 |
-| Typical update | **1.3 ms** | one item of labels replaced |
-| First on the page | 17 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.2 ms | labels: first render, 63 nodes; update 0.8 ms |
-| 1,000 items | 3.6 ms | labels: first render, 63 nodes; update 0.8 ms |
+| First render | **1.2 ms** | the gallery demo's data, 63 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of labels replaced |
+| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.8 ms | labels: first render, 63 nodes; update 0.1 ms |
+| 1,000 items | 1.0 ms | labels: first render, 63 nodes; update 0.2 ms |
 
 What it renders doesn't grow with labels (tested to 1,000 items).
 
@@ -539,7 +539,7 @@ What it renders doesn't grow with labels (tested to 1,000 items).
 - [Breakdown Chart](breakdown-chart.md) – Stacked bar chart with measure, slice and segment pickers, a hover breakdown and a linked table
 - [Usage Meter](usage-meter.md) – Plan usage and AI credits – a stacked credits meter by category, daily sparkline, limits and a button that speaks up near the limit
 - [Experiment Card](experiment-card.md) – An A/B test in two lines that quietly unfolds on hover – variants linked to a tiny chart, a metric switch with rolling numbers, and a winner you pick with a click
-- [Compact Breakdown](compact-breakdown.md) – A total split into its parts in one small card – numbers roll, the bar glides and the ranked rows trade places when the period changes
+- [Segmented Bar](segmented-bar.md) – Shares of one whole as a single bar cut into parts, with a list of names, values and shares – largest first in the accent, the rest in quiet shades or chart inks, tall or thin, parts that grow and glide
 
 ## Changelog
 

@@ -41,7 +41,7 @@ The whole card opens the collection, but a click that ends a text selection does
 
 - One item, such as a single component or page: use [Preview Card](preview-card.md).
 - A section of a side panel that folds open: use [Panel Card](panel-card.md).
-- A piece of work with progress and people: use [Project Card](project-card.md).
+- A piece of work with progress and people: use [Work Item](work-item.md).
 
 ## Anatomy
 
@@ -331,7 +331,7 @@ use their `alt`; give `alt=""` when the words say the same. Live previews are in
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -354,13 +354,13 @@ use their `alt`; give `alt=""` when the words say the same. Live previews are in
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.3 ms** | the gallery demo's data, 51 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of items replaced |
-| First on the page | 12 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.1 ms | items: first render, 215 nodes; update 1.0 ms |
-| 1,000 items | 10 ms | items: first render, 2,015 nodes; update 2.7 ms |
+| First render | **0.7 ms** | the gallery demo's data, 51 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of items replaced |
+| First on the page | 4.7 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.1 ms | items: first render, 215 nodes; update 0.3 ms |
+| 1,000 items | 5.6 ms | items: first render, 2,015 nodes; update 2.3 ms |
 
-1,000 items of items: 10 ms, 2,015 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of items: 5.6 ms, 2,015 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -397,7 +397,7 @@ shows them. Counts come from `count` and `files`, or write `meta` yourself.
 
 - [Preview Card](preview-card.md) – A gallery tile – a large preview above a one-line title and a two-line description; a picture or a live component scaled down from its design width, a badge, a horizontal list form and a loading skeleton, the whole card one link
 - [Panel Card](panel-card.md) – One section of a side panel – a heading, a short value and content that glides open and shut, or a row that opens something else.
-- [Project Card](project-card.md) – A two-line project summary that quietly unfolds on hover – a progress ring with one segment per subtask, a people filter and a status picker, all linked by hover
+- [Work Item](work-item.md) – One piece of work as a card – status in words, a note, progress, a due date marked when overdue, people, what it delivers, spent against budget, effort and a "Synced · read-only" source, the whole card opening it
 
 ## Changelog
 

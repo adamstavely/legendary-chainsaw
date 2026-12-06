@@ -44,7 +44,7 @@ the rows and totals back.
 
 - Named fields read off a page (an invoice number, a due date) – use [Extraction Review](extraction-review.md).
 - A general spreadsheet with sorting, ranges and paste – use [Data Table](data-table.md).
-- A read-only list of documents – use [Document List](document-list.md).
+- A read-only list of documents – use [Record List](record-list.md).
 
 ## Anatomy
 
@@ -512,4 +512,4 @@ While rows stream, Confirm is `aria-disabled` with the reason as its description
 - [Extraction Review](extraction-review.md) – Fields pulled from a document, each linked to its place on the page – confidence per field, accept, correct or reject, field by field from the keyboard
 - [Data Table](data-table.md) – Spreadsheet-style table: select cells and ranges, edit in place, copy and paste, undo and sort
 - [Generated UI](generated-ui.md) – A model's answer drawn as real components – tables, charts, metrics, forms and callouts from a spec, checked as it arrives, with plain text for anything unknown
-- [Document List](document-list.md) – Identity and record documents at a glance – type, country, masked numbers shown one at a time, expiry and a status each (Verified, Expired, Flagged, Fraudulent or your own), counted in the header, with View per row
+- [Record List](record-list.md) – The records on file for a person or a company – accounts, assets, documents, contact points, places or a watchlist – with identifiers masked until shown one at a time, statuses in words, groups, stats, filters and selection

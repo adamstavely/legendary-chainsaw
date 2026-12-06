@@ -10,7 +10,7 @@ import { createRoot } from "react-dom/client";
 import { act } from "react";
 import { afterEach, describe, expect, test } from "vitest";
 import "../../src/elements/lineage-graph";
-import type { LineageEdge, LineageNode, TcLineageGraph } from "../../src/elements/lineage-graph";
+import type { LineageAction, LineageColumn, LineageEdge, LineageNode, LineageSelectedChange, TcLineageGraph } from "../../src/elements/lineage-graph";
 import { LineageGraph } from "../../src/elements/react/lineage-graph";
 import { cleanup, fixture, settle } from "./helpers";
 
@@ -327,4 +327,141 @@ describe("tc-lineage-graph", () => {
       expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
     });
   }
+});
+
+/* A traceability spine (formerly <tc-traceability-spine>): stage columns, status pills and a "+N more" footer */
+describe("tc-lineage-graph as a traceability spine", () => {
+  const STAGES: LineageColumn[] = [
+    { id: "question", label: "Questions", tone: "neutral" },
+    { id: "gap", label: "Gaps", tone: "blue" },
+    { id: "work", label: "Work in flight", tone: "violet" },
+    { id: "paper", label: "Papers", tone: "green" },
+    { id: "cited", label: "Cited by", tone: "amber", more: 80 },
+  ];
+  /** q1 → g1 → w1 → p1 → c1, c2 · q2 → g2 · q3 → g3 → w2 */
+  const SPINE: LineageNode[] = [
+    { id: "q1", column: "question", label: "Can spiking nets match dense accuracy?", status: "Open" },
+    { id: "q2", column: "question", label: "Which memristors last?", status: "Partial", statusTone: "amber" },
+    { id: "q3", column: "question", label: "How do we train on-chip?", status: "Open" },
+    { id: "g1", column: "gap", label: "No benchmark suite", status: "High", statusTone: "amber" },
+    { id: "g2", column: "gap", label: "Endurance data missing", status: "High", statusTone: "amber" },
+    { id: "g3", column: "gap", label: "No local learning rule", status: "Critical", statusTone: "rose" },
+    { id: "w1", column: "work", label: "Benchmark harness", status: "Active", statusTone: "blue", detail: "60% · Jonah Tran" },
+    { id: "w2", column: "work", label: "Plasticity rule", status: "Blocked", statusTone: "rose" },
+    { id: "p1", column: "paper", label: "Sparse spiking networks", detail: "18k downloads · 73 cites" },
+    { id: "c1", column: "cited", label: "Energy-aware inference at the edge", detail: "IEEE TNNLS · 2026" },
+    { id: "c2", column: "cited", label: "A survey of SNN benchmarks", detail: "ACM Computing Surveys · 2026" },
+  ];
+  const LINKS: LineageEdge[] = [
+    { from: "q1", to: "g1" },
+    { from: "q2", to: "g2" },
+    { from: "q3", to: "g3" },
+    { from: "g1", to: "w1" },
+    { from: "g3", to: "w2" },
+    { from: "w1", to: "p1" },
+    { from: "p1", to: "c1" },
+    { from: "p1", to: "c2" },
+  ];
+  const spine = (look = "standard") =>
+    fixture<TcLineageGraph>(html`<tc-lineage-graph look=${look} heading="Neuromorphic computing" style="width: 1100px" .columns=${STAGES} .nodes=${SPINE} .edges=${LINKS}></tc-lineage-graph>`);
+
+  for (const look of looks)
+    test(`${look}: a column per stage counting "+N more", status pills in their tone, the status read with the node`, async () => {
+      const el = await spine(look);
+      expect([...el.querySelectorAll(".ui-lng__head-label")].map((h) => h.textContent)).toEqual(["Questions", "Gaps", "Work in flight", "Papers", "Cited by"]);
+      expect([...el.querySelectorAll(".ui-lng__head-count")].map((h) => h.textContent)).toEqual(["3", "3", "2", "1", "82"]);
+      const pill = cell(el, "g3").querySelector<HTMLElement>(".ui-lng__status")!;
+      expect(pill.textContent).toBe("Critical");
+      expect(pill.dataset.tone).toBe("rose");
+      expect(pill.getAttribute("aria-hidden")).toBe("true");
+      expect(cell(el, "g3").hasAttribute("data-status")).toBe(true);
+      expect(cell(el, "p1").querySelector(".ui-lng__status")).toBeNull();
+      expect(cell(el, "g3").querySelector(".ui-lng__sr")!.textContent).toContain("Gaps, Critical.");
+      // The pill stays inside its node
+      const n = cell(el, "g3").getBoundingClientRect();
+      const r = pill.getBoundingClientRect();
+      expect(r.right).toBeLessThanOrEqual(n.right + 0.5);
+      expect(r.bottom).toBeLessThanOrEqual(n.bottom + 0.5);
+      // The footer sits under its column's last node, inside the canvas
+      const more = el.querySelector<HTMLButtonElement>(".ui-lng__more")!;
+      expect(more.textContent!.replace(/\s+/g, " ").trim()).toBe("+80 more cited by");
+      expect(more.getBoundingClientRect().top).toBeGreaterThan(cell(el, "c2").getBoundingClientRect().bottom);
+      expect(more.getBoundingClientRect().bottom).toBeLessThanOrEqual(el.querySelector(".ui-lng__canvas")!.getBoundingClientRect().bottom + 0.5);
+      expect(el.querySelector(".ui-lng__canvas")!.getAttribute("aria-rowcount")).toBe(String(el.querySelectorAll(".ui-lng__row").length + 2));
+    });
+
+  test("a pick lights the whole path up and down, and tc-selected-change carries it; the record shows the status", async () => {
+    const el = await spine();
+    const seen: LineageSelectedChange[] = [];
+    el.addEventListener("tc-selected-change", (e) => seen.push((e as CustomEvent<LineageSelectedChange>).detail));
+    cell(el, "w1").click();
+    await settle();
+    expect(seen[0].selected).toBe("w1");
+    expect([...seen[0].path].sort()).toEqual(["c1", "c2", "g1", "p1", "q1", "w1"]);
+    const dim = [...el.querySelectorAll<HTMLElement>("[data-lng-node][data-dim]")].map((n) => n.dataset.id).sort();
+    expect(dim).toEqual(["g2", "g3", "q2", "q3", "w2"]);
+    expect([...el.querySelectorAll(".ui-lng__record .ui-lng__pill")].map((p) => p.textContent)).toEqual(["Work in flight", "Active"]);
+    await key(cell(el, "w1"), "Escape");
+    expect(el.selected).toBeNull();
+    expect(seen.at(-1)).toEqual({ selected: null, node: undefined, path: [] });
+  });
+
+  test("“+N more” fires tc-action with the column; it doesn't touch the pick; the chain shows the pills", async () => {
+    const el = await spine();
+    el.selected = "p1";
+    await settle();
+    const actions: LineageAction[] = [];
+    el.addEventListener("tc-action", (e) => actions.push((e as CustomEvent<LineageAction>).detail));
+    el.querySelector<HTMLButtonElement>(".ui-lng__more")!.click();
+    await settle();
+    expect(actions).toEqual([{ action: "more", column: "cited" }]);
+    expect(el.selected).toBe("p1");
+    el.view = "chain";
+    await settle();
+    expect(el.querySelector('[data-lng-node][data-id="g3"] .ui-lng__status')!.textContent).toBe("Critical");
+    expect(el.querySelector(".ui-lng__more")).toBeNull();
+  });
+
+  test("React wrapper: onSelectedChange gets the path; onMore the column", async () => {
+    (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+    const host = document.createElement("div");
+    document.body.append(host);
+    const root = createRoot(host);
+    const seen: unknown[] = [];
+    const more: string[] = [];
+    await act(async () =>
+      root.render(
+        React.createElement(LineageGraph, {
+          title: "Topic",
+          columns: STAGES,
+          nodes: SPINE,
+          edges: LINKS,
+          onSelectedChange: (id, _node, path) => void seen.push([id, path?.length]),
+          onMore: (column) => void more.push(column),
+        }),
+      ),
+    );
+    await settle();
+    const el = host.querySelector("tc-lineage-graph")!;
+    cell(el, "g1").click();
+    await settle();
+    expect(el.selected).toBe("g1");
+    expect(seen).toEqual([["g1", 6]]);
+    el.querySelector<HTMLButtonElement>(".ui-lng__more")!.click();
+    expect(more).toEqual(["cited"]);
+    await act(async () => root.unmount());
+  });
+
+  for (const theme of ["light", "dark"] as const)
+    test(`axe (${theme}): status pills and "+N more" in both looks and views`, async () => {
+      const wrap = await fixture(html`<div data-tc-theme=${theme} style=${theme === "dark" ? "background: #0e0e10; color-scheme: dark" : ""}>
+        <tc-lineage-graph heading="Standard spine" .columns=${STAGES} .nodes=${SPINE} .edges=${LINKS} selected="w1"></tc-lineage-graph>
+        <tc-lineage-graph look="clean" heading="Clean spine" .columns=${STAGES} .nodes=${SPINE} .edges=${LINKS}></tc-lineage-graph>
+        <tc-lineage-graph look="clean" heading="Clean spine chain" view="chain" .columns=${STAGES} .nodes=${SPINE} .edges=${LINKS}></tc-lineage-graph>
+      </div>`);
+      await wait(600);
+      document.getAnimations().forEach((a) => a.effect?.getTiming().iterations !== Infinity && a.finish());
+      const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
+      expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+    });
 });

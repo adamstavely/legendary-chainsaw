@@ -43,7 +43,7 @@ value under `name`, checks `required`, and resets with the form.
 ### When not to use
 
 - A flat list – use [Combobox](combobox.md).
-- Narrowing a list or a table by several facets – use [Filter Menu](filter-menu.md).
+- Narrowing a list or a table by several facets – use [Facet Sidebar](facet-sidebar.md).
 - Showing where someone is in a hierarchy, not choosing from it – use [Breadcrumbs](breadcrumbs.md).
 - Free-text labels people make up as they go – use [Tag Input](tag-input.md).
 
@@ -500,7 +500,7 @@ status confirms picks (“Sciences, Physics selected”, “Optics checked. 3 se
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -523,11 +523,11 @@ status confirms picks (“Sciences, Physics selected”, “Optics checked. 3 se
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.4 ms** | the gallery demo's data, 18 DOM nodes – to layout, median of 7 |
+| First render | **0.3 ms** | the gallery demo's data, 18 DOM nodes – to layout, median of 7 |
 | Typical update | **0.1 ms** | one item of options replaced |
-| First on the page | 8.1 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.6 ms | options: first render, 18 nodes; update 0.0 ms |
-| 1,000 items | 0.9 ms | options: first render, 18 nodes; update 0.4 ms |
+| First on the page | 7.3 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.4 ms | options: first render, 18 nodes; update 0.2 ms |
+| 1,000 items | 1.0 ms | options: first render, 18 nodes; update 0.4 ms |
 
 What it renders doesn't grow with options (tested to 1,000 items).
 
@@ -567,7 +567,7 @@ What it renders doesn't grow with options (tested to 1,000 items).
 ## Related
 
 - [Combobox](combobox.md) – Pick one or many from a searchable, grouped list – chips with avatars, highlighted matches, create-on-the-fly and full keyboard support
-- [Filter Menu](filter-menu.md) – Grouped filters with removable chips, collapsible checkbox groups, Clear all and full keyboard control
+- [Facet Sidebar](facet-sidebar.md) – Filters beside search results, with counts – checkbox, radio, range and date facets that fold, the filters in use as removable chips with Clear all, Show more and a search box in long facets
 - [Breadcrumbs](breadcrumbs.md) – Where you are in a hierarchy as a trail of links: the current page last, the middle folding into "…" when it doesn't fit or passes `max`, a cancelable `tc-navigate` for routing, and Copy path
 - [Tag Input](tag-input.md) – A field of free-text chips: add with Enter, a comma or Tab, or paste several at once, with suggestions, a limit, no duplicates, your own validation with the reason shown, and keyboard removal
 

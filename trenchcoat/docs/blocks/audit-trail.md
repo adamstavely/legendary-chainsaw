@@ -46,7 +46,7 @@ when any of them have changes.
 
 - The story of one person or case – use [Entity Timeline](../components/entity-timeline.md).
 - What needs attention now – use [Alert Feed](../components/alert-feed.md).
-- Deciding who keeps access – use [Access Review](access-review.md).
+- Deciding who keeps access – use [Access Grants](../components/access-grants.md).
 
 ## Anatomy
 
@@ -434,7 +434,7 @@ searching or filtering.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -458,9 +458,9 @@ searching or filtering.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.8 ms** | default properties, 33 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | re-render with the same data |
-| First on the page | 19 ms | default properties; includes adding its CSS to the document |
+| First render | **0.7 ms** | default properties, 33 DOM nodes – to layout, median of 7 |
+| Typical update | **0.1 ms** | re-render with the same data |
+| First on the page | 9.4 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -497,7 +497,7 @@ browser's own. Cells a spreadsheet would run as a formula are exported with a le
 
 ## Related
 
-- [Access Review](access-review.md) – A periodic check of who can see what – keep or remove each one, with anyone flagged first and a written reason for keeping them
+- [Access Grants](../components/access-grants.md) – The standing access an assistant or agent has, by source – scope in words, Can read / edit / act, who granted it, last use and expiry – with a "changed since you agreed" notice to review, Renew for what's running out, and Revoke behind an inline confirm
 - [Share Panel](../components/share-panel.md) – Share with people and groups at a level for each – every recipient checked for entitlement first, with anyone not authorized flagged, the person sharing told, and left out of the share.
 - [Entity Timeline](../components/entity-timeline.md) – What happened to a person, account or case, in order – events under month headers, each with a category, its source and Admiralty grade tinted by confidence, an optional flag and a detail that opens in place, filtered by category chips with counts
 - [Alert Feed](../components/alert-feed.md) – A live feed of alerts, newest first – category, severity as an edge, mark and word, a fresh relative time, Escalate and Acknowledge on each, Pause feed with new alerts held back, and polite announcements

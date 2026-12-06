@@ -1,7 +1,7 @@
 ---
 pattern: dialog
 status: new
-related: tooltip, tips-panel, setup-guide, dialog
+related: tooltip, progress-tracker, dialog
 ---
 
 ## Overview
@@ -19,7 +19,7 @@ The icon is a single film cell with sprocket holes along its top and bottom and 
 ## When not to use
 
 - A sentence or two of explanation – use `tooltip`.
-- A list of tips or a getting-started checklist – use `tips-panel` or `setup-guide`.
+- A list of tips or a getting-started checklist – use `progress-tracker`.
 - A modal that isn't a video – use `dialog`.
 
 ## Anatomy

@@ -9,7 +9,7 @@
 An amount per day on a grid of weeks, each day shaded from light to the full accent, the busiest outlined, a year per row over several years, a scale legend, weeks that fade in, a canvas for long ranges, and a table view
 
 - **Element:** `<tc-calendar-heatmap>`
-- **Size:** 26.9 KB gzip · 78.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 30.4 KB gzip · 89.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -34,6 +34,15 @@ little, the full accent for the most – topped at the 95th percentile so one ou
 with nothing on it takes the quiet empty ink, and the busiest day is outlined (`highlight` picks others, by ISO date
 or a test). A legend in the header gives the scale from its lowest value to its top.
 
+`levels` steps the shading into a few shades (5 is empty and four steps of activity) for a contribution-graph look; a
+day whose row has no value is outlined – "no data", not zero – and the legend says so. Enter, Space or a click selects
+a day (`selected`, an ISO date, with a cancelable `tc-selected-change`); again, or Escape, clears it.
+
+`layout="month"` draws a block per month instead – seven days across, a row per week, the month's name over it – as
+many to a row as fit the width, with the rest of the last month written in but unmarked. Give it a daily `goal` and
+each day becomes a ring filled to its share of the goal, with a check when it met it; the header then gives the month's
+days at goal, its best streak and its busiest weekday (for the month of the day in focus, else the last).
+
 Weeks fade in from left to right when the chart scrolls into view, and the shades cross-fade when the data changes.
 Above `canvas-threshold` days (4,000 by default, about eleven years) the days are painted on a canvas under the
 drawing, so very long ranges stay smooth. Ported from ztd-charts (MIT).
@@ -46,8 +55,8 @@ drawing, so very long ranges stay smooth. Ported from ztd-charts (MIT).
 
 ### When not to use
 
-- A year of someone's activity as a contribution graph, with a total, a readout and day selection – use
-  [Activity Calendar](activity-calendar.md).
+- What a day was spent on, hour by hour, rather than how much – use [Day Rhythm](day-rhythm.md).
+- Hours of the day for a few days, as rings – use [Heatmap](heatmap.md) with `layout="clock"`.
 - Two categories against each other – weekday by hour, service by region – rather than dates – use
   [Heatmap](heatmap.md).
 - The trend of a daily value, where the exact level matters more than the pattern – use
@@ -60,12 +69,14 @@ drawing, so very long ranges stay smooth. Ported from ztd-charts (MIT).
 
 1. **Header** `.tc-head` – the icon, heading and description, the legend and the ⋮ Chart options menu (View table, Download as CSV, Download as SVG)
 2. **Legend** `.ui-clh__legend` – the lowest value, the empty shade and the ramp of shades, and the top of the scale
-3. **Day** `.ui-clh__day` – a square shaded by the day's value; the emphasised day outlined
+3. **Day** `.ui-clh__day` – a square shaded by the day's value; the emphasised day outlined, a day with no data
 4. **Labels** `.tc-chart__tick` – month names along the top, every other weekday down the side, and each year's
-5. **Ring** `.ui-clh__ring` – round the day under the pointer or the keyboard
+5. **Ring** `.ui-clh__ring` – round the day under the pointer or the keyboard; `.ui-clh__sel` round the selected day
 6. **Tooltip** `.tc-chart__tip` – the day's date and value; by category, its amount for each category too
 7. **Canvas** `.tc-chart__canvas` – where the days are painted above `canvas-threshold`
 8. **Category toggles** `.ui-clh__cats` – with `color-by="category"`, in place of the legend: a toggle per category,
+9. **Goal ring** `.ui-clh__goal` – with `layout="month"` and a `goal`: the day's ring filled to its share of the goal,
+10. **Month figures** `.ui-clh__stats` – with a goal, in place of the legend: days at goal, best streak, busiest weekday
 
 ## Looks
 
@@ -99,6 +110,7 @@ system's reduced-motion setting) draws everything at once.
 ### React / Next.js
 
 ```tsx
+import { useState } from "react";
 import { CalendarHeatmap } from "@adamstavely/trenchcoat/react";
 import "@adamstavely/trenchcoat/tokens.css";
 
@@ -109,7 +121,13 @@ const data = [
 ];
 
 export function Intake() {
-  return <CalendarHeatmap title="Samples logged" description="January to June, by day" data={data} unit=" samples" weekStart={1} onMarkClick={(e) => console.log(e.label)} />;
+  const [day, setDay] = useState<string | null>(null);
+  return (
+    <>
+      <CalendarHeatmap title="Samples logged" description="January to June, by day" data={data} unit=" samples" weekStart={1} levels={5} selected={day} onSelectedChange={setDay} />
+      <CalendarHeatmap title="Bench time" description="Minutes a day against a 40-minute goal" data={data} layout="month" goal={40} unit=" min" />
+    </>
+  );
 }
 ```
 
@@ -192,6 +210,10 @@ export class CalendarHeatmapExample {
 | `category` | – | `Accessor<T, unknown> \| undefined` | `undefined` | The category field, for `color-by="category"`; by default "category". Rows without one count as "Other" |
 | `colorBy` | `color-by` | `CalendarColorBy` | `"value"` | "value" shades every day in one ink; "category" colours each day by its biggest category, shaded by its total |
 | `categories` | – | `string[] \| undefined` | `undefined` | With `color-by="category"`: the categories shown, in any order; unset shows them all. Changed by the legend's toggles unless a tc-categories-change listener calls preventDefault() |
+| `levels` | `levels` | `number \| undefined` | `undefined` | How many shades, counting empty (5 is empty and four steps); unset shades continuously |
+| `layout` | `layout` | `CalendarLayout` | `"year"` | "year": a column per week; "month": a block per month, seven days across |
+| `goal` | `goal` | `number \| undefined` | `undefined` | With `layout="month"`: the daily goal – each day a ring filled to it, a check when met, the month's figures in the header |
+| `selected` | `selected` | `string \| null` | `null` | The selected day, "YYYY-MM-DD". Changed by Enter, Space or a click unless a tc-selected-change listener calls preventDefault() |
 | `heading` | `heading` | `string` | `""` | The heading, and the chart's name |
 | `description` | `description` | `string \| undefined` | `undefined` | One line under the heading |
 | `altText` | `alt-text` | `string` | `""` | Your own words for what the chart shows – the point it makes ("Genomics processed nearly twice as many samples as Imaging"). Screen readers hear it with the chart, before the summary made from the data; Download as SVG keeps it |
@@ -222,6 +244,7 @@ export class CalendarHeatmapExample {
 | `tc-mark-hover` | – | No | The pointer or keyboard moved to a day, or off them ({ event }: ChartMarkHover) |
 | `tc-mark-click` | – | No | A day was clicked, or picked with Enter or Space ({ event }: ChartMarkClick) |
 | `tc-categories-change` | – | Yes | A category was toggled in the legend ({ categories }: CalendarCategoriesChange); cancelable – prevented, `categories` stays as it was |
+| `tc-selected-change` | – | Yes | A day was selected or cleared ({ selected, value }: CalendarSelectedChange); cancelable – prevented, `selected` stays as it was |
 | `tc-export` | – | Yes | Download CSV (table view) or Download SVG (chart view) was pressed ({ format, content, filename }: ChartExport); cancelable – without a listener preventing it, the file downloads |
 
 #### Methods
@@ -232,20 +255,6 @@ export class CalendarHeatmapExample {
 | `linkActive(key: string \| null)` | `void` | Shows the mark with this event key (or none) as active, as an echo of another chart – drawn, but with no tooltip, announcement or event – for charts that move together (tc-small-multiples). A mark the chart's own pointer or keyboard is on wins |
 | `toCsv()` | `void` | The table's numbers as CSV text – what Download CSV saves |
 | `toSvg()` | `void` | The drawing as SVG text, styles inlined, with the heading, total and legend above it – what Download SVG saves. Empty until the chart has drawn |
-
-#### Component tokens
-
-*Custom properties on the element – set them on the element or an ancestor to adjust it.*
-
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-clh-ink` | `var(--tc-plot-accent)` | both |
-| `--tc-clh-empty` | `var(--tc-plot-grid)` | both |
-| `--tc-clh-mark` | `var(--tc-plot-focus)` | both |
-
-#### Design tokens it reads (22)
-
-`--tc-border-control`, `--tc-clh-cat`, `--tc-clh-delay`, `--tc-duration-slow`, `--tc-ease-out`, `--tc-ease-standard`, `--tc-fill-hover`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-size-xs`, `--tc-hairline`, `--tc-line-height-tight`, `--tc-plot-accent`, `--tc-plot-focus`, `--tc-plot-grid`, `--tc-radius-sm`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-6`, `--tc-text-muted`, `--tc-text-primary`
 
 ## Frameworks
 
@@ -274,7 +283,7 @@ export class CalendarHeatmapExample {
 | `format` | `el.format = …;` | `<… format={…} />` | `<tc-calendar-heatmap :format="…">` | `<tc-calendar-heatmap [format]="…">` | `<tc-calendar-heatmap {format}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-calendar-heatmap :labels="…">` | `<tc-calendar-heatmap [labels]="…">` | `<tc-calendar-heatmap {labels}>` |
 
-*Also attributes: `week-start`, `gap`, `canvas-threshold`, `color-by`, `heading`, `description`, `alt-text`, `unit` and 12 more – see the API table.*
+*Also attributes: `week-start`, `gap`, `canvas-threshold`, `color-by`, `levels`, `layout`, `goal`, `selected` and 16 more – see the API table.*
 
 ### Events
 
@@ -284,13 +293,14 @@ export class CalendarHeatmapExample {
 | `tc-mark-hover` | No | `el.addEventListener("tc-mark-hover", (e) => …)` | `onMarkHover={…}` | `@tc-mark-hover="…"` | `(tc-mark-hover)="…($event)"` | `el.addEventListener("tc-mark-hover", …)` |
 | `tc-mark-click` | No | `el.addEventListener("tc-mark-click", (e) => …)` | `onMarkClick={…}` | `@tc-mark-click="…"` | `(tc-mark-click)="…($event)"` | `el.addEventListener("tc-mark-click", …)` |
 | `tc-categories-change` | Yes | `el.addEventListener("tc-categories-change", (e) => …)` | `ref.current.addEventListener("tc-categories-change", …)` | `@tc-categories-change="…"` | `(tc-categories-change)="…($event)"` | `el.addEventListener("tc-categories-change", …)` |
+| `tc-selected-change` | Yes | `el.addEventListener("tc-selected-change", (e) => …)` | `ref.current.addEventListener("tc-selected-change", …)` | `@tc-selected-change="…"` | `(tc-selected-change)="…($event)"` | `el.addEventListener("tc-selected-change", …)` |
 | `tc-export` | Yes | `el.addEventListener("tc-export", (e) => …)` | `onTcExport={…}` | `@tc-export="…"` | `(tc-export)="…($event)"` | `el.addEventListener("tc-export", …)` |
 
 *React: events without a prop are listened to on the element through a ref.*
 
 ### Controlled
 
-The element changes `categories` and `view` itself unless a listener calls `preventDefault()` on `tc-categories-change` or `tc-view-change` – then the app decides and sets it. In React, the wrapper does that for you when you pass the value.
+The element changes `categories`, `selected` and `view` itself unless a listener calls `preventDefault()` on `tc-categories-change`, `tc-selected-change` or `tc-view-change` – then the app decides and sets it. In React, the wrapper does that for you when you pass the value.
 
 #### HTML
 
@@ -418,8 +428,11 @@ No slots: everything it shows comes from its properties.
 | `categories` | `string[]` | With colorBy="category": the categories shown – controlled when given |
 | `defaultCategories` | `string[]` | The categories shown on mount when `categories` isn't controlled; all of them when left out |
 | `onCategoriesChange` | `(categories: string[]) => void` | A category was toggled in the legend |
+| `selected` | `string \| null` | The selected day, "YYYY-MM-DD" – controlled when given (null for none) |
+| `defaultSelected` | `string \| null` | The day selected on mount when `selected` isn't controlled |
+| `onSelectedChange` | `(selected: string \| null, value?: number \| null) => void` | A day was selected or cleared; `value` is its total (null when it has no data) |
 
-*Renamed or hidden on the wrapper: `heading`, `view`, `categories`, `children`*
+*Renamed or hidden on the wrapper: `heading`, `view`, `categories`, `selected`, `children`*
 
 ## Accessibility
 
@@ -428,11 +441,13 @@ No slots: everything it shows comes from its properties.
 | Key | Does |
 | --- | --- |
 | Tab | Reaches the plot – one tab stop |
-| ↑ / ↓ | The previous or next day; the tooltip shows it and it's read with its value |
-| ← / → | The same weekday a week earlier or later; past either end, the previous or next day |
-| Home / End | The first or last day |
-| Enter / Space | Picks the day (fires `tc-mark-click`); on a category toggle, shows or hides that category |
-| Escape | Lets go of the day; pressed again, it's the page's |
+| ↑ / ↓ | The previous or next day (by month: a week earlier or later); the tooltip shows it and it's read with its value |
+| ← / → | The same weekday a week earlier or later; past either end, the previous or next day (by month: the previous or next day) |
+| Page Up / Page Down | Four weeks earlier or later (by month: the same date a month earlier or later), or the first or last day |
+| Home / End | Along the weekday's row to its first or last week (by month: the week's first or last day) |
+| ⌘/Ctrl+Home / End | The first or last day |
+| Enter / Space | Picks the day (fires `tc-mark-click`) and selects it, or clears it when it was selected; on a category toggle, shows or hides that category |
+| Escape | Clears the selection and lets go of the day; pressed again, it's the page's |
 
 ### Screen readers
 
@@ -442,7 +457,11 @@ No slots: everything it shows comes from its properties.
 - Moving with the arrows announces the day with its value and position ("Mon, June 1: 3, 1 of 14"); by category, its
   breakdown follows the value ("Mon, June 1: 14 (Spectrometer 9, Microscope 5), 1 of 14").
 - The category toggles are a group named "Categories", each a toggle button that says whether it's shown.
-- The legend is an image named by its range ("Shading from 0 to 15 or more"); the drawing itself is hidden.
+- The legend is an image named by its range ("Shading from 0 to 15 or more"), and says when outlined days have no data;
+  the drawing itself is hidden.
+- Selecting a day announces it ("Selected Mon, June 1: 3"); clearing it says "Selection cleared".
+- With a goal, each day is read with its share of it ("Mon, June 1: 3, 38% of the goal, 1 of 14"), the description adds
+  how many days met it, and the month's figures in the header are a list of terms and values.
 - `altText` (`alt-text`) – your own sentence for the point the chart makes ("Genomics processed nearly twice as many
   samples as Imaging"). It's read with the chart, before the summary made from the data, and goes into the SVG file's
   description. Write it when the chart has a takeaway; the numbers are already read.
@@ -475,7 +494,7 @@ No slots: everything it shows comes from its properties.
 | color-mix() | 111 | 113 | 16.2 | 16.2 | itself, internal/chart/element, tokens.css | Tints and washes mixed from the tokens. |
 | Container size queries | 105 | 110 | 16 | 16 | internal/chart/element | Components adapt to the width they're given, not the window's. |
 | inert | 102 | 112 | 15.5 | 15.5 | internal/popover | Closed and leaving parts are out of the tab order and hidden from screen readers. |
-| :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit, internal/chart/element | Focus rings for keyboard users. |
+| :focus-visible | 86 | 85 | 15.4 | 15.4 | internal/kit, internal/chart/element, internal/chart/calendar-month | Focus rings for keyboard users. |
 | :has() | 105 | 121 | 15.4 | 15.4 | internal/chart/element | Layout and state that depend on what's inside a part (an icon present, a focused field). |
 | Array.prototype.at() | 92 | 90 | 15.4 | 15.4 | internal/chart/element | – |
 | Object.hasOwn() | 93 | 92 | 15.4 | 15.4 | internal/chart/accessor | – |
@@ -493,19 +512,20 @@ No slots: everything it shows comes from its properties.
 | scrollbar-width | 121 | 64 | 18.2 | 18.2 | internal/chart/element | Scrollbars keep the browser's default width. |
 | Popover API | 114 | 125 | 17 | 18.3 | internal/popover | Lists open fixed to the window instead of in the top layer, so a clipping ancestor or a modal can cover them. |
 | adoptedStyleSheets | 73 (Edge 79) | 101 | 16.4 | 16.4 | internal/styles | Each element type's CSS goes into one &lt;style> element in &lt;head> instead – it looks and works the same. |
-| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | itself, internal/card-head, internal/kit, internal/chart/element, internal/popover, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
+| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | internal/card-head, internal/kit, internal/chart/element, internal/popover, internal/chart/calendar-month, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 16.3 KB | 7.0 KB |
+| **This component alone** | 17.0 KB | 7.2 KB |
 | Lit · the library every element is built on, the parts it uses | 19.1 KB | – |
 | `internal/chart/element` · Shared Trenchcoat code | 27.2 KB | – |
+| `internal/chart/calendar-month` · Shared Trenchcoat code | 9.5 KB | – |
 | `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
 | `internal/chart/motion` · Shared Trenchcoat code | 5.1 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
@@ -526,10 +546,12 @@ No slots: everything it shows comes from its properties.
 | `internal/chart/scale` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/chart/parse` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
+| `internal/activity-scale` · Shared Trenchcoat code | 0.1 KB | – |
+| `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/chart/i18n` · Shared Trenchcoat code | 0.1 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **78.8 KB** | **27.0 KB** |
-| With Lit – the first component on a page | 98.7 KB | 33.3 KB |
+| **Added to a page that already has Lit** | **89.1 KB** | **30.6 KB** |
+| With Lit – the first component on a page | 109.0 KB | 36.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -537,11 +559,11 @@ No slots: everything it shows comes from its properties.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.6 ms** | the gallery demo's data, 232 DOM nodes – to layout, median of 7 |
-| Typical update | **1.5 ms** | one item of data replaced |
-| First on the page | 9.7 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.6 ms | data: first render, 232 nodes; update 0.4 ms |
-| 1,000 items | 1.9 ms | data: first render, 232 nodes; update 0.7 ms |
+| First render | **2.5 ms** | the gallery demo's data, 234 DOM nodes – to layout, median of 7 |
+| Typical update | **2.0 ms** | one item of data replaced |
+| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.8 ms | data: first render, 234 nodes; update 0.4 ms |
+| 1,000 items | 2.7 ms | data: first render, 234 nodes; update 1.1 ms |
 
 What it renders doesn't grow with data (tested to 1,000 items).
 
@@ -568,6 +590,9 @@ What it renders doesn't grow with data (tested to 1,000 items).
   one per category – and set `color-by="category"`. Toggling a category off takes it out of every day's total;
   `categories` lists the ones shown, and `tc-categories-change` is cancelable for a controlled list. The last one shown
   can't be turned off.
+- A day with no data is a row whose value is null – leave a day out altogether and it counts as zero.
+- With `layout="month"`, set `goal` to the daily amount that counts as done (minutes active, samples logged); it isn't
+  drawn by year.
 
 ## Do and don't
 
@@ -585,8 +610,8 @@ What it renders doesn't grow with data (tested to 1,000 items).
 
 ## Related
 
-- [Activity Calendar](activity-calendar.md) – A year of activity at a glance – a square per day in a column per week, shaded by how much happened, with month and weekday names, the total, and any day's value on hover or focus
 - [Heatmap](heatmap.md) – A matrix of rows by columns shaded by value – sequential or diverging, binned or continuous – with a legend, the highest and lowest cells, a tooltip per cell, an optional crosshair, selection and a table view
+- [Day Rhythm](day-rhythm.md) – A typical day as a strip of blocks by kind of place or activity – Home, Work, Transit – one row per kind of day, with hour ticks, a now marker, a legend and the block under the pointer named in full
 - [Line Chart](line-chart.md) – Values over time as lines – one emphasised against quiet others or each in its own ink – with names at their ends, reference lines and the nearest point read across every series
 - [Bar Chart](bar-chart.md) – Values by category as bars – grouped, stacked or stacked to 100%, upright or lying down – the highest one emphasised, values at the bars' ends, bars that grow in and glide when the data changes, and a table view
 - [Parallel Chart](parallel-chart.md) – Parallel coordinates: rows as lines across a vertical axis per measure, each on its own scale, axes that can run upside down, one row emphasised and named, gaps for missing values, a canvas for many rows, and a table view

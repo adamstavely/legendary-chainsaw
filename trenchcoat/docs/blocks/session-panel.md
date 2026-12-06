@@ -446,7 +446,7 @@ announced.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -454,7 +454,7 @@ announced.
 | --- | --- | --- |
 | **This piece alone** | 8.2 KB | 3.2 KB |
 | Lit · the library every element is built on, the parts it uses | 22.1 KB | – |
-| `internal/settings` · Shared Trenchcoat code | 14.3 KB | – |
+| `internal/settings` · Shared Trenchcoat code | 14.5 KB | – |
 | `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
 | `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
@@ -473,8 +473,8 @@ announced.
 | [meter-row](../components/meter-row.md) · Element it renders | 6.1 KB | – |
 | [panel-card](../components/panel-card.md) · Element it renders | 6.1 KB | – |
 | [switch](../components/switch.md) · Element it renders | 2.8 KB | – |
-| **Added to a page that already has Lit** | **110.4 KB** | **28.3 KB** |
-| With Lit – the first component on a page | 132.3 KB | 35.6 KB |
+| **Added to a page that already has Lit** | **110.5 KB** | **28.3 KB** |
+| With Lit – the first component on a page | 132.4 KB | 35.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -484,7 +484,7 @@ announced.
 | --- | --- | --- |
 | First render | **0.2 ms** | default properties, 1 DOM nodes – to layout, median of 7 |
 | Typical update | **0.1 ms** | re-render with the same data |
-| First on the page | 2.5 ms | default properties; includes adding its CSS to the document |
+| First on the page | 1.6 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

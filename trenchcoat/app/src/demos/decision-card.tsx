@@ -3,7 +3,7 @@ import type * as UI from "../../../src/elements/react";
 import type { DecisionCardKind, DecisionCardMade, DecisionCardOption } from "../../../src/elements/react";
 import { bubble, caption, textButton } from "../demo-kit";
 import barChart from "../thumbs/components/bar-chart.light.webp?url";
-import donutChart from "../thumbs/components/donut-chart.light.webp?url";
+import donutChart from "../thumbs/components/pie-chart.light.webp?url";
 import treemap from "../thumbs/components/treemap.light.webp?url";
 
 /** A fixed clock, so the waited-for times and the thumbnail stay the same */

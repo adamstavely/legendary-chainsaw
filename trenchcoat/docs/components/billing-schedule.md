@@ -456,7 +456,7 @@ region, so the first invoice and the phase total are read out after each change.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -479,11 +479,11 @@ region, so the first invoice and the phase total are read out after each change.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.8 ms** | the gallery demo's data, 145 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of catalog replaced |
-| First on the page | 17 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.8 ms | catalog: first render, 145 nodes; update 0.3 ms |
-| 1,000 items | 2.1 ms | catalog: first render, 145 nodes; update 0.6 ms |
+| First render | **3.9 ms** | the gallery demo's data, 145 DOM nodes – to layout, median of 7 |
+| Typical update | **0.8 ms** | one item of catalog replaced |
+| First on the page | 23 ms | default properties; includes adding its CSS to the document |
+| 100 items | 4.5 ms | catalog: first render, 145 nodes; update 0.6 ms |
+| 1,000 items | 4.8 ms | catalog: first render, 145 nodes; update 1.4 ms |
 
 What it renders doesn't grow with catalog (tested to 1,000 items).
 

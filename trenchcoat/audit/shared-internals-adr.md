@@ -59,6 +59,9 @@ An existing one can shrink but not grow; a shrink is locked in with `--update`.
 | `text-diff.ts` | Myers' diff: `commonEnds`, `editDistance` (counts only), `editScript` | `inline-diff` (and `code-block` through it), `diff-viewer` |
 | `icons.ts` | `lucide` / `lucideLight`: a Lucide icon at a size, stroke 2 or 1.9 | 42 elements |
 | `util.ts` | Adds `plural`, `clamp` and `prefersReducedMotion` beside `initials`, `isMac`, `copyText` | `plural` 16, `clamp` 13, `prefersReducedMotion` 33 elements |
+| `chart/reference.ts` | Dashed reference lines with labels across a plot | `bar-chart`, every XY chart |
+| `agent-status.ts` | An agent's status mark and word (running, waiting, idle, done, failed) | `chat-history` (and `session-tabs` next) |
+| `rolling-number.ts` | A headline number that rolls to a new value | `segmented-bar` |
 
 New modules are added to this table as they land. Only copies with the same text move into a shared module (the one
 exception: reduced-motion checks without a `typeof window` guard, which behave the same in a browser); a helper with a

@@ -1,7 +1,7 @@
 ---
 pattern: combobox
 status: new
-related: combobox, filter-menu, breadcrumbs, tag-input
+related: combobox, facet-sidebar, breadcrumbs, tag-input
 ---
 
 ## Overview
@@ -22,7 +22,7 @@ value under `name`, checks `required`, and resets with the form.
 ## When not to use
 
 - A flat list – use `combobox`.
-- Narrowing a list or a table by several facets – use `filter-menu`.
+- Narrowing a list or a table by several facets – use `facet-sidebar`.
 - Showing where someone is in a hierarchy, not choosing from it – use `breadcrumbs`.
 - Free-text labels people make up as they go – use `tag-input`.
 

@@ -40,7 +40,7 @@ The icon is a single film cell with sprocket holes along its top and bottom and 
 ### When not to use
 
 - A sentence or two of explanation – use [Tooltip](tooltip.md).
-- A list of tips or a getting-started checklist – use [Tips Panel](tips-panel.md) or [Setup Guide](setup-guide.md).
+- A list of tips or a getting-started checklist – use [Progress Tracker](progress-tracker.md).
 - A modal that isn't a video – use [Dialog](dialog.md).
 
 ## Anatomy
@@ -478,7 +478,7 @@ The icon is a button named "Watch video:" with the title, its length and whether
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -502,11 +502,11 @@ The icon is a button named "Watch video:" with the title, its length and whether
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.4 ms** | the gallery demo's data, 21 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of chapters replaced |
+| First render | **1.2 ms** | the gallery demo's data, 21 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of chapters replaced |
 | First on the page | 11 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.3 ms | chapters: first render, 21 nodes; update 0.1 ms |
-| 1,000 items | 1.3 ms | chapters: first render, 21 nodes; update 0.0 ms |
+| 100 items | 1.0 ms | chapters: first render, 21 nodes; update 0.0 ms |
+| 1,000 items | 0.9 ms | chapters: first render, 21 nodes; update 0.1 ms |
 
 What it renders doesn't grow with chapters (tested to 1,000 items).
 
@@ -514,7 +514,7 @@ What it renders doesn't grow with chapters (tested to 1,000 items).
 
 ### Runtime
 
-- At rest with the demo's data: **92 timer callbacks/s** on screen, **89 timer callbacks/s** scrolled away, **89 timer callbacks/s** under reduced motion (measured).
+- At rest with the demo's data: **89 timer callbacks/s** on screen, **89 timer callbacks/s** scrolled away, **92 timer callbacks/s** under reduced motion (measured).
 - No animation-frame loop.
 - Timers: `setTimeout`.
 - Stops or pauses under reduced motion.
@@ -549,6 +549,5 @@ What it renders doesn't grow with chapters (tested to 1,000 items).
 ## Related
 
 - [Tooltip](tooltip.md) – Keyboard, pointer and touch help text
-- [Tips Panel](tips-panel.md) – Grid of short tips with one action each – taken tips turn into a done state
-- [Setup Guide](setup-guide.md) – Onboarding panel with a progress bar and collapsible task groups that strike through when done
+- [Progress Tracker](progress-tracker.md) – Onboarding checklist with an animated progress bar, ticks that draw themselves and auto play
 - [Dialog](dialog.md) – A native modal with interactive content and restored focus

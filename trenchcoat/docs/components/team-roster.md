@@ -50,7 +50,7 @@ grid. Each has Email, which opens a `mailto:` link, and Message, which fires `tc
 
 - One person's page – use [Profile Header](profile-header.md).
 - Booking a slot in people's calendars – use [Multi Calendar](multi-calendar.md).
-- How to contact one person – use [Contact Channels](contact-channels.md).
+- How to contact one person – use [Record List](record-list.md).
 
 ## Anatomy
 
@@ -433,7 +433,7 @@ No slots: everything it shows comes from its properties.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -460,13 +460,13 @@ No slots: everything it shows comes from its properties.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **4.1 ms** | the gallery demo's data, 361 DOM nodes – to layout, median of 7 |
-| Typical update | **2.1 ms** | one item of members replaced |
-| First on the page | 8.3 ms | default properties; includes adding its CSS to the document |
-| 100 items | 23 ms | members: first render, 3,025 nodes; update 12 ms |
-| 1,000 items | 214 ms | members: first render, 29,325 nodes; update 106 ms |
+| First render | **3.9 ms** | the gallery demo's data, 361 DOM nodes – to layout, median of 7 |
+| Typical update | **2.0 ms** | one item of members replaced |
+| First on the page | 8.5 ms | default properties; includes adding its CSS to the document |
+| 100 items | 22 ms | members: first render, 3,025 nodes; update 11 ms |
+| 1,000 items | 206 ms | members: first render, 29,325 nodes; update 102 ms |
 
-1,000 items of members: 214 ms. It renders every item, so a first render passes 50 ms (a long task) at about 230 items – page or filter longer lists.
+1,000 items of members: 206 ms. It renders every item, so a first render passes 50 ms (a long task) at about 240 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -497,13 +497,13 @@ No slots: everything it shows comes from its properties.
 ### Don't
 
 - Show a status you don't keep up to date – leave `status` out instead.
-- Put personal phone numbers here; link to [Contact Channels](contact-channels.md).
+- Put personal phone numbers here; link to [Record List](record-list.md).
 
 ## Related
 
 - [Profile Header](profile-header.md) – The top of a person's or an account's page – picture or initials, name, status and tags, other names as chips, a line of key facts, the page's actions and a row of section tabs
 - [Person Links](person-links.md) – The people linked to a person or an account – role, an ID or second line, and how strong each link is in words and bars, with a count, a "View network" action and "Show all"
-- [Contact Channels](contact-channels.md) – The ways to reach a person or an account, grouped as Email, Phone, Messaging and Address – each masked until shown, with its role, when it was last used, how far it's verified, Copy and the page's own actions
+- [Record List](record-list.md) – The records on file for a person or a company – accounts, assets, documents, contact points, places or a watchlist – with identifiers masked until shown one at a time, statuses in words, groups, stats, filters and selection
 - [Multi Calendar](multi-calendar.md) – A calendar of calendars: many people's Google, Outlook, Exchange and iCal calendars in one Day, Week, Month, Agenda or People view, with show/hide per calendar, conflicts across a person's calendars, and create, edit, drag-to-move and delete on writable ones
 
 ## Changelog

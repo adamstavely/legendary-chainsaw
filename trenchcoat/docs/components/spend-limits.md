@@ -42,7 +42,7 @@ away, and Add limit picks a kind and a member, team or key from the page's list.
 
 - A live run's cap while it runs – use [Budget Guard](budget-guard.md).
 - One plan's usage against its limit – use [Usage Meter](usage-meter.md).
-- Where the spend went – use [Spend Breakdown](spend-breakdown.md).
+- Where the spend went – use [Breakdown Chart](breakdown-chart.md).
 - Alerts on the whole month's budget – use [Budget Alerts](budget-alerts.md).
 
 ## Anatomy
@@ -427,7 +427,7 @@ in a polite status message.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -450,11 +450,11 @@ in a polite status message.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.5 ms** | the gallery demo's data, 100 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of targets replaced |
-| First on the page | 8.2 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.2 ms | targets: first render, 100 nodes; update 0.4 ms |
-| 1,000 items | 1.4 ms | targets: first render, 100 nodes; update 0.3 ms |
+| First render | **1.1 ms** | the gallery demo's data, 100 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of targets replaced |
+| First on the page | 8.3 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.1 ms | targets: first render, 100 nodes; update 0.3 ms |
+| 1,000 items | 1.2 ms | targets: first render, 100 nodes; update 0.3 ms |
 
 What it renders doesn't grow with targets (tested to 1,000 items).
 
@@ -485,11 +485,11 @@ What it renders doesn't grow with targets (tested to 1,000 items).
 
 ### Don't
 
-- Don't use a limit as a budget forecast – show where the money's going with `spend-breakdown`.
+- Don't use a limit as a budget forecast – show where the money's going with `breakdown-chart`.
 
 ## Related
 
-- [Spend Breakdown](spend-breakdown.md) – AI spend split by model, feature, user or team for a period – a ranked list with each slice's cost, share and change on the period before in words, a stacked bar per day, or a table, with picking a slice to filter and the total in the header
+- [Breakdown Chart](breakdown-chart.md) – Stacked bar chart with measure, slice and segment pickers, a hover breakdown and a linked table
 - [Budget Alerts](budget-alerts.md) – Spend alerts set by dragging markers along the month's budget – spent so far and the forecast hatched beyond it, a line at the budget, each alert a slider ("Alert at $4,000, 80% of budget") moved by pointer or keys, added by clicking the bar, with its channel, recipients and when the forecast crosses it
 - [Budget Guard](budget-guard.md) – Spend and token limits for a live run – progress against the cap, a warning as it nears it, a hard stop at it, and raising the cap right from the warning
 - [Usage Meter](usage-meter.md) – Plan usage and AI credits – a stacked credits meter by category, daily sparkline, limits and a button that speaks up near the limit

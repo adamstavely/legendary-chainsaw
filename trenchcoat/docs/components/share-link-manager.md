@@ -36,7 +36,7 @@ The links that already share something: who made each, what it allows, when it e
 ### When not to use
 
 - Sharing with named people and groups – use [Share Panel](share-panel.md).
-- Reviewing everyone's access – use [Access Review](../blocks/access-review.md).
+- Reviewing everyone's access – use [Access Grants](access-grants.md).
 - Secrets such as API keys – use [Secret Field](secret-field.md).
 
 ## Anatomy
@@ -414,7 +414,7 @@ The links are a list named by the heading. Status is in words. Each button's nam
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -439,13 +439,13 @@ The links are a list named by the heading. Status is in words. Each button's nam
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.7 ms** | the gallery demo's data, 80 DOM nodes – to layout, median of 7 |
-| Typical update | **1.0 ms** | one item of links replaced |
-| First on the page | 15 ms | default properties; includes adding its CSS to the document |
-| 100 items | 23 ms | links: first render, 1,664 nodes; update 8.2 ms |
-| 1,000 items | 124 ms | links: first render, 16,514 nodes; update 52 ms |
+| First render | **1.2 ms** | the gallery demo's data, 80 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of links replaced |
+| First on the page | 8.4 ms | default properties; includes adding its CSS to the document |
+| 100 items | 13 ms | links: first render, 1,664 nodes; update 5.7 ms |
+| 1,000 items | 135 ms | links: first render, 16,514 nodes; update 55 ms |
 
-1,000 items of links: 124 ms. It renders every item, so a first render passes 50 ms (a long task) at about 400 items – page or filter longer lists.
+1,000 items of links: 135 ms. It renders every item, so a first render passes 50 ms (a long task) at about 370 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -480,6 +480,6 @@ Give `label`, so people recognise a link without reading its address. `password`
 ## Related
 
 - [Share Panel](share-panel.md) – Share with people and groups at a level for each – every recipient checked for entitlement first, with anyone not authorized flagged, the person sharing told, and left out of the share.
-- [Access Review](../blocks/access-review.md) – A periodic check of who can see what – keep or remove each one, with anyone flagged first and a written reason for keeping them
+- [Access Grants](access-grants.md) – The standing access an assistant or agent has, by source – scope in words, Can read / edit / act, who granted it, last use and expiry – with a "changed since you agreed" notice to review, Renew for what's running out, and Revoke behind an inline confirm
 - [Audit Trail](../blocks/audit-trail.md) – Who did what and when, for the record – grouped by day, with search, a filter by outcome, details on demand and a safe CSV export
 - [File Details](../blocks/file-details.md) – One file in one place – what it is, the team's flag on it, what's in it, its versions, and who it's shared with after their entitlements are checked (uses `team-flag-picker`, `file-summary`, `version-history`, `share-panel`)

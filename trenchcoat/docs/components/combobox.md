@@ -43,7 +43,7 @@ resets with the form.
 
 - Two to five options that all fit on screen – use [Segmented Control](segmented-control.md) (one choice) or checkboxes.
 - Running commands or jumping somewhere – use [Command Menu](command-menu.md).
-- Narrowing a list or a table by several facets at once – use [Filter Menu](filter-menu.md).
+- Narrowing a list or a table by several facets at once – use [Facet Sidebar](facet-sidebar.md).
 - Mentioning people or files inside text someone is writing – use [Mention Picker](mention-picker.md).
 
 ## Anatomy
@@ -506,7 +506,7 @@ selected”), and the first Backspace says which chip it marked (“Bug – pres
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -533,11 +533,11 @@ selected”), and the first Backspace says which chip it marked (“Bug – pres
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.5 ms** | the gallery demo's data, 40 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of options replaced |
-| First on the page | 19 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.6 ms | options: first render, 40 nodes; update 1.1 ms |
-| 1,000 items | 3.1 ms | options: first render, 40 nodes; update 0.6 ms |
+| First render | **0.9 ms** | the gallery demo's data, 40 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of options replaced |
+| First on the page | 9.8 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.2 ms | options: first render, 40 nodes; update 0.3 ms |
+| 1,000 items | 1.5 ms | options: first render, 40 nodes; update 0.3 ms |
 
 What it renders doesn't grow with options (tested to 1,000 items).
 
@@ -580,7 +580,7 @@ What it renders doesn't grow with options (tested to 1,000 items).
 ## Related
 
 - [Command Menu](command-menu.md) – Search and run anything from one field – tool actions with logos and ⌘1–⌘5, everyday commands with icons
-- [Filter Menu](filter-menu.md) – Grouped filters with removable chips, collapsible checkbox groups, Clear all and full keyboard control
+- [Facet Sidebar](facet-sidebar.md) – Filters beside search results, with counts – checkbox, radio, range and date facets that fold, the filters in use as removable chips with Clear all, Show more and a search box in long facets
 - [Mention Picker](mention-picker.md) – The / and @ picker inside a composer – grouped results, arrow keys and Enter, and the pick lands as a chip
 - [Segmented Control](segmented-control.md) – Switch between two to six options – a raised pill or underline that glides, stretches a little and can be dragged across, with icons, counts and badges
 

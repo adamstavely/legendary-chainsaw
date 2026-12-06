@@ -470,7 +470,7 @@ Aims, Methods”. The summary's times are a list named “Time per step”; its 
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -495,11 +495,11 @@ Aims, Methods”. The summary's times are a list named “Time per step”; its 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.9 ms** | the gallery demo's data, 26 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of steps replaced |
-| First on the page | 18 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.9 ms | steps: first render, 26 nodes; update 0.1 ms |
-| 1,000 items | 1.5 ms | steps: first render, 26 nodes; update 0.1 ms |
+| First render | **0.7 ms** | the gallery demo's data, 26 DOM nodes – to layout, median of 7 |
+| Typical update | **0.1 ms** | one item of steps replaced |
+| First on the page | 9.2 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.5 ms | steps: first render, 26 nodes; update 0.0 ms |
+| 1,000 items | 1.0 ms | steps: first render, 26 nodes; update 0.2 ms |
 
 What it renders doesn't grow with steps (tested to 1,000 items).
 

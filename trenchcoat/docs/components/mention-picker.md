@@ -400,7 +400,7 @@ The assembled command is read with “Inserts:” before it.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -426,11 +426,11 @@ The assembled command is read with “Inserts:” before it.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.9 ms** | the gallery demo's data, 15 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of triggers replaced |
-| First on the page | 6.4 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.0 ms | triggers: first render, 15 nodes; update 0.2 ms |
-| 1,000 items | 0.8 ms | triggers: first render, 15 nodes; update 0.3 ms |
+| First render | **0.3 ms** | the gallery demo's data, 15 DOM nodes – to layout, median of 7 |
+| Typical update | **0.0 ms** | one item of triggers replaced |
+| First on the page | 2.6 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.2 ms | triggers: first render, 15 nodes; update 0.1 ms |
+| 1,000 items | 0.3 ms | triggers: first render, 15 nodes; update 0.0 ms |
 
 What it renders doesn't grow with triggers (tested to 1,000 items).
 

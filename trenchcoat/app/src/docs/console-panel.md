@@ -1,7 +1,7 @@
 ---
 pattern: tree
 status: new
-related: network-log, preview-frame, problem-list, terminal
+related: preview-frame, problem-list, terminal
 ---
 
 ## Overview
@@ -21,7 +21,6 @@ Nothing here reads a real console: the page passes `entries` and decides what Cl
 
 - Raw command output with colours – use `terminal`.
 - Findings from a type check or linter, grouped by file – use `problem-list`.
-- The page's requests – use `network-log`.
 - Steps an agent took in a sandbox – use `sandbox-log`.
 
 ## Anatomy

@@ -502,7 +502,7 @@ or why a file was refused (“video.mov: .mov files aren't supported”, “scan
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -525,11 +525,11 @@ or why a file was refused (“video.mov: .mov files aren't supported”, “scan
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.9 ms** | the gallery demo's data, 31 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of accept replaced |
-| First on the page | 18 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.9 ms | accept: first render, 31 nodes; update 0.1 ms |
-| 1,000 items | 0.9 ms | accept: first render, 31 nodes; update 0.1 ms |
+| First render | **0.8 ms** | the gallery demo's data, 31 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of accept replaced |
+| First on the page | 12 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.8 ms | accept: first render, 31 nodes; update 0.0 ms |
+| 1,000 items | 0.8 ms | accept: first render, 31 nodes; update 0.0 ms |
 
 What it renders doesn't grow with accept (tested to 1,000 items).
 
@@ -537,7 +537,7 @@ What it renders doesn't grow with accept (tested to 1,000 items).
 
 ### Runtime
 
-- At rest with the demo's data: **0 timer callbacks/s** on screen, **11 timer callbacks/s** scrolled away, **0 timer callbacks/s** under reduced motion (measured).
+- At rest with the demo's data: **0 timer callbacks/s** on screen, **12 timer callbacks/s** scrolled away, **0 timer callbacks/s** under reduced motion (measured).
 - Animation frames: `requestAnimationFrame, cancelled`.
 - Timers: `setInterval, cleared`, `setTimeout`.
 - 1 infinite CSS animation.

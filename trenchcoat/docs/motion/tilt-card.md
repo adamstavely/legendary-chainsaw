@@ -40,7 +40,7 @@ it, keyboard focus inside it gives a slight lift instead, and with reduced motio
 
 ### When not to use
 
-- Cards in a dense grid or list people scan and click through – the movement distracts; use [Project Card](../components/project-card.md) on
+- Cards in a dense grid or list people scan and click through – the movement distracts; use [Work Item](../components/work-item.md) on
   its own.
 - Cards holding forms or controls people type into – a surface that moves under the pointer is harder to use.
 - Swapping one piece of content for another – use [Blur Crossfade](blur-crossfade.md).
@@ -284,7 +284,7 @@ order you wrote it.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -307,9 +307,9 @@ order you wrote it.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.4 ms** | the gallery demo's data, 2 DOM nodes – to layout, median of 7 |
-| Typical update | **0.1 ms** | re-render with the same data |
-| First on the page | 7.4 ms | default properties; includes adding its CSS to the document |
+| First render | **0.1 ms** | the gallery demo's data, 2 DOM nodes – to layout, median of 7 |
+| Typical update | **0.0 ms** | re-render with the same data |
+| First on the page | 3.7 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -340,6 +340,6 @@ order you wrote it.
 
 ## Related
 
-- [Project Card](../components/project-card.md) – A two-line project summary that quietly unfolds on hover – a progress ring with one segment per subtask, a people filter and a status picker, all linked by hover
+- [Work Item](../components/work-item.md) – One piece of work as a card – status in words, a note, progress, a due date marked when overdue, people, what it delivers, spent against budget, effort and a "Synced · read-only" source, the whole card opening it
 - [Gradient Floor](gradient-floor.md) – A blurred colour gradient that glows up from the bottom edge – two layers that drift and morph, then settle
 - [Blur Crossfade](blur-crossfade.md) – Swaps content with a soft blur while the box glides smoothly to the size of what comes next

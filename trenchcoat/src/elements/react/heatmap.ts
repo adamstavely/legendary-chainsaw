@@ -3,7 +3,7 @@ import { type HeatmapCell, type HeatmapSelectedChange, type HeatmapView, type He
 import { h, useControlled } from "./internal";
 import { RawHeatmap } from "./raw/heatmap";
 
-export type { HeatmapCell, HeatmapScale, HeatmapSelectedChange, HeatmapView, HeatmapViewChange } from "../heatmap";
+export type { HeatmapCell, HeatmapLayout, HeatmapScale, HeatmapSelectedChange, HeatmapView, HeatmapViewChange } from "../heatmap";
 
 type RawProps = React.ComponentProps<typeof RawHeatmap>;
 type Owned = "heading" | "selected" | "view" | "onTcSelectedChange" | "onTcViewChange" | "children";

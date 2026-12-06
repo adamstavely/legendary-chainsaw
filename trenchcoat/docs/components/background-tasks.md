@@ -9,7 +9,7 @@
 Your long-running jobs at a glance – a header indicator with overall progress, and a panel of running, queued, done and failed tasks with cancel, retry and open
 
 - **Element:** `<tc-background-tasks>`
-- **Size:** 17.3 KB gzip · 56.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 18.2 KB gzip · 60.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -39,10 +39,28 @@ element fires `tc-notify` once the app moves that task to done or failed, so the
 usual announcement says it finished. `notify` holds the watched tasks. Give `notifyChannels` – “In app”, “Email”,
 “Push” – and the bell opens a short list of checkboxes under the task instead; `notifyVia` keeps each task's channels.
 
+Agent work. A task can name the `agent` doing it, which leads its status line (“Records agent · 42% · 6m 00s
+elapsed”), and two statuses sort to the top in the attention tone: `needs-you` – the agent waits on the person, with
+Review – and `paused`, with Resume. With `pausable`, a running task gets a Pause button too. An agent's running or
+paused task offers Stop instead of Cancel. Review, Stop, Pause and Resume fire one cancelable `tc-task-action`
+(`{ id, action, task, tasks }`); unless it's prevented, Pause and Resume change the task's status in `tasks`, and
+Review closes the panel. While anything needs the person, the indicator turns to the attention tone. A task with a
+`started` time and no `elapsed` counts its own elapsed time from `now`, or from the element's own clock while the
+list is showing.
+
+| Property | Type | What it does |
+|---|---|---|
+| `agent` (task) | `string` | The agent doing it; shown first on the status line |
+| `started` / `ended` (task) | epoch ms | The elapsed time when `elapsed` isn't given; `ended` stops it |
+| `status` (task) | `"needs-you"` / `"paused"` | Sorted first under Needs you and Paused, in the attention tone |
+| `pausable` | `boolean` | Offer Pause on running tasks |
+| `now` | epoch ms | The time for `started`; unset, the element keeps its own clock while the list shows |
+
 ### When to use
 
 - Exports, uploads, imports and reindexes that take more than a few seconds and shouldn't block the page.
-- Agent runs the person started and wants to come back to when they're done.
+- Agent runs the person started and wants to come back to when they're done – and agents that are waiting on the
+  person (`needs-you`) or held (`paused`).
 - Anywhere people need to find a finished file again, or retry what failed, without a notification for every job.
 - People who start long work and want to step away until it's done (`notifiable`).
 
@@ -57,10 +75,10 @@ usual announcement says it finished. `notify` holds the watched tasks. Give `not
 
 1. **Indicator** `.ui-bgt__trigger` – the header button: a ring with the overall progress, a check or an alert
 2. **Badge** `.ui-bgt__badge` – how many tasks are running or queued
-3. **Section** `.ui-bgt__label` – Running, Queued, Done or Failed, with its count
+3. **Section** `.ui-bgt__label` – Needs you, Paused, Running, Queued, Done or Failed, with its count
 4. **Task** `.ui-bgt__row` – the kind's icon, the label and detail, and the status line
 5. **Progress** `.ui-bgt__bar` – how far a running task is, or a sliding bar while it's working
-6. **Actions** `.ui-bgt__acts` – Cancel, Retry or Open
+6. **Actions** `.ui-bgt__acts` – Cancel, Retry or Open; Review, Stop or Resume for agent work, and Pause
 7. **Clear finished** `.ui-bgt__clear` – removes the done and failed tasks
 8. **Bell** `.ui-bgt__bell` – notify me when this task finishes (`notifiable`); highlighted while it's on
 9. **Channels** `.ui-bgt__channels` – how to be told, with `notifyChannels`
@@ -191,6 +209,8 @@ export class BackgroundTasksExample {
 | `notify` | – | `string[]` | `[]` | The tasks the person will be told about when they finish |
 | `notifyChannels` | – | `string[]` | `[]` | Ways to be told – "In app", "Email", "Push"; given, the bell opens a choice of them |
 | `notifyVia` | – | `Record<string, string[]>` | `{}` | The channels chosen for each watched task, with `notifyChannels` |
+| `now` | `now` | `number \| undefined` | `undefined` | The time now, epoch ms, for tasks with `started`; unset, the element keeps its own clock while the list shows |
+| `pausable` | `pausable` | `boolean` | `false` | Offer Pause on running tasks (paused ones always offer Resume) |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
@@ -202,6 +222,7 @@ export class BackgroundTasksExample {
 | `tc-task-retry` | – | Yes | Retry was chosen on a failed task; detail `{ task, tasks }: BackgroundTaskActionDetail` (`tasks` with it queued again). Cancelable: preventDefault() and the app retries it |
 | `tc-task-open` | – | Yes | Open was chosen on a done task; detail `{ task, tasks }: BackgroundTaskActionDetail`. Cancelable: preventDefault() stops a `result.href` link being followed |
 | `tc-clear-finished` | – | Yes | Clear finished was chosen; detail `{ cleared, tasks }: BackgroundTasksClearDetail` (`tasks` without the done and failed ones). Cancelable: preventDefault() and the app clears them |
+| `tc-task-action` | – | Yes | Review, Stop, Pause or Resume was chosen ({ id, action, task, tasks }: BackgroundTaskAgentDetail); cancelable – prevented, the panel stays open and the task keeps its status |
 | `tc-open-change` | – | Yes | The panel is opening or closing; detail `{ open }`. Cancelable: preventDefault() keeps it as it is |
 | `tc-notify-change` | – | Yes | The bell or a channel was switched on a task ({ notify, id, on, channels, notifyVia }: BackgroundTasksNotifyChange); cancelable – prevented, nothing changes |
 | `tc-notify` | – | No | A watched task finished ({ id, status, task, channels }: BackgroundTasksNotify) |
@@ -214,17 +235,9 @@ export class BackgroundTasksExample {
 | --- | --- | --- |
 | `--tc-background-tasks-max-height` | `none` | not set – this fallback applies |
 
-#### Design tokens it reads (89)
+#### Design tokens it reads (80)
 
-`--tc-accent-solid`, `--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-default`, `--tc-border-subtle`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-duration-fast`, `--tc-duration-shimmer`, `--tc-duration-slowest`, `--tc-ease-in-out`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-menu-item-hover`, `--tc-menu-item-radius`, `--tc-meter-fill`, `--tc-meter-h`, `--tc-meter-radius`, `--tc-meter-track`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-full`, `--tc-radius-md`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-surface-inverse`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-surface-well`, `--tc-text-muted`, `--tc-text-on-accent`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-title-color`, `--tc-title-font-size`, `--tc-title-font-weight`, `--tc-title-line-height`, `--tc-title-tracking`, `--tc-tray-inset`, `--tc-tray-radius`
-
-#### Functions
-
-*Exported from the module next to the element.*
-
-| Function | Description |
-| --- | --- |
-| `taskTime(ms: number): string` | A time as the app reported it: 45s · 2m 05s · 1h 05m |
+`--tc-accent-solid`, `--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-border-default`, `--tc-border-subtle`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-md`, `--tc-duration-fast`, `--tc-duration-shimmer`, `--tc-duration-slowest`, `--tc-ease-in-out`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-menu-item-hover`, `--tc-menu-item-radius`, `--tc-meter-fill`, `--tc-meter-h`, `--tc-meter-radius`, `--tc-meter-track`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-full`, `--tc-radius-md`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-surface-inverse`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-surface-well`, `--tc-text-muted`, `--tc-text-on-accent`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-title-color`, `--tc-title-font-size`, `--tc-title-font-weight`, `--tc-title-line-height`, `--tc-title-tracking`, `--tc-tray-inset`, `--tc-tray-radius`
 
 ## Frameworks
 
@@ -250,7 +263,7 @@ export class BackgroundTasksExample {
 | `notifyChannels` | `el.notifyChannels = …;` | `<… notifyChannels={…} />` | `<tc-background-tasks :notifyChannels="…">` | `<tc-background-tasks [notifyChannels]="…">` | `<tc-background-tasks {notifyChannels}>` |
 | `notifyVia` | `el.notifyVia = …;` | `<… notifyVia={…} />` | `<tc-background-tasks :notifyVia="…">` | `<tc-background-tasks [notifyVia]="…">` | `<tc-background-tasks {notifyVia}>` |
 
-*Also attributes: `layout`, `open`, `heading`, `empty-text`, `notifiable`, `hide-icon` – see the API table.*
+*Also attributes: `layout`, `open`, `heading`, `empty-text`, `notifiable`, `now`, `pausable`, `hide-icon` – see the API table.*
 
 ### Events
 
@@ -260,6 +273,7 @@ export class BackgroundTasksExample {
 | `tc-task-retry` | Yes | `el.addEventListener("tc-task-retry", (e) => …)` | `onRetry={…}` | `@tc-task-retry="…"` | `(tc-task-retry)="…($event)"` | `el.addEventListener("tc-task-retry", …)` |
 | `tc-task-open` | Yes | `el.addEventListener("tc-task-open", (e) => …)` | `onOpen={…}` | `@tc-task-open="…"` | `(tc-task-open)="…($event)"` | `el.addEventListener("tc-task-open", …)` |
 | `tc-clear-finished` | Yes | `el.addEventListener("tc-clear-finished", (e) => …)` | `onClearFinished={…}` | `@tc-clear-finished="…"` | `(tc-clear-finished)="…($event)"` | `el.addEventListener("tc-clear-finished", …)` |
+| `tc-task-action` | Yes | `el.addEventListener("tc-task-action", (e) => …)` | `onTaskAction={…}` | `@tc-task-action="…"` | `(tc-task-action)="…($event)"` | `el.addEventListener("tc-task-action", …)` |
 | `tc-open-change` | Yes | `el.addEventListener("tc-open-change", (e) => …)` | `onOpenChange={…}` | `@tc-open-change="…"` | `(tc-open-change)="…($event)"` | `el.addEventListener("tc-open-change", …)` |
 | `tc-notify-change` | Yes | `el.addEventListener("tc-notify-change", (e) => …)` | `ref.current.addEventListener("tc-notify-change", …)` | `@tc-notify-change="…"` | `(tc-notify-change)="…($event)"` | `el.addEventListener("tc-notify-change", …)` |
 | `tc-notify` | No | `el.addEventListener("tc-notify", (e) => …)` | `onNotify={…}` | `@tc-notify="…"` | `(tc-notify)="…($event)"` | `el.addEventListener("tc-notify", …)` |
@@ -402,10 +416,11 @@ No slots: everything it shows comes from its properties.
 | `title` | `string` | The panel's title, and the start of the indicator's name – "Background tasks" by default |
 | `tasks` | `BackgroundTask[]` | The tasks. Controlled when defined: Cancel, Retry and Clear finished only report, and you update the list |
 | `defaultTasks` | `BackgroundTask[]` | The tasks when uncontrolled – the component applies Cancel, Retry and Clear finished itself |
-| `onTasksChange` | `(tasks: BackgroundTask[], change: BackgroundTasksChange) => void` | Called with the list as it is after Cancel, Retry or Clear finished, and what happened |
+| `onTasksChange` | `(tasks: BackgroundTask[], change: BackgroundTasksChange) => void` | Called with the list as it is after Cancel, Retry, Pause, Resume or Clear finished, and what happened |
 | `onCancel` | `(task: BackgroundTask) => void` | Cancel was chosen on a running or queued task |
 | `onRetry` | `(task: BackgroundTask) => void` | Retry was chosen on a failed task |
 | `onOpen` | `(task: BackgroundTask) => boolean \| void` | Open was chosen on a done task; return false to stop a `result.href` link being followed |
+| `onTaskAction` | `(action: BackgroundTaskAgentAction, task: BackgroundTask) => boolean \| void` | Review, Stop, Pause or Resume was chosen; return false to keep the panel open and the task's status |
 | `onClearFinished` | `(cleared: BackgroundTask[]) => void` | Clear finished was chosen, with the done and failed tasks it removes |
 | `open` | `boolean` | Whether the indicator's panel is open. Controlled when defined |
 | `defaultOpen` | `boolean` | Whether the panel starts open when uncontrolled |
@@ -438,13 +453,15 @@ Follows the WAI-ARIA [Disclosure pattern](https://www.w3.org/WAI/ARIA/apg/patter
 ### Screen readers
 
 The indicator is a button with `aria-haspopup="dialog"` and `aria-expanded`, named with the counts: “Background tasks,
-3 active (2 running, 1 queued), 1 failed”. The panel is a non-modal `dialog` named by its title. Each section is a
+3 active (2 running, 1 queued), 1 failed”, or “4 active (1 needs you, 1 paused, 2 running)”. The panel is a non-modal `dialog` named by its title. Each section is a
 `group` named by its label, such as “Running 2”. A task is named by its label and described by its detail and its
 status line – “40% · 1m 05s left · 12s elapsed”, “Waiting to start”, “Done · took 42s”, or the error. A running
 task's bar is a `progressbar` named by the label, with its percentage, or “Working” when the app doesn't know it. The
 actions are named with the task: “Cancel Export Q3 revenue”, “Retry Upload assets”, “Open invoices.zip”. A polite
 status region says “Export Q3 revenue ready” or “Upload assets failed” when a task finishes or fails – never each
-progress tick – and “… cancelled”, “… queued again” and “Cleared 2 finished tasks” after an action.
+progress tick – “… needs you” when a task comes to wait on the person, and “… cancelled”, “… queued again”,
+“… paused”, “… resumed” and “Cleared 2 finished tasks” after an action. Review, Stop and Resume are named with the
+task (“Review Draft the audit report”), and Pause's hidden text says “Pause <task>”.
 
 A bell is a toggle button (`aria-pressed`) named “Notify me when <task> finishes”; with channels it's a disclosure
 (`aria-expanded`) whose name adds the chosen channels, and the list is a `fieldset` of checkboxes named “Tell me about
@@ -476,9 +493,9 @@ A bell is a toggle button (`aria-pressed`) named “Notify me when <task> finish
 | color-mix() | 111 | 113 | 16.2 | 16.2 | tokens.css | Tints and washes mixed from the tokens. |
 | Container size queries | 105 | 110 | 16 | 16 | itself | Components adapt to the width they're given, not the window's. |
 | inert | 102 | 112 | 15.5 | 15.5 | internal/controllers, internal/popover | Closed and leaving parts are out of the tab order and hidden from screen readers. |
-| :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit | Focus rings for keyboard users. |
+| :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit, internal/agent-task | Focus rings for keyboard users. |
 | inset | 87 | 66 | 14.1 | 14.1 | itself, internal/popover | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, internal/agent-task, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | internal/popover | – |
 | IntersectionObserver | 51 (Edge 15) | 55 | 12.1 | 12.2 | internal/controllers | – |
 
@@ -490,20 +507,21 @@ A bell is a toggle button (`aria-pressed`) named “Notify me when <task> finish
 | --- | --- | --- | --- | --- | --- | --- |
 | Popover API | 114 | 125 | 17 | 18.3 | internal/popover | Lists open fixed to the window instead of in the top layer, so a clipping ancestor or a modal can cover them. |
 | adoptedStyleSheets | 73 (Edge 79) | 101 | 16.4 | 16.4 | internal/styles | Each element type's CSS goes into one &lt;style> element in &lt;head> instead – it looks and works the same. |
-| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | itself, internal/card-head, internal/kit, internal/popover, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
+| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | itself, internal/card-head, internal/kit, internal/popover, internal/agent-task, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
 | overscroll-behavior: contain | 63 (Edge 18) | 59 | 16 | 16 | itself | Scrolling past the end of a list carries on scrolling the page. |
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 32.7 KB | 10.1 KB |
+| **This component alone** | 30.0 KB | 9.5 KB |
 | Lit · the library every element is built on, the parts it uses | 22.0 KB | – |
 | `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
+| `internal/agent-task` · Shared Trenchcoat code | 7.2 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 3.3 KB | – |
 | `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
@@ -513,8 +531,8 @@ A bell is a toggle button (`aria-pressed`) named “Notify me when <task> finish
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.0 KB | – |
-| **Added to a page that already has Lit** | **56.0 KB** | **17.4 KB** |
-| With Lit – the first component on a page | 79.0 KB | 24.9 KB |
+| **Added to a page that already has Lit** | **60.3 KB** | **18.4 KB** |
+| With Lit – the first component on a page | 83.3 KB | 25.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -522,12 +540,12 @@ A bell is a toggle button (`aria-pressed`) named “Notify me when <task> finish
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.4 ms** | the gallery demo's data, 10 DOM nodes – to layout, median of 7 |
-| Typical update | **0.1 ms** | one item of tasks replaced |
-| First on the page | 5.0 ms | default properties; includes adding its CSS to the document |
-| 10,000 items | 4.7 ms | tasks: first render, 10 nodes; update 2.3 ms |
+| First render | **0.5 ms** | the gallery demo's data, 10 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of tasks replaced |
+| First on the page | 7.3 ms | default properties; includes adding its CSS to the document |
+| 10,000 items | 4.5 ms | tasks: first render, 10 nodes; update 2.1 ms |
 
-Windowed: 10,000 items of tasks render 10 nodes in 4.7 ms – only the rows near the viewport are in the page.
+Windowed: 10,000 items of tasks render 10 nodes in 4.5 ms – only the rows near the viewport are in the page.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -535,12 +553,12 @@ Windowed: 10,000 items of tasks render 10 nodes in 4.7 ms – only the rows near
 
 - At rest with the demo's data: **nothing** on screen, **nothing** scrolled away, **nothing** under reduced motion (measured).
 - Animation frames: `requestAnimationFrame, cancelled` (internal/controllers – RowWindowController), `requestAnimationFrame, cancelled` (internal/popover – PopoverController).
-- Timers: `setTimeout` (internal/popover – PopoverController).
+- Timers: `setTimeout` (internal/popover – PopoverController), `setInterval, cleared` (internal/agent-task – TaskClock).
 - 2 infinite CSS animations.
 - Stops or pauses off screen and under reduced motion.
 - Observers: `MutationObserver` (internal/base – TcElement), `MutationObserver` (internal/controllers – AriaForwardController), `MutationObserver` (internal/controllers – FocusRescueController), `IntersectionObserver` (internal/controllers – OffScreenController), `ResizeObserver` (internal/popover – PopoverController).
 - Listens on the page: `window scroll` (internal/controllers – RowWindowController), `window resize` (internal/controllers – RowWindowController).
-- Reads the clock: `performance.now()` (internal/controllers – RowWindowController).
+- Reads the clock: `performance.now()` (internal/controllers – RowWindowController), `Date.now()` (internal/agent-task – TaskClock).
 
 *Found in its source and the shared code it uses (gen-docs); “measured” rows come from `measure:perf`.*
 
@@ -548,8 +566,8 @@ Windowed: 10,000 items of tasks render 10 nodes in 4.7 ms – only the rows near
 
 - Label a task with what it does to what, in a few words: “Export Q3 revenue”, “Upload brand-assets.zip”.
 - Put the size, the count or the source in `detail`: “CSV · 48,210 rows”.
-- Give `remaining` and `elapsed` only when you have them; the component reads no clock, and a missing time is
-  better than a guessed one. Leave `progress` out when you can't measure it – the task shows “Working…”.
+- Give `remaining` and `elapsed` only when you have them – a missing time is better than a guessed one. For agent
+  work, `started` is enough: the component counts from it (pass `now` to drive the clock yourself, as in tests). Leave `progress` out when you can't measure it – the task shows “Working…”.
 - Write `error` as what happened, not a code: “Connection lost at 62%”.
 - Give a done task a `result` with the file's name, so Open says what it opens.
 - Use `announce` to word the announcements your own way (“Your export is ready”).
@@ -568,7 +586,8 @@ Windowed: 10,000 items of tasks render 10 nodes in 4.7 ms – only the rows near
 ### Don't
 
 - Don't push a notification for every progress step as well – the ring and the panel already show it.
-- Don't list other people's jobs or system work here; it's the person's own tasks.
+- Don't list other people's jobs or system work here; it's the person's own tasks and the agents working for them.
+- Don't use `needs-you` for a task that merely finished – it's for an agent that can't go on without the person.
 - Don't remove a failed task on your own: leave it until the person retries or clears it.
 
 ## Related

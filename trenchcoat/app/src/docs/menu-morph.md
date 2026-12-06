@@ -1,7 +1,7 @@
 ---
 pattern: menu
 status: new
-related: shared-element, collapse, command-menu, filter-menu
+related: shared-element, collapse, command-menu, facet-sidebar
 ---
 
 ## Overview
@@ -23,7 +23,7 @@ for reduced motion, the menu opens and closes without the morph.
 ## When not to use
 
 - Searching or picking from many items – use `command-menu`.
-- Choosing filters that stay applied – use `filter-menu`.
+- Choosing filters that stay applied – use `facet-sidebar`.
 - Content that opens in place below a heading – use `collapse`.
 - A card that grows into its full detail view – use `shared-element`.
 

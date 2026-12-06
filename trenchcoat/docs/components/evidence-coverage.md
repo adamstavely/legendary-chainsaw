@@ -430,7 +430,7 @@ for Field reports.”
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -453,13 +453,13 @@ for Field reports.”
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.9 ms** | the gallery demo's data, 73 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of sources replaced |
+| First render | **2.2 ms** | the gallery demo's data, 73 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of sources replaced |
 | First on the page | 14 ms | default properties; includes adding its CSS to the document |
-| 100 items | 5.1 ms | sources: first render, 1,129 nodes; update 0.5 ms |
-| 1,000 items | 47 ms | sources: first render, 11,029 nodes; update 4.2 ms |
+| 100 items | 6.2 ms | sources: first render, 1,129 nodes; update 0.5 ms |
+| 1,000 items | 52 ms | sources: first render, 11,029 nodes; update 8.9 ms |
 
-1,000 items of sources: 47 ms, 11,029 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of sources: 52 ms. It renders every item, so a first render passes 50 ms (a long task) at about 970 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

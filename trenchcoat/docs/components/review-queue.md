@@ -473,7 +473,7 @@ moves between items. The keys open in a modal `dialog` named "Keyboard shortcuts
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -497,11 +497,11 @@ moves between items. The keys open in a modal `dialog` named "Keyboard shortcuts
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.3 ms** | the gallery demo's data, 147 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of items replaced |
-| First on the page | 8.7 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.2 ms | items: first render, 147 nodes; update 0.0 ms |
-| 1,000 items | 1.1 ms | items: first render, 147 nodes; update 0.1 ms |
+| First render | **1.9 ms** | the gallery demo's data, 147 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of items replaced |
+| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.0 ms | items: first render, 147 nodes; update 0.4 ms |
+| 1,000 items | 3.5 ms | items: first render, 147 nodes; update 0.5 ms |
 
 What it renders doesn't grow with items (tested to 1,000 items).
 

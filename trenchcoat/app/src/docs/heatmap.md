@@ -1,7 +1,7 @@
 ---
 pattern: grid
 status: new
-related: activity-calendar, activity-clock, coverage-matrix, data-table
+related: calendar-heatmap, day-rhythm, coverage-matrix, data-table
 ---
 
 ## Overview
@@ -19,16 +19,23 @@ width, as ztd-charts does (MIT, © 2026 Junhan2). The interaction layer stays on
 crosshair, selection and the Table view work as before, but only the focused cell is an element, the row and column
 labels thin out to what fits, and `show-values` is off because the cells are too small to write in.
 
+`layout="clock"` draws each row as a clock instead – for when in the day something happens. The 24 columns are the
+hours from midnight on two rings of twelve segments, the inner ring AM and the outer PM, with 12 at the top so the
+3 PM segment sits where 3 is on a clock face. Each segment is shaded as its cell would be, on the same scale; an hour
+with no data is outlined. The middle of a clock shows the row's name – the day – or the hour under the pointer or focus
+and its value. It is the same grid underneath: the same keys, selection, events, legend, summary and Table view.
+
 ## When to use
 
 - Patterns across two dimensions: busy hours in the week, hot spots by region and service.
 - Comparing many cells at once, where the shape matters more than any one number.
 - A change or difference against a baseline – with the diverging scale.
+- When in the day something happens, day by day – with `layout="clock"`, a row per day and a column per hour.
 
 ## When not to use
 
-- A year of activity by day – use `activity-calendar`.
-- When in the day something happens, as a ring – use `activity-clock`.
+- An amount per day over months or years – use `calendar-heatmap`.
+- What each hour of a day was spent on, rather than how much happened – use `day-rhythm`.
 - Which checks cover which parts, with a status per cell – use `coverage-matrix`.
 - Exact values people will sort, filter and compare row by row – use `data-table`.
 
@@ -45,6 +52,8 @@ labels thin out to what fits, and `show-values` is off because the cells are too
 9. **Data table** `.ui-heat__table` – the table view
 10. **Plot** `.ui-heat__plot` – canvas mode: the painted cells under the focused cell `.ui-heat__vcell` and the
     selection and pointer marks `.ui-heat__mark`; the labels are `.ui-heat__ylabel` and `.ui-heat__xlabel`
+11. **Clock** `.ui-heat__clock` – `layout="clock"`: a row's clock in the grid `.ui-heat__clocks`, its hours the
+    segments `.ui-heat__seg`, the rings named by `.ui-heat__ring-label`, the day or the hour in `.ui-heat__centre`
 
 ## Looks
 
@@ -68,7 +77,8 @@ The chart is one tab stop, on the selected cell or else the first; inside it the
 | Escape | Clears the selection, or hides the tooltip |
 | Tab | Leaves the chart |
 
-A cell moved to off the edge of the scrolling area scrolls into view. Canvas mode keeps the same keys.
+A cell moved to off the edge of the scrolling area scrolls into view. Canvas mode keeps the same keys. In
+`layout="clock"` ↑ / ↓ move a day and ← / → an hour, and Page Up / Page Down swap between the same hour AM and PM.
 
 ## Screen readers
 
@@ -78,6 +88,9 @@ column headers; each cell reads “Wed · 14:00: 96%”, or “No data”, and t
 is confirmed politely, “Selected Wed · 14:00: 96%”. The Table button is a toggle (`aria-pressed`), and the table view
 is a plain data table captioned by the heading. With `legendLabels` the legend's ends read as the word and the value,
 “Fewer (0%)”.
+
+In `layout="clock"` the grid's rows are the clocks, each named by its row's label, and each segment is a gridcell read
+as “Mon 2 · 3 PM: 42 min”; the drawn ring labels and the middle are hidden, since the cells say the same.
 
 In canvas mode the grid holds only the focused cell, with `aria-rowcount` and `aria-colcount` for the whole matrix and
 `aria-rowindex` / `aria-colindex` for where the cell is, and that cell's row and column headers; it reads the same
@@ -89,6 +102,8 @@ In canvas mode the grid holds only the focused cell, with `aria-rowcount` and `a
 - Set `unit` or `format` so the tooltip, legend and summary read as values.
 - Use null for a cell you have no data for: it's hatched and read as “No data”, not as zero.
 - For a change, use `scale="diverging"` with `midpoint` at no change (usually 0), and `min` / `max` equal either side.
+- For `layout="clock"`, give exactly 24 columns, the hours from midnight, named as people say them (“3 PM”), and a
+  row per day; the row's label sits in the middle of its clock, so keep it to a few characters (“Tue 3”).
 - Legend words are short and plain – “Fewer” / “More”, “Quieter” / “Busier” – low first.
 
 ## Do
@@ -146,5 +161,11 @@ export function InstrumentUse({ values }: { values: (number | null)[][] }) {
       onSelectedChange={setSelected}
     />
   );
+}
+
+/** When in the day the bench is busy: a clock per day, the inner ring AM and the outer PM */
+export function BenchHours({ days, minutes }: { days: string[]; minutes: (number | null)[][] }) {
+  const hours = Array.from({ length: 24 }, (_, h) => `${h % 12 || 12} ${h < 12 ? "AM" : "PM"}`);
+  return <Heatmap title="Bench use" unit="min" layout="clock" rows={days} columns={hours} values={minutes} legendLabels={["Less", "More"]} />;
 }
 ```
