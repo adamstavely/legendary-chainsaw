@@ -66,7 +66,12 @@ onMounted(() => {
 
 const filterFacets = computed<Facet[]>(() => [
   { id: "library", label: "Library", type: "checkbox", options: Object.entries(props.libraries).map(([value, label]) => ({ value, label })) },
-  { id: "category", label: "Category", type: "checkbox", options: CATEGORIES.filter((c) => !Object.values(props.libraries).includes(c)).map((c) => ({ value: c, label: c })) },
+  {
+    id: "category",
+    label: "Category",
+    type: "checkbox",
+    options: CATEGORIES.filter((c) => !Object.values(props.libraries).includes(c)).map((c) => ({ value: c, label: c })),
+  },
 ]);
 const filterCount = computed(() => Object.values(filters.value).reduce((n, ids) => n + (ids?.length ?? 0), 0));
 
