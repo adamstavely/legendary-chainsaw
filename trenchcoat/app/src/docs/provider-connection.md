@@ -36,11 +36,10 @@ the connection and sets `check` with what it found.
 4. **Health** `.ui-prv__health` – what the last test found, when, how fast, with Edit and Test
 5. **Models** `.ui-prv__chips` – the models the endpoint reports; the one in use is marked
 
-## Looks
+## Appearance
 
-Standard is a white card on the gray tray; the hops are tinted tiles, the health sits in a tinted band and the status
-is a filled pill. Clean is one white card: the hops are hairline outlines, the health is a quiet row under a divider,
-the status is a dot and a word, and the icons are thinner. A failed hop is tinted in both.
+One white card: the hops are hairline outlines, the health is a quiet row under a divider, the status is a dot and a
+word, and the icons are thin. A failed hop is tinted.
 
 ## Keyboard
 

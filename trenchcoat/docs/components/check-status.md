@@ -9,7 +9,7 @@
 The automated checks on a change – a summary in words and a row for each, failing first, with Re-run, or just a mark and "5/11" for a list row.
 
 - **Element:** `<tc-check-status>`
-- **Size:** 7.9 KB gzip · 23.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.4 KB gzip · 21.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -53,10 +53,9 @@ passed, 1 failed", and each check is a row with a mark and a word, the failing o
 5. **Re-run** `.ui-cks__retry` – on failing checks, with `retryable`
 6. **Compact** `.ui-cks__compact` – the mark and `.ui-cks__tally`, in place of the rest
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row.
-`bare` drops the tray and card, for a place that already has one.
+One white card with the header as its first row. `bare` drops the card, for a place that already has one.
 
 ## Usage
 
@@ -173,7 +172,6 @@ export class CheckStatusExample {
 | `retryable` | `retryable` | `boolean` | `false` | Offers Re-run on failing checks |
 | `bare` | `bare` | `boolean` | `false` | Drops the tray and card |
 | `statusLabels` | – | `Partial<CheckStatusLabels>` | `{}` | Rename any state's word, over the defaults |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -183,9 +181,9 @@ export class CheckStatusExample {
 | `tc-open` | – | No | A check's row was pressed ({ id, check }: CheckOpen) |
 | `tc-retry` | – | No | Re-run was pressed on a failing check ({ id, check }: CheckRetry) |
 
-#### Design tokens it reads (31)
+#### Design tokens it reads (27)
 
-`--tc-accent-text`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-divider`, `--tc-fill-hover`, `--tc-focus-outline`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-radius-md`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-status-danger-fg`, `--tc-status-info-fg`, `--tc-status-success-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent-text`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-divider`, `--tc-fill-hover`, `--tc-focus-outline`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-radius-md`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-status-danger-fg`, `--tc-status-info-fg`, `--tc-status-success-fg`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`
 
 #### Functions
 
@@ -282,7 +280,7 @@ summary, not "5/11". Pressing Re-run is announced through `role="status"`.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -325,17 +323,16 @@ summary, not "5/11". Pressing Re-run is announced through `role="status"`.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 12.6 KB | 4.6 KB |
-| Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 11.8 KB | 4.5 KB |
+| Lit · the library every element is built on, the parts it uses | 17.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/icons` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **23.2 KB** | **7.9 KB** |
-| With Lit – the first component on a page | 44.9 KB | 15.1 KB |
+| **Added to a page that already has Lit** | **21.0 KB** | **7.4 KB** |
+| With Lit – the first component on a page | 39.2 KB | 13.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -346,10 +343,10 @@ summary, not "5/11". Pressing Re-run is announced through `role="status"`.
 | First render | **0.7 ms** | the gallery demo's data, 69 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | one item of checks replaced |
 | First on the page | 8.2 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.4 ms | checks: first render, 948 nodes; update 0.5 ms |
-| 1,000 items | 27 ms | checks: first render, 9,348 nodes; update 5.9 ms |
+| 100 items | 3.3 ms | checks: first render, 948 nodes; update 0.5 ms |
+| 1,000 items | 26 ms | checks: first render, 9,348 nodes; update 4.0 ms |
 
-1,000 items of checks: 27 ms, 9,348 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of checks: 26 ms, 9,348 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

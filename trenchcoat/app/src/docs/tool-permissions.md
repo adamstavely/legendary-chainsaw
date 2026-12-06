@@ -38,10 +38,9 @@ taken away.
 7. **Changes** `.ui-tperm__summary` – every cell that differs from what was saved
 8. **Save** `.ui-tperm__answer` – Reset and Save, with the number of changes
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with Reset and Save sitting on the tray below it. Clean is one white card
-with Reset and Save in its last row. The cells, presets and summary work the same in both.
+One white card with Reset and Save in its last row.
 
 ## Keyboard
 

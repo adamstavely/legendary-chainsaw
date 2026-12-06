@@ -9,7 +9,7 @@
 An assistant docked beside a page with a chat about what's on it – resizable, collapses to a rail, opens with ⌘. and becomes a sheet on narrow screens; model, settings, prompts and page context in the composer (uses `chat-composer`, `ai-answer`, `claim-answer`, `message-actions`, `prompt-starters`, `chat-history`, `reflection-gate`, `button`)
 
 - **Element:** `<tc-ai-side-pane>`
-- **Size:** 179.2 KB gzip · 751.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 161.8 KB gzip · 616.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -23,7 +23,7 @@ An assistant docked beside a page with a chat about what's on it – resizable, 
 
 ## Example
 
-The live example is in the gallery at `#/blocks/ai-side-pane`, in both looks; Replay restarts its animations.
+The live example is in the gallery at `#/blocks/ai-side-pane`; Replay restarts its animations.
 
 ## Overview
 
@@ -56,11 +56,10 @@ breakpoint it becomes a sheet over the page.
 7. **Rail** `.ui-sp__rail` – the collapsed pane: Expand and New chat
 8. **Launcher** `.ui-sp__launcher` – "Ask AI" while the pane is closed
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray with the conversation and composer on a white card, and a hairline between
-page and pane. Clean is one white surface: the header is its first row, with a hairline from the page. Every part
-inside – answers, gate, history, composer – takes the same look.
+One white surface: the header is its first row, with a hairline from the page. Every part inside – answers, gate,
+history, composer – sits on that same surface.
 
 ## Usage
 
@@ -208,7 +207,6 @@ export class AiSidePaneExample {
 | `breakpoint` | `breakpoint` | `number` | `720` | Below this width of the element, in px, the pane is an overlay sheet instead of docked |
 | `side` | `side` | `"left" \| "right"` | `"right"` | Which side it docks on |
 | `launcher` | `launcher` | `boolean` | `true` | A floating "Ask AI" button while the pane is closed – false if your page has its own |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -240,9 +238,9 @@ export class AiSidePaneExample {
 | --- | --- |
 | `(default)` | The host page – the pane docks beside it |
 
-#### Design tokens it reads (63)
+#### Design tokens it reads (59)
 
-`--tc-accent`, `--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-border-default`, `--tc-border-strong`, `--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-px-md`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-slow`, `--tc-ease-emphasized`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-xs`, `--tc-hairline`, `--tc-head-glyph`, `--tc-head-icon-bg`, `--tc-head-icon-fg`, `--tc-head-icon-radius`, `--tc-head-icon-shadow`, `--tc-head-icon-size`, `--tc-line-height-normal`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-radius-xl`, `--tc-scrim`, `--tc-shadow-overlay`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-10`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-status-danger-border`, `--tc-subtitle-color`, `--tc-subtitle-font-size`, `--tc-subtitle-line-height`, `--tc-surface-raised`, `--tc-surface-sunken`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-title-color`, `--tc-title-font-size`, `--tc-title-font-weight`, `--tc-title-line-height`, `--tc-title-tracking`, `--tc-tray-inset`, `--tc-z-drawer`, `--tc-z-drawer-scrim`, `--tc-z-sticky`
+`--tc-accent`, `--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-border-default`, `--tc-border-strong`, `--tc-border-subtle`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-px-md`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-slow`, `--tc-ease-emphasized`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-xs`, `--tc-hairline`, `--tc-head-glyph`, `--tc-head-icon-bg`, `--tc-head-icon-fg`, `--tc-head-icon-radius`, `--tc-head-icon-shadow`, `--tc-head-icon-size`, `--tc-line-height-normal`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-radius-xl`, `--tc-scrim`, `--tc-shadow-overlay`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-10`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-status-danger-border`, `--tc-subtitle-color`, `--tc-subtitle-font-size`, `--tc-subtitle-line-height`, `--tc-surface-raised`, `--tc-surface-sunken`, `--tc-text-muted`, `--tc-text-primary`, `--tc-title-color`, `--tc-title-font-size`, `--tc-title-font-weight`, `--tc-title-line-height`, `--tc-title-tracking`, `--tc-z-drawer`, `--tc-z-drawer-scrim`, `--tc-z-sticky`
 
 #### Functions
 
@@ -519,7 +517,7 @@ The launcher and Close name the shortcut through `aria-keyshortcuts`.
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -539,7 +537,7 @@ The launcher and Close name the shortcut through `aria-keyshortcuts`.
 
 | Feature | Chrome / Edge | Firefox | Safari | iOS | Used in | Why |
 | --- | --- | --- | --- | --- | --- | --- |
-| light-dark() | 123 | 120 | 17.5 | 17.5 | ai-answer, internal/answer-passage, chat-composer, prompt-library, tokens.css | Every colour token is a light / dark pair; without it no colour token resolves. |
+| light-dark() | 123 | 120 | 17.5 | 17.5 | ai-answer, chat-composer, prompt-library, tokens.css | Every colour token is a light / dark pair; without it no colour token resolves. |
 | Form association (ElementInternals) | 77 (Edge 79) | 98 | 16.4 | 16.4 | model-settings | The element's value is submitted with its form, and it takes part in form validation and reset. |
 | color-mix() | 111 | 113 | 16.2 | 16.2 | button, prompt-library, tokens.css | Tints and washes mixed from the tokens. |
 | Container query units (cqi, cqw…) | 105 | 110 | 16 | 16 | chat-composer | Sizes relative to the component's own width. |
@@ -582,47 +580,46 @@ The launcher and Close name the shortcut through `aria-keyshortcuts`.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This piece alone** | 36.2 KB | 11.2 KB |
-| Lit · the library every element is built on, the parts it uses | 22.3 KB | – |
-| `internal/answer-passage` · Shared Trenchcoat code | 27.8 KB | – |
-| `internal/chat-history-parts` · Shared Trenchcoat code | 12.7 KB | – |
-| `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
-| `internal/chat-rows` · Shared Trenchcoat code | 6.7 KB | – |
+| **This piece alone** | 35.1 KB | 11.1 KB |
+| Lit · the library every element is built on, the parts it uses | 18.9 KB | – |
+| `internal/answer-passage` · Shared Trenchcoat code | 22.0 KB | – |
+| `internal/chat-history-parts` · Shared Trenchcoat code | 12.0 KB | – |
+| `internal/popover` · Shared Trenchcoat code | 9.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 6.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/answer-mark` · Shared Trenchcoat code | 3.8 KB | – |
+| `internal/chat-rows` · Shared Trenchcoat code | 5.9 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
 | `internal/answer-text` · Shared Trenchcoat code | 2.3 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/agent-status` · Shared Trenchcoat code | 1.6 KB | – |
 | `internal/util` · Shared Trenchcoat code | 1.6 KB | – |
 | `internal/modal` · Shared Trenchcoat code | 1.5 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
+| `internal/answer-mark` · Shared Trenchcoat code | 0.6 KB | – |
 | `internal/source-line` · Shared Trenchcoat code | 0.5 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/format` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/trigger-tip` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| [chat-composer](../components/chat-composer.md) · Element it renders | 148.2 KB | – |
-| [ai-answer](../components/ai-answer.md) · Element it renders | 57.6 KB | – |
-| [message-actions](../components/message-actions.md) · Element it renders | 56.5 KB | – |
-| [prompt-library](../components/prompt-library.md) · Element it renders | 47.7 KB | – |
-| [mention-picker](../components/mention-picker.md) · Element it renders | 39.8 KB | – |
-| [chat-history](../components/chat-history.md) · Element it renders | 37.6 KB | – |
-| [model-picker](../components/model-picker.md) · Element it renders | 36.3 KB | – |
-| [reflection-gate](../components/reflection-gate.md) · Element it renders | 34.2 KB | – |
-| [claim-answer](../components/claim-answer.md) · Element it renders | 34.0 KB | – |
-| [segmented-control](../components/segmented-control.md) · Element it renders | 32.3 KB | – |
-| [model-settings](../components/model-settings.md) · Element it renders | 30.8 KB | – |
-| [context-tray](../components/context-tray.md) · Element it renders | 25.0 KB | – |
-| [validity-badge](../components/validity-badge.md) · Element it renders | 17.9 KB | – |
-| [prompt-starters](../components/prompt-starters.md) · Element it renders | 15.5 KB | – |
-| [button](../components/button.md) · Element it renders | 12.7 KB | – |
+| [chat-composer](../components/chat-composer.md) · Element it renders | 103.6 KB | – |
+| [message-actions](../components/message-actions.md) · Element it renders | 45.2 KB | – |
+| [ai-answer](../components/ai-answer.md) · Element it renders | 41.2 KB | – |
+| [mention-picker](../components/mention-picker.md) · Element it renders | 37.6 KB | – |
+| [chat-history](../components/chat-history.md) · Element it renders | 34.1 KB | – |
+| [reflection-gate](../components/reflection-gate.md) · Element it renders | 33.0 KB | – |
+| [prompt-library](../components/prompt-library.md) · Element it renders | 32.3 KB | – |
+| [claim-answer](../components/claim-answer.md) · Element it renders | 31.1 KB | – |
+| [model-settings](../components/model-settings.md) · Element it renders | 29.4 KB | – |
+| [model-picker](../components/model-picker.md) · Element it renders | 28.4 KB | – |
+| [context-tray](../components/context-tray.md) · Element it renders | 22.0 KB | – |
+| [segmented-control](../components/segmented-control.md) · Element it renders | 21.7 KB | – |
+| [validity-badge](../components/validity-badge.md) · Element it renders | 17.3 KB | – |
+| [prompt-starters](../components/prompt-starters.md) · Element it renders | 14.7 KB | – |
+| [button](../components/button.md) · Element it renders | 12.2 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
 | `src/internal/ease.ts` · Dependency | 0.0 KB | – |
-| **Added to a page that already has Lit** | **751.5 KB** | **179.2 KB** |
-| With Lit – the first component on a page | 769.7 KB | 185.1 KB |
+| **Added to a page that already has Lit** | **616.2 KB** | **161.8 KB** |
+| With Lit – the first component on a page | 630.9 KB | 166.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -630,9 +627,9 @@ The launcher and Close name the shortcut through `aria-keyshortcuts`.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.0 ms** | default properties, 198 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | re-render with the same data |
-| First on the page | 31 ms | default properties; includes adding its CSS to the document |
+| First render | **2.9 ms** | default properties, 198 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | re-render with the same data |
+| First on the page | 42 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -641,7 +638,7 @@ The launcher and Close name the shortcut through `aria-keyshortcuts`.
 - At rest with the demo's data: **nothing** on screen, **nothing** scrolled away, **nothing** under reduced motion (measured).
 - Animation frames: `requestAnimationFrame`, `requestAnimationFrame, cancelled` (ai-answer), `requestAnimationFrame, cancelled` (chat-composer), `requestAnimationFrame, cancelled` (internal/controllers – RollingController), `requestAnimationFrame, cancelled` (mention-picker), `requestAnimationFrame` (model-picker), `requestAnimationFrame, cancelled` (segmented-control), `requestAnimationFrame, cancelled` (prompt-library), `requestAnimationFrame, cancelled` (internal/popover – PopoverController), `requestAnimationFrame, cancelled` (internal/controllers – RowWindowController), `requestAnimationFrame, cancelled` (validity-badge).
 - Timers: `setInterval, cleared` (ai-answer), `setTimeout` (ai-answer), `setTimeout` (message-actions), `setInterval, cleared` (chat-composer), `setTimeout` (chat-composer), `setTimeout` (context-tray), `setTimeout` (model-picker), `setTimeout` (segmented-control), `setTimeout` (prompt-library), `setTimeout` (internal/popover – PopoverController), `setTimeout` (chat-history), `setTimeout` (prompt-starters).
-- 17 infinite CSS animations.
+- 14 infinite CSS animations.
 - Stops or pauses off screen, in a hidden tab and under reduced motion.
 - Observers: `ResizeObserver`, `ResizeObserver` (ai-answer), `ResizeObserver` (message-actions), `MutationObserver` (message-actions), `MutationObserver` (internal/base – TcElement), `MutationObserver` (internal/controllers – AriaForwardController), `MutationObserver` (internal/controllers – FocusRescueController), `IntersectionObserver` (internal/controllers – OnScreenController), `ResizeObserver` (button), `MutationObserver` (button), `IntersectionObserver` (internal/controllers – OffScreenController), `ResizeObserver` (chat-composer), `ResizeObserver` (mention-picker), `ResizeObserver` (segmented-control), `ResizeObserver` (prompt-library), `ResizeObserver` (internal/popover – PopoverController), `ResizeObserver` (validity-badge), `MutationObserver` (validity-badge).
 - Listens on the page: `window keydown`, `document keydown` (ai-answer), `document visibilitychange` (internal/controllers – OnScreenController), `document pointerdown` (chat-composer), `document pointerdown` (model-picker), `window resize` (model-picker), `document pointerdown` (chat-history), `window resize` (chat-history), `window scroll` (internal/controllers – RowWindowController), `window resize` (internal/controllers – RowWindowController).

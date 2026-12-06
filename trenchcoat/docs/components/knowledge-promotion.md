@@ -9,7 +9,7 @@
 Promote a verified fact into shared team knowledge against a checklist, with disputed facts side by side
 
 - **Element:** `<tc-knowledge-promotion>`
-- **Size:** 10.3 KB gzip · 36.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.7 KB gzip · 33.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -58,11 +58,10 @@ stays visible side by side, so a disagreement is seen rather than settled silent
 5. **Warning** `.ui-kpro__warning` – the recommended conditions not met, once the required ones are
 6. **Actions** `.ui-kpro__foot` – what Promote waits on, Dispute and Promote
 
-## Looks
+## Appearance
 
-Standard sets the header on the gray tray, the fact and checklist on a white card, and the status and actions on
-the tray below. Clean is one white card with a shadow: the actions become its last row under a hairline, the
-version labels are small captions, and the check marks are thinner.
+One white card with a shadow: the actions are its last row under a hairline, the version labels are small captions,
+and the check marks are thin.
 
 ## Usage
 
@@ -201,7 +200,6 @@ export class KnowledgePromotionExample {
 | `noDispute` | `no-dispute` | `boolean` | `false` | Hides Dispute, for people who can promote but not dispute |
 | `locale` | `locale` | `string` | `"en-US"` | Locale for numbers |
 | `ready` | – | `` | – | Every required condition is met |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -211,9 +209,9 @@ export class KnowledgePromotionExample {
 | `tc-promote` | – | Yes | Promote was pressed with every required condition met (detail: { fact, unmetRecommended: ids of recommended conditions not met }: KnowledgePromote); cancelable – prevent it to save first and set `status` yourself |
 | `tc-dispute` | – | Yes | The dispute form was sent (KnowledgeDispute – detail: { reason, version: the corrected wording, or "" }); cancelable – prevent it to keep the form open, e.g. while saving |
 
-#### Design tokens it reads (89)
+#### Design tokens it reads (84)
 
-`--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-strong`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-lg`, `--tc-control-h-md`, `--tc-control-px-md`, `--tc-control-radius-md`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-font-size`, `--tc-field-h`, `--tc-field-px`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-field-shadow-invalid`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-size-lg`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-h-lg`, `--tc-pill-px`, `--tc-pill-px-lg`, `--tc-pill-radius`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-status-danger-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-border`, `--tc-status-warning-fg`, `--tc-status-warning-solid`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-surface-well`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-strong`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-lg`, `--tc-control-h-md`, `--tc-control-px-md`, `--tc-control-radius-md`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-font-size`, `--tc-field-h`, `--tc-field-px`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-field-shadow-invalid`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-size-lg`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-h-lg`, `--tc-pill-px`, `--tc-pill-px-lg`, `--tc-pill-radius`, `--tc-radius-md`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-status-danger-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-border`, `--tc-status-warning-fg`, `--tc-status-warning-solid`, `--tc-surface-raised`, `--tc-surface-well`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`
 
 ## Frameworks
 
@@ -307,7 +305,7 @@ live region says “Promoted to team knowledge.” and “Dispute raised.”; an
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -350,16 +348,15 @@ live region says “Promoted to team knowledge.” and “Dispute raised.”; an
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 26.9 KB | 7.8 KB |
-| Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 25.5 KB | 7.6 KB |
+| Lit · the library every element is built on, the parts it uses | 17.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **36.2 KB** | **10.3 KB** |
-| With Lit – the first component on a page | 57.9 KB | 17.5 KB |
+| **Added to a page that already has Lit** | **33.3 KB** | **9.7 KB** |
+| With Lit – the first component on a page | 51.5 KB | 16.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -367,13 +364,13 @@ live region says “Promoted to team knowledge.” and “Dispute raised.”; an
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.9 ms** | the gallery demo's data, 62 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of conditions replaced |
-| First on the page | 17 ms | default properties; includes adding its CSS to the document |
-| 100 items | 4.2 ms | conditions: first render, 773 nodes; update 0.4 ms |
-| 1,000 items | 37 ms | conditions: first render, 7,373 nodes; update 3.8 ms |
+| First render | **2.9 ms** | the gallery demo's data, 62 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of conditions replaced |
+| First on the page | 21 ms | default properties; includes adding its CSS to the document |
+| 100 items | 12 ms | conditions: first render, 773 nodes; update 0.9 ms |
+| 1,000 items | 51 ms | conditions: first render, 7,373 nodes; update 4.3 ms |
 
-1,000 items of conditions: 37 ms, 7,373 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of conditions: 51 ms. It renders every item, so a first render passes 50 ms (a long task) at about 990 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

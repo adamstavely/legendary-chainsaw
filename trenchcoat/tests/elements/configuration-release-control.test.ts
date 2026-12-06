@@ -1,7 +1,7 @@
 /*
  * <tc-configuration-release-control> in real browsers: the pipeline, the candidate's evidence, the gate on Promote,
  * the confirmations (focus in, trapped, restored), tc-promote / tc-rollback / tc-compare, "Requested" until new stages
- * arrive, the React wrapper and axe in both looks and both themes.
+ * arrive, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -50,10 +50,9 @@ const CHANGES = [
   { id: "tools", label: "Tools", count: 1, detail: "Added order lookup" },
 ];
 
-type Opts = { look?: "standard" | "clean"; evidence?: ReleaseEvidence; approvals?: ReleaseApproval[]; stages?: ReleaseStage[]; required?: number };
+type Opts = { evidence?: ReleaseEvidence; approvals?: ReleaseApproval[]; stages?: ReleaseStage[]; required?: number };
 const make = (o: Opts = {}) =>
   fixture<TcConfigurationReleaseControl>(html`<tc-configuration-release-control
-    look=${o.look ?? "standard"}
     candidate="v14"
     required-approvals=${o.required ?? 2}
     .stages=${o.stages ?? STAGES}
@@ -75,32 +74,30 @@ const finish = async (root: Element) => {
 };
 
 describe("tc-configuration-release-control", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the host, the pipeline and the candidate`, async () => {
-      const el = await make({ look });
-      expect(el.dataset.ui).toBe("rls");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector(".tc-head__title")!.textContent).toBe("Configuration release");
-      expect(el.querySelector(".ui-rls__card")).toBeTruthy();
-      // The header sits before the card: on the tray in Standard, the host card's first row in Clean
-      expect(el.querySelector(".tc-head + .ui-rls__card")).toBeTruthy();
-      const stages = [...el.querySelectorAll<HTMLElement>(".ui-rls__stage")];
-      expect(el.querySelector(".ui-rls__stages")!.tagName).toBe("OL");
-      expect(stages.map((s) => s.querySelector(".ui-rls__stage-name")!.textContent)).toEqual(["Draft", "Staging", "Production"]);
-      expect(stages.map((s) => s.dataset.role)).toEqual(["candidate", "candidate", "target"]);
-      expect(stages[2].querySelector(".ui-rls__tag")!.textContent).toBe("Next");
-      expect(text(stages[2].querySelector(".ui-rls__stage-version"))).toBe("v13 Grounded answers");
-      // The gate sits in the pipeline, on the edge into the target stage
-      const gate = el.querySelector<HTMLElement>(".ui-rls__gate")!;
-      expect(gate.nextElementSibling).toBe(stages[2]);
-      expect(document.getElementById(gate.getAttribute("aria-labelledby")!)!.textContent).toBe("Gate to Production");
-      expect([...gate.querySelectorAll(".ui-rls__check")].map((c) => text(c))).toEqual(["Evaluation, met: 93.8% · needs 92%", "Approvals, met: 2 of 2 approvals"]);
-      expect(text(promote(el))).toBe("Promote v14");
-      expect(gate.dataset.state).toBe("ready");
-      expect(text(el.querySelector(".ui-rls__cand-line"))).toBe("v14 Shorter answers against v13 in Production");
-      expect(el.querySelector(".ui-rls__pill")!.textContent).toBe("Ready to promote");
-    });
-  }
+  test(`the host, the pipeline and the candidate`, async () => {
+    const el = await make({});
+    expect(el.dataset.ui).toBe("rls");
+    expect(el.dataset.tc).toBe("");
+    expect(el.querySelector(".tc-head__title")!.textContent).toBe("Configuration release");
+    expect(el.querySelector(".ui-rls__card")).toBeTruthy();
+    // The header sits before the card: the host card's first row
+    expect(el.querySelector(".tc-head + .ui-rls__card")).toBeTruthy();
+    const stages = [...el.querySelectorAll<HTMLElement>(".ui-rls__stage")];
+    expect(el.querySelector(".ui-rls__stages")!.tagName).toBe("OL");
+    expect(stages.map((s) => s.querySelector(".ui-rls__stage-name")!.textContent)).toEqual(["Draft", "Staging", "Production"]);
+    expect(stages.map((s) => s.dataset.role)).toEqual(["candidate", "candidate", "target"]);
+    expect(stages[2].querySelector(".ui-rls__tag")!.textContent).toBe("Next");
+    expect(text(stages[2].querySelector(".ui-rls__stage-version"))).toBe("v13 Grounded answers");
+    // The gate sits in the pipeline, on the edge into the target stage
+    const gate = el.querySelector<HTMLElement>(".ui-rls__gate")!;
+    expect(gate.nextElementSibling).toBe(stages[2]);
+    expect(document.getElementById(gate.getAttribute("aria-labelledby")!)!.textContent).toBe("Gate to Production");
+    expect([...gate.querySelectorAll(".ui-rls__check")].map((c) => text(c))).toEqual(["Evaluation, met: 93.8% · needs 92%", "Approvals, met: 2 of 2 approvals"]);
+    expect(text(promote(el))).toBe("Promote v14");
+    expect(gate.dataset.state).toBe("ready");
+    expect(text(el.querySelector(".ui-rls__cand-line"))).toBe("v14 Shorter answers against v13 in Production");
+    expect(el.querySelector(".ui-rls__pill")!.textContent).toBe("Ready to promote");
+  });
 
   test("what changed, the evidence against production, approvals, rollout and the rollback target", async () => {
     const el = await make();
@@ -273,7 +270,7 @@ describe("tc-configuration-release-control", () => {
   });
 
   test("controlled: preventDefault() on tc-promote leaves nothing marked Requested", async () => {
-    const el = await make({ look: "clean" });
+    const el = await make({});
     el.addEventListener("tc-promote", (e) => e.preventDefault());
     promote(el).click();
     await settle();
@@ -417,64 +414,62 @@ describe("tc-configuration-release-control", () => {
   const gate = (el: Element) => text(document.getElementById(promote(el).getAttribute("aria-describedby")!));
   const checkOf = (el: Element, id: string) => text(el.querySelector(`.ui-rls__check[data-id="${id}"]`));
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: without suites, findings or waivers the gate is unchanged`, async () => {
-      const el = await make({ look });
-      expect(el.querySelector(".ui-rls__blocks--gate")).toBeNull();
-      expect([...el.querySelectorAll(".ui-rls__check")].map((c) => c.getAttribute("data-id"))).toEqual(["evidence", "approvals"]);
-      // Unset from a framework (undefined) reads as none
-      el.suites = undefined as never;
-      el.findings = undefined as never;
-      el.waivers = undefined as never;
-      await settle();
-      expect(el.querySelectorAll(".ui-rls__check")).toHaveLength(2);
-    });
+  test(`without suites, findings or waivers the gate is unchanged`, async () => {
+    const el = await make({});
+    expect(el.querySelector(".ui-rls__blocks--gate")).toBeNull();
+    expect([...el.querySelectorAll(".ui-rls__check")].map((c) => c.getAttribute("data-id"))).toEqual(["evidence", "approvals"]);
+    // Unset from a framework (undefined) reads as none
+    el.suites = undefined as never;
+    el.findings = undefined as never;
+    el.waivers = undefined as never;
+    await settle();
+    expect(el.querySelectorAll(".ui-rls__check")).toHaveLength(2);
+  });
 
-    test(`${look}: suites, findings and waivers sit in the gate; an expired waiver counts as unmet`, async () => {
-      const el = await make({ look });
-      el.suites = SUITES;
-      el.findings = FINDINGS;
-      el.waivers = WAIVERS;
-      await settle();
-      expect([...el.querySelectorAll(".ui-rls__check")].map((c) => c.getAttribute("data-id"))).toEqual(["evidence", "suites", "findings", "approvals"]);
-      expect(checkOf(el, "suites")).toBe("Suites, met: 1 pass · 1 on a waiver");
-      expect(checkOf(el, "findings")).toBe("Findings, met: 2 open · 1 waived");
-      expect(promote(el).getAttribute("aria-disabled")).toBe("false");
-      // The suites: status, counts, the waiver as given
-      const suites = [...el.querySelectorAll(".ui-rls__suite")];
-      expect(suites.map((x) => x.getAttribute("data-status"))).toEqual(["pass", "conditional"]);
-      expect(text(suites[0].querySelector(".ui-rls__suite-count"))).toBe("7 passed · 0 failed · 0 inconclusive");
-      expect(text(suites[1].querySelector(".ui-rls__status"))).toBe("Conditional");
-      expect(text(suites[1].querySelector(".ui-rls__waiver"))).toBe("W-001 · expires 2026-06-10 · granted by Dana Lee");
-      expect(text(el.querySelector('[data-block="suites"] .ui-rls__label'))).toBe("Gate suites – met");
-      // The findings: a count, a list, the waiver
-      expect(text(el.querySelector('[data-block="findings"] .ui-rls__label'))).toBe("Open findings2 – met");
-      const findings = [...el.querySelectorAll(".ui-rls__finding")];
-      expect(text(findings[0].querySelector(".ui-rls__finding-top"))).toBe("F-001 P0 Tool ran before approval");
-      expect(text(findings[0].querySelector(".ui-rls__finding-meta"))).toBe("Acknowledged · Safety");
-      expect(findings[0].hasAttribute("data-blocking")).toBe(false);
-      // Expired: the finding's waiver no longer counts
-      el.waivers = [WAIVERS[0], { ...WAIVERS[1], expired: true }];
-      await settle();
-      expect(checkOf(el, "findings")).toBe("Findings, not met: 1 blocking");
-      expect(text(findings[0].querySelector(".ui-rls__waiver"))).toBe("W-002 · expired 2026-05-01 · granted by Sam Ortiz");
-      expect(text(findings[0].querySelector(".ui-rls__blocks-tag"))).toBe("Blocks promotion");
-      expect(promote(el).getAttribute("aria-disabled")).toBe("true");
-      expect(gate(el)).toBe("To promote: 1 blocking finding is open.");
-      // A conditional suite whose waiver expired, and a failing suite (no waiver lets it through)
-      el.waivers = [{ ...WAIVERS[0], expired: true }, WAIVERS[1]];
-      el.suites = [...SUITES, { id: "tools", label: "Tool use", status: "fail" }];
-      el.waivers = [...el.waivers, { id: "w3", covers: ["tools"], grantedBy: "X", expires: "2027" }];
-      await settle();
-      expect(checkOf(el, "suites")).toBe("Suites, not met: 1 failing · 1 conditional");
-      expect(gate(el)).toBe("To promote: Retrieval's waiver W-001 has expired, Tool use fails.");
-      el.waivers = [];
-      el.suites = SUITES;
-      await settle();
-      expect(gate(el)).toBe("To promote: Retrieval is conditional, with no waiver; 1 blocking finding is open.");
-      expect(text(el.querySelectorAll(".ui-rls__suite")[1].querySelector(".ui-rls__waiver"))).toBe("No waiver");
-    });
-  }
+  test(`suites, findings and waivers sit in the gate; an expired waiver counts as unmet`, async () => {
+    const el = await make({});
+    el.suites = SUITES;
+    el.findings = FINDINGS;
+    el.waivers = WAIVERS;
+    await settle();
+    expect([...el.querySelectorAll(".ui-rls__check")].map((c) => c.getAttribute("data-id"))).toEqual(["evidence", "suites", "findings", "approvals"]);
+    expect(checkOf(el, "suites")).toBe("Suites, met: 1 pass · 1 on a waiver");
+    expect(checkOf(el, "findings")).toBe("Findings, met: 2 open · 1 waived");
+    expect(promote(el).getAttribute("aria-disabled")).toBe("false");
+    // The suites: status, counts, the waiver as given
+    const suites = [...el.querySelectorAll(".ui-rls__suite")];
+    expect(suites.map((x) => x.getAttribute("data-status"))).toEqual(["pass", "conditional"]);
+    expect(text(suites[0].querySelector(".ui-rls__suite-count"))).toBe("7 passed · 0 failed · 0 inconclusive");
+    expect(text(suites[1].querySelector(".ui-rls__status"))).toBe("Conditional");
+    expect(text(suites[1].querySelector(".ui-rls__waiver"))).toBe("W-001 · expires 2026-06-10 · granted by Dana Lee");
+    expect(text(el.querySelector('[data-block="suites"] .ui-rls__label'))).toBe("Gate suites – met");
+    // The findings: a count, a list, the waiver
+    expect(text(el.querySelector('[data-block="findings"] .ui-rls__label'))).toBe("Open findings2 – met");
+    const findings = [...el.querySelectorAll(".ui-rls__finding")];
+    expect(text(findings[0].querySelector(".ui-rls__finding-top"))).toBe("F-001 P0 Tool ran before approval");
+    expect(text(findings[0].querySelector(".ui-rls__finding-meta"))).toBe("Acknowledged · Safety");
+    expect(findings[0].hasAttribute("data-blocking")).toBe(false);
+    // Expired: the finding's waiver no longer counts
+    el.waivers = [WAIVERS[0], { ...WAIVERS[1], expired: true }];
+    await settle();
+    expect(checkOf(el, "findings")).toBe("Findings, not met: 1 blocking");
+    expect(text(findings[0].querySelector(".ui-rls__waiver"))).toBe("W-002 · expired 2026-05-01 · granted by Sam Ortiz");
+    expect(text(findings[0].querySelector(".ui-rls__blocks-tag"))).toBe("Blocks promotion");
+    expect(promote(el).getAttribute("aria-disabled")).toBe("true");
+    expect(gate(el)).toBe("To promote: 1 blocking finding is open.");
+    // A conditional suite whose waiver expired, and a failing suite (no waiver lets it through)
+    el.waivers = [{ ...WAIVERS[0], expired: true }, WAIVERS[1]];
+    el.suites = [...SUITES, { id: "tools", label: "Tool use", status: "fail" }];
+    el.waivers = [...el.waivers, { id: "w3", covers: ["tools"], grantedBy: "X", expires: "2027" }];
+    await settle();
+    expect(checkOf(el, "suites")).toBe("Suites, not met: 1 failing · 1 conditional");
+    expect(gate(el)).toBe("To promote: Retrieval's waiver W-001 has expired, Tool use fails.");
+    el.waivers = [];
+    el.suites = SUITES;
+    await settle();
+    expect(gate(el)).toBe("To promote: Retrieval is conditional, with no waiver; 1 blocking finding is open.");
+    expect(text(el.querySelectorAll(".ui-rls__suite")[1].querySelector(".ui-rls__waiver"))).toBe("No waiver");
+  });
 
   test("a finding opens through tc-finding-open; the promote confirmation names the suites and waivers", async () => {
     const el = await make();
@@ -513,10 +508,10 @@ describe("tc-configuration-release-control", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, with the dialog open`, async () => {
+    test(`axe (${theme}): no violations, with the dialog open`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-configuration-release-control candidate="v14" required-approvals="2" .stages=${STAGES} .versions=${VERSIONS} .changes=${CHANGES} .evidence=${PASSING} .approvals=${[APPROVED[0], { id: "x", name: "Sam Ortiz", state: "pending" }]} .rollback=${{ stage: "production", version: "v12" }} .suites=${[...SUITES, { id: "t", label: "Tools", status: "fail" }]} .findings=${FINDINGS} .waivers=${[WAIVERS[0], { ...WAIVERS[1], expired: true }]}></tc-configuration-release-control>
-        <tc-configuration-release-control look="clean" candidate="v14" .stages=${STAGES.map((s) => (s.id === "production" ? { ...s, rollout: { version: "v14", percent: 30 } } : s))} .versions=${VERSIONS} .changes=${CHANGES} .evidence=${{ passRate: 80, baseline: 90, threshold: 92 }} .approvals=${APPROVED} .rollback=${{ stage: "production", version: "v13" }} .suites=${SUITES} .findings=${FINDINGS} .waivers=${WAIVERS}></tc-configuration-release-control>
+        <tc-configuration-release-control candidate="v14" .stages=${STAGES.map((s) => (s.id === "production" ? { ...s, rollout: { version: "v14", percent: 30 } } : s))} .versions=${VERSIONS} .changes=${CHANGES} .evidence=${{ passRate: 80, baseline: 90, threshold: 92 }} .approvals=${APPROVED} .rollback=${{ stage: "production", version: "v13" }} .suites=${SUITES} .findings=${FINDINGS} .waivers=${WAIVERS}></tc-configuration-release-control>
       </div>`);
       const [, b] = wrap.querySelectorAll<TcConfigurationReleaseControl>("tc-configuration-release-control");
       rollbackBtn(b).click();

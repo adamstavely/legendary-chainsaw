@@ -9,7 +9,7 @@
 The standing access an assistant or agent has, by source – scope in words, Can read / edit / act, who granted it, last use and expiry – with a "changed since you agreed" notice to review, Renew for what's running out, and Revoke behind an inline confirm
 
 - **Element:** `<tc-access-grants>`
-- **Size:** 11.4 KB gzip · 35.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.9 KB gzip · 33.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -66,9 +66,9 @@ narrow the list to grants that changed since someone agreed to them, or that exp
 9. **Buttons** `.ui-acg__actions` – Review, Renew and Revoke, as they apply
 10. **Panel** `.ui-acg__panel` – under a grant: confirm a revoke, or review a change
 
-## Looks
+## Appearance
 
-Standard puts the header on a gray tray above a white card. Clean is one white card with the header as its first row.
+One white card with the header as its first row.
 Two component tokens can be overridden:
 - `--tc-acg-logo` sets the size of the source's icon;
 - `--tc-acg-indicator` sets the thickness of the selected tab's underline.
@@ -197,7 +197,6 @@ export class AccessGrantsExample {
 | `now` | `now` | `number \| undefined` | `undefined` | The time to measure against, epoch ms; by default the element's own clock |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for dates, e.g. "en-GB"; by default the browser's |
 | `labels` | – | `Partial<AccessGrantsLabels>` | `{}` | The words it uses, merged over defaultAccessGrantsLabels |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -213,14 +212,14 @@ export class AccessGrantsExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-acg-logo` | `20px` | both |
-| `--tc-acg-indicator` | `2px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-acg-logo` | `20px` |
+| `--tc-acg-indicator` | `2px` |
 
-#### Design tokens it reads (57)
+#### Design tokens it reads (53)
 
-`--tc-action-danger-bg`, `--tc-action-danger-bg-hover`, `--tc-action-danger-fg`, `--tc-border-strong`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-divider`, `--tc-duration-moderate`, `--tc-ease-move`, `--tc-fill-default`, `--tc-fill-hover`, `--tc-fill-selected`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-space-6`, `--tc-status-danger-fg`, `--tc-status-info-bg`, `--tc-status-info-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-surface-well`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tracking-caps`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-action-danger-bg`, `--tc-action-danger-bg-hover`, `--tc-action-danger-fg`, `--tc-border-strong`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-divider`, `--tc-duration-moderate`, `--tc-ease-move`, `--tc-fill-default`, `--tc-fill-hover`, `--tc-fill-selected`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-space-6`, `--tc-status-danger-fg`, `--tc-status-info-bg`, `--tc-status-info-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-raised`, `--tc-surface-well`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tracking-caps`
 
 ## Frameworks
 
@@ -413,7 +412,7 @@ change is confirmed in a polite status message. The level and the expiry are sai
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -459,19 +458,18 @@ change is confirmed in a polite status message. The level and the expiry are sai
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 25.1 KB | 8.2 KB |
-| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 24.2 KB | 8.0 KB |
+| Lit · the library every element is built on, the parts it uses | 15.4 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.2 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **35.8 KB** | **11.5 KB** |
-| With Lit – the first component on a page | 55.6 KB | 17.8 KB |
+| **Added to a page that already has Lit** | **33.5 KB** | **10.9 KB** |
+| With Lit – the first component on a page | 49.7 KB | 16.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -479,13 +477,13 @@ change is confirmed in a polite status message. The level and the expiry are sai
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.6 ms** | the gallery demo's data, 158 DOM nodes – to layout, median of 7 |
+| First render | **1.7 ms** | the gallery demo's data, 158 DOM nodes – to layout, median of 7 |
 | Typical update | **0.6 ms** | one item of grants replaced |
-| First on the page | 8.6 ms | default properties; includes adding its CSS to the document |
-| 100 items | 11 ms | grants: first render, 1,739 nodes; update 4.6 ms |
-| 1,000 items | 114 ms | grants: first render, 16,889 nodes; update 43 ms |
+| First on the page | 13 ms | default properties; includes adding its CSS to the document |
+| 100 items | 11 ms | grants: first render, 1,739 nodes; update 4.9 ms |
+| 1,000 items | 119 ms | grants: first render, 16,889 nodes; update 45 ms |
 
-1,000 items of grants: 114 ms. It renders every item, so a first render passes 50 ms (a long task) at about 440 items – page or filter longer lists.
+1,000 items of grants: 119 ms. It renders every item, so a first render passes 50 ms (a long task) at about 420 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

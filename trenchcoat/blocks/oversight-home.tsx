@@ -1,7 +1,7 @@
 "use client";
 
 import type { ComponentPropsWithoutRef, Ref } from "react";
-import { OversightHome as TcOversightHome, type Look, type OversightRole, type ServiceState } from "@adamstavely/trenchcoat/react";
+import { OversightHome as TcOversightHome, type OversightRole, type ServiceState } from "@adamstavely/trenchcoat/react";
 
 /*
  * Oversight Home – the first screen for someone who oversees AI work. Each role gets its own home; switch roles at
@@ -9,7 +9,7 @@ import { OversightHome as TcOversightHome, type Look, type OversightRole, type S
  * this person first, the library's KPI Chart for each number the role watches (this week against the last), and the
  * service posture in the library's Data Table with a filter by state.
  * The block is the <tc-oversight-home> element through `@adamstavely/trenchcoat/react` – the same component Angular, Vue and plain
- * HTML get – kept here with its original props. The look follows the nearest <LookProvider>, or the `look` prop.
+ * HTML get – kept here with its original props.
  */
 
 export type { OversightKpi, OversightRole, OversightService, ServiceState } from "@adamstavely/trenchcoat/react";
@@ -29,8 +29,6 @@ type OwnProps = {
   /** Names of the two lines in each chart */
   currentLabel?: string;
   previousLabel?: string;
-  /** "standard" or "clean"; unset follows the nearest LookProvider */
-  look?: Look;
   className?: string;
   /** The root element – the <tc-oversight-home> element */
   ref?: Ref<HTMLDivElement>;
@@ -47,7 +45,7 @@ export function OversightHome({
   stateLabels,
   currentLabel = "This week",
   previousLabel = "Last week",
-  look,
+ 
   className,
   ref,
   ...rest
@@ -58,7 +56,6 @@ export function OversightHome({
       {...(rest as object)}
       ref={ref as Ref<never>}
       className={["ui-ovh", className].filter(Boolean).join(" ")}
-      look={look}
       roles={roles}
       role={role}
       defaultRole={defaultRole}

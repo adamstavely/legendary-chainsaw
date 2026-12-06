@@ -15,8 +15,7 @@ import { FocusRescueController } from "./internal/controllers";
  * parsed the way the locale writes them ("1.234,50" in German). The subtotal, tax and total recompute as you type,
  * in the document's currency, and when the document states its own total (`statedTotal`) a mismatch is called out in
  * words with the difference. Rows can be added and removed; Confirm hands the rows and totals back.
- * Standard: the header on a gray tray above a white card, the totals and Confirm on the tray below. Clean: one white
- * card, the header its first row and the totals its last. Narrow, the rows become stacked cards, each cell labelled.
+ * One white card, the header its first row and the totals its last. Narrow, the rows become stacked cards, each cell labelled.
  *
  *   <tc-line-items heading="Expense claim" currency="EUR" tax-rate="0.19" .items=${items} .statedTotal=${1240}></tc-line-items>
  *
@@ -505,7 +504,6 @@ export class TcLineItems extends TcElement {
   }
 
   protected override render() {
-    const clean = this.resolvedLook === "clean";
     const n = this.items.length;
     const aside = this.streaming
       ? html`<span class="ui-lni__count" data-streaming>Reading…</span>`
@@ -513,33 +511,14 @@ export class TcLineItems extends TcElement {
     const head = cardHead({ icon: receiptIcon, title: this.heading, subtitle: this.source, id: `${this.uid}-title`, aside });
     const body = this.renderGrid();
     const foot = this.renderFoot();
-    return html`${clean ? html`<div class="ui-lni__card">${head}${body}${foot}</div>` : html`${head}<div class="ui-lni__card">${body}</div>${foot}`}
+    return html`${html`<div class="ui-lni__card">${head}${body}${foot}</div>`}
       <span class="ui-lni__sr" id=${`${this.uid}-keys`}>Enter to edit, Delete removes the row, arrows move between cells</span>
       <span class="ui-lni__sr" role="status">${this.said}</span>`;
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card; the totals and Confirm sit on the tray below it */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="lni"] {
-  box-sizing: border-box;
-  container-type: inline-size;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  width: 100%;
-  max-width: 760px;
-  min-width: 0;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-secondary);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one white card, the totals its last row */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="lni"] {
+/* One white card, the totals its last row */
+[data-ui="lni"] {
   box-sizing: border-box;
   container-type: inline-size;
   display: grid;
@@ -559,9 +538,8 @@ export class TcLineItems extends TcElement {
 [data-ui="lni"] button:focus-visible, .ui-lni__cell:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-lni__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ui-lni__glyph { display: block; flex: none; width: 14px; height: 14px; }
-:where([data-look="standard"], [data-look="standard"] *).ui-lni__card { min-width: 0; overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-lni__card { min-width: 0; overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-lni__card > .tc-head + * { border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-lni__card { min-width: 0; overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+.ui-lni__card > .tc-head + * { border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-lni__count { font-size: var(--tc-font-size-sm); font-variant-numeric: tabular-nums; color: var(--tc-text-muted); white-space: nowrap; }
 .ui-lni__count[data-streaming] { color: var(--tc-status-info-fg); }
 /* ----- The grid: columns shared by every row ----- */
@@ -598,9 +576,9 @@ export class TcLineItems extends TcElement {
 .ui-lni__reading > span:nth-child(2) { width: 80%; }
 .ui-lni__reading > span:nth-child(3) { width: 60%; }
 .ui-lni__reading > span::after { content: ""; position: absolute; inset: 0; background: var(--tc-shimmer); transform: translateX(-100%); animation: ui-lni-shimmer var(--tc-duration-shimmer) linear infinite; }
-/* ----- Totals and actions: on the tray (Standard), the card's last row (Clean) ----- */
+/* ----- Totals and actions: the card's last row ----- */
 .ui-lni__foot { display: grid; gap: var(--tc-space-2); padding: var(--tc-space-3) var(--tc-space-2) var(--tc-space-1); }
-:where([data-look="clean"], [data-look="clean"] *).ui-lni__foot { padding: var(--tc-space-3) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-lni__foot { padding: var(--tc-space-3) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-lni__totals { display: grid; justify-items: end; gap: var(--tc-space-1); margin: 0; }
 .ui-lni__sum { display: flex; gap: var(--tc-space-4); justify-content: flex-end; font-variant-numeric: tabular-nums; }
 .ui-lni__sum dt { color: var(--tc-text-muted); }

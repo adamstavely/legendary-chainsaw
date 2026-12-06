@@ -52,14 +52,6 @@
      "default": "false",
      "description": "Drops the tray and shadow, for a rail that sits in something else's surface",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -82,24 +74,15 @@
    "cssProperties": [
     {
      "name": "--tc-irl-size",
-     "value": "var(--tc-control-h-sm)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-control-h-sm)"
     },
     {
      "name": "--tc-irl-glyph",
-     "value": "var(--tc-space-4)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-space-4)"
     },
     {
      "name": "--tc-irl-menu",
-     "value": "var(--tc-space-16)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-space-16)"
     }
    ],
    "tokens": [
@@ -124,17 +107,13 @@
     "--tc-space-2",
     "--tc-space-4",
     "--tc-surface-inverse",
-    "--tc-surface-on-tray",
     "--tc-surface-overlay",
     "--tc-surface-raised",
-    "--tc-surface-tray",
     "--tc-surface-well",
     "--tc-text-disabled",
     "--tc-text-muted",
     "--tc-text-on-inverse",
     "--tc-text-primary",
-    "--tc-tray-inset",
-    "--tc-tray-radius",
     "--tc-z-dropdown"
    ]
   }
@@ -330,7 +309,6 @@
     "progressive": false,
     "why": "Every rule is keyed on :where() so the page can override it.",
     "via": [
-     "itself",
      "internal/base",
      "tokens.css"
     ]
@@ -396,7 +374,7 @@
   "windowed": false
  },
  "size": {
-  "min": 19697,
-  "gzip": 6683
+  "min": 17766,
+  "gzip": 6206
  }
 }

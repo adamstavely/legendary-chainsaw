@@ -27,10 +27,6 @@ export class RegionDach {
   @Input() set label(v: TcRegionDach["label"]) {
     this.#el.label = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
-  @Input() set look(v: TcRegionDach["look"]) {
-    this.#el.look = v;
-  }
   /**
    * Cancelable, when the viewer picks a region; detail: RegionDachRegionChange ({ region })
    * Types $event; the element dispatches the event itself.

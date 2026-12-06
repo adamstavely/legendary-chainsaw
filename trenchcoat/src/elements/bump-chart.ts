@@ -16,7 +16,7 @@ import type { Accessor, Row, TooltipData } from "./internal/chart/types";
  * stay quiet (`highlight` picks others); names sit at the left by their first rank and at the right with their last.
  * The lines draw in from the left when the chart comes on screen and glide to new ranks when the data changes.
  *   · one tab stop: arrows move step to step, each read with its ranking
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-bump-chart heading="Grant ranking" .data=${[{ x: "2024", series: "Genomics", rank: 2 }, …]}></tc-bump-chart>
  */

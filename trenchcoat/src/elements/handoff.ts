@@ -16,8 +16,7 @@ import { isMac, tokenMs, prefersReducedMotion as reducedMotion } from "./interna
  *   · active: you have control – the needs become a checklist, a note for the agent, "Hand back" (⌘↵) with how many
  *     are still open
  *   · returned: the card folds into one line – "Back with Coder · 3 of 3 done" – with "Take over again"
- * A short header ("Handoff", with why it stopped or that it's yours as a pill) sits above the sentence. Standard: the
- * header on a gray tray, then the white card, then the buttons on the tray. Clean: one quiet white card – the header is
+ * A short header ("Handoff", with why it stopped or that it's yours as a pill) sits above the sentence. One quiet white card – the header is
  * its first row, the buttons its last under a hairline.
  *
  *   <tc-handoff .agent=${{ name: "Coder" }} ask="sign in to Stripe" blocker="Sign-in required"
@@ -368,7 +367,7 @@ export class TcHandoff extends TcElement {
   protected override render() {
     const returned = this.status === "returned";
     const active = this.status === "active";
-    // The header (.tc-head): on the tray above the white card in Standard, the card's first row in Clean
+    // The header (.tc-head): the card's first row
     const head = cardHead({
       icon: svg`<path d="M18 11V6a2 2 0 0 0-4 0v5"/><path d="M14 10V4a2 2 0 0 0-4 0v6"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>`,
       title: "Handoff",
@@ -389,26 +388,8 @@ export class TcHandoff extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card; the main button sits on the tray below it */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="hand"] {
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  max-width: 440px;
-  padding: var(--tc-tray-inset);
-  overflow: hidden;
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-lg);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="hand"] {
+/* One quiet white card */
+[data-ui="hand"] {
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -428,32 +409,24 @@ export class TcHandoff extends TcElement {
 [data-ui="hand"] ul { margin: 0; padding: 0; list-style: none; }
 [data-ui="hand"] h4, [data-ui="hand"] p, [data-ui="hand"] section { margin: 0; }
 [data-ui="hand"] svg { display: block; flex: none; }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="hand"] svg[stroke-width] { stroke-width: 1.3; }
+[data-ui="hand"] svg[stroke-width] { stroke-width: 1.3; }
 .ui-hand__sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .ui-hand__card:focus { outline: none; }
 .ui-hand__main { animation: ui-hand-in var(--tc-duration-moderate) var(--tc-ease-move) both; }
-:where([data-look="standard"], [data-look="standard"] *).ui-hand__card { overflow: hidden; border-radius: var(--tc-card-radius); }
-:where([data-look="standard"], [data-look="standard"] *).ui-hand__body { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-hand__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
-:where([data-look="standard"], [data-look="standard"] *).ui-hand__body { padding-bottom: var(--tc-space-4); }
-:where([data-look="clean"], [data-look="clean"] *).ui-hand__body { padding-bottom: var(--tc-space-3-5); }
+.ui-hand__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+.ui-hand__body { padding-bottom: var(--tc-space-3-5); }
 /* ----- Who needs what ----- */
 .ui-hand__head { display: flex; align-items: center; }
-:where([data-look="standard"], [data-look="standard"] *).ui-hand__head { gap: var(--tc-space-3); padding: var(--tc-space-4) var(--tc-space-4) 0; }
-:where([data-look="clean"], [data-look="clean"] *).ui-hand__head { gap: var(--tc-space-2-5); padding: 0 var(--tc-space-3-5) 0 var(--tc-space-4); }
+.ui-hand__head { gap: var(--tc-space-2-5); padding: 0 var(--tc-space-3-5) 0 var(--tc-space-4); }
 .ui-hand__avatar { display: grid; flex: none; place-items: center; background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); font-weight: var(--tc-avatar-font-weight); }
-:where([data-look="standard"], [data-look="standard"] *).ui-hand__avatar { width: 32px; height: 32px; border-radius: var(--tc-radius-lg); font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); }
-:where([data-look="standard"], [data-look="standard"] *).ui-hand__avatar[data-logo] > svg { width: 18px; height: 18px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-hand__avatar { width: 28px; height: 28px; border-radius: var(--tc-avatar-radius-agent); font-size: var(--tc-font-size-xs); color: var(--tc-text-secondary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-hand__avatar[data-logo] > svg { width: 16px; height: 16px; }
+.ui-hand__avatar { width: 28px; height: 28px; border-radius: var(--tc-avatar-radius-agent); font-size: var(--tc-font-size-xs); color: var(--tc-text-secondary); }
+.ui-hand__avatar[data-logo] > svg { width: 16px; height: 16px; }
 .ui-hand__heading { display: grid; flex: 1; min-width: 0; }
 /* The title is a sentence: the agent's name at the title weight, the rest of it quieter */
 .ui-hand__title { font-size: var(--tc-title-font-size); line-height: var(--tc-title-line-height); letter-spacing: var(--tc-title-tracking); }
 .ui-hand__title b { font-weight: var(--tc-title-font-weight); }
-:where([data-look="standard"], [data-look="standard"] *).ui-hand__title { color: var(--tc-text-muted); }
-:where([data-look="standard"], [data-look="standard"] *).ui-hand__title b { color: var(--tc-title-color); }
-:where([data-look="clean"], [data-look="clean"] *).ui-hand__title { color: var(--tc-text-secondary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-hand__title b { color: var(--tc-title-color); }
+.ui-hand__title { color: var(--tc-text-secondary); }
+.ui-hand__title b { color: var(--tc-title-color); }
 .ui-hand__title-ask { color: var(--tc-text-muted); }
 .ui-hand__sub { min-width: 0; overflow: hidden; font-size: var(--tc-subtitle-font-size); line-height: var(--tc-subtitle-line-height); color: var(--tc-subtitle-color); white-space: nowrap; text-overflow: ellipsis; }
 /* Why it stopped – or that it's yours now: a header pill on a status tone */
@@ -463,42 +436,34 @@ export class TcHandoff extends TcElement {
 .ui-hand__dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 /* The agent's reason: a quiet line with a rule on the left */
 .ui-hand__why { padding-left: var(--tc-space-2-5); }
-:where([data-look="standard"], [data-look="standard"] *).ui-hand__why { margin: var(--tc-space-3) var(--tc-space-4) 0 var(--tc-space-14) !important; border-left: 2px solid var(--tc-border-default); font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-normal); color: var(--tc-text-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-hand__why { margin: var(--tc-space-3) var(--tc-space-4) 0 var(--tc-space-12) !important; border-left: 2px solid var(--tc-fill-default); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); color: var(--tc-text-secondary); }
+.ui-hand__why { margin: var(--tc-space-3) var(--tc-space-4) 0 var(--tc-space-12) !important; border-left: 2px solid var(--tc-fill-default); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); color: var(--tc-text-secondary); }
 /* ----- What it did, what it needs ----- */
 .ui-hand__context { display: flex; flex-direction: column; margin-top: var(--tc-space-3-5); border-top: var(--tc-hairline) solid var(--tc-divider); }
-:where([data-look="standard"], [data-look="standard"] *).ui-hand__context { gap: var(--tc-space-3); padding: var(--tc-space-3) var(--tc-space-2) 0; }
-:where([data-look="clean"], [data-look="clean"] *).ui-hand__context { gap: var(--tc-space-3); padding: var(--tc-space-3) var(--tc-space-2-5) 0; }
+.ui-hand__context { gap: var(--tc-space-3); padding: var(--tc-space-3) var(--tc-space-2-5) 0; }
 .ui-hand__label { display: flex; align-items: center; gap: var(--tc-space-1-5); color: var(--tc-text-muted); }
-:where([data-look="standard"], [data-look="standard"] *).ui-hand__label { margin: 0 var(--tc-space-2) var(--tc-space-1) !important; font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-snug); }
-:where([data-look="clean"], [data-look="clean"] *).ui-hand__label { margin: 0 var(--tc-space-1-5) var(--tc-space-1) !important; font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-regular); line-height: var(--tc-line-height-tight); }
+.ui-hand__label { margin: 0 var(--tc-space-1-5) var(--tc-space-1) !important; font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-regular); line-height: var(--tc-line-height-tight); }
 /* The count: a badge */
 .ui-hand__count { display: grid; place-items: center; border-radius: var(--tc-radius-badge); font-variant-numeric: tabular-nums; }
-:where([data-look="standard"], [data-look="standard"] *).ui-hand__count { min-width: 18px; height: 18px; padding: 0 var(--tc-space-1); background: var(--tc-fill-default); font-size: var(--tc-font-size-xs); color: var(--tc-text-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-hand__count { min-width: 16px; height: 16px; padding: 0 var(--tc-space-1); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); font-size: var(--tc-font-size-2xs); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-tight); color: var(--tc-text-secondary); }
+.ui-hand__count { min-width: 16px; height: 16px; padding: 0 var(--tc-space-1); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); font-size: var(--tc-font-size-2xs); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-tight); color: var(--tc-text-secondary); }
 .ui-hand__section { min-width: 0; }
 .ui-hand__list { display: grid; grid-template-columns: minmax(0, 1fr); }
 .ui-hand__item { display: flex; align-items: center; gap: var(--tc-space-2-5); animation: ui-hand-in var(--tc-duration-moderate) var(--tc-ease-move) both; }
-:where([data-look="standard"], [data-look="standard"] *).ui-hand__item { min-height: 32px; padding: 0 var(--tc-space-2); border-radius: var(--tc-radius-md); }
-:where([data-look="clean"], [data-look="clean"] *).ui-hand__item { min-height: 30px; padding: 0 var(--tc-space-1-5); border-radius: var(--tc-radius-sm); }
+.ui-hand__item { min-height: 30px; padding: 0 var(--tc-space-1-5); border-radius: var(--tc-radius-sm); }
 .ui-hand__item-icon { display: grid; flex: none; place-items: center; width: 16px; height: 16px; color: var(--tc-icon-muted); }
 .ui-hand__item-icon[data-kind="done"] { color: var(--tc-status-success-fg); }
 .ui-hand__item-icon > svg { width: 14px; height: 14px; }
 /* The needs, numbered while they wait */
 .ui-hand__num { display: grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--tc-border-strong); font-size: var(--tc-font-size-2xs); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-none); color: var(--tc-text-secondary); font-variant-numeric: tabular-nums; }
 .ui-hand__item-label { flex: 1; min-width: 0; overflow: hidden; color: var(--tc-text-primary); white-space: nowrap; text-overflow: ellipsis; }
-:where([data-look="standard"], [data-look="standard"] *).ui-hand__item-label { font-size: var(--tc-font-size-md); }
 .ui-hand__section[data-kind="done"] .ui-hand__item-label { color: var(--tc-text-secondary); }
 .ui-hand__item-meta { flex: none; color: var(--tc-text-muted); white-space: nowrap; font-size: var(--tc-font-size-sm); font-variant-numeric: tabular-nums; }
 .ui-hand__more { padding: var(--tc-space-0-5) 0; color: var(--tc-text-muted); transition: color var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="standard"], [data-look="standard"] *).ui-hand__more { margin: 0 0 var(--tc-space-1) var(--tc-space-8) !important; font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-snug); }
-:where([data-look="clean"], [data-look="clean"] *).ui-hand__more { margin: 0 0 var(--tc-space-1) var(--tc-space-8) !important; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); }
+.ui-hand__more { margin: 0 0 var(--tc-space-1) var(--tc-space-8) !important; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); }
 .ui-hand__more:hover { color: var(--tc-text-primary); }
 /* The checklist once it's yours: the whole row is the label */
 .ui-hand__check { display: flex; flex: 1; align-items: center; gap: var(--tc-space-2-5); min-width: 0; min-height: inherit; cursor: pointer; user-select: none; }
 .ui-hand__item[data-checked] .ui-hand__item-label { color: var(--tc-text-muted); text-decoration: line-through; text-decoration-color: var(--tc-border-strong); }
-:where([data-look="standard"], [data-look="standard"] *).ui-hand__item:has(.ui-hand__check):hover { background: var(--tc-fill-subtle); }
-:where([data-look="clean"], [data-look="clean"] *).ui-hand__item:has(.ui-hand__check):hover { background: var(--tc-fill-subtle); }
+.ui-hand__item:has(.ui-hand__check):hover { background: var(--tc-fill-subtle); }
 .ui-hand__box { position: relative; display: grid; flex: none; width: 16px; height: 16px; }
 /* The checkbox's edge is its only cue: --tc-border-control (≥ 3:1) */
 .ui-hand__box input { appearance: none; -webkit-appearance: none; width: 16px; height: 16px; margin: 0; border-radius: var(--tc-radius-xs); background: var(--tc-surface-control); box-shadow: inset 0 0 0 1px var(--tc-border-control); cursor: pointer; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard); }
@@ -509,10 +474,8 @@ export class TcHandoff extends TcElement {
 .ui-hand__box input:checked + svg { opacity: 1; transform: none; }
 /* The note for the agent: the field pattern */
 .ui-hand__note { display: grid; gap: var(--tc-space-1-5); }
-:where([data-look="standard"], [data-look="standard"] *).ui-hand__note { margin: var(--tc-space-3) var(--tc-space-4) 0; }
-:where([data-look="clean"], [data-look="clean"] *).ui-hand__note { margin: var(--tc-space-3) var(--tc-space-4) 0; }
+.ui-hand__note { margin: var(--tc-space-3) var(--tc-space-4) 0; }
 .ui-hand__note-label { color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); }
-:where([data-look="standard"], [data-look="standard"] *).ui-hand__note-label { font-weight: var(--tc-font-weight-medium); }
 .ui-hand__field { display: block; width: 100%; min-height: 56px; margin: 0; padding: var(--tc-space-2) var(--tc-field-px); border: 0; border-radius: var(--tc-field-radius); background: var(--tc-field-bg); box-shadow: var(--tc-field-shadow); font: inherit; font-size: var(--tc-field-font-size); line-height: var(--tc-line-height-snug); color: var(--tc-text-primary); resize: vertical; transition: box-shadow var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-hand__field::placeholder { color: var(--tc-text-placeholder); }
 .ui-hand__field:hover { box-shadow: var(--tc-field-shadow-hover); }
@@ -520,16 +483,12 @@ export class TcHandoff extends TcElement {
 .ui-hand__field:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 /* ----- The main button ----- */
 .ui-hand__answer { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--tc-space-2) var(--tc-space-3); }
-:where([data-look="standard"], [data-look="standard"] *).ui-hand__answer { padding: var(--tc-space-3) var(--tc-space-2) var(--tc-space-2); }
-:where([data-look="clean"], [data-look="clean"] *).ui-hand__answer { padding: var(--tc-space-3) var(--tc-space-4) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-hand__answer { padding: var(--tc-space-3) var(--tc-space-4) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-hand__hint { flex: 1; min-width: 0; color: var(--tc-text-muted); line-height: var(--tc-line-height-tight); }
-:where([data-look="standard"], [data-look="standard"] *).ui-hand__hint { padding-left: var(--tc-space-2); font-size: var(--tc-font-size-sm); }
-:where([data-look="clean"], [data-look="clean"] *).ui-hand__hint { font-size: var(--tc-font-size-sm); }
-/* Take over / Hand back: Button's primary recipe (Standard large, Clean medium) */
+.ui-hand__hint { font-size: var(--tc-font-size-sm); }
+/* Take over / Hand back: Button's primary recipe (medium) */
 .ui-hand__btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--tc-space-2); font-size: var(--tc-control-font-size); font-weight: var(--tc-control-font-weight); white-space: nowrap; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard), transform var(--tc-duration-quick) var(--tc-ease-standard); }
-:where([data-look="standard"], [data-look="standard"] *).ui-hand__btn { height: var(--tc-control-h-lg); padding: 0 var(--tc-space-2-5) 0 var(--tc-control-px-lg); border-radius: var(--tc-control-radius-lg); }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="hand"]:not([data-status="active"]) .ui-hand__btn { flex: 1; }
-:where([data-look="clean"], [data-look="clean"] *).ui-hand__btn { height: var(--tc-control-h-md); padding: 0 var(--tc-space-2) 0 var(--tc-control-px-md); border-radius: var(--tc-control-radius-md); }
+.ui-hand__btn { height: var(--tc-control-h-md); padding: 0 var(--tc-space-2) 0 var(--tc-control-px-md); border-radius: var(--tc-control-radius-md); }
 .ui-hand__btn:active { transform: scale(0.98); }
 .ui-hand__btn--primary { background: var(--tc-action-primary-bg); box-shadow: var(--tc-action-primary-shadow); color: var(--tc-action-primary-fg); }
 .ui-hand__btn--primary:hover { background: var(--tc-action-primary-bg-hover); }
@@ -539,24 +498,18 @@ export class TcHandoff extends TcElement {
 .ui-hand__kbd { display: grid; place-items: center; min-width: var(--tc-kbd-h); height: var(--tc-kbd-h); padding: 0 var(--tc-kbd-px); border-radius: var(--tc-kbd-radius); background: var(--tc-kbd-on-inverse-bg); font-family: inherit; font-size: var(--tc-kbd-font-size); font-weight: var(--tc-kbd-font-weight); line-height: var(--tc-line-height-none); color: inherit; }
 /* ----- The folded line: back with the agent ----- */
 .ui-hand__result { position: relative; display: flex; align-items: center; padding: var(--tc-space-2-5) var(--tc-space-2-5) var(--tc-space-2-5) var(--tc-space-4); }
-:where([data-look="standard"], [data-look="standard"] *).ui-hand__result { gap: var(--tc-space-3); min-height: 60px; overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); animation: ui-hand-in var(--tc-duration-slow) var(--tc-ease-move) both; }
-:where([data-look="clean"], [data-look="clean"] *).ui-hand__result { gap: var(--tc-space-2-5); min-height: 56px; animation: ui-hand-in var(--tc-duration-slow) var(--tc-ease-move) both; }
+.ui-hand__result { gap: var(--tc-space-2-5); min-height: 56px; animation: ui-hand-in var(--tc-duration-slow) var(--tc-ease-move) both; }
 .ui-hand__result-icon { display: grid; flex: none; place-items: center; color: var(--tc-status-success-fg); animation: ui-hand-pop var(--tc-duration-slow) var(--tc-ease-move) both; }
-:where([data-look="standard"], [data-look="standard"] *).ui-hand__result-icon > svg { width: 18px; height: 18px; }
 .ui-hand__result-text { display: grid; flex: 1; min-width: 0; }
 .ui-hand__result-head { overflow: hidden; font-weight: var(--tc-font-weight-strong); white-space: nowrap; text-overflow: ellipsis; }
-:where([data-look="standard"], [data-look="standard"] *).ui-hand__result-head { color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-hand__result-head { color: var(--tc-text-strong); }
+.ui-hand__result-head { color: var(--tc-text-strong); }
 .ui-hand__result-ask { font-weight: var(--tc-font-weight-regular); color: var(--tc-text-muted); }
 .ui-hand__result-note { overflow: hidden; color: var(--tc-text-muted); white-space: nowrap; text-overflow: ellipsis; font-size: var(--tc-font-size-sm); font-variant-numeric: tabular-nums; }
-:where([data-look="standard"], [data-look="standard"] *).ui-hand__result-note { line-height: var(--tc-line-height-snug); }
-:where([data-look="clean"], [data-look="clean"] *).ui-hand__result-note { line-height: var(--tc-line-height-tight); }
-/* Take over again: Standard's secondary button, Clean's ghost button */
+.ui-hand__result-note { line-height: var(--tc-line-height-tight); }
+/* Take over again: the ghost button */
 .ui-hand__ghost { flex: none; height: var(--tc-control-h-md); padding: 0 var(--tc-control-px-md); border-radius: var(--tc-control-radius-md); font-size: var(--tc-control-font-size); font-weight: var(--tc-control-font-weight); white-space: nowrap; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="standard"], [data-look="standard"] *).ui-hand__ghost { background: var(--tc-action-secondary-bg); box-shadow: var(--tc-action-secondary-shadow); color: var(--tc-action-secondary-fg); }
-:where([data-look="standard"], [data-look="standard"] *).ui-hand__ghost:hover { box-shadow: var(--tc-action-secondary-shadow-hover); }
-:where([data-look="clean"], [data-look="clean"] *).ui-hand__ghost { color: var(--tc-action-ghost-fg); }
-:where([data-look="clean"], [data-look="clean"] *).ui-hand__ghost:hover { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary); }
+.ui-hand__ghost { color: var(--tc-action-ghost-fg); }
+.ui-hand__ghost:hover { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary); }
 @keyframes ui-hand-in { from { opacity: 0; transform: translateY(3px); } }
 @keyframes ui-hand-swap { from { opacity: 0; transform: translateY(2px); } }
 @keyframes ui-hand-pop { 0% { opacity: 0; transform: scale(0.5); } 60% { opacity: 1; transform: scale(1.12); } }
@@ -573,8 +526,7 @@ export class TcHandoff extends TcElement {
   .ui-hand__kbd { display: none; }
 }
 @media (pointer: coarse) {
-  :where([data-look="standard"], [data-look="standard"] *).ui-hand__btn { height: 46px; }
-  :where([data-look="clean"], [data-look="clean"] *).ui-hand__btn { height: 40px; }
+  .ui-hand__btn { height: 40px; }
   .ui-hand__ghost { height: 40px; }
 }
 @media (prefers-reduced-motion: reduce) {

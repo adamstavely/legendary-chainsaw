@@ -9,7 +9,7 @@
 Saved prompt templates with variables – type straight into the sentence, watch the finished prompt assemble below, and use it once every variable is filled
 
 - **Element:** `<tc-prompt-library>`
-- **Size:** 13.9 KB gzip · 59.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.3 KB gzip · 42.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -58,12 +58,10 @@ puts the finished prompt on the clipboard. Search narrows the list by title, cat
 6. **Caption** `.ui-pli__caption` – the token estimate, the variable being edited, or what just happened
 7. **Use** `.ui-pli__use` – sends the finished prompt; off until every variable is filled
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray, the list and the template on a white card below it, and the caption, Copy
-and Use on the tray under that. Clean drops the tray: one white card whose first row is the header and whose last row
-holds the caption, Copy and Use. Both
-highlight the part that just changed, roll the token count and pulse Use once when the last variable is filled.
+One white card whose first row is the header and whose last row holds the caption, Copy and Use. It highlights the
+part that just changed, rolls the token count and pulses Use once when the last variable is filled.
 
 ## Usage
 
@@ -195,7 +193,6 @@ export class PromptLibraryExample {
 | `onUse` | – | `PromptUseHandler \| undefined` | `undefined` | Called with the finished prompt when Use is pressed (only once every variable is filled). A promise keeps Use pending until it settles; a rejection says so on the tray and Use can be pressed again |
 | `heading` | `heading` | `string` | `"Prompts"` | The heading over the list, and the group's name |
 | `useLabel` | `use-label` | `string` | `"Use prompt"` | Label of the use button |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -210,15 +207,14 @@ export class PromptLibraryExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-prompt-library-well` | `var(--tc-surface-well)` | standard |
-| `--tc-prompt-library-flash` | `light-dark(rgba(0, 96, 226, 0.16), rgba(77, 141, 255, 0.3))` | standard, clean |
-| `--tc-prompt-library-pulse` | `light-dark(rgba(0, 0, 0, 0.2), rgba(255, 255, 255, 0.25))` | clean |
+| Custom property | Value |
+| --- | --- |
+| `--tc-prompt-library-pulse` | `light-dark(rgba(0, 0, 0, 0.2), rgba(255, 255, 255, 0.25))` |
+| `--tc-prompt-library-flash` | `light-dark(rgba(0, 96, 226, 0.16), rgba(77, 141, 255, 0.3))` |
 
-#### Design tokens it reads (103)
+#### Design tokens it reads (89)
 
-`--tc-accent`, `--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-primary-bg`, `--tc-action-primary-bg-active`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-default`, `--tc-border-selected`, `--tc-border-strong`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-md`, `--tc-control-px-sm`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-moderate`, `--tc-duration-reveal-slow`, `--tc-duration-slow`, `--tc-ease-decelerate`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-bg-sunken`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-icon-muted`, `--tc-line-height-display`, `--tc-line-height-display-sm`, `--tc-line-height-normal`, `--tc-line-height-relaxed`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-2xs`, `--tc-radius-badge`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-surface-well`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tone-violet-bg`, `--tc-tone-violet-fg`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent`, `--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-primary-bg`, `--tc-action-primary-bg-active`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-default`, `--tc-border-selected`, `--tc-border-strong`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-px-md`, `--tc-control-radius-md`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-moderate`, `--tc-duration-reveal-slow`, `--tc-duration-slow`, `--tc-ease-decelerate`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-bg-sunken`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-icon-muted`, `--tc-line-height-display`, `--tc-line-height-display-sm`, `--tc-line-height-normal`, `--tc-line-height-relaxed`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-badge`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tone-violet-bg`, `--tc-tone-violet-fg`
 
 ## Frameworks
 
@@ -472,7 +468,7 @@ prompt”. A status region announces “All variables filled”, “Prompt copie
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -519,18 +515,17 @@ prompt”. A status region announces “All variables filled”, “Prompt copie
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 50.2 KB | 11.3 KB |
-| Lit · the library every element is built on, the parts it uses | 21.3 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 34.7 KB | 10.2 KB |
+| Lit · the library every element is built on, the parts it uses | 18.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
 | `src/internal/ease.ts` · Dependency | 0.0 KB | – |
-| **Added to a page that already has Lit** | **59.4 KB** | **14.0 KB** |
-| With Lit – the first component on a page | 81.8 KB | 21.4 KB |
+| **Added to a page that already has Lit** | **42.5 KB** | **12.3 KB** |
+| With Lit – the first component on a page | 61.4 KB | 18.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -538,15 +533,15 @@ prompt”. A status region announces “All variables filled”, “Prompt copie
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.5 ms** | the gallery demo's data, 90 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of templates replaced |
-| First on the page | 10 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.1 ms | templates: first render, 375 nodes; update 0.4 ms |
-| 1,000 items | 21 ms | templates: first render, 3,075 nodes; update 5.1 ms |
+| First render | **4.1 ms** | the gallery demo's data, 90 DOM nodes – to layout, median of 7 |
+| Typical update | **0.6 ms** | one item of templates replaced |
+| First on the page | 21 ms | default properties; includes adding its CSS to the document |
+| 100 items | 7.3 ms | templates: first render, 375 nodes; update 1.0 ms |
+| 1,000 items | 32 ms | templates: first render, 3,075 nodes; update 6.3 ms |
 
-1,000 items of templates: 21 ms, 3,075 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of templates: 32 ms, 3,075 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (clean), 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

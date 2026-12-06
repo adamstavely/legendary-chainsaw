@@ -72,7 +72,7 @@ const css = /* css */ `
  */
 export class TcSoupCans extends TcElement {
   static override ui = "sop";
-  static override looks = false;
+  static override scoped = false;
   static override css = css;
 
   /** Words under the drawing, which also name it; "" (the default) leaves them out */

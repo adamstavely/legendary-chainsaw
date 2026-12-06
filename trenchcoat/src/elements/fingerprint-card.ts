@@ -16,7 +16,7 @@ import { formatDate } from "./internal/util";
  * quality, pattern, when and on what it was captured – opens below the card on Enter or click.
  *   · the tiles are a WAI-ARIA grid, a row per hand: arrows move between fingers, Home / End to the hand's thumb and
  *     little finger; Enter or Space opens a finger's detail, Escape closes it; Tab leaves the grid
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-fingerprint-card .prints=${[{ position: 1, status: "captured", quality: 2, pattern: "whorl" }, …]}></tc-fingerprint-card>
  */
@@ -341,24 +341,8 @@ export class TcFingerprintCard extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="fpc"] {
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="fpc"] {
+/* One quiet white card */
+[data-ui="fpc"] {
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -382,14 +366,13 @@ export class TcFingerprintCard extends TcElement {
 [data-ui="fpc"] h4, [data-ui="fpc"] p, [data-ui="fpc"] dl, [data-ui="fpc"] dd { margin: 0; }
 [data-ui="fpc"] svg { display: block; flex: none; }
 .ui-fpc__sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-fpc__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 /* ----- The header's count ----- */
 .ui-fpc__count { display: grid; flex: none; justify-items: end; }
 .ui-fpc__count-num { font-size: var(--tc-font-size-xl); font-weight: var(--tc-font-weight-strong); line-height: var(--tc-line-height-tight); letter-spacing: var(--tc-tracking-tight); color: var(--tc-text-primary); font-variant-numeric: tabular-nums; }
 .ui-fpc__count-label { font-size: var(--tc-font-size-xs); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); }
 /* ----- The hands: a caption, then five tiles ----- */
 .ui-fpc__grid { display: grid; gap: var(--tc-space-3); padding: var(--tc-space-4); }
-:where([data-look="clean"], [data-look="clean"] *).ui-fpc__grid { padding-top: var(--tc-space-2); }
+.ui-fpc__grid { padding-top: var(--tc-space-2); }
 .ui-fpc__row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--tc-space-2); }
 .ui-fpc__hand { grid-column: 1 / -1; font-size: var(--tc-caption-font-size); font-weight: var(--tc-caption-font-weight); line-height: var(--tc-caption-line-height); letter-spacing: var(--tc-caption-tracking); text-transform: var(--tc-caption-transform); color: var(--tc-caption-color); }
 /* A finger: its position, the print, its name and status */
@@ -407,7 +390,6 @@ export class TcFingerprintCard extends TcElement {
 .ui-fpc__band { fill: var(--tc-status-warning-bg); stroke: var(--tc-status-warning-fg); stroke-width: 1; }
 .ui-fpc__band-dots { stroke: var(--tc-status-warning-fg); stroke-width: 1.6; stroke-linecap: round; }
 .ui-fpc__finger { font-size: var(--tc-font-size-xs); line-height: var(--tc-line-height-tight); color: var(--tc-text-primary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-fpc__finger { font-weight: var(--tc-font-weight-medium); }
 .ui-fpc__status { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--tc-space-0-5) var(--tc-space-1); min-height: 14px; font-size: var(--tc-font-size-2xs); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); text-align: center; }
 .ui-fpc__mark { width: 11px; height: 11px; }
 [data-status="captured"] > .ui-fpc__status .ui-fpc__mark, .ui-fpc__legend-item[data-status="captured"] .ui-fpc__mark { color: var(--tc-status-success-fg); }

@@ -9,7 +9,7 @@
 Switch between standard, elevated and deadline modes and see how each safeguard changes – shortened, deferred or tightened
 
 - **Element:** `<tc-friction-profile>`
-- **Size:** 16.4 KB gzip · 67.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 15.0 KB gzip · 54.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -57,11 +57,10 @@ explained and ends.
 5. **Reason and end time** `.ui-frp__fields` – what a mode such as Deadline asks before it's applied
 6. **Footer** `.ui-frp__foot` – the mode in force with its end time and reason, or Keep and Apply while previewing
 
-## Looks
+## Appearance
 
-Standard sets the header on the gray tray above a white card, with the status and actions on the tray below; the
-switch is a gray track with a raised white pill. Clean is one white card with a shadow: the switch becomes separate
-chips, and the status and actions become the card's last row under a hairline.
+One white card with a shadow: the switch is a set of separate chips, and the status and actions are the card's last
+row under a hairline.
 
 ## Usage
 
@@ -191,7 +190,6 @@ export class FrictionProfileExample {
 | `safeguards` | – | `FrictionSafeguard[]` | `[]` | The safeguards and their state in each mode |
 | `stateLabels` | – | `Partial<Record<FrictionState, string>>` | `{}` | Names of the states |
 | `locale` | `locale` | `string` | `"en-US"` | Locale for the end time |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -200,9 +198,9 @@ export class FrictionProfileExample {
 | --- | --- | --- | --- |
 | `tc-mode-change` | – | Yes | Apply was pressed (detail: { mode, previous, reason, until, changes: { id, from, to }[] }: FrictionModeChange); cancelable – prevent it to keep `mode` yourself |
 
-#### Design tokens it reads (84)
+#### Design tokens it reads (79)
 
-`--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-border-default`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-lg`, `--tc-control-h-md`, `--tc-control-px-md`, `--tc-control-radius-md`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-font-size`, `--tc-field-h`, `--tc-field-px`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-field-shadow-invalid`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-size-lg`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-h-lg`, `--tc-pill-px`, `--tc-pill-px-lg`, `--tc-pill-radius`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-status-danger-fg`, `--tc-status-info-bg`, `--tc-status-info-fg`, `--tc-status-info-solid`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-surface-well`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tone-amber-bg`, `--tc-tone-amber-fg`, `--tc-tone-amber-solid`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-border-default`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-lg`, `--tc-control-h-md`, `--tc-control-px-md`, `--tc-control-radius-md`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-font-size`, `--tc-field-h`, `--tc-field-px`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-field-shadow-invalid`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-size-lg`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-h-lg`, `--tc-pill-px`, `--tc-pill-px-lg`, `--tc-pill-radius`, `--tc-radius-full`, `--tc-radius-md`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-status-danger-fg`, `--tc-status-info-bg`, `--tc-status-info-fg`, `--tc-status-info-solid`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-raised`, `--tc-surface-well`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tone-amber-bg`, `--tc-tone-amber-fg`, `--tc-tone-amber-solid`
 
 #### Functions
 
@@ -398,7 +396,7 @@ message each (“Say why deadline mode is needed.”) and focus moves to the fir
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -441,23 +439,22 @@ message each (“Say why deadline mode is needed.”) and focus moves to the fir
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 25.0 KB | 7.5 KB |
-| Lit · the library every element is built on, the parts it uses | 20.8 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 23.9 KB | 7.3 KB |
+| Lit · the library every element is built on, the parts it uses | 17.4 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.9 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| [segmented-control](segmented-control.md) · Element it renders | 32.3 KB | – |
-| **Added to a page that already has Lit** | **67.6 KB** | **16.5 KB** |
-| With Lit – the first component on a page | 89.2 KB | 23.7 KB |
+| [segmented-control](segmented-control.md) · Element it renders | 21.7 KB | – |
+| **Added to a page that already has Lit** | **54.3 KB** | **15.0 KB** |
+| With Lit – the first component on a page | 72.5 KB | 21.3 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -465,13 +462,13 @@ message each (“Say why deadline mode is needed.”) and focus moves to the fir
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.3 ms** | the gallery demo's data, 59 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of safeguards replaced |
-| First on the page | 17 ms | default properties; includes adding its CSS to the document |
-| 100 items | 4.1 ms | safeguards: first render, 534 nodes; update 0.3 ms |
-| 1,000 items | 31 ms | safeguards: first render, 5,034 nodes; update 2.6 ms |
+| First render | **1.2 ms** | the gallery demo's data, 59 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of safeguards replaced |
+| First on the page | 11 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.8 ms | safeguards: first render, 534 nodes; update 0.3 ms |
+| 1,000 items | 29 ms | safeguards: first render, 5,034 nodes; update 3.5 ms |
 
-1,000 items of safeguards: 31 ms, 5,034 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of safeguards: 29 ms, 5,034 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

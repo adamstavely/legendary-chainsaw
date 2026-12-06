@@ -16,10 +16,10 @@ const until = async (check: () => boolean, ms = 2000) => {
 };
 
 describe("tc-logo-cluster", () => {
-  test("the host is the root (no data-look: one look); classes and attributes stay on it; it is square", async () => {
+  test("the host is the root; classes and attributes stay on it; it is square", async () => {
     const el = await fixture<TcLogoCluster>(html`<tc-logo-cluster class="mine" data-x="1" style="width: 320px"></tc-logo-cluster>`);
     expect(el.dataset.ui).toBe("lc");
-    expect(el.hasAttribute("data-look")).toBe(false);
+    expect(el.hasAttribute("data-tc")).toBe(false);
     expect(el.classList.contains("mine")).toBe(true);
     expect(el.getAttribute("data-x")).toBe("1");
     const box = el.getBoundingClientRect();
@@ -42,7 +42,7 @@ describe("tc-logo-cluster", () => {
     const [notion, spotify] = el.querySelectorAll<HTMLElement>(".ui-lc-bubble");
     expect(spotify.style.color).toBe("rgb(30, 215, 96)");
     expect(notion.style.color).toBe("");
-    expect(getComputedStyle(notion).color).toBe("rgb(23, 23, 23)");
+    expect(getComputedStyle(notion).color).toBe("rgba(0, 0, 0, 0.88)");
   });
 
   test("the entrance plays once it is in view; off screen the ring pauses", async () => {

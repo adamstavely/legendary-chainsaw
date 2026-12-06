@@ -48,25 +48,10 @@ export class MoreWatcher {
 /* ---------- Icons ---------- */
 
 export type IconName = "edit" | "pause" | "play" | "forget" | "undo" | "plus" | "search" | "close" | "info" | "arrow";
-/* Standard: 14px outline icons */
-const ln = (d: string, w = 1.4) => svg`<path d=${d} stroke="currentColor" stroke-width=${w} stroke-linecap="round" stroke-linejoin="round"></path>`;
-const box = (children: TemplateResult, size = 14) => html`<svg width=${size} height=${size} viewBox="0 0 14 14" fill="none" aria-hidden="true">${children}</svg>`;
-export const standardIcons: Record<IconName, TemplateResult> = {
-  edit: box(ln("M8.6 3.1 10.9 5.4M2.8 11.2l.5-2.6 6-6a1.2 1.2 0 0 1 1.7 0l.6.6a1.2 1.2 0 0 1 0 1.7l-6 6-2.8.3Z")),
-  pause: box(ln("M5.3 3.8v6.4M8.7 3.8v6.4", 1.6)),
-  play: box(ln("M4.8 3.6v6.8a.4.4 0 0 0 .6.3l5.2-3.4a.4.4 0 0 0 0-.6L5.4 3.3a.4.4 0 0 0-.6.3Z")),
-  forget: box(ln("M2.8 4.2h8.4M5.6 4.2V3a.8.8 0 0 1 .8-.8h1.2a.8.8 0 0 1 .8.8v1.2M3.9 4.2l.5 6.6a1 1 0 0 0 1 .9h3.2a1 1 0 0 0 1-.9l.5-6.6")),
-  undo: box(ln("M4.6 2.8 2.4 5l2.2 2.2M2.6 5h5.6a3.2 3.2 0 0 1 0 6.4H6"), 12),
-  plus: box(ln("M7 3v8M3 7h8")),
-  search: box(svg`<circle cx="6.2" cy="6.2" r="3.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></circle>${ln("m8.9 8.9 2.4 2.4")}`),
-  close: box(ln("m4 4 6 6m0-6-6 6"), 12),
-  info: box(svg`<circle cx="7" cy="7" r="5.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></circle>${ln("M7 6.4v3M7 4.6v.01", 1.6)}`),
-  arrow: box(ln("M2.5 7h8M7.5 4l3 3-3 3"), 12),
-};
-/* Clean: 16px, thin 1.1px lines with round caps – or solid shapes */
+/* 16px, thin 1.1px lines with round caps – or solid shapes */
 const glyph = (d: string, solid = false) =>
   html`<svg viewBox="0 0 16 16" class="ui-mp__glyph" ?data-solid=${solid} aria-hidden="true">${svg`<path d=${d} fill-rule="evenodd"></path>`}</svg>`;
-export const cleanIcons: Record<IconName, TemplateResult> = {
+export const icons: Record<IconName, TemplateResult> = {
   edit: glyph("M9.8 3.7l2.5 2.5M3 13l.6-3 6.9-6.9a1.4 1.4 0 0 1 2 0l.4.4a1.4 1.4 0 0 1 0 2L6 12.4 3 13Z"),
   pause: glyph("M4.5 3.5a1 1 0 0 1 1-1h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-9Zm4 0a1 1 0 0 1 1-1h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-9Z", true),
   play: glyph("M4.5 3.4v9.2a.9.9 0 0 0 1.37.77l7.4-4.6a.9.9 0 0 0 0-1.54l-7.4-4.6a.9.9 0 0 0-1.37.77Z", true),
@@ -134,4 +119,34 @@ export const memoryPanelPartsCss = /* css */ `
 .ui-mp__scope { display: inline-flex; flex: none; align-items: center; max-width: 100%; height: var(--tc-control-h-sm); padding: 0 var(--tc-control-px-sm); border-radius: var(--tc-control-radius-sm); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-mp__scope:hover { background: var(--tc-fill-hover); color: var(--tc-text-primary); }
 .ui-mp__scope[aria-checked="true"] { background: var(--tc-fill-selected); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-selected); color: var(--tc-text-primary); font-weight: var(--tc-font-weight-medium); }
+/* ----- Personality: the tone as a list of radio rows, the picked one's sample, and instructions ----- */
+.ui-mp__persona { display: grid; gap: var(--tc-space-1); padding: var(--tc-space-0-5) var(--tc-space-1-5) var(--tc-space-2-5); border-top: var(--tc-hairline) solid var(--tc-border-default); }
+[data-ui="mp"] .ui-mp__persona-title { padding-bottom: var(--tc-space-1); }
+.ui-mp__tones { display: grid; gap: var(--tc-space-0-5); }
+.ui-mp__tone { display: flex; align-items: flex-start; gap: var(--tc-space-2-5); width: 100%; padding: var(--tc-space-1-5) var(--tc-space-2); border-radius: var(--tc-radius-md); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard); }
+.ui-mp__tone:hover { background: var(--tc-fill-subtle); }
+.ui-mp__tone[aria-checked="true"] { background: var(--tc-fill-selected); box-shadow: inset 0 0 0 1px var(--tc-border-selected); }
+.ui-mp__tone-dot { position: relative; flex: none; width: var(--tc-space-3-5); height: var(--tc-space-3-5); margin-top: var(--tc-space-0-5); border-radius: var(--tc-radius-full); box-shadow: inset 0 0 0 1.5px var(--tc-border-strong); transition: box-shadow var(--tc-duration-fast) var(--tc-ease-standard); }
+.ui-mp__tone-dot::after { content: ""; position: absolute; inset: 3.5px; border-radius: var(--tc-radius-full); background: var(--tc-accent); transform: scale(0); transition: transform var(--tc-duration-moderate) var(--tc-ease-move); }
+.ui-mp__tone[aria-checked="true"] .ui-mp__tone-dot { box-shadow: inset 0 0 0 1.5px var(--tc-accent); }
+.ui-mp__tone[aria-checked="true"] .ui-mp__tone-dot::after { transform: scale(1); }
+.ui-mp__tone-text { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--tc-space-2); min-width: 0; }
+.ui-mp__tone-label { font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); }
+.ui-mp__tone-desc { font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); }
+.ui-mp__tone[aria-checked="true"] .ui-mp__tone-desc { color: var(--tc-text-secondary); }
+.ui-mp__sample { display: grid; gap: var(--tc-space-0-5); margin: var(--tc-space-1) var(--tc-space-2) 0 !important; padding: var(--tc-space-2) var(--tc-space-2-5) !important; border-left: 2px solid var(--tc-border-selected); font-size: var(--tc-font-size-sm) !important; line-height: var(--tc-line-height-snug) !important; color: var(--tc-text-secondary); }
+.ui-mp__sample-label { font-size: var(--tc-caption-font-size); font-weight: var(--tc-caption-font-weight); letter-spacing: var(--tc-caption-tracking); text-transform: var(--tc-caption-transform); color: var(--tc-caption-color); }
+.ui-mp__sample-text { color: var(--tc-text-primary); animation: ui-mp-swap-in var(--tc-duration-slow) var(--tc-ease-standard) both; }
+.ui-mp__instr-label { display: block; margin: var(--tc-space-2-5) var(--tc-space-2) 0; font-size: var(--tc-font-size-sm); color: var(--tc-text-secondary); }
+.ui-mp__instr { display: block; width: calc(100% - 2 * var(--tc-space-2)); min-height: calc(2 * var(--tc-field-h)); margin: var(--tc-space-1) var(--tc-space-2) 0; padding: var(--tc-space-1-5) var(--tc-field-px); border: 0; border-radius: var(--tc-field-radius); background: var(--tc-field-bg); box-shadow: var(--tc-field-shadow); font: inherit; font-size: var(--tc-field-font-size); line-height: var(--tc-line-height-normal); color: var(--tc-text-primary); resize: vertical; transition: box-shadow var(--tc-duration-fast) var(--tc-ease-standard); }
+.ui-mp__instr:hover { box-shadow: var(--tc-field-shadow-hover); }
+.ui-mp__instr:focus { box-shadow: var(--tc-field-shadow-focus); }
+.ui-mp__instr::placeholder { color: var(--tc-text-placeholder); }
+.ui-mp__instr-count { justify-self: end; margin-right: var(--tc-space-2); font-size: var(--tc-font-size-xs); color: var(--tc-text-muted); font-variant-numeric: tabular-nums; }
+.ui-mp__instr-count[data-full] { color: var(--tc-status-warning-fg); }
+@media (forced-colors: active) {
+  .ui-mp__tone[aria-checked="true"] { outline: 2px solid Highlight; }
+  .ui-mp__tone-dot { border: 1px solid CanvasText; }
+  .ui-mp__tone-dot::after { background: Highlight; }
+}
 `;

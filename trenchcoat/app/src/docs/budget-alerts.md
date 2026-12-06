@@ -33,11 +33,10 @@ chat, and to whom – and when the forecast crosses it: “Forecast crosses 80% 
 6. **Alert row** `.ui-bal__alert` – amount, share, when the forecast crosses it, channel, recipients and Remove
 7. **Add alert** `.ui-bal__add`
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray. Clean is one white card with the header as its
-first row. Markers use `--tc-accent-solid`, and one already passed turns the warning colour. `--tc-bal-bar-h` and
-`--tc-bal-marker-w` size the bar and the markers.
+One white card with the header as its first row. Markers use `--tc-accent-solid`, and one already passed turns the
+warning colour. `--tc-bal-bar-h` and `--tc-bal-marker-w` size the bar and the markers.
 
 ## Keyboard
 

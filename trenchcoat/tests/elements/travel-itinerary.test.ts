@@ -1,6 +1,6 @@
 /*
  * <tc-travel-itinerary> in real browsers: legs sorted by date, routes, modes, documents, confidence in words, source
- * grades, flags, grouping into journeys, the keyboard, tc-open, the React wrapper and axe in both looks and themes.
+ * grades, flags, grouping into journeys, the keyboard, tc-open, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -27,41 +27,39 @@ const leg = (el: Element, id: string) => el.querySelector<HTMLButtonElement>(`[d
 const row = (el: Element, id: string) => leg(el, id).closest("li")!;
 const order = (el: Element) => [...el.querySelectorAll<HTMLElement>("[data-leg]")].map((b) => b.dataset.leg);
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
-const make = (look: "standard" | "clean" = "standard", grouped = false) =>
-  fixture<TcTravelItinerary>(html`<tc-travel-itinerary look=${look} description="An audit." ?grouped=${grouped} .legs=${LEGS}></tc-travel-itinerary>`);
+const make = (grouped = false) =>
+  fixture<TcTravelItinerary>(html`<tc-travel-itinerary description="An audit." ?grouped=${grouped} .legs=${LEGS}></tc-travel-itinerary>`);
 
 describe("tc-travel-itinerary", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: legs by date, with route, mode, document, confidence, source and flags`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("trit");
-      expect(el.dataset.look).toBe(look);
-      expect(order(el)).toEqual(["out", "back", "rail"]);
-      const out = row(el, "out");
-      expect([...out.querySelectorAll(".ui-trit__code")].map((c) => [c.textContent, c.getAttribute("title")])).toEqual([
-        ["LYS", "Lyon Saint-Exupéry"],
-        ["IST", "Istanbul"],
-      ]);
-      expect(leg(el, "out").getAttribute("aria-label")).toBe(`Open Lyon Saint-Exupéry to Istanbul, ${new Intl.DateTimeFormat(undefined, { day: "numeric", month: "short", year: "numeric" }).format(at(5, 28))}`);
-      expect(out.querySelector(".ui-trit__carrier")!.textContent).toBe("TK1814");
-      expect(out.querySelector(".ui-trit__doc")!.textContent).toContain("Passport ••471K");
-      expect(out.querySelector(".ui-trit__conf")!.textContent!.replace(/\s+/g, " ").trim()).toBe("99% confidence, high");
-      expect(out.querySelector<HTMLElement>(".ui-trit__src")!.dataset.band).toBe("high");
-      const back = row(el, "back");
-      expect(back.querySelector(".ui-trit__conf")!.hasAttribute("data-low")).toBe(true);
-      expect(back.querySelector(".ui-trit__conf")!.textContent).toContain("confidence, low");
-      expect(back.querySelector(".ui-trit__doc")!.textContent).toBe("No document");
-      expect([...back.querySelectorAll(".ui-trit__flag")].map((f) => [f.textContent, (f as HTMLElement).dataset.tone])).toEqual([
-        ["Cash ticket", "warning"],
-        ["custom", "warning"],
-      ]);
-      expect(el.querySelector(".ui-trit__count")!.textContent!.replace(/\s+/g, " ").trim()).toBe("3 legs · 1 flagged");
-      expect(el.querySelectorAll('[data-leg][tabindex="0"]')).toHaveLength(1);
-    });
-  }
+  test(`legs by date, with route, mode, document, confidence, source and flags`, async () => {
+    const el = await make();
+    expect(el.dataset.ui).toBe("trit");
+    expect(el.dataset.tc).toBe("");
+    expect(order(el)).toEqual(["out", "back", "rail"]);
+    const out = row(el, "out");
+    expect([...out.querySelectorAll(".ui-trit__code")].map((c) => [c.textContent, c.getAttribute("title")])).toEqual([
+      ["LYS", "Lyon Saint-Exupéry"],
+      ["IST", "Istanbul"],
+    ]);
+    expect(leg(el, "out").getAttribute("aria-label")).toBe(`Open Lyon Saint-Exupéry to Istanbul, ${new Intl.DateTimeFormat(undefined, { day: "numeric", month: "short", year: "numeric" }).format(at(5, 28))}`);
+    expect(out.querySelector(".ui-trit__carrier")!.textContent).toBe("TK1814");
+    expect(out.querySelector(".ui-trit__doc")!.textContent).toContain("Passport ••471K");
+    expect(out.querySelector(".ui-trit__conf")!.textContent!.replace(/\s+/g, " ").trim()).toBe("99% confidence, high");
+    expect(out.querySelector<HTMLElement>(".ui-trit__src")!.dataset.band).toBe("high");
+    const back = row(el, "back");
+    expect(back.querySelector(".ui-trit__conf")!.hasAttribute("data-low")).toBe(true);
+    expect(back.querySelector(".ui-trit__conf")!.textContent).toContain("confidence, low");
+    expect(back.querySelector(".ui-trit__doc")!.textContent).toBe("No document");
+    expect([...back.querySelectorAll(".ui-trit__flag")].map((f) => [f.textContent, (f as HTMLElement).dataset.tone])).toEqual([
+      ["Cash ticket", "warning"],
+      ["custom", "warning"],
+    ]);
+    expect(el.querySelector(".ui-trit__count")!.textContent!.replace(/\s+/g, " ").trim()).toBe("3 legs · 1 flagged");
+    expect(el.querySelectorAll('[data-leg][tabindex="0"]')).toHaveLength(1);
+  });
 
   test("grouped: connecting legs become a journey headed by its route; journey ids win; newest first reverses", async () => {
-    const el = await make("standard", true);
+    const el = await make(true);
     const heads = () => [...el.querySelectorAll(".ui-trit__journey-route")].map((h) => h.textContent!.replace(/\s+/g, ""));
     expect(heads()).toEqual(["LYS→IST→LYS", "LYS→PAR"]);
     expect(el.querySelectorAll(".ui-trit__journey")[0].getAttribute("aria-label")).toBe("Journey 1: LYS to IST to LYS");
@@ -147,10 +145,10 @@ describe("tc-travel-itinerary", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-travel-itinerary description="An audit." grouped .legs=${LEGS}></tc-travel-itinerary>
-        <tc-travel-itinerary look="clean" .legs=${LEGS}></tc-travel-itinerary>
+        <tc-travel-itinerary .legs=${LEGS}></tc-travel-itinerary>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

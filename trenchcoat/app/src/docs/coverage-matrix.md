@@ -35,10 +35,9 @@ missing and the evidence behind it.
 6. **Total** `.ui-cov__total` – a row's or column's share covered, with a slim meter
 7. **Detail** `.ui-cov__detail` – the open cell: its status, what covers it and the evidence
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it and medium-weight labels. Clean is one
-white card with the header as its first row, quieter labels and thinner marks. The tiles, totals and detail are the same in both.
+One white card with the header as its first row, quieter labels and thinner marks.
 
 ## Keyboard
 

@@ -40,10 +40,9 @@ words, with no links and no map.
 7. **Map** `.ui-geo__map` – the embedded map, or its Show map placeholder
 8. **Error** `.ui-geo__error` – what's wrong with coordinates that can't be used
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it. Clean is one white card with the header
-as its first row. The coordinates, links and map are the same in both.
+One white card with the header as its first row.
 
 The map's height is the component token `--tc-geo-map-h` (220px), which a page can override on the element.
 

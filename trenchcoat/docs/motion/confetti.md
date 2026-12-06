@@ -9,7 +9,7 @@
 A celebration for a finished milestone – paper that bursts out of what it wraps or rains from the top of the viewport, flutters and falls in the theme's chart colours on one canvas that's gone when it settles, with words for screen readers and a brief tint instead under reduced motion
 
 - **Element:** `<tc-confetti>`
-- **Size:** 6.7 KB gzip · 17.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 6.3 KB gzip · 15.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -48,9 +48,11 @@ A celebration for a finished milestone. Wrap what it celebrates, such as a Close
 2. **Canvas** `.ui-cft__canvas` – over the whole viewport while pieces fall, in the top layer where the Popover API exists; never takes the pointer
 3. **Status** `.ui-cft__status` – a visually hidden polite live region for `announce`
 
-## Looks
+## Appearance
 
-No look of its own. The pieces use `--tc-chart-1` to `--tc-chart-6` and `--tc-status-success-fg`, or the `colors` you pass (any CSS colour, `var(--token)` included). A page can set `--tc-confetti-tint`, `--tc-confetti-ring` and `--tc-confetti-radius` for the reduced-motion tint.
+The pieces use `--tc-chart-1` to `--tc-chart-6` and `--tc-status-success-fg`, or the `colors` you pass (any CSS
+colour, `var(--token)` included). A page can set `--tc-confetti-tint`, `--tc-confetti-ring` and `--tc-confetti-radius`
+for the reduced-motion tint.
 
 ## Usage
 
@@ -178,11 +180,11 @@ export class ConfettiExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-confetti-tint` | `var(--tc-status-success-bg)` | both |
-| `--tc-confetti-ring` | `var(--tc-status-success-fg)` | both |
-| `--tc-confetti-radius` | `var(--tc-control-radius-md)` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-confetti-tint` | `var(--tc-status-success-bg)` |
+| `--tc-confetti-ring` | `var(--tc-status-success-fg)` |
+| `--tc-confetti-radius` | `var(--tc-control-radius-md)` |
 
 #### Design tokens it reads (5)
 
@@ -254,7 +256,7 @@ The canvas is hidden from assistive technology. Set `announce` to say what happe
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -299,17 +301,16 @@ The canvas is hidden from assistive technology. Set `announce` to say what happe
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This piece alone** | 8.7 KB | 4.0 KB |
-| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| Lit · the library every element is built on, the parts it uses | 15.4 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/chart/motion` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **17.4 KB** | **6.7 KB** |
-| With Lit – the first component on a page | 37.2 KB | 13.1 KB |
+| **Added to a page that already has Lit** | **15.9 KB** | **6.3 KB** |
+| With Lit – the first component on a page | 32.2 KB | 11.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -319,9 +320,9 @@ The canvas is hidden from assistive technology. Set `announce` to say what happe
 | --- | --- | --- |
 | First render | **0.2 ms** | the gallery demo's data, 1 DOM nodes – to layout, median of 7 |
 | Typical update | **0.0 ms** | one item of colors replaced |
-| First on the page | 1.4 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.2 ms | colors: first render, 1 nodes; update 0.0 ms |
-| 1,000 items | 0.1 ms | colors: first render, 1 nodes; update 0.1 ms |
+| First on the page | 1.8 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.1 ms | colors: first render, 1 nodes; update 0.0 ms |
+| 1,000 items | 0.1 ms | colors: first render, 1 nodes; update 0.0 ms |
 
 What it renders doesn't grow with colors (tested to 1,000 items).
 

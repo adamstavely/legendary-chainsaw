@@ -13,7 +13,7 @@ import { FocusRescueController } from "./internal/controllers";
  *   · status is a mark and a word; the failure rate and the cost are numbers with their words for screen readers
  *   · "when" is relative to `now` when it's given, else a short date – the element keeps no clock of its own
  *   · narrow, each row stacks its figures under the name
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-agent-list .agents=${agents} sort="failures"></tc-agent-list>
  */
@@ -345,12 +345,7 @@ export class TcAgentList extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="agl"] {
-  position: relative; display: block; box-sizing: border-box; width: 100%;
-  padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray);
-  container-type: inline-size; font-family: var(--tc-font-sans); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-normal); color: var(--tc-text-primary); text-align: left; -webkit-font-smoothing: antialiased;
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="agl"] {
+[data-ui="agl"] {
   position: relative; display: block; box-sizing: border-box; width: 100%;
   border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow);
   container-type: inline-size; font-family: var(--tc-font-sans); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-normal); color: var(--tc-text-primary); text-align: left; -webkit-font-smoothing: antialiased;
@@ -360,7 +355,6 @@ export class TcAgentList extends TcElement {
 [data-ui="agl"] *, [data-ui="agl"] *::before, [data-ui="agl"] *::after { box-sizing: border-box; }
 [data-ui="agl"] :where(p, h4, ul) { margin: 0; }
 [data-ui="agl"] :where(ul) { padding: 0; list-style: none; }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="agl"] .ui-agl__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-agl__card { display: grid; gap: var(--tc-space-3); padding: var(--tc-space-4); }
 .ui-agl__count { color: var(--tc-text-muted); font-size: var(--tc-font-size-xs); white-space: nowrap; }
 .ui-agl__tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-2) var(--tc-space-3); }

@@ -37,9 +37,8 @@ import { copyText } from "./internal/util";
  * the card's name ("Translation"), its state in a polite status region ("Translating to English…", "Translated from
  * French: …", "Couldn't translate"), and the passage marked as "Translating:" while the card is open.
  *
- * Neither look adds a card around the text: it sits on whatever surface holds it. Both looks share the popover
- * surface; Standard sets the translation a step larger with filled Copy / Replace buttons, Clean keeps body size,
- * ghost buttons and thinner icons.
+ * No card around the text: it sits on whatever surface holds it. The popover surface keeps the translation at body
+ * size, with ghost buttons and thinner icons.
  */
 
 /** A target language: a BCP 47 code and the name people read */
@@ -483,12 +482,11 @@ export class TcSelectionTranslate extends TcElement {
 [data-ui="strn"] :is(button, [tabindex], select):focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-strn__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; user-select: none; -webkit-user-select: none; }
 .ui-strn__glyph { display: block; flex: none; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="standard"], [data-look="standard"] *).ui-strn__glyph { stroke-width: 1.8; }
-:where([data-look="clean"], [data-look="clean"] *).ui-strn__glyph { stroke-width: 1.4; }
+.ui-strn__glyph { stroke-width: 1.4; }
 /* ----- The text ----- */
 .ui-strn__doc { position: relative; min-width: 0; }
 .ui-strn__text { color: var(--tc-text-primary); font-size: var(--tc-font-size-lg); line-height: var(--tc-line-height-loose); white-space: pre-wrap; overflow-wrap: break-word; cursor: text; border-radius: var(--tc-radius-xs); }
-:where([data-look="clean"], [data-look="clean"] *).ui-strn__text { font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-relaxed); }
+.ui-strn__text { font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-relaxed); }
 .ui-strn__text:focus-visible { outline-offset: var(--tc-space-1); }
 .ui-strn__text::selection, .ui-strn__text ::selection { background: var(--tc-accent-highlight); }
 .ui-strn__caret { position: absolute; top: 0; left: -1px; width: 2px; border-radius: var(--tc-radius-2xs); background: var(--tc-accent); pointer-events: none; animation: ui-strn-blink var(--tc-duration-shimmer) steps(1) infinite; }
@@ -518,7 +516,7 @@ export class TcSelectionTranslate extends TcElement {
 .ui-strn__pick > .ui-strn__glyph { position: absolute; right: var(--tc-space-1-5); width: 12px; height: 12px; color: var(--tc-icon-muted); pointer-events: none; }
 .ui-strn__body { display: grid; gap: var(--tc-space-2-5); min-width: 0; }
 .ui-strn__out { color: var(--tc-text-primary); font-size: var(--tc-font-size-lg); line-height: var(--tc-line-height-relaxed); white-space: pre-wrap; overflow-wrap: break-word; }
-:where([data-look="clean"], [data-look="clean"] *).ui-strn__out { font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-normal); }
+.ui-strn__out { font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-normal); }
 .ui-strn__error { color: var(--tc-status-danger-fg); font-size: var(--tc-font-size-md); }
 .ui-strn__loading { display: grid; gap: var(--tc-space-2); padding: var(--tc-space-1) 0; }
 .ui-strn__line { position: relative; display: block; overflow: hidden; height: 10px; border-radius: var(--tc-radius-2xs); background: var(--tc-fill-hover); }
@@ -532,12 +530,9 @@ export class TcSelectionTranslate extends TcElement {
 .ui-strn__btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--tc-space-1-5); height: var(--tc-control-h-sm); padding: 0 var(--tc-control-px-sm); border-radius: var(--tc-control-radius-sm); font-size: var(--tc-control-font-size); font-weight: var(--tc-control-font-weight); white-space: nowrap; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-strn__btn[data-kind="original"] { margin-left: auto; color: var(--tc-action-ghost-fg); }
 .ui-strn__btn[data-kind="original"]:hover { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-strn__btn:is([data-kind="copy"], [data-kind="retry"]) { background: var(--tc-action-secondary-bg); box-shadow: var(--tc-action-secondary-shadow); color: var(--tc-action-secondary-fg); }
-:where([data-look="standard"], [data-look="standard"] *).ui-strn__btn[data-kind="replace"] { background: var(--tc-action-primary-bg); box-shadow: var(--tc-action-primary-shadow); color: var(--tc-action-primary-fg); }
-:where([data-look="standard"], [data-look="standard"] *).ui-strn__btn[data-kind="replace"]:hover { background: var(--tc-action-primary-bg-hover); }
-:where([data-look="clean"], [data-look="clean"] *).ui-strn__btn:is([data-kind="copy"], [data-kind="retry"], [data-kind="replace"]) { color: var(--tc-action-ghost-fg); }
-:where([data-look="clean"], [data-look="clean"] *).ui-strn__btn:is([data-kind="copy"], [data-kind="retry"], [data-kind="replace"]):hover { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-strn__btn[data-kind="replace"] { color: var(--tc-accent-text); }
+.ui-strn__btn:is([data-kind="copy"], [data-kind="retry"], [data-kind="replace"]) { color: var(--tc-action-ghost-fg); }
+.ui-strn__btn:is([data-kind="copy"], [data-kind="retry"], [data-kind="replace"]):hover { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary); }
+.ui-strn__btn[data-kind="replace"] { color: var(--tc-accent-text); }
 @keyframes ui-strn-in { from { opacity: 0; transform: translateY(2px); } }
 @media (forced-colors: active) {
   .ui-strn__mark { forced-color-adjust: none; background: Mark; color: MarkText; }

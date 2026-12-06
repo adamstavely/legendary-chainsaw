@@ -13,7 +13,7 @@ import { safeUrl } from "./internal/safe-url";
  * cost of this one cell; and the history of earlier values with who or what changed each. Accept it, edit it in
  * place, run it again, or mark it as wrong with a reason. Built to sit in a side panel beside an enrichment grid:
  * Escape (with nothing open inside) fires `tc-close`.
- * Standard: the header on a gray tray above a white card. Clean: one white card.
+ * One white card.
  *
  *   <tc-cell-inspector heading="Risk tier" description="Northwind Analytics · row 214" value="Medium"
  *     prompt="Rate {{vendor}}'s risk tier from {{country}} and {{spend}}" .variables=${{ vendor: "Northwind Analytics", … }}
@@ -516,24 +516,7 @@ export class TcCellInspector extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="cin"] {
-  box-sizing: border-box;
-  container-type: inline-size;
-  position: relative;
-  display: grid;
-  width: 100%;
-  max-width: 440px;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-sunken);
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-snug);
-  color: var(--tc-text-secondary);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="cin"] {
+[data-ui="cin"] {
   box-sizing: border-box;
   container-type: inline-size;
   position: relative;
@@ -558,11 +541,9 @@ export class TcCellInspector extends TcElement {
 :where([data-ui="cin"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 [data-ui="cin"] :is(button, a, textarea):focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 [data-ui="cin"] svg { display: block; width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2; }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="cin"] :not(.tc-head__icon) > svg { stroke-width: 1.6; }
-:where([data-look="standard"], [data-look="standard"] *).ui-cin__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+[data-ui="cin"] :not(.tc-head__icon) > svg { stroke-width: 1.6; }
 .ui-cin__inner { display: grid; gap: var(--tc-space-4); }
-:where([data-look="standard"], [data-look="standard"] *).ui-cin__inner { padding: var(--tc-space-4); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cin__inner { padding: 0 var(--tc-space-4) var(--tc-space-4); }
+.ui-cin__inner { padding: 0 var(--tc-space-4) var(--tc-space-4); }
 .ui-cin__muted { color: var(--tc-text-muted); }
 /* The status pill, and Close */
 .ui-cin__pill { display: inline-flex; align-items: center; height: var(--tc-pill-h-lg); padding: 0 var(--tc-pill-px-lg); border-radius: var(--tc-pill-radius); background: var(--tc-fill-default); font-size: var(--tc-pill-font-size-lg); font-weight: var(--tc-pill-font-weight); line-height: var(--tc-line-height-tight); color: var(--tc-text-secondary); white-space: nowrap; }
@@ -579,8 +560,7 @@ export class TcCellInspector extends TcElement {
 /* The value */
 .ui-cin__value-block { display: grid; gap: var(--tc-space-1-5); }
 .ui-cin__value { color: var(--tc-text-primary); font-weight: var(--tc-font-weight-medium); overflow-wrap: anywhere; }
-:where([data-look="standard"], [data-look="standard"] *).ui-cin__value { font-size: var(--tc-font-size-xl); line-height: var(--tc-line-height-snug); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cin__value { font-size: var(--tc-font-size-lg); line-height: var(--tc-line-height-snug); color: var(--tc-text-strong); }
+.ui-cin__value { font-size: var(--tc-font-size-lg); line-height: var(--tc-line-height-snug); color: var(--tc-text-strong); }
 .ui-cin__confidence { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); color: var(--tc-text-secondary); font-size: var(--tc-font-size-sm); font-variant-numeric: tabular-nums; }
 .ui-cin__mark { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--tc-status-success-solid); }
 .ui-cin__confidence[data-level="medium"] .ui-cin__mark { background: var(--tc-status-warning-solid); border-radius: var(--tc-radius-xs); }
@@ -641,8 +621,7 @@ a.ui-cin__source-title:hover { text-decoration: underline; }
 .ui-cin__entry-meta { color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); }
 @container (max-width: 360px) {
   .ui-cin__usage { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  :where([data-look="standard"], [data-look="standard"] *).ui-cin__inner { padding: var(--tc-space-3-5); }
-  :where([data-look="clean"], [data-look="clean"] *).ui-cin__inner { padding: 0 var(--tc-space-3-5) var(--tc-space-3-5); }
+  .ui-cin__inner { padding: 0 var(--tc-space-3-5) var(--tc-space-3-5); }
 }
 @media (hover: none) and (pointer: coarse) {
   .ui-cin__act, .ui-cin__primary { height: var(--tc-control-h-md); }

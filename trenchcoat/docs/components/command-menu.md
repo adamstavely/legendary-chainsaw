@@ -9,7 +9,7 @@
 Search and run anything from one field – tool actions with logos and ⌘1–⌘5, everyday commands with icons
 
 - **Element:** `<tc-command-menu>`
-- **Size:** 20.3 KB gzip · 63.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 19.4 KB gzip · 56.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -57,16 +57,15 @@ devices) focuses the field from anywhere on the page.
 5. **State** `.ui-cm__state` – “Searching…” while `loading`, or the empty text when nothing matches
 6. **Popover** `.ui-cm__pop` – with `layout="popover"`, the results under the field
 
-## Looks
+## Appearance
 
-Standard sets the card on a gray tray and puts the key hints – "↑ ↓ to move, ↵ to run" and the shortcut that opens
-the menu – in the tray below it. Clean is one white panel with hairline shadows: group titles in capitals, an
-↵ key in the field, the hints as the panel's last row, and a highlight that fades when the pointer leaves the list.
-Both filter, run and announce the same way; below 480 px wide the keys and hints are hidden.
+One white panel with hairline shadows: group titles in capitals, an ↵ key in the field, the hints – “↑ ↓ to move, ↵ to
+run” – as the panel's last row, and a highlight that fades when the pointer leaves the list. Below 480 px wide the
+keys and hints are hidden.
 
 ### In an app header, over results from a server
 
-For a top bar's ⌘K search, set `layout="popover"`: a compact field, 32 px tall (28 px in Clean) and 280–420 px wide
+For a top bar's ⌘K search, set `layout="popover"`: a compact field, 28 px tall and 280–420 px wide
 as its container allows, with the placeholder and a ⌘K (Ctrl K) hint. Focus or typing opens the results in a popover
 under it – in the top layer, so the header's `overflow` never clips it. Esc or a click outside closes it and keeps
 the text; Enter runs the active row and closes it.
@@ -230,7 +229,6 @@ export class CommandMenuExample {
 | `emptyText` | `empty-text` | `string` | `"Nothing matches “{query}”"` | What shows when the typed text matches nothing; {query} is replaced with it |
 | `label` | `label` | `string` | `"Command"` | The search field's accessible name |
 | `inverse` | `inverse` | `boolean` | `false` | In popover layout, on a dark header bar: the field takes the dark theme's colours, the popover keeps the page's |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -243,13 +241,13 @@ export class CommandMenuExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-cm-field-w` | `320px` | not set – this fallback applies |
+| Custom property | Value |
+| --- | --- |
+| `--tc-cm-field-w` | `320px` – not set; this fallback applies |
 
-#### Design tokens it reads (79)
+#### Design tokens it reads (65)
 
-`--tc-accent`, `--tc-accent-highlight`, `--tc-border-default`, `--tc-border-selected`, `--tc-border-strong`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-md`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-moderate`, `--tc-duration-slow`, `--tc-duration-slowest`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-bg-sunken`, `--tc-field-radius`, `--tc-field-shadow-focus`, `--tc-fill-default`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-lg-plus`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-icon-muted`, `--tc-kbd-bg`, `--tc-kbd-fg`, `--tc-kbd-font-size`, `--tc-kbd-font-weight`, `--tc-kbd-h`, `--tc-kbd-px`, `--tc-kbd-radius`, `--tc-kbd-shadow`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-radius-2xs`, `--tc-radius-lg`, `--tc-radius-sm`, `--tc-radius-xl`, `--tc-radius-xs`, `--tc-shadow-control`, `--tc-shadow-overlay`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-success-solid`, `--tc-surface-on-tray`, `--tc-surface-overlay`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tracking-caps`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent`, `--tc-accent-highlight`, `--tc-border-default`, `--tc-border-selected`, `--tc-border-strong`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-control-h-md`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-moderate`, `--tc-duration-slow`, `--tc-duration-slowest`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-bg-sunken`, `--tc-field-radius`, `--tc-field-shadow-focus`, `--tc-fill-default`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-icon-muted`, `--tc-kbd-bg`, `--tc-kbd-fg`, `--tc-kbd-font-size`, `--tc-kbd-font-weight`, `--tc-kbd-h`, `--tc-kbd-px`, `--tc-kbd-radius`, `--tc-kbd-shadow`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-radius-2xs`, `--tc-radius-sm`, `--tc-radius-xl`, `--tc-radius-xs`, `--tc-shadow-control`, `--tc-shadow-overlay`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-success-solid`, `--tc-surface-overlay`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-strong`
 
 #### Functions
 
@@ -466,7 +464,7 @@ when results arrive the status region says how many (“5 results”), or the em
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -515,17 +513,16 @@ when results arrive the status region says how many (“5 results”), or the em
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 44.7 KB | 14.3 KB |
-| Lit · the library every element is built on, the parts it uses | 21.4 KB | – |
-| `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 38.4 KB | 13.7 KB |
+| Lit · the library every element is built on, the parts it uses | 18.0 KB | – |
+| `internal/popover` · Shared Trenchcoat code | 9.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **63.6 KB** | **20.5 KB** |
-| With Lit – the first component on a page | 86.0 KB | 27.8 KB |
+| **Added to a page that already has Lit** | **56.0 KB** | **19.4 KB** |
+| With Lit – the first component on a page | 75.0 KB | 25.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -533,15 +530,15 @@ when results arrive the status region says how many (“5 results”), or the em
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.8 ms** | the gallery demo's data, 214 DOM nodes – to layout, median of 7 |
+| First render | **1.7 ms** | the gallery demo's data, 214 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | one item of groups replaced |
-| First on the page | 21 ms | default properties; includes adding its CSS to the document |
-| 100 items | 7.1 ms | groups: first render, 1,384 nodes; update 1.2 ms |
-| 1,000 items | 6.8 ms | groups: first render, 1,384 nodes; update 1.1 ms |
+| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| 100 items | 6.9 ms | groups: first render, 1,384 nodes; update 1.0 ms |
+| 1,000 items | 6.3 ms | groups: first render, 1,384 nodes; update 1.1 ms |
 
-1,000 items of groups: 6.8 ms, 1,384 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of groups: 6.3 ms, 1,384 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (clean), 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

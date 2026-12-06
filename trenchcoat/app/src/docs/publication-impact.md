@@ -33,10 +33,9 @@ Peer / Reader / Sponsor and summed up as “2 positive · 1 mixed”.
 5. **Filter** `.ui-pubi__filter` – All / Peer / Reader / Sponsor
 6. **Quote** `.ui-pubi__quote` – kind, who and where, sentiment, the quote and its date
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray. Clean is one white card. Sections are divided by hairlines in both. The
-sparkline uses `--tc-pubi-ink` (by default `--tc-chart-1`).
+One white card. Sections are divided by hairlines. The sparkline uses `--tc-pubi-ink` (by default `--tc-chart-1`).
 
 ## Keyboard
 

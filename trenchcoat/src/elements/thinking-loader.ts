@@ -28,7 +28,7 @@ export { formatElapsed } from "./internal/pixel-mark";
  *   <tc-thinking-loader mark="pixels" pattern="orbit" label="Reading the audit log"></tc-thinking-loader>
  *
  * The host is the status (role="status", aria-live="polite"): it announces the first phase, then how it ended – not
- * every phase on its way, nor the ticking time (WCAG 4.1.3). Clean is one white chip with hairline shadows and a thin
+ * every phase on its way, nor the ticking time (WCAG 4.1.3). One white chip with hairline shadows and a thin
  * accent mark.
  */
 
@@ -364,48 +364,7 @@ export class TcThinkingLoader extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="tl"] {
-  /* the shimmer band over the label: brighter than --tc-shimmer, so it reads on light text in dark mode */
-  --tc-thinking-loader-shimmer: light-dark(rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.95));
-  --tc-thinking-loader-h: 34px;
-  --tc-thinking-loader-font: var(--tc-font-size-lg);
-  --tc-thinking-loader-lh: var(--tc-line-height-snug);
-  --tc-thinking-loader-icon: 15px;
-  --tc-thinking-loader-pixel-ink: var(--tc-text-primary);
-  --tc-thinking-loader-pixel-dot: 2px;
-  --tc-thinking-loader-pixel-gap: 1.25px;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--tc-space-2);
-  box-sizing: border-box;
-  height: var(--tc-thinking-loader-h);
-  padding: 0 var(--tc-space-4) 0 var(--tc-space-3);
-  border-radius: var(--tc-radius-full);
-  background: var(--tc-surface-raised);
-  box-shadow: inset 0 0 0 1px var(--tc-border-default), var(--tc-shadow-control);
-  color: var(--tc-text-muted);
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-thinking-loader-font);
-  font-weight: var(--tc-font-weight-regular);
-  line-height: var(--tc-line-height-none);
-  letter-spacing: var(--tc-tracking-normal);
-  vertical-align: middle;
-  -webkit-font-smoothing: antialiased;
-}
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="tl"][data-size="sm"] {
-  --tc-thinking-loader-h: 28px;
-  --tc-thinking-loader-font: var(--tc-font-size-md);
-  --tc-thinking-loader-lh: var(--tc-line-height-tight);
-  --tc-thinking-loader-icon: 13px;
-  gap: var(--tc-space-2);
-  padding: 0 var(--tc-space-3) 0 var(--tc-space-2-5);
-}
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="tl"][data-variant="plain"] {
-  padding: 0;
-  background: none;
-  box-shadow: none;
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="tl"] {
+[data-ui="tl"] {
   /* the shimmer band over the label: brighter than --tc-shimmer, so it reads on light text in dark mode */
   --tc-thinking-loader-shimmer: light-dark(rgba(255, 255, 255, 0.82), #ffffff);
   --tc-thinking-loader-h: 32px;
@@ -433,7 +392,7 @@ export class TcThinkingLoader extends TcElement {
   vertical-align: middle;
   -webkit-font-smoothing: antialiased;
 }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="tl"][data-size="sm"] {
+[data-ui="tl"][data-size="sm"] {
   --tc-thinking-loader-h: 26px;
   --tc-thinking-loader-font: var(--tc-font-size-sm);
   --tc-thinking-loader-lh: var(--tc-line-height-tight);
@@ -442,7 +401,7 @@ export class TcThinkingLoader extends TcElement {
   padding: 0 var(--tc-space-2) 0 var(--tc-space-1-5);
   border-radius: var(--tc-radius-sm);
 }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="tl"][data-variant="plain"] {
+[data-ui="tl"][data-variant="plain"] {
   height: auto;
   padding: 0;
   background: none;
@@ -463,31 +422,15 @@ export class TcThinkingLoader extends TcElement {
   overflow: visible;
   transition: opacity var(--tc-duration-moderate) var(--tc-ease-standard), transform var(--tc-duration-slower) var(--tc-ease-move);
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-tl__spinner line {
-  stroke: var(--tc-text-primary);
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  opacity: 0.18;
-  animation: ui-tl-ray var(--tc-duration-reveal) linear infinite;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-tl__check {
-  opacity: 0;
-  transform: scale(0.6);
-  fill: none;
-  stroke: var(--tc-text-primary);
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
 /* Thin rays in the accent blue – they fade one after another, so the spinner turns without rotating */
-:where([data-look="clean"], [data-look="clean"] *).ui-tl__spinner line {
+.ui-tl__spinner line {
   stroke: var(--tc-accent);
   stroke-width: 1.1;
   stroke-linecap: round;
   opacity: 0.2;
   animation: ui-tl-ray-clean var(--tc-duration-reveal) linear infinite;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-tl__check {
+.ui-tl__check {
   opacity: 0;
   transform: scale(0.6);
   fill: none;

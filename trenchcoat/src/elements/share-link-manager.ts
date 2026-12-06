@@ -14,7 +14,7 @@ import { copyText, formatDate } from "./internal/util";
  * and Revoke act on one link; revoking asks first and says how many opens it's had. A link with a password says so and
  * never shows it. A URL that isn't safe can't be opened or copied. Expiry needs `now`: the element doesn't read the clock.
  * It only shows and asks. The server decides whether a link still works.
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-share-link-manager .links=${links} .now=${now}></tc-share-link-manager>
  */
@@ -315,19 +315,13 @@ export class TcShareLinkManager extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="slm"] {
-  position: relative; display: block; box-sizing: border-box; width: 100%;
-  padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray);
-  container-type: inline-size; font-family: var(--tc-font-sans); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-normal); color: var(--tc-text-primary); text-align: left; -webkit-font-smoothing: antialiased;
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="slm"] {
+[data-ui="slm"] {
   position: relative; display: block; box-sizing: border-box; width: 100%;
   border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow);
   container-type: inline-size; font-family: var(--tc-font-sans); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-normal); color: var(--tc-text-primary); text-align: left; -webkit-font-smoothing: antialiased;
 }
 [data-ui="slm"] *, [data-ui="slm"] *::before, [data-ui="slm"] *::after { box-sizing: border-box; }
 [data-ui="slm"] :where(p) { margin: 0; }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="slm"] .ui-slm__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-slm__count { color: var(--tc-text-secondary); font-size: var(--tc-font-size-xs); font-variant-numeric: tabular-nums; }
 .ui-slm__list { display: grid; margin: 0; padding: 0; list-style: none; }
 .ui-slm__row { display: grid; gap: var(--tc-space-2); padding: var(--tc-space-3) var(--tc-space-4); }

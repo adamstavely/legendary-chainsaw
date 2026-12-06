@@ -1,7 +1,7 @@
 /*
  * <tc-review-queue> in real browsers: the item and its criteria as radio groups, the single-key shortcuts (and that
  * they stay out of the note), submitting with its check, the suggested verdict, J/K, skip, undo, the end screen,
- * the keys dialog, controlled use, the wrapper, axe in both looks and themes.
+ * the keys dialog, controlled use, the wrapper, axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -36,27 +36,25 @@ async function queue(extra: Partial<TcReviewQueue> = {}) {
 }
 
 describe("tc-review-queue", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the host is the root; progress, the item with its reference, a radio group per criterion`, async () => {
-      const el = await fixture<TcReviewQueue>(html`<tc-review-queue look=${look} .items=${ITEMS}></tc-review-queue>`);
-      expect(el.dataset.ui).toBe("rvq");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector(".tc-head__title")!.textContent).toBe("Review queue");
-      expect(text(el.querySelector(".ui-rvq__progress-text"))).toBe("0 of 3");
-      const bar = el.querySelector('[role="progressbar"]')!;
-      expect([bar.getAttribute("aria-valuenow"), bar.getAttribute("aria-valuemax")]).toEqual(["0", "3"]);
-      expect(text(el.querySelector(".ui-rvq__pos"))).toBe("Item 1 of 3");
-      expect(text(el.querySelector(".ui-rvq__source"))).toBe("Live chat · 12 Nov");
-      expect([...el.querySelectorAll(".ui-rvq__block")].map((b) => b.getAttribute("aria-label"))).toEqual(["Input", "Output", "Reference"]);
-      const groups = [...el.querySelectorAll(".ui-rvq__crits [role='radiogroup']")];
-      expect(groups.map((g) => document.getElementById(g.getAttribute("aria-labelledby")!)!.textContent)).toEqual(["Correct", "Grounded", "Helpful"]);
-      expect(radios(el, "correct").map((r) => text(r))).toEqual(["Pass", "Fail"]);
-      expect(radios(el, "helpful").map((r) => text(r))).toEqual(["1", "2", "3", "4", "5"]);
-      expect(radios(el, "helpful").map((r) => r.tabIndex)).toEqual([0, -1, -1, -1, -1]);
-      expect(card(el).getAttribute("role")).toBe("group");
-      expect(text(document.getElementById(card(el).getAttribute("aria-describedby")!))).toMatch(/^Shortcuts: P or F/);
-    });
-  }
+  test(`the host is the root; progress, the item with its reference, a radio group per criterion`, async () => {
+    const el = await fixture<TcReviewQueue>(html`<tc-review-queue .items=${ITEMS}></tc-review-queue>`);
+    expect(el.dataset.ui).toBe("rvq");
+    expect(el.dataset.tc).toBe("");
+    expect(el.querySelector(".tc-head__title")!.textContent).toBe("Review queue");
+    expect(text(el.querySelector(".ui-rvq__progress-text"))).toBe("0 of 3");
+    const bar = el.querySelector('[role="progressbar"]')!;
+    expect([bar.getAttribute("aria-valuenow"), bar.getAttribute("aria-valuemax")]).toEqual(["0", "3"]);
+    expect(text(el.querySelector(".ui-rvq__pos"))).toBe("Item 1 of 3");
+    expect(text(el.querySelector(".ui-rvq__source"))).toBe("Live chat · 12 Nov");
+    expect([...el.querySelectorAll(".ui-rvq__block")].map((b) => b.getAttribute("aria-label"))).toEqual(["Input", "Output", "Reference"]);
+    const groups = [...el.querySelectorAll(".ui-rvq__crits [role='radiogroup']")];
+    expect(groups.map((g) => document.getElementById(g.getAttribute("aria-labelledby")!)!.textContent)).toEqual(["Correct", "Grounded", "Helpful"]);
+    expect(radios(el, "correct").map((r) => text(r))).toEqual(["Pass", "Fail"]);
+    expect(radios(el, "helpful").map((r) => text(r))).toEqual(["1", "2", "3", "4", "5"]);
+    expect(radios(el, "helpful").map((r) => r.tabIndex)).toEqual([0, -1, -1, -1, -1]);
+    expect(card(el).getAttribute("role")).toBe("group");
+    expect(text(document.getElementById(card(el).getAttribute("aria-describedby")!))).toMatch(/^Shortcuts: P or F/);
+  });
 
   test("keys: P / F / digits grade the next criterion without a grade; the verdict is suggested; Enter submits and moves on", async () => {
     const el = await queue();
@@ -309,12 +307,12 @@ describe("tc-review-queue", () => {
     await act(async () => root.unmount());
   });
 
-  test("axe: no violations in either look or theme – mid-item with an error, narrow, done, and the keys dialog", async () => {
+  test("axe: no violations or theme – mid-item with an error, narrow, done, and the keys dialog", async () => {
     for (const theme of ["light", "dark"]) {
       const wrap = await fixture(html`<div data-tc-theme=${theme}>
         <div style="width: 720px"><tc-review-queue .items=${ITEMS} .results=${{ r2: { status: "skipped" } }}></tc-review-queue></div>
-        <div style="width: 360px"><tc-review-queue look="clean" .items=${ITEMS}></tc-review-queue></div>
-        <div style="width: 480px"><tc-review-queue look="clean" .items=${ITEMS.slice(0, 1)} .results=${{ r1: { status: "skipped" } }}></tc-review-queue></div>
+        <div style="width: 360px"><tc-review-queue .items=${ITEMS}></tc-review-queue></div>
+        <div style="width: 480px"><tc-review-queue .items=${ITEMS.slice(0, 1)} .results=${{ r1: { status: "skipped" } }}></tc-review-queue></div>
       </div>`);
       const first = wrap.querySelector<TcReviewQueue>("tc-review-queue")!;
       radios(first, "correct")[1].click();

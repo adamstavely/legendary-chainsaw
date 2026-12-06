@@ -37,10 +37,10 @@ workspace's name. Then follow the migration's steps, each with a mark and a word
 7. **Progress** `.ui-drg__progress` – the migration's steps, each with a mark and a word
 8. **Actions** `.ui-drg__actions` – Back, and Next or Start migration
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray. Clean is one white card with the header as its
-first row. The step marks' size is the component token `--tc-drg-step`, and the chosen card's ring is `--tc-drg-ring`.
+One white card with the header as its first row. The step marks' size is the component token `--tc-drg-step`, and the
+chosen card's ring is `--tc-drg-ring`.
 
 ## Keyboard
 

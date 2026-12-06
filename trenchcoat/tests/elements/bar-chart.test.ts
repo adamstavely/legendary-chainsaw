@@ -29,9 +29,9 @@ const RUNS = [
   { day: "Tue", instrument: "NovaSeq", runs: 10 },
   { day: "Tue", instrument: "MiSeq", runs: 10 },
 ];
-const make = (o: { look?: "standard" | "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
+const make = (o: { bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
   fixture<TcBarChart>(
-    html`<div style="width: 600px"><tc-bar-chart look=${o.look ?? "standard"} ?bare=${o.bare} ?still=${o.still} heading="Samples processed" .data=${o.data ?? LABS}></tc-bar-chart></div>`,
+    html`<div style="width: 600px"><tc-bar-chart ?bare=${o.bare} ?still=${o.still} heading="Samples processed" .data=${o.data ?? LABS}></tc-bar-chart></div>`,
   ).then((w) => w.querySelector("tc-bar-chart")!);
 const bars = (el: Element) => [...el.querySelectorAll<SVGPathElement>(".ui-brc__bar")];
 const values = (el: Element) => [...el.querySelectorAll(".tc-chart__value")].map((t) => t.textContent);
@@ -150,9 +150,9 @@ const POPS = [
   { label: "Climate", value: 291 },
   { label: "Neuro", value: 377 },
 ];
-const makePop = (o: { look?: "standard" | "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
+const makePop = (o: { bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
   fixture<TcBarChart>(
-    html`<div style="width: 600px"><tc-bar-chart mark="lollipop" orientation="horizontal" sort look=${o.look ?? "standard"} ?bare=${o.bare} ?still=${o.still} heading="GPU hours" .x=${"label"} .y=${"value"} .data=${o.data ?? POPS}></tc-bar-chart></div>`,
+    html`<div style="width: 600px"><tc-bar-chart mark="lollipop" orientation="horizontal" sort ?bare=${o.bare} ?still=${o.still} heading="GPU hours" .x=${"label"} .y=${"value"} .data=${o.data ?? POPS}></tc-bar-chart></div>`,
   ).then((w) => w.querySelector("tc-bar-chart")!);
 const dots = (el: Element) => [...el.querySelectorAll<SVGCircleElement>(".ui-brc__dot")];
 const stems = (el: Element) => [...el.querySelectorAll<SVGLineElement>(".ui-brc__stem")];

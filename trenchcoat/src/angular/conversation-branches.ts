@@ -47,13 +47,9 @@ export class ConversationBranches {
   @Input() set assistantName(v: TcConversationBranches["assistantName"]) {
     this.#el.assistantName = v;
   }
-  /** The caption line (Standard: on the tray, Clean: the card's last row); unset, it sums up the branches */
+  /** The caption line (the card's last row); unset, it sums up the branches */
   @Input() set caption(v: TcConversationBranches["caption"]) {
     this.#el.caption = v;
-  }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
-  @Input() set look(v: TcConversationBranches["look"]) {
-    this.#el.look = v;
   }
   /**
    * A branch was picked in a switcher, or a new branch was made ({ selected, messageId, index, count }: BranchSelectedChange). Cancelable: prevent it to control `selected`

@@ -9,7 +9,7 @@
 A row of icon buttons for a panel – one chosen, a tooltip on each, one tab stop, and an optional More menu.
 
 - **Element:** `<tc-icon-rail>`
-- **Size:** 6.5 KB gzip · 19.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 6.1 KB gzip · 17.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -50,10 +50,10 @@ A row of icon buttons at the top of a panel. One can be chosen, each has a toolt
 4. **Tooltip** `.ui-irl__tip` – the label, on hover and focus
 5. **Menu** `.ui-irl__menu` – the More menu's list of `.ui-irl__item`
 
-## Looks
+## Appearance
 
-Standard is a white card on the gray tray; Clean is one white card. `bare` drops both. When narrow the row wraps, and the
-buttons keep their size. A page can set `--tc-irl-size`, a button's size, and `--tc-irl-glyph`, its icon's.
+One white card; `bare` drops it. When narrow the row wraps, and the buttons keep their size. A page can set
+`--tc-irl-size`, a button's size, and `--tc-irl-glyph`, its icon's.
 
 ## Usage
 
@@ -173,7 +173,6 @@ export class IconRailExample {
 | `moreItems` | – | `IconRailMoreItem[]` | `[]` | The items of a final More menu; without them there's no More button |
 | `moreLabel` | `more-label` | `string` | `"More"` | Names the More button |
 | `bare` | `bare` | `boolean` | `false` | Drops the tray and shadow, for a rail that sits in something else's surface |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -186,15 +185,15 @@ export class IconRailExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-irl-size` | `var(--tc-control-h-sm)` | both |
-| `--tc-irl-glyph` | `var(--tc-space-4)` | both |
-| `--tc-irl-menu` | `var(--tc-space-16)` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-irl-size` | `var(--tc-control-h-sm)` |
+| `--tc-irl-glyph` | `var(--tc-space-4)` |
+| `--tc-irl-menu` | `var(--tc-space-16)` |
 
-#### Design tokens it reads (33)
+#### Design tokens it reads (29)
 
-`--tc-action-ghost-bg-hover`, `--tc-border-default`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-focus-outline`, `--tc-focus-ring-width`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-line-height-normal`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-shadow-overlay`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-16`, `--tc-space-2`, `--tc-space-4`, `--tc-surface-inverse`, `--tc-surface-on-tray`, `--tc-surface-overlay`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-surface-well`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-on-inverse`, `--tc-text-primary`, `--tc-tray-inset`, `--tc-tray-radius`, `--tc-z-dropdown`
+`--tc-action-ghost-bg-hover`, `--tc-border-default`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-focus-outline`, `--tc-focus-ring-width`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-line-height-normal`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-shadow-overlay`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-16`, `--tc-space-2`, `--tc-space-4`, `--tc-surface-inverse`, `--tc-surface-overlay`, `--tc-surface-raised`, `--tc-surface-well`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-on-inverse`, `--tc-text-primary`, `--tc-z-dropdown`
 
 ## Frameworks
 
@@ -379,7 +378,7 @@ a `menu` and whether it's open. The tooltip repeats the name, so it's hidden fro
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -403,7 +402,7 @@ a `menu` and whether it's open. The tooltip repeats the name, so it's hidden fro
 | color-mix() | 111 | 113 | 16.2 | 16.2 | tokens.css | Tints and washes mixed from the tokens. |
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit | Focus rings for keyboard users. |
 | translate, scale and rotate properties | 104 | 72 | 14.1 | 14.1 | itself | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 
 ### Progressive
 
@@ -422,16 +421,15 @@ a `menu` and whether it's open. The tooltip repeats the name, so it's hidden fro
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 10.9 KB | 4.1 KB |
-| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 10.5 KB | 4.0 KB |
+| Lit · the library every element is built on, the parts it uses | 15.4 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **19.2 KB** | **6.6 KB** |
-| With Lit – the first component on a page | 39.0 KB | 12.9 KB |
+| **Added to a page that already has Lit** | **17.3 KB** | **6.1 KB** |
+| With Lit – the first component on a page | 33.7 KB | 11.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -439,13 +437,13 @@ a `menu` and whether it's open. The tooltip repeats the name, so it's hidden fro
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.2 ms** | the gallery demo's data, 43 DOM nodes – to layout, median of 7 |
+| First render | **0.4 ms** | the gallery demo's data, 43 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | one item of items replaced |
-| First on the page | 4.1 ms | default properties; includes adding its CSS to the document |
-| 100 items | 8.2 ms | items: first render, 708 nodes; update 1.0 ms |
-| 1,000 items | 31 ms | items: first render, 7,008 nodes; update 6.5 ms |
+| First on the page | 1.8 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.4 ms | items: first render, 708 nodes; update 0.4 ms |
+| 1,000 items | 18 ms | items: first render, 7,008 nodes; update 5.0 ms |
 
-1,000 items of items: 31 ms, 7,008 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of items: 18 ms, 7,008 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

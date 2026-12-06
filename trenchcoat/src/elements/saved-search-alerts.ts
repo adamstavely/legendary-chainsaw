@@ -17,7 +17,7 @@ import { lucideLight as lucide } from "./internal/icons";
  *     and update `alerts` yourself to keep them on your server
  *   · Run now fires tc-run; the new-matches badge fires tc-open
  *   · times are relative to `now`, or to the element's own clock, read every minute
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-saved-search-alerts .alerts=${[{ id: "a1", name: "Coral grants", query: "coral bleaching grant", frequency: "daily", channels: ["email"] }]}></tc-saved-search-alerts>
  */
@@ -373,7 +373,7 @@ export class TcSavedSearchAlerts extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="clean"], [data-look="standard"] *, [data-look="clean"] *)[data-ui="ssa"] {
+[data-ui="ssa"] {
   position: relative;
   box-sizing: border-box;
   display: block;
@@ -386,11 +386,8 @@ export class TcSavedSearchAlerts extends TcElement {
   text-align: left;
   -webkit-font-smoothing: antialiased;
 }
-/* Standard: a gray tray holding a white card. Clean: one white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="ssa"] { padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ssa__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="ssa"] { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ssa__card { border-top: var(--tc-hairline) solid var(--tc-divider); }
+[data-ui="ssa"] { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+.ui-ssa__card { border-top: var(--tc-hairline) solid var(--tc-divider); }
 [data-ui="ssa"] *, [data-ui="ssa"] *::before, [data-ui="ssa"] *::after { box-sizing: border-box; }
 :where([data-ui="ssa"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 [data-ui="ssa"] :is(button, select, input):focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }

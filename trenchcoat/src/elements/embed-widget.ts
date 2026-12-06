@@ -20,7 +20,7 @@ import { initials } from "./internal/util";
  * for the site – the accent, the corner radius, the side, the greeting and the title – and the text on the accent is
  * dark or light, whichever reads better (embedAccentText). By default it sits in the page's flow; `floating` pins it
  * to the corner of the window, as on a real site.
- * Standard: the header on a gray tray above the white conversation card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  */
 
 export type EmbedPosition = "right" | "left";
@@ -280,7 +280,6 @@ export class TcEmbedWidget extends TcElement {
 
   protected override render() {
     const l = this.l;
-    const look = this.resolvedLook;
     const name = this.name;
     const panelId = `${this.uid}-panel`;
     const headId = `${this.uid}-head`;
@@ -343,7 +342,7 @@ export class TcEmbedWidget extends TcElement {
         ?hidden=${!this.open}
         @keydown=${this.onPanelKey}
       >
-        ${look === "clean" ? html`<div class="ui-emw__card">${head}${body}</div>` : html`${head}<div class="ui-emw__card">${body}</div>`}
+        ${html`<div class="ui-emw__card">${head}${body}</div>`}
       </div>
       <button
         type="button"
@@ -386,7 +385,7 @@ export class TcEmbedWidget extends TcElement {
 [data-ui="emw"] :is(button, a, .ui-emw__log):focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 [data-ui="emw"] p, [data-ui="emw"] h3, [data-ui="emw"] ol { margin: 0; padding: 0; }
 .ui-emw__icon { display: block; flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *) .ui-emw__icon { stroke-width: 1.75; }
+.ui-emw__icon { stroke-width: 1.75; }
 .ui-emw__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* ----- The panel ----- */
 .ui-emw__panel {
@@ -402,14 +401,12 @@ export class TcEmbedWidget extends TcElement {
 }
 .ui-emw__panel[hidden] { display: none; }
 [data-ui="emw"][floating] .ui-emw__panel { width: min(var(--tc-emw-w), calc(100vw - 2 * var(--tc-space-5))); height: min(var(--tc-emw-h), calc(100vh - var(--tc-control-h-lg) - 3 * var(--tc-space-5))); }
-:where([data-look="standard"], [data-look="standard"] *).ui-emw__panel { padding: var(--tc-tray-inset); background: var(--tc-surface-tray); }
-:where([data-look="clean"], [data-look="clean"] *).ui-emw__panel { background: var(--tc-surface-raised); }
+.ui-emw__panel { background: var(--tc-surface-raised); }
 .ui-emw__card { display: flex; flex: 1; flex-direction: column; min-height: 0; overflow: hidden; }
-:where([data-look="standard"], [data-look="standard"] *).ui-emw__card { border-radius: max(0px, calc(var(--tc-emw-radius) - var(--tc-tray-inset))); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-emw__body { display: flex; flex: 1; flex-direction: column; min-height: 0; }
 /* The header: the agent's picture, name and reply time, and Close */
 .ui-emw__head { display: flex; align-items: center; gap: var(--tc-space-2-5); padding: var(--tc-space-2) var(--tc-space-2) var(--tc-space-2-5) var(--tc-space-2); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-emw__head { padding: var(--tc-space-3) var(--tc-space-3) var(--tc-space-3) var(--tc-space-4); border-bottom: var(--tc-hairline) solid var(--tc-divider); }
+.ui-emw__head { padding: var(--tc-space-3) var(--tc-space-3) var(--tc-space-3) var(--tc-space-4); border-bottom: var(--tc-hairline) solid var(--tc-divider); }
 .ui-emw__avatar { display: grid; flex: none; place-items: center; width: var(--tc-avatar-md); height: var(--tc-avatar-md); border-radius: var(--tc-radius-full); background: var(--tc-emw-accent); color: var(--tc-emw-on-accent); font-size: var(--tc-avatar-font-size); font-weight: var(--tc-avatar-font-weight); object-fit: cover; }
 .ui-emw__who { flex: 1; min-width: 0; }
 .ui-emw__name { overflow: hidden; font-size: var(--tc-font-size-md); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-tight); white-space: nowrap; text-overflow: ellipsis; }

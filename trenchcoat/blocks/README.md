@@ -1,11 +1,11 @@
 # Trenchcoat – blocks
 
 Every block is a Lit element – `tc-<slug>` in `src/elements/<slug>.ts` – so it works in any framework: React, Vue, Angular
-(`@adamstavely/trenchcoat/angular`), Svelte or plain HTML, with the same docs, events and both looks as the components.
+(`@adamstavely/trenchcoat/angular`), Svelte or plain HTML, with the same docs, events as the components.
 Each file here is the block's thin React wrapper over that element: install `@adamstavely/trenchcoat`, then copy the file into your
 project, e.g. `components/ui/`, or import the element's wrapper from `@adamstavely/trenchcoat/react` directly.
 Every block takes `className`, other DOM props and a `ref` (now the `tc-<slug>` element) on its root; state a parent may
-want follows `x` / `defaultX` / `onXChange`. Blocks follow the nearest `LookProvider`, or take a `look` prop.
+want follows `x` / `defaultX` / `onXChange`.
 
 - **AI Side Pane** (`ai-side-pane.tsx`) – An assistant docked beside a page with a chat about what's on it – resizable, collapses to a rail, opens with ⌘. and becomes a sheet on narrow screens; model, settings, prompts and page context in the composer (uses `chat-composer`, `ai-answer`, `claim-answer`, `message-actions`, `prompt-starters`, `chat-history`, `reflection-gate`, `button`)
 - **AI Workspace** (`ai-workspace.tsx`) – Complete assistant app – sidebar, welcome, streaming chat and projects, built on the Chat Composer (uses `chat-composer`, `button`)

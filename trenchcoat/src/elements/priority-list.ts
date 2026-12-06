@@ -19,7 +19,7 @@ import "./sparkline";
  *   · a row with no `priority` shows its `badge`, a short code, in a neutral badge; `grouped` puts such rows last
  *   · columns fold away as the element narrows, so the name keeps at least 140px: the momentum line first, then the
  *     work count, then the figures and the open pill, then the momentum's change and the coverage bar
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-priority-list .items=${[{ id: "t1", name: "Neuromorphic Computing", priority: 1, health: "at-risk", coverage: 0.42 }]}></tc-priority-list>
  */
@@ -366,26 +366,8 @@ export class TcPriorityList extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="prl"] {
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  /* The frame reaches past the edge with columns hidden (see .ui-prl__frame); nothing shows there */
-  overflow-x: clip;
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="prl"] {
+/* One quiet white card */
+[data-ui="prl"] {
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -417,7 +399,6 @@ export class TcPriorityList extends TcElement {
 :where([data-ui="prl"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 [data-ui="prl"] button:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-prl__sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-prl__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 /* ----- The health filters, in the header ----- */
 .ui-prl__filters { display: flex; flex-wrap: wrap; gap: var(--tc-space-1-5); }
 .ui-prl__filter { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); height: var(--tc-control-h-sm); padding: 0 var(--tc-space-2-5) !important; border-radius: var(--tc-radius-full); background: var(--tc-surface-control) !important; box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); font-size: var(--tc-font-size-sm); color: var(--tc-text-secondary); white-space: nowrap; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard); }
@@ -431,7 +412,7 @@ export class TcPriorityList extends TcElement {
 .ui-prl__dot[data-health="on-track"] { background: var(--tc-status-success-fg); }
 /* ----- The column headings ----- */
 .ui-prl__columns { display: grid; grid-template-columns: var(--tc-prl-lead) var(--tc-prl-cols); align-items: end; gap: var(--tc-space-3); padding: var(--tc-space-3) var(--tc-space-4) var(--tc-space-2); border-bottom: var(--tc-hairline) solid var(--tc-divider); font-size: var(--tc-caption-font-size); font-weight: var(--tc-caption-font-weight); line-height: var(--tc-line-height-tight); letter-spacing: var(--tc-caption-tracking); text-transform: var(--tc-caption-transform); color: var(--tc-caption-color); }
-:where([data-look="clean"], [data-look="clean"] *).ui-prl__columns { padding-top: var(--tc-space-1); }
+.ui-prl__columns { padding-top: var(--tc-space-1); }
 .ui-prl__col { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ui-prl__col--name { grid-column: 1 / 3; }
 .ui-prl__col--open, .ui-prl__col--work, .ui-prl__col--fig { text-align: right; }

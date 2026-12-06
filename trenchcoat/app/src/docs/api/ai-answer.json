@@ -174,14 +174,6 @@
      "readonly": false
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -264,26 +256,13 @@
    "cssProperties": [
     {
      "name": "--tc-ai-answer-shimmer",
-     "value": "light-dark(rgba(255, 255, 255, 0.82), #ffffff)",
-     "looks": [
-      "standard",
-      "clean"
-     ]
-    },
-    {
-     "name": "--tc-ai-answer-source-ring-lit",
-     "value": "light-dark(#cfcfd3, #4a4a50)",
-     "looks": [
-      "standard"
-     ]
+     "value": "light-dark(rgba(255, 255, 255, 0.82), #ffffff)"
     }
    ],
    "tokens": [
     "--tc-accent",
     "--tc-accent-highlight",
     "--tc-accent-text",
-    "--tc-action-ghost-bg-hover",
-    "--tc-action-ghost-fg",
     "--tc-action-primary-bg",
     "--tc-action-primary-bg-hover",
     "--tc-action-primary-fg",
@@ -291,8 +270,6 @@
     "--tc-action-secondary-fg",
     "--tc-action-secondary-shadow",
     "--tc-action-secondary-shadow-hover",
-    "--tc-ai-answer-mark-edge",
-    "--tc-ai-answer-mark-eye-shade",
     "--tc-border-default",
     "--tc-border-selected",
     "--tc-caption-color",
@@ -322,7 +299,6 @@
     "--tc-ease-move",
     "--tc-ease-standard",
     "--tc-fill-default",
-    "--tc-fill-hover",
     "--tc-fill-selected",
     "--tc-fill-strong",
     "--tc-fill-subtle",
@@ -331,14 +307,10 @@
     "--tc-focus-ring-width",
     "--tc-font-sans",
     "--tc-font-size-2xs",
-    "--tc-font-size-lg",
-    "--tc-font-size-lg-plus",
     "--tc-font-size-md",
     "--tc-font-size-sm",
-    "--tc-font-size-xs",
     "--tc-font-weight-medium",
     "--tc-font-weight-regular",
-    "--tc-font-weight-semibold",
     "--tc-hairline",
     "--tc-icon-muted",
     "--tc-line-height-normal",
@@ -354,8 +326,6 @@
     "--tc-pill-radius",
     "--tc-radius-2xs",
     "--tc-radius-md",
-    "--tc-radius-sm",
-    "--tc-radius-xl",
     "--tc-radius-xs",
     "--tc-shadow-raised",
     "--tc-shadow-raised-hover",
@@ -369,19 +339,13 @@
     "--tc-space-4",
     "--tc-space-4-5",
     "--tc-space-5",
-    "--tc-space-6",
-    "--tc-surface-inverse",
     "--tc-surface-raised",
-    "--tc-surface-sunken",
     "--tc-text-disabled",
     "--tc-text-muted",
-    "--tc-text-on-inverse",
     "--tc-text-primary",
     "--tc-text-secondary",
     "--tc-text-strong",
     "--tc-tracking-caps",
-    "--tc-tray-inset",
-    "--tc-tray-radius",
     "--tc-z-dropdown"
    ]
   }
@@ -688,7 +652,6 @@
     "why": "Every colour token is a light / dark pair; without it no colour token resolves.",
     "via": [
      "itself",
-     "internal/answer-passage",
      "tokens.css"
     ]
    },
@@ -974,7 +937,7 @@
   "frames": [
    "requestAnimationFrame, cancelled"
   ],
-  "animations": 11,
+  "animations": 8,
   "observers": [
    "ResizeObserver",
    "ResizeObserver (message-actions)",
@@ -1010,7 +973,7 @@
   "windowed": false
  },
  "size": {
-  "min": 167781,
-  "gzip": 40442
+  "min": 128483,
+  "gzip": 35367
  }
 }

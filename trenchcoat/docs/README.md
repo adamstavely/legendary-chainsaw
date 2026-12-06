@@ -4,7 +4,7 @@
 
 A UI kit for AI-native products. Components, illustrations and motion are moving to Lit web components that any framework can use, packaged with one stylesheet, `tokens.css`. Blocks are single React files you can copy.
 
-- [Components](components/README.md): 365
+- [Components](components/README.md): 364
 - [Blocks](blocks/README.md): 17
 - [Illustrations](illustrations/README.md): 32
 - [Motion](motion/README.md): 29
@@ -17,7 +17,7 @@ Motion → Components → Blocks, + Illustrations
 
 ### [Components](components/README.md)
 
-365 items · 365 files
+364 items · 364 files
 
 **Interactive building blocks for AI-native products**
 
@@ -55,23 +55,6 @@ Text and number effects, backgrounds, loaders and tilt – small wrappers that a
 
 Attention Pulse · Badge Pop · Banner Stack · Blur Crossfade · Collapse …
 
-## Standard and Clean
-
-Every component comes in two styles, picked with its `look` prop: `"standard"` or `"clean"` (the default). They are two design languages, not two weights of one theme: pick one per product. Props and behaviour are the same. Blocks built on the elements follow the nearest look provider, so they come in both; other Blocks, Illustrations and Motion come in a single style.
-
-|  | Standard | Clean |
-| --- | --- | --- |
-| Feel | Tactile and branded – solid outlines, gradient fills on dark buttons, a subtle shine | Flat and quiet, in the style of Linear or Vercel – hairline shadows instead of borders |
-| Surfaces | Cards often sit in a gray tray | One white card, 0.5px dividers |
-| Colour | Solid greys and solid accents (e.g. bright red for destructive) | Translucent greys and soft tints (e.g. an 8% red fill) |
-| Icons | 1.5–1.6px strokes | 1.1–1.25px strokes |
-
-- **API:** Same props and behaviour. A few clean files go further: Decision Tree adds follow-up questions, Combobox and Filter Menu fold extra chips into “+N”.
-- **Theming:** Both read the shared `--tc-` design tokens: override one (e.g. `--tc-accent`) to theme every component, or a component token (e.g. `--tc-button-radius`) for one. Each style carries its own values as fallbacks.
-- **Mixing:** Each style has its own CSS class prefix, so both can appear on one page without clashing.
-
-See the difference live in the gallery: [Button](components/button.md), [Change Summary](components/change-summary.md) and [Segmented Control](components/segmented-control.md).
-
 ## Using a file
 
 1. Components need `tokens/tokens.css` on the page – it holds every value they use. While they're ported to Lit, copy `src/components/<name>.tsx` together with `src/internal/`.
@@ -83,7 +66,6 @@ See the difference live in the gallery: [Button](components/button.md), [Change 
 ## Foundations
 
 - [Getting started](foundations/getting-started.md)
-- [Looks](foundations/looks.md)
 - [Themes](foundations/themes.md)
 - [Tokens](foundations/tokens.md)
 - [Patterns](foundations/patterns.md)

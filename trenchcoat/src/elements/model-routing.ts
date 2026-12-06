@@ -28,8 +28,7 @@ import { dollars } from "./internal/format";
  * page raises them, and jump under reduced motion.
  *
  * Every change to the rules or the chain fires a cancelable tc-value-change ({ value }) – call preventDefault() to
- * control `value`. Standard is a white card on a gray tray, the rules on a numbered rail with filled target chips.
- * Clean is one white card with hairline dividers, outlined target chips and quieter numbers.
+ * control `value`. One white card with hairline dividers, outlined target chips and quieter numbers.
  */
 
 /** What a target is: a model or deployment (the default), an agent, or a person */
@@ -705,7 +704,6 @@ export class TcModelRouting extends TcElement {
   }
 
   protected override render() {
-    const clean = this.resolvedLook === "clean";
     const ids = new Set([...this.value.rules.map((r) => r.target), ...this.value.fallbacks]);
     const reported = [...ids].map((id) => this.health[id]).filter(Boolean);
     const open = reported.filter((h) => h.breaker === "open" || h.status === "down").length;
@@ -718,7 +716,7 @@ export class TcModelRouting extends TcElement {
           ? html`<span class="ui-mrt__pill" data-tone="warning">${shaky === 1 ? "1 target degraded" : `${shaky} targets degraded`}</span>`
           : html`<span class="ui-mrt__pill" data-tone="success">All targets healthy</span>`;
     const rules = this.value.rules.length;
-    // The header (.tc-head): on the tray above the card in Standard, the card's first row in Clean
+    // The header (.tc-head): the card's first row
     const head = cardHead({
       icon: routeIcon,
       title: this.heading,
@@ -742,7 +740,7 @@ export class TcModelRouting extends TcElement {
       </div>
       ${this.renderTraffic()} ${this.renderTest()}
     `;
-    return html`<span class="ui-mrt__sr" role="status">${this.announcement}</span>${head}${clean ? body : html`<div class="ui-mrt__card">${body}</div>`}`;
+    return html`<span class="ui-mrt__sr" role="status">${this.announcement}</span>${head}${body}`;
   }
 
   static override css = /* css */ `
@@ -767,15 +765,12 @@ export class TcModelRouting extends TcElement {
 :where([data-ui="mrt"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 [data-ui="mrt"] button:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 [data-ui="mrt"] button:disabled, [data-ui="mrt"] button[aria-disabled="true"] { cursor: not-allowed; opacity: 0.55; }
-/* Standard: a gray tray around a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="mrt"] { padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); }
-.ui-mrt__card { display: flow-root; padding-top: var(--tc-space-2); border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-/* Clean: one white card with hairline shadows */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="mrt"] { border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+/* One white card with hairline shadows */
+[data-ui="mrt"] { border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
 .ui-mrt__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ui-mrt__icon { flex: none; width: 14px; height: 14px; stroke-width: 1.75; }
 .ui-mrt__arrow { flex: none; width: 14px; height: 14px; stroke-width: 1.75; color: var(--tc-icon-muted); }
-:where([data-look="clean"], [data-look="clean"] *) :is(.ui-mrt__icon, .ui-mrt__arrow) { stroke-width: 1.5; }
+:is(.ui-mrt__icon, .ui-mrt__arrow) { stroke-width: 1.5; }
 
 /* ---------- In the header: the regions, and the health pill at its right ---------- */
 .ui-mrt__residency { color: var(--tc-text-secondary); }
@@ -803,8 +798,7 @@ export class TcModelRouting extends TcElement {
   border-radius: var(--tc-radius-lg);
   transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard), opacity var(--tc-duration-fast) var(--tc-ease-standard);
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-mrt__rule { background: var(--tc-fill-subtle); }
-:where([data-look="clean"], [data-look="clean"] *).ui-mrt__rule { border-radius: var(--tc-radius-md); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
+.ui-mrt__rule { border-radius: var(--tc-radius-md); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
 .ui-mrt__rule[data-matched] { box-shadow: inset 0 0 0 1px var(--tc-border-selected); background: var(--tc-accent-subtle); }
 .ui-mrt__rule[data-drop="dragging"], .ui-mrt__link[data-drop="dragging"] { opacity: 0.5; }
 .ui-mrt__rule[data-drop="before"]::before, .ui-mrt__rule[data-drop="after"]::after { content: ""; position: absolute; left: 0; right: 0; height: 2px; border-radius: var(--tc-radius-full); background: var(--tc-accent); }
@@ -814,8 +808,7 @@ export class TcModelRouting extends TcElement {
 .ui-mrt__handle:hover { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-secondary); }
 .ui-mrt__handle:active { cursor: grabbing; }
 .ui-mrt__num { position: relative; z-index: 1; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font-size: var(--tc-font-size-xs); font-weight: var(--tc-font-weight-medium); font-variant-numeric: tabular-nums; }
-:where([data-look="standard"], [data-look="standard"] *).ui-mrt__num { background: var(--tc-surface-inverse); color: var(--tc-text-on-inverse); }
-:where([data-look="clean"], [data-look="clean"] *).ui-mrt__num { box-shadow: inset 0 0 0 1px var(--tc-border-control); color: var(--tc-text-secondary); }
+.ui-mrt__num { box-shadow: inset 0 0 0 1px var(--tc-border-control); color: var(--tc-text-secondary); }
 /* The rail: a line through every step's node; it lights up along the tested route, one step after another */
 .ui-mrt__rail { grid-area: rail; position: relative; display: grid; place-items: center; align-self: stretch; width: 22px; }
 .ui-mrt__rail::before, .ui-mrt__rail::after { content: ""; position: absolute; left: 50%; width: 2px; transform: translateX(-50%); background: var(--tc-border-default); transition: background-color var(--tc-duration-base) var(--tc-ease-standard); transition-delay: calc(var(--step, 0) * var(--tc-duration-fast)); }
@@ -844,7 +837,7 @@ export class TcModelRouting extends TcElement {
 .ui-mrt__tag { color: var(--tc-text-muted); font-size: var(--tc-font-size-xs); font-weight: var(--tc-font-weight-regular); }
 .ui-mrt__when { grid-area: when; display: grid; gap: var(--tc-space-0-5); min-width: 0; }
 .ui-mrt__rule-name { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-1-5); color: var(--tc-text-primary); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-snug); }
-:where([data-look="clean"], [data-look="clean"] *).ui-mrt__rule-name { font-weight: var(--tc-font-weight-regular); }
+.ui-mrt__rule-name { font-weight: var(--tc-font-weight-regular); }
 .ui-mrt__conds { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--tc-space-1); color: var(--tc-text-secondary); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); }
 .ui-mrt__kw { color: var(--tc-text-muted); }
 .ui-mrt__cond { padding: 0 var(--tc-space-1); border-radius: var(--tc-radius-xs); background: var(--tc-surface-raised); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); color: var(--tc-text-primary); overflow-wrap: anywhere; }
@@ -854,7 +847,7 @@ export class TcModelRouting extends TcElement {
 .ui-mrt__remove:hover { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary); }
 /* A target: name, region, health and breaker */
 .ui-mrt__target { display: grid; gap: var(--tc-space-0-5); min-width: 0; padding: var(--tc-space-1-5) var(--tc-space-2-5); border-radius: var(--tc-radius-md); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); }
-:where([data-look="clean"], [data-look="clean"] *).ui-mrt__target { box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-strong); }
+.ui-mrt__target { box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-strong); }
 .ui-mrt__target[data-chosen] { box-shadow: inset 0 0 0 2px var(--tc-accent); }
 .ui-mrt__target[data-skipped] .ui-mrt__target-name { text-decoration: line-through; text-decoration-color: var(--tc-text-muted); }
 .ui-mrt__target-main { display: flex; align-items: center; gap: var(--tc-space-1-5); min-width: 0; }
@@ -908,13 +901,13 @@ export class TcModelRouting extends TcElement {
 
 /* A target's kind: an agent's or a person's mark before the name, and the kind in words after it */
 .ui-mrt__kind-icon { flex: none; width: 13px; height: 13px; stroke-width: 1.75; color: var(--tc-text-secondary); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-mrt__kind-icon { stroke-width: 1.5; }
+.ui-mrt__kind-icon { stroke-width: 1.5; }
 .ui-mrt__kind { flex: none; padding: 0 var(--tc-space-1); border-radius: var(--tc-radius-xs); background: var(--tc-fill-default); color: var(--tc-text-secondary); font-size: var(--tc-font-size-xs); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-snug); }
 .ui-mrt__target[data-kind="agent"] .ui-mrt__kind { background: var(--tc-accent-subtle); color: var(--tc-accent-text); }
 
 /* ---------- The escalation path: its own branch under the route, drawn dashed ---------- */
 .ui-mrt__escalation { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--tc-space-2-5); margin-top: var(--tc-space-1); padding: var(--tc-space-2) var(--tc-space-2) var(--tc-space-2) var(--tc-space-1); border: max(1px, var(--tc-hairline)) dashed var(--tc-border-control-hover); border-radius: var(--tc-radius-lg); transition: background-color var(--tc-duration-base) var(--tc-ease-standard), border-color var(--tc-duration-base) var(--tc-ease-standard); }
-:where([data-look="clean"], [data-look="clean"] *).ui-mrt__escalation { border-radius: var(--tc-radius-md); }
+.ui-mrt__escalation { border-radius: var(--tc-radius-md); }
 .ui-mrt__escalation[data-path="hit"] { border-color: var(--tc-accent); background: var(--tc-accent-subtle); }
 .ui-mrt__esc-mark { display: grid; place-items: start center; width: 22px; padding-top: var(--tc-space-0-5); color: var(--tc-icon-muted); }
 .ui-mrt__escalation[data-path="hit"] .ui-mrt__esc-mark { color: var(--tc-accent-text); }
@@ -948,7 +941,7 @@ export class TcModelRouting extends TcElement {
 .ui-mrt__result:empty { display: none; }
 .ui-mrt__pending { color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); }
 .ui-mrt__answer { display: grid; gap: var(--tc-space-1-5); margin-top: var(--tc-space-1); padding: var(--tc-space-3) var(--tc-space-3-5); border-radius: var(--tc-radius-lg); background: var(--tc-fill-subtle); animation: ui-mrt-in var(--tc-duration-moderate) var(--tc-ease-move) both; }
-:where([data-look="clean"], [data-look="clean"] *).ui-mrt__answer { border-radius: var(--tc-radius-md); background: var(--tc-accent-subtle); }
+.ui-mrt__answer { border-radius: var(--tc-radius-md); background: var(--tc-accent-subtle); }
 .ui-mrt__answer[data-state="none"] { background: var(--tc-status-danger-bg); }
 .ui-mrt__verdict { color: var(--tc-text-primary); line-height: var(--tc-line-height-snug); }
 .ui-mrt__verdict strong { font-weight: var(--tc-font-weight-semibold); }

@@ -16,7 +16,7 @@ import { cardHead } from "./internal/card-head";
  *   · each chip group is one tab stop: ← / → move, Enter or Space toggle
  *   · "Started" is relative ("4 min ago") when `now` is given, and a date and time otherwise – it keeps no clock
  *   · narrow, steps, tokens and user are left out
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-run-log .runs=${[{ id: "r1", status: "failed", agent: "Invoice matcher", trigger: "Webhook", startedAt: 1762412400000, error: "Timed out" }]}></tc-run-log>
  */
@@ -536,17 +536,7 @@ export class TcRunLog extends TcElement {
   --tc-runl-icon: 14px;
 }
 [data-ui="runl"] *, [data-ui="runl"] *::before, [data-ui="runl"] *::after { box-sizing: border-box; }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="runl"] {
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-}
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="runl"] .ui-runl__card {
-  border-radius: var(--tc-card-radius);
-  background: var(--tc-surface-on-tray);
-  box-shadow: var(--tc-card-shadow);
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="runl"] {
+[data-ui="runl"] {
   border-radius: var(--tc-card-radius);
   background: var(--tc-surface-raised);
   box-shadow: var(--tc-card-shadow);

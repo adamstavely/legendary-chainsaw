@@ -41,12 +41,12 @@ print tool's colour management.
 8. **Error** `.ui-clp__error` – what's wrong with what was typed
 9. **Swatches** `.ui-clp__swatches` – one `.ui-clp__swatch` per colour, the picked one ticked
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it. Clean is one white card with the header
-as its first row. The picker is at most `--tc-clp-max-w` (360 px) wide; below 300 px the square gets shorter and the
-fields wrap two to a row. Component tokens: `--tc-clp-area-h` (the square's height), `--tc-clp-thumb`,
-`--tc-clp-track-h`, `--tc-clp-chip` and `--tc-clp-check` (the checkerboard behind see-through colours).
+One white card with the header as its first row. The picker is at most `--tc-clp-max-w` (360 px) wide; below 300 px
+the square gets shorter and the fields wrap two to a row. Component tokens: `--tc-clp-area-h` (the square's height),
+`--tc-clp-thumb`, `--tc-clp-track-h`, `--tc-clp-chip` and `--tc-clp-check` (the checkerboard behind see-through
+colours).
 
 ## Keyboard
 

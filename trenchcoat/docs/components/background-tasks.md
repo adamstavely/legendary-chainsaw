@@ -9,7 +9,7 @@
 Your long-running jobs at a glance – a header indicator with overall progress, and a panel of running, queued, done and failed tasks with cancel, retry and open
 
 - **Element:** `<tc-background-tasks>`
-- **Size:** 18.2 KB gzip · 60.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 17.8 KB gzip · 57.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -83,12 +83,11 @@ list is showing.
 8. **Bell** `.ui-bgt__bell` – notify me when this task finishes (`notifiable`); highlighted while it's on
 9. **Channels** `.ui-bgt__channels` – how to be told, with `notifyChannels`
 
-## Looks
+## Appearance
 
-Standard sets the panel's header on the gray tray, the list on a white card and Clear finished on the tray below it;
-its progress ring and bars are ink. Clean is one white card with the header as its first row, section labels as
-small capitals, quieter task labels, accent-coloured bars and thinner icons. Opened from the indicator, both looks
-use the menu surface with a plain title row, since a popover carries no card header.
+One white card with the header as its first row, section labels as small capitals, quiet task labels, accent-coloured
+bars and thin icons. Opened from the indicator, it uses the menu surface with a plain title row, since a popover
+carries no card header.
 
 ## Usage
 
@@ -211,7 +210,6 @@ export class BackgroundTasksExample {
 | `notifyVia` | – | `Record<string, string[]>` | `{}` | The channels chosen for each watched task, with `notifyChannels` |
 | `now` | `now` | `number \| undefined` | `undefined` | The time now, epoch ms, for tasks with `started`; unset, the element keeps its own clock while the list shows |
 | `pausable` | `pausable` | `boolean` | `false` | Offer Pause on running tasks (paused ones always offer Resume) |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -231,13 +229,13 @@ export class BackgroundTasksExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-background-tasks-max-height` | `none` | not set – this fallback applies |
+| Custom property | Value |
+| --- | --- |
+| `--tc-background-tasks-max-height` | `none` – not set; this fallback applies |
 
-#### Design tokens it reads (80)
+#### Design tokens it reads (75)
 
-`--tc-accent-solid`, `--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-border-default`, `--tc-border-subtle`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-md`, `--tc-duration-fast`, `--tc-duration-shimmer`, `--tc-duration-slowest`, `--tc-ease-in-out`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-menu-item-hover`, `--tc-menu-item-radius`, `--tc-meter-fill`, `--tc-meter-h`, `--tc-meter-radius`, `--tc-meter-track`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-full`, `--tc-radius-md`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-surface-inverse`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-surface-well`, `--tc-text-muted`, `--tc-text-on-accent`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-title-color`, `--tc-title-font-size`, `--tc-title-font-weight`, `--tc-title-line-height`, `--tc-title-tracking`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent-solid`, `--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-border-default`, `--tc-border-subtle`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-md`, `--tc-duration-fast`, `--tc-duration-shimmer`, `--tc-duration-slowest`, `--tc-ease-in-out`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-menu-item-hover`, `--tc-menu-item-radius`, `--tc-meter-fill`, `--tc-meter-h`, `--tc-meter-radius`, `--tc-meter-track`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-full`, `--tc-radius-md`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-surface-raised`, `--tc-surface-well`, `--tc-text-muted`, `--tc-text-on-accent`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-title-color`, `--tc-title-font-size`, `--tc-title-font-weight`, `--tc-title-line-height`, `--tc-title-tracking`
 
 ## Frameworks
 
@@ -469,7 +467,7 @@ A bell is a toggle button (`aria-pressed`) named “Notify me when <task> finish
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -518,21 +516,20 @@ A bell is a toggle button (`aria-pressed`) named “Notify me when <task> finish
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 30.0 KB | 9.5 KB |
-| Lit · the library every element is built on, the parts it uses | 22.0 KB | – |
-| `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
+| **This component alone** | 28.7 KB | 9.4 KB |
+| Lit · the library every element is built on, the parts it uses | 18.6 KB | – |
+| `internal/popover` · Shared Trenchcoat code | 9.2 KB | – |
 | `internal/agent-task` · Shared Trenchcoat code | 7.2 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 3.3 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/task-notify` · Shared Trenchcoat code | 1.6 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.0 KB | – |
-| **Added to a page that already has Lit** | **60.3 KB** | **18.4 KB** |
-| With Lit – the first component on a page | 83.3 KB | 25.9 KB |
+| **Added to a page that already has Lit** | **57.7 KB** | **17.8 KB** |
+| With Lit – the first component on a page | 77.2 KB | 24.5 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -541,11 +538,11 @@ A bell is a toggle button (`aria-pressed`) named “Notify me when <task> finish
 | Measure | Time | Details |
 | --- | --- | --- |
 | First render | **0.5 ms** | the gallery demo's data, 10 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of tasks replaced |
-| First on the page | 7.3 ms | default properties; includes adding its CSS to the document |
-| 10,000 items | 4.5 ms | tasks: first render, 10 nodes; update 2.1 ms |
+| Typical update | **0.1 ms** | one item of tasks replaced |
+| First on the page | 5.9 ms | default properties; includes adding its CSS to the document |
+| 10,000 items | 4.7 ms | tasks: first render, 10 nodes; update 2.3 ms |
 
-Windowed: 10,000 items of tasks render 10 nodes in 4.5 ms – only the rows near the viewport are in the page.
+Windowed: 10,000 items of tasks render 10 nodes in 4.7 ms – only the rows near the viewport are in the page.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

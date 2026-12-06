@@ -1,6 +1,6 @@
 /*
  * <tc-ai-search> in real browsers: the combobox and its suggestions, submitting, AI mode's prompt and examples, the
- * contents switch, scope chips, Clear, the hotkey, controlled use, the React wrapper and axe in both looks and both
+ * contents switch, scope chips, Clear, the hotkey, controlled use, the React wrapper and axe and both
  * themes.
  */
 import { html } from "lit";
@@ -37,34 +37,32 @@ const type = (input: HTMLInputElement | HTMLTextAreaElement, text: string) => {
   input.dispatchEvent(new Event("input", { bubbles: true }));
 };
 const options = (el: Element) => [...el.querySelectorAll<HTMLElement>('[role="option"]')];
-const make = (look: "standard" | "clean" = "standard") =>
-  fixture<TcAiSearch>(html`<tc-ai-search look=${look} .suggestions=${SUGGESTIONS} .scopes=${SCOPES} .examples=${EXAMPLES}></tc-ai-search>`);
+const make = () =>
+  fixture<TcAiSearch>(html`<tc-ai-search .suggestions=${SUGGESTIONS} .scopes=${SCOPES} .examples=${EXAMPLES}></tc-ai-search>`);
 
 describe("tc-ai-search", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: a combobox with scope chips, the AI mode switch, the contents checkbox and the hotkey hint`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("aisr");
-      expect(el.dataset.look).toBe(look);
-      const input = field(el);
-      expect(input.getAttribute("role")).toBe("combobox");
-      expect(input.getAttribute("aria-expanded")).toBe("false");
-      expect(input.getAttribute("aria-label")).toBe("Search");
-      expect([...el.querySelectorAll(".ui-aisr__scope")].map((s) => s.textContent!.trim())).toEqual(["Files", "Case 22-1187"]);
-      // The shared <tc-switch> and <tc-checkbox>
-      const sw = el.querySelector<HTMLInputElement>('.ui-aisr__switch [role="switch"]')!;
-      expect(sw.checked).toBe(false);
-      expect(el.querySelector(".ui-aisr__switch")!.textContent!.trim()).toBe("AI mode");
-      expect(el.querySelector(".ui-aisr__check")!.textContent!.trim()).toBe("Search within file contents");
-      expect(el.querySelectorAll(".ui-aisr__keys kbd")).toHaveLength(2);
-      // An empty search field has no Send yet; it appears with the first character
-      expect(el.querySelector(".ui-aisr__send")).toBeNull();
-    });
-  }
+  test(`a combobox with scope chips, the AI mode switch, the contents checkbox and the hotkey hint`, async () => {
+    const el = await make();
+    expect(el.dataset.ui).toBe("aisr");
+    expect(el.dataset.tc).toBe("");
+    const input = field(el);
+    expect(input.getAttribute("role")).toBe("combobox");
+    expect(input.getAttribute("aria-expanded")).toBe("false");
+    expect(input.getAttribute("aria-label")).toBe("Search");
+    expect([...el.querySelectorAll(".ui-aisr__scope")].map((s) => s.textContent!.trim())).toEqual(["Files", "Case 22-1187"]);
+    // The shared <tc-switch> and <tc-checkbox>
+    const sw = el.querySelector<HTMLInputElement>('.ui-aisr__switch [role="switch"]')!;
+    expect(sw.checked).toBe(false);
+    expect(el.querySelector(".ui-aisr__switch")!.textContent!.trim()).toBe("AI mode");
+    expect(el.querySelector(".ui-aisr__check")!.textContent!.trim()).toBe("Search within file contents");
+    expect(el.querySelectorAll(".ui-aisr__keys kbd")).toHaveLength(2);
+    // An empty search field has no Send yet; it appears with the first character
+    expect(el.querySelector(".ui-aisr__send")).toBeNull();
+  });
 
   test("the card: Standard's tray and Clean's divider, the drawn checkbox, the keys hint by mode, and the focus ring on the card", async () => {
     const std = await make();
-    const clean = await make("clean");
+    const clean = await make();
     // Standard: the tray is the host, the card is the box; Clean: the host is the card, the switches below a divider
     expect(getComputedStyle(std).backgroundColor).not.toBe(getComputedStyle(std.querySelector(".ui-aisr__box")!).backgroundColor);
     expect(getComputedStyle(clean.querySelector(".ui-aisr__opts")!).borderTopStyle).toBe("solid");
@@ -347,10 +345,10 @@ describe("tc-ai-search", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, list open and in AI mode`, async () => {
+    test(`axe (${theme}): no violations, list open and in AI mode`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px 16px 280px; background: var(--tc-surface-base)">
         <tc-ai-search .suggestions=${SUGGESTIONS} .scopes=${SCOPES}></tc-ai-search>
-        <tc-ai-search look="clean" mode="ai" contents .examples=${EXAMPLES}></tc-ai-search>
+        <tc-ai-search mode="ai" contents .examples=${EXAMPLES}></tc-ai-search>
       </div>`);
       field(wrap.querySelector("tc-ai-search")!).focus();
       await settle();

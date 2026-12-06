@@ -34,11 +34,10 @@ and the last decision can be undone.
 5. **Unsure span** `.ui-rvc__flag` – a part the agent isn't sure about; its note shows on hover or focus
 6. **Actions** `.ui-rvc__actions` – Approve, Edit, Reject and Skip, each with its key
 
-## Looks
+## Appearance
 
-Standard is a white card on a soft gray tray, with the header and progress on the tray above it. Clean is one quiet
-white card with hairline dividers. Both mark unsure spans with an amber highlight, turn a
-waiting time amber as it nears `sla` and red past it, and put the queue above the item when the element is narrower than about 650 px.
+One quiet white card with hairline dividers. It marks unsure spans with an amber highlight, turns a waiting time amber
+as it nears `sla` and red past it, and puts the queue above the item when the element is narrower than about 650 px.
 
 ## Keyboard
 

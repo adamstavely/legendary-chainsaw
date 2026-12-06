@@ -12,7 +12,7 @@ import { TcElement } from "./internal/base";
  * case) unless `unique="false"`, `max` caps how many, and `validate` can refuse one with a reason – shown under the
  * field and sent as `tc-invalid-tag`. Backspace in the empty field marks the last chip and a second press removes it;
  * ← from the start of the text steps onto the chips, where ← → move and Delete or Backspace removes one.
- * Standard: the field in the gray tray, outlined chips. Clean: a white field, filled chips.
+ * A white field, filled chips.
  *
  *   <tc-tag-input label="Keywords" name="keywords" .value=${["archives"]} .suggestions=${terms}></tc-tag-input>
  *
@@ -438,8 +438,7 @@ export class TcTagInput extends TcElement {
 :where([data-ui="tgi"]) svg { display: block; flex: none; }
 .ui-tgi__glyph { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 .ui-tgi__label { display: block; font-weight: var(--tc-font-weight-medium); }
-:where([data-look="standard"], [data-look="standard"] *).ui-tgi__label { margin: 0 0 var(--tc-space-2) var(--tc-space-0-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-tgi__label { margin: 0 0 var(--tc-space-1-5) var(--tc-space-0-5); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-secondary); }
+.ui-tgi__label { margin: 0 0 var(--tc-space-1-5) var(--tc-space-0-5); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-secondary); }
 .ui-tgi__field {
   display: flex;
   flex-wrap: wrap;
@@ -467,8 +466,7 @@ export class TcTagInput extends TcElement {
   background: var(--tc-fill-default);
   animation: ui-tgi-pop var(--tc-duration-moderate) var(--tc-ease-spring) both;
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-tgi__chip { box-shadow: inset 0 0 0 1px var(--tc-border-default); }
-:where([data-look="clean"], [data-look="clean"] *).ui-tgi__chip { font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-medium); }
+.ui-tgi__chip { font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-medium); }
 .ui-tgi__chip[data-armed] { background: var(--tc-fill-strong); box-shadow: inset 0 0 0 1px var(--tc-border-strong); }
 .ui-tgi__chip-body { display: inline-flex; align-items: center; min-width: 0; height: 100%; padding: 0 var(--tc-space-0-5) 0 var(--tc-space-2); border-radius: var(--tc-control-radius-sm); }
 .ui-tgi__chip-body:focus-visible { outline: var(--tc-focus-ring-width) solid var(--tc-focus-ring); outline-offset: 1px; }

@@ -28,7 +28,7 @@ export type AgentFaceMotion = FaceMotion;
  */
 export class TcAgentFace extends TcElement {
   static override ui = "afc";
-  static override looks = false;
+  static override scoped = false;
 
   /** idle · listening · thinking · speaking · happy · confused · sleeping · error · surprised */
   @property() accessor state: AgentFaceState = "idle";

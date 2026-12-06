@@ -9,7 +9,7 @@
 What an adversarial test broke – a findings list, then the picked one's severity, failed invariants, scenario, evidence and a response timeline with undo (uses `@adamstavely/trenchcoat/react`: `agent-ledger`, `button`)
 
 - **Element:** `<tc-red-team-finding>`
-- **Size:** 19.1 KB gzip · 75.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 17.6 KB gzip · 63.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -23,7 +23,7 @@ What an adversarial test broke – a findings list, then the picked one's severi
 
 ## Example
 
-The live example is in the gallery at `#/blocks/red-team-finding`, in both looks; Replay restarts its animations.
+The live example is in the gallery at `#/blocks/red-team-finding`; Replay restarts its animations.
 
 ## Overview
 
@@ -54,10 +54,9 @@ response as an agent ledger – every change made in response, newest first, eac
 6. **Failed invariants** `.ui-rtf__rules`
 7. **Scenario** and **Evidence** `.ui-rtf__pair` – side by side, stacked when narrow
 
-## Looks
+## Appearance
 
-Standard puts each card's header on a gray tray above a white card. Clean is one white card per section, with the
-header as its first row and a medium-weight title. The ledger follows the same look.
+One white card per section, with the header as its first row and a medium-weight title. The ledger matches.
 
 ## Usage
 
@@ -198,7 +197,6 @@ export class RedTeamFindingExample {
 | `severityLabels` | – | `Partial<Record<FindingSeverity, string>> \| undefined` | `undefined` | Words for the severities – merged over the plain-English defaults |
 | `statusLabels` | – | `Partial<Record<FindingStatus, string>> \| undefined` | `undefined` | Words for the statuses – merged over the plain-English defaults |
 | `heading` | `heading` | `string` | `"Findings"` | The list's heading – "Findings" by default |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -213,10 +211,10 @@ export class RedTeamFindingExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-rtf-list-min` | `240px` | both |
-| `--tc-rtf-list-max` | `320px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-rtf-list-min` | `240px` |
+| `--tc-rtf-list-max` | `320px` |
 
 #### Design tokens it reads (64)
 
@@ -424,7 +422,7 @@ not only colours; the failed-invariant marks are hidden, the rule ids are read.
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -474,19 +472,18 @@ not only colours; the failed-invariant marks are hidden, the rule ids are read.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This piece alone** | 20.7 KB | 6.4 KB |
-| Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| **This piece alone** | 20.4 KB | 6.3 KB |
+| Lit · the library every element is built on, the parts it uses | 18.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 2.9 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| [agent-ledger](../components/agent-ledger.md) · Element it renders | 29.4 KB | – |
-| [button](../components/button.md) · Element it renders | 12.7 KB | – |
+| [agent-ledger](../components/agent-ledger.md) · Element it renders | 19.9 KB | – |
+| [button](../components/button.md) · Element it renders | 12.2 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **75.4 KB** | **19.2 KB** |
-| With Lit – the first component on a page | 97.6 KB | 26.6 KB |
+| **Added to a page that already has Lit** | **63.5 KB** | **17.6 KB** |
+| With Lit – the first component on a page | 82.3 KB | 24.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -494,7 +491,7 @@ not only colours; the failed-invariant marks are hidden, the rule ids are read.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.3 ms** | default properties, 13 DOM nodes – to layout, median of 7 |
+| First render | **0.4 ms** | default properties, 13 DOM nodes – to layout, median of 7 |
 | Typical update | **0.1 ms** | re-render with the same data |
 | First on the page | 8.3 ms | default properties; includes adding its CSS to the document |
 

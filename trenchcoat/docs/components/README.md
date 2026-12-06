@@ -8,7 +8,7 @@
 
 Self-contained UI pieces – agent views, chat and answer UIs, charts, inputs and feedback. Each one ships in a Standard and a Clean style with the same props. Start here when you need a single control or widget.
 
-365 items · 365 files
+364 items · 364 files
 
 ## Agents (39)
 
@@ -417,13 +417,12 @@ Self-contained UI pieces – agent views, chat and answer UIs, charts, inputs an
 - [Verification Queue](verification-queue.md) – Every claim worth checking from a session in one queue – verified, can't verify, incorrect or dismissed, with its source, before anything is exported
 - [Version History](version-history.md) – The versions of an agent, prompt or workflow – draft, active or deprecated, who and when, and what changed in behaviour
 
-## Utilities (9)
+## Utilities (8)
 
 - [API Reference Nav](api-reference-nav.md) – An API reference's side navigation – endpoints grouped by resource, each a link with its method as a badge in a colour and a word, its name or (with the Paths switch) its path, deprecated ones struck through; a filter by name, path or method, the current page in view, and tree keys with type-ahead
 - [Breakpoint Overlay](breakpoint-overlay.md) – Which breakpoint the page is at – a corner badge that opens a scale and list of every breakpoint with its media query, and a ruler across the window; follows the window or an element – ⌥⇧O to open it
 - [Copy Page Menu](copy-page-menu.md) – A docs page's Copy page button, for handing the page to a model – copies it as Markdown, with a menu to view the Markdown in a dialog, copy the link, open the page in a chat assistant with a prompt filled in, or download it as a .md file
 - [Endpoint Bar](endpoint-bar.md) – One API endpoint on one line – the method as a badge in its colour and its word, the base URL or an environment select, the path with each {param} picked out and described on hover and focus, Deprecated and Beta badges, Copy URL and Try it
-- [Look Provider](look-provider.md) – Sets the look, Standard or Clean, for every Trenchcoat element inside it – one wrapper for a whole app, with any element still free to choose its own
 - [Loupe](loupe.md) – A design-system inspector over the live page – components outlined with a card of their name, path and links, a breakpoint ruler, flex and grid containers listed – ⌘⇧L to turn it on
 - [Response Examples](response-examples.md) – An endpoint's example responses, one tab per status – the code, its reason and its class as a mark, a colour and a word, what the response means, its headers folded behind a disclosure, and the body pretty-printed with syntax colours and Copy, with a media-type pick when there are several
 - [Schema Fields](schema-fields.md) – The fields of an API's request or response from a JSON Schema – each field's name, type in words ("string · email", "array of Tag"), Required, Optional or Deprecated, allowed values, default and limits, and its meaning with code and links; nested objects folding under their field, Expand all, a filter, and a link to every field

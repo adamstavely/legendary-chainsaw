@@ -11,7 +11,7 @@ import { cleanup, finish, fixture, settle } from "./helpers";
 
 /*
  * <tc-publication-impact> in real browsers: the header, reach figures and sparkline, mentions, the embedded audience
- * mix, feedback with its summary and the radio-group filter (cancelable), the React wrapper and axe in both looks and
+ * mix, feedback with its summary and the radio-group filter (cancelable), the React wrapper and axe and
  * both themes.
  */
 
@@ -24,9 +24,8 @@ const FEEDBACK: PublicationFeedback[] = [
 ];
 const filterOpts = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-pubi__filter-opt")];
 const quotes = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-pubi__quote")].map((q) => q.dataset.kind);
-const make = (look: "standard" | "clean" = "standard") =>
+const make = () =>
   fixture<TcPublicationImpact>(html`<tc-publication-impact
-    look=${look}
     heading="Self-Calibrating Coastal Sensors"
     venue="Journal of Applied Sensing"
     .date=${Date.UTC(2025, 10, 4, 12)}
@@ -57,36 +56,34 @@ const react = async (node: React.ReactElement) => {
 };
 
 describe("tc-publication-impact", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: an article named by the title, with the header, reach, mentions, audience and feedback`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("pubi");
-      expect(el.dataset.look).toBe(look);
-      const card = el.querySelector("article")!;
-      expect(document.getElementById(card.getAttribute("aria-labelledby")!)!.textContent).toBe("Self-Calibrating Coastal Sensors");
-      expect(el.querySelector(".ui-pubi__venue")!.textContent).toBe("Journal of Applied Sensing");
-      expect(el.querySelector<HTMLAnchorElement>("a.ui-pubi__topic")!.getAttribute("href")).toBe("#topic");
-      expect(el.querySelector(".ui-pubi__grade-label")!.textContent).toBe("Assessment");
-      expect(el.querySelector(".ui-pubi__grade-value")!.textContent!.trim()).toBe("Outstanding");
-      expect(el.querySelector(".ui-pubi__names")!.textContent).toBe("Okafor, Lindqvist");
-      expect(el.querySelector(".ui-pubi__outcome")!.textContent).toBe("resolves gap");
-      expect([...el.querySelectorAll(".ui-pubi__stat-label")].map((d) => d.textContent!.trim())).toEqual(["Downloads", "Views", "Citations", "Attention score"]);
-      expect(el.querySelector(".ui-pubi__spark")!.getAttribute("aria-label")).toBe(`Cumulative reads, rising to ${new Intl.NumberFormat().format(18000)}`);
-      const spark = el.querySelector("tc-sparkline.ui-pubi__spark-chart")!;
-      expect(spark.getAttribute("aria-hidden")).toBe("true");
-      await expect.poll(() => spark.querySelector(".ui-spk__area")).toBeTruthy();
-      // The drawing runs edge to edge in the old 120 × 36 proportion, at least 44px tall
-      const plot = spark.querySelector(".ui-spk__plot")!.getBoundingClientRect();
-      expect(plot.height).toBeCloseTo(Math.max(44, (plot.width * 36) / 120), 0);
-      expect(Math.round(plot.width)).toBe(Math.round(el.querySelector(".ui-pubi__spark")!.getBoundingClientRect().width));
-      expect(el.querySelectorAll(".ui-pubi__mention")).toHaveLength(2);
-      const mix = el.querySelector("tc-audience-mix")!;
-      expect(mix.hasAttribute("embedded")).toBe(true);
-      expect(mix.dataset.look).toBe(look);
-      expect(el.querySelector(".ui-pubi__summary")!.textContent).toBe("2 positive · 1 mixed");
-      expect(quotes(el)).toEqual(["peer", "reader", "sponsor"]);
-    });
-  }
+  test(`an article named by the title, with the header, reach, mentions, audience and feedback`, async () => {
+    const el = await make();
+    expect(el.dataset.ui).toBe("pubi");
+    expect(el.dataset.tc).toBe("");
+    const card = el.querySelector("article")!;
+    expect(document.getElementById(card.getAttribute("aria-labelledby")!)!.textContent).toBe("Self-Calibrating Coastal Sensors");
+    expect(el.querySelector(".ui-pubi__venue")!.textContent).toBe("Journal of Applied Sensing");
+    expect(el.querySelector<HTMLAnchorElement>("a.ui-pubi__topic")!.getAttribute("href")).toBe("#topic");
+    expect(el.querySelector(".ui-pubi__grade-label")!.textContent).toBe("Assessment");
+    expect(el.querySelector(".ui-pubi__grade-value")!.textContent!.trim()).toBe("Outstanding");
+    expect(el.querySelector(".ui-pubi__names")!.textContent).toBe("Okafor, Lindqvist");
+    expect(el.querySelector(".ui-pubi__outcome")!.textContent).toBe("resolves gap");
+    expect([...el.querySelectorAll(".ui-pubi__stat-label")].map((d) => d.textContent!.trim())).toEqual(["Downloads", "Views", "Citations", "Attention score"]);
+    expect(el.querySelector(".ui-pubi__spark")!.getAttribute("aria-label")).toBe(`Cumulative reads, rising to ${new Intl.NumberFormat().format(18000)}`);
+    const spark = el.querySelector("tc-sparkline.ui-pubi__spark-chart")!;
+    expect(spark.getAttribute("aria-hidden")).toBe("true");
+    await expect.poll(() => spark.querySelector(".ui-spk__area")).toBeTruthy();
+    // The drawing runs edge to edge in the old 120 × 36 proportion, at least 44px tall
+    const plot = spark.querySelector(".ui-spk__plot")!.getBoundingClientRect();
+    expect(plot.height).toBeCloseTo(Math.max(44, (plot.width * 36) / 120), 0);
+    expect(Math.round(plot.width)).toBe(Math.round(el.querySelector(".ui-pubi__spark")!.getBoundingClientRect().width));
+    expect(el.querySelectorAll(".ui-pubi__mention")).toHaveLength(2);
+    const mix = el.querySelector("tc-audience-mix")!;
+    expect(mix.hasAttribute("embedded")).toBe(true);
+    expect(mix.dataset.tc).toBe("");
+    expect(el.querySelector(".ui-pubi__summary")!.textContent).toBe("2 positive · 1 mixed");
+    expect(quotes(el)).toEqual(["peer", "reader", "sponsor"]);
+  });
 
   test("sections without data are left out", async () => {
     const el = await fixture<TcPublicationImpact>(html`<tc-publication-impact heading="A paper"></tc-publication-impact>`);
@@ -148,10 +145,10 @@ describe("tc-publication-impact", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base); display: grid; gap: 16px">
         <tc-publication-impact heading="Self-Calibrating Coastal Sensors" venue="JAS" .grade=${{ label: "Outstanding" }} .authors=${[{ name: "Ada Okafor" }]} outcome="resolves gap" .metrics=${{ downloads: 18000, citations: 73 }} .reads=${[1, 4, 9]} .mentions=${[{ label: "News", value: 11 }]} .audience=${{ sectors: [{ label: "Academic", value: 54 }], split: { internal: 6, external: 94 } }} .feedback=${FEEDBACK}></tc-publication-impact>
-        <tc-publication-impact look="clean" heading="Second" .feedback=${FEEDBACK} .grade=${{ label: "Satisfactory", tone: "neutral" }}></tc-publication-impact>
+        <tc-publication-impact heading="Second" .feedback=${FEEDBACK} .grade=${{ label: "Satisfactory", tone: "neutral" }}></tc-publication-impact>
       </div>`);
       expect(await runAxe(wrap)).toEqual([]);
     });

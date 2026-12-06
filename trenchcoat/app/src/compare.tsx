@@ -1,16 +1,14 @@
 // Dev-only page for scripts/compare-lit.mjs (lit-port-plan.md acceptance check 4): every React component that has
-// a Lit port, next to the element, with the same props, in both looks and both themes. Each side is screenshotted
-// and diffed. With ?demo=<slug>[,<slug>…] the page shows each component's gallery demo instead: the React module
-// (the Clean twin for Clean) next to the same demo on the React wrappers inside a look provider; &side=react|lit
-// renders one side only.
+// a Lit port, next to the element, with the same props, in both themes. Each side is screenshotted and diffed. With
+// ?demo=<slug>[,<slug>…] the page shows each component's gallery demo instead: the React module next to the same demo
+// on the React wrappers; &side=react|lit renders one side only.
 import { useEffect, useState, type ComponentType } from "react";
 import { createRoot } from "react-dom/client";
-import cleanTwins from "virtual:tc-clean";
 import "../../tokens/tokens.css";
 import { Button as ReactButton } from "../../src/components/button";
 import { Combobox as ReactCombobox } from "../../src/components/combobox";
 import { DataTable as ReactDataTable } from "../../src/components/data-table";
-import { Button, Combobox, DataTable, LookProvider } from "../../src/elements/react";
+import { Button, Combobox, DataTable } from "../../src/elements/react";
 
 const people = [
   { value: "ana", label: "Ana Lima", group: "People", hint: "Design" },
@@ -27,42 +25,42 @@ const rows = [
   { id: "b", name: "Bolt", stage: "Won", arr: 800 },
 ];
 
-type Case = { id: string; react: (look: "standard" | "clean") => React.ReactNode; lit: (look: "standard" | "clean") => React.ReactNode };
+type Case = { id: string; react: () => React.ReactNode; lit: () => React.ReactNode };
 const cases: Case[] = [
   {
     id: "button",
-    react: (look) => (
+    react: () => (
       <div style={{ display: "flex", gap: 8 }}>
-        <ReactButton look={look}>Save</ReactButton>
-        <ReactButton look={look} variant="secondary">Copy</ReactButton>
-        <ReactButton look={look} variant="ghost" size="sm">Ghost</ReactButton>
-        <ReactButton look={look} variant="destructive" size="lg">Delete</ReactButton>
+        <ReactButton>Save</ReactButton>
+        <ReactButton variant="secondary">Copy</ReactButton>
+        <ReactButton variant="ghost" size="sm">Ghost</ReactButton>
+        <ReactButton variant="destructive" size="lg">Delete</ReactButton>
       </div>
     ),
-    lit: (look) => (
+    lit: () => (
       <div style={{ display: "flex", gap: 8 }}>
-        <Button look={look}>Save</Button>
-        <Button look={look} variant="secondary">Copy</Button>
-        <Button look={look} variant="ghost" size="sm">Ghost</Button>
-        <Button look={look} variant="destructive" size="lg">Delete</Button>
+        <Button>Save</Button>
+        <Button variant="secondary">Copy</Button>
+        <Button variant="ghost" size="sm">Ghost</Button>
+        <Button variant="destructive" size="lg">Delete</Button>
       </div>
     ),
   },
   {
     id: "combobox",
-    react: (look) => <ReactCombobox look={look} label="Assignees" options={people} defaultValue={["ana", "bug"]} />,
-    lit: (look) => <Combobox look={look} label="Assignees" options={people} defaultValue={["ana", "bug"]} />,
+    react: () => <ReactCombobox label="Assignees" options={people} defaultValue={["ana", "bug"]} />,
+    lit: () => <Combobox label="Assignees" options={people} defaultValue={["ana", "bug"]} />,
   },
   {
     id: "data-table",
-    react: (look) => <ReactDataTable look={look} title="Accounts" columns={columns} defaultRows={rows} />,
-    lit: (look) => <DataTable look={look} title="Accounts" columns={columns} defaultRows={rows} />,
+    react: () => <ReactDataTable title="Accounts" columns={columns} defaultRows={rows} />,
+    lit: () => <DataTable title="Accounts" columns={columns} defaultRows={rows} />,
   },
 ];
 
 const demos = import.meta.glob<{ default: ComponentType<{ ui: unknown }> }>(["./demos/*.tsx", "./demos/{illustrations,motion}/*.tsx"]);
 const reactModules = import.meta.glob(["../../src/components/*.tsx", "../../{illustrations,motion}/*.tsx"]);
-/** "<slug>" for a component, "illustrations/<slug>" or "motion/<slug>" for the single-look libraries */
+/** "<slug>" for a component, "illustrations/<slug>" or "motion/<slug>" for the other libraries */
 const reactPath = (id: string) => (id.includes("/") ? `../../${id}.tsx` : `../../src/components/${id}.tsx`);
 const params = new URLSearchParams(location.search);
 const demoSlugs = params.get("demo")?.split(",").filter(Boolean) ?? [];
@@ -70,12 +68,12 @@ const demoSlugs = params.get("demo")?.split(",").filter(Boolean) ?? [];
 const only = params.get("side");
 
 /** The demo on the React component and on the wrappers, once both modules have loaded */
-function demoCase(slug: string, loaded: Record<string, { Demo: ComponentType<{ ui: unknown }>; standard: unknown; clean: unknown; lit: unknown }>): Case {
+function demoCase(slug: string, loaded: Record<string, { Demo: ComponentType<{ ui: unknown }>; react: unknown; lit: unknown }>): Case {
   const m = loaded[slug];
   return {
     id: slug.replace("/", "-"),
-    react: (look) => (m ? <m.Demo ui={look === "clean" ? m.clean : m.standard} /> : null),
-    lit: (look) => (m ? <LookProvider look={look}><m.Demo ui={m.lit} /></LookProvider> : null),
+    react: () => (m ? <m.Demo ui={m.react} /> : null),
+    lit: () => (m ? <m.Demo ui={m.lit} /> : null),
   };
 }
 
@@ -84,13 +82,12 @@ function Page() {
   useEffect(() => {
     void Promise.all(
       demoSlugs.map(async (slug) => {
-        const [demo, standard, clean, lit] = await Promise.all([
+        const [demo, react, lit] = await Promise.all([
           demos[`./demos/${slug}.tsx`]!(),
           reactModules[reactPath(slug)]!(),
-          cleanTwins[slug] ? cleanTwins[slug]() : reactModules[reactPath(slug)]!(),
           import("../../src/elements/react"),
         ]);
-        return [slug, { Demo: demo.default, standard, clean, lit }] as const;
+        return [slug, { Demo: demo.default, react, lit }] as const;
       }),
     ).then((list) => {
       setLoaded(Object.fromEntries(list));
@@ -101,14 +98,12 @@ function Page() {
   return (
     <>
       {shown.flatMap((c) =>
-        (["standard", "clean"] as const).flatMap((look) =>
-          (["light", "dark"] as const).map((theme) => (
-            <div key={`${c.id}-${look}-${theme}`} className="pair" data-theme={theme} data-tc-theme={theme} id={`${c.id}-${look}-${theme}`}>
-              <div className="side" data-side="react">{only !== "lit" && c.react(look)}</div>
-              <div className="side" data-side="lit">{only !== "react" && c.lit(look)}</div>
-            </div>
-          )),
-        ),
+        (["light", "dark"] as const).map((theme) => (
+          <div key={`${c.id}-${theme}`} className="pair" data-theme={theme} data-tc-theme={theme} id={`${c.id}-${theme}`}>
+            <div className="side" data-side="react">{only !== "lit" && c.react()}</div>
+            <div className="side" data-side="lit">{only !== "react" && c.lit()}</div>
+          </div>
+        )),
       )}
     </>
   );

@@ -31,8 +31,4 @@ export class IntegrationBeam {
   @Input() set label(v: TcIntegrationBeam["label"]) {
     this.#el.label = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
-  @Input() set look(v: TcIntegrationBeam["look"]) {
-    this.#el.look = v;
-  }
 }

@@ -1,7 +1,7 @@
 /*
  * <tc-eval-criteria-editor> in real browsers: the rows and their disclosures, editing in place, weights as shares,
  * add / move / remove (buttons and Alt+arrows), the answer kinds, examples, the checks and Try, the judge prompt and
- * Copy, the pure helpers, controlled use, the wrapper, axe in both looks and themes.
+ * Copy, the pure helpers, controlled use, the wrapper, axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -36,25 +36,23 @@ async function editor(criteria = CRITERIA) {
 }
 
 describe("tc-eval-criteria-editor", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the host is the root; a row per criterion with its kind and share; the first open`, async () => {
-      const el = await fixture<TcEvalCriteriaEditor>(html`<tc-eval-criteria-editor look=${look} .criteria=${CRITERIA}></tc-eval-criteria-editor>`);
-      expect(el.dataset.ui).toBe("ece");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector(".tc-head__title")!.textContent).toBe("Judge criteria");
-      expect(text(el.querySelector(".ui-ece__count"))).toBe("3 criteria");
-      expect(rows(el).map((r) => text(r.querySelector(".ui-ece__name")))).toEqual(["Correct", "Helpful", "Tone"]);
-      expect(rows(el).map((r) => text(r.querySelector(".ui-ece__type")))).toEqual(["Pass or fail", "Scale", "Label"]);
-      expect([...el.querySelectorAll(".ui-ece__share-num")].map((s) => text(s))).toEqual(["50% of the score", "33% of the score", "17% of the score"]);
-      expect(rows(el).map((r) => r.getAttribute("aria-expanded"))).toEqual(["true", "false", "false"]);
-      const body = document.getElementById(rows(el)[0].getAttribute("aria-controls")!)!;
-      expect(body.hidden).toBe(false);
-      expect(body.getAttribute("role")).toBe("group");
-      expect(el.querySelector<HTMLLabelElement>(`label[for="${input(el, "correct", "name").id}"]`)!.textContent).toBe("Name");
-      expect(input(el, "correct", "name").value).toBe("Correct");
-      expect(text(document.getElementById(rows(el)[0].getAttribute("aria-describedby")!))).toBe("Alt plus up or down arrow moves it");
-    });
-  }
+  test(`the host is the root; a row per criterion with its kind and share; the first open`, async () => {
+    const el = await fixture<TcEvalCriteriaEditor>(html`<tc-eval-criteria-editor .criteria=${CRITERIA}></tc-eval-criteria-editor>`);
+    expect(el.dataset.ui).toBe("ece");
+    expect(el.dataset.tc).toBe("");
+    expect(el.querySelector(".tc-head__title")!.textContent).toBe("Judge criteria");
+    expect(text(el.querySelector(".ui-ece__count"))).toBe("3 criteria");
+    expect(rows(el).map((r) => text(r.querySelector(".ui-ece__name")))).toEqual(["Correct", "Helpful", "Tone"]);
+    expect(rows(el).map((r) => text(r.querySelector(".ui-ece__type")))).toEqual(["Pass or fail", "Scale", "Label"]);
+    expect([...el.querySelectorAll(".ui-ece__share-num")].map((s) => text(s))).toEqual(["50% of the score", "33% of the score", "17% of the score"]);
+    expect(rows(el).map((r) => r.getAttribute("aria-expanded"))).toEqual(["true", "false", "false"]);
+    const body = document.getElementById(rows(el)[0].getAttribute("aria-controls")!)!;
+    expect(body.hidden).toBe(false);
+    expect(body.getAttribute("role")).toBe("group");
+    expect(el.querySelector<HTMLLabelElement>(`label[for="${input(el, "correct", "name").id}"]`)!.textContent).toBe("Name");
+    expect(input(el, "correct", "name").value).toBe("Correct");
+    expect(text(document.getElementById(rows(el)[0].getAttribute("aria-describedby")!))).toBe("Alt plus up or down arrow moves it");
+  });
 
   test("helpers: shares, problems in words, and the assembled prompt", () => {
     expect(weightShares(CRITERIA)).toEqual({ correct: 50, helpful: 33, tone: 17 });
@@ -311,12 +309,12 @@ describe("tc-eval-criteria-editor", () => {
     await act(async () => root.unmount());
   });
 
-  test("axe: no violations in either look or theme – all open with problems and the prompt, narrow, and empty", async () => {
+  test("axe: no violations or theme – all open with problems and the prompt, narrow, and empty", async () => {
     for (const theme of ["light", "dark"]) {
       const wrap = await fixture(html`<div data-tc-theme=${theme}>
         <div style="width: 640px"><tc-eval-criteria-editor .criteria=${[...CRITERIA, { id: "d", name: "", question: "", type: "scale", scale: { min: 3, max: 1 }, weight: 1 }]} .open=${["correct", "helpful", "tone", "d"]}></tc-eval-criteria-editor></div>
-        <div style="width: 360px"><tc-eval-criteria-editor look="clean" .criteria=${CRITERIA} .open=${["helpful", "tone"]}></tc-eval-criteria-editor></div>
-        <div style="width: 360px"><tc-eval-criteria-editor look="clean"></tc-eval-criteria-editor></div>
+        <div style="width: 360px"><tc-eval-criteria-editor .criteria=${CRITERIA} .open=${["helpful", "tone"]}></tc-eval-criteria-editor></div>
+        <div style="width: 360px"><tc-eval-criteria-editor></tc-eval-criteria-editor></div>
       </div>`);
       const first = wrap.querySelector<TcEvalCriteriaEditor>("tc-eval-criteria-editor")!;
       first.querySelector<HTMLButtonElement>(".ui-ece__try")!.click();

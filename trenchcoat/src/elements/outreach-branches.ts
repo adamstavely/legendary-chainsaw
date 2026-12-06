@@ -269,7 +269,7 @@ const css = /* css */ `
  */
 export class TcOutreachBranches extends TcElement {
   static override ui = "obr";
-  static override looks = false;
+  static override scoped = false;
   static override css = css;
 
   /** Describes the scene to assistive tech (role="img"); without it the illustration is decorative and hidden from them */

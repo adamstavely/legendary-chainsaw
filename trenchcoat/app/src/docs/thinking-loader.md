@@ -42,11 +42,10 @@ It replaces Pixel Loader, which was removed: use `<tc-thinking-loader mark="pixe
 5. **Label** `.ui-tl__text` – the current phase with a light sweeping over it, then the done label
 6. **Time** `.ui-tl__time` – with `mark="pixels"`, the time the work has taken, unless `hide-time`
 
-## Looks
+## Appearance
 
-Standard is a rounded capsule with a hairline border and a muted label. Clean is a white chip with a hairline
-shadow, a slightly heavier label and a thin accent spinner. In both, `variant="plain"` drops the chip and keeps the
-spinner and the label, and `size="sm"` makes everything smaller.
+A white chip with a hairline shadow, a slightly heavy label and a thin accent spinner. `variant="plain"` drops the
+chip and keeps the spinner and the label, and `size="sm"` makes everything smaller.
 
 ## Keyboard
 

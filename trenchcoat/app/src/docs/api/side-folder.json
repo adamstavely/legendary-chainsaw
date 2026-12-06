@@ -12,14 +12,6 @@
      "default": "\"\"",
      "description": "Describes the scene to assistive tech (role=\"img\"); without it the illustration is decorative and hidden",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [],
@@ -29,17 +21,11 @@
    "cssProperties": [
     {
      "name": "--tc-side-folder-paper",
-     "value": "light-dark(#ffffff, #dfe5ea)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#ffffff, #dfe5ea)"
     },
     {
      "name": "--tc-side-folder-paper-end",
-     "value": "light-dark(#eaf2f8, #c3cfd9)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#eaf2f8, #c3cfd9)"
     }
    ],
    "tokens": [
@@ -334,7 +320,7 @@
   "windowed": false
  },
  "size": {
-  "min": 17073,
-  "gzip": 6242
+  "min": 15577,
+  "gzip": 5839
  }
 }

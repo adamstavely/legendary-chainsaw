@@ -9,7 +9,7 @@
 Highlight text in a document in a colour and comment on it – marks in the text, comments in the margin, edit, resolve and filter
 
 - **Element:** `<tc-text-annotator>`
-- **Size:** 21.8 KB gzip · 71.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 21.3 KB gzip · 69.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -55,12 +55,10 @@ annotations: every change is a cancelable event.
 4. **Rail** `.ui-tan__rail` – the notes, each beside its highlight (under the text when narrow)
 5. **Note** `.ui-tan__note` – who and when, the comment, and Edit, Resolve and Remove
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray and the document on a white card; each note is a small raised card with a
-coloured edge. Clean is one white card with the header as its first row, notes as quiet rows that tint on hover, and
-thinner icons. Both use the highlight colour tokens (`--tc-highlight-*`); Clean's fills
-are a step lighter in the light theme.
+One white card, with the header as its first row. Notes are quiet rows that tint on hover, and the icons are thin. It
+uses the highlight colour tokens (`--tc-highlight-*`); the fills are a step lighter in the light theme.
 
 ## Usage
 
@@ -180,7 +178,6 @@ export class TextAnnotatorExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale times are written in (default: the browser's) |
 | `textLabel` | `text-label` | `string` | `"Document text"` | The text's accessible name |
 | `emptyText` | `empty-text` | `string` | `"Select text to highlight it or add a comment."` | Shown in the rail before there are any annotations |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -195,15 +192,15 @@ export class TextAnnotatorExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-text-annotator-rail` | `248px` | both |
-| `--tc-text-annotator-measure` | `68ch` | both |
-| `--tc-text-annotator-panel-bg` | `var(--tc-surface-raised)` | standard, clean |
+| Custom property | Value |
+| --- | --- |
+| `--tc-text-annotator-rail` | `248px` |
+| `--tc-text-annotator-measure` | `68ch` |
+| `--tc-text-annotator-panel-bg` | `var(--tc-surface-raised)` |
 
-#### Design tokens it reads (97)
+#### Design tokens it reads (89)
 
-`--tc-accent`, `--tc-accent-highlight`, `--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-border-default`, `--tc-border-selected`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-shimmer`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-font-size`, `--tc-field-px`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-fill-hover`, `--tc-fill-selected`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-lg-plus`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-highlight-blue-bg`, `--tc-highlight-blue-fg`, `--tc-highlight-green-bg`, `--tc-highlight-green-fg`, `--tc-highlight-pink-bg`, `--tc-highlight-pink-fg`, `--tc-highlight-purple-bg`, `--tc-highlight-purple-fg`, `--tc-highlight-yellow-bg`, `--tc-highlight-yellow-fg`, `--tc-icon-muted`, `--tc-line-height-loose`, `--tc-line-height-relaxed`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-menu-item-hover`, `--tc-pill-font-size`, `--tc-pill-font-size-lg`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-h-lg`, `--tc-pill-px`, `--tc-pill-px-lg`, `--tc-pill-radius`, `--tc-radius-2xs`, `--tc-radius-lg`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-shadow-raised`, `--tc-shadow-raised-hover`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-space-6`, `--tc-status-danger-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-surface-control`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent`, `--tc-accent-highlight`, `--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-border-default`, `--tc-border-selected`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-shimmer`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-font-size`, `--tc-field-px`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-fill-hover`, `--tc-fill-selected`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-lg-plus`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-highlight-blue-bg`, `--tc-highlight-blue-fg`, `--tc-highlight-green-bg`, `--tc-highlight-green-fg`, `--tc-highlight-pink-bg`, `--tc-highlight-pink-fg`, `--tc-highlight-purple-bg`, `--tc-highlight-purple-fg`, `--tc-highlight-yellow-bg`, `--tc-highlight-yellow-fg`, `--tc-icon-muted`, `--tc-line-height-loose`, `--tc-line-height-relaxed`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-menu-item-hover`, `--tc-pill-font-size`, `--tc-pill-font-size-lg`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-h-lg`, `--tc-pill-px`, `--tc-pill-px-lg`, `--tc-pill-radius`, `--tc-radius-2xs`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-space-6`, `--tc-status-danger-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`
 
 ## Frameworks
 
@@ -457,7 +454,7 @@ A polite status region says what happened:
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -499,26 +496,25 @@ A polite status region says what happened:
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 40.9 KB | 11.9 KB |
-| Lit · the library every element is built on, the parts it uses | 21.2 KB | – |
+| **This component alone** | 39.9 KB | 11.8 KB |
+| Lit · the library every element is built on, the parts it uses | 17.8 KB | – |
 | `internal/selection` · Shared Trenchcoat code | 10.2 KB | – |
-| `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| `internal/popover` · Shared Trenchcoat code | 9.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/selection-toolbar` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **71.9 KB** | **21.9 KB** |
-| With Lit – the first component on a page | 94.1 KB | 29.1 KB |
+| **Added to a page that already has Lit** | **69.5 KB** | **21.3 KB** |
+| With Lit – the first component on a page | 88.3 KB | 27.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -526,13 +522,13 @@ A polite status region says what happened:
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.5 ms** | the gallery demo's data, 131 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of colors replaced |
-| First on the page | 9.4 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.5 ms | colors: first render, 359 nodes; update 0.3 ms |
-| 1,000 items | 10 ms | colors: first render, 2,519 nodes; update 1.5 ms |
+| First render | **1.7 ms** | the gallery demo's data, 131 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of colors replaced |
+| First on the page | 8.8 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.6 ms | colors: first render, 359 nodes; update 0.3 ms |
+| 1,000 items | 11 ms | colors: first render, 2,519 nodes; update 1.7 ms |
 
-1,000 items of colors: 10 ms, 2,519 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of colors: 11 ms, 2,519 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

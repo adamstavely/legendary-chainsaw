@@ -19,7 +19,7 @@ import type { Accessor, Row, TooltipData } from "./internal/chart/types";
  * pointing at a ribbon lights just that one. Names sit outside the arcs. The arcs sweep round from twelve o'clock and
  * the ribbons fade in after them; when the data changes, arcs and ribbons glide to their new angles.
  *   · one tab stop: arrows move through the groups, then the ribbons, each read with its values
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-chord-chart heading="Shared instruments" .data=${[{ source: "Genomics", target: "Imaging", value: 42 }]}></tc-chord-chart>
  */

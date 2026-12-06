@@ -10,11 +10,11 @@ features that set those versions, and the features it uses only where they exist
 
 | Browser | Works fully from | Set by | At that version |
 | --- | --- | --- | --- |
-| Chrome | **123** | light-dark() | 443 components |
-| Edge | **123** | light-dark() | 443 components |
-| Firefox | **121** | :has() | 134 components |
-| Safari (macOS) | **17.5** | light-dark() | 443 components |
-| Safari (iOS, iPadOS) | **17.5** | light-dark() | 443 components |
+| Chrome | **123** | light-dark() | 442 components |
+| Edge | **123** | light-dark() | 442 components |
+| Firefox | **121** | :has() | 133 components |
+| Safari (macOS) | **17.5** | light-dark() | 442 components |
+| Safari (iOS, iPadOS) | **17.5** | light-dark() | 442 components |
 
 *Tested in Chromium 156, Firefox 157 and WebKit 27.2 (Playwright 1.64.0).*
 
@@ -22,16 +22,16 @@ features that set those versions, and the features it uses only where they exist
 
 | Feature | Chrome / Edge | Firefox | Safari | iOS | Components | Kind |
 | --- | --- | --- | --- | --- | --- | --- |
-| light-dark() | 123 | 120 | 17.5 | 17.5 | 443 | Needed |
-| color-mix() | 111 | 113 | 16.2 | 16.2 | 443 | Needed |
-| :is() and :where() | 88 | 78 | 14 | 14 | 443 | Needed |
+| light-dark() | 123 | 120 | 17.5 | 17.5 | 442 | Needed |
+| color-mix() | 111 | 113 | 16.2 | 16.2 | 442 | Needed |
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | 442 | Needed |
+| :is() and :where() | 88 | 78 | 14 | 14 | 442 | Needed |
 | Container size queries | 105 | 110 | 16 | 16 | 328 | Needed |
-| inset | 87 | 66 | 14.1 | 14.1 | 222 | Needed |
+| inset | 87 | 66 | 14.1 | 14.1 | 221 | Needed |
 | inert | 102 | 112 | 15.5 | 15.5 | 193 | Needed |
 | ResizeObserver | 64 | 69 | 13.1 | 13.4 | 180 | Needed |
 | IntersectionObserver | 51 | 55 | 12.1 | 12.2 | 136 | Needed |
-| :has() | 105 | 121 | 15.4 | 15.4 | 134 | Needed |
+| :has() | 105 | 121 | 15.4 | 15.4 | 133 | Needed |
 | translate, scale and rotate properties | 104 | 72 | 14.1 | 14.1 | 74 | Needed |
 | Async Clipboard (writeText) | 66 | 63 | 13.1 | 13.4 | 59 | Needed |
 | aspect-ratio | 88 | 89 | 15 | 15 | 54 | Needed |
@@ -45,16 +45,16 @@ features that set those versions, and the features it uses only where they exist
 | <dialog> and showModal() | 37 | 98 | 15.4 | 15.4 | 18 | Needed |
 | conic-gradient() | 69 | 83 | 12.1 | 12.1 | 2 | Needed |
 | ARIA reflection (element.ariaBusy…) | 81 | 119 | 12.1 | 12.1 | 2 | Needed |
-| forced-colors media query | 89 | 89 | 16 | 16 | 443 | Progressive – In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
 | adoptedStyleSheets | 73 | 101 | 16.4 | 16.4 | 442 | Progressive – Each element type's CSS goes into one <style> element in <head> instead – it looks and works the same. |
+| forced-colors media query | 89 | 89 | 16 | 16 | 442 | Progressive – In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
 | scrollbar-width | 121 | 64 | 18.2 | 18.2 | 115 | Progressive – Scrollbars keep the browser's default width. |
 | overscroll-behavior: contain | 63 | 59 | 16 | 16 | 87 | Progressive – Scrolling past the end of a list carries on scrolling the page. |
 | Popover API | 114 | 125 | 17 | 18.3 | 76 | Progressive – Lists open fixed to the window instead of in the top layer, so a clipping ancestor or a modal can cover them. |
 | field-sizing | 123 | 152 | 26.2 | 26.2 | 23 | Progressive – Text fields grow with their text. Without it they keep their minimum height and scroll. |
 | @property | 85 | 128 | 16.4 | 16.4 | 23 | Progressive – The registered custom properties don't interpolate, so the transitions and spins they drive jump to their end state. |
 | text-wrap: pretty | 117 | No | 26 | 26 | 16 | Progressive – Paragraphs may end on a single short word. |
-| backdrop-filter | 76 | 103 | 18 | 18 | 10 | Progressive – What's behind a translucent surface isn't blurred; the surface keeps its fill. |
 | scrollbar-color | 121 | 64 | 26.2 | 26.2 | 9 | Progressive – Scrollbars keep the browser's default colours. |
+| backdrop-filter | 76 | 103 | 18 | 18 | 9 | Progressive – What's behind a translucent surface isn't blurred; the surface keeps its fill. |
 | text-wrap: balance | 114 | 121 | 17.5 | 17.5 | 7 | Progressive – Titles break where the line fills up instead of into even lines. |
 | @starting-style | 117 | 129 | 17.5 | 17.5 | 5 | Progressive – Parts appear without their entry transition. |
 | scrollbar-gutter | 94 | 97 | 18.2 | 18.2 | 3 | Progressive – Content can shift sideways when a scrollbar appears. |

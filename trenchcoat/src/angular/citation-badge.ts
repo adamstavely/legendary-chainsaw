@@ -55,10 +55,6 @@ export class CitationBadge {
   @Input() set locale(v: TcCitationBadge["locale"]) {
     this.#el.locale = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
-  @Input() set look(v: TcCitationBadge["look"]) {
-    this.#el.look = v;
-  }
   /**
    * The badge was opened (clicked, or Enter on it) with `href` or `openable` ({ href }: CitationOpen); cancelable – prevented, a link isn't followed
    * Types $event; the element dispatches the event itself.

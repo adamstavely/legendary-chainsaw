@@ -27,8 +27,4 @@ export class StaggeredReveal {
   @Input() set playKey(v: TcStaggeredReveal["playKey"]) {
     this.#el.playKey = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
-  @Input() set look(v: TcStaggeredReveal["look"]) {
-    this.#el.look = v;
-  }
 }

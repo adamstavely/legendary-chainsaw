@@ -67,10 +67,6 @@ export class CaseReview {
   @Input() set labels(v: TcCaseReview["labels"]) {
     this.#el.labels = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
-  @Input() set look(v: TcCaseReview["look"]) {
-    this.#el.look = v;
-  }
   /**
    * A decision was recorded ({ decision, option, followedSuggestion }: CaseDecisionChange); cancelable – prevented, `decision` stays as it was
    * Types $event; the element dispatches the event itself.

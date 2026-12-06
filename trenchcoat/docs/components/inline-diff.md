@@ -9,7 +9,7 @@
 AI edits to prose shown inline – struck and added words you accept or reject one by one, with keys, a popover and undo
 
 - **Element:** `<tc-inline-diff>`
-- **Size:** 13.3 KB gzip · 52.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.8 KB gzip · 38.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -56,11 +56,10 @@ suggestion word by word itself – including a suggestion that is still streamin
 4. **Added words** `.ui-df__ins` – what the suggestion puts in, underlined on green
 5. **Popover** `.ui-df__pop` – Accept and Reject for the change under the pointer or in focus
 
-## Looks
+## Appearance
 
-Standard puts the label on a gray tray above the card and the toolbar at the top of the card. Clean is one white
-card with hairline shadows: the label opens the card, the toolbar is its last row, and the popover's buttons sit
-without a divider. Both mark changes the same way and use the same keys.
+One white card with hairline shadows: the label opens the card, the toolbar is its last row, and the popover's buttons
+sit without a divider.
 
 ## Usage
 
@@ -176,9 +175,8 @@ export class InlineDiffExample {
 | `suggested` | `suggested` | `string` | `""` | The text the AI suggests |
 | `changes` | – | `DiffSegment[] \| undefined` | `undefined` | Pre-computed segments instead of original + suggested |
 | `decisions` | – | `InlineDiffDecisions` | `{}` | The verdicts so far. Changed by the user unless a tc-decisions-change listener calls preventDefault(); new text resets them (reported as {}) |
-| `label` | `label` | `string` | `""` | Small line above the card (Clean: at the top of the card), e.g. "Suggested by AI · Make it shorter" |
+| `label` | `label` | `string` | `""` | Small line above the card (at the top of the card), e.g. "Suggested by AI · Make it shorter" |
 | `fill` | `fill` | `boolean` | `false` | Grow to the container's height: the card fills the rest below the label, the toolbar staying in place |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -204,19 +202,17 @@ export class InlineDiffExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-inline-diff-ins-bg-active` | `light-dark(rgba(26, 154, 82, 0.16), rgba(62, 194, 122, 0.22))` | standard, clean |
-| `--tc-inline-diff-del-bg-active` | `light-dark(rgba(229, 72, 77, 0.14), rgba(240, 90, 90, 0.22))` | standard, clean |
-| `--tc-inline-diff-strike` | `light-dark(rgba(229, 72, 77, 0.6), rgba(255, 120, 120, 0.7))` | standard, clean |
-| `--tc-inline-diff-popover-fill` | `light-dark(rgba(255, 255, 255, 0.14), rgba(0, 0, 0, 0.08))` | standard |
-| `--tc-inline-diff-popover-kbd-text` | `light-dark(rgba(255, 255, 255, 0.55), rgba(0, 0, 0, 0.5))` | standard |
-| `--tc-inline-diff-primary-kbd-bg` | `var(--tc-kbd-on-inverse-bg)` | clean |
-| `--tc-inline-diff-primary-kbd-text` | `light-dark(rgba(255, 255, 255, 0.66), rgba(28, 28, 30, 0.6))` | clean |
+| Custom property | Value |
+| --- | --- |
+| `--tc-inline-diff-ins-bg-active` | `light-dark(rgba(26, 154, 82, 0.16), rgba(62, 194, 122, 0.22))` |
+| `--tc-inline-diff-del-bg-active` | `light-dark(rgba(229, 72, 77, 0.14), rgba(240, 90, 90, 0.22))` |
+| `--tc-inline-diff-strike` | `light-dark(rgba(229, 72, 77, 0.6), rgba(255, 120, 120, 0.7))` |
+| `--tc-inline-diff-primary-kbd-bg` | `var(--tc-kbd-on-inverse-bg)` |
+| `--tc-inline-diff-primary-kbd-text` | `light-dark(rgba(255, 255, 255, 0.66), rgba(28, 28, 30, 0.6))` |
 
-#### Design tokens it reads (82)
+#### Design tokens it reads (72)
 
-`--tc-accent`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-primary-bg`, `--tc-action-primary-bg-active`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-default`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-moderate`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-ease-decelerate`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-lg-plus`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-strong`, `--tc-icon-muted`, `--tc-kbd-font-size`, `--tc-kbd-font-weight`, `--tc-kbd-h`, `--tc-kbd-on-inverse-bg`, `--tc-kbd-px`, `--tc-kbd-radius`, `--tc-line-height-loose`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-relaxed`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-radius-badge`, `--tc-radius-lg`, `--tc-radius-xs`, `--tc-shadow-overlay`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-4-5`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-success-solid`, `--tc-surface-inverse`, `--tc-surface-on-tray`, `--tc-surface-overlay`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-on-inverse`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-primary-bg`, `--tc-action-primary-bg-active`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-default`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-px-sm`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-moderate`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-ease-decelerate`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-strong`, `--tc-icon-muted`, `--tc-kbd-font-size`, `--tc-kbd-font-weight`, `--tc-kbd-h`, `--tc-kbd-on-inverse-bg`, `--tc-kbd-px`, `--tc-kbd-radius`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-relaxed`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-radius-badge`, `--tc-radius-lg`, `--tc-radius-xs`, `--tc-shadow-overlay`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-4-5`, `--tc-status-danger-bg`, `--tc-status-success-bg`, `--tc-status-success-solid`, `--tc-surface-on-tray`, `--tc-surface-overlay`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`
 
 #### Functions
 
@@ -422,7 +418,7 @@ icon buttons are named “Undo last decision”, “Previous suggestion” and �
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -468,17 +464,16 @@ icon buttons are named “Undo last decision”, “Previous suggestion” and �
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 43.8 KB | 10.6 KB |
-| Lit · the library every element is built on, the parts it uses | 18.8 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 31.2 KB | 9.6 KB |
+| Lit · the library every element is built on, the parts it uses | 15.4 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/text-diff` · Shared Trenchcoat code | 0.8 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **52.9 KB** | **13.4 KB** |
-| With Lit – the first component on a page | 72.7 KB | 19.8 KB |
+| **Added to a page that already has Lit** | **38.8 KB** | **11.8 KB** |
+| With Lit – the first component on a page | 55.1 KB | 17.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -486,9 +481,9 @@ icon buttons are named “Undo last decision”, “Previous suggestion” and �
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.0 ms** | the gallery demo's data, 77 DOM nodes – to layout, median of 7 |
+| First render | **0.9 ms** | the gallery demo's data, 77 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | re-render with the same data |
-| First on the page | 10 ms | default properties; includes adding its CSS to the document |
+| First on the page | 9.6 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

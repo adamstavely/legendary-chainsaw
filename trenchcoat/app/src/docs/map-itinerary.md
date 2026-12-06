@@ -40,12 +40,10 @@ tiles wait behind **Show map tiles**, which says which site they load from.
 9. **Fit** `.ui-mit__fit` – Show all days or Zoom to the day
 10. **Tiles prompt** `.ui-mit__tiles-ask` – where tiles would load from, and Show map tiles
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it and medium-weight stop names. Clean is
-one white card with the header as its first row. The map, markers and routes are the same in both. The list's width
-is the component token `--tc-mit-side`, and the number badges' size is `--tc-mit-num`. Below 640 px of width the map
-moves above the list.
+One white card with the header as its first row. The list's width is the component token `--tc-mit-side`, and the
+number badges' size is `--tc-mit-num`. Below 640 px of width the map moves above the list.
 
 ## Keyboard
 

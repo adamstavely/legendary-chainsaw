@@ -9,7 +9,7 @@
 Several top-level agents side by side – each card sums up its sub-agents in words, with status, cost and time, and a click opens its tree beside it while the last one folds back into its card
 
 - **Element:** `<tc-agent-fleet>`
-- **Size:** 26.7 KB gzip · 101.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 24.9 KB gzip · 88.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -60,15 +60,13 @@ open folds back. A branch where someone waits for you has an Answer button that 
 7. **Cost and time** `.ui-flt__cost` – the whole branch's cost, and how long the agent has run
 8. **Tree** `.ui-flt__panel` – the open agent's `tc-agent-tree`, with a Close button `.ui-flt__close`
 
-## Looks
+## Appearance
 
-Standard sets the header and the cards on a gray tray, each card white; the open tree sits on its own white card.
-Clean is one white card with the agents as small raised cards inside it, and the tree drawn straight on the card. In
-both, a container at least 640 px wide opens the tree to the right of a column of cards; a narrower one opens it under
-its card.
+One white card with the agents as small raised cards inside it, and the tree drawn straight on the card. A container
+at least 640 px wide opens the tree to the right of a column of cards; a narrower one opens it under its card.
 
 Component tokens: `--tc-agent-fleet-card-min` – a card's smallest width in the grid (220 px);
-`--tc-agent-fleet-column` – the column of cards beside an open tree (260 px Standard, 250 px Clean).
+`--tc-agent-fleet-column` – the column of cards beside an open tree (250 px).
 
 ## Usage
 
@@ -194,7 +192,6 @@ export class AgentFleetExample {
 | `formatCost` | – | `(amount: number) => string` | `dollars` | Formats every cost – defaults to dollars, e.g. "$0.42" |
 | `resolver` | – | `((agent: TreeAgent, action: AgentTreeResolution) => void \| Promise<unknown>) \| undefined` | `undefined` | Passed to the open tree: called with each answer from its "needs you" or "failed" window; may return a promise |
 | `onAnswer` | – | `((answer: AgentFleetAnswer) => void) \| undefined` | `undefined` | Called when Answer is pressed (as well as tc-answer) |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -209,14 +206,14 @@ export class AgentFleetExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-agent-fleet-card-min` | `220px` | standard, clean |
-| `--tc-agent-fleet-column` | `250px` | standard, clean |
+| Custom property | Value |
+| --- | --- |
+| `--tc-agent-fleet-card-min` | `220px` |
+| `--tc-agent-fleet-column` | `250px` |
 
-#### Design tokens it reads (67)
+#### Design tokens it reads (62)
 
-`--tc-accent-solid`, `--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-avatar-md`, `--tc-avatar-radius-agent`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-card-shadow-hover`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-duration-base`, `--tc-duration-reveal-slow`, `--tc-duration-slow`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-hover`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-shadow-raised`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-6`, `--tc-space-8`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tracking-normal`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent-solid`, `--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-avatar-md`, `--tc-avatar-radius-agent`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-card-shadow-hover`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-duration-base`, `--tc-duration-reveal-slow`, `--tc-duration-slow`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-hover`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-shadow-raised`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-6`, `--tc-space-8`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`
 
 #### Functions
 
@@ -414,7 +411,7 @@ lead”. A polite status says what needs attention: “1 agent needs you, 1 fail
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -443,7 +440,7 @@ lead”. A polite status says what needs attention: “1 agent needs you, 1 fail
 | :has() | 105 | 121 | 15.4 | 15.4 | agent-tree | Layout and state that depend on what's inside a part (an icon present, a focused field). |
 | inset | 87 | 66 | 14.1 | 14.1 | itself, internal/popover | – |
 | translate, scale and rotate properties | 104 | 72 | 14.1 | 14.1 | agent-tree | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, agent-tree, internal/base, internal/agent-tree-parts, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | itself, agent-tree, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | itself, agent-tree, internal/popover | – |
 | IntersectionObserver | 51 (Edge 15) | 55 | 12.1 | 12.2 | internal/controllers | – |
 
@@ -465,23 +462,22 @@ lead”. A polite status says what needs attention: “1 agent needs you, 1 fail
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 22.0 KB | 6.8 KB |
-| Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
-| `internal/agent-tree-parts` · Shared Trenchcoat code | 11.7 KB | – |
-| `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 20.8 KB | 6.7 KB |
+| Lit · the library every element is built on, the parts it uses | 18.3 KB | – |
+| `internal/agent-tree-parts` · Shared Trenchcoat code | 11.4 KB | – |
+| `internal/popover` · Shared Trenchcoat code | 9.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/meter` · Shared Trenchcoat code | 0.7 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.2 KB | – |
 | `internal/format` · Shared Trenchcoat code | 0.1 KB | – |
-| [agent-tree](agent-tree.md) · Element it renders | 46.4 KB | – |
+| [agent-tree](agent-tree.md) · Element it renders | 36.4 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **101.7 KB** | **26.7 KB** |
-| With Lit – the first component on a page | 123.7 KB | 34.0 KB |
+| **Added to a page that already has Lit** | **88.9 KB** | **24.9 KB** |
+| With Lit – the first component on a page | 107.5 KB | 31.3 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -489,13 +485,13 @@ lead”. A polite status says what needs attention: “1 agent needs you, 1 fail
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.0 ms** | the gallery demo's data, 226 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of agents replaced |
-| First on the page | 14 ms | default properties; includes adding its CSS to the document |
-| 100 items | 15 ms | agents: first render, 2,170 nodes; update 1.3 ms |
-| 1,000 items | 170 ms | agents: first render, 20,395 nodes; update 9.1 ms |
+| First render | **4.4 ms** | the gallery demo's data, 226 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of agents replaced |
+| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| 100 items | 26 ms | agents: first render, 2,170 nodes; update 1.6 ms |
+| 1,000 items | 157 ms | agents: first render, 20,395 nodes; update 8.4 ms |
 
-1,000 items of agents: 170 ms. It renders every item, so a first render passes 50 ms (a long task) at about 290 items – page or filter longer lists.
+1,000 items of agents: 157 ms. It renders every item, so a first render passes 50 ms (a long task) at about 320 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

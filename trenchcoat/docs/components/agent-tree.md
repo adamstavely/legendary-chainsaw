@@ -9,7 +9,7 @@
 Who started whom – an orchestrator and its sub-agents as a live tree, with status, cost and time on every card, costs rolling up each branch, and branches that fold to one line
 
 - **Element:** `<tc-agent-tree>`
-- **Size:** 21.9 KB gzip · 81.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 20.7 KB gzip · 70.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -69,12 +69,10 @@ to pause, resume, approve or retry it, or send it a message – each a cancelabl
 8. **Handoff** `.ui-agt__handoff` – on the card that received the latest handoff: “Handed off from …” and its summary; the card gets a selected ring
 9. **Light** `.ui-agt__beams` – the light that runs along the connectors from the agent that handed off to the one that received it
 
-## Looks
+## Appearance
 
-Standard sets each card's name, status and task on white, inside a gray tray that carries the cost, the time and
-the fold button. Clean is one white card per agent with a hairline shadow, the cost and fold in its last row. Both
-draw the same connectors and lay the first level side by side when the tree is at least 560 px wide, indenting every
-level when it's narrower.
+One white card per agent with a hairline shadow, the cost and fold in its last row. The connectors join the cards, and
+the first level sits side by side when the tree is at least 560 px wide, with every level indented when it's narrower.
 
 The context meter is the library's meter (`--tc-meter-*`): the accent while there's room, the warning tone with a
 mark from 80 %, the danger tone from 95 %. The light is the accent, a short dash that runs up from the agent that
@@ -220,7 +218,6 @@ export class AgentTreeExample {
 | `selectable` | `selectable` | `boolean` | `false` | The agents' names are buttons that fire tc-select (the whole card stays clickable for a pointer) |
 | `lastHandoff` | – | `AgentTreeHandoff \| null` | `null` | The latest handoff between two agents: a light runs from one to the other and the receiving card says so. A new `at` replays it |
 | `steerable` | `steerable` | `boolean` | `false` | Every agent that isn't done gets a Steer button: pause, resume, approve, retry or a message, as tc-steer |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -236,22 +233,18 @@ export class AgentTreeExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-agent-tree-link` | `light-dark(#82bcff, #4f8fdb)` | standard, clean |
-| `--tc-agent-tree-link-muted` | `var(--tc-border-strong)` | standard, clean |
-| `--tc-agent-tree-tray-bg` | `var(--tc-surface-tray)` | standard |
-| `--tc-agent-tree-card-bg` | `var(--tc-surface-on-tray)` | standard |
-| `--tc-agent-tree-dot-bg` | `var(--tc-surface-base)` | standard |
-| `--tc-agent-tree-fold-hover-bg` | `light-dark(#e4e4e4, #2a2a2e)` | standard |
-| `--tc-agent-tree-shine` | `light-dark(rgba(0, 0, 0, 0.22), rgba(255, 255, 255, 0.35))` | standard, clean |
-| `--tc-agent-tree-card-w` | `216px` | standard, clean |
-| `--tc-agent-tree-indent` | `32px` | standard, clean |
-| `--tc-agent-tree-depth` | `0` | not set – this fallback applies |
+| Custom property | Value |
+| --- | --- |
+| `--tc-agent-tree-link` | `light-dark(#82bcff, #4f8fdb)` |
+| `--tc-agent-tree-link-muted` | `var(--tc-border-strong)` |
+| `--tc-agent-tree-shine` | `light-dark(rgba(0, 0, 0, 0.22), rgba(255, 255, 255, 0.35))` |
+| `--tc-agent-tree-card-w` | `216px` |
+| `--tc-agent-tree-indent` | `32px` |
+| `--tc-agent-tree-depth` | `0` – not set; this fallback applies |
 
-#### Design tokens it reads (87)
+#### Design tokens it reads (76)
 
-`--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-primary-bg`, `--tc-action-primary-bg-active`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-avatar-md`, `--tc-border-strong`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-card-shadow-hover`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-px-md`, `--tc-control-radius-md`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-reveal-slow`, `--tc-duration-shimmer`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-menu-bg`, `--tc-menu-padding`, `--tc-menu-radius`, `--tc-menu-shadow`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-badge`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-10`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-7`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-base`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tracking-normal`, `--tc-tray-inset`, `--tc-tray-radius`, `--tc-z-dropdown`
+`--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-primary-bg`, `--tc-action-primary-bg-active`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-strong`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-card-shadow-hover`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-px-md`, `--tc-control-radius-md`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-reveal-slow`, `--tc-duration-shimmer`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-menu-bg`, `--tc-menu-padding`, `--tc-menu-radius`, `--tc-menu-shadow`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-badge`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-10`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-7`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-z-dropdown`
 
 ## Frameworks
 
@@ -462,7 +455,7 @@ named “Steer Backend” whose message field is labelled “Message”. Send is
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -491,7 +484,7 @@ named “Steer Backend” whose message field is labelled “Message”. Send is
 | :has() | 105 | 121 | 15.4 | 15.4 | itself | Layout and state that depend on what's inside a part (an icon present, a focused field). |
 | inset | 87 | 66 | 14.1 | 14.1 | internal/popover | – |
 | translate, scale and rotate properties | 104 | 72 | 14.1 | 14.1 | itself | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, internal/agent-tree-parts, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | itself, internal/popover | – |
 | IntersectionObserver | 51 (Edge 15) | 55 | 12.1 | 12.2 | internal/controllers | – |
 
@@ -513,20 +506,19 @@ named “Steer Backend” whose message field is labelled “Message”. Send is
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 49.3 KB | 13.1 KB |
-| Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
-| `internal/agent-tree-parts` · Shared Trenchcoat code | 11.7 KB | – |
-| `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 39.3 KB | 12.3 KB |
+| Lit · the library every element is built on, the parts it uses | 18.3 KB | – |
+| `internal/agent-tree-parts` · Shared Trenchcoat code | 11.4 KB | – |
+| `internal/popover` · Shared Trenchcoat code | 9.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/meter` · Shared Trenchcoat code | 0.7 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **81.6 KB** | **21.9 KB** |
-| With Lit – the first component on a page | 104.0 KB | 29.3 KB |
+| **Added to a page that already has Lit** | **70.0 KB** | **20.7 KB** |
+| With Lit – the first component on a page | 89.0 KB | 27.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -534,11 +526,11 @@ named “Steer Backend” whose message field is labelled “Message”. Send is
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.2 ms** | the gallery demo's data, 56 DOM nodes – to layout, median of 7 |
+| First render | **2.6 ms** | the gallery demo's data, 56 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | re-render with the same data |
-| First on the page | 13 ms | default properties; includes adding its CSS to the document |
+| First on the page | 22 ms | default properties; includes adding its CSS to the document |
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 32 React commits (clean), 32 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

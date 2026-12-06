@@ -18,7 +18,7 @@ import { TcElement } from "./internal/base";
  */
 export class TcSuccessCheck extends TcElement {
   static override ui = "sck";
-  static override looks = false;
+  static override scoped = false;
 
   /** Accessible description – when set, it's announced as an image; otherwise it's decorative */
   @property() accessor label = "";

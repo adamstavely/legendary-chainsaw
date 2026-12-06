@@ -17,7 +17,7 @@ import { lucide } from "./internal/icons";
  *   · `limit` rows show until Show more; `expanded` can be controlled, and focus goes to the first row it reveals
  *   · when it's narrow, the numbers drop under the title. Only the title is ever cut off
  *   · `bare` drops the tray and card, for a place that already has one
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-change-list .items=${[{ id: "1", title: "Fix the sample index", repo: "institute/sample-tracker", state: "open" }]}>
  *   </tc-change-list>
@@ -244,7 +244,7 @@ export class TcChangeList extends TcElement {
           ? html`<span class="ui-chl__side">
               ${item.additions !== undefined ? html`<span class="ui-chl__add"><span aria-hidden="true">+${this.num(item.additions)}</span><span class="ui-chl__sr">, ${this.num(item.additions)} lines added</span></span>` : nothing}
               ${item.deletions !== undefined ? html`<span class="ui-chl__del"><span aria-hidden="true">−${this.num(item.deletions)}</span><span class="ui-chl__sr">, ${this.num(item.deletions)} lines removed</span></span>` : nothing}
-              ${item.checks ? html`<tc-check-status compact .counts=${item.checks} look=${this.resolvedLook}></tc-check-status>` : nothing}
+              ${item.checks ? html`<tc-check-status compact .counts=${item.checks}></tc-check-status>` : nothing}
             </span>`
           : nothing}
       </button>
@@ -288,25 +288,8 @@ export class TcChangeList extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="chl"] {
-  position: relative;
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="chl"] {
+/* One quiet white card */
+[data-ui="chl"] {
   position: relative;
   display: block;
   box-sizing: border-box;
@@ -330,7 +313,6 @@ export class TcChangeList extends TcElement {
 [data-ui="chl"] ul { margin: 0; padding: 0; list-style: none; }
 [data-ui="chl"] svg { display: block; flex: none; }
 .ui-chl__sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-chl__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 [data-ui="chl"][bare] .ui-chl__card { border-radius: 0; background: none; box-shadow: none; }
 .ui-chl__row { position: relative; display: flex; align-items: stretch; }
 .ui-chl__row + .ui-chl__row { border-top: var(--tc-hairline) solid var(--tc-divider); }

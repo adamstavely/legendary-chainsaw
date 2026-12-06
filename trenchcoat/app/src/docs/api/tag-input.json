@@ -100,14 +100,6 @@
      "default": "false",
      "description": "Shows the field as invalid",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -137,7 +129,6 @@
    "cssProperties": [],
    "tokens": [
     "--tc-accent-highlight",
-    "--tc-border-default",
     "--tc-border-strong",
     "--tc-control-radius-sm",
     "--tc-duration-fast",
@@ -505,7 +496,7 @@
   "windowed": false
  },
  "size": {
-  "min": 28411,
-  "gzip": 9264
+  "min": 26553,
+  "gzip": 8836
  }
 }

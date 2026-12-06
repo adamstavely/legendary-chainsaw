@@ -9,7 +9,7 @@
 Your own conclusions, assumptions and open questions, kept apart from the model's output and exported with where they came from
 
 - **Element:** `<tc-synthesis-notes>`
-- **Size:** 10.9 KB gzip · 36.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.5 KB gzip · 34.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -57,11 +57,10 @@ judgement travels with the work instead of being mixed into what the AI said.
 5. **Add** `.ui-syn__add` – opens a field for a new note in that list
 6. **Tray line** `.ui-syn__foot` – the session, the author and the count; Undo after a removal
 
-## Looks
+## Appearance
 
-Standard sets the header and the provenance line on a gray tray and the lists on a white card inside it. Clean is one
-white card with hairline dividers between the lists and the provenance line in its last row. Both show Edit and
-Remove only on hover or focus, and always on touch screens.
+One white card with hairline dividers between the lists and the provenance line in its last row. Edit and Remove show
+only on hover or focus, and always on touch screens.
 
 ## Usage
 
@@ -172,7 +171,6 @@ export class SynthesisNotesExample {
 | `author` | `author` | `string` | `""` | Who wrote the notes – shown on the tray and exported with them |
 | `undoFor` | `undo-for` | `number` | `5000` | How long Undo stays after a removal, in ms; it waits while the pointer or focus is on it. `Infinity` keeps it until the next removal |
 | `noExport` | `no-export` | `boolean` | `false` | Hides Export |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -393,7 +391,7 @@ to the next note in the list, the one before, or the list's Add button; Undo ret
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -436,16 +434,15 @@ to the next note in the list, the one before, or the list's Add button; Undo ret
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 26.1 KB | 8.0 KB |
-| Lit · the library every element is built on, the parts it uses | 21.2 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 25.7 KB | 7.9 KB |
+| Lit · the library every element is built on, the parts it uses | 17.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **36.5 KB** | **11.0 KB** |
-| With Lit – the first component on a page | 58.8 KB | 18.3 KB |
+| **Added to a page that already has Lit** | **34.6 KB** | **10.5 KB** |
+| With Lit – the first component on a page | 53.4 KB | 17.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -453,13 +450,13 @@ to the next note in the list, the one before, or the list's Add button; Undo ret
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.0 ms** | the gallery demo's data, 135 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of notes replaced |
-| First on the page | 10 ms | default properties; includes adding its CSS to the document |
-| 100 items | 5.5 ms | notes: first render, 1,750 nodes; update 0.6 ms |
-| 1,000 items | 53 ms | notes: first render, 17,050 nodes; update 5.5 ms |
+| First render | **1.2 ms** | the gallery demo's data, 135 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of notes replaced |
+| First on the page | 9.7 ms | default properties; includes adding its CSS to the document |
+| 100 items | 5.8 ms | notes: first render, 1,750 nodes; update 0.6 ms |
+| 1,000 items | 52 ms | notes: first render, 17,050 nodes; update 6.8 ms |
 
-1,000 items of notes: 53 ms. It renders every item, so a first render passes 50 ms (a long task) at about 940 items – page or filter longer lists.
+1,000 items of notes: 52 ms. It renders every item, so a first render passes 50 ms (a long task) at about 970 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

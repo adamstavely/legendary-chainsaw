@@ -70,7 +70,7 @@ let serial = 0;
  */
 export class TcLayerStack extends TcElement {
   static override ui = "lyr";
-  static override looks = false;
+  static override scoped = false;
 
   /** Up to five entries, top layer first */
   @property({ attribute: false }) accessor items: LayerStackItem[] = defaultItems;

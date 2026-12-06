@@ -9,7 +9,7 @@
 A 5 × 5 likelihood × impact heat grid with counts and moves since the last review, beside a sortable register whose risks open with their mitigation and can be rescored
 
 - **Element:** `<tc-risk-register>`
-- **Size:** 12.0 KB gzip · 41.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.5 KB gzip · 39.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -56,12 +56,12 @@ rescore it.
 5. **Register** `.ui-rrg__table` – score, risk, owner, status and trend, sortable
 6. **Detail** `.ui-rrg__detail` – the mitigation and the likelihood and impact pickers
 
-## Looks
+## Appearance
 
-Standard sets the header and legend on a gray tray above a white card; Clean is one white card with the header as
-its first row. Bands use the theme's status and tone fills. A page can recolour them with `--tc-rrg-low`,
-`--tc-rrg-medium`, `--tc-rrg-high` and `--tc-rrg-critical`, and resize the cells with `--tc-rrg-cell` (44px). Narrow,
-the grid sits above the register; narrower still, the register's rows become cards.
+One white card with the header and legend as its first row. Bands use the theme's status and tone fills. A page can
+recolour them with `--tc-rrg-low`, `--tc-rrg-medium`, `--tc-rrg-high` and `--tc-rrg-critical`, and resize the cells
+with `--tc-rrg-cell` (44px). Narrow, the grid sits above the register; narrower still, the register's rows become
+cards.
 
 ## Usage
 
@@ -168,7 +168,6 @@ export class RiskRegisterExample {
 | `sortDir` | `sort-dir` | `RiskSortDir` | `"desc"` | Which way the register is sorted |
 | `labels` | – | `Partial<RiskLabels>` | `{}` | The words for the five likelihood and impact levels |
 | `readonly` | `readonly` | `boolean` | `false` | Read only: risks can be opened but not rescored |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -184,17 +183,17 @@ export class RiskRegisterExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-rrg-cell` | `38px` | clean, both |
-| `--tc-rrg-low` | `var(--tc-status-success-bg)` | clean |
-| `--tc-rrg-medium` | `var(--tc-tone-amber-bg)` | clean |
-| `--tc-rrg-high` | `var(--tc-status-warning-bg)` | clean |
-| `--tc-rrg-critical` | `var(--tc-status-danger-bg)` | clean |
+| Custom property | Value |
+| --- | --- |
+| `--tc-rrg-cell` | `38px` |
+| `--tc-rrg-low` | `var(--tc-status-success-bg)` |
+| `--tc-rrg-medium` | `var(--tc-tone-amber-bg)` |
+| `--tc-rrg-high` | `var(--tc-status-warning-bg)` |
+| `--tc-rrg-critical` | `var(--tc-status-danger-bg)` |
 
-#### Design tokens it reads (72)
+#### Design tokens it reads (68)
 
-`--tc-action-ghost-bg-hover`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-selected`, `--tc-fill-strong`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-h-lg`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-2xs`, `--tc-radius-full`, `--tc-radius-xs`, `--tc-seg-pad`, `--tc-seg-thumb-bg`, `--tc-seg-thumb-shadow`, `--tc-seg-track-bg`, `--tc-seg-track-radius`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-info-bg`, `--tc-status-info-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tone-amber-bg`, `--tc-tone-amber-fg`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-action-ghost-bg-hover`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-selected`, `--tc-fill-strong`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-h-lg`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-2xs`, `--tc-radius-full`, `--tc-radius-xs`, `--tc-seg-pad`, `--tc-seg-thumb-bg`, `--tc-seg-thumb-shadow`, `--tc-seg-track-bg`, `--tc-seg-track-radius`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-info-bg`, `--tc-status-info-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tone-amber-bg`, `--tc-tone-amber-fg`
 
 #### Functions
 
@@ -416,7 +415,7 @@ Follows the WAI-ARIA [Grid pattern](https://www.w3.org/WAI/ARIA/apg/patterns/gri
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -462,17 +461,16 @@ Follows the WAI-ARIA [Grid pattern](https://www.w3.org/WAI/ARIA/apg/patterns/gri
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 30.8 KB | 9.0 KB |
-| Lit · the library every element is built on, the parts it uses | 21.2 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 30.3 KB | 8.9 KB |
+| Lit · the library every element is built on, the parts it uses | 17.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **41.1 KB** | **12.1 KB** |
-| With Lit – the first component on a page | 63.4 KB | 19.4 KB |
+| **Added to a page that already has Lit** | **39.1 KB** | **11.5 KB** |
+| With Lit – the first component on a page | 57.9 KB | 18.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -480,13 +478,13 @@ Follows the WAI-ARIA [Grid pattern](https://www.w3.org/WAI/ARIA/apg/patterns/gri
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.5 ms** | the gallery demo's data, 298 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of risks replaced |
-| First on the page | 20 ms | default properties; includes adding its CSS to the document |
-| 100 items | 12 ms | risks: first render, 1,745 nodes; update 1.0 ms |
-| 1,000 items | 70 ms | risks: first render, 16,045 nodes; update 5.1 ms |
+| First render | **2.4 ms** | the gallery demo's data, 298 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of risks replaced |
+| First on the page | 13 ms | default properties; includes adding its CSS to the document |
+| 100 items | 11 ms | risks: first render, 1,745 nodes; update 1.0 ms |
+| 1,000 items | 87 ms | risks: first render, 16,045 nodes; update 6.5 ms |
 
-1,000 items of risks: 70 ms. It renders every item, so a first render passes 50 ms (a long task) at about 710 items – page or filter longer lists.
+1,000 items of risks: 87 ms. It renders every item, so a first render passes 50 ms (a long task) at about 580 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -9,7 +9,7 @@
 Where a file stands in malware scanning – queued, scanning, clean, suspicious, quarantined or failed, inline or as a card, with Rescan and Request review
 
 - **Element:** `<tc-scan-status>`
-- **Size:** 15.1 KB gzip · 52.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.6 KB gzip · 50.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -49,10 +49,10 @@ word. Inline for a row in a list, or a card with what scanned it and when.
 3. **Picture** `.ui-scn__picture` – Malware Blocked, in the card when quarantined
 5. **Action** `.ui-scn__action` – Rescan when failed, Request review when quarantined
 
-## Looks
+## Appearance
 
-Inline has no surface of its own. As a card, Standard puts the header on the gray tray above a white card, and Clean is one
-white card. A page can set `--tc-scn-picture` and `--tc-scn-track`.
+Inline has no surface of its own. As a card, it is one white card. A page can set `--tc-scn-picture` and
+`--tc-scn-track`.
 
 ## Usage
 
@@ -157,7 +157,6 @@ export class ScanStatusExample {
 | `layout` | `layout` | `ScanLayout` | `"inline"` | "inline", for a row, or "card" |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale for dates |
 | `labels` | – | `Partial<ScanStatusLabels>` | `{}` | Rename any of the words |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -170,15 +169,15 @@ export class ScanStatusExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-scn-picture` | `220px` | both |
-| `--tc-scn-track` | `72px` | both |
-| `--tc-icon-size-md` | `16px` | not set – this fallback applies |
+| Custom property | Value |
+| --- | --- |
+| `--tc-scn-picture` | `220px` |
+| `--tc-scn-track` | `72px` |
+| `--tc-icon-size-md` | `16px` – not set; this fallback applies |
 
-#### Design tokens it reads (24)
+#### Design tokens it reads (20)
 
-`--tc-card-radius`, `--tc-card-shadow`, `--tc-duration-reveal`, `--tc-fill-hover`, `--tc-font-sans`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-line-height-normal`, `--tc-radius-full`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-4`, `--tc-status-danger-fg`, `--tc-status-success-fg`, `--tc-status-warning-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-card-radius`, `--tc-card-shadow`, `--tc-duration-reveal`, `--tc-fill-hover`, `--tc-font-sans`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-line-height-normal`, `--tc-radius-full`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-4`, `--tc-status-danger-fg`, `--tc-status-success-fg`, `--tc-status-warning-fg`, `--tc-surface-raised`, `--tc-text-primary`, `--tc-text-secondary`
 
 ## Frameworks
 
@@ -250,7 +249,7 @@ file, and progress is a `progressbar`.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -295,19 +294,18 @@ file, and progress is a `progressbar`.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 10.3 KB | 4.1 KB |
-| Lit · the library every element is built on, the parts it uses | 18.8 KB | – |
+| **This component alone** | 9.6 KB | 4.0 KB |
+| Lit · the library every element is built on, the parts it uses | 15.4 KB | – |
 | `internal/doc-stage` · Shared Trenchcoat code | 4.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.7 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.2 KB | – |
 | [doc-status](../illustrations/doc-status.md) · Element it renders | 27.3 KB | – |
-| **Added to a page that already has Lit** | **52.5 KB** | **15.1 KB** |
-| With Lit – the first component on a page | 72.1 KB | 21.6 KB |
+| **Added to a page that already has Lit** | **50.3 KB** | **14.6 KB** |
+| With Lit – the first component on a page | 66.5 KB | 20.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -315,9 +313,9 @@ file, and progress is a `progressbar`.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.6 ms** | the gallery demo's data, 7 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | re-render with the same data |
-| First on the page | 16 ms | default properties; includes adding its CSS to the document |
+| First render | **0.3 ms** | the gallery demo's data, 7 DOM nodes – to layout, median of 7 |
+| Typical update | **0.1 ms** | re-render with the same data |
+| First on the page | 8.4 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

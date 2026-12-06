@@ -1,6 +1,6 @@
 /*
  * <tc-bibliography> in real browsers: the formatter in each style against hand-checked strings, BibTeX and RIS, the
- * list (style, sort, search, ticking, Copy, Export with its menu), the React wrapper and axe in both looks and themes.
+ * list (style, sort, search, ticking, Copy, Export with its menu), the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -79,10 +79,9 @@ const REFS = [ARTICLE, BOOK, FOUR, WEB];
 
 const text = (el: Element | null | undefined) =>
   (el?.textContent ?? "").replace(/\s+/g, " ").trim();
-const make = (look = "standard") =>
+const make = () =>
   fixture<TcBibliography>(
     html`<tc-bibliography
-      look=${look}
       heading="Reading list"
       .references=${REFS}
     ></tc-bibliography>`,
@@ -284,35 +283,33 @@ describe("exports", () => {
 });
 
 describe("tc-bibliography", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the header, the toolbar and an ordered list sorted by author`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("bib");
-      expect(text(el.querySelector(".ui-bib__count"))).toBe("4 references");
-      expect(el.querySelector("ol")!.getAttribute("aria-labelledby")).toBe(
-        el.querySelector(".tc-head__title")!.id,
-      );
-      expect(entries(el)).toEqual([
-        "haddad2019",
-        "web",
-        "okafor2021",
-        "silva2023",
-      ]);
-      // Italics where the style sets them; the DOI a safe, live link
-      const okafor = el.querySelector('[data-id="okafor2021"]')!;
-      expect(text(okafor.querySelector("i"))).toBe(
-        "Journal of Reef Restoration",
-      );
-      expect(okafor.querySelector("a")!.getAttribute("href")).toBe(
-        "https://doi.org/10.5555/jrr.2021.0142",
-      );
-      expect(
-        okafor
-          .querySelector<HTMLInputElement>('input[type="checkbox"]')!
-          .getAttribute("aria-label"),
-      ).toBe(ARTICLE.title);
-    });
-  }
+  test(`the header, the toolbar and an ordered list sorted by author`, async () => {
+    const el = await make();
+    expect(el.dataset.ui).toBe("bib");
+    expect(text(el.querySelector(".ui-bib__count"))).toBe("4 references");
+    expect(el.querySelector("ol")!.getAttribute("aria-labelledby")).toBe(
+      el.querySelector(".tc-head__title")!.id,
+    );
+    expect(entries(el)).toEqual([
+      "haddad2019",
+      "web",
+      "okafor2021",
+      "silva2023",
+    ]);
+    // Italics where the style sets them; the DOI a safe, live link
+    const okafor = el.querySelector('[data-id="okafor2021"]')!;
+    expect(text(okafor.querySelector("i"))).toBe(
+      "Journal of Reef Restoration",
+    );
+    expect(okafor.querySelector("a")!.getAttribute("href")).toBe(
+      "https://doi.org/10.5555/jrr.2021.0142",
+    );
+    expect(
+      okafor
+        .querySelector<HTMLInputElement>('input[type="checkbox"]')!
+        .getAttribute("aria-label"),
+    ).toBe(ARTICLE.title);
+  });
 
   test("style, sort and search; IEEE numbers the entries; style changes are cancelable", async () => {
     const el = await make();
@@ -497,7 +494,7 @@ describe("tc-bibliography", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, with the menu open and IEEE`, async () => {
+    test(`axe (${theme}): no violations, with the menu open and IEEE`, async () => {
       const wrap = await fixture(
         html`<div
           data-tc-theme=${theme}
@@ -509,7 +506,6 @@ describe("tc-bibliography", () => {
             .selected=${["okafor2021"]}
           ></tc-bibliography>
           <tc-bibliography
-            look="clean"
             citation-style="ieee"
             heading="IEEE list"
             .references=${REFS}

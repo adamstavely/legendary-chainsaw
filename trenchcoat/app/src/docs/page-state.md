@@ -48,11 +48,11 @@ Words follow the status unless `caption` sets its own. `nothing-found`, `somethi
 4. **Frame** `.ui-pgs-frame` – the 3 : 2 box holding the scene and its words; the image when there are actions
 5. **Actions** `.ui-pgs-actions` – the call to action: `.ui-pgs-btn` buttons or links (`data-variant` primary or secondary), then the page's `slot="actions"` children
 
-## Looks
+## Appearance
 
-One look. Colours follow the page theme through `light-dark()`, with a `.dark` class, `data-theme`, `data-tc-theme` or
-the system setting, and each status has its own colour – slate, blue, amber or purple. It has no background of its own,
-so it takes on whatever it sits on.
+Colours follow the page theme through `light-dark()`, with a `.dark` class, `data-theme`, `data-tc-theme` or the
+system setting, and each status has its own colour – slate, blue, amber or purple. It has no background of its own, so
+it takes on whatever it sits on.
 
 ## Keyboard
 

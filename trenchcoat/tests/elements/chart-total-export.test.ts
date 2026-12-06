@@ -37,23 +37,20 @@ const showTable = async (el: HTMLElement) => {
 };
 
 describe("chart totals", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: a bar chart shows its total above the plot and as a bold Total row under thicker rules`, async () => {
-      const el = await bar();
-      el.look = look;
-      await settle();
-      expect(totalAbove(el)).toBe("Total 302");
-      const label = el.querySelector(".tc-chart__total-label")!;
-      expect(Number(getComputedStyle(label).fontWeight)).toBeGreaterThanOrEqual(600);
-      const table = await showTable(el);
-      const foot = [...table.querySelectorAll("tfoot th, tfoot td")];
-      expect(foot.map((c) => c.textContent!.trim())).toEqual(["Total", "302"]);
-      for (const c of [...foot, ...table.querySelectorAll("thead th")]) expect(Number(getComputedStyle(c).fontWeight)).toBeGreaterThanOrEqual(600);
-      const px = (c: Element, side: "Top" | "Bottom") => parseFloat(getComputedStyle(c)[`border${side}Width`]);
-      expect(px(table.querySelector("thead th")!, "Bottom")).toBeGreaterThan(px(table.querySelector("tbody td")!, "Bottom"));
-      expect(px(foot[1], "Top")).toBeGreaterThan(px(table.querySelector("tbody td")!, "Bottom"));
-    });
-  }
+  test(`a bar chart shows its total above the plot and as a bold Total row under thicker rules`, async () => {
+    const el = await bar();
+    await settle();
+    expect(totalAbove(el)).toBe("Total 302");
+    const label = el.querySelector(".tc-chart__total-label")!;
+    expect(Number(getComputedStyle(label).fontWeight)).toBeGreaterThanOrEqual(600);
+    const table = await showTable(el);
+    const foot = [...table.querySelectorAll("tfoot th, tfoot td")];
+    expect(foot.map((c) => c.textContent!.trim())).toEqual(["Total", "302"]);
+    for (const c of [...foot, ...table.querySelectorAll("thead th")]) expect(Number(getComputedStyle(c).fontWeight)).toBeGreaterThanOrEqual(600);
+    const px = (c: Element, side: "Top" | "Bottom") => parseFloat(getComputedStyle(c)[`border${side}Width`]);
+    expect(px(table.querySelector("thead th")!, "Bottom")).toBeGreaterThan(px(table.querySelector("tbody td")!, "Bottom"));
+    expect(px(foot[1], "Top")).toBeGreaterThan(px(table.querySelector("tbody td")!, "Bottom"));
+  });
 
   test("overall-total: off hides it, on shows it on a chart that doesn't add up; auto leaves percentages alone", async () => {
     const el = await bar();
@@ -128,64 +125,59 @@ describe("chart downloads", () => {
     expect(el.toCsv().split("\r\n").slice(0, 3)).toEqual([expect.stringMatching(/,A,B$/), "Mon,1,2", "Tue,3,4"]);
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: Download as SVG – the file stands alone: heading, total, marks, styles inlined, no hit areas`, async () => {
-      const el = await bar();
-      el.look = look;
-      el.altText = "Genomics processed the most samples.";
-      await settle();
-      const got: ChartExport[] = [];
-      el.addEventListener("tc-export", (e) => {
-        got.push((e as CustomEvent<ChartExport>).detail);
-        e.preventDefault();
-      });
-      await chartMenu(el, '[data-format="svg"]');
-      expect(got[0].format).toBe("svg");
-      expect(got[0].filename).toBe("samples-processed.svg");
-      const doc = new DOMParser().parseFromString(got[0].content, "image/svg+xml");
-      expect(doc.querySelector("parsererror")).toBeNull();
-      const svg = doc.documentElement;
-      expect(svg.getAttribute("xmlns")).toBe("http://www.w3.org/2000/svg");
-      const text = [...svg.querySelectorAll("text")].map((t) => t.textContent).join(" ");
-      expect(text).toContain("Samples processed");
-      expect(text).toContain("302");
-      expect(text).toContain("Genomics");
-      // No classes or CSS variables left: everything it needs is on the elements
-      expect(svg.querySelector("[class]")).toBeNull();
-      expect(got[0].content).not.toContain("var(--");
-      // The bars are there with real colours
-      const filled = [...svg.querySelectorAll("path, rect")].map((n) => n.getAttribute("fill")).filter((f) => f && f !== "none");
-      expect(filled.some((f) => /^rgb/.test(f!))).toBe(true);
-      expect(svg.querySelector("desc")!.textContent).toBe("Genomics processed the most samples.");
-      // From the table view too: the same drawing, drawn off screen
-      await showTable(el);
-      await chartMenu(el, '[data-format="svg"]');
-      const again = new DOMParser().parseFromString(got[1].content, "image/svg+xml").documentElement;
-      expect(again.querySelectorAll("path, rect").length).toBe(svg.querySelectorAll("path, rect").length);
-      expect(el.querySelectorAll(".tc-chart__plot").length).toBe(0);
+  test(`Download as SVG – the file stands alone: heading, total, marks, styles inlined, no hit areas`, async () => {
+    const el = await bar();
+    el.altText = "Genomics processed the most samples.";
+    await settle();
+    const got: ChartExport[] = [];
+    el.addEventListener("tc-export", (e) => {
+      got.push((e as CustomEvent<ChartExport>).detail);
+      e.preventDefault();
     });
-  }
+    await chartMenu(el, '[data-format="svg"]');
+    expect(got[0].format).toBe("svg");
+    expect(got[0].filename).toBe("samples-processed.svg");
+    const doc = new DOMParser().parseFromString(got[0].content, "image/svg+xml");
+    expect(doc.querySelector("parsererror")).toBeNull();
+    const svg = doc.documentElement;
+    expect(svg.getAttribute("xmlns")).toBe("http://www.w3.org/2000/svg");
+    const text = [...svg.querySelectorAll("text")].map((t) => t.textContent).join(" ");
+    expect(text).toContain("Samples processed");
+    expect(text).toContain("302");
+    expect(text).toContain("Genomics");
+    // No classes or CSS variables left: everything it needs is on the elements
+    expect(svg.querySelector("[class]")).toBeNull();
+    expect(got[0].content).not.toContain("var(--");
+    // The bars are there with real colours
+    const filled = [...svg.querySelectorAll("path, rect")].map((n) => n.getAttribute("fill")).filter((f) => f && f !== "none");
+    expect(filled.some((f) => /^rgb/.test(f!))).toBe(true);
+    expect(svg.querySelector("desc")!.textContent).toBe("Genomics processed the most samples.");
+    // From the table view too: the same drawing, drawn off screen
+    await showTable(el);
+    await chartMenu(el, '[data-format="svg"]');
+    const again = new DOMParser().parseFromString(got[1].content, "image/svg+xml").documentElement;
+    expect(again.querySelectorAll("path, rect").length).toBe(svg.querySelectorAll("path, rect").length);
+    expect(el.querySelectorAll(".tc-chart__plot").length).toBe(0);
+  });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: ⋮ stays in the header's top-right corner, level with the title, when the legend wraps under it`, async () => {
-      const rows = ["NovaSeq", "MiSeq", "PacBio"].flatMap((series, k) => ["Mon", "Tue"].map((x, i) => ({ x, series, y: 3 + k + i })));
-      for (const width of [720, 340]) {
-        const el = await fixture<HTMLElement>(html`<div style=${`width: ${width}px`}><tc-bar-chart look=${look} heading="Sequencing runs" description="By day and instrument" .data=${rows} .series=${"series"} still></tc-bar-chart></div>`)
-          .then((w) => w.querySelector<TcBarChart>("tc-bar-chart")!)
-          .then(drawn);
-        const r = (q: string) => el.querySelector(q)!.getBoundingClientRect();
-        const more = r(".tc-chart__more");
-        const title = r(".tc-head__title");
-        expect(Math.abs((more.top + more.bottom) / 2 - (title.top + title.bottom) / 2)).toBeLessThan(1.5);
-        expect(r(".tc-head").right - more.right).toBeLessThan(20);
-        // Nothing runs under it
-        for (const k of el.querySelectorAll(".tc-chart__key")) expect(k.getBoundingClientRect().right).toBeLessThanOrEqual(more.left);
-        expect(title.right).toBeLessThanOrEqual(more.left);
-        if (width === 340) expect(r(".tc-chart__key").top).toBeGreaterThan(title.bottom);
-        cleanup();
-      }
-    });
-  }
+  test(`⋮ stays in the header's top-right corner, level with the title, when the legend wraps under it`, async () => {
+    const rows = ["NovaSeq", "MiSeq", "PacBio"].flatMap((series, k) => ["Mon", "Tue"].map((x, i) => ({ x, series, y: 3 + k + i })));
+    for (const width of [720, 340]) {
+      const el = await fixture<HTMLElement>(html`<div style=${`width: ${width}px`}><tc-bar-chart heading="Sequencing runs" description="By day and instrument" .data=${rows} .series=${"series"} still></tc-bar-chart></div>`)
+        .then((w) => w.querySelector<TcBarChart>("tc-bar-chart")!)
+        .then(drawn);
+      const r = (q: string) => el.querySelector(q)!.getBoundingClientRect();
+      const more = r(".tc-chart__more");
+      const title = r(".tc-head__title");
+      expect(Math.abs((more.top + more.bottom) / 2 - (title.top + title.bottom) / 2)).toBeLessThan(1.5);
+      expect(r(".tc-head").right - more.right).toBeLessThan(20);
+      // Nothing runs under it
+      for (const k of el.querySelectorAll(".tc-chart__key")) expect(k.getBoundingClientRect().right).toBeLessThanOrEqual(more.left);
+      expect(title.right).toBeLessThanOrEqual(more.left);
+      if (width === 340) expect(r(".tc-chart__key").top).toBeGreaterThan(title.bottom);
+      cleanup();
+    }
+  });
 
   test("alt-text: read with the chart, before the summary made from the data", async () => {
     const el = await bar();

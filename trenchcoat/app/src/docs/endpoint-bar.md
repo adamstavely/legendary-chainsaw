@@ -33,11 +33,10 @@ at the end. Deprecated and Beta show as badges in words, and a short summary can
 7. **Copy URL** `.ui-epb__copy` – copies the base URL and path
 8. **Try it** `.ui-epb__try` – hands the request to the page
 
-## Looks
+## Appearance
 
-Standard is a white bar on a gray tray. Clean is one white card. The method's tone is the only colour: GET green, POST
-blue, PUT and PATCH amber, DELETE red – always with the method's word. Below 520 px the path wraps and the buttons take
-their own line.
+One white card. The method's tone is the only colour: GET green, POST blue, PUT and PATCH amber, DELETE red – always
+with the method's word. Below 520 px the path wraps and the buttons take their own line.
 
 ## Keyboard
 

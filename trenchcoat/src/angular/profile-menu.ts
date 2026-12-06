@@ -35,10 +35,6 @@ export class ProfileMenu {
   @Input() set setup(v: TcProfileMenu["setup"]) {
     this.#el.setup = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
-  @Input() set look(v: TcProfileMenu["look"]) {
-    this.#el.look = v;
-  }
   /**
    * An action was picked; detail `{ id: string, checked?: boolean }` – `checked` is a switch item's new state.
    * Types $event; the element dispatches the event itself.

@@ -9,7 +9,7 @@
 How full something is on one line – a label, a percentage and a tiny bar, with a mark and a word when it's getting full; can open the details or sit compact beside a value.
 
 - **Element:** `<tc-meter-row>`
-- **Size:** 6.1 KB gzip · 17.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 5.6 KB gzip · 15.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -54,10 +54,10 @@ and a word as well as the colour.
 6. **Bar** `.ui-mrw__bar` – the track, holding `.ui-mrw__fill`
 7. **Button** `.ui-mrw__open` – covers the row when `interactive`
 
-## Looks
+## Appearance
 
-Standard is a white card on the gray tray; Clean is one white card. `bare` and `compact` drop both. A page can set
-`--tc-mrw-bar`, the bar's width, and `--tc-mrw-bar-h`, its height.
+One white card. `bare` and `compact` drop it. A page can set `--tc-mrw-bar`, the bar's width, and `--tc-mrw-bar-h`,
+its height.
 
 ## Usage
 
@@ -167,7 +167,6 @@ export class MeterRowExample {
 | `compact` | `compact` | `boolean` | `false` | Hides the label from sight, leaving the percentage and bar |
 | `bare` | `bare` | `boolean` | `false` | Drops the tray and shadow, for a row that sits in something else's surface |
 | `labels` | – | `Partial<MeterRowLabels>` | `{}` | Rename the words |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -179,15 +178,15 @@ export class MeterRowExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-mrw-bar` | `var(--tc-space-10)` | both |
-| `--tc-mrw-bar-h` | `var(--tc-space-1)` | both |
-| `--tc-mrw-glyph` | `var(--tc-space-3-5)` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-mrw-bar` | `var(--tc-space-10)` |
+| `--tc-mrw-bar-h` | `var(--tc-space-1)` |
+| `--tc-mrw-glyph` | `var(--tc-space-3-5)` |
 
-#### Design tokens it reads (31)
+#### Design tokens it reads (27)
 
-`--tc-accent-solid`, `--tc-border-default`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-duration-base`, `--tc-ease-move`, `--tc-focus-outline`, `--tc-focus-ring-width`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-line-height-normal`, `--tc-mrw-fill`, `--tc-radius-full`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-10`, `--tc-space-2`, `--tc-space-3`, `--tc-space-3-5`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-warning-fg`, `--tc-status-warning-solid`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent-solid`, `--tc-border-default`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-duration-base`, `--tc-ease-move`, `--tc-focus-outline`, `--tc-focus-ring-width`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-line-height-normal`, `--tc-mrw-fill`, `--tc-radius-full`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-10`, `--tc-space-2`, `--tc-space-3`, `--tc-space-3-5`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-warning-fg`, `--tc-status-warning-solid`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`
 
 ## Frameworks
 
@@ -259,7 +258,7 @@ of that text. When `interactive`, the button is named by the label, beside the m
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -283,7 +282,7 @@ of that text. When `interactive`, the button is named by the label, beside the m
 | color-mix() | 111 | 113 | 16.2 | 16.2 | tokens.css | Tints and washes mixed from the tokens. |
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit | Focus rings for keyboard users. |
 | inset | 87 | 66 | 14.1 | 14.1 | itself | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 
 ### Progressive
 
@@ -302,17 +301,16 @@ of that text. When `interactive`, the button is named by the label, beside the m
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 8.3 KB | 3.5 KB |
-| Lit · the library every element is built on, the parts it uses | 19.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 7.9 KB | 3.4 KB |
+| Lit · the library every element is built on, the parts it uses | 16.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/meter` · Shared Trenchcoat code | 0.7 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **17.5 KB** | **6.1 KB** |
-| With Lit – the first component on a page | 38.0 KB | 12.9 KB |
+| **Added to a page that already has Lit** | **15.6 KB** | **5.6 KB** |
+| With Lit – the first component on a page | 32.7 KB | 11.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -320,9 +318,9 @@ of that text. When `interactive`, the button is named by the label, beside the m
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.3 ms** | the gallery demo's data, 7 DOM nodes – to layout, median of 7 |
-| Typical update | **0.1 ms** | re-render with the same data |
-| First on the page | 4.3 ms | default properties; includes adding its CSS to the document |
+| First render | **0.6 ms** | the gallery demo's data, 7 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | re-render with the same data |
+| First on the page | 9.6 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

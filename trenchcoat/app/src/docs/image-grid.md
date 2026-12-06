@@ -34,11 +34,10 @@ each other with a divider to drag between them. The app can put its own state on
 5. **Alt text** `.ui-igrid__alt` – the image's description, with a button to edit it
 6. **Summary** `.ui-igrid__foot` – “4 images · 1 needs alt text”, or the comparison and its Swap and Done
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray, the grid on a white card below it and the summary on the tray under that.
-Clean drops the tray: one white card whose first row is the header and whose last row holds the summary. Both use the same tiles, shimmer and compare view.
-Both stop at 560 px wide; set `fill` to let the grid take its container's whole width, for a gallery page or a wide pane.
+One white card whose first row is the header and whose last row holds the summary. It stops at 560 px wide; set `fill`
+to let the grid take its container's whole width, for a gallery page or a wide pane.
 
 ## Keyboard
 

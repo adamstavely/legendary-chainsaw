@@ -1,7 +1,7 @@
 /*
  * <tc-speed-reader> in real browsers, with the timing driven by a test scheduler (no fixed waits): word splitting,
- * the recognition point and the pauses, the structure in both looks, reading on to the end, the keys, chunks, the
- * scrubber, the events with preventDefault, the React wrapper and axe in both looks and both themes.
+ * the recognition point and the pauses, the structure, reading on to the end, the keys, chunks, the
+ * scrubber, the events with preventDefault, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -44,8 +44,8 @@ function manual() {
   };
 }
 
-const make = (look: "standard" | "clean" = "standard", scheduler = manual().scheduler, position = 0) =>
-  fixture<TcSpeedReader>(html`<tc-speed-reader look=${look} heading="Lighthouses" description="Leaflet" .text=${TEXT} .scheduler=${scheduler} .position=${position}></tc-speed-reader>`);
+const make = (scheduler = manual().scheduler, position = 0) =>
+  fixture<TcSpeedReader>(html`<tc-speed-reader heading="Lighthouses" description="Leaflet" .text=${TEXT} .scheduler=${scheduler} .position=${position}></tc-speed-reader>`);
 const shown = (el: Element) => el.querySelector(".ui-spr__frame .ui-spr__sr")?.textContent ?? "";
 const pivot = (el: Element) => el.querySelector(".ui-spr__pivot")!.textContent;
 const tool = (el: Element, name: string) => [...el.querySelectorAll<HTMLButtonElement>(".ui-spr__bar button")].find((b) => b.textContent!.trim() === name)!;
@@ -87,42 +87,40 @@ describe("helpers", () => {
 });
 
 describe("tc-speed-reader", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: header, the frame with the recognition point, context, controls and settings`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("spr");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector(".tc-head__title")!.textContent).toBe("Lighthouses");
-      expect(el.querySelector(".ui-spr__pill")!.textContent).toBe("300 wpm");
-      const frame = el.querySelector<HTMLElement>(".ui-spr__frame")!;
-      expect(frame.getAttribute("aria-label")).toBe("Reader");
-      expect(frame.tabIndex).toBe(0);
-      expect(frame.getAttribute("aria-keyshortcuts")).toContain("Shift+ArrowLeft");
-      // The split word is hidden; screen readers get it whole
-      expect(el.querySelector(".ui-spr__word")!.getAttribute("aria-hidden")).toBe("true");
-      expect(shown(el)).toBe("For");
-      expect([el.querySelector(".ui-spr__left")!.textContent, pivot(el), el.querySelector(".ui-spr__right")!.textContent]).toEqual(["F", "o", "r"]);
-      // Not playing: the sentence around the word, the word marked
-      expect(el.querySelector(".ui-spr__context")!.textContent!.replace(/\s+/g, " ").trim()).toBe("For most of history, sailors found their way home.");
-      expect(el.querySelector(".ui-spr__mark")!.textContent).toBe("For");
-      const bar = el.querySelector(".ui-spr__bar")!;
-      expect(bar.getAttribute("role")).toBe("toolbar");
-      expect([...bar.querySelectorAll("button")].map((b) => b.textContent!.trim())).toEqual(["Start over", "Previous sentence", "Previous word", "Play", "Next word", "Next sentence"]);
-      expect([...bar.querySelectorAll("button")].filter((b) => b.tabIndex === 0)).toHaveLength(1);
-      expect(tool(el, "Previous word").disabled).toBe(true);
-      const [scrub, speed] = [...el.querySelectorAll<HTMLInputElement>(".ui-spr__range")];
-      expect(scrub.getAttribute("aria-valuetext")).toBe("Word 1 of 20");
-      expect(scrub.max).toBe("19");
-      expect(el.querySelector(".ui-spr__scrub .ui-spr__label")!.textContent!.replace(/\s+/g, " ").trim()).toBe("Word 1 of 200:05 left");
-      expect(speed.getAttribute("aria-valuetext")).toBe("300 words a minute");
-      expect(el.querySelector("select")!.value).toBe("1");
-      expect(el.playing).toBe(false);
-    });
-  }
+  test(`header, the frame with the recognition point, context, controls and settings`, async () => {
+    const el = await make();
+    expect(el.dataset.ui).toBe("spr");
+    expect(el.dataset.tc).toBe("");
+    expect(el.querySelector(".tc-head__title")!.textContent).toBe("Lighthouses");
+    expect(el.querySelector(".ui-spr__pill")!.textContent).toBe("300 wpm");
+    const frame = el.querySelector<HTMLElement>(".ui-spr__frame")!;
+    expect(frame.getAttribute("aria-label")).toBe("Reader");
+    expect(frame.tabIndex).toBe(0);
+    expect(frame.getAttribute("aria-keyshortcuts")).toContain("Shift+ArrowLeft");
+    // The split word is hidden; screen readers get it whole
+    expect(el.querySelector(".ui-spr__word")!.getAttribute("aria-hidden")).toBe("true");
+    expect(shown(el)).toBe("For");
+    expect([el.querySelector(".ui-spr__left")!.textContent, pivot(el), el.querySelector(".ui-spr__right")!.textContent]).toEqual(["F", "o", "r"]);
+    // Not playing: the sentence around the word, the word marked
+    expect(el.querySelector(".ui-spr__context")!.textContent!.replace(/\s+/g, " ").trim()).toBe("For most of history, sailors found their way home.");
+    expect(el.querySelector(".ui-spr__mark")!.textContent).toBe("For");
+    const bar = el.querySelector(".ui-spr__bar")!;
+    expect(bar.getAttribute("role")).toBe("toolbar");
+    expect([...bar.querySelectorAll("button")].map((b) => b.textContent!.trim())).toEqual(["Start over", "Previous sentence", "Previous word", "Play", "Next word", "Next sentence"]);
+    expect([...bar.querySelectorAll("button")].filter((b) => b.tabIndex === 0)).toHaveLength(1);
+    expect(tool(el, "Previous word").disabled).toBe(true);
+    const [scrub, speed] = [...el.querySelectorAll<HTMLInputElement>(".ui-spr__range")];
+    expect(scrub.getAttribute("aria-valuetext")).toBe("Word 1 of 20");
+    expect(scrub.max).toBe("19");
+    expect(el.querySelector(".ui-spr__scrub .ui-spr__label")!.textContent!.replace(/\s+/g, " ").trim()).toBe("Word 1 of 200:05 left");
+    expect(speed.getAttribute("aria-valuetext")).toBe("300 words a minute");
+    expect(el.querySelector("select")!.value).toBe("1");
+    expect(el.playing).toBe(false);
+  });
 
   test("a listener that keeps the place stops the reading – paused, not stuck on Pause", async () => {
     const clock = manual();
-    const el = await make("standard", clock.scheduler);
+    const el = await make(clock.scheduler);
     el.addEventListener("tc-position-change", (e) => e.preventDefault());
     tool(el, "Play").click();
     await settle();
@@ -133,7 +131,7 @@ describe("tc-speed-reader", () => {
 
   test("reads on word by word with the right pauses, then finishes", async () => {
     const m = manual();
-    const el = await make("standard", m.scheduler);
+    const el = await make(m.scheduler);
     const moves: SpeedReaderPositionChange[] = [];
     const done: SpeedReaderFinish[] = [];
     el.addEventListener("tc-position-change", (e) => moves.push((e as CustomEvent<SpeedReaderPositionChange>).detail));
@@ -173,7 +171,7 @@ describe("tc-speed-reader", () => {
 
   test("pause holds the word and shows its sentence; a new speed reschedules", async () => {
     const m = manual();
-    const el = await make("standard", m.scheduler);
+    const el = await make(m.scheduler);
     tool(el, "Play").click();
     await settle();
     await m.tick();
@@ -235,7 +233,7 @@ describe("tc-speed-reader", () => {
 
   test("chunks of words: the pivot on the middle word, steps and pauses by the chunk", async () => {
     const m = manual();
-    const el = await make("standard", m.scheduler);
+    const el = await make(m.scheduler);
     const select = el.querySelector<HTMLSelectElement>("select")!;
     select.value = "3";
     select.dispatchEvent(new Event("change", { bubbles: true }));
@@ -302,7 +300,7 @@ describe("tc-speed-reader", () => {
 
   test("leaving the page stops the clock", async () => {
     const m = manual();
-    const el = await make("standard", m.scheduler);
+    const el = await make(m.scheduler);
     el.play();
     await settle();
     expect(m.queue).toHaveLength(1);
@@ -363,11 +361,11 @@ describe("tc-speed-reader", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, paused and playing`, async () => {
+    test(`axe (${theme}): no violations, paused and playing`, async () => {
       const m = manual();
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base); display: grid; gap: 16px">
         <tc-speed-reader heading="Lighthouses" description="Leaflet" .text=${TEXT} .scheduler=${m.scheduler} .position=${3}></tc-speed-reader>
-        <tc-speed-reader look="clean" heading="Lighthouses" .text=${TEXT} .scheduler=${m.scheduler}></tc-speed-reader>
+        <tc-speed-reader heading="Lighthouses" .text=${TEXT} .scheduler=${m.scheduler}></tc-speed-reader>
       </div>`);
       wrap.querySelectorAll<TcSpeedReader>("tc-speed-reader")[1].play();
       await finish(wrap);

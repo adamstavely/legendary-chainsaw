@@ -28,9 +28,10 @@ One agent's profile on a card: its status, model, tools, owner, and which versio
 5. **Failures** `.ui-agsm__failure-list` – each `.ui-agsm__failure` with its `.ui-agsm__error`
 6. **Actions** `.ui-agsm__actions` – Edit, Run test, and Pause or Resume
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row. A page can set `--tc-agsm-chart-h`, the chart's height, and `--tc-agsm-mark`, the status mark's size.
+One white card with the header as its first row. A page can set `--tc-agsm-chart-h`, the chart's height, and
+`--tc-agsm-mark`, the status mark's size.
 
 ## Keyboard
 

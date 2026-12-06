@@ -19,7 +19,7 @@ import { copyText } from "./internal/util";
  *   · "Judge prompt" shows the prompt the criteria assemble into (judgePrompt), read-only, with Copy
  *   · "Try on sample" fires tc-try ({ criteria }) once nothing is wrong; otherwise it goes to the first problem
  * The list is `criteria` – every edit fires a cancelable tc-criteria-change ({ criteria }); preventDefault() keeps
- * control. Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * control. One white card, the header its first row.
  *
  *   <tc-eval-criteria-editor .criteria=${criteria} @tc-try=${run}></tc-eval-criteria-editor>
  */
@@ -536,7 +536,7 @@ export class TcEvalCriteriaEditor extends TcElement {
   -webkit-font-smoothing: antialiased;
   container: ui-ece / inline-size;
 }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="ece"] { padding: 0; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+[data-ui="ece"] { padding: 0; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
 [data-ui="ece"] *, [data-ui="ece"] *::before, [data-ui="ece"] *::after { box-sizing: border-box; }
 [data-ui="ece"] :is(ol, p, pre, fieldset) { margin: 0; padding: 0; }
 [data-ui="ece"] fieldset { min-width: 0; border: 0; }
@@ -545,11 +545,11 @@ export class TcEvalCriteriaEditor extends TcElement {
 [data-ui="ece"] :is(button, pre):focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 [data-ui="ece"] button:disabled { cursor: default; color: var(--tc-text-disabled); }
 .ui-ece__glyph { width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *) .ui-ece__glyph { stroke-width: 1.6; }
+.ui-ece__glyph { stroke-width: 1.6; }
 .ui-ece__count { flex: none; color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); font-variant-numeric: tabular-nums; }
 .ui-ece__count-bad { color: var(--tc-status-danger-fg); font-weight: var(--tc-font-weight-medium); }
 .ui-ece__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ece__card { border-top: var(--tc-hairline) solid var(--tc-divider); border-radius: 0 0 var(--tc-card-radius) var(--tc-card-radius); background: none; box-shadow: none; }
+.ui-ece__card { border-top: var(--tc-hairline) solid var(--tc-divider); border-radius: 0 0 var(--tc-card-radius) var(--tc-card-radius); background: none; box-shadow: none; }
 .ui-ece__empty { padding: var(--tc-space-5) var(--tc-space-4); color: var(--tc-text-muted); text-align: center; }
 /* ----- The list ----- */
 .ui-ece__list { list-style: none; }
@@ -578,7 +578,7 @@ export class TcEvalCriteriaEditor extends TcElement {
 .ui-ece__grid { display: grid; grid-template-columns: minmax(0, 1fr) 120px; gap: var(--tc-space-3); }
 .ui-ece__field, .ui-ece__group { display: grid; align-content: start; gap: var(--tc-space-1); min-width: 0; }
 .ui-ece__label { display: block; font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ece__label { font-size: var(--tc-caption-font-size); font-weight: var(--tc-caption-font-weight); line-height: var(--tc-caption-line-height); letter-spacing: var(--tc-caption-tracking); text-transform: var(--tc-caption-transform); color: var(--tc-caption-color); }
+.ui-ece__label { font-size: var(--tc-caption-font-size); font-weight: var(--tc-caption-font-weight); line-height: var(--tc-caption-line-height); letter-spacing: var(--tc-caption-tracking); text-transform: var(--tc-caption-transform); color: var(--tc-caption-color); }
 .ui-ece__group > .ui-ece__label { margin-bottom: var(--tc-space-1); }
 .ui-ece__optional { font-weight: var(--tc-font-weight-regular); color: var(--tc-text-muted); text-transform: none; letter-spacing: normal; }
 .ui-ece__mini { font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); }

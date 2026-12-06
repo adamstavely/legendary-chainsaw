@@ -26,9 +26,9 @@ const PAPERS = [
   { source: "Ravi", target: "Sofia", value: 1 },
   { source: "Tomas", target: "Leah", value: 1 },
 ];
-const make = (o: { look?: "standard" | "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
+const make = (o: { bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
   fixture<TcNetworkGraph>(
-    html`<div style="width: 560px"><tc-network-graph look=${o.look ?? "standard"} ?bare=${o.bare} ?still=${o.still} heading="Co-authors" .data=${o.data ?? PAPERS}></tc-network-graph></div>`,
+    html`<div style="width: 560px"><tc-network-graph ?bare=${o.bare} ?still=${o.still} heading="Co-authors" .data=${o.data ?? PAPERS}></tc-network-graph></div>`,
   ).then((w) => w.querySelector("tc-network-graph")!);
 const circles = (el: Element) => [...el.querySelectorAll<SVGCircleElement>(".ui-nwg__node")];
 const links = (el: Element) => [...el.querySelectorAll<SVGLineElement>(".ui-nwg__link")];

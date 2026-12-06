@@ -36,11 +36,10 @@ same panel on its own for a full notifications page or a side drawer.
 6. **Actions** `.ui-ntc__acts` – inline buttons such as Approve and Decline
 7. **Read toggle** `.ui-ntc__dot` – the unread dot; it marks the notification read or unread
 
-## Looks
+## Appearance
 
-Both looks open the panel on the menu surface with a plain title row. Inline, Standard sets the header on the gray
-tray above a white card and underlines the selected tab in ink; Clean is one white card with the header as its first
-row, an accent underline, small-capital day labels, lighter actor names and thinner icons.
+The panel opens on the menu surface with a plain title row. Inline, it is one white card with the header as its first
+row, an accent underline, small-capital day labels, lighter actor names and thin icons.
 
 ## Keyboard
 

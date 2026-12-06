@@ -24,7 +24,7 @@ const check = process.argv.includes("--check");
 // HAL forms perform requests themselves; only application-owned code may supply their templates and targets.
 const DENY = new Set([
   "tc-hal-form",
-  "tc-look-provider", "tc-dialog", "tc-terms-dialog", "tc-toaster", "tc-tooltip", "tc-loupe", "tc-chat-composer", "tc-multimodal-input",
+  "tc-dialog", "tc-terms-dialog", "tc-toaster", "tc-tooltip", "tc-loupe", "tc-chat-composer", "tc-multimodal-input",
   "tc-voice-mode", "tc-voice-orb", "tc-dropzone", "tc-command-menu", "tc-selection-translate", "tc-ai-search", "tc-mention-picker",
   "tc-generated-ui", "tc-grid-background", "tc-gradient-floor", "tc-gradient-text", "tc-glow-keyboard", "tc-shimmer-loader", "tc-skeleton",
   "tc-shimmer-text", "tc-text-reveal", "tc-blur-crossfade", "tc-tilt-card", "tc-glass-folder", "tc-side-folder", "tc-layer-stack",
@@ -33,9 +33,7 @@ const DENY = new Set([
   "tc-message-text", "tc-profile-menu", "tc-app-picker", "tc-notifications", "tc-background-tasks", "tc-thinking-loader",
 ]);
 /** Property types a model can't write as JSON */
-const NOT_JSON = /\b(Element|HTMLElement|Node|DocumentFragment|File|FileList|Blob|AbortSignal|Promise|Function|TemplateResult|Map|Set|WeakMap|Look)\b|=>/;
-/** Properties every element has that a model shouldn't set: the look is the page's */
-const SKIP_PROPS = new Set(["look"]);
+const NOT_JSON = /\b(Element|HTMLElement|Node|DocumentFragment|File|FileList|Blob|AbortSignal|Promise|Function|TemplateResult|Map|Set|WeakMap)\b|=>/;
 /** Per-element properties a model shouldn't set: geo-location's and text-details' maps stay behind "Show map", so a generated map
  *  never loads from a third party by itself, whatever allowedOrigins says; and a generated terminal can't become a password
  *  prompt, for the reason secret-field and otp-input are denied */
@@ -56,7 +54,7 @@ for (const mod of manifest.modules) {
     const slug = mod.path.slice("src/elements/".length, -3);
     const seen = new Set();
     const props = (decl.members ?? []).filter(
-      (f) => f.kind === "field" && !f.static && !f.privacy && !f.readonly && /^[a-z]\w*$/i.test(f.name) && !SKIP_PROPS.has(f.name) && !SKIP_ELEMENT_PROPS[decl.tagName]?.has(f.name) && !NOT_JSON.test(f.type?.text ?? "") && !seen.has(f.name) && seen.add(f.name),
+      (f) => f.kind === "field" && !f.static && !f.privacy && !f.readonly && /^[a-z]\w*$/i.test(f.name) && !SKIP_ELEMENT_PROPS[decl.tagName]?.has(f.name) && !NOT_JSON.test(f.type?.text ?? "") && !seen.has(f.name) && seen.add(f.name),
     );
     if (!props.length) continue;
     elements.push({ slug, tag: decl.tagName, cls: decl.name, name: decl.name.replace(/^Tc/, ""), description: (decl.description ?? "").trim(), props, events: (decl.events ?? []).map((e) => e.name).filter(Boolean) });

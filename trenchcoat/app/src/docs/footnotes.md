@@ -32,11 +32,10 @@ render it and let the notes decide.
 4. **Note** `.ui-fnt__note` – one note's text `.ui-fnt__text`
 5. **Link** `.ui-fnt__link` – the note's link, at its end
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray. Clean is one white card with the header as its
-first row. In both the icon is muted and the notes are small secondary text, so the card reads below the charts it
-explains.
+One white card with the header as its first row. The icon is muted and the notes are small secondary text, so the card
+reads below the charts it explains.
 
 ## Keyboard
 

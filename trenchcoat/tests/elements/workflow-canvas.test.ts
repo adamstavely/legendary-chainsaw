@@ -1,7 +1,7 @@
 /*
  * <tc-workflow-canvas> in real browsers: step cards with kind, status and where they lead, connectors and their labels,
  * the flowing connector into a running step, selecting, moving and connecting with the pointer and the keyboard,
- * removing, adding, zoom, the list view, read-only use, the React wrapper and axe in both looks and both themes.
+ * removing, adding, zoom, the list view, read-only use, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -9,6 +9,7 @@ import * as React from "react";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, describe, expect, test } from "vitest";
+import { page } from "vitest/browser";
 import "../../src/elements/workflow-canvas";
 import {
   workflowEdgePath,
@@ -49,9 +50,9 @@ const centre = (target: Element) => {
 };
 const pointer = (target: Element, type: string, at: { clientX: number; clientY: number }) =>
   target.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, composed: true, pointerId: 7, button: 0, isPrimary: true, ...at }));
-const make = (look: "standard" | "clean" = "standard", extra: { readonly?: boolean; selected?: string | null } = {}) =>
+const make = (extra: { readonly?: boolean; selected?: string | null } = {}) =>
   fixture<TcWorkflowCanvas>(
-    html`<div style="width: 1200px"><tc-workflow-canvas look=${look} heading="Invoice approval" description="Inbox to ledger." .nodes=${NODES} .edges=${EDGES} .selected=${extra.selected ?? null} ?readonly=${extra.readonly}></tc-workflow-canvas></div>`,
+    html`<div style="width: 1200px"><tc-workflow-canvas heading="Invoice approval" description="Inbox to ledger." .nodes=${NODES} .edges=${EDGES} .selected=${extra.selected ?? null} ?readonly=${extra.readonly}></tc-workflow-canvas></div>`,
   ).then(async (w) => {
     const el = w.querySelector("tc-workflow-canvas")!;
     // Fitted once the canvas has a size
@@ -61,29 +62,27 @@ const make = (look: "standard" | "clean" = "standard", extra: { readonly?: boole
   });
 
 describe("tc-workflow-canvas", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: a card per step with its kind, status and where it leads; one tab stop; a toolbar and a named canvas`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("wfc");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelectorAll(".ui-wfc__node")).toHaveLength(5);
-      const canvas = el.querySelector(".ui-wfc__viewport")!;
-      expect(canvas.getAttribute("role")).toBe("group");
-      expect(document.getElementById(canvas.getAttribute("aria-labelledby")!)!.textContent).toBe("Invoice approval");
-      expect(el.querySelectorAll('.ui-wfc__node[tabindex="0"]')).toHaveLength(1);
-      expect(node(el, "received").getAttribute("tabindex")).toBe("0");
-      expect(el.querySelector('[role="toolbar"]')!.getAttribute("aria-label")).toBe("Workflow");
-      const amount = node(el, "amount");
-      expect(amount.querySelector(".ui-wfc__node-kind")!.textContent).toBe("Condition");
-      expect(amount.querySelector(".ui-wfc__status")!.textContent!.trim()).toBe("Running");
-      expect(amount.textContent).toContain("Leads to Manager approval (over 10k), Post to ledger (10k or less)");
-      expect(node(el, "post").textContent).toContain("Last step");
-      expect(node(el, "extract").querySelector(".ui-wfc__node-summary")!.textContent).toBe("Vendor, amount");
-      // No status before a run: no status line
-      expect(node(el, "approve").querySelector(".ui-wfc__status")).toBeNull();
-      expect(el.querySelector(".tc-head__aside")!.textContent!.trim()).toBe("Running");
-    });
-  }
+  test(`a card per step with its kind, status and where it leads; one tab stop; a toolbar and a named canvas`, async () => {
+    const el = await make();
+    expect(el.dataset.ui).toBe("wfc");
+    expect(el.dataset.tc).toBe("");
+    expect(el.querySelectorAll(".ui-wfc__node")).toHaveLength(5);
+    const canvas = el.querySelector(".ui-wfc__viewport")!;
+    expect(canvas.getAttribute("role")).toBe("group");
+    expect(document.getElementById(canvas.getAttribute("aria-labelledby")!)!.textContent).toBe("Invoice approval");
+    expect(el.querySelectorAll('.ui-wfc__node[tabindex="0"]')).toHaveLength(1);
+    expect(node(el, "received").getAttribute("tabindex")).toBe("0");
+    expect(el.querySelector('[role="toolbar"]')!.getAttribute("aria-label")).toBe("Workflow");
+    const amount = node(el, "amount");
+    expect(amount.querySelector(".ui-wfc__node-kind")!.textContent).toBe("Condition");
+    expect(amount.querySelector(".ui-wfc__status")!.textContent!.trim()).toBe("Running");
+    expect(amount.textContent).toContain("Leads to Manager approval (over 10k), Post to ledger (10k or less)");
+    expect(node(el, "post").textContent).toContain("Last step");
+    expect(node(el, "extract").querySelector(".ui-wfc__node-summary")!.textContent).toBe("Vendor, amount");
+    // No status before a run: no status line
+    expect(node(el, "approve").querySelector(".ui-wfc__status")).toBeNull();
+    expect(el.querySelector(".tc-head__aside")!.textContent!.trim()).toBe("Running");
+  });
 
   test("connectors: one per edge with arrowheads and labels; the one into the running step flows", async () => {
     const el = await make();
@@ -211,6 +210,16 @@ describe("tc-workflow-canvas", () => {
   });
 
   test("dragging from a step's port onto another step connects them", async () => {
+    // The drop is hit-tested, so both steps of the 1200 px canvas have to be inside the viewport
+    await page.viewport(1280, 900);
+    try {
+      await connectByDragging();
+    } finally {
+      await page.viewport(414, 896);
+    }
+  });
+
+  const connectByDragging = async () => {
     const el = await make();
     const seen: WorkflowEdgesChange[] = [];
     el.addEventListener("tc-edges-change", (e) => seen.push((e as CustomEvent<WorkflowEdgesChange>).detail));
@@ -228,7 +237,7 @@ describe("tc-workflow-canvas", () => {
     expect(el.querySelector('.ui-wfc__edge[data-from="received"][data-to="post"]')).toBeTruthy();
     expect(el.querySelector(".ui-wfc__edge[data-linking]")).toBeNull();
     expect(el.querySelector('[role="status"]')!.textContent).toBe("Connected Invoice received to Post to ledger");
-  });
+  };
 
   test("C opens “Connect … to”: checkable steps, Enter connects or disconnects, Escape closes back to the step", async () => {
     const el = await make();
@@ -362,7 +371,7 @@ describe("tc-workflow-canvas", () => {
   });
 
   test("read-only: no ports and no editing tools; M, C and Delete do nothing", async () => {
-    const el = await make("standard", { readonly: true });
+    const el = await make({ readonly: true });
     expect(el.querySelector(".ui-wfc__port")).toBeNull();
     expect([...el.querySelectorAll<HTMLElement>(".ui-wfc__tool")].map((t) => t.dataset.tool)).toEqual(["zoom-out", "zoom-in", "fit", "list"]);
     node(el, "post").focus();
@@ -380,7 +389,7 @@ describe("tc-workflow-canvas", () => {
     expect(el.querySelector(".ui-wfc__empty")!.textContent).toContain("No steps yet.");
     el.querySelector<HTMLButtonElement>(".ui-wfc__first")!.click();
     expect(adds).toEqual([{ after: null }]);
-    const full = await make("standard", { selected: "post" });
+    const full = await make({ selected: "post" });
     full.nodes = NODES.filter((n) => n.id !== "post");
     await settle();
     expect(full.selected).toBeNull();
@@ -432,11 +441,11 @@ describe("tc-workflow-canvas", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, on the canvas and in the list`, async () => {
+    test(`axe (${theme}): no violations, on the canvas and in the list`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; width: 1100px; background: var(--tc-surface-base)">
         <tc-workflow-canvas description="Inbox to ledger." .nodes=${NODES} .edges=${EDGES} .selected=${"amount"}></tc-workflow-canvas>
-        <tc-workflow-canvas look="clean" view="list" .nodes=${NODES} .edges=${EDGES}></tc-workflow-canvas>
-        <tc-workflow-canvas look="clean"></tc-workflow-canvas>
+        <tc-workflow-canvas view="list" .nodes=${NODES} .edges=${EDGES}></tc-workflow-canvas>
+        <tc-workflow-canvas></tc-workflow-canvas>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

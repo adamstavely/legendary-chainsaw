@@ -9,7 +9,7 @@
 A role's home dashboard – the headline that needs doing, the one thing first, KPI charts against last week and the service posture table with a state filter; switch roles at the top (uses `@adamstavely/trenchcoat/react`: `segmented-control`, `kpi-chart`, `data-table`, `button`)
 
 - **Element:** `<tc-oversight-home>`
-- **Size:** 35.1 KB gzip · 147.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 31.3 KB gzip · 112.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -23,7 +23,7 @@ A role's home dashboard – the headline that needs doing, the one thing first, 
 
 ## Example
 
-The live example is in the gallery at `#/blocks/oversight-home`, in both looks; Replay restarts its animations.
+The live example is in the gallery at `#/blocks/oversight-home`; Replay restarts its animations.
 
 ## Overview
 
@@ -53,11 +53,10 @@ service's state, availability and last event, and a filter by state. Down and li
 4. **KPIs** `.ui-ovh__kpis` – a chart per number, this period against the last
 5. **Posture** `.ui-ovh__posture` – the services, their filter and their table
 
-## Looks
+## Appearance
 
-The home is a page section, not a card. Its charts and table carry the look – Standard trays with white cards, or
-Clean single cards – and Clean sets the headline and section title in a lighter weight. The focus band is the same in
-both: the warning tint with a boxed icon.
+The home is a page section, not a card. Its charts and table are single cards, and the headline and section title are
+set in a lighter weight. The focus band is the warning tint with a boxed icon.
 
 ## Usage
 
@@ -188,7 +187,6 @@ export class OversightHomeExample {
 | `currentLabel` | `current-label` | `string` | `"This week"` | Name of this period's line in each chart |
 | `previousLabel` | `previous-label` | `string` | `"Last week"` | Name of the last period's line in each chart |
 | `hideFocusAction` | `hide-focus-action` | `boolean` | `false` | Hide the focus card's action – nothing opens it |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -298,7 +296,7 @@ is a word in the table, never only a colour.
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -326,7 +324,7 @@ is a word in the table, never only a colour.
 | :has() | 105 | 121 | 15.4 | 15.4 | button, data-table | Layout and state that depend on what's inside a part (an icon present, a focused field). |
 | inset | 87 | 66 | 14.1 | 14.1 | button, data-table, kpi-chart | – |
 | translate, scale and rotate properties | 104 | 72 | 14.1 | 14.1 | segmented-control | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | button, internal/base, data-table, kpi-chart, segmented-control, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | button, internal/base, data-table, segmented-control, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | button, internal/controllers, segmented-control | – |
 | IntersectionObserver | 51 (Edge 15) | 55 | 12.1 | 12.2 | internal/controllers | – |
 | CSS masks (with the -webkit- prefix) | Any (Edge 79) | 53 | 4 | 3.2 | button, segmented-control | – |
@@ -346,29 +344,28 @@ is a word in the table, never only a colour.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This piece alone** | 12.3 KB | 4.7 KB |
-| Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
+| **This piece alone** | 12.1 KB | 4.6 KB |
+| Lit · the library every element is built on, the parts it uses | 18.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 4.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| [data-table](../components/data-table.md) · Element it renders | 49.4 KB | – |
-| [segmented-control](../components/segmented-control.md) · Element it renders | 32.3 KB | – |
-| [kpi-chart](../components/kpi-chart.md) · Element it renders | 25.3 KB | – |
-| [button](../components/button.md) · Element it renders | 12.7 KB | – |
+| [data-table](../components/data-table.md) · Element it renders | 33.8 KB | – |
+| [segmented-control](../components/segmented-control.md) · Element it renders | 21.7 KB | – |
+| [kpi-chart](../components/kpi-chart.md) · Element it renders | 18.3 KB | – |
+| [button](../components/button.md) · Element it renders | 12.2 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **147.4 KB** | **35.2 KB** |
-| With Lit – the first component on a page | 169.1 KB | 42.4 KB |
+| **Added to a page that already has Lit** | **112.1 KB** | **31.3 KB** |
+| With Lit – the first component on a page | 130.3 KB | 37.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -376,9 +373,9 @@ is a word in the table, never only a colour.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.4 ms** | default properties, 0 DOM nodes – to layout, median of 7 |
+| First render | **0.2 ms** | default properties, 0 DOM nodes – to layout, median of 7 |
 | Typical update | **0.1 ms** | re-render with the same data |
-| First on the page | 3.2 ms | default properties; includes adding its CSS to the document |
+| First on the page | 1.5 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -23,9 +23,9 @@ Content that glides open and shut. It animates to the content's real height with
 
 1. **Collapse** `[data-ui="cps"]` – holds one child, which is what opens and shuts
 
-## Looks
+## Appearance
 
-No look of its own. It follows `--tc-duration-slow` and `--tc-ease-move`.
+It follows `--tc-duration-slow` and `--tc-ease-move`.
 
 ## Keyboard
 

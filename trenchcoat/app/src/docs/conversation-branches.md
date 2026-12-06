@@ -33,11 +33,9 @@ shows until they arrive.
 5. **Reply actions** `.ui-cvb__actions` – the message-actions bar under each reply
 6. **Caption** `.ui-cvb__caption` – how many messages and branches, and where you are
 
-## Looks
+## Appearance
 
-Standard sets the thread on a white card in the gray tray, with the caption on the tray below it. Clean is one white
-card with the caption as its last row, and draws the edit and arrow icons as 16 px glyphs. Both switch branches
-and edit the same way.
+One white card with the caption as its last row, and the edit and arrow icons drawn as 16 px glyphs.
 
 ## Keyboard
 

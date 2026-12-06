@@ -20,7 +20,7 @@ import { lucide } from "./internal/icons";
  *   · the map's markers are one tab stop too: arrow keys move between the day's stops, Enter or Space picks; picking
  *     on either side lights the stop up on the other
  *   · "Show all days" / "Zoom to day" fits the map to the trip or the chosen day
- * Narrow: the map above, the list below. Standard: the header on a gray tray above a white card. Clean: one white card.
+ * Narrow: the map above, the list below. One white card.
  *
  *   <tc-map-itinerary .days=${[{ id: "d1", label: "Day 1", stops: [{ id: "s1", name: "Belém Tower", lat: 38.6916,
  *     lng: -9.216, time: "10:00", kind: "sight" }] }]}></tc-map-itinerary>
@@ -526,24 +526,8 @@ export class TcMapItinerary extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="mit"] {
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="mit"] {
+/* One quiet white card */
+[data-ui="mit"] {
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -568,8 +552,7 @@ export class TcMapItinerary extends TcElement {
 [data-ui="mit"] :is(ol, ul) { margin: 0; padding: 0; list-style: none; }
 [data-ui="mit"] p { margin: 0; }
 [data-ui="mit"] svg { display: block; flex: none; }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="mit"] svg[stroke-width] { stroke-width: 1.6; }
-:where([data-look="standard"], [data-look="standard"] *).ui-mit__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
+[data-ui="mit"] svg[stroke-width] { stroke-width: 1.6; }
 .ui-mit__count { font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .ui-mit__body { display: grid; grid-template-columns: minmax(0, var(--tc-mit-side)) minmax(0, 1fr); }
 .ui-mit__side { display: flex; flex-direction: column; min-width: 0; border-right: var(--tc-hairline) solid var(--tc-divider); }
@@ -600,7 +583,6 @@ export class TcMapItinerary extends TcElement {
 .ui-mit__stop-main { display: grid; gap: var(--tc-space-0-5); min-width: 0; }
 .ui-mit__stop-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--tc-space-2); }
 .ui-mit__stop-name { color: var(--tc-text-primary); line-height: var(--tc-line-height-snug); }
-:where([data-look="standard"], [data-look="standard"] *).ui-mit__stop-name { font-weight: var(--tc-font-weight-medium); }
 .ui-mit__time { flex: none; font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); font-variant-numeric: tabular-nums; }
 .ui-mit__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-1) var(--tc-space-3); font-size: var(--tc-font-size-xs); color: var(--tc-text-muted); }
 .ui-mit__kind { display: inline-flex; align-items: center; gap: var(--tc-space-1); }

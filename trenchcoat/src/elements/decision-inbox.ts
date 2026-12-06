@@ -8,8 +8,8 @@ import { FocusRescueController } from "./internal/controllers";
 
 /*
  * <tc-decision-inbox> – the Lit port of src/components/decision-inbox.tsx: open decisions with two quick actions
- * each. Answering a decision confirms it briefly, then folds it away and the count goes down. Standard sits in a gray
- * tray with the header above a white card; Clean is one white card with the header as its first row and solid glyphs.
+ * each. Answering a decision confirms it briefly, then folds it away and the count goes down. One white card with
+ * the header as its first row and solid glyphs.
  *
  *   <tc-decision-inbox .decisions=${[{ id: "d1", title: "Merge it?", primary: "Merge", secondary: "Hold" }]}>
  *   </tc-decision-inbox>
@@ -42,10 +42,8 @@ const CONFIRM_MS = 1100;
 // Solid glyphs – the cut-out mark takes the surface colour (CSS), so it works in dark mode too
 /** An inbox: decisions waiting for a person (Lucide inbox, ISC) */
 const inboxIcon = svg`<polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path>`;
-const doneIcon = (clean: boolean) =>
-  clean
-    ? html`<svg class="ui-di__glyph" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">${svg`<circle cx="8" cy="8" r="6.5" fill="currentColor"></circle><path class="ui-di__cut" d="m5.3 8.2 1.8 1.8 3.6-3.8" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>`}</svg>`
-    : html`<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">${svg`<circle cx="8" cy="8" r="7" fill="currentColor"></circle><path class="ui-di__cut" d="m5 8.2 2 2 4-4.2" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>`}</svg>`;
+const doneIcon = () =>
+  html`<svg class="ui-di__glyph" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">${svg`<circle cx="8" cy="8" r="6.5" fill="currentColor"></circle><path class="ui-di__cut" d="m5.3 8.2 1.8 1.8 3.6-3.8" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>`}</svg>`;
 
 let instances = 0;
 
@@ -179,7 +177,6 @@ export class TcDecisionInbox extends TcElement {
   }
 
   protected override render() {
-    const clean = this.resolvedLook === "clean";
     const open = this.openCount;
     const count = open > 0 ? `${open} ${open === 1 ? "needs" : "need"} your input` : "All caught up";
     return html`
@@ -215,7 +212,7 @@ export class TcDecisionInbox extends TcElement {
                       ${d.detail ? html`<p class="ui-di__detail">${d.detail}</p>` : nothing}
                       <div class="ui-di__actions">
                         ${answered
-                          ? html`<span class="ui-di__done" tabindex="-1" data-focus-key=${key("done")}>${doneIcon(clean)}${answered}</span>`
+                          ? html`<span class="ui-di__done" tabindex="-1" data-focus-key=${key("done")}>${doneIcon()}${answered}</span>`
                           : html`<button
                                 type="button"
                                 class="ui-di__btn ui-di__btn--primary"
@@ -261,14 +258,8 @@ export class TcDecisionInbox extends TcElement {
   color: var(--tc-text-primary);
   -webkit-font-smoothing: antialiased;
 }
-/* Like the Chat Composer: a tray with the header, the card sits on top of it */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="di"] {
-  background: var(--tc-surface-tray);
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-}
-/* Clean: one card – the edge is a shadow, not a border */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="di"] {
+/* One card – the edge is a shadow, not a border */
+[data-ui="di"] {
   container-type: inline-size;
   overflow: hidden;
   border-radius: var(--tc-card-radius);
@@ -281,22 +272,15 @@ export class TcDecisionInbox extends TcElement {
 }
 [data-ui="di"] *, [data-ui="di"] *::before, [data-ui="di"] *::after { box-sizing: border-box; }
 :where([data-ui="di"]) button { margin: 0; font: inherit; cursor: pointer; }
-:where([data-ui="di"]):where([data-look="clean"], [data-look="clean"] *) button { padding: 0; border: 0; background: none; color: inherit; -webkit-tap-highlight-color: transparent; }
-:where([data-ui="di"]):where([data-look="clean"], [data-look="clean"] *) svg { display: block; flex: none; }
+:where([data-ui="di"]) button { padding: 0; border: 0; background: none; color: inherit; -webkit-tap-highlight-color: transparent; }
+:where([data-ui="di"]) svg { display: block; flex: none; }
 [data-ui="di"] button:focus-visible, .ui-di__done:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-di__done:focus:not(:focus-visible) { outline: none; }
 /* Solid glyphs: the mark is cut out in the colour of the surface under it */
 .ui-di__cut { fill: none; stroke: var(--tc-surface-raised); }
 .ui-di__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="di"] .ui-di__cut { stroke: var(--tc-surface-on-tray); }
-:where([data-look="clean"], [data-look="clean"] *).ui-di__glyph { width: 16px; height: 16px; }
-:where([data-look="standard"], [data-look="standard"] *).ui-di__card {
-  overflow: hidden;
-  background: var(--tc-surface-on-tray);
-  border-radius: var(--tc-card-radius);
-  box-shadow: var(--tc-card-shadow);
-}
-/* The header (cardHead): the count of open decisions – on the tray in Standard, the card's first row in Clean */
+.ui-di__glyph { width: 16px; height: 16px; }
+/* The header (cardHead): the count of open decisions – the card's first row */
 /* Rows fold away with a height transition once answered */
 .ui-di__row {
   display: grid;
@@ -307,8 +291,6 @@ export class TcDecisionInbox extends TcElement {
 .ui-di__row-inner { min-height: 0; overflow: hidden; }
 .ui-di__row + .ui-di__row .ui-di__item { border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-di__row[data-gone] + .ui-di__row .ui-di__item { border-top-color: transparent; }
-:where([data-look="standard"], [data-look="standard"] *).ui-di__item { padding: var(--tc-space-4) var(--tc-space-5) var(--tc-space-3-5); }
-:where([data-look="standard"], [data-look="standard"] *).ui-di__item:not([data-open]) { padding-bottom: var(--tc-space-4); }
 .ui-di__title {
   display: block;
   width: 100%;
@@ -320,25 +302,12 @@ export class TcDecisionInbox extends TcElement {
   color: var(--tc-title-color);
   text-align: left;
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-di__title {
-  padding: 0;
-  border: 0;
-  background: none;
-}
 /* A folded decision is a row, not a title: the body size, muted */
 .ui-di__title--folded { letter-spacing: var(--tc-tracking-normal); }
-:where([data-look="standard"], [data-look="standard"] *).ui-di__title--folded {
-  font-size: var(--tc-font-size-lg);
-  font-weight: var(--tc-font-weight-medium);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  transition: color var(--tc-duration-fast) var(--tc-ease-standard);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-di__title--folded:hover { color: var(--tc-text-secondary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-di__item { padding: var(--tc-space-3-5) var(--tc-space-4) var(--tc-space-4); }
-:where([data-look="clean"], [data-look="clean"] *).ui-di__item:not([data-open]) { padding: 0; }
+.ui-di__item { padding: var(--tc-space-3-5) var(--tc-space-4) var(--tc-space-4); }
+.ui-di__item:not([data-open]) { padding: 0; }
 /* A folded decision: one muted line that opens on click */
-:where([data-ui="di"]) :where([data-look="clean"], [data-look="clean"] *).ui-di__title--folded {
+:where([data-ui="di"]) .ui-di__title--folded {
   padding: var(--tc-space-3-5) var(--tc-space-4);
   font-size: var(--tc-font-size-md);
   font-weight: var(--tc-font-weight-regular);
@@ -346,8 +315,8 @@ export class TcDecisionInbox extends TcElement {
   color: var(--tc-text-muted);
   transition: color var(--tc-duration-fast) var(--tc-ease-standard), background-color var(--tc-duration-fast) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-di__title--folded:hover { background: var(--tc-fill-subtle); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="di"] button.ui-di__title--folded:focus-visible { outline-offset: -2px; }
+.ui-di__title--folded:hover { background: var(--tc-fill-subtle); color: var(--tc-text-primary); }
+[data-ui="di"] button.ui-di__title--folded:focus-visible { outline-offset: -2px; }
 .ui-di__body {
   display: grid;
   grid-template-rows: 0fr;
@@ -365,8 +334,7 @@ export class TcDecisionInbox extends TcElement {
   font-size: var(--tc-font-size-md);
   line-height: var(--tc-line-height-normal);
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-di__detail { margin: var(--tc-space-1) 0 0; color: var(--tc-text-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-di__detail { margin: var(--tc-space-0-5) 0 0; color: var(--tc-text-secondary); }
+.ui-di__detail { margin: var(--tc-space-0-5) 0 0; color: var(--tc-text-secondary); }
 .ui-di__actions {
   display: flex;
   flex-wrap: wrap;
@@ -409,8 +377,8 @@ export class TcDecisionInbox extends TcElement {
   color: var(--tc-status-success-fg);
   animation: ui-di-in var(--tc-duration-slow) var(--tc-ease-move);
 }
-/* Clean: a minimal green fill */
-:where([data-look="clean"], [data-look="clean"] *).ui-di__done {
+/* A minimal green fill */
+.ui-di__done {
   min-height: var(--tc-control-h-md);
   padding: 0 var(--tc-space-2-5) 0 var(--tc-space-2);
   border-radius: var(--tc-control-radius-md);
@@ -423,24 +391,23 @@ export class TcDecisionInbox extends TcElement {
   line-height: var(--tc-line-height-normal);
   color: var(--tc-text-muted);
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-di__empty { padding: var(--tc-space-4-5) var(--tc-space-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-di__empty { padding: var(--tc-space-3-5) var(--tc-space-4); }
+.ui-di__empty { padding: var(--tc-space-3-5) var(--tc-space-4); }
 [data-ui="di"][data-clear] .ui-di__empty { display: block; animation: ui-di-in var(--tc-duration-slower) var(--tc-ease-move) var(--tc-duration-slow) both; }
 @keyframes ui-di-in {
   from { opacity: 0; transform: translateY(3px); }
 }
 /* Narrow cards (phones) */
 @container (max-width: 340px) {
-:where([data-look="clean"], [data-look="clean"] *).ui-di__item { padding: var(--tc-space-3) var(--tc-space-3-5) var(--tc-space-3-5); }
-:where([data-ui="di"]) :where([data-look="clean"], [data-look="clean"] *).ui-di__title--folded { padding: var(--tc-space-3-5) var(--tc-space-3-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-di__empty { padding: var(--tc-space-3-5); }
+.ui-di__item { padding: var(--tc-space-3) var(--tc-space-3-5) var(--tc-space-3-5); }
+:where([data-ui="di"]) .ui-di__title--folded { padding: var(--tc-space-3-5) var(--tc-space-3-5); }
+.ui-di__empty { padding: var(--tc-space-3-5); }
 }
 /* Touch screens: bigger tap targets */
 @media (pointer: coarse) {
-:where([data-look="clean"], [data-look="clean"] *).ui-di__btn,
-:where([data-look="clean"], [data-look="clean"] *).ui-di__done { height: 36px; padding: 0 var(--tc-space-3-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-di__done { padding: 0 var(--tc-space-3-5) 0 var(--tc-space-3); }
-:where([data-look="clean"], [data-look="clean"] *).ui-di__actions { min-height: 36px; }
+.ui-di__btn,
+.ui-di__done { height: 36px; padding: 0 var(--tc-space-3-5); }
+.ui-di__done { padding: 0 var(--tc-space-3-5) 0 var(--tc-space-3); }
+.ui-di__actions { min-height: 36px; }
 }
 @media (prefers-reduced-motion: reduce) {
 .ui-di__row,

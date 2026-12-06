@@ -9,7 +9,7 @@
 A form-associated boolean choice
 
 - **Element:** `<tc-checkbox>`
-- **Size:** 8.1 KB gzip · 30.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.7 KB gzip · 29.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -61,11 +61,10 @@ The check draws itself when it's ticked.
 5. **Second line** `.ui-checkbox__description` – describes it.
 6. **Error** `.ui-checkbox__error` – what's wrong, under the row.
 
-## Looks
+## Appearance
 
-Standard fills a ticked box with the inverse surface; Clean fills it with the accent. Both draw the card row the same
-way: a hairline edge that turns into the selected border and an accent tint once checked. `--tc-checkbox-tick` sets the
-size of the check and the dash.
+A ticked box fills with the accent. The card row has a hairline edge that turns into the selected border and an accent
+tint once checked. `--tc-checkbox-tick` sets the size of the check and the dash.
 
 ## Usage
 
@@ -185,7 +184,6 @@ export class CheckboxExample {
 | `disabled` | `disabled` | `boolean` | `false` | Disable editing and omit the control from form submission. |
 | `required` | `required` | `boolean` | `false` | Require a nonempty value. |
 | `nested` | – | `boolean` | `false` | Part of another component, which resets it: a form reset leaves it alone (the component draws it again) |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -204,9 +202,9 @@ export class CheckboxExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-checkbox-tick` | `12px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-checkbox-tick` | `12px` |
 
 #### Design tokens it reads (28)
 
@@ -445,7 +443,7 @@ A native checkbox named by its label (`aria-labelledby`) and described by its se
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -492,16 +490,15 @@ A native checkbox named by its label (`aria-labelledby`) and described by its se
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This component alone** | 7.8 KB | 2.9 KB |
-| Lit · the library every element is built on, the parts it uses | 19.5 KB | – |
-| `internal/settings` · Shared Trenchcoat code | 14.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| Lit · the library every element is built on, the parts it uses | 16.1 KB | – |
+| `internal/settings` · Shared Trenchcoat code | 14.4 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **30.7 KB** | **8.1 KB** |
-| With Lit – the first component on a page | 51.3 KB | 14.9 KB |
+| **Added to a page that already has Lit** | **29.2 KB** | **7.7 KB** |
+| With Lit – the first component on a page | 46.3 KB | 13.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 

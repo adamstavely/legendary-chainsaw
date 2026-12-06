@@ -23,9 +23,9 @@ Draws the eye once. Wrap what's new, such as a notice, and when `pulse-key` chan
 
 1. **Host** `[data-ui="atp"]` – wraps the content, and carries the ring
 
-## Looks
+## Appearance
 
-No look of its own. A page can set `--tc-attention-pulse-color`, `--tc-attention-pulse-radius` and `--tc-attention-pulse-reach`.
+A page can set `--tc-attention-pulse-color`, `--tc-attention-pulse-radius` and `--tc-attention-pulse-reach`.
 
 ## Keyboard
 

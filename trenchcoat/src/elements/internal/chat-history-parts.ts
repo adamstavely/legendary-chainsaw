@@ -92,8 +92,7 @@ export const chatHistoryPartsCss = /* css */ `
 .ui-chh__empty { padding: var(--tc-space-6) var(--tc-space-2) var(--tc-space-5); font-size: var(--tc-font-size-md); text-align: center; color: var(--tc-text-muted); overflow-wrap: anywhere; }
 /* ----- In context: what's loaded from earlier chats, each with Remove ----- */
 .ui-chh__ctx { display: grid; border-top: var(--tc-hairline) solid var(--tc-divider); }
-:where([data-look="standard"], [data-look="standard"] *).ui-chh__ctx { padding: var(--tc-space-2) var(--tc-space-2-5) var(--tc-space-2-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-chh__ctx { padding: var(--tc-space-2) var(--tc-space-3) var(--tc-space-2-5); }
+.ui-chh__ctx { padding: var(--tc-space-2) var(--tc-space-3) var(--tc-space-2-5); }
 .ui-chh__ctx-head { display: flex; align-items: center; gap: var(--tc-space-1-5); margin: 0 0 var(--tc-space-1-5); font-size: var(--tc-caption-font-size); font-weight: var(--tc-caption-font-weight); line-height: var(--tc-caption-line-height); letter-spacing: var(--tc-caption-tracking); text-transform: var(--tc-caption-transform); color: var(--tc-caption-color); }
 .ui-chh__ctx-head .ui-chh__glyph { width: 14px; height: 14px; color: var(--tc-accent-text); }
 .ui-chh__ctx-count { min-width: 18px; height: 18px; padding: 0 var(--tc-space-1); border-radius: var(--tc-radius-badge); background: var(--tc-accent-subtle); color: var(--tc-accent-text); font-size: var(--tc-font-size-xs); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-none); letter-spacing: normal; text-align: center; display: inline-grid; place-items: center; text-transform: none; font-variant-numeric: tabular-nums; }
@@ -119,8 +118,7 @@ export const chatHistoryPartsCss = /* css */ `
 /* ----- The tag filter: chips under the search ----- */
 .ui-chh__tagbar { display: flex; gap: var(--tc-space-1); min-width: 0; padding: var(--tc-space-0-5) var(--tc-space-1); overflow-x: auto; scrollbar-width: none; }
 .ui-chh__tagbar::-webkit-scrollbar { display: none; }
-:where([data-look="standard"], [data-look="standard"] *).ui-chh__tagbar { margin: var(--tc-space-0-5) var(--tc-space-1-5) var(--tc-space-1); }
-:where([data-look="clean"], [data-look="clean"] *).ui-chh__tagbar { margin: var(--tc-space-0-5) var(--tc-space-2) var(--tc-space-1); }
+.ui-chh__tagbar { margin: var(--tc-space-0-5) var(--tc-space-2) var(--tc-space-1); }
 .ui-chh__chip { display: inline-flex; flex: none; align-items: center; height: var(--tc-control-h-sm); padding: 0 var(--tc-control-px-sm) !important; border-radius: var(--tc-control-radius-sm); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-secondary); white-space: nowrap; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-chh__chip:hover { background: var(--tc-fill-hover); color: var(--tc-text-primary); }
 .ui-chh__chip[aria-checked="true"] { background: var(--tc-fill-selected); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-selected); color: var(--tc-text-primary); font-weight: var(--tc-font-weight-medium); }
@@ -136,17 +134,16 @@ export const chatHistoryPartsCss = /* css */ `
 export const chatHistoryFootCss = /* css */ `
 /* ----- Foot: the keyboard hints, or Undo after a delete ----- */
 .ui-chh__foot { display: flex; align-items: center; gap: var(--tc-space-2); min-width: 0; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); }
-:where([data-look="standard"], [data-look="standard"] *).ui-chh__foot { min-height: 38px; padding: var(--tc-space-1) var(--tc-space-1) 0 var(--tc-space-3); }
-:where([data-look="clean"], [data-look="clean"] *).ui-chh__foot { min-height: 40px; padding: 0 var(--tc-space-2) 0 var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-chh__foot { min-height: 40px; padding: 0 var(--tc-space-2) 0 var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-chh__hints { display: flex; flex: 1; align-items: center; gap: var(--tc-space-3); min-width: 0; overflow: hidden; white-space: nowrap; }
 .ui-chh__hint { display: inline-flex; align-items: center; gap: var(--tc-space-1); }
 .ui-chh__hint kbd, .ui-chh__kbd { display: inline-grid; place-items: center; min-width: var(--tc-kbd-h); height: var(--tc-kbd-h); padding: 0 var(--tc-kbd-px); border-radius: var(--tc-kbd-radius); background: var(--tc-kbd-bg); box-shadow: var(--tc-kbd-shadow); font-family: inherit; font-size: var(--tc-kbd-font-size); line-height: var(--tc-kbd-h); font-weight: var(--tc-kbd-font-weight); color: var(--tc-kbd-fg); }
 .ui-chh__hint kbd + kbd { margin-left: calc(-1 * var(--tc-space-0-5)); }
 .ui-chh__deleted { display: flex; flex: 1; min-width: 0; animation: ui-chh-in var(--tc-duration-slow) var(--tc-ease-standard) both; }
 .ui-chh__deleted-text { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-/* Undo: Button's secondary (small in Standard, the default size in Clean) */
+/* Undo: Button's secondary, the default size */
 .ui-chh__undo { display: inline-flex; flex: none; align-items: center; gap: var(--tc-space-1); height: var(--tc-control-h-sm); padding: 0 var(--tc-control-px-sm) 0 var(--tc-space-2); border-radius: var(--tc-control-radius-sm); background: var(--tc-action-secondary-bg); box-shadow: var(--tc-action-secondary-shadow); font-size: var(--tc-control-font-size); font-weight: var(--tc-control-font-weight); line-height: var(--tc-line-height-normal); color: var(--tc-action-secondary-fg); white-space: nowrap; animation: ui-chh-in var(--tc-duration-slow) var(--tc-ease-standard) both; }
-:where([data-look="clean"], [data-look="clean"] *).ui-chh__undo { gap: var(--tc-space-1-5); height: var(--tc-control-h-md); padding: 0 var(--tc-control-px-md) 0 var(--tc-space-2); border-radius: var(--tc-control-radius-md); }
+.ui-chh__undo { gap: var(--tc-space-1-5); height: var(--tc-control-h-md); padding: 0 var(--tc-control-px-md) 0 var(--tc-space-2); border-radius: var(--tc-control-radius-md); }
 .ui-chh__undo:hover { box-shadow: var(--tc-action-secondary-shadow-hover); }
 .ui-chh__undo .ui-chh__glyph { width: 14px; height: 14px; }
 /* ----- The actions menu: the menu pattern, hung from the row ----- */

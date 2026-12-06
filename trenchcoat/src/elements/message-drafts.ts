@@ -15,7 +15,7 @@ import { lucideLight as lucide } from "./internal/icons";
  *   · editing fires a cancelable tc-variants-change with the variants as they will be ({ variants, id })
  *   · Send fires a cancelable tc-send ({ variant, text, to }); not prevented, the card folds into a receipt with
  *     Write another
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-message-drafts recipient="Sam Okafor" to="+1 555 0142" .variants=${[{ id: "a", tone: "Friendly", text: "…" }]}>
  *   </tc-message-drafts>
@@ -304,7 +304,7 @@ export class TcMessageDrafts extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="clean"], [data-look="standard"] *, [data-look="clean"] *)[data-ui="mdr"] {
+[data-ui="mdr"] {
   position: relative;
   box-sizing: border-box;
   display: block;
@@ -317,10 +317,8 @@ export class TcMessageDrafts extends TcElement {
   text-align: left;
   -webkit-font-smoothing: antialiased;
 }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="mdr"] { padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); }
-:where([data-look="standard"], [data-look="standard"] *).ui-mdr__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="mdr"] { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-mdr__card { border-top: var(--tc-hairline) solid var(--tc-divider); }
+[data-ui="mdr"] { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+.ui-mdr__card { border-top: var(--tc-hairline) solid var(--tc-divider); }
 [data-ui="mdr"] *, [data-ui="mdr"] *::before, [data-ui="mdr"] *::after { box-sizing: border-box; }
 :where([data-ui="mdr"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 [data-ui="mdr"] :is(button, a, textarea):focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
@@ -330,7 +328,6 @@ export class TcMessageDrafts extends TcElement {
 .ui-mdr__tabs { display: flex; gap: var(--tc-space-1); overflow-x: auto; margin: var(--tc-space-3) var(--tc-space-3) 0; padding: var(--tc-seg-pad); border-radius: var(--tc-seg-track-radius); background: var(--tc-seg-track-bg); scrollbar-width: none; }
 .ui-mdr__tab { flex: 1 0 auto; height: calc(var(--tc-control-h-sm) - 2 * var(--tc-seg-pad)); padding: 0 var(--tc-space-3); border-radius: calc(var(--tc-seg-track-radius) - var(--tc-seg-pad)); font-size: var(--tc-font-size-sm); color: var(--tc-text-secondary); white-space: nowrap; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-mdr__tab[aria-selected="true"] { background: var(--tc-seg-thumb-bg); box-shadow: var(--tc-seg-thumb-shadow); color: var(--tc-text-primary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-mdr__tab[aria-selected="true"] { font-weight: var(--tc-font-weight-strong); }
 /* ----- The draft ----- */
 .ui-mdr__panel { display: grid; gap: var(--tc-space-2); padding: var(--tc-space-3); }
 .ui-mdr__text { display: block; width: 100%; min-height: calc(4 * var(--tc-line-height-normal) * 1em); padding: var(--tc-space-2-5) var(--tc-field-px); border: 0; border-radius: var(--tc-field-radius); background: var(--tc-field-bg); box-shadow: var(--tc-field-shadow); font: inherit; color: var(--tc-text-primary); resize: vertical; outline: none; transition: box-shadow var(--tc-duration-fast) var(--tc-ease-standard); }

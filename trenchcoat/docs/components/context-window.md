@@ -9,7 +9,7 @@
 What fills the model's context, as a field of cells – hover a part to light it up, remove files, and compact the conversation while its cells shimmer and clear
 
 - **Element:** `<tc-context-window>`
-- **Size:** 15.2 KB gzip · 60.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.7 KB gzip · 45.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -62,12 +62,11 @@ window was and is now, and how much was kept, folded into a summary or dropped.
 6. **Caption** `.ui-cw__caption` – the `status`, what's left, what was saved, or the hovered part's share
 7. **Action** `.ui-cw__action` – an optional button such as “New chat”
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray: the header sits on the tray above the card, the caption and the action below it, the percentage
-is a pill, and the icons are 12px. Clean is one white card with hairline shadows: the header is its first row, the
-caption and the action its last row, the percentage is a tag, the icons are 16px with finer strokes, and “Compacting…” shimmers. In a narrow
-container both lay the field out with two thirds as many columns.
+One white card with hairline shadows: the header is its first row, the caption and the action its last row, the
+percentage is a tag, the icons are 16px with finer strokes, and “Compacting…” shimmers. In a narrow container the
+field is laid out with two thirds as many columns.
 
 ## Usage
 
@@ -198,14 +197,13 @@ export class ContextWindowExample {
 | `limit` | `limit` | `number` | `0` | Size of the context window in tokens |
 | `model` | `model` | `string` | `""` | Small tag in the head, e.g. the model name |
 | `modelIcon` | – | `Element \| undefined` | `undefined` | Logo in front of the model name, an element that's cloned, sized to 12px |
-| `actionLabel` | `action-label` | `string` | `""` | Label of a button on the tray (Clean: in the card's last row), e.g. "New chat" – it fires tc-action |
+| `actionLabel` | `action-label` | `string` | `""` | Label of a button in the card's last row, e.g. "New chat" – it fires tc-action |
 | `warnAt` | `warn-at` | `number` | `0.8` | Share of the limit from which the card warns (0–1) |
 | `cells` | `cells` | `number` | `216` | Number of cells and how many sit in one row |
 | `columns` | `columns` | `number` | `36` | How many cells sit in one row (two thirds of it, at least 8, in a narrow container) |
 | `onCompact` | – | `ContextCompactAction \| undefined` | `undefined` | Called when Compact is pressed; the cells shimmer until the returned promise settles, and a rejection says so and leaves Compact to press again. The signal aborts when the element is removed. Once it settles the part shows its `compact` share at once, until `parts` brings a new size for it |
 | `status` | `status` | `string` | `""` | What the agent is doing, a word or two – e.g. "Compacting", "Reading files"; shown in the tray and announced |
 | `compaction` | – | `ContextCompactionSummary \| null \| undefined` | `undefined` | The last compaction, added up under the parts: before → now, and what was kept, summarized and dropped |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -220,18 +218,18 @@ export class ContextWindowExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-context-window-series-1` | `light-dark(rgba(0, 96, 226, 0.765), #4d8dff)` | standard, clean |
-| `--tc-context-window-series-2` | `light-dark(rgba(0, 96, 226, 0.5), rgba(77, 141, 255, 0.7))` | standard, clean |
-| `--tc-context-window-series-3` | `light-dark(rgba(0, 96, 226, 0.26), rgba(77, 141, 255, 0.46))` | standard, clean |
-| `--tc-context-window-series-4` | `light-dark(rgba(91, 91, 214, 0.8), #7b7bec)` | standard, clean |
-| `--tc-context-window-series-5` | `light-dark(rgba(26, 154, 82, 0.72), #3ec27a)` | standard, clean |
-| `--tc-context-window-series-6` | `light-dark(rgba(232, 162, 12, 0.8), #f0b43a)` | standard, clean |
+| Custom property | Value |
+| --- | --- |
+| `--tc-context-window-series-1` | `light-dark(rgba(0, 96, 226, 0.765), #4d8dff)` |
+| `--tc-context-window-series-2` | `light-dark(rgba(0, 96, 226, 0.5), rgba(77, 141, 255, 0.7))` |
+| `--tc-context-window-series-3` | `light-dark(rgba(0, 96, 226, 0.26), rgba(77, 141, 255, 0.46))` |
+| `--tc-context-window-series-4` | `light-dark(rgba(91, 91, 214, 0.8), #7b7bec)` |
+| `--tc-context-window-series-5` | `light-dark(rgba(26, 154, 82, 0.72), #3ec27a)` |
+| `--tc-context-window-series-6` | `light-dark(rgba(232, 162, 12, 0.8), #f0b43a)` |
 
-#### Design tokens it reads (88)
+#### Design tokens it reads (72)
 
-`--tc-accent`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-default`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-context-window-color`, `--tc-context-window-cols`, `--tc-context-window-cols-narrow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-md`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-moderate`, `--tc-duration-quick`, `--tc-duration-reveal`, `--tc-duration-reveal-slow`, `--tc-duration-shimmer`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-ease-decelerate`, `--tc-ease-in-out`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-3xl`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-display`, `--tc-line-height-display-sm`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-radius-2xs`, `--tc-radius-badge`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-shadow-raised`, `--tc-shimmer`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-4-5`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tracking-tight`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-context-window-color`, `--tc-context-window-cols`, `--tc-context-window-cols-narrow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-px-md`, `--tc-control-radius-md`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-moderate`, `--tc-duration-quick`, `--tc-duration-reveal`, `--tc-duration-reveal-slow`, `--tc-duration-shimmer`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-ease-decelerate`, `--tc-ease-in-out`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-3xl`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-display`, `--tc-line-height-display-sm`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-radius-2xs`, `--tc-radius-badge`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-radius-sm`, `--tc-shadow-raised`, `--tc-shimmer`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-4-5`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tracking-tight`
 
 ## Frameworks
 
@@ -301,7 +299,7 @@ No slots: everything it shows comes from its properties.
 | `title` | `string` | The heading, and the group's name |
 | `modelIcon` | `React.ReactNode` | Logo in front of the model name – any node, sized to 12px |
 | `onRemoveItem` | `(partId: string, itemId: string) => void` | Called when an item is removed. The card hides the item at once and keeps it hidden until `parts` brings a different list of items for that part – so `parts` stays the source of truth, whether you handle the removal or only listen to it |
-| `action` | `{ label: string; onClick: () => void }` | A button on the tray (Clean: in the card's last row), e.g. { label: "New chat", onClick } |
+| `action` | `{ label: string; onClick: () => void }` | A button in the card's last row, e.g. { label: "New chat", onClick } |
 
 *Renamed or hidden on the wrapper: `heading`, `modelIcon`, `actionLabel`, `limit`, `parts`*
 
@@ -333,7 +331,7 @@ set, and a new `compaction` once, in words: “Last compaction: 186K to 54K toke
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -381,20 +379,19 @@ set, and a new `compaction` once, in words: “Last compaction: 186K to 54K toke
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 45.7 KB | 11.1 KB |
-| Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/context-window-kit` · Shared Trenchcoat code | 3.4 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 33.2 KB | 10.1 KB |
+| Lit · the library every element is built on, the parts it uses | 18.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/context-window-kit` · Shared Trenchcoat code | 3.0 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/format` · Shared Trenchcoat code | 0.2 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/meter` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **60.1 KB** | **15.2 KB** |
-| With Lit – the first component on a page | 82.6 KB | 22.7 KB |
+| **Added to a page that already has Lit** | **45.7 KB** | **13.7 KB** |
+| With Lit – the first component on a page | 64.7 KB | 20.3 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -402,22 +399,22 @@ set, and a new `compaction` once, in words: “Last compaction: 186K to 54K toke
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.3 ms** | the gallery demo's data, 359 DOM nodes – to layout, median of 7 |
-| Typical update | **0.9 ms** | one item of parts replaced |
-| First on the page | 16 ms | default properties; includes adding its CSS to the document |
-| 100 items | 14 ms | parts: first render, 2,468 nodes; update 2.2 ms |
-| 1,000 items | 114 ms | parts: first render, 22,448 nodes; update 11 ms |
+| First render | **2.7 ms** | the gallery demo's data, 359 DOM nodes – to layout, median of 7 |
+| Typical update | **0.8 ms** | one item of parts replaced |
+| First on the page | 13 ms | default properties; includes adding its CSS to the document |
+| 100 items | 11 ms | parts: first render, 2,468 nodes; update 1.9 ms |
+| 1,000 items | 110 ms | parts: first render, 22,448 nodes; update 10 ms |
 
-1,000 items of parts: 114 ms. It renders every item, so a first render passes 50 ms (a long task) at about 440 items – page or filter longer lists.
+1,000 items of parts: 110 ms. It renders every item, so a first render passes 50 ms (a long task) at about 460 items – page or filter longer lists.
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 3 React commits (clean), 3 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 
 - At rest with the demo's data: **nothing** on screen, **nothing** scrolled away, **nothing** under reduced motion (measured).
 - Animation frames: `requestAnimationFrame, cancelled`.
 - Timers: `setTimeout`.
-- 5 infinite CSS animations.
+- 3 infinite CSS animations.
 - Stops or pauses off screen, in a hidden tab and under reduced motion.
 - Observers: `MutationObserver` (internal/base – TcElement), `MutationObserver` (internal/controllers – AriaForwardController), `MutationObserver` (internal/controllers – FocusRescueController), `IntersectionObserver` (internal/controllers – OnScreenController).
 - Listens on the page: `document visibilitychange` (internal/controllers – OnScreenController).

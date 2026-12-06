@@ -47,10 +47,10 @@ for the page to show that agent's transcript or output.
 8. **Time** `.ui-sba__time` – the clock, or how long ago it ended
 9. **Empty** `.ui-sba__empty` – "No subagents yet"
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row. `bare` drops both. Done agents' marks are quieter than active ones; the chosen row is tinted.
+One white card, with the header as its first row. `bare` drops the card. Done agents' marks are quieter than active
+ones; the chosen row is tinted.
 
 ## Keyboard
 

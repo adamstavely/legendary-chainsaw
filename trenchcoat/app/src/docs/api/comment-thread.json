@@ -62,14 +62,6 @@
      "readonly": false
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -98,47 +90,28 @@
    "cssProperties": [
     {
      "name": "--tc-comment-thread-avatar-ring",
-     "value": "light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.1))",
-     "looks": [
-      "both",
-      "clean"
-     ]
+     "value": "light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.1))"
     },
     {
      "name": "--tc-comment-avatar-ring",
-     "value": "var(--tc-comment-thread-avatar-ring)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-comment-thread-avatar-ring)"
     },
     {
      "name": "--tc-comment-thread-step",
-     "value": "60ms",
-     "looks": [
-      "both"
-     ]
+     "value": "60ms"
     },
     {
      "name": "--tc-comment-thread-shimmer",
-     "value": "light-dark(rgba(255, 255, 255, 0.82), #ffffff)",
-     "looks": [
-      "clean"
-     ]
+     "value": "light-dark(rgba(255, 255, 255, 0.82), #ffffff)"
     },
     {
      "name": "--tc-comment-thread-min-height",
      "value": "0px",
-     "looks": [
-      "both"
-     ],
      "fallback": true
     },
     {
      "name": "--tc-comment-thread-max-height",
      "value": "340px",
-     "looks": [
-      "both"
-     ],
      "fallback": true
     }
    ],
@@ -198,17 +171,13 @@
     "--tc-space-7",
     "--tc-status-danger-fg",
     "--tc-status-success-solid",
-    "--tc-surface-on-tray",
     "--tc-surface-raised",
-    "--tc-surface-tray",
     "--tc-text-disabled",
     "--tc-text-muted",
     "--tc-text-placeholder",
     "--tc-text-primary",
     "--tc-text-secondary",
-    "--tc-text-strong",
-    "--tc-tray-inset",
-    "--tc-tray-radius"
+    "--tc-text-strong"
    ]
   }
  ],
@@ -488,7 +457,6 @@
     "via": [
      "itself",
      "internal/base",
-     "internal/comment",
      "tokens.css"
     ]
    },
@@ -609,7 +577,7 @@
   "windowed": false
  },
  "size": {
-  "min": 43254,
-  "gzip": 12863
+  "min": 37047,
+  "gzip": 11642
  }
 }

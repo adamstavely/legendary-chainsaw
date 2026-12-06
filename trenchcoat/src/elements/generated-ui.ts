@@ -6,7 +6,6 @@ import { live } from "lit/directives/live.js";
 import { registry } from "../generative/registry";
 import { checkProps, type GenerativeIssue, type Schema } from "../generative/validate";
 import { TcElement } from "./internal/base";
-import type { Look } from "./internal/look";
 import "./data-table";
 import type { DataColumn, DataRow } from "./data-table";
 import "./kpi-chart";
@@ -314,12 +313,12 @@ const TONE_ICONS: Record<GeneratedUiTone, TemplateResult> = {
   warning: svg`<path d="M14.5 12.5 9.1 3.1a1.25 1.25 0 0 0-2.2 0L1.5 12.5a1.25 1.25 0 0 0 1.1 1.9h10.8a1.25 1.25 0 0 0 1.1-1.9Z"></path><path d="M8 6.25v3"></path><path d="M8 11.75h.01"></path>`,
   danger: svg`<path d="M5.4 1.75h5.2l3.65 3.65v5.2l-3.65 3.65H5.4L1.75 10.6V5.4Z"></path><path d="m10 6-4 4M6 6l4 4"></path>`,
 };
-const toneIcon = (tone: GeneratedUiTone, look: Look) =>
-  html`<svg class="ui-gui__callout-icon" viewBox="0 0 16 16" aria-hidden="true" stroke-width=${look === "clean" ? 1.2 : 1.5}>${TONE_ICONS[tone]}</svg>`;
-const arrowIcon = (look: Look, down: boolean) =>
-  html`<svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width=${look === "clean" ? 1.25 : 1.6} stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${down ? svg`<path d="M6 2.5v7M3 6.5l3 3 3-3"></path>` : svg`<path d="M6 9.5v-7M3 5.5l3-3 3 3"></path>`}</svg>`;
-const dashIcon = (look: Look) =>
-  html`<svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width=${look === "clean" ? 1.25 : 1.6} stroke-linecap="round" aria-hidden="true">${svg`<path d="M3 6h6"></path>`}</svg>`;
+const toneIcon = (tone: GeneratedUiTone) =>
+  html`<svg class="ui-gui__callout-icon" viewBox="0 0 16 16" aria-hidden="true" stroke-width=${1.2}>${TONE_ICONS[tone]}</svg>`;
+const arrowIcon = (down: boolean) =>
+  html`<svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width=${1.25} stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${down ? svg`<path d="M6 2.5v7M3 6.5l3 3 3-3"></path>` : svg`<path d="M6 9.5v-7M3 5.5l3-3 3 3"></path>`}</svg>`;
+const dashIcon = () =>
+  html`<svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width=${1.25} stroke-linecap="round" aria-hidden="true">${svg`<path d="M3 6h6"></path>`}</svg>`;
 
 const TONE_SAID: Record<GeneratedUiTone, string> = { info: "Note", success: "Success", warning: "Warning", danger: "Problem" };
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -633,7 +632,7 @@ export class TcGeneratedUi extends TcElement {
     return html`<tc-stepper-field data-name=${f.name} name=${f.name} label=${f.label} hint=${ifDefined(f.hint || undefined)} ?optional=${anyRequired && !f.required}>${control}</tc-stepper-field>`;
   }
 
-  private block(b: Checked, look: Look): TemplateResult | typeof nothing {
+  private block(b: Checked): TemplateResult | typeof nothing {
     switch (b.type) {
       case "pending":
         return html`<div class="ui-gui__pending" data-path=${b.path} aria-hidden="true"><span></span><span></span><span></span></div>`;
@@ -651,7 +650,7 @@ export class TcGeneratedUi extends TcElement {
           <span class="ui-gui__metric-value">${b.value}</span>
           ${b.change
             ? html`<span class="ui-gui__metric-change">
-                <span class="ui-gui__trend" data-tone=${b.tone} aria-hidden="true">${b.tone === "neutral" ? dashIcon(look) : arrowIcon(look, b.direction === "down")}</span>
+                <span class="ui-gui__trend" data-tone=${b.tone} aria-hidden="true">${b.tone === "neutral" ? dashIcon() : arrowIcon(b.direction === "down")}</span>
                 ${b.tone !== "neutral" ? html`<span class="ui-gui__sr">${b.tone === "good" ? "Good change: " : "Bad change: "}</span>` : nothing}<span>${b.change}</span>
               </span>`
             : nothing}
@@ -674,12 +673,12 @@ export class TcGeneratedUi extends TcElement {
       }
       case "callout":
         return html`<div class="ui-gui__callout" data-path=${b.path} data-tone=${b.tone}>
-          ${toneIcon(b.tone, look)}
+          ${toneIcon(b.tone)}
           <div class="ui-gui__callout-body">
             <span class="ui-gui__sr">${TONE_SAID[b.tone]}: </span>
             ${b.title ? html`<p class="ui-gui__callout-title">${b.title}</p>` : nothing}
             ${b.text ? this.paragraphs(b.text, "ui-gui__text") : nothing}
-            ${b.children.length ? html`<div class="ui-gui__stack">${b.children.map((c) => this.block(c, look))}</div>` : nothing}
+            ${b.children.length ? html`<div class="ui-gui__stack">${b.children.map((c) => this.block(c))}</div>` : nothing}
             ${this.actions(b.actions, b.path)}
           </div>
         </div>`;
@@ -690,14 +689,13 @@ export class TcGeneratedUi extends TcElement {
       case "group":
         return html`<section class="ui-gui__group" data-path=${b.path} aria-label=${ifDefined(b.title || undefined)}>
           ${b.title ? this.heading(b.title, "ui-gui__group-title") : nothing}
-          <div class="ui-gui__stack" data-layout=${b.layout}>${b.children.map((c) => this.block(c, look))}</div>
+          <div class="ui-gui__stack" data-layout=${b.layout}>${b.children.map((c) => this.block(c))}</div>
           ${this.actions(b.actions, b.path)}
         </section>`;
     }
   }
 
   protected override render() {
-    const look = this.resolvedLook;
     return html`<div
         class="ui-gui__blocks"
         aria-busy=${ifDefined(this.streaming ? "true" : undefined)}
@@ -705,7 +703,7 @@ export class TcGeneratedUi extends TcElement {
         @tc-selection-change=${(e: Event) => e.stopPropagation()}
         @tc-sort-change=${(e: Event) => e.stopPropagation()}
         @tc-index-change=${(e: Event) => e.stopPropagation()}
-      >${this.blocks.map((b) => this.block(b, look))}</div>
+      >${this.blocks.map((b) => this.block(b))}</div>
       <span class="ui-gui__sr" role="status">${this.message}</span>`;
   }
 
@@ -735,27 +733,26 @@ ${Array.from({ length: CHART_COLOURS }, (_, i) => `[data-ui="gui"] polyline[stro
 .ui-gui__prose { display: grid; gap: var(--tc-space-2); }
 .ui-gui__text { margin: 0; color: var(--tc-text-primary); text-wrap: pretty; white-space: pre-line; overflow-wrap: anywhere; }
 .ui-gui__text[data-muted] { color: var(--tc-text-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-gui__text:not([data-muted]) { color: var(--tc-text-secondary); }
+.ui-gui__text:not([data-muted]) { color: var(--tc-text-secondary); }
 .ui-gui__heading, .ui-gui__group-title, .ui-gui__form-title { margin: 0; font-size: var(--tc-title-font-size); font-weight: var(--tc-title-font-weight); line-height: var(--tc-title-line-height); letter-spacing: var(--tc-title-tracking); color: var(--tc-title-color); }
 .ui-gui__group { display: grid; gap: var(--tc-space-2-5); min-width: 0; }
 .ui-gui__heading + *, .ui-gui__group-title + * { margin-top: calc(var(--tc-space-1) * -1); }
-/* Metric tiles: change-summary's trend marks on a tile – the tray in Standard, a hairline card in Clean */
+/* Metric tiles: change-summary's trend marks on a tile – a hairline card */
 .ui-gui__metric { display: grid; gap: var(--tc-space-0-5); align-content: start; min-width: 0; padding: var(--tc-space-3) var(--tc-space-3-5); }
-:where([data-look="standard"], [data-look="standard"] *).ui-gui__metric { border-radius: var(--tc-card-radius); background: var(--tc-surface-tray); }
-:where([data-look="clean"], [data-look="clean"] *).ui-gui__metric { border-radius: var(--tc-radius-lg); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); }
+.ui-gui__metric { border-radius: var(--tc-radius-lg); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); }
 .ui-gui__metric-label { overflow: hidden; color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); white-space: nowrap; text-overflow: ellipsis; }
 .ui-gui__metric-value { color: var(--tc-text-strong); font-size: var(--tc-font-size-2xl); font-weight: var(--tc-font-weight-semibold); line-height: var(--tc-line-height-tight); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-:where([data-look="clean"], [data-look="clean"] *).ui-gui__metric-value { font-weight: var(--tc-font-weight-medium); }
+.ui-gui__metric-value { font-weight: var(--tc-font-weight-medium); }
 .ui-gui__metric-change { display: flex; align-items: center; gap: var(--tc-space-1-5); margin-top: var(--tc-space-1); color: var(--tc-text-secondary); font-size: var(--tc-font-size-sm); }
 .ui-gui__trend { display: grid; flex: none; place-items: center; width: 18px; height: 18px; border-radius: var(--tc-radius-sm); }
 .ui-gui__trend svg { display: block; }
 .ui-gui__trend[data-tone="good"] { background: var(--tc-status-success-bg); color: var(--tc-status-success-fg); }
 .ui-gui__trend[data-tone="bad"] { background: var(--tc-status-danger-bg); color: var(--tc-status-danger-fg); box-shadow: inset 0 0 0 1px currentColor; }
 .ui-gui__trend[data-tone="neutral"] { background: var(--tc-fill-default); color: var(--tc-text-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-gui__trend { border-radius: var(--tc-radius-badge); }
+.ui-gui__trend { border-radius: var(--tc-radius-badge); }
 /* Callouts: a tinted box with the tone's icon; blocks may nest inside */
 .ui-gui__callout { display: flex; gap: var(--tc-space-2-5); min-width: 0; padding: var(--tc-space-3) var(--tc-space-3-5); border-radius: var(--tc-card-radius); }
-:where([data-look="clean"], [data-look="clean"] *).ui-gui__callout { border-radius: var(--tc-radius-lg); box-shadow: inset 0 0 0 0.5px var(--tc-border-default); }
+.ui-gui__callout { border-radius: var(--tc-radius-lg); box-shadow: inset 0 0 0 0.5px var(--tc-border-default); }
 .ui-gui__callout[data-tone="info"] { background: var(--tc-status-info-bg); --tc-generated-ui-tone: var(--tc-status-info-fg); }
 .ui-gui__callout[data-tone="success"] { background: var(--tc-status-success-bg); --tc-generated-ui-tone: var(--tc-status-success-fg); }
 .ui-gui__callout[data-tone="warning"] { background: var(--tc-status-warning-bg); --tc-generated-ui-tone: var(--tc-status-warning-fg); }
@@ -766,14 +763,11 @@ ${Array.from({ length: CHART_COLOURS }, (_, i) => `[data-ui="gui"] polyline[stro
 .ui-gui__callout .ui-gui__stack { margin-top: var(--tc-space-1-5); }
 /* Forms: stepper-form's fields on its tray and card */
 .ui-gui__form { display: grid; min-width: 0; margin: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-gui__form { padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); }
-:where([data-look="standard"], [data-look="standard"] *).ui-gui__form-title { padding: var(--tc-space-2) var(--tc-space-3) var(--tc-space-2-5); }
-:where([data-look="standard"], [data-look="standard"] *).ui-gui__form-card { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-gui__form { overflow: hidden; border-radius: var(--tc-radius-lg); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); }
-:where([data-look="clean"], [data-look="clean"] *).ui-gui__form-title { padding: var(--tc-space-3) var(--tc-space-4); border-bottom: var(--tc-hairline) solid var(--tc-divider); }
+.ui-gui__form { overflow: hidden; border-radius: var(--tc-radius-lg); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); }
+.ui-gui__form-title { padding: var(--tc-space-3) var(--tc-space-4); border-bottom: var(--tc-hairline) solid var(--tc-divider); }
 .ui-gui__fields { display: grid; gap: var(--tc-space-3-5); padding: var(--tc-space-4); }
 .ui-gui__form-foot { display: flex; justify-content: flex-end; padding: 0 var(--tc-space-4) var(--tc-space-4); }
-:where([data-look="clean"], [data-look="clean"] *).ui-gui__form-foot { padding: var(--tc-space-2-5) var(--tc-space-3); border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-gui__form-foot { padding: var(--tc-space-2-5) var(--tc-space-3); border-top: var(--tc-hairline) solid var(--tc-divider); }
 /* Textareas and selects take the field pattern, like tc-stepper-input */
 .ui-gui__control {
   width: 100%;

@@ -39,10 +39,9 @@ someone reading it. New alerts slide in and are announced politely, several at o
 8. **Time** `.ui-afd__time` – how long ago, kept fresh
 9. **Actions** `.ui-afd__actions` – the alert's buttons; “Acknowledged” once it's dealt with
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it. Clean is one white card with the header
-as its first row. The alerts, marks and actions are the same in both.
+One white card with the header as its first row.
 
 ## Keyboard
 

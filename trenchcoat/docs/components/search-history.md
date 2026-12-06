@@ -9,7 +9,7 @@
 Recent and saved searches – tabs with counts, a filter, searches grouped by day with scope chips, result counts and times, and Run again, a save star and Remove with Undo on each
 
 - **Element:** `<tc-search-history>`
-- **Size:** 10.2 KB gzip · 31.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.7 KB gzip · 29.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -60,12 +60,11 @@ saved searches also offer Schedule, for a page that runs them as routines.
 7. **Star** `.ui-shis__star` – saves or unsaves the search
 8. **Remove** `.ui-shis__remove` – takes the search out of the history
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header and tabs on the tray above it. Clean is one white card with
-the header as its first row. The rows and actions are the same in both. With a mouse, a
-row's actions appear when it's hovered or focused, and a saved search keeps its star; on touch screens they always show. The filter is a quiet field – a soft
-fill, with the field's ring only when it has focus.
+One white card with the header as its first row. With a mouse, a row's actions appear when it's hovered or focused,
+and a saved search keeps its star; on touch screens they always show. The filter is a quiet field – a soft fill, with
+the field's ring only when it has focus.
 
 ## Usage
 
@@ -186,7 +185,6 @@ export class SearchHistoryExample {
 | `now` | `now` | `number \| undefined` | `undefined` | The time now, epoch ms; by default the element's own clock |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for times and numbers, e.g. "en-GB"; by default the browser's |
 | `schedulable` | `schedulable` | `boolean` | `false` | Whether saved searches offer Schedule, to run them as routines (tc-schedule) |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -200,9 +198,9 @@ export class SearchHistoryExample {
 | `tc-tab-change` | – | Yes | The tab changed ({ tab }: SearchHistoryTabChange); cancelable – prevented, `tab` stays as it was |
 | `tc-schedule` | – | Yes | Schedule was pressed on a saved search, with `schedulable` ({ id, search }: SearchHistorySchedule) – open your routine form here; cancelable – prevented, nothing is announced |
 
-#### Design tokens it reads (62)
+#### Design tokens it reads (57)
 
-`--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-px`, `--tc-field-radius`, `--tc-field-shadow-focus`, `--tc-fill-hover`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-strong`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-menu-item-hover`, `--tc-menu-item-radius`, `--tc-radius-md`, `--tc-seg-pad`, `--tc-seg-thumb-bg`, `--tc-seg-thumb-shadow`, `--tc-seg-track-bg`, `--tc-seg-track-radius`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-status-warning-solid`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tone-violet-fg`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-px`, `--tc-field-radius`, `--tc-field-shadow-focus`, `--tc-fill-hover`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-menu-item-hover`, `--tc-menu-item-radius`, `--tc-radius-md`, `--tc-seg-pad`, `--tc-seg-thumb-bg`, `--tc-seg-thumb-shadow`, `--tc-seg-track-bg`, `--tc-seg-track-radius`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-status-warning-solid`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tone-violet-fg`
 
 ## Frameworks
 
@@ -400,7 +398,7 @@ confirmed in a polite status message.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -444,17 +442,16 @@ confirmed in a polite status message.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 22.2 KB | 7.6 KB |
-| Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 21.2 KB | 7.4 KB |
+| Lit · the library every element is built on, the parts it uses | 17.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **31.7 KB** | **10.3 KB** |
-| With Lit – the first component on a page | 53.4 KB | 17.5 KB |
+| **Added to a page that already has Lit** | **29.2 KB** | **9.7 KB** |
+| With Lit – the first component on a page | 47.5 KB | 16.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -462,13 +459,13 @@ confirmed in a polite status message.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.8 ms** | the gallery demo's data, 196 DOM nodes – to layout, median of 7 |
+| First render | **1.9 ms** | the gallery demo's data, 196 DOM nodes – to layout, median of 7 |
 | Typical update | **0.7 ms** | one item of searches replaced |
-| First on the page | 9.7 ms | default properties; includes adding its CSS to the document |
+| First on the page | 11 ms | default properties; includes adding its CSS to the document |
 | 100 items | 12 ms | searches: first render, 2,297 nodes; update 4.4 ms |
-| 1,000 items | 125 ms | searches: first render, 22,612 nodes; update 38 ms |
+| 1,000 items | 131 ms | searches: first render, 22,612 nodes; update 39 ms |
 
-1,000 items of searches: 125 ms. It renders every item, so a first render passes 50 ms (a long task) at about 400 items – page or filter longer lists.
+1,000 items of searches: 131 ms. It renders every item, so a first render passes 50 ms (a long task) at about 380 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

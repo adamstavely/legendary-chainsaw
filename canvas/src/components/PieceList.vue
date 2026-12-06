@@ -3,12 +3,12 @@ import { computed } from "vue";
 import type { LayoutName } from "../App.vue";
 import { compositionText, graphGroups } from "../data/composition";
 import { similarGroups } from "../data/lookalikes";
-import { CATEGORIES, thumbOf, type Look, type Piece, type Theme } from "../data/pieces";
+import { CATEGORIES, thumbOf, type Piece, type Theme } from "../data/pieces";
 
 // The canvas as a plain list: every piece under its category heading, for screen readers, small screens and anyone
 // who would rather scroll than pan. In the Similar and Graph layouts it groups them as the canvas does, and in Graph
 // each piece says what it's built with and where it's used – the links the canvas draws
-const props = defineProps<{ pieces: readonly Piece[]; layout: LayoutName; theme: Theme; look: Look; summary: string }>();
+const props = defineProps<{ pieces: readonly Piece[]; layout: LayoutName; theme: Theme; summary: string }>();
 const emit = defineEmits<{ show: [id: string] }>();
 
 const sections = computed(() => {
@@ -34,16 +34,7 @@ const sections = computed(() => {
       <h3 :id="section.id" class="list__heading">{{ section.label }}</h3>
       <ul class="list__items">
         <li v-for="piece in section.pieces" :key="piece.id" class="item">
-          <img
-            v-if="thumbOf(piece, theme, look)"
-            class="item__thumb"
-            :src="thumbOf(piece, theme, look)"
-            alt=""
-            width="160"
-            height="100"
-            loading="lazy"
-            decoding="async"
-          />
+          <img v-if="thumbOf(piece, theme)" class="item__thumb" :src="thumbOf(piece, theme)" alt="" width="160" height="100" loading="lazy" decoding="async" />
           <div class="item__text">
             <h4 class="item__name">{{ piece.name }}</h4>
             <p class="item__about">{{ piece.description }}</p>

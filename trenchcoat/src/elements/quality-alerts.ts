@@ -15,7 +15,7 @@ import { formatDate } from "./internal/util";
  * threshold outside the metric's scale, fewer than one chat – is said in words under the sentence, and isn't kept.
  *   · `rules` is controllable: every change fires a cancelable tc-rules-change with the whole list
  *   · times are epoch ms; relative times need `now`, otherwise dates are shown – the element keeps no clock
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-quality-alerts .channels=${[{ id: "ops", label: "#ops-quality" }]} .metrics=${[{ id: "correct", label: "Correctness", min: 1, max: 5 }]}
  *     .rules=${[{ id: "r1", channel: "ops", metric: "correct", comparison: "below", threshold: 3.5, window: "24h", minChats: 50, enabled: true }]}></tc-quality-alerts>
@@ -381,13 +381,8 @@ export class TcQualityAlerts extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="qal"] {
-  position: relative; box-sizing: border-box; width: 100%; padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray);
-  container-type: inline-size; font-family: var(--tc-font-sans); font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-normal); color: var(--tc-text-muted); text-align: left; -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="qal"] {
+/* One quiet white card */
+[data-ui="qal"] {
   position: relative; box-sizing: border-box; width: 100%; overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow);
   container-type: inline-size; font-family: var(--tc-font-sans); font-size: var(--tc-font-size-md); font-weight: var(--tc-font-weight-regular); line-height: var(--tc-line-height-normal); color: var(--tc-text-secondary); text-align: left; -webkit-font-smoothing: antialiased;
 }
@@ -400,7 +395,6 @@ export class TcQualityAlerts extends TcElement {
 :where([data-ui="qal"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 [data-ui="qal"] :is(button, select, input):focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-qal__sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-qal__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-qal__count { font-size: var(--tc-font-size-xs); color: var(--tc-text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ui-qal__list { display: grid; gap: var(--tc-space-2); padding: var(--tc-space-3) var(--tc-space-3) 0 !important; }
 .ui-qal__rule { padding: var(--tc-space-3); border-radius: var(--tc-radius-lg); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }

@@ -10,11 +10,11 @@ import { HotkeyController } from "./internal/controllers";
 
 /*
  * <tc-integration-picker> – the Lit port of src/components/integration-picker.tsx: the integrations page of a command
- * menu. A gray tray holds a white card: search on top, the services grouped into Connected and Available on the left,
+ * menu. One white card: search on top, the services grouped into Connected and Available on the left,
  * the picked one on the right – your app and the service on two tiles, what it does, three capabilities and a switch.
  * ↑ ↓ move through the list, ↵ connects or disconnects, Esc clears the search (or fires `tc-close`), ← in an empty
  * search fires `tc-back`, ⌘/ (Ctrl / on Windows) jumps into the search from anywhere – change it or turn it off with
- * `hotkey`. Clean has no tray – one white card with hairline shadows, a search row on top and a last row with the keys.
+ * `hotkey`. One white card with hairline shadows, a search row on top and a last row with the keys.
  *
  *   <tc-integration-picker .integrations=${list} back></tc-integration-picker>
  *
@@ -388,7 +388,7 @@ export class TcIntegrationPicker extends TcElement {
     else if (current?.id !== this.firstPick && !this.swapped) this.swapped = true;
     this.toggleAttribute("data-swapped", this.swapped);
     // The highlight moves to the picked row; keyboard moves keep it in view, clicks never scroll
-    const signature = `${current?.id}|${order.length}|${groups.length}|${this.resolvedLook}`;
+    const signature = `${current?.id}|${order.length}|${groups.length}`;
     if (signature === this.lastPill) return;
     this.lastPill = signature;
     const list = this.querySelector<HTMLElement>(".ui-ip__list");
@@ -455,7 +455,7 @@ export class TcIntegrationPicker extends TcElement {
   }
 
   /** The picked integration: your app and it, linked – what it does, and the switch. Not a live region */
-  private renderDetail(item: IntegrationPickerItem | undefined, clean: boolean): TemplateResult {
+  private renderDetail(item: IntegrationPickerItem | undefined): TemplateResult {
     if (!item) return html`<section class="ui-ip__detail"><p class="ui-ip__empty ui-ip__empty--detail">Pick an integration to see what it does</p></section>`;
     const on = this.connectedIds.includes(item.id);
     const busy = !!this.toggling && !this.toggling.failed && this.toggling.id === item.id;
@@ -469,9 +469,7 @@ export class TcIntegrationPicker extends TcElement {
             : html`<svg viewBox="0 0 107 107" class="ui-ip__mark" fill="currentColor">${svg`<path d=${APP_MARK}></path>`}</svg>`}</span
         >
         <span class="ui-ip__link"
-          >${clean
-            ? html`<svg viewBox="0 0 16 16">${svg`<path d="M2.5 6h10.5M10.5 3.5 13 6l-2.5 2.5M13.5 10H3M5.5 7.5 3 10l2.5 2.5"></path>`}</svg>`
-            : html`<svg viewBox="0 0 24 24">${svg`<path d="M4 9h15m-4-4 4 4-4 4M20 15H5m4 4-4-4 4-4"></path>`}</svg>`}</span
+          ><svg viewBox="0 0 16 16">${svg`<path d="M2.5 6h10.5M10.5 3.5 13 6l-2.5 2.5M13.5 10H3M5.5 7.5 3 10l2.5 2.5"></path>`}</svg></span
         >
         ${keyed(item.id, html`<span class="ui-ip__tile ui-ip__tile--brand" data-tone=${tone(item)} style=${tileStyle(item)}>${this.mark(item)}</span>`)}
       </div>
@@ -481,7 +479,7 @@ export class TcIntegrationPicker extends TcElement {
           <div class="ui-ip__title">
             <div>
               <h3>${this.appName} + ${item.name}</h3>
-              <span class="ui-ip__domain">${item.domain}${clean && on ? html`<span class="ui-ip__state">Connected</span>` : nothing}</span>
+              <span class="ui-ip__domain">${item.domain}${on ? html`<span class="ui-ip__state">Connected</span>` : nothing}</span>
             </div>
             <button
               type="button"
@@ -501,17 +499,13 @@ export class TcIntegrationPicker extends TcElement {
                 ${item.features.slice(0, 3).map(
                   (f) =>
                     html`<li>
-                      ${clean
-                        ? html`<svg viewBox="0 0 16 16" aria-hidden="true">${svg`<path d="m3.5 8.5 3 3 6-7"></path>`}</svg>`
-                        : html`<svg viewBox="0 0 24 24" aria-hidden="true">${svg`<path d="m5 12.5 4.5 4.5L19 7.5"></path>`}</svg>`}${f}
+                      <svg viewBox="0 0 16 16" aria-hidden="true">${svg`<path d="m3.5 8.5 3 3 6-7"></path>`}</svg>${f}
                     </li>`,
                 )}
               </ul>`
             : nothing}
           <button type="button" class="ui-ip__explore" @click=${() => this.emit("tc-explore", { id: item.id })}>
-            Explore integration${clean
-              ? html`<svg viewBox="0 0 16 16" aria-hidden="true">${svg`<path d="M6.5 4 10.5 8l-4 4"></path>`}</svg>`
-              : html`<svg viewBox="0 0 24 24" aria-hidden="true">${svg`<path d="M9 6l6 6-6 6"></path>`}</svg>`}
+            Explore integration<svg viewBox="0 0 16 16" aria-hidden="true">${svg`<path d="M6.5 4 10.5 8l-4 4"></path>`}</svg>
           </button>
         </div>`,
       )}
@@ -519,7 +513,6 @@ export class TcIntegrationPicker extends TcElement {
   }
 
   protected override render() {
-    const clean = this.resolvedLook === "clean";
     const { groups, order, current } = this.view;
     const orderIndex = new Map(order.map((item, i) => [item.id, i]));
     // Each row's id from its place in the list, so the integrations' own ids never end up in an id
@@ -542,16 +535,8 @@ export class TcIntegrationPicker extends TcElement {
     const kbd = this.hotkey ? comboText(this.hotkey, this.mod) : "";
 
     return html`
-      ${!clean
-        ? html`<header class="ui-ip__head">
-            ${this.back ? back(html`<svg viewBox="0 0 24 24" aria-hidden="true">${svg`<path d="M15 6l-6 6 6 6"></path>`}</svg>`) : nothing}
-            <span class="ui-ip__crumb">Integrations</span>
-            <span class="ui-ip__count">${count} of ${total} connected</span>
-          </header>`
-        : nothing}
       <div class="ui-ip__card">
-        ${clean
-          ? html`<div class="ui-ip__top">
+        ${html`<div class="ui-ip__top">
               ${this.back
                 ? back(html`<svg viewBox="0 0 16 16" aria-hidden="true">${svg`<path d="M10 3.5 5.5 8l4.5 4.5"></path>`}</svg>`)
                 : html`<svg viewBox="0 0 16 16" class="ui-ip__lens" aria-hidden="true">${svg`<circle cx="7.25" cy="7.25" r="4.75"></circle><path d="m13.5 13.5-2.9-2.9"></path>`}</svg>`}
@@ -559,18 +544,12 @@ export class TcIntegrationPicker extends TcElement {
                 <span class="ui-ip__crumb">Integrations</span>
                 ${field} ${kbd ? html`<kbd class="ui-ip__kbd">${kbd}</kbd>` : nothing}
               </label>
-            </div>`
-          : html`<label class="ui-ip__search">
-              <svg viewBox="0 0 24 24" aria-hidden="true">${svg`<circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path>`}</svg>
-              ${field} ${kbd ? html`<kbd>${kbd}</kbd>` : nothing}
-            </label>`}
-        <div class="ui-ip__body">${this.renderList(groups, current, optionId)} ${this.renderDetail(current, clean)}</div>
-        ${clean
-          ? html`<footer class="ui-ip__foot">
+            </div>`}
+        <div class="ui-ip__body">${this.renderList(groups, current, optionId)} ${this.renderDetail(current)}</div>
+        ${html`<footer class="ui-ip__foot">
               <span class="ui-ip__count"><i aria-hidden="true"></i>${count} of ${total} connected</span>
               <span class="ui-ip__hints" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd><span>to move</span><kbd>↵</kbd><span>to switch</span></span>
-            </footer>`
-          : nothing}
+            </footer>`}
       </div>
       <span class="ui-ip__live" role="status">${this.announce}</span>
     `;
@@ -591,18 +570,7 @@ export class TcIntegrationPicker extends TcElement {
   font-family: var(--tc-font-sans);
   -webkit-font-smoothing: antialiased;
 }
-/* A tray around the card: where you are and how many are connected */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="ip"] {
-  --tc-integration-picker-app-ring: light-dark(rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.14));
-  --tc-integration-picker-tile-shadow: 0 12px 14px -10px light-dark(rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.6));
-  grid-template-rows: auto auto;
-  padding: 0 var(--tc-tray-inset) var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  font-size: var(--tc-font-size-md);
-  color: var(--tc-text-secondary);
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="ip"] {
+[data-ui="ip"] {
   --tc-integration-picker-app-ring: light-dark(rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.14));
   --tc-integration-picker-tile-shadow: 0 1px 2px 0 light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.4)), 0 8px 16px -8px light-dark(rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.6));
   font-size: var(--tc-font-size-md);
@@ -616,37 +584,27 @@ export class TcIntegrationPicker extends TcElement {
 :where([data-ui="ip"]) svg { display: block; flex: none; }
 [data-ui="ip"] button:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-ip__live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-:where([data-look="standard"], [data-look="standard"] *).ui-ip__head { display: flex; align-items: center; gap: var(--tc-space-2); height: 40px; padding: 0 var(--tc-space-2-5) 0 var(--tc-space-3); }
 /* Back: a square ghost button */
 .ui-ip__back { display: grid; place-items: center; flex: none; border-radius: var(--tc-control-radius-sm); color: var(--tc-icon-muted); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-ip__back:hover { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ip__back { width: var(--tc-control-h-sm); height: var(--tc-control-h-sm); margin-left: -4px; }
-:where([data-look="standard"], [data-look="standard"] *).ui-ip__back svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ip__back { width: var(--tc-control-h-md); height: var(--tc-control-h-md); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ip__crumb { font-size: var(--tc-font-size-md); font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ip__count { margin-left: auto; font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); font-variant-numeric: tabular-nums; }
+.ui-ip__back { width: var(--tc-control-h-md); height: var(--tc-control-h-md); }
 /* The card */
 .ui-ip__card { display: grid; min-height: 0; overflow: hidden; border-radius: var(--tc-card-radius); box-shadow: var(--tc-card-shadow); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ip__card { grid-template-rows: auto minmax(0, 1fr); background: var(--tc-surface-on-tray); }
-/* Clean: one card – search row, list and details, the last row */
-:where([data-look="clean"], [data-look="clean"] *).ui-ip__card { grid-template-rows: auto minmax(0, 1fr) auto; background: var(--tc-surface-raised); }
+/* One card – search row, list and details, the last row */
+.ui-ip__card { grid-template-rows: auto minmax(0, 1fr) auto; background: var(--tc-surface-raised); }
 /* Search. No box of its own: the whole search row shows the focus ring while the field has focus */
 .ui-ip__search { cursor: text; }
 .ui-ip__search input { flex: 1; min-width: 0; padding: 0; border: 0; background: transparent; font: inherit; color: var(--tc-text-primary); caret-color: var(--tc-accent); outline: none; }
 .ui-ip__search input::placeholder { color: var(--tc-text-placeholder); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ip__search { display: flex; align-items: center; gap: var(--tc-space-2-5); height: 46px; padding: 0 var(--tc-space-3-5); border-bottom: var(--tc-hairline) solid var(--tc-divider); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ip__search > svg { width: 17px; height: 17px; fill: none; stroke: var(--tc-icon-muted); stroke-width: 1.8; stroke-linecap: round; }
-:where([data-look="standard"], [data-look="standard"] *).ui-ip__search input { font-size: var(--tc-font-size-lg); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ip__search:focus-within,
-:where([data-look="clean"], [data-look="clean"] *).ui-ip__top:has(.ui-ip__search:focus-within) { border-radius: var(--tc-card-radius) var(--tc-card-radius) 0 0; outline: var(--tc-focus-outline); outline-offset: calc(-1 * var(--tc-focus-ring-width)); }
+.ui-ip__top:has(.ui-ip__search:focus-within) { border-radius: var(--tc-card-radius) var(--tc-card-radius) 0 0; outline: var(--tc-focus-outline); outline-offset: calc(-1 * var(--tc-focus-ring-width)); }
 /* Search row: back, where you are, the field */
-:where([data-look="clean"], [data-look="clean"] *).ui-ip__top { display: flex; align-items: center; gap: var(--tc-space-1-5); height: 48px; padding: 0 var(--tc-space-3) 0 var(--tc-space-2-5); border-bottom: var(--tc-hairline) solid var(--tc-divider); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ip__back svg, :where([data-look="clean"], [data-look="clean"] *).ui-ip__lens { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ip__lens { margin: 0 var(--tc-space-1) 0 var(--tc-space-1-5); color: var(--tc-icon-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ip__search { display: flex; flex: 1; align-items: center; gap: var(--tc-space-2); min-width: 0; height: 100%; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ip__crumb { flex: none; padding: var(--tc-space-0-5) var(--tc-space-1-5); border-radius: var(--tc-radius-badge); background: var(--tc-fill-default); font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-tight); color: var(--tc-text-secondary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ip__search input { height: 20px; font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-normal); }
-/* Key chips: the shortcut in the search, the hints in Clean's last row */
+.ui-ip__top { display: flex; align-items: center; gap: var(--tc-space-1-5); height: 48px; padding: 0 var(--tc-space-3) 0 var(--tc-space-2-5); border-bottom: var(--tc-hairline) solid var(--tc-divider); }
+.ui-ip__back svg, .ui-ip__lens { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
+.ui-ip__lens { margin: 0 var(--tc-space-1) 0 var(--tc-space-1-5); color: var(--tc-icon-muted); }
+.ui-ip__search { display: flex; flex: 1; align-items: center; gap: var(--tc-space-2); min-width: 0; height: 100%; }
+.ui-ip__crumb { flex: none; padding: var(--tc-space-0-5) var(--tc-space-1-5); border-radius: var(--tc-radius-badge); background: var(--tc-fill-default); font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-tight); color: var(--tc-text-secondary); }
+.ui-ip__search input { height: 20px; font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-normal); }
+/* Key chips: the shortcut in the search, the hints in the last row */
 [data-ui="ip"] kbd {
   display: inline-grid;
   place-items: center;
@@ -666,14 +624,11 @@ export class TcIntegrationPicker extends TcElement {
 /* Body: list on the left, the picked integration on the right. At least this tall on wide layouts, so the picker
    doesn't jump while you browse; it grows when the details need more room (large text, zoom) – the list scrolls */
 .ui-ip__body { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ip__body { min-height: 350px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ip__body { min-height: 356px; }
+.ui-ip__body { min-height: 356px; }
 /* contain: size – the list takes the body's height instead of setting it */
 .ui-ip__list { position: relative; contain: size; overflow-y: auto; border-right: var(--tc-hairline) solid var(--tc-divider); scrollbar-width: thin; }
-:where([data-look="standard"], [data-look="standard"] *).ui-ip__list { padding: var(--tc-space-1-5) var(--tc-space-2) var(--tc-space-2-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ip__list { padding: 0 var(--tc-space-1) var(--tc-space-1); }
+.ui-ip__list { padding: 0 var(--tc-space-1) var(--tc-space-1); }
 .ui-ip__group { display: flex; flex-direction: column; }
-:where([data-look="standard"], [data-look="standard"] *).ui-ip__group { gap: var(--tc-space-0-5); }
 .ui-ip__label {
   padding: var(--tc-space-2-5) var(--tc-space-2) var(--tc-space-1);
   font-size: var(--tc-caption-font-size);
@@ -683,61 +638,46 @@ export class TcIntegrationPicker extends TcElement {
   text-transform: var(--tc-caption-transform);
   color: var(--tc-caption-color);
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-ip__label { padding-bottom: var(--tc-space-1-5); }
-/* The picked row (Standard: a gray glide · Clean: a short, crisp step). While the search has focus – ↑ ↓ move it,
+/* The picked row (a short, crisp step). While the search has focus – ↑ ↓ move it,
    ↵ switches it – it also shows the focus ring */
 .ui-ip__pill { position: absolute; top: 0; transition: transform var(--tc-duration-moderate) var(--tc-ease-move), height var(--tc-duration-moderate) var(--tc-ease-move), box-shadow var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ip__pill { left: 8px; right: 8px; border-radius: var(--tc-radius-lg); background: var(--tc-fill-hover); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ip__pill { left: 4px; right: 4px; border-radius: var(--tc-radius-sm); background: var(--tc-fill-default); transition-duration: var(--tc-duration-instant), var(--tc-duration-instant), var(--tc-duration-fast); }
+.ui-ip__pill { left: 4px; right: 4px; border-radius: var(--tc-radius-sm); background: var(--tc-fill-default); transition-duration: var(--tc-duration-instant), var(--tc-duration-instant), var(--tc-duration-fast); }
 [data-ui="ip"]:has(.ui-ip__search input:focus-visible) .ui-ip__pill { box-shadow: inset 0 0 0 var(--tc-focus-ring-width) var(--tc-focus-ring); }
 .ui-ip__item { position: relative; display: flex; flex: none; align-items: center; gap: var(--tc-space-2-5); padding: 0 var(--tc-space-2); text-align: left; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ip__item { height: 42px; border-radius: var(--tc-radius-lg); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ip__item:not([aria-selected="true"]):hover { background: var(--tc-fill-hover); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ip__item { height: 44px; border-radius: var(--tc-radius-sm); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ip__item:not([aria-selected="true"]):hover { background: var(--tc-fill-subtle); }
+.ui-ip__item { height: 44px; border-radius: var(--tc-radius-sm); }
+.ui-ip__item:not([aria-selected="true"]):hover { background: var(--tc-fill-subtle); }
 .ui-ip__name { display: grid; min-width: 0; }
 .ui-ip__name b, .ui-ip__name small { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .ui-ip__name b { color: var(--tc-text-primary); }
 .ui-ip__name small { color: var(--tc-text-muted); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ip__name { line-height: var(--tc-line-height-tight); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ip__name b { font-weight: var(--tc-font-weight-medium); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ip__name small { font-size: var(--tc-font-size-sm); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ip__name b { font-weight: var(--tc-font-weight-regular); line-height: var(--tc-line-height-normal); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ip__name small { font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); }
+.ui-ip__name b { font-weight: var(--tc-font-weight-regular); line-height: var(--tc-line-height-normal); }
+.ui-ip__name small { font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); }
 /* Logo tiles: brand color with a white mark · light with the colored mark · ink, the reverse of the page. Each has
    an edge, so a light tile doesn't glare in dark mode */
 .ui-ip__logo { display: grid; place-items: center; flex: none; }
-:where([data-look="standard"], [data-look="standard"] *).ui-ip__logo { width: 28px; height: 28px; border-radius: var(--tc-radius-md); box-shadow: inset 0 0 0 1px var(--tc-integration-picker-logo-ring), var(--tc-shadow-control); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ip__logo { width: 24px; height: 24px; border-radius: var(--tc-radius-sm); box-shadow: 0 0 0 var(--tc-hairline) var(--tc-integration-picker-logo-ring), var(--tc-shadow-control); }
+.ui-ip__logo { width: 24px; height: 24px; border-radius: var(--tc-radius-sm); box-shadow: 0 0 0 var(--tc-hairline) var(--tc-integration-picker-logo-ring), var(--tc-shadow-control); }
 :is(.ui-ip__logo, .ui-ip__tile--brand)[data-tone="brand"] { background: var(--tc-integration-picker-brand); color: #fff; }
 :is(.ui-ip__logo, .ui-ip__tile--brand)[data-tone="light"] { --tc-integration-picker-logo-ring: var(--tc-border-default); background: var(--tc-fill-default); }
-:where([data-look="standard"], [data-look="standard"] *):is(.ui-ip__logo, .ui-ip__tile--brand)[data-tone="brand"] { --tc-integration-picker-logo-ring: rgba(255, 255, 255, 0.14); }
-:where([data-look="standard"], [data-look="standard"] *):is(.ui-ip__logo, .ui-ip__tile--brand)[data-tone="light"] { color: var(--tc-text-primary); }
-:where([data-look="standard"], [data-look="standard"] *):is(.ui-ip__logo, .ui-ip__tile--brand)[data-tone="ink"] { --tc-integration-picker-logo-ring: rgba(255, 255, 255, 0.1); background: var(--tc-surface-inverse); color: var(--tc-text-on-inverse); }
-:where([data-look="clean"], [data-look="clean"] *):is(.ui-ip__logo, .ui-ip__tile--brand)[data-tone="brand"] { --tc-integration-picker-logo-ring: rgba(0, 0, 0, 0.06); }
-:where([data-look="clean"], [data-look="clean"] *):is(.ui-ip__logo, .ui-ip__tile--brand)[data-tone="light"] { color: var(--tc-text-strong); }
-:where([data-look="clean"], [data-look="clean"] *):is(.ui-ip__logo, .ui-ip__tile--brand)[data-tone="ink"] { --tc-integration-picker-logo-ring: rgba(0, 0, 0, 0.06); background: var(--tc-text-strong); color: var(--tc-text-on-inverse); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ip__logo svg { width: 14px; height: 14px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ip__logo svg { width: 13px; height: 13px; }
+:is(.ui-ip__logo, .ui-ip__tile--brand)[data-tone="brand"] { --tc-integration-picker-logo-ring: rgba(0, 0, 0, 0.06); }
+:is(.ui-ip__logo, .ui-ip__tile--brand)[data-tone="light"] { color: var(--tc-text-strong); }
+:is(.ui-ip__logo, .ui-ip__tile--brand)[data-tone="ink"] { --tc-integration-picker-logo-ring: rgba(0, 0, 0, 0.06); background: var(--tc-text-strong); color: var(--tc-text-on-inverse); }
+.ui-ip__logo svg { width: 13px; height: 13px; }
 .ui-ip__empty { margin: 0; color: var(--tc-text-muted); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ip__empty { padding: var(--tc-space-4-5) var(--tc-space-2-5); font-size: var(--tc-font-size-md); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ip__empty { padding: var(--tc-space-3-5) var(--tc-space-2); font-size: var(--tc-font-size-md); }
+.ui-ip__empty { padding: var(--tc-space-3-5) var(--tc-space-2); font-size: var(--tc-font-size-md); }
 .ui-ip__empty b { font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); }
 .ui-ip__empty--detail { display: grid; place-items: center; height: 100%; }
 .ui-ip__detail { display: flex; flex-direction: column; min-height: 0; }
 /* Illustration: your app and the service on two tiles, rings behind them */
 .ui-ip__art { position: relative; display: flex; flex: none; align-items: center; justify-content: center; height: 104px; overflow: hidden; margin: var(--tc-space-2) var(--tc-space-2) 0; background: var(--tc-fill-subtle); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ip__art { gap: var(--tc-space-4-5); border-radius: var(--tc-radius-xl); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ip__art { gap: var(--tc-space-4); border-radius: var(--tc-radius-md); }
+.ui-ip__art { gap: var(--tc-space-4); border-radius: var(--tc-radius-md); }
 .ui-ip__rings { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
 .ui-ip__rings i { position: absolute; width: calc(90px + var(--tc-integration-picker-n, 0) * 56px); aspect-ratio: 1; border-radius: var(--tc-radius-full); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-integration-picker-ring-border); }
 .ui-ip__rings i:nth-child(2) { --tc-integration-picker-n: 1; }
 .ui-ip__rings i:nth-child(3) { --tc-integration-picker-n: 2; }
 /* One ring spreads out from the middle a few times after connecting, then rests (decorative – 2.2.2) */
 .ui-ip__rings i:nth-child(4) { opacity: 0; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ip__rings i:nth-child(4) { box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-accent); }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="ip"][data-on] .ui-ip__rings i:nth-child(4) { animation: ui-ip-spread var(--tc-integration-picker-spread) var(--tc-ease-out) 3; }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="ip"][data-on] .ui-ip__rings i:nth-child(4) { animation: ui-ip-spread-clean var(--tc-integration-picker-spread) var(--tc-ease-out) 3; }
+.ui-ip__rings i:nth-child(4) { box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-accent); }
+[data-ui="ip"][data-on] .ui-ip__rings i:nth-child(4) { animation: ui-ip-spread-clean var(--tc-integration-picker-spread) var(--tc-ease-out) 3; }
 [data-ui="ip"] { --tc-integration-picker-spread: 2800ms; }
 [data-ui="ip"][data-paused] .ui-ip__rings i { animation-play-state: paused; }
 @keyframes ui-ip-spread {
@@ -749,14 +689,10 @@ export class TcIntegrationPicker extends TcElement {
   100% { opacity: 0; transform: scale(2.6); }
 }
 .ui-ip__tile { position: relative; z-index: 1; display: grid; place-items: center; }
-:where([data-look="standard"], [data-look="standard"] *).ui-ip__tile { width: 46px; height: 46px; border-radius: var(--tc-radius-xl); box-shadow: inset 0 0 0 1px var(--tc-integration-picker-logo-ring), var(--tc-integration-picker-tile-shadow); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ip__tile svg { width: 22px; height: 22px; }
-:where([data-look="standard"], [data-look="standard"] *).ui-ip__tile--app { box-shadow: inset 0 0 0 1px var(--tc-integration-picker-app-ring), var(--tc-integration-picker-tile-shadow); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ip__tile--app .ui-ip__mark { width: 20px; height: 20px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ip__tile { width: 44px; height: 44px; border-radius: var(--tc-radius-lg); box-shadow: 0 0 0 var(--tc-hairline) var(--tc-integration-picker-logo-ring), var(--tc-integration-picker-tile-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ip__tile svg { width: 20px; height: 20px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ip__tile--app { box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-integration-picker-app-ring), var(--tc-integration-picker-tile-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ip__tile--app .ui-ip__mark { width: 18px; height: 18px; }
+.ui-ip__tile { width: 44px; height: 44px; border-radius: var(--tc-radius-lg); box-shadow: 0 0 0 var(--tc-hairline) var(--tc-integration-picker-logo-ring), var(--tc-integration-picker-tile-shadow); }
+.ui-ip__tile svg { width: 20px; height: 20px; }
+.ui-ip__tile--app { box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-integration-picker-app-ring), var(--tc-integration-picker-tile-shadow); }
+.ui-ip__tile--app .ui-ip__mark { width: 18px; height: 18px; }
 .ui-ip__tile--app { background: var(--tc-integration-picker-app-bg); color: var(--tc-integration-picker-app-fg); }
 [data-ui="ip"][data-swapped] .ui-ip__tile--brand { animation: ui-ip-swap var(--tc-duration-slower) var(--tc-ease-move); }
 @keyframes ui-ip-swap {
@@ -765,41 +701,33 @@ export class TcIntegrationPicker extends TcElement {
 }
 .ui-ip__link { position: relative; z-index: 1; display: grid; place-items: center; color: var(--tc-icon-muted); transition: color var(--tc-duration-slow) var(--tc-ease-standard), transform var(--tc-duration-slowest) var(--tc-ease-move); }
 .ui-ip__link svg { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="standard"], [data-look="standard"] *).ui-ip__link { width: 30px; height: 30px; }
-:where([data-look="standard"], [data-look="standard"] *).ui-ip__link svg { width: 20px; height: 20px; stroke-width: 1.8; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ip__link { width: 28px; height: 28px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ip__link svg { width: 16px; height: 16px; stroke-width: 1.1; }
+.ui-ip__link { width: 28px; height: 28px; }
+.ui-ip__link svg { width: 16px; height: 16px; stroke-width: 1.1; }
 /* Connected: the arrows turn once and take the accent color */
 [data-ui="ip"][data-on] .ui-ip__link { color: var(--tc-accent); transform: rotate(180deg); }
 /* Details */
 .ui-ip__info { display: flex; flex: 1; flex-direction: column; }
-:where([data-look="standard"], [data-look="standard"] *).ui-ip__info { padding: var(--tc-space-3) var(--tc-space-4) var(--tc-space-3-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ip__info { padding: var(--tc-space-3) var(--tc-space-4) var(--tc-space-4); }
+.ui-ip__info { padding: var(--tc-space-3) var(--tc-space-4) var(--tc-space-4); }
 [data-ui="ip"][data-swapped] .ui-ip__info { animation: ui-ip-in var(--tc-duration-slow) var(--tc-ease-move); }
 @keyframes ui-ip-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 .ui-ip__title { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--tc-space-3); }
 .ui-ip__title > div { display: grid; min-width: 0; }
 .ui-ip__title h3 { margin: 0; overflow: hidden; font-size: var(--tc-title-font-size); font-weight: var(--tc-title-font-weight); line-height: var(--tc-title-line-height); letter-spacing: var(--tc-title-tracking); color: var(--tc-title-color); white-space: nowrap; text-overflow: ellipsis; }
 .ui-ip__domain { font-size: var(--tc-subtitle-font-size); line-height: var(--tc-subtitle-line-height); color: var(--tc-subtitle-color); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ip__domain { display: flex; align-items: center; gap: var(--tc-space-1-5); min-width: 0; }
+.ui-ip__domain { display: flex; align-items: center; gap: var(--tc-space-1-5); min-width: 0; }
 /* "Connected": a small success tag */
-:where([data-look="clean"], [data-look="clean"] *).ui-ip__state { display: inline-flex; align-items: center; height: var(--tc-pill-h); padding: 0 var(--tc-pill-px); border-radius: var(--tc-pill-radius); background: var(--tc-status-success-bg); font-size: var(--tc-pill-font-size); font-weight: var(--tc-pill-font-weight); line-height: var(--tc-line-height-tight); color: var(--tc-status-success-fg); animation: ui-ip-in var(--tc-duration-moderate) var(--tc-ease-move); }
+.ui-ip__state { display: inline-flex; align-items: center; height: var(--tc-pill-h); padding: 0 var(--tc-pill-px); border-radius: var(--tc-pill-radius); background: var(--tc-status-success-bg); font-size: var(--tc-pill-font-size); font-weight: var(--tc-pill-font-weight); line-height: var(--tc-line-height-tight); color: var(--tc-status-success-fg); animation: ui-ip-in var(--tc-duration-moderate) var(--tc-ease-move); }
 .ui-ip__desc { margin: var(--tc-space-2) 0 0; font-size: var(--tc-font-size-md); color: var(--tc-text-secondary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ip__desc { line-height: var(--tc-line-height-normal); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ip__desc { line-height: var(--tc-line-height-normal); }
+.ui-ip__desc { line-height: var(--tc-line-height-normal); }
 .ui-ip__features { display: grid; margin: var(--tc-space-2-5) 0 0; padding: 0; list-style: none; }
-:where([data-look="standard"], [data-look="standard"] *).ui-ip__features { gap: var(--tc-space-1); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ip__features { gap: var(--tc-space-0-5); }
+.ui-ip__features { gap: var(--tc-space-0-5); }
 .ui-ip__features li { display: flex; align-items: center; }
-:where([data-look="standard"], [data-look="standard"] *).ui-ip__features li { gap: var(--tc-space-2); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); color: var(--tc-text-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ip__features li { gap: var(--tc-space-2); min-width: 0; font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-normal); color: var(--tc-text-secondary); }
+.ui-ip__features li { gap: var(--tc-space-2); min-width: 0; font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-normal); color: var(--tc-text-secondary); }
 .ui-ip__features svg { fill: none; stroke: var(--tc-icon-muted); stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="standard"], [data-look="standard"] *).ui-ip__features svg { width: 13px; height: 13px; stroke-width: 2.2; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ip__features svg { width: 16px; height: 16px; stroke-width: 1.1; }
+.ui-ip__features svg { width: 16px; height: 16px; stroke-width: 1.1; }
 /* The switch: the off track is the control border (≥ 3:1), on is the accent; the target is at least 24px tall */
 .ui-ip__switch { position: relative; flex: none; width: var(--tc-switch-w); height: var(--tc-switch-h); border-radius: var(--tc-switch-radius); background: var(--tc-switch-off); transition: background-color var(--tc-duration-base) var(--tc-ease-standard); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ip__switch { margin-top: 1px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ip__switch { margin-top: var(--tc-space-1); }
+.ui-ip__switch { margin-top: var(--tc-space-1); }
 .ui-ip__switch::before { content: ""; position: absolute; top: 50%; left: 50%; width: max(100%, 24px); height: max(100%, 24px); transform: translate(-50%, -50%); }
 .ui-ip__switch::after {
   content: "";
@@ -836,40 +764,37 @@ export class TcIntegrationPicker extends TcElement {
   transition: box-shadow var(--tc-duration-fast) var(--tc-ease-standard), background-color var(--tc-duration-fast) var(--tc-ease-standard);
 }
 .ui-ip__explore:hover { box-shadow: var(--tc-action-secondary-shadow-hover); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ip__explore { align-self: flex-start; padding-right: calc(var(--tc-control-px-md) - 4px); }
+.ui-ip__explore { align-self: flex-start; padding-right: calc(var(--tc-control-px-md) - 4px); }
 .ui-ip__explore svg { fill: none; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--tc-duration-base) var(--tc-ease-move); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ip__explore svg { width: 15px; height: 15px; stroke: var(--tc-icon-muted); stroke-width: 2; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ip__explore svg { width: 16px; height: 16px; stroke: var(--tc-icon-muted); stroke-width: 1.1; }
+.ui-ip__explore svg { width: 16px; height: 16px; stroke: var(--tc-icon-muted); stroke-width: 1.1; }
 .ui-ip__explore:hover svg { transform: translateX(2px); }
 /* The button sits at the bottom, at least 16px below the text */
 .ui-ip__info > :nth-last-child(2) { margin-bottom: var(--tc-space-4); }
-/* Clean: the last row of the card */
-:where([data-look="clean"], [data-look="clean"] *).ui-ip__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--tc-space-3); height: 40px; padding: 0 var(--tc-space-3); border-top: var(--tc-hairline) solid var(--tc-divider); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ip__count { display: inline-flex; align-items: center; gap: var(--tc-space-2); min-width: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ip__count i { width: 6px; height: 6px; border-radius: var(--tc-radius-2xs); background: var(--tc-status-success-solid); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ip__hints { display: inline-flex; align-items: center; gap: var(--tc-space-0-5); white-space: nowrap; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ip__hints span { margin: 0 var(--tc-space-2) 0 var(--tc-space-1); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ip__hints span:last-child { margin-right: 0; }
+/* The last row of the card */
+.ui-ip__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--tc-space-3); height: 40px; padding: 0 var(--tc-space-3); border-top: var(--tc-hairline) solid var(--tc-divider); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); }
+.ui-ip__count { display: inline-flex; align-items: center; gap: var(--tc-space-2); min-width: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ui-ip__count i { width: 6px; height: 6px; border-radius: var(--tc-radius-2xs); background: var(--tc-status-success-solid); }
+.ui-ip__hints { display: inline-flex; align-items: center; gap: var(--tc-space-0-5); white-space: nowrap; }
+.ui-ip__hints span { margin: 0 var(--tc-space-2) 0 var(--tc-space-1); }
+.ui-ip__hints span:last-child { margin-right: 0; }
 /* Narrow (phones): list on top in a short scrolling area, details below; the whole picker grows with its content */
 @container (max-width: 560px) {
   .ui-ip__body { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .ui-ip__list { contain: none; max-height: 196px; border-right: 0; border-bottom: var(--tc-hairline) solid var(--tc-divider); }
   .ui-ip__art { height: 88px; }
   .ui-ip__info > :nth-last-child(2) { margin-bottom: var(--tc-space-3-5); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ip__count { display: none; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ip__hints { display: none; }
+.ui-ip__hints { display: none; }
 }
 @container (max-width: 400px) {
   .ui-ip__features { display: none; }
-:where([data-look="standard"], [data-look="standard"] *).ui-ip__search kbd { display: none; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ip__kbd { display: none; }
+.ui-ip__kbd { display: none; }
 }
 /* Touch screens: taller targets */
 @media (hover: none) and (pointer: coarse) {
-:where([data-look="clean"], [data-look="clean"] *).ui-ip__top { height: 52px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ip__back { width: 32px; height: 32px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ip__item { height: 48px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ip__explore { height: 32px; }
+.ui-ip__top { height: 52px; }
+.ui-ip__back { width: 32px; height: 32px; }
+.ui-ip__item { height: 48px; }
+.ui-ip__explore { height: 32px; }
 }
 @media (prefers-reduced-motion: reduce) {
   [data-ui="ip"] *, [data-ui="ip"] *::before, [data-ui="ip"] *::after { animation: none !important; transition: none !important; }

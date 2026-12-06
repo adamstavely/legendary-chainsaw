@@ -30,9 +30,10 @@ Which agents working in parallel touch the same files, and where they collide. E
 7. **Ways** `.ui-cfr__ways` – each agent's `.ui-cfr__approach` to keep, with `.ui-cfr__unsettle` to undo
 8. **Merge** `.ui-cfr__merge` – with `mergeable`, and `.ui-cfr__left` saying how many conflicts are left
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row. On a narrow page the grid scrolls in its own box, with the file column staying put.
+One white card with the header as its first row. On a narrow page the grid scrolls in its own box, with the file
+column staying put.
 
 ## Keyboard
 

@@ -20,14 +20,6 @@
      "default": "false",
      "description": "Draw plain marks (a spark, an envelope and a globe) instead of the ChatGPT, Gmail and Grok logos",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [],
@@ -37,45 +29,27 @@
    "cssProperties": [
     {
      "name": "--tc-lead-sourcing-tile",
-     "value": "light-dark(#ffffff, #232326)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#ffffff, #232326)"
     },
     {
      "name": "--tc-lead-sourcing-tile-edge",
-     "value": "light-dark(#e4e7ec, rgba(255, 255, 255, 0.08))",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#e4e7ec, rgba(255, 255, 255, 0.08))"
     },
     {
      "name": "--tc-lead-sourcing-drop",
-     "value": "light-dark(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.4))",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.4))"
     },
     {
      "name": "--tc-lead-sourcing-sliver",
-     "value": "light-dark(#eaecef, #1a1a1c)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#eaecef, #1a1a1c)"
     },
     {
      "name": "--tc-lead-sourcing-line",
-     "value": "light-dark(#e4e7ec, #3a3a3f)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#e4e7ec, #3a3a3f)"
     },
     {
      "name": "--tc-lead-sourcing-mark",
-     "value": "light-dark(#171717, #ededed)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#171717, #ededed)"
     }
    ],
    "tokens": []
@@ -326,7 +300,7 @@
   "windowed": false
  },
  "size": {
-  "min": 26012,
-  "gzip": 9384
+  "min": 24517,
+  "gzip": 9031
  }
 }

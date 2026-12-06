@@ -30,10 +30,9 @@ content to people your server allows.
 5. **Content** `.ui-csh__content` – filled on reveal
 6. **Hide** `.ui-csh__hide` – removes the content
 
-## Looks
+## Appearance
 
-Standard puts a white card on the gray tray; Clean is one white card. A page can set `--tc-csh-picture`, the picture's
-width.
+One white card. A page can set `--tc-csh-picture`, the picture's width.
 
 ## Keyboard
 

@@ -203,12 +203,12 @@ describe("trenchcoat chart", () => {
     assert.equal(run("chart", "validate", "missing.json").status, 1);
   });
 
-  test("render writes a standalone SVG for the look and theme asked", () => {
+  test("render writes a standalone SVG for the theme asked", () => {
     write("pie.json", JSON.stringify({ type: "pie", title: "Funding", data: [{ label: "Federal", value: 48 }, { label: "Industry", value: 14 }] }));
-    const out = run("chart", "render", "pie.json", "--out", "pie.svg", "--width", "400", "--theme", "dark", "--look", "clean");
+    const out = run("chart", "render", "pie.json", "--out", "pie.svg", "--width", "400", "--theme", "dark");
     assert.equal(out.status, 0, out.stderr);
     const svg = readFileSync(join(dir, "pie.svg"), "utf8");
-    assert.match(svg, /^<svg [^>]*viewBox="0 0 400 [^>]*aria-label="Funding"[^>]*data-look="clean"/);
+    assert.match(svg, /^<svg [^>]*viewBox="0 0 400 [^>]*aria-label="Funding"[^>]*data-tc/);
     assert.match(run("chart", "render", "pie.json").stdout, /^<svg /);
     assert.equal(run("chart", "render", "bad.json").status, 1);
     assert.equal(run("chart", "render", "pie.json", "--theme", "sepia").status, 1);

@@ -34,12 +34,10 @@ picks it as the winner, and an action – “Ship One-page checkout” – appea
 5. **Variant** `.ui-xc__row` – key, name, value, lift against the control and a bar; press to pick it
 6. **Tray** `.ui-xc__foot` – what's under the pointer or picked, and the action
 
-## Looks
+## Appearance
 
-Standard sets the white card on a gray tray, the metric switch as a segmented control with a sliding thumb and the
-line and action on the tray below. Clean is one white card with hairline shadows: the metrics become separate
-outlined options, the tray its last row, and icons a size up with thinner lines. Both roll the numbers and link
-columns to rows the same way.
+One white card with hairline shadows: the metrics are separate outlined options, the line and action are its last row,
+and icons are a size up with thinner lines. The numbers and link columns roll to rows.
 
 ## Keyboard
 

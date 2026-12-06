@@ -35,10 +35,9 @@ become journeys headed by their whole route and dates.
 7. **Source** `.ui-trit__src` – where the record came from and its grade
 8. **Flag** `.ui-trit__flag` – a tint, a mark and a word
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it. Clean is one white card with the header
-as its first row and thinner marks. The rows, meters and flags are the same in both.
+One white card, with the header as its first row and thin marks.
 
 ## Keyboard
 

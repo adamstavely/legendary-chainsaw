@@ -5,7 +5,6 @@ import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { adoptCommentStyles, commentMeta, commentText } from "./internal/comment";
 import { FocusRescueController, rescueFocus, SmoothHeightController } from "./internal/controllers";
-import type { Look } from "./internal/look";
 
 /*
  * <tc-comment-thread> – the Lit port of src/components/comment-thread.tsx: one comment with its replies, including an
@@ -43,11 +42,9 @@ export type ThreadReplyResult = ThreadMessage | Promise<ThreadMessage | void> | 
 
 let uidCount = 0;
 
-/** Standard: lines drawn by attributes at the given size. Clean: 16px icons with thin, round lines (.ui-ct__glyph) */
-const icon = (look: Look, d: string, size = 16) =>
-  look === "clean"
-    ? html`<svg viewBox="0 0 16 16" class="ui-ct__glyph" aria-hidden="true">${svg`<path d=${d}></path>`}</svg>`
-    : html`<svg viewBox="0 0 16 16" width=${size} height=${size} fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${svg`<path d=${d}></path>`}</svg>`;
+/** 16px icons with thin, round lines (.ui-ct__glyph) */
+const icon = (d: string) =>
+  html`<svg viewBox="0 0 16 16" class="ui-ct__glyph" aria-hidden="true">${svg`<path d=${d}></path>`}</svg>`;
 
 // The header icon: two overlapping speech bubbles (a conversation)
 const threadIcon = svg`<path d="M14 9a2 2 0 0 1-2 2H6l-3 3V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2z"></path><path d="M18 9h1a2 2 0 0 1 2 2v9l-3-3h-6a2 2 0 0 1-2-2v-1"></path>`;
@@ -229,21 +226,18 @@ export class TcCommentThread extends TcElement {
     this.open = next;
   }
 
-  private message(m: ThreadMessage, look: Look) {
-    const clean = look === "clean";
+  private message(m: ThreadMessage) {
     const isOpen = this.open.has(m.id);
     const hasDetails = !!m.details?.length;
     return html`<article class="ui-ct__msg" ?data-delayed=${this.firstIds?.has(m.id)}>
-      ${commentMeta(m.author, look, { time: m.createdAt, now: this.now })}
-      ${m.text ? commentText(m.text, look) : nothing}
+      ${commentMeta(m.author, { time: m.createdAt, now: this.now })}
+      ${m.text ? commentText(m.text) : nothing}
       ${m.status
         ? html`<div class="ui-ct__status">
             <button type="button" class="ui-ct__status-btn" aria-expanded=${isOpen ? "true" : "false"} ?disabled=${!hasDetails} @click=${() => this.toggle(m.id)}>
-              ${clean
-                ? html`<svg viewBox="0 0 16 16" class="ui-ct__check" aria-hidden="true">${svg`<path d="M1.5 8a6.5 6.5 0 1 1 13 0 6.5 6.5 0 0 1-13 0Zm8.9-1.2a.5.5 0 0 0-.8-.6L7.44 9.23 6.35 8.15a.5.5 0 1 0-.7.7l1.5 1.5a.5.5 0 0 0 .76-.06l2.5-3.5Z"></path>`}</svg>
-                    <span class="ui-ct__status-text">${m.status}</span>`
-                : html`<span class="ui-ct__check">${icon(look, "m4 8.3 2.6 2.6L12 5.4", 12)}</span>${m.status}`}
-              ${hasDetails ? html`<span class="ui-ct__chevron">${icon(look, clean ? "m5 6.5 3 3 3-3" : "m4.5 6.25 3.5 3.5 3.5-3.5", 14)}</span>` : nothing}
+              ${html`<svg viewBox="0 0 16 16" class="ui-ct__check" aria-hidden="true">${svg`<path d="M1.5 8a6.5 6.5 0 1 1 13 0 6.5 6.5 0 0 1-13 0Zm8.9-1.2a.5.5 0 0 0-.8-.6L7.44 9.23 6.35 8.15a.5.5 0 1 0-.7.7l1.5 1.5a.5.5 0 0 0 .76-.06l2.5-3.5Z"></path>`}</svg>
+                    <span class="ui-ct__status-text">${m.status}</span>`}
+              ${hasDetails ? html`<span class="ui-ct__chevron">${icon("m5 6.5 3 3 3-3")}</span>` : nothing}
             </button>
             ${hasDetails
               ? html`<div class="ui-ct__details" ?data-open=${isOpen} .inert=${!isOpen}>
@@ -258,8 +252,6 @@ export class TcCommentThread extends TcElement {
   }
 
   protected override render() {
-    const look = this.resolvedLook;
-    const clean = look === "clean";
     const messages = this.thread;
     const assistant = this.assistant;
     return html`
@@ -269,13 +261,13 @@ export class TcCommentThread extends TcElement {
         aside: html`<span class="ui-ct__count">${messages.length} ${messages.length === 1 ? "message" : "messages"}</span>
           ${this.closable
             ? html`<button type="button" class="ui-ct__icon-btn" aria-label="Close comment" @click=${() => this.emit("tc-close", null)}>
-                ${icon(look, clean ? "m4.5 4.5 7 7M11.5 4.5l-7 7" : "m4 4 8 8M12 4l-8 8")}
+                ${icon("m4.5 4.5 7 7M11.5 4.5l-7 7")}
               </button>`
             : nothing}`,
       })}
-      <div class=${clean ? "ui-ct__morph" : "ui-ct__card ui-ct__morph"}>
+      <div class="ui-ct__morph">
         <div class="ui-ct__scroll" role="region" aria-label="Messages" tabindex="0">
-          ${messages.map((m) => this.message(m, look))}
+          ${messages.map((m) => this.message(m))}
           ${this.failed !== null && !this.thinking
             ? html`<article class="ui-ct__msg ui-ct__failed">
                 <p class="tc-comment__text">
@@ -286,8 +278,8 @@ export class TcCommentThread extends TcElement {
             : nothing}
           ${this.thinking && assistant
             ? html`<article class="ui-ct__msg" aria-label=${`${assistant.name} is thinking`}>
-                ${commentMeta(assistant, look)}
-                ${clean ? html`<p class="tc-comment__text"><span class="ui-ct__thinking" data-text="Thinking…">Thinking…</span></p>` : html`<p class="ui-ct__thinking">Thinking…</p>`}
+                ${commentMeta(assistant)}
+                ${html`<p class="tc-comment__text"><span class="ui-ct__thinking" data-text="Thinking…">Thinking…</span></p>`}
               </article>`
             : nothing}
         </div>
@@ -313,7 +305,7 @@ export class TcCommentThread extends TcElement {
               aria-label="Reply"
             />
             <button type="submit" class="ui-ct__send" aria-label="Send reply" ?disabled=${!this.draft.trim() || this.thinking}>
-              ${clean ? html`<svg viewBox="0 0 16 16" aria-hidden="true">${svg`<path d="M8 12.5v-9M4.25 7.25 8 3.5l3.75 3.75"></path>`}</svg>` : icon(look, "M8 13V3M3.5 7.5 8 3l4.5 4.5", 14)}
+              ${html`<svg viewBox="0 0 16 16" aria-hidden="true">${svg`<path d="M8 12.5v-9M4.25 7.25 8 3.5l3.75 3.75"></path>`}</svg>`}
             </button>
           </form>`}
       <p class="ui-ct__live" role="status">${this.announce}</p>
@@ -333,15 +325,8 @@ export class TcCommentThread extends TcElement {
   color: var(--tc-text-primary);
   -webkit-font-smoothing: antialiased;
 }
-/* Standard: like the Chat Composer – a tray with heading and reply field, the card sits on top of it */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="ct"] {
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  font-family: var(--tc-font-sans);
-}
-/* Clean: no tray – one card with hairline shadows */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="ct"] {
+/* One card with hairline shadows */
+[data-ui="ct"] {
   /* the shimmer band over the label: brighter than --tc-shimmer, so it reads on light text in dark mode */
   --tc-comment-thread-shimmer: light-dark(rgba(255, 255, 255, 0.82), #ffffff);
   --tc-comment-thread-avatar-ring: light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.1));
@@ -363,17 +348,15 @@ export class TcCommentThread extends TcElement {
 [data-ui="ct"] button:focus-visible, .ui-ct__scroll:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 /* The conversation scrolls inside its card: its ring sits just inside */
 .ui-ct__scroll:focus-visible { outline-offset: calc(var(--tc-focus-ring-width) * -1); }
-:where([data-look="clean"], [data-look="clean"] *):where([data-ui="ct"]) svg { display: block; flex: none; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ct__glyph { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
+:where([data-ui="ct"]) svg { display: block; flex: none; }
+.ui-ct__glyph { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
 /* ---------- Header ---------- */
 .ui-ct__count { font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); font-variant-numeric: tabular-nums; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ct__count { font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); }
+.ui-ct__count { font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); }
 /* Close: a ghost icon button */
 .ui-ct__icon-btn { display: grid; place-items: center; flex: none; width: var(--tc-control-h-sm); height: var(--tc-control-h-sm); border-radius: var(--tc-control-radius-sm); color: var(--tc-icon-muted); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ct__icon-btn { width: var(--tc-control-h-md); height: var(--tc-control-h-md); border-radius: var(--tc-control-radius-md); }
+.ui-ct__icon-btn { width: var(--tc-control-h-md); height: var(--tc-control-h-md); border-radius: var(--tc-control-radius-md); }
 .ui-ct__icon-btn:hover { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary); }
-/* ---------- The conversation ---------- */
-:where([data-look="standard"], [data-look="standard"] *).ui-ct__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-ct__scroll {
   display: grid;
   gap: var(--tc-space-4-5);
@@ -385,7 +368,7 @@ export class TcCommentThread extends TcElement {
   scrollbar-width: thin;
   border-radius: inherit;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-ct__scroll {
+.ui-ct__scroll {
   gap: var(--tc-space-4);
   padding: var(--tc-space-4) var(--tc-space-4) var(--tc-space-3);
   scrollbar-width: none;
@@ -393,7 +376,7 @@ export class TcCommentThread extends TcElement {
   -webkit-mask-image: linear-gradient(transparent, #000 12px, #000 calc(100% - 10px), transparent);
   mask-image: linear-gradient(transparent, #000 12px, #000 calc(100% - 10px), transparent);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-ct__scroll::-webkit-scrollbar { display: none; }
+.ui-ct__scroll::-webkit-scrollbar { display: none; }
 /* Each message builds up piece by piece: name row, text, status – the assistant's first reply a beat later */
 .ui-ct__msg { --tc-comment-thread-d: 0ms; min-width: 0; }
 .ui-ct__msg[data-delayed] { --tc-comment-thread-d: var(--tc-duration-reveal); }
@@ -402,7 +385,7 @@ export class TcCommentThread extends TcElement {
 .ui-ct__msg > :nth-child(3) { animation-delay: calc(var(--tc-comment-thread-d) + var(--tc-duration-instant) * 2); }
 /* Status: a ghost row – a green check, the line, and a chevron to fold the details open */
 .ui-ct__status { margin-top: var(--tc-space-2); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ct__status { margin: var(--tc-space-1) 0 0 22px; }
+.ui-ct__status { margin: var(--tc-space-1) 0 0 22px; }
 .ui-ct__status-btn {
   display: inline-flex;
   align-items: center;
@@ -415,14 +398,11 @@ export class TcCommentThread extends TcElement {
   font-weight: var(--tc-control-font-weight);
   transition: background-color var(--tc-duration-fast) var(--tc-ease-standard);
 }
-/* The button reset sets margin: 0 – shift the row so the check icon sits centered under the avatars */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="ct"] .ui-ct__status-btn { margin-left: -4px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ct__status-btn { gap: var(--tc-space-1-5); height: var(--tc-control-h-md); padding: 0 var(--tc-space-1) 0 var(--tc-space-1-5); border-radius: var(--tc-control-radius-md); line-height: var(--tc-line-height-normal); color: var(--tc-text-primary); }
+.ui-ct__status-btn { gap: var(--tc-space-1-5); height: var(--tc-control-h-md); padding: 0 var(--tc-space-1) 0 var(--tc-space-1-5); border-radius: var(--tc-control-radius-md); line-height: var(--tc-line-height-normal); color: var(--tc-text-primary); }
 .ui-ct__status-btn:hover:not(:disabled) { background: var(--tc-action-ghost-bg-hover); }
 .ui-ct__status-btn:disabled { cursor: default; }
-:where([data-look="standard"], [data-look="standard"] *).ui-ct__check { display: grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: var(--tc-status-success-solid); color: #fff; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ct__status-text { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ct__check { width: 16px; height: 16px; fill: var(--tc-status-success-solid); }
+.ui-ct__status-text { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ui-ct__check { width: 16px; height: 16px; fill: var(--tc-status-success-solid); }
 .ui-ct__chevron { display: grid; color: var(--tc-icon-muted); transition: transform var(--tc-duration-moderate) var(--tc-ease-move), color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-ct__status-btn:hover .ui-ct__chevron { color: var(--tc-text-primary); }
 .ui-ct__status-btn[aria-expanded="true"] .ui-ct__chevron { transform: rotate(180deg); }
@@ -440,7 +420,7 @@ export class TcCommentThread extends TcElement {
   transform: translateY(-4px);
   transition: opacity var(--tc-duration-fast) var(--tc-ease-standard), transform var(--tc-duration-base) var(--tc-ease-move);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-ct__details li { margin-top: var(--tc-space-1); color: var(--tc-text-secondary); }
+.ui-ct__details li { margin-top: var(--tc-space-1); color: var(--tc-text-secondary); }
 /* Opening: lines come in one after another */
 .ui-ct__details[data-open] li {
   opacity: 1;
@@ -448,8 +428,6 @@ export class TcCommentThread extends TcElement {
   transition-duration: var(--tc-duration-slow), var(--tc-duration-slower);
   transition-delay: calc(var(--tc-comment-thread-step) * (1 + var(--i, 0)));
 }
-/* Tree lines instead of dots: each line gets its own corner – down on the axis of the check icon, then a rounded turn right */
-:where([data-look="standard"], [data-look="standard"] *).ui-ct__details li:first-child { margin-top: var(--tc-space-1); }
 .ui-ct__details li::before {
   content: "";
   position: absolute;
@@ -461,28 +439,12 @@ export class TcCommentThread extends TcElement {
   border-bottom: 1.25px solid var(--tc-border-strong);
   border-bottom-left-radius: var(--tc-radius-xs);
 }
-/* The first branch starts with a small gap under the check icon */
-:where([data-look="standard"], [data-look="standard"] *).ui-ct__details li:first-child::before { top: -5px; height: 15px; }
-/* Clean: thin tree lines */
-:where([data-look="clean"], [data-look="clean"] *).ui-ct__details li:first-child { margin-top: var(--tc-space-0-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ct__details li::before { left: -14.5px; width: 9px; height: 13.5px; border-left-width: 1px; border-bottom-width: 1px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ct__details li:first-child::before { top: -6px; height: 16.5px; }
-/* "Thinking…": a lighter band sweeps across the gray text – a few times, then it holds still (WCAG 2.2.2).
-   The band is clipped to the letters (background-clip: text), which a transform can't move */
-:where([data-look="standard"], [data-look="standard"] *).ui-ct__thinking {
-  display: inline-block;
-  margin: var(--tc-space-2) 0 0;
-  font-size: var(--tc-font-size-lg);
-  background: linear-gradient(90deg, var(--tc-text-muted) 0%, var(--tc-text-muted) 35%, rgba(255, 255, 255, 0.9) 50%, var(--tc-text-muted) 65%, var(--tc-text-muted) 100%);
-  background-size: 300% 100%;
-  background-position: 0% 0;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: ui-ct-shine var(--tc-duration-shimmer) linear 3;
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-ct__thinking { position: relative; display: inline-block; color: var(--tc-text-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ct__thinking::after {
+/* Thin tree lines */
+.ui-ct__details li:first-child { margin-top: var(--tc-space-0-5); }
+.ui-ct__details li::before { left: -14.5px; width: 9px; height: 13.5px; border-left-width: 1px; border-bottom-width: 1px; }
+.ui-ct__details li:first-child::before { top: -6px; height: 16.5px; }
+.ui-ct__thinking { position: relative; display: inline-block; color: var(--tc-text-muted); }
+.ui-ct__thinking::after {
   content: attr(data-text);
   content: attr(data-text) / "";
   position: absolute;
@@ -497,8 +459,8 @@ export class TcCommentThread extends TcElement {
 }
 /* ---------- Reply row ---------- */
 .ui-ct__composer { display: flex; align-items: center; gap: var(--tc-space-2-5); padding: var(--tc-space-2) var(--tc-space-2) var(--tc-space-2) var(--tc-space-4-5); border-radius: var(--tc-card-radius); transition: box-shadow var(--tc-duration-fast) var(--tc-ease-standard); }
-/* Clean: lies right in the card as its last row */
-:where([data-look="clean"], [data-look="clean"] *).ui-ct__composer { flex: none; gap: var(--tc-space-2); margin: 0; padding: var(--tc-space-1) var(--tc-space-2-5) var(--tc-space-2-5) var(--tc-space-4); border-radius: 0 0 var(--tc-card-radius) var(--tc-card-radius); }
+/* Lies right in the card as its last row */
+.ui-ct__composer { flex: none; gap: var(--tc-space-2); margin: 0; padding: var(--tc-space-1) var(--tc-space-2-5) var(--tc-space-2-5) var(--tc-space-4); border-radius: 0 0 var(--tc-card-radius) var(--tc-card-radius); }
 /* Typing: the reply row shows the field focus ring (the field itself is borderless) */
 .ui-ct__composer:has(.ui-ct__input:focus-visible) { box-shadow: inset 0 0 0 var(--tc-focus-ring-width) var(--tc-focus-ring); }
 .ui-ct__input {
@@ -515,7 +477,7 @@ export class TcCommentThread extends TcElement {
   color: var(--tc-text-primary);
   caret-color: var(--tc-accent);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-ct__input { height: 28px; font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-normal); color: var(--tc-text-strong); }
+.ui-ct__input { height: 28px; font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-normal); color: var(--tc-text-strong); }
 .ui-ct__input::placeholder { color: var(--tc-text-placeholder); opacity: 1; }
 /* Send: the primary action as an icon-only button, like Button – flat ink */
 .ui-ct__send {
@@ -530,13 +492,13 @@ export class TcCommentThread extends TcElement {
   color: var(--tc-action-primary-fg);
   transition: background-color var(--tc-duration-base) var(--tc-ease-standard), color var(--tc-duration-base) var(--tc-ease-standard), opacity var(--tc-duration-fast) var(--tc-ease-standard), transform var(--tc-duration-fast) var(--tc-ease-move);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-ct__send { width: var(--tc-control-h-md); height: var(--tc-control-h-md); border-radius: var(--tc-control-radius-md); }
+.ui-ct__send { width: var(--tc-control-h-md); height: var(--tc-control-h-md); border-radius: var(--tc-control-radius-md); }
 .ui-ct__send:hover:not(:disabled) { background: var(--tc-action-primary-bg-hover); }
 .ui-ct__send:not(:disabled):active { background: var(--tc-action-primary-bg-active); transform: scale(0.94); }
 .ui-ct__send:disabled { opacity: 0.3; cursor: default; }
-/* Clean: a quiet gray tile until there is something to send */
-:where([data-look="clean"], [data-look="clean"] *).ui-ct__send:disabled { opacity: 1; background: var(--tc-fill-default); box-shadow: none; color: var(--tc-text-disabled); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ct__send svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+/* A quiet gray tile until there is something to send */
+.ui-ct__send:disabled { opacity: 1; background: var(--tc-fill-default); box-shadow: none; color: var(--tc-text-disabled); }
+.ui-ct__send svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 @keyframes ui-ct-in { from { opacity: 0; transform: translateY(4px); } }
 @keyframes ui-ct-shine { from { background-position: 100% 0; } to { background-position: 0% 0; } }
 /* A reply the assistant couldn't answer, with Try again */
@@ -547,20 +509,20 @@ export class TcCommentThread extends TcElement {
 [data-ui="ct"] { position: relative; }
 /* Height changes glide instead of jumping */
 .ui-ct__morph { overflow: hidden; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ct__morph { flex: none; border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-ct__morph { flex: none; border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-ct__morph[data-smooth] { transition: height var(--tc-duration-slower) var(--tc-ease-move); }
 /* Narrow containers: a little less padding */
 @container (max-width: 340px) {
-:where([data-look="clean"], [data-look="clean"] *).ui-ct__scroll { padding-left: var(--tc-space-3); padding-right: var(--tc-space-3); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ct__composer { padding-left: var(--tc-space-3); }
+.ui-ct__scroll { padding-left: var(--tc-space-3); padding-right: var(--tc-space-3); }
+.ui-ct__composer { padding-left: var(--tc-space-3); }
 }
 /* Touch screens: taller hit targets */
 @media (pointer: coarse) {
-:where([data-look="clean"], [data-look="clean"] *).ui-ct__icon-btn,
-:where([data-look="clean"], [data-look="clean"] *).ui-ct__send { width: 34px; height: 34px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ct__status-btn { height: 34px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ct__input { height: 34px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ct__details li:first-child::before { top: -9px; height: 19.5px; }
+.ui-ct__icon-btn,
+.ui-ct__send { width: 34px; height: 34px; }
+.ui-ct__status-btn { height: 34px; }
+.ui-ct__input { height: 34px; }
+.ui-ct__details li:first-child::before { top: -9px; height: 19.5px; }
 }
 @media (prefers-reduced-motion: reduce) {
 .ui-ct__msg > *, .ui-ct__thinking, .ui-ct__thinking::after { animation: none; }

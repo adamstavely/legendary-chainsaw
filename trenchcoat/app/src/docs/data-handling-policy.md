@@ -36,12 +36,10 @@ effect; retention, redaction, training use and deletion happen in your applicati
 4. **Deletion requests** `.ui-dhp__deletions` – each request and its status
 5. **Request deletion** `.ui-dhp__request` – asks for a deletion, after confirming
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, the stages filled tiles joined by chevrons, and the open stage outlined with
-its controls in an outlined panel below. Clean is one white card, the stages columns between hairlines, the open one
-tinted with an accent rule and its controls in the card itself, with quieter type and thinner icons. Narrow, the
-lifecycle runs down the card in both.
+One white card, the stages columns between hairlines, the open one tinted with an accent rule and its controls in the
+card itself, with quieter type and thinner icons. Narrow, the lifecycle runs down the card.
 
 ## Keyboard
 

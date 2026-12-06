@@ -9,7 +9,7 @@
 a browser pane around a page the app supplies: address, back, forward and reload, phone, tablet and desktop widths zoomed to fit, a console count, tabs, and loading, error and empty states.
 
 - **Element:** `<tc-preview-frame>`
-- **Size:** 13.8 KB gzip · 45.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.3 KB gzip · 43.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -66,12 +66,11 @@ the console count and a list of problems under the page, with **Ask to fix** to 
 9. **Size** `.ui-pvf__size` – the width and zoom, at phone and tablet
 10. **Problems** `.ui-pvf__errors` – with `html`, what the page reported: each message `.ui-pvf__error` with its line,
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row.
-`bare` drops the tray and card. A page can set `--tc-pvf-inset`, the gap around a phone or tablet, and
-`--tc-pvf-backdrop`, the colour behind it, and `--tc-pvf-errors-h`, the tallest the problems list grows before it
-scrolls.
+One white card with the header as its first row. `bare` drops the card. A page can set `--tc-pvf-inset`, the gap
+around a phone or tablet, and `--tc-pvf-backdrop`, the colour behind it, and `--tc-pvf-errors-h`, the tallest the
+problems list grows before it scrolls.
 
 Below about 30rem, as in a side panel, the address takes its own line under the buttons.
 
@@ -208,7 +207,6 @@ export class PreviewFrameExample {
 | `allowNetwork` | `allow-network` | `boolean` | `false` | Lets the `html` reach the network; by default its policy blocks every request |
 | `address` | – | `` | – | The address shown |
 | `errors` | – | `PreviewError[]` | – | The errors the sandboxed `html` reported since it last loaded |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -232,17 +230,17 @@ export class PreviewFrameExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-pvf-inset` | `var(--tc-space-4)` | both |
-| `--tc-pvf-backdrop` | `var(--tc-surface-sunken)` | both |
-| `--tc-pvf-errors-h` | `8rem` | both |
-| `--tc-pvf-w` | `100%` | not set – this fallback applies |
-| `--tc-pvf-zoom` | `1` | not set – this fallback applies |
+| Custom property | Value |
+| --- | --- |
+| `--tc-pvf-inset` | `var(--tc-space-4)` |
+| `--tc-pvf-backdrop` | `var(--tc-surface-sunken)` |
+| `--tc-pvf-errors-h` | `8rem` |
+| `--tc-pvf-w` | `100%` – not set; this fallback applies |
+| `--tc-pvf-zoom` | `1` – not set; this fallback applies |
 
-#### Design tokens it reads (62)
+#### Design tokens it reads (58)
 
-`--tc-accent`, `--tc-accent-solid`, `--tc-accent-subtle`, `--tc-action-secondary-bg`, `--tc-action-secondary-shadow`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-reveal-slow`, `--tc-ease-in-out`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-hover`, `--tc-fill-selected`, `--tc-fill-strong`, `--tc-focus-outline`, `--tc-focus-ring`, `--tc-focus-ring-width`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-pvf-stage-h`, `--tc-radius-full`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-radius-xl`, `--tc-seg-track-bg`, `--tc-seg-track-radius`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-5`, `--tc-space-6`, `--tc-status-danger-fg`, `--tc-status-success-fg`, `--tc-status-warning-fg`, `--tc-surface-base`, `--tc-surface-control`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-sunken`, `--tc-surface-tray`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent`, `--tc-accent-solid`, `--tc-accent-subtle`, `--tc-action-secondary-bg`, `--tc-action-secondary-shadow`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-reveal-slow`, `--tc-ease-in-out`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-hover`, `--tc-fill-selected`, `--tc-fill-strong`, `--tc-focus-outline`, `--tc-focus-ring`, `--tc-focus-ring-width`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-pvf-stage-h`, `--tc-radius-full`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-radius-xl`, `--tc-seg-track-bg`, `--tc-seg-track-radius`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-5`, `--tc-space-6`, `--tc-status-danger-fg`, `--tc-status-success-fg`, `--tc-status-warning-fg`, `--tc-surface-base`, `--tc-surface-control`, `--tc-surface-raised`, `--tc-surface-sunken`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`
 
 #### Functions
 
@@ -466,7 +464,7 @@ are not, so a page that logs in a loop doesn't flood the announcements. "Sent to
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -507,22 +505,21 @@ are not, so a page that logs in a loop doesn't flood the announcements. "Sent to
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 36.0 KB | 11.2 KB |
-| Lit · the library every element is built on, the parts it uses | 22.0 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 35.4 KB | 11.1 KB |
+| Lit · the library every element is built on, the parts it uses | 18.6 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **45.3 KB** | **13.9 KB** |
-| With Lit – the first component on a page | 68.4 KB | 21.5 KB |
+| **Added to a page that already has Lit** | **43.2 KB** | **13.3 KB** |
+| With Lit – the first component on a page | 62.8 KB | 20.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -530,13 +527,13 @@ are not, so a page that logs in a loop doesn't flood the announcements. "Sent to
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.0 ms** | the gallery demo's data, 100 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of tabs replaced |
-| First on the page | 13 ms | default properties; includes adding its CSS to the document |
-| 100 items | 8.3 ms | tabs: first render, 786 nodes; update 0.7 ms |
-| 1,000 items | 34 ms | tabs: first render, 7,086 nodes; update 3.6 ms |
+| First render | **1.3 ms** | the gallery demo's data, 100 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of tabs replaced |
+| First on the page | 12 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.4 ms | tabs: first render, 786 nodes; update 0.3 ms |
+| 1,000 items | 21 ms | tabs: first render, 7,086 nodes; update 2.9 ms |
 
-1,000 items of tabs: 34 ms, 7,086 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of tabs: 21 ms, 7,086 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

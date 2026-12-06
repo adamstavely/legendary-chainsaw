@@ -9,7 +9,7 @@
 A count badge on a corner of what it wraps that pops and rolls its digits when the count rises, shrinks away at zero, caps at 99+ or shows a dot, and says the count once it settles
 
 - **Element:** `<tc-badge-pop>`
-- **Size:** 5.9 KB gzip · 17.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 5.5 KB gzip · 16.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -48,9 +48,11 @@ A count badge on a corner of what it wraps – an icon button, an avatar or a ta
 2. **Badge** `.ui-bdp__badge` – the pill or dot on the corner
 3. **Digits** `.ui-bdp__digits` – the number, rolling between `.ui-bdp__out` and `.ui-bdp__in`
 
-## Looks
+## Appearance
 
-No look of its own. A page can set `--tc-badge-pop-bg`, `--tc-badge-pop-fg`, `--tc-badge-pop-ring` (the ring that separates it from what's under it), `--tc-badge-pop-size`, `--tc-badge-pop-dot` and `--tc-badge-pop-offset`. `position` picks the corner: `top-end` (the default), `top-start`, `bottom-end` or `bottom-start`.
+A page can set `--tc-badge-pop-bg`, `--tc-badge-pop-fg`, `--tc-badge-pop-ring` (the ring that separates it from what's
+under it), `--tc-badge-pop-size`, `--tc-badge-pop-dot` and `--tc-badge-pop-offset`. `position` picks the corner:
+`top-end` (the default), `top-start`, `bottom-end` or `bottom-start`.
 
 ## Usage
 
@@ -148,14 +150,14 @@ export class BadgePopExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-badge-pop-bg` | `var(--tc-status-danger-fg)` | both |
-| `--tc-badge-pop-fg` | `var(--tc-surface-raised)` | both |
-| `--tc-badge-pop-ring` | `var(--tc-surface-raised)` | both |
-| `--tc-badge-pop-size` | `18px` | both |
-| `--tc-badge-pop-dot` | `10px` | both |
-| `--tc-badge-pop-offset` | `calc(var(--tc-badge-pop-size) / -3)` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-badge-pop-bg` | `var(--tc-status-danger-fg)` |
+| `--tc-badge-pop-fg` | `var(--tc-surface-raised)` |
+| `--tc-badge-pop-ring` | `var(--tc-surface-raised)` |
+| `--tc-badge-pop-size` | `18px` |
+| `--tc-badge-pop-dot` | `10px` |
+| `--tc-badge-pop-offset` | `calc(var(--tc-badge-pop-size) / -3)` |
 
 #### Design tokens it reads (16)
 
@@ -219,7 +221,7 @@ The badge is hidden from screen readers; a polite status says the count in words
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -263,15 +265,14 @@ The badge is hidden from screen readers; a polite status says the count in words
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This piece alone** | 9.2 KB | 3.4 KB |
-| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| Lit · the library every element is built on, the parts it uses | 15.4 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **17.6 KB** | **6.0 KB** |
-| With Lit – the first component on a page | 37.3 KB | 12.4 KB |
+| **Added to a page that already has Lit** | **16.1 KB** | **5.5 KB** |
+| With Lit – the first component on a page | 32.4 KB | 11.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -279,8 +280,8 @@ The badge is hidden from screen readers; a polite status says the count in words
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.3 ms** | the gallery demo's data, 4 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | re-render with the same data |
+| First render | **0.4 ms** | the gallery demo's data, 4 DOM nodes – to layout, median of 7 |
+| Typical update | **0.1 ms** | re-render with the same data |
 | First on the page | 3.5 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*

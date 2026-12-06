@@ -9,7 +9,7 @@
 An agent's step-by-step plan to review before it runs – rename, drag to reorder, remove or add steps, then watch each one run with live timers and retry from a failed step
 
 - **Element:** `<tc-agent-plan>`
-- **Size:** 19.1 KB gzip · 84.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 17.3 KB gzip · 62.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -65,13 +65,12 @@ with `approval` waits behind a dashed ring with "Needs your OK", Approve and Dec
 7. **Sub-steps** `.ui-pl__subs` – a `.ui-pl__substep` each under the current step, with `.ui-pl__clock` on the one under way
 8. **Decision** `.ui-pl__decide` – Approve and Decline on a step with `approval`
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it and the footer – the hint, Cancel and
-Run plan, later the run's status – on the tray below it. Clean keeps everything in one white card, the header as its
-first row and the footer as its last with a secondary Cancel; a running status line shimmers, and the done and failed
-marks sit in round badges. Compact keeps the look's header placement – on the tray in Standard, the card's first row in
-Clean. A page can set `--tc-pl-tmark`, `--tc-pl-submark` and `--tc-pl-light` (how long the light takes down the trail).
+One white card holding everything: the header is its first row and the footer – the hint, a secondary Cancel and Run
+plan, later the run's status – its last. A running status line shimmers, and the done and failed marks sit in round
+badges. Compact keeps the header as the card's first row. A page can set `--tc-pl-tmark`, `--tc-pl-submark` and
+`--tc-pl-light` (how long the light takes down the trail).
 
 ## Usage
 
@@ -211,7 +210,6 @@ export class AgentPlanExample {
 | `retrier` | – | `((stepId: string) => void \| Promise<unknown>) \| undefined` | `undefined` | Called on retry (as well as tc-retry). May return a promise: the button waits, and says so if it rejects |
 | `compact` | `compact` | `boolean` | `false` | A quiet, read-only trail for a chat answer or a side panel: "3/5" and Hide steps, no editing or footer |
 | `collapsed` | `collapsed` | `boolean` | `false` | The compact trail folded to its header. Changed by the user unless tc-collapsed-change is prevented |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -229,19 +227,17 @@ export class AgentPlanExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-agent-plan-raise-bg` | `light-dark(#ffffff, #1f1f22)` | standard |
-| `--tc-agent-plan-rail` | `light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.1))` | standard, clean |
-| `--tc-agent-plan-lift` | `0 1px 2px light-dark(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.4)), 0 12px 28px -10px light-dark(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.7))` | standard |
-| `--tc-agent-plan-inset` | `30px` | standard, clean |
-| `--tc-agent-plan-shine` | `light-dark(rgba(255, 255, 255, 0.82), #ffffff)` | clean |
-| `--tc-agent-plan-accent` | `var(--tc-accent-solid)` | clean |
-| `--tc-agent-plan-edit-glow` | `light-dark(rgba(0, 96, 226, 0.1), rgba(77, 141, 255, 0.14))` | clean |
+| Custom property | Value |
+| --- | --- |
+| `--tc-agent-plan-rail` | `light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.1))` |
+| `--tc-agent-plan-shine` | `light-dark(rgba(255, 255, 255, 0.82), #ffffff)` |
+| `--tc-agent-plan-accent` | `var(--tc-accent-solid)` |
+| `--tc-agent-plan-edit-glow` | `light-dark(rgba(0, 96, 226, 0.1), rgba(77, 141, 255, 0.14))` |
+| `--tc-agent-plan-inset` | `30px` |
 
-#### Design tokens it reads (82)
+#### Design tokens it reads (68)
 
-`--tc-accent-solid`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-primary-bg`, `--tc-action-primary-bg-active`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-default`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-px-md`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-moderate`, `--tc-duration-reveal`, `--tc-duration-shimmer`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-duration-slowest`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-shadow-focus`, `--tc-fill-default`, `--tc-fill-hover`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-icon-muted`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-radius-3xl`, `--tc-radius-badge`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-shadow-control`, `--tc-shadow-overlay`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-status-danger-bg`, `--tc-status-danger-border`, `--tc-status-danger-fg`, `--tc-surface-raised`, `--tc-surface-sunken`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-on-accent`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tracking-normal`
+`--tc-accent-solid`, `--tc-action-primary-bg`, `--tc-action-primary-bg-active`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-default`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-px-md`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-moderate`, `--tc-duration-reveal`, `--tc-duration-shimmer`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-duration-slowest`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-icon-muted`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-radius-badge`, `--tc-radius-lg`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-shadow-overlay`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-surface-raised`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-on-accent`, `--tc-text-primary`, `--tc-text-secondary`
 
 ## Frameworks
 
@@ -461,7 +457,7 @@ steps done”, and Hide steps reports whether the trail is open (`aria-expanded`
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -510,19 +506,18 @@ steps done”, and Hide steps reports whether the trail is open (`aria-expanded`
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 60.8 KB | 12.9 KB |
-| Lit · the library every element is built on, the parts it uses | 20.8 KB | – |
-| `internal/agent-plan-trail` · Shared Trenchcoat code | 9.9 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/agent-plan-parts` · Shared Trenchcoat code | 2.7 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 41.6 KB | 11.6 KB |
+| Lit · the library every element is built on, the parts it uses | 17.4 KB | – |
+| `internal/agent-plan-trail` · Shared Trenchcoat code | 9.3 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/agent-plan-parts` · Shared Trenchcoat code | 2.6 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **84.2 KB** | **19.2 KB** |
-| With Lit – the first component on a page | 105.8 KB | 26.2 KB |
+| **Added to a page that already has Lit** | **62.7 KB** | **17.3 KB** |
+| With Lit – the first component on a page | 80.9 KB | 23.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -530,22 +525,22 @@ steps done”, and Hide steps reports whether the trail is open (`aria-expanded`
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.5 ms** | the gallery demo's data, 169 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of steps replaced |
+| First render | **1.4 ms** | the gallery demo's data, 169 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of steps replaced |
 | First on the page | 13 ms | default properties; includes adding its CSS to the document |
-| 100 items | 11 ms | steps: first render, 2,829 nodes; update 1.3 ms |
-| 1,000 items | 137 ms | steps: first render, 28,029 nodes; update 11 ms |
+| 100 items | 11 ms | steps: first render, 2,829 nodes; update 1.4 ms |
+| 1,000 items | 131 ms | steps: first render, 28,029 nodes; update 12 ms |
 
-1,000 items of steps: 137 ms. It renders every item, so a first render passes 50 ms (a long task) at about 370 items – page or filter longer lists.
+1,000 items of steps: 131 ms. It renders every item, so a first render passes 50 ms (a long task) at about 380 items – page or filter longer lists.
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (clean), 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 
 - At rest with the demo's data: **nothing** on screen, **nothing** scrolled away, **nothing** under reduced motion (measured).
 - Animation frames: `requestAnimationFrame`.
 - Timers: `setInterval, cleared`, `setTimeout`.
-- 3 infinite CSS animations.
+- 2 infinite CSS animations.
 - Stops or pauses off screen, in a hidden tab and under reduced motion.
 - Observers: `ResizeObserver`, `MutationObserver` (internal/base – TcElement), `MutationObserver` (internal/controllers – AriaForwardController), `MutationObserver` (internal/controllers – FocusRescueController), `IntersectionObserver` (internal/controllers – OnScreenController).
 - Listens on the page: `document visibilitychange`, `document visibilitychange` (internal/controllers – OnScreenController).

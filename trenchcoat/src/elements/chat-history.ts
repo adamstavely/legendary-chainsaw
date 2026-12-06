@@ -18,7 +18,7 @@ import { FocusRescueController, RowWindowController } from "./internal/controlle
  *   · search filters by title and marks the match; the groups stay, with their counts. Chats whose `messages` match
  *     (or the page's `messageHits`, after a cancelable tc-search) follow under Messages, each with its excerpt
  *   · `tags` show as pills; a tag filter sits under the search, and the row menu adds or removes tags (tc-tags-change)
- *   · pin, rename in place, move to a folder, delete – Undo stays on the tray (Clean: the card's last row) for a while
+ *   · pin, rename in place, move to a folder, delete – Undo stays in the card's last row for a while
  *   · a tree (WAI-ARIA tree pattern): the groups are the parents, the chats their children, rows in a flat list with
  *     aria-level / -posinset / -setsize so it can be windowed. ↑ ↓ Home End move, → ← open and fold, Enter opens a
  *     chat, F2 renames, Delete / Backspace deletes, Shift+F10 or the context-menu key opens the actions menu, and
@@ -29,7 +29,7 @@ import { FocusRescueController, RowWindowController } from "./internal/controlle
  *
  *   <tc-chat-history .conversations=${chats} .folders=${[{ id: "work", label: "Work" }]} value="c-12"></tc-chat-history>
  *
- * Standard: heading and keyboard hints on the gray tray, search and list on the white card. Clean: one white card.
+ * One white card.
  * The open chat is `value` (cancelable `tc-value-change`); every list change fires a cancelable
  * `tc-conversations-change` with the whole list, and a granular action event (tc-rename, tc-pin, tc-move, tc-delete,
  * tc-restore) for apps that call an API per action.
@@ -199,8 +199,8 @@ export class TcChatHistory extends TcElement {
   private typedTimer = 0;
   private deletes = 0;
   private readonly win: RowWindowController;
-  /** The look the window's row height was last set for */
-  private rowLook: string | null = null;
+  /** Whether the window's row height has been set */
+  private rowHeightSet = false;
 
   constructor() {
     super();
@@ -652,11 +652,10 @@ export class TcChatHistory extends TcElement {
     if (this.renaming && !this.find(this.renaming)) this.renaming = null;
     if (this.tagging && !this.find(this.tagging)) this.tagging = null;
     if (this.menu && !this.find(this.menu.id)) this.closeMenu();
-    // Each look has its own row height (CSS below): the spacers start from it until a row has been measured
-    const look = this.resolvedLook;
-    if (look !== this.rowLook) {
-      this.rowLook = look;
-      this.win.rowHeight = look === "clean" ? 32 : 34;
+    // The spacers start from the row height (CSS below) until a row has been measured
+    if (!this.rowHeightSet) {
+      this.rowHeightSet = true;
+      this.win.rowHeight = 32;
     }
     this.win.compute();
   }
@@ -915,7 +914,7 @@ export class TcChatHistory extends TcElement {
     </section>`;
   }
 
-  private foot(icons: Record<IconName, TemplateResult>, clean: boolean) {
+  private foot(icons: Record<IconName, TemplateResult>) {
     const d = this.deleted;
     const setHold = (h: { hover?: boolean; focus?: boolean }) => (this.holdUndo = { ...this.holdUndo, ...h });
     if (!d && !this.hints) return nothing;
@@ -933,17 +932,15 @@ export class TcChatHistory extends TcElement {
               <button type="button" class="ui-chh__undo" @click=${() => this.undo()}>${icons.undo}Undo</button>`,
           )
         : html`<span class="ui-chh__hints" aria-hidden="true">
-            <span class="ui-chh__hint"><kbd>↑</kbd><kbd>↓</kbd>${clean ? "to move" : "Move"}</span>
-            <span class="ui-chh__hint"><kbd>F2</kbd>${clean ? "to rename" : "Rename"}</span>
-            <span class="ui-chh__hint ui-chh__hint--more"><kbd>⇧F10</kbd>${clean ? "for more" : "More"}</span>
+            <span class="ui-chh__hint"><kbd>↑</kbd><kbd>↓</kbd>to move</span>
+            <span class="ui-chh__hint"><kbd>F2</kbd>to rename</span>
+            <span class="ui-chh__hint ui-chh__hint--more"><kbd>⇧F10</kbd>for more</span>
           </span>`}
     </div>`;
   }
 
   protected override render() {
-    const look = this.resolvedLook;
-    const clean = look === "clean";
-    const icons = ICONS[look];
+    const icons = ICONS;
     this.build();
     const q = this.query.trim();
     const total = this.conversations.length;
@@ -992,30 +989,14 @@ export class TcChatHistory extends TcElement {
       ${this.contextPart(icons)}
     `;
     return html`
-      ${clean ? html`${head}${body}${this.foot(icons, clean)}` : html`${head}<div class="ui-chh__card">${body}</div>${this.foot(icons, clean)}`}
+      ${html`${head}${body}${this.foot(icons)}`}
       ${this.menuPart()}
       <span class="ui-chh__sr" role="status">${this.status}</span>
     `;
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="chh"] {
-  box-sizing: border-box;
-  width: 100%;
-  max-width: 340px;
-  min-width: 0;
-  container-type: inline-size;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-primary);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="chh"] {
+[data-ui="chh"] {
   /* One white card – the edge is a shadow, not a border */
   box-sizing: border-box;
   width: 100%;
@@ -1039,28 +1020,23 @@ export class TcChatHistory extends TcElement {
 [data-ui="chh"] button:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 [data-ui="chh"] svg { display: block; flex: none; }
 .ui-chh__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-:where([data-look="standard"], [data-look="standard"] *).ui-chh__glyph { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *).ui-chh__glyph { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *).ui-chh__glyph[data-solid] { fill: currentColor; stroke: none; }
-:where([data-look="standard"], [data-look="standard"] *).ui-chh__count { flex: none; min-width: 20px; height: 20px; padding: 0 var(--tc-space-1-5); border-radius: var(--tc-radius-xs); background: var(--tc-fill-default); font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-normal); text-align: center; color: var(--tc-text-muted); font-variant-numeric: tabular-nums; }
-:where([data-look="clean"], [data-look="clean"] *).ui-chh__count { flex: none; min-width: 20px; height: 18px; padding: 0 var(--tc-space-1-5); border-radius: var(--tc-radius-badge); background: var(--tc-fill-default); font-size: var(--tc-font-size-xs); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-snug); text-align: center; color: var(--tc-text-secondary); font-variant-numeric: tabular-nums; }
+.ui-chh__glyph { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
+.ui-chh__glyph[data-solid] { fill: currentColor; stroke: none; }
+.ui-chh__count { flex: none; min-width: 20px; height: 18px; padding: 0 var(--tc-space-1-5); border-radius: var(--tc-radius-badge); background: var(--tc-fill-default); font-size: var(--tc-font-size-xs); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-snug); text-align: center; color: var(--tc-text-secondary); font-variant-numeric: tabular-nums; }
 /* Ghost icon buttons */
 .ui-chh__icon { display: grid; flex: none; place-items: center; width: var(--tc-control-h-md); height: var(--tc-control-h-md); border-radius: var(--tc-control-radius-md); color: var(--tc-action-ghost-fg); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-chh__icon:hover { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-chh__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 /* ----- Search: the field pattern ----- */
 .ui-chh__search { display: flex; align-items: center; gap: var(--tc-space-1-5); height: var(--tc-field-h); padding: 0 var(--tc-space-0-5) 0 var(--tc-field-px); border-radius: var(--tc-field-radius); background: var(--tc-field-bg-sunken); box-shadow: var(--tc-field-shadow); color: var(--tc-icon-muted); transition: box-shadow var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-chh__search:hover { box-shadow: var(--tc-field-shadow-hover); }
 .ui-chh__search:focus-within { box-shadow: var(--tc-field-shadow-focus); }
-:where([data-look="standard"], [data-look="standard"] *).ui-chh__search { margin: var(--tc-space-2-5) var(--tc-space-2-5) var(--tc-space-1); }
-:where([data-look="clean"], [data-look="clean"] *).ui-chh__search { margin: var(--tc-space-2) var(--tc-space-3) var(--tc-space-1); }
+.ui-chh__search { margin: var(--tc-space-2) var(--tc-space-3) var(--tc-space-1); }
 .ui-chh__input { flex: 1; min-width: 0; height: 100%; margin: 0; padding: 0; border: 0; background: none; font: inherit; font-size: var(--tc-field-font-size); color: var(--tc-text-primary); caret-color: var(--tc-accent); outline: none; }
 .ui-chh__input::placeholder { color: var(--tc-text-placeholder); opacity: 1; }
 .ui-chh__search .ui-chh__clear { width: 26px; height: 26px; }
 /* ----- The list: a scroller with the tree inside ----- */
 .ui-chh__list { position: relative; max-height: var(--tc-chat-history-max, 420px); overflow-y: auto; overflow-anchor: none; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--tc-fill-strong) transparent; }
-:where([data-look="standard"], [data-look="standard"] *).ui-chh__list { padding: 0 var(--tc-space-1-5) var(--tc-space-1-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-chh__list { padding: 0 var(--tc-space-1-5) var(--tc-space-1-5); }
+.ui-chh__list { padding: 0 var(--tc-space-1-5) var(--tc-space-1-5); }
 .ui-chh__rows { position: relative; display: grid; }
 /* A row kept rendered outside the window, placed where it would be */
 .ui-chh__row[data-float] { position: absolute; left: 0; right: 0; }
@@ -1068,14 +1044,12 @@ export class TcChatHistory extends TcElement {
 /* Every row is the same height, so the window can place rows it hasn't rendered */
 .ui-chh__row { position: relative; display: flex; align-items: center; gap: var(--tc-space-2); min-width: 0; cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
 .ui-chh__row:focus-visible { outline: var(--tc-focus-outline); outline-offset: calc(-1 * var(--tc-focus-ring-width)); }
-:where([data-look="standard"], [data-look="standard"] *).ui-chh__row { height: 34px; padding: 0 var(--tc-space-1) 0 var(--tc-space-2-5); border-radius: var(--tc-radius-lg); }
-:where([data-look="clean"], [data-look="clean"] *).ui-chh__row { height: 32px; padding: 0 var(--tc-space-1) 0 var(--tc-space-2-5); border-radius: var(--tc-radius-sm); }
+.ui-chh__row { height: 32px; padding: 0 var(--tc-space-1) 0 var(--tc-space-2-5); border-radius: var(--tc-radius-sm); }
 /* Group rows: the label sits low, so it reads as the head of what follows */
 .ui-chh__head-row { align-items: flex-end; padding-bottom: var(--tc-space-1-5) !important; color: var(--tc-text-muted); }
-:where([data-look="standard"], [data-look="standard"] *).ui-chh__group-label { min-width: 0; overflow: hidden; font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-tight); white-space: nowrap; text-overflow: ellipsis; }
-:where([data-look="clean"], [data-look="clean"] *).ui-chh__group-label { min-width: 0; overflow: hidden; font-size: var(--tc-font-size-2xs); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-tight); letter-spacing: var(--tc-tracking-caps); text-transform: uppercase; white-space: nowrap; text-overflow: ellipsis; }
+.ui-chh__group-label { min-width: 0; overflow: hidden; font-size: var(--tc-font-size-2xs); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-tight); letter-spacing: var(--tc-tracking-caps); text-transform: uppercase; white-space: nowrap; text-overflow: ellipsis; }
 .ui-chh__head-row[data-kind="folder"] .ui-chh__group-label { color: var(--tc-text-secondary); text-transform: none; letter-spacing: 0; }
-:where([data-look="clean"], [data-look="clean"] *).ui-chh__head-row[data-kind="folder"] .ui-chh__group-label { font-size: var(--tc-font-size-sm); }
+.ui-chh__head-row[data-kind="folder"] .ui-chh__group-label { font-size: var(--tc-font-size-sm); }
 .ui-chh__group-count { margin-left: auto; padding-right: var(--tc-space-1-5); font-size: var(--tc-font-size-xs); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); font-variant-numeric: tabular-nums; opacity: 0; transition: opacity var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-chh__head-row:is(:hover, :focus-visible) .ui-chh__group-count, .ui-chh__head-row[data-kind="folder"] .ui-chh__group-count, .ui-chh__head-row[aria-expanded="false"] .ui-chh__group-count { opacity: 1; }
 .ui-chh__chevron { display: grid; place-items: center; width: 12px; height: 16px; margin-left: calc(-1 * var(--tc-space-1)); color: var(--tc-icon-muted); transition: transform var(--tc-duration-moderate) var(--tc-ease-move); }
@@ -1083,15 +1057,10 @@ export class TcChatHistory extends TcElement {
 .ui-chh__head-row[aria-expanded="false"] .ui-chh__chevron { transform: rotate(-90deg); }
 .ui-chh__folder { display: grid; place-items: center; color: var(--tc-icon-muted); }
 .ui-chh__folder .ui-chh__glyph { width: 14px; height: 14px; }
-/* Chat rows */
-:where([data-look="standard"], [data-look="standard"] *).ui-chh__item { font-size: var(--tc-font-size-md); color: var(--tc-text-secondary); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="standard"], [data-look="standard"] *).ui-chh__item:hover,
-:where([data-look="standard"], [data-look="standard"] *).ui-chh__item[data-menu] { background: var(--tc-fill-hover); color: var(--tc-text-primary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-chh__item[aria-selected="true"] { background: var(--tc-fill-default); color: var(--tc-text-primary); font-weight: var(--tc-font-weight-medium); }
-:where([data-look="clean"], [data-look="clean"] *).ui-chh__item { font-size: var(--tc-font-size-md); color: var(--tc-text-primary); transition: background-color var(--tc-duration-instant) var(--tc-ease-decelerate); }
-:where([data-look="clean"], [data-look="clean"] *).ui-chh__item:hover,
-:where([data-look="clean"], [data-look="clean"] *).ui-chh__item[data-menu] { background: var(--tc-fill-subtle); }
-:where([data-look="clean"], [data-look="clean"] *).ui-chh__item[aria-selected="true"] { background: var(--tc-fill-default); color: var(--tc-text-strong); font-weight: var(--tc-font-weight-medium); }
+.ui-chh__item { font-size: var(--tc-font-size-md); color: var(--tc-text-primary); transition: background-color var(--tc-duration-instant) var(--tc-ease-decelerate); }
+.ui-chh__item:hover,
+.ui-chh__item[data-menu] { background: var(--tc-fill-subtle); }
+.ui-chh__item[aria-selected="true"] { background: var(--tc-fill-default); color: var(--tc-text-strong); font-weight: var(--tc-font-weight-medium); }
 .ui-chh__title { flex: 1 1 auto; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .ui-chh__mark { border-radius: var(--tc-radius-2xs); background: var(--tc-accent-subtle); color: var(--tc-accent-text); }
 .ui-chh__pin-mark { display: grid; place-items: center; color: var(--tc-icon-muted); }

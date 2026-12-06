@@ -9,7 +9,7 @@
 Donovan's animated face, which shows what the agent is doing – nine states that blend on springs, blinks and glances, a nod or a hop, sharp from 16 to 256 px and resting when it isn't busy
 
 - **Element:** `<tc-agent-face>`
-- **Size:** 9.8 KB gzip · 26.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.4 KB gzip · 25.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -47,9 +47,9 @@ for a moment, so an agent that changes its mind quickly doesn't make the face fl
 
 1. **Face** `.ui-afc__face` – the `<agent-face>` element, which holds the canvas
 
-## Looks
+## Appearance
 
-There's no Standard or Clean, because the face has no card. It has one gradient and floating white hands with a thin black outline, which read on light and dark surfaces. At 26 px and below there are no hands.
+The face has no card. It has one gradient and floating white hands with a thin black outline, which read on light and dark surfaces. At 26 px and below there are no hands.
 Motion overhangs the box without moving the layout, so leave some room around it, and don't clip a parent to its size.
 
 ## Usage
@@ -150,7 +150,6 @@ export class AgentFaceExample {
 | `restAfter` | `rest-after` | `number \| undefined` | `undefined` | How long, in ms, before the small movements fade out when Donovan isn't busy |
 | `seed` | `seed` | `number \| undefined` | `undefined` | Makes the small movements repeatable |
 | `amplitude` | `amplitude` | `number \| null` | `null` | How loud the agent is, 0 to 1, to drive the mouth while speaking; unset, it makes up speech |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Methods
 
@@ -226,7 +225,7 @@ who it names, or `label` for one name in every state. Changes stay silent unless
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -272,11 +271,10 @@ who it names, or `label` for one name in every state. Changes stay silent unless
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This component alone** | 3.9 KB | 1.9 KB |
-| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| Lit · the library every element is built on, the parts it uses | 15.3 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `src/vendor/agent-face/element/agent-face.ts` · Dependency | 4.9 KB | – |
@@ -289,8 +287,8 @@ who it names, or `label` for one name in every state. Changes stay silent unless
 | `src/vendor/agent-face/engine/random.ts` · Dependency | 0.2 KB | – |
 | `src/vendor/agent-face/element/index.ts` · Dependency | 0.1 KB | – |
 | `src/vendor/agent-face/element/no-dom.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **26.9 KB** | **9.8 KB** |
-| With Lit – the first component on a page | 46.6 KB | 16.3 KB |
+| **Added to a page that already has Lit** | **25.4 KB** | **9.4 KB** |
+| With Lit – the first component on a page | 41.6 KB | 15.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -298,9 +296,9 @@ who it names, or `label` for one name in every state. Changes stay silent unless
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.2 ms** | the gallery demo's data, 1 DOM nodes – to layout, median of 7 |
-| Typical update | **0.0 ms** | re-render with the same data |
-| First on the page | 4.4 ms | default properties; includes adding its CSS to the document |
+| First render | **0.5 ms** | the gallery demo's data, 1 DOM nodes – to layout, median of 7 |
+| Typical update | **0.1 ms** | re-render with the same data |
+| First on the page | 8.2 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

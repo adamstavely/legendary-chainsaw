@@ -21,7 +21,6 @@ import { TcElement } from "./internal/base";
  * `label` names the control: shown above the trigger with `label-visible`, else read by screen readers only.
  * `label-placement="start"` puts the visible label before the trigger on one line instead, as a small caption.
  * Every pick fires a cancelable `tc-value-change` ({ value }): call preventDefault() to keep control of `value`.
- * Standard and Clean differ in the control's and the menu's own tokens only: the same trigger, list and keys.
  */
 
 export type SelectOption = {
@@ -386,8 +385,7 @@ export class TcSelect extends TcElement {
 .ui-select__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* ----- Label: above the trigger, as the fields' labels are ----- */
 .ui-select__label { display: block; font-weight: var(--tc-font-weight-medium); cursor: default; }
-:where([data-look="standard"], [data-look="standard"] *).ui-select__label { margin: 0 0 var(--tc-space-2) var(--tc-space-0-5); font-size: var(--tc-font-size-md); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-select__label { margin: 0 0 var(--tc-space-1-5) var(--tc-space-0-5); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-secondary); }
+.ui-select__label { margin: 0 0 var(--tc-space-1-5) var(--tc-space-0-5); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-secondary); }
 /* ----- Label at the start: on the trigger's line, vertically centred, as a caption; the list stays under the trigger ----- */
 [data-ui="select"][data-label-start] { display: inline-grid; grid-template-columns: auto minmax(0, auto); align-items: center; column-gap: var(--tc-space-2); }
 [data-ui="select"][data-label-start] .ui-select__label { grid-column: 1; grid-row: 1; margin: 0; font-size: var(--tc-caption-font-size); font-weight: var(--tc-caption-font-weight); line-height: var(--tc-caption-line-height); letter-spacing: var(--tc-caption-tracking); text-transform: var(--tc-caption-transform); color: var(--tc-caption-color); white-space: nowrap; }
@@ -414,7 +412,6 @@ export class TcSelect extends TcElement {
   -webkit-tap-highlight-color: transparent;
   transition: box-shadow var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard);
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-select__trigger { letter-spacing: var(--tc-tracking-snug); }
 .ui-select__trigger:hover:not(:disabled), [data-ui="select"][data-open] .ui-select__trigger { box-shadow: var(--tc-action-secondary-shadow-hover); }
 .ui-select__trigger:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-select__trigger:disabled { color: var(--tc-text-disabled); cursor: not-allowed; }
@@ -465,8 +462,7 @@ export class TcSelect extends TcElement {
 .ui-select__option-label { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .ui-select__option[aria-selected="true"] .ui-select__option-label { font-weight: var(--tc-font-weight-medium); }
 .ui-select__desc { overflow: hidden; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); white-space: nowrap; text-overflow: ellipsis; }
-:where([data-look="standard"], [data-look="standard"] *).ui-select__desc { color: var(--tc-text-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-select__desc { color: var(--tc-text-secondary); }
+.ui-select__desc { color: var(--tc-text-secondary); }
 .ui-select__option[aria-disabled] .ui-select__desc { color: var(--tc-text-disabled); }
 /* The chosen option: a check in the menu's selected colour, in a fixed slot so the labels line up */
 .ui-select__mark { display: grid; flex: none; place-items: center; width: 16px; }

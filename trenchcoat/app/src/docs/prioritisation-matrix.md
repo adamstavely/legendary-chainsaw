@@ -34,12 +34,11 @@ Points on the same spot gather into one with a count; click it to fan them out.
 4. **Cluster** `.ui-pmx__cluster` – items on the same spot, with a count
 5. **Lists** `.ui-pmx__lists` – the items by quadrant, with their scores
 
-## Looks
+## Appearance
 
-Standard sets the header on a gray tray above a white card; Clean is one white card with the header as its first row.
-Quick wins are tinted success, Big bets info and Time sinks warning, while Fill-ins are neutral. Each point is ringed
-in its quadrant's colour, and the quadrant's name is always written. A page can set `--tc-pmx-point` (the point's
-size) and `--tc-pmx-plot-max` (the plot's largest width).
+One white card with the header as its first row. Quick wins are tinted success, Big bets info and Time sinks warning,
+while Fill-ins are neutral. Each point is ringed in its quadrant's colour, and the quadrant's name is always written.
+A page can set `--tc-pmx-point` (the point's size) and `--tc-pmx-plot-max` (the plot's largest width).
 
 ## Keyboard
 

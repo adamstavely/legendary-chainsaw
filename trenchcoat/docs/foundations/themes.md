@@ -2,8 +2,8 @@
 
 # Themes
 
-Every colour token is a `light-dark()` pair, so components follow the CSS `color-scheme` where they sit. Looks and
-themes nest independently: a Clean card inside a dark Standard page just works.
+Every colour token is a `light-dark()` pair, so components follow the CSS `color-scheme` where they sit. Themes
+nest: a dark card inside a light page just works.
 
 ## Picking the theme
 

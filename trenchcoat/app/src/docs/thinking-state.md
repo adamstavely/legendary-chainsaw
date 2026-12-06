@@ -45,12 +45,10 @@ the header.
 6. **Outline** `.ui-think__outline` – with `sections`: a section `.ui-think__section` per part of the report, its
    state mark, label and source count
 
-## Looks
+## Appearance
 
-Standard has no card: a chevron before the title, and the steps below it as an open list. Clean sits in one white
-card with hairline shadows, with a 3×3 pixel mark that twinkles while it thinks in place of the chevron (which
-moves to the end of the header), and shows the first step from the start instead of after a pause. In both, a thin
-line joins the steps.
+One white card with hairline shadows, with a 3×3 pixel mark that twinkles while it thinks, and a chevron at the end of
+the header. It shows the first step from the start instead of after a pause. A thin line joins the steps.
 
 ## Keyboard
 

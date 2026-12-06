@@ -18,7 +18,7 @@ import type { Accessor, Row, TooltipData } from "./internal/chart/types";
  *     a rounded pill on a track as long as its share of the first step, then the count and the rate (against the
  *     first step by default)
  *   · one tab stop: arrows move step to step, each read with its count and rate
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-funnel-chart heading="Grant pipeline" .data=${[{ label: "Submitted", value: 240 }, …]}></tc-funnel-chart>
  */

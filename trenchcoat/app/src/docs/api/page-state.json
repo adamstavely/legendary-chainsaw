@@ -60,14 +60,6 @@
      "default": null,
      "description": "Whether there's a call to action: the drawing then names itself, so the buttons stay reachable",
      "readonly": true
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -365,7 +357,7 @@
   "windowed": false
  },
  "size": {
-  "min": 37495,
-  "gzip": 10290
+  "min": 35995,
+  "gzip": 9897
  }
 }

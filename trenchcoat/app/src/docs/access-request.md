@@ -49,10 +49,9 @@ an icon:
 7. **Reference** `.ui-dar__input` – an optional ticket or reference
 8. **Status** `.ui-dar__status` – where the request stands, in words with an icon and its action
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it and medium-weight names. Clean is one
-white card with the header as its first row. The form and the status lines are the same in both.
+One white card with the header as its first row.
 
 ## Keyboard
 

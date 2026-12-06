@@ -1,6 +1,6 @@
 /*
  * <tc-panel-card> in real browsers: folding, link mode, the aside, children surviving, the React wrapper and axe in both
- * looks and both themes.
+ * themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -18,22 +18,20 @@ import { cleanup, finish, fixture, settle } from "./helpers";
 afterEach(cleanup);
 
 const button = (el: Element) => el.querySelector<HTMLButtonElement>(".ui-pnc__button")!;
-const card = (look = "standard") =>
-  fixture<TcPanelCard>(html`<tc-panel-card look=${look} heading="Reports" value="51"><p id="kid">Weekly</p><input id="field" aria-label="Find" /></tc-panel-card>`);
+const card = () =>
+  fixture<TcPanelCard>(html`<tc-panel-card heading="Reports" value="51"><p id="kid">Weekly</p><input id="field" aria-label="Find" /></tc-panel-card>`);
 
 describe("tc-panel-card", () => {
-  for (const look of ["standard", "clean"]) {
-    test(`${look}: names the row and controls the card`, async () => {
-      const el = await card(look);
-      expect(el.dataset.ui).toBe("pnc");
-      expect(el.dataset.look).toBe(look);
-      expect(button(el).closest("h3")).toBeTruthy();
-      expect(button(el).getAttribute("aria-expanded")).toBe("false");
-      expect(button(el).getAttribute("aria-controls")).toBe(el.id);
-      expect(button(el).textContent).toContain("Reports");
-      expect(el.querySelector(".ui-pnc__value")!.textContent).toBe("51");
-    });
-  }
+  test(`names the row and controls the card`, async () => {
+    const el = await card();
+    expect(el.dataset.ui).toBe("pnc");
+    expect(el.dataset.tc).toBe("");
+    expect(button(el).closest("h3")).toBeTruthy();
+    expect(button(el).getAttribute("aria-expanded")).toBe("false");
+    expect(button(el).getAttribute("aria-controls")).toBe(el.id);
+    expect(button(el).textContent).toContain("Reports");
+    expect(el.querySelector(".ui-pnc__value")!.textContent).toBe("51");
+  });
 
   test("shut content can't be reached, and open content keeps its state", async () => {
     const el = await card();
@@ -52,18 +50,22 @@ describe("tc-panel-card", () => {
     expect(field.value).toBe("kept");
   });
 
-  test("the card grows with its content, which sits inside the white surface", async () => {
+  test("the card grows with its content, which sits inside the white card", async () => {
     const el = await card();
     const shut = el.offsetHeight;
     el.expanded = true;
     await settle();
     await finish(el);
     expect(el.offsetHeight).toBeGreaterThan(shut);
-    const surface = el.querySelector(".ui-pnc__card")!.getBoundingClientRect();
+    // The host is the one white card; there's no separate surface behind the children
+    expect(getComputedStyle(el).backgroundColor).not.toBe("rgba(0, 0, 0, 0)");
+    expect(el.querySelector(".ui-pnc__card")).toBeNull();
+    const surface = el.getBoundingClientRect();
+    const head = el.querySelector(".ui-pnc__head")!.getBoundingClientRect();
     const kid = el.querySelector("#kid")!.getBoundingClientRect();
+    expect(head.bottom).toBeLessThanOrEqual(kid.top);
     expect(surface.top).toBeLessThanOrEqual(kid.top);
     expect(surface.bottom).toBeGreaterThanOrEqual(kid.bottom);
-    expect(surface.bottom).toBeLessThanOrEqual(el.getBoundingClientRect().bottom);
   });
 
   test("the event says what's next, and preventing it keeps the state", async () => {
@@ -140,20 +142,18 @@ describe("tc-panel-card", () => {
     await act(async () => root.unmount());
   });
 
-  for (const look of ["standard", "clean"]) {
-    for (const scheme of ["light", "dark"]) {
-      test(`axe: ${look}, ${scheme}`, async () => {
-        document.documentElement.style.colorScheme = scheme;
-        const wrap = await fixture<HTMLElement>(html`<div>
-          <tc-panel-card look=${look} heading="Reports" value="51" expanded><p>Weekly</p></tc-panel-card>
-          <tc-panel-card look=${look} heading="Storage" value="3 to recalibrate" mode="link"></tc-panel-card>
-        </div>`);
-        await finish(wrap);
-        const { violations } = await axe.run(wrap);
-        document.documentElement.style.colorScheme = "";
-        expect(violations.map((v) => v.id)).toEqual([]);
-      });
-    }
+  for (const scheme of ["light", "dark"]) {
+    test(`axe: clean, ${scheme}`, async () => {
+      document.documentElement.style.colorScheme = scheme;
+      const wrap = await fixture<HTMLElement>(html`<div>
+        <tc-panel-card heading="Reports" value="51" expanded><p>Weekly</p></tc-panel-card>
+        <tc-panel-card heading="Storage" value="3 to recalibrate" mode="link"></tc-panel-card>
+      </div>`);
+      await finish(wrap);
+      const { violations } = await axe.run(wrap);
+      document.documentElement.style.colorScheme = "";
+      expect(violations.map((v) => v.id)).toEqual([]);
+    });
   }
 
   test("React: a list inside the card showing more or less doesn't fold the card", async () => {
@@ -179,8 +179,8 @@ describe("tc-panel-card", () => {
     await act(async () => root.unmount());
   });
 
-  test("Standard's white surface sits behind the children, and they can be pressed", async () => {
-    const el = await fixture<HTMLElement>(html`<tc-panel-card look="standard" heading="Freezers" expanded><button type="button" id="inside">Inside</button></tc-panel-card>`);
+  test("the white surface sits behind the children, and they can be pressed", async () => {
+    const el = await fixture<HTMLElement>(html`<tc-panel-card heading="Freezers" expanded><button type="button" id="inside">Inside</button></tc-panel-card>`);
     await finish(el);
     const inside = el.querySelector<HTMLElement>("#inside")!;
     inside.scrollIntoView({ block: "center" });

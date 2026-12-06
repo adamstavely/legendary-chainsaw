@@ -9,7 +9,7 @@
 Two reviewers disagree – both verdicts with who gave them, resolved by a third person with a reason, or kept blind
 
 - **Element:** `<tc-review-conflict>`
-- **Size:** 10.2 KB gzip · 35.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.7 KB gzip · 33.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -56,11 +56,10 @@ exists, but not who disagreed or how, so the other verdict can't anchor their th
 4. **Override** `.ui-rcf__override` – the resolver's own verdict instead of either
 5. **Confirm** `.ui-rcf__foot` – what's still missing, and Confirm resolution
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray, the verdicts and controls on a white card, and the confirm row back on
-the tray. Clean is one white card with the confirm row as its last row under a hairline. In both, the verdicts sit
-side by side with ≠ between them, and stack when the card is narrower than 400 px.
+One white card with the confirm row as its last row under a hairline. The verdicts sit side by side with ≠ between
+them, and stack when the card is narrower than 400 px.
 
 ## Usage
 
@@ -187,7 +186,6 @@ export class ReviewConflictExample {
 | `resolution` | – | `ReviewResolution \| null` | `null` | The outcome, once resolved |
 | `resolver` | `resolver` | `string` | `""` | The resolver's name, recorded with the resolution when the element sets it |
 | `confirmLabel` | `confirm-label` | `string` | `"Confirm resolution"` | The confirm button's text |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -196,9 +194,9 @@ export class ReviewConflictExample {
 | --- | --- | --- | --- |
 | `tc-resolve` | – | Yes | The resolver confirmed ({ choice, verdict, reason }: ReviewResolveDetail) – choice is the upheld review's id or "override"; cancelable – not prevented, `resolution` is set |
 
-#### Design tokens it reads (82)
+#### Design tokens it reads (79)
 
-`--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-avatar-font-weight`, `--tc-border-control`, `--tc-border-default`, `--tc-border-selected`, `--tc-border-strong`, `--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-px-md`, `--tc-control-radius-md`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-quick`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-font-size`, `--tc-field-h`, `--tc-field-px`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-size-lg`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-h-lg`, `--tc-pill-px`, `--tc-pill-px-lg`, `--tc-pill-radius`, `--tc-radius-lg`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-success-bg`, `--tc-status-success-border`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-control`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-surface-well`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-avatar-font-weight`, `--tc-border-control`, `--tc-border-default`, `--tc-border-selected`, `--tc-border-strong`, `--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-px-md`, `--tc-control-radius-md`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-quick`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-font-size`, `--tc-field-h`, `--tc-field-px`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-size-lg`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-h-lg`, `--tc-pill-px`, `--tc-pill-px-lg`, `--tc-pill-radius`, `--tc-radius-lg`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-success-bg`, `--tc-status-success-border`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-control`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-well`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`
 
 ## Frameworks
 
@@ -294,7 +292,7 @@ mode, the note “A conflict exists. …” is a `note`, and the other reviewer'
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -339,17 +337,16 @@ mode, the note “A conflict exists. …” is a `note`, and the other reviewer'
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 25.6 KB | 7.3 KB |
-| Lit · the library every element is built on, the parts it uses | 19.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 25.1 KB | 7.2 KB |
+| Lit · the library every element is built on, the parts it uses | 16.1 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **35.9 KB** | **10.3 KB** |
-| With Lit – the first component on a page | 56.5 KB | 17.0 KB |
+| **Added to a page that already has Lit** | **33.9 KB** | **9.7 KB** |
+| With Lit – the first component on a page | 51.0 KB | 15.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -357,11 +354,11 @@ mode, the note “A conflict exists. …” is a `note`, and the other reviewer'
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.3 ms** | the gallery demo's data, 75 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of reviews replaced |
-| First on the page | 20 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.5 ms | reviews: first render, 75 nodes; update 0.2 ms |
-| 1,000 items | 2.6 ms | reviews: first render, 75 nodes; update 0.2 ms |
+| First render | **1.0 ms** | the gallery demo's data, 75 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of reviews replaced |
+| First on the page | 10 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.1 ms | reviews: first render, 75 nodes; update 0.1 ms |
+| 1,000 items | 0.9 ms | reviews: first render, 75 nodes; update 0.1 ms |
 
 What it renders doesn't grow with reviews (tested to 1,000 items).
 

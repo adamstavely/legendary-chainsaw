@@ -49,7 +49,7 @@ describe("tc-validity-badge – badge", () => {
   test("the host is the root; the band, the age and its words", async () => {
     const el = await fixture<TcValidityBadge>(html`<tc-validity-badge lang="en" .now=${NOW} .observed=${ago(250)}></tc-validity-badge>`);
     expect(el.dataset.ui).toBe("vb");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.currentBand).toBe("aging");
     expect(el.querySelector(".ui-vb__mark")!.getAttribute("data-band")).toBe("aging");
     expect(text(el.querySelector(".ui-vb__text"))).toBe("Aging·8 mo. ago");
@@ -122,9 +122,9 @@ describe("tc-validity-badge – badge", () => {
     expect(el.querySelector(".ui-vb__age")).toBeNull();
   });
 
-  test("clean: the look reaches the mark", async () => {
-    const el = await fixture<TcValidityBadge>(html`<tc-validity-badge look="clean" band="good"></tc-validity-badge>`);
-    expect(el.dataset.look).toBe("clean");
+  test("the mark is 18px", async () => {
+    const el = await fixture<TcValidityBadge>(html`<tc-validity-badge band="good"></tc-validity-badge>`);
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector<HTMLElement>(".ui-vb__mark")!.offsetWidth).toBe(18);
   });
 });
@@ -262,18 +262,16 @@ describe("tc-validity-badge – React", () => {
 });
 
 for (const theme of ["light", "dark"] as const) {
-  test(`axe: no violations in either look (${theme})`, async () => {
+  test(`axe: no violations (${theme})`, async () => {
     const wrap = await fixture(html`<div data-tc-theme=${theme} style="background: ${theme === "dark" ? "#0e0e10" : "#fff"}; padding: 8px">
-      ${(["standard", "clean"] as const).map(
-        (look) => html`<div>
-          <tc-validity-badge look=${look} .now=${NOW} .observed=${ago(3)}></tc-validity-badge>
-          <tc-validity-badge look=${look} .now=${NOW} .observed=${ago(60)} contested></tc-validity-badge>
-          <tc-validity-badge look=${look} .now=${NOW} .observed=${ago(200)}></tc-validity-badge>
-          <tc-validity-badge look=${look} .now=${NOW} .observed=${ago(900)} superseded></tc-validity-badge>
-          <tc-validity-badge look=${look} compact band="stale"></tc-validity-badge>
-          <tc-validity-badge look=${look} mode="strip" .now=${NOW} .items=${ITEMS}></tc-validity-badge>
-        </div>`,
-      )}
+      <div>
+          <tc-validity-badge .now=${NOW} .observed=${ago(3)}></tc-validity-badge>
+          <tc-validity-badge .now=${NOW} .observed=${ago(60)} contested></tc-validity-badge>
+          <tc-validity-badge .now=${NOW} .observed=${ago(200)}></tc-validity-badge>
+          <tc-validity-badge .now=${NOW} .observed=${ago(900)} superseded></tc-validity-badge>
+          <tc-validity-badge compact band="stale"></tc-validity-badge>
+          <tc-validity-badge mode="strip" .now=${NOW} .items=${ITEMS}></tc-validity-badge>
+        </div>
     </div>`);
     wrap.querySelector<HTMLElement>(".ui-vb__seg")!.focus();
     await settle();
@@ -357,15 +355,13 @@ describe("tc-validity-badge – changed since used", () => {
   });
 
   for (const theme of ["light", "dark"] as const)
-    test(`axe: changed passes in both looks (${theme})`, async () => {
+    test(`axe: changed passes (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="background: ${theme === "dark" ? "#0e0e10" : "#fff"}; padding: 8px">
-        ${(["standard", "clean"] as const).map(
-          (look) => html`<div>
-            <tc-validity-badge look=${look} .now=${NOW} .observed=${ago(12)} changed></tc-validity-badge>
-            <tc-validity-badge look=${look} .now=${NOW} .observed=${ago(200)} contested changed></tc-validity-badge>
-            <tc-validity-badge look=${look} mode="strip" .now=${NOW} .items=${[{ observed: ago(12), changed: true }]}></tc-validity-badge>
-          </div>`,
-        )}
+        <div>
+            <tc-validity-badge .now=${NOW} .observed=${ago(12)} changed></tc-validity-badge>
+            <tc-validity-badge .now=${NOW} .observed=${ago(200)} contested changed></tc-validity-badge>
+            <tc-validity-badge mode="strip" .now=${NOW} .items=${[{ observed: ago(12), changed: true }]}></tc-validity-badge>
+          </div>
       </div>`);
       await settle();
       await Promise.all(document.getAnimations().map((x) => (x.finish(), x.finished)));

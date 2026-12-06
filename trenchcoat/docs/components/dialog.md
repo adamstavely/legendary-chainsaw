@@ -9,7 +9,7 @@
 A native modal with interactive content and restored focus
 
 - **Element:** `<tc-dialog>`
-- **Size:** 9.1 KB gzip · 32.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.7 KB gzip · 30.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -54,11 +54,10 @@ The content and the actions are the app's: the dialog's own control styles stay 
 4. **Close** `.tc-dialog-footer > button` – the built-in button that closes the dialog
 5. **Actions** `.tc-dialog-actions` – the app's buttons, after Close
 
-## Looks
+## Appearance
 
-Standard and Clean share the same white card on a dimmed page, with a hairline above the footer. The look reaches
-the controls inside: a hosted `tc-button` follows its own look, and the built-in Close button uses the look's
-secondary or primary recipe.
+A white card on a dimmed page, with a hairline above the footer. The design reaches the controls inside: a hosted
+`tc-button` keeps its own styling, and the built-in Close button uses the secondary or primary button recipe.
 
 `size` sets how wide the panel may grow: `sm` (480px), `md` (640px, the default), `lg` (880px) or `xl` (1120px),
 never past 90% of the window. `sm` and `md` fit their content up to that width; `lg` and `xl` always take it, for
@@ -204,7 +203,6 @@ export class DialogExample {
 | `actions` | – | `unknown` | `undefined` | The app's actions for the footer (a template or DOM node, e.g. tc-buttons); they sit after the Close button. |
 | `closeButton` | `close-button` | `DialogCloseButton` | `"auto"` | The built-in Close button: "auto" (primary alone, secondary beside actions), "primary", "secondary" or "hidden". Escape still closes when hidden. |
 | `closeLabel` | `close-label` | `string` | `"Close"` | The built-in button's text, e.g. "Cancel" beside a primary action. |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -403,7 +401,7 @@ through `aria-describedby` when there is one. Close is a button named by `close-
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -449,17 +447,16 @@ through `aria-describedby` when there is one. Close is a button named by `close-
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This component alone** | 7.6 KB | 3.2 KB |
-| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/settings` · Shared Trenchcoat code | 14.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| Lit · the library every element is built on, the parts it uses | 15.4 KB | – |
+| `internal/settings` · Shared Trenchcoat code | 14.4 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/modal` · Shared Trenchcoat code | 1.5 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **32.0 KB** | **9.1 KB** |
-| With Lit – the first component on a page | 51.7 KB | 15.4 KB |
+| **Added to a page that already has Lit** | **30.4 KB** | **8.7 KB** |
+| With Lit – the first component on a page | 46.7 KB | 14.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -467,9 +464,9 @@ through `aria-describedby` when there is one. Close is a button named by `close-
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.3 ms** | the gallery demo's data, 9 DOM nodes – to layout, median of 7 |
+| First render | **0.1 ms** | the gallery demo's data, 9 DOM nodes – to layout, median of 7 |
 | Typical update | **0.1 ms** | re-render with the same data |
-| First on the page | 2.2 ms | default properties; includes adding its CSS to the document |
+| First on the page | 2.0 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

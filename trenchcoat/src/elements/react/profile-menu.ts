@@ -33,7 +33,7 @@ export function ProfileMenu({ avatar, items, ...props }: ProfileMenuProps) {
   return h(React.Fragment, null, stage, h(RawProfileMenu, { ...props, items: elItems, avatar: isNode(avatar) ? els.avatar : (avatar as Element | undefined) }));
 }
 
-/* The menu's icons, as React components – the stroke follows the menu's look through --tc-profile-menu-icon-stroke */
+/* The menu's icons, as React components – the stroke comes from --tc-profile-menu-icon-stroke */
 const Svg = ({ children }: { children: React.ReactNode }) =>
   h(
     "svg",

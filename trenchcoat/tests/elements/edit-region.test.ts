@@ -1,7 +1,7 @@
 /*
- * <tc-edit-region> in real browsers: structure in both looks, brushing and erasing with pointer events, the coverage
+ * <tc-edit-region> in real browsers: structure, brushing and erasing with pointer events, the coverage
  * line, undo / redo / clear from buttons and keys, the keyboard box, the cancelable change events, Generate with its
- * checks and the PNG mask, busy, a narrow width, the React wrapper (undo in controlled use) and axe in both looks and
+ * checks and the PNG mask, busy, a narrow width, the React wrapper (undo in controlled use) and axe and
  * both themes.
  */
 import { html } from "lit";
@@ -25,9 +25,9 @@ const status = (el: Element) => el.querySelector(".ui-edr__status")!.textContent
 const live = (el: Element) => el.querySelector('[role="status"]')!.textContent!.trim();
 const btn = (el: Element, cls: string) => el.querySelector<HTMLButtonElement>(`.ui-edr__${cls}`)!;
 const radio = (el: Element, tool: string) => el.querySelector<HTMLInputElement>(`.ui-edr__tool-input[value="${tool}"]`)!;
-const make = (look: "standard" | "clean" = "standard", width = 520) =>
+const make = (width = 520) =>
   fixture<HTMLElement>(html`<div style=${`width: ${width}px`}>
-    <tc-edit-region look=${look} heading="Edit page 4" src=${SRC} alt="Report page with a chart"></tc-edit-region>
+    <tc-edit-region heading="Edit page 4" src=${SRC} alt="Report page with a chart"></tc-edit-region>
   </div>`).then(async (wrap) => {
     const el = wrap.querySelector("tc-edit-region")!;
     await expect.poll(() => el.querySelector<HTMLImageElement>(".ui-edr__img")!.complete).toBe(true);
@@ -48,29 +48,27 @@ async function drag(el: TcEditRegion, path: [number, number][], pointerType = "m
 const key = (target: Element, k: string, init: KeyboardEventInit = {}) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true, ...init }));
 
 describe("tc-edit-region", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: header, tools as a radio group, the image, the status line and Generate`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("edr");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector("h3")!.textContent).toBe("Edit page 4");
-      expect(el.querySelector(".ui-edr__toolset legend")!.textContent).toBe("Tool");
-      expect([...el.querySelectorAll(".ui-edr__tool")].map((t) => t.textContent!.trim())).toEqual(["Brush", "Erase", "Box"]);
-      expect(radio(el, "brush").checked).toBe(true);
-      expect(el.querySelector<HTMLImageElement>(".ui-edr__img")!.alt).toBe("Report page with a chart");
-      expect(status(el)).toBe("Nothing selected yet");
-      expect(btn(el, "undo").disabled).toBe(true);
-      expect(btn(el, "clear").disabled).toBe(true);
-      expect(btn(el, "generate").textContent!.trim()).toBe("Generate");
-      expect(btn(el, "generate").getAttribute("aria-describedby")).toBe(el.querySelector(".ui-edr__status")!.id);
-      expect(el.querySelector(".ui-edr__size-input")!.getAttribute("aria-valuetext")).toBe("32 px");
-      // The stage keeps the image's own shape (400 × 300)
-      await expect.poll(() => {
-        const r = el.querySelector(".ui-edr__stage")!.getBoundingClientRect();
-        return Math.round((r.width / r.height) * 100) / 100;
-      }).toBe(1.33);
-    });
-  }
+  test(`header, tools as a radio group, the image, the status line and Generate`, async () => {
+    const el = await make();
+    expect(el.dataset.ui).toBe("edr");
+    expect(el.dataset.tc).toBe("");
+    expect(el.querySelector("h3")!.textContent).toBe("Edit page 4");
+    expect(el.querySelector(".ui-edr__toolset legend")!.textContent).toBe("Tool");
+    expect([...el.querySelectorAll(".ui-edr__tool")].map((t) => t.textContent!.trim())).toEqual(["Brush", "Erase", "Box"]);
+    expect(radio(el, "brush").checked).toBe(true);
+    expect(el.querySelector<HTMLImageElement>(".ui-edr__img")!.alt).toBe("Report page with a chart");
+    expect(status(el)).toBe("Nothing selected yet");
+    expect(btn(el, "undo").disabled).toBe(true);
+    expect(btn(el, "clear").disabled).toBe(true);
+    expect(btn(el, "generate").textContent!.trim()).toBe("Generate");
+    expect(btn(el, "generate").getAttribute("aria-describedby")).toBe(el.querySelector(".ui-edr__status")!.id);
+    expect(el.querySelector(".ui-edr__size-input")!.getAttribute("aria-valuetext")).toBe("32 px");
+    // The stage keeps the image's own shape (400 × 300)
+    await expect.poll(() => {
+      const r = el.querySelector(".ui-edr__stage")!.getBoundingClientRect();
+      return Math.round((r.width / r.height) * 100) / 100;
+    }).toBe(1.33);
+  });
 
   test("measureMask: coverage and bounds of boxes, with erasures cut out", () => {
     const m = measureMask([BOX], 1);
@@ -339,11 +337,11 @@ describe("tc-edit-region", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, idle, with the box tool and busy`, async () => {
+    test(`axe (${theme}): no violations, idle, with the box tool and busy`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base); width: 560px">
         <tc-edit-region heading="Edit page 4" src=${SRC} alt="Report page" .mask=${[BOX]} instruction="Replace the chart"></tc-edit-region>
-        <tc-edit-region look="clean" heading="Edit page 5" src=${SRC} alt="Report page" tool="box"></tc-edit-region>
-        <tc-edit-region look="clean" heading="Edit page 6" src=${SRC} alt="Report page" .mask=${[BOX]} busy></tc-edit-region>
+        <tc-edit-region heading="Edit page 5" src=${SRC} alt="Report page" tool="box"></tc-edit-region>
+        <tc-edit-region heading="Edit page 6" src=${SRC} alt="Report page" .mask=${[BOX]} busy></tc-edit-region>
       </div>`);
       await settle();
       wrap.querySelectorAll("tc-edit-region")[0].querySelector<HTMLButtonElement>(".ui-edr__generate")!.click();

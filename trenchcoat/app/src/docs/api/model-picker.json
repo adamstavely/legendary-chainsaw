@@ -68,14 +68,6 @@
      "default": "\"bottom\"",
      "description": "Whether the menu opens below or above the trigger – above suits a composer at the bottom of the screen",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -153,10 +145,8 @@
     "--tc-font-size-2xs",
     "--tc-font-size-md",
     "--tc-font-size-sm",
-    "--tc-font-size-xs",
     "--tc-font-weight-medium",
     "--tc-font-weight-regular",
-    "--tc-font-weight-strong",
     "--tc-hairline",
     "--tc-icon-muted",
     "--tc-kbd-bg",
@@ -180,12 +170,6 @@
     "--tc-menu-radius",
     "--tc-menu-shadow",
     "--tc-radius-2xs",
-    "--tc-radius-sm",
-    "--tc-seg-pad",
-    "--tc-seg-thumb-bg",
-    "--tc-seg-thumb-shadow",
-    "--tc-seg-track-bg",
-    "--tc-seg-track-radius",
     "--tc-shadow-control",
     "--tc-shadow-raised",
     "--tc-space-0-5",
@@ -195,8 +179,6 @@
     "--tc-space-2-5",
     "--tc-space-3",
     "--tc-surface-control",
-    "--tc-surface-raised",
-    "--tc-surface-tray",
     "--tc-switch-h",
     "--tc-switch-knob",
     "--tc-switch-knob-bg",
@@ -209,8 +191,6 @@
     "--tc-text-primary",
     "--tc-text-secondary",
     "--tc-text-strong",
-    "--tc-tray-inset",
-    "--tc-tray-radius",
     "--tc-z-dropdown"
    ]
   }
@@ -643,7 +623,7 @@
   "windowed": false
  },
  "size": {
-  "min": 48871,
-  "gzip": 12506
+  "min": 39346,
+  "gzip": 11353
  }
 }

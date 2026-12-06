@@ -36,14 +36,6 @@
      "default": "\"height\"",
      "description": "Which sides glide to the new size; \"both\" sizes the box to its content",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [],
@@ -53,17 +45,11 @@
    "cssProperties": [
     {
      "name": "--tc-blur-crossfade-duration",
-     "value": "420ms",
-     "looks": [
-      "both"
-     ]
+     "value": "420ms"
     },
     {
      "name": "--tc-blur-crossfade-blur",
-     "value": "10px",
-     "looks": [
-      "both"
-     ]
+     "value": "10px"
     }
    ],
    "tokens": [
@@ -434,7 +420,7 @@
   "windowed": false
  },
  "size": {
-  "min": 16932,
-  "gzip": 6063
+  "min": 15437,
+  "gzip": 5641
  }
 }

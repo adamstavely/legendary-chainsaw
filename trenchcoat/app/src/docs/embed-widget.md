@@ -41,11 +41,10 @@ dark or light, whichever reads better.
 8. **Message field** `.ui-emw__compose` – the text field `.ui-emw__field` and Send `.ui-emw__send`
 9. **Privacy line** `.ui-emw__privacy` – a short note and a link
 
-## Looks
+## Appearance
 
-Standard puts the header on a gray tray and the conversation on a white card inside it; Clean is one white card with
-a hairline under the header. Both take the site's accent for the launcher, the visitor's bubbles, the picture and
-Send. The panel's size can be set with `--tc-emw-w` (360px) and `--tc-emw-h` (520px), and the theme sets
+One white card with a hairline under the header. The launcher, the visitor's bubbles, the picture and Send take the
+site's accent. The panel's size can be set with `--tc-emw-w` (360px) and `--tc-emw-h` (520px), and the theme sets
 `--tc-emw-accent`, `--tc-emw-on-accent` and `--tc-emw-radius`. `floating` pins it to the window's corner, as on a real
 site; without it the widget sits in the page's flow, which suits previews and docs.
 

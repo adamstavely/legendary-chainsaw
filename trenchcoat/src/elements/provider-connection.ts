@@ -18,7 +18,7 @@ import { plural } from "./internal/util";
  *   · a check belongs to the config it tested: change the endpoint afterwards and the health reads "Not tested" again
  *   · a reference that looks like a pasted key ("sk-…", a long random string) is refused and never enters the value
  * The fields are native controls (select, inputs), so their keyboard is the browser's; Enter in the endpoint or the
- * deployment runs the test. Standard is a white card on a gray tray, the health in a tinted band; Clean is one white
+ * deployment runs the test. One white
  * card, the health a quiet row under a hairline, with thinner icons.
  *
  *   <tc-provider-connection .providers=${providers} .credentials=${refs} .value=${connection} .check=${check}></tc-provider-connection>
@@ -551,7 +551,7 @@ export class TcProviderConnection extends TcElement {
     </ol>`;
   }
 
-  private renderHealth(state: ProviderConnectionState, clean: boolean) {
+  private renderHealth(state: ProviderConnectionState) {
     const c = this.check;
     const meta = state !== "untested" && state !== "testing" && c ? [c.at !== undefined && c.at !== "" ? `Checked ${when(c.at)}` : "", c.latencyMs !== undefined ? `${Math.round(c.latencyMs)} ms` : ""].filter(Boolean) : [];
     const testing = state === "testing";
@@ -574,7 +574,7 @@ export class TcProviderConnection extends TcElement {
         >${open ? "Done" : "Edit"}</button>
         <button
           type="button"
-          class=${`ui-prv__btn ui-prv__test ${testing || clean || state === "healthy" ? "ui-prv__btn--secondary" : "ui-prv__btn--primary"}`}
+          class="ui-prv__btn ui-prv__test ui-prv__btn--secondary"
           ?disabled=${this.isDisabled}
           @click=${() => (testing ? this.cancel() : this.test())}
         >${testing ? "Cancel" : html`${activityIcon()}${state === "untested" || state === "healthy" ? this.testLabel : "Test again"}`}</button>
@@ -606,11 +606,10 @@ export class TcProviderConnection extends TcElement {
   }
 
   protected override render() {
-    const clean = this.resolvedLook === "clean";
     const state = this.health;
     const models = this.check?.models ?? [];
     const open = this.editorOpen;
-    // The header (.tc-head): on the tray in Standard, the card's first row in Clean
+    // The header (.tc-head): the card's first row
     const head = cardHead({
       icon: plugIcon,
       title: this.heading,
@@ -618,7 +617,7 @@ export class TcProviderConnection extends TcElement {
       aside: html`<span class="ui-prv__pill" data-tone=${TONE[state]}><span class="ui-prv__sr">Status: </span><span class="ui-prv__dot" aria-hidden="true"></span>${this.label(state)}</span>`,
     });
     const body = html`
-      ${clean ? head : nothing}
+      ${head}
       ${this.renderPath(state)}
       <div class="ui-prv__editor" id=${`${this.uid}-editor`} ?hidden=${!open} @keydown=${(e: KeyboardEvent) => {
         if (e.key === "Escape" && !this.testing && this.value.endpoint.trim()) {
@@ -633,10 +632,10 @@ export class TcProviderConnection extends TcElement {
             ${this.row("credential", "Credential", this.renderCredential(), `${this.uid}-credential`)}`
           : nothing}
       </div>
-      ${this.renderHealth(state, clean)} ${this.renderModels(state)}
+      ${this.renderHealth(state)} ${this.renderModels(state)}
     `;
     return html`<span class="ui-prv__sr" role="status">${this.announcement}</span>
-      ${clean ? nothing : head}<div class="ui-prv__card" @keydown=${this.onKey}>${body}</div>`;
+      <div class="ui-prv__card" @keydown=${this.onKey}>${body}</div>`;
   }
 
   static override css = /* css */ `
@@ -659,12 +658,9 @@ export class TcProviderConnection extends TcElement {
 :where([data-ui="prv"]) :is(p, ul, h4) { margin: 0; padding: 0; }
 :where([data-ui="prv"]) ul { list-style: none; }
 [data-ui="prv"] svg { display: block; flex: none; }
-/* Standard: a gray tray around a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="prv"] { padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); }
-:where([data-look="standard"], [data-look="standard"] *).ui-prv__card { display: flow-root; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-/* Clean: one white card with hairline shadows, thinner icons */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="prv"] { border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="prv"] svg[stroke-width]:where(:not(.tc-head__icon > svg)) { stroke-width: 1.5; }
+/* One white card with hairline shadows, thinner icons */
+[data-ui="prv"] { border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+[data-ui="prv"] svg[stroke-width]:where(:not(.tc-head__icon > svg)) { stroke-width: 1.5; }
 .ui-prv__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* ---------- Header ---------- */
@@ -675,14 +671,14 @@ export class TcProviderConnection extends TcElement {
 .ui-prv__pill[data-tone="success"] { background: var(--tc-status-success-bg); color: var(--tc-status-success-fg); }
 .ui-prv__pill[data-tone="warning"] { background: var(--tc-status-warning-bg); color: var(--tc-status-warning-fg); }
 .ui-prv__pill[data-tone="danger"] { background: var(--tc-status-danger-bg); color: var(--tc-status-danger-fg); }
-/* Clean: the pill is a dot and a word, no fill */
-:where([data-look="clean"], [data-look="clean"] *).ui-prv__pill { padding: 0; background: none !important; }
+/* The pill is a dot and a word, no fill */
+.ui-prv__pill { padding: 0; background: none !important; }
 .ui-prv__pill[data-tone="info"] .ui-prv__dot { animation: ui-prv-pulse var(--tc-duration-shimmer) var(--tc-ease-in-out) infinite; }
 
 /* ---------- Rows: a label column and the controls ---------- */
 .ui-prv__row { display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: start; gap: var(--tc-space-3); }
 .ui-prv__label { display: flex; align-items: center; min-height: var(--tc-field-h); color: var(--tc-text-secondary); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-normal); font-weight: var(--tc-font-weight-medium); }
-:where([data-look="clean"], [data-look="clean"] *).ui-prv__label { color: var(--tc-text-muted); }
+.ui-prv__label { color: var(--tc-text-muted); }
 .ui-prv__control { display: grid; gap: var(--tc-space-1-5); min-width: 0; }
 .ui-prv__input {
   width: 100%;
@@ -721,7 +717,7 @@ export class TcProviderConnection extends TcElement {
 
 /* ---------- The path: your app → endpoint → credential → model, each hop with its health ---------- */
 .ui-prv__path { display: flex; align-items: stretch; margin: 0; padding: var(--tc-space-4); list-style: none; }
-:where([data-look="clean"], [data-look="clean"] *).ui-prv__path { padding-top: var(--tc-space-1); }
+.ui-prv__path { padding-top: var(--tc-space-1); }
 .ui-prv__origin { display: flex; flex: none; flex-direction: column; align-items: center; justify-content: center; gap: var(--tc-space-1); color: var(--tc-text-muted); font-size: var(--tc-font-size-xs); white-space: nowrap; }
 .ui-prv__origin-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--tc-surface-raised); box-shadow: inset 0 0 0 2px var(--tc-icon-muted); }
 .ui-prv__hop { display: flex; flex: 1 1 0; align-items: stretch; min-width: 0; }
@@ -736,7 +732,7 @@ export class TcProviderConnection extends TcElement {
 .ui-prv__latency { position: absolute; bottom: var(--tc-space-1-5); left: 50%; transform: translateX(-50%); color: var(--tc-text-muted); font-size: var(--tc-font-size-2xs); white-space: nowrap; font-variant-numeric: tabular-nums; }
 /* A hop is a button: it opens the fields at that hop */
 .ui-prv__node { display: grid; flex: 1; align-content: start; gap: var(--tc-space-0-5); min-width: 0; margin: 0; padding: var(--tc-space-2) var(--tc-space-2-5); border: 0; border-radius: var(--tc-radius-lg); background: var(--tc-fill-subtle); color: inherit; font: inherit; text-align: left; cursor: pointer; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="clean"], [data-look="clean"] *).ui-prv__node { border-radius: var(--tc-radius-md); background: none; box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
+.ui-prv__node { border-radius: var(--tc-radius-md); background: none; box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
 .ui-prv__node:hover:not(:disabled) { background: var(--tc-fill-hover); }
 .ui-prv__node:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-prv__node:disabled { cursor: not-allowed; opacity: 0.55; }
@@ -745,7 +741,6 @@ export class TcProviderConnection extends TcElement {
 .ui-prv__hop[data-tone="warning"] .ui-prv__node { background: var(--tc-status-warning-bg); box-shadow: inset 0 0 0 1px var(--tc-status-warning-border); }
 .ui-prv__node-kind { overflow: hidden; color: var(--tc-text-muted); font-size: var(--tc-font-size-xs); line-height: var(--tc-line-height-tight); text-overflow: ellipsis; white-space: nowrap; }
 .ui-prv__node-value { overflow: hidden; color: var(--tc-text-primary); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); text-overflow: ellipsis; white-space: nowrap; }
-:where([data-look="standard"], [data-look="standard"] *).ui-prv__node-value { font-weight: var(--tc-font-weight-medium); }
 .ui-prv__node-value--mono { font-family: var(--tc-font-mono); font-weight: var(--tc-font-weight-regular) !important; }
 .ui-prv__node-sub { overflow: hidden; color: var(--tc-text-muted); font-family: var(--tc-font-mono); font-size: var(--tc-font-size-xs); text-overflow: ellipsis; white-space: nowrap; }
 .ui-prv__node-state { display: flex; align-items: center; gap: var(--tc-space-1); margin-top: var(--tc-space-0-5); color: var(--tc-text-muted); font-size: var(--tc-font-size-xs); line-height: var(--tc-line-height-tight); }
@@ -763,14 +758,12 @@ export class TcProviderConnection extends TcElement {
 /* ---------- The fields, while editing ---------- */
 .ui-prv__editor { display: grid; gap: var(--tc-space-3); margin: 0 var(--tc-space-4) var(--tc-space-4); padding: var(--tc-space-3); border-radius: var(--tc-radius-lg); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); animation: ui-prv-in var(--tc-duration-moderate) var(--tc-ease-move) both; }
 .ui-prv__editor[hidden] { display: none; }
-:where([data-look="clean"], [data-look="clean"] *).ui-prv__editor { margin: 0; padding: var(--tc-space-3-5) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); border-radius: 0; box-shadow: none; }
+.ui-prv__editor { margin: 0; padding: var(--tc-space-3-5) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); border-radius: 0; box-shadow: none; }
 
 /* ---------- Health: what the last test found, and the test ---------- */
 .ui-prv__health { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: var(--tc-space-3); }
-:where([data-look="standard"], [data-look="standard"] *).ui-prv__health { margin: 0 var(--tc-space-3) var(--tc-space-3); padding: var(--tc-space-3); border-radius: var(--tc-radius-lg); background: var(--tc-fill-subtle); }
-:where([data-look="clean"], [data-look="clean"] *).ui-prv__health { padding: var(--tc-space-3-5) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-prv__health { padding: var(--tc-space-3-5) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-prv__health-icon { display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--tc-radius-md); color: var(--tc-icon-muted); }
-:where([data-look="standard"], [data-look="standard"] *).ui-prv__health-icon { background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); }
 .ui-prv__health[data-tone="info"] .ui-prv__health-icon { color: var(--tc-status-info-fg); }
 .ui-prv__health[data-tone="success"] .ui-prv__health-icon { color: var(--tc-status-success-fg); }
 .ui-prv__health[data-tone="warning"] .ui-prv__health-icon { color: var(--tc-status-warning-fg); }
@@ -778,7 +771,6 @@ export class TcProviderConnection extends TcElement {
 .ui-prv__spin { transform-origin: 12px 12px; animation: ui-prv-spin var(--tc-duration-slowest) linear infinite; }
 .ui-prv__health-text { display: grid; gap: var(--tc-space-0-5); min-width: 0; padding-top: var(--tc-space-0-5); }
 .ui-prv__health-title { color: var(--tc-text-primary); line-height: var(--tc-line-height-snug); }
-:where([data-look="standard"], [data-look="standard"] *).ui-prv__health-title { font-weight: var(--tc-font-weight-medium); }
 .ui-prv__health-detail { color: var(--tc-text-secondary); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); overflow-wrap: anywhere; }
 .ui-prv__meta { color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); font-variant-numeric: tabular-nums; }
 .ui-prv__actions { display: flex; align-items: center; gap: var(--tc-space-1-5); }
@@ -788,8 +780,6 @@ export class TcProviderConnection extends TcElement {
 .ui-prv__btn:active:not(:disabled) { transform: scale(0.98); }
 .ui-prv__btn:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-prv__btn:disabled { cursor: not-allowed; opacity: 0.55; }
-.ui-prv__btn--primary { background: var(--tc-action-primary-bg); box-shadow: var(--tc-action-primary-shadow); color: var(--tc-action-primary-fg); }
-.ui-prv__btn--primary:hover:not(:disabled) { background: var(--tc-action-primary-bg-hover); }
 .ui-prv__btn--secondary { background: var(--tc-action-secondary-bg); box-shadow: var(--tc-action-secondary-shadow); color: var(--tc-action-secondary-fg); }
 .ui-prv__btn--secondary:hover:not(:disabled) { box-shadow: var(--tc-action-secondary-shadow-hover); }
 .ui-prv__btn--ghost { color: var(--tc-action-ghost-fg); }
@@ -797,13 +787,12 @@ export class TcProviderConnection extends TcElement {
 
 /* ---------- Models the endpoint reports, as chips ---------- */
 .ui-prv__models { display: grid; gap: var(--tc-space-2); padding: var(--tc-space-3) var(--tc-space-4) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); transition: opacity var(--tc-duration-base) var(--tc-ease-standard); }
-:where([data-look="standard"], [data-look="standard"] *).ui-prv__models { border-top: 0; padding-top: 0; }
 .ui-prv__models[data-dim] { opacity: 0.5; }
 .ui-prv__models-head { display: flex; align-items: center; gap: var(--tc-space-1-5); color: var(--tc-caption-color); font-size: var(--tc-caption-font-size); font-weight: var(--tc-caption-font-weight); line-height: var(--tc-caption-line-height); letter-spacing: var(--tc-caption-tracking); text-transform: var(--tc-caption-transform); }
 .ui-prv__count { display: grid; place-items: center; min-width: 18px; height: 18px; padding: 0 var(--tc-space-1); border-radius: var(--tc-radius-badge); background: var(--tc-fill-default); font-size: var(--tc-font-size-xs); color: var(--tc-text-muted); font-variant-numeric: tabular-nums; letter-spacing: var(--tc-tracking-normal); }
 .ui-prv__chips { display: flex; flex-wrap: wrap; gap: var(--tc-space-1-5); max-height: 9rem; overflow: auto; }
 .ui-prv__chip { display: inline-flex; align-items: baseline; gap: var(--tc-space-1-5); max-width: 100%; padding: var(--tc-space-1) var(--tc-space-2-5); border-radius: var(--tc-pill-radius); background: var(--tc-fill-default); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); }
-:where([data-look="clean"], [data-look="clean"] *).ui-prv__chip { background: none; box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
+.ui-prv__chip { background: none; box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
 .ui-prv__chip-label { color: var(--tc-text-primary); white-space: nowrap; }
 .ui-prv__chip-id { overflow: hidden; color: var(--tc-text-secondary); font-family: var(--tc-font-mono); font-size: var(--tc-font-size-xs); text-overflow: ellipsis; white-space: nowrap; }
 .ui-prv__chip-note { color: var(--tc-status-success-fg); font-size: var(--tc-font-size-xs); white-space: nowrap; }
@@ -832,7 +821,7 @@ export class TcProviderConnection extends TcElement {
   .ui-prv__actions { grid-column: 1 / -1; justify-content: flex-end; }
   .ui-prv__test { flex: 1; }
   .ui-prv__models { padding-left: var(--tc-space-3); padding-right: var(--tc-space-3); }
-  :where([data-look="clean"], [data-look="clean"] *).ui-prv__health, :where([data-look="clean"], [data-look="clean"] *).ui-prv__editor { padding-left: var(--tc-space-3); padding-right: var(--tc-space-3); }
+  .ui-prv__health, .ui-prv__editor { padding-left: var(--tc-space-3); padding-right: var(--tc-space-3); }
   .ui-prv__select { max-width: none; }
 }
 @media (pointer: coarse) {

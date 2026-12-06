@@ -17,7 +17,7 @@ import "./tool-call-card";
  *   · the page answers: Send fires a cancelable tc-send ({ text, variables }) and the page appends the turns – the
  *     person's and then the agent's, streamed – to `turns`; `streaming` marks the log busy and holds Send back
  *   · Enter sends, Shift+Enter starts a new line
- * Standard: the header and badge on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-test-run-panel version="v14" .turns=${turns} @tc-send=${ask}></tc-test-run-panel>
  */
@@ -280,7 +280,6 @@ export class TcTestRunPanel extends TcElement {
         ? html`<div class="ui-trp__tools">
             ${t.tools.map(
               (c) => html`<tc-tool-call-card
-                look=${this.resolvedLook}
                 name=${c.name}
                 status=${c.status ?? "success"}
                 .summary=${c.summary}
@@ -421,20 +420,20 @@ export class TcTestRunPanel extends TcElement {
   -webkit-font-smoothing: antialiased;
   container: ui-trp / inline-size;
 }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="trp"] { padding: 0; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+[data-ui="trp"] { padding: 0; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
 [data-ui="trp"] *, [data-ui="trp"] *::before, [data-ui="trp"] *::after { box-sizing: border-box; }
 [data-ui="trp"] :is(ol, ul, p) { margin: 0; padding: 0; }
 :where([data-ui="trp"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 [data-ui="trp"] :is(button, .ui-trp__log):focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 [data-ui="trp"] button:disabled { cursor: default; color: var(--tc-text-disabled); }
 .ui-trp__glyph { width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *) .ui-trp__glyph { stroke-width: 1.6; }
+.ui-trp__glyph { stroke-width: 1.6; }
 /* ----- The badge: which version answers ----- */
 .ui-trp__badge { flex: none; display: inline-flex; align-items: center; height: 20px; padding: 0 var(--tc-space-2); border-radius: var(--tc-radius-badge); background: var(--tc-status-warning-bg); color: var(--tc-status-warning-fg); font-size: var(--tc-font-size-xs); font-weight: var(--tc-font-weight-medium); white-space: nowrap; }
 .ui-trp__badge[data-target="live"] { background: var(--tc-status-success-bg); color: var(--tc-status-success-fg); }
 /* ----- The card ----- */
 .ui-trp__card { display: flex; flex-direction: column; overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-trp__card { border-top: var(--tc-hairline) solid var(--tc-divider); border-radius: 0 0 var(--tc-card-radius) var(--tc-card-radius); background: none; box-shadow: none; }
+.ui-trp__card { border-top: var(--tc-hairline) solid var(--tc-divider); border-radius: 0 0 var(--tc-card-radius) var(--tc-card-radius); background: none; box-shadow: none; }
 /* ----- Variables ----- */
 .ui-trp__vars { padding: var(--tc-space-2) var(--tc-space-3); border-bottom: var(--tc-hairline) solid var(--tc-divider); }
 .ui-trp__vars-head { display: flex; align-items: center; gap: var(--tc-space-2); min-width: 0; }

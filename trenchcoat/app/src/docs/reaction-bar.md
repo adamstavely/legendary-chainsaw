@@ -30,12 +30,10 @@ social apps do it (“1.3K”, “12K”, “1.2M”), so the bar stays compact 
 3. **Count** `.ui-rb__btn[data-kind="repost"] .ui-rb__count` – the shortened count, gliding to its new width
 4. **Digit** `.ui-rb__btn[data-kind="like"] .ui-rb__digit` – each character of the count, rolling in on change
 
-## Looks
+## Appearance
 
-Standard is a raised pill on the overlay surface with 22 px icons; a taken action takes its own colour – pink for
-like, blue for comment, violet for repost – and its icon fills and gets a heavier line. Clean is a row of quiet
-chips with a hairline edge and 16 px icons; a taken action gets a light blue tint and a blue hairline. On touch
-screens Clean's chips grow to 36 px high.
+A row of quiet chips with a hairline edge and 16 px icons; a taken action gets a light blue tint and a blue hairline.
+On touch screens the chips grow to 36 px high.
 
 ## Keyboard
 

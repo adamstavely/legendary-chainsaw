@@ -31,11 +31,10 @@ often; `draft-query` fills the query in from the search someone just ran.
 4. **Undo** `.ui-ssa__removed` – after a removal, until the next one
 5. **Add alert** `.ui-ssa__add` – a name, the search and how often
 
-## Looks
+## Appearance
 
-Standard puts the header on a gray tray above a white card; Clean is one white card. A paused or Off alert's name is
-quieter, with a Paused pill. The channels are pressed toggles. Add alert sits on a soft fill at the foot and stacks
-in a narrow column.
+One white card. A paused or Off alert's name is quieter, with a Paused pill. The channels are pressed toggles. Add
+alert sits on a soft fill at the foot and stacks in a narrow column.
 
 ## Keyboard
 

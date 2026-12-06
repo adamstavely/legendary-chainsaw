@@ -9,7 +9,7 @@
 The verification code field done right – a gliding focus ring, paste and SMS autofill, a calm shake on errors and a morph into Verified
 
 - **Element:** `<tc-otp-input>`
-- **Size:** 12.9 KB gzip · 48.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.7 KB gzip · 37.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -54,12 +54,10 @@ below. It is a form control: it submits the code under `name`, checks `required`
 3. **Separator** `.ui-otp__sep` – the small dash between groups, with `separator`
 4. **Resend** `.ui-otp__resend` – the countdown, then “Resend code”, with `resendable`
 
-## Looks
+## Appearance
 
-Standard draws gray boxes that turn white as they fill, with a dark ink ring and a soft halo around the active box,
-and an underlined text link for “Resend code”. Clean draws white boxes with the field edge, a thin blue outline that
-glides between them, and a tab-style “Resend code” button. Both shake on an error and fold into the same success
-pill.
+White boxes with the field edge, a thin blue outline that glides between them, and a tab-style “Resend code” button.
+The boxes shake on an error and fold into a success pill.
 
 ## Usage
 
@@ -194,7 +192,6 @@ export class OtpInputExample {
 | `autoFocus` | `auto-focus` | `boolean` | `false` | Focus the input when the field first renders |
 | `label` | `label` | `string` | `"Verification code"` | Accessible name of the field (used when there's no `labelledBy` and no page &lt;label for>) |
 | `labelledBy` | `labelled-by` | `string` | `""` | Id of a visible label (a heading or &lt;label>) that names the field – preferred over `label` (WCAG 2.5.3, 3.3.2) |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -213,14 +210,14 @@ export class OtpInputExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-otp-input-box-size` | `40px` | standard, clean |
-| `--tc-otp-input-gap` | `8px` | standard, clean |
+| Custom property | Value |
+| --- | --- |
+| `--tc-otp-input-box-size` | `40px` |
+| `--tc-otp-input-gap` | `8px` |
 
-#### Design tokens it reads (55)
+#### Design tokens it reads (47)
 
-`--tc-accent`, `--tc-accent-text`, `--tc-border-default`, `--tc-border-strong`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-quick`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-duration-slowest`, `--tc-ease-in-out`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-shadow`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xl`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-line-height-loose`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-radius-2xs`, `--tc-radius-full`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-shadow-raised`, `--tc-shimmer`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-status-danger-bg`, `--tc-status-danger-border`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-success-bg`, `--tc-status-success-solid`, `--tc-surface-raised`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`
+`--tc-accent`, `--tc-border-default`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-quick`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-duration-slowest`, `--tc-ease-in-out`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-shadow`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xl`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-line-height-loose`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-radius-2xs`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-shadow-raised`, `--tc-shimmer`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-success-bg`, `--tc-status-success-solid`, `--tc-surface-raised`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`
 
 ## Frameworks
 
@@ -465,7 +462,7 @@ after a resend and “You can resend the code now” when the countdown ends.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -508,23 +505,22 @@ after a resend and “You can resend the code now” when the countdown ends.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 39.5 KB | 10.3 KB |
-| Lit · the library every element is built on, the parts it uses | 20.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 29.7 KB | 9.5 KB |
+| Lit · the library every element is built on, the parts it uses | 17.1 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.9 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **48.6 KB** | **13.0 KB** |
-| With Lit – the first component on a page | 70.1 KB | 20.0 KB |
+| **Added to a page that already has Lit** | **37.3 KB** | **11.7 KB** |
+| With Lit – the first component on a page | 55.4 KB | 17.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -532,11 +528,11 @@ after a resend and “You can resend the code now” when the countdown ends.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.4 ms** | the gallery demo's data, 28 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | re-render with the same data |
-| First on the page | 10 ms | default properties; includes adding its CSS to the document |
+| First render | **1.0 ms** | the gallery demo's data, 28 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | re-render with the same data |
+| First on the page | 21 ms | default properties; includes adding its CSS to the document |
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (clean), 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

@@ -21,7 +21,7 @@ import { safeUrl } from "./internal/safe-url";
  *     words marked in its text, and Open source
  *   · All / Used / Not used narrows the list; long lists render only the rows near the scroll position (10,000
  *     chunks stay fast)
- * Standard is a gray tray with the inspector on a white card; Clean is one white card with hairline dividers. Wide,
+ * One white card with hairline dividers. Wide,
  * the open chunk sits beside the list; narrow, below it.
  *
  *   <tc-retrieval-inspector query="refund window" .chunks=${chunks} .misses=${misses} cutoff="0.5"></tc-retrieval-inspector>
@@ -299,7 +299,6 @@ export class TcRetrievalInspector extends TcElement {
     if (c.observed === undefined && !c.contested && !c.superseded) return nothing;
     return html`<tc-validity-badge
       class="ui-rti__fresh"
-      look=${this.resolvedLook}
       ?compact=${compact}
       .observed=${c.observed}
       .profile=${c.profile ?? this.profile}
@@ -427,7 +426,7 @@ export class TcRetrievalInspector extends TcElement {
       ["Missed", String(this.misses.length), this.misses.length ? "missed" : undefined],
     ];
     return html`
-      ${/* The header (.tc-head): on the tray in Standard, the card's first row in Clean */ cardHead({
+      ${/* The header (.tc-head): the card's first row */ cardHead({
         icon: mark,
         title: this.heading,
         id: titleId,
@@ -499,8 +498,8 @@ export class TcRetrievalInspector extends TcElement {
   -webkit-font-smoothing: antialiased;
   container: ui-rti / inline-size;
 }
-/* Clean: no tray – one white card with hairline dividers */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="rti"] {
+/* No tray – one white card with hairline dividers */
+[data-ui="rti"] {
   --tc-retrieval-inspector-row: 54px;
   padding: 0;
   border-radius: var(--tc-card-radius);
@@ -515,19 +514,19 @@ export class TcRetrievalInspector extends TcElement {
 [data-ui="rti"] :is(button, a):focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-rti__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ui-rti__glyph { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *) .ui-rti__glyph { stroke-width: 1.6; }
+.ui-rti__glyph { stroke-width: 1.6; }
 /* ----- The header: what was asked, under the title on one line ----- */
 .ui-rti__query { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 /* ----- The card: the numbers, the filter, the list ----- */
 .ui-rti__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rti__card { border-top: var(--tc-hairline) solid var(--tc-divider); border-radius: 0 0 var(--tc-card-radius) var(--tc-card-radius); background: none; box-shadow: none; }
+.ui-rti__card { border-top: var(--tc-hairline) solid var(--tc-divider); border-radius: 0 0 var(--tc-card-radius) var(--tc-card-radius); background: none; box-shadow: none; }
 .ui-rti__stats { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; padding: var(--tc-space-3) 0; border-bottom: var(--tc-hairline) solid var(--tc-divider); }
 .ui-rti__stat { display: grid; gap: var(--tc-space-0-5); min-width: 0; padding: 0 var(--tc-space-4); }
 .ui-rti__stat + .ui-rti__stat { border-left: var(--tc-hairline) solid var(--tc-divider); }
 .ui-rti__stat dt { overflow: hidden; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); white-space: nowrap; text-overflow: ellipsis; }
 .ui-rti__stat dd { font-size: var(--tc-font-size-xl); font-weight: var(--tc-font-weight-semibold); line-height: var(--tc-line-height-relaxed); color: var(--tc-text-primary); font-variant-numeric: tabular-nums; }
-:where([data-look="clean"], [data-look="clean"] *).ui-rti__stat dt { font-size: var(--tc-caption-font-size); font-weight: var(--tc-caption-font-weight); line-height: var(--tc-caption-line-height); letter-spacing: var(--tc-caption-tracking); text-transform: var(--tc-caption-transform); color: var(--tc-caption-color); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rti__stat dd { font-size: var(--tc-font-size-lg-plus); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-loose); }
+.ui-rti__stat dt { font-size: var(--tc-caption-font-size); font-weight: var(--tc-caption-font-weight); line-height: var(--tc-caption-line-height); letter-spacing: var(--tc-caption-tracking); text-transform: var(--tc-caption-transform); color: var(--tc-caption-color); }
+.ui-rti__stat dd { font-size: var(--tc-font-size-lg-plus); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-loose); }
 .ui-rti__stat[data-kind="missed"] dd { color: var(--tc-status-warning-fg); }
 .ui-rti__filters { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-2) var(--tc-space-3); padding: var(--tc-space-2-5) var(--tc-space-3); border-bottom: var(--tc-hairline) solid var(--tc-divider); }
 .ui-rti__show { display: flex; flex: none; padding: var(--tc-seg-pad); border-radius: var(--tc-seg-track-radius); background: var(--tc-seg-track-bg); }
@@ -558,7 +557,7 @@ export class TcRetrievalInspector extends TcElement {
 .ui-rti__score { display: inline-flex; align-items: center; justify-content: flex-end; gap: var(--tc-space-2); }
 .ui-rti__num { min-width: 32px; font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); text-align: right; font-variant-numeric: tabular-nums; }
 .ui-rti__row[data-below] .ui-rti__num { color: var(--tc-text-muted); }
-/* The score bar: trace-waterfall's bar look, the cutoff a short upright tick */
+/* The score bar: trace-waterfall's bar style, the cutoff a short upright tick */
 .ui-rti__bar { position: relative; width: var(--tc-retrieval-inspector-bar); height: 6px; border-radius: var(--tc-radius-full); background: var(--tc-fill-default); }
 .ui-rti__fill { position: absolute; top: 0; bottom: 0; left: 0; border-radius: inherit; background: var(--tc-retrieval-inspector-fill); }
 .ui-rti__row[data-below] .ui-rti__fill, .ui-rti__miss .ui-rti__fill { background: var(--tc-text-disabled); }
@@ -573,14 +572,14 @@ export class TcRetrievalInspector extends TcElement {
 .ui-rti__detail-head { display: flex; align-items: center; gap: var(--tc-space-2); min-width: 0; }
 .ui-rti__detail-rank { display: grid; flex: none; place-items: center; min-width: 22px; height: 22px; padding: 0 var(--tc-space-1); border-radius: var(--tc-avatar-radius-agent); background: var(--tc-fill-default); font-size: var(--tc-font-size-xs); font-weight: var(--tc-font-weight-semibold); color: var(--tc-text-secondary); font-variant-numeric: tabular-nums; }
 .ui-rti__detail-title { flex: 1; min-width: 0; font-size: var(--tc-font-size-md); font-weight: var(--tc-font-weight-semibold); line-height: var(--tc-line-height-snug); color: var(--tc-text-strong); overflow-wrap: anywhere; }
-:where([data-look="clean"], [data-look="clean"] *).ui-rti__detail-title { font-weight: var(--tc-font-weight-medium); }
+.ui-rti__detail-title { font-weight: var(--tc-font-weight-medium); }
 .ui-rti__close { display: grid; flex: none; place-items: center; width: var(--tc-control-h-sm); height: var(--tc-control-h-sm); margin: calc(-1 * var(--tc-space-1)) calc(-1 * var(--tc-space-1-5)) calc(-1 * var(--tc-space-1)) 0; border-radius: var(--tc-control-radius-sm); color: var(--tc-icon-muted); }
 [data-ui="rti"] .ui-rti__close:hover { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary); }
 .ui-rti__facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--tc-space-2) var(--tc-space-4); }
 .ui-rti__fact { display: grid; align-content: start; gap: var(--tc-space-0-5); min-width: 0; }
 .ui-rti__fact[data-wide] { grid-column: 1 / -1; }
 .ui-rti__fact dt { font-size: var(--tc-font-size-xs); color: var(--tc-text-muted); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-rti__fact[data-wide] { grid-column: 1 / -1; }
+.ui-rti__fact[data-wide] { grid-column: 1 / -1; }
 .ui-rti__fact dt { font-size: var(--tc-caption-font-size); font-weight: var(--tc-caption-font-weight); letter-spacing: var(--tc-caption-tracking); text-transform: var(--tc-caption-transform); color: var(--tc-caption-color); }
 .ui-rti__fact dd { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-1) var(--tc-space-1-5); font-size: var(--tc-font-size-sm); color: var(--tc-text-primary); }
 .ui-rti__fact .ui-rti__num { min-width: 0; text-align: left; }
@@ -600,7 +599,7 @@ export class TcRetrievalInspector extends TcElement {
 .ui-rti__misses-title .ui-rti__count { color: var(--tc-text-muted); }
 .ui-rti__miss-list { display: grid; gap: var(--tc-space-2); padding: 0; list-style: none; }
 .ui-rti__miss { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--tc-space-3); row-gap: var(--tc-space-0-5); padding: var(--tc-space-2) var(--tc-space-3); border-radius: var(--tc-radius-md); box-shadow: inset 0 0 0 1px var(--tc-status-warning-border); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rti__miss { box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-status-warning-border); }
+.ui-rti__miss { box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-status-warning-border); }
 .ui-rti__reason { grid-column: 1 / -1; font-size: var(--tc-font-size-sm); color: var(--tc-text-secondary); }
 .ui-rti__miss-text { grid-column: 1 / -1; overflow: hidden; font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); white-space: nowrap; text-overflow: ellipsis; }
 /* Wide: the open chunk beside the list */

@@ -30,7 +30,7 @@ import type { Accessor, Row, TooltipData } from "./internal/chart/types";
  *     raises it the bar grows into its new height
  *   · `sync` (on every chart): charts with the same name follow each other's pointer, matched by category
  *   · one tab stop: arrows move bar to bar, each read with its category, series and value
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-bar-chart heading="Reviews closed" .data=${[{ x: "Mon", y: 12 }, { x: "Tue", y: 18 }]}></tc-bar-chart>
  */

@@ -20,7 +20,7 @@ import type { Accessor, Row, TooltipData } from "./internal/chart/types";
  * on the right-hand axis. Too many periods for the width merge into fewer candles. Candles sweep in from left to right
  * when the chart comes on screen and glide when the data changes.
  *   · one tab stop: arrows move candle to candle, each read with its open, high, low and close
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-candlestick-chart heading="Freezer B temperature" unit=" °C" .data=${[{ date: "2026-10-01", open: -79.8, high: -78.9, low: -80.2, close: -79.4 }, …]}></tc-candlestick-chart>
  */

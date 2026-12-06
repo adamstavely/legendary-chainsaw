@@ -1,7 +1,7 @@
 /*
  * <tc-knowledge-source-manager> in real browsers: rows and states, the listbox keyboard, the open source and its
  * actions, remove with confirmation and focus, schedule changes, the attention filter, windowing, controlled use,
- * the React wrapper and axe in both looks and both themes.
+ * the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -27,8 +27,8 @@ const SOURCES: KnowledgeSource[] = [
   { id: "old", name: "Help centre (old)", kind: "site", state: "paused", docs: 1188, chunks: 17_904, duplicateOf: "help" },
 ];
 
-const mount = (look: "standard" | "clean" = "standard", sources = SOURCES) =>
-  fixture<TcKnowledgeSourceManager>(html`<tc-knowledge-source-manager look=${look} .sources=${sources} now=${NOW}></tc-knowledge-source-manager>`);
+const mount = (sources = SOURCES) =>
+  fixture<TcKnowledgeSourceManager>(html`<tc-knowledge-source-manager .sources=${sources} now=${NOW}></tc-knowledge-source-manager>`);
 const list = (el: Element) => el.querySelector<HTMLElement>(".ui-ksm__list")!;
 const rows = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-ksm__row")];
 const row = (el: Element, name: string) => rows(el).find((r) => r.querySelector(".ui-ksm__name")!.textContent === name)!;
@@ -37,34 +37,32 @@ const text = (n: Element | null) => n?.textContent?.replace(/\s+/g, " ").trim();
 const btn = (el: Element, cls: string) => el.querySelector<HTMLButtonElement>(`.ui-ksm__detail .ui-ksm__${cls}`)!;
 
 describe("tc-knowledge-source-manager", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the host, the header, and each row's state, counts, sync and warnings`, async () => {
-      const el = await mount(look);
-      expect(el.dataset.ui).toBe("ksm");
-      expect(el.dataset.look).toBe(look);
-      expect(text(el.querySelector(".tc-head__title"))).toBe("Knowledge sources");
-      expect(text(el.querySelector(".tc-head__sub"))).toBe("6 sources · 48k chunks · 2 indexing");
-      expect(el.querySelector(":scope > .tc-head + .ui-ksm__card")).toBeTruthy();
-      expect(el.querySelector(".tc-head__aside > .ui-ksm__add")).toBeTruthy();
-      expect(list(el).getAttribute("role")).toBe("listbox");
-      expect(document.getElementById(list(el).getAttribute("aria-labelledby")!)!.textContent).toBe("Knowledge sources");
-      const r = rows(el);
-      expect(r).toHaveLength(6);
-      expect(r[0].getAttribute("role")).toBe("option");
-      expect(r[0].getAttribute("aria-setsize")).toBe("6");
-      expect(text(r[0])).toBe("Help centre , Ready . 1,204 docs · 18k chunks · Synced 2h ago · Daily");
-      expect(text(r[1].querySelector(".ui-ksm__state"))).toBe("Indexing 42%");
-      expect(r[1].querySelector<HTMLElement>(".ui-ksm__bar > span")!.style.width).toBe("42%");
-      expect(text(r[2].querySelector(".ui-ksm__meta"))).toBe(". 312 docs");
-      expect(text(r[3].querySelector(".ui-ksm__meta"))).toBe(". 3 files have no text to index.");
-      expect(r[3].querySelector(".ui-ksm__meta")!.hasAttribute("data-failed")).toBe(true);
-      expect(text(r[4].querySelector(".ui-ksm__flag"))).toBe(", Stale");
-      // Over a month: the date
-      expect(text(r[4].querySelector(".ui-ksm__meta"))).toMatch(/Synced (?!.*ago)/);
-      expect(text(r[5].querySelector(".ui-ksm__flag"))).toBe(", Duplicate");
-      expect(text(r[5].querySelector(".ui-ksm__meta"))).toBe(". 1,188 docs · 18k chunks · Never synced");
-    });
-  }
+  test(`the host, the header, and each row's state, counts, sync and warnings`, async () => {
+    const el = await mount();
+    expect(el.dataset.ui).toBe("ksm");
+    expect(el.dataset.tc).toBe("");
+    expect(text(el.querySelector(".tc-head__title"))).toBe("Knowledge sources");
+    expect(text(el.querySelector(".tc-head__sub"))).toBe("6 sources · 48k chunks · 2 indexing");
+    expect(el.querySelector(":scope > .tc-head + .ui-ksm__card")).toBeTruthy();
+    expect(el.querySelector(".tc-head__aside > .ui-ksm__add")).toBeTruthy();
+    expect(list(el).getAttribute("role")).toBe("listbox");
+    expect(document.getElementById(list(el).getAttribute("aria-labelledby")!)!.textContent).toBe("Knowledge sources");
+    const r = rows(el);
+    expect(r).toHaveLength(6);
+    expect(r[0].getAttribute("role")).toBe("option");
+    expect(r[0].getAttribute("aria-setsize")).toBe("6");
+    expect(text(r[0])).toBe("Help centre , Ready . 1,204 docs · 18k chunks · Synced 2h ago · Daily");
+    expect(text(r[1].querySelector(".ui-ksm__state"))).toBe("Indexing 42%");
+    expect(r[1].querySelector<HTMLElement>(".ui-ksm__bar > span")!.style.width).toBe("42%");
+    expect(text(r[2].querySelector(".ui-ksm__meta"))).toBe(". 312 docs");
+    expect(text(r[3].querySelector(".ui-ksm__meta"))).toBe(". 3 files have no text to index.");
+    expect(r[3].querySelector(".ui-ksm__meta")!.hasAttribute("data-failed")).toBe(true);
+    expect(text(r[4].querySelector(".ui-ksm__flag"))).toBe(", Stale");
+    // Over a month: the date
+    expect(text(r[4].querySelector(".ui-ksm__meta"))).toMatch(/Synced (?!.*ago)/);
+    expect(text(r[5].querySelector(".ui-ksm__flag"))).toBe(", Duplicate");
+    expect(text(r[5].querySelector(".ui-ksm__meta"))).toBe(". 1,188 docs · 18k chunks · Never synced");
+  });
 
   test("the listbox: arrows, Home, End and Page keys move and pick (selection follows focus); Escape closes", async () => {
     const el = await mount();
@@ -184,7 +182,7 @@ describe("tc-knowledge-source-manager", () => {
   });
 
   test("Delete on the list asks to remove the active source; removing the last one focuses Add source", async () => {
-    const el = await mount("standard", [SOURCES[0]]);
+    const el = await mount([SOURCES[0]]);
     const l = list(el);
     l.focus();
     key(l, "ArrowDown");
@@ -281,7 +279,7 @@ describe("tc-knowledge-source-manager", () => {
 
   test("windowing: 5,000 sources render only the rows near view; the keyboard reaches the last", async () => {
     const many: KnowledgeSource[] = Array.from({ length: 5000 }, (_, i) => ({ id: `s${i}`, name: `Workspace ${i + 1}`, state: "ready", docs: i }));
-    const el = await mount("standard", many);
+    const el = await mount(many);
     expect(rows(el).length).toBeLessThan(120);
     const l = list(el);
     l.focus();
@@ -349,10 +347,10 @@ describe("tc-knowledge-source-manager", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, with a source open and a removal being confirmed`, async () => {
+    test(`axe (${theme}): no violations, with a source open and a removal being confirmed`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-knowledge-source-manager .sources=${SOURCES} now=${NOW} selected="pricing"></tc-knowledge-source-manager>
-        <tc-knowledge-source-manager look="clean" .sources=${SOURCES} now=${NOW} selected="old" show="attention"></tc-knowledge-source-manager>
+        <tc-knowledge-source-manager .sources=${SOURCES} now=${NOW} selected="old" show="attention"></tc-knowledge-source-manager>
       </div>`);
       const [, b] = wrap.querySelectorAll<TcKnowledgeSourceManager>("tc-knowledge-source-manager");
       b.querySelector<HTMLButtonElement>(".ui-ksm__remove")!.click();
@@ -366,8 +364,8 @@ describe("tc-knowledge-source-manager", () => {
 });
 
 describe("tc-knowledge-source-manager – Add sources", () => {
-  const inline = (look: "standard" | "clean" = "standard", sources = SOURCES) =>
-    fixture<TcKnowledgeSourceManager>(html`<tc-knowledge-source-manager look=${look} add-inline .sources=${sources} now=${NOW} accept=".pdf,.md,text/*" max-file-size="1048576"></tc-knowledge-source-manager>`);
+  const inline = (sources = SOURCES) =>
+    fixture<TcKnowledgeSourceManager>(html`<tc-knowledge-source-manager add-inline .sources=${sources} now=${NOW} accept=".pdf,.md,text/*" max-file-size="1048576"></tc-knowledge-source-manager>`);
   const add = (el: Element) => el.querySelector<HTMLButtonElement>(".ui-ksm__add")!;
   const adder = (el: Element) => el.querySelector<HTMLElement>(".ui-ksm__adder");
   const status = (el: Element) => text(el.querySelector(":scope > [role=status]"));
@@ -407,34 +405,32 @@ describe("tc-knowledge-source-manager – Add sources", () => {
     expect(adder(el)).toBeNull();
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: Add source opens the panel instead of tc-add, focuses Choose files; Escape closes it and returns`, async () => {
-      const el = await inline(look);
-      let added = 0;
-      el.addEventListener("tc-add", () => added++);
-      expect(add(el).getAttribute("aria-expanded")).toBe("false");
-      add(el).click();
-      await settle();
-      expect(added).toBe(0);
-      const panel = adder(el)!;
-      expect(add(el).getAttribute("aria-expanded")).toBe("true");
-      expect(add(el).getAttribute("aria-controls")).toBe(panel.id);
-      expect(document.getElementById(panel.getAttribute("aria-labelledby")!)!.textContent).toBe("Add sources");
-      const choose = el.querySelector<HTMLButtonElement>(".ui-ksm__choose")!;
-      expect(document.activeElement).toBe(choose);
-      expect(text(document.getElementById(choose.getAttribute("aria-describedby")!))).toBe("Drop files here (.pdf, .md, text/*, up to 1.0 MB)");
-      expect(el.querySelector<HTMLInputElement>(".ui-ksm__file")!.accept).toBe(".pdf,.md,text/*");
-      await pick(el, [file("Q3-ledger.pdf")]);
-      key(choose, "Escape");
-      await settle();
-      expect(adder(el)).toBeNull();
-      expect(document.activeElement).toBe(add(el));
-      // Opening again starts empty
-      add(el).click();
-      await settle();
-      expect(pending(el)).toEqual([]);
-    });
-  }
+  test(`Add source opens the panel instead of tc-add, focuses Choose files; Escape closes it and returns`, async () => {
+    const el = await inline();
+    let added = 0;
+    el.addEventListener("tc-add", () => added++);
+    expect(add(el).getAttribute("aria-expanded")).toBe("false");
+    add(el).click();
+    await settle();
+    expect(added).toBe(0);
+    const panel = adder(el)!;
+    expect(add(el).getAttribute("aria-expanded")).toBe("true");
+    expect(add(el).getAttribute("aria-controls")).toBe(panel.id);
+    expect(document.getElementById(panel.getAttribute("aria-labelledby")!)!.textContent).toBe("Add sources");
+    const choose = el.querySelector<HTMLButtonElement>(".ui-ksm__choose")!;
+    expect(document.activeElement).toBe(choose);
+    expect(text(document.getElementById(choose.getAttribute("aria-describedby")!))).toBe("Drop files here (.pdf, .md, text/*, up to 1.0 MB)");
+    expect(el.querySelector<HTMLInputElement>(".ui-ksm__file")!.accept).toBe(".pdf,.md,text/*");
+    await pick(el, [file("Q3-ledger.pdf")]);
+    key(choose, "Escape");
+    await settle();
+    expect(adder(el)).toBeNull();
+    expect(document.activeElement).toBe(add(el));
+    // Opening again starts empty
+    add(el).click();
+    await settle();
+    expect(pending(el)).toEqual([]);
+  });
 
   test("files: picked or dropped, typed and sized; the wrong type or too big are turned away with why; repeats dropped", async () => {
     const el = await inline();
@@ -608,10 +604,10 @@ describe("tc-knowledge-source-manager – Add sources", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): the Add sources panel with files, links, pasted text, a refusal and a bad link, in both looks`, async () => {
+    test(`axe (${theme}): the Add sources panel with files, links, pasted text, a refusal and a bad link,`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-knowledge-source-manager add-inline accept=".pdf" .sources=${SOURCES} now=${NOW}></tc-knowledge-source-manager>
-        <tc-knowledge-source-manager look="clean" add-inline accept=".pdf" .sources=${SOURCES} now=${NOW}></tc-knowledge-source-manager>
+        <tc-knowledge-source-manager add-inline accept=".pdf" .sources=${SOURCES} now=${NOW}></tc-knowledge-source-manager>
       </div>`);
       for (const el of wrap.querySelectorAll<TcKnowledgeSourceManager>("tc-knowledge-source-manager")) {
         add(el).click();

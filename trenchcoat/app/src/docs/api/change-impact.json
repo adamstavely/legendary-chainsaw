@@ -110,14 +110,6 @@
      "readonly": false
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -146,31 +138,19 @@
    "cssProperties": [
     {
      "name": "--tc-change-impact-dot",
-     "value": "10px",
-     "looks": [
-      "both"
-     ]
+     "value": "10px"
     },
     {
      "name": "--tc-change-impact-better",
-     "value": "var(--tc-status-success-solid)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-status-success-solid)"
     },
     {
      "name": "--tc-change-impact-worse",
-     "value": "var(--tc-status-danger-solid)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-status-danger-solid)"
     },
     {
      "name": "--tc-change-impact-same",
-     "value": "var(--tc-text-muted)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-text-muted)"
     }
    ],
    "tokens": [
@@ -547,7 +527,7 @@
   "windowed": false
  },
  "size": {
-  "min": 30253,
-  "gzip": 9295
+  "min": 28620,
+  "gzip": 8860
  }
 }

@@ -40,10 +40,10 @@ sample didn't already catch them, and the drop a sample can see is about 2.8 × 
 6. **Estimates** `.ui-jsm__estimates` – judged a day, a month's cost, and what it can see
 7. **Warning** `.ui-jsm__warning` – over the budget, by how much, and what to change
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray. Clean is one white card with the header as its
-first row. A page can resize the slider with `--tc-jsm-thumb` and `--tc-jsm-track-h`.
+One white card with the header as its first row. A page can resize the slider with `--tc-jsm-thumb` and
+`--tc-jsm-track-h`.
 
 ## Keyboard
 

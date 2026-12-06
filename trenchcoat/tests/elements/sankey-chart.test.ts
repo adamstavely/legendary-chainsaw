@@ -25,9 +25,9 @@ const FLOWS = [
   { source: "Imaging", target: "Staff", value: 3 },
   { source: "Imaging", target: "Compute", value: 2 },
 ];
-const make = (o: { look?: "standard" | "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
+const make = (o: { bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
   fixture<TcSankeyChart>(
-    html`<div style="width: 640px"><tc-sankey-chart look=${o.look ?? "standard"} ?bare=${o.bare} ?still=${o.still} heading="Grant funding" .data=${o.data ?? FLOWS}></tc-sankey-chart></div>`,
+    html`<div style="width: 640px"><tc-sankey-chart ?bare=${o.bare} ?still=${o.still} heading="Grant funding" .data=${o.data ?? FLOWS}></tc-sankey-chart></div>`,
   ).then((w) => w.querySelector("tc-sankey-chart")!);
 const nodes = (el: Element) => [...el.querySelectorAll<SVGPathElement>(".ui-snk__node")];
 const flows = (el: Element) => [...el.querySelectorAll<SVGPathElement>(".ui-snk__flow")];

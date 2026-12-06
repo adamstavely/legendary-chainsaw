@@ -1,6 +1,6 @@
 /*
  * <tc-ops-overview> in real browsers: the status line and health pill, tiles with values, change badges in words and
- * tone by which way is good, sparklines, actionable tiles and their keyboard, the React wrapper and axe in both looks
+ * tone by which way is good, sparklines, actionable tiles and their keyboard, the React wrapper and axe
  * and both themes.
  */
 import { html } from "lit";
@@ -27,33 +27,31 @@ const TILES: OpsTile[] = [
 const tile = (el: Element, id: string) => el.querySelector<HTMLElement>(`.ui-opo__tile[data-id="${id}"]`)!;
 const text = (n: Element | null) => n!.textContent!.replace(/\s+/g, " ").trim();
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
-const make = (look: "standard" | "clean" = "standard", actionable = false) =>
+const make = (actionable = false) =>
   fixture<TcOpsOverview>(
-    html`<tc-ops-overview look=${look} locale="en-US" heading="Command overview" status="All operations active" health="nominal" change-label="since last week" ?actionable=${actionable} .tiles=${TILES}></tc-ops-overview>`,
+    html`<tc-ops-overview locale="en-US" heading="Command overview" status="All operations active" health="nominal" change-label="since last week" ?actionable=${actionable} .tiles=${TILES}></tc-ops-overview>`,
   );
 
 describe("tc-ops-overview", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the status line, health pill and a tile each with its label, value and sub-line`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("opo");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector(".tc-head__title")!.textContent).toBe("Command overview");
-      expect(text(el.querySelector(".ui-opo__health"))).toBe("Feeds nominal");
-      expect(el.querySelectorAll(".ui-opo__tile")).toHaveLength(5);
-      expect(text(tile(el, "cases").querySelector(".ui-opo__label"))).toBe("Active cases");
-      expect(text(tile(el, "cases").querySelector(".ui-opo__value"))).toBe("1,200");
-      expect(text(tile(el, "cases").querySelector(".ui-opo__sub"))).toBe("tracked");
-      const spark = tile(el, "cases").querySelector("tc-sparkline.ui-opo__spark")!;
-      expect(spark.getAttribute("aria-hidden")).toBe("true");
-      await expect.poll(() => spark.querySelector(".ui-spk__line")).toBeTruthy();
-      expect(spark.querySelector(".ui-spk__plot")!.getBoundingClientRect().height).toBeCloseTo(20, 0);
-      expect(tile(el, "risk").querySelector(".ui-opo__value")!.getAttribute("data-tone")).toBe("danger");
-      // Not actionable: no buttons
-      expect(el.querySelector("button.ui-opo__tile")).toBeNull();
-      expect(el.querySelector(".ui-opo__tiles")!.getAttribute("aria-labelledby")).toBeTruthy();
-    });
-  }
+  test(`the status line, health pill and a tile each with its label, value and sub-line`, async () => {
+    const el = await make();
+    expect(el.dataset.ui).toBe("opo");
+    expect(el.dataset.tc).toBe("");
+    expect(el.querySelector(".tc-head__title")!.textContent).toBe("Command overview");
+    expect(text(el.querySelector(".ui-opo__health"))).toBe("Feeds nominal");
+    expect(el.querySelectorAll(".ui-opo__tile")).toHaveLength(5);
+    expect(text(tile(el, "cases").querySelector(".ui-opo__label"))).toBe("Active cases");
+    expect(text(tile(el, "cases").querySelector(".ui-opo__value"))).toBe("1,200");
+    expect(text(tile(el, "cases").querySelector(".ui-opo__sub"))).toBe("tracked");
+    const spark = tile(el, "cases").querySelector("tc-sparkline.ui-opo__spark")!;
+    expect(spark.getAttribute("aria-hidden")).toBe("true");
+    await expect.poll(() => spark.querySelector(".ui-spk__line")).toBeTruthy();
+    expect(spark.querySelector(".ui-spk__plot")!.getBoundingClientRect().height).toBeCloseTo(20, 0);
+    expect(tile(el, "risk").querySelector(".ui-opo__value")!.getAttribute("data-tone")).toBe("danger");
+    // Not actionable: no buttons
+    expect(el.querySelector("button.ui-opo__tile")).toBeNull();
+    expect(el.querySelector(".ui-opo__tiles")!.getAttribute("aria-labelledby")).toBeTruthy();
+  });
 
   test("change badges: the sign, words for screen readers, and green or red by which way is good", async () => {
     const el = await make();
@@ -84,7 +82,7 @@ describe("tc-ops-overview", () => {
   });
 
   test("actionable tiles are buttons with one tab stop; arrows, Home and End move; a press fires tc-action", async () => {
-    const el = await make("standard", true);
+    const el = await make(true);
     const seen: OpsAction[] = [];
     el.addEventListener("tc-action", (e) => seen.push((e as CustomEvent<OpsAction>).detail));
     const buttons = el.querySelectorAll<HTMLButtonElement>("button.ui-opo__tile");
@@ -127,10 +125,10 @@ describe("tc-ops-overview", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-ops-overview status="All operations active" health="degraded" actionable .tiles=${TILES}></tc-ops-overview>
-        <tc-ops-overview look="clean" health="nominal" .tiles=${TILES}></tc-ops-overview>
+        <tc-ops-overview health="nominal" .tiles=${TILES}></tc-ops-overview>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

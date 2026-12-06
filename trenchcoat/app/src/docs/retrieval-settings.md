@@ -34,12 +34,11 @@ the retrieval, works out the estimates and re-indexes when chunking changes. Wit
 4. **Chunks** `.ui-rset__chunks` – three staggered chunks drawn at the size and overlap set
 5. **Estimate** `.ui-rset__estimate` – the app's latency, cost and context size per query
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray: the pipeline sits in a gray well with raised white stages, and the open stage
-is ringed in ink. Clean is one white card with an accent-tinted pipeline, hairline stages ringed in the accent when
-open, accent range fills and chunks, quieter labels, and the estimate as the card's last row. Below 480 px the
-pipeline runs top to bottom and the settings stack in one column.
+One white card with an accent-tinted pipeline, hairline stages ringed in the accent when open, accent range fills and
+chunks, quieter labels, and the estimate as the card's last row. Below 480 px the pipeline runs top to bottom and the
+settings stack in one column.
 
 ## Keyboard
 

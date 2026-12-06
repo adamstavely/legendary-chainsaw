@@ -1,5 +1,5 @@
 /*
- * <tc-review-conflict> in real browsers: the host and both looks, the two verdicts with who, when and why, the
+ * <tc-review-conflict> in real browsers: the host, the two verdicts with who, when and why, the
  * difference, the resolver's radio group, the required reason, confirm (button and Ctrl+Enter), cancelable
  * tc-resolve, override, the resolved state and focus, blind mode with and without a viewer, read-only, the React
  * wrapper and axe.
@@ -23,8 +23,8 @@ const REVIEWS: ReviewVerdict[] = [
   { id: "a", reviewer: { name: "Ana Ruiz", role: "Research" }, verdict: "Supported", tone: "positive", at: "09:14", reason: "Matches the report." },
   { id: "b", reviewer: { name: "Ben Okafor" }, verdict: "Not supported", tone: "negative", at: "10:02", reason: "The report was restated." },
 ];
-const make = (look = "standard") =>
-  fixture<TcReviewConflict>(html`<tc-review-conflict look=${look} item="Revenue grew 18%." resolver="Dana" .reviews=${REVIEWS}></tc-review-conflict>`);
+const make = () =>
+  fixture<TcReviewConflict>(html`<tc-review-conflict item="Revenue grew 18%." resolver="Dana" .reviews=${REVIEWS}></tc-review-conflict>`);
 const radios = (el: Element) => [...el.querySelectorAll<HTMLInputElement>('input[type="radio"]')];
 const confirmBtn = (el: Element) => el.querySelector<HTMLButtonElement>(".ui-rcf__btn")!;
 const reasonField = (el: Element) => el.querySelector<HTMLTextAreaElement>("textarea")!;
@@ -35,26 +35,24 @@ const type = async (field: HTMLInputElement | HTMLTextAreaElement, text: string)
 };
 
 describe("tc-review-conflict", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: a group named by its heading; both verdicts side by side with who, when and why`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("rcf");
-      expect(el.dataset.look).toBe(look);
-      expect(el.dataset.state).toBe("open");
-      expect(el.getAttribute("role")).toBe("group");
-      expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("Review conflict");
-      expect(plain(el.querySelector(".tc-head__aside")!.textContent)).toBe("Unresolved");
-      expect(el.querySelector(".ui-rcf__item")!.textContent).toBe("Revenue grew 18%.");
-      const cards = el.querySelectorAll(".ui-rcf__verdict");
-      expect(cards.length).toBe(2);
-      expect(plain(cards[0].querySelector(".ui-rcf__name")!.textContent)).toBe("Ana Ruiz");
-      expect(plain(cards[0].querySelector(".ui-rcf__meta")!.textContent)).toBe("Research · 09:14");
-      expect(cards[0].querySelector<HTMLElement>(".ui-rcf__badge")!.dataset.tone).toBe("positive");
-      expect(plain(cards[1].querySelector(".ui-rcf__reason")!.textContent)).toBe("The report was restated.");
-      expect(plain(el.querySelector(".ui-rcf__diff")!.textContent)).toBe("The difference: Ana Ruiz says “Supported”; Ben Okafor says “Not supported”.");
-      expect(!!el.querySelector(".ui-rcf__card .ui-rcf__foot")).toBe(look === "clean");
-    });
-  }
+  test(`a group named by its heading; both verdicts side by side with who, when and why`, async () => {
+    const el = await make();
+    expect(el.dataset.ui).toBe("rcf");
+    expect(el.dataset.tc).toBe("");
+    expect(el.dataset.state).toBe("open");
+    expect(el.getAttribute("role")).toBe("group");
+    expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("Review conflict");
+    expect(plain(el.querySelector(".tc-head__aside")!.textContent)).toBe("Unresolved");
+    expect(el.querySelector(".ui-rcf__item")!.textContent).toBe("Revenue grew 18%.");
+    const cards = el.querySelectorAll(".ui-rcf__verdict");
+    expect(cards.length).toBe(2);
+    expect(plain(cards[0].querySelector(".ui-rcf__name")!.textContent)).toBe("Ana Ruiz");
+    expect(plain(cards[0].querySelector(".ui-rcf__meta")!.textContent)).toBe("Research · 09:14");
+    expect(cards[0].querySelector<HTMLElement>(".ui-rcf__badge")!.dataset.tone).toBe("positive");
+    expect(plain(cards[1].querySelector(".ui-rcf__reason")!.textContent)).toBe("The report was restated.");
+    expect(plain(el.querySelector(".ui-rcf__diff")!.textContent)).toBe("The difference: Ana Ruiz says “Supported”; Ben Okafor says “Not supported”.");
+    expect(!!el.querySelector(".ui-rcf__card .ui-rcf__foot")).toBe(true);
+  });
 
   test("a radio group: the two verdicts and Override share a name; picking one marks it", async () => {
     const el = await make();
@@ -205,16 +203,16 @@ describe("tc-review-conflict", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe: no violations in either look (${theme})`, async () => {
+    test(`axe: no violations (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style=${theme === "dark" ? "background: #0e0e10" : ""}>
-        <tc-review-conflict look="standard" item="Revenue grew 18%." .reviews=${REVIEWS}></tc-review-conflict>
-        <tc-review-conflict look="clean" item="Revenue grew 18%." .reviews=${REVIEWS}></tc-review-conflict>
-        <tc-review-conflict look="standard" heading="Resolved" .reviews=${REVIEWS} .resolution=${{ choice: "a", verdict: "Supported", reason: "Fine.", by: "Dana" }}></tc-review-conflict>
-        <tc-review-conflict look="clean" heading="Resolved" .reviews=${REVIEWS} .resolution=${{ choice: "a", verdict: "Supported", reason: "Fine.", by: "Dana" }}></tc-review-conflict>
-        <tc-review-conflict look="standard" heading="Blind" blind viewer="a" .reviews=${REVIEWS}></tc-review-conflict>
-        <tc-review-conflict look="clean" heading="Blind" blind viewer="a" .reviews=${REVIEWS}></tc-review-conflict>
+        <tc-review-conflict item="Revenue grew 18%." .reviews=${REVIEWS}></tc-review-conflict>
+        <tc-review-conflict item="Revenue grew 18%." .reviews=${REVIEWS}></tc-review-conflict>
+        <tc-review-conflict heading="Resolved" .reviews=${REVIEWS} .resolution=${{ choice: "a", verdict: "Supported", reason: "Fine.", by: "Dana" }}></tc-review-conflict>
+        <tc-review-conflict heading="Resolved" .reviews=${REVIEWS} .resolution=${{ choice: "a", verdict: "Supported", reason: "Fine.", by: "Dana" }}></tc-review-conflict>
+        <tc-review-conflict heading="Blind" blind viewer="a" .reviews=${REVIEWS}></tc-review-conflict>
+        <tc-review-conflict heading="Blind" blind viewer="a" .reviews=${REVIEWS}></tc-review-conflict>
       </div>`);
-      // Pick a verdict in the open conflict, in each look
+      // Pick a verdict in the open conflict
       for (const el of [...wrap.querySelectorAll("tc-review-conflict")].slice(0, 2)) el.querySelectorAll<HTMLInputElement>('input[type="radio"]')[2].click();
       await settle();
       await wait(400);

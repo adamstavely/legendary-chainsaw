@@ -23,8 +23,7 @@ import type { SegmentOption, SegmentValueChange } from "./segmented-control";
  * The element enforces nothing. Every change fires a cancelable tc-value-change ({ value, field }); the app saves the
  * policy, applies it and reports `effective`. tc-deletion-request asks the app to delete; it reports status through
  * `deletions`. With `name` it's a form control: the form gets the policy as JSON.
- * Standard: the header on a gray tray above a white card, the stages as filled tiles joined by chevrons, the open one outlined. Clean:
- * one white card, the stages as columns between hairlines, the open one with an accent rule, quieter type and thinner
+ * One white card, the stages as columns between hairlines, the open one with an accent rule, quieter type and thinner
  * icons. Narrow, the lifecycle runs down the card.
  *
  *   <tc-data-handling-policy .value=${policy} .effective=${applied} .locks=${[{ field: "training" }]}></tc-data-handling-policy>
@@ -140,8 +139,7 @@ const STAGE_ICON: Record<DataPolicyStage, () => ReturnType<typeof lucide>> = {
   training: () => lucide(14, svg`<rect width="16" height="16" x="4" y="4" rx="2"></rect><rect width="6" height="6" x="9" y="9" rx="1"></rect><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"></path>`),
   deleted: () => trashIcon(14),
 };
-const tick = (clean: boolean) =>
-  clean ? html`<svg viewBox="0 0 16 16">${svg`<path d="m4.25 8.25 2.5 2.5 5-5.5"></path>`}</svg>` : html`<svg viewBox="0 0 24 24">${svg`<path d="m6 12.5 4 4 8-9"></path>`}</svg>`;
+const tick = () => html`<svg viewBox="0 0 16 16">${svg`<path d="m4.25 8.25 2.5 2.5 5-5.5"></path>`}</svg>`;
 
 /**
  * Organization-level data handling as a lifecycle – conversations, logs, memory, training, deletion – led by the policy
@@ -494,7 +492,7 @@ export class TcDataHandlingPolicy extends TcElement {
     </div>`;
   }
 
-  private renderChoice(field: "retention" | "memory" | "logging", label: string, look: "standard" | "clean") {
+  private renderChoice(field: "retention" | "memory" | "logging", label: string) {
     const id = `${this.uid}-${field}`;
     const lock = this.lock(field);
     const opts = this.options(field);
@@ -506,7 +504,6 @@ export class TcDataHandlingPolicy extends TcElement {
       field,
       label,
       html`<tc-segmented-control
-        look=${look}
         class="ui-dhp__seg"
         size="sm"
         aria-labelledby=${id}
@@ -525,7 +522,7 @@ export class TcDataHandlingPolicy extends TcElement {
     );
   }
 
-  private renderRedaction(clean: boolean) {
+  private renderRedaction() {
     const id = `${this.uid}-redact`;
     const on = new Set(this.value.redact);
     const all = this.lock("redact");
@@ -545,7 +542,7 @@ export class TcDataHandlingPolicy extends TcElement {
                 ?disabled=${this.isDisabled || !!lock}
                 @click=${() => !this.lock("redact", c.id) && this.commit("redact", { redact: this.flip(c.id) })}
               >
-                <span class="ui-dhp__box" aria-hidden="true">${tick(clean)}</span>
+                <span class="ui-dhp__box" aria-hidden="true">${tick()}</span>
                 <span class="ui-dhp__check-text">
                   <span class="ui-dhp__check-label">${c.label}${lock && !all ? html`<span class="ui-dhp__lock ui-dhp__lock--inline">${lockIcon()}${this.lockText(lock)}</span>` : nothing}</span>
                   ${c.description ? html`<span class="ui-dhp__check-desc">${c.description}</span>` : nothing}
@@ -582,18 +579,17 @@ export class TcDataHandlingPolicy extends TcElement {
   }
 
   /** The open stage's controls, in place under the lifecycle */
-  private renderPanel(look: "standard" | "clean") {
+  private renderPanel() {
     const stage = this.editing;
     if (!stage || stage === "deleted") return nothing;
     const id = `${this.uid}-panel`;
-    const clean = look === "clean";
     const body =
       stage === "retention"
-        ? this.renderChoice("retention", "Keep conversations for", look)
+        ? this.renderChoice("retention", "Keep conversations for")
         : stage === "memory"
-          ? this.renderChoice("memory", "Remember facts", look)
+          ? this.renderChoice("memory", "Remember facts")
           : stage === "logging"
-            ? html`${this.renderChoice("logging", "Log", look)}${this.renderRedaction(clean)}`
+            ? html`${this.renderChoice("logging", "Log")}${this.renderRedaction()}`
             : this.renderTraining();
     return html`<section
       class="ui-dhp__panel"
@@ -650,7 +646,7 @@ export class TcDataHandlingPolicy extends TcElement {
     </section>`;
   }
 
-  private renderDialog(look: "standard" | "clean") {
+  private renderDialog() {
     const id = this.uid;
     const scope = this.deletionScopes.find((s) => s.id === this.scope);
     const why = scope
@@ -680,7 +676,6 @@ export class TcDataHandlingPolicy extends TcElement {
             <div class="ui-dhp__dlg-body">
               <span class="ui-dhp__dlg-label" id=${`${id}-scope`}>What to delete</span>
               <tc-segmented-control
-                look=${look}
                 size="sm"
                 class="ui-dhp__seg"
                 aria-labelledby=${`${id}-scope`}
@@ -705,7 +700,6 @@ export class TcDataHandlingPolicy extends TcElement {
   }
 
   protected override render() {
-    const look = this.resolvedLook;
     const behind = this.behind;
     const reported = this.effective ? FIELDS.filter((f) => this.effective![f] !== undefined).length : 0;
     const [pill, tone] = !reported
@@ -719,22 +713,15 @@ export class TcDataHandlingPolicy extends TcElement {
       <span class="ui-dhp__sr" role="status">${this.announcement}</span>
       ${cardHead({ icon: shieldIcon, title: this.heading, subtitle: this.description, aside: html`<span class="ui-dhp__pill" data-tone=${tone}>${pill}</span>` })}
       <div class="ui-dhp__card">
-        ${this.renderFlow()} ${this.renderPanel(look)} ${this.renderDeletions()}
+        ${this.renderFlow()} ${this.renderPanel()} ${this.renderDeletions()}
       </div>
-      ${this.renderDialog(look)}
+      ${this.renderDialog()}
     `;
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="dhp"] {
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  color: var(--tc-text-muted);
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="dhp"] {
+/* One quiet white card */
+[data-ui="dhp"] {
   overflow: hidden;
   border-radius: var(--tc-card-radius);
   background: var(--tc-surface-raised);
@@ -763,11 +750,10 @@ export class TcDataHandlingPolicy extends TcElement {
 [data-ui="dhp"] :is(ul) { margin: 0; padding: 0; list-style: none; }
 [data-ui="dhp"] :is(h3, h4, p) { margin: 0; }
 [data-ui="dhp"] svg { display: block; flex: none; }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="dhp"] svg[stroke-width] { stroke-width: 1.5; }
+[data-ui="dhp"] svg[stroke-width] { stroke-width: 1.5; }
 .ui-dhp__sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-dhp__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 
-/* ----- Header (cardHead): on the tray in Standard, the card's first row in Clean; the state pill at its right ----- */
+/* ----- Header (cardHead): the card's first row; the state pill at its right ----- */
 .ui-dhp__pill { display: inline-flex; align-items: center; height: var(--tc-pill-h-lg); padding: 0 var(--tc-pill-px-lg); border-radius: var(--tc-pill-radius); background: var(--tc-fill-default); color: var(--tc-text-muted); font-size: var(--tc-pill-font-size-lg); font-weight: var(--tc-pill-font-weight); line-height: var(--tc-line-height-none); white-space: nowrap; }
 .ui-dhp__pill[data-tone="success"] { background: var(--tc-status-success-bg); color: var(--tc-status-success-fg); }
 .ui-dhp__pill[data-tone="warning"] { background: var(--tc-status-warning-bg); color: var(--tc-status-warning-fg); }
@@ -778,23 +764,19 @@ export class TcDataHandlingPolicy extends TcElement {
 .ui-dhp__arrow { position: absolute; top: 50%; left: calc(-1 * var(--tc-space-2-5)); display: grid; place-items: center; width: var(--tc-space-2-5); color: var(--tc-icon-muted); transform: translateY(-50%); }
 .ui-dhp__arrow > svg { width: 12px; height: 12px; }
 .ui-dhp__stage-btn { display: grid; align-content: start; gap: var(--tc-space-1); min-width: 0; padding: var(--tc-space-3); border-radius: var(--tc-radius-lg); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard); }
-/* Standard: filled tiles; the open one is raised and outlined */
-:where([data-look="standard"], [data-look="standard"] *).ui-dhp__stage-btn { background: var(--tc-fill-subtle); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-subtle); }
-:where([data-look="standard"], [data-look="standard"] *)button.ui-dhp__stage-btn:hover { background: var(--tc-fill-hover); }
-:where([data-look="standard"], [data-look="standard"] *).ui-dhp__stage[data-open] .ui-dhp__stage-btn { background: var(--tc-surface-raised); box-shadow: inset 0 0 0 1px var(--tc-border-selected); }
-/* Clean: columns between hairlines; the open one gets an accent rule */
-:where([data-look="clean"], [data-look="clean"] *).ui-dhp__flow { gap: 0; padding: 0; border-top: var(--tc-hairline) solid var(--tc-divider); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dhp__stage-btn { padding: var(--tc-space-3) var(--tc-space-3) var(--tc-space-3-5); border-radius: 0; }
-:where([data-look="clean"], [data-look="clean"] *).ui-dhp__stage + .ui-dhp__stage { box-shadow: inset 1px 0 0 var(--tc-divider); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dhp__arrow { display: none; }
-:where([data-look="clean"], [data-look="clean"] *)button.ui-dhp__stage-btn:hover { background: var(--tc-fill-subtle); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dhp__stage[data-open] .ui-dhp__stage-btn { background: var(--tc-accent-subtle); box-shadow: inset 0 -2px 0 var(--tc-accent); }
+/* Columns between hairlines; the open one gets an accent rule */
+.ui-dhp__flow { gap: 0; padding: 0; border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-dhp__stage-btn { padding: var(--tc-space-3) var(--tc-space-3) var(--tc-space-3-5); border-radius: 0; }
+.ui-dhp__stage + .ui-dhp__stage { box-shadow: inset 1px 0 0 var(--tc-divider); }
+.ui-dhp__arrow { display: none; }
+button.ui-dhp__stage-btn:hover { background: var(--tc-fill-subtle); }
+.ui-dhp__stage[data-open] .ui-dhp__stage-btn { background: var(--tc-accent-subtle); box-shadow: inset 0 -2px 0 var(--tc-accent); }
 .ui-dhp__stage-top { display: flex; align-items: center; gap: var(--tc-space-1-5); min-width: 0; }
 .ui-dhp__stage-icon { display: grid; place-items: center; color: var(--tc-icon-muted); }
 .ui-dhp__stage-name { flex: 1; min-width: 0; overflow: hidden; color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); text-overflow: ellipsis; }
 .ui-dhp__stage-lock { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--tc-fill-default); color: var(--tc-text-secondary); }
 .ui-dhp__stage-what { color: var(--tc-text-primary); font-size: var(--tc-font-size-md); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-snug); overflow-wrap: break-word; }
-:where([data-look="clean"], [data-look="clean"] *).ui-dhp__stage-what { font-weight: var(--tc-font-weight-regular); }
+.ui-dhp__stage-what { font-weight: var(--tc-font-weight-regular); }
 .ui-dhp__stage-line { color: var(--tc-text-muted); font-size: var(--tc-font-size-xs); line-height: var(--tc-line-height-snug); }
 .ui-dhp__stage-state { display: inline-flex; align-items: flex-start; gap: var(--tc-space-1); margin-top: var(--tc-space-0-5); font-size: var(--tc-font-size-xs); line-height: var(--tc-line-height-snug); }
 .ui-dhp__stage-state > svg { margin-top: var(--tc-space-0-5); }
@@ -803,7 +785,7 @@ export class TcDataHandlingPolicy extends TcElement {
 
 /* ----- The open stage's controls, in place under the lifecycle ----- */
 .ui-dhp__panel { display: grid; gap: var(--tc-space-4); margin: 0 var(--tc-space-4) var(--tc-space-4); padding: var(--tc-space-4); border-radius: var(--tc-radius-lg); background: var(--tc-surface-raised); box-shadow: inset 0 0 0 1px var(--tc-border-selected); animation: ui-dhp-in var(--tc-duration-moderate) var(--tc-ease-move) both; }
-:where([data-look="clean"], [data-look="clean"] *).ui-dhp__panel { margin: 0; padding: var(--tc-space-4); border-radius: 0; background: none; box-shadow: inset 0 var(--tc-hairline) 0 var(--tc-divider); }
+.ui-dhp__panel { margin: 0; padding: var(--tc-space-4); border-radius: 0; background: none; box-shadow: inset 0 var(--tc-hairline) 0 var(--tc-divider); }
 .ui-dhp__panel-head { display: flex; align-items: center; justify-content: space-between; gap: var(--tc-space-3); margin-bottom: calc(-1 * var(--tc-space-1)); }
 .ui-dhp__panel-title { color: var(--tc-text-primary); font-size: var(--tc-font-size-md); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-snug); outline: 0; }
 .ui-dhp__field { display: grid; justify-items: start; gap: var(--tc-space-1-5); min-width: 0; }
@@ -825,21 +807,17 @@ export class TcDataHandlingPolicy extends TcElement {
 /* Redaction: checkboxes, two columns once there's room */
 .ui-dhp__checks { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--tc-space-0-5) var(--tc-space-3); justify-self: stretch; margin-left: calc(-1 * var(--tc-space-2)); }
 .ui-dhp__check { display: flex; align-items: flex-start; gap: var(--tc-space-2-5); min-width: 0; padding: var(--tc-space-1-5) var(--tc-space-2); border-radius: var(--tc-radius-md); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="standard"], [data-look="standard"] *).ui-dhp__check:hover:not(:disabled) { background: var(--tc-fill-hover); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dhp__check { border-radius: var(--tc-radius-sm); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dhp__check:hover:not(:disabled) { background: var(--tc-fill-subtle); }
+.ui-dhp__check { border-radius: var(--tc-radius-sm); }
+.ui-dhp__check:hover:not(:disabled) { background: var(--tc-fill-subtle); }
 .ui-dhp__check-text { display: grid; min-width: 0; }
 .ui-dhp__check-label { color: var(--tc-text-primary); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); }
 .ui-dhp__check-desc { color: var(--tc-text-muted); font-size: var(--tc-font-size-xs); line-height: var(--tc-line-height-snug); }
 .ui-dhp__check:disabled .ui-dhp__box { opacity: 0.55; }
 .ui-dhp__box { display: grid; flex: none; place-items: center; background: var(--tc-surface-control); box-shadow: inset 0 0 0 1px var(--tc-border-control); transition: background-color var(--tc-duration-base) var(--tc-ease-standard), box-shadow var(--tc-duration-base) var(--tc-ease-standard); }
-:where([data-look="standard"], [data-look="standard"] *).ui-dhp__box { width: 16px; height: 16px; margin-top: var(--tc-space-0-5); border-radius: var(--tc-radius-sm); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dhp__box { width: 14px; height: 14px; margin-top: var(--tc-space-0-5); border-radius: var(--tc-radius-xs); }
+.ui-dhp__box { width: 14px; height: 14px; margin-top: var(--tc-space-0-5); border-radius: var(--tc-radius-xs); }
 .ui-dhp__box svg { fill: none; stroke-linecap: round; stroke-linejoin: round; transition: stroke-dashoffset var(--tc-duration-moderate) var(--tc-ease-move); }
-:where([data-look="standard"], [data-look="standard"] *).ui-dhp__box svg { width: 12px; height: 12px; stroke: var(--tc-text-on-inverse); stroke-width: 2.2; stroke-dasharray: 20; stroke-dashoffset: 20; }
-:where([data-look="clean"], [data-look="clean"] *).ui-dhp__box svg { width: 12px; height: 12px; stroke: var(--tc-text-on-accent); stroke-width: 1.6; stroke-dasharray: 12; stroke-dashoffset: 12; }
-:where([data-look="standard"], [data-look="standard"] *).ui-dhp__check[aria-checked="true"] .ui-dhp__box { background: var(--tc-surface-inverse); box-shadow: inset 0 0 0 1px var(--tc-surface-inverse); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dhp__check[aria-checked="true"] .ui-dhp__box { background: var(--tc-accent); box-shadow: none; }
+.ui-dhp__box svg { width: 12px; height: 12px; stroke: var(--tc-text-on-accent); stroke-width: 1.6; stroke-dasharray: 12; stroke-dashoffset: 12; }
+.ui-dhp__check[aria-checked="true"] .ui-dhp__box { background: var(--tc-accent); box-shadow: none; }
 .ui-dhp__check[aria-checked="true"] .ui-dhp__box svg { stroke-dashoffset: 0; }
 
 /* ----- Deletion requests: a small status list ----- */
@@ -900,15 +878,14 @@ export class TcDataHandlingPolicy extends TcElement {
   .ui-dhp__arrow { display: none; }
   .ui-dhp__stage-btn { grid-template-columns: minmax(0, 7rem) minmax(0, 1fr); align-items: baseline; gap: var(--tc-space-0-5) var(--tc-space-3); padding: var(--tc-space-2-5) var(--tc-space-3); }
   .ui-dhp__stage-btn > :not(.ui-dhp__stage-top) { grid-column: 2; }
-  :where([data-look="clean"], [data-look="clean"] *).ui-dhp__flow { gap: 0; }
-  :where([data-look="clean"], [data-look="clean"] *).ui-dhp__stage + .ui-dhp__stage { box-shadow: inset 0 1px 0 var(--tc-divider); }
-  :where([data-look="clean"], [data-look="clean"] *).ui-dhp__stage-btn { padding: var(--tc-space-2-5) var(--tc-space-4); }
+  .ui-dhp__flow { gap: 0; }
+  .ui-dhp__stage + .ui-dhp__stage { box-shadow: inset 0 1px 0 var(--tc-divider); }
+  .ui-dhp__stage-btn { padding: var(--tc-space-2-5) var(--tc-space-4); }
 }
 @container (max-width: 400px) {
   .ui-dhp__flow { padding-left: var(--tc-space-3); padding-right: var(--tc-space-3); }
   .ui-dhp__stage-btn { grid-template-columns: minmax(0, 1fr); }
   .ui-dhp__stage-btn > :not(.ui-dhp__stage-top) { grid-column: 1; }
-  :where([data-look="standard"], [data-look="standard"] *).ui-dhp__panel { margin-left: var(--tc-space-3); margin-right: var(--tc-space-3); padding: var(--tc-space-3); }
   .ui-dhp__deletions { padding-left: var(--tc-space-3); padding-right: var(--tc-space-3); }
   .ui-dhp__del { grid-template-columns: minmax(0, 1fr) auto; }
   .ui-dhp__del-detail { grid-row: 2; }

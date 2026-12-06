@@ -9,7 +9,7 @@
 Values over time as lines – one emphasised against quiet others or each in its own ink – with names at their ends, reference lines and the nearest point read across every series
 
 - **Element:** `<tc-line-chart>`
-- **Size:** 35.1 KB gzip · 100.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 34.7 KB gzip · 98.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -91,13 +91,13 @@ keyboard keeps its own place. It works on every chart.
 7. **Cursor** `.tc-xy__cursor` – the line at the pointed-at x, with a point on every series
 8. **Tooltip** `.tc-chart__tip` – the x and every series' value there
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row; `bare` drops both, for a chart inside another component. Inks come from the chart tokens through overridable
-component tokens on the element: `--tc-plot-accent` and `--tc-plot-rest` for emphasis, `--tc-plot-ink-1` … `-6` for
-categories, `--tc-plot-grid` for grid lines. Values are written in the text inks, beside marks rather than on them, so
-they stay legible whatever the inks are. `still` (or the system's reduced-motion setting) draws everything at once.
+One white card with the header as its first row; `bare` drops it, for a chart inside another component. Inks come from
+the chart tokens through overridable component tokens on the element: `--tc-plot-accent` and `--tc-plot-rest` for
+emphasis, `--tc-plot-ink-1` … `-6` for categories, `--tc-plot-grid` for grid lines. Values are written in the text
+inks, beside marks rather than on them, so they stay legible whatever the inks are. `still` (or the system's
+reduced-motion setting) draws everything at once.
 
 ## Usage
 
@@ -243,7 +243,6 @@ export class LineChartExample {
 | `labels` | – | `Partial<ChartLabels>` | `{}` | The words it shows and says, merged over defaultChartLabels |
 | `sync` | `sync` | `string \| undefined` | `undefined` | A group name: charts with the same one follow each other's pointer – pointing at a day in one shows that day, with its tooltip, in the others (matched by x) |
 | `overallTotal` | `overall-total` | `ChartTotal` | `"auto"` | The overall total above the plot and as the table's last row: "auto" shows it where the values add up (amounts such as counts or spend, not percentages, prices or scores), "on" always, "off" never |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -460,7 +459,7 @@ No slots: everything it shows comes from its properties.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -489,7 +488,7 @@ No slots: everything it shows comes from its properties.
 | Array.prototype.at() | 92 | 90 | 15.4 | 15.4 | internal/chart/element | – |
 | Object.hasOwn() | 93 | 92 | 15.4 | 15.4 | internal/chart/accessor | – |
 | inset | 87 | 66 | 14.1 | 14.1 | internal/popover | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | internal/chart/element, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | internal/chart/element, internal/popover | – |
 | IntersectionObserver | 51 (Edge 15) | 55 | 12.1 | 12.2 | internal/chart/element | – |
 
@@ -513,19 +512,19 @@ No slots: everything it shows comes from its properties.
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This component alone** | 4.3 KB | 2.1 KB |
-| Lit · the library every element is built on, the parts it uses | 18.8 KB | – |
-| `internal/chart/element` · Shared Trenchcoat code | 27.3 KB | – |
+| Lit · the library every element is built on, the parts it uses | 15.5 KB | – |
+| `internal/chart/element` · Shared Trenchcoat code | 26.2 KB | – |
 | `internal/chart/xy` · Shared Trenchcoat code | 18.7 KB | – |
-| `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
+| `internal/popover` · Shared Trenchcoat code | 9.2 KB | – |
 | `internal/chart/motion` · Shared Trenchcoat code | 5.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
 | `internal/chart/brush` · Shared Trenchcoat code | 4.3 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
 | `internal/chart/svg-export` · Shared Trenchcoat code | 3.1 KB | – |
 | `internal/chart/series` · Shared Trenchcoat code | 2.5 KB | – |
 | `internal/chart/scale` · Shared Trenchcoat code | 2.4 KB | – |
 | `internal/chart/format` · Shared Trenchcoat code | 2.4 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/chart/motion-controller` · Shared Trenchcoat code | 1.9 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/chart/text` · Shared Trenchcoat code | 1.6 KB | – |
 | `internal/chart/axis` · Shared Trenchcoat code | 1.4 KB | – |
 | `internal/chart/geometry` · Shared Trenchcoat code | 1.4 KB | – |
@@ -536,13 +535,12 @@ No slots: everything it shows comes from its properties.
 | `internal/chart/parse` · Shared Trenchcoat code | 0.7 KB | – |
 | `internal/csv` · Shared Trenchcoat code | 0.7 KB | – |
 | `internal/chart/highlight` · Shared Trenchcoat code | 0.6 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/chart/lazy` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **100.5 KB** | **35.3 KB** |
-| With Lit – the first component on a page | 119.9 KB | 41.5 KB |
+| **Added to a page that already has Lit** | **98.0 KB** | **34.7 KB** |
+| With Lit – the first component on a page | 114.0 KB | 40.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -551,10 +549,10 @@ No slots: everything it shows comes from its properties.
 | Measure | Time | Details |
 | --- | --- | --- |
 | First render | **1.9 ms** | the gallery demo's data, 55 DOM nodes – to layout, median of 7 |
-| Typical update | **0.7 ms** | one item of data replaced |
-| First on the page | 9.5 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.0 ms | data: first render, 55 nodes; update 0.6 ms |
-| 1,000 items | 3.1 ms | data: first render, 55 nodes; update 1.3 ms |
+| Typical update | **0.8 ms** | one item of data replaced |
+| First on the page | 20 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.9 ms | data: first render, 55 nodes; update 0.4 ms |
+| 1,000 items | 3.5 ms | data: first render, 55 nodes; update 1.4 ms |
 
 What it renders doesn't grow with data (tested to 1,000 items).
 

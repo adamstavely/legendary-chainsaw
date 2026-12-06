@@ -9,7 +9,7 @@
 A blurred colour gradient that glows up from the bottom edge – two layers that drift and morph, then settle
 
 - **Element:** `<tc-gradient-floor>`
-- **Size:** 6.7 KB gzip · 17.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 6.3 KB gzip · 16.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -158,11 +158,11 @@ export class GradientFloorExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-gradient-floor-bg` | `light-dark(#fafafa, #111113)` | both |
-| `--tc-gradient-floor-drift` | `2.5s` | both |
-| `--tc-gradient-floor-passes` | `infinite` | not set – this fallback applies |
+| Custom property | Value |
+| --- | --- |
+| `--tc-gradient-floor-bg` | `light-dark(#fafafa, #111113)` |
+| `--tc-gradient-floor-drift` | `2.5s` |
+| `--tc-gradient-floor-passes` | `infinite` – not set; this fallback applies |
 
 #### Design tokens it reads (1)
 
@@ -244,7 +244,7 @@ Both layers are `aria-hidden="true"`, so screen readers skip the floor and read 
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -291,15 +291,14 @@ Both layers are `aria-hidden="true"`, so screen readers skip the floor and read 
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This piece alone** | 9.3 KB | 4.2 KB |
-| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| Lit · the library every element is built on, the parts it uses | 15.3 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **17.6 KB** | **6.8 KB** |
-| With Lit – the first component on a page | 37.4 KB | 13.2 KB |
+| **Added to a page that already has Lit** | **16.2 KB** | **6.3 KB** |
+| With Lit – the first component on a page | 32.5 KB | 11.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -307,15 +306,15 @@ Both layers are `aria-hidden="true"`, so screen readers skip the floor and read 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.5 ms** | the gallery demo's data, 13 DOM nodes – to layout, median of 7 |
+| First render | **0.4 ms** | the gallery demo's data, 13 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | one item of colors replaced |
 | First on the page | 2.6 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.4 ms | colors: first render, 13 nodes; update 0.1 ms |
-| 1,000 items | 0.4 ms | colors: first render, 13 nodes; update 0.1 ms |
+| 100 items | 0.5 ms | colors: first render, 13 nodes; update 0.0 ms |
+| 1,000 items | 0.3 ms | colors: first render, 13 nodes; update 0.0 ms |
 
 What it renders doesn't grow with colors (tested to 1,000 items).
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

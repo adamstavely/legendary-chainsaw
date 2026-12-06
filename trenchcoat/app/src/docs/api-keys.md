@@ -36,9 +36,10 @@ Most services can only show a key's secret once, when it's made, so by default a
 5. **Confirm** `.ui-akm__confirm` – Keep and Revoke, in place
 6. **Inactive keys** `.ui-akm__inactive-toggle` – the folded list of revoked and expired keys
 
-## Looks
+## Appearance
 
-Standard sets the header on a gray tray above a white card; Clean is one white card with the header as its first row. Status uses the status colours with a dot and a word. The new key's panel uses the warning colours, so it stands out until Done.
+One white card with the header as its first row. Status uses the status colours with a dot and a word. The new key's
+panel uses the warning colours, so it stands out until Done.
 
 ## Keyboard
 

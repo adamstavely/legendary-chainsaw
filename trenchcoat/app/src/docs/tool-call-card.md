@@ -34,11 +34,10 @@ transcript stays readable.
 6. **Code** `.ui-tc__code` – the arguments or the result, highlighted, capped with “Show all” when long
 7. **Group header** `.ui-tc-group__head` – the stacked icons, “Used 3 tools” and the total time
 
-## Looks
+## Appearance
 
-Standard puts the tool's icon in a small bordered gray tile and divides the details from the header with a 1px
-line. Clean drops the tile – a bare, muted 16px icon – and uses hairline dividers and a slightly taller header.
-Both use the same status marks, timers and JSON colours, and the group's label shimmers while any call is running.
+The tool's icon is bare and muted at 16px, and hairline dividers separate the details from a slightly tall header.
+Status marks, timers and JSON colours follow the tokens, and the group's label shimmers while any call is running.
 
 ## Keyboard
 

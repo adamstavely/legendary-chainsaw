@@ -149,7 +149,7 @@
         "card",
         "tray"
       ],
-      "description": "Where the buttons sit: on the gray tray below the card or inside the white card. Default: \"tray\" in the Standard look, \"card\" in the Clean look"
+      "description": "Where the buttons sit: on the gray tray below the card or inside the white card. Default: \"card\""
     },
     "why": {
       "type": "string",

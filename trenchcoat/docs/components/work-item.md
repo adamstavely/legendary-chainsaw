@@ -9,7 +9,7 @@
 One piece of work as a card – status in words, a note, progress, a due date marked when overdue, people, what it delivers, spent against budget, effort and a "Synced · read-only" source, the whole card opening it
 
 - **Element:** `<tc-work-item>`
-- **Size:** 8.0 KB gzip · 25.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.6 KB gzip · 23.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -66,10 +66,9 @@ button, and either way opening it fires tc-open.
 8. **Money** `.ui-wki__money` – spent against budget, with a slim bar
 9. **Source** `.ui-wki__source` – where a mirrored item comes from
 
-## Looks
+## Appearance
 
-Both looks are a white card. Standard lifts it with the card shadow and a medium-weight title. Clean uses the quieter
-Clean shadow and a lighter title. The content is the same in both.
+A white card lifted with a quiet shadow and a light title.
 
 ## Usage
 
@@ -204,7 +203,6 @@ export class WorkItemExample {
 | `source` | `source` | `string \| undefined` | `undefined` | Where the item comes from when it's mirrored, e.g. "Synced · read-only" |
 | `href` | `href` | `string \| undefined` | `undefined` | Makes the title a link |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for dates and money, e.g. "en-GB"; by default the browser's |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -308,7 +306,7 @@ is always in words.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -353,19 +351,18 @@ is always in words.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 16.3 KB | 5.3 KB |
-| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 16.2 KB | 5.3 KB |
+| Lit · the library every element is built on, the parts it uses | 15.4 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **25.4 KB** | **8.0 KB** |
-| With Lit – the first component on a page | 45.1 KB | 14.5 KB |
+| **Added to a page that already has Lit** | **23.7 KB** | **7.6 KB** |
+| With Lit – the first component on a page | 40.0 KB | 13.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -375,11 +372,11 @@ is always in words.
 | --- | --- | --- |
 | First render | **0.8 ms** | the gallery demo's data, 40 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | one item of people replaced |
-| First on the page | 8.5 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.8 ms | people: first render, 43 nodes; update 0.1 ms |
-| 1,000 items | 1.0 ms | people: first render, 43 nodes; update 0.0 ms |
+| First on the page | 9.7 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.8 ms | people: first render, 43 nodes; update 0.2 ms |
+| 1,000 items | 0.8 ms | people: first render, 43 nodes; update 0.0 ms |
 
-1,000 items of people: 1.0 ms, 43 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of people: 0.8 ms, 43 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

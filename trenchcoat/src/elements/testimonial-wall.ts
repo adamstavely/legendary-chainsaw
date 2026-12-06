@@ -78,7 +78,7 @@ const STAR = svg`<path d="M8 1.6l1.9 3.95 4.35.6-3.17 3.03.78 4.32L8 11.43 4.14 
  */
 export class TcTestimonialWall extends TcElement {
   static override ui = "twl";
-  static override looks = false;
+  static override scoped = false;
 
   /** The quotes */
   @property({ attribute: false }) accessor items: Testimonial[] = [];

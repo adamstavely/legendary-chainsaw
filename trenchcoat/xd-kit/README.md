@@ -1,7 +1,7 @@
 # Trenchcoat UI kit for Adobe XD
 
 An XD plugin that draws the Trenchcoat components into an XD document: every component, in Standard and Clean, light
-and dark, as layered, named groups on artboards (one per category per look and theme). It also adds the colour tokens
+and dark, as layered, named groups on artboards (one per category per theme). It also adds the colour tokens
 (both themes) and the type scale to the document's Assets panel.
 
 The drawings are made from the real components. `extract.mjs` renders each gallery demo in Chromium and reads it back
@@ -14,7 +14,7 @@ re-extract, and the kit follows.
    another font for any it can't find. Code text uses Menlo by default; the dialog lets you choose other fonts.
 2. Double-click `dist/trenchcoat-ui-kit.xdx` to install the plugin.
 3. In XD, open a document (a new blank one is best) and choose **Plugins › Trenchcoat UI Kit › Build kit…**.
-4. Pick the categories, looks and themes, then **Build**. All four variants of every category means more than 1,000
+4. Pick the categories and themes, then **Build**. Both themes of every category means hundreds of
    drawings with tens of thousands of layers: XD stays busy for a while. One or two categories at a time is quicker.
 
 The artboards go to the right of anything already in the document.
@@ -55,7 +55,7 @@ Develop Folder**) and use **Plugins › Development › Reload Plugins** after c
 | File | What it is |
 | --- | --- |
 | `page/extract.js` | Runs in the page: DOM → layers (colours to sRGB, SVG to absolute paths, `::before` / `::after` made real) |
-| `extract.mjs` | Drives Chromium through every component, look and theme; writes `plugin/kit/` |
+| `extract.mjs` | Drives Chromium through every component and theme; writes `plugin/kit/` |
 | `plugin/builder.js` | Layers → XD nodes, artboard layout, assets; XD's modules passed in |
 | `plugin/main.js` | The menu command, its dialog and the progress dialog |
 | `test/` | The builder against `mock-xd.cjs`, which follows XD's documented rules |

@@ -38,13 +38,11 @@ version and the consents and stores nothing.
 6. **Reason** `.ui-tdlg__why` – why Accept is waiting, beside it
 7. **Actions** `.ui-tdlg__acts` – Not now (or Decline) and Accept
 
-## Looks
+## Appearance
 
-Standard puts the header and the consents on the gray tray, with the text on a white card between them and the jump
-list on a light well; the section being read is a small raised chip. Clean is one white surface divided by hairlines:
-the jump list marks the current section with a thin accent rule, What's changed is set off by a rule instead of a
-tinted box, headings are lighter and the icons thinner. Both narrow to the same single column: the jump list folds
-into a Contents button over the text, and the actions stack full width.
+One white surface divided by hairlines: the jump list marks the current section with a thin accent rule, What's
+changed is set off by a rule instead of a tinted box, headings are light and the icons thin. It narrows to a single
+column: the jump list folds into a Contents button over the text, and the actions stack full width.
 
 ## Keyboard
 

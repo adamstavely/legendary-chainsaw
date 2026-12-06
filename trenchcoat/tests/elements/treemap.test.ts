@@ -23,9 +23,9 @@ const LABS = [
   { group: "Shared", label: "Training", value: 50 },
   { group: "Physical sciences", label: "Materials", value: 100 },
 ];
-const make = (o: { look?: "standard" | "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
+const make = (o: { bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
   fixture<TcTreemap>(
-    html`<div style="width: 600px"><tc-treemap look=${o.look ?? "standard"} ?bare=${o.bare} ?still=${o.still} heading="Compute hours" .group=${"group"} .data=${o.data ?? LABS}></tc-treemap></div>`,
+    html`<div style="width: 600px"><tc-treemap ?bare=${o.bare} ?still=${o.still} heading="Compute hours" .group=${"group"} .data=${o.data ?? LABS}></tc-treemap></div>`,
   ).then((w) => w.querySelector("tc-treemap")!);
 const tiles = (el: Element) => [...el.querySelectorAll<SVGPathElement>(".ui-tmp__tile")];
 const area = (p: SVGPathElement) => {
@@ -50,8 +50,8 @@ describe("tc-treemap", () => {
     expect(a[2] / a[3]).toBeGreaterThan(2);
     // The big tiles carry their name and share on a chip of the card's colour
     expect(chips(el)[0]).toEqual(["Genomics", "35%"]);
-    // The chip is the card's own colour (Standard: the white card on the tray), so its words are text on the card
-    expect(getComputedStyle(el.querySelector(".ui-tmp__chip")!).fill).toBe(getComputedStyle(el.querySelector(".tc-chart__card")!).backgroundColor);
+    // The chip is the card's own colour (the host is the card), so its words are text on the card
+    expect(getComputedStyle(el.querySelector(".ui-tmp__chip")!).fill).toBe(getComputedStyle(el).backgroundColor);
     const heads = [...el.querySelectorAll(".tc-chart__tick")].map((x) => x.textContent);
     expect(heads).toContain("Life sciences 53%");
     expect(document.getElementById(plot(el).getAttribute("aria-describedby")!)!.textContent).toBe("5 items, total 850. Largest: Genomics 35%, Climate 29%, Proteomics 18%");

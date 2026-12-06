@@ -47,12 +47,10 @@ to pause, resume, approve or retry it, or send it a message – each a cancelabl
 9. **Light** `.ui-agt__beams` – the light that runs along the connectors from the agent that handed off to the one that received it
 10. **Steer** `.ui-agt__steer-btn` and `.ui-agt__steer` – with `steerable`: the card's button and its window – the status actions, a message field and Send
 
-## Looks
+## Appearance
 
-Standard sets each card's name, status and task on white, inside a gray tray that carries the cost, the time and
-the fold button. Clean is one white card per agent with a hairline shadow, the cost and fold in its last row. Both
-draw the same connectors and lay the first level side by side when the tree is at least 560 px wide, indenting every
-level when it's narrower.
+One white card per agent with a hairline shadow, the cost and fold in its last row. The connectors join the cards, and
+the first level sits side by side when the tree is at least 560 px wide, with every level indented when it's narrower.
 
 The context meter is the library's meter (`--tc-meter-*`): the accent while there's room, the warning tone with a
 mark from 80 %, the danger tone from 95 %. The light is the accent, a short dash that runs up from the agent that

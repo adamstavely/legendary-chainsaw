@@ -45,12 +45,11 @@ when the page raises them, and jump straight there under reduced motion.
 7. **Traffic** `.ui-mrt__traffic` – Volume, Cost or Quality, the stacked split and one row per target
 8. **Route test** `.ui-mrt__test` – a request to try and the app's explanation of where it went
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray: rules sit on gray rows with ink number badges and raised target chips.
-Clean is one white card with hairline-outlined rules and targets, outlined numbers and caption-style section labels.
-In both, a tested route turns the rail and the taken step to the accent, and the steps it never reached go quiet. In
-a narrow container a rule's target drops under its conditions and the health pill is hidden.
+One white card with hairline-outlined rules and targets, outlined numbers and caption-style section labels. A tested
+route turns the rail and the taken step to the accent, and the steps it never reached go quiet. In a narrow container
+a rule's target drops under its conditions and the health pill is hidden.
 
 ## Keyboard
 

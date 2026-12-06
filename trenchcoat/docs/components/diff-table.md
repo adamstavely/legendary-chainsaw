@@ -9,7 +9,7 @@
 An AI's proposed edits to a table, reviewed in place – old values struck and new ones marked, added and removed rows, accept or reject per edit, per row or all, undo, a popover with the reason, and edits that sweep in while streaming
 
 - **Element:** `<tc-diff-table>`
-- **Size:** 13.0 KB gzip · 41.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.5 KB gzip · 39.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -57,12 +57,11 @@ says how many are left. While the edits are still arriving, `streaming` sweeps t
 6. **Row review** `.ui-dftb__cell--review` – the row's Accept and Reject, or its verdict
 7. **Popover** `.ui-dftb__pop` – the old and new values, the reason and both choices
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row.
-Pending edits are tinted, accepted ones show the new value with a check, and rejected ones keep the old value with a
-cross – each also says so to screen readers, so colour is never the only cue. `--tc-diff-table-bg` sets the cells' and
-sticky column's background.
+One white card with the header as its first row. Pending edits are tinted, accepted ones show the new value with a
+check, and rejected ones keep the old value with a cross – each also says so to screen readers, so colour is never the
+only cue. `--tc-diff-table-bg` sets the cells' and sticky column's background.
 
 ## Usage
 
@@ -187,7 +186,6 @@ export class DiffTableExample {
 | `decisions` | – | `DiffTableDecisions` | `{}` | The verdicts so far. Changed by the buttons and keys unless a tc-decisions-change listener calls preventDefault() |
 | `streaming` | `streaming` | `boolean` | `false` | The edits are still arriving: they sweep in a row at a time, and Accept all waits until they're all in |
 | `labels` | – | `Partial<DiffTableLabels>` | `{}` | Rename any of the words, over the defaults |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -210,13 +208,13 @@ export class DiffTableExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-diff-table-bg` | `var(--tc-surface-raised)` | standard, clean |
+| Custom property | Value |
+| --- | --- |
+| `--tc-diff-table-bg` | `var(--tc-surface-raised)` |
 
-#### Design tokens it reads (49)
+#### Design tokens it reads (45)
 
-`--tc-accent-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-slower`, `--tc-ease-standard`, `--tc-fill-hover`, `--tc-fill-selected`, `--tc-focus-outline`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-xs`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-slower`, `--tc-ease-standard`, `--tc-fill-hover`, `--tc-fill-selected`, `--tc-focus-outline`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-xs`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-raised`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`
 
 #### Functions
 
@@ -427,7 +425,7 @@ named after the row and column.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -474,17 +472,16 @@ named after the row and column.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 23.4 KB | 7.4 KB |
-| Lit · the library every element is built on, the parts it uses | 18.8 KB | – |
-| `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 22.6 KB | 7.2 KB |
+| Lit · the library every element is built on, the parts it uses | 15.4 KB | – |
+| `internal/popover` · Shared Trenchcoat code | 9.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **41.7 KB** | **13.0 KB** |
-| With Lit – the first component on a page | 61.5 KB | 19.3 KB |
+| **Added to a page that already has Lit** | **39.5 KB** | **12.5 KB** |
+| With Lit – the first component on a page | 55.8 KB | 17.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -492,13 +489,13 @@ named after the row and column.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.5 ms** | the gallery demo's data, 241 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of rows replaced |
-| First on the page | 8.5 ms | default properties; includes adding its CSS to the document |
-| 100 items | 6.7 ms | rows: first render, 1,724 nodes; update 1.3 ms |
-| 1,000 items | 57 ms | rows: first render, 16,237 nodes; update 8.1 ms |
+| First render | **1.4 ms** | the gallery demo's data, 241 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of rows replaced |
+| First on the page | 8.7 ms | default properties; includes adding its CSS to the document |
+| 100 items | 6.8 ms | rows: first render, 1,724 nodes; update 1.4 ms |
+| 1,000 items | 58 ms | rows: first render, 16,237 nodes; update 9.0 ms |
 
-1,000 items of rows: 57 ms. It renders every item, so a first render passes 50 ms (a long task) at about 880 items – page or filter longer lists.
+1,000 items of rows: 58 ms. It renders every item, so a first render passes 50 ms (a long task) at about 860 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

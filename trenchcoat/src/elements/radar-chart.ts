@@ -18,7 +18,7 @@ import { MotionController } from "./internal/chart/motion-controller";
  *   · the drawing is an image named by the heading and read as its numbers (“Commits 90%, Code review 0%, …”); the
  *     names and values on it repeat that and are hidden
  *   · narrow, the drawing shrinks to fit, up to `--tc-rdr-width` wide
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-radar-chart heading="Activity overview" unit="%" .axes=${["Code review", "Issues", "Pull requests", "Commits"]}
  *     .series=${[{ name: "Contributions", values: [0, 0, 10, 90] }]}></tc-radar-chart>
@@ -318,25 +318,8 @@ export class TcRadarChart extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="rdr"] {
-  position: relative;
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="rdr"] {
+/* One quiet white card */
+[data-ui="rdr"] {
   position: relative;
   display: block;
   box-sizing: border-box;
@@ -356,15 +339,13 @@ export class TcRadarChart extends TcElement {
 }
 /* The drawing's width, the axes' colour and each series' ink – override any of them on the element */
 [data-ui="rdr"] { --tc-rdr-width: 420px; --tc-rdr-axis: var(--tc-border-strong); --tc-rdr-ink-1: var(--tc-chart-1); --tc-rdr-ink-2: var(--tc-chart-2); --tc-rdr-ink-3: var(--tc-chart-3); }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="rdr"] { --tc-rdr-bg: var(--tc-surface-on-tray); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="rdr"] { --tc-rdr-bg: var(--tc-surface-raised); }
+[data-ui="rdr"] { --tc-rdr-bg: var(--tc-surface-raised); }
 [data-ui="rdr"] *, [data-ui="rdr"] *::before, [data-ui="rdr"] *::after { box-sizing: border-box; }
 [data-ui="rdr"] p { margin: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-rdr__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-rdr__toggle[aria-pressed="true"] { background: var(--tc-surface-inverse); color: var(--tc-text-on-inverse); box-shadow: none; }
 /* ----- The drawing: up to its width, shrinking to fit ----- */
 .ui-rdr__body { padding: var(--tc-space-4) var(--tc-space-4) var(--tc-space-6); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rdr__body { padding-top: var(--tc-space-2); }
+.ui-rdr__body { padding-top: var(--tc-space-2); }
 .ui-rdr__plot { position: relative; width: 100%; max-width: var(--tc-rdr-width); margin: 0 auto; aspect-ratio: 3 / 2; }
 /* The table scrolls when it's wider than the card */
 .ui-rdr__scroll { overflow-x: auto; padding: var(--tc-space-2) var(--tc-space-4) var(--tc-space-4); scrollbar-width: thin; }

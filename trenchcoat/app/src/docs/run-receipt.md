@@ -34,14 +34,14 @@ total. Open trace and Download CSV close the receipt; the CSV is built in the br
 5. **Actions** `.ui-rrc__actions` – Open trace `.ui-rrc__trace` and Download CSV `.ui-rrc__download`
 6. **Empty** `.ui-rrc__empty` – "Nothing was charged for this run" when there are no lines
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row. Dashed rules divide the facts, the lines and the totals, like a printed receipt. The status has a mark and a word
-as well as its colour: a check for Succeeded, a cross for Failed, a slash for Cancelled and a dot for Still running.
-Cache savings are green and written as a negative amount. The header's right side repeats the total. A page can set
-`--tc-rrc-rule`, the dashed rule, and `--tc-rrc-icon`, the size of the small icons. When the card is narrower than
-420 px the cached-tokens column is left out and the two actions share the row.
+One white card with the header as its first row. Dashed rules divide the facts, the lines and the totals, like a
+printed receipt. The status has a mark and a word as well as its colour: a check for Succeeded, a cross for Failed, a
+slash for Cancelled and a dot for Still running. Cache savings are green and written as a negative amount. The
+header's right side repeats the total. A page can set `--tc-rrc-rule`, the dashed rule, and `--tc-rrc-icon`, the size
+of the small icons. When the card is narrower than 420 px the cached-tokens column is left out and the two actions
+share the row.
 
 ## Keyboard
 

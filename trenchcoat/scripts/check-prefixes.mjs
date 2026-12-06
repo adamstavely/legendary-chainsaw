@@ -22,8 +22,7 @@ for (const lib of LIBRARIES) {
     const source = readFileSync(file, "utf8");
     const classAttrs = [...source.matchAll(/className=(?:"([^"]*)"|\{`([^`]*)`|\{\[([^\]]*)\])/g)].map((m) => m.slice(1).join(" "));
     const prefixes = new Set(classAttrs.flatMap((attr) => [...attr.matchAll(/\b(ui-[a-z0-9]+)(?=__|[\s"`$'-]|$)/g)].map((m) => m[1])));
-    // A component's two looks (<slug>.tsx and <slug>-clean.tsx) are one source, so they count as one owner
-    const owner = file.replace(/-clean\.tsx$/, ".tsx");
+    const owner = file;
     for (const p of prefixes) if (!(owners.get(p) ?? []).includes(owner)) owners.set(p, [...(owners.get(p) ?? []), owner]);
   }
 }

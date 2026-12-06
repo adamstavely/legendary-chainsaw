@@ -9,7 +9,7 @@
 Stack of calendar cards marked empty, fanning out on hover; the shimmer runs a few cycles and rests
 
 - **Element:** `<tc-empty-calendar>`
-- **Size:** 6.5 KB gzip · 18.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 6.1 KB gzip · 17.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -53,10 +53,10 @@ further out. The placeholder lines shimmer and the glow under the front card bre
 3. **Placeholder lines** `.ui-ec-front .ui-ec-bar` – the empty rows that shimmer a few times and rest
 4. **Button** `.ui-ec-front .ui-ec-btn` – the disabled-looking “Join meeting” button, drawn, not a real control
 
-## Looks
+## Appearance
 
-One look. Colours follow the page theme through `light-dark()`: in dark the cards turn charcoal with faint edges and
-the badge a translucent peach. It works with a `.dark` class, `data-theme`, `data-tc-theme` or the system setting.
+Colours follow the page theme through `light-dark()`: in dark the cards turn charcoal with faint edges and the badge a
+translucent peach. It works with a `.dark` class, `data-theme`, `data-tc-theme` or the system setting.
 
 ## Usage
 
@@ -155,19 +155,19 @@ export class EmptyCalendarExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-empty-calendar-card` | `light-dark(#ffffff, #232326)` | both |
-| `--tc-empty-calendar-edge` | `light-dark(#e4e7ec, rgba(255, 255, 255, 0.08))` | both |
-| `--tc-empty-calendar-drop` | `light-dark(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.4))` | both |
-| `--tc-empty-calendar-title` | `light-dark(#8a8a8a, #8f8f8f)` | both |
-| `--tc-empty-calendar-badge` | `light-dark(#fef8ef, rgba(250, 176, 130, 0.16))` | both |
-| `--tc-empty-calendar-bar` | `light-dark(#eff1f4, #2a2a2d)` | both |
-| `--tc-empty-calendar-bar-peak` | `light-dark(#dde1e5, #36363b)` | both |
-| `--tc-empty-calendar-btn` | `light-dark(#f4f4f6, #2a2a2d)` | both |
-| `--tc-empty-calendar-btn-ink` | `light-dark(#9a9aa3, #6b6b70)` | both |
-| `--tc-empty-calendar-shimmer` | `2.4s` | both |
-| `--tc-empty-calendar-breathe` | `5s` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-empty-calendar-card` | `light-dark(#ffffff, #232326)` |
+| `--tc-empty-calendar-edge` | `light-dark(#e4e7ec, rgba(255, 255, 255, 0.08))` |
+| `--tc-empty-calendar-drop` | `light-dark(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.4))` |
+| `--tc-empty-calendar-title` | `light-dark(#8a8a8a, #8f8f8f)` |
+| `--tc-empty-calendar-badge` | `light-dark(#fef8ef, rgba(250, 176, 130, 0.16))` |
+| `--tc-empty-calendar-bar` | `light-dark(#eff1f4, #2a2a2d)` |
+| `--tc-empty-calendar-bar-peak` | `light-dark(#dde1e5, #36363b)` |
+| `--tc-empty-calendar-btn` | `light-dark(#f4f4f6, #2a2a2d)` |
+| `--tc-empty-calendar-btn-ink` | `light-dark(#9a9aa3, #6b6b70)` |
+| `--tc-empty-calendar-shimmer` | `2.4s` |
+| `--tc-empty-calendar-breathe` | `5s` |
 
 #### Design tokens it reads (4)
 
@@ -234,7 +234,7 @@ hidden, so the “Calendar”, “EMPTY” and “Join meeting” text in it is 
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -273,22 +273,21 @@ hidden, so the “Calendar”, “EMPTY” and “Join meeting” text in it is 
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This piece alone** | 9.6 KB | 3.7 KB |
-| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| Lit · the library every element is built on, the parts it uses | 15.3 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.7 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **18.4 KB** | **6.5 KB** |
-| With Lit – the first component on a page | 38.2 KB | 13.0 KB |
+| **Added to a page that already has Lit** | **17.0 KB** | **6.1 KB** |
+| With Lit – the first component on a page | 33.2 KB | 11.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -296,11 +295,11 @@ hidden, so the “Calendar”, “EMPTY” and “Join meeting” text in it is 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.7 ms** | the gallery demo's data, 66 DOM nodes – to layout, median of 7 |
+| First render | **0.6 ms** | the gallery demo's data, 66 DOM nodes – to layout, median of 7 |
 | Typical update | **0.1 ms** | re-render with the same data |
-| First on the page | 13 ms | default properties; includes adding its CSS to the document |
+| First on the page | 10 ms | default properties; includes adding its CSS to the document |
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

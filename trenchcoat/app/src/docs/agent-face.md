@@ -24,9 +24,9 @@ for a moment, so an agent that changes its mind quickly doesn't make the face fl
 
 1. **Face** `.ui-afc__face` – the `<agent-face>` element, which holds the canvas
 
-## Looks
+## Appearance
 
-There's no Standard or Clean, because the face has no card. It has one gradient and floating white hands with a thin black outline, which read on light and dark surfaces. At 26 px and below there are no hands.
+The face has no card. It has one gradient and floating white hands with a thin black outline, which read on light and dark surfaces. At 26 px and below there are no hands.
 Motion overhangs the box without moving the layout, so leave some room around it, and don't clip a parent to its size.
 
 ## Keyboard

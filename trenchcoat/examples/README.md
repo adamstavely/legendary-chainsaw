@@ -19,5 +19,4 @@ Shared contract – what `scripts/examples.mjs` checks on each page:
 - `#who` (tc-combobox, `name="who"`, required, named by `<label for="who">`) is controlled: the app holds the value,
   shown in `#value` as JSON;
 - the form `#f` submits through a `type="submit"` tc-button; the app shows `FormData.getAll("who")` in `#submitted`;
-- `#table` (tc-data-table "Accounts") draws its ARR column with `renderCell` ("€1200");
-- `#clean` sits in `<tc-look-provider look="clean">`.
+- `#table` (tc-data-table "Accounts") draws its ARR column with `renderCell` ("€1200").

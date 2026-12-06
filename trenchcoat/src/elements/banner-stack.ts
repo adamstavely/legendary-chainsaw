@@ -37,7 +37,7 @@ const GHOST = "data-bst-ghost";
  */
 export class TcBannerStack extends TcElement {
   static override ui = "bst";
-  static override looks = false;
+  static override scoped = false;
 
   /** How many banners show while gathered – the newest and the ones peeking behind it */
   @property({ type: Number }) accessor limit = 3;

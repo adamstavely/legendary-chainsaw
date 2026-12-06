@@ -9,7 +9,7 @@
 One image while it's generated – its place in the queue, then the picture taking shape in a frame of the image's own shape as a blurred preview or colour field clears, the step, percentage and time left, the image fading in when it's done or why it failed with Try again, the prompt with Show more, and Cancel, Download, Regenerate and Copy prompt
 
 - **Element:** `<tc-image-generation>`
-- **Size:** 11.6 KB gzip · 36.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.0 KB gzip · 34.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -63,13 +63,12 @@ time left. Use it for the one image a person asked for, and Image Grid when they
 7. **Prompt** `.ui-igen__prompt` – the prompt, two lines with `.ui-igen__more` (Show more) when it's long; the model and size as `.ui-igen__chip`
 8. **Actions** `.ui-igen__foot` – the time left, Cancel; or Download, Regenerate and Copy prompt
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray, the frame and the prompt on a white card, and the actions on the tray below
-it. Clean is one white card whose first row is the header and whose last row holds the actions, with an accent bar.
-Both stop at 440 px wide. A page can set `--tc-image-generation-blur` (how blurred the picture starts, 26 px),
-`--tc-image-generation-grain` (how strong the grain starts, 0.42), `--tc-image-generation-cycle` (one drift of the colour
-field, 9 s), `--tc-image-generation-bar` and `--tc-image-generation-glyph`.
+One white card whose first row is the header and whose last row holds the actions, with an accent bar. It stops at 440
+px wide. A page can set `--tc-image-generation-blur` (how blurred the picture starts, 26 px),
+`--tc-image-generation-grain` (how strong the grain starts, 0.42), `--tc-image-generation-cycle` (one drift of the
+colour field, 9 s), `--tc-image-generation-bar` and `--tc-image-generation-glyph`.
 
 ## Usage
 
@@ -221,7 +220,6 @@ export class ImageGenerationExample {
 | `filename` | `filename` | `string \| undefined` | `undefined` | File name for Download – from the heading by default |
 | `expanded` | `expanded` | `boolean` | `false` | Whether a long prompt shows in full |
 | `labels` | – | `Partial<ImageGenerationLabels>` | `{}` | Rename any of the words, over the defaults |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -239,19 +237,19 @@ export class ImageGenerationExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-image-generation-blur` | `26px` | both |
-| `--tc-image-generation-glyph` | `16px` | both |
-| `--tc-image-generation-bar` | `2px` | both, clean |
-| `--tc-image-generation-grain` | `0.42` | both |
-| `--tc-image-generation-cycle` | `9s` | both |
-| `--tc-igen-ratio` | `1 / 1` | not set – this fallback applies |
-| `--tc-igen-left` | `1` | not set – this fallback applies |
+| Custom property | Value |
+| --- | --- |
+| `--tc-image-generation-blur` | `26px` |
+| `--tc-image-generation-glyph` | `16px` |
+| `--tc-image-generation-bar` | `2px` |
+| `--tc-image-generation-grain` | `0.42` |
+| `--tc-image-generation-cycle` | `9s` |
+| `--tc-igen-ratio` | `1 / 1` – not set; this fallback applies |
+| `--tc-igen-left` | `1` – not set; this fallback applies |
 
-#### Design tokens it reads (69)
+#### Design tokens it reads (63)
 
-`--tc-accent`, `--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-default`, `--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-chart-1`, `--tc-chart-2`, `--tc-chart-3`, `--tc-chart-5`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-quick`, `--tc-duration-reveal`, `--tc-duration-shimmer`, `--tc-duration-slow`, `--tc-ease-decelerate`, `--tc-ease-in-out`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-shadow-control`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-status-danger-fg`, `--tc-status-success-fg`, `--tc-surface-on-tray`, `--tc-surface-overlay`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-surface-well`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent`, `--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-default`, `--tc-border-subtle`, `--tc-chart-1`, `--tc-chart-2`, `--tc-chart-3`, `--tc-chart-5`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-quick`, `--tc-duration-reveal`, `--tc-duration-shimmer`, `--tc-duration-slow`, `--tc-ease-decelerate`, `--tc-ease-in-out`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-shadow-control`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-status-danger-fg`, `--tc-status-success-fg`, `--tc-surface-overlay`, `--tc-surface-raised`, `--tc-surface-well`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`
 
 #### Functions
 
@@ -464,7 +462,7 @@ Show more is a disclosure button (`aria-expanded`, `aria-controls` the prompt).
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -511,19 +509,18 @@ Show more is a disclosure button (`aria-expanded`, `aria-controls` the prompt).
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 26.4 KB | 8.7 KB |
-| Lit · the library every element is built on, the parts it uses | 19.9 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 25.2 KB | 8.4 KB |
+| Lit · the library every element is built on, the parts it uses | 16.5 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.6 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **36.7 KB** | **11.7 KB** |
-| With Lit – the first component on a page | 57.7 KB | 18.6 KB |
+| **Added to a page that already has Lit** | **34.0 KB** | **11.0 KB** |
+| With Lit – the first component on a page | 51.5 KB | 17.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -533,7 +530,7 @@ Show more is a disclosure button (`aria-expanded`, `aria-controls` the prompt).
 | --- | --- | --- |
 | First render | **1.0 ms** | the gallery demo's data, 49 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | re-render with the same data |
-| First on the page | 11 ms | default properties; includes adding its CSS to the document |
+| First on the page | 10 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

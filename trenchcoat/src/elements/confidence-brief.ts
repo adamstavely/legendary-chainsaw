@@ -14,8 +14,8 @@ import { copyText } from "./internal/util";
  *   · a reference to the provenance record – pressing it fires tc-provenance-open; the app opens the record.
  * "Copy as text" puts the whole brief on the clipboard as plain text (cancelable tc-copy; `toText()` returns the same
  * text). Everything is a property; the element calls nothing.
- * Standard: the header and the reference sit on the gray tray around a white page. Clean: one white card, the header
- * its first row, the reference its last. Both print without the tray, the shadows or the copy button.
+ * One white card, the header
+ * its first row, the reference its last. It prints without the shadows or the copy button.
  *
  *   <tc-confidence-brief heading="Will annual pricing reduce churn?" conclusion="Probably, by 2–4 points." confidence="moderate"
  *     .uncertainty=${["data", "time"]} .record=${{ right: 17, total: 20 }} .provenanceId=${ref}></tc-confidence-brief>
@@ -222,7 +222,6 @@ export class TcConfidenceBrief extends TcElement {
   }
 
   protected override render() {
-    const clean = this.resolvedLook === "clean";
     const copyBtn = this.noCopy
       ? nothing
       : html`<button type="button" class="ui-cfb__copy" ?data-copied=${this.copied} @click=${this.copy}>${glyph(this.copied ? checkIcon : copyIcon)}<span>${this.copied ? "Copied" : this.copyLabel}</span></button>`;
@@ -262,9 +261,8 @@ export class TcConfidenceBrief extends TcElement {
       ${this.basis ? this.section("basis", "What it rests on", html`<p class="ui-cfb__text">${this.basis}</p>`) : nothing}
       ${pairs.length ? html`<div class="ui-cfb__grid">${pairs}</div>` : nothing}
     </div>`;
-    return html`${clean ? nothing : head}
-      <div class="ui-cfb__card">${clean ? head : nothing}${page}${clean ? ref : nothing}</div>
-      ${clean ? nothing : ref}
+    return html`${nothing}
+      <div class="ui-cfb__card">${head}${page}${ref}</div>
       <span class="ui-cfb__sr" role="status">${this.said}</span>`;
   }
 
@@ -283,8 +281,6 @@ export class TcConfidenceBrief extends TcElement {
   -webkit-font-smoothing: antialiased;
   container-type: inline-size;
 }
-/* Standard: the gray tray around a white page */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="cfb"] { padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); }
 [data-ui="cfb"] *, [data-ui="cfb"] *::before, [data-ui="cfb"] *::after { box-sizing: border-box; }
 :where([data-ui="cfb"]) :is(p, ul, h4) { margin: 0; padding: 0; }
 :where([data-ui="cfb"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -292,23 +288,23 @@ export class TcConfidenceBrief extends TcElement {
 [data-ui="cfb"] b { font-weight: var(--tc-font-weight-strong); color: var(--tc-text-primary); }
 .ui-cfb__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ui-cfb__glyph { display: block; flex: none; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *) .ui-cfb__glyph { stroke-width: 1.5; }
+.ui-cfb__glyph { stroke-width: 1.5; }
 /* Copy as text: Button's ghost recipe, in the header's aside */
 .ui-cfb__copy { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); height: var(--tc-control-h-sm); padding: 0 var(--tc-control-px-sm); border-radius: var(--tc-control-radius-sm); font-size: var(--tc-control-font-size); font-weight: var(--tc-control-font-weight); color: var(--tc-action-ghost-fg); white-space: nowrap; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-cfb__copy:hover { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary); }
 .ui-cfb__copy[data-copied] { color: var(--tc-status-success-fg); }
 /* ----- The page ----- */
 .ui-cfb__card { min-width: 0; overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cfb__card { background: var(--tc-surface-raised); }
+.ui-cfb__card { background: var(--tc-surface-raised); }
 .ui-cfb__page { display: grid; gap: 0; padding: var(--tc-space-1) var(--tc-space-5) var(--tc-space-2); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cfb__page { padding: 0 var(--tc-space-4) var(--tc-space-1); border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-cfb__page { padding: 0 var(--tc-space-4) var(--tc-space-1); border-top: var(--tc-hairline) solid var(--tc-divider); }
 /* Section labels: small capitals, like the headings of a printed form */
 .ui-cfb__label { font-size: var(--tc-eyebrow-font-size); font-weight: var(--tc-eyebrow-font-weight); line-height: var(--tc-eyebrow-line-height); letter-spacing: var(--tc-eyebrow-tracking); text-transform: var(--tc-eyebrow-transform); color: var(--tc-eyebrow-color); }
 /* The conclusion leads: larger type with a rule down its left edge */
 .ui-cfb__lead { display: grid; gap: var(--tc-space-2); padding: var(--tc-space-4) 0; }
 .ui-cfb__lead-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--tc-space-1) var(--tc-space-3); }
 .ui-cfb__conclusion { padding-left: var(--tc-space-3); border-left: 3px solid var(--tc-text-primary); font-size: var(--tc-font-size-lg); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-snug); letter-spacing: var(--tc-tracking-snug); color: var(--tc-text-primary); text-wrap: pretty; }
-:where([data-look="clean"], [data-look="clean"] *).ui-cfb__conclusion { border-left-width: 2px; border-left-color: var(--tc-border-strong); font-weight: var(--tc-font-weight-regular); color: var(--tc-text-strong); }
+.ui-cfb__conclusion { border-left-width: 2px; border-left-color: var(--tc-border-strong); font-weight: var(--tc-font-weight-regular); color: var(--tc-text-strong); }
 .ui-cfb__none { color: var(--tc-text-muted); }
 .ui-cfb__question { font-size: var(--tc-font-size-sm); color: var(--tc-text-secondary); text-wrap: pretty; }
 .ui-cfb__q-label { margin-right: var(--tc-space-0-5); font-weight: var(--tc-font-weight-medium); color: var(--tc-text-muted); }
@@ -325,7 +321,7 @@ export class TcConfidenceBrief extends TcElement {
 .ui-cfb__text { font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-relaxed); color: var(--tc-text-secondary); text-wrap: pretty; }
 .ui-cfb__kinds { display: flex; flex-wrap: wrap; gap: var(--tc-space-1-5); list-style: none; }
 .ui-cfb__kind { display: inline-flex; align-items: center; gap: var(--tc-space-1); height: var(--tc-pill-h-lg); padding: 0 var(--tc-pill-px-lg); border-radius: var(--tc-pill-radius); background: var(--tc-status-warning-bg); font-size: var(--tc-pill-font-size-lg); font-weight: var(--tc-pill-font-weight); color: var(--tc-status-warning-fg); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cfb__kind { background: none; box-shadow: inset 0 0 0 1px var(--tc-status-warning-border); }
+.ui-cfb__kind { background: none; box-shadow: inset 0 0 0 1px var(--tc-status-warning-border); }
 .ui-cfb__kind .ui-cfb__glyph { width: 13px; height: 13px; }
 /* Two columns of short lists */
 .ui-cfb__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--tc-space-6); }
@@ -343,10 +339,9 @@ export class TcConfidenceBrief extends TcElement {
 .ui-cfb__meter { display: block; height: var(--tc-meter-h); max-width: 220px; overflow: hidden; border-radius: var(--tc-meter-radius); background: var(--tc-meter-track); }
 .ui-cfb__fill { display: block; height: 100%; background: var(--tc-status-success-solid); }
 .ui-cfb__note { font-size: var(--tc-font-size-xs); color: var(--tc-text-muted); }
-/* ----- The provenance reference: on the tray (Standard), the card's last row (Clean) ----- */
+/* ----- The provenance reference: the card's last row ----- */
 .ui-cfb__foot { display: flex; min-width: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-cfb__foot { padding: var(--tc-space-1) var(--tc-space-1) 0; }
-:where([data-look="clean"], [data-look="clean"] *).ui-cfb__foot { padding: var(--tc-space-1-5) var(--tc-space-2); border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-cfb__foot { padding: var(--tc-space-1-5) var(--tc-space-2); border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-cfb__ref { display: inline-flex; align-items: center; gap: var(--tc-space-2); min-width: 0; max-width: 100%; height: var(--tc-control-h-sm); padding: 0 var(--tc-control-px-sm); border-radius: var(--tc-control-radius-sm); font-size: var(--tc-control-font-size); font-weight: var(--tc-control-font-weight); color: var(--tc-action-ghost-fg); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-cfb__ref:hover { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary); }
 .ui-cfb__ref-label { flex: none; }

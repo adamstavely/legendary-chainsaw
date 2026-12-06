@@ -18,7 +18,7 @@ import { safeUrl } from "./internal/safe-url";
  *   · pressing a row selects it (`selected`, controllable); a crashed row stands out and says its exit code
  *   · uptime counts from `started` against `now`, or the element's own clock when `now` isn't given
  *   · when it's narrow, the command and meters hide and the buttons show only their icons
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-process-list .processes=${[{ id: "web", name: "web", command: "vite", status: "running", port: 5173 }]}></tc-process-list>
  */
@@ -431,11 +431,8 @@ export class TcProcessList extends TcElement {
   text-align: left;
   -webkit-font-smoothing: antialiased;
 }
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="rproc"] { padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); color: var(--tc-text-muted); }
-:where([data-look="standard"], [data-look="standard"] *).ui-rproc__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="rproc"] { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+/* One quiet white card */
+[data-ui="rproc"] { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
 [data-ui="rproc"][bare] { padding: 0; overflow: visible; border-radius: 0; background: none; box-shadow: none; }
 [data-ui="rproc"][bare] .ui-rproc__card { border-radius: 0; background: none; box-shadow: none; }
 [data-ui="rproc"] *, [data-ui="rproc"] *::before, [data-ui="rproc"] *::after { box-sizing: border-box; }

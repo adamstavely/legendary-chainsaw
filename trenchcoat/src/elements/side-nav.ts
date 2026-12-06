@@ -16,8 +16,7 @@ import { safeUrl } from "./internal/safe-url";
  * tc-collapsed-change); in the rail each label is still the item's name, shown as a tooltip.
  * The element renders its own parts first, so reading and Tab order is brand, items, then the page's children, which
  * sit at the bottom. Arrow keys also move between items; Home and End go to the first and last.
- * Standard: a gray bar like the page behind a white panel, the current item on a white pill. Clean: a white bar with
- * a hairline edge, the current item tinted.
+ * A white bar with a hairline edge, the current item tinted.
  * Sized from the page with custom properties on tc-side-nav: --tc-snav-brand-size, --tc-snav-brand-weight,
  * --tc-snav-brand-line-height and --tc-snav-logo-size for the brand; --tc-snav-head-gap under it;
  * --tc-snav-item-gap between items (default --tc-space-0-5) and --tc-snav-item-height for each item's least height
@@ -250,8 +249,7 @@ export class TcSideNav extends TcElement {
   transition: width var(--tc-duration-moderate) var(--tc-ease-move);
 }
 [data-ui="snav"][collapsed] { width: var(--tc-snav-rail); }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="snav"] { background: var(--tc-surface-tray); --tc-snav-current: var(--tc-surface-raised); --tc-snav-current-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="snav"] { background: var(--tc-surface-raised); border-right: 1px solid var(--tc-border-subtle); --tc-snav-current: var(--tc-fill-default); --tc-snav-current-shadow: none; }
+[data-ui="snav"] { background: var(--tc-surface-raised); border-right: 1px solid var(--tc-border-subtle); --tc-snav-current: var(--tc-fill-default); --tc-snav-current-shadow: none; }
 [data-ui="snav"] *, [data-ui="snav"] *::before, [data-ui="snav"] *::after { box-sizing: border-box; }
 :where([data-ui="snav"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
 /* The page's own children (and a slot="brand" child) go at the bottom of the bar, after the items */
@@ -299,7 +297,7 @@ export class TcSideNav extends TcElement {
 }
 .ui-snav__link:not([aria-disabled="true"]):hover { background: var(--tc-fill-hover); color: var(--tc-text-primary); }
 .ui-snav__link--current, .ui-snav__link--current:not([aria-disabled="true"]):hover { background: var(--tc-snav-current); box-shadow: var(--tc-snav-current-shadow); color: var(--tc-text-primary); font-weight: var(--tc-font-weight-medium); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-snav__link--current { color: var(--tc-accent-text); }
+.ui-snav__link--current { color: var(--tc-accent-text); }
 .ui-snav__link[aria-disabled="true"] { color: var(--tc-text-disabled); cursor: not-allowed; }
 .ui-snav__link:focus-visible, .ui-snav__brand:focus-visible, .ui-snav__toggle:focus-visible { outline: var(--tc-focus-ring-width) solid var(--tc-focus-ring); outline-offset: -2px; }
 .ui-snav__icon { display: grid; flex: none; place-items: center; width: var(--tc-snav-icon); height: var(--tc-snav-icon); color: var(--tc-icon-muted); }

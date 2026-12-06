@@ -35,14 +35,13 @@ the axis, the medians and the active dot. Ported from ztd-charts (MIT).
 5. **Canvas** `.tc-chart__canvas` – the dots, painted, past the threshold
 6. **Tooltip** `.tc-chart__tip` – the dot's name, group and value
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row; `bare` drops both, for a chart inside another component. Inks come from the chart tokens through overridable
-component tokens on the element: `--tc-plot-accent` and `--tc-plot-rest` for emphasis, `--tc-plot-grid` for grid lines,
-`--tc-bsw-median` for the median lines. The canvas reads the same tokens, so it follows the look and the theme. Values
-are written in the text inks beside the dots, never on them. `still` (or the system's reduced-motion setting) draws
-everything at once.
+One white card with the header as its first row; `bare` drops the card and its header, for a chart inside another
+component. Inks come from the chart tokens through overridable component tokens on the element: `--tc-plot-accent` and
+`--tc-plot-rest` for emphasis, `--tc-plot-grid` for grid lines, `--tc-bsw-median` for the median lines. The canvas
+reads the same tokens, so it follows the theme. Values are written in the text inks beside the dots, never on them.
+`still` (or the system's reduced-motion setting) draws everything at once.
 
 ## Keyboard
 

@@ -9,7 +9,7 @@
 Where an answer's uncertainty comes from – the overall mix with what each kind means and a short reading of what to do, and the same mix per part in a breakdown chart (uses `@adamstavely/trenchcoat/react`: `breakdown-chart`)
 
 - **Element:** `<tc-uncertainty-mix>`
-- **Size:** 25.5 KB gzip · 94.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 24.1 KB gzip · 84.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -23,7 +23,7 @@ Where an answer's uncertainty comes from – the overall mix with what each kind
 
 ## Example
 
-The live example is in the gallery at `#/blocks/uncertainty-mix`, in both looks; Replay restarts its animations.
+The live example is in the gallery at `#/blocks/uncertainty-mix`; Replay restarts its animations.
 
 ## Overview
 
@@ -54,11 +54,9 @@ hides it from the reading too.
 4. **Reading** `.ui-umix__reading` – what to do, led by the largest kind and the heaviest part
 5. **Chart** `.ui-umix__chart` – the same mix per part of the answer, with its table and legend
 
-## Looks
+## Appearance
 
-Standard puts the card's header on a gray tray above a white card, beside the chart's own tray. Clean is one white card
-with the header as its first row, and lighter weights for the shares. The kinds' colours are tokens by default:
-violet for missing information, blue for inherent uncertainty and amber for model limits.
+One white card, with the header as its first row. The shares are set in light weights. The kinds' colours are tokens by default: violet for missing information, blue for inherent uncertainty and amber for model limits.
 
 ## Usage
 
@@ -179,7 +177,6 @@ export class UncertaintyMixExample {
 | `heading` | `heading` | `string` | `"Uncertainty mix"` | The reading card's heading |
 | `subtitle` | `subtitle` | `string \| undefined` | `undefined` | The line under the heading, e.g. the question the answer is to |
 | `chartTitle` | `chart-title` | `string` | `"By part of the answer"` | The chart's heading |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -287,7 +284,7 @@ a kind announces the new reading. The chart reads as it does on its own.
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -314,7 +311,7 @@ a kind announces the new reading. The chart reads as it does on its own.
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | breakdown-chart, select, internal/kit, internal/breakdown/ranked, sparkline | Focus rings for keyboard users. |
 | inset | 87 | 66 | 14.1 | 14.1 | breakdown-chart | – |
 | translate, scale and rotate properties | 104 | 72 | 14.1 | 14.1 | select | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | breakdown-chart, select, internal/base, internal/breakdown/ranked, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | breakdown-chart, internal/base, internal/breakdown/ranked, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | breakdown-chart, internal/controllers | – |
 
 ### Progressive
@@ -337,21 +334,20 @@ a kind announces the new reading. The chart reads as it does on its own.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This piece alone** | 11.5 KB | 4.5 KB |
-| Lit · the library every element is built on, the parts it uses | 21.5 KB | – |
-| `internal/breakdown/ranked` · Shared Trenchcoat code | 8.4 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This piece alone** | 11.3 KB | 4.4 KB |
+| Lit · the library every element is built on, the parts it uses | 18.1 KB | – |
+| `internal/breakdown/ranked` · Shared Trenchcoat code | 8.3 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/breakdown/status` · Shared Trenchcoat code | 1.3 KB | – |
+| `internal/breakdown/status` · Shared Trenchcoat code | 1.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.6 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| [breakdown-chart](../components/breakdown-chart.md) · Element it renders | 30.9 KB | – |
-| [select](../components/select.md) · Element it renders | 17.4 KB | – |
+| [breakdown-chart](../components/breakdown-chart.md) · Element it renders | 23.4 KB | – |
+| [select](../components/select.md) · Element it renders | 16.9 KB | – |
 | [sparkline](../components/sparkline.md) · Element it renders | 14.3 KB | – |
-| **Added to a page that already has Lit** | **94.4 KB** | **25.6 KB** |
-| With Lit – the first component on a page | 116.1 KB | 32.7 KB |
+| **Added to a page that already has Lit** | **84.5 KB** | **24.1 KB** |
+| With Lit – the first component on a page | 102.8 KB | 30.5 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -359,9 +355,9 @@ a kind announces the new reading. The chart reads as it does on its own.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.2 ms** | default properties, 123 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | re-render with the same data |
-| First on the page | 13 ms | default properties; includes adding its CSS to the document |
+| First render | **1.5 ms** | default properties, 123 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | re-render with the same data |
+| First on the page | 14 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

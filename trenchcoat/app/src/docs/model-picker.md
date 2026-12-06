@@ -35,12 +35,10 @@ time to match.
 6. **Effort** `.ui-mdp__segmented` – Low / Medium / High, shown while thinking is on
 7. **Cost line** `.ui-mdp__foot` – first-token time and price of the model you point at
 
-## Looks
+## Appearance
 
-Standard puts the list and switches on a white card inside a gray tray, with the cost line on the tray below it.
-Clean drops the tray: one white popover with hairline shadows and a blue accent, the cost line as its last row, icons
-a size larger with thinner lines, and an Effort fill measured to sit under the chosen level. Both open the same menu
-and use the same keys.
+One white popover with hairline shadows and a blue accent, the cost line as its last row, icons a size larger with
+thin lines, and an Effort fill measured to sit under the chosen level.
 
 ## Keyboard
 

@@ -32,8 +32,7 @@ import { plural } from "./internal/util";
  * The fields are the value: every change fires a cancelable `tc-value-change` ({ value }) – call preventDefault() to
  * control `value` yourself. With `name` it's a form control that submits the generated JSON Schema, invalid while a
  * field has a problem. 640 px and wider the tree and the preview sit side by side; narrower, the preview goes below.
- * Standard puts the head on the gray tray above one white card, the preview on a sunken well; Clean is one white card,
- * a hairline between the tree and the preview, round glyphs and thinner icons. `flat` drops the frame, for use inside
+ * One white card, a hairline between the tree and the preview, round glyphs and thinner icons. `flat` drops the frame, for use inside
  * another card. The schema is the JSON Schema subset structured-output checks: type, properties, required, items,
  * enum, description, additionalProperties: false.
  */
@@ -682,14 +681,13 @@ export class TcOutputSchemaBuilder extends TcElement {
     </ul>`;
   }
 
-  private previewPane(look: "standard" | "clean") {
+  private previewPane() {
     const view = this.preview;
     const panel = `${this.uid}-panel`;
     return html`<div class="ui-osb__preview">
       <div class="ui-osb__preview-head">
         <span class="ui-osb__pane-title" id=${`${this.uid}-pv`}>Preview</span>
         <tc-segmented-control
-          look=${look}
           size="sm"
           aria-labelledby=${`${this.uid}-pv`}
           .options=${PREVIEWS}
@@ -709,7 +707,6 @@ export class TcOutputSchemaBuilder extends TcElement {
             : html`<p class="ui-osb__empty">The answer appears here as you add fields.</p>`
           : html`<tc-code-block
               bare
-              look=${look}
               class="ui-osb__code"
               language="json"
               filename=${view === "sample" ? "sample.json" : "schema.json"}
@@ -722,7 +719,6 @@ export class TcOutputSchemaBuilder extends TcElement {
   }
 
   protected override render() {
-    const look = this.resolvedLook;
     const errors = this.problems.filter((p) => p.level === "error").length;
     const count = this.rows.length ? countFields(this.value) : 0;
     const disabled = this.isDisabled;
@@ -755,8 +751,8 @@ export class TcOutputSchemaBuilder extends TcElement {
       ${editing ? this.editor(editing) : nothing}
       <p class="ui-osb__keys" id=${`${this.uid}-keys`}>Enter edits · Alt+↑↓ moves · Delete removes</p>
     </div>`;
-    const panes = html`<div class="ui-osb__panes">${tree}${this.previewPane(look)}</div>`;
-    return html`${head}${look === "clean" || this.flat ? panes : html`<div class="ui-osb__card">${panes}</div>`}<span class="ui-osb__sr" role="status">${this.spoken}</span>`;
+    const panes = html`<div class="ui-osb__panes">${tree}${this.previewPane()}</div>`;
+    return html`${head}${panes}<span class="ui-osb__sr" role="status">${this.spoken}</span>`;
   }
 
   static override css = /* css */ `
@@ -785,15 +781,12 @@ export class TcOutputSchemaBuilder extends TcElement {
 :where([data-ui="osb"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 [data-ui="osb"] button:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 [data-ui="osb"] button:disabled { cursor: default; opacity: 0.4; }
-/* Standard: the head on the gray tray, the tree and the preview on one white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="osb"]:not([flat]) { padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); }
-.ui-osb__card { min-width: 0; overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-/* Clean: one white card, the head its first row, a hairline under it and between the panes */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="osb"]:not([flat]) { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-osb__panes { border-top: var(--tc-hairline) solid var(--tc-divider); }
+/* One white card, the head its first row, a hairline under it and between the panes */
+[data-ui="osb"]:not([flat]) { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+.ui-osb__panes { border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-osb__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ui-osb__icon { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *) .ui-osb__icon { stroke-width: 1.4; }
+.ui-osb__icon { stroke-width: 1.4; }
 
 /* ---------- Head: the count, or the problems ---------- */
 .ui-osb__pill { display: inline-flex; flex: none; align-items: center; gap: var(--tc-space-1); height: var(--tc-pill-h); padding: 0 var(--tc-pill-px); border-radius: var(--tc-pill-radius); background: var(--tc-fill-default); color: var(--tc-text-secondary); font-size: var(--tc-pill-font-size); font-weight: var(--tc-pill-font-weight); white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -814,8 +807,7 @@ export class TcOutputSchemaBuilder extends TcElement {
 .ui-osb__row { display: flex; align-items: center; gap: var(--tc-space-1-5); min-width: 0; min-height: 30px; padding: 0 var(--tc-space-2-5); cursor: default; outline: none; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-osb__row:focus-visible { outline: var(--tc-focus-outline); outline-offset: calc(var(--tc-focus-ring-width) * -1); }
 .ui-osb__row[data-lit] { background: var(--tc-fill-subtle); }
-:where([data-look="standard"], [data-look="standard"] *) .ui-osb__row[aria-selected="true"] { background: var(--tc-fill-selected); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-osb__row[aria-selected="true"] { background: var(--tc-accent-subtle); }
+.ui-osb__row[aria-selected="true"] { background: var(--tc-accent-subtle); }
 .ui-osb__guides {
   flex: none;
   align-self: stretch;
@@ -824,12 +816,11 @@ export class TcOutputSchemaBuilder extends TcElement {
 }
 .ui-osb__chev { display: inline-grid; flex: none; place-items: center; width: 14px; margin-right: calc(var(--tc-space-1) * -1); color: var(--tc-icon-muted); cursor: pointer; }
 .ui-osb__chev-icon { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--tc-duration-fast) var(--tc-ease-move); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-osb__chev-icon { stroke-width: 1.5; }
+.ui-osb__chev-icon { stroke-width: 1.5; }
 .ui-osb__chev[data-open] .ui-osb__chev-icon { transform: rotate(90deg); }
 /* The type glyph: a small mono badge in the type's syntax colour */
 .ui-osb__glyph { display: inline-grid; flex: none; place-items: center; min-width: 30px; height: 18px; padding: 0 var(--tc-space-1); font-size: var(--tc-font-size-2xs); font-weight: var(--tc-font-weight-medium); color: var(--tc-syntax-punctuation); background: var(--tc-fill-subtle); }
-:where([data-look="standard"], [data-look="standard"] *) .ui-osb__glyph { border-radius: var(--tc-radius-xs); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-osb__glyph { border-radius: var(--tc-radius-full); background: none; box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-subtle); }
+.ui-osb__glyph { border-radius: var(--tc-radius-full); background: none; box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-subtle); }
 .ui-osb__glyph[data-type="string"] { color: var(--tc-syntax-string); }
 .ui-osb__glyph[data-type="number"], .ui-osb__glyph[data-type="integer"] { color: var(--tc-syntax-number); }
 .ui-osb__glyph[data-type="boolean"] { color: var(--tc-syntax-keyword); }
@@ -852,7 +843,7 @@ export class TcOutputSchemaBuilder extends TcElement {
 
 /* The editor docks under the tree while a field is being edited */
 .ui-osb__editor { display: grid; gap: var(--tc-space-2-5); margin: 0 var(--tc-space-2) var(--tc-space-2); padding: var(--tc-space-3); border-radius: var(--tc-radius-lg); background: var(--tc-surface-well); font-family: var(--tc-font-sans); font-size: var(--tc-font-size-sm); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-osb__editor { border-radius: var(--tc-radius-md); background: var(--tc-surface-raised); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
+.ui-osb__editor { border-radius: var(--tc-radius-md); background: var(--tc-surface-raised); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
 .ui-osb__edit-title { color: var(--tc-text-muted); font-size: var(--tc-font-size-xs); }
 .ui-osb__edit-key { color: var(--tc-output-schema-builder-key); font-family: var(--tc-font-mono); }
 .ui-osb__row[data-editing] { box-shadow: inset 2px 0 0 var(--tc-accent); }
@@ -876,15 +867,14 @@ export class TcOutputSchemaBuilder extends TcElement {
 
 /* ---------- The preview: what the model returns ---------- */
 .ui-osb__preview { display: flex; flex-direction: column; min-width: 0; border-top: var(--tc-hairline) solid var(--tc-divider); }
-:where([data-look="standard"], [data-look="standard"] *) .ui-osb__preview { background: var(--tc-surface-well); }
 .ui-osb__preview-head { display: flex; align-items: center; gap: var(--tc-space-2); min-height: 41px; padding: var(--tc-space-1-5) var(--tc-space-2) var(--tc-space-1-5) var(--tc-space-3); }
 .ui-osb__pane-title { flex: 1; color: var(--tc-caption-color); font-size: var(--tc-caption-font-size); font-weight: var(--tc-caption-font-weight); line-height: var(--tc-caption-line-height); letter-spacing: var(--tc-caption-tracking); text-transform: var(--tc-caption-transform); }
 .ui-osb__panel { flex: 1; min-width: 0; padding: 0 var(--tc-space-2) var(--tc-space-2); }
 .ui-osb__code { display: block; min-width: 0; overflow: hidden; border-radius: var(--tc-radius-lg); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-osb__code { border-radius: var(--tc-radius-md); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
+.ui-osb__code { border-radius: var(--tc-radius-md); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
 /* The answer as a card: keys, values and their types, objects nested on a rule */
 .ui-osb__out { padding: var(--tc-space-2) 0; border-radius: var(--tc-radius-lg); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); font-size: var(--tc-font-size-sm); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-osb__out { border-radius: var(--tc-radius-md); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
+.ui-osb__out { border-radius: var(--tc-radius-md); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
 .ui-osb__obj .ui-osb__obj { margin: var(--tc-space-0-5) 0 var(--tc-space-1) calc(var(--tc-space-3) + var(--tc-space-1)) !important; border-left: var(--tc-hairline) solid var(--tc-output-schema-builder-guide); }
 .ui-osb__pline { display: flex; align-items: baseline; gap: var(--tc-space-2); min-width: 0; padding: var(--tc-space-1) var(--tc-space-3); cursor: pointer; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-osb__prop[data-lit] > .ui-osb__pline { background: var(--tc-fill-selected); box-shadow: inset 2px 0 0 var(--tc-accent); }

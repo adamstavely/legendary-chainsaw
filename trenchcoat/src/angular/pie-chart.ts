@@ -134,10 +134,6 @@ export class PieChart {
   @Input() set overallTotal(v: TcPieChart["overallTotal"]) {
     this.#el.overallTotal = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
-  @Input() set look(v: TcPieChart["look"]) {
-    this.#el.look = v;
-  }
   /**
    * The Table button was pressed ({ view }: ChartViewChange); cancelable – prevented, `view` stays as it was
    * Types $event; the element dispatches the event itself.

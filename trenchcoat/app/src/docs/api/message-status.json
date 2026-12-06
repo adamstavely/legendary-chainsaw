@@ -84,14 +84,6 @@
      "default": "undefined",
      "description": "The locale for dates older than yesterday",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -126,52 +118,29 @@
    "cssProperties": [
     {
      "name": "--tc-mst-btn",
-     "value": "36px",
-     "looks": [
-      "standard",
-      "clean",
-      "both"
-     ]
+     "value": "36px"
     },
     {
      "name": "--tc-mst-radius",
-     "value": "var(--tc-control-radius-md)",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "var(--tc-control-radius-md)"
     },
     {
      "name": "--tc-mst-hover",
-     "value": "var(--tc-fill-subtle)",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "var(--tc-fill-subtle)"
     },
     {
      "name": "--tc-mst-stroke",
-     "value": "1.3",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "1.3"
     },
     {
      "name": "--tc-mst-quiet-color",
-     "value": "var(--tc-icon-muted)",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "var(--tc-icon-muted)"
     }
    ],
    "tokens": [
     "--tc-accent-text",
     "--tc-control-h-md",
-    "--tc-control-h-sm",
     "--tc-control-radius-md",
-    "--tc-control-radius-sm",
     "--tc-duration-base",
     "--tc-duration-fast",
     "--tc-duration-reveal",
@@ -181,13 +150,11 @@
     "--tc-ease-in-out",
     "--tc-ease-move",
     "--tc-ease-standard",
-    "--tc-fill-hover",
     "--tc-fill-subtle",
     "--tc-focus-outline",
     "--tc-focus-ring-offset",
     "--tc-font-sans",
     "--tc-font-size-sm",
-    "--tc-font-size-xs",
     "--tc-font-weight-medium",
     "--tc-icon-muted",
     "--tc-line-height-tight",
@@ -202,8 +169,6 @@
     "--tc-surface-overlay",
     "--tc-text-muted",
     "--tc-text-primary",
-    "--tc-tooltip-bg",
-    "--tc-tooltip-fg",
     "--tc-tooltip-radius"
    ]
   }
@@ -509,7 +474,7 @@
   "windowed": false
  },
  "size": {
-  "min": 28406,
-  "gzip": 9245
+  "min": 26258,
+  "gzip": 8721
  }
 }

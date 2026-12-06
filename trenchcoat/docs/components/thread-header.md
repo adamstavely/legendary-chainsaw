@@ -9,7 +9,7 @@
 The bar at the top of a chat thread – the title renamed in place, model and project chips, Share, side-panel toggles and a menu of actions, folding into the menu when narrow
 
 - **Element:** `<tc-thread-header>`
-- **Size:** 8.1 KB gzip · 25.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.6 KB gzip · 23.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -54,11 +54,9 @@ toggles fold into the menu.
 5. **More** `.ui-thd__more` – opens `.ui-thd__menu`
 6. **Menu item** `.ui-thd__menu-item` – an action; danger ones after a `.ui-thd__sep`
 
-## Looks
+## Appearance
 
-Standard is a bar on the gray tray; Clean is one white bar. Under about 32rem of its own width, the chips hide and Share
-and the toggles move into the menu, where the toggles are checkable items. Component tokens: `--tc-thd-chip-max` (a
-chip's widest) and `--tc-thd-menu-w`.
+One white bar. Under about 32rem of its own width, the chips hide and Share and the toggles move into the menu, where the toggles are checkable items. Component tokens: `--tc-thd-chip-max` (a chip's widest) and `--tc-thd-menu-w`.
 
 ## Usage
 
@@ -184,7 +182,6 @@ export class ThreadHeaderExample {
 | `hideShare` | `hide-share` | `boolean` | `false` | Hides Share |
 | `noRename` | `no-rename` | `boolean` | `false` | Turns renaming off: the title is plain text |
 | `labels` | – | `Partial<ThreadHeaderLabels>` | `{}` | Rename any of the words, over the defaults |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -199,14 +196,14 @@ export class ThreadHeaderExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-thd-chip-max` | `160px` | both |
-| `--tc-thd-menu-w` | `200px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-thd-chip-max` | `160px` |
+| `--tc-thd-menu-w` | `200px` |
 
-#### Design tokens it reads (48)
+#### Design tokens it reads (45)
 
-`--tc-accent-text`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-ease-move`, `--tc-field-bg`, `--tc-field-radius`, `--tc-field-shadow-focus`, `--tc-fill-hover`, `--tc-fill-selected`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-icon-muted`, `--tc-line-height-snug`, `--tc-menu-bg`, `--tc-menu-item-font-size`, `--tc-menu-item-h`, `--tc-menu-item-hover`, `--tc-menu-item-px`, `--tc-menu-item-radius`, `--tc-menu-item-selected-fg`, `--tc-menu-padding`, `--tc-menu-radius`, `--tc-menu-shadow`, `--tc-radius-full`, `--tc-radius-md`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-radius`, `--tc-z-dropdown`
+`--tc-accent-text`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-ease-move`, `--tc-field-bg`, `--tc-field-radius`, `--tc-field-shadow-focus`, `--tc-fill-hover`, `--tc-fill-selected`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-icon-muted`, `--tc-line-height-snug`, `--tc-menu-bg`, `--tc-menu-item-font-size`, `--tc-menu-item-h`, `--tc-menu-item-hover`, `--tc-menu-item-px`, `--tc-menu-item-radius`, `--tc-menu-item-selected-fg`, `--tc-menu-padding`, `--tc-menu-radius`, `--tc-menu-shadow`, `--tc-radius-full`, `--tc-radius-md`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-surface-raised`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-z-dropdown`
 
 #### Functions
 
@@ -407,7 +404,7 @@ button named by its label. More has `aria-haspopup="menu"` and `aria-expanded`; 
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -450,17 +447,16 @@ button named by its label. More has `aria-haspopup="menu"` and `aria-expanded`; 
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 17.1 KB | 5.5 KB |
-| Lit · the library every element is built on, the parts it uses | 19.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 16.5 KB | 5.4 KB |
+| Lit · the library every element is built on, the parts it uses | 16.1 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/icons` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **25.9 KB** | **8.1 KB** |
-| With Lit – the first component on a page | 46.4 KB | 14.9 KB |
+| **Added to a page that already has Lit** | **23.8 KB** | **7.6 KB** |
+| With Lit – the first component on a page | 40.9 KB | 13.5 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -468,11 +464,11 @@ button named by its label. More has `aria-haspopup="menu"` and `aria-expanded`; 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.3 ms** | the gallery demo's data, 44 DOM nodes – to layout, median of 7 |
+| First render | **0.5 ms** | the gallery demo's data, 44 DOM nodes – to layout, median of 7 |
 | Typical update | **0.1 ms** | one item of actions replaced |
-| First on the page | 8.3 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.4 ms | actions: first render, 44 nodes; update 0.0 ms |
-| 1,000 items | 0.3 ms | actions: first render, 44 nodes; update 0.1 ms |
+| First on the page | 8.0 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.4 ms | actions: first render, 44 nodes; update 0.1 ms |
+| 1,000 items | 0.4 ms | actions: first render, 44 nodes; update 0.1 ms |
 
 What it renders doesn't grow with actions (tested to 1,000 items).
 

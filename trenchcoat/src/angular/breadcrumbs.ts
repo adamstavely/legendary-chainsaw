@@ -39,10 +39,6 @@ export class Breadcrumbs {
   @Input() set label(v: TcBreadcrumbs["label"]) {
     this.#el.label = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
-  @Input() set look(v: TcBreadcrumbs["look"]) {
-    this.#el.look = v;
-  }
   /**
    * An item was clicked ({ item, index }: BreadcrumbNavigate); cancelable – prevented, a link isn't followed
    * Types $event; the element dispatches the event itself.

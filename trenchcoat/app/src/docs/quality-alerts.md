@@ -39,10 +39,9 @@ said in words under the sentence, and isn't kept.
 8. **Remove** `.ui-qal__remove` – removes the rule
 9. **Add** `.ui-qal__add` – adds a rule with sensible defaults
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray. Clean is one white card with the header as its
-first row. The number fields' width is `--tc-qal-number-w`.
+One white card with the header as its first row. The number fields' width is `--tc-qal-number-w`.
 
 ## Keyboard
 

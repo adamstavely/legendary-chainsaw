@@ -63,17 +63,13 @@ describe("exampleModule", () => {
 
 describe("elementImports", () => {
   it("adds imports for the elements a snippet uses but doesn't import", () => {
-    const example = parseSnippet(`<tc-look-provider><tc-combobox></tc-combobox><tc-bibliography></tc-bibliography></tc-look-provider>
+    const example = parseSnippet(`<div><tc-combobox></tc-combobox><tc-bibliography></tc-bibliography></div>
 <script type="module">
   import "@adamstavely/trenchcoat/combobox";
   document.body.append(document.createElement("tc-toaster"));
 </script>`);
     const exists = (slug: string) => slug !== "made-up";
-    expect(elementImports(example, exists)).toEqual([
-      'import "@adamstavely/trenchcoat/bibliography";',
-      'import "@adamstavely/trenchcoat/look-provider";',
-      'import "@adamstavely/trenchcoat/toaster";',
-    ]);
+    expect(elementImports(example, exists)).toEqual(['import "@adamstavely/trenchcoat/bibliography";', 'import "@adamstavely/trenchcoat/toaster";']);
     expect(elementImports(parseSnippet("<tc-made-up></tc-made-up>"), exists)).toEqual([]);
   });
 });

@@ -1,7 +1,7 @@
 /*
  * <tc-eval-scorecard> in real browsers: the pass rates and their trend, the filters (tags and outcome, controlled and
  * not), the grid's keyboard (APG grid), the open case beside its expected answer, 10,000 cases windowed, the wrapper,
- * axe in both looks and themes.
+ * axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -58,69 +58,67 @@ describe("tc-eval-scorecard", () => {
     expect(evalRegressed(CASES[0], [V[0]])).toBe(false);
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the host is the root; the trend gives each version its pass rate and the change`, async () => {
-      const el = await fixture<TcEvalScorecard>(html`<tc-eval-scorecard look=${look} heading="Support" .versions=${V} .cases=${CASES}></tc-eval-scorecard>`);
-      expect(el.dataset.ui).toBe("evs");
-      expect(el.dataset.look).toBe(look);
-      expect(getComputedStyle(el).display).toBe("block");
-      expect(el.querySelector(".tc-head__title")!.textContent).toBe("Support");
-      expect(text(el.querySelector(".ui-evs__summary"))).toBe("4 cases · 2 versions");
-      const vers = [...el.querySelectorAll(".ui-evs__ver")];
-      expect(vers.map((v) => text(v.querySelector(".ui-evs__rate")))).toEqual(["50%", "67%"]);
-      expect(text(vers[1].querySelector(".ui-evs__delta"))).toBe(", +17 points");
-      expect(text(vers[1].querySelector(".ui-evs__ver-count"))).toBe(", 2 / 3 passed");
-      expect(vers[0].querySelector(".ui-evs__delta")).toBeNull();
-      expect(el.querySelectorAll(".ui-evs__dot")).toHaveLength(2);
-      // The grid: a row per case, a mark per version, each said in words
-      expect(names(el)).toEqual(["Refund", "Late parcel", "Double charge", "Spanish"]);
-      expect(rows(el)[0].querySelectorAll('[role="gridcell"]')).toHaveLength(3);
-      expect([...rows(el)[3].querySelectorAll(".ui-evs__cell .ui-evs__sr")].map((s) => s.textContent)).toEqual(["Error", "Running"]);
-      const regressed = rows(el)[0].querySelectorAll(".ui-evs__cell")[1];
-      expect(regressed.hasAttribute("data-regressed")).toBe(true);
-      expect(regressed.querySelector(".ui-evs__sr")!.textContent).toBe("Fail, regressed from v1");
-    });
+  test(`the host is the root; the trend gives each version its pass rate and the change`, async () => {
+    const el = await fixture<TcEvalScorecard>(html`<tc-eval-scorecard heading="Support" .versions=${V} .cases=${CASES}></tc-eval-scorecard>`);
+    expect(el.dataset.ui).toBe("evs");
+    expect(el.dataset.tc).toBe("");
+    expect(getComputedStyle(el).display).toBe("block");
+    expect(el.querySelector(".tc-head__title")!.textContent).toBe("Support");
+    expect(text(el.querySelector(".ui-evs__summary"))).toBe("4 cases · 2 versions");
+    const vers = [...el.querySelectorAll(".ui-evs__ver")];
+    expect(vers.map((v) => text(v.querySelector(".ui-evs__rate")))).toEqual(["50%", "67%"]);
+    expect(text(vers[1].querySelector(".ui-evs__delta"))).toBe(", +17 points");
+    expect(text(vers[1].querySelector(".ui-evs__ver-count"))).toBe(", 2 / 3 passed");
+    expect(vers[0].querySelector(".ui-evs__delta")).toBeNull();
+    expect(el.querySelectorAll(".ui-evs__dot")).toHaveLength(2);
+    // The grid: a row per case, a mark per version, each said in words
+    expect(names(el)).toEqual(["Refund", "Late parcel", "Double charge", "Spanish"]);
+    expect(rows(el)[0].querySelectorAll('[role="gridcell"]')).toHaveLength(3);
+    expect([...rows(el)[3].querySelectorAll(".ui-evs__cell .ui-evs__sr")].map((s) => s.textContent)).toEqual(["Error", "Running"]);
+    const regressed = rows(el)[0].querySelectorAll(".ui-evs__cell")[1];
+    expect(regressed.hasAttribute("data-regressed")).toBe(true);
+    expect(regressed.querySelector(".ui-evs__sr")!.textContent).toBe("Fail, regressed from v1");
+  });
 
-    test(`${look}: grid keyboard – focus picks a cell; arrows, Home, End, Page keys move it; Enter opens; Esc closes`, async () => {
-      const el = await fixture<TcEvalScorecard>(html`<tc-eval-scorecard look=${look} .versions=${V} .cases=${CASES}></tc-eval-scorecard>`);
-      const opens: unknown[] = [];
-      el.addEventListener("tc-open-change", (e) => opens.push((e as CustomEvent<EvalScorecardOpenChange>).detail.open));
-      const g = grid(el);
-      expect(g.getAttribute("aria-rowcount")).toBe("5");
-      expect(g.getAttribute("aria-colcount")).toBe("3");
-      g.focus();
-      await settle();
-      // The latest version of the first case
-      expect(active(el)!.closest(".ui-evs__row")!.querySelector(".ui-evs__name")!.textContent).toBe("Refund");
-      expect(active(el)!.getAttribute("title")).toBe("v2: Fail – regressed");
-      key(g, "ArrowDown");
-      await settle();
-      expect(active(el)!.getAttribute("title")).toBe("v2: Pass");
-      key(g, "Home");
-      await settle();
-      expect(active(el)!.classList.contains("ui-evs__case")).toBe(true);
-      key(g, "ArrowLeft");
-      await settle();
-      expect(active(el)!.classList.contains("ui-evs__case")).toBe(true);
-      key(g, "End", { ctrlKey: true });
-      await settle();
-      expect(active(el)!.getAttribute("title")).toBe("v2: Running");
-      key(g, "PageUp");
-      await settle();
-      expect(active(el)!.closest(".ui-evs__row")!.getAttribute("aria-rowindex")).toBe("2");
-      key(g, "ArrowLeft");
-      await settle();
-      key(g, "Enter");
-      await settle();
-      expect(opens).toEqual([{ caseId: "c1", versionId: "a" }]);
-      expect(el.querySelector(".ui-evs__case-title")!.textContent).toBe("Refund");
-      expect(rows(el)[0].hasAttribute("data-open")).toBe(true);
-      key(g, "Escape");
-      await settle();
-      expect(opens[1]).toBeNull();
-      expect(el.querySelector(".ui-evs__detail")).toBeNull();
-    });
-  }
+  test(`grid keyboard – focus picks a cell; arrows, Home, End, Page keys move it; Enter opens; Esc closes`, async () => {
+    const el = await fixture<TcEvalScorecard>(html`<tc-eval-scorecard .versions=${V} .cases=${CASES}></tc-eval-scorecard>`);
+    const opens: unknown[] = [];
+    el.addEventListener("tc-open-change", (e) => opens.push((e as CustomEvent<EvalScorecardOpenChange>).detail.open));
+    const g = grid(el);
+    expect(g.getAttribute("aria-rowcount")).toBe("5");
+    expect(g.getAttribute("aria-colcount")).toBe("3");
+    g.focus();
+    await settle();
+    // The latest version of the first case
+    expect(active(el)!.closest(".ui-evs__row")!.querySelector(".ui-evs__name")!.textContent).toBe("Refund");
+    expect(active(el)!.getAttribute("title")).toBe("v2: Fail – regressed");
+    key(g, "ArrowDown");
+    await settle();
+    expect(active(el)!.getAttribute("title")).toBe("v2: Pass");
+    key(g, "Home");
+    await settle();
+    expect(active(el)!.classList.contains("ui-evs__case")).toBe(true);
+    key(g, "ArrowLeft");
+    await settle();
+    expect(active(el)!.classList.contains("ui-evs__case")).toBe(true);
+    key(g, "End", { ctrlKey: true });
+    await settle();
+    expect(active(el)!.getAttribute("title")).toBe("v2: Running");
+    key(g, "PageUp");
+    await settle();
+    expect(active(el)!.closest(".ui-evs__row")!.getAttribute("aria-rowindex")).toBe("2");
+    key(g, "ArrowLeft");
+    await settle();
+    key(g, "Enter");
+    await settle();
+    expect(opens).toEqual([{ caseId: "c1", versionId: "a" }]);
+    expect(el.querySelector(".ui-evs__case-title")!.textContent).toBe("Refund");
+    expect(rows(el)[0].hasAttribute("data-open")).toBe(true);
+    key(g, "Escape");
+    await settle();
+    expect(opens[1]).toBeNull();
+    expect(el.querySelector(".ui-evs__detail")).toBeNull();
+  });
 
   test("the open case: input, the grader's reason, its output beside the expected answer, diffed; versions switch; close", async () => {
     const el = await fixture<TcEvalScorecard>(html`<tc-eval-scorecard .versions=${V} .cases=${CASES} .open=${{ caseId: "c1", versionId: "b" }}></tc-eval-scorecard>`);
@@ -299,12 +297,12 @@ describe("tc-eval-scorecard", () => {
     await act(async () => root.unmount());
   });
 
-  test("axe: no violations in either look or theme, with a case open, wide and narrow", async () => {
+  test("axe: no violations or theme, with a case open, wide and narrow", async () => {
     for (const theme of ["light", "dark"]) {
       const wrap = await fixture(html`<div data-tc-theme=${theme}>
         <div style="width: 960px"><tc-eval-scorecard .versions=${V} .cases=${CASES} .open=${{ caseId: "c1", versionId: "b" }}></tc-eval-scorecard></div>
-        <div style="width: 960px"><tc-eval-scorecard look="clean" .tags=${["refunds"]} .versions=${V} .cases=${CASES} .open=${{ caseId: "c1", versionId: "b" }}></tc-eval-scorecard></div>
-        <div style="width: 320px"><tc-eval-scorecard look="clean" show="failing" .versions=${V} .cases=${CASES} .open=${{ caseId: "c4", versionId: "a" }}></tc-eval-scorecard></div>
+        <div style="width: 960px"><tc-eval-scorecard .tags=${["refunds"]} .versions=${V} .cases=${CASES} .open=${{ caseId: "c1", versionId: "b" }}></tc-eval-scorecard></div>
+        <div style="width: 320px"><tc-eval-scorecard show="failing" .versions=${V} .cases=${CASES} .open=${{ caseId: "c4", versionId: "a" }}></tc-eval-scorecard></div>
         <div style="width: 320px"><tc-eval-scorecard .versions=${V} .cases=${[]}></tc-eval-scorecard></div>
       </div>`);
       const g = wrap.querySelector<HTMLElement>('[role="grid"]')!;
@@ -349,26 +347,24 @@ describe("tc-eval-scorecard", () => {
     expect(el.querySelector(".ui-evs__history")).toBeNull();
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: run history – bars against the baseline, the latest run picked, its change in words and its regressions`, async () => {
-      const el = await fixture<TcEvalScorecard>(html`<tc-eval-scorecard look=${look} .versions=${V} .cases=${CASES} .runs=${RUNS.slice(0, 2)}></tc-eval-scorecard>`);
-      const section = el.querySelector<HTMLElement>(".ui-evs__history")!;
-      expect(section.getAttribute("aria-labelledby")).toBe(section.querySelector("h4")!.id);
-      expect(text(section.querySelector(".ui-evs__history-base"))).toBe("Baseline: Run 1 · 50%");
-      expect(section.querySelectorAll(".ui-evs__bar")).toHaveLength(2);
-      expect(section.querySelector(".ui-evs__bars")!.getAttribute("aria-hidden")).toBe("true");
-      expect(section.querySelector<HTMLElement>(".ui-evs__base-line")!.style.bottom).toBe("50%");
-      expect(section.querySelectorAll(".ui-evs__bar")[1].getAttribute("data-tone")).toBe("worse");
-      const radios = [...section.querySelectorAll('.ui-evs__pick [role="radio"]')];
-      expect(section.querySelector(".ui-evs__pick")!.getAttribute("role")).toBe("radiogroup");
-      expect(radios.map((r) => r.getAttribute("tabindex"))).toEqual(["-1", "0"]);
-      expect(text(radios[0])).toBe("Run 1, 50%, Baseline");
-      expect(text(picked(el))).toBe("Run 2, 67%");
-      expect(text(section.querySelector(".ui-evs__run-line"))).toBe("Run 2 · Nov 4 · 67% (2 of 3 cases passed) +17 points, 1 new failure against Run 1");
-      expect([...section.querySelectorAll(".ui-evs__reg")].map(text)).toEqual(["Refund"]);
-      expect(section.querySelector(".ui-evs__set-base")).not.toBeNull();
-    });
-  }
+  test(`run history – bars against the baseline, the latest run picked, its change in words and its regressions`, async () => {
+    const el = await fixture<TcEvalScorecard>(html`<tc-eval-scorecard .versions=${V} .cases=${CASES} .runs=${RUNS.slice(0, 2)}></tc-eval-scorecard>`);
+    const section = el.querySelector<HTMLElement>(".ui-evs__history")!;
+    expect(section.getAttribute("aria-labelledby")).toBe(section.querySelector("h4")!.id);
+    expect(text(section.querySelector(".ui-evs__history-base"))).toBe("Baseline: Run 1 · 50%");
+    expect(section.querySelectorAll(".ui-evs__bar")).toHaveLength(2);
+    expect(section.querySelector(".ui-evs__bars")!.getAttribute("aria-hidden")).toBe("true");
+    expect(section.querySelector<HTMLElement>(".ui-evs__base-line")!.style.bottom).toBe("50%");
+    expect(section.querySelectorAll(".ui-evs__bar")[1].getAttribute("data-tone")).toBe("worse");
+    const radios = [...section.querySelectorAll('.ui-evs__pick [role="radio"]')];
+    expect(section.querySelector(".ui-evs__pick")!.getAttribute("role")).toBe("radiogroup");
+    expect(radios.map((r) => r.getAttribute("tabindex"))).toEqual(["-1", "0"]);
+    expect(text(radios[0])).toBe("Run 1, 50%, Baseline");
+    expect(text(picked(el))).toBe("Run 2, 67%");
+    expect(text(section.querySelector(".ui-evs__run-line"))).toBe("Run 2 · Nov 4 · 67% (2 of 3 cases passed) +17 points, 1 new failure against Run 1");
+    expect([...section.querySelectorAll(".ui-evs__reg")].map(text)).toEqual(["Refund"]);
+    expect(section.querySelector(".ui-evs__set-base")).not.toBeNull();
+  });
 
   test("run history: arrows pick runs; the baseline shows no Set as baseline or regressions", async () => {
     const el = await fixture<TcEvalScorecard>(html`<tc-eval-scorecard .versions=${V} .cases=${CASES} .runs=${RUNS}></tc-eval-scorecard>`);
@@ -525,12 +521,12 @@ describe("tc-eval-scorecard", () => {
     await act(async () => root.unmount());
   });
 
-  test("axe: the run history in either look and theme, bars and table, wide and narrow", async () => {
+  test("axe: the run history and theme, bars and table, wide and narrow", async () => {
     for (const theme of ["light", "dark"]) {
       const wrap = await fixture(html`<div data-tc-theme=${theme}>
         <div style="width: 960px"><tc-eval-scorecard .versions=${V} .cases=${CASES} .runs=${RUNS}></tc-eval-scorecard></div>
-        <div style="width: 960px"><tc-eval-scorecard look="clean" .versions=${V} .cases=${CASES} .runs=${RUNS} baseline="b"></tc-eval-scorecard></div>
-        <div style="width: 320px"><tc-eval-scorecard look="clean" .versions=${V} .cases=${CASES} .runs=${RUNS.slice(0, 2)}></tc-eval-scorecard></div>
+        <div style="width: 960px"><tc-eval-scorecard .versions=${V} .cases=${CASES} .runs=${RUNS} baseline="b"></tc-eval-scorecard></div>
+        <div style="width: 320px"><tc-eval-scorecard .versions=${V} .cases=${CASES} .runs=${RUNS.slice(0, 2)}></tc-eval-scorecard></div>
       </div>`);
       wrap.querySelectorAll<HTMLButtonElement>(".ui-evs__table-toggle")[1].click();
       await settle();

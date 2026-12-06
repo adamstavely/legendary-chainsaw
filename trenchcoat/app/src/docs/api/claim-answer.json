@@ -156,14 +156,6 @@
      "default": "\"In verification queue\"",
      "description": "What that button says once the claim is queued",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -197,8 +189,6 @@
     "--tc-action-secondary-shadow-hover",
     "--tc-border-default",
     "--tc-border-selected",
-    "--tc-card-radius",
-    "--tc-card-shadow",
     "--tc-claim-answer-bg",
     "--tc-claim-answer-fg",
     "--tc-claim-answer-line",
@@ -246,7 +236,6 @@
     "--tc-radius-lg",
     "--tc-radius-md",
     "--tc-radius-sm",
-    "--tc-radius-xl",
     "--tc-radius-xs",
     "--tc-shadow-raised",
     "--tc-source-grounded-bg",
@@ -271,16 +260,11 @@
     "--tc-space-6",
     "--tc-status-success-fg",
     "--tc-status-warning-fg",
-    "--tc-surface-on-tray",
     "--tc-surface-raised",
-    "--tc-surface-tray",
-    "--tc-surface-well",
     "--tc-text-disabled",
     "--tc-text-muted",
     "--tc-text-primary",
-    "--tc-text-secondary",
-    "--tc-tray-inset",
-    "--tc-tray-radius"
+    "--tc-text-secondary"
    ]
   }
  ],
@@ -687,7 +671,7 @@
   "windowed": false
  },
  "size": {
-  "min": 66139,
-  "gzip": 18480
+  "min": 61161,
+  "gzip": 17554
  }
 }

@@ -16,7 +16,7 @@ import type { Accessor, Row, TooltipData } from "./internal/chart/types";
  * carry their name and share on a small chip of the card's colour, so the words stay legible whatever the tile's ink.
  * Tiles grow out of their centres one after another when the chart comes on screen and glide when the data changes.
  *   · one tab stop: arrows move tile to tile, each read with its group, value and share
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-treemap heading="Compute hours" .data=${[{ group: "Genomics", label: "Assembly", value: 420 }, …]}></tc-treemap>
  */

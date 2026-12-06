@@ -9,7 +9,7 @@
 Inline markers for weak reasoning in an answer – circular, hedged then certain, self-contradicting or overconfident – each with an explanation
 
 - **Element:** `<tc-reasoning-flags>`
-- **Size:** 11.6 KB gzip · 35.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.2 KB gzip · 32.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -55,12 +55,11 @@ detected automatically, and can offer "Ask the model to reconsider".
 3. **Marker** `.ui-rfl__marker` – the small flag after the passage; focus or hover it to explain
 4. **Card** `.ui-rfl__pop` – the pattern's name, the explanation, the advisory note and Reconsider
 
-## Looks
+## Appearance
 
-Both looks keep the flags quiet: a dotted amber underline that fills in only while its card is open. Standard
-gives each marker a small filled badge and the summary chip a tinted fill; Clean draws the marker as a thin
-outlined flag, the chip with a hairline, and the answer's text a step quieter. It's inline, so neither look adds a
-header or tray.
+The flags are quiet: a dotted amber underline that fills in only while its card is open. The marker is a thin outlined
+flag, the summary chip has a hairline, and the answer's text is a step quieter. It's inline, so it adds no header or
+card.
 
 ## Usage
 
@@ -173,7 +172,6 @@ export class ReasoningFlagsExample {
 | `noSummary` | `no-summary` | `boolean` | `false` | Hide the summary chip ("2 reasoning flags") |
 | `note` | `note` | `string` | `"Detected automatically – it may be wrong."` | The line at the foot of each card – that the flags are automatic and advisory |
 | `hoverDelay` | `hover-delay` | `number` | `300` | How long the pointer rests on a span or marker before its card opens, ms |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -189,9 +187,9 @@ export class ReasoningFlagsExample {
 | `openCard(index: unknown)` | `void` | Opens the card for the flag at `index` in reading order (sorted by start), pinned open; focus stays where it is |
 | `closeCard()` | `void` | Closes the open card, if any |
 
-#### Design tokens it reads (46)
+#### Design tokens it reads (44)
 
-`--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-border-default`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-fill-hover`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-line-height-relaxed`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-pill-font-size-lg`, `--tc-pill-font-weight`, `--tc-pill-h-lg`, `--tc-pill-px-lg`, `--tc-pill-radius`, `--tc-radius-2xs`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-border`, `--tc-status-warning-fg`, `--tc-status-warning-solid`, `--tc-text-muted`, `--tc-text-on-accent`, `--tc-text-primary`, `--tc-text-secondary`
+`--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-border-default`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-fill-hover`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-line-height-relaxed`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-pill-font-size-lg`, `--tc-pill-font-weight`, `--tc-pill-h-lg`, `--tc-pill-px-lg`, `--tc-pill-radius`, `--tc-radius-2xs`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-status-warning-solid`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`
 
 #### Functions
 
@@ -290,7 +288,7 @@ the model to reconsider: hedged, then certain" – and the button then reads "As
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -336,19 +334,18 @@ the model to reconsider: hedged, then certain" – and the button then reads "As
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 17.1 KB | 6.0 KB |
-| Lit · the library every element is built on, the parts it uses | 18.8 KB | – |
-| `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 16.1 KB | 5.9 KB |
+| Lit · the library every element is built on, the parts it uses | 15.4 KB | – |
+| `internal/popover` · Shared Trenchcoat code | 9.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/selection` · Shared Trenchcoat code | 0.8 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.0 KB | – |
-| **Added to a page that already has Lit** | **35.2 KB** | **11.7 KB** |
-| With Lit – the first component on a page | 54.9 KB | 18.0 KB |
+| **Added to a page that already has Lit** | **32.9 KB** | **11.2 KB** |
+| With Lit – the first component on a page | 49.2 KB | 16.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -356,9 +353,9 @@ the model to reconsider: hedged, then certain" – and the button then reads "As
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.7 ms** | the gallery demo's data, 2 DOM nodes – to layout, median of 7 |
+| First render | **0.3 ms** | the gallery demo's data, 2 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | re-render with the same data |
-| First on the page | 4.1 ms | default properties; includes adding its CSS to the document |
+| First on the page | 1.8 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

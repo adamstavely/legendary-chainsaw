@@ -18,7 +18,7 @@ import { lucide } from "./internal/icons";
  *     `exportStatus`
  *   · Delete all chats opens a modal dialog that names how many chats go and that it can't be undone; Delete chats
  *     fires a cancelable tc-delete-chats. Delete account is a link, or tc-delete-account without `deleteAccountHref`
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-data-controls .value=${{ training: false, history: true, memory: true }} chat-count="342"
  *     memory-href="/settings/memory"></tc-data-controls>
@@ -313,24 +313,8 @@ export class TcDataControls extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="dcl"] {
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="dcl"] {
+/* One quiet white card */
+[data-ui="dcl"] {
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -351,8 +335,7 @@ export class TcDataControls extends TcElement {
 [data-ui="dcl"] ul { margin: 0; padding: 0; list-style: none; }
 [data-ui="dcl"] p, [data-ui="dcl"] h2 { margin: 0; }
 [data-ui="dcl"] svg { display: block; flex: none; }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="dcl"] svg[stroke-width] { stroke-width: 1.6; }
-:where([data-look="standard"], [data-look="standard"] *).ui-dcl__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
+[data-ui="dcl"] svg[stroke-width] { stroke-width: 1.6; }
 .ui-dcl__card { display: grid; padding: var(--tc-space-1) var(--tc-space-4); }
 .ui-dcl__row, .ui-dcl__action { display: flex; align-items: flex-start; gap: var(--tc-space-3); padding: var(--tc-space-3) 0; border-bottom: var(--tc-hairline) solid var(--tc-divider); }
 .ui-dcl__icon { display: grid; place-items: center; width: var(--tc-control-h-sm); height: var(--tc-control-h-sm); border-radius: var(--tc-radius-md); background: var(--tc-fill-subtle); color: var(--tc-text-secondary); flex: none; }

@@ -14,7 +14,7 @@ import { workflowKindIcon, type WorkflowKind, type WorkflowKindInfo } from "./wo
  *   · the field is a combobox over a listbox: ↑ / ↓ move, Home / End jump, Enter adds the step, Escape clears the
  *     search – and, as a popover, closes it and returns focus to what opened it
  *   · inline (the default) it sits in the page; `layout="popover"` floats it by `anchor` while `open`
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-step-picker layout="popover" .anchor=${button} .open=${true} @tc-pick=${(e) => add(e.detail.kind, e.detail.tool)}></tc-step-picker>
  */
@@ -325,14 +325,8 @@ export class TcStepPicker extends TcElement {
   };
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="stp"]:not([layout="popover"]), :where([data-look="standard"], [data-look="standard"] *)[data-ui="stp"] .ui-stp__pop {
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="stp"]:not([layout="popover"]), :where([data-look="clean"], [data-look="clean"] *)[data-ui="stp"] .ui-stp__pop {
+/* One quiet white card */
+[data-ui="stp"]:not([layout="popover"]), [data-ui="stp"] .ui-stp__pop {
   overflow: hidden;
   border-radius: var(--tc-card-radius);
   background: var(--tc-surface-raised);
@@ -360,7 +354,6 @@ export class TcStepPicker extends TcElement {
 [data-ui="stp"] p { margin: 0; }
 [data-ui="stp"] svg { display: block; flex: none; }
 .ui-stp__sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-:where([data-look="standard"], [data-look="standard"] *) .ui-stp__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-stp__search { display: flex; align-items: center; gap: var(--tc-space-2); padding: 0 var(--tc-space-3); border-bottom: var(--tc-hairline) solid var(--tc-divider); color: var(--tc-icon-muted); }
 .ui-stp__search svg { width: 16px; height: 16px; }
 .ui-stp__input { flex: 1; min-width: 0; height: var(--tc-control-h-lg); padding: 0; border: 0; outline: none; background: none; font: inherit; font-size: var(--tc-font-size-sm); color: var(--tc-text-primary); }

@@ -142,11 +142,11 @@ const rawSettingsCss = /* css */ `
 .tc-settings input[type="checkbox"], .tc-settings input[type="radio"] { appearance: none; flex: none; width: var(--tc-space-4-5); height: var(--tc-space-4-5); margin: var(--tc-space-1) 0; border: var(--tc-hairline) solid var(--tc-border-control); border-radius: var(--tc-radius-sm); background: var(--tc-surface-control); cursor: pointer; display: grid; place-content: center; }
 .tc-settings input[type="radio"] { border-radius: var(--tc-radius-full); }
 .tc-settings input[type="checkbox"]:checked, .tc-settings input[type="radio"]:checked { background: var(--tc-surface-inverse); border-color: var(--tc-surface-inverse); }
-[data-look="clean"] > .tc-settings input[type="checkbox"]:checked, [data-look="clean"] > .tc-settings input[type="radio"]:checked { background: var(--tc-accent); border-color: var(--tc-accent); }
+[data-ui] > .tc-settings input[type="checkbox"]:checked, [data-ui] > .tc-settings input[type="radio"]:checked { background: var(--tc-accent); border-color: var(--tc-accent); }
 .tc-settings input[type="checkbox"]:checked::before { content: ""; width: var(--tc-space-2); height: var(--tc-space-1); border-left: var(--tc-focus-ring-width) solid var(--tc-text-on-inverse); border-bottom: var(--tc-focus-ring-width) solid var(--tc-text-on-inverse); transform: translateY(-1px) rotate(-45deg); }
-[data-look="clean"] > .tc-settings input[type="checkbox"]:checked::before { border-color: var(--tc-text-on-accent); }
+[data-ui] > .tc-settings input[type="checkbox"]:checked::before { border-color: var(--tc-text-on-accent); }
 .tc-settings input[type="radio"]:checked::before { content: ""; width: var(--tc-space-1-5); height: var(--tc-space-1-5); border-radius: var(--tc-radius-full); background: var(--tc-text-on-inverse); }
-[data-look="clean"] > .tc-settings input[type="radio"]:checked::before { background: var(--tc-text-on-accent); }
+[data-ui] > .tc-settings input[type="radio"]:checked::before { background: var(--tc-text-on-accent); }
 [data-ui="switch"] > .tc-settings input[type="checkbox"] { position: relative; width: var(--tc-switch-w); height: var(--tc-switch-h); border: 0; border-radius: var(--tc-switch-radius); background: var(--tc-switch-off); transition: background var(--tc-duration-moderate) var(--tc-ease-standard); }
 [data-ui="switch"] > .tc-settings input[type="checkbox"]::before { content: ""; position: absolute; top: calc((var(--tc-switch-h) - var(--tc-switch-knob)) / 2); left: calc((var(--tc-switch-h) - var(--tc-switch-knob)) / 2); width: var(--tc-switch-knob); height: var(--tc-switch-knob); border: 0; border-radius: var(--tc-switch-radius); background: var(--tc-switch-knob-bg); box-shadow: var(--tc-shadow-control); transform: translateX(0); transition: transform var(--tc-duration-moderate) var(--tc-ease-move); }
 [data-ui="switch"] > .tc-settings input[type="checkbox"]:checked { background: var(--tc-switch-on); }

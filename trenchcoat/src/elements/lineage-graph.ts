@@ -625,7 +625,7 @@ export class TcLineageGraph extends TcElement {
     const first = view === "chain" ? this.chain[0]?.id : [...this.layout.nodes.values()].sort((a, b) => a.column - b.column || a.row - b.row)[0]?.id;
     const tabbable = this.cursor ?? this.selected ?? first;
     const titleId = `${this.uid}-title`;
-    // The header (.tc-head): on the tray above the card in Standard, the card's first row in Clean
+    // The header (.tc-head): the card's first row
     const head = cardHead({
       icon: lineageMark,
       title: this.heading,
@@ -651,11 +651,9 @@ export class TcLineageGraph extends TcElement {
             </div>`
           : nothing}`,
     });
-    const clean = this.resolvedLook === "clean";
     return html`
-      ${clean ? nothing : head}
       <div class="ui-lng__card">
-        ${clean ? head : nothing}
+        ${head}
         ${count
           ? html`<div
                 class="ui-lng__panel"

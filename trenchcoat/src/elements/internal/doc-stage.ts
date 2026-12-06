@@ -93,7 +93,7 @@ ${o.css}
  * The base of a document-status illustration: a tile with a badge and its words.
  */
 export abstract class DocStage extends TcElement {
-  static override looks = false;
+  static override scoped = false;
 
   /** The words under the drawing; unset, the stage's own words; "" leaves them out */
   @property() accessor caption: string | undefined = undefined;

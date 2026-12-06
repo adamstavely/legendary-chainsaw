@@ -9,7 +9,7 @@
 Keeps content unloaded until someone chooses to see it – a picture, the reason and Show, with the content cloned in only on reveal and removed again on Hide
 
 - **Element:** `<tc-content-shield>`
-- **Size:** 7.1 KB gzip · 20.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 6.6 KB gzip · 18.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -53,10 +53,9 @@ content to people your server allows.
 5. **Content** `.ui-csh__content` – filled on reveal
 6. **Hide** `.ui-csh__hide` – removes the content
 
-## Looks
+## Appearance
 
-Standard puts a white card on the gray tray; Clean is one white card. A page can set `--tc-csh-picture`, the picture's
-width.
+One white card. A page can set `--tc-csh-picture`, the picture's width.
 
 ## Usage
 
@@ -164,7 +163,6 @@ export class ContentShieldExample {
 | `revealLabel` | `reveal-label` | `string` | `""` | The reveal button's words |
 | `hideLabel` | `hide-label` | `string` | `""` | The hide button's words |
 | `labels` | – | `Partial<ContentShieldLabels>` | `{}` | Rename any of the words |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -177,13 +175,13 @@ export class ContentShieldExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-csh-picture` | `240px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-csh-picture` | `240px` |
 
-#### Design tokens it reads (17)
+#### Design tokens it reads (13)
 
-`--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-font-sans`, `--tc-font-size-sm`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-font-sans`, `--tc-font-size-sm`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-surface-raised`, `--tc-text-primary`, `--tc-text-secondary`
 
 ## Frameworks
 
@@ -362,7 +360,7 @@ is shown or hidden. Give the content its own names and alt text.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -407,17 +405,16 @@ is shown or hidden. Give the content its own names and alt text.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 6.9 KB | 2.9 KB |
-| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 6.2 KB | 2.8 KB |
+| Lit · the library every element is built on, the parts it uses | 15.4 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.7 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | [content-hidden](../illustrations/content-hidden.md) · Element it renders | 4.5 KB | – |
-| **Added to a page that already has Lit** | **20.3 KB** | **7.1 KB** |
-| With Lit – the first component on a page | 40.0 KB | 13.4 KB |
+| **Added to a page that already has Lit** | **18.1 KB** | **6.6 KB** |
+| With Lit – the first component on a page | 34.4 KB | 12.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -425,7 +422,7 @@ is shown or hidden. Give the content its own names and alt text.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.1 ms** | the gallery demo's data, 125 DOM nodes – to layout, median of 7 |
+| First render | **1.0 ms** | the gallery demo's data, 125 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | re-render with the same data |
 | First on the page | 8.9 ms | default properties; includes adding its CSS to the document |
 

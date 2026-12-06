@@ -20,14 +20,6 @@
      "default": "\"\"",
      "description": "Accessible description, when it should say more than `caption`",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [],
@@ -37,80 +29,47 @@
    "cssProperties": [
     {
      "name": "--tc-content-hidden-card",
-     "value": "light-dark(#ffffff, #2a2a2e)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#ffffff, #2a2a2e)"
     },
     {
      "name": "--tc-content-hidden-edge",
-     "value": "light-dark(#e4e7ec, rgba(255, 255, 255, 0.1))",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#e4e7ec, rgba(255, 255, 255, 0.1))"
     },
     {
      "name": "--tc-content-hidden-tile-1",
-     "value": "light-dark(#eef1f5, #34363c)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#eef1f5, #34363c)"
     },
     {
      "name": "--tc-content-hidden-tile-2",
-     "value": "light-dark(#d9dfe8, #43464d)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#d9dfe8, #43464d)"
     },
     {
      "name": "--tc-content-hidden-tile-3",
-     "value": "light-dark(#b8c1ce, #5a5e67)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#b8c1ce, #5a5e67)"
     },
     {
      "name": "--tc-content-hidden-badge",
-     "value": "light-dark(#fbe7cf, #5a4426)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#fbe7cf, #5a4426)"
     },
     {
      "name": "--tc-content-hidden-badge-edge",
-     "value": "light-dark(#e9b872, #c79a57)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#e9b872, #c79a57)"
     },
     {
      "name": "--tc-content-hidden-ink",
-     "value": "light-dark(#8a5a17, #f3d6a6)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#8a5a17, #f3d6a6)"
     },
     {
      "name": "--tc-content-hidden-glow",
-     "value": "light-dark(rgba(250, 176, 130, 0.22), rgba(250, 176, 130, 0.1))",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(rgba(250, 176, 130, 0.22), rgba(250, 176, 130, 0.1))"
     },
     {
      "name": "--tc-content-hidden-soft",
-     "value": "12px",
-     "looks": [
-      "both"
-     ]
+     "value": "12px"
     },
     {
      "name": "--tc-content-hidden-beat",
-     "value": "3.2s",
-     "looks": [
-      "both"
-     ]
+     "value": "3.2s"
     }
    ],
    "tokens": [
@@ -370,7 +329,7 @@
   "windowed": false
  },
  "size": {
-  "min": 15848,
-  "gzip": 5855
+  "min": 14352,
+  "gzip": 5426
  }
 }

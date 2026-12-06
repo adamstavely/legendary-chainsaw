@@ -260,7 +260,7 @@ const css = /* css */ `
  */
 export class TcGhostedChat extends TcElement {
   static override ui = "gc";
-  static override looks = false;
+  static override scoped = false;
   static override css = css;
 
   /** Accessible description – when set, the scene is announced as an image; otherwise it is decorative */

@@ -1,7 +1,7 @@
 /*
  * <tc-day-rhythm> in real browsers: blocks placed by time, a block past midnight drawn as two pieces, words on wide
  * blocks, row labels, the now marker, the readout, the keyboard across rows, tc-select, the React wrapper and axe in
- * both looks and both themes.
+ * both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -44,41 +44,39 @@ const ROWS: RhythmRow[] = [
 
 const piece = (el: Element, r: number, i: number) => el.querySelector<HTMLElement>(`[data-piece="${r}:${i}"]`)!;
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
-const make = (look: "standard" | "clean" = "standard", now?: number) =>
-  fixture<TcDayRhythm>(html`<tc-day-rhythm look=${look} description="Typical day." .kinds=${KINDS} .rows=${ROWS} .now=${now}></tc-day-rhythm>`);
+const make = (now?: number) =>
+  fixture<TcDayRhythm>(html`<tc-day-rhythm description="Typical day." .kinds=${KINDS} .rows=${ROWS} .now=${now}></tc-day-rhythm>`);
 
 describe("tc-day-rhythm", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: a strip per row, blocks placed by time, a block past midnight as two pieces, one tab stop`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("drh");
-      expect(el.dataset.look).toBe(look);
-      const strips = el.querySelectorAll(".ui-drh__strip");
-      expect(strips).toHaveLength(2);
-      expect([...strips].map((s) => document.getElementById(s.getAttribute("aria-labelledby")!)!.textContent)).toEqual(["Weekdays", "Weekend"]);
-      // Weekdays: home 00:00–07:00, transit, work, home 22:00–24:00 – in time order
-      expect([0, 1, 2, 3].map((i) => piece(el, 0, i).getAttribute("aria-label"))).toEqual([
-        "Home · 22:00–07:00 · Home",
-        "Transit · 07:00–08:00 · Tram 4",
-        "Work · 08:00–18:00 · Harbour office",
-        "Home · 22:00–07:00 · Home",
-      ]);
-      const left = (r: number, i: number) => parseFloat((piece(el, r, i).parentElement as HTMLElement).style.left);
-      const width = (r: number, i: number) => parseFloat((piece(el, r, i).parentElement as HTMLElement).style.width);
-      expect(left(0, 2)).toBeCloseTo((480 / 1440) * 100, 3);
-      expect(width(0, 2)).toBeCloseTo((600 / 1440) * 100, 3);
-      expect(left(0, 3)).toBeCloseTo((1320 / 1440) * 100, 3);
-      // Wide blocks say their kind; a 60-minute block doesn't
-      expect(piece(el, 0, 2).textContent!.trim()).toBe("Work");
-      expect(piece(el, 0, 1).textContent!.trim()).toBe("");
-      expect(el.querySelectorAll('.ui-drh__seg[tabindex="0"]')).toHaveLength(1);
-      expect(piece(el, 0, 0).getAttribute("tabindex")).toBe("0");
-      // Kinds take chart colours in order, or the one they name
-      expect(piece(el, 0, 1).closest("li")!.getAttribute("style")).toContain("--tc-chart-5");
-      expect(piece(el, 0, 2).closest("li")!.getAttribute("style")).toContain("--tc-chart-2");
-      expect([...el.querySelectorAll(".ui-drh__key")].map((k) => k.textContent!.trim())).toEqual(["Home", "Work", "Transit"]);
-    });
-  }
+  test(`a strip per row, blocks placed by time, a block past midnight as two pieces, one tab stop`, async () => {
+    const el = await make();
+    expect(el.dataset.ui).toBe("drh");
+    expect(el.dataset.tc).toBe("");
+    const strips = el.querySelectorAll(".ui-drh__strip");
+    expect(strips).toHaveLength(2);
+    expect([...strips].map((s) => document.getElementById(s.getAttribute("aria-labelledby")!)!.textContent)).toEqual(["Weekdays", "Weekend"]);
+    // Weekdays: home 00:00–07:00, transit, work, home 22:00–24:00 – in time order
+    expect([0, 1, 2, 3].map((i) => piece(el, 0, i).getAttribute("aria-label"))).toEqual([
+      "Home · 22:00–07:00 · Home",
+      "Transit · 07:00–08:00 · Tram 4",
+      "Work · 08:00–18:00 · Harbour office",
+      "Home · 22:00–07:00 · Home",
+    ]);
+    const left = (r: number, i: number) => parseFloat((piece(el, r, i).parentElement as HTMLElement).style.left);
+    const width = (r: number, i: number) => parseFloat((piece(el, r, i).parentElement as HTMLElement).style.width);
+    expect(left(0, 2)).toBeCloseTo((480 / 1440) * 100, 3);
+    expect(width(0, 2)).toBeCloseTo((600 / 1440) * 100, 3);
+    expect(left(0, 3)).toBeCloseTo((1320 / 1440) * 100, 3);
+    // Wide blocks say their kind; a 60-minute block doesn't
+    expect(piece(el, 0, 2).textContent!.trim()).toBe("Work");
+    expect(piece(el, 0, 1).textContent!.trim()).toBe("");
+    expect(el.querySelectorAll('.ui-drh__seg[tabindex="0"]')).toHaveLength(1);
+    expect(piece(el, 0, 0).getAttribute("tabindex")).toBe("0");
+    // Kinds take chart colours in order, or the one they name
+    expect(piece(el, 0, 1).closest("li")!.getAttribute("style")).toContain("--tc-chart-5");
+    expect(piece(el, 0, 2).closest("li")!.getAttribute("style")).toContain("--tc-chart-2");
+    expect([...el.querySelectorAll(".ui-drh__key")].map((k) => k.textContent!.trim())).toEqual(["Home", "Work", "Transit"]);
+  });
 
   test("one unnamed row is named by the heading; the now marker shows on the ticks and every strip", async () => {
     const el = await fixture<TcDayRhythm>(html`<tc-day-rhythm .kinds=${KINDS} .rows=${[{ id: "d", segments: ROWS[0].segments }]} .now=${860}></tc-day-rhythm>`);
@@ -172,10 +170,10 @@ describe("tc-day-rhythm", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-day-rhythm description="Typical day." .kinds=${KINDS} .rows=${ROWS} .now=${860}></tc-day-rhythm>
-        <tc-day-rhythm look="clean" .kinds=${KINDS} .rows=${[ROWS[0]]}></tc-day-rhythm>
+        <tc-day-rhythm .kinds=${KINDS} .rows=${[ROWS[0]]}></tc-day-rhythm>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

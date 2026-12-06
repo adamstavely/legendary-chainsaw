@@ -35,11 +35,9 @@ type of request – Review, Approval, Clearance – so the type that's slipping 
 6. **Segment** `.ui-sla__seg` – an outcome's part of a bar, sized by its count
 7. **Readout** `.ui-sla__readout` – the segment under the pointer or focus
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it and a medium-weight whole-period row.
-Clean is one white card with the header as its first row. The bars, marks and readout are the same in both. In a narrow
-container each bar's label sits above it.
+One white card, with the header as its first row. In a narrow container each bar's label sits above it.
 
 ## Keyboard
 

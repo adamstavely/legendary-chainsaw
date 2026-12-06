@@ -1,7 +1,7 @@
 /*
  * <tc-hal-form> in real browsers: the spec's rules with no UI (template choice, URI templates, choices, CSV, requests),
  * then the form – each type's control, options inline and linked, checking, sending in each encoding, targets, loading
- * and failing, controlled values, server messages, the React wrapper and axe in both looks and both themes.
+ * and failing, controlled values, server messages, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -32,8 +32,8 @@ function server(routes: Record<string, () => Response> = {}) {
   };
   return { calls, fetcher };
 }
-const make = (resource: HalFormsDocument, fetcher?: HalFormFetcher, look: "standard" | "clean" = "standard") =>
-  fixture<TcHalForm>(html`<tc-hal-form look=${look} .resource=${resource} .fetcher=${fetcher}></tc-hal-form>`);
+const make = (resource: HalFormsDocument, fetcher?: HalFormFetcher) =>
+  fixture<TcHalForm>(html`<tc-hal-form .resource=${resource} .fetcher=${fetcher}></tc-hal-form>`);
 const field = (el: Element, name: string) => [...el.querySelectorAll<HTMLElement>("[data-field]")].find((f) => f.dataset.field === name)!;
 const input = (el: Element, name: string) => field(el, name).querySelector<HTMLInputElement>("input,textarea")!;
 const type = async (el: Element, name: string, value: string) => {
@@ -110,21 +110,19 @@ describe("HAL-FORMS rules", () => {
 });
 
 describe("tc-hal-form", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: a form named by the template's title, its fields in order`, async () => {
-      const el = await make(doc([{ name: "title", prompt: "Title", required: true }, { name: "more" }]), undefined, look);
-      expect(el.dataset.ui).toBe("hal");
-      expect(el.dataset.look).toBe(look);
-      const form = el.querySelector("form")!;
-      expect(document.getElementById(form.getAttribute("aria-labelledby")!)!.textContent).toBe("New task");
-      expect(form.noValidate).toBe(true);
-      expect([...el.querySelectorAll<HTMLElement>("[data-field]")].map((f) => f.dataset.field)).toEqual(["title", "more"]);
-      // The prompt, and the name when there's none; required in words
-      expect(field(el, "title").querySelector("label")!.textContent!.replace(/\s+/g, " ").trim()).toBe("Title Required");
-      expect(field(el, "more").querySelector("label")!.textContent!.trim()).toBe("more");
-      expect(input(el, "title").required).toBe(true);
-    });
-  }
+  test(`a form named by the template's title, its fields in order`, async () => {
+    const el = await make(doc([{ name: "title", prompt: "Title", required: true }, { name: "more" }]));
+    expect(el.dataset.ui).toBe("hal");
+    expect(el.dataset.tc).toBe("");
+    const form = el.querySelector("form")!;
+    expect(document.getElementById(form.getAttribute("aria-labelledby")!)!.textContent).toBe("New task");
+    expect(form.noValidate).toBe(true);
+    expect([...el.querySelectorAll<HTMLElement>("[data-field]")].map((f) => f.dataset.field)).toEqual(["title", "more"]);
+    // The prompt, and the name when there's none; required in words
+    expect(field(el, "title").querySelector("label")!.textContent!.replace(/\s+/g, " ").trim()).toBe("Title Required");
+    expect(field(el, "more").querySelector("label")!.textContent!.trim()).toBe("more");
+    expect(input(el, "title").required).toBe(true);
+  });
 
   test("each type draws its control; an unknown type is a text box; a nameless property is skipped", async () => {
     const types = ["text", "search", "tel", "url", "email", "password", "date", "month", "week", "time", "datetime-local", "number", "range", "color"];
@@ -521,7 +519,7 @@ describe("tc-hal-form", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, with messages showing`, async () => {
+    test(`axe (${theme}): no violations, with messages showing`, async () => {
       const properties: HalFormsProperty[] = [
         { name: "title", prompt: "Title", required: true },
         { name: "notes", prompt: "Notes", type: "textarea" },
@@ -534,7 +532,7 @@ describe("tc-hal-form", () => {
       ];
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="display: grid; gap: 16px; padding: 16px; background: var(--tc-surface-base)">
         <tc-hal-form description="From the API" .resource=${doc(properties)}></tc-hal-form>
-        <tc-hal-form look="clean" .resource=${doc(properties)}></tc-hal-form>
+        <tc-hal-form .resource=${doc(properties)}></tc-hal-form>
       </div>`);
       for (const el of wrap.querySelectorAll("tc-hal-form")) await submit(el);
       await finish(wrap);

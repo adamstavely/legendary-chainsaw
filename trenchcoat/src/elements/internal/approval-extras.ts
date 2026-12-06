@@ -458,7 +458,7 @@ export const approvalCardTailCss = /* css */ `
 .ui-ap__btn--primary:active {
   background: var(--tc-action-primary-bg-active);
 }
-/* Deny – Standard: quiet on the tray, a soft fill on hover; Clean: the secondary button */
+/* Deny: the secondary button */
 .ui-ap__btn--quiet {
   padding-right: var(--tc-space-2);
   background: transparent;
@@ -467,12 +467,12 @@ export const approvalCardTailCss = /* css */ `
 .ui-ap__btn--quiet:hover {
   background: var(--tc-action-ghost-bg-hover);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-ap__btn--quiet {
+.ui-ap__btn--quiet {
   background: var(--tc-action-secondary-bg);
   color: var(--tc-action-secondary-fg);
   box-shadow: var(--tc-action-secondary-shadow);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-ap__btn--quiet:hover {
+.ui-ap__btn--quiet:hover {
   background: var(--tc-action-secondary-bg);
   box-shadow: var(--tc-action-secondary-shadow-hover);
 }

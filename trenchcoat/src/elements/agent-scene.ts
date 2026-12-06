@@ -27,7 +27,7 @@ const SIGN = svg`<path class="ui-ags-line" d="M238 150v38"></path><rect class="u
  */
 export class TcAgentScene extends TcElement {
   static override ui = "ags";
-  static override looks = false;
+  static override scoped = false;
 
   /** Which scene: "all-clear", "working" or "offline" */
   @property({ reflect: true }) accessor scene: AgentScene = "all-clear";

@@ -20,7 +20,7 @@ import { CopiedFlash, lucide, summaryActions, summaryCaret, summaryError, summar
  *   · a citation chip opens its page or time: with `href`, a link to `href#page=12` or `href#t=272` (prevent
  *     tc-cite-open to jump inside your own viewer instead)
  *   · Short / Detailed is a radio group; changing it fires a cancelable tc-length-change – summarise again on it
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-file-summary status="done" .file=${{ name: "Q3 report.pdf", kind: "pdf", pages: 48 }} .summary=${text}
  *     .points=${points}></tc-file-summary>
@@ -419,24 +419,8 @@ export class TcFileSummary extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="fsum"] {
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="fsum"] {
+/* One quiet white card */
+[data-ui="fsum"] {
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -459,8 +443,7 @@ export class TcFileSummary extends TcElement {
 [data-ui="fsum"] ul { margin: 0; padding: 0; list-style: none; }
 [data-ui="fsum"] h4, [data-ui="fsum"] p { margin: 0; }
 [data-ui="fsum"] svg { display: block; flex: none; }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="fsum"] svg[stroke-width] { stroke-width: 1.6; }
-:where([data-look="standard"], [data-look="standard"] *).ui-fsum__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
+[data-ui="fsum"] svg[stroke-width] { stroke-width: 1.6; }
 /* ----- The header: the file's type, name and size, and Short / Detailed ----- */
 [data-ui="fsum"][data-kind="pdf"] .tc-head__icon { color: var(--tc-status-danger-fg); }
 [data-ui="fsum"][data-kind="sheet"] .tc-head__icon { color: var(--tc-status-success-fg); }
@@ -471,7 +454,6 @@ export class TcFileSummary extends TcElement {
 .ui-fsum__len { display: flex; flex: none; gap: var(--tc-space-0-5); padding: var(--tc-seg-pad); border-radius: var(--tc-seg-track-radius); background: var(--tc-seg-track-bg); }
 .ui-fsum__len-opt { display: inline-flex; align-items: center; height: 24px; padding: 0 var(--tc-space-2-5) !important; border-radius: calc(var(--tc-seg-track-radius) - var(--tc-seg-pad)); font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); transition: background-color var(--tc-duration-base) var(--tc-ease-standard), color var(--tc-duration-base) var(--tc-ease-standard), box-shadow var(--tc-duration-base) var(--tc-ease-standard); }
 .ui-fsum__len-opt[aria-checked="true"] { background: var(--tc-seg-thumb-bg); color: var(--tc-text-primary); box-shadow: var(--tc-seg-thumb-shadow); }
-:where([data-look="standard"], [data-look="standard"] *).ui-fsum__len-opt[aria-checked="true"] { font-weight: var(--tc-font-weight-strong); }
 /* ----- Idle: what a summary gives, and Summarise ----- */
 .ui-fsum__idle { display: grid; justify-items: start; gap: var(--tc-space-3); padding: var(--tc-space-4); }
 .ui-fsum__idle-text { color: var(--tc-text-secondary); line-height: var(--tc-line-height-snug); }
@@ -480,10 +462,10 @@ export class TcFileSummary extends TcElement {
 .ui-fsum__primary:active { background: var(--tc-action-primary-bg-active) !important; }
 /* ----- The summary: paragraphs that stream in, or a shimmer before the first words ----- */
 .ui-fsum__body { display: grid; gap: var(--tc-space-4); padding: var(--tc-space-4); }
-:where([data-look="clean"], [data-look="clean"] *).ui-fsum__body { padding-top: var(--tc-space-2); }
+.ui-fsum__body { padding-top: var(--tc-space-2); }
 .ui-fsum__summary { display: grid; gap: var(--tc-space-2); }
 .ui-fsum__p { color: var(--tc-text-primary); line-height: var(--tc-line-height-relaxed); }
-:where([data-look="clean"], [data-look="clean"] *).ui-fsum__p { line-height: var(--tc-line-height-loose); }
+.ui-fsum__p { line-height: var(--tc-line-height-loose); }
 .ui-fsum__caret { display: inline-block; width: 2px; height: 1em; margin-left: var(--tc-space-0-5); vertical-align: text-bottom; background: var(--tc-accent); animation: ui-fsum-blink var(--tc-duration-shimmer) steps(2, start) infinite; }
 .ui-fsum__skeleton { display: grid; gap: var(--tc-space-2); }
 .ui-fsum__skeleton > span { position: relative; display: block; height: 12px; overflow: hidden; border-radius: var(--tc-radius-2xs); background: var(--tc-fill-default); }

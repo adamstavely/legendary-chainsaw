@@ -9,7 +9,7 @@
 Watch the agent's screen as it works – its clicks and typing drawn on top, a caption for each step, and Pause or Take over at any moment
 
 - **Element:** `<tc-live-view>`
-- **Size:** 12.2 KB gzip · 38.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.8 KB gzip · 36.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -57,12 +57,11 @@ Live, Paused or “You're in control”, with Pause and Take over at hand at eve
 6. **Flag** `.ui-lv__flag` – the agent's name, what it types, the keys or the scroll
 7. **Caption** `.ui-lv__cap` – “Step 4 of 9” and what the step is
 
-## Looks
+## Appearance
 
-Standard sets the header and the caption on a gray tray with the screen on a white card between them; Pause and Take
-over are small secondary and primary buttons. Clean has no tray: one white card with the header inside it, the screen
-inset with smaller corners, and default-size buttons. In a container under 380px wide both hide the title and show
-the buttons as icons only, and the caption stacks under the step number.
+One white card with the header inside it, the screen inset with smaller corners, and default-size buttons. In a
+container under 380px wide it hides the title and shows the buttons as icons only, and the caption stacks under the
+step number.
 
 ## Usage
 
@@ -200,7 +199,6 @@ export class LiveViewExample {
 | `paused` | `paused` | `boolean` | `false` | The agent is paused – the screen dims and says so |
 | `control` | `control` | `LiveViewControl` | `"agent"` | Who drives the screen; "user" after Take over |
 | `ended` | `ended` | `boolean` | `false` | The run is over: Finished, no pointer, no Pause or Take over |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -221,15 +219,15 @@ export class LiveViewExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-live-view-c` | `var(--tc-accent)` | both |
-| `--tc-live-view-outline` | `#ffffff` | both |
-| `--tc-live-view-glide` | `var(--tc-duration-slower)` | both |
-| `--tc-live-view-blink` | `1100ms` | both |
-| `--tc-live-view-wash` | `light-dark(rgba(255, 255, 255, 0.45), rgba(0, 0, 0, 0.45))` | both |
-| `--tc-live-view-inset` | `var(--tc-space-2)` | both, clean |
-| `--tc-live-view-screen-radius` | `var(--tc-radius-sm)` | both, clean |
+| Custom property | Value |
+| --- | --- |
+| `--tc-live-view-c` | `var(--tc-accent)` |
+| `--tc-live-view-outline` | `#ffffff` |
+| `--tc-live-view-glide` | `var(--tc-duration-slower)` |
+| `--tc-live-view-blink` | `1100ms` |
+| `--tc-live-view-wash` | `light-dark(rgba(255, 255, 255, 0.45), rgba(0, 0, 0, 0.45))` |
+| `--tc-live-view-inset` | `var(--tc-space-2)` |
+| `--tc-live-view-screen-radius` | `var(--tc-radius-sm)` |
 
 #### Design tokens it reads (85)
 
@@ -430,7 +428,7 @@ again.” and, at the end, “Finished.” followed by the last caption.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -476,18 +474,17 @@ again.” and, at the end, “Finished.” followed by the last caption.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 28.8 KB | 9.4 KB |
-| Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 28.3 KB | 9.3 KB |
+| Lit · the library every element is built on, the parts it uses | 18.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.6 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **38.8 KB** | **12.3 KB** |
-| With Lit – the first component on a page | 61.5 KB | 19.8 KB |
+| **Added to a page that already has Lit** | **36.9 KB** | **11.8 KB** |
+| With Lit – the first component on a page | 56.0 KB | 18.5 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -495,11 +492,11 @@ again.” and, at the end, “Finished.” followed by the last caption.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.9 ms** | the gallery demo's data, 41 DOM nodes – to layout, median of 7 |
+| First render | **0.8 ms** | the gallery demo's data, 41 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | one item of actions replaced |
-| First on the page | 13 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.0 ms | actions: first render, 41 nodes; update 0.1 ms |
-| 1,000 items | 0.7 ms | actions: first render, 41 nodes; update 0.1 ms |
+| First on the page | 11 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.0 ms | actions: first render, 41 nodes; update 0.2 ms |
+| 1,000 items | 0.7 ms | actions: first render, 41 nodes; update 0.2 ms |
 
 What it renders doesn't grow with actions (tested to 1,000 items).
 

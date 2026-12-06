@@ -9,7 +9,7 @@
 Checking what's been redacted before a document's shared – solid bars with reasons, reveal one at a time, approve or reject, and Share once none are left
 
 - **Element:** `<tc-redaction-review>`
-- **Size:** 7.6 KB gzip · 23.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.2 KB gzip · 21.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -49,9 +49,9 @@ Checking what's been redacted before a document's shared. Each span shows as a s
 4. **Left** `.ui-rdq__left` – how many are left to review
 5. **Share** `.ui-rdq__share` – waits until none are, beside `.ui-rdq__approve-all`
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row. A bar to review has stripes, so it isn't told apart by colour alone.
+One white card with the header as its first row. A bar to review has stripes, so it isn't told apart by colour alone.
 
 ## Usage
 
@@ -161,7 +161,6 @@ export class RedactionReviewExample {
 | `blocks` | – | `RedactionBlock[]` | `[]` | The document's text, in order |
 | `redactions` | – | `Redaction[]` | `[]` | What's redacted. Changed by the user unless a tc-redactions-change listener calls preventDefault() |
 | `labels` | – | `Partial<RedactionReviewLabels>` | `{}` | Rename any of the words |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -171,9 +170,9 @@ export class RedactionReviewExample {
 | `tc-redactions-change` | – | Yes | A redaction was approved or rejected, or all were approved ({ redactions, redaction }: RedactionsChange); cancelable – prevented, `redactions` stays as it was |
 | `tc-share` | – | Yes | Share was pressed ({ redactions }: RedactionShare); cancelable |
 
-#### Design tokens it reads (41)
+#### Design tokens it reads (37)
 
-`--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-border-selected`, `--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-px-md`, `--tc-control-radius-md`, `--tc-fill-hover`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-line-height-relaxed`, `--tc-radius-2xs`, `--tc-rdq-length`, `--tc-space-1`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-status-danger-fg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-border-selected`, `--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-px-md`, `--tc-control-radius-md`, `--tc-fill-hover`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-line-height-relaxed`, `--tc-radius-2xs`, `--tc-rdq-length`, `--tc-space-1`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-status-danger-fg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-raised`, `--tc-text-primary`, `--tc-text-secondary`
 
 ## Frameworks
 
@@ -364,7 +363,7 @@ Each span is a button named "Redacted", its reason and its status, and the picke
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -407,16 +406,15 @@ Each span is a button named "Redacted", its reason and its status, and the picke
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 14.1 KB | 4.9 KB |
-| Lit · the library every element is built on, the parts it uses | 19.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 13.4 KB | 4.8 KB |
+| Lit · the library every element is built on, the parts it uses | 16.3 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **23.3 KB** | **7.7 KB** |
-| With Lit – the first component on a page | 44.0 KB | 14.5 KB |
+| **Added to a page that already has Lit** | **21.1 KB** | **7.2 KB** |
+| With Lit – the first component on a page | 38.3 KB | 13.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -424,13 +422,13 @@ Each span is a button named "Redacted", its reason and its status, and the picke
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.8 ms** | the gallery demo's data, 52 DOM nodes – to layout, median of 7 |
+| First render | **0.9 ms** | the gallery demo's data, 52 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | one item of redactions replaced |
-| First on the page | 8.7 ms | default properties; includes adding its CSS to the document |
+| First on the page | 14 ms | default properties; includes adding its CSS to the document |
 | 100 items | 3.1 ms | redactions: first render, 532 nodes; update 0.5 ms |
-| 1,000 items | 20 ms | redactions: first render, 5,032 nodes; update 3.5 ms |
+| 1,000 items | 22 ms | redactions: first render, 5,032 nodes; update 6.0 ms |
 
-1,000 items of redactions: 20 ms, 5,032 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of redactions: 22 ms, 5,032 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

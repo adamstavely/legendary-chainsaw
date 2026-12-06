@@ -40,9 +40,11 @@ The words follow the status unless `caption` sets its own.
 2. **Mark** `.ui-fds-badge` – the round badge, with people, a box, a padlock, turning arrows or a shield in ink (`empty` has none)
 3. **Words** `.ui-fds-caption` – where the folder stands; the default follows the status
 
-## Looks
+## Appearance
 
-One look. Colours follow the page theme through `light-dark()`, with a `.dark` class, `data-theme`, `data-tc-theme` or the system setting, and each status has its own badge colour. It has no background of its own, so it takes on whatever it sits on.
+Colours follow the page theme through `light-dark()`, with a `.dark` class, `data-theme`, `data-tc-theme` or the
+system setting, and each status has its own badge colour. It has no background of its own, so it takes on whatever it
+sits on.
 
 ## Keyboard
 

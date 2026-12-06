@@ -21,9 +21,9 @@ const AUDITS = [
   { label: "Data retention", value: 91, target: 90, poor: 60, ok: 80 },
   { label: "Instrument calibration", value: 40, target: 80, poor: 50, ok: 70 },
 ];
-const make = (o: { look?: "standard" | "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
+const make = (o: { bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
   fixture<TcBulletChart>(
-    html`<div style="width: 600px"><tc-bullet-chart look=${o.look ?? "standard"} ?bare=${o.bare} ?still=${o.still} heading="Audit readiness" unit="%" .ranges=${["poor", "ok"]} .data=${o.data ?? AUDITS}></tc-bullet-chart></div>`,
+    html`<div style="width: 600px"><tc-bullet-chart ?bare=${o.bare} ?still=${o.still} heading="Audit readiness" unit="%" .ranges=${["poor", "ok"]} .data=${o.data ?? AUDITS}></tc-bullet-chart></div>`,
   ).then((w) => w.querySelector("tc-bullet-chart")!);
 const bars = (el: Element) => [...el.querySelectorAll<SVGPathElement>(".ui-blt__bar")];
 const values = (el: Element) => [...el.querySelectorAll(".tc-chart__value")].map((t) => t.textContent);

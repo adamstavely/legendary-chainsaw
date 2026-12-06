@@ -9,7 +9,7 @@
 Rate an answer the useful way – rubric criteria, what kind of failure it was, and the answer it should have been, ready for training and evals
 
 - **Element:** `<tc-feedback-rubric>`
-- **Size:** 19.9 KB gzip · 79.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 17.9 KB gzip · 64.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -57,11 +57,10 @@ criterion has a score. The result is data a team can train and evaluate on – w
 5. **Correction** `.ui-fbr__fix` – the ideal answer: a button that starts it from the answer, then the editor
 6. **Foot** `.ui-fbr__foot` – “What gets sent” and Send; once sent, “Rating sent” and “Edit rating”
 
-## Looks
+## Appearance
 
-Standard puts the heading and the scored count on a gray tray and the rubric on a white card inside it; the failure
-types are gray chips. Clean is one white card with hairline dividers, uppercase section captions and outlined chips.
-Narrow (under 480 px), each scale goes under its criterion and fills the width.
+One white card with hairline dividers, uppercase section captions and outlined chips. Narrow (under 480 px), each
+scale goes under its criterion and fills the width.
 
 ## Usage
 
@@ -183,7 +182,6 @@ export class FeedbackRubricExample {
 | `sending` | `sending` | `boolean` | `false` | Shows Send as busy while the app saves the rating |
 | `submitLabel` | `submit-label` | `string` | `"Send rating"` | The label on the send button |
 | `payload` | – | `FeedbackRubricSubmit` | – | The payload Send fires with tc-submit – the rating, the answer and `meta` |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -198,9 +196,9 @@ export class FeedbackRubricExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-feedback-rubric-scale-w` | `196px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-feedback-rubric-scale-w` | `196px` |
 
 #### Design tokens it reads (80)
 
@@ -443,7 +441,7 @@ has `aria-busy` while the app saves, and the status region says “Rating sent�
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -490,19 +488,18 @@ has `aria-busy` while the app saves, and the status region says “Rating sent�
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 26.2 KB | 7.8 KB |
-| Lit · the library every element is built on, the parts it uses | 19.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 25.9 KB | 7.7 KB |
+| Lit · the library every element is built on, the parts it uses | 16.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
 | `internal/text-diff` · Shared Trenchcoat code | 0.8 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.0 KB | – |
-| [inline-diff](inline-diff.md) · Element it renders | 41.6 KB | – |
-| **Added to a page that already has Lit** | **79.0 KB** | **20.0 KB** |
-| With Lit – the first component on a page | 99.4 KB | 26.7 KB |
+| [inline-diff](inline-diff.md) · Element it renders | 28.9 KB | – |
+| **Added to a page that already has Lit** | **64.5 KB** | **17.9 KB** |
+| With Lit – the first component on a page | 81.5 KB | 23.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -510,13 +507,13 @@ has `aria-busy` while the app saves, and the status region says “Rating sent�
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.2 ms** | the gallery demo's data, 92 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of failureTypes replaced |
-| First on the page | 12 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.1 ms | failureTypes: first render, 185 nodes; update 0.1 ms |
-| 1,000 items | 6.2 ms | failureTypes: first render, 1,085 nodes; update 1.0 ms |
+| First render | **1.3 ms** | the gallery demo's data, 92 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of failureTypes replaced |
+| First on the page | 11 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.6 ms | failureTypes: first render, 185 nodes; update 0.2 ms |
+| 1,000 items | 6.1 ms | failureTypes: first render, 1,085 nodes; update 1.0 ms |
 
-1,000 items of failureTypes: 6.2 ms, 1,085 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of failureTypes: 6.1 ms, 1,085 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

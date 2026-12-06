@@ -1,7 +1,7 @@
 /*
  * <tc-rate-limit-status> in real browsers: the rows tightest first, the meters with their value text, the headroom in
  * words with the reset countdown from `now` and from its own clock, 429s and the sparkline in words, the sort with its
- * cancelable event, renamed labels, the empty state, the React wrapper and axe in both looks and both themes.
+ * cancelable event, renamed labels, the empty state, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -58,7 +58,7 @@ const ROWS: RateLimitRow[] = [
 
 const rowEl = (el: Element, model: string) => [...el.querySelectorAll<HTMLElement>(".ui-rlst__row")].find((r) => r.querySelector(".ui-rlst__model")!.textContent === model)!;
 const models = (el: Element) => [...el.querySelectorAll(".ui-rlst__model")].map((m) => m.textContent);
-const make = (look: "standard" | "clean" = "standard") => fixture<TcRateLimitStatus>(html`<tc-rate-limit-status look=${look} .rows=${ROWS} .now=${NOW} locale="en-US"></tc-rate-limit-status>`);
+const make = () => fixture<TcRateLimitStatus>(html`<tc-rate-limit-status .rows=${ROWS} .now=${NOW} locale="en-US"></tc-rate-limit-status>`);
 
 describe("tc-rate-limit-status", () => {
   test("rateLimitShare, rateLimitHeadroom and rateLimitCountdown", () => {
@@ -74,41 +74,39 @@ describe("tc-rate-limit-status", () => {
     expect(rateLimitCountdown(-5)).toBe("0 s");
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: rows tightest first, meters with value text, headroom and 429s in words`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("rlst");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector(".tc-head__title")!.textContent).toBe("Rate limits");
-      expect(models(el)).toEqual(["large-1", "general-3", "small-2"]);
-      const large = rowEl(el, "large-1");
-      const meters = large.querySelectorAll('[role="meter"]');
-      expect(meters).toHaveLength(3);
-      const input = meters[1];
-      expect(input.getAttribute("aria-valuetext")).toBe("812,000 of 800,000 input tokens a minute, 101%");
-      expect(input.getAttribute("aria-valuenow")).toBe("800000");
-      expect(input.getAttribute("aria-valuemax")).toBe("800000");
-      const label = el.querySelector(`#${CSS.escape(input.getAttribute("aria-labelledby")!)}`)!;
-      expect(label.textContent).toBe("Input tokens / min");
-      expect(large.querySelector(".ui-rlst__headroom")!.textContent!.trim()).toBe("Limited – resets in 18 s");
-      expect(large.querySelector(".ui-rlst__headroom")!.getAttribute("data-tone")).toBe("danger");
-      expect(rowEl(el, "general-3").querySelector(".ui-rlst__headroom")!.textContent!.trim()).toBe("Near limit");
-      expect(rowEl(el, "small-2").querySelector(".ui-rlst__headroom")!.textContent!.trim()).toBe("Plenty");
-      expect(large.querySelector(".ui-rlst__throttled")!.textContent).toBe("37 rate-limited requests in the last hour");
-      expect(rowEl(el, "general-3").querySelector(".ui-rlst__throttled")!.textContent).toBe("1 rate-limited request in the last hour");
-      expect(rowEl(el, "small-2").querySelector(".ui-rlst__throttled")!.textContent).toBe("No rate-limited requests in the last hour");
-      expect(large.querySelector(".ui-rlst__spark-text")!.textContent).toBe("Peak in the last hour: 102% of the limit");
-      const spark = large.querySelector<HTMLElement & { min?: number; reference?: number }>("tc-sparkline.ui-rlst__spark-chart")!;
-      expect(spark.getAttribute("aria-hidden")).toBe("true");
-      expect([spark.min, spark.reference]).toEqual([0, 1]);
-      await expect.poll(() => spark.querySelector(".ui-spk__ref")).toBeTruthy();
-      expect(rowEl(el, "general-3").querySelector(".ui-rlst__spark")).toBeNull();
-      expect(rowEl(el, "general-3").querySelectorAll('[role="meter"]')).toHaveLength(1);
-      expect(el.querySelector(".ui-rlst__count")!.textContent).toBe("1 limited");
-      expect(large.querySelector(".ui-rlst__tier")!.textContent).toBe("Tier 3");
-      expect(rowEl(el, "general-3").querySelector(".ui-rlst__tier")).toBeNull();
-    });
-  }
+  test(`rows tightest first, meters with value text, headroom and 429s in words`, async () => {
+    const el = await make();
+    expect(el.dataset.ui).toBe("rlst");
+    expect(el.dataset.tc).toBe("");
+    expect(el.querySelector(".tc-head__title")!.textContent).toBe("Rate limits");
+    expect(models(el)).toEqual(["large-1", "general-3", "small-2"]);
+    const large = rowEl(el, "large-1");
+    const meters = large.querySelectorAll('[role="meter"]');
+    expect(meters).toHaveLength(3);
+    const input = meters[1];
+    expect(input.getAttribute("aria-valuetext")).toBe("812,000 of 800,000 input tokens a minute, 101%");
+    expect(input.getAttribute("aria-valuenow")).toBe("800000");
+    expect(input.getAttribute("aria-valuemax")).toBe("800000");
+    const label = el.querySelector(`#${CSS.escape(input.getAttribute("aria-labelledby")!)}`)!;
+    expect(label.textContent).toBe("Input tokens / min");
+    expect(large.querySelector(".ui-rlst__headroom")!.textContent!.trim()).toBe("Limited – resets in 18 s");
+    expect(large.querySelector(".ui-rlst__headroom")!.getAttribute("data-tone")).toBe("danger");
+    expect(rowEl(el, "general-3").querySelector(".ui-rlst__headroom")!.textContent!.trim()).toBe("Near limit");
+    expect(rowEl(el, "small-2").querySelector(".ui-rlst__headroom")!.textContent!.trim()).toBe("Plenty");
+    expect(large.querySelector(".ui-rlst__throttled")!.textContent).toBe("37 rate-limited requests in the last hour");
+    expect(rowEl(el, "general-3").querySelector(".ui-rlst__throttled")!.textContent).toBe("1 rate-limited request in the last hour");
+    expect(rowEl(el, "small-2").querySelector(".ui-rlst__throttled")!.textContent).toBe("No rate-limited requests in the last hour");
+    expect(large.querySelector(".ui-rlst__spark-text")!.textContent).toBe("Peak in the last hour: 102% of the limit");
+    const spark = large.querySelector<HTMLElement & { min?: number; reference?: number }>("tc-sparkline.ui-rlst__spark-chart")!;
+    expect(spark.getAttribute("aria-hidden")).toBe("true");
+    expect([spark.min, spark.reference]).toEqual([0, 1]);
+    await expect.poll(() => spark.querySelector(".ui-spk__ref")).toBeTruthy();
+    expect(rowEl(el, "general-3").querySelector(".ui-rlst__spark")).toBeNull();
+    expect(rowEl(el, "general-3").querySelectorAll('[role="meter"]')).toHaveLength(1);
+    expect(el.querySelector(".ui-rlst__count")!.textContent).toBe("1 limited");
+    expect(large.querySelector(".ui-rlst__tier")!.textContent).toBe("Tier 3");
+    expect(rowEl(el, "general-3").querySelector(".ui-rlst__tier")).toBeNull();
+  });
 
   test("the countdown follows `now`, and Limited stands alone without a reset time", async () => {
     const el = await make();
@@ -208,11 +206,11 @@ describe("tc-rate-limit-status", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-rate-limit-status .rows=${ROWS} .now=${NOW}></tc-rate-limit-status>
-        <tc-rate-limit-status look="clean" .rows=${ROWS} .now=${NOW}></tc-rate-limit-status>
-        <tc-rate-limit-status look="clean" .rows=${[]}></tc-rate-limit-status>
+        <tc-rate-limit-status .rows=${ROWS} .now=${NOW}></tc-rate-limit-status>
+        <tc-rate-limit-status .rows=${[]}></tc-rate-limit-status>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

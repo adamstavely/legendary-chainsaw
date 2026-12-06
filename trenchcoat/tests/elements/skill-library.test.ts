@@ -27,8 +27,8 @@ const SKILLS: LibrarySkill[] = [
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const on = (el: Element, name: string, fn: (e: CustomEvent<any>) => void) => el.addEventListener(name, fn as EventListener);
-const mount = (look: "standard" | "clean" = "standard", skills = SKILLS) =>
-  fixture<TcSkillLibrary>(html`<tc-skill-library look=${look} .skills=${skills} .now=${NOW} locale="en-US"></tc-skill-library>`);
+const mount = (skills = SKILLS) =>
+  fixture<TcSkillLibrary>(html`<tc-skill-library .skills=${skills} .now=${NOW} locale="en-US"></tc-skill-library>`);
 const $ = <T extends Element = HTMLElement>(el: Element, sel: string) => el.querySelector<T>(sel)!;
 const $$ = <T extends Element = HTMLElement>(el: Element, sel: string) => [...el.querySelectorAll<T>(sel)];
 const groupTitles = (el: Element) => $$(el, ".ui-skl__group-title").map((g) => g.textContent?.replace(/\d+$/, "").trim());
@@ -45,11 +45,10 @@ const choose = (select: HTMLSelectElement, value: string) => {
 };
 
 describe("tc-skill-library", () => {
-  for (const look of ["standard", "clean"] as const)
-    test(`structure (${look}): data-ui, look, a group named by the heading, a list per source`, async () => {
-      const el = await mount(look);
+  test(`structure: data-ui, a group named by the heading, a list per source`, async () => {
+      const el = await mount();
       expect(el.dataset.ui).toBe("skl");
-      expect(el.dataset.look).toBe(look);
+      expect(el.dataset.tc).toBe("");
       expect(el.getAttribute("role")).toBe("group");
       expect(el.getAttribute("aria-label")).toBe("Skills");
       expect($$(el, "ul.ui-skl__list")).toHaveLength(4);
@@ -242,10 +241,10 @@ describe("tc-skill-library", () => {
   });
 
   for (const theme of ["light", "dark"] as const)
-    test(`axe: no violations in either look (${theme})`, async () => {
+    test(`axe: no violations (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-skill-library .skills=${SKILLS} .now=${NOW} description="Audit workspace"></tc-skill-library>
-        <tc-skill-library look="clean" heading="Clean" .skills=${SKILLS} .now=${NOW}></tc-skill-library>
+        <tc-skill-library heading="Clean" .skills=${SKILLS} .now=${NOW}></tc-skill-library>
       </div>`);
       $<HTMLButtonElement>(wrap, ".ui-skl__add").click();
       await settle();

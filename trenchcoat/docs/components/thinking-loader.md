@@ -9,7 +9,7 @@
 A small working pill for AI replies – an eight-ray spinner and a shimmering label that rolls through phases and settles on a check
 
 - **Element:** `<tc-thinking-loader>`
-- **Size:** 9.7 KB gzip · 31.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.1 KB gzip · 27.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -65,11 +65,10 @@ It replaces Pixel Loader, which was removed: use `<tc-thinking-loader mark="pixe
 5. **Label** `.ui-tl__text` – the current phase with a light sweeping over it, then the done label
 6. **Time** `.ui-tl__time` – with `mark="pixels"`, the time the work has taken, unless `hide-time`
 
-## Looks
+## Appearance
 
-Standard is a rounded capsule with a hairline border and a muted label. Clean is a white chip with a hairline
-shadow, a slightly heavier label and a thin accent spinner. In both, `variant="plain"` drops the chip and keeps the
-spinner and the label, and `size="sm"` makes everything smaller.
+A white chip with a hairline shadow, a slightly heavy label and a thin accent spinner. `variant="plain"` drops the
+chip and keeps the spinner and the label, and `size="sm"` makes everything smaller.
 
 ## Usage
 
@@ -195,7 +194,6 @@ export class ThinkingLoaderExample {
 | `size` | `size` | `"sm" \| "md"` | `"md"` | "md" is the default pill; "sm" is smaller, e.g. inside a chat bubble |
 | `variant` | `variant` | `"pill" \| "plain"` | `"pill"` | "pill" = bordered capsule, "plain" = just the mark and the label, e.g. inside a chat bubble |
 | `status` | – | `ThinkingLoaderState` | – | How the work stands, from `state` or the older `done` |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -207,20 +205,20 @@ export class ThinkingLoaderExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-thinking-loader-shimmer` | `light-dark(rgba(255, 255, 255, 0.82), #ffffff)` | standard, clean |
-| `--tc-thinking-loader-h` | `32px` | standard, clean |
-| `--tc-thinking-loader-font` | `var(--tc-font-size-md)` | standard, clean |
-| `--tc-thinking-loader-lh` | `var(--tc-line-height-normal)` | standard, clean |
-| `--tc-thinking-loader-icon` | `16px` | standard, clean |
-| `--tc-thinking-loader-pixel-ink` | `var(--tc-accent)` | standard, clean |
-| `--tc-thinking-loader-pixel-dot` | `2px` | standard, clean |
-| `--tc-thinking-loader-pixel-gap` | `1.5px` | standard, clean |
+| Custom property | Value |
+| --- | --- |
+| `--tc-thinking-loader-shimmer` | `light-dark(rgba(255, 255, 255, 0.82), #ffffff)` |
+| `--tc-thinking-loader-h` | `32px` |
+| `--tc-thinking-loader-font` | `var(--tc-font-size-md)` |
+| `--tc-thinking-loader-lh` | `var(--tc-line-height-normal)` |
+| `--tc-thinking-loader-icon` | `16px` |
+| `--tc-thinking-loader-pixel-ink` | `var(--tc-accent)` |
+| `--tc-thinking-loader-pixel-dot` | `2px` |
+| `--tc-thinking-loader-pixel-gap` | `1.5px` |
 
-#### Design tokens it reads (38)
+#### Design tokens it reads (30)
 
-`--tc-accent`, `--tc-border-default`, `--tc-duration-moderate`, `--tc-duration-quick`, `--tc-duration-reveal`, `--tc-duration-shimmer`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-radius-full`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-shadow-control`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-status-danger-solid`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tracking-normal`
+`--tc-accent`, `--tc-duration-moderate`, `--tc-duration-quick`, `--tc-duration-reveal`, `--tc-duration-shimmer`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-status-danger-solid`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tracking-normal`
 
 ## Frameworks
 
@@ -407,7 +405,7 @@ the moving labels and the time are hidden from assistive technology.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -453,17 +451,16 @@ the moving labels and the time are hidden from assistive technology.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 19.3 KB | 6.1 KB |
-| Lit · the library every element is built on, the parts it uses | 19.0 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| **This component alone** | 16.9 KB | 5.9 KB |
+| Lit · the library every element is built on, the parts it uses | 15.6 KB | – |
 | `internal/pixel-mark` · Shared Trenchcoat code | 3.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.6 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **31.5 KB** | **9.8 KB** |
-| With Lit – the first component on a page | 51.6 KB | 16.3 KB |
+| **Added to a page that already has Lit** | **27.6 KB** | **9.1 KB** |
+| With Lit – the first component on a page | 44.2 KB | 14.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -473,9 +470,9 @@ the moving labels and the time are hidden from assistive technology.
 | --- | --- | --- |
 | First render | **0.4 ms** | the gallery demo's data, 19 DOM nodes – to layout, median of 7 |
 | Typical update | **0.1 ms** | one item of phases replaced |
-| First on the page | 8.2 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.4 ms | phases: first render, 19 nodes; update 0.0 ms |
-| 1,000 items | 0.2 ms | phases: first render, 19 nodes; update 0.0 ms |
+| First on the page | 8.1 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.3 ms | phases: first render, 19 nodes; update 0.0 ms |
+| 1,000 items | 0.4 ms | phases: first render, 19 nodes; update 0.0 ms |
 
 What it renders doesn't grow with phases (tested to 1,000 items).
 
@@ -486,7 +483,7 @@ What it renders doesn't grow with phases (tested to 1,000 items).
 - At rest with the demo's data: **nothing** on screen, **nothing** scrolled away, **nothing** under reduced motion (measured).
 - No animation-frame loop.
 - Timers: `setInterval, cleared`.
-- 3 infinite CSS animations.
+- 2 infinite CSS animations.
 - Stops or pauses off screen and under reduced motion.
 - Observers: `ResizeObserver`, `MutationObserver` (internal/base – TcElement), `MutationObserver` (internal/controllers – AriaForwardController), `IntersectionObserver` (internal/controllers – OffScreenController).
 - Reads the clock: `Date.now()`.

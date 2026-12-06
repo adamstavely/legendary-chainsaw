@@ -16,7 +16,7 @@ import { cardHead } from "./internal/card-head";
  * Next checks the step and says what's missing in words; Back keeps everything. Earlier steps stay one click away
  * in the step list. `step` and `value` are the page's to control (cancelable tc-step-change and tc-value-change).
  * Narrow, the step list shrinks to "Step 2 of 5 · Where".
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-channel-setup channel="Team chat" .targets=${[{ id: "policy", label: "#policy-questions" }]}></tc-channel-setup>
  */
@@ -555,24 +555,8 @@ export class TcChannelSetup extends TcElement {
   --tc-chs-glyph: 14px;
   container-type: inline-size;
 }
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="chs"] {
-  position: relative;
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-secondary);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="chs"] {
+/* One quiet white card */
+[data-ui="chs"] {
   position: relative;
   display: block;
   box-sizing: border-box;
@@ -596,7 +580,6 @@ export class TcChannelSetup extends TcElement {
 [data-ui="chs"] p { margin: 0; }
 [data-ui="chs"] fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 [data-ui="chs"] svg { display: block; flex: none; }
-:where([data-look="standard"], [data-look="standard"] *).ui-chs__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-chs__nav { padding: var(--tc-space-3) var(--tc-space-4); border-bottom: var(--tc-hairline) solid var(--tc-divider); }
 .ui-chs__steps { display: flex; flex-wrap: wrap; gap: var(--tc-space-1) var(--tc-space-3); }
 .ui-chs__step-btn { display: inline-flex; align-items: center; gap: var(--tc-space-2); min-height: var(--tc-control-h-sm); padding: 0 var(--tc-space-1); border-radius: var(--tc-radius-md); background: none; color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); }

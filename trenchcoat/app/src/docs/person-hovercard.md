@@ -43,11 +43,10 @@ network itself.
 6. **Actions** `.ui-phc__actions` – Email, Message and View profile
 7. **Links** `.ui-phc__links` – their other pages
 
-## Looks
+## Appearance
 
-Standard is a raised card with an overlay shadow; Clean is flatter, with a hairline. Status dots are green
-(available), red (busy), amber (away) and an empty ring (offline), each with its word. While a lookup runs, the card
-shows the shapes of what's coming.
+A flat card with a hairline. Status dots are green (available), red (busy), amber (away) and an empty ring (offline),
+each with its word. While a lookup runs, the card shows the shapes of what's coming.
 
 ## Keyboard
 

@@ -38,13 +38,12 @@ as one phrase.
 6. **Tooltip** `.ui-spk__tip` – the point's label and value, in interactive mode
 7. **Value** `.ui-spk__value` – the last value after the chart, with `show-value`
 
-## Looks
+## Appearance
 
-There's no tray or card: it's inline, so Standard and Clean draw it the same. It takes the colour of its tone –
-`--tc-spk-ink`, by default `--tc-chart-1` – and its size from `--tc-spk-w` (5em) and `--tc-spk-h` (1.25em), or from
-`width` and `height` in px. `--tc-spk-stroke` sets the line's width. All of them can be set on the element. The value
-from `show-value` is set at the surrounding font size in `--tc-text-primary`, centred beside the chart, so the whole
-thing is still no taller than the line it sits in.
+There's no card: it's inline. It takes the colour of its tone – `--tc-spk-ink`, by default `--tc-chart-1` – and its
+size from `--tc-spk-w` (5em) and `--tc-spk-h` (1.25em), or from `width` and `height` in px. `--tc-spk-stroke` sets the
+line's width. All of them can be set on the element. The value from `show-value` is set at the surrounding font size
+in `--tc-text-primary`, centred beside the chart, so the whole thing is still no taller than the line it sits in.
 
 ## Keyboard
 

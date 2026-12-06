@@ -443,7 +443,7 @@ export const approvalPartsCss = /* css */ `
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-ap__mini { stroke-width: 1.5; }
+.ui-ap__mini { stroke-width: 1.5; }
 .ui-ap__why,
 .ui-ap__evidence {
   display: grid;
@@ -460,7 +460,6 @@ export const approvalPartsCss = /* css */ `
   font-size: var(--tc-font-size-sm);
   line-height: var(--tc-line-height-tight);
 }
-:where([data-look="standard"], [data-look="standard"] *):is(.ui-ap__why-label, .ui-ap__evidence-label, .ui-ap__outcome-label) { font-weight: var(--tc-font-weight-medium); }
 .ui-ap__why-label > svg { color: var(--tc-icon-muted); }
 .ui-ap__why-text {
   margin: 0;
@@ -483,7 +482,6 @@ export const approvalPartsCss = /* css */ `
   border-radius: var(--tc-radius-lg);
   box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default);
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-ap__outcome { background: var(--tc-fill-subtle); }
 .ui-ap__outcome[data-kind="approve"] .ui-ap__outcome-label > svg { color: var(--tc-status-success-fg); }
 .ui-ap__outcome[data-kind="deny"] .ui-ap__outcome-label > svg { color: var(--tc-status-danger-fg); }
 .ui-ap__outcome-text {
@@ -590,7 +588,7 @@ export const approvalPartsCss = /* css */ `
 .ui-ap__chip > svg { color: var(--tc-icon-muted); }
 .ui-ap__chip-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .ui-ap__chip-detail { flex: none; color: var(--tc-text-muted); }
-/* Diff and arguments: mono lines in a quiet box that scrolls – white on Standard's gray preview, a soft fill in Clean */
+/* Diff and arguments: mono lines in a quiet box that scrolls – a soft fill */
 .ui-ap__code-sec {
   display: grid;
   gap: var(--tc-space-1-5);
@@ -608,7 +606,6 @@ export const approvalPartsCss = /* css */ `
   flex: none;
   color: var(--tc-text-muted);
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-ap__code-label { font-weight: var(--tc-font-weight-medium); }
 .ui-ap__path {
   min-width: 0;
   overflow: hidden;
@@ -638,11 +635,7 @@ export const approvalPartsCss = /* css */ `
   tab-size: 2;
   overscroll-behavior: contain;
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-ap__code {
-  background: var(--tc-surface-on-tray);
-  box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default);
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-ap__code { background: var(--tc-fill-subtle); }
+.ui-ap__code { background: var(--tc-fill-subtle); }
 .ui-ap__code:focus-visible {
   outline: var(--tc-focus-outline);
   outline-offset: var(--tc-focus-ring-offset);
@@ -688,14 +681,13 @@ export const approvalPartsCss = /* css */ `
 }
 .ui-ap__agent { color: var(--tc-text-secondary); font-weight: var(--tc-font-weight-medium); }
 .ui-ap__avatar { display: grid; width: 100%; height: 100%; place-items: center; background: var(--tc-fill-default); color: var(--tc-text-secondary); font-size: var(--tc-font-size-xs); font-weight: var(--tc-font-weight-medium); }
-/* How long: a segmented track in Standard, separate chips in Clean */
+/* How long: separate chips */
 .ui-ap__scopes { display: flex; flex-wrap: wrap; gap: var(--tc-space-1); width: fit-content; max-width: 100%; margin-top: var(--tc-space-3-5); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ap__scopes { gap: 0; padding: var(--tc-space-0-5); border-radius: var(--tc-control-radius-md); background: var(--tc-fill-default); }
 .ui-ap__scope { height: var(--tc-control-h-sm); padding: 0 var(--tc-space-2-5); border: 0; border-radius: var(--tc-control-radius-sm); background: transparent; color: var(--tc-text-secondary); font: inherit; font-size: var(--tc-font-size-sm); white-space: nowrap; cursor: pointer; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ap__scope { box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
+.ui-ap__scope { box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
 .ui-ap__scope:hover { color: var(--tc-text-primary); }
 .ui-ap__scope[aria-checked="true"] { background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ap__scope[aria-checked="true"] { background: var(--tc-accent-subtle); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-accent); color: var(--tc-accent-text); }
+.ui-ap__scope[aria-checked="true"] { background: var(--tc-accent-subtle); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-accent); color: var(--tc-accent-text); }
 .ui-ap__scope:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-ap__scope-hint { margin: var(--tc-space-1-5) 0 0; color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); }
 /* Ask for changes: the note takes the buttons' place */

@@ -40,7 +40,7 @@ function toggleImage(host: HTMLElement, label: string) {
  */
 export class TcGlassFolder extends TcElement {
   static override ui = "fd";
-  static override looks = false;
+  static override scoped = false;
 
   /** Accessible description – when set, the folder is announced as an image; otherwise it is decorative */
   @property() accessor label = "";

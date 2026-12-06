@@ -1,7 +1,7 @@
 /*
  * <tc-endpoint-bar> in real browsers: the method badge, the base URL or environment select, the path with its
  * parameters described, Copy URL and Try it with their events, the badges, renamed labels, narrow width, the React
- * wrapper and axe in both looks and both themes.
+ * wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -27,8 +27,8 @@ beforeEach(() => {
 });
 afterEach(cleanup);
 
-const make = (look: "standard" | "clean" = "standard") =>
-  fixture<TcEndpointBar>(html`<tc-endpoint-bar look=${look} method="GET" path="/v1/records/{record_id}" .params=${PARAMS} .environments=${ENVS} summary="Get a record"></tc-endpoint-bar>`);
+const make = () =>
+  fixture<TcEndpointBar>(html`<tc-endpoint-bar method="GET" path="/v1/records/{record_id}" .params=${PARAMS} .environments=${ENVS} summary="Get a record"></tc-endpoint-bar>`);
 const select = (el: Element) => el.querySelector<HTMLSelectElement>(".ui-epb__env-select")!;
 const pick = async (el: Element, value: string) => {
   select(el).value = value;
@@ -48,31 +48,29 @@ describe("tc-endpoint-bar", () => {
     expect(endpointPathParts("{id}")).toEqual([{ text: "{id}", param: "id" }]);
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: method, environment, path with a described parameter, summary and actions`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("epb");
-      expect(el.dataset.look).toBe(look);
-      const method = el.querySelector(".ui-epb__method")!;
-      expect(method.textContent).toBe("GET");
-      expect(method.getAttribute("data-tone")).toBe("success");
-      expect(select(el).value).toBe("prod");
-      expect(el.querySelector<HTMLLabelElement>(`label[for="${CSS.escape(select(el).id)}"]`)!.textContent).toBe("Environment");
-      expect(el.querySelector(".ui-epb__base")!.textContent).toBe("https://records.example.org");
-      expect(el.querySelector(".ui-epb__path")!.textContent!.replace(/\s+/g, "")).toContain("/v1/records/");
-      const param = el.querySelector<HTMLButtonElement>(".ui-epb__param")!;
-      expect(param.dataset.param).toBe("record_id");
-      const tip = el.querySelector(`#${CSS.escape(param.getAttribute("aria-describedby")!)}`)!;
-      expect(tip.getAttribute("aria-hidden")).toBe("true");
-      expect(tip.textContent).toContain("The record's ID, e.g. rec_8f2a");
-      expect(tip.textContent).toContain("string");
-      expect(param.querySelector(".tc-sr-only")!.textContent).toBe("Path parameter ");
-      expect(el.querySelector(".ui-epb__summary")!.textContent).toBe("Get a record");
-      expect(el.querySelector(".ui-epb__copy")!.textContent!.trim()).toBe("Copy URL");
-      expect(el.querySelector(".ui-epb__try")!.textContent!.trim()).toBe("Try it");
-      expect(el.url).toBe("https://records.example.org/v1/records/{record_id}");
-    });
-  }
+  test(`method, environment, path with a described parameter, summary and actions`, async () => {
+    const el = await make();
+    expect(el.dataset.ui).toBe("epb");
+    expect(el.dataset.tc).toBe("");
+    const method = el.querySelector(".ui-epb__method")!;
+    expect(method.textContent).toBe("GET");
+    expect(method.getAttribute("data-tone")).toBe("success");
+    expect(select(el).value).toBe("prod");
+    expect(el.querySelector<HTMLLabelElement>(`label[for="${CSS.escape(select(el).id)}"]`)!.textContent).toBe("Environment");
+    expect(el.querySelector(".ui-epb__base")!.textContent).toBe("https://records.example.org");
+    expect(el.querySelector(".ui-epb__path")!.textContent!.replace(/\s+/g, "")).toContain("/v1/records/");
+    const param = el.querySelector<HTMLButtonElement>(".ui-epb__param")!;
+    expect(param.dataset.param).toBe("record_id");
+    const tip = el.querySelector(`#${CSS.escape(param.getAttribute("aria-describedby")!)}`)!;
+    expect(tip.getAttribute("aria-hidden")).toBe("true");
+    expect(tip.textContent).toContain("The record's ID, e.g. rec_8f2a");
+    expect(tip.textContent).toContain("string");
+    expect(param.querySelector(".tc-sr-only")!.textContent).toBe("Path parameter ");
+    expect(el.querySelector(".ui-epb__summary")!.textContent).toBe("Get a record");
+    expect(el.querySelector(".ui-epb__copy")!.textContent!.trim()).toBe("Copy URL");
+    expect(el.querySelector(".ui-epb__try")!.textContent!.trim()).toBe("Try it");
+    expect(el.url).toBe("https://records.example.org/v1/records/{record_id}");
+  });
 
   test("the environment select fires a cancelable tc-environment-change, and the URL follows", async () => {
     const el = await make();
@@ -198,11 +196,11 @@ describe("tc-endpoint-bar", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base); display: grid; gap: 8px">
         <tc-endpoint-bar method="GET" path="/v1/records/{record_id}" .params=${PARAMS} .environments=${ENVS} summary="Get a record"></tc-endpoint-bar>
-        <tc-endpoint-bar look="clean" method="POST" path="/v1/records/search" base-url="https://records.example.org" beta></tc-endpoint-bar>
-        <tc-endpoint-bar look="clean" method="PATCH" path="/v1/records/{id}" base-url="https://records.example.org" deprecated></tc-endpoint-bar>
+        <tc-endpoint-bar method="POST" path="/v1/records/search" base-url="https://records.example.org" beta></tc-endpoint-bar>
+        <tc-endpoint-bar method="PATCH" path="/v1/records/{id}" base-url="https://records.example.org" deprecated></tc-endpoint-bar>
         <tc-endpoint-bar method="DELETE" path="/v1/records/{id}" base-url="https://records.example.org" hide-try></tc-endpoint-bar>
       </div>`);
       await finish(wrap);

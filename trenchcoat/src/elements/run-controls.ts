@@ -11,7 +11,7 @@ import { queuedNotes } from "./internal/queued-notes";
  * out in order). After a stop or a dropped connection it says so, with Resume – which carries on from where the answer
  * stopped – Retry and Dismiss. Under the field: Chat or Act, what the agent may do without asking, and how full the
  * context is ("62% of context"). Everything is an event; the app does the work and owns the state.
- * Standard: the composer on a gray tray. Clean: one white card. With a heading, it sits in the card's header.
+ * One white card. With a heading, it sits in the card's header.
  * Narrow, the mode and permissions fold into a More menu.
  *
  *   <tc-run-controls state="streaming" context="0.62" partial="1240"></tc-run-controls>
@@ -460,22 +460,7 @@ export class TcRunControls extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="runc"] {
-  position: relative;
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-secondary);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="runc"] {
+[data-ui="runc"] {
   position: relative;
   display: block;
   box-sizing: border-box;
@@ -497,7 +482,6 @@ export class TcRunControls extends TcElement {
 :where([data-ui="runc"]) :is(p, ol) { margin: 0; padding: 0; }
 [data-ui="runc"] ol { list-style: none; }
 [data-ui="runc"] svg { display: block; flex: none; }
-:where([data-look="standard"], [data-look="standard"] *).ui-runc__box { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-runc__box { display: grid; gap: var(--tc-space-2); padding: var(--tc-space-2-5) var(--tc-space-3); }
 /* ----- Status ----- */
 .ui-runc__status { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-1-5) var(--tc-space-2); font-size: var(--tc-font-size-sm); color: var(--tc-text-secondary); }

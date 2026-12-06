@@ -242,8 +242,7 @@ export const agentTreePartsCss = /* css */ `
 /* ----- Handoff: the note on the card that received it, a ring, and the light along the connectors ----- */
 .ui-agt__handoff { display: flex; align-items: flex-start; gap: var(--tc-space-1); min-width: 0; font-size: var(--tc-font-size-xs); line-height: var(--tc-line-height-tight); color: var(--tc-accent-text); animation: ui-agt-note var(--tc-duration-moderate) var(--tc-ease-move) both; animation-delay: var(--tc-duration-slower); }
 .ui-agt__handoff strong { font-weight: var(--tc-font-weight-strong); }
-:where([data-look="standard"], [data-look="standard"] *).ui-agt__node[data-handoff] .ui-agt__card { box-shadow: var(--tc-card-shadow), 0 0 0 1.5px var(--tc-border-selected); }
-:where([data-look="clean"], [data-look="clean"] *).ui-agt__node[data-handoff] { box-shadow: var(--tc-card-shadow), 0 0 0 1px var(--tc-border-selected); }
+.ui-agt__node[data-handoff] { box-shadow: var(--tc-card-shadow), 0 0 0 1px var(--tc-border-selected); }
 .ui-agt__beams { position: absolute; top: 0; left: 0; z-index: 2; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .ui-agt__beam { fill: none; stroke: var(--tc-accent); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 0.14 2; stroke-dashoffset: 0.14; animation: ui-agt-beam var(--tc-duration-slower) var(--tc-ease-standard) both; }
 .ui-agt__beam[data-reverse] { stroke-dashoffset: -1; animation-name: ui-agt-beam-back; }

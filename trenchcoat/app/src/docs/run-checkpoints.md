@@ -41,13 +41,12 @@ earlier try did stays inspectable, and you can go back to one of its checkpoints
 7. **Attempts** `.ui-rcp__attempts` – with `branches`: a lane per attempt, its name and “Current attempt” or “Earlier
    attempt”, its line forking out of the checkpoint it went back to; the attempt on show is picked
 
-## Looks
+## Appearance
 
-Standard sets the timeline, steps and details in a white card on a gray tray, with the foot and the Go back button
-on the tray below. Clean is one white card: the foot is its last row under a hairline, and the details' captions
-are small capitals. Both mark the picked step with an accent bar and hatch what going back discards. Earlier attempts are drawn in a
-quieter colour with a dashed fork – colour, not transparency, so their names stay readable. The attempts drawing keeps
-its size in a narrow card and scrolls sideways.
+One white card: the foot is its last row under a hairline, and the details' captions are small capitals. It marks the
+picked step with an accent bar and hatches what going back discards. Earlier attempts are drawn in a quieter colour
+with a dashed fork – colour, not transparency, so their names stay readable. The attempts drawing keeps its size in a
+narrow card and scrolls sideways.
 
 ## Keyboard
 

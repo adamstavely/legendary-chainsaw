@@ -18,7 +18,7 @@ import { lucideLight as lucide } from "./internal/icons";
  * words with an icon, never colour alone. `status` is the page's to own.
  *   · the level and the duration are radio groups (arrow keys move and pick); errors are said in words, tied to their
  *     field, and the first invalid field takes focus
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-access-request .resource=${{ name: "Sensor readings 2024", type: "dataset", owner: "Field Data team",
  *     classification: "internal" }}></tc-access-request>
@@ -495,24 +495,8 @@ export class TcAccessRequest extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="dar"] {
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="dar"] {
+/* One quiet white card */
+[data-ui="dar"] {
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -533,9 +517,8 @@ export class TcAccessRequest extends TcElement {
 [data-ui="dar"] *, [data-ui="dar"] *::before, [data-ui="dar"] *::after { box-sizing: border-box; }
 [data-ui="dar"] p { margin: 0; }
 [data-ui="dar"] svg { display: block; flex: none; }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="dar"] svg[stroke-width] { stroke-width: 1.6; }
-:where([data-look="standard"], [data-look="standard"] *).ui-dar__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dar__card { border-top: var(--tc-hairline) solid var(--tc-divider); }
+[data-ui="dar"] svg[stroke-width] { stroke-width: 1.6; }
+.ui-dar__card { border-top: var(--tc-hairline) solid var(--tc-divider); }
 /* Tones */
 [data-ui="dar"] [data-tone="success"] { --tc-dar-tone: var(--tc-status-success-fg); --tc-dar-tone-bg: var(--tc-status-success-bg); }
 [data-ui="dar"] [data-tone="info"] { --tc-dar-tone: var(--tc-status-info-fg); --tc-dar-tone-bg: var(--tc-status-info-bg); }
@@ -548,7 +531,6 @@ export class TcAccessRequest extends TcElement {
 .ui-dar__resource-main { display: grid; gap: var(--tc-space-0-5); min-width: 0; }
 .ui-dar__resource-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-1) var(--tc-space-2); }
 .ui-dar__name { color: var(--tc-text-primary); line-height: var(--tc-line-height-snug); overflow-wrap: anywhere; }
-:where([data-look="standard"], [data-look="standard"] *).ui-dar__name { font-weight: var(--tc-font-weight-medium); }
 .ui-dar__type { font-size: var(--tc-font-size-xs); color: var(--tc-text-muted); }
 .ui-dar__class { display: inline-flex; align-items: center; gap: var(--tc-space-1); height: var(--tc-pill-h); padding: 0 var(--tc-pill-px); border-radius: var(--tc-pill-radius); font-size: var(--tc-pill-font-size); font-weight: var(--tc-pill-font-weight); line-height: var(--tc-line-height-tight); white-space: nowrap; background: var(--tc-dar-tone-bg); color: var(--tc-dar-tone); }
 .ui-dar__desc { font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); color: var(--tc-text-secondary); }
@@ -560,7 +542,7 @@ export class TcAccessRequest extends TcElement {
 .ui-dar__fields:focus { outline: none; }
 .ui-dar__fields:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-dar__label { padding: 0; font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-tight); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dar__label { color: var(--tc-text-secondary); }
+.ui-dar__label { color: var(--tc-text-secondary); }
 .ui-dar__optional { font-weight: var(--tc-font-weight-regular); color: var(--tc-text-muted); }
 .ui-dar__sub { margin-top: var(--tc-space-1); font-size: var(--tc-font-size-xs); color: var(--tc-text-muted); }
 /* Level: cards in a row, the chosen one ringed */

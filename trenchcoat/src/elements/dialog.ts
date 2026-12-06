@@ -29,7 +29,7 @@ export class TcDialog extends TcElement {
 [data-ui="dialog"]:is([size="lg"], [size="xl"]) > dialog { width: min(var(--tc-dialog-w), 90vw); }
 [data-ui="dialog"] > dialog::backdrop { background: var(--tc-scrim); }
 [data-ui="dialog"] .tc-dialog-body { padding: var(--tc-space-4); }
-/* A hosted element that sizes itself by container queries (most Clean cards) has no width of its own to fit to, so
+/* A hosted element that sizes itself by container queries (most cards) has no width of its own to fit to, so
    sm and md would squeeze it to nothing: it asks for the panel's widest instead, within its own max-width */
 [data-ui="dialog"] .tc-dialog-body [data-ui] { contain-intrinsic-inline-size: var(--tc-dialog-w); }
 [data-ui="dialog"] .tc-dialog-body > :first-child { margin-top: 0; }

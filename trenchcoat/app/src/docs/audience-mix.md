@@ -32,11 +32,10 @@ percentages come from its own total. A readout under the groups names the row un
 4. **Split key** `.ui-audm__split-key` – both shares in words under the split
 5. **Readout** `.ui-audm__readout` – the row under the pointer or focus, named in full
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray. Clean is one white card with the header as its
-first row. The bars use `--tc-audm-ink` (by default `--tc-chart-1`); set it on the element to change them. With
-`embedded` there is no card or header, for use inside another component.
+One white card with the header as its first row. The bars use `--tc-audm-ink` (by default `--tc-chart-1`); set it on
+the element to change them. With `embedded` there is no card or header, for use inside another component.
 
 ## Keyboard
 

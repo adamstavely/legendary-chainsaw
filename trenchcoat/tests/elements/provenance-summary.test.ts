@@ -1,5 +1,5 @@
 /*
- * <tc-provenance-summary> in real browsers: the host and both looks, the totals and the legend, a stacked bar per
+ * <tc-provenance-summary> in real browsers: the host, the totals and the legend, a stacked bar per
  * section, the grid's keyboard (one tab stop, arrows, Home/End, Ctrl+Home/End, Escape), the highlight and readout,
  * tc-lineage-open, kind labels and units, empty and zero cases, the React wrapper and axe.
  */
@@ -16,7 +16,6 @@ import { cleanup, fixture, settle } from "./helpers";
 
 afterEach(cleanup);
 
-const looks = ["standard", "clean"] as const;
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const plain = (s: string | null | undefined) => (s ?? "").replace(/ /g, " ").replace(/\s+/g, " ").trim();
 const SECTIONS: ProvenanceSection[] = [
@@ -24,8 +23,8 @@ const SECTIONS: ProvenanceSection[] = [
   { id: "market", title: "Market", sourced: 300, synthesis: 100, original: 0 },
   { id: "risks", title: "Risks", sourced: 0, synthesis: 0, original: 200 },
 ];
-const summary = (look = "standard", sections = SECTIONS) =>
-  fixture<TcProvenanceSummary>(html`<tc-provenance-summary look=${look} scope="Market brief" .sections=${sections}></tc-provenance-summary>`);
+const summary = (sections = SECTIONS) =>
+  fixture<TcProvenanceSummary>(html`<tc-provenance-summary scope="Market brief" .sections=${sections}></tc-provenance-summary>`);
 const seg = (el: Element, row: number, kind: string) => el.querySelector<HTMLButtonElement>(`.ui-pvs__row[data-row="${row}"] .ui-pvs__seg[data-kind="${kind}"]`)!;
 const key = async (k: string, opts: KeyboardEventInit = {}) => {
   document.activeElement!.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true, ...opts }));
@@ -37,17 +36,15 @@ const focused = () => {
 };
 
 describe("tc-provenance-summary", () => {
-  for (const look of looks) {
-    test(`${look}: the host is the root and a region named by its heading; the legend gives the totals`, async () => {
-      const el = await summary(look);
-      expect(el.dataset.ui).toBe("pvs");
-      expect(el.dataset.look).toBe(look);
-      expect(el.getAttribute("role")).toBe("region");
-      expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("Provenance");
-      expect(el.querySelector(".tc-head__sub")!.textContent).toBe("Market brief");
-      expect([...el.querySelectorAll(".ui-pvs__key")].map((k) => plain(k.textContent))).toEqual(["From sources 40%", "AI synthesis 30%", "Original writing 30%"]);
-    });
-  }
+  test(`the host is the root and a region named by its heading; the legend gives the totals`, async () => {
+    const el = await summary();
+    expect(el.dataset.ui).toBe("pvs");
+    expect(el.dataset.tc).toBe("");
+    expect(el.getAttribute("role")).toBe("region");
+    expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("Provenance");
+    expect(el.querySelector(".tc-head__sub")!.textContent).toBe("Market brief");
+    expect([...el.querySelectorAll(".ui-pvs__key")].map((k) => plain(k.textContent))).toEqual(["From sources 40%", "AI synthesis 30%", "Original writing 30%"]);
+  });
 
   test("a row for the whole document, then one per section, each a stacked bar of its shares", async () => {
     const el = await summary();
@@ -159,7 +156,7 @@ describe("tc-provenance-summary", () => {
   });
 
   test("empty: nothing written yet; a removed section moves the tab stop to one that exists", async () => {
-    const el = await summary("standard", []);
+    const el = await summary([]);
     expect(el.querySelector(".ui-pvs__empty")!.textContent).toBe("Nothing written yet");
     expect(el.querySelector(".ui-pvs__grid")).toBeNull();
     el.sections = SECTIONS;
@@ -186,11 +183,11 @@ describe("tc-provenance-summary", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe: no violations in either look (${theme})`, async () => {
+    test(`axe: no violations (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style=${theme === "dark" ? "background: #0e0e10" : ""}>
         <tc-provenance-summary scope="Standard" .sections=${SECTIONS}></tc-provenance-summary>
-        <tc-provenance-summary look="clean" heading="Clean" .sections=${SECTIONS}></tc-provenance-summary>
-        <tc-provenance-summary look="clean" heading="Empty"></tc-provenance-summary>
+        <tc-provenance-summary heading="Clean" .sections=${SECTIONS}></tc-provenance-summary>
+        <tc-provenance-summary heading="Empty"></tc-provenance-summary>
       </div>`);
       wrap.querySelector<HTMLButtonElement>(".ui-pvs__seg")!.focus();
       await wait(500);

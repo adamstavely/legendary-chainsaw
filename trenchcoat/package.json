@@ -17,10 +17,6 @@
       "types": "./dist/types/elements/index.d.ts",
       "import": "./dist/index.js"
     },
-    "./look-provider": {
-      "types": "./dist/types/elements/internal/look.d.ts",
-      "import": "./dist/look-provider.js"
-    },
     "./react": {
       "types": "./dist/types/elements/react.d.ts",
       "import": "./dist/react.js"

@@ -80,7 +80,7 @@ type Drag = { id: number; x: number; from: number; moved: boolean; hit: number |
  */
 export class TcCoverFlow extends TcElement {
   static override ui = "cf";
-  static override looks = false;
+  static override scoped = false;
 
   /** The covers, in order: an image or your own content each, with a title and subtitle for the caption */
   @property({ attribute: false }) accessor items: CoverFlowItem[] = [];

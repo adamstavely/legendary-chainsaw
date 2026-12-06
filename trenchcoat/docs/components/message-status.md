@@ -9,7 +9,7 @@
 The quiet row under a sent message – a read receipt from sending to delivered to read (or Not sent with Retry), a relative time that keeps itself fresh, and Copy, Send again, Branch into a new chat and Edit
 
 - **Element:** `<tc-message-status>`
-- **Size:** 9.0 KB gzip · 27.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.5 KB gzip · 25.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -54,11 +54,10 @@ focused; the receipt and time always show, and a failed message keeps its Retry 
 4. **Dot** `.ui-mst__dot` – between the time and the controls
 5. **Controls** `.ui-mst__bar` – the toolbar of `.ui-mst__btn` icon buttons, each with a tooltip `.ui-mst__tip`
 
-## Looks
+## Appearance
 
-Standard draws the icons at a heavier stroke on small buttons with the dark tooltip. Clean uses a thinner stroke,
-bigger hit targets and the white popover tooltip. A page can set `--tc-mst-btn`, the buttons' size. Read uses
-`--tc-accent-text`, failed `--tc-status-danger-fg`.
+Icons are drawn with a thin stroke, with big hit targets and the white popover tooltip. A page can set `--tc-mst-btn`,
+the buttons' size. Read uses `--tc-accent-text`, failed `--tc-status-danger-fg`.
 
 ## Usage
 
@@ -180,7 +179,6 @@ export class MessageStatusExample {
 | `quiet` | `quiet` | `boolean` | `true` | Controls stay hidden until the message is hovered or focused (default true; quiet="false" shows them always). Put data-ui-message on the message wrapper |
 | `labels` | – | `Partial<MessageStatusLabels>` | `{}` | Every word the row shows or says, merged over the defaults |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale for dates older than yesterday |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -195,17 +193,17 @@ export class MessageStatusExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-mst-btn` | `36px` | standard, clean, both |
-| `--tc-mst-radius` | `var(--tc-control-radius-md)` | standard, clean |
-| `--tc-mst-hover` | `var(--tc-fill-subtle)` | standard, clean |
-| `--tc-mst-stroke` | `1.3` | standard, clean |
-| `--tc-mst-quiet-color` | `var(--tc-icon-muted)` | standard, clean |
+| Custom property | Value |
+| --- | --- |
+| `--tc-mst-btn` | `36px` |
+| `--tc-mst-radius` | `var(--tc-control-radius-md)` |
+| `--tc-mst-hover` | `var(--tc-fill-subtle)` |
+| `--tc-mst-stroke` | `1.3` |
+| `--tc-mst-quiet-color` | `var(--tc-icon-muted)` |
 
-#### Design tokens it reads (38)
+#### Design tokens it reads (32)
 
-`--tc-accent-text`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-reveal`, `--tc-duration-reveal-slow`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-ease-in-out`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-hover`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-icon-muted`, `--tc-line-height-tight`, `--tc-shadow-overlay`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-success-fg`, `--tc-surface-overlay`, `--tc-text-muted`, `--tc-text-primary`, `--tc-tooltip-bg`, `--tc-tooltip-fg`, `--tc-tooltip-radius`
+`--tc-accent-text`, `--tc-control-h-md`, `--tc-control-radius-md`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-reveal`, `--tc-duration-reveal-slow`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-ease-in-out`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-icon-muted`, `--tc-line-height-tight`, `--tc-shadow-overlay`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-success-fg`, `--tc-surface-overlay`, `--tc-text-muted`, `--tc-text-primary`, `--tc-tooltip-radius`
 
 #### Functions
 
@@ -310,7 +308,7 @@ visible word. Below 220px the time steps out of sight but is still read.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -354,16 +352,15 @@ visible word. Below 220px the time steps out of sight but is still read.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 19.4 KB | 6.7 KB |
-| Lit · the library every element is built on, the parts it uses | 19.0 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 18.7 KB | 6.6 KB |
+| Lit · the library every element is built on, the parts it uses | 15.6 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **27.7 KB** | **9.1 KB** |
-| With Lit – the first component on a page | 47.8 KB | 15.6 KB |
+| **Added to a page that already has Lit** | **25.6 KB** | **8.5 KB** |
+| With Lit – the first component on a page | 42.3 KB | 14.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -371,11 +368,11 @@ visible word. Below 220px the time steps out of sight but is still read.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.5 ms** | the gallery demo's data, 34 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of actions replaced |
-| First on the page | 9.3 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.5 ms | actions: first render, 34 nodes; update 0.0 ms |
-| 1,000 items | 0.6 ms | actions: first render, 34 nodes; update 0.0 ms |
+| First render | **0.9 ms** | the gallery demo's data, 34 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of actions replaced |
+| First on the page | 16 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.1 ms | actions: first render, 34 nodes; update 0.4 ms |
+| 1,000 items | 2.2 ms | actions: first render, 34 nodes; update 0.3 ms |
 
 What it renders doesn't grow with actions (tested to 1,000 items).
 

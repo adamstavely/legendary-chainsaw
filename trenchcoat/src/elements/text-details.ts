@@ -55,7 +55,7 @@ export type { IsbnBook, IsbnMatch, IsbnParts } from "./internal/text-details/isb
  * mark; the Menu key or Shift + F10 opens the card and moves into it; Esc closes the card and returns focus to the
  * mark. A time is described by the words its tooltip shows. Results are announced in a polite status region.
  *
- * Standard tints each mark with a soft accent fill and a solid underline; Clean marks with a dotted underline only.
+ * Each mark has a dotted underline.
  * Identifiers are set in the monospace face; times get a dotted underline in both.
  */
 
@@ -446,10 +446,8 @@ export class TcTextDetails extends TcElement {
 .ui-txd__mark:is([data-kind="phone"], [data-kind="isbn"]) { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ui-txd__mark[data-kind="coordinate"] { font-variant-numeric: tabular-nums; }
 .ui-txd__mark[data-family="identifier"] { font-family: var(--tc-font-mono); word-break: break-all; }
-:where([data-look="standard"], [data-look="standard"] *).ui-txd__mark { background: var(--tc-accent-subtle); text-decoration-color: color-mix(in srgb, var(--tc-accent-text) 45%, transparent); }
-:where([data-look="standard"], [data-look="standard"] *).ui-txd__mark:is(:hover, [data-open]) { background: var(--tc-accent-highlight); text-decoration-color: currentColor; }
-:where([data-look="clean"], [data-look="clean"] *).ui-txd__mark { padding: 0; text-decoration-style: dotted; text-decoration-thickness: 1.5px; text-decoration-color: color-mix(in srgb, var(--tc-accent-text) 60%, transparent); }
-:where([data-look="clean"], [data-look="clean"] *).ui-txd__mark:is(:hover, [data-open]) { background: var(--tc-accent-subtle); text-decoration-color: currentColor; }
+.ui-txd__mark { padding: 0; text-decoration-style: dotted; text-decoration-thickness: 1.5px; text-decoration-color: color-mix(in srgb, var(--tc-accent-text) 60%, transparent); }
+.ui-txd__mark:is(:hover, [data-open]) { background: var(--tc-accent-subtle); text-decoration-color: currentColor; }
 .ui-txd__mark:focus-visible { outline-offset: 1px; }
 /* ----- The card (internal/popover.ts places it; internal/text-details/ draws each kind's) ----- */
 .tc-pop.ui-txd__pop { display: grid; gap: var(--tc-space-3); width: 340px; padding: var(--tc-space-3); font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-snug); text-align: left; -webkit-font-smoothing: antialiased; }

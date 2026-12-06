@@ -9,7 +9,7 @@
 Label and redact spans in a conversation, rate turns, correct answers as a diff, and send the reviewed example to a dataset
 
 - **Element:** `<tc-conversation-annotation>`
-- **Size:** 25.6 KB gzip · 98.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 23.7 KB gzip · 83.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -59,14 +59,13 @@ blanked out; the component stores nothing and sends nothing itself.
 6. **Annotation list** `.ui-cva__list` – every span, with a jump to it and a remove button
 7. **Send** `.ui-cva__send` – hands the reviewed example to your app
 
-## Looks
+## Appearance
 
-Standard is a gray tray with the header on the tray and the transcript on a white card; user turns sit on a soft fill,
-and the legend keys are filled chips. Clean is one white card: hairline dividers separate the turns, role labels and
-the list heading use the caption style, the legend keys are outlined and the selection is a lighter accent tint. Both
-draw labels as highlighter fills in the label's tone with a solid edge under them. From 760 px wide the annotation list
-sits beside the transcript and stays in view as the page scrolls; narrower, it follows the transcript, and at its
-narrowest the rating wraps under the role.
+One white card: hairline dividers separate the turns, role labels and the list heading use the caption style, the
+legend keys are outlined and the selection is a lighter accent tint. Labels are drawn as highlighter fills in the
+label's tone with a solid edge under them. From 760 px wide the annotation list sits beside the transcript and stays
+in view as the page scrolls; narrower, it follows the transcript, and at its narrowest the rating wraps under the
+role.
 
 ## Usage
 
@@ -195,7 +194,6 @@ export class ConversationAnnotationExample {
 | `disabled` | `disabled` | `boolean` | `false` | Turns every control off and leaves the value out of the form; a disabled fieldset does the same |
 | `example` | – | `AnnotationExport` | – | The export copy tc-send carries: redacted text replaced by █ |
 | `staleRedaction` | – | `` | – | A redaction whose message no longer matches it: where it applies isn't known, so nothing is sent |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -482,7 +480,7 @@ changed makes the control invalid.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -530,19 +528,18 @@ changed makes the control invalid.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 44.7 KB | 12.9 KB |
-| Lit · the library every element is built on, the parts it uses | 21.2 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| **This component alone** | 43.8 KB | 12.8 KB |
+| Lit · the library every element is built on, the parts it uses | 17.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 2.1 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/text-diff` · Shared Trenchcoat code | 0.8 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.0 KB | – |
-| [inline-diff](inline-diff.md) · Element it renders | 41.6 KB | – |
-| **Added to a page that already has Lit** | **98.4 KB** | **25.7 KB** |
-| With Lit – the first component on a page | 120.5 KB | 33.0 KB |
+| [inline-diff](inline-diff.md) · Element it renders | 28.9 KB | – |
+| **Added to a page that already has Lit** | **83.4 KB** | **23.7 KB** |
+| With Lit – the first component on a page | 102.0 KB | 30.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -550,13 +547,13 @@ changed makes the control invalid.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.9 ms** | the gallery demo's data, 139 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of messages replaced |
-| First on the page | 20 ms | default properties; includes adding its CSS to the document |
-| 100 items | 17 ms | messages: first render, 1,051 nodes; update 1.9 ms |
-| 1,000 items | 85 ms | messages: first render, 9,601 nodes; update 7.7 ms |
+| First render | **1.6 ms** | the gallery demo's data, 139 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of messages replaced |
+| First on the page | 11 ms | default properties; includes adding its CSS to the document |
+| 100 items | 7.9 ms | messages: first render, 1,051 nodes; update 1.2 ms |
+| 1,000 items | 70 ms | messages: first render, 9,601 nodes; update 7.7 ms |
 
-1,000 items of messages: 85 ms. It renders every item, so a first render passes 50 ms (a long task) at about 590 items – page or filter longer lists.
+1,000 items of messages: 70 ms. It renders every item, so a first render passes 50 ms (a long task) at about 720 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

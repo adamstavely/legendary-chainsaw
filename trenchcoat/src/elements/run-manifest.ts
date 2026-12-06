@@ -299,9 +299,6 @@ export class TcRunManifest extends TcElement {
   }
 
   protected override render() {
-    // The header (.tc-head): on the tray in Standard, the card's first row in Clean. The run id and when under the
-    // title, the model badge at the right
-    const clean = this.resolvedLook === "clean";
     const head = cardHead({
       icon: headIcon,
       title: this.heading,
@@ -319,9 +316,8 @@ export class TcRunManifest extends TcElement {
         : undefined,
     });
     return html`
-      ${clean ? nothing : head}
       <div class="ui-rmf__card">
-        ${clean ? head : nothing}
+        ${head}
         <div class="ui-rmf__inner">
           <dl class="ui-rmf__list">
             ${this.modelId || this.model
@@ -367,24 +363,7 @@ export class TcRunManifest extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="rmf"] {
-  box-sizing: border-box;
-  container-type: inline-size;
-  position: relative;
-  display: grid;
-  width: 100%;
-  max-width: 480px;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-sunken);
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-snug);
-  color: var(--tc-text-secondary);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="rmf"] {
+[data-ui="rmf"] {
   box-sizing: border-box;
   container-type: inline-size;
   position: relative;
@@ -405,26 +384,21 @@ export class TcRunManifest extends TcElement {
 [data-ui="rmf"] *, [data-ui="rmf"] *::before, [data-ui="rmf"] *::after { box-sizing: border-box; }
 [data-ui="rmf"] { grid-template-columns: minmax(0, 1fr); }
 [data-ui="rmf"] svg { display: block; flex: none; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="rmf"] svg:where(:not(.tc-head__icon > svg)) { stroke-width: 1.5; }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="rmf"] svg:where(:not(.tc-head__icon > svg)) { stroke-width: 1.2; }
+[data-ui="rmf"] svg:where(:not(.tc-head__icon > svg)) { stroke-width: 1.2; }
 :where([data-ui="rmf"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 :where([data-ui="rmf"]) :is(h3, p, ul, dl, dd) { margin: 0; padding: 0; }
 :where([data-ui="rmf"]) ul { list-style: none; }
 [data-ui="rmf"] button:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 [data-ui="rmf"] b { font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); }
 .ui-rmf__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-/* The white card (Clean: the body of the one card) */
-:where([data-look="standard"], [data-look="standard"] *).ui-rmf__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
-:where([data-look="standard"], [data-look="standard"] *).ui-rmf__inner { padding: var(--tc-space-2) var(--tc-space-4) var(--tc-space-4); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rmf__inner { padding: 0 var(--tc-space-4) var(--tc-space-4); }
+.ui-rmf__inner { padding: 0 var(--tc-space-4) var(--tc-space-4); }
 /* The header's line under the title: the run id and when; the model badge at its right – context-window's */
 .ui-rmf__sub { display: flex; align-items: center; min-width: 0; white-space: nowrap; }
 .ui-rmf__sub > :last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .ui-rmf__run { font-family: var(--tc-font-mono); font-size: var(--tc-font-size-xs); }
 .ui-rmf__sep { margin: 0 var(--tc-space-1-5); color: var(--tc-text-disabled); }
 .ui-rmf__model { display: inline-flex; flex: none; align-items: center; gap: var(--tc-space-1); min-width: 0; height: 20px; color: var(--tc-text-secondary); white-space: nowrap; background: var(--tc-fill-default); font-size: var(--tc-font-size-xs); }
-:where([data-look="standard"], [data-look="standard"] *).ui-rmf__model { padding: 0 var(--tc-space-2) 0 var(--tc-space-1-5); border-radius: var(--tc-radius-xs); font-family: var(--tc-font-mono); line-height: var(--tc-line-height-normal); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rmf__model { padding: 0 var(--tc-space-1-5); border-radius: var(--tc-radius-badge); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-tight); }
+.ui-rmf__model { padding: 0 var(--tc-space-1-5); border-radius: var(--tc-radius-badge); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-tight); }
 .ui-rmf__model > span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .ui-rmf__model-icon { display: grid; flex: none; place-items: center; width: 12px; height: 12px; }
 .ui-rmf__model-icon > * { width: 12px; height: 12px; }
@@ -434,7 +408,7 @@ export class TcRunManifest extends TcElement {
 .ui-rmf__row:first-child { border-top: 0; padding-top: 0; }
 .ui-rmf__row:last-child { padding-bottom: 0; }
 .ui-rmf__key { padding-top: var(--tc-space-0-5); font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rmf__key { line-height: var(--tc-line-height-normal); }
+.ui-rmf__key { line-height: var(--tc-line-height-normal); }
 .ui-rmf__val { min-width: 0; color: var(--tc-text-primary); }
 .ui-rmf__val--line { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--tc-space-2); row-gap: var(--tc-space-1); }
 .ui-rmf__code { min-width: 0; overflow: hidden; font-family: var(--tc-font-mono); font-size: var(--tc-font-size-sm); color: var(--tc-text-primary); white-space: nowrap; text-overflow: ellipsis; }
@@ -458,7 +432,7 @@ export class TcRunManifest extends TcElement {
 .ui-rmf__source-text { display: grid; min-width: 0; }
 .ui-rmf__source-label { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .ui-rmf__source-detail { font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rmf__source-detail { line-height: var(--tc-line-height-tight); }
+.ui-rmf__source-detail { line-height: var(--tc-line-height-tight); }
 .ui-rmf__more { margin-top: var(--tc-space-1-5); border-radius: var(--tc-radius-xs); font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-medium); color: var(--tc-accent-text); }
 .ui-rmf__more:hover { text-decoration: underline; }
 /* Intent: the person's words */
@@ -476,10 +450,9 @@ export class TcRunManifest extends TcElement {
 .ui-rmf__verify-legend { display: flex; flex-wrap: wrap; gap: var(--tc-space-1) var(--tc-space-3); margin-top: var(--tc-space-2); font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); }
 .ui-rmf__verify-legend li { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); font-variant-numeric: tabular-nums; }
 .ui-rmf__swatch { flex: none; width: 8px; height: 8px; border-radius: var(--tc-radius-2xs); }
-/* Standard: the tray below the card · Clean: the last row of the card, under a hairline */
+/* The last row of the card, under a hairline */
 .ui-rmf__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--tc-space-3); min-height: 44px; color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); }
-:where([data-look="standard"], [data-look="standard"] *).ui-rmf__foot { padding: var(--tc-space-1-5) var(--tc-space-0-5) var(--tc-space-0-5) var(--tc-space-3); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rmf__foot { padding: 0 var(--tc-space-2) 0 var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); line-height: var(--tc-line-height-tight); }
+.ui-rmf__foot { padding: 0 var(--tc-space-2) 0 var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); line-height: var(--tc-line-height-tight); }
 .ui-rmf__foot-note { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .ui-rmf__tools { display: flex; flex: none; align-items: center; gap: var(--tc-space-1); }
 .ui-rmf__tool { display: inline-flex; align-items: center; justify-content: center; gap: var(--tc-space-1-5); height: var(--tc-control-h-md); padding: 0 var(--tc-control-px-md); border-radius: var(--tc-control-radius-md); font-size: var(--tc-control-font-size); font-weight: var(--tc-control-font-weight); color: var(--tc-action-ghost-fg); white-space: nowrap; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard), transform var(--tc-duration-fast) var(--tc-ease-move); }
@@ -491,9 +464,8 @@ export class TcRunManifest extends TcElement {
 @keyframes ui-rmf-in { from { opacity: 0; transform: translateY(2px); } to { opacity: 1; transform: none; } }
 /* Narrow: labels above their values, tighter gutters */
 @container (max-width: 400px) {
-  :where([data-look="standard"], [data-look="standard"] *).ui-rmf__inner { padding: var(--tc-space-2) var(--tc-space-3-5) var(--tc-space-3-5); }
-  :where([data-look="clean"], [data-look="clean"] *).ui-rmf__inner { padding: 0 var(--tc-space-3-5) var(--tc-space-3-5); }
-  :where([data-look="clean"], [data-look="clean"] *).ui-rmf__foot { padding: 0 var(--tc-space-2) 0 var(--tc-space-3-5); }
+  .ui-rmf__inner { padding: 0 var(--tc-space-3-5) var(--tc-space-3-5); }
+  .ui-rmf__foot { padding: 0 var(--tc-space-2) 0 var(--tc-space-3-5); }
   .ui-rmf__row { grid-template-columns: minmax(0, 1fr); row-gap: var(--tc-space-1); }
   .ui-rmf__key { padding-top: 0; }
   .ui-rmf__foot-note { display: none; }

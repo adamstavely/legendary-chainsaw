@@ -51,9 +51,8 @@ export { taskTime };
  * focus goes to the first task. In the list, ↑ ↓ Home End move between tasks (one tab stop); Tab reaches the focused
  * task's actions, then Clear finished. Escape closes the panel and returns focus to the indicator.
  *
- * Standard sets the header on the gray tray and the list on a white card, with Clear finished on the tray below;
- * Clean is one white card with the header as its first row, quieter rows and thinner icons. In the popover both
- * use the menu surface with a plain title row (popovers carry no card header). Reduced motion stops the ring's spin
+ * One white card with the header as its first row, quiet rows and thin icons. In the popover it uses
+ * the menu surface with a plain title row (popovers carry no card header). Reduced motion stops the ring's spin
  * and the indeterminate bars.
  */
 
@@ -621,7 +620,6 @@ export class TcBackgroundTasks extends TcElement {
   stroke-dasharray: 100;
   transition: stroke-dashoffset var(--tc-duration-slowest) var(--tc-ease-move);
 }
-:where([data-look="standard"], [data-look="standard"] *) .ui-bgt__arc { stroke: var(--tc-surface-inverse); }
 .ui-bgt__trigger[data-alert] .ui-bgt__arc { stroke: var(--tc-status-danger-solid); }
 /* Progress unknown: a quarter arc goes round – it stops for reduced motion and while off screen */
 .ui-bgt__ring[data-spin] { animation: ui-bgt-spin var(--tc-duration-shimmer) linear infinite; }
@@ -649,28 +647,16 @@ export class TcBackgroundTasks extends TcElement {
 
 /* ---- Icons ---- */
 .ui-bgt__svg { display: block; flex: none; }
-:where([data-look="standard"], [data-look="standard"] *) .ui-bgt__svg { stroke-width: 1.75; }
-:where([data-look="clean"], [data-look="clean"] *) .ui-bgt__svg { stroke-width: 1.5; }
+.ui-bgt__svg { stroke-width: 1.5; }
 
-/* ---- The panel inline: Standard's tray, Clean's card ---- */
+/* ---- The panel inline: a card ---- */
 [data-ui="bgt"][layout="panel"] { display: block; width: 100%; max-width: 440px; }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="bgt"][layout="panel"] {
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="bgt"][layout="panel"] {
+[data-ui="bgt"][layout="panel"] {
   border-radius: var(--tc-card-radius);
   background: var(--tc-surface-raised);
   box-shadow: var(--tc-card-shadow);
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-bgt__card {
-  padding: var(--tc-space-1-5);
-  border-radius: var(--tc-card-radius);
-  background: var(--tc-surface-on-tray);
-  box-shadow: var(--tc-card-shadow);
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-bgt__card { padding: 0 var(--tc-space-1-5) var(--tc-space-1-5); }
+.ui-bgt__card { padding: 0 var(--tc-space-1-5) var(--tc-space-1-5); }
 .ui-bgt__card > .ui-bgt__scroll { max-height: var(--tc-background-tasks-max-height, none); overflow-y: auto; }
 
 /* ---- The panel in the popover: the menu surface, a plain title row ---- */
@@ -749,18 +735,18 @@ export class TcBackgroundTasks extends TcElement {
 .ui-bgt__row[data-status="running"] .ui-bgt__icon { background: var(--tc-accent-subtle); color: var(--tc-accent-text); }
 .ui-bgt__row[data-status="done"] .ui-bgt__icon { background: var(--tc-status-success-bg); color: var(--tc-status-success-fg); }
 .ui-bgt__row[data-status="failed"] .ui-bgt__icon { background: var(--tc-status-danger-bg); color: var(--tc-status-danger-fg); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-bgt__row:not([data-status="running"], [data-status="done"], [data-status="failed"]) .ui-bgt__icon { background: transparent; box-shadow: inset 0 0 0 1px var(--tc-border-default); }
+.ui-bgt__row:not([data-status="running"], [data-status="done"], [data-status="failed"]) .ui-bgt__icon { background: transparent; box-shadow: inset 0 0 0 1px var(--tc-border-default); }
 .ui-bgt__main { display: contents; }
 .ui-bgt__name { grid-area: name; }
 .ui-bgt__detail { grid-area: detail; margin-top: var(--tc-space-0-5); }
 .ui-bgt__meta { grid-area: meta; margin-top: var(--tc-space-0-5); }
 .ui-bgt__name, .ui-bgt__detail { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ui-bgt__name { font-size: var(--tc-font-size-md); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-snug); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-bgt__name { font-weight: var(--tc-font-weight-regular); }
+.ui-bgt__name { font-weight: var(--tc-font-weight-regular); }
 .ui-bgt__detail { font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); color: var(--tc-text-muted); }
 .ui-bgt__meta { font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); color: var(--tc-text-secondary); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .ui-bgt__row[data-status="failed"] .ui-bgt__meta { color: var(--tc-status-danger-fg); }
-/* The bar: the meter recipe – ink in Standard, the accent in Clean (as progress-tracker) */
+/* The bar: the meter recipe – the accent (as progress-tracker) */
 .ui-bgt__bar { grid-area: bar; position: relative; height: var(--tc-meter-h); margin: var(--tc-space-2) 0 var(--tc-space-0-5); border-radius: var(--tc-meter-radius); background: var(--tc-meter-track); overflow: hidden; }
 .ui-bgt__fill {
   position: absolute;
@@ -770,15 +756,13 @@ export class TcBackgroundTasks extends TcElement {
   transform-origin: 0 50%;
   transition: transform var(--tc-duration-slowest) var(--tc-ease-move);
 }
-:where([data-look="standard"], [data-look="standard"] *) .ui-bgt__fill { background: var(--tc-surface-inverse); }
 /* Working…: a short segment slides along the track */
 .ui-bgt__bar:not([aria-valuenow]) .ui-bgt__fill { right: auto; width: 40%; animation: ui-bgt-slide var(--tc-duration-shimmer) var(--tc-ease-in-out) infinite; }
 [data-offscreen] .ui-bgt__bar .ui-bgt__fill { animation-play-state: paused; }
 .ui-bgt__acts { grid-area: acts; display: flex; align-items: center; gap: var(--tc-space-1); align-self: center; margin-left: var(--tc-space-2); }
 
 .ui-bgt__foot { display: flex; justify-content: flex-end; }
-:where([data-look="standard"], [data-look="standard"] *)[layout="panel"] > .ui-bgt__foot { padding: var(--tc-space-1-5) 0 0; }
-:where([data-look="clean"], [data-look="clean"] *)[layout="panel"] > .ui-bgt__foot { padding: var(--tc-space-1-5) var(--tc-space-2-5) var(--tc-space-2-5); border-top: var(--tc-hairline) solid var(--tc-border-subtle); }
+[layout="panel"] > .ui-bgt__foot { padding: var(--tc-space-1-5) var(--tc-space-2-5) var(--tc-space-2-5); border-top: var(--tc-hairline) solid var(--tc-border-subtle); }
 .ui-bgt__pop > .ui-bgt__foot { margin-top: var(--tc-space-1); padding: var(--tc-space-1) 0 0; border-top: var(--tc-hairline) solid var(--tc-border-subtle); }
 .ui-bgt__empty { margin: 0; padding: var(--tc-space-6) var(--tc-space-4); color: var(--tc-text-muted); font-size: var(--tc-font-size-md); text-align: center; }
 
@@ -787,7 +771,7 @@ export class TcBackgroundTasks extends TcElement {
   .ui-bgt__row { grid-template-areas: "icon name name" "icon detail detail" "icon bar bar" "icon meta meta" "icon acts acts"; }
   .ui-bgt__acts { justify-self: start; margin: var(--tc-space-1-5) 0 0; }
 }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="bgt"][layout="panel"], .ui-bgt__card, .ui-bgt__pop { container-type: inline-size; }
+[data-ui="bgt"][layout="panel"], .ui-bgt__card, .ui-bgt__pop { container-type: inline-size; }
 
 @keyframes ui-bgt-spin { to { transform: rotate(270deg); } }
 @keyframes ui-bgt-slide { from { transform: translateX(-100%); } to { transform: translateX(250%); } }

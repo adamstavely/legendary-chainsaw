@@ -31,10 +31,9 @@ shows the grades in proportion, and with `selectable` a grade can be picked as a
 3. **Pick** `.ui-grd__pick` – with `selectable`, the grade as a toggle button
 4. **Bar** `.ui-grd__bar` – with `bar`, the grades in proportion
 
-## Looks
+## Appearance
 
-Standard puts the heading on a gray tray above a white card. Clean is one white card with the heading as its first
-row. The counts, colours and bar are the same in both.
+One white card with the heading as its first row.
 
 ## Keyboard
 

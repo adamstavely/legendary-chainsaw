@@ -63,10 +63,6 @@ export class TagInput {
   @Input() set invalid(v: TcTagInput["invalid"] | "" | "true" | "false") {
     this.#el.invalid = typeof v === "string" ? v !== "false" : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
-  @Input() set look(v: TcTagInput["look"]) {
-    this.#el.look = v;
-  }
   /**
    * Tags were added or removed ({ value, added, removed }: TagInputValueChange); cancelable – prevented, `value` stays as it was
    * Types $event; the element dispatches the event itself.

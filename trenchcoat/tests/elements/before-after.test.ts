@@ -1,7 +1,7 @@
 /*
  * <tc-before-after> in real browsers: the edit clipped to its side of the divider, the divider as a slider (keys,
  * pointer drag), cancelable position and mode changes, vertical, side by side, labels with no room, the React wrapper
- * and axe in both looks and both themes.
+ * and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -47,16 +47,11 @@ const pointer = (target: Element, type: string, x: number, y: number) =>
 const imagesLoaded = (el: Element) => expect.poll(() => [...el.querySelectorAll("img")].every((i) => i.complete && i.naturalWidth > 0)).toBe(true);
 
 describe("tc-before-after", () => {
-  test("the host is the root, in both looks; Clean puts the header inside the card", async () => {
+  test("the host is the root; the header sits inside the card", async () => {
     const el = await compare();
     expect(el.dataset.ui).toBe("bfa");
-    expect(el.dataset.look).toBe("clean");
-    el.look = "standard";
-    await settle();
-    expect(el.dataset.look).toBe("standard");
-    expect(el.querySelector(":scope > .tc-head")).not.toBeNull();
-    el.look = "clean";
-    await settle();
+    expect(el.dataset.tc).toBe("");
+    expect(el.querySelector(":scope > .tc-head")).toBeNull();
     expect(el.querySelector(":scope > .ui-bfa__card > .tc-head")).not.toBeNull();
   });
 
@@ -237,21 +232,19 @@ describe("tc-before-after", () => {
     await act(async () => root.unmount());
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    for (const theme of ["light", "dark"] as const) {
-      test(`axe: no violations – ${look}, ${theme}`, async () => {
-        const wrap = await fixture(
-          html`<div data-tc-theme=${theme} style="padding: 16px; background: ${theme === "dark" ? "#0e0e10" : "#fff"}">
-            <tc-before-after look=${look} heading="Chart" description="Asked: tidy it" .beforeImage=${BEFORE} .afterImage=${AFTER}></tc-before-after>
-            <div style="width: 360px"><tc-before-after look=${look} mode="side-by-side" .beforeImage=${BEFORE} .afterImage=${AFTER}></tc-before-after></div>
-            <tc-before-after look=${look} orientation="vertical" hide-mode .beforeImage=${BEFORE} .afterImage=${AFTER}></tc-before-after>
-          </div>`,
-        );
-        handle(wrap.querySelector("tc-before-after")!).focus();
-        await finish(wrap);
-        const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
-        expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
-      });
-    }
+  for (const theme of ["light", "dark"] as const) {
+    test(`axe: no violations – clean, ${theme}`, async () => {
+      const wrap = await fixture(
+        html`<div data-tc-theme=${theme} style="padding: 16px; background: ${theme === "dark" ? "#0e0e10" : "#fff"}">
+          <tc-before-after heading="Chart" description="Asked: tidy it" .beforeImage=${BEFORE} .afterImage=${AFTER}></tc-before-after>
+          <div style="width: 360px"><tc-before-after mode="side-by-side" .beforeImage=${BEFORE} .afterImage=${AFTER}></tc-before-after></div>
+          <tc-before-after orientation="vertical" hide-mode .beforeImage=${BEFORE} .afterImage=${AFTER}></tc-before-after>
+        </div>`,
+      );
+      handle(wrap.querySelector("tc-before-after")!).focus();
+      await finish(wrap);
+      const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
+      expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+    });
   }
 });

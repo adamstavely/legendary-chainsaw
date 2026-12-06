@@ -47,9 +47,9 @@ import { safeMediaUrl } from "./internal/safe-media";
  * dismiss), then Load more. The rows stay a plain list of links and buttons – not a listbox or menu, which would hide
  * the links and the inner controls from screen readers. Escape closes the panel and returns focus to the bell.
  *
- * Standard puts the inline panel's header on the gray tray above a white card; Clean is one white card with the
- * header as its first row, accent tab underline, small-capital day labels and thinner icons. In the popover both
- * use the menu surface with a plain title row (popovers carry no card header).
+ * The inline panel is one white card with the header as its first row, accent tab underline, small-capital day
+ * labels and thinner icons. In the popover it uses the menu surface with a plain title row (popovers carry no card
+ * header).
  */
 
 export type NotificationTone = "neutral" | "accent" | "success" | "warning" | "danger";
@@ -793,8 +793,7 @@ export class TcNotifications extends TcElement {
 [data-ui="ntc"] :is(button, a, .ui-ntc__scroll):focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-ntc__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ui-ntc__svg { display: block; flex: none; }
-:where([data-look="standard"], [data-look="standard"] *) .ui-ntc__svg { stroke-width: 1.75; }
-:where([data-look="clean"], [data-look="clean"] *) .ui-ntc__svg { stroke-width: 1.5; }
+.ui-ntc__svg { stroke-width: 1.5; }
 
 /* ---- The bell: a ghost icon button with the badge on its corner ---- */
 [data-ui="ntc"]:not([inline]) { display: inline-flex; vertical-align: middle; }
@@ -861,23 +860,12 @@ tc-header-nav[inverse] .ui-ntc__badge { box-shadow: 0 0 0 2px var(--tc-hn-ring, 
 .ui-ntc__tools { display: flex; flex: none; align-items: center; gap: var(--tc-space-0-5); }
 .ui-ntc__pop > .ui-ntc__scroll { max-height: min(70vh, 480px); overflow-y: auto; overscroll-behavior: contain; }
 
-/* ---- The panel inline: Standard's tray and white card, Clean's one card ---- */
+/* ---- The panel inline: one card ---- */
 [data-ui="ntc"][inline] { display: block; width: 100%; max-width: 480px; container-type: inline-size; }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="ntc"][inline] {
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="ntc"][inline] {
+[data-ui="ntc"][inline] {
   overflow: hidden;
   border-radius: var(--tc-card-radius);
   background: var(--tc-surface-raised);
-  box-shadow: var(--tc-card-shadow);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-ntc__card {
-  overflow: hidden;
-  border-radius: var(--tc-card-radius);
-  background: var(--tc-surface-on-tray);
   box-shadow: var(--tc-card-shadow);
 }
 .ui-ntc__card > .ui-ntc__scroll { max-height: var(--tc-notifications-max-height, none); overflow-y: auto; }
@@ -945,8 +933,7 @@ tc-header-nav[inverse] .ui-ntc__badge { box-shadow: 0 0 0 2px var(--tc-hn-ring, 
 .ui-ntc__tab:hover { color: var(--tc-text-primary); }
 .ui-ntc__tab[aria-selected="true"] { color: var(--tc-text-primary); }
 .ui-ntc__tab::after { content: ""; position: absolute; left: var(--tc-space-1-5); right: var(--tc-space-1-5); bottom: -1px; height: 2px; border-radius: var(--tc-radius-full); background: transparent; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ntc__tab[aria-selected="true"]::after { background: var(--tc-surface-inverse); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ntc__tab[aria-selected="true"]::after { background: var(--tc-accent); }
+.ui-ntc__tab[aria-selected="true"]::after { background: var(--tc-accent); }
 [data-ui="ntc"] .ui-ntc__tab:focus-visible { outline-offset: calc(var(--tc-focus-ring-width) * -1); }
 .ui-ntc__tcount {
   display: inline-grid;
@@ -1023,11 +1010,11 @@ tc-header-nav[inverse] .ui-ntc__badge { box-shadow: 0 0 0 2px var(--tc-hn-ring, 
 .ui-ntc__avatar[data-hue="amber"] { background: var(--tc-tone-amber-bg); color: var(--tc-tone-amber-fg); }
 .ui-ntc__avatar[data-hue="pink"] { background: var(--tc-tone-pink-bg); color: var(--tc-tone-pink-fg); }
 .ui-ntc__avatar[data-hue="rose"] { background: var(--tc-tone-rose-bg); color: var(--tc-tone-rose-fg); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-ntc__avatar[data-kind="icon"][data-tone="neutral"] { background: transparent; box-shadow: inset 0 0 0 1px var(--tc-border-default); }
+.ui-ntc__avatar[data-kind="icon"][data-tone="neutral"] { background: transparent; box-shadow: inset 0 0 0 1px var(--tc-border-default); }
 .ui-ntc__title { display: block; font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-snug); color: var(--tc-text-secondary); overflow-wrap: anywhere; }
 .ui-ntc__row[data-unread] .ui-ntc__title { color: var(--tc-text-primary); }
 .ui-ntc__actor { font-weight: var(--tc-font-weight-semibold); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-ntc__actor { font-weight: var(--tc-font-weight-medium); }
+.ui-ntc__actor { font-weight: var(--tc-font-weight-medium); }
 .ui-ntc__body {
   grid-area: body;
   margin-top: var(--tc-space-0-5);

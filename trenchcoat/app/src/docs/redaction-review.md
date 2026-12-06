@@ -26,9 +26,9 @@ Checking what's been redacted before a document's shared. Each span shows as a s
 4. **Left** `.ui-rdq__left` – how many are left to review
 5. **Share** `.ui-rdq__share` – waits until none are, beside `.ui-rdq__approve-all`
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row. A bar to review has stripes, so it isn't told apart by colour alone.
+One white card with the header as its first row. A bar to review has stripes, so it isn't told apart by colour alone.
 
 ## Keyboard
 

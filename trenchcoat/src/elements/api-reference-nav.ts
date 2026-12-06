@@ -14,7 +14,7 @@ import { safeUrl } from "./internal/safe-url";
  * Home/End go to the ends, typing a letter jumps to the next item that starts with it, and Enter follows a link.
  * Every plain click (or Enter) fires a cancelable tc-navigate ({ id, href, endpoint, current }), so a router can take
  * it; unless it's prevented the endpoint becomes `current`. ⌘/Ctrl- and middle-clicks open a new tab as links do.
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-api-reference-nav heading="Records API" current="records-list" .groups=${[{ id: "records", label: "Records",
  *     endpoints: [{ id: "records-list", name: "List records", method: "GET", path: "/v1/records", href: "#records-list" }] }]}>
@@ -414,9 +414,7 @@ export class TcApiReferenceNav extends TcElement {
   container-type: inline-size; font-family: var(--tc-font-sans); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-normal);
   color: var(--tc-text-primary); text-align: left; -webkit-font-smoothing: antialiased;
 }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="arn"] { padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="arn"] .ui-arn__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="arn"] { border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+[data-ui="arn"] { border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
 [data-ui="arn"] *, [data-ui="arn"] *::before, [data-ui="arn"] *::after { box-sizing: border-box; }
 [data-ui="arn"] :where(p, ul) { margin: 0; }
 :where([data-ui="arn"]) button { margin: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
@@ -451,7 +449,7 @@ export class TcApiReferenceNav extends TcElement {
 .ui-arn__endpoint:hover { background: var(--tc-fill-hover); color: var(--tc-text-primary); }
 .ui-arn__endpoint:focus-visible { outline: var(--tc-focus-outline); outline-offset: calc(-1 * var(--tc-focus-ring-width)); }
 .ui-arn__endpoint--current, .ui-arn__endpoint--current:hover { background: var(--tc-fill-selected, var(--tc-fill-default)); color: var(--tc-text-primary); font-weight: var(--tc-font-weight-medium); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-arn__endpoint--current { color: var(--tc-accent-text); }
+.ui-arn__endpoint--current { color: var(--tc-accent-text); }
 .ui-arn__method { flex: none; width: var(--tc-arn-method-w); padding: var(--tc-space-0-5) 0; border-radius: var(--tc-radius-sm); font-family: var(--tc-font-mono); font-size: var(--tc-font-size-2xs, var(--tc-font-size-xs)); font-weight: var(--tc-font-weight-semibold); line-height: var(--tc-line-height-none); text-align: center; letter-spacing: var(--tc-caption-tracking); }
 .ui-arn__method[data-tone="read"] { background: var(--tc-status-info-bg); color: var(--tc-status-info-fg); }
 .ui-arn__method[data-tone="create"] { background: var(--tc-status-success-bg); color: var(--tc-status-success-fg); }

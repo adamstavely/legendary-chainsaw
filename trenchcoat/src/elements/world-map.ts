@@ -43,7 +43,7 @@ let serial = 0;
  */
 export class TcWorldMap extends TcElement {
   static override ui = "wm";
-  static override looks = false;
+  static override scoped = false;
 
   /** Highlighted continent */
   @property() accessor continent: Continent = "europe";

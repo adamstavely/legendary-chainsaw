@@ -1,7 +1,7 @@
 /*
  * <tc-live-session> in real browsers: the stream, the plan and the context meter it composes, picking an agent
  * (tc-agent-change and preventDefault) pointing at its steps and its messages, the stream's own tabs picking here too,
- * narrow layout, the React wrapper and axe in both looks and both themes.
+ * narrow layout, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -35,8 +35,8 @@ const STEPS: LiveSessionStep[] = [
   { id: "s4", title: "Print", status: "pending" },
 ];
 
-const make = (look: "standard" | "clean" = "standard", width = 1000) =>
-  fixture<TcLiveSession>(html`<tc-live-session look=${look} style=${`width: ${width}px`} .participants=${TEAM} .messages=${MESSAGES} .steps=${STEPS} .context=${0.62} context-text="124k of 200k tokens"></tc-live-session>`);
+const make = (width = 1000) =>
+  fixture<TcLiveSession>(html`<tc-live-session style=${`width: ${width}px`} .participants=${TEAM} .messages=${MESSAGES} .steps=${STEPS} .context=${0.62} context-text="124k of 200k tokens"></tc-live-session>`);
 const text = (el: Element | null) => el?.textContent!.replace(/\s+/g, " ").trim();
 const seg = (el: Element) => el.querySelector<TcSegmentedControl>("tc-segmented-control")!;
 const pick = (s: Element, value: string) => s.dispatchEvent(new CustomEvent("tc-value-change", { detail: { value }, bubbles: true, composed: true, cancelable: true }));
@@ -44,23 +44,21 @@ const stream = (el: Element) => el.querySelector<TcCollaborationStream>("tc-coll
 const highlights = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-lses__step")].map((s) => s.dataset.highlight);
 
 describe("tc-live-session", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the stream, the plan with its progress and the context meter`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("lses");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector("h2")!.textContent).toBe("Live session");
-      expect(seg(el).options.map((o) => o.label)).toEqual(["Whole team", "Planner", "Translator"]);
-      expect(seg(el).value).toBe("*");
-      expect(stream(el).messages.length).toBe(2);
-      expect(stream(el).getAttribute("look")).toBe(look);
-      expect(text(el.querySelector(".ui-lses__progress"))).toBe("1 of 4 done");
-      expect([...el.querySelectorAll(".ui-lses__step-title")].map((t) => text(t))).toEqual(["List the stops, Done", "Translate, In progress", "Vietnamese, Failed", "Print, Up next"]);
-      expect([...el.querySelectorAll(".ui-lses__chip")].map((c) => text(c))).toEqual(["Planner", "Translator", "Translator"]);
-      expect(highlights(el)).toEqual(["none", "none", "none", "none"]);
-      expect(el.querySelector('tc-meter-row [role="meter"]')!.getAttribute("aria-valuenow")).toBe("0.62");
-    });
-  }
+  test(`the stream, the plan with its progress and the context meter`, async () => {
+    const el = await make();
+    expect(el.dataset.ui).toBe("lses");
+    expect(el.dataset.tc).toBe("");
+    expect(el.querySelector("h2")!.textContent).toBe("Live session");
+    expect(seg(el).options.map((o) => o.label)).toEqual(["Whole team", "Planner", "Translator"]);
+    expect(seg(el).value).toBe("*");
+    expect(stream(el).messages.length).toBe(2);
+    expect(stream(el).dataset.tc).toBe("");
+    expect(text(el.querySelector(".ui-lses__progress"))).toBe("1 of 4 done");
+    expect([...el.querySelectorAll(".ui-lses__step-title")].map((t) => text(t))).toEqual(["List the stops, Done", "Translate, In progress", "Vietnamese, Failed", "Print, Up next"]);
+    expect([...el.querySelectorAll(".ui-lses__chip")].map((c) => text(c))).toEqual(["Planner", "Translator", "Translator"]);
+    expect(highlights(el)).toEqual(["none", "none", "none", "none"]);
+    expect(el.querySelector('tc-meter-row [role="meter"]')!.getAttribute("aria-valuenow")).toBe("0.62");
+  });
 
   test("picking an agent points at its steps and its messages", async () => {
     const el = await make();
@@ -107,11 +105,15 @@ describe("tc-live-session", () => {
   });
 
   test("narrow: the plan goes under the stream, no page scroll", async () => {
-    const el = await make("standard", 380);
+    const el = await make(380);
     const s = stream(el).getBoundingClientRect();
     const plan = el.querySelector(".ui-lses__plan")!.getBoundingClientRect();
     expect(plan.top).toBeGreaterThanOrEqual(s.bottom - 1);
-    expect(el.scrollWidth).toBeLessThanOrEqual(381);
+    // The picker's buttons stay inside; only its focus-ring room (a transparent inset it adds on each side) may reach past the edge
+    const ring = parseFloat(getComputedStyle(seg(el)).paddingRight) || parseFloat(getComputedStyle(seg(el).querySelector(".ui-seg__scroller")!).paddingRight);
+    expect(el.scrollWidth).toBeLessThanOrEqual(381 + ring);
+    const track = seg(el).querySelector(".ui-seg__scroller")!.getBoundingClientRect();
+    expect(track.right - ring).toBeLessThanOrEqual(el.getBoundingClientRect().right + 1);
   });
 
   test("React wrapper: a controlled agent stays until the parent changes it; uncontrolled from defaultAgent", async () => {
@@ -140,10 +142,10 @@ describe("tc-live-session", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; width: 1000px; background: var(--tc-surface-base)">
         <tc-live-session agent="translator" .participants=${TEAM} .messages=${MESSAGES} .steps=${STEPS} .context=${0.62}></tc-live-session>
-        <tc-live-session look="clean" .participants=${TEAM} .messages=${MESSAGES} .steps=${STEPS} .context=${0.9}></tc-live-session>
+        <tc-live-session .participants=${TEAM} .messages=${MESSAGES} .steps=${STEPS} .context=${0.9}></tc-live-session>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

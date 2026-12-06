@@ -28,14 +28,6 @@
      "default": "false",
      "description": "The work has finished: fills the bar and fades it out",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [],
@@ -45,24 +37,15 @@
    "cssProperties": [
     {
      "name": "--tc-progress-bar-height",
-     "value": "3px",
-     "looks": [
-      "both"
-     ]
+     "value": "3px"
     },
     {
      "name": "--tc-progress-bar-track",
-     "value": "var(--tc-meter-track)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-meter-track)"
     },
     {
      "name": "--tc-progress-bar-fill",
-     "value": "var(--tc-meter-fill)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-meter-fill)"
     }
    ],
    "tokens": [
@@ -272,7 +255,7 @@
   "windowed": false
  },
  "size": {
-  "min": 13530,
-  "gzip": 4958
+  "min": 12035,
+  "gzip": 4529
  }
 }

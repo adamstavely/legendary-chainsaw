@@ -20,7 +20,7 @@ import { initials } from "./internal/util";
  * conflict exists". With `viewer` set to a review's id, that reviewer sees their own verdict and a sealed card for the
  * other. Seeing the other verdict first would anchor their reasoning.
  *
- * Standard: the header on the gray tray, the white card, the confirm row on the tray. Clean: one white card – the header
+ * One white card – the header
  * its first row, the confirm row its last under a hairline. Under 400 px the verdicts stack.
  * Keyboard: the verdicts and Override are one radio group (Tab in, arrows between); Tab on to the verdict field, the
  * reason and Confirm. Ctrl/⌘ + Enter in the reason confirms.
@@ -290,7 +290,6 @@ export class TcReviewConflict extends TcElement {
         ? html`<span class="ui-rcf__pill" data-tone="success">Resolved</span>`
         : html`<span class="ui-rcf__pill" data-tone="warning">${st === "blind" ? "Conflict" : "Unresolved"}</span>`;
     const head = cardHead({ icon: headIcon, title: this.heading, subtitle: this.scope || undefined, id: `${this.uid}-title`, aside: pill });
-    const clean = this.resolvedLook === "clean";
     const pickable = st === "open" && this.resolvable;
     const diff = st === "blind" ? "" : this.differenceText();
     const verdicts = html`<div class="ui-rcf__pair" data-count=${pair.length}>
@@ -306,9 +305,9 @@ export class TcReviewConflict extends TcElement {
             <button type="button" class="ui-rcf__btn" ?disabled=${!!missing} @click=${this.confirm}>${this.confirmLabel}</button>
           </div>`
         : nothing;
-    return html`${clean ? nothing : head}
+    return html`
       <div class="ui-rcf__card">
-        ${clean ? head : nothing}
+        ${head}
         <div class="ui-rcf__body">
           ${st === "blind"
             ? html`<p class="ui-rcf__blind" role="note">
@@ -325,9 +324,8 @@ export class TcReviewConflict extends TcElement {
           ${st === "resolved" ? this.renderOutcome() : nothing}
           ${st === "open" && !this.resolvable ? html`<p class="ui-rcf__hint ui-rcf__waiting">Waiting for someone to resolve it.</p>` : nothing}
         </div>
-        ${clean ? foot : nothing}
+        ${foot}
       </div>
-      ${clean ? nothing : foot}
       <span class="tc-sr-only" role="status">${this.announce}</span>`;
   }
 
@@ -346,16 +344,15 @@ export class TcReviewConflict extends TcElement {
   text-align: left;
   -webkit-font-smoothing: antialiased;
 }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="rcf"] { padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); }
 [data-ui="rcf"] *, [data-ui="rcf"] *::before, [data-ui="rcf"] *::after { box-sizing: border-box; }
 :where([data-ui="rcf"]) :is(p, blockquote, fieldset) { margin: 0; padding: 0; border: 0; min-width: 0; }
 [data-ui="rcf"] b { font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); }
 [data-ui="rcf"] svg { display: block; flex: none; }
 .ui-rcf__legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; padding: 0; }
 .ui-rcf__card { min-width: 0; overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rcf__card { background: var(--tc-surface-raised); }
+.ui-rcf__card { background: var(--tc-surface-raised); }
 .ui-rcf__body { display: grid; gap: var(--tc-space-3); padding: var(--tc-space-4); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rcf__body { padding-top: var(--tc-space-1); }
+.ui-rcf__body { padding-top: var(--tc-space-1); }
 .ui-rcf__pill { display: inline-flex; align-items: center; height: var(--tc-pill-h); padding: 0 var(--tc-pill-px); border-radius: var(--tc-pill-radius); font-size: var(--tc-pill-font-size); font-weight: var(--tc-pill-font-weight); line-height: var(--tc-line-height-tight); white-space: nowrap; }
 .ui-rcf__pill[data-tone="warning"] { background: var(--tc-status-warning-bg); color: var(--tc-status-warning-fg); }
 .ui-rcf__pill[data-tone="success"] { background: var(--tc-status-success-bg); color: var(--tc-status-success-fg); }
@@ -390,9 +387,9 @@ export class TcReviewConflict extends TcElement {
 .ui-rcf__badge { display: inline-flex; align-items: center; max-width: 100%; min-height: var(--tc-pill-h-lg); padding: 0 var(--tc-pill-px-lg); border-radius: var(--tc-pill-radius); font-size: var(--tc-pill-font-size-lg); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-tight); overflow-wrap: anywhere; }
 .ui-rcf__badge[data-tone="positive"] { background: var(--tc-status-success-bg); color: var(--tc-status-success-fg); }
 .ui-rcf__badge[data-tone="negative"] { background: var(--tc-status-danger-bg); color: var(--tc-status-danger-fg); }
-/* Clean's status tints are see-through: on the gray well they'd lose contrast, so lay them on the card's own surface */
-:where([data-look="clean"], [data-look="clean"] *).ui-rcf__badge[data-tone="positive"] { background: linear-gradient(var(--tc-status-success-bg), var(--tc-status-success-bg)), var(--tc-surface-raised); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rcf__badge[data-tone="negative"] { background: linear-gradient(var(--tc-status-danger-bg), var(--tc-status-danger-bg)), var(--tc-surface-raised); }
+/* The status tints are see-through: on the gray well they'd lose contrast, so lay them on the card's own surface */
+.ui-rcf__badge[data-tone="positive"] { background: linear-gradient(var(--tc-status-success-bg), var(--tc-status-success-bg)), var(--tc-surface-raised); }
+.ui-rcf__badge[data-tone="negative"] { background: linear-gradient(var(--tc-status-danger-bg), var(--tc-status-danger-bg)), var(--tc-surface-raised); }
 .ui-rcf__badge[data-tone="neutral"] { background: var(--tc-fill-default); color: var(--tc-text-primary); }
 .ui-rcf__badge[data-tone="sealed"] { background: var(--tc-fill-default); color: var(--tc-text-muted); }
 .ui-rcf__reason { color: var(--tc-text-secondary); overflow-wrap: anywhere; }
@@ -431,9 +428,9 @@ export class TcReviewConflict extends TcElement {
 .ui-rcf__outcome-text { display: grid; gap: var(--tc-space-1); min-width: 0; }
 .ui-rcf__outcome-what { font-weight: var(--tc-font-weight-medium); }
 .ui-rcf__outcome-why { color: var(--tc-text-secondary); overflow-wrap: anywhere; }
-/* The confirm row: on the tray (Standard), the card's last row (Clean) */
+/* The confirm row: the card's last row */
 .ui-rcf__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--tc-space-2) var(--tc-space-3); padding: var(--tc-space-3) var(--tc-space-2) var(--tc-space-2); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rcf__foot { padding: var(--tc-space-3) var(--tc-space-4) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-rcf__foot { padding: var(--tc-space-3) var(--tc-space-4) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-rcf__hint { flex: 1 1 200px; min-width: 0; font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); }
 .ui-rcf__btn { display: inline-flex; align-items: center; justify-content: center; height: var(--tc-control-h-md); margin: 0; padding: 0 var(--tc-control-px-md); border: 0; border-radius: var(--tc-control-radius-md); background: var(--tc-action-primary-bg); box-shadow: var(--tc-action-primary-shadow); color: var(--tc-action-primary-fg); font: inherit; font-size: var(--tc-control-font-size); font-weight: var(--tc-control-font-weight); white-space: nowrap; cursor: pointer; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), transform var(--tc-duration-quick) var(--tc-ease-standard); }
 .ui-rcf__btn:hover:not(:disabled) { background: var(--tc-action-primary-bg-hover); }

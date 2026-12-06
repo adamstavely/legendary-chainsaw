@@ -22,8 +22,7 @@ import { initials, plural } from "./internal/util";
  *     conditional suite or a blocking finding needs a waiver that hasn't expired; a failing suite can't be waived
  * The element moves nothing: tc-promote, tc-rollback and tc-compare tell the app, which does the real work and sends
  * back new `stages`. Between the two, the stage shows "Requested". Every event is cancelable.
- * Standard: the header on a gray tray above a white card, stages as filled tiles and the gate a raised tile between them. Clean: one
- * white card, the stages as a quiet track with dots and the gate a hairline box on it, quieter text and thinner icons.
+ * One white card, the stages as a quiet track with dots and the gate a hairline box on it, quiet text and thin icons.
  * Narrow, the pipeline runs down the card.
  *
  *   <tc-configuration-release-control .stages=${stages} .versions=${versions} candidate="v14"></tc-configuration-release-control>
@@ -812,15 +811,8 @@ export class TcConfigurationReleaseControl extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card; the gate line and Promote sit on the tray below it */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="rls"] {
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  color: var(--tc-text-muted);
-}
-/* Clean: one quiet white card; Promote is its last row */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="rls"] {
+/* One quiet white card; Promote is its last row */
+[data-ui="rls"] {
   overflow: hidden;
   border-radius: var(--tc-card-radius);
   background: var(--tc-surface-raised);
@@ -847,11 +839,10 @@ export class TcConfigurationReleaseControl extends TcElement {
 [data-ui="rls"] :is(ul, ol) { margin: 0; padding: 0; list-style: none; }
 [data-ui="rls"] :is(h3, h4, p, dl, dd) { margin: 0; }
 [data-ui="rls"] svg { display: block; flex: none; }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="rls"] svg[stroke-width] { stroke-width: 1.5; }
+[data-ui="rls"] svg[stroke-width] { stroke-width: 1.5; }
 .ui-rls__sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-rls__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 
-/* ----- Header (cardHead): on the tray in Standard, the card's first row in Clean; the state pill at its right ----- */
+/* ----- Header (cardHead): the card's first row; the state pill at its right ----- */
 .ui-rls__pill { display: inline-flex; align-items: center; height: var(--tc-pill-h-lg); padding: 0 var(--tc-pill-px-lg); border-radius: var(--tc-pill-radius); background: var(--tc-fill-default); color: var(--tc-text-muted); font-size: var(--tc-pill-font-size-lg); font-weight: var(--tc-pill-font-weight); line-height: var(--tc-line-height-none); white-space: nowrap; }
 .ui-rls__pill[data-tone="success"] { background: var(--tc-status-success-bg); color: var(--tc-status-success-fg); }
 .ui-rls__pill[data-tone="warning"] { background: var(--tc-status-warning-bg); color: var(--tc-status-warning-fg); }
@@ -859,12 +850,9 @@ export class TcConfigurationReleaseControl extends TcElement {
 
 /* ----- The pipeline: the dominant row – stage tiles, the gate on the edge into the target ----- */
 .ui-rls__stages { display: grid; grid-template-columns: var(--rls-cols); gap: var(--tc-space-3); padding: var(--tc-space-4) !important; }
-/* Clean: right under the header row */
-:where([data-look="clean"], [data-look="clean"] *).ui-rls__stages { padding-top: var(--tc-space-1) !important; }
+/* Right under the header row */
+.ui-rls__stages { padding-top: var(--tc-space-1) !important; }
 .ui-rls__stage, .ui-rls__gate { position: relative; display: grid; align-content: start; gap: var(--tc-space-2); min-width: 0; padding: var(--tc-space-3) var(--tc-space-3) var(--tc-space-3-5); border-radius: var(--tc-radius-lg); }
-/* Standard: filled tiles; the target is outlined */
-:where([data-look="standard"], [data-look="standard"] *).ui-rls__stage { background: var(--tc-fill-subtle); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-subtle); }
-:where([data-look="standard"], [data-look="standard"] *).ui-rls__stage[data-role="target"] { background: var(--tc-surface-raised); box-shadow: inset 0 0 0 1px var(--tc-border-selected); }
 .ui-rls__arrow { position: absolute; top: 50%; left: calc(-1 * var(--tc-space-3)); display: grid; place-items: center; width: var(--tc-space-3); color: var(--tc-icon-muted); transform: translateY(-50%); }
 .ui-rls__arrow > svg { width: 12px; height: 12px; }
 .ui-rls__gate:first-child > .ui-rls__arrow { display: none; }
@@ -877,7 +865,7 @@ export class TcConfigurationReleaseControl extends TcElement {
 /* The version a stage runs: the biggest thing on the stage */
 .ui-rls__ver { color: var(--tc-text-primary); font-family: var(--tc-font-mono); font-size: var(--tc-font-size-xl); font-weight: var(--tc-font-weight-semibold); line-height: var(--tc-line-height-tight); letter-spacing: var(--tc-tracking-tight); }
 .ui-rls__ver[data-candidate] { color: var(--tc-accent-text); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rls__ver { font-weight: var(--tc-font-weight-medium); }
+.ui-rls__ver { font-weight: var(--tc-font-weight-medium); }
 .ui-rls__stage-title { display: -webkit-box; overflow: hidden; color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .ui-rls__stage-empty { color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); }
 .ui-rls__stage-roll { display: grid; gap: var(--tc-space-1); }
@@ -898,21 +886,21 @@ export class TcConfigurationReleaseControl extends TcElement {
 .ui-rls__check[data-met="false"] .ui-rls__check-value { color: var(--tc-status-warning-fg); }
 .ui-rls__gate-note { color: var(--tc-text-muted); font-size: var(--tc-font-size-xs); line-height: var(--tc-line-height-snug); }
 .ui-rls__gate .ui-rls__promote { width: 100%; }
-/* Clean: a quiet track – a line through dots, the stages' text under it; the gate a hairline box on the line */
-:where([data-look="clean"], [data-look="clean"] *).ui-rls__stages { gap: 0; }
-:where([data-look="clean"], [data-look="clean"] *).ui-rls__stage { padding: 0 var(--tc-space-3) 0 0; border-radius: 0; }
-:where([data-look="clean"], [data-look="clean"] *).ui-rls__stage::before { content: ""; position: absolute; top: 9px; right: 0; left: 0; height: 1px; background: var(--tc-divider); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rls__stage:last-child::before { right: auto; width: 12px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-rls__arrow { display: none; }
-:where([data-look="clean"], [data-look="clean"] *).ui-rls__dot { position: relative; display: block; }
-:where([data-look="clean"], [data-look="clean"] *).ui-rls__stage-head { position: relative; min-height: 18px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-rls__stage-name { padding-right: var(--tc-space-1-5); background: var(--tc-surface-raised); font-weight: var(--tc-font-weight-regular); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rls__tag { position: relative; margin-left: 0; }
-:where([data-look="clean"], [data-look="clean"] *).ui-rls__stage[data-role="candidate"] .ui-rls__dot { background: var(--tc-accent); box-shadow: none; }
-:where([data-look="clean"], [data-look="clean"] *).ui-rls__stage[data-role="target"] .ui-rls__dot { box-shadow: inset 0 0 0 1.5px var(--tc-accent); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rls__stage[data-role="target"] .ui-rls__stage-name { color: var(--tc-text-primary); font-weight: var(--tc-font-weight-medium); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rls__gate { margin-right: var(--tc-space-3); border-radius: var(--tc-radius-md); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rls__gate::before { right: 0; left: 0; border-radius: var(--tc-radius-md) var(--tc-radius-md) 0 0; }
+/* A quiet track – a line through dots, the stages' text under it; the gate a hairline box on the line */
+.ui-rls__stages { gap: 0; }
+.ui-rls__stage { padding: 0 var(--tc-space-3) 0 0; border-radius: 0; }
+.ui-rls__stage::before { content: ""; position: absolute; top: 9px; right: 0; left: 0; height: 1px; background: var(--tc-divider); }
+.ui-rls__stage:last-child::before { right: auto; width: 12px; }
+.ui-rls__arrow { display: none; }
+.ui-rls__dot { position: relative; display: block; }
+.ui-rls__stage-head { position: relative; min-height: 18px; }
+.ui-rls__stage-name { padding-right: var(--tc-space-1-5); background: var(--tc-surface-raised); font-weight: var(--tc-font-weight-regular); }
+.ui-rls__tag { position: relative; margin-left: 0; }
+.ui-rls__stage[data-role="candidate"] .ui-rls__dot { background: var(--tc-accent); box-shadow: none; }
+.ui-rls__stage[data-role="target"] .ui-rls__dot { box-shadow: inset 0 0 0 1.5px var(--tc-accent); }
+.ui-rls__stage[data-role="target"] .ui-rls__stage-name { color: var(--tc-text-primary); font-weight: var(--tc-font-weight-medium); }
+.ui-rls__gate { margin-right: var(--tc-space-3); border-radius: var(--tc-radius-md); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
+.ui-rls__gate::before { right: 0; left: 0; border-radius: var(--tc-radius-md) var(--tc-radius-md) 0 0; }
 .ui-rls__none { padding: 0 var(--tc-space-4) var(--tc-space-4); color: var(--tc-text-muted); }
 
 /* ----- Bars: a rollout or a pass rate ----- */
@@ -929,11 +917,10 @@ export class TcConfigurationReleaseControl extends TcElement {
 .ui-rls__cand-to { color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); }
 .ui-rls__blocks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--tc-space-2); }
 .ui-rls__block { display: grid; align-content: start; gap: var(--tc-space-2); min-width: 0; padding: var(--tc-space-3); border-radius: var(--tc-radius-lg); }
-:where([data-look="standard"], [data-look="standard"] *).ui-rls__block { background: var(--tc-fill-subtle); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-subtle); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rls__blocks { gap: 0; }
-:where([data-look="clean"], [data-look="clean"] *).ui-rls__block { padding: var(--tc-space-3) 0; border-radius: 0; border-top: var(--tc-hairline) solid var(--tc-divider); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rls__block + .ui-rls__block { padding-left: var(--tc-space-4); box-shadow: inset 1px 0 0 var(--tc-divider); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rls__block:not(:last-child) { padding-right: var(--tc-space-4); }
+.ui-rls__blocks { gap: 0; }
+.ui-rls__block { padding: var(--tc-space-3) 0; border-radius: 0; border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-rls__block + .ui-rls__block { padding-left: var(--tc-space-4); box-shadow: inset 1px 0 0 var(--tc-divider); }
+.ui-rls__block:not(:last-child) { padding-right: var(--tc-space-4); }
 .ui-rls__label { display: flex; align-items: center; gap: var(--tc-space-1-5); font-size: var(--tc-caption-font-size); font-weight: var(--tc-caption-font-weight); line-height: var(--tc-caption-line-height); letter-spacing: var(--tc-caption-tracking); text-transform: var(--tc-caption-transform); color: var(--tc-caption-color); }
 .ui-rls__mark { display: grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; }
 .ui-rls__mark[data-met="true"] { background: var(--tc-status-success-bg); color: var(--tc-status-success-fg); }
@@ -954,7 +941,7 @@ export class TcConfigurationReleaseControl extends TcElement {
 /* Evaluation and rollout: a big number and a bar */
 .ui-rls__score { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--tc-space-1-5); }
 .ui-rls__big { color: var(--tc-text-primary); font-size: var(--tc-font-size-xl); font-weight: var(--tc-font-weight-semibold); line-height: var(--tc-line-height-tight); letter-spacing: var(--tc-tracking-tight); font-variant-numeric: tabular-nums; }
-:where([data-look="clean"], [data-look="clean"] *).ui-rls__big { font-weight: var(--tc-font-weight-medium); }
+.ui-rls__big { font-weight: var(--tc-font-weight-medium); }
 .ui-rls__score-text { color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); }
 .ui-rls__verdict[data-met="true"] { color: var(--tc-status-success-fg); font-weight: var(--tc-font-weight-medium); }
 .ui-rls__verdict[data-met="false"] { color: var(--tc-status-warning-fg); font-weight: var(--tc-font-weight-medium); }
@@ -974,7 +961,7 @@ export class TcConfigurationReleaseControl extends TcElement {
 /* ----- Gate suites, linked findings and their waivers ----- */
 .ui-rls__blocks--gate { grid-template-columns: minmax(0, 1fr); }
 .ui-rls__blocks--gate[data-n="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rls__blocks--gate { margin-top: calc(-1 * var(--tc-space-3)); }
+.ui-rls__blocks--gate { margin-top: calc(-1 * var(--tc-space-3)); }
 .ui-rls__count { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 var(--tc-space-1); border-radius: var(--tc-radius-badge); background: var(--tc-fill-default); color: var(--tc-text-secondary); font-size: var(--tc-font-size-xs); font-weight: var(--tc-font-weight-medium); letter-spacing: normal; text-transform: none; font-variant-numeric: tabular-nums; }
 .ui-rls__suites, .ui-rls__findings { display: grid; }
 .ui-rls__suite { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: var(--tc-space-2); padding: var(--tc-space-2) 0; }
@@ -1051,17 +1038,17 @@ export class TcConfigurationReleaseControl extends TcElement {
 /* ----- Narrow: the pipeline runs down the card, the gate between stages ----- */
 @container (max-width: 640px) {
   .ui-rls__blocks, .ui-rls__blocks--gate[data-n="2"] { grid-template-columns: minmax(0, 1fr); }
-  :where([data-look="clean"], [data-look="clean"] *).ui-rls__block:nth-child(n) { padding: var(--tc-space-3) 0; box-shadow: none; }
+  .ui-rls__block:nth-child(n) { padding: var(--tc-space-3) 0; box-shadow: none; }
 }
 @container (max-width: 560px) {
-  .ui-rls__stages, :where([data-look="clean"], [data-look="clean"] *).ui-rls__stages { grid-template-columns: minmax(0, 1fr); gap: var(--tc-space-2); }
+  .ui-rls__stages { grid-template-columns: minmax(0, 1fr); gap: var(--tc-space-2); }
   .ui-rls__arrow { display: none; }
-  :where([data-look="clean"], [data-look="clean"] *).ui-rls__stages { gap: var(--tc-space-2-5); }
-  :where([data-look="clean"], [data-look="clean"] *).ui-rls__stage { padding: 0 0 0 var(--tc-space-5); }
-  :where([data-look="clean"], [data-look="clean"] *).ui-rls__stage::before, :where([data-look="clean"], [data-look="clean"] *).ui-rls__stage:last-child::before { top: 14px; right: auto; bottom: calc(-1 * var(--tc-space-2-5)); left: 4px; width: 1px; height: auto; }
-  :where([data-look="clean"], [data-look="clean"] *).ui-rls__stage:last-child::before { display: none; }
-  :where([data-look="clean"], [data-look="clean"] *).ui-rls__dot { position: absolute; top: 4px; left: calc(-1 * var(--tc-space-5)); }
-  :where([data-look="clean"], [data-look="clean"] *).ui-rls__gate { margin: 0 0 0 var(--tc-space-5); }
+  .ui-rls__stages { gap: var(--tc-space-2-5); }
+  .ui-rls__stage { padding: 0 0 0 var(--tc-space-5); }
+  .ui-rls__stage::before, .ui-rls__stage:last-child::before { top: 14px; right: auto; bottom: calc(-1 * var(--tc-space-2-5)); left: 4px; width: 1px; height: auto; }
+  .ui-rls__stage:last-child::before { display: none; }
+  .ui-rls__dot { position: absolute; top: 4px; left: calc(-1 * var(--tc-space-5)); }
+  .ui-rls__gate { margin: 0 0 0 var(--tc-space-5); }
   .ui-rls__ver { font-size: var(--tc-font-size-lg); }
 }
 @container (max-width: 400px) {

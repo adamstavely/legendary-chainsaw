@@ -32,7 +32,7 @@ export default function Demo({ ui }: { ui: typeof UI }) {
         onSubmit={setSent}
         onEdit={() => setSent(null)}
       />
-      <ScoreSurvey key={`csat-${round}`} title="Your last visit" kind="csat" question="How satisfied were you with booking a study room?" followUp="Tell us more (optional)" look="clean" />
+      <ScoreSurvey key={`csat-${round}`} title="Your last visit" kind="csat" question="How satisfied were you with booking a study room?" followUp="Tell us more (optional)" />
       <div style={{ ...caption, textAlign: "center", minHeight: 18 }}>
         {sent ? `Sent ${sent.score}${sent.comment ? ` with "${sent.comment}"` : ""}. ` : "Pick a score, or type a number. "}
         <button

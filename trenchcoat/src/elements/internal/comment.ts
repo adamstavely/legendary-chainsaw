@@ -1,6 +1,5 @@
 import { html, nothing } from "lit";
 import { ifDefined } from "lit/directives/if-defined.js";
-import type { Look } from "./look";
 import { safeMediaUrl } from "./safe-media";
 import { adoptStyles } from "./styles";
 
@@ -10,7 +9,7 @@ import { adoptStyles } from "./styles";
  * command tag. The element keeps its own row (`<article class="ui-ct__msg">`, `<li class="ui-cp__item">`) and what
  * belongs to it there – the assistant's status line, Resolve, Run edit – and puts these pieces in it:
  *
- *   <article class="ui-ct__msg">${commentMeta(m.author, look, { time: m.createdAt, now })}${commentText(m.text, look)}</article>
+ *   <article class="ui-ct__msg">${commentMeta(m.author, { time: m.createdAt, now })}${commentText(m.text)}</article>
  *
  *   · `aside` goes at the end of the name row, after the time (the panel's Resolve)
  *   · a host sets --tc-comment-avatar-ring (the hairline round a picture) and may set --tc-comment-initials-bg
@@ -56,8 +55,8 @@ function cloneIcon(el: Element) {
 }
 
 /** The author's picture: their element, their image, or their initials. Decorative – the name is next to it */
-export function commentAvatar(author: CommentPerson, look: Look) {
-  const size = look === "clean" ? 20 : 24;
+export function commentAvatar(author: CommentPerson) {
+  const size = 20;
   if (author.avatar && typeof author.avatar !== "string") return html`<span class="tc-comment__avatar">${cloneIcon(author.avatar)}</span>`;
   if (typeof author.avatar === "string") return html`<img class="tc-comment__avatar" src=${ifDefined(safeMediaUrl(author.avatar))} alt="" width=${size} height=${size} loading="lazy" />`;
   const initials = author.name
@@ -69,9 +68,9 @@ export function commentAvatar(author: CommentPerson, look: Look) {
 }
 
 /** The name row: avatar, name, and – when `time` is given – how long ago, then `aside` */
-export function commentMeta(author: CommentPerson, look: Look, { time, now = 0, aside }: { time?: Date | number; now?: number; aside?: unknown } = {}) {
+export function commentMeta(author: CommentPerson, { time, now = 0, aside }: { time?: Date | number; now?: number; aside?: unknown } = {}) {
   return html`<div class="tc-comment__meta">
-    ${commentAvatar(author, look)}
+    ${commentAvatar(author)}
     <span class="tc-comment__name">${author.name}</span>
     ${time !== undefined ? html`<time class="tc-comment__time" datetime=${new Date(time).toISOString()}>${ago(+time, now)}</time>` : nothing}
     ${aside ?? nothing}
@@ -79,8 +78,8 @@ export function commentMeta(author: CommentPerson, look: Look, { time, now = 0, 
 }
 
 /** The text; a leading /edit becomes the command tag */
-export function commentText(text: string, look: Look) {
-  return html`<p class="tc-comment__text">${isEditCommand(text) ? html`<span class="tc-comment__command">${look === "clean" ? "/edit" : "/Edit"}</span> ${text.trim().replace(/^\/edit\s*/i, "")}` : text}</p>`;
+export function commentText(text: string) {
+  return html`<p class="tc-comment__text">${isEditCommand(text) ? html`<span class="tc-comment__command">${"/edit"}</span> ${text.trim().replace(/^\/edit\s*/i, "")}` : text}</p>`;
 }
 
 export const adoptCommentStyles = (host: Element) => adoptStyles("tc-comment", commentCss, host.ownerDocument);
@@ -88,21 +87,21 @@ export const adoptCommentStyles = (host: Element) => adoptStyles("tc-comment", c
 export const commentCss = /* css */ `
 .tc-comment__meta { display: flex; align-items: center; gap: var(--tc-space-2); min-width: 0; }
 .tc-comment__avatar { display: grid; place-items: center; flex: none; width: var(--tc-avatar-md); height: var(--tc-avatar-md); border-radius: 50%; object-fit: cover; overflow: hidden; }
-:where([data-look="clean"], [data-look="clean"] *).tc-comment__avatar { width: var(--tc-avatar-sm); height: var(--tc-avatar-sm); }
+.tc-comment__avatar { width: var(--tc-avatar-sm); height: var(--tc-avatar-sm); }
 img.tc-comment__avatar { box-shadow: 0 0 0 var(--tc-hairline) var(--tc-comment-avatar-ring, transparent); }
 .tc-comment__avatar svg { display: block; width: 100%; height: 100%; }
 .tc-comment__avatar--initials { background: var(--tc-comment-initials-bg, var(--tc-accent-subtle)); font-size: var(--tc-avatar-font-size); font-weight: var(--tc-avatar-font-weight); line-height: var(--tc-line-height-none); color: var(--tc-accent-text); }
-:where([data-look="clean"], [data-look="clean"] *).tc-comment__avatar--initials { background: var(--tc-comment-initials-bg, var(--tc-fill-default)); color: var(--tc-text-secondary); }
+.tc-comment__avatar--initials { background: var(--tc-comment-initials-bg, var(--tc-fill-default)); color: var(--tc-text-secondary); }
 .tc-comment__name { min-width: 0; overflow: hidden; font-size: var(--tc-font-size-lg); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-normal); white-space: nowrap; text-overflow: ellipsis; }
-:where([data-look="clean"], [data-look="clean"] *).tc-comment__name { font-size: var(--tc-font-size-md); color: var(--tc-text-strong); }
+.tc-comment__name { font-size: var(--tc-font-size-md); color: var(--tc-text-strong); }
 .tc-comment__time { flex: none; margin-left: auto; font-size: var(--tc-font-size-sm); white-space: nowrap; color: var(--tc-text-muted); font-variant-numeric: tabular-nums; }
-:where([data-look="clean"], [data-look="clean"] *).tc-comment__time { line-height: var(--tc-line-height-tight); }
+.tc-comment__time { line-height: var(--tc-line-height-tight); }
 .tc-comment__text { margin: var(--tc-space-2) 0 0; font-size: var(--tc-font-size-lg); line-height: var(--tc-line-height-normal); overflow-wrap: anywhere; color: var(--tc-text-secondary); }
-/* Clean: text lines up with the name, not the avatar */
-:where([data-look="clean"], [data-look="clean"] *).tc-comment__text { margin: var(--tc-space-1) 0 0 var(--tc-space-7); font-size: var(--tc-font-size-md); color: var(--tc-text-primary); }
+/* Text lines up with the name, not the avatar */
+.tc-comment__text { margin: var(--tc-space-1) 0 0 var(--tc-space-7); font-size: var(--tc-font-size-md); color: var(--tc-text-primary); }
 .tc-comment__command { color: var(--tc-text-muted); }
-/* Clean "/edit": a small gray tag */
-:where([data-look="clean"], [data-look="clean"] *).tc-comment__command {
+/* "/edit": a small gray tag */
+.tc-comment__command {
   display: inline-block;
   margin-right: 1px;
   padding: 0 var(--tc-space-1);

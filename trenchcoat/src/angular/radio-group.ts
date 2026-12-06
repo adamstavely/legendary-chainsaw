@@ -47,10 +47,6 @@ export class RadioGroup {
   @Input() set nested(v: TcRadioGroup["nested"] | "" | "true" | "false") {
     this.#el.nested = typeof v === "string" ? v !== "false" : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
-  @Input() set look(v: TcRadioGroup["look"]) {
-    this.#el.look = v;
-  }
   /**
    * Proposed value (detail: { value }); cancelable to keep application control.
    * Types $event; the element dispatches the event itself.

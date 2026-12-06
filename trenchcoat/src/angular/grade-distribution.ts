@@ -39,10 +39,6 @@ export class GradeDistribution {
   @Input() set selected(v: TcGradeDistribution["selected"]) {
     this.#el.selected = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
-  @Input() set look(v: TcGradeDistribution["look"]) {
-    this.#el.look = v;
-  }
   /**
    * A grade was picked or cleared as a filter ({ selected, grade }: GradeSelectedChange); cancelable – prevented, `selected` stays as it was
    * Types $event; the element dispatches the event itself.

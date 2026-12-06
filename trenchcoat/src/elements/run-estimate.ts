@@ -13,7 +13,7 @@ import { cardHead } from "./internal/card-head";
  * it should take at the run's concurrency – with a table of where the money goes, the budget left with a warning
  * when the run could go over it, and two ways to be careful: run on a sample of rows first, and cap the spend.
  * Start fires a cancelable `tc-start` with what was chosen; the app starts the run.
- * Standard: the header on a gray tray above a white card, Start on the tray below. Clean: one white card.
+ * One white card.
  *
  *   <tc-run-estimate rows="2000" .columns=${[{ id: "tier", name: "Risk tier" }, { id: "site", name: "Website", lookups: 2 }]}
  *     .model=${{ name: "Analyst model", inputPrice: 3, outputPrice: 15 }} lookup-price="0.005" budget="40"></tc-run-estimate>
@@ -531,24 +531,7 @@ export class TcRunEstimate extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="rest"] {
-  box-sizing: border-box;
-  container-type: inline-size;
-  position: relative;
-  display: grid;
-  width: 100%;
-  max-width: 520px;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-sunken);
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-snug);
-  color: var(--tc-text-secondary);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="rest"] {
+[data-ui="rest"] {
   box-sizing: border-box;
   container-type: inline-size;
   position: relative;
@@ -572,16 +555,13 @@ export class TcRunEstimate extends TcElement {
 :where([data-ui="rest"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 [data-ui="rest"] :is(button, input):focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 [data-ui="rest"] b { font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-rest__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
-:where([data-look="standard"], [data-look="standard"] *).ui-rest__inner { display: grid; gap: var(--tc-space-4); padding: var(--tc-space-4); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rest__inner { display: grid; gap: var(--tc-space-4); padding: 0 var(--tc-space-4) var(--tc-space-4); }
+.ui-rest__inner { display: grid; gap: var(--tc-space-4); padding: 0 var(--tc-space-4) var(--tc-space-4); }
 .ui-rest__pill { display: inline-flex; align-items: center; height: var(--tc-pill-h-lg); padding: 0 var(--tc-pill-px-lg); border-radius: var(--tc-pill-radius); background: var(--tc-fill-default); font-size: var(--tc-pill-font-size-lg); font-weight: var(--tc-pill-font-weight); line-height: var(--tc-line-height-tight); color: var(--tc-text-secondary); white-space: nowrap; }
 .ui-rest__empty { color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); }
 /* The cost range, big */
 .ui-rest__amount { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--tc-space-2); }
 .ui-rest__big { font-weight: var(--tc-font-weight-strong); font-variant-numeric: tabular-nums; color: var(--tc-text-primary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-rest__big { font-size: var(--tc-font-size-3xl); line-height: var(--tc-line-height-display); letter-spacing: var(--tc-tracking-tight); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rest__big { font-size: var(--tc-font-size-2xl); line-height: var(--tc-line-height-display); letter-spacing: var(--tc-tracking-snug); color: var(--tc-text-strong); }
+.ui-rest__big { font-size: var(--tc-font-size-2xl); line-height: var(--tc-line-height-display); letter-spacing: var(--tc-tracking-snug); color: var(--tc-text-strong); }
 .ui-rest__of { color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); }
 .ui-rest__sentence { color: var(--tc-text-secondary); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); font-variant-numeric: tabular-nums; }
 /* Four figures in a row */
@@ -636,10 +616,9 @@ export class TcRunEstimate extends TcElement {
 .ui-rest__cap-input { flex: 1; min-width: 0; height: 100%; margin: 0; padding: 0; border: 0; background: none; font: inherit; font-size: var(--tc-field-font-size); font-variant-numeric: tabular-nums; color: var(--tc-text-primary); }
 .ui-rest__cap-input:focus-visible { outline: none; }
 .ui-rest__cap-input::placeholder { color: var(--tc-text-muted); }
-/* Standard: the tray below the card · Clean: the last row of the card */
+/* The last row of the card */
 .ui-rest__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--tc-space-3); min-height: 44px; color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); font-variant-numeric: tabular-nums; }
-:where([data-look="standard"], [data-look="standard"] *).ui-rest__foot { padding: var(--tc-space-1-5) var(--tc-space-0-5) var(--tc-space-0-5) var(--tc-space-3); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rest__foot { padding: var(--tc-space-2) var(--tc-space-2) var(--tc-space-2) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-rest__foot { padding: var(--tc-space-2) var(--tc-space-2) var(--tc-space-2) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-rest__start { display: inline-flex; flex: none; align-items: center; gap: var(--tc-space-1-5); height: var(--tc-control-h-md); padding: 0 var(--tc-control-px-md); border-radius: var(--tc-control-radius-md); background: var(--tc-action-primary-bg); box-shadow: var(--tc-action-primary-shadow); color: var(--tc-action-primary-fg); font-size: var(--tc-control-font-size); font-weight: var(--tc-control-font-weight); white-space: nowrap; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), transform var(--tc-duration-fast) var(--tc-ease-move); }
 .ui-rest__start:hover { background: var(--tc-action-primary-bg-hover); }
 .ui-rest__start:active { transform: scale(0.97); }
@@ -649,8 +628,7 @@ export class TcRunEstimate extends TcElement {
 @container (max-width: 420px) {
   .ui-rest__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ui-rest__cap { grid-template-columns: minmax(0, 1fr); }
-  :where([data-look="standard"], [data-look="standard"] *).ui-rest__inner { padding: var(--tc-space-3-5); }
-  :where([data-look="clean"], [data-look="clean"] *).ui-rest__inner { padding: 0 var(--tc-space-3-5) var(--tc-space-3-5); }
+  .ui-rest__inner { padding: 0 var(--tc-space-3-5) var(--tc-space-3-5); }
 }
 @media (hover: none) and (pointer: coarse) {
   .ui-rest__start { height: var(--tc-control-h-lg); }

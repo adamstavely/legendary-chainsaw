@@ -6,7 +6,7 @@ import { TcElement } from "./internal/base";
  * <tc-icon-rail> – a row of icon buttons at the top of a panel, one of them chosen, with a tooltip for each and an
  * optional More menu at the end. One tab stop: arrows, Home and End move along it. It wraps when narrow, and the buttons
  * keep their size. Ids should be unique: when two buttons share one, only the first can be chosen or hold the tab stop.
- * Standard: a white card on a gray tray. Clean: one white card.
+ * One white card.
  *
  *   <tc-icon-rail label="Panel views" .items=${[{ id: "notes", label: "Notes", icon: "M4 6h16M4 12h16" }]} selected="notes"></tc-icon-rail>
  */
@@ -233,9 +233,7 @@ export class TcIconRail extends TcElement {
   line-height: var(--tc-line-height-normal);
   color: var(--tc-text-primary);
 }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="irl"] { padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="irl"] .ui-irl__rail { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="irl"] .ui-irl__rail { border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+[data-ui="irl"] .ui-irl__rail { border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
 [data-ui="irl"][bare] { padding: 0; border-radius: 0; background: none; }
 [data-ui="irl"][bare] .ui-irl__rail { padding: 0; background: none; box-shadow: none; }
 

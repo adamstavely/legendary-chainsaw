@@ -2,7 +2,7 @@
  * <tc-embed-widget> in real browsers: the launcher and the non-modal panel (focus in on open, Escape back to the
  * launcher), the unread count, sending by Enter, Send and starters (cancelable), messages from each kind of author,
  * typing, the theme (accent, readable text on it, radius, side), floating, the contrast helpers, the React wrapper,
- * and axe in both looks and both themes.
+ * and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -36,10 +36,9 @@ const panel = (el: Element) => el.querySelector<HTMLElement>(".ui-emw__panel")!;
 const field = (el: Element) => el.querySelector<HTMLTextAreaElement>(".ui-emw__field")!;
 const press = (target: Element, key: string, init: KeyboardEventInit = {}) => target.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true, ...init }));
 
-async function make(extra: { look?: string; open?: boolean; msgs?: EmbedMessage[] } = {}) {
+async function make(extra: { open?: boolean; msgs?: EmbedMessage[] } = {}) {
   return fixture<TcEmbedWidget>(
     html`<tc-embed-widget
-      look=${extra.look ?? "standard"}
       heading="Ask the Institute"
       greeting="Hi! How can I help?"
       ?open=${extra.open ?? false}
@@ -57,20 +56,18 @@ async function type(el: TcEmbedWidget, text: string) {
 }
 
 describe("tc-embed-widget", () => {
-  test("the host is the root in either look; a launcher that controls a hidden, non-modal dialog named by the agent", async () => {
-    for (const look of ["standard", "clean"]) {
-      const el = await make({ look });
-      expect(el.dataset.ui).toBe("emw");
-      expect(el.dataset.look).toBe(look);
-      const btn = launcher(el);
-      expect(btn.textContent).toContain("Chat with us");
-      expect(btn.getAttribute("aria-expanded")).toBe("false");
-      expect(btn.getAttribute("aria-controls")).toBe(panel(el).id);
-      expect(panel(el).hidden).toBe(true);
-      expect(panel(el).getAttribute("role")).toBe("dialog");
-      expect(panel(el).getAttribute("aria-modal")).toBe("false");
-      expect(document.getElementById(panel(el).getAttribute("aria-labelledby")!)!.textContent).toBe("Ask the Institute");
-    }
+  test("the host is the root; a launcher that controls a hidden, non-modal dialog named by the agent", async () => {
+    const el = await make({});
+    expect(el.dataset.ui).toBe("emw");
+    expect(el.dataset.tc).toBe("");
+    const btn = launcher(el);
+    expect(btn.textContent).toContain("Chat with us");
+    expect(btn.getAttribute("aria-expanded")).toBe("false");
+    expect(btn.getAttribute("aria-controls")).toBe(panel(el).id);
+    expect(panel(el).hidden).toBe(true);
+    expect(panel(el).getAttribute("role")).toBe("dialog");
+    expect(panel(el).getAttribute("aria-modal")).toBe("false");
+    expect(document.getElementById(panel(el).getAttribute("aria-labelledby")!)!.textContent).toBe("Ask the Institute");
   });
 
   test("the launcher opens the panel and moves focus to the field; Escape closes it and focuses the launcher", async () => {
@@ -289,13 +286,12 @@ describe("tc-embed-widget", () => {
   });
 
   for (const theme of ["light", "dark"] as const)
-    for (const look of ["standard", "clean"] as const)
-      test(`axe: no violations (${look}, ${theme})`, async () => {
+    test(`axe: no violations (clean, ${theme})`, async () => {
         const wrap = await fixture<HTMLElement>(html`<div data-tc-page data-tc-theme=${theme} style="padding: 8px">
           ${pageStyles}
-          <tc-embed-widget look=${look} heading="Ask the Institute" greeting="Hi! How can I help?" open typing .starters=${starters} .messages=${messages.slice(1)} privacy-href="https://institute.example.org/privacy"></tc-embed-widget>
-          <tc-embed-widget look=${look} heading="Help desk" unread="2" .theme=${{ accent: "#f5c542" }}></tc-embed-widget>
-          <tc-embed-widget look=${look} heading="Help desk" open .theme=${{ accent: "#0f766e" }} .messages=${[messages[0]]}></tc-embed-widget>
+          <tc-embed-widget heading="Ask the Institute" greeting="Hi! How can I help?" open typing .starters=${starters} .messages=${messages.slice(1)} privacy-href="https://institute.example.org/privacy"></tc-embed-widget>
+          <tc-embed-widget heading="Help desk" unread="2" .theme=${{ accent: "#f5c542" }}></tc-embed-widget>
+          <tc-embed-widget heading="Help desk" open .theme=${{ accent: "#0f766e" }} .messages=${[messages[0]]}></tc-embed-widget>
         </div>`);
         await finish(wrap);
         const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

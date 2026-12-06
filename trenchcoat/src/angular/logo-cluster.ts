@@ -19,8 +19,4 @@ export class LogoCluster {
   @Input() set label(v: TcLogoCluster["label"]) {
     this.#el.label = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
-  @Input() set look(v: TcLogoCluster["look"]) {
-    this.#el.look = v;
-  }
 }

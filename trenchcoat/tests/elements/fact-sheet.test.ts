@@ -1,6 +1,6 @@
 /*
  * <tc-fact-sheet> in real browsers: sections and facts, source tags with grades and bands, conflicting and missing
- * values, the grade scale, copying, the React wrapper and axe in both looks and both themes.
+ * values, the grade scale, copying, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -43,7 +43,7 @@ const SECTIONS: FactSection[] = [
 ];
 
 const row = (el: Element, id: string) => el.querySelector<HTMLElement>(`[data-fact="${id}"]`)!;
-const make = (look: "standard" | "clean" = "standard") => fixture<TcFactSheet>(html`<tc-fact-sheet look=${look} description="Due diligence." .sections=${SECTIONS}></tc-fact-sheet>`);
+const make = () => fixture<TcFactSheet>(html`<tc-fact-sheet description="Due diligence." .sections=${SECTIONS}></tc-fact-sheet>`);
 
 describe("tc-fact-sheet", () => {
   test("factBand and gradeWords: the Admiralty scale", () => {
@@ -55,23 +55,21 @@ describe("tc-fact-sheet", () => {
     expect(gradeWords("nope")).toBe("");
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: sections as regions holding description lists; values, lists and "Not known"`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("fsh");
-      expect(el.dataset.look).toBe(look);
-      const sections = el.querySelectorAll("section");
-      expect(sections).toHaveLength(2);
-      expect(document.getElementById(sections[0].getAttribute("aria-labelledby")!)!.textContent).toBe("Identity");
-      expect(sections[0].querySelectorAll("dt")).toHaveLength(3);
-      expect(row(el, "name").querySelector(".ui-fsh__text")!.textContent).toBe("Elena Ruiz");
-      expect([...row(el, "nat").querySelectorAll(".ui-fsh__items li")].map((l) => l.textContent)).toEqual(["Spanish", "Portuguese"]);
-      expect(row(el, "tax").querySelector(".ui-fsh__missing")!.textContent).toBe("Not known");
-      el.missingLabel = "Unknown";
-      await settle();
-      expect(row(el, "tax").querySelector(".ui-fsh__missing")!.textContent).toBe("Unknown");
-    });
-  }
+  test(`sections as regions holding description lists; values, lists and "Not known"`, async () => {
+    const el = await make();
+    expect(el.dataset.ui).toBe("fsh");
+    expect(el.dataset.tc).toBe("");
+    const sections = el.querySelectorAll("section");
+    expect(sections).toHaveLength(2);
+    expect(document.getElementById(sections[0].getAttribute("aria-labelledby")!)!.textContent).toBe("Identity");
+    expect(sections[0].querySelectorAll("dt")).toHaveLength(3);
+    expect(row(el, "name").querySelector(".ui-fsh__text")!.textContent).toBe("Elena Ruiz");
+    expect([...row(el, "nat").querySelectorAll(".ui-fsh__items li")].map((l) => l.textContent)).toEqual(["Spanish", "Portuguese"]);
+    expect(row(el, "tax").querySelector(".ui-fsh__missing")!.textContent).toBe("Not known");
+    el.missingLabel = "Unknown";
+    await settle();
+    expect(row(el, "tax").querySelector(".ui-fsh__missing")!.textContent).toBe("Unknown");
+  });
 
   test("source tags: label and grade, a band from the grade (or set), bars as well as tint, and a full spoken text", async () => {
     const el = await make();
@@ -182,10 +180,10 @@ describe("tc-fact-sheet", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-fact-sheet description="Due diligence." copyable .sections=${SECTIONS}></tc-fact-sheet>
-        <tc-fact-sheet look="clean" .sections=${SECTIONS}></tc-fact-sheet>
+        <tc-fact-sheet .sections=${SECTIONS}></tc-fact-sheet>
       </div>`);
       wrap.querySelector<HTMLButtonElement>(".ui-fsh__legend-btn")!.click();
       await finish(wrap);

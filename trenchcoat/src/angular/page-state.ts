@@ -35,10 +35,6 @@ export class PageState {
   @Input() set secondaryAction(v: TcPageState["secondaryAction"]) {
     this.#el.secondaryAction = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
-  @Input() set look(v: TcPageState["look"]) {
-    this.#el.look = v;
-  }
   /**
    * A call to action was pressed ({ id, action }: PageStateActionEvent); cancelable – prevented, a link isn't followed
    * Types $event; the element dispatches the event itself.

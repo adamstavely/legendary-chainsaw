@@ -1,7 +1,7 @@
 /*
  * <tc-grade-distribution> in real browsers: counts over grade names, how many were assessed, zero grades muted, the
  * bar in proportion, picking a grade as a filter with the keyboard, controlled use, the React wrapper and axe in both
- * looks and both themes.
+ * themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -25,29 +25,27 @@ const GRADES: Grade[] = [
 
 const pick = (el: Element, id: string) => el.querySelector<HTMLButtonElement>(`[data-grade="${id}"]`)!;
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
-const make = (look: "standard" | "clean" = "standard", extra = { selectable: true, bar: true }) =>
-  fixture<TcGradeDistribution>(html`<tc-grade-distribution look=${look} heading="Paper grades" .grades=${GRADES} ?selectable=${extra.selectable} ?bar=${extra.bar}></tc-grade-distribution>`);
+const make = (extra = { selectable: true, bar: true }) =>
+  fixture<TcGradeDistribution>(html`<tc-grade-distribution heading="Paper grades" .grades=${GRADES} ?selectable=${extra.selectable} ?bar=${extra.bar}></tc-grade-distribution>`);
 
 describe("tc-grade-distribution", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: a count over each grade, the number assessed, zero grades muted and the bar in proportion`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("grd");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector(".ui-grd__head")!.textContent!.replace(/\s+/g, " ").trim()).toBe("Paper grades · 4 assessed");
-      const list = el.querySelector('[role="toolbar"]')!;
-      expect(list.getAttribute("aria-label")).toBe("Paper grades, 4 assessed");
-      expect([...el.querySelectorAll(".ui-grd__grade")].map((g) => `${g.querySelector(".ui-grd__count")!.textContent} ${g.querySelector(".ui-grd__label")!.textContent}`)).toEqual(["1 Outstanding", "0 Excellent", "3 Satisfactory", "0 Dissatisfactory"]);
-      expect([...el.querySelectorAll<HTMLElement>(".ui-grd__grade")].map((g) => g.hasAttribute("data-zero"))).toEqual([false, true, false, true]);
-      const segs = [...el.querySelectorAll<HTMLElement>(".ui-grd__seg")];
-      expect(segs.map((s) => s.title)).toEqual(["Outstanding: 1", "Satisfactory: 3"]);
-      expect(segs[1].getBoundingClientRect().width).toBeGreaterThan(segs[0].getBoundingClientRect().width * 2);
-      expect(list.querySelectorAll('[tabindex="0"]')).toHaveLength(1);
-    });
-  }
+  test(`a count over each grade, the number assessed, zero grades muted and the bar in proportion`, async () => {
+    const el = await make();
+    expect(el.dataset.ui).toBe("grd");
+    expect(el.dataset.tc).toBe("");
+    expect(el.querySelector(".ui-grd__head")!.textContent!.replace(/\s+/g, " ").trim()).toBe("Paper grades · 4 assessed");
+    const list = el.querySelector('[role="toolbar"]')!;
+    expect(list.getAttribute("aria-label")).toBe("Paper grades, 4 assessed");
+    expect([...el.querySelectorAll(".ui-grd__grade")].map((g) => `${g.querySelector(".ui-grd__count")!.textContent} ${g.querySelector(".ui-grd__label")!.textContent}`)).toEqual(["1 Outstanding", "0 Excellent", "3 Satisfactory", "0 Dissatisfactory"]);
+    expect([...el.querySelectorAll<HTMLElement>(".ui-grd__grade")].map((g) => g.hasAttribute("data-zero"))).toEqual([false, true, false, true]);
+    const segs = [...el.querySelectorAll<HTMLElement>(".ui-grd__seg")];
+    expect(segs.map((s) => s.title)).toEqual(["Outstanding: 1", "Satisfactory: 3"]);
+    expect(segs[1].getBoundingClientRect().width).toBeGreaterThan(segs[0].getBoundingClientRect().width * 2);
+    expect(list.querySelectorAll('[tabindex="0"]')).toHaveLength(1);
+  });
 
   test("not selectable: a plain list with no buttons and no bar unless asked", async () => {
-    const el = await make("standard", { selectable: false, bar: false });
+    const el = await make({ selectable: false, bar: false });
     expect(el.querySelector('[role="list"]')).toBeTruthy();
     expect(el.querySelector("button")).toBeNull();
     expect(el.querySelector(".ui-grd__bar")).toBeNull();
@@ -137,10 +135,10 @@ describe("tc-grade-distribution", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-grade-distribution heading="Paper grades" .grades=${GRADES} bar selectable .selected=${"satisfactory"}></tc-grade-distribution>
-        <tc-grade-distribution look="clean" heading="Paper grades" .grades=${GRADES} bar></tc-grade-distribution>
+        <tc-grade-distribution heading="Paper grades" .grades=${GRADES} bar></tc-grade-distribution>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

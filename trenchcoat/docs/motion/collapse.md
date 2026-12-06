@@ -9,7 +9,7 @@
 Content that glides open and shut to its real height, with nothing to measure, and can't be reached while shut
 
 - **Element:** `<tc-collapse>`
-- **Size:** 4.3 KB gzip · 11.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 3.8 KB gzip · 9.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -46,9 +46,9 @@ Content that glides open and shut. It animates to the content's real height with
 
 1. **Collapse** `[data-ui="cps"]` – holds one child, which is what opens and shuts
 
-## Looks
+## Appearance
 
-No look of its own. It follows `--tc-duration-slow` and `--tc-ease-move`.
+It follows `--tc-duration-slow` and `--tc-ease-move`.
 
 ## Usage
 
@@ -192,7 +192,7 @@ Shut content is `inert`, so it's skipped. Point your button at it with `aria-exp
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -235,15 +235,14 @@ Shut content is `inert`, so it's skipped. Point your button at it with `aria-exp
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This piece alone** | 2.9 KB | 1.6 KB |
-| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| Lit · the library every element is built on, the parts it uses | 15.3 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **11.2 KB** | **4.3 KB** |
-| With Lit – the first component on a page | 31.0 KB | 10.7 KB |
+| **Added to a page that already has Lit** | **9.8 KB** | **3.8 KB** |
+| With Lit – the first component on a page | 26.1 KB | 9.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 

@@ -38,11 +38,11 @@ minute, and it can show one, two or three words at a time.
 7. **Scrubber** `.ui-spr__scrub` – the place in the text and the time left
 8. **Settings** `.ui-spr__settings` – the speed and the words at a time
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it. Clean is one white card with the header
-as its first row. Below about 480 px the frame and the words get a little smaller and the settings stack. Component
-tokens: `--tc-spr-frame-h` for the frame's height and `--tc-spr-guide` for the tick colour.
+One white card with the header as its first row. Below about 480 px the frame and the words get a little smaller and
+the settings stack. Component tokens: `--tc-spr-frame-h` for the frame's height and `--tc-spr-guide` for the tick
+colour.
 
 ## Keyboard
 

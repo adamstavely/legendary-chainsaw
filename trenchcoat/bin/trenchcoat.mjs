@@ -17,7 +17,7 @@ const HELP = `trenchcoat <command>
                               check how this project uses Trenchcoat: exits 1 on errors, or on warnings with --strict
   chart types [--json]        the chart types a spec can draw
   chart validate <spec.json>  check a chart spec: exits 1 on errors
-  chart render <spec.json> [--out chart.svg] [--width 720] [--height N] [--theme light|dark] [--look standard|clean]
+  chart render <spec.json> [--out chart.svg] [--width 720] [--height N] [--theme light|dark]
                               draw a spec as a standalone SVG; { url } data is fetched (10 s, 5 MB at most)
   chart suggest <data.json|data.csv> [--limit 5] [--json]
                               charts that suit some data, each with a spec to draw it
@@ -26,7 +26,7 @@ Components, illustrations and motion are imported from the package, so there's n
 Blocks are also copyable as React files you can edit.`;
 
 const args = process.argv.slice(2);
-const VALUED = ["--type", "--dir", "--out", "--width", "--height", "--theme", "--look", "--limit"];
+const VALUED = ["--type", "--dir", "--out", "--width", "--height", "--theme", "--limit"];
 const flags = new Set(args.filter((a) => a.startsWith("--") && !VALUED.includes(a)));
 function option(name, fallback) {
   const i = args.indexOf(name);
@@ -181,10 +181,8 @@ async function chart() {
     try {
       spec = await c.resolveSpecData(spec, limitedFetch);
       const theme = option("--theme", "light");
-      const look = option("--look", "standard");
       if (!["light", "dark"].includes(theme)) fail("--theme is light or dark");
-      if (!["standard", "clean"].includes(look)) fail("--look is standard or clean");
-      const svg = await c.renderChartToSVG(spec, { width: Number(option("--width", 720)), height: option("--height") ? Number(option("--height")) : undefined, theme, look, tokensCss: tokensCss() });
+      const svg = await c.renderChartToSVG(spec, { width: Number(option("--width", 720)), height: option("--height") ? Number(option("--height")) : undefined, theme, tokensCss: tokensCss() });
       const out = option("--out");
       if (!out) return process.stdout.write(`${svg}\n`);
       writeFileSync(resolve(process.cwd(), out), svg);

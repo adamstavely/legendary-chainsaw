@@ -20,14 +20,6 @@
      "default": "undefined",
      "description": "Change this to draw it again",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [],
@@ -37,17 +29,11 @@
    "cssProperties": [
     {
      "name": "--tc-success-check-size",
-     "value": "1.25em",
-     "looks": [
-      "both"
-     ]
+     "value": "1.25em"
     },
     {
      "name": "--tc-success-check-color",
-     "value": "var(--tc-status-success-fg)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-status-success-fg)"
     }
    ],
    "tokens": [
@@ -248,7 +234,7 @@
   "windowed": false
  },
  "size": {
-  "min": 12711,
-  "gzip": 4821
+  "min": 11215,
+  "gzip": 4387
  }
 }

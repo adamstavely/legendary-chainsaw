@@ -14,7 +14,7 @@ import { safeUrl } from "./internal/safe-url";
  * a page can do it its own way: tc-page-copy, tc-page-view, tc-assistant-open, tc-page-download.
  * The menu follows the WAI-ARIA menu button: Enter, Space or ↓ opens it on the first item, ↑ on the last; ↑/↓, Home and
  * End move; a letter jumps to the item that starts with it; Escape closes it and returns to the arrow, Tab closes it.
- * One look-neutral control – a split button like the library's secondary button, the menu a popover.
+ * A split button like the library's secondary button, the menu a popover.
  *
  *   <tc-copy-page-menu url="https://docs.example.org/records" page-title="Records API" .markdown=${md}></tc-copy-page-menu>
  */

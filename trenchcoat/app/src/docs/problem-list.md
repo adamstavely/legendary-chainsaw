@@ -32,12 +32,12 @@ the page passes `problems` and a `status`, and decides what opening one or apply
 6. **Summary** `.ui-prob__summary` – the counts in the header
 7. **Empty** `.ui-prob__empty` – "No problems", with a check
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row.
-Errors are red with a circled cross, warnings amber with a triangle, notes blue with a circled i. A page can set
-`--tc-prob-indent`, how far problems sit under their file, and `--tc-prob-mark-nudge`, which lines the mark up with the
-message's first line. When the card is narrower than 360 px, fix buttons show only their icon and folders are left out.
+One white card with the header as its first row. Errors are red with a circled cross, warnings amber with a triangle,
+notes blue with a circled i. A page can set `--tc-prob-indent`, how far problems sit under their file, and
+`--tc-prob-mark-nudge`, which lines the mark up with the message's first line. When the card is narrower than 360 px,
+fix buttons show only their icon and folders are left out.
 
 ## Keyboard
 

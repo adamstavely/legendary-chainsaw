@@ -22,7 +22,7 @@ import type { MentionPickerTrigger } from "./mention-picker";
  *   · a message still being written shows a caret; a "Live" pill sits in the header while any is
  *   · the log stays pinned to the newest message unless you scrolled up – then a "New messages" pill takes you down
  *   · a composer at the bottom: @ names a participant (tc-mention-picker), "To" picks who it's for
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-collaboration-stream .participants=${people} .messages=${messages} .onSend=${(m) => api.post(m)}></tc-collaboration-stream>
  *
@@ -540,7 +540,7 @@ export class TcCollaborationStream extends TcElement {
         @input=${(e: Event) => (this.draft = (e.target as HTMLTextAreaElement).value)}
         @keydown=${this.onDraftKey}
       ></textarea>
-      ${field ? html`<tc-mention-picker look=${this.resolvedLook} .target=${field} .triggers=${triggers}></tc-mention-picker>` : nothing}
+      ${field ? html`<tc-mention-picker .target=${field} .triggers=${triggers}></tc-mention-picker>` : nothing}
       <div class="ui-cls__compose-bar">
         <label class="ui-cls__to-label" for=${toId}>${w.to}</label>
         <select class="ui-cls__to-select" id=${toId} .value=${this.to} @change=${(e: Event) => (this.to = (e.target as HTMLSelectElement).value)}>
@@ -606,24 +606,7 @@ export class TcCollaborationStream extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="cls"] {
-  --tc-collaboration-stream-log-h: 420px;
-  box-sizing: border-box;
-  width: 100%;
-  min-width: 0;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  letter-spacing: var(--tc-tracking-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="cls"] {
+[data-ui="cls"] {
   --tc-collaboration-stream-log-h: 420px;
   box-sizing: border-box;
   width: 100%;
@@ -646,9 +629,7 @@ export class TcCollaborationStream extends TcElement {
 [data-ui="cls"] :is(ul, ol) { padding: 0; list-style: none; }
 [data-ui="cls"] svg { display: block; flex: none; }
 [data-ui="cls"] [hidden] { display: none !important; }
-/* ----- The card under the header ----- */
-:where([data-look="standard"], [data-look="standard"] *).ui-cls__card { display: grid; min-width: 0; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); overflow: hidden; }
-:where([data-look="clean"], [data-look="clean"] *).ui-cls__card { display: grid; min-width: 0; border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-cls__card { display: grid; min-width: 0; border-top: var(--tc-hairline) solid var(--tc-divider); }
 /* ----- Header: needs you, Live ----- */
 .ui-cls__tag { display: inline-flex; flex: none; align-items: center; gap: var(--tc-space-1); height: var(--tc-pill-h); padding: 0 var(--tc-pill-px); border-radius: var(--tc-pill-radius); font-size: var(--tc-pill-font-size); font-weight: var(--tc-pill-font-weight); line-height: var(--tc-line-height-tight); white-space: nowrap; }
 .ui-cls__tag[data-tone="warning"] { background: var(--tc-status-warning-bg); color: var(--tc-status-warning-fg); }
@@ -675,13 +656,13 @@ export class TcCollaborationStream extends TcElement {
 .ui-cls__body { display: grid; gap: var(--tc-space-1-5); min-width: 0; }
 .ui-cls__head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-0-5) var(--tc-space-1-5); min-width: 0; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); }
 .ui-cls__from { font-weight: var(--tc-font-weight-semibold); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cls__from { font-weight: var(--tc-font-weight-medium); color: var(--tc-text-strong); }
+.ui-cls__from { font-weight: var(--tc-font-weight-medium); color: var(--tc-text-strong); }
 .ui-cls__to { display: inline-flex; align-items: center; gap: var(--tc-space-1); color: var(--tc-text-muted); }
 .ui-cls__arrow { color: var(--tc-text-disabled); }
 .ui-cls__time { font-size: var(--tc-font-size-xs); color: var(--tc-text-muted); font-variant-numeric: tabular-nums; }
 .ui-cls__meta { margin-left: auto; font-size: var(--tc-font-size-xs); color: var(--tc-text-muted); white-space: nowrap; }
 .ui-cls__text { font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-snug); color: var(--tc-text-primary); white-space: pre-wrap; overflow-wrap: anywhere; }
-:where([data-look="clean"], [data-look="clean"] *).ui-cls__text { color: var(--tc-text-secondary); }
+.ui-cls__text { color: var(--tc-text-secondary); }
 /* A question for you stands out with a warm rule beside it */
 .ui-cls__msg[data-needs] .ui-cls__body { padding-left: var(--tc-space-2-5); border-left: 2px solid var(--tc-status-warning-solid); }
 .ui-cls__writing { color: var(--tc-text-muted); }

@@ -9,7 +9,7 @@
 Who reports to whom – people's cards joined by reporting lines, branches that fold, search that opens the way to matches, a picked person's manager and reports, pan and zoom, and an outline when narrow
 
 - **Element:** `<tc-org-chart>`
-- **Size:** 13.8 KB gzip · 47.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.3 KB gzip · 45.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -65,15 +65,14 @@ the paths in words.
 7. **Agent** `.ui-org__card[data-agent]` – the agent mark, `.ui-org__kind` ("Agent") and `.ui-org__owner`
 8. **Escalations** `.ui-org__wire` – dashed arrows between cards; `.ui-org__legend` tells them from reporting lines, and
 
-## Looks
+## Appearance
 
-Standard sets the header on a gray tray above a white card; Clean is one white card with the header as its first row.
-People's cards are raised; a vacant role is a dashed outline with a plus where the picture would be; the picked person
-is tinted; search matches get an amber ring. An agent's mark is a rounded square (people are circles) with a blue
-"Agent" tag. Escalation arrows are dashed, in `--tc-org-escalation` (the warning colour), and are drawn only while both
-ends show – in the outline, the paths are listed in words instead. A page can set `--tc-org-card-w` (196px), `--tc-org-gap` (the space a
-reporting line crosses), `--tc-org-line` (its colour) and `--tc-org-view-h` (how tall the drawing grows before it
-scrolls).
+One white card with the header as its first row. People's cards are raised; a vacant role is a dashed outline with a
+plus where the picture would be; the picked person is tinted; search matches get an amber ring. An agent's mark is a
+rounded square (people are circles) with a blue "Agent" tag. Escalation arrows are dashed, in `--tc-org-escalation`
+(the warning colour), and are drawn only while both ends show – in the outline, the paths are listed in words instead.
+A page can set `--tc-org-card-w` (196px), `--tc-org-gap` (the space a reporting line crosses), `--tc-org-line` (its
+colour) and `--tc-org-view-h` (how tall the drawing grows before it scrolls).
 
 ## Usage
 
@@ -181,7 +180,6 @@ export class OrgChartExample {
 | `filter` | `filter` | `string` | `""` | What the search box holds. Changed by the user unless tc-filter-change is prevented |
 | `layout` | `layout` | `OrgChartLayout` | `"auto"` | "tree" draws cards top-down, "list" an indented outline; "auto" is the tree, the outline when narrow |
 | `escalations` | – | `OrgChartEscalation[]` | `[]` | Escalation paths: dashed arrows from one card to another, apart from the reporting lines, with a legend and a list in words |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -196,17 +194,17 @@ export class OrgChartExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-org-card-w` | `196px` | clean |
-| `--tc-org-gap` | `var(--tc-space-6)` | clean |
-| `--tc-org-line` | `var(--tc-border-strong)` | clean |
-| `--tc-org-view-h` | `460px` | clean |
-| `--tc-org-escalation` | `var(--tc-status-warning-solid)` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-org-card-w` | `196px` |
+| `--tc-org-gap` | `var(--tc-space-6)` |
+| `--tc-org-line` | `var(--tc-border-strong)` |
+| `--tc-org-view-h` | `460px` |
+| `--tc-org-escalation` | `var(--tc-status-warning-solid)` |
 
-#### Design tokens it reads (85)
+#### Design tokens it reads (81)
 
-`--tc-action-ghost-bg-hover`, `--tc-avatar-radius-agent`, `--tc-border-default`, `--tc-border-selected`, `--tc-border-strong`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-radius`, `--tc-field-shadow-focus`, `--tc-fill-default`, `--tc-fill-hover`, `--tc-fill-selected`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-h-lg`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-2xs`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-space-6`, `--tc-space-8`, `--tc-status-info-bg`, `--tc-status-info-fg`, `--tc-status-warning-solid`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-sunken`, `--tc-surface-tray`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tone-amber-bg`, `--tc-tone-amber-fg`, `--tc-tone-amber-solid`, `--tc-tone-pink-bg`, `--tc-tone-pink-fg`, `--tc-tone-rose-bg`, `--tc-tone-rose-fg`, `--tc-tone-teal-bg`, `--tc-tone-teal-fg`, `--tc-tone-violet-bg`, `--tc-tone-violet-fg`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-action-ghost-bg-hover`, `--tc-avatar-radius-agent`, `--tc-border-default`, `--tc-border-selected`, `--tc-border-strong`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-radius`, `--tc-field-shadow-focus`, `--tc-fill-default`, `--tc-fill-hover`, `--tc-fill-selected`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-h-lg`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-2xs`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-space-6`, `--tc-space-8`, `--tc-status-info-bg`, `--tc-status-info-fg`, `--tc-status-warning-solid`, `--tc-surface-raised`, `--tc-surface-sunken`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tone-amber-bg`, `--tc-tone-amber-fg`, `--tc-tone-amber-solid`, `--tc-tone-pink-bg`, `--tc-tone-pink-fg`, `--tc-tone-rose-bg`, `--tc-tone-rose-fg`, `--tc-tone-teal-bg`, `--tc-tone-teal-fg`, `--tc-tone-violet-bg`, `--tc-tone-violet-fg`
 
 ## Frameworks
 
@@ -407,7 +405,7 @@ Follows the WAI-ARIA [Tree view pattern](https://www.w3.org/WAI/ARIA/apg/pattern
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -454,20 +452,19 @@ Follows the WAI-ARIA [Tree view pattern](https://www.w3.org/WAI/ARIA/apg/pattern
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 37.7 KB | 10.7 KB |
-| Lit · the library every element is built on, the parts it uses | 19.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 37.2 KB | 10.6 KB |
+| Lit · the library every element is built on, the parts it uses | 16.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/icons` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **47.9 KB** | **13.8 KB** |
-| With Lit – the first component on a page | 68.4 KB | 20.5 KB |
+| **Added to a page that already has Lit** | **45.8 KB** | **13.3 KB** |
+| With Lit – the first component on a page | 62.9 KB | 19.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -475,13 +472,13 @@ Follows the WAI-ARIA [Tree view pattern](https://www.w3.org/WAI/ARIA/apg/pattern
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.0 ms** | the gallery demo's data, 272 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of people replaced |
-| First on the page | 11 ms | default properties; includes adding its CSS to the document |
-| 100 items | 4.6 ms | people: first render, 691 nodes; update 0.5 ms |
-| 1,000 items | 29 ms | people: first render, 6,084 nodes; update 3.6 ms |
+| First render | **3.4 ms** | the gallery demo's data, 272 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of people replaced |
+| First on the page | 19 ms | default properties; includes adding its CSS to the document |
+| 100 items | 7.5 ms | people: first render, 691 nodes; update 1.1 ms |
+| 1,000 items | 43 ms | people: first render, 6,084 nodes; update 4.6 ms |
 
-1,000 items of people: 29 ms, 6,084 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of people: 43 ms, 6,084 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

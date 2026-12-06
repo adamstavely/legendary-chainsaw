@@ -25,9 +25,9 @@ A piece of content grows into its detail view, so people keep their place. The d
 2. **Detail** `[data-shared="detail"]` – what it grows into
 3. **Toggle** `[data-shared-toggle]` – opens or closes it
 
-## Looks
+## Appearance
 
-No look of its own. It follows `--tc-duration-slow` and `--tc-ease-move`. Style the two parts yourself.
+It has no surface of its own. It follows `--tc-duration-slow` and `--tc-ease-move`. Style the two parts yourself.
 
 ## Keyboard
 

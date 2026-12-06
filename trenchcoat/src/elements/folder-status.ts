@@ -238,7 +238,7 @@ ${statuses.map((s) => scope(s, SCENES[s].motion(p, v).trim())).join("\n")}
  */
 export class TcFolderStatus extends TcElement {
   static override ui = "fds";
-  static override looks = false;
+  static override scoped = false;
   static override css = folderCss({ ui: "fds", name: "folder-status", statuses: ["empty", "shared", "archived", "locked", "syncing", "restricted"] });
 
   /** Where the folder stands: "empty", "shared", "syncing", "archived", "locked" or "restricted" */

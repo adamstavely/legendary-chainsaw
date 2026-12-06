@@ -343,7 +343,7 @@ const css = /* css */ `
  */
 export class TcIntegrationBeam extends TcElement {
   static override ui = "ib";
-  static override looks = false;
+  static override scoped = false;
   static override css = css;
 
   /** Tools that send data in (left, or above on narrow widths) – three look best; unset shows a default set */

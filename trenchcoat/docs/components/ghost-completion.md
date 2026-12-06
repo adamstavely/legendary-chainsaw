@@ -9,7 +9,7 @@
 Dimmed AI suggestions after the caret as you write – Tab takes them, Ctrl/⌘ + → takes a word, Escape dismisses, and typing the same letters uses them up; asked from the page after typing pauses, aborted when it resumes
 
 - **Element:** `<tc-ghost-completion>`
-- **Size:** 7.5 KB gzip · 21.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.0 KB gzip · 19.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -57,12 +57,11 @@ first one.
 5. **Suggestion** `.ui-ghc__ghost` – the dimmed text after what's typed
 6. **Hint** `.ui-ghc__hint` – "Tab to accept", shown until the first suggestion is taken or dismissed
 
-## Looks
+## Appearance
 
-Standard sets the header on a gray tray and the field in a white card below it. Clean is one white card with the
-header as its first row. In both the field uses the library's field tokens, and the suggestion is drawn in
-`--tc-ghc-ghost` (default `--tc-text-muted`, a colour that passes contrast, never opacity). Under reduced motion the
-suggestion appears without a fade; in forced colours it's drawn in `GrayText`.
+One white card with the header as its first row. The field uses the library's field tokens, and the suggestion is
+drawn in `--tc-ghc-ghost` (default `--tc-text-muted`, a colour that passes contrast, never opacity). Under reduced
+motion the suggestion appears without a fade; in forced colours it's drawn in `GrayText`.
 
 ## Usage
 
@@ -182,7 +181,6 @@ export class GhostCompletionExample {
 | `debounce` | `debounce` | `number` | `300` | How long typing must pause before `suggest` is asked, in ms |
 | `disabled` | `disabled` | `boolean` | `false` | No editing and no suggestions |
 | `labels` | – | `Partial<GhostCompletionLabels>` | `{}` | Words the page can rename, merged over defaultGhostCompletionLabels |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -205,13 +203,13 @@ export class GhostCompletionExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-ghc-ghost` | `var(--tc-text-muted)` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-ghc-ghost` | `var(--tc-text-muted)` |
 
-#### Design tokens it reads (40)
+#### Design tokens it reads (36)
 
-`--tc-accent`, `--tc-border-default`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-px`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-fill-default`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-ghc-rows`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-radius-badge`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent`, `--tc-border-default`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-px`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-fill-default`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-ghc-rows`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-radius-badge`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-surface-raised`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`
 
 #### Functions
 
@@ -464,7 +462,7 @@ when one is showing, so keyboard users can still leave the field with Tab otherw
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -488,7 +486,7 @@ when one is showing, so keyboard users can still leave the field with Tab otherw
 | color-mix() | 111 | 113 | 16.2 | 16.2 | tokens.css | Tints and washes mixed from the tokens. |
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit | Focus rings for keyboard users. |
 | :has() | 105 | 121 | 15.4 | 15.4 | itself | Layout and state that depend on what's inside a part (an icon present, a focused field). |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 
 ### Progressive
 
@@ -508,16 +506,15 @@ when one is showing, so keyboard users can still leave the field with Tab otherw
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 12.3 KB | 4.7 KB |
-| Lit · the library every element is built on, the parts it uses | 19.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 11.7 KB | 4.7 KB |
+| Lit · the library every element is built on, the parts it uses | 16.1 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **21.6 KB** | **7.5 KB** |
-| With Lit – the first component on a page | 42.2 KB | 14.3 KB |
+| **Added to a page that already has Lit** | **19.5 KB** | **7.0 KB** |
+| With Lit – the first component on a page | 36.7 KB | 12.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -525,9 +522,9 @@ when one is showing, so keyboard users can still leave the field with Tab otherw
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.7 ms** | the gallery demo's data, 23 DOM nodes – to layout, median of 7 |
+| First render | **0.5 ms** | the gallery demo's data, 23 DOM nodes – to layout, median of 7 |
 | Typical update | **0.1 ms** | re-render with the same data |
-| First on the page | 8.7 ms | default properties; includes adding its CSS to the document |
+| First on the page | 10 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

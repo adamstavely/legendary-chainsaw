@@ -108,14 +108,6 @@
      "default": "{}",
      "description": "Rename any of the words",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -133,9 +125,6 @@
     {
      "name": "--tc-icon-size-md",
      "value": "16px",
-     "looks": [
-      "both"
-     ],
      "fallback": true
     }
    ],
@@ -558,7 +547,7 @@
   "windowed": false
  },
  "size": {
-  "min": 78515,
-  "gzip": 22163
+  "min": 74870,
+  "gzip": 21643
  }
 }

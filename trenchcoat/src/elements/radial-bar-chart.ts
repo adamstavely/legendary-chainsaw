@@ -21,7 +21,7 @@ import type { Accessor, Row, TooltipData } from "./internal/chart/types";
  * round.
  *   · one tab stop: arrows move ring to ring, each read with its value
  *   · rings: the tiles are a second tab stop – arrows move tile to tile, each isolating its ring; Enter picks it
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-radial-bar-chart heading="Grant milestones" .data=${[{ label: "Genomics", value: 82 }, …]}></tc-radial-bar-chart>
  */
@@ -295,13 +295,12 @@ export class TcRadialBarChart<T = Row> extends TcChartElement<Ring, T> {
 .ui-rbr__track--ring { stroke: color-mix(in srgb, var(--tc-rbr-ink) var(--tc-rbr-ring-tint), var(--tc-plot-bg)); }
 .ui-rbr__lap { fill: none; stroke: color-mix(in srgb, var(--tc-rbr-ink) var(--tc-rbr-lap-mix), var(--tc-rbr-lap-ink)); stroke-linecap: round; }
 .ui-rbr__glyph { font-size: var(--tc-font-size-xs); font-weight: var(--tc-font-weight-strong); fill: var(--tc-text-on-accent); pointer-events: none; }
-/* The tiles under the activity rings: white tiles on the Standard tray, wells inside the Clean card */
+/* The tiles under the activity rings: wells inside the card */
 .ui-rbr__tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--tc-rbr-tile-min), 1fr)); gap: var(--tc-space-2); margin: var(--tc-space-2) 0 0; padding: 0; list-style: none; }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="rbr"]:not([bare]) .ui-rbr__tiles { margin: 0; padding: 0 var(--tc-space-4) var(--tc-space-4); }
+[data-ui="rbr"]:not([bare]) .ui-rbr__tiles { margin: 0; padding: 0 var(--tc-space-4) var(--tc-space-4); }
 .ui-rbr__tile-item { min-width: 0; }
 .ui-rbr__tile { display: flex; flex-direction: column; gap: var(--tc-space-0-5); width: 100%; min-height: var(--tc-control-h-sm); padding: var(--tc-space-2) var(--tc-space-3); border: 0; border-radius: var(--tc-radius-md); background: var(--tc-surface-sunken); color: var(--tc-text-secondary); font: inherit; font-size: var(--tc-font-size-xs); text-align: left; cursor: pointer; box-shadow: inset 0 0 0 1px transparent; transition: box-shadow var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="rbr"] .ui-rbr__tile { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-.ui-rbr__tile[data-active], :where([data-look="standard"], [data-look="standard"] *)[data-ui="rbr"] .ui-rbr__tile[data-active] { box-shadow: inset 0 0 0 1.5px var(--tc-rbr-ink); }
+.ui-rbr__tile[data-active] { box-shadow: inset 0 0 0 1.5px var(--tc-rbr-ink); }
 .ui-rbr__tile:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-rbr__tile-name { display: flex; align-items: center; gap: var(--tc-space-1-5); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ui-rbr__tile-swatch { flex: none; width: 8px; height: 8px; border-radius: var(--tc-radius-full); background: var(--tc-rbr-ink); }

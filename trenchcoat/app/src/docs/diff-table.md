@@ -34,12 +34,11 @@ says how many are left. While the edits are still arriving, `streaming` sweeps t
 6. **Row review** `.ui-dftb__cell--review` – the row's Accept and Reject, or its verdict
 7. **Popover** `.ui-dftb__pop` – the old and new values, the reason and both choices
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row.
-Pending edits are tinted, accepted ones show the new value with a check, and rejected ones keep the old value with a
-cross – each also says so to screen readers, so colour is never the only cue. `--tc-diff-table-bg` sets the cells' and
-sticky column's background.
+One white card with the header as its first row. Pending edits are tinted, accepted ones show the new value with a
+check, and rejected ones keep the old value with a cross – each also says so to screen readers, so colour is never the
+only cue. `--tc-diff-table-bg` sets the cells' and sticky column's background.
 
 ## Keyboard
 

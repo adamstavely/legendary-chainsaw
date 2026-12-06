@@ -33,7 +33,7 @@ const known = (s: string): s is StatusMorphStatus => s in MARKS;
  */
 export class TcStatusMorph extends TcElement {
   static override ui = "smo";
-  static override looks = false;
+  static override scoped = false;
 
   /** The state: "pending", "checking", "done", "failed" or "warning" */
   @property({ reflect: true }) accessor status: StatusMorphStatus = "pending";

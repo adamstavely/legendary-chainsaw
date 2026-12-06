@@ -13,7 +13,7 @@ import { formatDate } from "./internal/util";
  *   · keys, anywhere in the queue but a text field: K keep, R remove, U restrict, E escalate, N / P next and previous,
  *     Z undo – each button shows its key
  *   · progress in words: "Item 2 of 6 · 3 waiting"
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-moderation-queue .items=${items}></tc-moderation-queue>
  */
@@ -303,7 +303,6 @@ export class TcModerationQueue extends TcElement {
     const waiting = this.waiting;
     const at = item ? this.items.indexOf(item) : 0;
     const decided = n - waiting;
-    const clean = this.resolvedLook === "clean";
     const head = cardHead({
       icon: headIcon,
       title: this.heading,
@@ -314,9 +313,8 @@ export class TcModerationQueue extends TcElement {
     const canUndo = this.history.some((id) => this.decisions[id]);
     return html`
       <span class="ui-mdq__sr" role="status">${this.announce}</span>
-      ${clean ? nothing : head}
       <div class="ui-mdq__card" @keydown=${this.onKey}>
-        ${clean ? head : nothing}
+        ${head}
         ${n && item
           ? html`<div class="ui-mdq__progress">
                 <span class="ui-mdq__where">Item ${at + 1} of ${n} · ${decided} decided</span>
@@ -335,22 +333,7 @@ export class TcModerationQueue extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="mdq"] {
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="mdq"] {
+[data-ui="mdq"] {
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -373,12 +356,11 @@ export class TcModerationQueue extends TcElement {
 [data-ui="mdq"] h4, [data-ui="mdq"] p, [data-ui="mdq"] blockquote { margin: 0; }
 [data-ui="mdq"] svg { display: block; flex: none; }
 .ui-mdq__sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-mdq__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-mdq__waiting { display: inline-flex; align-items: center; height: var(--tc-pill-h); padding: 0 var(--tc-pill-px); border-radius: var(--tc-pill-radius); background: var(--tc-status-warning-bg); font-size: var(--tc-pill-font-size); font-weight: var(--tc-pill-font-weight); color: var(--tc-status-warning-fg); white-space: nowrap; }
 .ui-mdq__waiting[data-none] { background: var(--tc-status-success-bg); color: var(--tc-status-success-fg); }
 /* Progress */
 .ui-mdq__progress { display: grid; gap: var(--tc-space-1-5); padding: var(--tc-space-3) var(--tc-space-4) 0; }
-:where([data-look="clean"], [data-look="clean"] *).ui-mdq__progress { padding-top: 0; }
+.ui-mdq__progress { padding-top: 0; }
 .ui-mdq__where { font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); font-variant-numeric: tabular-nums; }
 .ui-mdq__bar { display: block; height: 4px; overflow: hidden; border-radius: var(--tc-radius-full); background: var(--tc-fill-default); }
 .ui-mdq__bar > span { display: block; height: 100%; border-radius: inherit; background: var(--tc-accent); transition: width var(--tc-duration-moderate) var(--tc-ease-move); }

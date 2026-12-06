@@ -25,9 +25,11 @@ A celebration for a finished milestone. Wrap what it celebrates, such as a Close
 2. **Canvas** `.ui-cft__canvas` – over the whole viewport while pieces fall, in the top layer where the Popover API exists; never takes the pointer
 3. **Status** `.ui-cft__status` – a visually hidden polite live region for `announce`
 
-## Looks
+## Appearance
 
-No look of its own. The pieces use `--tc-chart-1` to `--tc-chart-6` and `--tc-status-success-fg`, or the `colors` you pass (any CSS colour, `var(--token)` included). A page can set `--tc-confetti-tint`, `--tc-confetti-ring` and `--tc-confetti-radius` for the reduced-motion tint.
+The pieces use `--tc-chart-1` to `--tc-chart-6` and `--tc-status-success-fg`, or the `colors` you pass (any CSS
+colour, `var(--token)` included). A page can set `--tc-confetti-tint`, `--tc-confetti-ring` and `--tc-confetti-radius`
+for the reduced-motion tint.
 
 ## Keyboard
 

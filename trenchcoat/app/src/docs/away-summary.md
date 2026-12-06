@@ -35,11 +35,10 @@ Away Summary is the small catch-up for one thread.
 4. **Done** `.ui-aws__toggle` – the done items folded to a count, opening into the list
 5. **Line** `.ui-aws__line` – nothing new, or caught up after Mark all seen
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray and the groups on a white card below it. Clean is one white card with the
-header as its first row and flatter buttons. In both, the status marks pair a colour with a shape: an exclamation for
-Needs you, a cross for Failed and a check for Done.
+One white card with the header as its first row and flat buttons. The status marks pair a colour with a shape: an
+exclamation for Needs you, a cross for Failed and a check for Done.
 
 ## Keyboard
 

@@ -31,10 +31,10 @@ and a word as well as the colour.
 6. **Bar** `.ui-mrw__bar` – the track, holding `.ui-mrw__fill`
 7. **Button** `.ui-mrw__open` – covers the row when `interactive`
 
-## Looks
+## Appearance
 
-Standard is a white card on the gray tray; Clean is one white card. `bare` and `compact` drop both. A page can set
-`--tc-mrw-bar`, the bar's width, and `--tc-mrw-bar-h`, its height.
+One white card. `bare` and `compact` drop it. A page can set `--tc-mrw-bar`, the bar's width, and `--tc-mrw-bar-h`,
+its height.
 
 ## Keyboard
 

@@ -36,11 +36,9 @@ file shows it below in a code block.
 7. **Confirmation** `.ui-skd__confirm` – before turning on a risky skill, and before removing one
 8. **Actions** `.ui-skd__actions` – Update, Export and Remove
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; tools are filled chips and the update badge a filled
-pill. Clean is one white card with the header as its first row, outlined chips and an outlined badge, and thinner icons.
-`--tc-skd-files-w` sets the file list's width and `--tc-skd-mark` the size of the status marks.
+One white card, with the header as its first row. Tools are outlined chips, the update badge is outlined and the icons are thin. `--tc-skd-files-w` sets the file list's width and `--tc-skd-mark` the size of the status marks.
 
 ## Keyboard
 

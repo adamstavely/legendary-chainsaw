@@ -5,7 +5,6 @@ import examples from "virtual:tc-examples";
 import { CATEGORIES as GALLERY_ORDER, LIBRARY_META, categoryOf, nameOf, readmeLines } from "~tc/app/src/catalog";
 
 export type Theme = "light" | "dark";
-export type Look = "standard" | "clean";
 
 export type Piece = {
   /** Unique across libraries: the bare slug for components, "<library>/<slug>" for the rest */
@@ -24,10 +23,9 @@ export const LIBRARIES = ["components", "blocks", "motion"] as const;
 
 const THUMBS = import.meta.glob<string>("../../../trenchcoat/app/src/thumbs/**/*.webp", { eager: true, query: "?url", import: "default" });
 
-/** The piece's thumbnail in that theme and look; Clean falls back to Standard. Undefined when none was captured */
-export function thumbOf(piece: Pick<Piece, "library" | "slug">, theme: Theme, look: Look): string | undefined {
-  const base = `../../../trenchcoat/app/src/thumbs/${piece.library}/${piece.slug}`;
-  return (look === "clean" ? THUMBS[`${base}.clean.${theme}.webp`] : undefined) ?? THUMBS[`${base}.${theme}.webp`];
+/** The piece's thumbnail in that theme. Undefined when none was captured */
+export function thumbOf(piece: Pick<Piece, "library" | "slug">, theme: Theme): string | undefined {
+  return THUMBS[`../../../trenchcoat/app/src/thumbs/${piece.library}/${piece.slug}.${theme}.webp`];
 }
 
 export const PIECES: readonly Piece[] = LIBRARY_META.filter((lib) => (LIBRARIES as readonly string[]).includes(lib.key)).flatMap((lib) =>

@@ -16,7 +16,7 @@ import { lucide } from "./internal/icons";
  *   · when the space it docks in (its parent) is narrower than `breakpoint`, it becomes a full-width sheet over the page
  * `active`, `width`, `open` and `collapsed` are the element's own unless the matching tc-…-change listener calls
  * preventDefault(). tc-close is a request: the page takes the item out of `items`.
- * Standard: the header on the gray tray above a white card. Clean: one white panel, the tabs its first row.
+ * One white panel, the tabs its first row.
  *
  *   <tc-panel-dock active="draft" .items=${[{ id: "draft", title: "Report draft", kind: "Artifact" }]}>
  *     <article slot="draft">…</article>
@@ -447,29 +447,8 @@ export class TcPanelDock extends TcElement {
 
   static override css = /* css */ `
 [data-ui="pdk"] { --tc-pdk-w: 420px; --tc-pdk-rail: 48px; --tc-pdk-handle: 8px; --tc-pdk-tab-max: 200px; }
-/* Standard: the tabs on the gray tray above a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="pdk"] {
-  position: relative;
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
-  grid-template-columns: minmax(0, 1fr);
-  box-sizing: border-box;
-  flex: none;
-  width: var(--tc-pdk-w);
-  min-width: 0;
-  max-width: 100%;
-  height: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-sm);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one white panel, the tabs its first row */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="pdk"] {
+/* One white panel, the tabs its first row */
+[data-ui="pdk"] {
   position: relative;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
@@ -500,22 +479,18 @@ export class TcPanelDock extends TcElement {
 .ui-pdk__panel { grid-row: 1; display: grid; grid-template-rows: auto auto; min-width: 0; }
 [data-ui="pdk"][collapsed] .ui-pdk__panel { grid-row: 1 / -1; }
 [data-ui="pdk"] > .ui-pdk__content { grid-row: 2; min-height: 0; overflow: auto; padding: var(--tc-space-4); color: var(--tc-text-primary); }
-:where([data-look="standard"], [data-look="standard"] *) > .ui-pdk__content { border-radius: 0 0 var(--tc-card-radius) var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 [data-ui="pdk"] > .ui-pdk__content:focus-visible { outline: var(--tc-focus-outline); outline-offset: calc(var(--tc-focus-ring-width) * -1); }
 [data-ui="pdk"] > .ui-pdk__content[hidden] { display: none; }
 .ui-pdk__head { display: flex; align-items: center; gap: var(--tc-space-1); min-width: 0; padding: var(--tc-space-1); }
-:where([data-look="standard"], [data-look="standard"] *) .ui-pdk__head { padding: 0 0 var(--tc-space-1); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-pdk__head { border-bottom: 1px solid var(--tc-divider); }
+.ui-pdk__head { border-bottom: 1px solid var(--tc-divider); }
 .ui-pdk__head-title { flex: 1 1 0; padding: 0 var(--tc-space-2); color: var(--tc-text-primary); font-weight: var(--tc-font-weight-medium); }
 .ui-pdk__body:empty { display: none; }
-:where([data-look="standard"], [data-look="standard"] *) .ui-pdk__body { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-pdk__empty { margin: 0; padding: var(--tc-space-6) var(--tc-space-4); color: var(--tc-text-muted); text-align: center; }
 .ui-pdk__tabs { display: flex; flex: 1 1 0; gap: var(--tc-space-0-5); min-width: 0; overflow-x: auto; scrollbar-width: none; }
 .ui-pdk__tabs::-webkit-scrollbar { display: none; }
 .ui-pdk__tab { display: flex; flex: 0 1 auto; align-items: center; min-width: 0; max-width: var(--tc-pdk-tab-max); border-radius: var(--tc-radius-md); }
 .ui-pdk__tab:hover { background: var(--tc-fill-hover); }
-:where([data-look="standard"], [data-look="standard"] *) .ui-pdk__tab[data-selected] { background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-pdk__tab[data-selected] { background: var(--tc-fill-selected); color: var(--tc-text-primary); }
+.ui-pdk__tab[data-selected] { background: var(--tc-fill-selected); color: var(--tc-text-primary); }
 .ui-pdk__tab-btn { display: flex; align-items: center; gap: var(--tc-space-1-5); min-width: 0; height: var(--tc-control-h-sm); padding: 0 var(--tc-space-1) 0 var(--tc-space-2); border-radius: var(--tc-radius-md); }
 .ui-pdk__tab-btn svg { color: var(--tc-icon-muted); }
 .ui-pdk__tab-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

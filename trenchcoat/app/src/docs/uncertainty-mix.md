@@ -33,11 +33,9 @@ hides it from the reading too.
 4. **Reading** `.ui-umix__reading` – what to do, led by the largest kind and the heaviest part
 5. **Chart** `.ui-umix__chart` – the same mix per part of the answer, with its table and legend
 
-## Looks
+## Appearance
 
-Standard puts the card's header on a gray tray above a white card, beside the chart's own tray. Clean is one white card
-with the header as its first row, and lighter weights for the shares. The kinds' colours are tokens by default:
-violet for missing information, blue for inherent uncertainty and amber for model limits.
+One white card, with the header as its first row. The shares are set in light weights. The kinds' colours are tokens by default: violet for missing information, blue for inherent uncertainty and amber for model limits.
 
 ## Keyboard
 

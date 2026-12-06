@@ -62,14 +62,6 @@
      "readonly": false
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -98,32 +90,19 @@
    "cssProperties": [
     {
      "name": "--tc-run-compare-strike",
-     "value": "light-dark(rgba(229, 72, 77, 0.6), rgba(255, 120, 120, 0.7))",
-     "looks": [
-      "both",
-      "clean"
-     ]
+     "value": "light-dark(rgba(229, 72, 77, 0.6), rgba(255, 120, 120, 0.7))"
     },
     {
      "name": "--tc-run-compare-del-hot",
-     "value": "light-dark(rgba(220, 60, 60, 0.2), rgba(240, 90, 90, 0.28))",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(rgba(220, 60, 60, 0.2), rgba(240, 90, 90, 0.28))"
     },
     {
      "name": "--tc-run-compare-ins-hot",
-     "value": "light-dark(rgba(34, 160, 90, 0.22), rgba(60, 200, 120, 0.28))",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(rgba(34, 160, 90, 0.22), rgba(60, 200, 120, 0.28))"
     },
     {
      "name": "--tc-run-compare-blink",
-     "value": "1100ms",
-     "looks": [
-      "both"
-     ]
+     "value": "1100ms"
     }
    ],
    "tokens": [
@@ -553,7 +532,7 @@
   "windowed": false
  },
  "size": {
-  "min": 82711,
-  "gzip": 20913
+  "min": 67935,
+  "gzip": 18952
  }
 }

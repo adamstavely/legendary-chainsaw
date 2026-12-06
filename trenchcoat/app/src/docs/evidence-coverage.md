@@ -34,11 +34,10 @@ request; the component shows it pending, sent, or failed with Retry.
 4. **Status** `.ui-evc__state` – Current, Stale with its age, or No coverage
 5. **Request coverage** `.ui-evc__act` – the request, or where it stands
 
-## Looks
+## Appearance
 
-Standard puts the header and count on the gray tray above a white card holding the summary and rows. Clean is one
-white card with the header as its first row and slightly thinner glyphs. The inline shape has no card in either
-look: a summary line with a Sources button, and a sunken panel for the rows.
+One white card with the header as its first row and slightly thinner glyphs. The inline shape has no card: a summary
+line with a Sources button, and a sunken panel for the rows.
 
 ## Keyboard
 

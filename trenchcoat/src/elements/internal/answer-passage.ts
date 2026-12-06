@@ -1,6 +1,5 @@
 import { html, nothing, svg, type ReactiveController, type ReactiveControllerHost } from "lit";
 import { keyed } from "lit/directives/keyed.js";
-import type { Look } from "./look";
 import { ModalController } from "./modal";
 import { safeUrl } from "./safe-url";
 
@@ -68,17 +67,9 @@ const domain = (url?: string) => {
   }
 };
 
-/* ---------- Icons – Standard: 10–12px with 1.4px lines; Clean: 16px, thin 1.1px lines with round caps ---------- */
+/* ---------- Icons: 16px, thin 1.1px lines with round caps ---------- */
 
-const stroke = (d: string, w = 1.4) => svg`<path d=${d} stroke="currentColor" stroke-width=${w} stroke-linecap="round" stroke-linejoin="round"></path>`;
-const standardIcons = {
-  close: html`<svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">${stroke("m2.5 2.5 5 5m0-5-5 5")}</svg>`,
-  out: html`<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">${stroke("M4.5 3h4.5v4.5M8.8 3.2 3 9")}</svg>`,
-  copy: html`<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">${svg`<rect x="4.2" y="4.2" width="5.8" height="5.8" rx="1.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></rect>`}${stroke("M7.8 2.6A1.2 1.2 0 0 0 6.6 2H3.2A1.2 1.2 0 0 0 2 3.2v3.4a1.2 1.2 0 0 0 .6 1")}</svg>`,
-  done: html`<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">${stroke("m2.6 6.3 2.2 2.2 4.6-5", 1.6)}</svg>`,
-  arrow: html`<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">${stroke("M2.5 6h7M6.5 3l3 3-3 3")}</svg>`,
-};
-const cleanIcons = {
+const passageIcons = {
   close: "M4.75 4.75l6.5 6.5m0-6.5-6.5 6.5",
   out: "M6.5 4.5h5v5M11.25 4.75 4.5 11.5",
   copy: "M6.75 5.5h5c.69 0 1.25.56 1.25 1.25v5c0 .69-.56 1.25-1.25 1.25h-5c-.69 0-1.25-.56-1.25-1.25v-5c0-.69.56-1.25 1.25-1.25ZM10.5 3.5A1.25 1.25 0 0 0 9.25 3h-5C3.56 3 3 3.56 3 4.25v5c0 .54.34 1 .82 1.17",
@@ -86,19 +77,18 @@ const cleanIcons = {
   arrow: "M3.5 8h9M8.75 4.25 12.5 8l-3.75 3.75",
 };
 /** The passage's icons: close, out (Open source), copy, done and arrow */
-export const passageIcon = (name: keyof typeof cleanIcons, look: Look) =>
-  look === "clean" ? html`<svg viewBox="0 0 16 16" class="ui-ans__pv-icon" aria-hidden="true">${svg`<path d=${cleanIcons[name]}></path>`}</svg>` : standardIcons[name];
+export const passageIcon = (name: keyof typeof passageIcons) =>
+  html`<svg viewBox="0 0 16 16" class="ui-ans__pv-icon" aria-hidden="true">${svg`<path d=${passageIcons[name]}></path>`}</svg>`;
 
-/* The source viewer's icons, after Lucide (ISC): file-text, chevron-up, chevron-down, x – drawn on its 24px grid at 12px (Standard) or 16px (Clean) */
+/* The source viewer's icons, after Lucide (ISC): file-text, chevron-up, chevron-down, x – drawn on its 24px grid at 16px */
 const lucide = {
   doc: ["M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z", "M14 2v4a2 2 0 0 0 2 2h4", "M10 9H8", "M16 13H8", "M16 17H8"],
   up: ["m18 15-6-6-6 6"],
   down: ["m6 9 6 6 6-6"],
   x: ["M18 6 6 18", "m6 6 12 12"],
 };
-const licon = (name: keyof typeof lucide, look: Look) => {
-  const clean = look === "clean";
-  return html`<svg class="ui-ans__licon" width=${clean ? 16 : 12} height=${clean ? 16 : 12} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=${clean ? 1.6 : 2.4} stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${lucide[name].map((d) => svg`<path d=${d}></path>`)}</svg>`;
+const licon = (name: keyof typeof lucide) => {
+  return html`<svg class="ui-ans__licon" width=${16} height=${16} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=${1.6} stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${lucide[name].map((d) => svg`<path d=${d}></path>`)}</svg>`;
 };
 
 const favicon = (s: PassageSource) => (s.icon ? html`<span class="ui-ans__favicon" aria-hidden="true">${s.icon.cloneNode(true)}</span>` : nothing);
@@ -106,7 +96,6 @@ const favicon = (s: PassageSource) => (s.icon ? html`<span class="ui-ans__favico
 /** The quoted passage that unfolds in place: the source, its quote with the backing words marked, and its buttons */
 export function passagePreview(o: {
   source: PassageSource;
-  look: Look;
   number: number;
   /** The answer's sentences that cite the source – their words are marked when the source names no `highlight` */
   answer: string;
@@ -118,16 +107,15 @@ export function passagePreview(o: {
   onView: () => void;
   onCopy: () => void;
 }) {
-  const { source, look } = o;
-  const clean = look === "clean";
+  const { source } = o;
   const link = safeUrl(source.url);
-  const openLabel = html`${clean ? passageIcon("out", look) : nothing}Open source${!clean ? passageIcon("out", look) : nothing}`;
+  const openLabel = html`${passageIcon("out")}Open source`;
   return html`<div class="ui-ans__pv">
     <div class="ui-ans__pv-head">
       ${favicon(source)}
       <span class="ui-ans__pv-meta"><span class="ui-ans__pv-domain">${domain(source.url) || source.site}</span>${source.date ? html`<span class="ui-ans__pv-date"><span class="ui-ans__dot"> · </span>${source.date}</span>` : nothing}</span>
       <span class="ui-ans__pv-num">${o.number}</span>
-      <button type="button" class="ui-ans__pv-close" data-focus-key="preview" aria-label="Close source" @click=${o.onClose}>${passageIcon("close", look)}</button>
+      <button type="button" class="ui-ans__pv-close" data-focus-key="preview" aria-label="Close source" @click=${o.onClose}>${passageIcon("close")}</button>
     </div>
     <div class="ui-ans__pv-title">${source.title}</div>
     ${source.quote ? html`<blockquote class="ui-ans__pv-quote">${marked(source.quote, source.highlight, o.answer)}</blockquote>` : nothing}
@@ -138,11 +126,11 @@ export function passagePreview(o: {
           ? html`<button type="button" class="ui-ans__pv-btn ui-ans__pv-btn--main" data-focus-key="preview" @click=${o.onOpen}>${openLabel}</button>`
           : nothing}
       ${o.canView
-        ? html`<button type="button" class="ui-ans__pv-btn ui-ans__pv-view" data-focus-key="preview" @click=${o.onView}><span class="ui-ans__pv-btn-icon">${licon("doc", look)}</span><span class="ui-ans__pv-btn-text">View in document</span></button>`
+        ? html`<button type="button" class="ui-ans__pv-btn ui-ans__pv-view" data-focus-key="preview" @click=${o.onView}><span class="ui-ans__pv-btn-icon">${licon("doc")}</span><span class="ui-ans__pv-btn-text">View in document</span></button>`
         : nothing}
       ${source.quote
         ? html`<button type="button" class="ui-ans__pv-btn" data-focus-key="preview" ?data-done=${o.copied} aria-label=${o.copied ? "Copied" : "Copy quote"} @click=${o.onCopy}>
-            ${keyed(o.copied ? "done" : "idle", html`<span class="ui-ans__pv-btn-icon">${passageIcon(o.copied ? "done" : "copy", look)}</span>`)}
+            ${keyed(o.copied ? "done" : "idle", html`<span class="ui-ans__pv-btn-icon">${passageIcon(o.copied ? "done" : "copy")}</span>`)}
             <span class="ui-ans__pv-btn-text">${o.copied ? "Copied" : "Copy quote"}</span>
           </button>`
         : nothing}
@@ -163,7 +151,7 @@ type ViewerOptions = {
 
 /**
  * The source viewer: a side sheet with a source's document scrolled to the cited passage. The host renders
- * `render(look)` (while `rendered`) and fires its own cancelable event before `open()`.
+ * `render()` (while `rendered`) and fires its own cancelable event before `open()`.
  */
 export class SourceViewer implements ReactiveController {
   /** The source whose passage the viewer shows (null: closed) */
@@ -353,7 +341,7 @@ export class SourceViewer implements ReactiveController {
       });
   }
 
-  render(look: Look) {
+  render() {
     const s = this.o.sources().find((x) => x.key === this.viewing) ?? null;
     const doc = this.doc;
     const list = this.passages();
@@ -379,17 +367,17 @@ export class SourceViewer implements ReactiveController {
                 <h2 class="ui-ans__vw-title" id=${titleId}>${s.title}</h2>
                 <span class="ui-ans__vw-meta"><span class="ui-ans__pv-domain">${domain(s.url) || s.site}</span>${s.date ? html`<span class="ui-ans__dot"> · </span>${s.date}` : nothing}</span>
               </div>
-              <button type="button" class="ui-ans__vw-close" aria-label="Close document" @click=${() => this.close()}>${licon("x", look)}</button>
+              <button type="button" class="ui-ans__vw-close" aria-label="Close document" @click=${() => this.close()}>${licon("x")}</button>
             </div>
             <div class="ui-ans__vw-card">
               <div class="ui-ans__vw-bar">
                 <span class="ui-ans__vw-count">${doc?.status !== "ready" ? "" : i < 0 ? "Passage not found" : `Passage ${i + 1} of ${list.length}`}</span>
-                <button type="button" class="ui-ans__vw-step" ?disabled=${i <= 0} @click=${() => this.step(-1)}>${licon("up", look)}<span class="ui-ans__vw-step-text">Previous<span class="ui-ans__sr"> passage</span></span></button>
-                <button type="button" class="ui-ans__vw-step" ?disabled=${i < 0 || i >= list.length - 1} @click=${() => this.step(1)}>${licon("down", look)}<span class="ui-ans__vw-step-text">Next<span class="ui-ans__sr"> passage</span></span></button>
+                <button type="button" class="ui-ans__vw-step" ?disabled=${i <= 0} @click=${() => this.step(-1)}>${licon("up")}<span class="ui-ans__vw-step-text">Previous<span class="ui-ans__sr"> passage</span></span></button>
+                <button type="button" class="ui-ans__vw-step" ?disabled=${i < 0 || i >= list.length - 1} @click=${() => this.step(1)}>${licon("down")}<span class="ui-ans__vw-step-text">Next<span class="ui-ans__sr"> passage</span></span></button>
                 ${link
-                  ? html`<a class="ui-ans__vw-open" href=${link} target="_blank" rel="noreferrer noopener" @click=${(e: Event) => this.o.onOpenSource(e, s.key)}>Open source${passageIcon("out", look)}</a>`
+                  ? html`<a class="ui-ans__vw-open" href=${link} target="_blank" rel="noreferrer noopener" @click=${(e: Event) => this.o.onOpenSource(e, s.key)}>Open source${passageIcon("out")}</a>`
                   : openHandled
-                    ? html`<button type="button" class="ui-ans__vw-open" @click=${(e: Event) => this.o.onOpenSource(e, s.key)}>Open source${passageIcon("out", look)}</button>`
+                    ? html`<button type="button" class="ui-ans__vw-open" @click=${(e: Event) => this.o.onOpenSource(e, s.key)}>Open source${passageIcon("out")}</button>`
                     : nothing}
               </div>
               <div class="ui-ans__vw-doc" tabindex="0" role="region" aria-label=${`${s.title} text`} aria-busy=${doc?.status === "loading" ? "true" : "false"}>
@@ -412,90 +400,72 @@ export class SourceViewer implements ReactiveController {
 
 /** The preview's and the viewer's CSS, adopted next to tc-ai-answer's own */
 export const answerPassageCss = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="ans"] {
-  /* the preview's well: a light grey on the card, lighter than the card in dark mode */
-  --tc-ai-answer-well: light-dark(#f4f4f5, #222225);
-}
 [data-ui="ans"] { --tc-ai-answer-viewer-w: 560px; }
 .ui-ans__dot { color: var(--tc-text-disabled); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ans__pv-icon { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
+.ui-ans__pv-icon { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
 /* "3 sources · 14 pages read" beside the label */
 .ui-ans__meta { min-width: 0; overflow: hidden; font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-regular); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); white-space: nowrap; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
 .ui-ans__meta::before { content: "· "; }
-/* The last row's action: Standard's ghost button, Clean's secondary */
+/* The last row's action: the ghost button */
 .ui-ans__cta { gap: var(--tc-space-1); height: var(--tc-control-h-sm); padding: 0 var(--tc-space-1-5) 0 var(--tc-space-2); border-radius: var(--tc-control-radius-sm); font-size: var(--tc-control-font-size); font-weight: var(--tc-control-font-weight); color: var(--tc-action-ghost-fg); white-space: nowrap; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-ans__cta:hover { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ans__cta { height: var(--tc-control-h-md); padding: 0 var(--tc-space-2) 0 var(--tc-control-px-md); border-radius: var(--tc-control-radius-md); background: var(--tc-action-secondary-bg); box-shadow: var(--tc-action-secondary-shadow); color: var(--tc-action-secondary-fg); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ans__cta:hover { background: var(--tc-action-secondary-bg); box-shadow: var(--tc-action-secondary-shadow-hover); }
+.ui-ans__cta { height: var(--tc-control-h-md); padding: 0 var(--tc-space-2) 0 var(--tc-control-px-md); border-radius: var(--tc-control-radius-md); background: var(--tc-action-secondary-bg); box-shadow: var(--tc-action-secondary-shadow); color: var(--tc-action-secondary-fg); }
+.ui-ans__cta:hover { background: var(--tc-action-secondary-bg); box-shadow: var(--tc-action-secondary-shadow-hover); }
 .ui-ans__cta :is(svg, .ui-ans__pv-icon) { transition: transform var(--tc-duration-base) var(--tc-ease-move); }
 .ui-ans__cta:hover :is(svg, .ui-ans__pv-icon) { transform: translateX(2px); }
 /* ----- Preview: unfolds in place under the answer, nothing travels ----- */
 .ui-ans__pv-fold { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows var(--tc-duration-slower) var(--tc-ease-move), opacity var(--tc-duration-base) var(--tc-ease-standard); }
 .ui-ans__pv-fold[data-open] { grid-template-rows: 1fr; opacity: 1; transition: grid-template-rows var(--tc-duration-slower) var(--tc-ease-move), opacity var(--tc-duration-slow) var(--tc-ease-standard) var(--tc-duration-instant); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ans__pv-clip { min-height: 0; overflow: hidden; }
 /* A few pixels of room so the preview's shadow isn't cut off */
-:where([data-look="clean"], [data-look="clean"] *).ui-ans__pv-clip { min-height: 0; overflow: hidden; margin: 0 -4px -4px; padding: 0 var(--tc-space-1) var(--tc-space-1); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ans__pv { margin-top: var(--tc-space-3); padding: var(--tc-space-2-5) var(--tc-space-3) var(--tc-space-3); border-radius: var(--tc-radius-xl); background: var(--tc-ai-answer-well); animation: ui-ans-pv-in var(--tc-duration-slow) var(--tc-ease-standard) both; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ans__pv { margin-top: var(--tc-space-3); padding: var(--tc-space-2-5) var(--tc-space-3) var(--tc-space-3); border-radius: var(--tc-radius-md); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); animation: ui-ans-pv-in var(--tc-duration-slow) var(--tc-ease-standard) both; }
-:where([data-look="standard"], [data-look="standard"] *).ui-ans__pv-head { display: flex; align-items: center; gap: var(--tc-space-2); height: 22px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ans__pv-head { display: flex; align-items: center; gap: var(--tc-space-2); height: 24px; }
+.ui-ans__pv-clip { min-height: 0; overflow: hidden; margin: 0 -4px -4px; padding: 0 var(--tc-space-1) var(--tc-space-1); }
+.ui-ans__pv { margin-top: var(--tc-space-3); padding: var(--tc-space-2-5) var(--tc-space-3) var(--tc-space-3); border-radius: var(--tc-radius-md); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); animation: ui-ans-pv-in var(--tc-duration-slow) var(--tc-ease-standard) both; }
+.ui-ans__pv-head { display: flex; align-items: center; gap: var(--tc-space-2); height: 24px; }
 .ui-ans__pv-meta { flex: 1; min-width: 0; overflow: hidden; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); white-space: nowrap; text-overflow: ellipsis; }
 .ui-ans__pv-domain { color: var(--tc-text-secondary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ans__pv-num { display: grid; flex: none; place-items: center; min-width: 18px; height: 18px; padding: 0 var(--tc-space-1); border-radius: var(--tc-radius-xs); background: var(--tc-surface-raised); box-shadow: inset 0 0 0 1px var(--tc-border-default); font-size: var(--tc-font-size-2xs); font-weight: var(--tc-font-weight-semibold); color: var(--tc-text-secondary); font-variant-numeric: tabular-nums; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ans__pv-num { display: grid; flex: none; place-items: center; min-width: 16px; height: 16px; padding: 0 var(--tc-space-1); border-radius: var(--tc-radius-xs); background: var(--tc-fill-default); font-size: var(--tc-font-size-2xs); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-tight); color: var(--tc-text-secondary); font-variant-numeric: tabular-nums; }
-:where([data-look="standard"], [data-look="standard"] *).ui-ans__pv-close { display: grid; flex: none; place-items: center; width: 24px; height: 24px; margin-right: -5px; border-radius: var(--tc-radius-sm); color: var(--tc-text-muted); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ans__pv-close:hover { background: var(--tc-fill-default); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ans__pv-close { display: grid; flex: none; place-items: center; width: 24px; height: 24px; margin-right: -6px; border-radius: var(--tc-radius-sm); color: var(--tc-icon-muted); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ans__pv-close:hover { background: var(--tc-fill-subtle); color: var(--tc-text-primary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ans__pv-title { display: -webkit-box; margin-top: var(--tc-space-1-5); overflow: hidden; font-size: var(--tc-font-size-md); font-weight: var(--tc-font-weight-semibold); line-height: var(--tc-line-height-normal); color: var(--tc-text-primary); -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ans__pv-title { display: -webkit-box; margin-top: var(--tc-space-1-5); overflow: hidden; font-size: var(--tc-font-size-md); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-normal); color: var(--tc-text-strong); -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.ui-ans__pv-num { display: grid; flex: none; place-items: center; min-width: 16px; height: 16px; padding: 0 var(--tc-space-1); border-radius: var(--tc-radius-xs); background: var(--tc-fill-default); font-size: var(--tc-font-size-2xs); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-tight); color: var(--tc-text-secondary); font-variant-numeric: tabular-nums; }
+.ui-ans__pv-close { display: grid; flex: none; place-items: center; width: 24px; height: 24px; margin-right: -6px; border-radius: var(--tc-radius-sm); color: var(--tc-icon-muted); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }
+.ui-ans__pv-close:hover { background: var(--tc-fill-subtle); color: var(--tc-text-primary); }
+.ui-ans__pv-title { display: -webkit-box; margin-top: var(--tc-space-1-5); overflow: hidden; font-size: var(--tc-font-size-md); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-normal); color: var(--tc-text-strong); -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .ui-ans__pv-quote { margin: var(--tc-space-2) 0 0; padding: 0 0 0 var(--tc-space-2-5); border-left: 2px solid var(--tc-border-default); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-normal); color: var(--tc-text-secondary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ans__pv-quote { border-left-color: var(--tc-fill-default); }
+.ui-ans__pv-quote { border-left-color: var(--tc-fill-default); }
 .ui-ans__pv-quote mark { margin: 0 -1px; padding: 1px 1px; border-radius: var(--tc-radius-2xs); background: var(--tc-accent-highlight); color: var(--tc-text-primary); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-:where([data-look="standard"], [data-look="standard"] *).ui-ans__pv-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-1-5); margin-top: var(--tc-space-3); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ans__pv-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-2); margin-top: var(--tc-space-3); }
-/* Copy quote and View in document: the library's ghost button; Open source: its secondary button */
-:where([data-look="standard"], [data-look="standard"] *).ui-ans__pv-btn { display: inline-flex; align-items: center; gap: var(--tc-space-1); height: var(--tc-control-h-sm); padding: 0 var(--tc-space-2); border-radius: var(--tc-control-radius-sm); font-size: var(--tc-control-font-size); font-weight: var(--tc-control-font-weight); color: var(--tc-action-ghost-fg); text-decoration: none; white-space: nowrap; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ans__pv-btn:hover { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ans__pv-btn--main { padding: 0 var(--tc-space-2) 0 var(--tc-space-2-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ans__pv-btn { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); height: var(--tc-control-h-md); padding: 0 var(--tc-space-2-5) 0 var(--tc-space-2); border-radius: var(--tc-control-radius-md); font-size: var(--tc-control-font-size); font-weight: var(--tc-control-font-weight); line-height: var(--tc-line-height-normal); color: var(--tc-action-ghost-fg); text-decoration: none; white-space: nowrap; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ans__pv-btn .ui-ans__pv-icon { color: var(--tc-icon-muted); transition: color var(--tc-duration-fast) var(--tc-ease-standard), transform var(--tc-duration-base) var(--tc-ease-move); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ans__pv-btn:hover { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ans__pv-btn:hover .ui-ans__pv-icon { color: var(--tc-text-primary); }
+.ui-ans__pv-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-2); margin-top: var(--tc-space-3); }
+.ui-ans__pv-btn { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); height: var(--tc-control-h-md); padding: 0 var(--tc-space-2-5) 0 var(--tc-space-2); border-radius: var(--tc-control-radius-md); font-size: var(--tc-control-font-size); font-weight: var(--tc-control-font-weight); line-height: var(--tc-line-height-normal); color: var(--tc-action-ghost-fg); text-decoration: none; white-space: nowrap; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard); }
+.ui-ans__pv-btn .ui-ans__pv-icon { color: var(--tc-icon-muted); transition: color var(--tc-duration-fast) var(--tc-ease-standard), transform var(--tc-duration-base) var(--tc-ease-move); }
+.ui-ans__pv-btn:hover { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary); }
+.ui-ans__pv-btn:hover .ui-ans__pv-icon { color: var(--tc-text-primary); }
 [data-ui="ans"] .ui-ans__pv-btn--main { background: var(--tc-action-secondary-bg); box-shadow: var(--tc-action-secondary-shadow); color: var(--tc-action-secondary-fg); }
 [data-ui="ans"] .ui-ans__pv-btn--main:hover { background: var(--tc-action-secondary-bg); box-shadow: var(--tc-action-secondary-shadow-hover); color: var(--tc-action-secondary-fg); }
 .ui-ans__pv-btn--main :is(svg, .ui-ans__pv-icon) { transition: transform var(--tc-duration-base) var(--tc-ease-move), color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-ans__pv-btn--main:hover :is(svg, .ui-ans__pv-icon) { transform: translate(1px, -1px); }
 .ui-ans__pv-btn[data-done],
-:where([data-look="clean"], [data-look="clean"] *).ui-ans__pv-btn[data-done] .ui-ans__pv-icon { color: var(--tc-status-success-fg); }
+.ui-ans__pv-btn[data-done] .ui-ans__pv-icon { color: var(--tc-status-success-fg); }
 .ui-ans__pv-btn-icon { display: grid; place-items: center; width: 12px; height: 12px; animation: ui-ans-pv-in var(--tc-duration-moderate) var(--tc-ease-standard) both; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ans__pv-btn-icon { width: 16px; height: 16px; }
+.ui-ans__pv-btn-icon { width: 16px; height: 16px; }
 /* ----- The source viewer: a side sheet over the page ----- */
 .ui-ans__viewer { box-sizing: border-box; width: min(var(--tc-ai-answer-viewer-w), 100vw); height: 100dvh; max-width: none; max-height: none; margin: 0 0 0 auto; padding: 0; overflow: hidden; border: 0; color: var(--tc-text-primary); font-family: var(--tc-font-sans); font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-normal); text-align: left; -webkit-font-smoothing: antialiased; }
 .ui-ans__viewer:not([open]) { display: none; }
 .ui-ans__viewer::backdrop { background: var(--tc-scrim); }
 .ui-ans__viewer[open] { animation: ui-ans-sheet-in var(--tc-duration-moderate) var(--tc-ease-move) both; }
-:where([data-look="standard"], [data-look="standard"] *).ui-ans__viewer { padding: var(--tc-tray-inset); background: var(--tc-surface-tray); box-shadow: var(--tc-shadow-overlay); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ans__viewer { background: var(--tc-surface-overlay); box-shadow: var(--tc-shadow-overlay); font-weight: var(--tc-font-weight-regular); }
+.ui-ans__viewer { background: var(--tc-surface-overlay); box-shadow: var(--tc-shadow-overlay); font-weight: var(--tc-font-weight-regular); }
 .ui-ans__vw-panel { display: flex; flex-direction: column; height: 100%; min-height: 0; }
 .ui-ans__vw-head { display: flex; align-items: center; gap: var(--tc-space-2-5); padding: var(--tc-space-3) var(--tc-space-2) var(--tc-space-3) var(--tc-space-4); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ans__vw-head { padding: var(--tc-space-4) var(--tc-space-3) var(--tc-space-3) var(--tc-space-5); border-bottom: var(--tc-hairline) solid var(--tc-divider); }
+.ui-ans__vw-head { padding: var(--tc-space-4) var(--tc-space-3) var(--tc-space-3) var(--tc-space-5); border-bottom: var(--tc-hairline) solid var(--tc-divider); }
 .ui-ans__vw-titles { display: flex; flex: 1; flex-direction: column; min-width: 0; }
 .ui-ans__vw-title { margin: 0; overflow: hidden; font-size: var(--tc-font-size-md); font-weight: var(--tc-font-weight-semibold); line-height: var(--tc-line-height-tight); color: var(--tc-text-primary); white-space: nowrap; text-overflow: ellipsis; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ans__vw-title { font-weight: var(--tc-font-weight-medium); color: var(--tc-text-strong); }
+.ui-ans__vw-title { font-weight: var(--tc-font-weight-medium); color: var(--tc-text-strong); }
 .ui-ans__vw-meta { overflow: hidden; font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); white-space: nowrap; text-overflow: ellipsis; }
 .ui-ans__vw-close { display: grid; flex: none; place-items: center; width: var(--tc-control-h-md); height: var(--tc-control-h-md); border-radius: var(--tc-control-radius-md); color: var(--tc-text-muted); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-ans__vw-close:hover { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary); }
 .ui-ans__vw-card { display: flex; flex: 1; flex-direction: column; min-height: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-ans__vw-card { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); overflow: hidden; }
 .ui-ans__vw-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-1); padding: var(--tc-space-2) var(--tc-space-3) var(--tc-space-2) var(--tc-space-4); border-bottom: var(--tc-hairline) solid var(--tc-divider); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ans__vw-bar { padding: var(--tc-space-2) var(--tc-space-3) var(--tc-space-2) var(--tc-space-5); }
+.ui-ans__vw-bar { padding: var(--tc-space-2) var(--tc-space-3) var(--tc-space-2) var(--tc-space-5); }
 .ui-ans__vw-count { flex: 1; min-width: 0; font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); font-variant-numeric: tabular-nums; }
 :is(.ui-ans__vw-step, .ui-ans__vw-open) { display: inline-flex; align-items: center; gap: var(--tc-space-1); height: var(--tc-control-h-sm); padding: 0 var(--tc-space-2); border-radius: var(--tc-control-radius-sm); font-size: var(--tc-control-font-size); font-weight: var(--tc-control-font-weight); color: var(--tc-action-ghost-fg); text-decoration: none; white-space: nowrap; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }
 :is(.ui-ans__vw-step, .ui-ans__vw-open):hover:not(:disabled) { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary); }
 .ui-ans__vw-step:disabled { color: var(--tc-text-disabled); cursor: default; }
 .ui-ans__vw-doc { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--tc-space-4) var(--tc-space-4) var(--tc-space-6); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ans__vw-doc { padding: var(--tc-space-4) var(--tc-space-5) var(--tc-space-6); }
+.ui-ans__vw-doc { padding: var(--tc-space-4) var(--tc-space-5) var(--tc-space-6); }
 .ui-ans__vw-doc:focus-visible { outline: var(--tc-focus-outline); outline-offset: calc(-1 * var(--tc-focus-ring-width)); }
 .ui-ans__vw-p { margin: 0; font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-relaxed); color: var(--tc-text-secondary); white-space: pre-line; }
 .ui-ans__vw-p + .ui-ans__vw-p { margin-top: var(--tc-space-3); }

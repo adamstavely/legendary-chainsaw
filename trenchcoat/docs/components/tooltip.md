@@ -9,7 +9,7 @@
 Keyboard, pointer and touch help text
 
 - **Element:** `<tc-tooltip>`
-- **Size:** 8.0 KB gzip · 28.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.6 KB gzip · 26.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -133,7 +133,6 @@ export class TooltipExample {
 | `skipDelay` | `skip-delay` | `number` | `300` | Milliseconds after a tooltip in the group closes during which the next opens with no delay |
 | `group` | `group` | `string` | `""` | Tooltips with the same group share a warm-up and show one at a time; unset, every ungrouped tooltip is one group |
 | `isOpen` | – | `boolean` | – | Whether the text is showing |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 ## Frameworks
 
@@ -195,11 +194,11 @@ The trigger can also be activated by touch, which opens it at once.
 
 ### Screen readers
 
-Visible labels name native controls. Form panels group their controls under a heading and announce action results through a status region. Standard and Clean use the same semantics.
+Visible labels name native controls. Form panels group their controls under a heading and announce action results through a status region.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -242,16 +241,15 @@ Visible labels name native controls. Form panels group their controls under a he
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This component alone** | 5.4 KB | 2.5 KB |
-| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/settings` · Shared Trenchcoat code | 14.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| Lit · the library every element is built on, the parts it uses | 15.4 KB | – |
+| `internal/settings` · Shared Trenchcoat code | 14.4 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **28.3 KB** | **8.0 KB** |
-| With Lit – the first component on a page | 48.0 KB | 14.3 KB |
+| **Added to a page that already has Lit** | **26.8 KB** | **7.6 KB** |
+| With Lit – the first component on a page | 43.0 KB | 13.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -259,9 +257,9 @@ Visible labels name native controls. Form panels group their controls under a he
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.2 ms** | the gallery demo's data, 3 DOM nodes – to layout, median of 7 |
+| First render | **0.5 ms** | the gallery demo's data, 3 DOM nodes – to layout, median of 7 |
 | Typical update | **0.1 ms** | re-render with the same data |
-| First on the page | 8.8 ms | default properties; includes adding its CSS to the document |
+| First on the page | 14 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

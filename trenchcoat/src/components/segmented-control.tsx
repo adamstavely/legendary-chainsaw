@@ -23,12 +23,10 @@ import { useRootRef } from "../internal/use-root-ref";
  * If it doesn't fit (phones), it scrolls sideways with soft edges and keeps the active option in view.
  * The styles are injected below, so no extra files are needed.
  *
- * Two looks, picked with the `look` prop (Standard by default). Clean adds the "buttons" variant – its default: separate quiet chips with a
- * hairline, the active one filled light gray; its "tray" is a compact light-gray track. The indicator slide is
- * shorter and crisper, and labels keep one weight (only the color changes), so there is no semibold copy.
+ * The default "buttons" variant shows separate quiet chips with a hairline, the active one filled light gray; "tray" is
+ * a compact light-gray track. The indicator slide is short and crisp, and labels keep one weight (only the color
+ * changes), so nothing shifts.
  */
-export type Look = "standard" | "clean";
-const DEFAULT_LOOK: Look = "standard";
 const ROOT_CLASS = "ui-seg";
 
 export type SegmentOption<T extends string = string> = {
@@ -55,8 +53,7 @@ type SegmentedControlOwnProps<T extends string = string> = {
   onChange?: (value: T) => void;
   size?: "sm" | "md" | "lg";
   /** "tray" = gray track with a raised pill, "underline" = text tabs with a sliding line, "buttons" = separate chips,
-   *  the active one filled (Clean only – the Standard look shows it as "tray"). Defaults to "tray" in the Standard
-   *  look and "buttons" in the Clean look */
+   *  the active one filled. Defaults to "buttons" */
   variant?: "buttons" | "tray" | "underline";
   /** Fill the container with equal segments */
   fullWidth?: boolean;
@@ -71,8 +68,6 @@ type SegmentedControlOwnProps<T extends string = string> = {
   "aria-label"?: string;
   "aria-labelledby"?: string;
   className?: string;
-  /** Visual style: "standard" (the default) or "clean" */
-  look?: Look;
   ref?: Ref<HTMLDivElement>;
 };
 
@@ -102,7 +97,6 @@ type PillLayout = {
   variant: string;
   fullWidth: boolean;
   size: string;
-  clean: boolean;
   /** Options are observed one by one, so a changed set of options (not just a changed count) observes the new ones */
   optionKey: string;
   current: unknown;
@@ -114,7 +108,7 @@ type PillLayout = {
  * to a new value; measured on mount and when an option, a label, the container or the font changes (ResizeObserver),
  * never on every render
  */
-function usePillLayout({ root, scroller, track, pill, variant, fullWidth, size, clean, optionKey, current, activeIndex }: PillLayout) {
+function usePillLayout({ root, scroller, track, pill, variant, fullWidth, size, optionKey, current, activeIndex }: PillLayout) {
   const gliding = useRef(false);
   const glideTimer = useRef(0);
   const placed = useRef<unknown>(undefined);
@@ -217,7 +211,7 @@ function usePillLayout({ root, scroller, track, pill, variant, fullWidth, size, 
     if (!first) {
       gliding.current = true;
       clearTimeout(glideTimer.current);
-      glideTimer.current = window.setTimeout(() => (gliding.current = false), clean ? 240 : 440);
+      glideTimer.current = window.setTimeout(() => (gliding.current = false), 240);
     }
     place(!first);
     reveal(!first);
@@ -306,9 +300,9 @@ function useDragSelect<T extends string>(
   return { onPointerDown, onPointerMove, onPointerUp, endPress };
 }
 
-type ButtonProps<T extends string> = { option: SegmentOption<T>; active: boolean; tabbable: boolean; isTabs: boolean; clean: boolean; disabled: boolean; onSelect: (v: T) => void };
+type ButtonProps<T extends string> = { option: SegmentOption<T>; active: boolean; tabbable: boolean; isTabs: boolean; disabled: boolean; onSelect: (v: T) => void };
 
-function SegmentButton<T extends string>({ option: o, active, tabbable, isTabs, clean, disabled, onSelect }: ButtonProps<T>) {
+function SegmentButton<T extends string>({ option: o, active, tabbable, isTabs, disabled, onSelect }: ButtonProps<T>) {
   return (
     <button
       type="button"
@@ -326,18 +320,9 @@ function SegmentButton<T extends string>({ option: o, active, tabbable, isTabs, 
     >
       <span className="ui-seg__content">
         {o.icon && <span className="ui-seg__icon">{o.icon}</span>}
-        {o.label != null && clean && (
-          // Clean: one weight for both states – only the color changes, so nothing shifts
+        {o.label != null && (
+          // One weight for both states – only the color changes, so nothing shifts
           <span className="ui-seg__label">{o.label}</span>
-        )}
-        {o.label != null && !clean && (
-          // The semibold copy reserves the width; the two crossfade, so nothing shifts
-          <span className="ui-seg__label">
-            <span className="ui-seg__text">{o.label}</span>
-            <span className="ui-seg__text ui-seg__text-bold" aria-hidden="true">
-              {o.label}
-            </span>
-          </span>
         )}
         {o.count != null && (
           <span key={String(o.count)} className="ui-seg__count">
@@ -365,13 +350,10 @@ export function SegmentedControl<T extends string = string>({
   "aria-label": ariaLabel,
   "aria-labelledby": ariaLabelledby,
   className,
-  look,
   ref,
   ...rest
 }: SegmentedControlProps<T>) {
-  const resolvedLook = look ?? DEFAULT_LOOK;
-  const clean = resolvedLook === "clean";
-  const variant = variantProp === "buttons" && !clean ? "tray" : (variantProp ?? (clean ? "buttons" : "tray"));
+  const variant = variantProp ?? "buttons";
   const [current, setCurrent] = useControllable<T | undefined>(
     value,
     defaultValue ?? options.find((o) => !o.disabled)?.value,
@@ -399,7 +381,7 @@ export function SegmentedControl<T extends string = string>({
     setCurrent(v);
   };
 
-  usePillLayout({ root, scroller, track, pill, variant, fullWidth, size, clean, optionKey: options.map((o) => o.value).join("\u0000"), current, activeIndex });
+  usePillLayout({ root, scroller, track, pill, variant, fullWidth, size, optionKey: options.map((o) => o.value).join("\u0000"), current, activeIndex });
 
   /* ---------- Keyboard ---------- */
 
@@ -432,7 +414,7 @@ export function SegmentedControl<T extends string = string>({
       {...rest}
       ref={setRoot}
       className={[ROOT_CLASS, className].filter(Boolean).join(" ")}
-      data-look={resolvedLook}
+      data-tc=""
       data-size={size}
       data-variant={variant}
       data-full={fullWidth || undefined}
@@ -461,7 +443,7 @@ export function SegmentedControl<T extends string = string>({
         >
           <span ref={pill} className="ui-seg__pill" aria-hidden="true" />
           {options.map((o, i) => (
-            <SegmentButton key={o.value} option={o} active={i === activeIndex} tabbable={i === tabbable} isTabs={isTabs} clean={clean} disabled={disabled} onSelect={select} />
+            <SegmentButton key={o.value} option={o} active={i === activeIndex} tabbable={i === tabbable} isTabs={isTabs} disabled={disabled} onSelect={select} />
           ))}
         </div>
       </div>
@@ -475,31 +457,7 @@ const css = /* css */ `
 @property --tc-segmented-control-min { syntax: "<length>"; inherits: true; initial-value: 0px; }
 @property --tc-segmented-control-fade-l { syntax: "<length>"; inherits: false; initial-value: 0px; }
 @property --tc-segmented-control-fade-r { syntax: "<length>"; inherits: false; initial-value: 0px; }
-:where([data-look="standard"], [data-look="standard"] *).ui-seg {
-  /* Size: md – the segmented pattern: track --tc-seg-*, options as tall as a control */
-  --tc-segmented-control-h: var(--tc-control-h-md);
-  --tc-segmented-control-px: var(--tc-control-px-md);
-  --tc-segmented-control-fs: var(--tc-font-size-md);
-  --tc-segmented-control-radius: var(--tc-seg-track-radius);
-  --tc-segmented-control-pad: var(--tc-seg-pad);
-  --tc-segmented-control-icon: 15px;
-  --tc-segmented-control-gap: 20px;
-  box-sizing: border-box;
-  display: inline-flex;
-  max-width: 100%;
-  min-width: 0;
-  vertical-align: middle;
-  border-radius: var(--tc-segmented-control-radius);
-  background: var(--tc-seg-track-bg);
-  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  font-size: var(--tc-segmented-control-fs);
-  line-height: var(--tc-line-height-none);
-  color: var(--tc-text-muted);
-  -webkit-font-smoothing: antialiased;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-seg[data-size="sm"] { --tc-segmented-control-h: 26px; --tc-segmented-control-px: var(--tc-control-px-sm); --tc-segmented-control-fs: var(--tc-font-size-sm); --tc-segmented-control-icon: 14px; --tc-segmented-control-gap: 16px; }
-:where([data-look="standard"], [data-look="standard"] *).ui-seg[data-size="lg"] { --tc-segmented-control-h: var(--tc-control-h-lg); --tc-segmented-control-px: var(--tc-control-px-lg); --tc-segmented-control-fs: var(--tc-font-size-lg); --tc-segmented-control-icon: 16px; --tc-segmented-control-gap: 24px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-seg {
+.ui-seg {
   /* Size: md – control-height chips */
   --tc-segmented-control-h: var(--tc-control-h-md);
   --tc-segmented-control-px: var(--tc-control-px-md);
@@ -522,31 +480,15 @@ const css = /* css */ `
   color: var(--tc-text-secondary);
   -webkit-font-smoothing: antialiased;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-seg[data-size="sm"] { --tc-segmented-control-h: var(--tc-control-h-sm); --tc-segmented-control-px: var(--tc-control-px-sm); --tc-segmented-control-fs: var(--tc-font-size-sm); --tc-segmented-control-lh: var(--tc-line-height-tight); --tc-segmented-control-icon: 14px; --tc-segmented-control-gap: 6px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-seg[data-size="lg"] { --tc-segmented-control-h: var(--tc-control-h-lg); --tc-segmented-control-px: var(--tc-control-px-lg); --tc-segmented-control-icon: 16px; --tc-segmented-control-gap: 8px; }
+.ui-seg[data-size="sm"] { --tc-segmented-control-h: var(--tc-control-h-sm); --tc-segmented-control-px: var(--tc-control-px-sm); --tc-segmented-control-fs: var(--tc-font-size-sm); --tc-segmented-control-lh: var(--tc-line-height-tight); --tc-segmented-control-icon: 14px; --tc-segmented-control-gap: 6px; }
+.ui-seg[data-size="lg"] { --tc-segmented-control-h: var(--tc-control-h-lg); --tc-segmented-control-px: var(--tc-control-px-lg); --tc-segmented-control-icon: 16px; --tc-segmented-control-gap: 8px; }
 .ui-seg[data-full] { display: flex; width: 100%; }
 .ui-seg[data-disabled] { opacity: 0.5; pointer-events: none; }
 .ui-seg *, .ui-seg *::before, .ui-seg *::after { box-sizing: border-box; }
-:where([data-look="standard"], [data-look="standard"] *):where(.ui-seg) button { margin: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
-:where([data-look="clean"], [data-look="clean"] *):where(.ui-seg) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+:where(.ui-seg) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
 :where(.ui-seg) svg { display: block; flex: none; }
 /* Scrolls sideways only when it doesn't fit; the padding keeps focus rings from being cut off */
-:where([data-look="standard"], [data-look="standard"] *).ui-seg__scroller {
-  position: relative;
-  flex: 1;
-  min-width: 0;
-  overflow-x: auto;
-  overflow-y: hidden;
-  padding: var(--tc-segmented-control-pad);
-  border-radius: inherit;
-  overscroll-behavior-x: contain;
-  scrollbar-width: none;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--tc-segmented-control-fade-l), #000 calc(100% - var(--tc-segmented-control-fade-r)), transparent);
-  mask-image: linear-gradient(to right, transparent, #000 var(--tc-segmented-control-fade-l), #000 calc(100% - var(--tc-segmented-control-fade-r)), transparent);
-  transition: --tc-segmented-control-fade-l var(--tc-duration-base) var(--tc-ease-standard), --tc-segmented-control-fade-r var(--tc-duration-base) var(--tc-ease-standard);
-}
-/* Scrolls sideways only when it doesn't fit; the padding keeps focus rings from being cut off */
-:where([data-look="clean"], [data-look="clean"] *).ui-seg__scroller {
+.ui-seg__scroller {
   position: relative;
   flex: 1;
   min-width: 0;
@@ -576,26 +518,9 @@ const css = /* css */ `
 .ui-seg[data-overflow] .ui-seg__track { touch-action: pan-x pan-y; }
 /* Equal segments, each as wide as the widest one needs */
 .ui-seg[data-full] .ui-seg__track { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(var(--tc-segmented-control-min), 1fr); }
-:where([data-look="standard"], [data-look="standard"] *).ui-seg[data-ready] .ui-seg__track { transition: --tc-segmented-control-min var(--tc-duration-slow) var(--tc-ease-move); }
+.ui-seg[data-ready] .ui-seg__track { transition: --tc-segmented-control-min var(--tc-duration-base) var(--tc-ease-move); }
 /* An option */
-:where([data-look="standard"], [data-look="standard"] *).ui-seg__opt {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  height: var(--tc-segmented-control-h);
-  padding: 0 var(--tc-segmented-control-px);
-  overflow: clip;
-  border-radius: calc(var(--tc-segmented-control-radius) - var(--tc-segmented-control-pad));
-  white-space: nowrap;
-  transition: color var(--tc-duration-base) var(--tc-ease-standard);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-seg[data-ready]:not([data-full]) .ui-seg__opt { transition: color var(--tc-duration-base) var(--tc-ease-standard), width var(--tc-duration-slow) var(--tc-ease-move); }
-:where([data-look="clean"], [data-look="clean"] *).ui-seg[data-ready] .ui-seg__track { transition: --tc-segmented-control-min var(--tc-duration-base) var(--tc-ease-move); }
-/* An option */
-:where([data-look="clean"], [data-look="clean"] *).ui-seg__opt {
+.ui-seg__opt {
   position: relative;
   z-index: 1;
   display: flex;
@@ -610,74 +535,20 @@ const css = /* css */ `
   /* Hover washes are short and crisp, in and out */
   transition: color var(--tc-duration-instant) var(--tc-ease-standard), background-color var(--tc-duration-instant) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-seg[data-ready]:not([data-full]) .ui-seg__opt { transition: color var(--tc-duration-instant) var(--tc-ease-standard), background-color var(--tc-duration-instant) var(--tc-ease-standard), width var(--tc-duration-base) var(--tc-ease-move); }
+.ui-seg[data-ready]:not([data-full]) .ui-seg__opt { transition: color var(--tc-duration-instant) var(--tc-ease-standard), background-color var(--tc-duration-instant) var(--tc-ease-standard), width var(--tc-duration-base) var(--tc-ease-move); }
 .ui-seg__opt[data-active] { color: var(--tc-text-primary); }
 .ui-seg__opt:disabled { opacity: 0.4; cursor: not-allowed; }
-:where([data-look="standard"], [data-look="standard"] *).ui-seg__opt:focus-visible { outline: var(--tc-focus-outline); outline-offset: 0; }
+.ui-seg__opt:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 @media (hover: hover) {
-:where([data-look="standard"], [data-look="standard"] *).ui-seg__opt:not([data-active]):not(:disabled):hover { color: var(--tc-text-secondary); }
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-seg__opt:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
-@media (hover: hover) {
-:where([data-look="clean"], [data-look="clean"] *).ui-seg__opt:not([data-active]):not(:disabled):hover { background-color: var(--tc-fill-subtle); }
+.ui-seg__opt:not([data-active]):not(:disabled):hover { background-color: var(--tc-fill-subtle); }
 }
 .ui-seg__content { display: inline-flex; flex: none; align-items: center; gap: var(--tc-space-1-5); }
-:where([data-look="standard"], [data-look="standard"] *).ui-seg__icon { display: grid; place-items: center; width: var(--tc-segmented-control-icon); height: var(--tc-segmented-control-icon); }
-:where([data-look="clean"], [data-look="clean"] *).ui-seg[data-size="sm"] .ui-seg__content { gap: var(--tc-space-1); }
-:where([data-look="clean"], [data-look="clean"] *).ui-seg__icon { display: grid; place-items: center; width: var(--tc-segmented-control-icon); height: var(--tc-segmented-control-icon); color: var(--tc-icon-muted); transition: color var(--tc-duration-instant) var(--tc-ease-standard); }
-:where([data-look="clean"], [data-look="clean"] *).ui-seg__opt[data-active] .ui-seg__icon { color: var(--tc-text-primary); }
+.ui-seg[data-size="sm"] .ui-seg__content { gap: var(--tc-space-1); }
+.ui-seg__icon { display: grid; place-items: center; width: var(--tc-segmented-control-icon); height: var(--tc-segmented-control-icon); color: var(--tc-icon-muted); transition: color var(--tc-duration-instant) var(--tc-ease-standard); }
+.ui-seg__opt[data-active] .ui-seg__icon { color: var(--tc-text-primary); }
 .ui-seg__icon svg { width: 100%; height: 100%; }
-/* Regular and semibold copies of the label crossfade */
-:where([data-look="standard"], [data-look="standard"] *).ui-seg__label { display: grid; justify-items: center; }
-:where([data-look="standard"], [data-look="standard"] *).ui-seg__text { grid-area: 1 / 1; font-weight: var(--tc-font-weight-medium); transition: opacity var(--tc-duration-base) var(--tc-ease-standard); }
-:where([data-look="standard"], [data-look="standard"] *).ui-seg__text-bold { font-weight: var(--tc-font-weight-strong); opacity: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-seg__opt[data-active] .ui-seg__text { opacity: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-seg__opt[data-active] .ui-seg__text-bold { opacity: 1; }
-:where([data-look="standard"], [data-look="standard"] *).ui-seg__count {
-  display: inline-grid;
-  place-items: center;
-  min-width: 18px;
-  height: 18px;
-  padding: 0 var(--tc-space-1);
-  border-radius: var(--tc-pill-radius);
-  background: var(--tc-fill-default);
-  font-size: var(--tc-pill-font-size);
-  font-weight: var(--tc-pill-font-weight);
-  font-variant-numeric: tabular-nums;
-  color: var(--tc-text-secondary);
-  animation: ui-seg-in var(--tc-duration-moderate) var(--tc-ease-move) both;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-seg[data-size="sm"] .ui-seg__count { min-width: 16px; height: 16px; padding: 0 var(--tc-space-1); font-size: var(--tc-font-size-2xs); }
-:where([data-look="standard"], [data-look="standard"] *).ui-seg__badge {
-  display: inline-flex;
-  align-items: center;
-  height: 18px;
-  padding: 0 var(--tc-space-1-5);
-  border-radius: var(--tc-pill-radius);
-  background: var(--tc-accent-subtle);
-  font-size: var(--tc-pill-font-size);
-  font-weight: var(--tc-pill-font-weight);
-  color: var(--tc-accent-text);
-}
-/* The indicator: left and right edges glide separately – the one facing the target leads, so it stretches and settles */
-:where([data-look="standard"], [data-look="standard"] *).ui-seg__pill {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  right: 100%;
-  z-index: 0;
-  border-radius: calc(var(--tc-segmented-control-radius) - var(--tc-segmented-control-pad));
-  background: var(--tc-seg-thumb-bg);
-  box-shadow: var(--tc-seg-thumb-shadow);
-  opacity: 0;
-  pointer-events: none;
-  transition: left var(--tc-duration-slower) var(--tc-ease-move), right var(--tc-duration-slower) var(--tc-ease-move), scale var(--tc-duration-base) var(--tc-ease-move), opacity var(--tc-duration-fast) var(--tc-ease-standard);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-seg__pill[data-dir="right"] { transition-duration: var(--tc-duration-slower), var(--tc-duration-moderate), var(--tc-duration-base), var(--tc-duration-fast); }
-:where([data-look="standard"], [data-look="standard"] *).ui-seg__pill[data-dir="left"] { transition-duration: var(--tc-duration-moderate), var(--tc-duration-slower), var(--tc-duration-base), var(--tc-duration-fast); }
-:where([data-look="clean"], [data-look="clean"] *).ui-seg__label { display: block; }
-:where([data-look="clean"], [data-look="clean"] *).ui-seg__count {
+.ui-seg__label { display: block; }
+.ui-seg__count {
   display: inline-grid;
   place-items: center;
   min-width: 16px;
@@ -692,9 +563,9 @@ const css = /* css */ `
   color: var(--tc-text-secondary);
   animation: ui-seg-in-clean var(--tc-duration-base) var(--tc-ease-move) both;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-seg__opt[data-active] .ui-seg__count { background: var(--tc-surface-raised); box-shadow: 0 0 0 0.5px var(--tc-border-default); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-seg[data-size="sm"] .ui-seg__count { min-width: 14px; height: 14px; padding: 0 var(--tc-space-1); font-size: var(--tc-font-size-2xs); line-height: 14px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-seg__badge {
+.ui-seg__opt[data-active] .ui-seg__count { background: var(--tc-surface-raised); box-shadow: 0 0 0 0.5px var(--tc-border-default); color: var(--tc-text-primary); }
+.ui-seg[data-size="sm"] .ui-seg__count { min-width: 14px; height: 14px; padding: 0 var(--tc-space-1); font-size: var(--tc-font-size-2xs); line-height: 14px; }
+.ui-seg__badge {
   display: inline-flex;
   align-items: center;
   height: 18px;
@@ -706,9 +577,9 @@ const css = /* css */ `
   font-weight: var(--tc-font-weight-medium);
   color: var(--tc-accent-text);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-seg[data-size="sm"] .ui-seg__badge { height: 16px; padding: 0 var(--tc-space-1); font-size: var(--tc-font-size-2xs); }
+.ui-seg[data-size="sm"] .ui-seg__badge { height: 16px; padding: 0 var(--tc-space-1); font-size: var(--tc-font-size-2xs); }
 /* The indicator: left and right edges slide separately – the one facing the target leads a touch. Short and crisp */
-:where([data-look="clean"], [data-look="clean"] *).ui-seg__pill {
+.ui-seg__pill {
   position: absolute;
   top: 0;
   bottom: 0;
@@ -722,51 +593,41 @@ const css = /* css */ `
   pointer-events: none;
   transition: left var(--tc-duration-base) var(--tc-ease-move), right var(--tc-duration-base) var(--tc-ease-move), scale var(--tc-duration-quick) var(--tc-ease-move), opacity var(--tc-duration-quick) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-seg__pill[data-dir="right"] { transition-duration: var(--tc-duration-base), var(--tc-duration-fast), var(--tc-duration-quick), var(--tc-duration-quick); }
-:where([data-look="clean"], [data-look="clean"] *).ui-seg__pill[data-dir="left"] { transition-duration: var(--tc-duration-fast), var(--tc-duration-base), var(--tc-duration-quick), var(--tc-duration-quick); }
+.ui-seg__pill[data-dir="right"] { transition-duration: var(--tc-duration-base), var(--tc-duration-fast), var(--tc-duration-quick), var(--tc-duration-quick); }
+.ui-seg__pill[data-dir="left"] { transition-duration: var(--tc-duration-fast), var(--tc-duration-base), var(--tc-duration-quick), var(--tc-duration-quick); }
 /* Press feedback: the pill gives a little while held or dragged */
 .ui-seg[data-pressed]:not([data-variant="underline"]) .ui-seg__pill { scale: 0.97; }
-/* Underline variant: text tabs on a hairline */
-:where([data-look="standard"], [data-look="standard"] *).ui-seg[data-variant="underline"] { --tc-segmented-control-px: 2px; border-radius: 0; background: none; box-shadow: inset 0 -1px 0 var(--tc-border-default); }
 /* Buttons (default): separate chips with a hairline; the light-gray fill slides to the active one.
    The control reaches a few px past its box so focus rings are never clipped, and still lines up with its neighbours */
-:where([data-look="clean"], [data-look="clean"] *).ui-seg[data-variant="buttons"] { --tc-segmented-control-pad: var(--tc-segmented-control-ring); margin: calc(var(--tc-segmented-control-ring) * -1); max-width: calc(100% + var(--tc-segmented-control-ring) * 2); }
-:where([data-look="clean"], [data-look="clean"] *).ui-seg[data-variant="buttons"][data-full] { width: calc(100% + var(--tc-segmented-control-ring) * 2); }
-:where([data-look="clean"], [data-look="clean"] *).ui-seg[data-variant="buttons"] .ui-seg__track { gap: var(--tc-segmented-control-gap); }
-:where([data-look="clean"], [data-look="clean"] *).ui-seg[data-variant="buttons"] .ui-seg__opt { box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
+.ui-seg[data-variant="buttons"] { --tc-segmented-control-pad: var(--tc-segmented-control-ring); margin: calc(var(--tc-segmented-control-ring) * -1); max-width: calc(100% + var(--tc-segmented-control-ring) * 2); }
+.ui-seg[data-variant="buttons"][data-full] { width: calc(100% + var(--tc-segmented-control-ring) * 2); }
+.ui-seg[data-variant="buttons"] .ui-seg__track { gap: var(--tc-segmented-control-gap); }
+.ui-seg[data-variant="buttons"] .ui-seg__opt { box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
 /* Selected = fill-selected + a 1px border-selected ring on the sliding chip (≥ 3:1, not a fill alone) */
-:where([data-look="clean"], [data-look="clean"] *).ui-seg[data-variant="buttons"] .ui-seg__opt[data-active] { box-shadow: none; }
+.ui-seg[data-variant="buttons"] .ui-seg__opt[data-active] { box-shadow: none; }
 /* Tray: the segmented pattern – a light-gray track with a raised thumb; options stay at least 24px tall (2.5.8) */
-:where([data-look="clean"], [data-look="clean"] *).ui-seg[data-variant="tray"] { background: var(--tc-seg-track-bg); }
-:where([data-look="clean"], [data-look="clean"] *).ui-seg[data-variant="tray"] .ui-seg__opt { height: max(24px, calc(var(--tc-segmented-control-h) - var(--tc-segmented-control-pad) * 2)); }
-:where([data-look="clean"], [data-look="clean"] *).ui-seg[data-variant="tray"] .ui-seg__pill { background: var(--tc-seg-thumb-bg); box-shadow: var(--tc-seg-thumb-shadow); }
+.ui-seg[data-variant="tray"] { background: var(--tc-seg-track-bg); }
+.ui-seg[data-variant="tray"] .ui-seg__opt { height: max(24px, calc(var(--tc-segmented-control-h) - var(--tc-segmented-control-pad) * 2)); }
+.ui-seg[data-variant="tray"] .ui-seg__pill { background: var(--tc-seg-thumb-bg); box-shadow: var(--tc-seg-thumb-shadow); }
 /* Underline: text tabs on a hairline */
-:where([data-look="clean"], [data-look="clean"] *).ui-seg[data-variant="underline"] { --tc-segmented-control-px: 2px; --tc-segmented-control-gap: 20px; border-radius: 0; box-shadow: inset 0 calc(var(--tc-hairline) * -1) 0 var(--tc-border-default); }
+.ui-seg[data-variant="underline"] { --tc-segmented-control-px: 2px; --tc-segmented-control-gap: 20px; border-radius: 0; box-shadow: inset 0 calc(var(--tc-hairline) * -1) 0 var(--tc-border-default); }
 .ui-seg[data-variant="underline"] .ui-seg__scroller { padding: 0; }
 .ui-seg[data-variant="underline"]:not([data-full]) .ui-seg__track { gap: var(--tc-segmented-control-gap); }
 .ui-seg[data-variant="underline"][data-full] { --tc-segmented-control-px: 10px; }
-:where([data-look="standard"], [data-look="standard"] *).ui-seg[data-variant="underline"] .ui-seg__opt { height: calc(var(--tc-segmented-control-h) + 6px); border-radius: var(--tc-radius-sm); }
-:where([data-look="clean"], [data-look="clean"] *).ui-seg[data-variant="underline"] .ui-seg__opt { height: calc(var(--tc-segmented-control-h) + 6px); }
+.ui-seg[data-variant="underline"] .ui-seg__opt { height: calc(var(--tc-segmented-control-h) + 6px); }
 .ui-seg[data-variant="underline"] .ui-seg__opt:focus-visible { outline-offset: -2px; }
-:where([data-look="standard"], [data-look="standard"] *).ui-seg[data-variant="underline"] .ui-seg__pill { top: auto; height: 2px; border-radius: var(--tc-radius-2xs) var(--tc-radius-2xs) 0 0; background: var(--tc-text-primary); box-shadow: none; }
 @keyframes ui-seg-in { from { opacity: 0; transform: translateY(3px); filter: blur(2px); } to { opacity: 1; transform: none; filter: none; } }
-/* Touch screens: every option at least 40px tall */
-@media (hover: none) and (pointer: coarse) {
-:where([data-look="standard"], [data-look="standard"] *).ui-seg[data-size] { --tc-segmented-control-h: 40px; }
-:where([data-look="standard"], [data-look="standard"] *).ui-seg[data-size="lg"] { --tc-segmented-control-h: 44px; }
-:where([data-look="standard"], [data-look="standard"] *).ui-seg[data-variant="underline"] .ui-seg__opt { height: var(--tc-segmented-control-h); }
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-seg[data-variant="underline"] .ui-seg__pill { top: auto; height: 1.5px; border-radius: var(--tc-radius-2xs) var(--tc-radius-2xs) 0 0; background: var(--tc-text-primary); box-shadow: none; }
+.ui-seg[data-variant="underline"] .ui-seg__pill { top: auto; height: 1.5px; border-radius: var(--tc-radius-2xs) var(--tc-radius-2xs) 0 0; background: var(--tc-text-primary); box-shadow: none; }
 @media (hover: hover) {
-:where([data-look="clean"], [data-look="clean"] *).ui-seg[data-variant="underline"] .ui-seg__opt:not([data-active]):not(:disabled):hover { background-color: transparent; color: var(--tc-text-secondary); }
+.ui-seg[data-variant="underline"] .ui-seg__opt:not([data-active]):not(:disabled):hover { background-color: transparent; color: var(--tc-text-secondary); }
 }
 @keyframes ui-seg-in-clean { from { opacity: 0; transform: translateY(2px); filter: blur(2px); } to { opacity: 1; transform: none; filter: none; } }
 /* Touch screens: every option at least 40px tall */
 @media (hover: none) and (pointer: coarse) {
-:where([data-look="clean"], [data-look="clean"] *).ui-seg[data-size] { --tc-segmented-control-h: 40px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-seg[data-size="lg"] { --tc-segmented-control-h: 44px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-seg[data-variant="tray"][data-size] { --tc-segmented-control-h: 44px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-seg[data-variant="underline"] .ui-seg__opt { height: var(--tc-segmented-control-h); }
+.ui-seg[data-size] { --tc-segmented-control-h: 40px; }
+.ui-seg[data-size="lg"] { --tc-segmented-control-h: 44px; }
+.ui-seg[data-variant="tray"][data-size] { --tc-segmented-control-h: 44px; }
+.ui-seg[data-variant="underline"] .ui-seg__opt { height: var(--tc-segmented-control-h); }
 }
 @media (prefers-reduced-motion: reduce) {
   .ui-seg *, .ui-seg *::before, .ui-seg *::after { animation: none !important; transition: none !important; }

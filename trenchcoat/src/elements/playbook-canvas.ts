@@ -23,7 +23,7 @@ import { plural, clamp } from "./internal/util";
  *   · versions: a list with the current one marked; "Open" asks the app for another
  *   · a dry run: the element fires tc-dry-run with the playbook, the app answers by setting `dryRun` – which steps
  *     would run, which are skipped and where a gate pauses – and the board marks each step until the playbook changes
- * Standard is a white card on a gray tray with the keyboard hints in the tray; Clean is one white card.
+ * One white card.
  *
  *   <tc-playbook-canvas heading="Refund requests" .value=${{ steps }} .versions=${versions} current-version="v7"></tc-playbook-canvas>
  *
@@ -682,7 +682,7 @@ export class TcPlaybookCanvas extends TcElement {
     return html`<div class="ui-pb__row"><span class="ui-pb__label" id=${`${this.uid}-${id}`}>${label}</span><div class="ui-pb__control">${control}</div></div>`;
   }
 
-  private renderPanel(look: "standard" | "clean") {
+  private renderPanel() {
     const step = this.selected ? this.value.steps.find((s) => s.id === this.selected && this.phases.some((p) => p.id === s.phase)) : undefined;
     if (!step) {
       return html`<section class="ui-pb__panel" data-empty aria-label="Step settings">
@@ -766,7 +766,6 @@ export class TcPlaybookCanvas extends TcElement {
               "If it fails",
               html`<div class="ui-pb__fail">
                 <tc-segmented-control
-                  look=${look}
                   size="sm"
                   aria-labelledby=${`${this.uid}-fail`}
                   aria-describedby=${`${this.uid}-fail-d`}
@@ -787,7 +786,6 @@ export class TcPlaybookCanvas extends TcElement {
         ? html`<tc-gate-config
             class="ui-pb__gate"
             flat
-            look=${look}
             heading=${`${step.title} – review gate`}
             .value=${step.gate ?? NEW_GATE}
             .conditions=${this.gateConditions ?? GATE_CONDITIONS}
@@ -844,14 +842,12 @@ export class TcPlaybookCanvas extends TcElement {
   }
 
   protected override render() {
-    const look = this.resolvedLook;
-    const clean = look === "clean";
     const steps = this.ordered;
     const gates = steps.filter((s) => this.typeOf(s)?.review).length;
     const current = this.versions.find((v) => v.id === this.currentVersion);
     const edited = this.loaded !== null && this.loaded !== this.value;
     const dry = !!this.dryRun && this.dryFor === this.value;
-    // The header (.tc-head): on the tray above the card in Standard, the card's first row in Clean
+    // The header (.tc-head): the card's first row
     const head = cardHead({
       icon: svg`<rect width="8" height="8" x="3" y="3" rx="2"></rect><path d="M7 11v4a2 2 0 0 0 2 2h4"></path><rect width="8" height="8" x="13" y="13" rx="2"></rect>`,
       title: this.heading,
@@ -872,12 +868,12 @@ export class TcPlaybookCanvas extends TcElement {
       </div>`,
     });
     const body = html`
-      ${clean ? head : nothing} ${this.renderVersions()} ${this.renderDryBar()} ${this.renderBoard(dry)} ${this.renderPanel(look)}
-      ${clean ? this.renderHints() : nothing}
+      ${head} ${this.renderVersions()} ${this.renderDryBar()} ${this.renderBoard(dry)} ${this.renderPanel()}
+      ${this.renderHints()}
     `;
     return html`
       <span class="ui-pb__sr" role="status">${this.message}</span>
-      ${clean ? body : html`${head}<div class="ui-pb__card">${body}</div>${this.renderHints()}`}
+      ${body}
     `;
   }
 
@@ -918,15 +914,8 @@ export class TcPlaybookCanvas extends TcElement {
 [data-ui="pb"] svg { display: block; flex: none; }
 [data-ui="pb"][data-dragging] { cursor: grabbing; user-select: none; -webkit-user-select: none; }
 .ui-pb__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-/* Standard: a gray tray around a white card, the keyboard hints in the tray */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="pb"] {
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-}
-.ui-pb__card { display: flow-root; padding-top: var(--tc-space-3); border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-/* Clean: one white card with hairline shadows */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="pb"] {
+/* One white card with hairline shadows */
+[data-ui="pb"] {
   border-radius: var(--tc-card-radius);
   background: var(--tc-surface-raised);
   box-shadow: var(--tc-card-shadow);
@@ -970,7 +959,7 @@ export class TcPlaybookCanvas extends TcElement {
 .ui-pb__btn--primary { background: var(--tc-action-primary-bg) !important; box-shadow: var(--tc-action-primary-shadow); color: var(--tc-action-primary-fg); }
 .ui-pb__btn--primary:hover:not(:disabled) { background: var(--tc-action-primary-bg-hover) !important; box-shadow: var(--tc-action-primary-shadow); }
 .ui-pb__btn svg, .ui-pb__add svg, .ui-pb__tool svg, .ui-pb__dry-icon svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *) :is(.ui-pb__btn, .ui-pb__add, .ui-pb__tool) svg { stroke-width: 1.3; }
+:is(.ui-pb__btn, .ui-pb__add, .ui-pb__tool) svg { stroke-width: 1.3; }
 .ui-pb__ghost {
   flex: none;
   height: var(--tc-control-h-sm);
@@ -985,7 +974,7 @@ export class TcPlaybookCanvas extends TcElement {
 
 /* ---------- Versions: a quiet list, the current one marked ---------- */
 .ui-pb__versions { margin: 0 var(--tc-space-4) var(--tc-space-3); padding: var(--tc-space-1) var(--tc-space-3); border-radius: var(--tc-radius-lg); background: var(--tc-fill-subtle); animation: ui-pb-in var(--tc-duration-moderate) var(--tc-ease-move) both; }
-:where([data-look="clean"], [data-look="clean"] *).ui-pb__versions { border-radius: var(--tc-radius-md); }
+.ui-pb__versions { border-radius: var(--tc-radius-md); }
 .ui-pb__version { display: flex; align-items: center; gap: var(--tc-space-3); min-height: 40px; padding: var(--tc-space-1-5) 0; border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-pb__version:first-child { border-top: 0; }
 .ui-pb__version-label { flex: none; min-width: 32px; color: var(--tc-text-secondary); font-weight: var(--tc-font-weight-medium); font-variant-numeric: tabular-nums; }
@@ -996,7 +985,7 @@ export class TcPlaybookCanvas extends TcElement {
 
 /* ---------- The dry run's line ---------- */
 .ui-pb__dry { display: flex; align-items: center; gap: var(--tc-space-2); margin: 0 var(--tc-space-4) var(--tc-space-3); padding: var(--tc-space-1-5) var(--tc-space-1-5) var(--tc-space-1-5) var(--tc-space-3); border-radius: var(--tc-radius-lg); background: var(--tc-accent-subtle); color: var(--tc-accent-text); animation: ui-pb-in var(--tc-duration-moderate) var(--tc-ease-move) both; }
-:where([data-look="clean"], [data-look="clean"] *).ui-pb__dry { border-radius: var(--tc-radius-md); }
+.ui-pb__dry { border-radius: var(--tc-radius-md); }
 .ui-pb__dry[data-stale] { background: var(--tc-fill-subtle); color: var(--tc-text-secondary); }
 .ui-pb__dry-icon { display: grid; flex: none; place-items: center; }
 .ui-pb__dry-text { flex: 1; min-width: 0; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); }
@@ -1006,15 +995,13 @@ export class TcPlaybookCanvas extends TcElement {
 /* ---------- The board: phases one under the other, columns once it's wide ---------- */
 .ui-pb__board { display: grid; gap: var(--tc-space-2); padding: 0 var(--tc-space-3) var(--tc-space-3); }
 .ui-pb__phase { position: relative; display: grid; align-content: start; gap: var(--tc-space-2); min-width: 0; padding: var(--tc-space-3); border-radius: var(--tc-radius-xl); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="standard"], [data-look="standard"] *).ui-pb__phase { background: var(--tc-surface-well); }
-:where([data-look="clean"], [data-look="clean"] *).ui-pb__phase { border-radius: var(--tc-radius-lg); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-divider); }
+.ui-pb__phase { border-radius: var(--tc-radius-lg); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-divider); }
 .ui-pb__phase[data-drop-end] .ui-pb__add, .ui-pb__phase[data-drop-end] .ui-pb__empty { box-shadow: 0 -2px 0 var(--tc-accent); }
 [data-ui="pb"][data-dragging] .ui-pb__phase:has([data-dragging]) { box-shadow: inset 0 0 0 1px var(--tc-border-default); }
 .ui-pb__phase-head { position: relative; display: flex; align-items: center; gap: var(--tc-space-2); min-width: 0; }
 .ui-pb__phase-n { display: grid; flex: none; place-items: center; width: 20px; height: 20px; border-radius: var(--tc-radius-full); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); color: var(--tc-text-secondary); font-size: var(--tc-font-size-xs); font-weight: var(--tc-font-weight-medium); font-variant-numeric: tabular-nums; }
 .ui-pb__phase-title { flex: 1; min-width: 0; overflow: hidden; color: var(--tc-text-strong); font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-snug); white-space: nowrap; text-overflow: ellipsis; }
-:where([data-look="standard"], [data-look="standard"] *).ui-pb__phase-title { font-weight: var(--tc-font-weight-semibold); }
-:where([data-look="clean"], [data-look="clean"] *).ui-pb__phase-title { font-weight: var(--tc-font-weight-medium); }
+.ui-pb__phase-title { font-weight: var(--tc-font-weight-medium); }
 .ui-pb__phase-count { flex: none; color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); font-variant-numeric: tabular-nums; }
 .ui-pb__phase-desc { color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); }
 .ui-pb__empty { padding: var(--tc-space-2) 0; color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); }
@@ -1036,7 +1023,7 @@ export class TcPlaybookCanvas extends TcElement {
   touch-action: pan-y;
   transition: box-shadow var(--tc-duration-fast) var(--tc-ease-standard), opacity var(--tc-duration-base) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-pb__step { border-radius: var(--tc-radius-md); box-shadow: var(--tc-shadow-raised); }
+.ui-pb__step { border-radius: var(--tc-radius-md); box-shadow: var(--tc-shadow-raised); }
 .ui-pb__step + .ui-pb__step::before { content: ""; position: absolute; bottom: 100%; left: calc(var(--tc-space-1) + 12px + var(--tc-space-2) + 12px); width: 1.5px; height: var(--tc-space-2-5); background: var(--tc-playbook-canvas-rail); transform: translateX(-50%); }
 .ui-pb__step:hover { box-shadow: var(--tc-card-shadow), inset 0 0 0 1px var(--tc-border-default); }
 /* Picked: the selected ring plus a bar on the left edge, so it doesn't rest on colour alone */
@@ -1049,13 +1036,12 @@ export class TcPlaybookCanvas extends TcElement {
 .ui-pb__grip svg { width: 12px; height: 12px; fill: currentColor; }
 .ui-pb__step:hover .ui-pb__grip { opacity: 1; }
 .ui-pb__step-icon { display: grid; flex: none; place-items: center; width: 24px; height: 24px; border-radius: var(--tc-radius-md); background: var(--tc-fill-default); color: var(--tc-text-secondary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-pb__step-icon { border-radius: var(--tc-radius-sm); color: var(--tc-icon-muted); }
+.ui-pb__step-icon { border-radius: var(--tc-radius-sm); color: var(--tc-icon-muted); }
 .ui-pb__step-icon svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *).ui-pb__step-icon svg { stroke-width: 1.2; }
+.ui-pb__step-icon svg { stroke-width: 1.2; }
 .ui-pb__step[data-review] .ui-pb__step-icon { background: var(--tc-status-warning-bg); color: var(--tc-status-warning-fg); }
 .ui-pb__step-text { display: grid; gap: var(--tc-space-0-5); min-width: 0; }
 .ui-pb__step-title { color: var(--tc-text-primary); line-height: var(--tc-line-height-snug); overflow-wrap: anywhere; }
-:where([data-look="standard"], [data-look="standard"] *).ui-pb__step-title { font-weight: var(--tc-font-weight-medium); }
 .ui-pb__step-sub { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-1-5); color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); }
 .ui-pb__pause { background: var(--tc-status-warning-bg); color: var(--tc-status-warning-fg); }
 .ui-pb__step-n { color: var(--tc-text-muted); font-size: var(--tc-font-size-xs); line-height: var(--tc-line-height-snug); font-variant-numeric: tabular-nums; }
@@ -1092,8 +1078,7 @@ export class TcPlaybookCanvas extends TcElement {
 .ui-pb__panel-empty { color: var(--tc-text-muted); text-align: center; }
 .ui-pb__panel-head { display: flex; align-items: center; gap: var(--tc-space-2-5); }
 .ui-pb__panel-title { flex: 1; min-width: 0; color: var(--tc-text-strong); font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-snug); }
-:where([data-look="standard"], [data-look="standard"] *).ui-pb__panel-title { font-weight: var(--tc-font-weight-semibold); }
-:where([data-look="clean"], [data-look="clean"] *).ui-pb__panel-title { font-weight: var(--tc-font-weight-medium); }
+.ui-pb__panel-title { font-weight: var(--tc-font-weight-medium); }
 .ui-pb__tools { display: flex; gap: var(--tc-space-0-5); }
 .ui-pb__tool { display: grid; place-items: center; width: var(--tc-control-h-sm); height: var(--tc-control-h-sm); border-radius: var(--tc-control-radius-sm); color: var(--tc-icon-muted); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-pb__tool:hover:not(:disabled) { background: var(--tc-fill-hover); color: var(--tc-text-primary); }
@@ -1101,7 +1086,7 @@ export class TcPlaybookCanvas extends TcElement {
 .ui-pb__rows { display: grid; gap: var(--tc-space-3); max-width: 720px; }
 .ui-pb__row { display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: start; gap: var(--tc-space-3); }
 .ui-pb__label { display: flex; align-items: center; min-height: var(--tc-field-h); color: var(--tc-text-secondary); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-normal); font-weight: var(--tc-font-weight-medium); }
-:where([data-look="clean"], [data-look="clean"] *).ui-pb__label { color: var(--tc-text-muted); }
+.ui-pb__label { color: var(--tc-text-muted); }
 .ui-pb__control { display: grid; min-width: 0; }
 .ui-pb__hint { color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); }
 .ui-pb__fail { display: grid; justify-items: start; gap: var(--tc-space-1-5); }
@@ -1130,10 +1115,9 @@ export class TcPlaybookCanvas extends TcElement {
 .ui-pb__notes { height: auto; min-height: 60px; max-height: 200px; padding: var(--tc-space-2) var(--tc-space-2-5); line-height: var(--tc-line-height-normal); resize: vertical; field-sizing: content; }
 [data-ui="pb"] [data-ui="gc"].ui-pb__gate { max-width: 720px; padding-top: var(--tc-space-3); border-top: var(--tc-hairline) solid var(--tc-divider); }
 
-/* ---------- Keyboard hints: in the tray (Standard), the card's last row (Clean) ---------- */
+/* ---------- Keyboard hints: the card's last row ---------- */
 .ui-pb__hints { display: flex; flex-wrap: wrap; gap: var(--tc-space-1) var(--tc-space-4); color: var(--tc-text-secondary); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); }
-:where([data-look="standard"], [data-look="standard"] *).ui-pb__hints { padding: var(--tc-space-2-5) var(--tc-space-2) var(--tc-space-1-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-pb__hints { padding: var(--tc-space-2-5) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); color: var(--tc-text-muted); }
+.ui-pb__hints { padding: var(--tc-space-2-5) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); color: var(--tc-text-muted); }
 .ui-pb__hints span { display: inline-flex; align-items: center; gap: var(--tc-space-1); white-space: nowrap; }
 .ui-pb__hints kbd { display: inline-grid; place-items: center; min-width: var(--tc-kbd-h); height: var(--tc-kbd-h); padding: 0 var(--tc-kbd-px); border-radius: var(--tc-kbd-radius); background: var(--tc-kbd-bg); box-shadow: var(--tc-kbd-shadow); color: var(--tc-kbd-fg); font-family: inherit; font-size: var(--tc-kbd-font-size); font-weight: var(--tc-kbd-font-weight); line-height: var(--tc-line-height-none); }
 

@@ -258,7 +258,7 @@
      "attribute": "actions",
      "type": "\"tray\" | \"card\" | undefined",
      "default": "undefined",
-     "description": "Where the buttons sit: on the gray tray below the card or inside the white card. Default: \"tray\" in the Standard look, \"card\" in the Clean look",
+     "description": "Where the buttons sit: on the gray tray below the card or inside the white card. Default: \"card\"",
      "readonly": false
     },
     {
@@ -526,14 +526,6 @@
      "readonly": true
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -628,30 +620,20 @@
    "cssProperties": [
     {
      "name": "--tc-approval-card-primary-kbd-fg",
-     "value": "light-dark(rgba(255, 255, 255, 0.72), rgba(25, 25, 27, 0.72))",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(rgba(255, 255, 255, 0.72), rgba(25, 25, 27, 0.72))"
     },
     {
      "name": "--tc-approval-card-spin",
-     "value": "800ms",
-     "looks": [
-      "both"
-     ]
+     "value": "800ms"
     },
     {
      "name": "--tc-approval-card-code-max",
-     "value": "220px",
-     "looks": [
-      "both"
-     ]
+     "value": "220px"
     }
    ],
    "tokens": [
     "--tc-border-control",
     "--tc-border-control-hover",
-    "--tc-border-default",
     "--tc-card-radius",
     "--tc-card-shadow",
     "--tc-divider",
@@ -664,7 +646,6 @@
     "--tc-ease-move",
     "--tc-ease-standard",
     "--tc-fill-default",
-    "--tc-fill-subtle",
     "--tc-focus-outline",
     "--tc-focus-ring-offset",
     "--tc-font-sans",
@@ -679,7 +660,6 @@
     "--tc-pill-h-lg",
     "--tc-pill-px-lg",
     "--tc-pill-radius",
-    "--tc-radius-lg",
     "--tc-radius-xs",
     "--tc-space-0-5",
     "--tc-space-1",
@@ -1341,10 +1321,6 @@
     "progressive": false,
     "why": "Every rule is keyed on :where() so the page can override it.",
     "via": [
-     "itself",
-     "internal/approval-parts",
-     "internal/approval-stack",
-     "internal/approval-extras",
      "internal/base",
      "tokens.css"
     ]
@@ -1455,7 +1431,7 @@
   "windowed": false
  },
  "size": {
-  "min": 112221,
-  "gzip": 30749
+  "min": 107712,
+  "gzip": 29922
  }
 }

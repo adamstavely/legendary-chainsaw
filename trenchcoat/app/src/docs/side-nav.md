@@ -38,10 +38,9 @@ icon-only rail.
 7. **Icon** `.ui-snav__icon` – the item's icon, or its first letter
 8. **Badge** `.ui-snav__badge` – a count or a short word after the label
 
-## Looks
+## Appearance
 
-Standard is a gray bar, like the page behind a white panel, with the current item on a white pill. Clean is a white
-bar with a hairline edge and the current item tinted in the accent. `--tc-snav-width` and `--tc-snav-rail` on
+A white bar with a hairline edge and the current item tinted in the accent. `--tc-snav-width` and `--tc-snav-rail` on
 `tc-side-nav` set the width open and as a rail; `--tc-snav-icon` sets the icons' size.
 
 The brand takes its size and the space under it from the page too:

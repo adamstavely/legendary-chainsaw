@@ -60,11 +60,10 @@ chat's menu and hover actions: a cancelable `tc-archive`, after which the chat l
 8. **In context** `.ui-chh__ctx` – the summary items loaded from earlier chats, each with Remove
 9. **Footer** `.ui-chh__foot` – the keyboard hints, or Undo after a delete
 
-## Looks
+## Appearance
 
-Standard puts the heading and the keyboard hints on the gray tray, and the search and list on a white card. Clean is
-one white card with the header, list and footer inside it, thinner icons and hints written out (“to move”, “to
-rename”). Both use the same rows, menu and keys, and the same In context section under the list: each chat's items on a quiet fill with an accent rule.
+One white card with the header, list and footer inside it, thinner icons and hints written out (“to move”, “to
+rename”). Under the list, an In context section shows each chat's items on a quiet fill with an accent rule.
 
 ## Keyboard
 

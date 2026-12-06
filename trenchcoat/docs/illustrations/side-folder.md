@@ -9,7 +9,7 @@
 Glassy blue folder on its side, documents sliding out to the right as the pocket swings open on hover
 
 - **Element:** `<tc-side-folder>`
-- **Size:** 6.1 KB gzip · 16.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 5.7 KB gzip · 15.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -142,10 +142,10 @@ export class SideFolderExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-side-folder-paper` | `light-dark(#ffffff, #dfe5ea)` | both |
-| `--tc-side-folder-paper-end` | `light-dark(#eaf2f8, #c3cfd9)` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-side-folder-paper` | `light-dark(#ffffff, #dfe5ea)` |
+| `--tc-side-folder-paper-end` | `light-dark(#eaf2f8, #c3cfd9)` |
 
 #### Design tokens it reads (2)
 
@@ -210,7 +210,7 @@ that label.
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -252,22 +252,21 @@ that label.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This piece alone** | 8.3 KB | 3.5 KB |
-| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| Lit · the library every element is built on, the parts it uses | 15.3 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **16.7 KB** | **6.1 KB** |
-| With Lit – the first component on a page | 36.4 KB | 12.6 KB |
+| **Added to a page that already has Lit** | **15.2 KB** | **5.7 KB** |
+| With Lit – the first component on a page | 31.5 KB | 11.3 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -277,9 +276,9 @@ that label.
 | --- | --- | --- |
 | First render | **0.5 ms** | the gallery demo's data, 33 DOM nodes – to layout, median of 7 |
 | Typical update | **0.1 ms** | re-render with the same data |
-| First on the page | 6.0 ms | default properties; includes adding its CSS to the document |
+| First on the page | 4.5 ms | default properties; includes adding its CSS to the document |
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

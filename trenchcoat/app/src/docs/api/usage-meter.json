@@ -134,14 +134,6 @@
      "readonly": false
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -170,51 +162,27 @@
    "cssProperties": [
     {
      "name": "--tc-usage-meter-series-1",
-     "value": "light-dark(rgba(0, 96, 226, 0.765), #4d8dff)",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "light-dark(rgba(0, 96, 226, 0.765), #4d8dff)"
     },
     {
      "name": "--tc-usage-meter-series-2",
-     "value": "light-dark(rgba(0, 96, 226, 0.5), rgba(77, 141, 255, 0.62))",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "light-dark(rgba(0, 96, 226, 0.5), rgba(77, 141, 255, 0.62))"
     },
     {
      "name": "--tc-usage-meter-series-3",
-     "value": "light-dark(rgba(0, 96, 226, 0.3), rgba(77, 141, 255, 0.4))",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "light-dark(rgba(0, 96, 226, 0.3), rgba(77, 141, 255, 0.4))"
     },
     {
      "name": "--tc-usage-meter-series-4",
-     "value": "light-dark(rgba(0, 96, 226, 0.16), rgba(77, 141, 255, 0.22))",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "light-dark(rgba(0, 96, 226, 0.16), rgba(77, 141, 255, 0.22))"
     },
     {
      "name": "--tc-usage-meter-series-5",
-     "value": "light-dark(rgba(0, 0, 0, 0.14), rgba(255, 255, 255, 0.16))",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "light-dark(rgba(0, 0, 0, 0.14), rgba(255, 255, 255, 0.16))"
     },
     {
      "name": "--tc-usage-meter-spark",
-     "value": "var(--tc-fill-strong)",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "var(--tc-fill-strong)"
     }
    ],
    "tokens": [
@@ -255,14 +223,12 @@
     "--tc-ease-spring",
     "--tc-ease-standard",
     "--tc-fill-default",
-    "--tc-fill-hover",
     "--tc-fill-strong",
     "--tc-fill-subtle",
     "--tc-focus-outline",
     "--tc-focus-ring-offset",
     "--tc-font-sans",
     "--tc-font-size-3xl",
-    "--tc-font-size-4xl",
     "--tc-font-size-md",
     "--tc-font-size-sm",
     "--tc-font-weight-medium",
@@ -271,7 +237,6 @@
     "--tc-hairline",
     "--tc-line-height-display",
     "--tc-line-height-normal",
-    "--tc-line-height-snug",
     "--tc-line-height-tight",
     "--tc-meter-fill",
     "--tc-meter-h",
@@ -284,7 +249,6 @@
     "--tc-pill-px-lg",
     "--tc-pill-radius",
     "--tc-radius-2xs",
-    "--tc-radius-lg",
     "--tc-radius-md",
     "--tc-radius-sm",
     "--tc-radius-xs",
@@ -314,16 +278,12 @@
     "--tc-status-warning-solid",
     "--tc-surface-overlay",
     "--tc-surface-raised",
-    "--tc-surface-sunken",
     "--tc-text-disabled",
     "--tc-text-muted",
     "--tc-text-primary",
     "--tc-text-secondary",
     "--tc-text-strong",
     "--tc-tracking-snug",
-    "--tc-tracking-tight",
-    "--tc-tray-inset",
-    "--tc-tray-radius",
     "--tc-usage-meter-tip-x"
    ]
   }
@@ -535,7 +495,6 @@
     "progressive": false,
     "why": "Tints and washes mixed from the tokens.",
     "via": [
-     "itself",
      "tokens.css"
     ]
    },
@@ -697,7 +656,7 @@
   "windowed": false
  },
  "size": {
-  "min": 58545,
-  "gzip": 15714
+  "min": 50085,
+  "gzip": 14601
  }
 }

@@ -2,8 +2,21 @@
 
 # Changelog
 
-## Unreleased – Approval blast radius, reversibility, delayed runs and payments; content search and tags in Chat History; memory scope; up to six answers in Answer Arena; context, handoffs and steering in Agent Tree; slider ticks, tooltip delays, page-state actions
+## Unreleased – One design: Standard removed; larger header icons; Approval blast radius, reversibility, delayed runs and payments; content search and tags in Chat History; memory scope; up to six answers in Answer Arena; context, handoffs and steering in Agent Tree; slider ticks, tooltip delays, page-state actions; chart totals, a shield on the terms; Screens, Agent Recap and Agent Crew removed; a leaner Agents category; duplicates merged; shared internals and a size budget; a React prop for every event; an unread divider
 
+### One design: Standard removed
+- **Breaking – the Standard look is gone.** Every component, block, chart and token has one design: what was Clean. About 3,100 Standard-only CSS rules, the Standard token set and every branch on the look are removed; the light and dark themes are unchanged.
+- **Breaking – `look` and `<tc-look-provider>` are removed.** No element, React wrapper, Angular directive or generative-UI schema has a `look` property any more, and `trenchcoat/look-provider` is no longer exported. `LookProvider`, `lookContext`, the `Look` type and the charts' `RenderLook` type are removed with them. Delete `look=…` attributes and the provider from your pages.
+- **Breaking – hosts carry `data-tc`, not `data-look="clean"`.** The semantic tokens are declared on `:where(:root, [data-tc])`, so a token you set on a wrapper reaches the tokens built on it inside each component, as before. CSS or tests that select `[data-look]` should select `[data-tc]`; React components render `data-tc` on their root too. `[data-tc-look]` on a page is no longer read.
+- **Tokens:** one value per token and theme. The DTCG export is now `tokens/dtcg/light.json` and `dark.json` (and the same two sets for Tokens Studio); `standard-light.json`, `standard-dark.json`, `clean-light.json` and `clean-dark.json` are removed. Blocks, illustrations and motion carry a single fallback per token. `node scripts/contrast.mjs` checks both themes.
+- **Charts as SVG:** `renderChartToSVG`'s `look` option and `trenchcoat chart render --look` are removed; `tokenValues(css, theme)` takes the theme alone (the old `(css, look, theme)` call is gone). The SVG carries `data-tc`.
+- **Gallery:** one stage per component, no look switch; the Looks foundations page and the Look Provider page are removed, and each docs page's "Looks" section is now "Appearance".
+- **Fixed along the way:** a popover that opens with focus inside it (Multi Calendar's event editor, for one) could stay hidden for a frame in Safari when its anchor had only just rendered, so focus didn't reach it; it's placed again on the next frame and then focused. [Panel Card](../components/panel-card.md) no longer renders the empty `.ui-pnc__card` surface Standard drew behind its content.
+
+### Larger header icons
+- **Every component's header icon** is now the size the Terms dialog used: a 40 px box with a 21 px glyph (was 28 px and 15 px) – `--tc-head-icon-size` and `--tc-head-glyph`. The card header's `iconSize: "lg"` option is removed, as every header is that size.
+
+### Approval, Chat History, Memory Panel, Answer Arena, Agent Tree, Slider Field, Tooltip and Page State
 - **[Approval Card](../components/approval-card.md):** `blastRadius` shows what approving touches – group counts, a sample with "and N more", and Adjust scope (`tc-scope-adjust`) – and puts the total on Approve and Deny. `reversibility` adds a Reversible / Partly reversible / Irreversible tag with a line saying what it means (`reversibility-note` rewords it). `payment` shows a purchase as a receipt with the card masked. `executeIn` adds a "Runs in 8s · Cancel" window after Approve (`tc-execute`, cancelable `tc-cancel`; React `onExecute`, `onRunCancel`).
 - **[Chat History](../components/chat-history.md):** content search – chats whose `messages` match (or the page's `messageHits`, after a cancelable `tc-search`) show under Messages with the excerpt marked. Tags show as pills, a tag filter sits under the search (`tagFilter`, `tc-tag-filter-change`), and the row menu ticks tags on and off or adds one (`tc-tags-change`).
 - **[Memory Panel](../components/memory-panel.md):** memory scope – each memory can apply to this chat, this project or everywhere (`scope`, `chat-title`, `project-name`). The scope shows on each row and can be changed there (`tc-scope-change`), filtered (`scopeFilter`, `tc-scope-filter-change`), and chosen when adding a memory or keeping a waiting one (`tc-consent`'s `scope`).
@@ -14,19 +27,15 @@
 - **[Page State](../illustrations/page-state.md):** a call to action – `action` and `secondaryAction` buttons or links plus `slot="actions"` children, firing a cancelable `tc-action`.
 - **Internals, within the 30 KB element budget:** new `internal/approval-extras.ts`, `chat-history-parts.ts`, `memory-panel-parts.ts`, `arena-parts.ts`, `agent-tree-parts.ts` and `page-state-actions.ts`.
 
-## Unreleased – Clean by default, chart totals, a shield on the terms; Screens, Agent Recap and Agent Crew removed; a leaner Agents category; duplicates merged; shared internals and a size budget; a React prop for every event; an unread divider
-
 ### 34 new spot illustrations for creative tools
 - **Spot illustrations, `tools/`:** one for each creative tool – ASCII, Aura Carousel, Brick Mosaic, Bricks, Dither Lab, Donut Studio, Dot Ring Studio, Draw Tool, Editorial Pattern Studio, Energy Studio, Fine Details, Frozen, Frozen Matter, Glass, Grass World, Hero, Icon Composer, Kinetic Circle, Liquid Glass, Liquid Metal, Logo Sphere, Mesh FX, Mesh Gradient, Micrographics, Neon Globe, Neon Iceberg, Particle Typography, Polar Signals, Prism Flow, Spatial Gallery, Studio Room, Suminagashi Studio, Vesta Split Flap and Work with Masks. Each is a new drawing in the same soft style and follows the theme the same way; there are 258 in all now.
 
-### Clean is the default look
-- **Every component:** with no `look` set and no `<tc-look-provider>` around it, a component now draws in **Clean**, not Standard. To keep Standard, set `look="standard"` on the component or wrap the app in `<tc-look-provider look="standard">`. The React, Angular, Vue and Svelte wrappers follow the elements, so they default to Clean too. The gallery opens on Clean.
 
 ### An overall total on charts
 - **Charts whose values add up** – [Bar](../components/bar-chart.md), Lollipop, [Pie](../components/pie-chart.md), Donut, [Rose](../components/rose-chart.md), [Segmented Bar](../components/segmented-bar.md), [Waffle](../components/waffle-chart.md), [Marimekko](../components/marimekko-chart.md), [Treemap](../components/treemap.md), [Sunburst](../components/sunburst-chart.md), [Sankey](../components/sankey-chart.md), [Histogram](../components/histogram.md), [Pareto](../components/pareto-chart.md), Streamgraph, [Calendar Heatmap](../components/calendar-heatmap.md) and a stacked Area chart – show the overall total above the plot and as a **Total** row at the foot of the table view. Hierarchies and flows count each amount once: a Sunburst sums its inner ring, a Sankey what leaves its sources.
 - Charts where a sum means nothing – percentages, prices, scores, ranks, positions, funnels and box plots – leave it off. The new `overall-total` property (`"auto"`, `"on"` or `"off"`) overrides either way; `"auto"` also leaves it off when `format` is `"percent"` or the unit is `%`. Rename it through `labels.total`.
 - **Week Bars:** the table view ends with the week's total, as the headline already showed.
-- **Table views:** every chart's table – the charts above, plus [Heatmap](../components/heatmap.md), [Radar](../components/radar-chart.md), Stage Bars, Spend Breakdown and [Quality Trend](../components/quality-trend.md) – sets its column headings in bold, as the Total row is, in both looks; the rules under the headings and above the Total row are twice as thick as the lines between rows. The total above the plot is bold too, its word and its figure.
+- **Table views:** every chart's table – the charts above, plus [Heatmap](../components/heatmap.md), [Radar](../components/radar-chart.md), Stage Bars, Spend Breakdown and [Quality Trend](../components/quality-trend.md) – sets its column headings in bold, as the Total row is; the rules under the headings and above the Total row are twice as thick as the lines between rows. The total above the plot is bold too, its word and its figure.
 
 ### Priority List: momentum lines with gaps
 - **[Priority List](../components/priority-list.md):** a trend with a missing value no longer loses its whole line (`undefined`) or drops to 0 there (`null` or `""`); the line breaks at the gap and carries on. A flat trend runs through the middle of the line's box rather than along its floor, and a trend with fewer than two known values shows no line. `trend` now accepts `null` for a missing value.
@@ -42,7 +51,7 @@
 ### Terms and Conditions: a shield, and the reader's acknowledgement
 - **[Header Nav](../blocks/header-nav.md) and [Terms Dialog](../components/terms-dialog.md):** the account card's Terms and Conditions item and the Terms dialog's header use Lucide's shield-check instead of the scroll.
 - **Terms Dialog: `acknowledger`.** Set it to the reader's name and the header reads "I, {name}, Acknowledge & Agree that:" under the title, with the version and date under the close button on the same line (they sit there without a name too). `acknowledgeLabel` changes the words. The Header Nav demo's Terms and Conditions passes the signed-in name.
-- **Internals, within the 30 KB element budget:** the card header gains `meta` (a quiet line under the aside, level with the subtitle) and `iconSize: "lg"`, which the Terms dialog now uses; Priority List's gap-aware momentum line moves to `internal/trend-line.ts`; shield-check joins a shared `internal/icons.ts`. Clean's see-through status fills in Co-occurrence, Conversation Annotation, Evaluation Dataset Editor and Evidence List now always sit on the card surface. Terms Dialog's version and date are `.tc-head__meta`, no longer `.ui-tdlg__meta`.
+- **Internals, within the 30 KB element budget:** the card header gains `meta` (a quiet line under the aside, level with the subtitle); Priority List's gap-aware momentum line moves to `internal/trend-line.ts`; shield-check joins a shared `internal/icons.ts`. The see-through status fills in Co-occurrence, Conversation Annotation, Evaluation Dataset Editor and Evidence List now always sit on the card surface. Terms Dialog's version and date are `.tc-head__meta`, no longer `.ui-tdlg__meta`.
 
 ### Screens removed; shared internals and a size budget
 
@@ -258,7 +267,7 @@
   | Context Map | Context Window |
   |---|---|
   | `blocks: ContextBlock[]` (`id`, `label`, `kind`, `tokens`) | `parts: ContextPart[]` – one part per kind, each file or tool an `items` entry (`{ id, label, tokens }`) |
-  | `limit`, `model`, `modelIcon`, `status`, `look` | the same |
+  | `limit`, `model`, `modelIcon`, `status` | the same |
   | `heading` (default "Context") | `heading` (default "Context window"; `title` in React) |
   | `compaction: ContextCompaction` (`before` blocks, `summarized` / `dropped` ids, `summary` id) | `compaction: ContextCompactionSummary` (`before` tokens, `kept` / `summarized` / `dropped` items, `summary` tokens) |
   | `compaction={null}` ("Not compacted yet") | leave `compaction` unset |
@@ -304,7 +313,7 @@
   | a tool's `calls` – count and "Last call" | `usage[agent]["tool/scope"] = { calls, last }` |
   | "Not used yet" | no `usage` entry – the cell reads "Unused" |
   | `agents` / `agentId` tabs | every agent side by side as a column |
-  | `locale`, `heading`, `description`, `look` | the same |
+  | `locale`, `heading`, `description` | the same |
 
   Live-run state has no counterpart – running and failed tools, the list of calls with their arguments and results, Replay (`tc-replay`), `tc-selected-change`, the `calls` feed, and the ring with its links, pulse and `--tc-tam-*` properties: use [Trace Waterfall](../components/trace-waterfall.md) and [Tool Call Card](../components/tool-call-card.md) for a run.
 

@@ -142,14 +142,6 @@
      "readonly": false
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -202,53 +194,31 @@
    "cssProperties": [
     {
      "name": "--tc-mcal-hour",
-     "value": "48px",
-     "looks": [
-      "both"
-     ]
+     "value": "48px"
     },
     {
      "name": "--tc-mcal-gutter",
-     "value": "44px",
-     "looks": [
-      "both"
-     ]
+     "value": "44px"
     },
     {
      "name": "--tc-mcal-side",
-     "value": "240px",
-     "looks": [
-      "both"
-     ]
+     "value": "240px"
     },
     {
      "name": "--tc-mcal-height",
-     "value": "600px",
-     "looks": [
-      "both"
-     ]
+     "value": "600px"
     },
     {
      "name": "--tc-mcal-col-min",
-     "value": "112px",
-     "looks": [
-      "both"
-     ]
+     "value": "112px"
     },
     {
      "name": "--tc-mcal-hairline",
-     "value": "1px",
-     "looks": [
-      "both"
-     ]
+     "value": "1px"
     },
     {
      "name": "--tc-mcal-bg",
-     "value": "var(--tc-surface-raised)",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "var(--tc-surface-raised)"
     }
    ],
    "tokens": [
@@ -328,16 +298,12 @@
     "--tc-status-warning-border",
     "--tc-status-warning-fg",
     "--tc-surface-inverse",
-    "--tc-surface-on-tray",
     "--tc-surface-raised",
-    "--tc-surface-tray",
     "--tc-text-muted",
     "--tc-text-on-inverse",
     "--tc-text-primary",
     "--tc-text-secondary",
-    "--tc-tracking-caps",
-    "--tc-tray-inset",
-    "--tc-tray-radius"
+    "--tc-tracking-caps"
    ]
   }
  ],
@@ -719,7 +685,6 @@
     "progressive": false,
     "why": "Every rule is keyed on :where() so the page can override it.",
     "via": [
-     "itself",
      "internal/base",
      "tokens.css"
     ]
@@ -864,7 +829,7 @@
   "windowed": false
  },
  "size": {
-  "min": 106179,
-  "gzip": 28560
+  "min": 103778,
+  "gzip": 28138
  }
 }

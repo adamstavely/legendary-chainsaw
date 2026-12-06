@@ -9,7 +9,7 @@
 Years to choose one from, newest first – a column, or a row that scrolls – with a count on each, keyboard moves that don't choose, and typing a year to jump to it
 
 - **Element:** `<tc-year-list>`
-- **Size:** 6.2 KB gzip · 17.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 5.8 KB gzip · 15.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -51,10 +51,10 @@ that scrolls. Typing a year's digits jumps to it.
 2. **Year** `.ui-yl__year` – one year; the chosen one is filled
 3. **Count** `.ui-yl__count` – the year's count, when `counts` has one
 
-## Looks
+## Appearance
 
-Both looks are the bare list, with no card. In Standard the chosen year is a filled accent pill; in Clean it's a
-tinted row. A page can set `--tc-yl-width` (a column's width, 136 px), `--tc-yl-chosen-bg` and `--tc-yl-chosen-fg`.
+The bare list, with no card. The chosen year is a tinted row. A page can set `--tc-yl-width` (a column's width, 136
+px), `--tc-yl-chosen-bg` and `--tc-yl-chosen-fg`.
 
 ## Usage
 
@@ -167,7 +167,6 @@ export class YearListExample {
 | `orientation` | `orientation` | `YearListOrientation` | `"vertical"` | A column ("vertical") or a row that scrolls ("horizontal") |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for counts, e.g. "de"; by default the browser's |
 | `list` | – | `number[]` | – | The years shown, in order (read-only): `years`, or `to` down to `from` |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -179,11 +178,11 @@ export class YearListExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-yl-width` | `136px` | both |
-| `--tc-yl-chosen-bg` | `var(--tc-fill-selected)` | both, clean |
-| `--tc-yl-chosen-fg` | `var(--tc-text-primary)` | both, clean |
+| Custom property | Value |
+| --- | --- |
+| `--tc-yl-width` | `136px` |
+| `--tc-yl-chosen-bg` | `var(--tc-fill-selected)` |
+| `--tc-yl-chosen-fg` | `var(--tc-text-primary)` |
 
 #### Design tokens it reads (22)
 
@@ -372,7 +371,7 @@ It's a `listbox` named by `label`, vertical or horizontal, with each year an `op
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -395,7 +394,7 @@ It's a `listbox` named by `label`, vertical or horizontal, with each year an `op
 | light-dark() | 123 | 120 | 17.5 | 17.5 | tokens.css | Every colour token is a light / dark pair; without it no colour token resolves. |
 | color-mix() | 111 | 113 | 16.2 | 16.2 | tokens.css | Tints and washes mixed from the tokens. |
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit | Focus rings for keyboard users. |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 
 ### Progressive
 
@@ -415,16 +414,15 @@ It's a `listbox` named by `label`, vertical or horizontal, with each year an `op
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 9.2 KB | 3.8 KB |
-| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 9.0 KB | 3.7 KB |
+| Lit · the library every element is built on, the parts it uses | 15.4 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **17.6 KB** | **6.2 KB** |
-| With Lit – the first component on a page | 37.4 KB | 12.7 KB |
+| **Added to a page that already has Lit** | **15.9 KB** | **5.8 KB** |
+| With Lit – the first component on a page | 32.3 KB | 11.3 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -432,9 +430,9 @@ It's a `listbox` named by `label`, vertical or horizontal, with each year an `op
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.5 ms** | the gallery demo's data, 58 DOM nodes – to layout, median of 7 |
+| First render | **0.6 ms** | the gallery demo's data, 58 DOM nodes – to layout, median of 7 |
 | Typical update | **0.1 ms** | re-render with the same data |
-| First on the page | 6.4 ms | default properties; includes adding its CSS to the document |
+| First on the page | 6.6 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

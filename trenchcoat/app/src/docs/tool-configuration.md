@@ -41,13 +41,12 @@ through `example`; the element never calls the tool.
 6. **JSON Schema** `.ui-tdef__schema-toggle` – opens the schema the parameters produce
 7. **Checks** `.ui-tdef__summary` – problems to fix and suggestions, each a link to its field
 
-## Looks
+## Appearance
 
-Standard puts the head on the gray tray above a white card: the table's column headers sit on a tinted band, a row
-being edited is tinted with an accent edge, and the example is a sunken well. Clean is one white card with the head as
-its first row: hairlines under the head, between rows and beside the example, caption-style column headers, an
-outlined approval picker and thinner icons. Below 500 px of reference width the table stacks each row – name, type
-and Edit on one line, the description under them – and below 640 px the example moves under the table.
+One white card with the head as its first row: hairlines under the head, between rows and beside the example,
+caption-style column headers, an outlined approval picker and thin icons. Below 500 px of reference width the table
+stacks each row – name, type and Edit on one line, the description under them – and below 640 px the example moves
+under the table.
 
 ## Keyboard
 

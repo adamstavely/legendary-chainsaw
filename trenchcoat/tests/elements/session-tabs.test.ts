@@ -1,7 +1,7 @@
 /*
  * <tc-session-tabs> in real browsers: the tablist and its one tab stop, status and unread in words, opening and closing
  * with their cancelable events, moving by keys and by drag, the more menu for tabs out of view, the React wrapper and
- * axe in both looks and both themes.
+ * axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -22,27 +22,25 @@ const TABS: SessionTab[] = [
   { id: "ledger", title: "Ledger variance", status: "waiting", unread: true },
   { id: "travel", title: "Travel sampling", status: "failed", closable: false },
 ];
-const make = (look: "standard" | "clean" = "standard", width = 720) =>
-  fixture<TcSessionTabs>(html`<div style="width: ${width}px"><tc-session-tabs look=${look} active="q3" .tabs=${TABS}></tc-session-tabs></div>`).then((w) => w.querySelector("tc-session-tabs")!);
+const make = (width = 720) =>
+  fixture<TcSessionTabs>(html`<div style="width: ${width}px"><tc-session-tabs active="q3" .tabs=${TABS}></tc-session-tabs></div>`).then((w) => w.querySelector("tc-session-tabs")!);
 const ids = (el: Element) => [...el.querySelectorAll<HTMLElement>("[data-tab]")].map((t) => t.dataset.tab);
 const tab = (el: Element, id: string) => el.querySelector<HTMLElement>(`[data-tab="${id}"] [role="tab"]`)!;
 const key = (k: string, extra: KeyboardEventInit = {}) => document.activeElement!.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true, ...extra }));
 const focusedTab = () => (document.activeElement as HTMLElement).closest<HTMLElement>("[data-tab]")?.dataset.tab;
 
 describe("tc-session-tabs", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: a tablist with one tab stop, the open tab selected`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("stab");
-      expect(el.dataset.look).toBe(look);
-      const list = el.querySelector('[role="tablist"]')!;
-      expect(list.getAttribute("aria-label")).toBe("Open chats");
-      expect(list.querySelectorAll('[role="tab"]')).toHaveLength(4);
-      expect(el.querySelectorAll('[tabindex="0"]')).toHaveLength(1);
-      expect(tab(el, "q3").getAttribute("aria-selected")).toBe("true");
-      expect(tab(el, "vendor").getAttribute("aria-selected")).toBe("false");
-    });
-  }
+  test(`a tablist with one tab stop, the open tab selected`, async () => {
+    const el = await make();
+    expect(el.dataset.ui).toBe("stab");
+    expect(el.dataset.tc).toBe("");
+    const list = el.querySelector('[role="tablist"]')!;
+    expect(list.getAttribute("aria-label")).toBe("Open chats");
+    expect(list.querySelectorAll('[role="tab"]')).toHaveLength(4);
+    expect(el.querySelectorAll('[tabindex="0"]')).toHaveLength(1);
+    expect(tab(el, "q3").getAttribute("aria-selected")).toBe("true");
+    expect(tab(el, "vendor").getAttribute("aria-selected")).toBe("false");
+  });
 
   test("status and unread in words; the whole title in the tooltip; idle says nothing", async () => {
     const el = await make();
@@ -223,10 +221,10 @@ describe("tc-session-tabs", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = document.body.appendChild(document.createElement("div"));
       wrap.style.cssText = `color-scheme: ${theme}; width: 360px`;
-      wrap.innerHTML = `<tc-session-tabs look="standard" active="ledger"></tc-session-tabs><tc-session-tabs look="clean" active="q3"></tc-session-tabs>`;
+      wrap.innerHTML = `<tc-session-tabs active="ledger"></tc-session-tabs><tc-session-tabs active="q3"></tc-session-tabs>`;
       for (const el of wrap.querySelectorAll<TcSessionTabs>("tc-session-tabs")) el.tabs = [...TABS, { id: "x", title: "Fixed asset roll-forward" }, { id: "y", title: "Payroll cut-off test" }];
       await settle(wrap);
       await expect.poll(() => wrap.querySelectorAll(".ui-stab__more").length).toBe(2);

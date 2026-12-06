@@ -1,6 +1,6 @@
 /*
  * <tc-risk-register> in real browsers: bands and counts, the grid's keys and filter, sorting, opening a risk and
- * rescoring it, moves since the last review, read only, the React wrapper and axe in both looks and both themes.
+ * rescoring it, moves since the last review, read only, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -66,10 +66,9 @@ const RISKS: Risk[] = [
     status: "open",
   },
 ];
-const make = (look = "standard", risks = RISKS) =>
+const make = (risks = RISKS) =>
   fixture<TcRiskRegister>(
     html`<tc-risk-register
-      look=${look}
       heading="Field risks"
       .risks=${risks}
     ></tc-risk-register>`,
@@ -104,37 +103,35 @@ describe("tc-risk-register", () => {
     ]);
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: a 5 × 5 grid with counts and bands named, a legend, and the register by score`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("rrg");
-      const grid = el.querySelector('[role="grid"]')!;
-      expect(grid.getAttribute("aria-labelledby")).toBe(
-        el.querySelector(".tc-head__title")!.id,
-      );
-      expect(el.querySelectorAll('[role="gridcell"]')).toHaveLength(25);
-      expect(cell(el, 2, 4).getAttribute("aria-label")).toBe(
-        "Likelihood 2 Unlikely, impact 4 Major: 2 risks, Medium",
-      );
-      expect(text(cell(el, 2, 4))).toBe("2");
-      expect(cell(el, 4, 5).dataset.band).toBe("critical");
-      expect(
-        el.querySelectorAll('[role="gridcell"][tabindex="0"]'),
-      ).toHaveLength(1);
-      expect(text(el.querySelector(".ui-rrg__legend"))).toBe(
-        "1 critical 3 medium 1 low",
-      );
-      expect(titles(el)).toEqual([
-        "Storm damage",
-        "Permit delay",
-        "Too few divers",
-        "Boat out of service",
-        "Kit servicing",
-      ]);
-      // A move since the last review is drawn
-      expect(el.querySelectorAll(".ui-rrg__moves line")).toHaveLength(1);
-    });
-  }
+  test(`a 5 × 5 grid with counts and bands named, a legend, and the register by score`, async () => {
+    const el = await make();
+    expect(el.dataset.ui).toBe("rrg");
+    const grid = el.querySelector('[role="grid"]')!;
+    expect(grid.getAttribute("aria-labelledby")).toBe(
+      el.querySelector(".tc-head__title")!.id,
+    );
+    expect(el.querySelectorAll('[role="gridcell"]')).toHaveLength(25);
+    expect(cell(el, 2, 4).getAttribute("aria-label")).toBe(
+      "Likelihood 2 Unlikely, impact 4 Major: 2 risks, Medium",
+    );
+    expect(text(cell(el, 2, 4))).toBe("2");
+    expect(cell(el, 4, 5).dataset.band).toBe("critical");
+    expect(
+      el.querySelectorAll('[role="gridcell"][tabindex="0"]'),
+    ).toHaveLength(1);
+    expect(text(el.querySelector(".ui-rrg__legend"))).toBe(
+      "1 critical 3 medium 1 low",
+    );
+    expect(titles(el)).toEqual([
+      "Storm damage",
+      "Permit delay",
+      "Too few divers",
+      "Boat out of service",
+      "Kit servicing",
+    ]);
+    // A move since the last review is drawn
+    expect(el.querySelectorAll(".ui-rrg__moves line")).toHaveLength(1);
+  });
 
   test("the grid: arrows move, Enter filters to the cell (cancelable tc-cell-change), again or Escape clears", async () => {
     const el = await make();
@@ -335,7 +332,7 @@ describe("tc-risk-register", () => {
     expect(cell(el, 1, 5).getAttribute("aria-label")).toContain(
       "impact 5 Huge",
     );
-    const empty = await make("standard", []);
+    const empty = await make([]);
     expect(text(empty.querySelector(".ui-rrg__empty"))).toBe(
       "No risks recorded yet.",
     );
@@ -389,7 +386,7 @@ describe("tc-risk-register", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, filtered and with a risk open`, async () => {
+    test(`axe (${theme}): no violations, filtered and with a risk open`, async () => {
       const wrap = await fixture(
         html`<div
           data-tc-theme=${theme}
@@ -402,7 +399,6 @@ describe("tc-risk-register", () => {
             .risks=${RISKS}
           ></tc-risk-register>
           <tc-risk-register
-            look="clean"
             heading="Filtered"
             .cell=${{ likelihood: 2, impact: 4 }}
             .risks=${RISKS}

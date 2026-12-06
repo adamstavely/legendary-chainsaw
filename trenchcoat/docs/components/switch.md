@@ -9,7 +9,7 @@
 An accessible on/off setting
 
 - **Element:** `<tc-switch>`
-- **Size:** 7.6 KB gzip · 27.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.1 KB gzip · 26.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -51,11 +51,11 @@ row with the words on the left. The thumb stretches a little while it's pressed.
 3. **Label** `.ui-switch__label` – names the switch.
 4. **Second line** `.ui-switch__description` – describes it.
 
-## Looks
+## Appearance
 
-Standard and Clean draw the same track and thumb from the switch tokens (`--tc-switch-w`, `--tc-switch-h`,
-`--tc-switch-knob`, `--tc-switch-on`, `--tc-switch-off`). `--tc-switch-stretch` sets how far the thumb stretches while
-pressed; under reduced motion it doesn't.
+The track and thumb are drawn from the switch tokens (`--tc-switch-w`, `--tc-switch-h`, `--tc-switch-knob`,
+`--tc-switch-on`, `--tc-switch-off`). `--tc-switch-stretch` sets how far the thumb stretches while pressed; under
+reduced motion it doesn't.
 
 ## Usage
 
@@ -171,7 +171,6 @@ export class SwitchExample {
 | `disabled` | `disabled` | `boolean` | `false` | Disable editing and omit the control from form submission. |
 | `required` | `required` | `boolean` | `false` | Require a nonempty value. |
 | `nested` | – | `boolean` | `false` | Part of another component, which resets it: a form reset leaves it alone (the component draws it again) |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -190,9 +189,9 @@ export class SwitchExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-switch-stretch` | `var(--tc-space-1)` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-switch-stretch` | `var(--tc-space-1)` |
 
 #### Design tokens it reads (16)
 
@@ -430,7 +429,7 @@ A native checkbox with `role="switch"`, named by its label and described by its 
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -475,16 +474,15 @@ A native checkbox with `role="switch"`, named by its label and described by its 
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This component alone** | 4.9 KB | 2.2 KB |
-| Lit · the library every element is built on, the parts it uses | 19.5 KB | – |
-| `internal/settings` · Shared Trenchcoat code | 14.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| Lit · the library every element is built on, the parts it uses | 16.1 KB | – |
+| `internal/settings` · Shared Trenchcoat code | 14.4 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **27.8 KB** | **7.6 KB** |
-| With Lit – the first component on a page | 48.4 KB | 14.3 KB |
+| **Added to a page that already has Lit** | **26.3 KB** | **7.1 KB** |
+| With Lit – the first component on a page | 43.4 KB | 13.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -492,9 +490,9 @@ A native checkbox with `role="switch"`, named by its label and described by its 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.2 ms** | the gallery demo's data, 5 DOM nodes – to layout, median of 7 |
-| Typical update | **0.0 ms** | re-render with the same data |
-| First on the page | 9.0 ms | default properties; includes adding its CSS to the document |
+| First render | **0.3 ms** | the gallery demo's data, 5 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | re-render with the same data |
+| First on the page | 8.9 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

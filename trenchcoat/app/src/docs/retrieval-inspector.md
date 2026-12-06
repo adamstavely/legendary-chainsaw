@@ -34,12 +34,11 @@ the best match – and it stays fast with 10,000 chunks.
 4. **Open chunk** `.ui-rti__detail` – the score against the cutoff, its use, its place and freshness, the text, Open source
 5. **Misses** `.ui-rti__misses` – what the app says should have been retrieved, and why
 
-## Looks
+## Appearance
 
-Standard puts the heading and the query on a gray tray and the inspector on a white card inside it. Clean is one
-white card with hairline dividers and uppercase captions on the numbers and the open chunk's facts. Wide (from
-860 px), the open chunk sits beside the list; narrow (520 px and under), it opens below, the numbers wrap in two
-columns and the place in the source gives way in the rows.
+One white card with hairline dividers and uppercase captions on the numbers and the open chunk's facts. Wide (from 860
+px), the open chunk sits beside the list; narrow (520 px and under), it opens below, the numbers wrap in two columns
+and the place in the source gives way in the rows.
 
 ## Keyboard
 

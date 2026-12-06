@@ -9,7 +9,7 @@
 Kanban board with drag and drop, quick add, a detail panel, search, label filters and a compact view (uses `button`)
 
 - **Element:** `<tc-task-board>`
-- **Size:** 16.4 KB gzip · 59.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 15.9 KB gzip · 57.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -23,7 +23,7 @@ Kanban board with drag and drop, quick add, a detail panel, search, label filter
 
 ## Example
 
-The live example is in the gallery at `#/blocks/task-board`, in both looks; Replay restarts its animations.
+The live example is in the gallery at `#/blocks/task-board`; Replay restarts its animations.
 
 ## Overview
 
@@ -54,10 +54,10 @@ it.
 6. **Drop line** `.ui-tb__drop` – where a dragged card will land
 7. **Panel** `.ui-tb__panel` – the open card: title, status, priority, labels, assignee and Delete
 
-## Looks
+## Appearance
 
-Standard is a white panel with a hairline border; Clean lifts it with the card shadow and rounds the lanes and cards
-a little less. Lanes, cards and the panel are the same in both. `--tc-tb-scrim` sets the wash behind the open panel.
+The panel is lifted with the card shadow and the lanes and cards are rounded a little. `--tc-tb-scrim` sets the wash
+behind the open panel.
 
 ## Usage
 
@@ -179,7 +179,6 @@ export class TaskBoardExample {
 | `path` | – | `string[]` | `["Northwind", "Launch", "Sprint 12"]` | Breadcrumb above the board; its steps also name the board |
 | `compact` | `compact` | `boolean` | `false` | Shows cards without their properties and dates |
 | `now` | `now` | `number \| undefined` | `undefined` | The day new cards are created, as epoch ms – today by default |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -191,9 +190,9 @@ export class TaskBoardExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-tb-scrim` | `light-dark(rgba(23, 23, 23, 0.08), rgba(0, 0, 0, 0.4))` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-tb-scrim` | `light-dark(rgba(23, 23, 23, 0.08), rgba(0, 0, 0, 0.4))` |
 
 #### Design tokens it reads (101)
 
@@ -401,7 +400,7 @@ details", inert while closed; its choices are toggle buttons.
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -451,20 +450,19 @@ details", inert while closed; its choices are toggle buttons.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This piece alone** | 36.8 KB | 10.5 KB |
-| Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This piece alone** | 36.5 KB | 10.4 KB |
+| Lit · the library every element is built on, the parts it uses | 18.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| [button](../components/button.md) · Element it renders | 12.7 KB | – |
+| [button](../components/button.md) · Element it renders | 12.2 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **59.7 KB** | **16.5 KB** |
-| With Lit – the first component on a page | 82.2 KB | 23.9 KB |
+| **Added to a page that already has Lit** | **57.4 KB** | **15.9 KB** |
+| With Lit – the first component on a page | 76.4 KB | 22.5 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -472,11 +470,11 @@ details", inert while closed; its choices are toggle buttons.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.6 ms** | default properties, 40 DOM nodes – to layout, median of 7 |
-| Typical update | **0.1 ms** | re-render with the same data |
-| First on the page | 10 ms | default properties; includes adding its CSS to the document |
+| First render | **0.9 ms** | default properties, 40 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | re-render with the same data |
+| First on the page | 11 ms | default properties; includes adding its CSS to the document |
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

@@ -55,10 +55,6 @@ export class MeterRow {
   @Input() set labels(v: TcMeterRow["labels"]) {
     this.#el.labels = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
-  @Input() set look(v: TcMeterRow["look"]) {
-    this.#el.look = v;
-  }
   /**
    * The row was pressed, when `interactive` (detail: null)
    * Types $event; the element dispatches the event itself.

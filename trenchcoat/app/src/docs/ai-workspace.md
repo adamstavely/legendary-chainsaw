@@ -44,11 +44,9 @@ narrow container it becomes an overlay that starts closed.
 10. **Project card** `.ui-aw__project` – a project with its options menu
 11. **Dialog** `.ui-aw__dialog` – Create project
 
-## Looks
+## Appearance
 
-Standard sets the sidebar on a sunken frame and the main panel as a white card with a hairline border. Clean uses the
-tray colour for the frame, the card shadow on the panel and the Clean composer and buttons. Everything else – the
-orb, menus, project cards and dialog – is the same in both.
+The frame uses the tray colour and the panel the card shadow.
 
 ## Keyboard
 

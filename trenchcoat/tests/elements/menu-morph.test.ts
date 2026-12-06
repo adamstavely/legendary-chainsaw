@@ -56,6 +56,8 @@ describe("tc-menu-morph", () => {
 
   test("a click opens it below the trigger, morphing out of it, without moving focus; a second click closes it", async () => {
     const el = await menu();
+    // Long enough that a slow runner can't see the morph end before it looks for it
+    el.duration = 10_000;
     const events: boolean[] = [];
     el.addEventListener("tc-open-change", (e) => events.push((e as CustomEvent).detail.open));
     await userEvent.click(trigger(el));
@@ -73,6 +75,7 @@ describe("tc-menu-morph", () => {
     await userEvent.click(trigger(el));
     await settle();
     expect(el.open).toBe(false);
+    await finish(panel(el));
     await expect.poll(() => panel(el).hidden, { timeout: 3000 }).toBe(true);
   });
 

@@ -11,10 +11,10 @@ import { cleanup, fixture, settle } from "./helpers";
 afterEach(cleanup);
 
 describe("tc-side-folder", () => {
-  test("the host is the root (no data-look: one look); classes and attributes stay on it", async () => {
+  test("the host is the root; classes and attributes stay on it", async () => {
     const el = await fixture<TcSideFolder>(html`<tc-side-folder class="mine" data-x="1" style="width: 300px"></tc-side-folder>`);
     expect(el.dataset.ui).toBe("sfo");
-    expect(el.hasAttribute("data-look")).toBe(false);
+    expect(el.hasAttribute("data-tc")).toBe(false);
     expect(el.classList.contains("mine")).toBe(true);
     expect(el.getAttribute("data-x")).toBe("1");
     const box = el.getBoundingClientRect();

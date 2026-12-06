@@ -32,12 +32,11 @@ control: with `name` it submits the config as JSON.
 5. **Actions** `.ui-gc__checks` – a checkbox per action the reviewer may take
 6. **Sentence** `.ui-gc__summary` – the gate in plain words
 
-## Looks
+## Appearance
 
-Standard puts the header on a gray tray above a white card, with filled checkboxes in ink. Clean is one white
-card with hairline shadows and the header as its first row, smaller blue checkboxes, separate chips for the views and an accent-tinted
-sentence. With `flat` either look drops the tray and the card, for a gate inside another card. In a narrow container
-the labels sit above their controls and the pause count is hidden.
+One white card with hairline shadows and the header as its first row, small blue checkboxes, separate chips for the
+views and an accent-tinted sentence. With `flat` it drops the card, for a gate inside another card. In a narrow
+container the labels sit above their controls and the pause count is hidden.
 
 ## Keyboard
 

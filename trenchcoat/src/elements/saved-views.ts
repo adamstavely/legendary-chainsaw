@@ -21,8 +21,7 @@ import { lucide } from "./internal/icons";
  * The page owns the views: every action is a request (tc-view-save, tc-view-create, tc-view-reset, tc-view-rename,
  * tc-view-duplicate, tc-view-share, tc-view-default, tc-view-delete) and the page changes `views`. `active` is the
  * element's own unless a tc-active-change listener calls preventDefault().
- * Standard: the strip sits on the gray tray, the open view a white card on it. Clean: one white bar, the open view
- * filled with an underline.
+ * One white bar, the open view filled with an underline.
  *
  *   <tc-saved-views active="mine" .views=${[{ id: "mine", name: "My open cases", count: 14, isDefault: true }]}></tc-saved-views>
  */
@@ -619,23 +618,8 @@ export class TcSavedViews extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: the strip on the gray tray, the open view a white card on it */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="svw"] {
-  position: relative;
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-space-1);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-sm);
-  line-height: var(--tc-line-height-snug);
-  color: var(--tc-text-secondary);
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one white bar; the open view filled, with an underline */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="svw"] {
+/* One white bar; the open view filled, with an underline */
+[data-ui="svw"] {
   position: relative;
   display: block;
   box-sizing: border-box;
@@ -665,9 +649,8 @@ export class TcSavedViews extends TcElement {
 .ui-svw__list { display: flex; gap: var(--tc-space-0-5); width: max-content; min-width: 100%; }
 .ui-svw__tab { position: relative; display: flex; align-items: center; flex: none; max-width: var(--tc-svw-max); min-width: var(--tc-svw-min); border-radius: var(--tc-radius-md); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-svw__tab:hover { background: var(--tc-fill-hover); }
-:where([data-look="standard"], [data-look="standard"] *) .ui-svw__tab[data-selected] { background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-svw__tab[data-selected] { background: var(--tc-fill-selected); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-svw__tab[data-selected]::after { content: ""; position: absolute; left: var(--tc-space-2); right: var(--tc-space-2); bottom: 0; height: 2px; border-radius: var(--tc-radius-full); background: var(--tc-accent); }
+.ui-svw__tab[data-selected] { background: var(--tc-fill-selected); color: var(--tc-text-primary); }
+.ui-svw__tab[data-selected]::after { content: ""; position: absolute; left: var(--tc-space-2); right: var(--tc-space-2); bottom: 0; height: 2px; border-radius: var(--tc-radius-full); background: var(--tc-accent); }
 .ui-svw__open { flex: 1 1 auto; display: flex; align-items: center; gap: var(--tc-space-1-5); min-width: 0; height: var(--tc-control-h-sm); padding: 0 var(--tc-space-1) 0 var(--tc-space-2) !important; border-radius: var(--tc-radius-md); text-align: left; }
 .ui-svw__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ui-svw__tab[data-selected] .ui-svw__name { font-weight: var(--tc-font-weight-medium); }
@@ -703,7 +686,7 @@ export class TcSavedViews extends TcElement {
 [data-ui="svw"] .ui-svw__primary { background: var(--tc-action-primary-bg); color: var(--tc-action-primary-fg); box-shadow: var(--tc-action-primary-shadow); }
 [data-ui="svw"] .ui-svw__primary:hover { background: var(--tc-action-primary-bg-hover); }
 .ui-svw__dirty { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--tc-space-2); margin-top: var(--tc-space-1); padding: var(--tc-space-1-5) var(--tc-space-2); border-radius: var(--tc-radius-md); background: var(--tc-surface-raised); color: var(--tc-text-secondary); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-svw__dirty { background: var(--tc-surface-tray); }
+.ui-svw__dirty { background: var(--tc-surface-tray); }
 .ui-svw__dirty-note { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); font-size: var(--tc-font-size-xs); }
 .ui-svw__dirty-actions { display: inline-flex; flex-wrap: wrap; gap: var(--tc-space-1-5); }
 .ui-svw__naming { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-1-5); flex: 1 1 calc(var(--tc-space-16) * 4); justify-content: flex-end; }

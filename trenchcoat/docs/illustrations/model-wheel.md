@@ -9,7 +9,7 @@
 AI model names on a turning drum – the rows bend away at the edges and each model lands on a soft gray fill; turns once round the drum and rests (`turns`)
 
 - **Element:** `<tc-model-wheel>`
-- **Size:** 11.3 KB gzip · 26.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.0 KB gzip · 25.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -149,9 +149,9 @@ export class ModelWheelExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-model-wheel-fill-w` | `140px` | not set – this fallback applies |
+| Custom property | Value |
+| --- | --- |
+| `--tc-model-wheel-fill-w` | `140px` – not set; this fallback applies |
 
 #### Design tokens it reads (11)
 
@@ -229,7 +229,7 @@ Decorative by default: the host is `aria-hidden="true"` and screen readers skip 
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -276,15 +276,14 @@ Decorative by default: the host is `aria-hidden="true"` and screen readers skip 
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This piece alone** | 18.6 KB | 8.8 KB |
-| Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| Lit · the library every element is built on, the parts it uses | 17.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **26.9 KB** | **11.5 KB** |
-| With Lit – the first component on a page | 48.6 KB | 18.9 KB |
+| **Added to a page that already has Lit** | **25.5 KB** | **11.0 KB** |
+| With Lit – the first component on a page | 43.7 KB | 17.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -292,15 +291,15 @@ Decorative by default: the host is `aria-hidden="true"` and screen readers skip 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.7 ms** | the gallery demo's data, 34 DOM nodes – to layout, median of 7 |
-| Typical update | **0.1 ms** | one item of models replaced |
-| First on the page | 5.9 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.5 ms | models: first render, 402 nodes; update 0.2 ms |
-| 1,000 items | 17 ms | models: first render, 4,002 nodes; update 1.6 ms |
+| First render | **1.9 ms** | the gallery demo's data, 34 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of models replaced |
+| First on the page | 12 ms | default properties; includes adding its CSS to the document |
+| 100 items | 8.5 ms | models: first render, 402 nodes; update 0.7 ms |
+| 1,000 items | 29 ms | models: first render, 4,002 nodes; update 2.0 ms |
 
-1,000 items of models: 17 ms, 4,002 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of models: 29 ms, 4,002 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

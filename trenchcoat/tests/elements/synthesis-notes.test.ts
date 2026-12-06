@@ -1,7 +1,7 @@
 /*
  * <tc-synthesis-notes> in real browsers: the three lists, adding, editing in place, moving from the keyboard (within
  * and across lists), removing with Undo, the cancelable notes change (controlled use), export with provenance and
- * Markdown, focus after each change, the wrapper, axe in both looks and themes.
+ * Markdown, focus after each change, the wrapper, axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -52,24 +52,22 @@ describe("tc-synthesis-notes", () => {
     );
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the host is a group named by the heading; three lists with counts; set apart as the person's own`, async () => {
-      const el = await fixture<TcSynthesisNotes>(html`<tc-synthesis-notes look=${look} session-id="s-2291" author="Maya Chen" .notes=${NOTES}></tc-synthesis-notes>`);
-      expect(el.dataset.ui).toBe("syn");
-      expect(el.dataset.look).toBe(look);
-      expect(getComputedStyle(el).display).toBe("block");
-      expect(el.getAttribute("role")).toBe("group");
-      expect(el.getAttribute("aria-labelledby")).toBe(el.querySelector(".tc-head__title")!.id);
-      expect(text(el.querySelector(".ui-syn__own"))).toBe("Written by you");
-      expect([...el.querySelectorAll(".ui-syn__heading")].map((h) => text(h))).toEqual(["Conclusions, 2 notes", "Assumptions, 1 note", "Still to verify, 1 note"]);
-      expect(texts(el, "conclusions")).toEqual([NOTES[0].text, NOTES[1].text]);
-      expect(text(el.querySelector(".ui-syn__line"))).toBe("Session s-2291 · by Maya Chen · 4 notes");
-      // The provenance line: on the tray in Standard, in the card's last row in Clean
-      expect(!!el.querySelector(".ui-syn__card .ui-syn__foot")).toBe(look === "clean");
-      expect(handle(el, "a").getAttribute("aria-label")).toBe(`Move “${NOTES[0].text}”`);
-      expect(document.getElementById(handle(el, "a").getAttribute("aria-describedby")!)!.textContent).toContain("Up and down arrows move it");
-    });
-  }
+  test(`the host is a group named by the heading; three lists with counts; set apart as the person's own`, async () => {
+    const el = await fixture<TcSynthesisNotes>(html`<tc-synthesis-notes session-id="s-2291" author="Maya Chen" .notes=${NOTES}></tc-synthesis-notes>`);
+    expect(el.dataset.ui).toBe("syn");
+    expect(el.dataset.tc).toBe("");
+    expect(getComputedStyle(el).display).toBe("block");
+    expect(el.getAttribute("role")).toBe("group");
+    expect(el.getAttribute("aria-labelledby")).toBe(el.querySelector(".tc-head__title")!.id);
+    expect(text(el.querySelector(".ui-syn__own"))).toBe("Written by you");
+    expect([...el.querySelectorAll(".ui-syn__heading")].map((h) => text(h))).toEqual(["Conclusions, 2 notes", "Assumptions, 1 note", "Still to verify, 1 note"]);
+    expect(texts(el, "conclusions")).toEqual([NOTES[0].text, NOTES[1].text]);
+    expect(text(el.querySelector(".ui-syn__line"))).toBe("Session s-2291 · by Maya Chen · 4 notes");
+    // The provenance line: in the card's last row
+    expect(!!el.querySelector(".ui-syn__card .ui-syn__foot")).toBe(true);
+    expect(handle(el, "a").getAttribute("aria-label")).toBe(`Move “${NOTES[0].text}”`);
+    expect(document.getElementById(handle(el, "a").getAttribute("aria-describedby")!)!.textContent).toContain("Up and down arrows move it");
+  });
 
   test("empty lists say so; Add opens a field that adds on Enter and stays open; Escape closes it", async () => {
     const el = await fixture<TcSynthesisNotes>(html`<tc-synthesis-notes></tc-synthesis-notes>`);
@@ -285,12 +283,12 @@ describe("tc-synthesis-notes", () => {
     await act(async () => root.unmount());
   });
 
-  test("axe: no violations in either look or theme – lists, an open editor, a new note and Undo", async () => {
+  test("axe: no violations or theme – lists, an open editor, a new note and Undo", async () => {
     for (const theme of ["light", "dark"]) {
       const wrap = await fixture(html`<div data-tc-theme=${theme}>
         <div style="width: 560px"><tc-synthesis-notes session-id="s-1" author="Maya" .notes=${NOTES}></tc-synthesis-notes></div>
-        <div style="width: 320px"><tc-synthesis-notes look="clean" session-id="s-1" .notes=${NOTES}></tc-synthesis-notes></div>
-        <div style="width: 560px"><tc-synthesis-notes look="clean"></tc-synthesis-notes></div>
+        <div style="width: 320px"><tc-synthesis-notes session-id="s-1" .notes=${NOTES}></tc-synthesis-notes></div>
+        <div style="width: 560px"><tc-synthesis-notes></tc-synthesis-notes></div>
       </div>`);
       const [a, b, c] = [...wrap.querySelectorAll<TcSynthesisNotes>("tc-synthesis-notes")];
       a.querySelector<HTMLButtonElement>('[data-note="a"] [data-act="edit"]')!.click();

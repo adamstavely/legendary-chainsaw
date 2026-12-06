@@ -14,7 +14,7 @@ import { cardHead } from "./internal/card-head";
  *     with the list as it will be – prevent it to keep the items yourself
  *   · points that land on the same spot gather into one with a count; click it to fan them out, Escape to gather
  *   · `readonly` keeps the points where they are
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-prioritisation-matrix .items=${[{ id: "a", label: "Open data portal", value: 8, effort: 3 }]}></tc-prioritisation-matrix>
  */
@@ -313,7 +313,7 @@ export class TcPrioritisationMatrix extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="clean"], [data-look="standard"] *, [data-look="clean"] *)[data-ui="pmx"] {
+[data-ui="pmx"] {
   --tc-pmx-point: 28px;
   --tc-pmx-plot-max: 420px;
   position: relative;
@@ -328,10 +328,8 @@ export class TcPrioritisationMatrix extends TcElement {
   text-align: left;
   -webkit-font-smoothing: antialiased;
 }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="pmx"] { padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); }
-:where([data-look="standard"], [data-look="standard"] *).ui-pmx__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="pmx"] { border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-pmx__card { border-top: var(--tc-hairline) solid var(--tc-divider); }
+[data-ui="pmx"] { border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+.ui-pmx__card { border-top: var(--tc-hairline) solid var(--tc-divider); }
 [data-ui="pmx"] *, [data-ui="pmx"] *::before, [data-ui="pmx"] *::after { box-sizing: border-box; }
 :where([data-ui="pmx"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 [data-ui="pmx"] button:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }

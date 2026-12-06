@@ -569,7 +569,7 @@ const css = /* css */ `
  */
 export class TcIntegrationFlow extends TcElement {
   static override ui = "if";
-  static override looks = false;
+  static override scoped = false;
   static override css = css;
 
   /** The scene's accessible name (it is an image) – defaults to one naming the first integrations */
