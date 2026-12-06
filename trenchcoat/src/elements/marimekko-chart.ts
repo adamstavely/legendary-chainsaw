@@ -153,6 +153,11 @@ export class TcMarimekkoChart<T = Row> extends TcChartElement<Seg<T>, T> {
     </ul>`;
   }
 
+  /** Several series: the table and CSV have a row per category and a column per series */
+  protected override pivotSeries() {
+    return true;
+  }
+
   protected override tableHeader() {
     return "Column";
   }

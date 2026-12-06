@@ -12,6 +12,7 @@ import { lazyArray } from "./internal/chart/lazy";
 import { extent, fitDomain, scaleLinear, scaleSqrt } from "./internal/chart/scale";
 import { linearFit, loess } from "./internal/chart/stats";
 import { labelBox, overlaps, textWidth, type Box } from "./internal/chart/text";
+import { pointTable } from "./internal/chart/table";
 import type { Accessor, ChartEvent, Row, TooltipData } from "./internal/chart/types";
 
 /*
@@ -142,6 +143,14 @@ export class TcBubbleChart<T = Row> extends TcChartElement<DotMark, T> {
 
   protected override seriesHeader() {
     return "Group";
+  }
+
+  /** Table and CSV: a row per point */
+  protected override tableModel(limit?: number) {
+    const f = this.frame;
+    const t = this.shownTotal;
+    const pt = (d: Dot) => ({ name: d.label || this.nth(d.i + 1), group: this.groupList[d.g], x: d.vx, y: d.vy, size: d.vs });
+    return pointTable(this.dots, pt, { header: this.tableHeader(), groupHeader: this.group ? this.seriesHeader() : undefined, xHeader: this.xLabel || "x", yHeader: this.yLabel || "y", sizeHeader: this.size ? "Size" : undefined, x: this.geo.xFmt, y: f.fv, size: f.fmt, total: t === null ? null : { raw: this.totalValue(), text: t }, limit });
   }
 
   /** A point's ink: its group's, muted while the legend isolates another group; else the emphasis ink */

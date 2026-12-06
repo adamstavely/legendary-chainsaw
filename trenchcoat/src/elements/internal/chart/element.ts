@@ -24,6 +24,7 @@ import { MotionController } from "./motion-controller";
 import type { EasingName, Mark } from "./motion";
 import { formatPercent, makeFormatter, type FormatName, type FormatSpec, type ValueFormatter } from "./format";
 import { dataSignature } from "./parse";
+import { longTable, pivotEvents, tableCsvRows, type ChartTable } from "./table";
 import type { ChartEvent, Highlight, Row, TooltipData } from "./types";
 
 export type ChartView = "chart" | "table";
@@ -614,14 +615,28 @@ export abstract class TcChartElement<M, T = Row> extends TcElement {
     return t === null ? null : this.frame.fv(t);
   }
 
+  /** Whether marks that each sit at a label in a series (a grouped or stacked bar) make a table with a column per series */
+  protected pivotSeries() {
+    return false;
+  }
+
+  /**
+   * The chart's numbers as one table – the table view and Download as CSV both read it, so they have the same rows and
+   * columns. By default a row per mark (label, series where the marks have one, value); a column per series where
+   * `pivotSeries()` says so and the marks make a grid. `limit` builds only the first rows, for the table view
+   */
+  protected tableModel(limit?: number): ChartTable {
+    const ev = this.model.events;
+    const fv = this.frame.fv;
+    const shown = this.shownTotal;
+    const header = this.tableHeader();
+    const wide = this.pivotSeries() ? pivotEvents(ev, { header, text: fv, total: shown !== null, limit }) : null;
+    return wide ?? longTable(ev, { header, seriesHeader: this.seriesHeader(), valueHeader: this.words.value, text: fv, total: shown === null ? null : { raw: this.totalValue(), text: shown }, limit });
+  }
+
   /** The table's numbers as rows for CSV: its columns, every row (not only the ones the table shows), the total last, values raw */
   protected csvRows(): CsvCell[][] {
-    const ev = this.model.events;
-    const series = ev.some((e) => e.series);
-    const rows: CsvCell[][] = [[this.tableHeader(), ...(series ? [this.seriesHeader()] : []), this.words.value]];
-    for (const e of ev) rows.push([e.label, ...(series ? [e.series ?? ""] : []), e.value]);
-    if (this.shownTotal !== null) rows.push([this.words.total, ...(series ? [""] : []), this.totalValue()]);
-    return rows;
+    return tableCsvRows(this.tableModel(), this.words.total);
   }
 
   /** The table's numbers as CSV text – what Download CSV saves */
@@ -663,28 +678,24 @@ export abstract class TcChartElement<M, T = Row> extends TcElement {
   }
 
   private renderTable(visible: boolean) {
-    const ev = this.model.events;
+    const t = this.tableModel(MAX_TABLE_ROWS);
     const w = this.words;
-    const series = ev.some((e) => e.series);
-    const total = this.shownTotal;
+    const isText = (i: number) => t.textColumns.includes(i + 1);
     return html`<div class=${visible ? "tc-chart__scroll" : "tc-sr-only"}>
       <table class="tc-chart__table">
         <caption class="tc-sr-only">${this.heading || this.kind}</caption>
-        ${visible
-          ? html`<thead><tr><th scope="col">${this.tableHeader()}</th>${series ? html`<th scope="col">${this.seriesHeader()}</th>` : nothing}<th scope="col">${w.value}</th></tr></thead>`
-          : nothing}
+        <thead><tr>${t.columns.map((c) => html`<th scope="col">${c}</th>`)}</tr></thead>
         <tbody>
-          ${ev.slice(0, MAX_TABLE_ROWS).map(
-            (e) => html`<tr>
-              <th scope="row">${visible || !e.series ? e.label : `${e.label} · ${e.series}`}</th>
-              ${visible && series ? html`<td data-text>${e.series ?? ""}</td>` : nothing}
-              <td ?data-none=${e.value === null}>${e.formatted ?? (e.value === null ? "–" : String(e.value))}</td>
+          ${t.rows.map(
+            (r) => html`<tr>
+              <th scope="row">${r.head}</th>
+              ${r.cells.map((c, i) => html`<td ?data-text=${isText(i)} ?data-none=${!!c.none}>${c.text}</td>`)}
             </tr>`,
           )}
-          ${ev.length > MAX_TABLE_ROWS ? html`<tr><td colspan="3">${fill(w.more, { count: ev.length - MAX_TABLE_ROWS })}</td></tr>` : nothing}
+          ${t.count > t.rows.length ? html`<tr><td colspan=${t.columns.length}>${fill(w.more, { count: t.count - t.rows.length })}</td></tr>` : nothing}
         </tbody>
-        ${total !== null
-          ? html`<tfoot><tr class="tc-chart__total-row"><th scope="row">${w.total}</th>${visible && series ? html`<td data-text></td>` : nothing}<td>${total}</td></tr></tfoot>`
+        ${t.total
+          ? html`<tfoot><tr class="tc-chart__total-row"><th scope="row">${w.total}</th>${t.total.map((c, i) => html`<td ?data-text=${isText(i)}>${c.text}</td>`)}</tr></tfoot>`
           : nothing}
       </table>
     </div>`;

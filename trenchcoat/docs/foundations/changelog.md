@@ -4,6 +4,15 @@
 
 ## 0.40.0 – One design: Standard removed; larger header icons; Approval blast radius, reversibility, delayed runs and payments; content search and tags in Chat History; memory scope; up to six answers in Answer Arena; context, handoffs and steering in Agent Tree; slider ticks, tooltip delays, page-state actions; chart totals, a shield on the terms; Screens, Agent Recap and Agent Crew removed; a leaner Agents category; duplicates merged; shared internals and a size budget; a React prop for every event; an unread divider; dashboard spot illustrations
 
+### Charts: the table view matches Download as CSV
+- **Every chart's table view now has the CSV's rows and columns** – both are built from one table (`internal/chart/table.ts`), so they can't drift apart.
+- **[Line Chart](../components/line-chart.md) and area charts:** a row per x and a column per series (x | GPU | CPU | High memory), each value written as the chart writes it, and each series' total on the Total row. A band (`lower`/`upper`) adds Low and High columns, and `compare` adds a column for the last period, in the CSV too. The table used to put every series' value into one Value cell. Like the CSV, the table keeps every x while the chart is zoomed.
+- **[Bar Chart](../components/bar-chart.md) and [Marimekko Chart](../components/marimekko-chart.md) with several series:** a row per category and a column per series in both the table and the CSV (was a row per bar, with a Series column).
+- **[Bump Chart](../components/bump-chart.md):** a row per step and a column per item, holding its rank (#1 in the table, 1 in the CSV). The table used to list every item's rank in one cell, and the CSV's Value column was empty.
+- **[Combo Chart](../components/combo-chart.md):** a column per field, each in its own axis' format. Its CSV used to hold only the first series.
+- **[Bubble Chart](../components/bubble-chart.md):** Point | Group | x | y | Size, named by `x-label` and `y-label`. The table and CSV used to have one Value column (y, or the size), and the CSV lost x.
+- Single-series charts keep label | value; other charts keep their columns. The screen reader's table under the chart now has the same column headings (`<th scope="col">`) as the visible one.
+
 ### One design: Standard removed
 - **Breaking – the Standard look is gone.** Every component, block, chart and token has one design: what was Clean. About 3,100 Standard-only CSS rules, the Standard token set and every branch on the look are removed; the light and dark themes are unchanged.
 - **Breaking – `look` and `<tc-look-provider>` are removed.** No element, React wrapper, Angular directive or generative-UI schema has a `look` property any more, and `trenchcoat/look-provider` is no longer exported. `LookProvider`, `lookContext`, the `Look` type and the charts' `RenderLook` type are removed with them. Delete `look=…` attributes and the provider from your pages.

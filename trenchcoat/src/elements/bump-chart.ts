@@ -5,6 +5,7 @@ import { AXIS_FONT, emphasisInk, TcChartElement, type ChartFrame, type ChartMode
 import { evenIndex, monotonePath } from "./internal/chart/geometry";
 import { resolveHighlight } from "./internal/chart/highlight";
 import { prepSeries, type SeriesModel } from "./internal/chart/series";
+import { wideTable } from "./internal/chart/table";
 import { ranks } from "./internal/chart/stats";
 import { textWidth, truncate, truncateBeside } from "./internal/chart/text";
 import type { Accessor, Row, TooltipData } from "./internal/chart/types";
@@ -73,6 +74,12 @@ export class TcBumpChart<T = Row> extends TcChartElement<BumpLine, T> {
 
   protected override tableHeader() {
     return "Step";
+  }
+
+  /** The table and CSV: a row per step, a column per item, its rank there (#1 is first) */
+  protected override tableModel(limit?: number) {
+    if (!this.lines.length) return super.tableModel(limit);
+    return wideTable({ header: this.tableHeader(), labels: this.sm.labels, series: this.lines.map((l) => l.name), values: this.lines.map((l) => l.ranks), text: (v) => rankText(v), limit });
   }
 
   private xs(k: number) {

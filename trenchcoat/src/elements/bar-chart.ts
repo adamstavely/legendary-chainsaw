@@ -117,6 +117,11 @@ export class TcBarChart<T = Row> extends TcChartElement<Seg, T> {
     showValues: false,
   };
 
+  /** Several series: the table and CSV have a row per category and a column per series */
+  protected override pivotSeries() {
+    return true;
+  }
+
   protected override defaultHeight(w: number) {
     if (this.pop && this.horizontal) return Math.max(150, Math.min(380, this.data.length * 28 + 30));
     return this.orientation === "horizontal" ? Math.max(180, Math.min(320, w * 0.5)) : Math.max(200, Math.min(290, w * 0.52));

@@ -11,7 +11,7 @@ import "../../src/elements/breakdown-chart";
 import { breakdownStatusIcon, type BreakdownDimension, type BreakdownMeasure, type TcBreakdownChart } from "../../src/elements/breakdown-chart";
 import type { BreakdownRowOpen, BreakdownSliceSelect } from "../../src/elements/breakdown-chart";
 import { BreakdownChart, type Dimension } from "../../src/elements/react/breakdown-chart";
-import { cleanup, fixture, settle } from "./helpers";
+import { cleanup, finish, fixture, settle } from "./helpers";
 
 afterEach(cleanup);
 
@@ -237,7 +237,12 @@ describe("tc-breakdown-chart", () => {
       <tc-breakdown-chart .records=${records} .dimensions=${dimensions} .measures=${twoMeasures}></tc-breakdown-chart>
       <tc-breakdown-chart heading="Clean" .records=${records} .dimensions=${dimensions} .measures=${twoMeasures} .hiddenSegments=${["Core"]}></tc-breakdown-chart>
     </div>`);
-    await Promise.all(document.getAnimations().map((a) => a.finished));
+    // The hover breakdown open on purpose – a pointer left over the page can open one anyway – and every fade done,
+    // so contrast is measured on settled colours
+    wrap.querySelector<HTMLButtonElement>(".ui-bc__col")!.focus();
+    await settle();
+    expect(wrap.querySelector(".ui-bc__tooltip")).toBeTruthy();
+    await finish(wrap);
     const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
     expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
   });
