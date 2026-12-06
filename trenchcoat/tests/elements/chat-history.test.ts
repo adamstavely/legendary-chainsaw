@@ -228,8 +228,11 @@ describe("tc-chat-history", () => {
     const el = await fixture<TcChatHistory>(html`<tc-chat-history undo-for="80" .conversations=${CHATS} .now=${NOW}></tc-chat-history>`);
     row(el, "c:y1").focus();
     key(row(el, "c:y1"), "Backspace");
-    await settle();
+    // The update that shows Undo starts its 80 ms timer: hover straight after it, not after a settle – a frame on a
+    // loaded CI runner can take longer than that, and the timer would win before the pointer arrived
+    await el.updateComplete;
     const foot = el.querySelector<HTMLElement>(".ui-chh__foot")!;
+    expect(el.querySelector(".ui-chh__undo")).toBeTruthy();
     foot.dispatchEvent(new PointerEvent("pointerenter"));
     await settle();
     await new Promise((r) => setTimeout(r, 150));
