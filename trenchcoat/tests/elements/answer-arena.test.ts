@@ -9,7 +9,7 @@ import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, describe, expect, test } from "vitest";
 import "../../src/elements/answer-arena";
-import type { ArenaAnswer, ArenaVote, TcAnswerArena } from "../../src/elements/answer-arena";
+import type { ArenaAnswer, ArenaValueChange, ArenaVote, TcAnswerArena } from "../../src/elements/answer-arena";
 import { AnswerArena } from "../../src/elements/react/answer-arena";
 import { cleanup, fixture, settle } from "./helpers";
 
@@ -259,6 +259,7 @@ describe("tc-answer-arena", () => {
     { model: "Lumen", answer: "The model checks a library first.", id: "lumen-2" },
     { model: "Quill", answer: "Search, then write." },
   ];
+  const six: ArenaAnswer[] = [...four, { model: "Sable", answer: "Search first, answer from the passages." }, { model: "Tern", answer: "A librarian and a writer." }];
 
   test("three or four answers: a column each when wide, the pick-the-best radio group", async () => {
     const wrap = await fixture<HTMLDivElement>(html`<div style="width: 1100px"><tc-answer-arena .answers=${four}></tc-answer-arena></div>`);
@@ -354,7 +355,7 @@ describe("tc-answer-arena", () => {
     expect(shown()).toEqual(["a", "b", "c", "d"]);
   });
 
-  test("two answers keep the A / Tie / B toolbar; more than four are left out", async () => {
+  test("two answers keep the A / Tie / B toolbar; more than six are left out", async () => {
     const el = await fixture<TcAnswerArena>(html`<tc-answer-arena .answers=${done}></tc-answer-arena>`);
     expect(el.querySelector(".ui-arena__votes")!.getAttribute("role")).toBe("toolbar");
     let detail: unknown;
@@ -362,9 +363,125 @@ describe("tc-answer-arena", () => {
     vote(el, "b").click();
     await settle();
     expect(detail).toEqual({ value: { winner: "b" }, winnerId: "Nova" });
-    el.answers = [...four, { model: "Extra", answer: "Too many." }];
+    el.answers = [...six, { model: "Extra", answer: "Too many." }];
     await settle();
-    expect(el.querySelectorAll("section.ui-arena__pane")).toHaveLength(4);
+    expect(el.querySelectorAll("section.ui-arena__pane")).toHaveLength(6);
+  });
+
+  test("five or six answers: a grid of three when wide, a vote per answer", async () => {
+    const wrap = await fixture<HTMLDivElement>(html`<div style="width: 1100px"><tc-answer-arena .answers=${six}></tc-answer-arena></div>`);
+    const el = wrap.querySelector("tc-answer-arena")!;
+    await settle();
+    expect(el.dataset.count).toBe("6");
+    expect(el.querySelector(".ui-arena__tabs")).toBeNull();
+    const panes = [...el.querySelectorAll<HTMLElement>("section.ui-arena__pane")];
+    expect(panes.map((p) => p.dataset.side)).toEqual(["a", "b", "c", "d", "e", "f"]);
+    const rows = new Set(panes.map((p) => Math.round(p.getBoundingClientRect().top)));
+    expect(rows.size).toBe(2);
+    const radios = [...el.querySelectorAll<HTMLButtonElement>('.ui-arena__votes [role="radio"]')];
+    expect(radios.map((r) => r.textContent!.trim())).toEqual(["A is best", "B is best", "C is best", "D is best", "E is best", "F is best", "All equally good", "All bad"]);
+    vote(el, "f").click();
+    await settle();
+    expect(el.value).toEqual({ winner: "f" });
+    el.answers = six.slice(0, 5);
+    await settle();
+    expect(el.dataset.count).toBe("5");
+    // Narrow: five become a pager
+    wrap.style.width = "600px";
+    await expect.poll(() => el.querySelectorAll('[role="tab"]').length).toBe(5);
+  });
+
+  test("rank: picking the best opens the ranking, best first; Alt + arrows reorder, the top is the winner", async () => {
+    const el = await fixture<TcAnswerArena>(html`<tc-answer-arena rank .answers=${four}></tc-answer-arena>`);
+    expect(el.querySelector(".ui-arena__rank")).toBeNull();
+    const seen: ArenaValueChange[] = [];
+    el.addEventListener("tc-value-change", (e) => seen.push((e as CustomEvent<ArenaValueChange>).detail));
+    vote(el, "c").click();
+    await settle();
+    expect(el.value).toEqual({ winner: "c", ranking: ["c", "a", "b", "d"] });
+    expect(seen.at(-1)).toEqual({ value: { winner: "c", ranking: ["c", "a", "b", "d"] }, winnerId: "lumen-2", rankingIds: ["lumen-2", "Atlas", "Nova", "Quill"] });
+    const list = el.querySelector(".ui-arena__rank-list")!;
+    expect(list.tagName).toBe("OL");
+    expect(document.getElementById(list.getAttribute("aria-labelledby")!)!.textContent).toBe("Your ranking");
+    const rows = () => [...el.querySelectorAll<HTMLButtonElement>(".ui-arena__rank-name")];
+    expect(rows().map((r) => r.textContent!.replace(/\s+/g, " ").trim())).toEqual(["CLumen, 1st of 4", "AAtlas, 2nd of 4", "BNova, 3rd of 4", "DQuill, 4th of 4"]);
+    expect(rows().filter((r) => r.tabIndex === 0)).toHaveLength(1);
+    // Arrows move focus; Alt + arrows move the answer
+    rows()[0].focus();
+    key(rows()[0], "ArrowDown");
+    await settle();
+    expect(document.activeElement).toBe(rows()[1]);
+    rows()[1].dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", altKey: true, bubbles: true, cancelable: true }));
+    await settle();
+    expect(el.value!.ranking).toEqual(["c", "b", "a", "d"]);
+    await expect.poll(() => document.activeElement).toBe(rows()[2]);
+    expect(status(el)).toBe("A moved to 3rd of 4.");
+    // To the top: the winner changes with it
+    key(rows()[2], "End");
+    await settle();
+    expect(document.activeElement).toBe(rows()[3]);
+    el.querySelectorAll<HTMLButtonElement>('.ui-arena__rank-item[data-side="b"] .ui-arena__rank-move')[0].click();
+    await settle();
+    expect(el.value).toEqual({ winner: "b", ranking: ["b", "c", "a", "d"] });
+    expect(vote(el, "b").getAttribute("aria-checked")).toBe("true");
+    expect(seen.at(-1)!.winnerId).toBe("Nova");
+    // The ends: the move buttons say they can't
+    const ups = [...el.querySelectorAll(".ui-arena__rank-move")];
+    expect(ups[0].getAttribute("aria-label")).toBe("Move B up");
+    expect(ups[0].getAttribute("aria-disabled")).toBe("true");
+    expect(ups.at(-1)!.getAttribute("aria-disabled")).toBe("true");
+    // A reason keeps the ranking; a new winner moves to the top, the rest keep their order
+    el.querySelector<HTMLButtonElement>(".ui-arena__reason")!.click();
+    await settle();
+    expect(el.value!.ranking).toEqual(["b", "c", "a", "d"]);
+    vote(el, "a").click();
+    await settle();
+    expect(el.value!.ranking).toEqual(["a", "b", "c", "d"]);
+    // Tie and all bad have no ranking
+    vote(el, "tie").click();
+    await settle();
+    expect(el.value).toEqual({ winner: "tie" });
+    expect(el.querySelector(".ui-arena__rank")).toBeNull();
+  });
+
+  test("rank: preventDefault() keeps the order; two answers have no ranking", async () => {
+    const el = await fixture<TcAnswerArena>(html`<tc-answer-arena rank .answers=${four} .value=${{ winner: "a", ranking: ["a", "b", "c", "d"] }}></tc-answer-arena>`);
+    el.addEventListener("tc-value-change", (e) => e.preventDefault());
+    el.querySelectorAll<HTMLButtonElement>('.ui-arena__rank-item[data-side="b"] .ui-arena__rank-move')[0].click();
+    await settle();
+    expect(el.value!.ranking).toEqual(["a", "b", "c", "d"]);
+    expect(status(el)).not.toContain("moved");
+    const two = await fixture<TcAnswerArena>(html`<tc-answer-arena rank .answers=${done}></tc-answer-arena>`);
+    vote(two, "a").click();
+    await settle();
+    expect(two.value).toEqual({ winner: "a" });
+    expect(two.querySelector(".ui-arena__rank")).toBeNull();
+  });
+
+  test("wrapper: onChange gets the ranking's ids with rank", async () => {
+    const host = document.createElement("div");
+    document.body.append(host);
+    const root = createRoot(host);
+    const seen: [ArenaVote | null, string | undefined, string[] | undefined][] = [];
+    await act(async () =>
+      root.render(
+        React.createElement(AnswerArena, {
+          rank: true,
+          answers: four as React.ComponentProps<typeof AnswerArena>["answers"],
+          onChange: (v: ArenaVote | null, id?: string, ids?: string[]) => seen.push([v, id, ids]),
+        }),
+      ),
+    );
+    await settle();
+    const el = host.querySelector("tc-answer-arena")!;
+    vote(el, "d").click();
+    await settle();
+    expect(seen).toEqual([[{ winner: "d", ranking: ["d", "a", "b", "c"] }, "Quill", ["Quill", "Atlas", "Nova", "lumen-2"]]]);
+    el.querySelectorAll<HTMLButtonElement>('.ui-arena__rank-item[data-side="a"] .ui-arena__rank-move')[0].click();
+    await settle();
+    expect(seen.at(-1)![0]).toEqual({ winner: "a", ranking: ["a", "d", "b", "c"] });
+    expect(el.value!.ranking).toEqual(["a", "d", "b", "c"]);
+    await act(async () => root.unmount());
   });
 
   test("wrapper: onChange gets the winner's id with three or more", async () => {
@@ -396,6 +513,8 @@ describe("tc-answer-arena", () => {
         <div style="width: 1100px"><tc-answer-arena look="clean" prompt="Explain RAG" .answers=${four} .value=${{ winner: "bad", reason: "All off-topic" }}></tc-answer-arena></div>
         <div style="width: 420px"><tc-answer-arena prompt="Explain RAG" .answers=${four} .value=${{ winner: "b" }}></tc-answer-arena></div>
         <div style="width: 420px"><tc-answer-arena look="clean" .answers=${[...four.slice(0, 2), { ...four[2], streaming: true }]}></tc-answer-arena></div>
+        <div style="width: 1100px"><tc-answer-arena rank prompt="Explain RAG" .answers=${six} .value=${{ winner: "e", ranking: ["e", "a", "b", "c", "d", "f"] }}></tc-answer-arena></div>
+        <div style="width: 1100px"><tc-answer-arena look="clean" rank .answers=${six} .value=${{ winner: "b", reason: "More accurate", ranking: ["b", "a", "c", "d", "e", "f"] }}></tc-answer-arena></div>
       </div>`);
       await expect.poll(() => wrap.querySelectorAll(".ui-arena__tabs").length).toBe(2);
       await settle();

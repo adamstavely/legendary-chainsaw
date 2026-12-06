@@ -434,7 +434,7 @@ say, so they're hidden from screen readers.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -460,12 +460,12 @@ say, so they're hidden from screen readers.
 | Measure | Time | Details |
 | --- | --- | --- |
 | First render | **4.3 ms** | the gallery demo's data, 285 DOM nodes – to layout, median of 7 |
-| Typical update | **2.6 ms** | one item of days replaced |
-| First on the page | 8.5 ms | default properties; includes adding its CSS to the document |
-| 100 items | 87 ms | days: first render, 3,633 nodes; update 71 ms |
-| 1,000 items | 5031 ms | days: first render, 36,033 nodes; update 4978 ms |
+| Typical update | **2.8 ms** | one item of days replaced |
+| First on the page | 8.8 ms | default properties; includes adding its CSS to the document |
+| 100 items | 86 ms | days: first render, 3,633 nodes; update 64 ms |
+| 1,000 items | 5929 ms | days: first render, 36,033 nodes; update 5747 ms |
 
-1,000 items of days: 5031 ms. It renders every item, so a first render passes 50 ms (a long task) at about 10 items – page or filter longer lists.
+1,000 items of days: 5929 ms. It renders every item, so a first render passes 50 ms (a long task) at about 10 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -473,7 +473,7 @@ the warning.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -498,13 +498,13 @@ the warning.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.9 ms** | the gallery demo's data, 80 DOM nodes – to layout, median of 7 |
+| First render | **0.8 ms** | the gallery demo's data, 80 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | one item of languages replaced |
-| First on the page | 11 ms | default properties; includes adding its CSS to the document |
+| First on the page | 14 ms | default properties; includes adding its CSS to the document |
 | 100 items | 1.6 ms | languages: first render, 176 nodes; update 0.1 ms |
-| 1,000 items | 7.1 ms | languages: first render, 1,076 nodes; update 1.2 ms |
+| 1,000 items | 6.6 ms | languages: first render, 1,076 nodes; update 1.2 ms |
 
-1,000 items of languages: 7.1 ms, 1,076 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of languages: 6.6 ms, 1,076 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

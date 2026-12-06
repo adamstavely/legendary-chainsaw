@@ -427,7 +427,7 @@ in a polite status message.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -452,9 +452,9 @@ in a polite status message.
 | --- | --- | --- |
 | First render | **1.5 ms** | the gallery demo's data, 100 DOM nodes – to layout, median of 7 |
 | Typical update | **0.6 ms** | one item of targets replaced |
-| First on the page | 8.2 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.2 ms | targets: first render, 100 nodes; update 0.4 ms |
-| 1,000 items | 1.4 ms | targets: first render, 100 nodes; update 0.3 ms |
+| First on the page | 8.5 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.4 ms | targets: first render, 100 nodes; update 0.5 ms |
+| 1,000 items | 1.4 ms | targets: first render, 100 nodes; update 0.4 ms |
 
 What it renders doesn't grow with targets (tested to 1,000 items).
 

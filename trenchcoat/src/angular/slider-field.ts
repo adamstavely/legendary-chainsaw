@@ -27,6 +27,14 @@ export class SliderField {
   @Input() set step(v: TcSliderField["step"] | `${number}`) {
     this.#el.step = typeof v === "string" ? Number(v) : v;
   }
+  /** Marks under the track: true for every step, a number for a mark every that many units, or a list of { value, label } stops */
+  @Input() set ticks(v: TcSliderField["ticks"]) {
+    this.#el.ticks = v;
+  }
+  /** Land on the nearest mark when the slider is let go, and move from mark to mark with the arrow keys */
+  @Input() set snap(v: TcSliderField["snap"] | "" | "true" | "false") {
+    this.#el.snap = typeof v === "string" ? v !== "false" : v;
+  }
   /** Visible heading or field label. */
   @Input() set label(v: TcSliderField["label"]) {
     this.#el.label = v;

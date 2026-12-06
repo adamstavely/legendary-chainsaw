@@ -465,7 +465,7 @@ try again” when the action's promise rejects; while it runs the action button 
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -490,13 +490,13 @@ try again” when the action's promise rejects; while it runs the action button 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.5 ms** | the gallery demo's data, 68 DOM nodes – to layout, median of 7 |
+| First render | **1.3 ms** | the gallery demo's data, 68 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | one item of variants replaced |
-| First on the page | 8.2 ms | default properties; includes adding its CSS to the document |
-| 100 items | 10 ms | variants: first render, 1,263 nodes; update 1.3 ms |
-| 1,000 items | 106 ms | variants: first render, 12,363 nodes; update 22 ms |
+| First on the page | 11 ms | default properties; includes adding its CSS to the document |
+| 100 items | 9.9 ms | variants: first render, 1,263 nodes; update 1.2 ms |
+| 1,000 items | 141 ms | variants: first render, 12,363 nodes; update 27 ms |
 
-1,000 items of variants: 106 ms. It renders every item, so a first render passes 50 ms (a long task) at about 470 items – page or filter longer lists.
+1,000 items of variants: 141 ms. It renders every item, so a first render passes 50 ms (a long task) at about 360 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (clean), 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

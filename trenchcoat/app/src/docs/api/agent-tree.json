@@ -62,6 +62,22 @@
      "readonly": false
     },
     {
+     "name": "lastHandoff",
+     "attribute": null,
+     "type": "AgentTreeHandoff | null",
+     "default": "null",
+     "description": "The latest handoff between two agents: a light runs from one to the other and the receiving card says so. A new `at` replays it",
+     "readonly": false
+    },
+    {
+     "name": "steerable",
+     "attribute": "steerable",
+     "type": "boolean",
+     "default": "false",
+     "description": "Every agent that isn't done gets a Steer button: pause, resume, approve, retry or a message, as tc-steer",
+     "readonly": false
+    },
+    {
      "name": "look",
      "attribute": "look",
      "type": "Look | undefined",
@@ -96,6 +112,12 @@
      "detail": "",
      "description": "An answer from the \"needs you\" or \"failed\" window (detail: { agent: TreeAgent, action: \"approve\" | \"reject\" | \"retry\" | \"dismiss\" })",
      "cancelable": false
+    },
+    {
+     "name": "tc-steer",
+     "detail": "",
+     "description": "An action from a card's Steer window ({ agentId, agent, action, message }: AgentTreeSteer); cancelable – prevented, the window stays open",
+     "cancelable": true
     }
    ],
    "slots": [],
@@ -313,6 +335,12 @@
      "description": "A click on a card – e.g. to open its log"
     },
     {
+     "name": "onSteer",
+     "type": "(agent: TreeAgent, action: AgentTreeSteerAction, message: string) => void | boolean",
+     "optional": true,
+     "description": "An action from a card's Steer window: pause, resume, approve, retry or a message (with what was typed). Given, the\ncards get Steer buttons (unless `steerable` is false). Return false to keep the window open"
+    },
+    {
      "name": "title",
      "type": "string",
      "optional": true,
@@ -330,7 +358,8 @@
    "events": {
     "tc-collapsed-change": "onCollapsedChange",
     "tc-select": "onSelect",
-    "tc-resolve": "onTcResolve"
+    "tc-resolve": "onTcResolve",
+    "tc-steer": "onSteer"
    }
   }
  ],
@@ -346,7 +375,8 @@
     "root",
     "collapsed",
     "formatCost",
-    "resolver"
+    "resolver",
+    "lastHandoff"
    ],
    "attributes": [
     {
@@ -360,6 +390,10 @@
     {
      "name": "selectable",
      "attribute": "selectable"
+    },
+    {
+     "name": "steerable",
+     "attribute": "steerable"
     },
     {
      "name": "hideIcon",
@@ -378,6 +412,10 @@
     {
      "name": "tc-resolve",
      "cancelable": false
+    },
+    {
+     "name": "tc-steer",
+     "cancelable": true
     }
    ],
    "controlled": [
@@ -500,7 +538,8 @@
     "why": "Closed and leaving parts are out of the tab order and hidden from screen readers.",
     "via": [
      "itself",
-     "internal/controllers"
+     "internal/controllers",
+     "internal/popover"
     ]
    },
    {
@@ -539,6 +578,22 @@
     ]
    },
    {
+    "id": "inset",
+    "name": "inset",
+    "bcd": "css.properties.inset",
+    "versions": {
+     "chrome": "87",
+     "edge": "87",
+     "firefox": "66",
+     "safari": "14.1",
+     "safari_ios": "14.1"
+    },
+    "progressive": false,
+    "via": [
+     "internal/popover"
+    ]
+   },
+   {
     "id": "individual-transforms",
     "name": "translate, scale and rotate properties",
     "bcd": "css.properties.translate",
@@ -570,6 +625,7 @@
     "via": [
      "itself",
      "internal/base",
+     "internal/agent-tree-parts",
      "tokens.css"
     ]
    },
@@ -586,7 +642,8 @@
     },
     "progressive": false,
     "via": [
-     "itself"
+     "itself",
+     "internal/popover"
     ]
    },
    {
@@ -603,6 +660,23 @@
     "progressive": false,
     "via": [
      "internal/controllers"
+    ]
+   },
+   {
+    "id": "popover",
+    "name": "Popover API",
+    "bcd": "api.HTMLElement.popover",
+    "versions": {
+     "chrome": "114",
+     "edge": "114",
+     "firefox": "125",
+     "safari": "17",
+     "safari_ios": "18.3"
+    },
+    "progressive": true,
+    "without": "Lists open fixed to the window instead of in the top layer, so a clipping ancestor or a modal can cover them.",
+    "via": [
+     "internal/popover"
     ]
    },
    {
@@ -638,6 +712,8 @@
     "via": [
      "internal/card-head",
      "internal/kit",
+     "internal/popover",
+     "internal/agent-tree-parts",
      "tokens.css"
     ]
    }
@@ -646,10 +722,12 @@
  "runtime": {
   "timers": [
    "setInterval, cleared",
-   "setTimeout"
+   "setTimeout",
+   "setTimeout (internal/popover › PopoverController)"
   ],
   "frames": [
-   "requestAnimationFrame, cancelled"
+   "requestAnimationFrame, cancelled",
+   "requestAnimationFrame, cancelled (internal/popover › PopoverController)"
   ],
   "animations": 1,
   "observers": [
@@ -657,7 +735,8 @@
    "MutationObserver (internal/base › TcElement)",
    "MutationObserver (internal/controllers › AriaForwardController)",
    "MutationObserver (internal/controllers › FocusRescueController)",
-   "IntersectionObserver (internal/controllers › OnScreenController)"
+   "IntersectionObserver (internal/controllers › OnScreenController)",
+   "ResizeObserver (internal/popover › PopoverController)"
   ],
   "clock": [
    "Date.now()",
@@ -679,13 +758,15 @@
    ],
    "reducedMotion": [
     "CSS",
-    "CSS (internal/kit › kitCss)"
+    "CSS (internal/kit › kitCss)",
+    "CSS (internal/popover › popoverCss)",
+    "CSS (internal/agent-tree-parts › agentTreePartsCss)"
    ]
   },
   "windowed": false
  },
  "size": {
-  "min": 61912,
-  "gzip": 16467
+  "min": 83553,
+  "gzip": 22472
  }
 }

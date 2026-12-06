@@ -440,7 +440,7 @@ waiting”. Acknowledging is confirmed with “Acknowledged: …”. Pause feed 
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -464,13 +464,13 @@ waiting”. Acknowledging is confirmed with “Acknowledged: …”. Pause feed 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.1 ms** | the gallery demo's data, 96 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of items replaced |
-| First on the page | 10 ms | default properties; includes adding its CSS to the document |
-| 100 items | 7.6 ms | items: first render, 1,824 nodes; update 1.0 ms |
-| 1,000 items | 70 ms | items: first render, 18,024 nodes; update 7.5 ms |
+| First render | **2.4 ms** | the gallery demo's data, 96 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of items replaced |
+| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| 100 items | 18 ms | items: first render, 1,824 nodes; update 1.9 ms |
+| 1,000 items | 104 ms | items: first render, 18,024 nodes; update 7.8 ms |
 
-1,000 items of items: 70 ms. It renders every item, so a first render passes 50 ms (a long task) at about 720 items – page or filter longer lists.
+1,000 items of items: 104 ms. It renders every item, so a first render passes 50 ms (a long task) at about 480 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

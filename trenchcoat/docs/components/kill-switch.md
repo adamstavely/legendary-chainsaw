@@ -348,7 +348,7 @@ Billing agent”.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -362,7 +362,7 @@ Billing agent”.
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **36.9 KB** | **10.6 KB** |
+| **Added to a page that already has Lit** | **36.9 KB** | **10.5 KB** |
 | With Lit – the first component on a page | 58.6 KB | 17.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
@@ -371,13 +371,13 @@ Billing agent”.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.7 ms** | the gallery demo's data, 71 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of running replaced |
-| First on the page | 19 ms | default properties; includes adding its CSS to the document |
-| 100 items | 6.3 ms | running: first render, 743 nodes; update 0.6 ms |
-| 1,000 items | 46 ms | running: first render, 7,043 nodes; update 7.7 ms |
+| First render | **0.9 ms** | the gallery demo's data, 71 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of running replaced |
+| First on the page | 9.2 ms | default properties; includes adding its CSS to the document |
+| 100 items | 4.2 ms | running: first render, 743 nodes; update 0.5 ms |
+| 1,000 items | 32 ms | running: first render, 7,043 nodes; update 3.3 ms |
 
-1,000 items of running: 46 ms, 7,043 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of running: 32 ms, 7,043 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -136,7 +136,7 @@
     "clock/environment read": 1
   },
   "src/elements/answer-arena.ts": {
-    "KB over the 30 KB element budget": 7
+    "KB over the 30 KB element budget": 6
   },
   "src/elements/api-keys.ts": {
     "clock/environment read": 1,
@@ -151,8 +151,7 @@
   },
   "src/elements/approval-card.ts": {
     "clock/environment read": 1,
-    "literal spacing": 1,
-    "KB over the 30 KB element budget": 36
+    "KB over the 30 KB element budget": 34
   },
   "src/elements/approval-chain.ts": {
     "native <select> (use <tc-select>)": 1

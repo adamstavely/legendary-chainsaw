@@ -480,7 +480,7 @@ its task (“Undo Tagged new datasets”); after it, the card says “Undone” 
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -506,11 +506,11 @@ its task (“Undo Tagged new datasets”); after it, the card says “Undone” 
 | --- | --- | --- |
 | First render | **2.2 ms** | the gallery demo's data, 268 DOM nodes – to layout, median of 7 |
 | Typical update | **0.4 ms** | one item of tasks replaced |
-| First on the page | 11 ms | default properties; includes adding its CSS to the document |
-| 100 items | 23 ms | tasks: first render, 4,372 nodes; update 2.4 ms |
-| 1,000 items | 220 ms | tasks: first render, 43,252 nodes; update 21 ms |
+| First on the page | 14 ms | default properties; includes adding its CSS to the document |
+| 100 items | 22 ms | tasks: first render, 4,372 nodes; update 2.3 ms |
+| 1,000 items | 212 ms | tasks: first render, 43,252 nodes; update 23 ms |
 
-1,000 items of tasks: 220 ms. It renders every item, so a first render passes 50 ms (a long task) at about 230 items – page or filter longer lists.
+1,000 items of tasks: 212 ms. It renders every item, so a first render passes 50 ms (a long task) at about 240 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 3 React commits (clean), 3 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

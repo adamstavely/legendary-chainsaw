@@ -466,7 +466,7 @@ The preview repeats what the fields say, so it's hidden. While `adjusting` is se
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -490,11 +490,11 @@ The preview repeats what the fields say, so it's hidden. While `adjusting` is se
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.4 ms** | the gallery demo's data, 75 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of agentChanges replaced |
-| First on the page | 9.7 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.5 ms | agentChanges: first render, 75 nodes; update 0.4 ms |
-| 1,000 items | 3.9 ms | agentChanges: first render, 75 nodes; update 0.8 ms |
+| First render | **0.9 ms** | the gallery demo's data, 75 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of agentChanges replaced |
+| First on the page | 9.1 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.9 ms | agentChanges: first render, 75 nodes; update 0.1 ms |
+| 1,000 items | 1.1 ms | agentChanges: first render, 75 nodes; update 0.2 ms |
 
 What it renders doesn't grow with agentChanges (tested to 1,000 items).
 

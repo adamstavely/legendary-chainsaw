@@ -6,7 +6,10 @@ import { repeat } from "lit/directives/repeat.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { FocusRescueController, rescueFocus } from "./internal/controllers";
+import { cleanIcons, easeOutQuart, grow, isPromise, memoryPanelPartsCss, MoreWatcher, radioStep, SCOPES, scopeLabel, scopePicker, standardIcons, wait, type IconName, type MemoryScope } from "./internal/memory-panel-parts";
 import { prefersReducedMotion as reducedMotion } from "./internal/util";
+
+export type { MemoryScope } from "./internal/memory-panel-parts";
 
 /*
  * <tc-memory-panel> – the Lit port of src/components/memory-panel.tsx: what an AI assistant remembers about someone,
@@ -33,6 +36,10 @@ import { prefersReducedMotion as reducedMotion } from "./internal/util";
  * Personality (leave it out with `hide-personality`): how the assistant talks to this person, across chats – a tone
  * picked from `tones` (a radio group; the picked one shows a sample reply), and `instructions` in their own words with
  * a character count. They fire cancelable `tc-tone-change` and `tc-instructions-change`.
+ *
+ * Scope: a memory applies to this chat, this project or everywhere (`scope`). Once one has a scope, or `chat-title` /
+ * `project-name` is set, rows show it (click to change: tc-scope-change), a filter picks one (`scopeFilter`), and New
+ * memory and Keep ask where it applies.
  */
 
 export type Memory = {
@@ -49,10 +56,16 @@ export type Memory = {
   paused?: boolean;
   /** Picked up by the assistant on its own – it waits for the person's OK before it's kept */
   pending?: boolean;
+  /** Where it applies: this chat, this project or everywhere ("account", the default) */
+  scope?: MemoryScope;
 };
 
-/** tc-consent: Keep or Don't keep on a memory that waits for the person's OK */
-export type MemoryConsent = { memory: Memory; keep: boolean };
+/** tc-consent: Keep or Don't keep on a memory that waits for the person's OK – and, kept, where it applies */
+export type MemoryConsent = { memory: Memory; keep: boolean; scope?: MemoryScope };
+/** tc-scope-change: a memory now applies somewhere else */
+export type MemoryScopeChange = { id: string; scope: MemoryScope; memory: Memory };
+/** tc-scope-filter-change: the scope the list shows (null: every scope) */
+export type MemoryScopeFilterChange = { scopeFilter: MemoryScope | null };
 
 /** A way the assistant can talk – one choice in Personality */
 export type AssistantTone = {
@@ -79,78 +92,8 @@ export type MemoryCallbackResult = void | Promise<unknown>;
 
 /* ---------- Helpers ---------- */
 
-const isPromise = (value: unknown): value is Promise<unknown> => !!value && typeof (value as Promise<unknown>).then === "function";
-const easeOutQuart = (t: number) => 1 - Math.pow(1 - t, 4);
-const wait = (ms: number) => new Promise<void>((resolve) => window.setTimeout(resolve, ms));
 const today = () => new Date().toLocaleDateString("en-US", { month: "short", day: "numeric" });
 const newId = () => `m-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
-/** Textareas grow with their text */
-const grow = (el: HTMLTextAreaElement | null) => {
-  if (!el) return;
-  el.style.height = "auto";
-  el.style.height = `${el.scrollHeight}px`;
-};
-/** Arrow keys (and Home / End with `ends`) move through a radio group: the index of the option to go to, or -1 */
-const radioStep = (e: KeyboardEvent, at: number, count: number, ends = false) => {
-  if (ends && e.key === "Home") return 0;
-  if (ends && e.key === "End") return count - 1;
-  if (!["ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp"].includes(e.key)) return -1;
-  return (at + (e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : -1) + count) % count;
-};
-
-/** Sets data-more on a sideways-scrolling row while more content hides past its right edge (the port of useMore) */
-class MoreWatcher {
-  private ro: ResizeObserver;
-  private mo: MutationObserver;
-  constructor(private row: HTMLElement) {
-    this.ro = new ResizeObserver(this.check);
-    this.ro.observe(row);
-    this.mo = new MutationObserver(this.check);
-    this.mo.observe(row, { childList: true, subtree: true, characterData: true });
-    row.addEventListener("scroll", this.check, { passive: true });
-    this.check();
-  }
-  check = () => this.row.toggleAttribute("data-more", this.row.scrollLeft + this.row.clientWidth < this.row.scrollWidth - 1);
-  stop() {
-    this.ro.disconnect();
-    this.mo.disconnect();
-    this.row.removeEventListener("scroll", this.check);
-  }
-}
-
-/* ---------- Icons ---------- */
-
-type IconName = "edit" | "pause" | "play" | "forget" | "undo" | "plus" | "search" | "close" | "info" | "arrow";
-/* Standard: 14px outline icons */
-const ln = (d: string, w = 1.4) => svg`<path d=${d} stroke="currentColor" stroke-width=${w} stroke-linecap="round" stroke-linejoin="round"></path>`;
-const box = (children: TemplateResult, size = 14) => html`<svg width=${size} height=${size} viewBox="0 0 14 14" fill="none" aria-hidden="true">${children}</svg>`;
-const standardIcons: Record<IconName, TemplateResult> = {
-  edit: box(ln("M8.6 3.1 10.9 5.4M2.8 11.2l.5-2.6 6-6a1.2 1.2 0 0 1 1.7 0l.6.6a1.2 1.2 0 0 1 0 1.7l-6 6-2.8.3Z")),
-  pause: box(ln("M5.3 3.8v6.4M8.7 3.8v6.4", 1.6)),
-  play: box(ln("M4.8 3.6v6.8a.4.4 0 0 0 .6.3l5.2-3.4a.4.4 0 0 0 0-.6L5.4 3.3a.4.4 0 0 0-.6.3Z")),
-  forget: box(ln("M2.8 4.2h8.4M5.6 4.2V3a.8.8 0 0 1 .8-.8h1.2a.8.8 0 0 1 .8.8v1.2M3.9 4.2l.5 6.6a1 1 0 0 0 1 .9h3.2a1 1 0 0 0 1-.9l.5-6.6")),
-  undo: box(ln("M4.6 2.8 2.4 5l2.2 2.2M2.6 5h5.6a3.2 3.2 0 0 1 0 6.4H6"), 12),
-  plus: box(ln("M7 3v8M3 7h8")),
-  search: box(svg`<circle cx="6.2" cy="6.2" r="3.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></circle>${ln("m8.9 8.9 2.4 2.4")}`),
-  close: box(ln("m4 4 6 6m0-6-6 6"), 12),
-  info: box(svg`<circle cx="7" cy="7" r="5.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></circle>${ln("M7 6.4v3M7 4.6v.01", 1.6)}`),
-  arrow: box(ln("M2.5 7h8M7.5 4l3 3-3 3"), 12),
-};
-/* Clean: 16px, thin 1.1px lines with round caps – or solid shapes */
-const glyph = (d: string, solid = false) =>
-  html`<svg viewBox="0 0 16 16" class="ui-mp__glyph" ?data-solid=${solid} aria-hidden="true">${svg`<path d=${d} fill-rule="evenodd"></path>`}</svg>`;
-const cleanIcons: Record<IconName, TemplateResult> = {
-  edit: glyph("M9.8 3.7l2.5 2.5M3 13l.6-3 6.9-6.9a1.4 1.4 0 0 1 2 0l.4.4a1.4 1.4 0 0 1 0 2L6 12.4 3 13Z"),
-  pause: glyph("M4.5 3.5a1 1 0 0 1 1-1h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-9Zm4 0a1 1 0 0 1 1-1h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-9Z", true),
-  play: glyph("M4.5 3.4v9.2a.9.9 0 0 0 1.37.77l7.4-4.6a.9.9 0 0 0 0-1.54l-7.4-4.6a.9.9 0 0 0-1.37.77Z", true),
-  forget: glyph("M2.5 4.5h11M6.5 4.5V3.2a.7.7 0 0 1 .7-.7h1.6a.7.7 0 0 1 .7.7v1.3M4 4.5l.6 8a1.1 1.1 0 0 0 1.1 1h4.6a1.1 1.1 0 0 0 1.1-1l.6-8M6.8 7.2v3.6M9.2 7.2v3.6"),
-  undo: glyph("M5.5 3.5 3 6l2.5 2.5M3.2 6h6.3a3.5 3.5 0 0 1 0 7H7"),
-  plus: glyph("M8 3.5v9M3.5 8h9"),
-  search: glyph("M7.2 11.9a4.7 4.7 0 1 0 0-9.4 4.7 4.7 0 0 0 0 9.4ZM10.6 10.6l2.9 2.9"),
-  close: glyph("m4.5 4.5 7 7m0-7-7 7"),
-  info: glyph("M8 1.5a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13Zm0 5.4a.6.6 0 0 0-.6.6v3.6a.6.6 0 0 0 1.2 0V7.5a.6.6 0 0 0-.6-.6Zm0-2.3a.8.8 0 1 0 0 1.6.8.8 0 0 0 0-1.6Z", true),
-  arrow: glyph("M3.5 8h9M9 4.5 12.5 8 9 11.5"),
-};
 
 type Line = { id: string; node: TemplateResult | string };
 type Counts = { total: number; paused: number };
@@ -168,6 +111,8 @@ let uidCount = 0;
  * @fires tc-action - The action button (`actionLabel`) was pressed; detail: null
  * @fires tc-tone-change - A tone was picked in Personality; detail `{ tone: string }`. Cancelable: preventDefault() keeps the current one
  * @fires tc-instructions-change - The instructions were typed in; detail `{ instructions: string }`. Cancelable: preventDefault() keeps them as they were
+ * @fires tc-scope-change - A memory's scope was changed from its row ({ id, scope, memory }: MemoryScopeChange). Cancelable: prevented, it stays where it was
+ * @fires tc-scope-filter-change - A scope was picked in the scope filter ({ scopeFilter }: MemoryScopeFilterChange). Cancelable: prevent it to control `scopeFilter`
  */
 export class TcMemoryPanel extends TcElement {
   static override ui = "mp";
@@ -213,6 +158,12 @@ export class TcMemoryPanel extends TcElement {
   @property({ type: Number, attribute: "instructions-max" }) accessor instructionsMax = 500;
   /** Leaves out the Personality section */
   @property({ type: Boolean, attribute: "hide-personality" }) accessor hidePersonality = false;
+  /** The open chat's title, for “This chat” in scopes; set, scopes show */
+  @property({ attribute: "chat-title" }) accessor chatTitle = "";
+  /** The project's name, for “This project” in scopes; set, scopes show */
+  @property({ attribute: "project-name" }) accessor projectName = "";
+  /** The scope the list shows; null shows every memory */
+  @property({ attribute: "scope-filter" }) accessor scopeFilter: MemoryScope | null = null;
 
   /** @internal Rows whose call is still running, with how many */
   @state() accessor saving: Record<string, number> = {};
@@ -250,6 +201,10 @@ export class TcMemoryPanel extends TcElement {
   @state() accessor swapOut: Line | null = null;
   /** @internal What the last Keep or Don't keep did, for screen readers */
   @state() accessor consentSaid = "";
+  /** @internal The memory whose scope picker is open */
+  @state() accessor scoping: string | null = null;
+  /** @internal Where a new memory, or each waiting one, will apply */
+  @state() accessor picked: Record<string, MemoryScope> = {};
 
   private uid = `tc-mp-${++uidCount}`;
   /** The list as last committed – the property, or a change not passed back yet */
@@ -311,9 +266,29 @@ export class TcMemoryPanel extends TcElement {
   private get waiting() {
     return this.memories.filter((m) => m.pending);
   }
+  /** Scopes show once a memory has one, or the chat or project is named */
+  private get scoped() {
+    return !!(this.chatTitle || this.projectName || this.memories.some((m) => m.scope));
+  }
+  private scopeOf(m: Memory, id = m.id) {
+    return this.picked[id] ?? m.scope ?? "account";
+  }
+  /** A click picks and closes the picker; the arrow keys pick and keep it open */
+  private setScope(m: Memory, scope: MemoryScope, keyed = false) {
+    if (!keyed) {
+      this.scoping = null;
+      this.refocus(`[data-memory="${CSS.escape(m.id)}"] .ui-mp__scope-badge`);
+    }
+    if (scope === this.scopeOf(m) || !this.emit<MemoryScopeChange>("tc-scope-change", { id: m.id, scope, memory: m }, { cancelable: true })) return;
+    this.commit(this.latest.map((x) => (x.id === m.id ? { ...x, scope } : x)));
+    this.consentSaid = `“${m.text}” now applies to ${scopeLabel(scope, this)}`;
+  }
+  private pickScope(scopeFilter: MemoryScope | null) {
+    if (scopeFilter !== this.scopeFilter && this.emit<MemoryScopeFilterChange>("tc-scope-filter-change", { scopeFilter }, { cancelable: true })) this.scopeFilter = scopeFilter;
+  }
   private shows(m: Memory) {
     const q = this.query.trim().toLowerCase();
-    return (!this.filter || m.category === this.filter) && (!q || m.text.toLowerCase().includes(q) || m.category.toLowerCase().includes(q));
+    return (!this.filter || m.category === this.filter) && (!this.scoped || !this.scopeFilter || this.scopeOf(m) === this.scopeFilter) && (!q || m.text.toLowerCase().includes(q) || m.category.toLowerCase().includes(q));
   }
 
   protected override willUpdate(changed: PropertyValues) {
@@ -592,14 +567,15 @@ export class TcMemoryPanel extends TcElement {
 
   /** Keep or Don't keep a memory that waits for the person's OK */
   private consent(m: Memory, keep: boolean) {
-    if (!this.emit<MemoryConsent>("tc-consent", { memory: m, keep }, { cancelable: true })) return;
+    const scope = keep && this.scoped ? this.scopeOf(m) : undefined;
+    if (!this.emit<MemoryConsent>("tc-consent", { memory: m, keep, scope }, { cancelable: true })) return;
     const waiting = this.waiting;
     const at = waiting.findIndex((x) => x.id === m.id);
     const nextWaiting = waiting[at + 1] ?? waiting[at - 1];
     const index = this.latest.findIndex((x) => x.id === m.id);
     if (keep) {
       this.born = { [m.id]: true };
-      this.commit(this.latest.map((x) => (x.id === m.id ? { ...x, pending: false } : x)));
+      this.commit(this.latest.map((x) => (x.id === m.id ? { ...x, pending: false, ...(scope && { scope }) } : x)));
     } else this.commit(this.latest.filter((x) => x.id !== m.id));
     this.consentSaid = `${keep ? "Kept" : "Not kept"}: “${m.text}”`;
     this.refocus(nextWaiting ? `[data-waiting="${CSS.escape(nextWaiting.id)}"] [data-act="keep"]` : ".ui-mp__add");
@@ -672,7 +648,7 @@ export class TcMemoryPanel extends TcElement {
   private saveAdd() {
     const text = this.newText.trim().replace(/\s+/g, " ");
     if (!text) return;
-    const memory: Memory = { id: newId(), text, category: this.addCategory, source: this.addedSource, date: today() };
+    const memory: Memory = { id: newId(), text, category: this.addCategory, source: this.addedSource, date: today(), ...(this.scoped && { scope: this.picked[""] ?? "account" }) };
     this.born = { [memory.id]: true };
     this.reveal = memory.id;
     if (this.filter && this.filter !== memory.category) this.filter = null;
@@ -786,6 +762,7 @@ export class TcMemoryPanel extends TcElement {
       >
         ${icons.search}
       </button>
+      ${this.scoped ? scopePicker([null, ...SCOPES], this.scopeFilter, (f) => this.pickScope(f), "Scope", this, { all: "All scopes", cls: "ui-mp__scope-filter" }) : nothing}
     </div>`;
   }
 
@@ -830,6 +807,7 @@ export class TcMemoryPanel extends TcElement {
         : html`<p class="ui-mp__text">${m.text}</p>`}
       <div class="ui-mp__meta">
         <span class="ui-mp__source">${m.source}${m.source && m.date ? html`<span class="ui-mp__dot"> · </span>` : nothing}${m.date}</span>
+        ${this.scoped ? this.badge(m) : nothing}
         <span class="ui-mp__tag" ?data-on=${!!m.paused} aria-hidden=${m.paused ? "false" : "true"}>Paused</span>
         ${editing
           ? html`<span class="ui-mp__acts ui-mp__acts--edit">
@@ -851,7 +829,26 @@ export class TcMemoryPanel extends TcElement {
               <button type="button" class="ui-mp__icon ui-mp__icon--forget" data-act="forget" aria-label=${`Forget “${m.text}”`} title="Forget" @click=${() => void this.forget(m)}>${icons.forget}</button>
             </span>`}
       </div>
+      ${this.scoping === m.id ? this.scopeRow(m.id, (s, k) => this.setScope(m, s, k), `Where “${m.text}” applies`) : nothing}
     </div>`;
+  }
+
+  /** The scope on a row: a button that opens the picker under it */
+  private badge(m: Memory) {
+    const scope = this.scopeOf(m);
+    const open = this.scoping === m.id;
+    return html`<button type="button" class="ui-mp__scope-badge" data-scope=${scope} aria-expanded=${open ? "true" : "false"} @click=${() => (this.scoping = open ? null : m.id)}><span class="ui-mp__sr">Applies to </span>${scopeLabel(scope, this)}</button>`;
+  }
+
+  /** “Applies to” and the scopes; Escape closes a row's picker */
+  private scopeRow(id: string, pick: (s: MemoryScope, keyed: boolean) => void, label: string) {
+    const m = this.memories.find((x) => x.id === id);
+    return html`<div class="ui-mp__scope-row" @keydown=${(e: KeyboardEvent) => {
+      if (e.key !== "Escape" || !this.scoping) return;
+      e.stopPropagation();
+      this.scoping = null;
+      this.refocus(`[data-memory="${CSS.escape(id)}"] .ui-mp__scope-badge`);
+    }}><span class="ui-mp__scope-caption" aria-hidden="true">Applies to</span>${scopePicker(SCOPES, m ? this.scopeOf(m) : (this.picked[id] ?? "account"), pick, label, this)}</div>`;
   }
 
   /** The memories by category: a group folds away when none of its rows are listed, a row when it's filtered out */
@@ -900,6 +897,7 @@ export class TcMemoryPanel extends TcElement {
                 <button type="button" class="ui-mp__text-btn ui-mp__text-btn--main" data-act="keep" @click=${() => this.consent(m, true)}>Keep<span class="ui-mp__sr"> “${m.text}”</span></button>
               </span>
             </div>
+            ${this.scoped ? this.scopeRow(m.id, (s) => (this.picked = { ...this.picked, [m.id]: s }), `Where “${m.text}” applies`) : nothing}
           </li>`,
         )}
       </ul>
@@ -938,6 +936,7 @@ export class TcMemoryPanel extends TcElement {
                 }
               }}
             ></textarea>
+            ${this.scoped ? this.scopeRow("", (s) => (this.picked = { ...this.picked, "": s }), "Where the new memory applies") : nothing}
             <div class="ui-mp__new-row">
               <div
                 class="ui-mp__cats"
@@ -1340,7 +1339,7 @@ export class TcMemoryPanel extends TcElement {
 @media (prefers-reduced-motion: reduce) {
   [data-ui="mp"] *, [data-ui="mp"] *::before, [data-ui="mp"] *::after { animation: none !important; transition: none !important; }
 }
-`;
+` + memoryPanelPartsCss;
 }
 
 if (!customElements.get("tc-memory-panel")) customElements.define("tc-memory-panel", TcMemoryPanel);

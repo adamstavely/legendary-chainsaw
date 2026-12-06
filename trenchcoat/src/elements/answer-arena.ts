@@ -6,6 +6,8 @@ import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { FocusRescueController, OffScreenController } from "./internal/controllers";
 import type { Look } from "./internal/look";
+import { arenaPartsCss, blocks, inline, ordinal, rankKey, rankList } from "./internal/arena-parts";
+import { adoptStyles } from "./internal/styles";
 
 /*
  * <tc-answer-arena> – two models answer the same prompt side by side, streaming together. Once both are done you
@@ -21,10 +23,12 @@ import type { Look } from "./internal/look";
  *
  * Keyboard: the three vote buttons are a toolbar – Tab reaches it once, ← → Home End move, Enter or Space votes.
  *
- * Three or four answers (`answers` with 3–4 items) compare more models at once: the answers sit side by side as
- * columns while each gets about 230px, and below that they become a pager – a tab per answer (← → Home End), or a
- * swipe on touch. The vote becomes "pick the best" as a radio group – one "X is best" per answer, "All equally good"
- * and "All bad" – and the tc-value-change detail names the winning answer's `id` (or model) as `winnerId`.
+ * Three to six answers (`answers` with 3–6 items) compare more models at once: three or four sit side by side as
+ * columns, five or six in a grid of three, while each gets about 230px – below that they become a pager, a tab per
+ * answer (← → Home End), or a swipe on touch. The vote becomes "pick the best" as a radio group – one "X is best" per
+ * answer, "All equally good" and "All bad" – and the tc-value-change detail names the winning answer's `id` (or model)
+ * as `winnerId`. With `rank`, picking the best opens "Your ranking": every answer in order, best first, reordered with
+ * Alt + ↑ ↓ or the move buttons; the vote carries it as `ranking` (letters) and the detail as `rankingIds`.
  */
 
 // The header icon: a balance – two answers weighed against each other
@@ -45,55 +49,34 @@ export type ArenaAnswer = {
   /** What tc-value-change's `winnerId` names when this answer wins – defaults to the model's name */
   id?: string;
 };
-/** A side by letter ("a"–"d", in `answers` order), a tie ("tie" – with three or more, "All equally good") or, with three or more, "bad" ("All bad") */
-export type ArenaWinner = "a" | "b" | "c" | "d" | "tie" | "bad";
-/** The vote: which side won (or a tie) and, once picked, why */
-export type ArenaVote = { winner: ArenaWinner; reason?: string };
-/** tc-value-change: the vote, and the winning answer's `id` (or model) when one answer won */
-export type ArenaValueChange = { value: ArenaVote | null; winnerId?: string };
+/** An answer by letter, in `answers` order */
+export type ArenaSide = "a" | "b" | "c" | "d" | "e" | "f";
+/** A side by letter ("a"–"f"), a tie ("tie" – with three or more, "All equally good") or, with three or more, "bad" ("All bad") */
+export type ArenaWinner = ArenaSide | "tie" | "bad";
+/** The vote: which side won (or a tie), once picked why, and – with `rank` – every answer in order, best first */
+export type ArenaVote = { winner: ArenaWinner; reason?: string; ranking?: ArenaSide[] };
+/** tc-value-change: the vote, the winning answer's `id` (or model) when one answer won, and the ranking's ids, best first */
+export type ArenaValueChange = { value: ArenaVote | null; winnerId?: string; rankingIds?: string[] };
 
 let arenaSeq = 0;
-const SIDES = ["a", "b", "c", "d"] as const;
-type Side = (typeof SIDES)[number];
-const LETTER: Record<Side, string> = { a: "A", b: "B", c: "C", d: "D" };
+const SIDES = ["a", "b", "c", "d", "e", "f"] as const;
+type Side = ArenaSide;
+const LETTER = (s: Side) => s.toUpperCase();
 const VOTES: { id: ArenaWinner; label: string }[] = [
   { id: "a", label: "A is better" },
   { id: "tie", label: "Tie" },
   { id: "b", label: "B is better" },
 ];
 /** The most answers the arena compares */
-const MOST = 4;
-/** Below this width per answer, three or four answers become a pager */
+const MOST = 6;
+/** Below this width per answer (columns: up to four, then three), three or more answers become a pager */
 const COLUMN_MIN = 230;
 /** The vote with three or more answers: one "X is best" each, then everyone equal, then everyone bad */
 const manyVotes = (n: number): { id: ArenaWinner; label: string }[] => [
-  ...SIDES.slice(0, n).map((s) => ({ id: s as ArenaWinner, label: `${LETTER[s]} is best` })),
+  ...SIDES.slice(0, n).map((s) => ({ id: s as ArenaWinner, label: `${LETTER(s)} is best` })),
   { id: "tie", label: "All equally good" },
   { id: "bad", label: "All bad" },
 ];
-
-/* ---------- Text: paragraphs, "- " lists and **bold** ---------- */
-
-type ArenaBlock = { kind: "p"; text: string; open: boolean } | { kind: "ul"; items: string[]; open: boolean };
-function blocks(text: string): ArenaBlock[] {
-  const out: ArenaBlock[] = [];
-  for (const chunk of text.split(/\n\s*\n/)) {
-    // Runs of "- " lines become a list; the other lines of the chunk a paragraph
-    for (const line of chunk.split("\n").filter((l) => l.trim())) {
-      const item = line.match(/^\s*[-*]\s(.*)$/);
-      const last = out[out.length - 1];
-      if (item) {
-        if (last?.kind === "ul" && last.open) last.items.push(item[1]);
-        else out.push({ kind: "ul", items: [item[1]], open: true });
-      } else if (last?.kind === "p" && last.open) last.text += ` ${line.trim()}`;
-      else out.push({ kind: "p", text: line.trim(), open: true });
-    }
-    const last = out[out.length - 1];
-    if (last) last.open = false;
-  }
-  return out;
-}
-const inline = (s: string) => s.split(/(\*\*[^*]+\*\*)/).map((part) => (part.startsWith("**") && part.endsWith("**") && part.length > 4 ? html`<strong>${part.slice(2, -2)}</strong>` : part));
 
 /* ---------- Icons ---------- */
 
@@ -101,7 +84,7 @@ const checkIcon = (look: Look) =>
   html`<svg class="ui-arena__check" viewBox=${look === "clean" ? "0 0 16 16" : "0 0 24 24"} aria-hidden="true">${look === "clean" ? svg`<path d="m4 8.4 2.6 2.6L12 5.4"></path>` : svg`<path d="M5 12.5l4.5 4.5L19 7.5"></path>`}</svg>`;
 
 /**
- * Two to four models' answers to the same prompt side by side, with a vote: which is better (or best), a tie or all bad, and a reason.
+ * Two to six models' answers to the same prompt side by side, with a vote: which is better (or best), a tie or all bad, and a reason.
  * @tag tc-answer-arena
  * @fires tc-value-change - The vote changed (`{ value: ArenaVote | null, winnerId? }`: ArenaValueChange); cancelable – prevent it to keep `value` (controlled use)
  */
@@ -110,12 +93,14 @@ export class TcAnswerArena extends TcElement {
 
   /** The prompt both models answered */
   @property() accessor prompt = "";
-  /** The answers: A first, then B – two for a head-to-head, three or four to pick the best (more than four are left out) */
+  /** The answers: A first, then B – two for a head-to-head, three to six to pick the best (more than six are left out) */
   @property({ attribute: false }) accessor answers: ArenaAnswer[] = [];
   /** The vote (null: none yet). Changed by the element unless a tc-value-change listener calls preventDefault() */
   @property({ attribute: false }) accessor value: ArenaVote | null = null;
   /** Hide the model names until there's a vote */
   @property({ type: Boolean, reflect: true }) accessor blind = false;
+  /** With three or more answers: picking the best opens a ranking of them all, carried in the vote as `ranking` */
+  @property({ type: Boolean }) accessor rank = false;
   /** The question over the vote */
   @property() accessor question = "Which answer is better?";
   /** Reasons offered after A or B wins */
@@ -135,6 +120,8 @@ export class TcAnswerArena extends TcElement {
   @state() accessor paged = false;
   /** @internal The answer the pager shows */
   @state() accessor page = 0;
+  /** @internal The ranking row Tab lands on */
+  @state() accessor rankIndex = 0;
 
   private wasStreaming = false;
   private uid = `tc-arena-${++arenaSeq}`;
@@ -172,18 +159,50 @@ export class TcAnswerArena extends TcElement {
   private side(s: Side) {
     return this.shown[SIDES.indexOf(s)];
   }
+  private idOf(s: Side) {
+    const a = this.side(s);
+    return a?.id ?? a?.model ?? s;
+  }
 
   /* ---------- The vote ---------- */
 
   private setValue(next: ArenaVote | null) {
     const won = next && (SIDES as readonly string[]).includes(next.winner) ? this.side(next.winner as Side) : undefined;
     const detail: ArenaValueChange = won ? { value: next, winnerId: won.id ?? won.model } : { value: next };
+    if (next?.ranking) detail.rankingIds = next.ranking.map((s) => this.idOf(s));
     if (this.emit("tc-value-change", detail, { cancelable: true })) this.value = next;
   }
   private vote(winner: ArenaWinner) {
     if (!this.ready || this.value?.winner === winner) return;
-    this.setValue({ winner });
+    if (!this.rank || !this.many || winner === "tie" || winner === "bad") return this.setValue({ winner });
+    // The ranking starts with the best; the rest keep the order they had (or `answers` order)
+    const all = SIDES.slice(0, this.shown.length);
+    const before = this.value?.ranking?.filter((s) => all.includes(s)) ?? all;
+    this.setValue({ winner, ranking: [winner, ...before.filter((s) => s !== winner), ...all.filter((s) => s !== winner && !before.includes(s))] });
   }
+  /** Moves the answer at `i` one place up or down; the first place is the winner */
+  private moveRank(i: number, by: -1 | 1, focus = false) {
+    const r = [...(this.value?.ranking ?? [])];
+    const to = i + by;
+    if (!this.value || to < 0 || to >= r.length) return;
+    [r[i], r[to]] = [r[to], r[i]];
+    this.setValue({ ...this.value, winner: r[0], ranking: r });
+    if (this.value.ranking?.[to] !== r[to]) return;
+    this.said = `${LETTER(r[to])} moved to ${ordinal(to + 1)} of ${r.length}.`;
+    this.rankIndex = to;
+    if (focus) void this.updateComplete.then(() => this.querySelector<HTMLElement>(`.ui-arena__rank-name[data-index="${to}"]`)?.focus());
+  }
+  private onRankKey = (e: KeyboardEvent, i: number) => {
+    const n = this.value?.ranking?.length ?? 0;
+    const k = rankKey(e, i, n);
+    if (!k) return;
+    e.preventDefault();
+    if ("move" in k) this.moveRank(i, k.move, true);
+    else {
+      this.rankIndex = k.focus;
+      this.querySelector<HTMLElement>(`.ui-arena__rank-name[data-index="${k.focus}"]`)?.focus();
+    }
+  };
   private reasonsFor(winner: ArenaWinner | undefined) {
     if (!winner) return [];
     if (winner === "bad") return this.badReasons;
@@ -192,7 +211,8 @@ export class TcAnswerArena extends TcElement {
   }
   private pickReason(reason: string) {
     if (!this.value) return;
-    this.setValue(this.value.reason === reason ? { winner: this.value.winner } : { winner: this.value.winner, reason });
+    const { reason: had, ...rest } = this.value;
+    this.setValue(had === reason ? rest : { ...rest, reason });
   }
 
   private onVoteKey = (e: KeyboardEvent) => {
@@ -244,12 +264,14 @@ export class TcAnswerArena extends TcElement {
     if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(e.clientY - from.y)) this.goTo(this.page + (dx < 0 ? 1 : -1));
   };
   private measure = () => {
-    const paged = this.many && this.getBoundingClientRect().width < this.shown.length * COLUMN_MIN;
+    const n = this.shown.length;
+    const paged = this.many && this.getBoundingClientRect().width < (n > 4 ? 3 : n) * COLUMN_MIN;
     if (paged !== this.paged) this.paged = paged;
   };
 
   override connectedCallback() {
     super.connectedCallback();
+    adoptStyles("ui-arena-parts", arenaPartsCss, this.ownerDocument);
     this.ro = new ResizeObserver(this.measure);
     this.ro.observe(this);
   }
@@ -278,12 +300,13 @@ export class TcAnswerArena extends TcElement {
         const label = this.votes.find((x) => x.id === v.winner)?.label ?? v.winner;
         const names =
           this.blind && !prev
-            ? ` ${this.shown.map((a, i) => `${LETTER[SIDES[i]]} was ${a?.model ?? `Model ${LETTER[SIDES[i]]}`}`).join(", ")}.`
+            ? ` ${this.shown.map((a, i) => `${LETTER(SIDES[i])} was ${a?.model ?? `Model ${LETTER(SIDES[i])}`}`).join(", ")}.`
             : "";
         this.said = `You voted: ${label}.${names}`;
       } else if (v.reason && v.reason !== prev?.reason) this.said = `Reason: ${v.reason}.`;
     }
     if (changed.has("value") && this.value) this.voteIndex = Math.max(0, this.votes.findIndex((x) => x.id === this.value!.winner));
+    if (this.rankIndex >= (this.value?.ranking?.length ?? 0)) this.rankIndex = 0;
     this.toggleAttribute("data-voted", this.value !== null);
     this.dataset.count = String(Math.max(2, this.shown.length));
   }
@@ -296,8 +319,8 @@ export class TcAnswerArena extends TcElement {
     const paged = this.paged;
     const revealed = this.revealed;
     const winner = this.value?.winner === s;
-    const name = revealed && a ? a.model : `Model ${LETTER[s]}`;
-    const glyph = revealed && a ? (a.icon ? a.icon.cloneNode(true) : a.model.trim().charAt(0).toUpperCase()) : LETTER[s];
+    const name = revealed && a ? a.model : `Model ${LETTER(s)}`;
+    const glyph = revealed && a ? (a.icon ? a.icon.cloneNode(true) : a.model.trim().charAt(0).toUpperCase()) : LETTER(s);
     const text = blocks(a?.answer ?? "");
     const caret = a?.streaming ? html`<span class="ui-arena__caret" aria-hidden="true"></span>` : nothing;
     const last = text.length - 1;
@@ -310,7 +333,7 @@ export class TcAnswerArena extends TcElement {
       role=${ifDefined(paged ? "tabpanel" : undefined)}
       ?hidden=${paged && i !== this.page}
       tabindex=${ifDefined(paged ? 0 : undefined)}
-      aria-label=${`Answer ${LETTER[s]}`}
+      aria-label=${`Answer ${LETTER(s)}`}
       aria-busy=${a?.streaming ? "true" : "false"}
     >
       <header class="ui-arena__head">
@@ -319,7 +342,7 @@ export class TcAnswerArena extends TcElement {
         ${winner
           ? html`<span class="ui-arena__pill" data-winner>${checkIcon(look)}Preferred</span>`
           : revealed
-            ? html`<span class="ui-arena__pill"><span class="ui-arena__sr">Side </span>${LETTER[s]}</span>`
+            ? html`<span class="ui-arena__pill"><span class="ui-arena__sr">Side </span>${LETTER(s)}</span>`
             : nothing}
       </header>
       <div class="ui-arena__answer">
@@ -382,6 +405,16 @@ export class TcAnswerArena extends TcElement {
           )}
         </div>
       </div>
+      ${this.rank && many && v?.ranking?.length
+        ? rankList({
+            uid: this.uid,
+            rows: v.ranking.map((s) => ({ side: s, letter: LETTER(s), name: this.side(s)?.model ?? "" })),
+            focus: this.rankIndex,
+            onFocus: (i) => (this.rankIndex = i),
+            onMove: (i, by) => this.moveRank(i, by),
+            onKey: this.onRankKey,
+          })
+        : nothing}
     </div>`;
   }
 
@@ -407,7 +440,7 @@ export class TcAnswerArena extends TcElement {
               tabindex=${i === this.page ? 0 : -1}
               ?data-winner=${this.value?.winner === s}
               @click=${() => this.goTo(i)}
-            >${this.value?.winner === s ? checkIcon(look) : nothing}<span class="ui-arena__sr">Answer </span>${LETTER[s]}${named}${this.value?.winner === s ? html`<span class="ui-arena__sr"> (preferred)</span>` : nothing}${a?.streaming ? html`<span class="ui-arena__sr"> (writing)</span>` : nothing}</button>`;
+            >${this.value?.winner === s ? checkIcon(look) : nothing}<span class="ui-arena__sr">Answer </span>${LETTER(s)}${named}${this.value?.winner === s ? html`<span class="ui-arena__sr"> (preferred)</span>` : nothing}${a?.streaming ? html`<span class="ui-arena__sr"> (writing)</span>` : nothing}</button>`;
           })}
         </div>`
       : nothing;
@@ -443,8 +476,8 @@ export class TcAnswerArena extends TcElement {
   font-family: var(--tc-font-sans);
   -webkit-font-smoothing: antialiased;
 }
-/* Three or four answers get room for their columns */
-[data-ui="arena"][data-count="3"], [data-ui="arena"][data-count="4"] { max-width: 1200px; }
+/* Three or more answers get room for their columns */
+[data-ui="arena"]:not([data-count="2"]) { max-width: 1200px; }
 /* Standard: two white cards on a gray tray; the prompt and the vote sit on the tray */
 :where([data-look="standard"], [data-look="standard"] *)[data-ui="arena"] {
   padding: var(--tc-tray-inset);
@@ -525,35 +558,14 @@ export class TcAnswerArena extends TcElement {
 /* Three or four answers: a column each, or one at a time behind the tabs */
 .ui-arena__panes[data-count="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .ui-arena__panes[data-count="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+/* Five or six: a grid of three; the panes in a row are as tall as each other */
+.ui-arena__panes:is([data-count="5"], [data-count="6"]) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+:where([data-look="clean"], [data-look="clean"] *).ui-arena__panes:is([data-count="5"], [data-count="6"]) .ui-arena__pane:nth-child(3n + 1) { border-left: 0; }
+:where([data-look="clean"], [data-look="clean"] *).ui-arena__panes:is([data-count="5"], [data-count="6"]):not([data-paged]) .ui-arena__pane:nth-child(n + 4) { border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-arena__panes[data-paged] { grid-template-columns: 1fr; touch-action: pan-y; }
 .ui-arena__pane[hidden] { display: none; }
 :where([data-look="clean"], [data-look="clean"] *).ui-arena__panes[data-paged] .ui-arena__pane { border-left: 0; }
 [data-ui="arena"] .ui-arena__pane[role="tabpanel"]:focus-visible { outline: var(--tc-focus-outline); outline-offset: calc(-1 * var(--tc-focus-ring-width)); }
-
-/* ----- The pager's tabs ----- */
-.ui-arena__tabs { display: flex; flex-wrap: wrap; gap: var(--tc-space-1); }
-:where([data-look="standard"], [data-look="standard"] *).ui-arena__tabs { padding: 0 var(--tc-space-1) var(--tc-tray-inset); }
-:where([data-look="clean"], [data-look="clean"] *).ui-arena__tabs { padding: var(--tc-space-2) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); border-bottom: var(--tc-hairline) solid var(--tc-divider); }
-.ui-arena__tab {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--tc-space-1-5);
-  min-width: var(--tc-control-h-md);
-  max-width: 100%;
-  height: var(--tc-control-h-sm);
-  padding: 0 var(--tc-control-px-sm);
-  justify-content: center;
-  border-radius: var(--tc-control-radius-sm);
-  background: var(--tc-action-secondary-bg);
-  box-shadow: var(--tc-action-secondary-shadow);
-  font-size: var(--tc-control-font-size);
-  font-weight: var(--tc-control-font-weight);
-  color: var(--tc-action-secondary-fg);
-  transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard);
-}
-.ui-arena__tab:hover { box-shadow: var(--tc-action-secondary-shadow-hover); }
-.ui-arena__tab[aria-selected="true"] { background: var(--tc-fill-selected); box-shadow: inset 0 0 0 1px var(--tc-border-selected); color: var(--tc-accent-text); }
-.ui-arena__tab-name { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-weight: var(--tc-font-weight-regular); }
 
 /* ----- The answer text ----- */
 .ui-arena__answer { flex: 1; overflow-wrap: anywhere; }
@@ -620,29 +632,6 @@ export class TcAnswerArena extends TcElement {
 /* The vote you gave: the selected fill with a ≥ 3:1 ring and the accent */
 .ui-arena__vote:is([aria-pressed="true"], [aria-checked="true"]) { padding-left: var(--tc-control-px-sm); background: var(--tc-fill-selected); box-shadow: inset 0 0 0 1px var(--tc-border-selected); color: var(--tc-accent-text); }
 
-/* Reasons fold out under the vote */
-.ui-arena__reasons { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows var(--tc-duration-slow) var(--tc-ease-move), opacity var(--tc-duration-base) var(--tc-ease-standard); }
-.ui-arena__reasons[data-open="true"] { grid-template-rows: 1fr; opacity: 1; }
-.ui-arena__reasons > div { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-1-5); min-height: 0; overflow: hidden; }
-:where([data-look="standard"], [data-look="standard"] *).ui-arena__reasons > div { padding: var(--tc-space-1) var(--tc-space-2) 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-arena__reasons[data-open="true"] > div { padding-bottom: var(--tc-space-2-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-arena__reasons > div { padding: var(--tc-space-1) var(--tc-space-4) 0; }
-:where([data-look="clean"], [data-look="clean"] *).ui-arena__reasons[data-open="true"] > div { padding-bottom: var(--tc-space-3); }
-.ui-arena__why { margin-right: var(--tc-space-1); }
-.ui-arena__reason {
-  height: var(--tc-control-h-sm);
-  padding: 0 var(--tc-control-px-sm);
-  border-radius: var(--tc-control-radius-sm);
-  background: var(--tc-action-secondary-bg);
-  box-shadow: var(--tc-action-secondary-shadow);
-  font-size: var(--tc-control-font-size);
-  font-weight: var(--tc-control-font-weight);
-  color: var(--tc-action-secondary-fg);
-  transition: color var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard), background-color var(--tc-duration-fast) var(--tc-ease-standard);
-}
-.ui-arena__reason:hover { box-shadow: var(--tc-action-secondary-shadow-hover); }
-.ui-arena__reason[aria-pressed="true"] { background: var(--tc-fill-selected); box-shadow: inset 0 0 0 1px var(--tc-border-selected); color: var(--tc-accent-text); }
-
 @keyframes ui-arena-in { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
 @keyframes ui-arena-reveal { from { opacity: 0; filter: blur(4px); } to { opacity: 1; filter: none; } }
 @keyframes ui-arena-pop { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: none; } }
@@ -660,11 +649,7 @@ export class TcAnswerArena extends TcElement {
   .ui-arena__vote { flex: 1 1 auto; justify-content: center; padding: 0 var(--tc-control-px-sm); }
 }
 @media (hover: none) and (pointer: coarse) {
-  .ui-arena__tab { height: var(--tc-control-h-md); }
-}
-@media (hover: none) and (pointer: coarse) {
   .ui-arena__vote { height: var(--tc-control-h-lg); }
-  .ui-arena__reason { height: var(--tc-control-h-md); }
 }
 @media (prefers-reduced-motion: reduce) {
   [data-ui="arena"] *, [data-ui="arena"] *::before, [data-ui="arena"] *::after { animation: none !important; transition: none !important; }

@@ -3,7 +3,7 @@
   {
    "tag": "tc-answer-arena",
    "className": "TcAnswerArena",
-   "description": "Two to four models' answers to the same prompt side by side, with a vote: which is better (or best), a tie or all bad, and a reason.",
+   "description": "Two to six models' answers to the same prompt side by side, with a vote: which is better (or best), a tie or all bad, and a reason.",
    "properties": [
     {
      "name": "prompt",
@@ -18,7 +18,7 @@
      "attribute": null,
      "type": "ArenaAnswer[]",
      "default": "[]",
-     "description": "The answers: A first, then B – two for a head-to-head, three or four to pick the best (more than four are left out)",
+     "description": "The answers: A first, then B – two for a head-to-head, three to six to pick the best (more than six are left out)",
      "readonly": false
     },
     {
@@ -35,6 +35,14 @@
      "type": "boolean",
      "default": "false",
      "description": "Hide the model names until there's a vote",
+     "readonly": false
+    },
+    {
+     "name": "rank",
+     "attribute": "rank",
+     "type": "boolean",
+     "default": "false",
+     "description": "With three or more answers: picking the best opens a ranking of them all, carried in the vote as `ranking`",
      "readonly": false
     },
     {
@@ -130,17 +138,14 @@
     "--tc-control-font-weight",
     "--tc-control-h-lg",
     "--tc-control-h-md",
-    "--tc-control-h-sm",
     "--tc-control-px-md",
     "--tc-control-px-sm",
     "--tc-control-radius-md",
-    "--tc-control-radius-sm",
     "--tc-divider",
     "--tc-duration-base",
     "--tc-duration-fast",
     "--tc-duration-moderate",
     "--tc-duration-reveal-slow",
-    "--tc-duration-slow",
     "--tc-duration-slowest",
     "--tc-ease-in-out",
     "--tc-ease-move",
@@ -173,7 +178,6 @@
     "--tc-shadow-raised",
     "--tc-space-0-5",
     "--tc-space-1",
-    "--tc-space-1-5",
     "--tc-space-2",
     "--tc-space-2-5",
     "--tc-space-3",
@@ -203,7 +207,7 @@
      "name": "answers",
      "type": "ArenaAnswer[]",
      "optional": false,
-     "description": "The answers: A first, then B – two for a head-to-head, three or four to pick the best"
+     "description": "The answers: A first, then B – two for a head-to-head, three to six to pick the best"
     },
     {
      "name": "value",
@@ -219,9 +223,9 @@
     },
     {
      "name": "onChange",
-     "type": "(vote: ArenaVote | null, winnerId?: string) => void",
+     "type": "(vote: ArenaVote | null, winnerId?: string, rankingIds?: string[]) => void",
      "optional": true,
-     "description": "Every change of the vote: a side, a tie or all bad, then a reason – with the winning answer's id (or model)"
+     "description": "Every change of the vote: a side, a tie or all bad, then a reason – with the winning answer's id (or model) and, with `rank`, every answer's id in order, best first"
     }
    ],
    "hides": [
@@ -259,6 +263,10 @@
     {
      "name": "blind",
      "attribute": "blind"
+    },
+    {
+     "name": "rank",
+     "attribute": "rank"
     },
     {
      "name": "question",
@@ -418,6 +426,7 @@
     "via": [
      "itself",
      "internal/base",
+     "internal/arena-parts",
      "tokens.css"
     ]
    },
@@ -486,6 +495,7 @@
     "via": [
      "internal/card-head",
      "internal/kit",
+     "internal/arena-parts",
      "tokens.css"
     ]
    }
@@ -512,13 +522,14 @@
    "hidden": [],
    "reducedMotion": [
     "CSS",
-    "CSS (internal/kit › kitCss)"
+    "CSS (internal/kit › kitCss)",
+    "CSS (internal/arena-parts › arenaPartsCss)"
    ]
   },
   "windowed": false
  },
  "size": {
-  "min": 41316,
-  "gzip": 11689
+  "min": 48147,
+  "gzip": 13220
  }
 }

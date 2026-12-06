@@ -452,7 +452,7 @@ says the same.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -476,13 +476,13 @@ says the same.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.1 ms** | the gallery demo's data, 77 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of steps replaced |
-| First on the page | 9.3 ms | default properties; includes adding its CSS to the document |
-| 100 items | 6.4 ms | steps: first render, 923 nodes; update 1.4 ms |
-| 1,000 items | 45 ms | steps: first render, 9,023 nodes; update 12 ms |
+| First render | **1.2 ms** | the gallery demo's data, 77 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of steps replaced |
+| First on the page | 8.5 ms | default properties; includes adding its CSS to the document |
+| 100 items | 5.2 ms | steps: first render, 923 nodes; update 1.3 ms |
+| 1,000 items | 51 ms | steps: first render, 9,023 nodes; update 20 ms |
 
-1,000 items of steps: 45 ms, 9,023 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of steps: 51 ms. It renders every item, so a first render passes 50 ms (a long task) at about 980 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 3 React commits (clean), 3 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

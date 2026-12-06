@@ -8,12 +8,15 @@ import {
   type ChatMoveDetail,
   type ChatPinDetail,
   type ChatRenameDetail,
+  type ChatSearchDetail,
+  type ChatTagFilterChange,
+  type ChatTagsChange,
   type ChatValueChange,
 } from "../chat-history";
 import { h, useControlled } from "./internal";
 import { RawChatHistory } from "./raw/chat-history";
 
-export type { ChatContextChange, ChatContextItem, ChatConversation, ChatFolder, ChatSummaryItem } from "../chat-history";
+export type { ChatContextChange, ChatContextItem, ChatConversation, ChatFolder, ChatMessageHit, ChatSummaryItem } from "../chat-history";
 
 const NO_CHATS: ChatConversation[] = [];
 const NO_CONTEXT: ChatContextItem[] = [];
@@ -37,6 +40,10 @@ export type ChatHistoryProps = Omit<
   | "onTcNewChat"
   | "context"
   | "onTcContextChange"
+  | "tagFilter"
+  | "onTcTagFilterChange"
+  | "onTcTagsChange"
+  | "onTcSearch"
 > & {
   /** Every conversation. Controlled when defined; otherwise the list keeps them, starting at `defaultConversations` */
   conversations?: ChatConversation[];
@@ -70,6 +77,16 @@ export type ChatHistoryProps = Omit<
   defaultContext?: ChatContextItem[];
   /** Called when a chat's summary is loaded as context or items are removed – send what's in `context` with the next message */
   onContextChange?: (context: ChatContextItem[], change: ChatContextChange) => void;
+  /** The tag the list is filtered to (null: every chat). Controlled when defined */
+  tagFilter?: string | null;
+  /** The tag filter at first, when `tagFilter` is not controlled */
+  defaultTagFilter?: string | null;
+  /** Called when a tag (or All, null) is picked in the tag filter */
+  onTagFilterChange?: (tagFilter: string | null) => void;
+  /** Called when a chat's tags change from its menu (the list change follows through onConversationsChange) */
+  onTagsChange?: (id: string, tags: string[]) => void;
+  /** Search messages yourself: called with the search text; pass what you find as `messageHits` */
+  searchMessages?: (query: string) => void;
 };
 
 /** The conversation list: search, pinning, folders, rename and delete with Undo, grouped by date; windowed */
@@ -90,11 +107,17 @@ export function ChatHistory({
   context,
   defaultContext = NO_CONTEXT,
   onContextChange,
+  tagFilter,
+  defaultTagFilter = null,
+  onTagFilterChange,
+  onTagsChange,
+  searchMessages,
   ...props
 }: ChatHistoryProps) {
   const list = useControlled(conversations, defaultConversations, onConversationsChange);
   const ctx = useControlled(context, defaultContext, undefined);
   const open = useControlled(value, defaultValue, onChange);
+  const tag = useControlled(tagFilter, defaultTagFilter, onTagFilterChange);
   return h(RawChatHistory, {
     ...props,
     heading: title,
@@ -113,6 +136,14 @@ export function ChatHistory({
     onTcContextChange: (e: CustomEvent<ChatContextChange>) => {
       ctx.handler(e.detail.context, e);
       onContextChange?.(e.detail.context, e.detail);
+    },
+    tagFilter: tag.value,
+    onTcTagFilterChange: (e: CustomEvent<ChatTagFilterChange>) => tag.handler(e.detail.tagFilter, e),
+    onTcTagsChange: (e: CustomEvent<ChatTagsChange>) => onTagsChange?.(e.detail.id, e.detail.tags),
+    onTcSearch: (e: CustomEvent<ChatSearchDetail>) => {
+      if (!searchMessages) return;
+      e.preventDefault();
+      searchMessages(e.detail.query);
     },
   });
 }

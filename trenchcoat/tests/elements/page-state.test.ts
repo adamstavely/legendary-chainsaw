@@ -1,7 +1,7 @@
 /*
  * <tc-page-state> in real browsers: every status's words and name, decorative with none, each scene and its colour,
  * the seven scenes moved in from their own elements keeping their shape, a caption of the page's own, pausing off
- * screen, finite motion, dark colours, the React wrapper and axe in both themes.
+ * screen, finite motion, dark colours, a call to action, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -11,7 +11,7 @@ import { createRoot } from "react-dom/client";
 import { afterEach, describe, expect, test } from "vitest";
 import { pageStateWords, TcPageState, type PageStateKind } from "../../src/elements/page-state";
 import { PageState } from "../../src/elements/react/page-state";
-import { cleanup, fixture, settle } from "./helpers";
+import { cleanup, finish, fixture, settle } from "./helpers";
 
 afterEach(cleanup);
 
@@ -143,6 +143,100 @@ describe("tc-page-state", () => {
     expect(ref.current).toBe(el);
     await act(async () => root.unmount());
     host.remove();
+  });
+
+  test("a call to action: primary and secondary buttons under the drawing, which becomes the image", async () => {
+    const el = await make("something-wrong");
+    el.action = { label: "Retry" };
+    el.secondaryAction = { label: "Status page", href: "#status" };
+    await settle();
+    expect(el.hasAttribute("data-actions")).toBe(true);
+    // The host is no longer an image (its buttons would vanish for screen readers); the frame is
+    expect(el.hasAttribute("role")).toBe(false);
+    expect(el.hasAttribute("aria-hidden")).toBe(false);
+    const frame = el.querySelector(".ui-pgs-frame")!;
+    // something-wrong has no words of its own: the frame is decorative, the buttons are still reachable
+    expect(frame.getAttribute("aria-hidden")).toBe("true");
+    el.label = "The case list couldn't load";
+    await settle();
+    expect(frame.getAttribute("role")).toBe("img");
+    expect(frame.getAttribute("aria-label")).toBe("The case list couldn't load");
+    const primary = el.querySelector<HTMLButtonElement>('button[data-action="primary"]')!;
+    const secondary = el.querySelector<HTMLAnchorElement>('a[data-action="secondary"]')!;
+    expect(primary.textContent).toBe("Retry");
+    expect(primary.dataset.variant).toBe("primary");
+    expect(secondary.getAttribute("href")).toBe("#status");
+    expect(secondary.dataset.variant).toBe("secondary");
+    // The drawing keeps its 3 : 2 frame; the host grows to hold the buttons
+    const box = frame.getBoundingClientRect();
+    expect(Math.abs(box.width / box.height - 1.5)).toBeLessThan(0.02);
+    expect(el.getBoundingClientRect().height).toBeGreaterThan(box.height + primary.getBoundingClientRect().height - 1);
+    expect(primary.getBoundingClientRect().top).toBeGreaterThanOrEqual(box.bottom);
+  });
+
+  test("tc-action says which was pressed; preventing it keeps a link from being followed", async () => {
+    const el = await make("session-expired");
+    el.action = { label: "Sign in again", href: "#signin" };
+    el.secondaryAction = { label: "Go home" };
+    await settle();
+    const seen: unknown[] = [];
+    el.addEventListener("tc-action", (e) => {
+      const { detail } = e as CustomEvent<{ id: string }>;
+      seen.push(detail);
+      if (detail.id === "primary") e.preventDefault();
+    });
+    const before = location.hash;
+    el.querySelector<HTMLAnchorElement>('[data-action="primary"]')!.click();
+    expect(location.hash).toBe(before);
+    el.querySelector<HTMLButtonElement>('[data-action="secondary"]')!.click();
+    expect(seen).toEqual([
+      { id: "primary", action: { label: "Sign in again", href: "#signin" } },
+      { id: "secondary", action: { label: "Go home" } },
+    ]);
+    // Keyboard: the buttons are ordinary tab stops in order
+    el.querySelector<HTMLElement>('[data-action="primary"]')!.focus();
+    expect(document.activeElement?.textContent).toBe("Sign in again");
+  });
+
+  test("the page's own slot=\"actions\" children sit in the actions row, whenever they arrive", async () => {
+    const el = await make("offline");
+    expect(el.hasAttribute("data-actions")).toBe(false);
+    const mine = document.createElement("button");
+    mine.slot = "actions";
+    mine.textContent = "Work offline";
+    el.append(mine);
+    await expect.poll(() => el.hasAttribute("data-actions")).toBe(true);
+    expect(el.querySelector(".ui-pgs-frame")!.getAttribute("aria-label")).toBe("You're offline");
+    // Laid out after the drawing
+    expect(mine.getBoundingClientRect().top).toBeGreaterThanOrEqual(el.querySelector(".ui-pgs-frame")!.getBoundingClientRect().bottom);
+    mine.remove();
+    await expect.poll(() => el.hasAttribute("data-actions")).toBe(false);
+    expect(el.getAttribute("role")).toBe("img");
+    expect(getComputedStyle(el).aspectRatio).toBe("3 / 2");
+  });
+
+  test("React: action and onTcAction", async () => {
+    const host = document.body.appendChild(document.createElement("div"));
+    const root = createRoot(host);
+    const ids: string[] = [];
+    await act(async () =>
+      root.render(React.createElement(PageState, { status: "first-use", action: { label: "Open a case" }, onTcAction: (e) => ids.push(e.detail.id) })),
+    );
+    await settle();
+    host.querySelector<HTMLButtonElement>('[data-action="primary"]')!.click();
+    expect(ids).toEqual(["primary"]);
+    await act(async () => root.unmount());
+    host.remove();
+  });
+
+  test("axe: with a call to action, in both themes", async () => {
+    for (const scheme of ["light", "dark"])
+      for (const status of ["something-wrong", "offline"] as PageStateKind[]) {
+        const wrap = await fixture(html`<div data-tc-theme=${scheme} style=${`background: Canvas; color-scheme: ${scheme}`}><tc-page-state status=${status} .action=${{ label: "Retry" }} .secondaryAction=${{ label: "Status page", href: "#s" }}></tc-page-state></div>`);
+        await finish(wrap);
+        const { violations } = await axe.run(wrap);
+        expect(violations.map((v) => v.id)).toEqual([]);
+      }
   });
 
   test("axe: no violations in every status, in both themes", async () => {

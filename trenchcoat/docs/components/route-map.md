@@ -424,7 +424,7 @@ route is announced through a polite status.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -449,11 +449,11 @@ route is announced through a polite status.
 | --- | --- | --- |
 | First render | **1.2 ms** | the gallery demo's data, 143 DOM nodes – to layout, median of 7 |
 | Typical update | **0.4 ms** | one item of routes replaced |
-| First on the page | 7.9 ms | default properties; includes adding its CSS to the document |
-| 100 items | 10 ms | routes: first render, 2,543 nodes; update 3.2 ms |
-| 1,000 items | 113 ms | routes: first render, 25,043 nodes; update 26 ms |
+| First on the page | 8.1 ms | default properties; includes adding its CSS to the document |
+| 100 items | 9.9 ms | routes: first render, 2,543 nodes; update 3.2 ms |
+| 1,000 items | 105 ms | routes: first render, 25,043 nodes; update 26 ms |
 
-1,000 items of routes: 113 ms. It renders every item, so a first render passes 50 ms (a long task) at about 440 items – page or filter longer lists.
+1,000 items of routes: 105 ms. It renders every item, so a first render passes 50 ms (a long task) at about 480 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

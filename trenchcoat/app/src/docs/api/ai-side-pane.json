@@ -1275,6 +1275,7 @@
      "segmented-control",
      "prompt-library",
      "chat-history",
+     "internal/chat-history-parts",
      "claim-answer",
      "validity-badge",
      "prompt-starters",
@@ -1464,7 +1465,8 @@
      "chat-composer",
      "mention-picker",
      "segmented-control",
-     "chat-history"
+     "chat-history",
+     "internal/chat-history-parts"
     ]
    },
    {
@@ -1565,7 +1567,8 @@
      "chat-composer",
      "mention-picker",
      "segmented-control",
-     "chat-history"
+     "chat-history",
+     "internal/chat-history-parts"
     ]
    }
   ]
@@ -1676,7 +1679,7 @@
   "windowed": false
  },
  "size": {
-  "min": 755267,
-  "gzip": 179443
+  "min": 763300,
+  "gzip": 181615
  }
 }

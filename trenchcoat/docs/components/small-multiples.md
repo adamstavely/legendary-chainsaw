@@ -346,7 +346,7 @@ in any chart. Moving with the arrows lights the same x in the other panels too.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -397,7 +397,7 @@ in any chart. Moving with the arrows lights the same x in the other panels too.
 | [bubble-chart](bubble-chart.md) · Element it renders | 16.8 KB | – |
 | [candlestick-chart](candlestick-chart.md) · Element it renders | 15.5 KB | – |
 | [radar-chart](radar-chart.md) · Element it renders | 14.6 KB | – |
-| [sparkline](sparkline.md) · Element it renders | 14.4 KB | – |
+| [sparkline](sparkline.md) · Element it renders | 14.5 KB | – |
 | [calendar-heatmap](calendar-heatmap.md) · Element it renders | 13.7 KB | – |
 | [network-graph](network-graph.md) · Element it renders | 12.8 KB | – |
 | [radial-bar-chart](radial-bar-chart.md) · Element it renders | 10.9 KB | – |
@@ -441,8 +441,8 @@ in any chart. Moving with the arrows lights the same x in the other panels too.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.4 ms** | the gallery demo's data, 16 DOM nodes – to layout, median of 7 |
-| Typical update | **0.8 ms** | re-render with the same data |
+| First render | **0.5 ms** | the gallery demo's data, 16 DOM nodes – to layout, median of 7 |
+| Typical update | **0.9 ms** | re-render with the same data |
 | First on the page | 8.0 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*

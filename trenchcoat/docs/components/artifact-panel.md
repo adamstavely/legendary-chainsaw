@@ -477,7 +477,7 @@ churn-report.md”, and a status region says “Downloading churn-report.md”. 
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -505,11 +505,11 @@ churn-report.md”, and a status region says “Downloading churn-report.md”. 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.2 ms** | the gallery demo's data, 99 DOM nodes – to layout, median of 7 |
+| First render | **1.4 ms** | the gallery demo's data, 99 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | one item of artifacts replaced |
-| First on the page | 16 ms | default properties; includes adding its CSS to the document |
-| 100 items | 7.1 ms | artifacts: first render, 963 nodes; update 0.7 ms |
-| 1,000 items | 38 ms | artifacts: first render, 9,063 nodes; update 3.6 ms |
+| First on the page | 9.0 ms | default properties; includes adding its CSS to the document |
+| 100 items | 4.6 ms | artifacts: first render, 963 nodes; update 0.5 ms |
+| 1,000 items | 38 ms | artifacts: first render, 9,063 nodes; update 3.8 ms |
 
 1,000 items of artifacts: 38 ms, 9,063 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 

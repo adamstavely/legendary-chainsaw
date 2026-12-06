@@ -459,14 +459,15 @@ P&L”. A collapsed report's body is `inert`, so its buttons aren't reached. Swi
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This piece alone** | 62.2 KB | 17.0 KB |
+| **This piece alone** | 61.4 KB | 16.9 KB |
 | Lit · the library every element is built on, the parts it uses | 22.2 KB | – |
+| `internal/settings` · Shared Trenchcoat code | 14.5 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
 | `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
@@ -477,9 +478,10 @@ P&L”. A collapsed report's body is `inert`, so its buttons aren't reached. Swi
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
 | [segmented-control](../components/segmented-control.md) · Element it renders | 32.3 KB | – |
 | [button](../components/button.md) · Element it renders | 12.7 KB | – |
+| [switch](../components/switch.md) · Element it renders | 2.8 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **117.7 KB** | **29.6 KB** |
-| With Lit – the first component on a page | 140.4 KB | 37.2 KB |
+| **Added to a page that already has Lit** | **134.2 KB** | **32.9 KB** |
+| With Lit – the first component on a page | 156.8 KB | 40.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -487,9 +489,9 @@ P&L”. A collapsed report's body is `inert`, so its buttons aren't reached. Swi
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.1 ms** | default properties, 175 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | re-render with the same data |
-| First on the page | 33 ms | default properties; includes adding its CSS to the document |
+| First render | **3.2 ms** | default properties, 175 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | re-render with the same data |
+| First on the page | 18 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

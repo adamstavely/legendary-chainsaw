@@ -209,7 +209,8 @@
     "events": [
       "tc-collapsed-change",
       "tc-select",
-      "tc-resolve"
+      "tc-resolve",
+      "tc-steer"
     ]
   },
   {
@@ -319,7 +320,7 @@
   {
     "tag": "tc-answer-arena",
     "name": "AnswerArena",
-    "description": "Two to four models' answers to the same prompt side by side, with a vote: which is better (or best), a tie or all bad, and a reason.",
+    "description": "Two to six models' answers to the same prompt side by side, with a vote: which is better (or best), a tie or all bad, and a reason.",
     "events": [
       "tc-value-change"
     ]
@@ -369,6 +370,9 @@
       "tc-scope-change",
       "tc-revoke",
       "tc-grant-expire",
+      "tc-scope-adjust",
+      "tc-execute",
+      "tc-cancel",
       "tc-requests-change"
     ]
   },
@@ -806,7 +810,10 @@
       "tc-delete",
       "tc-restore",
       "tc-new-chat",
-      "tc-context-change"
+      "tc-context-change",
+      "tc-search",
+      "tc-tags-change",
+      "tc-tag-filter-change"
     ]
   },
   {
@@ -2281,7 +2288,9 @@
       "tc-consent",
       "tc-action",
       "tc-tone-change",
-      "tc-instructions-change"
+      "tc-instructions-change",
+      "tc-scope-change",
+      "tc-scope-filter-change"
     ]
   },
   {
@@ -2555,7 +2564,9 @@
     "tag": "tc-page-state",
     "name": "PageState",
     "description": "The full-page and empty states – nothing found, offline, something wrong, link expired, no access, limit reached, first use, page not found, maintenance, session expired, access requested, coming soon, not available in your region and AI unavailable – as one illustration.",
-    "events": []
+    "events": [
+      "tc-action"
+    ]
   },
   {
     "tag": "tc-panel-card",

@@ -32,6 +32,38 @@
     "label": {
       "type": "string",
       "description": "Accessible description, when it should say more than the words"
+    },
+    "action": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "href": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "label"
+      ],
+      "additionalProperties": false,
+      "description": "The main call to action under the drawing (\"Retry\", \"Sign in again\"): a primary button, or a link with `href`"
+    },
+    "secondaryAction": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "href": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "label"
+      ],
+      "additionalProperties": false,
+      "description": "A second, quieter call to action beside the main one (\"Check the status page\")"
     }
   },
   "additionalProperties": false

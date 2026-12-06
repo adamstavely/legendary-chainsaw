@@ -331,7 +331,7 @@ use their `alt`; give `alt=""` when the words say the same. Live previews are in
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -354,13 +354,13 @@ use their `alt`; give `alt=""` when the words say the same. Live previews are in
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.3 ms** | the gallery demo's data, 51 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of items replaced |
-| First on the page | 12 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.1 ms | items: first render, 215 nodes; update 1.0 ms |
-| 1,000 items | 10 ms | items: first render, 2,015 nodes; update 2.7 ms |
+| First render | **0.7 ms** | the gallery demo's data, 51 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of items replaced |
+| First on the page | 4.5 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.1 ms | items: first render, 215 nodes; update 0.4 ms |
+| 1,000 items | 5.3 ms | items: first render, 2,015 nodes; update 1.9 ms |
 
-1,000 items of items: 10 ms, 2,015 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of items: 5.3 ms, 2,015 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

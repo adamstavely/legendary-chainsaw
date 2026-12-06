@@ -292,7 +292,7 @@ The chart inside has its own keyboard model: Tab reaches its plot, arrows move t
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -343,7 +343,7 @@ The chart inside has its own keyboard model: Tab reaches its plot, arrows move t
 | [bubble-chart](bubble-chart.md) · Element it renders | 16.8 KB | – |
 | [candlestick-chart](candlestick-chart.md) · Element it renders | 15.5 KB | – |
 | [radar-chart](radar-chart.md) · Element it renders | 14.6 KB | – |
-| [sparkline](sparkline.md) · Element it renders | 14.4 KB | – |
+| [sparkline](sparkline.md) · Element it renders | 14.5 KB | – |
 | [calendar-heatmap](calendar-heatmap.md) · Element it renders | 13.7 KB | – |
 | [network-graph](network-graph.md) · Element it renders | 12.8 KB | – |
 | [radial-bar-chart](radial-bar-chart.md) · Element it renders | 10.9 KB | – |
@@ -387,9 +387,9 @@ The chart inside has its own keyboard model: Tab reaches its plot, arrows move t
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.6 ms** | the gallery demo's data, 0 DOM nodes – to layout, median of 7 |
-| Typical update | **1.3 ms** | re-render with the same data |
-| First on the page | 3.0 ms | default properties; includes adding its CSS to the document |
+| First render | **0.2 ms** | the gallery demo's data, 0 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | re-render with the same data |
+| First on the page | 1.2 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

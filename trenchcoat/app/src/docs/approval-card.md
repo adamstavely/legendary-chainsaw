@@ -45,6 +45,15 @@ says where the run stands in words: “Waiting on you 2 · Decided 1/3 · Paused
 drops the request into the Decided list while the next rises; decided rows fold open to show what was decided, the
 note, and the arguments as approved and as asked.
 
+Four more say what approving actually sets off. `blastRadius` counts what it touches, group by group (“1,240 survey
+sites · 3 published figures”), names a few of them with “and 1,236 more”, and offers **Adjust scope** – the total
+goes on Approve and Deny too (“Approve 1,243”). `reversibility` tags the request **Reversible**, **Partly
+reversible** or **Irreversible** beside the risk badge, with a line saying what that means (`reversibility-note`
+for your own words). `payment` shows a purchase as a small receipt: the merchant, its lines, the total and the card
+charged – only ever masked, “Visa ···· 4242”. `executeIn` gives an undo window: after Approve the row says “Runs in
+8s” with **Cancel** and a draining bar, and `tc-execute` fires when the time is up – Cancel puts the request back to
+pending, and it never runs.
+
 ## When to use
 
 - An agent is about to send, pay, delete or publish, and a person must say yes first.
@@ -59,6 +68,9 @@ note, and the arguments as approved and as asked.
 - An agent asking for a right for a while – pushing to a branch, sending email – set `scopes` and `agent`.
 - Requests that are nearly right and should go back with a note – set `allow-changes`.
 - An agent run that pauses at several points needing a person, decided one at a time in order – set `requests`.
+- Bulk changes, where how many things change matters more than any one of them – set `blastRadius`.
+- Anything that can't be undone, or only partly – set `reversibility`.
+- An agent buying something – set `payment`, and `executeIn` so a mistaken Approve can still be caught.
 
 ## When not to use
 
@@ -82,10 +94,15 @@ note, and the arguments as approved and as asked.
 6. **Buttons** `.ui-ap__actions` – Ask for changes, Edit, Deny and Approve, with their shortcuts
 7. **How long** `.ui-ap__scopes` – with `scopes`, in place of “Always allow”: once, a while or always
 8. **Note** `.ui-ap__note` – with `allowChanges`, what should change, before Ask for changes is sent
-9. **Resolved row** `.ui-ap__resolved` – what was decided and when; a timed approval's time left, Revoke and the drain bar
+9. **Resolved row** `.ui-ap__resolved` – what was decided and when; a timed approval's time left, Revoke and the drain bar;
+   with `executeIn`, “Runs in 8s” `.ui-ap__runs` and Cancel `.ui-ap__cancel-run`
 10. **Stack** `.ui-ap__stack` – with `requests`: the strip `.ui-ap__stats`, a meta line `.ui-ap__meta`, the top
     request `.ui-ap__top` (a `tc-approval-card`), what it holds `.ui-ap__holds`, and the decided list `.ui-ap__decided`
     with a row `.ui-ap__row` per decision, folding open to `.ui-ap__fold`
+11. **Reversibility** `.ui-ap__rev` – the tag beside the risk badge: an icon and a word; its line `.ui-ap__rev-note` opens the card
+12. **Blast radius** `.ui-ap__blast` – in the preview: the counts `.ui-ap__blast-groups`, Adjust scope `.ui-ap__adjust`,
+    the sample `.ui-ap__blast-sample` with “and N more”; the total on the buttons is `.ui-ap__total`
+13. **Payment** `.ui-ap__pay` – in the preview: the merchant, the lines `.ui-ap__pay-lines` with the total, and the card `.ui-ap__pay-card`
 
 ## Looks
 
@@ -114,6 +131,8 @@ up to two cards peeking out under it by `--tc-approval-card-peek` (6px).
 | Enter / Space | On the arguments' Edit, turns them into fields and focuses the first; on Done, back to the code block |
 | Escape | In an argument field, leaves editing (keeping the changes) and returns focus to Edit – it doesn't deny |
 | ⌘ Enter / Ctrl Enter | In an argument field, approves with the changes – unless a JSON field doesn't parse, which is then focused |
+| Enter / Space | On Adjust scope, fires `tc-scope-adjust`; with `allowChanges` (unless prevented) the note opens, starting “Narrow the scope: ” |
+| Enter / Space | On the resolved row's Cancel (with `executeIn`), stops the run before it starts and puts the request back to pending |
 | ← / → / ↑ / ↓ | In “How long”, picks the previous or next scope, wrapping round |
 | ⌘ Enter / Ctrl Enter | In the note, sends Ask for changes |
 | Escape | In the note, closes it and returns focus to Ask for changes |
@@ -149,6 +168,12 @@ Approving then is held back: a status message says which field to fix, and focus
 outcome once – “Approved for 1 hour: Push to main”, “Changes asked: …”, and when a timed approval runs out, “Access
 expired: …” – the minutes left are on screen, not announced. The note is a labelled text area.
 
+The reversibility tag reads as its word (“Irreversible”); its icon is hidden. The blast radius starts with “Affects
+1,243 records:” and the groups' counts; the sample is a list. Approve and Deny are named with the total and the noun
+(“Approve 1,243 records”). The payment is a list of lines with “Total” last, and “Charged to Visa ···· 4242”. With
+`executeIn`, the status region says “Approved: … Runs in 8 seconds unless cancelled.” once – the seconds left are on
+screen, not announced – and “Running: …” when it starts.
+
 With `requests`, the card is a group named by the heading and described by the run. The top request is a card of its
 own – a group named by its heading. The Decided list is a list named “Decided”, its rows disclosure buttons
 (`aria-expanded`, `aria-controls`). The status region says each decision and what comes next: “Approved: Move the
@@ -167,6 +192,11 @@ embargo forward a week. Next: Run the station ID migration.”
 - Pass the arguments the call will actually run with, not a summary – that is what people are approving.
 - Label evidence chips by what they are (“Invoice INV-2291”), with the type or age in `detail`.
 - With `scopes`, write the heading as the right – “Push to main” – and put where in `description` (“acme/web”).
+- Name blast-radius groups by what people recognise (“survey sites”, not “rows”), and pick a `noun` that covers them all.
+- Keep the sample to three to five names; they're there to make the count concrete.
+- Mark `reversibility` from what actually happens afterwards, and use `reversibility-note` when the default line isn't
+  true for your action (“The order can be cancelled until it ships”).
+- Give `payment.card` as the masked name people know (“Visa ···· 4242”) – never the number.
 - With `requests`, write each request's `heading` as the action, name the run in `description`, and list in `holds`
   the run's steps that wait on it. Mark `blocking` only on requests that stop the whole run.
 
@@ -183,6 +213,8 @@ embargo forward a week. Next: Run the station ID migration.”
   run's history says a person changed it.
 - Give `argsSchema` `title`s and `enum`s for arguments people should pick rather than type.
 - With `scopes`, listen to `tc-grant-expire` to stop the agent when a timed right runs out, and to `tc-revoke`.
+- Run the action on `tc-execute`, not on the approval, when you set `executeIn` – and keep the window short (5–15 s).
+- Handle `tc-scope-adjust` by letting people narrow the selection – or set `allowChanges` and let the note carry it.
 - With `requests`, keep the decided ones in the list, pass `now` when the page has a clock, and run each call with the
   `args` from `tc-requests-change`.
 
@@ -194,6 +226,8 @@ embargo forward a week. Next: Run the station ID migration.”
 - Don't fill `why` and `consequences` with boilerplate on every card – they lose their weight.
 - Don't offer `editable-args` for arguments a person can't judge, like ids or hashes – mark those calls read-only.
 - Don't offer “always” for anything that spends money or sends messages on someone's behalf.
+- Don't mark something `reversible` because it could be undone in theory – only if people can actually do it.
+- Don't rely on `executeIn` as the only safeguard for an irreversible action – it's a last chance, not a review.
 - Don't use `requests` for one request, and don't reorder them while someone is deciding.
 
 ## Example
@@ -294,6 +328,49 @@ export function RunApprovals({ initial, send }: { initial: ApprovalRequest[]; se
         setRequests(next);
         send(request.id, status, note);
       }}
+    />
+  );
+}
+
+export function ReclassifySites({ run }: { run: () => void }) {
+  return (
+    <ApprovalCard
+      title="Reclassify coastal survey sites"
+      risk="high"
+      reversibility="irreversible"
+      blastRadius={{
+        groups: [
+          { label: "survey sites", count: 1240 },
+          { label: "published figures", count: 3 },
+        ],
+        sample: ["Harbor Point", "Stillwater Fen", "Kestrel Ridge"],
+        noun: "records",
+      }}
+      allowChanges
+      executeIn={8000}
+      onExecute={run}
+      onRunCancel={({ left }) => console.log(`Cancelled with ${left} ms to go`)}
+    />
+  );
+}
+
+export function OrderSamplers() {
+  return (
+    <ApprovalCard
+      title="Order replacement water samplers"
+      risk="medium"
+      reversibility="partial"
+      reversibilityNote="The order can be cancelled until it ships."
+      payment={{
+        merchant: "Fieldstone Outfitters",
+        currency: "USD",
+        items: [
+          { label: "Water samplers ×6", amount: 1170 },
+          { label: "Shipping", amount: 24 },
+        ],
+        card: "Visa ···· 4242",
+      }}
+      executeIn={10000}
     />
   );
 }

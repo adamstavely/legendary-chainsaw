@@ -503,7 +503,7 @@ toggle button, not pressed”.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -526,13 +526,13 @@ toggle button, not pressed”.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.5 ms** | the gallery demo's data, 17 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of options replaced |
-| First on the page | 9.8 ms | default properties; includes adding its CSS to the document |
-| 100 items | 16 ms | options: first render, 353 nodes; update 0.8 ms |
-| 1,000 items | 73 ms | options: first render, 3,503 nodes; update 2.7 ms |
+| First render | **0.7 ms** | the gallery demo's data, 17 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of options replaced |
+| First on the page | 4.6 ms | default properties; includes adding its CSS to the document |
+| 100 items | 5.4 ms | options: first render, 353 nodes; update 0.4 ms |
+| 1,000 items | 45 ms | options: first render, 3,503 nodes; update 2.7 ms |
 
-1,000 items of options: 73 ms. It renders every item, so a first render passes 50 ms (a long task) at about 690 items – page or filter longer lists.
+1,000 items of options: 45 ms, 3,503 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (clean), 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

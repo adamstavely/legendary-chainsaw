@@ -665,6 +665,20 @@
             "$ref": "#/definitions/ChatSummaryItem"
           },
           "description": "The session's structured summary – findings, open questions, next steps – which can be loaded as context"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Its tags, e.g. [\"Billing\", \"Q4\"] – shown as pills, filtered by the tag bar"
+        },
+        "messages": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Its messages' text, for search: a chat whose title doesn't match but a message does shows under Messages"
         }
       },
       "required": [

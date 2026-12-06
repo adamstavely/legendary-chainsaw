@@ -3,9 +3,13 @@
  */
 import { html } from "lit";
 import axe from "axe-core";
+import * as React from "react";
+import { act } from "react";
+import { createRoot } from "react-dom/client";
 import { afterEach, describe, expect, test, vi } from "vitest";
 import "../../src/elements/agent-tree";
-import type { TcAgentTree, TreeAgent } from "../../src/elements/agent-tree";
+import type { AgentTreeSteer, TcAgentTree, TreeAgent } from "../../src/elements/agent-tree";
+import { AgentTree } from "../../src/elements/react/agent-tree";
 import { cleanup, finish, fixture, settle } from "./helpers";
 
 afterEach(() => {
@@ -266,6 +270,230 @@ describe("tc-agent-tree", () => {
     el.remove();
     expect(vi.getTimerCount()).toBe(0);
   });
+
+  /* ---------- Context, handoffs and steering ---------- */
+
+  const LIMIT = 200_000;
+  const busy: TreeAgent = {
+    id: "lead",
+    name: "Lead",
+    task: "Plan",
+    status: "running",
+    context: { used: 100_000, limit: LIMIT },
+    children: [
+      { id: "r", name: "Researcher", task: "Find sources", status: "done", context: { used: 170_000, limit: LIMIT } },
+      { id: "w", name: "Writer", task: "Draft", status: "waiting", ask: "Publish?", context: { used: 195_000, limit: LIMIT }, children: [{ id: "s", name: "Search", task: "Find", status: "failed" }] },
+    ],
+  };
+  const node = (el: Element, id: string) => el.querySelector<HTMLElement>(`.ui-agt__node[data-id="${id}"]`)!;
+
+  for (const look of ["standard", "clean"] as const)
+    test(`context: a meter per card, its words and tone from 80 % and 95 % (${look})`, async () => {
+      const el = await fixture<TcAgentTree>(html`<tc-agent-tree look=${look} style="width: 800px" .root=${busy} now="0"></tc-agent-tree>`);
+      const meter = (id: string) => node(el, id).querySelector<HTMLElement>(".ui-agt__ctx-bar")!;
+      expect(meter("lead").role).toBe("meter");
+      expect(meter("lead").getAttribute("aria-label")).toBe("Context of Lead");
+      expect(meter("lead").getAttribute("aria-valuenow")).toBe("100000");
+      expect(meter("lead").getAttribute("aria-valuemax")).toBe("200000");
+      expect(meter("lead").getAttribute("aria-valuetext")).toBe("50% of the context used");
+      expect(node(el, "lead").querySelector(".ui-agt__ctx")!.getAttribute("data-tone")).toBe("normal");
+      expect(node(el, "lead").querySelector(".ui-agt__ctx-text")!.textContent!.trim()).toBe("50% context");
+      expect(node(el, "r").querySelector(".ui-agt__ctx")!.getAttribute("data-tone")).toBe("warning");
+      expect(node(el, "r").querySelector(".ui-agt__ctx-text")!.textContent!.trim()).toBe("85% context · filling up");
+      expect(node(el, "r").querySelector(".ui-agt__ctx-text svg")).toBeTruthy();
+      expect(node(el, "w").querySelector(".ui-agt__ctx")!.getAttribute("data-tone")).toBe("danger");
+      expect(meter("w").getAttribute("aria-valuetext")).toBe("98% of the context used, nearly full");
+      expect(node(el, "s").querySelector(".ui-agt__ctx")).toBeNull();
+      expect(getComputedStyle(node(el, "w").querySelector(".ui-agt__ctx-fill")!).width).not.toBe("0px");
+    });
+
+  test("handoff: the receiving card says so, a light runs up and down the connectors, a new `at` replays it", async () => {
+    const el = await fixture<TcAgentTree>(html`<tc-agent-tree style="width: 800px" .root=${busy} now="0"></tc-agent-tree>`);
+    await expect.poll(() => el.querySelectorAll(".ui-agt__links:not(.ui-agt__dots) path").length, { timeout: 3000 }).toBeGreaterThan(2);
+    // From a grandchild to its uncle: up two connectors, down one
+    el.lastHandoff = { from: "s", to: "r", at: 1, summary: "12 sources, ranked" };
+    await settle();
+    const note = node(el, "r").querySelector(".ui-agt__handoff")!;
+    expect(note.textContent!.replace(/\s+/g, " ").trim()).toBe("Handed off from Search · 12 sources, ranked");
+    expect(node(el, "r").hasAttribute("data-handoff")).toBe(true);
+    expect(node(el, "w").hasAttribute("data-handoff")).toBe(false);
+    expect([...el.querySelectorAll('[role="status"]')].map((s) => s.textContent)).toContain("Search handed off to Researcher: 12 sources, ranked.");
+    const beams = () => [...el.querySelectorAll<SVGPathElement>(".ui-agt__beams .ui-agt__beam")];
+    expect(beams().map((b) => b.hasAttribute("data-reverse"))).toEqual([true, true, false]);
+    expect(beams().every((b) => b.getAttribute("d"))).toBe(true);
+    expect(el.querySelector(".ui-agt__beams")!.getAttribute("aria-hidden")).toBe("true");
+    // The light lives outside the connectors' layer, which repaints by index
+    expect(el.querySelector(".ui-agt__links:not(.ui-agt__dots) .ui-agt__beam")).toBeNull();
+    const first = beams()[0];
+    el.lastHandoff = { from: "s", to: "r", at: 2, summary: "12 sources, ranked" };
+    await settle();
+    expect(beams()[0]).not.toBe(first);
+    // Parent to child: one connector, forwards
+    el.lastHandoff = { from: "lead", to: "w", at: 3 };
+    await settle();
+    expect(beams().map((b) => b.hasAttribute("data-reverse"))).toEqual([false]);
+    expect(node(el, "w").querySelector(".ui-agt__handoff")!.textContent!.replace(/\s+/g, " ").trim()).toBe("Handed off from Lead");
+    expect(node(el, "r").querySelector(".ui-agt__handoff")).toBeNull();
+    el.lastHandoff = null;
+    await settle();
+    expect(el.querySelector(".ui-agt__beams, .ui-agt__handoff, [data-handoff]")).toBeNull();
+  });
+
+  test("handoff with reduced motion: no light, the card's ring and note still say it", async () => {
+    const real = window.matchMedia.bind(window);
+    vi.spyOn(window, "matchMedia").mockImplementation((q: string) => (q.includes("prefers-reduced-motion") ? ({ ...real(q), matches: true, media: q } as MediaQueryList) : real(q)));
+    const el = await fixture<TcAgentTree>(html`<tc-agent-tree style="width: 800px" .root=${busy} now="0" .lastHandoff=${{ from: "r", to: "w", at: 5 }}></tc-agent-tree>`);
+    await settle();
+    expect(el.querySelector(".ui-agt__beams")).toBeNull();
+    expect(node(el, "w").hasAttribute("data-handoff")).toBe(true);
+    expect(node(el, "w").querySelector(".ui-agt__handoff")).toBeTruthy();
+  });
+
+  for (const look of ["standard", "clean"] as const)
+    test(`steer: a button on every agent that isn't done opens its window; actions follow the status (${look})`, async () => {
+      const el = await fixture<TcAgentTree>(html`<tc-agent-tree look=${look} .root=${busy} now="0" steerable></tc-agent-tree>`);
+      // A Steer window hides while its button is scrolled out of view: bring each into view before opening it
+      const btn = (id: string) => {
+        const b = node(el, id).querySelector<HTMLButtonElement>(".ui-agt__steer-btn");
+        b?.scrollIntoView({ block: "center" });
+        return b;
+      };
+      expect(btn("r")).toBeNull();
+      expect(btn("lead")!.textContent!.replace(/\s+/g, " ").trim()).toBe("Steer Lead");
+      expect(btn("lead")!.getAttribute("aria-haspopup")).toBe("dialog");
+      expect(btn("lead")!.getAttribute("aria-expanded")).toBe("false");
+      const actions = () => [...el.querySelectorAll<HTMLButtonElement>(".ui-agt__steer .ui-agt__btn")].map((b) => b.textContent!.trim());
+      btn("w")!.click();
+      await settle();
+      const dialog = el.querySelector<HTMLElement>(".ui-agt__steer")!;
+      expect(dialog.getAttribute("role")).toBe("dialog");
+      expect(document.getElementById(dialog.getAttribute("aria-labelledby")!)!.textContent).toBe("Steer Writer");
+      expect(actions()).toEqual(["Approve", "Pause", "Send"]);
+      expect(btn("w")!.getAttribute("aria-expanded")).toBe("true");
+      await expect.poll(() => document.activeElement).toBe(el.querySelector(".ui-agt__steer-field"));
+      expect(el.querySelector("label.ui-agt__steer-label")!.getAttribute("for")).toBe(el.querySelector(".ui-agt__steer-field")!.id);
+      btn("s")!.click();
+      await settle();
+      expect(actions()).toEqual(["Retry", "Send"]);
+      btn("lead")!.click();
+      await settle();
+      expect(actions()).toEqual(["Pause", "Send"]);
+      // The same button again closes it
+      btn("lead")!.click();
+      await settle();
+      expect(el.querySelector(".ui-agt__steer")).toBeNull();
+    });
+
+  test("steer: an action fires tc-steer with what was typed and closes; prevented, it stays open; Send waits for words", async () => {
+    const seen: AgentTreeSteer[] = [];
+    let block = false;
+    const el = await fixture<TcAgentTree>(html`<tc-agent-tree .root=${busy} now="0" steerable @tc-steer=${(e: CustomEvent<AgentTreeSteer>) => {
+      seen.push(e.detail);
+      if (block) e.preventDefault();
+    }}></tc-agent-tree>`);
+    const trigger = node(el, "w").querySelector<HTMLButtonElement>(".ui-agt__steer-btn")!;
+    trigger.scrollIntoView({ block: "center" });
+    trigger.focus();
+    trigger.click();
+    await settle();
+    const send = () => el.querySelector<HTMLButtonElement>('.ui-agt__steer [data-action="message"]')!;
+    expect(send().getAttribute("aria-disabled")).toBe("true");
+    send().click();
+    expect(seen).toEqual([]);
+    const field = el.querySelector<HTMLTextAreaElement>(".ui-agt__steer-field")!;
+    field.value = "  Keep it short  ";
+    field.dispatchEvent(new Event("input", { bubbles: true }));
+    await settle();
+    expect(send().getAttribute("aria-disabled")).toBe("false");
+    block = true;
+    send().click();
+    await settle();
+    expect(seen.at(-1)).toMatchObject({ agentId: "w", action: "message", message: "Keep it short" });
+    expect(seen.at(-1)!.agent.name).toBe("Writer");
+    expect(el.querySelector(".ui-agt__steer")).toBeTruthy();
+    block = false;
+    el.querySelector<HTMLButtonElement>('.ui-agt__steer [data-action="approve"]')!.click();
+    await settle();
+    expect(seen.at(-1)).toMatchObject({ agentId: "w", action: "approve", message: "Keep it short" });
+    await expect.poll(() => el.querySelector(".ui-agt__steer")).toBeNull();
+    expect(document.activeElement).toBe(trigger);
+    // ⌘/Ctrl + Enter sends; Escape closes and hands focus back
+    trigger.click();
+    await settle();
+    const again = el.querySelector<HTMLTextAreaElement>(".ui-agt__steer-field")!;
+    expect(again.value).toBe("");
+    again.value = "Cite the audit";
+    again.dispatchEvent(new Event("input", { bubbles: true }));
+    await settle();
+    again.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", ctrlKey: true, metaKey: true, bubbles: true, cancelable: true }));
+    await settle();
+    expect(seen.at(-1)).toMatchObject({ action: "message", message: "Cite the audit" });
+    trigger.click();
+    await settle();
+    await expect.poll(() => document.activeElement).toBe(el.querySelector(".ui-agt__steer-field"));
+    document.activeElement!.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }));
+    await settle();
+    expect(el.querySelector(".ui-agt__steer")).toBeNull();
+    expect(document.activeElement).toBe(trigger);
+  });
+
+  test("steer: the button doesn't select the card", async () => {
+    const picked: string[] = [];
+    const el = await fixture<TcAgentTree>(html`<tc-agent-tree .root=${busy} now="0" steerable selectable @tc-select=${(e: CustomEvent<{ agent: TreeAgent }>) => picked.push(e.detail.agent.id)}></tc-agent-tree>`);
+    node(el, "lead").querySelector<HTMLButtonElement>(".ui-agt__steer-btn")!.click();
+    await settle();
+    expect(picked).toEqual([]);
+    expect(el.querySelector(".ui-agt__steer")).toBeTruthy();
+  });
+
+  test("wrapper: onSteer gets the agent it was given, turns the buttons on, and false keeps the window open", async () => {
+    const host = document.createElement("div");
+    document.body.append(host);
+    const root = createRoot(host);
+    const seen: [string, string, string][] = [];
+    let keep = true;
+    await act(async () =>
+      root.render(
+        React.createElement(AgentTree, {
+          root: busy as React.ComponentProps<typeof AgentTree>["root"],
+          now: 0,
+          lastHandoff: { from: "r", to: "w", at: 1 },
+          onSteer: (agent, action, message) => {
+            seen.push([agent.name, action, message]);
+            return keep ? false : undefined;
+          },
+        }),
+      ),
+    );
+    await settle();
+    const el = host.querySelector("tc-agent-tree")!;
+    expect(node(el, "w").querySelector(".ui-agt__handoff")).toBeTruthy();
+    node(el, "lead").querySelector<HTMLButtonElement>(".ui-agt__steer-btn")!.click();
+    await settle();
+    el.querySelector<HTMLButtonElement>('.ui-agt__steer [data-action="pause"]')!.click();
+    await settle();
+    expect(seen).toEqual([["Lead", "pause", ""]]);
+    expect(el.querySelector(".ui-agt__steer")).toBeTruthy();
+    keep = false;
+    el.querySelector<HTMLButtonElement>('.ui-agt__steer [data-action="pause"]')!.click();
+    await settle();
+    await expect.poll(() => el.querySelector(".ui-agt__steer")).toBeNull();
+    await act(async () => root.unmount());
+    host.remove();
+  });
+
+  for (const theme of ["light", "dark"] as const)
+    test(`axe: context, a handoff and an open Steer window in both looks (${theme})`, async () => {
+      const wrap = await fixture(html`<div data-tc-theme=${theme} style="background: Canvas">
+        <tc-agent-tree .root=${busy} now="0" steerable .lastHandoff=${{ from: "s", to: "r", at: 1, summary: "12 sources" }}></tc-agent-tree>
+        <tc-agent-tree look="clean" heading="Clean run" .root=${busy} now="0" steerable .lastHandoff=${{ from: "lead", to: "w", at: 1 }}></tc-agent-tree>
+      </div>`);
+      wrap.querySelector<HTMLButtonElement>('tc-agent-tree[look="clean"] .ui-agt__steer-btn')!.click();
+      await settle();
+      await finish(wrap);
+      const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
+      expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+    });
 
   test("axe: no violations in either look", async () => {
     const wrap = await fixture(html`<div>

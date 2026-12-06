@@ -86,6 +86,30 @@
      "readonly": false
     },
     {
+     "name": "tags",
+     "attribute": null,
+     "type": "string[] | undefined",
+     "default": "undefined",
+     "description": "Tags the filter lists first, in order (others the chats use follow by name); set, the menu offers tags even before any chat has one",
+     "readonly": false
+    },
+    {
+     "name": "tagFilter",
+     "attribute": "tag-filter",
+     "type": "string | null",
+     "default": "null",
+     "description": "The tag the list is filtered to; null shows every chat",
+     "readonly": false
+    },
+    {
+     "name": "messageHits",
+     "attribute": null,
+     "type": "ChatMessageHit[] | undefined",
+     "default": "undefined",
+     "description": "Messages that match the search, found by the page (after preventing tc-search); unset searches `messages`",
+     "readonly": false
+    },
+    {
      "name": "look",
      "attribute": "look",
      "type": "Look | undefined",
@@ -156,6 +180,24 @@
      "detail": "",
      "description": "A chat's summary was loaded as context, or items were removed; detail `{ context, action, chat, items }`: ChatContextChange. Cancelable: prevent it to control `context`",
      "cancelable": true
+    },
+    {
+     "name": "tc-search",
+     "detail": "",
+     "description": "The search text changed ({ query }: ChatSearchDetail). Cancelable: prevent it to search messages yourself and pass `messageHits`",
+     "cancelable": true
+    },
+    {
+     "name": "tc-tags-change",
+     "detail": "",
+     "description": "A chat's tags were changed from its menu ({ id, tags }: ChatTagsChange). Cancelable: prevented, the tags stay",
+     "cancelable": true
+    },
+    {
+     "name": "tc-tag-filter-change",
+     "detail": "",
+     "description": "A tag was picked in the tag filter ({ tagFilter }: ChatTagFilterChange); `null` is All. Cancelable: prevent it to control `tagFilter`",
+     "cancelable": true
     }
    ],
    "slots": [],
@@ -181,12 +223,6 @@
     "--tc-action-secondary-fg",
     "--tc-action-secondary-shadow",
     "--tc-action-secondary-shadow-hover",
-    "--tc-caption-color",
-    "--tc-caption-font-size",
-    "--tc-caption-font-weight",
-    "--tc-caption-line-height",
-    "--tc-caption-tracking",
-    "--tc-caption-transform",
     "--tc-card-radius",
     "--tc-card-shadow",
     "--tc-control-font-size",
@@ -205,7 +241,6 @@
     "--tc-ease-decelerate",
     "--tc-ease-move",
     "--tc-ease-standard",
-    "--tc-field-bg",
     "--tc-field-bg-sunken",
     "--tc-field-font-size",
     "--tc-field-h",
@@ -238,7 +273,6 @@
     "--tc-kbd-px",
     "--tc-kbd-radius",
     "--tc-kbd-shadow",
-    "--tc-line-height-none",
     "--tc-line-height-normal",
     "--tc-line-height-snug",
     "--tc-line-height-tight",
@@ -255,7 +289,6 @@
     "--tc-radius-2xs",
     "--tc-radius-badge",
     "--tc-radius-lg",
-    "--tc-radius-md",
     "--tc-radius-sm",
     "--tc-radius-xs",
     "--tc-shadow-raised",
@@ -266,8 +299,6 @@
     "--tc-space-2-5",
     "--tc-space-3",
     "--tc-space-4",
-    "--tc-space-5",
-    "--tc-space-6",
     "--tc-status-danger-bg",
     "--tc-status-danger-fg",
     "--tc-surface-on-tray",
@@ -386,6 +417,36 @@
      "type": "(context: ChatContextItem[], change: ChatContextChange) => void",
      "optional": true,
      "description": "Called when a chat's summary is loaded as context or items are removed – send what's in `context` with the next message"
+    },
+    {
+     "name": "tagFilter",
+     "type": "string | null",
+     "optional": true,
+     "description": "The tag the list is filtered to (null: every chat). Controlled when defined"
+    },
+    {
+     "name": "defaultTagFilter",
+     "type": "string | null",
+     "optional": true,
+     "description": "The tag filter at first, when `tagFilter` is not controlled"
+    },
+    {
+     "name": "onTagFilterChange",
+     "type": "(tagFilter: string | null) => void",
+     "optional": true,
+     "description": "Called when a tag (or All, null) is picked in the tag filter"
+    },
+    {
+     "name": "onTagsChange",
+     "type": "(id: string, tags: string[]) => void",
+     "optional": true,
+     "description": "Called when a chat's tags change from its menu (the list change follows through onConversationsChange)"
+    },
+    {
+     "name": "searchMessages",
+     "type": "(query: string) => void",
+     "optional": true,
+     "description": "Search messages yourself: called with the search text; pass what you find as `messageHits`"
     }
    ],
    "hides": [
@@ -394,7 +455,8 @@
     "defaultValue",
     "heading",
     "onChange",
-    "context"
+    "context",
+    "tagFilter"
    ],
    "events": {
     "tc-value-change": "onChange",
@@ -405,7 +467,10 @@
     "tc-delete": "onDelete",
     "tc-restore": "onRestore",
     "tc-new-chat": "onNewChat",
-    "tc-context-change": "onContextChange"
+    "tc-context-change": "onContextChange",
+    "tc-search": null,
+    "tc-tags-change": "onTagsChange",
+    "tc-tag-filter-change": "onTagFilterChange"
    }
   }
  ],
@@ -421,7 +486,9 @@
     "conversations",
     "folders",
     "now",
-    "context"
+    "context",
+    "tags",
+    "messageHits"
    ],
    "attributes": [
     {
@@ -447,6 +514,10 @@
     {
      "name": "locale",
      "attribute": "locale"
+    },
+    {
+     "name": "tagFilter",
+     "attribute": "tag-filter"
     },
     {
      "name": "hideIcon",
@@ -489,6 +560,18 @@
     {
      "name": "tc-context-change",
      "cancelable": true
+    },
+    {
+     "name": "tc-search",
+     "cancelable": true
+    },
+    {
+     "name": "tc-tags-change",
+     "cancelable": true
+    },
+    {
+     "name": "tc-tag-filter-change",
+     "cancelable": true
     }
    ],
    "controlled": [
@@ -503,6 +586,14 @@
     {
      "property": "context",
      "event": "tc-context-change"
+    },
+    {
+     "property": "tags",
+     "event": "tc-tags-change"
+    },
+    {
+     "property": "tagFilter",
+     "event": "tc-tag-filter-change"
     }
    ],
    "form": {
@@ -641,6 +732,7 @@
     "via": [
      "itself",
      "internal/base",
+     "internal/chat-history-parts",
      "tokens.css"
     ]
    },
@@ -675,7 +767,8 @@
     "progressive": true,
     "without": "Scrollbars keep the browser's default width.",
     "via": [
-     "itself"
+     "itself",
+     "internal/chat-history-parts"
     ]
    },
    {
@@ -728,7 +821,8 @@
     "progressive": true,
     "without": "Scrolling past the end of a list carries on scrolling the page.",
     "via": [
-     "itself"
+     "itself",
+     "internal/chat-history-parts"
     ]
    }
   ]
@@ -767,7 +861,7 @@
   "windowed": true
  },
  "size": {
-  "min": 60956,
-  "gzip": 17228
+  "min": 68903,
+  "gzip": 19452
  }
 }

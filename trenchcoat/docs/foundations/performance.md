@@ -12,8 +12,8 @@ and live in `app/src/docs/perf.json`; each page says when it was measured.
 
 | Component | Gzip | Minified | Own code (gzip) |
 | --- | --- | --- | --- |
-| [generated-ui](../components/generated-ui.md) | 2969.9 KB | 11809.2 KB | 10.7 KB |
-| [ai-side-pane](../blocks/ai-side-pane.md) | 176.2 KB | 737.6 KB | 11.3 KB |
+| [generated-ui](../components/generated-ui.md) | 2978.8 KB | 11833.2 KB | 10.7 KB |
+| [ai-side-pane](../blocks/ai-side-pane.md) | 178.3 KB | 745.4 KB | 11.3 KB |
 | [small-multiples](../components/small-multiples.md) | 157.9 KB | 491.1 KB | 6.0 KB |
 | [chart](../components/chart.md) | 154.5 KB | 481.1 KB | 2.4 KB |
 | [ai-workspace](../blocks/ai-workspace.md) | 106.0 KB | 450.2 KB | 13.7 KB |
@@ -27,12 +27,12 @@ and live in `app/src/docs/perf.json`; each page says when it was measured.
 | --- | --- | --- | --- |
 | [activity-calendar](../components/activity-calendar.md) | 16.5 ms | 12.8 ms | 964 |
 | [eval-scorecard](../components/eval-scorecard.md) | 9.9 ms | 1.6 ms | 2074 |
-| [retrieval-inspector](../components/retrieval-inspector.md) | 9.3 ms | 0.6 ms | 1336 |
-| [multi-calendar](../components/multi-calendar.md) | 8.5 ms | 1.4 ms | 1368 |
-| [active-days](../components/active-days.md) | 7.6 ms | 4.7 ms | 718 |
-| [evaluation-dataset-editor](../components/evaluation-dataset-editor.md) | 7.4 ms | 1.9 ms | 1049 |
+| [retrieval-inspector](../components/retrieval-inspector.md) | 9.5 ms | 0.6 ms | 1336 |
+| [multi-calendar](../components/multi-calendar.md) | 8.1 ms | 1.6 ms | 1368 |
+| [evaluation-dataset-editor](../components/evaluation-dataset-editor.md) | 7.5 ms | 2.4 ms | 1049 |
+| [active-days](../components/active-days.md) | 7 ms | 4.5 ms | 718 |
 | [network-graph](../components/network-graph.md) | 6.6 ms | 4.1 ms | 161 |
-| [chat-composer](../components/chat-composer.md) | 6 ms | 0.3 ms | 303 |
+| [fan-out-grid](../components/fan-out-grid.md) | 5 ms | 0.8 ms | 180 |
 
 ## Bundle
 

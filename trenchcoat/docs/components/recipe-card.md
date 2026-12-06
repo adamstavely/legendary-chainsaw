@@ -448,7 +448,7 @@ No slots: everything it shows comes from its properties.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -474,11 +474,11 @@ No slots: everything it shows comes from its properties.
 | --- | --- | --- |
 | First render | **1.5 ms** | the gallery demo's data, 214 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | one item of ingredients replaced |
-| First on the page | 14 ms | default properties; includes adding its CSS to the document |
+| First on the page | 10 ms | default properties; includes adding its CSS to the document |
 | 100 items | 4.3 ms | ingredients: first render, 1,132 nodes; update 0.6 ms |
-| 1,000 items | 35 ms | ingredients: first render, 10,312 nodes; update 4.4 ms |
+| 1,000 items | 33 ms | ingredients: first render, 10,312 nodes; update 4.8 ms |
 
-1,000 items of ingredients: 35 ms, 10,312 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of ingredients: 33 ms, 10,312 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

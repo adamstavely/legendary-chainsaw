@@ -62,6 +62,24 @@
       },
       "description": "What's loaded into the current chat as context – summary items from earlier chats. The app decides what's sent"
     },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Tags the filter lists first, in order (others the chats use follow by name); set, the menu offers tags even before any chat has one"
+    },
+    "tagFilter": {
+      "type": "string",
+      "description": "The tag the list is filtered to; null shows every chat"
+    },
+    "messageHits": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/ChatMessageHit"
+      },
+      "description": "Messages that match the search, found by the page (after preventing tc-search); unset searches `messages`"
+    },
     "hideIcon": {
       "type": "boolean",
       "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
@@ -109,6 +127,20 @@
             "$ref": "#/definitions/ChatSummaryItem"
           },
           "description": "The session's structured summary – findings, open questions, next steps – which can be loaded as context"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Its tags, e.g. [\"Billing\", \"Q4\"] – shown as pills, filtered by the tag bar"
+        },
+        "messages": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Its messages' text, for search: a chat whose title doesn't match but a message does shows under Messages"
         }
       },
       "required": [
@@ -182,6 +214,23 @@
         "text"
       ],
       "description": "A summary item loaded into the current chat, with the id of the chat it came from"
+    },
+    "ChatMessageHit": {
+      "type": "object",
+      "properties": {
+        "chat": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "chat",
+        "text"
+      ],
+      "additionalProperties": false,
+      "description": "A message that matches the search, as the page found it (`messageHits`): the chat's id and the message's text"
     }
   }
 }

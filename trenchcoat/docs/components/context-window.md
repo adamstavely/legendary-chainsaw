@@ -402,13 +402,13 @@ set, and a new `compaction` once, in words: “Last compaction: 186K to 54K toke
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.8 ms** | the gallery demo's data, 359 DOM nodes – to layout, median of 7 |
-| Typical update | **0.9 ms** | one item of parts replaced |
-| First on the page | 15 ms | default properties; includes adding its CSS to the document |
-| 100 items | 12 ms | parts: first render, 2,468 nodes; update 2.1 ms |
-| 1,000 items | 116 ms | parts: first render, 22,448 nodes; update 11 ms |
+| First render | **2.9 ms** | the gallery demo's data, 359 DOM nodes – to layout, median of 7 |
+| Typical update | **0.8 ms** | one item of parts replaced |
+| First on the page | 13 ms | default properties; includes adding its CSS to the document |
+| 100 items | 12 ms | parts: first render, 2,468 nodes; update 2.0 ms |
+| 1,000 items | 91 ms | parts: first render, 22,448 nodes; update 11 ms |
 
-1,000 items of parts: 116 ms. It renders every item, so a first render passes 50 ms (a long task) at about 430 items – page or filter longer lists.
+1,000 items of parts: 91 ms. It renders every item, so a first render passes 50 ms (a long task) at about 550 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 3 React commits (clean), 3 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

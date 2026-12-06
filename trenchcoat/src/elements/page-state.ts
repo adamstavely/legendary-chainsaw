@@ -1,7 +1,8 @@
-import { html, nothing, svg, type SVGTemplateResult } from "lit";
+import { html, nothing, svg, type PropertyValues, type SVGTemplateResult } from "lit";
 import { property } from "lit/decorators.js";
 import { TcElement } from "./internal/base";
 import { OnScreenController } from "./internal/controllers";
+import { actionsRow, hasSlotted, nameImage, pageStateActionsCss, watchSlotted, type PageStateAction } from "./internal/page-state-actions";
 
 /*
  * <tc-page-state> – the full-page and empty states, as one illustration with a `status`: a small scene in the soft
@@ -26,7 +27,15 @@ import { OnScreenController } from "./internal/controllers";
  *
  *   <tc-page-state status="offline"></tc-page-state>
  *
- * The host is an image named by `label`, or else by its words; with neither it's decorative (aria-hidden). The motion is
+ * A call to action goes under the drawing: `action` (a primary button, or a link with `href`) and `secondaryAction`,
+ * plus any children the page marks slot="actions". Pressing one fires a cancelable tc-action ({ id: "primary" or
+ * "secondary", action }); preventing it stops a link. With actions the drawing keeps its 3 : 2 frame and the buttons
+ * wrap centred below it.
+ *
+ *   <tc-page-state status="something-wrong" .action=${{ label: "Retry" }}></tc-page-state>
+ *
+ * The host is an image named by `label`, or else by its words; with neither it's decorative (aria-hidden). With a call
+ * to action the drawing's frame is the image instead, so the buttons stay reachable. The motion is
  * finite, holds still off screen or in a hidden tab (data-paused) and stays still with reduced motion. Colours follow
  * the page theme through light-dark().
  */
@@ -47,6 +56,7 @@ export type PageStateKind =
   | "region-unavailable"
   | "ai-unavailable";
 
+export type { PageStateAction, PageStateActionEvent } from "./internal/page-state-actions";
 /** The words for each status, when `caption` isn't set; "" – the scene fills the frame and has none of its own */
 export const pageStateWords: Record<PageStateKind, string> = {
   "nothing-found": "",
@@ -121,7 +131,9 @@ ${tone("coming-soon", BLUE)}
 ${tone("region-unavailable", SLATE)}
 ${tone("ai-unavailable", PURPLE)}
 
+.ui-pgs-frame { position: absolute; inset: 0; display: block; }
 .ui-pgs-art { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+${pageStateActionsCss}
 .ui-pgs-caption { position: absolute; right: 0; bottom: 0; left: 0; margin: 0; color: var(--tc-text-primary); font-size: var(--tc-font-size-md); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-tight); text-align: center; }
 
 /* Shared pieces */
@@ -358,6 +370,7 @@ const SCENES: Record<PageStateKind, () => SVGTemplateResult> = {
 /**
  * The full-page and empty states – nothing found, offline, something wrong, link expired, no access, limit reached, first use, page not found, maintenance, session expired, access requested, coming soon, not available in your region and AI unavailable – as one illustration.
  * @tag tc-page-state
+ * @fires tc-action - A call to action was pressed ({ id, action }: PageStateActionEvent); cancelable – prevented, a link isn't followed
  */
 export class TcPageState extends TcElement {
   static override ui = "pgs";
@@ -370,6 +383,15 @@ export class TcPageState extends TcElement {
   @property() accessor caption: string | undefined = undefined;
   /** Accessible description, when it should say more than the words */
   @property() accessor label = "";
+  /** The main call to action under the drawing ("Retry", "Sign in again"): a primary button, or a link with `href` */
+  @property({ attribute: false }) accessor action: PageStateAction | undefined = undefined;
+  /** A second, quieter call to action beside the main one ("Check the status page") */
+  @property({ attribute: false }) accessor secondaryAction: PageStateAction | undefined = undefined;
+
+  /** @internal Children the page put in the actions row (slot="actions") */
+  private slotted = false;
+  /** @internal */
+  private children$?: MutationObserver;
 
   /** @internal */
   private readonly screen = new OnScreenController(this);
@@ -379,25 +401,46 @@ export class TcPageState extends TcElement {
     return this.caption ?? pageStateWords[this.status] ?? "";
   }
 
+  override connectedCallback() {
+    super.connectedCallback();
+    // The page may add or remove its slot="actions" children at any time: draw the actions row when they come or go
+    this.children$ = watchSlotted(this, () => this.slotted);
+  }
+
+  override disconnectedCallback() {
+    this.children$?.disconnect();
+    super.disconnectedCallback();
+  }
+
+  /** Whether there's a call to action: the drawing then names itself, so the buttons stay reachable */
+  get hasActions(): boolean {
+    return !!(this.action?.label || this.secondaryAction?.label || this.slotted);
+  }
+
+  protected override willUpdate(changed: PropertyValues) {
+    super.willUpdate(changed);
+    this.slotted = hasSlotted(this);
+  }
+
   protected override updated() {
     const name = this.label || this.words;
-    if (name) {
-      this.setAttribute("role", "img");
-      this.setAttribute("aria-label", name);
-      this.removeAttribute("aria-hidden");
-    } else {
-      if (this.getAttribute("role") === "img") this.removeAttribute("role");
-      this.removeAttribute("aria-label");
-      this.setAttribute("aria-hidden", "true");
-    }
+    const actions = this.hasActions;
+    this.toggleAttribute("data-actions", actions);
+    // An image's children are presentational, so with buttons the frame is the image and the host a plain group
+    const frame = this.querySelector<HTMLElement>(":scope > .ui-pgs-frame");
+    nameImage(actions ? frame : this, name);
+    nameImage(actions ? this : frame, null);
     this.toggleAttribute("data-paused", !this.screen.onScreen);
   }
 
   protected override render() {
     const scene = SCENES[this.status] ?? SCENES["nothing-found"];
     const words = this.words;
-    return html`<svg class="ui-pgs-art" viewBox="0 0 320 240" aria-hidden="true">${scene()}</svg>
-      ${words ? html`<p class="ui-pgs-caption">${words}</p>` : nothing}`;
+    return html`<div class="ui-pgs-frame">
+        <svg class="ui-pgs-art" viewBox="0 0 320 240" aria-hidden="true">${scene()}</svg>
+        ${words ? html`<p class="ui-pgs-caption">${words}</p>` : nothing}
+      </div>
+      ${actionsRow(this, this.action, this.secondaryAction)}`;
   }
 }
 

@@ -441,7 +441,7 @@ repeats what the focused day says, so it's hidden from screen readers.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -465,13 +465,13 @@ repeats what the focused day says, so it's hidden from screen readers.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **7.6 ms** | the gallery demo's data, 718 DOM nodes – to layout, median of 7 |
-| Typical update | **4.7 ms** | one item of days replaced |
-| First on the page | 8.6 ms | default properties; includes adding its CSS to the document |
-| 100 items | 7.9 ms | days: first render, 727 nodes; update 4.6 ms |
-| 1,000 items | 8.5 ms | days: first render, 898 nodes; update 5.8 ms |
+| First render | **7.0 ms** | the gallery demo's data, 718 DOM nodes – to layout, median of 7 |
+| Typical update | **4.5 ms** | one item of days replaced |
+| First on the page | 8.3 ms | default properties; includes adding its CSS to the document |
+| 100 items | 6.7 ms | days: first render, 727 nodes; update 4.0 ms |
+| 1,000 items | 8.4 ms | days: first render, 898 nodes; update 5.5 ms |
 
-1,000 items of days: 8.5 ms, 898 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of days: 8.4 ms, 898 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

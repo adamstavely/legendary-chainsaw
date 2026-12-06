@@ -423,13 +423,13 @@ named "Device".
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 13.1 KB | 5.0 KB |
+| **This component alone** | 12.8 KB | 4.9 KB |
 | Lit · the library every element is built on, the parts it uses | 19.6 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
 | `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
@@ -437,8 +437,9 @@ named "Device".
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **22.4 KB** | **7.8 KB** |
-| With Lit – the first component on a page | 43.0 KB | 14.5 KB |
+| [sparkline](sparkline.md) · Element it renders | 14.3 KB | – |
+| **Added to a page that already has Lit** | **36.5 KB** | **11.6 KB** |
+| With Lit – the first component on a page | 57.0 KB | 18.3 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -446,13 +447,13 @@ named "Device".
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.3 ms** | the gallery demo's data, 106 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of metrics replaced |
-| First on the page | 7.8 ms | default properties; includes adding its CSS to the document |
-| 100 items | 12 ms | metrics: first render, 1,721 nodes; update 6.5 ms |
-| 1,000 items | 124 ms | metrics: first render, 17,021 nodes; update 61 ms |
+| First render | **1.8 ms** | the gallery demo's data, 116 DOM nodes – to layout, median of 7 |
+| Typical update | **0.8 ms** | one item of metrics replaced |
+| First on the page | 7.9 ms | default properties; includes adding its CSS to the document |
+| 100 items | 24 ms | metrics: first render, 1,921 nodes; update 11 ms |
+| 1,000 items | 544 ms | metrics: first render, 19,021 nodes; update 96 ms |
 
-1,000 items of metrics: 124 ms. It renders every item, so a first render passes 50 ms (a long task) at about 400 items – page or filter longer lists.
+1,000 items of metrics: 544 ms. It renders every item, so a first render passes 50 ms (a long task) at about 90 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

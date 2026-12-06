@@ -1,15 +1,15 @@
 import * as React from "react";
-import { type Memory } from "../memory-panel";
+import { type Memory, type MemoryScope, type MemoryScopeChange, type MemoryScopeFilterChange } from "../memory-panel";
 import { h, useControlled } from "./internal";
 import { RawMemoryPanel } from "./raw/memory-panel";
 
-export type { AssistantTone, Memory, MemoryConsent } from "../memory-panel";
+export type { AssistantTone, Memory, MemoryConsent, MemoryScope, MemoryScopeChange } from "../memory-panel";
 export { defaultTones } from "../memory-panel";
 
 type RawMemoryPanelProps = React.ComponentProps<typeof RawMemoryPanel>;
 export type MemoryPanelProps = Omit<
   RawMemoryPanelProps,
-  "memories" | "enabled" | "heading" | "actionLabel" | "onChange" | "onTcMemoriesChange" | "onTcEnabledChange" | "onTcAction" | "tone" | "instructions" | "onTcToneChange" | "onTcInstructionsChange"
+  "memories" | "enabled" | "heading" | "actionLabel" | "onChange" | "onTcMemoriesChange" | "onTcEnabledChange" | "onTcAction" | "tone" | "instructions" | "onTcToneChange" | "onTcInstructionsChange" | "scopeFilter" | "onTcScopeFilterChange" | "onTcScopeChange"
 > & {
   /**
    * The memories (controlled): the panel shows exactly these and asks for changes through onChange. Leave it
@@ -42,6 +42,14 @@ export type MemoryPanelProps = Omit<
   defaultInstructions?: string;
   /** Called as the instructions are typed – in both modes */
   onInstructionsChange?: (instructions: string) => void;
+  /** The scope the list shows (null: every scope) – controlled when defined */
+  scopeFilter?: MemoryScope | null;
+  /** The scope filter to start with when uncontrolled */
+  defaultScopeFilter?: MemoryScope | null;
+  /** Called with the scope picked in the scope filter – in both modes */
+  onScopeFilterChange?: (scopeFilter: MemoryScope | null) => void;
+  /** Called when a memory's scope is changed from its row (the list change follows through onChange) */
+  onScopeChange?: (id: string, scope: MemoryScope, memory: Memory) => void;
 };
 
 const NO_MEMORIES: Memory[] = [];
@@ -61,12 +69,17 @@ export function MemoryPanel({
   instructions,
   defaultInstructions = "",
   onInstructionsChange,
+  scopeFilter,
+  defaultScopeFilter = null,
+  onScopeFilterChange,
+  onScopeChange,
   ...props
 }: MemoryPanelProps) {
   const m = useControlled(memories, defaultMemories, onChange);
   const e = useControlled(enabled, defaultEnabled, onEnabledChange);
   const t = useControlled(tone, defaultTone, onToneChange);
   const i = useControlled(instructions, defaultInstructions, onInstructionsChange);
+  const sf = useControlled(scopeFilter, defaultScopeFilter, onScopeFilterChange);
   return h(RawMemoryPanel, {
     ...props,
     heading: title,
@@ -80,5 +93,8 @@ export function MemoryPanel({
     onTcAction: () => action?.onClick(),
     onTcToneChange: (ev: CustomEvent<{ tone: string }>) => t.handler(ev.detail.tone, ev),
     onTcInstructionsChange: (ev: CustomEvent<{ instructions: string }>) => i.handler(ev.detail.instructions, ev),
+    scopeFilter: sf.value,
+    onTcScopeFilterChange: (ev: CustomEvent<MemoryScopeFilterChange>) => sf.handler(ev.detail.scopeFilter, ev),
+    onTcScopeChange: (ev: CustomEvent<MemoryScopeChange>) => onScopeChange?.(ev.detail.id, ev.detail.scope, ev.detail.memory),
   });
 }
