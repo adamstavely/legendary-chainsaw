@@ -8,7 +8,7 @@
 
 Self-contained UI pieces – agent views, chat and answer UIs, charts, inputs and feedback. Each one ships in a Standard and a Clean style with the same props. Start here when you need a single control or widget.
 
-402 items · 402 files
+403 items · 403 files
 
 ## Agents (40)
 
@@ -109,7 +109,7 @@ Self-contained UI pieces – agent views, chat and answer UIs, charts, inputs an
 - [Data Region](data-region.md) – Where a workspace's data lives, item by item in words, and a flow to move it – region cards with latency and what isn't available there, the move's impact, a date, time and time zone, a confirmation by typing the workspace's name, and the migration's steps as they happen
 - [Spend Limits](spend-limits.md) – Spend caps per member, team or API key – the workspace default on top, each row's spent of its cap in words and a meter, over-limit rows first, the cap edited in place, Block / Warn / Notify at the cap, Remove and Add limit
 
-## AI & chat (50)
+## AI & chat (51)
 
 - [AI Answer](ai-answer.md) – Streamed answer with source cards, citation chips that preview their source, copy, regenerate, feedback and follow-ups
 - [AI Summary](ai-summary.md) – The gist of a thread, meeting or set of documents – a TL;DR, a summary that streams in, key points citing their sources as numbered chips, open questions, a note when the sources have moved on, and feedback, Sources, Copy and Regenerate
@@ -159,6 +159,7 @@ Self-contained UI pieces – agent views, chat and answer UIs, charts, inputs an
 - [Text To Speech](text-to-speech.md) – Reads a passage aloud with the browser's voices – the sentence and the spoken word marked as it goes, click a sentence to read from there, play, pause, skip and stop, and a voice, speed and pitch picker
 - [Thinking Loader](thinking-loader.md) – A small working pill for AI replies – an eight-ray spinner and a shimmering label that rolls through phases and settles on a check
 - [Thinking State](thinking-state.md) – AI working panel with a live timer, searched sources and thinking steps that appear one by one
+- [Unread Divider](unread-divider.md) – The "New" line where a conversation's unread messages begin when you come back to it – wavy, zigzag, straight, dashed or dotted, with a count; it brings itself into view, floats a pill back to it while it's out of view, offers Mark as read, and says what's new once
 - [Voice Mode](voice-mode.md) – A spoken conversation with the model – live transcript, listening and speaking states, interrupt, mute and end, with captions for every turn
 - [Writing Assistant](writing-assistant.md) – AI chat card with a soft gradient glow, suggestions, streaming replies and live voice dictation
 

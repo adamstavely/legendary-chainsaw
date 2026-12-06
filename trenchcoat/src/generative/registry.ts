@@ -437,6 +437,7 @@ export const registry: Record<string, { events: string[]; load: () => Promise<un
   "tc-trigger-list": { events: ["tc-enabled-change","tc-edit","tc-add"], load: () => import("../elements/trigger-list"), schema: () => import("./schemas/tc-trigger-list.json") },
   "tc-trust-center": { events: ["tc-request","tc-document-open","tc-dpa-sign","tc-open-change"], load: () => import("../elements/trust-center"), schema: () => import("./schemas/tc-trust-center.json") },
   "tc-uncertainty-mix": { events: ["tc-hidden-change"], load: () => import("../elements/uncertainty-mix"), schema: () => import("./schemas/tc-uncertainty-mix.json") },
+  "tc-unread-divider": { events: ["tc-seen","tc-jump","tc-mark-read"], load: () => import("../elements/unread-divider"), schema: () => import("./schemas/tc-unread-divider.json") },
   "tc-usage-meter": { events: ["tc-period-change","tc-upgrade"], load: () => import("../elements/usage-meter"), schema: () => import("./schemas/tc-usage-meter.json") },
   "tc-validity-badge": { events: ["tc-locate"], load: () => import("../elements/validity-badge"), schema: () => import("./schemas/tc-validity-badge.json") },
   "tc-venn-diagram": { events: ["tc-view-change","tc-mark-hover","tc-mark-click","tc-export"], load: () => import("../elements/venn-diagram"), schema: () => import("./schemas/tc-venn-diagram.json") },

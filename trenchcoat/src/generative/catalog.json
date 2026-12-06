@@ -4236,6 +4236,16 @@
     ]
   },
   {
+    "tag": "tc-unread-divider",
+    "name": "UnreadDivider",
+    "description": "Marks where the unread messages begin in a conversation – the \"New\" line – brings it into view on arrival, and",
+    "events": [
+      "tc-seen",
+      "tc-jump",
+      "tc-mark-read"
+    ]
+  },
+  {
     "tag": "tc-usage-meter",
     "name": "UsageMeter",
     "description": "A usage card: a credits meter split into categories, a daily sparkline, plan limits and an upgrade button.",

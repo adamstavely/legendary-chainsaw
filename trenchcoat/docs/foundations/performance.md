@@ -6,7 +6,7 @@ Each component page has a **Performance** section: what the component costs to d
 and update, how far it scales, and what it does when nobody's using it. The numbers come from `npm run measure:perf`
 and live in `app/src/docs/perf.json`; each page says when it was measured.
 
-*490 components measured, between 2026-10-27 and 2026-12-06, in headless Chromium 156.0.8078.4 on Apple M4 Pro.*
+*491 components measured, between 2026-10-27 and 2026-12-06, in headless Chromium 156.0.8078.4 on Apple M4 Pro.*
 
 ### Largest, on a page that has Lit
 

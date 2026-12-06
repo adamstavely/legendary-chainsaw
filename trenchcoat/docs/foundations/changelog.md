@@ -2,7 +2,7 @@
 
 # Changelog
 
-## Unreleased – Clean by default, chart totals, a shield on the terms; Screens, Agent Recap and Agent Crew removed; a leaner Agents category; shared internals and a size budget; a React prop for every event
+## Unreleased – Clean by default, chart totals, a shield on the terms; Screens, Agent Recap and Agent Crew removed; a leaner Agents category; shared internals and a size budget; a React prop for every event; an unread divider
 
 ### Clean is the default look
 - **Every component:** with no `look` set and no `<tc-look-provider>` around it, a component now draws in **Clean**, not Standard. To keep Standard, set `look="standard"` on the component or wrap the app in `<tc-look-provider look="standard">`. The React, Angular, Vue and Svelte wrappers follow the elements, so they default to Clean too. The gallery opens on Clean.
@@ -31,6 +31,7 @@
 
 ### Screens removed; shared internals and a size budget
 
+- **New: [Unread Divider](../components/unread-divider.md)** (`tc-unread-divider`) – the "New" line where a conversation's unread messages begin when the reader comes back to it. The line is wavy, zigzag, straight, dashed or dotted (`variant`), with the count when given. On arrival it brings itself into view in its scrolling thread so the reader starts at the first unread message, and says once, politely, how many messages are new. While it's out of view a pill at that edge of the thread jumps back to it (focus too), with Mark as read beside it. `tc-seen` fires the first time it's on screen, `tc-jump` and `tc-mark-read` are cancelable. The page keeps the last-read point and places the line.
 - **Screens removed.** The Screens library (25 React pages and the App Shell frames) is gone from the gallery, the docs, `registry.json`, the CLI (`list --type screen`, `add <screen>`) and the MCP server. Blocks, components, illustrations and motion are unchanged.
 - **[Flow Builder](../components/flow-builder.md) uses the step picker.** The + on every line now opens a [Step Picker](../components/step-picker.md) by it – searchable, grouped, with what was added recently first – in place of its own short menu, and the step kinds' labels and icons are shared with [Workflow Canvas](../components/workflow-canvas.md) and the step picker. `options` keeps its shape, with optional `group`, `keywords` and `tool`; a new `groups` property sets the picker's groups (an option without a known group goes under "Other steps"). Two visible changes: Output and Condition steps now read "Output" and "Condition" rather than "Message" and "If / else" (pass `kinds={{ output: { label: "Message" } }}` to keep the old words), and `defaultFlowKinds` is deprecated and empty, as Wait is now one of the shared `defaultWorkflowKinds`. The + is `aria-haspopup="dialog"` rather than `"menu"`, and the `.ui-flb__menu*` classes are gone. Both docs pages now say when to use which.
 - **`hide-icon` on every component with a header icon.** `hide-icon` (`hideIcon`) turns off the boxed icon in a component's card header – all 331 components that draw one, charts included – and the header closes up around the title. A header picture (an avatar) stays, and an element nested inside keeps its own icon unless it sets `hide-icon` too.
