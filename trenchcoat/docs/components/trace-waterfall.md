@@ -9,7 +9,7 @@
 Where the time and money of an agent run go – every LLM call, tool call and sub-agent as a bar on a live timeline, with tokens and cost per step, the slowest call marked and branches that fold into their parent
 
 - **Element:** `<tc-trace-waterfall>`
-- **Size:** 19.3 KB gzip · 67.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 22.1 KB gzip · 78.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -41,6 +41,15 @@ the path out itself. When spans carry a `cost`, Order by switches between the ti
 most expensive first, each with a bar against the priciest and its share of the run's cost (`sort`,
 `tc-sort-change`).
 
+`view="flame"` draws the run as a flame graph instead (`tc-view-change`; with `views="waterfall flame"` a switch in
+the header flips between the two). The root runs across the top and each span's children sit under it, side by side
+in the order they started, each as wide as its time – or, with `metric="cost"` or `"tokens"`, its cost or tokens with
+everything under it. `aggregate` merges siblings with the same name and kind into one box, so ten `search_web` calls
+read as one. Hover or focus a box to see its name, total and self (its own share, without its children); click it,
+or press Enter, to zoom in so it fills the width, and use the breadcrumb or Escape to zoom back out. The critical
+path keeps its accent edge, with the rest in neutral colours. The flame graph is drawn at each update – a live run's
+boxes catch up when spans start or end, not on every tick of the clock.
+
 ### When to use
 
 - Debugging why a run was slow, expensive or failed – which call took the time, which tool errored.
@@ -48,6 +57,8 @@ most expensive first, each with a bar against the priciest and its share of the 
 - Developer and operator views of agent runs, where timing and overlap matter.
 - Finding what to speed up: the critical path shows which spans the run waited on, and which ran alongside for free.
 - Finding what to make cheaper: the cost list ranks the calls by what they cost.
+- Seeing where a big run's time, cost or tokens go at a glance, and which repeated calls add up – the flame graph,
+  with `aggregate`.
 
 ### When not to use
 
@@ -68,6 +79,10 @@ most expensive first, each with a bar against the priciest and its share of the 
 6. **Slowest** `.ui-tw__slow` – the mark on the slowest finished LLM or tool call
 7. **Tools** `.ui-tw__tools` – the critical path in words, and Order by (Timeline or Cost) when spans have costs
 8. **Cost list** `.ui-tw__costs` – with Order by Cost: each call's rank, name, cost bar, cost and share of the run
+9. **View switch** `.ui-tw__views` – Waterfall or Flame graph, in the header when `views` has both
+10. **Flame graph** `.ui-tw__flame-graph` – the spans stacked by depth; each box `.ui-tw__flame-node`
+11. **Breadcrumb** `.ui-tw__crumbs` – the spans zoomed through, back to the run
+12. **Readout** `.ui-tw__flame-info` – the hovered or focused span's name, kind, total and self
 
 ## Appearance
 
@@ -120,7 +135,7 @@ const run: TraceSpan = {
 };
 
 export function Trace({ startedAt }: { startedAt: number }) {
-  return <TraceWaterfall root={run} startedAt={startedAt} onOpenChange={(id) => console.log(id)} />;
+  return <TraceWaterfall root={run} startedAt={startedAt} views={["waterfall", "flame"]} onViewChange={(v) => console.log(v)} />;
 }
 ```
 
@@ -208,6 +223,10 @@ export class TraceWaterfallExample {
 | `criticalPath` | `critical-path` | `boolean` | `false` | Highlights the critical path – the chain of spans the run's length waited on – and dims the rest |
 | `criticalSpans` | – | `string[] \| undefined` | `undefined` | Ids of the spans on the critical path, when the app works it out itself; otherwise it's worked out from the timings |
 | `sort` | `sort` | `TraceSort` | `"time"` | "time" shows the timeline; "cost" lists the calls by cost, most expensive first. Changed by the user unless tc-sort-change is prevented |
+| `view` | `view` | `TraceView` | `"waterfall"` | "waterfall" shows the tree and timeline; "flame" the flame graph. Changed by the user unless tc-view-change is prevented |
+| `views` | `views` | `TraceView[]` | `["waterfall"]` | The views to switch between in the header – the switch shows when it has both, e.g. views="waterfall flame" |
+| `metric` | `metric` | `TraceMetric` | `"time"` | What the flame graph's widths show: "time", "cost" or "tokens" (each span with everything under it) |
+| `aggregate` | `aggregate` | `boolean` | `false` | In the flame graph, merges siblings with the same name and kind into one box |
 | `criticalSummary` | – | `string \| null` | – | "Critical path: 4 spans, 12.3s of 14.1s" – the spans at the bottom of the path, and the time they took; "Critical path so far: 3 spans" while the run is live |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
@@ -218,6 +237,7 @@ export class TraceWaterfallExample {
 | `tc-collapsed-change` | – | Yes | Spans were folded or unfolded; detail `{ collapsed: string[] }`. Cancelable: preventDefault() keeps the folds (controlled use) |
 | `tc-open-change` | – | Yes | A span's details opened or closed; detail `{ openId: string \| null, span?: TraceSpan }`. Cancelable |
 | `tc-sort-change` | – | Yes | Order by changed between the timeline and the cost list; detail `{ sort: TraceSort }`. Cancelable: preventDefault() keeps `sort` (controlled use) |
+| `tc-view-change` | – | Yes | The view switched between the waterfall and the flame graph; detail `{ view: TraceView }`. Cancelable: preventDefault() keeps `view` (controlled use) |
 
 #### Component tokens
 
@@ -248,9 +268,9 @@ export class TraceWaterfallExample {
 | `--tc-trace-waterfall-indent` | `14px` |
 | `--tc-trace-waterfall-range` | `10000` |
 
-#### Design tokens it reads (98)
+#### Design tokens it reads (95)
 
-`--tc-accent`, `--tc-accent-subtle`, `--tc-accent-text`, `--tc-avatar-radius-agent`, `--tc-border-default`, `--tc-border-selected`, `--tc-border-strong`, `--tc-border-subtle`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-chart-neutral`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-reveal-slow`, `--tc-duration-shimmer`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-duration-slowest`, `--tc-ease-in-out`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-hover`, `--tc-fill-selected`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-lg-plus`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-line-height-loose`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-size-lg`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-h-lg`, `--tc-pill-px`, `--tc-pill-px-lg`, `--tc-pill-radius`, `--tc-radius-2xs`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-shadow-overlay`, `--tc-shadow-raised`, `--tc-shimmer`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-4-5`, `--tc-space-5`, `--tc-status-danger-bg`, `--tc-status-danger-border`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-overlay`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-trace-waterfall-at`, `--tc-trace-waterfall-span-bg`, `--tc-trace-waterfall-span-edge`, `--tc-trace-waterfall-span-ink`, `--tc-trace-waterfall-span-mark`, `--tc-tracking-normal`
+`--tc-accent`, `--tc-accent-subtle`, `--tc-accent-text`, `--tc-avatar-radius-agent`, `--tc-border-default`, `--tc-border-selected`, `--tc-border-strong`, `--tc-border-subtle`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-chart-neutral`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-reveal-slow`, `--tc-duration-shimmer`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-duration-slowest`, `--tc-ease-in-out`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-hover`, `--tc-fill-selected`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-lg-plus`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-line-height-loose`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-size-lg`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-h-lg`, `--tc-pill-px`, `--tc-pill-px-lg`, `--tc-pill-radius`, `--tc-radius-2xs`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-shadow-overlay`, `--tc-shadow-raised`, `--tc-shimmer`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-4-5`, `--tc-space-5`, `--tc-status-danger-bg`, `--tc-status-danger-border`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-overlay`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-trace-waterfall-at`, `--tc-trace-waterfall-span-bg`, `--tc-trace-waterfall-span-edge`, `--tc-trace-waterfall-span-ink`, `--tc-trace-waterfall-span-mark`, `--tc-tracking-normal`
 
 ## Frameworks
 
@@ -275,7 +295,7 @@ export class TraceWaterfallExample {
 | `formatCost` | `el.formatCost = …;` | `<… formatCost={…} />` | `<tc-trace-waterfall :formatCost="…">` | `<tc-trace-waterfall [formatCost]="…">` | `<tc-trace-waterfall {formatCost}>` |
 | `criticalSpans` | `el.criticalSpans = …;` | `<… criticalSpans={…} />` | `<tc-trace-waterfall :criticalSpans="…">` | `<tc-trace-waterfall [criticalSpans]="…">` | `<tc-trace-waterfall {criticalSpans}>` |
 
-*Also attributes: `elapsed`, `now`, `started-at`, `open-id`, `mark-slowest`, `min-range`, `heading`, `critical-path` and 2 more – see the API table.*
+*Also attributes: `elapsed`, `now`, `started-at`, `open-id`, `mark-slowest`, `min-range`, `heading`, `critical-path` and 6 more – see the API table.*
 
 ### Events
 
@@ -284,12 +304,13 @@ export class TraceWaterfallExample {
 | `tc-collapsed-change` | Yes | `el.addEventListener("tc-collapsed-change", (e) => …)` | `ref.current.addEventListener("tc-collapsed-change", …)` | `@tc-collapsed-change="…"` | `(tc-collapsed-change)="…($event)"` | `el.addEventListener("tc-collapsed-change", …)` |
 | `tc-open-change` | Yes | `el.addEventListener("tc-open-change", (e) => …)` | `ref.current.addEventListener("tc-open-change", …)` | `@tc-open-change="…"` | `(tc-open-change)="…($event)"` | `el.addEventListener("tc-open-change", …)` |
 | `tc-sort-change` | Yes | `el.addEventListener("tc-sort-change", (e) => …)` | `ref.current.addEventListener("tc-sort-change", …)` | `@tc-sort-change="…"` | `(tc-sort-change)="…($event)"` | `el.addEventListener("tc-sort-change", …)` |
+| `tc-view-change` | Yes | `el.addEventListener("tc-view-change", (e) => …)` | `ref.current.addEventListener("tc-view-change", …)` | `@tc-view-change="…"` | `(tc-view-change)="…($event)"` | `el.addEventListener("tc-view-change", …)` |
 
 *React: events without a prop are listened to on the element through a ref.*
 
 ### Controlled
 
-The element changes `collapsed` and `sort` itself unless a listener calls `preventDefault()` on `tc-collapsed-change` or `tc-sort-change` – then the app decides and sets it. In React, the wrapper does that for you when you pass the value.
+The element changes `collapsed`, `sort` and `view` itself unless a listener calls `preventDefault()` on `tc-collapsed-change`, `tc-sort-change` or `tc-view-change` – then the app decides and sets it. In React, the wrapper does that for you when you pass the value.
 
 #### HTML
 
@@ -419,8 +440,11 @@ No slots: everything it shows comes from its properties.
 | `sort` | `TraceSort` | Controlled order: "time" (the timeline) or "cost" (the calls by cost) |
 | `defaultSort` | `TraceSort` | The order on mount when `sort` isn't controlled |
 | `onSortChange` | `(sort: TraceSort) => void` | Called with the order the person picked |
+| `view` | `TraceView` | Controlled view: "waterfall" or "flame" (the flame graph) |
+| `defaultView` | `TraceView` | The view on mount when `view` isn't controlled |
+| `onViewChange` | `(view: TraceView) => void` | Called with the view the person switched to |
 
-*Renamed or hidden on the wrapper: `root`, `heading`, `collapsed`, `openId`, `sort`*
+*Renamed or hidden on the wrapper: `root`, `heading`, `collapsed`, `openId`, `sort`, `view`*
 
 ## Accessibility
 
@@ -442,6 +466,17 @@ One span is in the tab order at a time; the arrow keys move between spans.
 Moving to another span closes the open details, so they never cover the rows being read.
 
 Order by is a radio group with one tab stop: ← / → (or ↑ / ↓) pick Timeline or Cost, Home and End the first or last.
+The view switch works the same way.
+
+In the flame graph one box is in the tab order:
+
+| Key | What it does |
+|---|---|
+| ↑ / ↓ | Moves to the parent, or the first child |
+| ← / → | Moves to the previous or next sibling |
+| Home | Moves to the box at the top |
+| Enter / Space | Zooms into the box |
+| Escape | Zooms out a level |
 
 ### Screen readers
 
@@ -455,6 +490,12 @@ details”, with the stats as a description list and a “Close details” butto
 With `critical-path`, a span on the path adds “on the critical path”, and the path in words is plain text above the
 tree. Order by is a `radiogroup` named “Order by”. The cost list is an ordered list named “Calls by cost, most
 expensive first”; each call reads its name, detail and kind, then its cost and its share “of the run's cost”.
+
+The flame graph is a `tree` named “Trace: time by span” (or cost, or tokens), each box a `treeitem` with its level and
+position among its siblings. A box reads its name, kind, total, self and share: “Write the comparison, LLM call, 9.6s
+total, 9.6s self, 40% of the run”, adding how many spans it merges, “failed” and “on the critical path” when they
+apply. The view switch is a `radiogroup` named “View”, the breadcrumb a `nav` named “Zoom” with the current level
+marked `aria-current`, and zooming in or out is said in a polite status line.
 
 ### Every component
 
@@ -482,7 +523,7 @@ expensive first”; each call reads its name, detail and kind, then its cost and
 | color-mix() | 111 | 113 | 16.2 | 16.2 | tokens.css | Tints and washes mixed from the tokens. |
 | Container size queries | 105 | 110 | 16 | 16 | itself | Components adapt to the width they're given, not the window's. |
 | inert | 102 | 112 | 15.5 | 15.5 | itself, internal/controllers | Closed and leaving parts are out of the tab order and hidden from screen readers. |
-| :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit | Focus rings for keyboard users. |
+| :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit, internal/trace-flame | Focus rings for keyboard users. |
 | inset | 87 | 66 | 14.1 | 14.1 | itself | – |
 | translate, scale and rotate properties | 104 | 72 | 14.1 | 14.1 | itself | – |
 | :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
@@ -496,7 +537,7 @@ expensive first”; each call reads its name, detail and kind, then its cost and
 | Feature | Chrome / Edge | Firefox | Safari | iOS | Used in | Without it |
 | --- | --- | --- | --- | --- | --- | --- |
 | adoptedStyleSheets | 73 (Edge 79) | 101 | 16.4 | 16.4 | internal/styles | Each element type's CSS goes into one &lt;style> element in &lt;head> instead – it looks and works the same. |
-| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | itself, internal/card-head, internal/kit, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
+| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | itself, internal/card-head, internal/kit, internal/trace-flame, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
 
 ## Performance
 
@@ -506,17 +547,19 @@ expensive first”; each call reads its name, detail and kind, then its cost and
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 56.2 KB | 15.8 KB |
+| **This component alone** | 54.6 KB | 15.8 KB |
 | Lit · the library every element is built on, the parts it uses | 18.1 KB | – |
+| `internal/trace-flame` · Shared Trenchcoat code | 9.9 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 3.6 KB | – |
+| `internal/trace-waterfall-css` · Shared Trenchcoat code | 3.0 KB | – |
 | `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/format` · Shared Trenchcoat code | 0.2 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **67.5 KB** | **19.3 KB** |
-| With Lit – the first component on a page | 86.5 KB | 25.8 KB |
+| **Added to a page that already has Lit** | **78.9 KB** | **22.2 KB** |
+| With Lit – the first component on a page | 97.7 KB | 28.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -524,9 +567,12 @@ expensive first”; each call reads its name, detail and kind, then its cost and
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.6 ms** | the gallery demo's data, 95 DOM nodes – to layout, median of 7 |
-| Typical update | **0.8 ms** | re-render with the same data |
-| First on the page | 11 ms | default properties; includes adding its CSS to the document |
+| First render | **2.9 ms** | the gallery demo's data, 99 DOM nodes – to layout, median of 7 |
+| Typical update | **1.2 ms** | one item of views replaced |
+| First on the page | 21 ms | default properties; includes adding its CSS to the document |
+| 10,000 items | 2.9 ms | views: first render, 99 nodes; update 1.3 ms |
+
+Windowed: 10,000 items of views render 99 nodes in 2.9 ms – only the rows near the viewport are in the page.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -560,6 +606,7 @@ expensive first”; each call reads its name, detail and kind, then its cost and
 - Give the run's goal as the root span's `input` – the header shows it as the task.
 - Pass `startedAt` for a live run and let the element keep its own clock; pass `elapsed` to drive the clock yourself.
 - Fold long sub-agent branches by default (`collapsed`) so the top level reads first.
+- Use the flame graph with `aggregate` for runs with many repeated calls; use the waterfall to see when things ran.
 
 ### Don't
 

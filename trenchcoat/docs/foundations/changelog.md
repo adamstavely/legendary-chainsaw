@@ -2,7 +2,7 @@
 
 # Changelog
 
-## Unreleased – Maps, cohort and horizon charts; chart annotations, a live line, PNG download and a period switcher; Chat Message and Chat Thread, streaming Markdown, Stack Trace, Prompt Enhancer, NL Filter, Assistant Setup, Dry Run, Commit History, PDF Viewer; a message queue in Chat Composer
+## Unreleased – Maps, cohort and horizon charts; chart annotations, a live line, PNG download and a period switcher; Chat Message and Chat Thread, streaming Markdown, Stack Trace, Prompt Enhancer, NL Filter, Assistant Setup, Dry Run, Commit History, PDF Viewer; a message queue in Chat Composer; Agent visualizations: Decision Table, Threat Model, State Machine; a flame graph on Trace Waterfall
 
 - **New maps** on the chart base (⋮ menu, table view, CSV, SVG, alt text, locale), with a shared GeoJSON module (`internal/geo.ts`: projections, paths, centroids, neighbours for the arrow keys) – pages pass their own `regions`:
   - **[Choropleth Map](../components/choropleth-map.md)** (`tc-choropleth-map`): regions shaded in steps by value (quantize, quantile or `thresholds`; sequential or diverging), a stepped legend, hatched no-data regions, the highest and lowest ranked beside the map, arrow keys between neighbouring regions and a selectable region (`tc-region-select`).
@@ -29,6 +29,10 @@
 - **New [Commit History](../components/commit-history.md):** a branch's commits by day with checks, refs, copyable hashes, foldable merges, compare-two and Load more.
 - **New [PDF Viewer](../components/pdf-viewer.md):** a document's pages (images or text), one at a time or as one scroll, with page navigation, zoom, thumbnails and the cited passages boxed, plus a list that jumps to each.
 - **[Chat Composer](../components/chat-composer.md):** an opt-in message queue (`queue`, `busy`, `queued`, `tc-queued-change`). Messages sent while a reply is running are queued; they can be edited in place, removed, reordered, or sent at once with "Send now" (`tc-send` with `interrupt`). The first one sends when `busy` turns false, unless `auto-send-queued` is off.
+- **New [Decision Table](../components/decision-table.md):** rule tables with hit policies, case testing and overlap/gap warnings.
+- **New [Threat Model](../components/threat-model.md):** a data-flow diagram with trust boundaries, personal-data and secret marks, and STRIDE threats.
+- **New [State Machine](../components/state-machine.md):** a lifecycle diagram with keyboard navigation and a text view.
+- **[Trace Waterfall](../components/trace-waterfall.md):** a flame graph. `view="flame"` (`tc-view-change`, a header switch when `views` has both), `metric` time/cost/tokens, `aggregate` to merge siblings by name, total vs self on hover and focus, click or Enter to zoom with a breadcrumb, Escape to zoom out.
 
 ## 0.40.1 – Charts: the table view matches Download as CSV
 

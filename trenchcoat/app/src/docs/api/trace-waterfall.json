@@ -110,6 +110,38 @@
      "readonly": false
     },
     {
+     "name": "view",
+     "attribute": "view",
+     "type": "TraceView",
+     "default": "\"waterfall\"",
+     "description": "\"waterfall\" shows the tree and timeline; \"flame\" the flame graph. Changed by the user unless tc-view-change is prevented",
+     "readonly": false
+    },
+    {
+     "name": "views",
+     "attribute": "views",
+     "type": "TraceView[]",
+     "default": "[\"waterfall\"]",
+     "description": "The views to switch between in the header – the switch shows when it has both, e.g. views=\"waterfall flame\"",
+     "readonly": false
+    },
+    {
+     "name": "metric",
+     "attribute": "metric",
+     "type": "TraceMetric",
+     "default": "\"time\"",
+     "description": "What the flame graph's widths show: \"time\", \"cost\" or \"tokens\" (each span with everything under it)",
+     "readonly": false
+    },
+    {
+     "name": "aggregate",
+     "attribute": "aggregate",
+     "type": "boolean",
+     "default": "false",
+     "description": "In the flame graph, merges siblings with the same name and kind into one box",
+     "readonly": false
+    },
+    {
      "name": "criticalSummary",
      "attribute": null,
      "type": "string | null",
@@ -143,6 +175,12 @@
      "name": "tc-sort-change",
      "detail": "",
      "description": "Order by changed between the timeline and the cost list; detail `{ sort: TraceSort }`. Cancelable: preventDefault() keeps `sort` (controlled use)",
+     "cancelable": true
+    },
+    {
+     "name": "tc-view-change",
+     "detail": "",
+     "description": "The view switched between the waterfall and the flame graph; detail `{ view: TraceView }`. Cancelable: preventDefault() keeps `view` (controlled use)",
      "cancelable": true
     }
    ],
@@ -257,8 +295,6 @@
     "--tc-card-radius",
     "--tc-card-shadow",
     "--tc-chart-neutral",
-    "--tc-control-h-sm",
-    "--tc-control-radius-sm",
     "--tc-divider",
     "--tc-duration-base",
     "--tc-duration-fast",
@@ -283,7 +319,6 @@
     "--tc-font-size-lg-plus",
     "--tc-font-size-md",
     "--tc-font-size-sm",
-    "--tc-font-size-xs",
     "--tc-font-weight-medium",
     "--tc-font-weight-regular",
     "--tc-font-weight-strong",
@@ -412,6 +447,24 @@
      "type": "(sort: TraceSort) => void",
      "optional": true,
      "description": "Called with the order the person picked"
+    },
+    {
+     "name": "view",
+     "type": "TraceView",
+     "optional": true,
+     "description": "Controlled view: \"waterfall\" or \"flame\" (the flame graph)"
+    },
+    {
+     "name": "defaultView",
+     "type": "TraceView",
+     "optional": true,
+     "description": "The view on mount when `view` isn't controlled"
+    },
+    {
+     "name": "onViewChange",
+     "type": "(view: TraceView) => void",
+     "optional": true,
+     "description": "Called with the view the person switched to"
     }
    ],
    "hides": [
@@ -419,12 +472,14 @@
     "heading",
     "collapsed",
     "openId",
-    "sort"
+    "sort",
+    "view"
    ],
    "events": {
     "tc-collapsed-change": null,
     "tc-open-change": null,
-    "tc-sort-change": null
+    "tc-sort-change": null,
+    "tc-view-change": null
    }
   }
  ],
@@ -481,6 +536,22 @@
      "attribute": "sort"
     },
     {
+     "name": "view",
+     "attribute": "view"
+    },
+    {
+     "name": "views",
+     "attribute": "views"
+    },
+    {
+     "name": "metric",
+     "attribute": "metric"
+    },
+    {
+     "name": "aggregate",
+     "attribute": "aggregate"
+    },
+    {
      "name": "hideIcon",
      "attribute": "hide-icon"
     }
@@ -497,6 +568,10 @@
     {
      "name": "tc-sort-change",
      "cancelable": true
+    },
+    {
+     "name": "tc-view-change",
+     "cancelable": true
     }
    ],
    "controlled": [
@@ -507,6 +582,10 @@
     {
      "property": "sort",
      "event": "tc-sort-change"
+    },
+    {
+     "property": "view",
+     "event": "tc-view-change"
     }
    ],
    "form": null,
@@ -624,7 +703,8 @@
     "why": "Focus rings for keyboard users.",
     "via": [
      "itself",
-     "internal/kit"
+     "internal/kit",
+     "internal/trace-flame"
     ]
    },
    {
@@ -744,6 +824,7 @@
      "itself",
      "internal/card-head",
      "internal/kit",
+     "internal/trace-flame",
      "tokens.css"
     ]
    }
@@ -786,13 +867,14 @@
    ],
    "reducedMotion": [
     "CSS",
-    "CSS (internal/kit › kitCss)"
+    "CSS (internal/kit › kitCss)",
+    "CSS (internal/trace-flame › traceFlameCss)"
    ]
   },
   "windowed": true
  },
  "size": {
-  "min": 69096,
-  "gzip": 19774
+  "min": 80749,
+  "gzip": 22656
  }
 }

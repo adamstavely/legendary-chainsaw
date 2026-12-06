@@ -46,10 +46,10 @@
         "medium": {
           "type": "string"
         },
-        "strong": {
+        "unknown": {
           "type": "string"
         },
-        "unknown": {
+        "strong": {
           "type": "string"
         },
         "weak": {

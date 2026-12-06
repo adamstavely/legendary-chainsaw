@@ -14791,6 +14791,109 @@
     "errors": []
    }
   },
+  "decision-table": {
+   "measuredAt": "2026-12-06",
+   "hash": "e5e8fa4d3dba755d",
+   "bundle": {
+    "own": {
+     "min": 22002,
+     "gzip": 7725
+    },
+    "shared": [
+     {
+      "name": "Lit",
+      "kind": "lit",
+      "min": 17374
+     },
+     {
+      "name": "internal/card-head",
+      "kind": "internal",
+      "min": 4198
+     },
+     {
+      "name": "internal/decision-kit",
+      "kind": "internal",
+      "min": 3430
+     },
+     {
+      "name": "internal/base",
+      "kind": "internal",
+      "min": 1694
+     },
+     {
+      "name": "internal/kit",
+      "kind": "internal",
+      "min": 1348
+     },
+     {
+      "name": "internal/styles",
+      "kind": "internal",
+      "min": 436
+     },
+     {
+      "name": "internal/controllers",
+      "kind": "internal",
+      "min": 132
+     },
+     {
+      "name": "select",
+      "kind": "element",
+      "min": 17280
+     }
+    ],
+    "withoutLit": {
+     "min": 50784,
+     "gzip": 15429
+    },
+    "withLit": {
+     "min": 68919,
+     "gzip": 21690
+    }
+   },
+   "render": {
+    "tag": "tc-decision-table",
+    "source": "demo",
+    "runs": 7,
+    "cold": 22.2,
+    "first": 2.5,
+    "update": 0.8,
+    "updateKind": "one item of rules replaced",
+    "nodes": 291,
+    "scale": {
+     "property": "rules",
+     "demoItems": 5,
+     "points": [
+      {
+       "items": 100,
+       "first": 28.8,
+       "update": 8.4,
+       "nodes": 4965
+      },
+      {
+       "items": 1000,
+       "first": 287.3,
+       "update": 163.6,
+       "nodes": 49245
+      }
+     ]
+    },
+    "idle": {
+     "visible": {
+      "frames": 0,
+      "timers": 0
+     },
+     "away": {
+      "frames": 0,
+      "timers": 0
+     },
+     "reducedMotion": {
+      "frames": 0,
+      "timers": 0
+     }
+    },
+    "errors": []
+   }
+  },
   "deploy-channels": {
    "measuredAt": "2026-12-06",
    "hash": "35d77b79e8bdf38d",
@@ -20259,7 +20362,7 @@
   },
   "generated-ui": {
    "measuredAt": "2026-12-06",
-   "hash": "bd2c79671c67c49b",
+   "hash": "0b944dc99f6c73ed",
    "bundle": {
     "own": {
      "min": 32937,
@@ -20347,6 +20450,11 @@
       "min": 12163
      },
      {
+      "name": "internal/threat-model-css",
+      "kind": "internal",
+      "min": 12064
+     },
+     {
       "name": "internal/agent-tree-parts",
       "kind": "internal",
       "min": 11827
@@ -20375,6 +20483,11 @@
       "name": "internal/progress-css",
       "kind": "internal",
       "min": 10247
+     },
+     {
+      "name": "internal/trace-flame",
+      "kind": "internal",
+      "min": 10186
      },
      {
       "name": "internal/chart/calendar-month",
@@ -20437,6 +20550,11 @@
       "min": 8542
      },
      {
+      "name": "internal/state-machine-css",
+      "kind": "internal",
+      "min": 8515
+     },
+     {
       "name": "internal/chart/annotations",
       "kind": "internal",
       "min": 8131
@@ -20450,6 +20568,11 @@
       "name": "internal/commit-history-css",
       "kind": "internal",
       "min": 7401
+     },
+     {
+      "name": "internal/diagram",
+      "kind": "internal",
+      "min": 7089
      },
      {
       "name": "internal/heatmap-layouts",
@@ -20537,6 +20660,11 @@
       "min": 3582
      },
      {
+      "name": "internal/decision-kit",
+      "kind": "internal",
+      "min": 3500
+     },
+     {
       "name": "internal/chart/parse",
       "kind": "internal",
       "min": 3397
@@ -20580,6 +20708,11 @@
       "name": "internal/context-window-kit",
       "kind": "internal",
       "min": 3140
+     },
+     {
+      "name": "internal/trace-waterfall-css",
+      "kind": "internal",
+      "min": 3052
      },
      {
       "name": "internal/ansi",
@@ -20709,7 +20842,7 @@
      {
       "name": "internal/layered-graph",
       "kind": "internal",
-      "min": 1382
+      "min": 1381
      },
      {
       "name": "internal/kit",
@@ -20922,14 +21055,14 @@
       "min": 61930
      },
      {
-      "name": "trace-waterfall",
-      "kind": "element",
-      "min": 55503
-     },
-     {
       "name": "configuration-release-control",
       "kind": "element",
       "min": 54970
+     },
+     {
+      "name": "trace-waterfall",
+      "kind": "element",
+      "min": 53834
      },
      {
       "name": "stepper-form",
@@ -21469,7 +21602,7 @@
      {
       "name": "breakdown-chart",
       "kind": "element",
-      "min": 24449
+      "min": 24455
      },
      {
       "name": "run-estimate",
@@ -21792,6 +21925,11 @@
       "min": 19841
      },
      {
+      "name": "decision-table",
+      "kind": "element",
+      "min": 19803
+     },
+     {
       "name": "search-history",
       "kind": "element",
       "min": 19745
@@ -21834,7 +21972,7 @@
      {
       "name": "lineage-graph",
       "kind": "element",
-      "min": 19236
+      "min": 19235
      },
      {
       "name": "process-list",
@@ -22014,7 +22152,7 @@
      {
       "name": "bubble-chart",
       "kind": "element",
-      "min": 17544
+      "min": 17564
      },
      {
       "name": "tag-input",
@@ -22029,7 +22167,7 @@
      {
       "name": "breakpoint-overlay",
       "kind": "element",
-      "min": 17445
+      "min": 17485
      },
      {
       "name": "profile-header",
@@ -22262,6 +22400,11 @@
       "min": 14509
      },
      {
+      "name": "threat-model",
+      "kind": "element",
+      "min": 14456
+     },
+     {
       "name": "legal-hold-manager",
       "kind": "element",
       "min": 14414
@@ -22348,6 +22491,11 @@
      },
      {
       "name": "sla-status",
+      "kind": "element",
+      "min": 13625
+     },
+     {
+      "name": "state-machine",
       "kind": "element",
       "min": 13625
      },
@@ -22604,7 +22752,7 @@
      {
       "name": "uncertainty-mix",
       "kind": "element",
-      "min": 9504
+      "min": 9505
      },
      {
       "name": "preview-card",
@@ -23024,7 +23172,7 @@
      {
       "name": "src/generative/registry.ts",
       "kind": "other",
-      "min": 73989
+      "min": 74529
      },
      {
       "name": "src/generative/schemas/tc-ai-side-pane.json",
@@ -23272,6 +23420,11 @@
       "min": 5607
      },
      {
+      "name": "src/generative/schemas/tc-flow-builder.json",
+      "kind": "other",
+      "min": 5586
+     },
+     {
       "name": "src/generative/schemas/tc-case-review.json",
       "kind": "other",
       "min": 5581
@@ -23280,11 +23433,6 @@
       "name": "src/generative/schemas/tc-marimekko-chart.json",
       "kind": "other",
       "min": 5531
-     },
-     {
-      "name": "src/generative/schemas/tc-flow-builder.json",
-      "kind": "other",
-      "min": 5490
      },
      {
       "name": "src/generative/schemas/tc-file-details.json",
@@ -23382,6 +23530,11 @@
       "min": 4654
      },
      {
+      "name": "src/generative/schemas/tc-step-inspector.json",
+      "kind": "other",
+      "min": 4631
+     },
+     {
       "name": "src/generative/schemas/tc-handoff-brief.json",
       "kind": "other",
       "min": 4626
@@ -23390,11 +23543,6 @@
       "name": "src/generative/schemas/tc-channel-setup.json",
       "kind": "other",
       "min": 4550
-     },
-     {
-      "name": "src/generative/schemas/tc-step-inspector.json",
-      "kind": "other",
-      "min": 4535
      },
      {
       "name": "src/generative/schemas/tc-mcp-connection-manager.json",
@@ -23427,6 +23575,11 @@
       "min": 4464
      },
      {
+      "name": "src/generative/schemas/tc-step-picker.json",
+      "kind": "other",
+      "min": 4456
+     },
+     {
       "name": "src/generative/schemas/tc-data-region.json",
       "kind": "other",
       "min": 4432
@@ -23437,9 +23590,9 @@
       "min": 4417
      },
      {
-      "name": "src/generative/schemas/tc-step-picker.json",
+      "name": "src/generative/schemas/tc-trace-waterfall.json",
       "kind": "other",
-      "min": 4360
+      "min": 4409
      },
      {
       "name": "src/generative/schemas/tc-api-keys.json",
@@ -23477,6 +23630,11 @@
       "min": 4232
      },
      {
+      "name": "src/generative/schemas/tc-workflow-canvas.json",
+      "kind": "other",
+      "min": 4230
+     },
+     {
       "name": "src/generative/schemas/tc-request-log.json",
       "kind": "other",
       "min": 4215
@@ -23487,9 +23645,9 @@
       "min": 4184
      },
      {
-      "name": "src/generative/schemas/tc-workflow-canvas.json",
+      "name": "src/generative/schemas/tc-decision-table.json",
       "kind": "other",
-      "min": 4134
+      "min": 4099
      },
      {
       "name": "src/generative/schemas/tc-trust-center.json",
@@ -23577,14 +23735,14 @@
       "min": 3733
      },
      {
+      "name": "src/generative/schemas/tc-threat-model.json",
+      "kind": "other",
+      "min": 3716
+     },
+     {
       "name": "src/generative/schemas/tc-webhooks.json",
       "kind": "other",
       "min": 3702
-     },
-     {
-      "name": "src/generative/schemas/tc-trace-waterfall.json",
-      "kind": "other",
-      "min": 3701
      },
      {
       "name": "src/generative/schemas/tc-text-details.json",
@@ -24073,6 +24231,11 @@
      },
      {
       "name": "src/generative/schemas/tc-share-link-manager.json",
+      "kind": "other",
+      "min": 2826
+     },
+     {
+      "name": "src/generative/schemas/tc-state-machine.json",
       "kind": "other",
       "min": 2826
      },
@@ -25208,20 +25371,20 @@
      }
     ],
     "withoutLit": {
-     "min": 10836324,
-     "gzip": 2856586
+     "min": 10940418,
+     "gzip": 2883469
     },
     "withLit": {
-     "min": 10753560,
-     "gzip": 2826631
+     "min": 10856519,
+     "gzip": 2852556
     }
    },
    "render": {
     "tag": "tc-generated-ui",
     "source": "demo",
     "runs": 7,
-    "cold": 3.8,
-    "first": 1.5,
+    "cold": 6.8,
+    "first": 1.4,
     "update": 0.2,
     "updateKind": "re-render with the same data",
     "nodes": 9,
@@ -47714,6 +47877,114 @@
     "errors": []
    }
   },
+  "state-machine": {
+   "measuredAt": "2026-12-06",
+   "hash": "a3924012130a35ff",
+   "bundle": {
+    "own": {
+     "min": 16112,
+     "gzip": 6201
+    },
+    "shared": [
+     {
+      "name": "Lit",
+      "kind": "lit",
+      "min": 17670
+     },
+     {
+      "name": "internal/state-machine-css",
+      "kind": "internal",
+      "min": 8497
+     },
+     {
+      "name": "internal/diagram",
+      "kind": "internal",
+      "min": 7035
+     },
+     {
+      "name": "internal/card-head",
+      "kind": "internal",
+      "min": 4199
+     },
+     {
+      "name": "internal/base",
+      "kind": "internal",
+      "min": 1692
+     },
+     {
+      "name": "internal/layered-graph",
+      "kind": "internal",
+      "min": 1365
+     },
+     {
+      "name": "internal/kit",
+      "kind": "internal",
+      "min": 1348
+     },
+     {
+      "name": "internal/controllers",
+      "kind": "internal",
+      "min": 1166
+     },
+     {
+      "name": "internal/styles",
+      "kind": "internal",
+      "min": 435
+     }
+    ],
+    "withoutLit": {
+     "min": 41650,
+     "gzip": 12690
+    },
+    "withLit": {
+     "min": 60248,
+     "gzip": 19149
+    }
+   },
+   "render": {
+    "tag": "tc-state-machine",
+    "source": "demo",
+    "runs": 7,
+    "cold": 18.4,
+    "first": 2.7,
+    "update": 0.6,
+    "updateKind": "one item of transitions replaced",
+    "nodes": 167,
+    "scale": {
+     "property": "transitions",
+     "demoItems": 10,
+     "points": [
+      {
+       "items": 100,
+       "first": 8.7,
+       "update": 1.7,
+       "nodes": 716
+      },
+      {
+       "items": 1000,
+       "first": 34,
+       "update": 8.8,
+       "nodes": 6206
+      }
+     ]
+    },
+    "idle": {
+     "visible": {
+      "frames": 0,
+      "timers": 0
+     },
+     "away": {
+      "frames": 0,
+      "timers": 0
+     },
+     "reducedMotion": {
+      "frames": 0,
+      "timers": 0
+     }
+    },
+    "errors": []
+   }
+  },
   "status-morph": {
    "measuredAt": "2026-12-06",
    "hash": "4bc1e2547d05d38c",
@@ -50922,6 +51193,104 @@
     "errors": []
    }
   },
+  "threat-model": {
+   "measuredAt": "2026-12-06",
+   "hash": "300112ef49b85eb6",
+   "bundle": {
+    "own": {
+     "min": 16499,
+     "gzip": 5970
+    },
+    "shared": [
+     {
+      "name": "Lit",
+      "kind": "lit",
+      "min": 17639
+     },
+     {
+      "name": "internal/threat-model-css",
+      "kind": "internal",
+      "min": 12046
+     },
+     {
+      "name": "internal/card-head",
+      "kind": "internal",
+      "min": 4202
+     },
+     {
+      "name": "internal/base",
+      "kind": "internal",
+      "min": 1695
+     },
+     {
+      "name": "internal/kit",
+      "kind": "internal",
+      "min": 1348
+     },
+     {
+      "name": "internal/styles",
+      "kind": "internal",
+      "min": 436
+     },
+     {
+      "name": "internal/controllers",
+      "kind": "internal",
+      "min": 132
+     }
+    ],
+    "withoutLit": {
+     "min": 36458,
+     "gzip": 10627
+    },
+    "withLit": {
+     "min": 55173,
+     "gzip": 17158
+    }
+   },
+   "render": {
+    "tag": "tc-threat-model",
+    "source": "demo",
+    "runs": 7,
+    "cold": 30.6,
+    "first": 3.5,
+    "update": 0.5,
+    "updateKind": "one item of elements replaced",
+    "nodes": 218,
+    "scale": {
+     "property": "elements",
+     "demoItems": 8,
+     "points": [
+      {
+       "items": 100,
+       "first": 7.7,
+       "update": 1.1,
+       "nodes": 586
+      },
+      {
+       "items": 1000,
+       "first": 33.1,
+       "update": 5.1,
+       "nodes": 4186
+      }
+     ]
+    },
+    "idle": {
+     "visible": {
+      "frames": 0,
+      "timers": 0
+     },
+     "away": {
+      "frames": 0,
+      "timers": 0
+     },
+     "reducedMotion": {
+      "frames": 0,
+      "timers": 0
+     }
+    },
+    "errors": []
+   }
+  },
   "tile-grid-map": {
    "measuredAt": "2026-12-06",
    "hash": "0c021ab574e522ec",
@@ -51730,17 +52099,22 @@
   },
   "trace-waterfall": {
    "measuredAt": "2026-12-06",
-   "hash": "62876fba40e3544a",
+   "hash": "922c4bf8162cd302",
    "bundle": {
     "own": {
-     "min": 57521,
-     "gzip": 16152
+     "min": 55954,
+     "gzip": 16166
     },
     "shared": [
      {
       "name": "Lit",
       "kind": "lit",
       "min": 18510
+     },
+     {
+      "name": "internal/trace-flame",
+      "kind": "internal",
+      "min": 10137
      },
      {
       "name": "internal/card-head",
@@ -51751,6 +52125,11 @@
       "name": "internal/controllers",
       "kind": "internal",
       "min": 3667
+     },
+     {
+      "name": "internal/trace-waterfall-css",
+      "kind": "internal",
+      "min": 3034
      },
      {
       "name": "internal/base",
@@ -51779,24 +52158,35 @@
      }
     ],
     "withoutLit": {
-     "min": 69096,
-     "gzip": 19774
+     "min": 80749,
+     "gzip": 22743
     },
     "withLit": {
-     "min": 88585,
-     "gzip": 26390
+     "min": 100037,
+     "gzip": 29369
     }
    },
    "render": {
     "tag": "tc-trace-waterfall",
     "source": "demo",
     "runs": 7,
-    "cold": 10.9,
-    "first": 1.6,
-    "update": 0.8,
-    "updateKind": "re-render with the same data",
-    "nodes": 95,
-    "scale": null,
+    "cold": 21.4,
+    "first": 2.9,
+    "update": 1.2,
+    "updateKind": "one item of views replaced",
+    "nodes": 99,
+    "scale": {
+     "property": "views",
+     "demoItems": 2,
+     "points": [
+      {
+       "items": 10000,
+       "first": 2.9,
+       "update": 1.3,
+       "nodes": 99
+      }
+     ]
+    },
     "idle": {
      "visible": {
       "frames": 0,

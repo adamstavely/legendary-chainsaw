@@ -20,6 +20,15 @@ the path out itself. When spans carry a `cost`, Order by switches between the ti
 most expensive first, each with a bar against the priciest and its share of the run's cost (`sort`,
 `tc-sort-change`).
 
+`view="flame"` draws the run as a flame graph instead (`tc-view-change`; with `views="waterfall flame"` a switch in
+the header flips between the two). The root runs across the top and each span's children sit under it, side by side
+in the order they started, each as wide as its time – or, with `metric="cost"` or `"tokens"`, its cost or tokens with
+everything under it. `aggregate` merges siblings with the same name and kind into one box, so ten `search_web` calls
+read as one. Hover or focus a box to see its name, total and self (its own share, without its children); click it,
+or press Enter, to zoom in so it fills the width, and use the breadcrumb or Escape to zoom back out. The critical
+path keeps its accent edge, with the rest in neutral colours. The flame graph is drawn at each update – a live run's
+boxes catch up when spans start or end, not on every tick of the clock.
+
 ## When to use
 
 - Debugging why a run was slow, expensive or failed – which call took the time, which tool errored.
@@ -27,6 +36,8 @@ most expensive first, each with a bar against the priciest and its share of the 
 - Developer and operator views of agent runs, where timing and overlap matter.
 - Finding what to speed up: the critical path shows which spans the run waited on, and which ran alongside for free.
 - Finding what to make cheaper: the cost list ranks the calls by what they cost.
+- Seeing where a big run's time, cost or tokens go at a glance, and which repeated calls add up – the flame graph,
+  with `aggregate`.
 
 ## When not to use
 
@@ -45,6 +56,10 @@ most expensive first, each with a bar against the priciest and its share of the 
 6. **Slowest** `.ui-tw__slow` – the mark on the slowest finished LLM or tool call
 7. **Tools** `.ui-tw__tools` – the critical path in words, and Order by (Timeline or Cost) when spans have costs
 8. **Cost list** `.ui-tw__costs` – with Order by Cost: each call's rank, name, cost bar, cost and share of the run
+9. **View switch** `.ui-tw__views` – Waterfall or Flame graph, in the header when `views` has both
+10. **Flame graph** `.ui-tw__flame-graph` – the spans stacked by depth; each box `.ui-tw__flame-node`
+11. **Breadcrumb** `.ui-tw__crumbs` – the spans zoomed through, back to the run
+12. **Readout** `.ui-tw__flame-info` – the hovered or focused span's name, kind, total and self
 
 ## Appearance
 
@@ -67,6 +82,17 @@ One span is in the tab order at a time; the arrow keys move between spans.
 Moving to another span closes the open details, so they never cover the rows being read.
 
 Order by is a radio group with one tab stop: ← / → (or ↑ / ↓) pick Timeline or Cost, Home and End the first or last.
+The view switch works the same way.
+
+In the flame graph one box is in the tab order:
+
+| Key | What it does |
+|---|---|
+| ↑ / ↓ | Moves to the parent, or the first child |
+| ← / → | Moves to the previous or next sibling |
+| Home | Moves to the box at the top |
+| Enter / Space | Zooms into the box |
+| Escape | Zooms out a level |
 
 ## Screen readers
 
@@ -80,6 +106,12 @@ details”, with the stats as a description list and a “Close details” butto
 With `critical-path`, a span on the path adds “on the critical path”, and the path in words is plain text above the
 tree. Order by is a `radiogroup` named “Order by”. The cost list is an ordered list named “Calls by cost, most
 expensive first”; each call reads its name, detail and kind, then its cost and its share “of the run's cost”.
+
+The flame graph is a `tree` named “Trace: time by span” (or cost, or tokens), each box a `treeitem` with its level and
+position among its siblings. A box reads its name, kind, total, self and share: “Write the comparison, LLM call, 9.6s
+total, 9.6s self, 40% of the run”, adding how many spans it merges, “failed” and “on the critical path” when they
+apply. The view switch is a `radiogroup` named “View”, the breadcrumb a `nav` named “Zoom” with the current level
+marked `aria-current`, and zooming in or out is said in a polite status line.
 
 ## Content
 
@@ -96,6 +128,7 @@ expensive first”; each call reads its name, detail and kind, then its cost and
 - Give the run's goal as the root span's `input` – the header shows it as the task.
 - Pass `startedAt` for a live run and let the element keep its own clock; pass `elapsed` to drive the clock yourself.
 - Fold long sub-agent branches by default (`collapsed`) so the top level reads first.
+- Use the flame graph with `aggregate` for runs with many repeated calls; use the waterfall to see when things ran.
 
 ## Don't
 
@@ -145,6 +178,6 @@ const run: TraceSpan = {
 };
 
 export function Trace({ startedAt }: { startedAt: number }) {
-  return <TraceWaterfall root={run} startedAt={startedAt} onOpenChange={(id) => console.log(id)} />;
+  return <TraceWaterfall root={run} startedAt={startedAt} views={["waterfall", "flame"]} onViewChange={(v) => console.log(v)} />;
 }
 ```

@@ -67,6 +67,22 @@ export class TraceWaterfall {
   @Input() set sort(v: TcTraceWaterfall["sort"]) {
     this.#el.sort = v;
   }
+  /** "waterfall" shows the tree and timeline; "flame" the flame graph. Changed by the user unless tc-view-change is prevented */
+  @Input() set view(v: TcTraceWaterfall["view"]) {
+    this.#el.view = v;
+  }
+  /** The views to switch between in the header – the switch shows when it has both, e.g. views="waterfall flame" */
+  @Input() set views(v: TcTraceWaterfall["views"]) {
+    this.#el.views = v;
+  }
+  /** What the flame graph's widths show: "time", "cost" or "tokens" (each span with everything under it) */
+  @Input() set metric(v: TcTraceWaterfall["metric"]) {
+    this.#el.metric = v;
+  }
+  /** In the flame graph, merges siblings with the same name and kind into one box */
+  @Input() set aggregate(v: TcTraceWaterfall["aggregate"] | "" | "true" | "false") {
+    this.#el.aggregate = typeof v === "string" ? v !== "false" : v;
+  }
   /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
   @Input() set hideIcon(v: TcTraceWaterfall["hideIcon"] | "" | "true" | "false") {
     this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;
@@ -86,4 +102,9 @@ export class TraceWaterfall {
    * Types $event; the element dispatches the event itself.
    */
   @Output("tc-sort-change") readonly tcSortChange = new EventEmitter<CustomEvent<{ sort: TraceSort }>>();
+  /**
+   * The view switched between the waterfall and the flame graph; detail `{ view: TraceView }`. Cancelable: preventDefault() keeps `view` (controlled use)
+   * Types $event; the element dispatches the event itself.
+   */
+  @Output("tc-view-change") readonly tcViewChange = new EventEmitter<CustomEvent<{ view: TcTraceWaterfall["view"] }>>();
 }

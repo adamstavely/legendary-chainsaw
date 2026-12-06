@@ -8,7 +8,7 @@
 
 Self-contained UI pieces – agent views, chat and answer UIs, charts, inputs and feedback. Each one ships in a Standard and a Clean style with the same props. Start here when you need a single control or widget.
 
-380 items · 380 files
+383 items · 383 files
 
 ## Agents (40)
 
@@ -75,9 +75,10 @@ Self-contained UI pieces – agent views, chat and answer UIs, charts, inputs an
 - [Skill Library](skill-library.md) – The skills a workspace has added, grouped by who made them – Built-in, your team, each plugin, the community – with a switch each, when it runs and when it was last used, Update when a newer version is out, search and source and on/off filters, and Add skill (Upload, From a URL, Create)
 - [Tool Configuration](tool-configuration.md) – A tool as its API reference entry: name as the title, signature and description, a doc table of parameters edited in place, an example call and the JSON Schema, with the approval it needs
 
-## Workflows & triggers (6)
+## Workflows & triggers (7)
 
 - [Flow Builder](flow-builder.md) – An automation built in place as a top-down flow – a + on every line opens a short step menu, If / else forks into named paths that join below, steps renamed, moved and removed with Undo and Redo, and a test run that sends a light down the line into the working step
+- [State Machine](state-machine.md) – states and labelled transitions laid out from the initial state: the current state, the path so far with visit counts, events to fire that say why when they can't, unreachable states flagged, and a transitions table
 - [Step Inspector](step-inspector.md) – One workflow step's settings – its title and each input with where it comes from, typed in or mapped from an earlier step's output as a chip ("Extract fields › amount"), what's missing in words, Test with sample, and the last run's input and output as JSON
 - [Step Picker](step-picker.md) – What to add next to a workflow – a search over step kinds and tools grouped as Triggers, AI, Tools, Logic, People and Output, led by suggested steps with why and recent ones, inline or as a popover by the button that opened it
 - [Trigger Builder](trigger-builder.md) – “Run when X happens, or every Monday at 9” – an event or a schedule, conditions, a plain-language summary and the next run times
@@ -390,7 +391,7 @@ Self-contained UI pieces – agent views, chat and answer UIs, charts, inputs an
 - [Waffle Chart](waffle-chart.md) – Shares of a whole as a grid of 100 cells, one category emphasised with its share written large beside it, the rest in the chart inks with a legend, cells that pop in one by one and a share that counts up, and a table view
 - [Waterfall Chart](waterfall-chart.md) – How a starting figure becomes an ending one – steps up and down bridged by dashed connectors, totals on the baseline, rises and falls in the status inks with a legend, signed changes beside each bar and a table view
 
-## Trust & calibration (40)
+## Trust & calibration (42)
 
 - [Access Request](access-request.md) – Ask for access to one piece of data – the resource with its owner and classification in words, the level, how long, a required justification and the fields needed – then where it stands: pending with who decides, approved with the time left, denied with the reason, or expired
 - [Agreement Tracker](agreement-tracker.md) – How often the AI agreed with you versus pushed back this session – it turns amber on a run of agreement and points to the counter-argument
@@ -403,6 +404,7 @@ Self-contained UI pieces – agent views, chat and answer UIs, charts, inputs an
 - [Content Shield](content-shield.md) – Keeps content unloaded until someone chooses to see it – a picture, the reason and Show, with the content cloned in only on reveal and removed again on Hide
 - [Correction Propagation](correction-propagation.md) – How far a correction reaches – every artifact and released package that cites the corrected claim, each sent for review, nothing rewritten behind your back
 - [Coverage Matrix](coverage-matrix.md) – Which checks cover which parts – covered, partial and gaps across a grid, with totals and each cell's detail
+- [Decision Table](decision-table.md) – a policy as rules, with hit policy and hit counts: test a case, see which rules match and why, and get warnings about overlaps, rules that never fire and gaps
 - [Disagreement Banner](disagreement-banner.md) – When today's answer contradicts an earlier one on the same question – both side by side, the difference marked
 - [Engagement Quality](engagement-quality.md) – Whether reviews are genuine – an index from reused text, time on the source, batch dismissals and repeated commitments, shown as quality, not a violation
 - [Evidence Coverage](evidence-coverage.md) – What an answer could and couldn't see – each source category current, stale or missing, with a request for coverage
@@ -427,6 +429,7 @@ Self-contained UI pieces – agent views, chat and answer UIs, charts, inputs an
 - [Session Context Bar](session-context-bar.md) – The session's declared terms kept in view – intent, knowledge mode, scope, review, posture, limits, deadline and budget
 - [Share Link Manager](share-link-manager.md) – The links that already share something – status in words, expiry, opens and who made them, with Copy, Change expiry and Revoke, which says how many opens it's had
 - [Synthesis Notes](synthesis-notes.md) – Your own conclusions, assumptions and open questions, kept apart from the model's output and exported with where they came from
+- [Threat Model](threat-model.md) – a data-flow diagram of an AI feature with trust boundaries, personal-data and secret marks, and STRIDE threats as numbered badges and a filterable list
 - [Transcript Review](transcript-review.md) – Recorded audio or video with a transcript that follows playback – speakers, timestamps, recognition confidence and low-confidence segments to verify
 - [Trust Center](trust-center.md) – A vendor's security page on one card – certifications and frameworks with their status in words (Certified, In progress, Planned), period and auditor; security documents to view or request, with NDA required noted; the Data Processing Agreement to review and sign, or when and by whom it was signed; and common questions as disclosures
 - [Validity Badge](validity-badge.md) – How fresh a piece of evidence is – a band from high to stale that ages over time, contested and superseded marks, and a margin strip for a document

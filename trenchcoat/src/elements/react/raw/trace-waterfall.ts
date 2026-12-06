@@ -2,6 +2,7 @@
 import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import { TcTraceWaterfall, type TraceSort, type TraceSpan } from "../../trace-waterfall";
+import type { TraceView } from "../../internal/trace-flame";
 
 /** <tc-trace-waterfall> as React sees it: every property a prop, every event an on… prop */
 export const RawTraceWaterfall = createComponent({
@@ -12,5 +13,6 @@ export const RawTraceWaterfall = createComponent({
     onTcCollapsedChange: "tc-collapsed-change" as EventName<CustomEvent<{ collapsed: string[] }>>,
     onTcOpenChange: "tc-open-change" as EventName<CustomEvent<{ openId: string | null; span?: TraceSpan }>>,
     onTcSortChange: "tc-sort-change" as EventName<CustomEvent<{ sort: TraceSort }>>,
+    onTcViewChange: "tc-view-change" as EventName<CustomEvent<{ view: TraceView }>>,
   },
 });

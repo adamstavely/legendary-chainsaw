@@ -9,7 +9,7 @@ import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, describe, expect, test, vi } from "vitest";
 import "../../src/elements/trace-waterfall";
-import type { TcTraceWaterfall, TraceOpenChange, TraceSortChange, TraceSpan } from "../../src/elements/trace-waterfall";
+import type { TcTraceWaterfall, TraceOpenChange, TraceSortChange, TraceSpan, TraceViewChange } from "../../src/elements/trace-waterfall";
 import { TraceWaterfall, type TraceSpan as ReactSpan } from "../../src/elements/react/trace-waterfall";
 import { cleanup, finish, fixture, settle } from "./helpers";
 
@@ -483,4 +483,207 @@ describe("tc-trace-waterfall", () => {
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
       expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
     });
+  /* ---------- The flame graph (Clean) ---------- */
+
+  // A run with a sub-agent: two "Draft" calls in it to merge, a tool between them, and a last tool call
+  const nested: TraceSpan = {
+    id: "run",
+    name: "Run",
+    kind: "agent",
+    status: "done",
+    start: 0,
+    end: 4000,
+    children: [
+      {
+        id: "sub",
+        name: "Writer",
+        kind: "subagent",
+        status: "done",
+        start: 0,
+        end: 3000,
+        children: [
+          { id: "d1", name: "Draft", kind: "llm", status: "done", start: 0, end: 1000, cost: 0.3, tokensIn: 300, tokensOut: 100 },
+          { id: "t1", name: "lookup", kind: "tool", status: "failed", start: 1000, end: 2000 },
+          { id: "d2", name: "Draft", kind: "llm", status: "done", start: 2000, end: 3000, cost: 0.1, tokensIn: 100, tokensOut: 100 },
+        ],
+      },
+      { id: "w", name: "save", kind: "tool", status: "done", start: 3000, end: 4000 },
+    ],
+  };
+  const text = (n: Element | null | undefined) => (n?.textContent ?? "").replace(/\s+/g, " ").trim();
+  const flame = (attrs: { aggregate?: boolean; metric?: string; critical?: boolean } = {}) =>
+    fixture<TcTraceWaterfall>(
+      html`<tc-trace-waterfall view="flame" heading="Trace" .root=${nested} ?aggregate=${!!attrs.aggregate} metric=${attrs.metric ?? "time"} ?critical-path=${!!attrs.critical}></tc-trace-waterfall>`,
+    );
+  const box = (el: Element, id: string) => el.querySelector<HTMLElement>(`.ui-tw__flame-node[data-id="${CSS.escape(id)}"]`)!;
+  const pct = (el: HTMLElement, prop: "left" | "width") => Math.round(parseFloat(el.style[prop]) * 100) / 100;
+
+  test("flame: spans stacked by depth, as wide as their time, read as a tree with total and self", async () => {
+    const el = await flame();
+    expect(el.querySelector<HTMLElement>(".ui-tw__body")!.hidden).toBe(true);
+    const tree = el.querySelector('.ui-tw__flame-graph[role="tree"]')!;
+    expect(tree.getAttribute("aria-label")).toBe("Trace: time by span");
+    expect([...tree.querySelectorAll('[role="treeitem"]')].map((n) => (n as HTMLElement).dataset.id)).toEqual(["run", "sub", "d1", "t1", "d2", "w"]);
+    expect(pct(box(el, "run"), "width")).toBe(100);
+    expect(pct(box(el, "sub"), "width")).toBe(75);
+    expect(pct(box(el, "w"), "left")).toBe(75);
+    expect(pct(box(el, "t1"), "left")).toBe(25);
+    expect(box(el, "t1").getAttribute("aria-level")).toBe("3");
+    expect(box(el, "t1").getAttribute("aria-posinset")).toBe("2");
+    expect(box(el, "t1").getAttribute("aria-setsize")).toBe("3");
+    expect(box(el, "t1").dataset.status).toBe("failed");
+    expect(box(el, "sub").getAttribute("aria-label")).toBe("Writer, Sub-agent, 3.0s total, 0ms self, 75% of the run");
+    expect(box(el, "run").getAttribute("aria-label")).toBe("Run, Agent run, 4.0s total, 0ms self, 100% of the run");
+    // One tab stop, on the top box
+    expect([...tree.querySelectorAll<HTMLElement>("[tabindex]")].filter((n) => n.tabIndex === 0).map((n) => n.dataset.id)).toEqual(["run"]);
+    // Hover says a box's total and self
+    box(el, "d1").dispatchEvent(new PointerEvent("pointerover", { bubbles: true }));
+    await settle();
+    expect([...el.querySelector(".ui-tw__flame-info")!.children].map(text)).toEqual(["Draft", "LLM call", "Total 1.0s", "Self 1.0s"]);
+  });
+
+  test("flame: the header's switch flips the view – a radio group, tc-view-change cancelable", async () => {
+    const el = await fixture<TcTraceWaterfall>(html`<tc-trace-waterfall views="waterfall flame" .root=${nested}></tc-trace-waterfall>`);
+    const seen: TraceViewChange[] = [];
+    el.addEventListener("tc-view-change", (e) => seen.push((e as CustomEvent<TraceViewChange>).detail));
+    const group = el.querySelector('.tc-head [role="radiogroup"][aria-label="View"]')!;
+    const radios = [...group.querySelectorAll<HTMLButtonElement>('[role="radio"]')];
+    expect(radios.map(text)).toEqual(["Waterfall", "Flame graph"]);
+    expect(radios.map((r) => r.getAttribute("aria-checked"))).toEqual(["true", "false"]);
+    radios[1].click();
+    await settle();
+    expect(el.view).toBe("flame");
+    expect(el.getAttribute("view")).toBe("flame");
+    expect(el.querySelector(".ui-tw__flame-graph")).not.toBeNull();
+    key(radios[1], "ArrowLeft");
+    await settle();
+    expect(el.view).toBe("waterfall");
+    expect(document.activeElement).toBe(radios[0]);
+    el.addEventListener("tc-view-change", (e) => e.preventDefault(), { once: true });
+    radios[1].click();
+    await settle();
+    expect(el.view).toBe("waterfall");
+    expect(seen.map((d) => d.view)).toEqual(["flame", "waterfall", "flame"]);
+    // Without both views there's no switch
+    const one = await fixture<TcTraceWaterfall>(html`<tc-trace-waterfall .root=${nested}></tc-trace-waterfall>`);
+    expect(one.querySelector(".ui-tw__views")).toBeNull();
+  });
+
+  test("flame: arrows move to parent, child and sibling; Enter zooms in, Escape and the breadcrumb zoom out", async () => {
+    const el = await flame();
+    const focused = () => (document.activeElement as HTMLElement | null)?.dataset.id;
+    box(el, "run").focus();
+    key(box(el, "run"), "ArrowDown");
+    await settle();
+    expect(focused()).toBe("sub");
+    key(box(el, "sub"), "ArrowRight");
+    await settle();
+    expect(focused()).toBe("w");
+    key(box(el, "w"), "ArrowLeft");
+    await settle();
+    key(box(el, "sub"), "ArrowDown");
+    await settle();
+    key(box(el, "d1"), "ArrowRight");
+    await settle();
+    expect(focused()).toBe("t1");
+    key(box(el, "t1"), "ArrowUp");
+    await settle();
+    expect(focused()).toBe("sub");
+    // Enter: the sub-agent fills the width, its siblings go, the breadcrumb leads back
+    key(box(el, "sub"), "Enter");
+    await settle();
+    expect(pct(box(el, "sub"), "width")).toBe(100);
+    expect(pct(box(el, "d2"), "left")).toBeCloseTo(66.67, 1);
+    expect(box(el, "w")).toBeNull();
+    expect(box(el, "sub").getAttribute("aria-level")).toBe("1");
+    expect([...el.querySelectorAll(".ui-tw__crumbs li")].map(text)).toEqual(["Run", "Writer"]);
+    expect(el.querySelector(".ui-tw__crumbs [aria-current]")!.textContent).toBe("Writer");
+    expect(text(el.querySelector('.ui-tw__flame [role="status"]'))).toBe("Zoomed into Writer");
+    expect(box(el, "d1").getAttribute("aria-label")).toContain("33% of Writer");
+    // ↑ stops at the top of the zoom; Escape zooms out with focus on the box zoomed out of
+    key(box(el, "sub"), "ArrowUp");
+    await settle();
+    expect(focused()).toBe("sub");
+    key(box(el, "sub"), "Escape");
+    await settle();
+    expect(pct(box(el, "sub"), "width")).toBe(75);
+    expect(focused()).toBe("sub");
+    expect(el.querySelectorAll(".ui-tw__crumbs li")).toHaveLength(1);
+    // Click zooms in; the breadcrumb zooms out
+    box(el, "d1").click();
+    await settle();
+    expect(pct(box(el, "d1"), "width")).toBe(100);
+    expect([...el.querySelectorAll(".ui-tw__crumbs li")].map(text)).toEqual(["Run", "Writer", "Draft"]);
+    el.querySelector<HTMLButtonElement>(".ui-tw__crumb")!.click();
+    await settle();
+    expect(pct(box(el, "run"), "width")).toBe(100);
+    expect(focused()).toBe("d1");
+  });
+
+  test("flame: aggregate merges siblings of one name; metric sizes by cost or tokens; the critical path keeps its edge", async () => {
+    const el = await flame({ aggregate: true });
+    const merged = el.querySelector<HTMLElement>('.ui-tw__flame-node[data-id="run/subagent:Writer/llm:Draft"]')!;
+    expect(merged).not.toBeNull();
+    expect(pct(merged, "width")).toBe(50);
+    expect(merged.getAttribute("aria-label")).toBe("Draft, LLM call, 2 spans, 2.0s total, 2.0s self, 50% of the run");
+    expect(el.querySelectorAll(".ui-tw__flame-node")).toHaveLength(5);
+    const cost = await flame({ metric: "cost" });
+    expect(cost.querySelector(".ui-tw__flame-graph")!.getAttribute("aria-label")).toBe("Trace: cost by span");
+    expect(pct(box(cost, "d1"), "width")).toBe(75);
+    expect(pct(box(cost, "w"), "width")).toBe(0);
+    expect(box(cost, "d1").getAttribute("aria-label")).toContain("$0.30 total");
+    const tok = await flame({ metric: "tokens" });
+    expect(pct(box(tok, "d1"), "width")).toBe(66.67);
+    expect(box(tok, "d1").getAttribute("aria-label")).toContain("400 total");
+    const crit = await flame({ critical: true });
+    expect(box(crit, "w").dataset.critical).toBe("on");
+    expect(box(crit, "d2").dataset.critical).toBe("on");
+    expect(box(crit, "d1").dataset.critical).toBe("on");
+    expect(box(crit, "w").getAttribute("aria-label")).toContain("on the critical path");
+    // A metric nothing has recorded says so
+    const none = await fixture<TcTraceWaterfall>(html`<tc-trace-waterfall view="flame" metric="cost" .root=${done}></tc-trace-waterfall>`);
+    expect(text(none.querySelector(".ui-tw__flame-empty"))).toBe("No costs recorded for this run.");
+  });
+
+  test("flame React wrapper: controlled view stays until the parent changes it; defaultView starts on the flame graph", async () => {
+    (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+    const host = document.createElement("div");
+    document.body.append(host);
+    const root = createRoot(host);
+    const picked: string[] = [];
+    await act(async () =>
+      root.render(
+        React.createElement(React.Fragment, null, [
+          React.createElement(TraceWaterfall, { key: "a", root: nested as ReactSpan, views: ["waterfall", "flame"], view: "waterfall", onViewChange: (v: string) => void picked.push(v) } as React.ComponentProps<typeof TraceWaterfall>),
+          React.createElement(TraceWaterfall, { key: "b", root: nested as ReactSpan, views: ["waterfall", "flame"], defaultView: "flame" } as React.ComponentProps<typeof TraceWaterfall>),
+        ]),
+      ),
+    );
+    await settle();
+    const [a, b] = [...host.querySelectorAll("tc-trace-waterfall")];
+    expect(b.view).toBe("flame");
+    a.querySelectorAll<HTMLButtonElement>(".ui-tw__view")[1].click();
+    await settle();
+    expect(picked).toEqual(["flame"]);
+    expect(a.view).toBe("waterfall");
+    b.querySelectorAll<HTMLButtonElement>(".ui-tw__view")[0].click();
+    await settle();
+    expect(b.view).toBe("waterfall");
+    await act(async () => root.unmount());
+  });
+
+  for (const theme of ["light", "dark"] as const) {
+    test(`axe: the flame graph in Clean, zoomed and not (${theme})`, async () => {
+      const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
+        <tc-trace-waterfall view="flame" views="waterfall flame" critical-path .root=${nested} heading="Flame"></tc-trace-waterfall>
+        <tc-trace-waterfall view="flame" aggregate metric="cost" .root=${nested} heading="Flame by cost"></tc-trace-waterfall>
+      </div>`);
+      await finish(wrap);
+      const second = wrap.querySelectorAll<TcTraceWaterfall>("tc-trace-waterfall")[1];
+      second.querySelector<HTMLElement>('.ui-tw__flame-node[aria-level="2"]')!.click();
+      await finish(wrap);
+      const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
+      expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+    });
+  }
 });
