@@ -28,7 +28,7 @@ const DENY = new Set([
   "tc-voice-mode", "tc-voice-orb", "tc-dropzone", "tc-command-menu", "tc-selection-translate", "tc-ai-search", "tc-mention-picker",
   "tc-generated-ui", "tc-grid-background", "tc-gradient-floor", "tc-gradient-text", "tc-glow-keyboard", "tc-shimmer-loader", "tc-skeleton",
   "tc-shimmer-text", "tc-text-reveal", "tc-blur-crossfade", "tc-tilt-card", "tc-glass-folder", "tc-side-folder", "tc-layer-stack",
-  "tc-integration-beam", "tc-logo-cluster", "tc-number-ticker", "tc-agent-cursors", "tc-live-view", "tc-otp-input", "tc-secret-field",
+  "tc-integration-beam", "tc-logo-cluster", "tc-number-ticker", "tc-live-view", "tc-otp-input", "tc-secret-field",
   "tc-stepper-field", "tc-stepper-input", "tc-stepper-tags", "tc-stepper-choices", "tc-stepper-review", "tc-stepper-success",
   "tc-message-text", "tc-profile-menu", "tc-app-picker", "tc-notifications", "tc-background-tasks", "tc-thinking-loader",
 ]);

@@ -45,8 +45,7 @@ if it fails.
 
 - One action an agent wants to take, with a preview and a risk level to weigh – use [Approval Card](approval-card.md).
 - Background agent tasks with status, steps and more than two outcomes – use [Agent Inbox](agent-inbox.md).
-- An agent asking for a right it doesn't have yet (once, for an hour, always) – use [Permission Request](permission-request.md).
-- Suggestions people can take or leave, with no decision owed – use [Progress Tracker](progress-tracker.md).
+- Suggestions people can take or leave, with no decision owed – use [Tips Panel](tips-panel.md).
 
 ## Anatomy
 
@@ -418,7 +417,7 @@ When nothing is left, the card says “Nothing waiting on you – new decisions 
 
 ## Performance
 
-*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -441,13 +440,13 @@ When nothing is left, the card says “Nothing waiting on you – new decisions 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.6 ms** | the gallery demo's data, 52 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of decisions replaced |
-| First on the page | 17 ms | default properties; includes adding its CSS to the document |
-| 100 items | 16 ms | decisions: first render, 1,012 nodes; update 1.4 ms |
-| 1,000 items | 67 ms | decisions: first render, 10,012 nodes; update 4.9 ms |
+| First render | **3.0 ms** | the gallery demo's data, 52 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of decisions replaced |
+| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| 100 items | 15 ms | decisions: first render, 1,012 nodes; update 1.3 ms |
+| 1,000 items | 75 ms | decisions: first render, 10,012 nodes; update 5.1 ms |
 
-1,000 items of decisions: 67 ms. It renders every item, so a first render passes 50 ms (a long task) at about 750 items – page or filter longer lists.
+1,000 items of decisions: 75 ms. It renders every item, so a first render passes 50 ms (a long task) at about 660 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (clean), 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -487,8 +486,7 @@ When nothing is left, the card says “Nothing waiting on you – new decisions 
 
 - [Approval Card](approval-card.md) – An agent asks before it acts – risk badge, preview with an optional diff or arguments, Approve and Deny with shortcuts, a pausing countdown, and a smooth morph into a resolved row
 - [Agent Inbox](agent-inbox.md) – All your background agent tasks in one calm list – live clocks and status tags, filter tabs with rolling counts, rows that unfold to the last steps with Approve, Reject, Retry or Open, and glide to their new place – or a recap of what changed while you were away, with Undo
-- [Permission Request](permission-request.md) – An agent asks for one specific right – who, why and exactly what will happen – and you allow it once, for an hour or always; then it folds into one line with the time left and Revoke
-- [Progress Tracker](progress-tracker.md) – Onboarding checklist with an animated progress bar, ticks that draw themselves and auto play
+- [Tips Panel](tips-panel.md) – Grid of short tips with one action each – taken tips turn into a done state
 
 ## Changelog
 

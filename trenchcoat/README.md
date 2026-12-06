@@ -4,7 +4,7 @@ A UI kit for AI-native products: four libraries of single-file React components,
 
 | Folder | What |
 |---|---|
-| `src/components/` | The components – one file per component with both looks (the `look` prop picks one); plan-vs-actual has Clean only |
+| `src/components/` | The components – one file per component with both looks (the `look` prop picks one) |
 | `src/internal/` | Helpers the components share |
 | `blocks/` | Sections composed from components |
 | `illustrations/` | Animated visuals for empty states and marketing |

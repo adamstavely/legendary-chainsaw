@@ -47,10 +47,8 @@ Reject, Retry, and Undo on done tasks marked `undoable` – so the morning's dec
 
 ### When not to use
 
-- A queue people work through one item at a time, in order – use [Agent Queue](agent-queue.md).
 - Decisions only, each with its options and context – use [Decision Inbox](decision-inbox.md).
 - One action waiting for approval, inside a chat or a run – use [Approval Card](approval-card.md).
-- Assigning and handing work between people and agents – use [Delegate Board](delegate-board.md).
 
 ## Anatomy
 
@@ -556,7 +554,5 @@ its task (“Undo Tagged new datasets”); after it, the card says “Undone” 
 
 ## Related
 
-- [Agent Queue](agent-queue.md) – The work waiting for your agents, and how fast it moves – jobs drop into a live queue, glide into free worker slots as growing bars and land in Done or Failed, while a depth chart shows the backlog build up when a rate limit pauses the workers and drain when they resume
 - [Decision Inbox](decision-inbox.md) – Open decisions with two quick answers each – answered ones confirm and fold away
 - [Approval Card](approval-card.md) – An agent asks before it acts – risk badge, preview with an optional diff or arguments, Approve and Deny with shortcuts, a pausing countdown, and a smooth morph into a resolved row
-- [Delegate Board](delegate-board.md) – Hand work to your agents by dragging it onto them – each agent previews its new “busy until” time, or switch to Auto and every new task goes to whoever is free first

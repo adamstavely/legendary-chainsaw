@@ -9,7 +9,7 @@
 An agent asks before it acts – risk badge, preview with an optional diff or arguments, Approve and Deny with shortcuts, a pausing countdown, and a smooth morph into a resolved row
 
 - **Element:** `<tc-approval-card>`
-- **Size:** 19.4 KB gzip · 70.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 27.1 KB gzip · 98.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -49,6 +49,23 @@ object, becomes JSON that's checked as it's typed. A changed argument says "Edit
 shows each change, the agent's value removed and the person's added. Approve becomes "Approve with changes", and
 `onApprove` and `tc-status-change` carry `args` (as they'll run) and `edited`. Reset puts every argument back.
 
+When the request is for a right rather than one action – push to main, send email, spend money – `scopes` lets people
+say how long the yes holds: “Just once”, a while (`duration` minutes) or “Always”, in place of the “Always allow”
+checkbox. A high-risk request is never offered “Always”. A timed approval's row says the time left, with a thin bar
+that drains until it runs out, and Revoke takes it back early. `agent` says who is asking: their avatar (or initials)
+in the header and their name and model before the description.
+
+`allowChanges` adds **Ask for changes**: a note in the buttons' place, and Send makes the status
+`"changes-requested"` with the note – for requests that are nearly right and should go back rather than be denied.
+
+`requests` turns the card into the approval requests of one agent run, as a stack. The first pending one is on top –
+a card of its own, with everything above: the diff, the arguments (editable with `editable-args`), why, the
+consequences, Ask for changes – and up to two more peek out behind it, with “1 of 2”. A line above it says who asked,
+what kind of request it is and when, and whether it blocks the run; a line under it the steps it holds back. A strip
+says where the run stands in words: “Waiting on you 2 · Decided 1/3 · Paused – 3 steps wait on 2 requests”. A decision
+drops the request into the Decided list while the next rises; decided rows fold open to show what was decided, the
+note, and the arguments as approved and as asked.
+
 ### When to use
 
 - An agent is about to send, pay, delete or publish, and a person must say yes first.
@@ -60,14 +77,16 @@ shows each change, the agent's value removed and the person's added. Approve bec
 - A tool call whose JSON arguments a person may fix before it runs (a smaller batch, a dry run first) – set
   `editable-args`, with `argsSchema` for types and choices.
 - Changes people should read line by line before saying yes – a file edit as `diff`, a command or migration as `args`.
+- An agent asking for a right for a while – pushing to a branch, sending email – set `scopes` and `agent`.
+- Requests that are nearly right and should go back with a note – set `allow-changes`.
+- An agent run that pauses at several points needing a person, decided one at a time in order – set `requests`.
 
 ### When not to use
 
-- Granting an agent access to a tool, scope or account – use [Permission Request](permission-request.md).
-- Setting in advance what the agent may do without asking – use [Autonomy Dial](autonomy-dial.md).
+- Setting in advance what the agent may do without asking – use [Autonomy Dial](autonomy-dial.md), or [Tool Permissions](tool-permissions.md) per tool.
 - Handing a task to a person to do, not just approve – use [Handoff](handoff.md).
 - Showing a tool call that has already run – use [Tool Call Card](tool-call-card.md).
-- Several requests from one run that hold up its next steps – use [Approval Gates](approval-gates.md).
+- Quick yes/no questions from several agents, not tied to one run – use [Decision Inbox](decision-inbox.md).
 
 ## Anatomy
 
@@ -77,7 +96,11 @@ shows each change, the agent's value removed and the person's added. Approve bec
 3. **Preview** `.ui-ap__preview` – custom content and the key-value details
 4. **Always allow** `.ui-ap__always` – approve this action from now on
 5. **Countdown** `.ui-ap__timer` – the time left, and Stop
-6. **Buttons** `.ui-ap__actions` – Edit, Deny and Approve, with their shortcuts
+6. **Buttons** `.ui-ap__actions` – Ask for changes, Edit, Deny and Approve, with their shortcuts
+7. **How long** `.ui-ap__scopes` – with `scopes`, in place of “Always allow”: once, a while or always
+8. **Note** `.ui-ap__note` – with `allowChanges`, what should change, before Ask for changes is sent
+9. **Resolved row** `.ui-ap__resolved` – what was decided and when; a timed approval's time left, Revoke and the drain bar
+10. **Stack** `.ui-ap__stack` – with `requests`: the strip `.ui-ap__stats`, a meta line `.ui-ap__meta`, the top
 
 ## Looks
 
@@ -86,6 +109,11 @@ and buttons on the tray below it. In Standard the preview sits in its own gray b
 as plain rows under a hairline, then “Always allow” and the countdown, with Edit, Deny and Approve at the bottom. `actions="tray"` or `actions="card"` moves the buttons
 in either look. The diff and the arguments sit in a white box on Standard's gray preview and on a soft fill in
 Clean; `--tc-approval-card-code-max` (220px) is the height they scroll past.
+
+“How long” is a segmented track in Standard, the chosen option raised in white, and separate chips in Clean. With
+`requests`, Standard puts the header on the tray above a white card holding the strip, the stack and the decided list;
+Clean is one white card with the header as its first row. The top request is an approval card in the same look, with
+up to two cards peeking out under it by `--tc-approval-card-peek` (6px).
 
 ## Usage
 
@@ -117,8 +145,9 @@ Clean; `--tc-approval-card-code-max` (220px) is the height they scroll past.
 ### React / Next.js
 
 ```tsx
-import { ApprovalCard } from "@adamstavely/trenchcoat/react";
+import { ApprovalCard, type ApprovalRequest } from "@adamstavely/trenchcoat/react";
 import "@adamstavely/trenchcoat/tokens.css";
+import { useState } from "react";
 
 export function SendCampaign({ send }: { send: (always: boolean) => Promise<void> }) {
   return (
@@ -156,6 +185,38 @@ export function MoveEmbargo() {
         ],
       }}
       args={{ branch: "survey-2026", commit: true }}
+    />
+  );
+}
+
+export function PushRequest({ onGrant }: { onGrant: (until?: number) => void }) {
+  return (
+    <ApprovalCard
+      title="Push to main"
+      agent={{ name: "Coder", model: "Claude Sonnet" }}
+      description="acme/web"
+      risk="medium"
+      scopes={["once", "timed", "always"]}
+      defaultScope="timed"
+      duration={60}
+      onStatusChange={(status, change) => status === "approved" && onGrant(change?.until)}
+      onGrantExpire={() => console.log("Coder may no longer push to main")}
+    />
+  );
+}
+
+export function RunApprovals({ initial, send }: { initial: ApprovalRequest[]; send: (id: string, status: string, note?: string) => void }) {
+  const [requests, setRequests] = useState(initial);
+  return (
+    <ApprovalCard
+      title="Approvals"
+      description="Publish the 2026 field-survey report"
+      requests={requests}
+      editableArgs
+      onRequestsChange={(next, { request, status, note }) => {
+        setRequests(next);
+        send(request.id, status, note);
+      }}
     />
   );
 }
@@ -249,6 +310,7 @@ export class ApprovalCardExample {
 | `description` | – | `string \| Element \| undefined` | `undefined` | One line of context below the heading: text, or an element (cloned) |
 | `risk` | `risk` | `ApprovalRisk \| undefined` | `undefined` | Tinted badge in the header; leave out to hide it |
 | `icon` | – | `Element \| undefined` | `undefined` | Icon element in the header tile (cloned) – defaults to a small shield |
+| `agent` | – | `ApprovalAgent \| undefined` | `undefined` | Who asks: their avatar (or initials) in the header tile, their name and model before the description |
 | `details` | – | `ApprovalDetail[] \| undefined` | `undefined` | Key-value rows in the preview, e.g. To, Subject, Scheduled |
 | `preview` | – | `string \| Element \| undefined` | `undefined` | Anything to show above the details, e.g. a recipient list: text, or an element (cloned) |
 | `status` | `status` | `ApprovalStatus` | `"pending"` | The status |
@@ -260,9 +322,19 @@ export class ApprovalCardExample {
 | `stopTimerLabel` | `stop-timer-label` | `string` | `"Stop"` | Its label – the countdown ("Expires in 42 seconds…") describes it |
 | `allowAlways` | `allow-always` | `boolean` | `true` | Show the "Always allow this action" checkbox. Default true |
 | `alwaysLabel` | `always-label` | `string` | `"Always allow this action"` | The "Always allow" checkbox's label |
+| `scopes` | – | `ApprovalScope[] \| undefined` | `undefined` | How long an approval may hold – "once", "timed" (`duration` minutes), "always" – offered as "How long" in place of "Always allow"; never "always" with risk="high" |
+| `scope` | `scope` | `ApprovalScope` | `"once"` | The "How long" choice |
+| `duration` | `duration` | `number` | `60` | Minutes a "timed" approval holds |
+| `scopesLabel` | `scopes-label` | `string` | `"How long"` | The "How long" group's name |
+| `revokeLabel` | `revoke-label` | `string` | `"Revoke"` | The resolved row's button that takes a timed or always approval back |
 | `approveLabel` | `approve-label` | `string` | `"Approve"` | The Approve button's label |
 | `denyLabel` | `deny-label` | `string` | `"Deny"` | The Deny button's label |
 | `editLabel` | `edit-label` | `string` | `"Edit"` | The Edit button's label (shown with `editable`) |
+| `allowChanges` | `allow-changes` | `boolean` | `false` | Shows "Ask for changes": a note, then the status "changes-requested" with it |
+| `askChangesLabel` | `ask-changes-label` | `string` | `"Ask for changes"` | The "Ask for changes" button's label |
+| `noteLabel` | `note-label` | `string` | `"What should change?"` | The note's label |
+| `sendLabel` | `send-label` | `string` | `"Send"` | The note's Send button label |
+| `cancelLabel` | `cancel-label` | `string` | `"Cancel"` | The note's Cancel button label |
 | `shortcuts` | `shortcuts` | `boolean` | `true` | Show ⌘↵ / Esc hints on the buttons (the shortcuts work either way). Default true |
 | `label` | – | `string \| Element \| undefined` | `undefined` | Small label on the gray tray above the card, e.g. "Step 4 · gmail.send": text, or an element (cloned) |
 | `actions` | `actions` | `"tray" \| "card" \| undefined` | `undefined` | Where the buttons sit: on the gray tray below the card or inside the white card. Default: "tray" in the Standard look, "card" in the Clean look |
@@ -287,6 +359,10 @@ export class ApprovalCardExample {
 | `resetArgsLabel` | `reset-args-label` | `string` | `"Reset"` | The Reset button's label – it puts every argument back |
 | `approveEditedLabel` | `approve-edited-label` | `string` | `"Approve with changes"` | The Approve button's label once an argument has changed |
 | `changesLabel` | `changes-label` | `string` | `"Your changes"` | The heading of the diff of changed arguments |
+| `requests` | – | `ApprovalRequest[] \| undefined` | `undefined` | One agent run's requests: set, the card is their stack – the first pending one on top as a card of its own (`heading` and `description` name the run), the decided ones listed below |
+| `stackLabels` | – | `Partial<ApprovalStackLabels>` | `{}` | The stack's words, merged over defaultApprovalStackLabels |
+| `now` | `now` | `number \| undefined` | `undefined` | The clock, epoch ms, for the requests' "6m ago" and a timed approval's countdown – unset, request times show the time of day and the card keeps its own |
+| `locale` | `locale` | `string \| undefined` | `undefined` | Locale for the requests' time of day |
 | `editedArgs` | – | `ApprovalArgs \| undefined` | – | The arguments as they'd be approved now: `args` with the person's changes |
 | `argsEdited` | – | `` | – | Some argument differs from `args` |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
@@ -296,12 +372,16 @@ export class ApprovalCardExample {
 
 | Event | Detail | Cancelable | Description |
 | --- | --- | --- | --- |
-| `tc-status-change` | – | Yes | The card was approved, denied or expired; detail `{ status }`, plus `{ args, edited }` on approve with `editableArgs`. Cancelable: preventDefault() keeps the status (controlled use) |
+| `tc-status-change` | – | Yes | The card was approved, denied, sent back with a note or expired; detail `{ status }`, plus `{ args, edited }` on approve with `editableArgs`, `{ scope, until }` with `scopes` and `{ note }` for "changes-requested". Cancelable: preventDefault() keeps the status (controlled use) |
 | `tc-deny` | – | No | Denied by the user or by the countdown; detail `{ reason: "user" \| "timeout" }` |
 | `tc-expire` | – | No | The countdown ran out (tc-deny fires too); detail: null |
 | `tc-edit` | – | No | Edit was pressed (shown with `editable`); detail: null |
 | `tc-details-change` | – | Yes | An argument was edited in "Edit arguments" mode; detail `{ details, index, label, value }: ApprovalDetailsChange`. Cancelable: preventDefault() keeps the rows (controlled use) |
 | `tc-evidence-select` | – | No | An evidence chip without `href` was pressed; detail `{ evidence, index }: ApprovalEvidenceSelect` |
+| `tc-scope-change` | – | Yes | A "How long" choice was picked; detail `{ scope }: ApprovalScopeChange`. Cancelable: preventDefault() keeps `scope` |
+| `tc-revoke` | – | Yes | Revoke was pressed on a timed or always approval; detail `{ scope }: ApprovalRevoke`. Cancelable: prevented, it stays approved; else the status goes back to "pending" |
+| `tc-grant-expire` | – | No | A timed approval ran out, once; detail `{ until }: ApprovalGrantExpire` |
+| `tc-requests-change` | – | Yes | With `requests`: the top request was decided; detail `{ requests, request, status, note?, args?, edited? }: ApprovalRequestsChange`. Cancelable: preventDefault() keeps `requests` (controlled use) |
 
 #### Component tokens
 
@@ -313,9 +393,9 @@ export class ApprovalCardExample {
 | `--tc-approval-card-spin` | `800ms` | both |
 | `--tc-approval-card-code-max` | `220px` | both |
 
-#### Design tokens it reads (110)
+#### Design tokens it reads (88)
 
-`--tc-accent`, `--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-primary-bg`, `--tc-action-primary-bg-active`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-control`, `--tc-border-control-hover`, `--tc-border-default`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-md`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-moderate`, `--tc-duration-quick`, `--tc-duration-shimmer`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-duration-slowest`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-fill-default`, `--tc-fill-strong`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-hairline`, `--tc-icon-muted`, `--tc-kbd-bg`, `--tc-kbd-fg`, `--tc-kbd-font-size`, `--tc-kbd-font-weight`, `--tc-kbd-h`, `--tc-kbd-on-inverse-bg`, `--tc-kbd-px`, `--tc-kbd-radius`, `--tc-kbd-shadow`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-size-lg`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-h-lg`, `--tc-pill-px`, `--tc-pill-px-lg`, `--tc-pill-radius`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-xs`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-control`, `--tc-surface-inverse`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-syntax-keyword`, `--tc-syntax-number`, `--tc-syntax-property`, `--tc-syntax-string`, `--tc-syntax-text`, `--tc-text-muted`, `--tc-text-on-inverse`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tracking-normal`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-primary-bg`, `--tc-action-primary-bg-active`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-control`, `--tc-border-control-hover`, `--tc-border-default`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-md`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-moderate`, `--tc-duration-quick`, `--tc-duration-shimmer`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-duration-slowest`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-hairline`, `--tc-kbd-bg`, `--tc-kbd-fg`, `--tc-kbd-font-size`, `--tc-kbd-font-weight`, `--tc-kbd-h`, `--tc-kbd-on-inverse-bg`, `--tc-kbd-px`, `--tc-kbd-radius`, `--tc-kbd-shadow`, `--tc-line-height-none`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-pill-font-size-lg`, `--tc-pill-font-weight`, `--tc-pill-h-lg`, `--tc-pill-px-lg`, `--tc-pill-radius`, `--tc-radius-lg`, `--tc-radius-xs`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-control`, `--tc-surface-inverse`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-on-inverse`, `--tc-text-primary`, `--tc-tracking-normal`, `--tc-tray-inset`, `--tc-tray-radius`
 
 ## Frameworks
 
@@ -337,17 +417,21 @@ export class ApprovalCardExample {
 | --- | --- | --- | --- | --- | --- |
 | `description` | `el.description = …;` | `<… description={…} />` | `<tc-approval-card :description="…">` | `<tc-approval-card [description]="…">` | `<tc-approval-card {description}>` |
 | `icon` | `el.icon = …;` | `<… icon={…} />` | `<tc-approval-card :icon="…">` | `<tc-approval-card [icon]="…">` | `<tc-approval-card {icon}>` |
+| `agent` | `el.agent = …;` | `<… agent={…} />` | `<tc-approval-card :agent="…">` | `<tc-approval-card [agent]="…">` | `<tc-approval-card {agent}>` |
 | `details` | `el.details = …;` | `<… details={…} />` | `<tc-approval-card :details="…">` | `<tc-approval-card [details]="…">` | `<tc-approval-card {details}>` |
 | `preview` | `el.preview = …;` | `<… preview={…} />` | `<tc-approval-card :preview="…">` | `<tc-approval-card [preview]="…">` | `<tc-approval-card {preview}>` |
 | `onApprove` | `el.onApprove = …;` | `<… onApprove={…} />` | `<tc-approval-card :onApprove="…">` | `<tc-approval-card [onApprove]="…">` | `<tc-approval-card {onApprove}>` |
+| `scopes` | `el.scopes = …;` | `<… scopes={…} />` | `<tc-approval-card :scopes="…">` | `<tc-approval-card [scopes]="…">` | `<tc-approval-card {scopes}>` |
 | `label` | `el.label = …;` | `<… label={…} />` | `<tc-approval-card :label="…">` | `<tc-approval-card [label]="…">` | `<tc-approval-card {label}>` |
 | `consequences` | `el.consequences = …;` | `<… consequences={…} />` | `<tc-approval-card :consequences="…">` | `<tc-approval-card [consequences]="…">` | `<tc-approval-card {consequences}>` |
 | `evidence` | `el.evidence = …;` | `<… evidence={…} />` | `<tc-approval-card :evidence="…">` | `<tc-approval-card [evidence]="…">` | `<tc-approval-card {evidence}>` |
 | `diff` | `el.diff = …;` | `<… diff={…} />` | `<tc-approval-card :diff="…">` | `<tc-approval-card [diff]="…">` | `<tc-approval-card {diff}>` |
 | `args` | `el.args = …;` | `<… args={…} />` | `<tc-approval-card :args="…">` | `<tc-approval-card [args]="…">` | `<tc-approval-card {args}>` |
 | `argsSchema` | `el.argsSchema = …;` | `<… argsSchema={…} />` | `<tc-approval-card :argsSchema="…">` | `<tc-approval-card [argsSchema]="…">` | `<tc-approval-card {argsSchema}>` |
+| `requests` | `el.requests = …;` | `<… requests={…} />` | `<tc-approval-card :requests="…">` | `<tc-approval-card [requests]="…">` | `<tc-approval-card {requests}>` |
+| `stackLabels` | `el.stackLabels = …;` | `<… stackLabels={…} />` | `<tc-approval-card :stackLabels="…">` | `<tc-approval-card [stackLabels]="…">` | `<tc-approval-card {stackLabels}>` |
 
-*Also attributes: `heading`, `risk`, `status`, `error-label`, `editable`, `expires-in`, `allow-stop-timer`, `stop-timer-label` and 24 more – see the API table.*
+*Also attributes: `heading`, `risk`, `status`, `error-label`, `editable`, `expires-in`, `allow-stop-timer`, `stop-timer-label` and 35 more – see the API table.*
 
 ### Events
 
@@ -359,10 +443,16 @@ export class ApprovalCardExample {
 | `tc-edit` | No | `el.addEventListener("tc-edit", (e) => …)` | `onEdit={…}` | `@tc-edit="…"` | `(tc-edit)="…($event)"` | `el.addEventListener("tc-edit", …)` |
 | `tc-details-change` | Yes | `el.addEventListener("tc-details-change", (e) => …)` | `onDetailsChange={…}` | `@tc-details-change="…"` | `(tc-details-change)="…($event)"` | `el.addEventListener("tc-details-change", …)` |
 | `tc-evidence-select` | No | `el.addEventListener("tc-evidence-select", (e) => …)` | `onEvidenceSelect={…}` | `@tc-evidence-select="…"` | `(tc-evidence-select)="…($event)"` | `el.addEventListener("tc-evidence-select", …)` |
+| `tc-scope-change` | Yes | `el.addEventListener("tc-scope-change", (e) => …)` | `ref.current.addEventListener("tc-scope-change", …)` | `@tc-scope-change="…"` | `(tc-scope-change)="…($event)"` | `el.addEventListener("tc-scope-change", …)` |
+| `tc-revoke` | Yes | `el.addEventListener("tc-revoke", (e) => …)` | `onRevoke={…}` | `@tc-revoke="…"` | `(tc-revoke)="…($event)"` | `el.addEventListener("tc-revoke", …)` |
+| `tc-grant-expire` | No | `el.addEventListener("tc-grant-expire", (e) => …)` | `onGrantExpire={…}` | `@tc-grant-expire="…"` | `(tc-grant-expire)="…($event)"` | `el.addEventListener("tc-grant-expire", …)` |
+| `tc-requests-change` | Yes | `el.addEventListener("tc-requests-change", (e) => …)` | `onRequestsChange={…}` | `@tc-requests-change="…"` | `(tc-requests-change)="…($event)"` | `el.addEventListener("tc-requests-change", …)` |
+
+*React: events without a prop are listened to on the element through a ref.*
 
 ### Controlled
 
-The element changes `details` and `status` itself unless a listener calls `preventDefault()` on `tc-details-change` or `tc-status-change` – then the app decides and sets it. In React, the wrapper does that for you when you pass the value.
+The element changes `details`, `status`, `scope` and `requests` itself unless a listener calls `preventDefault()` on `tc-details-change`, `tc-status-change`, `tc-scope-change` or `tc-requests-change` – then the app decides and sets it. In React, the wrapper does that for you when you pass the value.
 
 #### HTML
 
@@ -493,7 +583,7 @@ No slots: everything it shows comes from its properties (and, in React, the wrap
 
 | Prop | Type | Description |
 | --- | --- | --- |
-| `title` | `string` | The action, e.g. "Send campaign email" |
+| `title` | `string` | The action, e.g. "Send campaign email" – with `requests`, the stack's heading ("Approvals" when empty) |
 | `description` | `React.ReactNode` | One line of context below the title |
 | `icon` | `React.ReactNode` | Icon in the header tile – defaults to a small shield |
 | `details` | `ApprovalDetail[]` | Key-value rows in the preview, e.g. To, Subject, Scheduled |
@@ -502,14 +592,22 @@ No slots: everything it shows comes from its properties (and, in React, the wrap
 | `label` | `React.ReactNode` | Small label on the gray tray above the card |
 | `status` | `ApprovalStatus` | The status. Controlled when defined – the card then only asks for changes through `onStatusChange` |
 | `defaultStatus` | `ApprovalStatus` | Starting status when `status` isn't controlled |
-| `onStatusChange` | `(status: ApprovalStatus, change?: { args?: ApprovalArgs; edited?: boolean }) => void` | Called with the new status whenever the card is approved, denied or expires (controlled or not). With `editableArgs`, an approve also passes the arguments as approved and whether the person changed them |
+| `onStatusChange` | `(status: ApprovalStatus, change?: { args?: ApprovalArgs; edited?: boolean; note?: string; scope?: ApprovalScope; until?: number }) => void` | Called with the new status whenever the card is approved, denied, sent back with a note or expires (controlled or not). With `editableArgs`, an approve also passes the arguments as approved and whether the person changed them; with `scopes`, the scope and when a timed approval ends; "changes-requested" passes the note |
+| `scope` | `ApprovalScope` | With `scopes`: the "How long" choice. Controlled when defined – changes come through `onScopeChange` |
+| `defaultScope` | `ApprovalScope` | The starting choice when `scope` isn't controlled |
+| `onScopeChange` | `(scope: ApprovalScope) => void` | Called when a "How long" choice is picked |
+| `onRevoke` | `(scope: ApprovalScope) => void` | Called when Revoke takes a timed or always approval back (the status goes back to "pending") |
+| `onGrantExpire` | `(until: number) => void` | Called once when a timed approval runs out |
+| `requests` | `ApprovalRequest[]` | One agent run's requests: given, the card is their stack. Controlled when defined – decisions come back through `onRequestsChange` |
+| `defaultRequests` | `ApprovalRequest[]` | The requests at first, when `requests` isn't controlled |
+| `onRequestsChange` | `(requests: ApprovalRequest[], change: Omit<ApprovalRequestsChange, "requests">) => void` | Called with every request after the top one was decided, and the decision itself |
 | `onDeny` | `(decision: { reason: DenyReason }) => void` | Called when the card is denied, by the user or by the countdown (`reason: "timeout"`) |
 | `onEdit` | `() => void` | Shows an "Edit" button |
 | `onExpire` | `() => void` | Called when the countdown runs out (onDeny is called too) |
 | `onDetailsChange` | `(details: ApprovalDetail[], change: { index: number; label: string; value: string }) => void` | With `editableDetails`, called with the rows after an argument is edited. Given, the rows are controlled – pass them back as `details`; without it the card keeps the edits itself |
 | `onEvidenceSelect` | `(evidence: ApprovalEvidence, index: number) => void` | Called when an evidence chip without `href` is pressed |
 
-*Renamed or hidden on the wrapper: `children`, `heading`, `description`, `icon`, `details`, `preview`, `label`, `status`, `editable`*
+*Renamed or hidden on the wrapper: `children`, `heading`, `description`, `icon`, `details`, `preview`, `label`, `status`, `editable`, `scope`, `requests`*
 
 ## Accessibility
 
@@ -527,6 +625,14 @@ No slots: everything it shows comes from its properties (and, in React, the wrap
 | Enter / Space | On the arguments' Edit, turns them into fields and focuses the first; on Done, back to the code block |
 | Escape | In an argument field, leaves editing (keeping the changes) and returns focus to Edit – it doesn't deny |
 | ⌘ Enter / Ctrl Enter | In an argument field, approves with the changes – unless a JSON field doesn't parse, which is then focused |
+| ← / → / ↑ / ↓ | In “How long”, picks the previous or next scope, wrapping round |
+| ⌘ Enter / Ctrl Enter | In the note, sends Ask for changes |
+| Escape | In the note, closes it and returns focus to Ask for changes |
+| ↓ / ↑, Home / End | With `requests`, in the Decided list: moves to the next, previous, first or last row (one tab stop) |
+| Enter / Space | On a decided row, folds it open or shut |
+
+With `requests`, the top request has the single card's keys. After a decision, focus moves to the next request's card
+– not onto its Approve, so a second ⌘↵ can't approve it by accident – or to the decided row when none is left.
 
 ### Screen readers
 
@@ -549,6 +655,15 @@ With `editableArgs`, Edit reads “Edit arguments” and says whether it's expan
 changed field says “Edited”; a JSON field that doesn't parse is `aria-invalid` and described by “Not valid JSON yet”.
 Approving then is held back: a status message says which field to fix, and focus goes to it. Reset is announced
 (“Arguments put back as the agent asked”), and the changes are a region named “Your changes: arguments”.
+
+“How long” is a radiogroup named by `scopesLabel`, each scope a radio with `aria-checked`. The status region says the
+outcome once – “Approved for 1 hour: Push to main”, “Changes asked: …”, and when a timed approval runs out, “Access
+expired: …” – the minutes left are on screen, not announced. The note is a labelled text area.
+
+With `requests`, the card is a group named by the heading and described by the run. The top request is a card of its
+own – a group named by its heading. The Decided list is a list named “Decided”, its rows disclosure buttons
+(`aria-expanded`, `aria-controls`). The status region says each decision and what comes next: “Approved: Move the
+embargo forward a week. Next: Run the station ID migration.”
 
 ### Every component
 
@@ -574,11 +689,11 @@ Approving then is held back: a status message says which field to fix, and focus
 | --- | --- | --- | --- | --- | --- | --- |
 | light-dark() | 123 | 120 | 17.5 | 17.5 | itself, tokens.css | Every colour token is a light / dark pair; without it no colour token resolves. |
 | color-mix() | 111 | 113 | 16.2 | 16.2 | tokens.css | Tints and washes mixed from the tokens. |
-| Container size queries | 105 | 110 | 16 | 16 | itself | Components adapt to the width they're given, not the window's. |
+| Container size queries | 105 | 110 | 16 | 16 | itself, internal/approval-parts, internal/approval-stack | Components adapt to the width they're given, not the window's. |
 | inert | 102 | 112 | 15.5 | 15.5 | itself, internal/controllers | Closed and leaving parts are out of the tab order and hidden from screen readers. |
-| :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit | Focus rings for keyboard users. |
+| :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/approval-parts, internal/approval-stack, internal/kit | Focus rings for keyboard users. |
 | inset | 87 | 66 | 14.1 | 14.1 | itself | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/approval-parts, internal/approval-stack, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | itself | – |
 
 ### Progressive
@@ -588,19 +703,21 @@ Approving then is held back: a status message says which field to fix, and focus
 | Feature | Chrome / Edge | Firefox | Safari | iOS | Used in | Without it |
 | --- | --- | --- | --- | --- | --- | --- |
 | adoptedStyleSheets | 73 (Edge 79) | 101 | 16.4 | 16.4 | internal/styles | Each element type's CSS goes into one &lt;style> element in &lt;head> instead – it looks and works the same. |
-| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | itself, internal/card-head, internal/kit, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
-| overscroll-behavior: contain | 63 (Edge 18) | 59 | 16 | 16 | itself | Scrolling past the end of a list carries on scrolling the page. |
+| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | internal/approval-parts, internal/card-head, internal/kit, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
+| overscroll-behavior: contain | 63 (Edge 18) | 59 | 16 | 16 | internal/approval-parts | Scrolling past the end of a list carries on scrolling the page. |
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 59.2 KB | 15.9 KB |
-| Lit · the library every element is built on, the parts it uses | 19.5 KB | – |
+| **This component alone** | 46.4 KB | 13.5 KB |
+| Lit · the library every element is built on, the parts it uses | 21.4 KB | – |
+| `internal/approval-parts` · Shared Trenchcoat code | 24.6 KB | – |
+| `internal/approval-stack` · Shared Trenchcoat code | 16.4 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
 | `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
@@ -610,8 +727,8 @@ Approving then is held back: a status message says which field to fix, and focus
 | `internal/decision-bar` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **70.3 KB** | **19.5 KB** |
-| With Lit – the first component on a page | 90.8 KB | 26.1 KB |
+| **Added to a page that already has Lit** | **98.3 KB** | **27.1 KB** |
+| With Lit – the first component on a page | 120.4 KB | 34.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -619,13 +736,13 @@ Approving then is held back: a status message says which field to fix, and focus
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.3 ms** | the gallery demo's data, 59 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of details replaced |
-| First on the page | 22 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.2 ms | details: first render, 350 nodes; update 0.3 ms |
-| 1,000 items | 12 ms | details: first render, 3,050 nodes; update 1.2 ms |
+| First render | **1.0 ms** | the gallery demo's data, 59 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of details replaced |
+| First on the page | 17 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.3 ms | details: first render, 350 nodes; update 0.3 ms |
+| 1,000 items | 13 ms | details: first render, 3,050 nodes; update 1.4 ms |
 
-1,000 items of details: 12 ms, 3,050 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of details: 13 ms, 3,050 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -654,6 +771,9 @@ Approving then is held back: a status message says which field to fix, and focus
 - Keep a diff to the lines that change and two or three around them; link to the full file elsewhere.
 - Pass the arguments the call will actually run with, not a summary – that is what people are approving.
 - Label evidence chips by what they are (“Invoice INV-2291”), with the type or age in `detail`.
+- With `scopes`, write the heading as the right – “Push to main” – and put where in `description` (“acme/web”).
+- With `requests`, write each request's `heading` as the action, name the run in `description`, and list in `holds`
+  the run's steps that wait on it. Mark `blocking` only on requests that stop the whole run.
 
 ## Do and don't
 
@@ -669,6 +789,9 @@ Approving then is held back: a status message says which field to fix, and focus
 - With `editable-args`, run the call with `args` from `onApprove` or `tc-status-change` – and record `edited`, so the
   run's history says a person changed it.
 - Give `argsSchema` `title`s and `enum`s for arguments people should pick rather than type.
+- With `scopes`, listen to `tc-grant-expire` to stop the agent when a timed right runs out, and to `tc-revoke`.
+- With `requests`, keep the decided ones in the list, pass `now` when the page has a clock, and run each call with the
+  `args` from `tc-requests-change`.
 
 ### Don't
 
@@ -677,14 +800,15 @@ Approving then is held back: a status message says which field to fix, and focus
 - Don't turn off `allow-stop-timer` unless the deadline is real and can't be extended.
 - Don't fill `why` and `consequences` with boilerplate on every card – they lose their weight.
 - Don't offer `editable-args` for arguments a person can't judge, like ids or hashes – mark those calls read-only.
+- Don't offer “always” for anything that spends money or sends messages on someone's behalf.
+- Don't use `requests` for one request, and don't reorder them while someone is deciding.
 
 ## Related
 
-- [Approval Gates](approval-gates.md) – The approval requests of one agent run as a stack of cards – the one to decide now on top with who asks, the diff or arguments and the steps it holds; approve, reject or ask for changes with a note, and it drops into the decided list while the next rises
-- [Permission Request](permission-request.md) – An agent asks for one specific right – who, why and exactly what will happen – and you allow it once, for an hour or always; then it folds into one line with the time left and Revoke
 - [Autonomy Dial](autonomy-dial.md) – How much an agent may do on its own – a three-stop dial, and its real actions gliding between “Runs on its own” and “Asks you first”, with a lock for what always asks
 - [Handoff](handoff.md) – The agent hands the task to you mid-run – what it did, why it stopped and what it needs – and takes it back when you're done
 - [Tool Call Card](tool-call-card.md) – An agent's tool call in one line – live timer, status and summary, folds open to highlighted arguments and result with copy, retry on errors and a group that sums them up
+- [Tool Permissions](tool-permissions.md) – Which agent may use which tools – allow, ask or deny per cell, presets for the common setups, and a summary of what you changed
 
 ## Changelog
 

@@ -42,7 +42,6 @@ words and shows no countdown.
 ### When not to use
 
 - Setting up or editing the schedule – use [Routine Form](routine-form.md).
-- Fitting many tasks into a week under usage limits – use [Scheduled Runs](scheduled-runs.md).
 - Choosing what starts an agent, event or schedule – use [Trigger Builder](trigger-builder.md).
 - Long jobs that are running now – use [Background Tasks](background-tasks.md).
 
@@ -527,6 +526,5 @@ a tick, a cross, a dash or a dot.
 ## Related
 
 - [Routine Form](routine-form.md) – Set up a routine: name, frequency and start time in a time zone with the next run worked out, first run now or on schedule, email notifications and instructions, with Dismiss and Create routine
-- [Scheduled Runs](scheduled-runs.md) – Agent tasks placed into a week's sessions under usage limits – pinned first, big tasks split into linked parts, small ones filling gaps, and an Unscheduled list
 - [Trigger Builder](trigger-builder.md) – “Run when X happens, or every Monday at 9” – an event or a schedule, conditions, a plain-language summary and the next run times
 - [Background Tasks](background-tasks.md) – Your long-running jobs at a glance – a header indicator with overall progress, and a panel of running, queued, done and failed tasks with cancel, retry and open

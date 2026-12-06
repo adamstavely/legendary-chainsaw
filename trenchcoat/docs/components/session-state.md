@@ -44,7 +44,7 @@ knows in a glance whether it's on track and what's still open.
 - Use [Session Context Bar](session-context-bar.md) instead when the point is the terms the session was declared with – intent, scope,
   review, limits, deadline, budget – kept in a sticky strip. This one says where the work stands; that one says
   what it was set up to do.
-- What fills the context, part by part – use [Context Map](context-map.md) or [Context Window](context-window.md).
+- What fills the context, part by part – use [Context Window](context-window.md).
 - The agent's steps and their progress – use [Agent Plan](agent-plan.md).
 
 ## Anatomy
@@ -409,7 +409,6 @@ and its mark is hidden. The chips are a list labelled “Status”; a chip that'
 ## Related
 
 - [Session Context Bar](session-context-bar.md) – The session's declared terms kept in view – intent, knowledge mode, scope, review, posture, limits, deadline and budget
-- [Context Map](context-map.md) – What fills an agent's context window, as a living treemap – system prompt, tools, memory, every file, the chat and tool results as tiles that glide as it grows, the free space dashed, and compaction squeezing old turns into a summary
 - [Context Window](context-window.md) – What fills the model's context, as a field of cells – hover a part to light it up, remove files, and compact the conversation while its cells shimmer and clear
 - [Agent Plan](agent-plan.md) – An agent's step-by-step plan to review before it runs – rename, drag to reorder, remove or add steps, then watch each one run with live timers and retry from a failed step
 

@@ -9,7 +9,7 @@ import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, describe, expect, test } from "vitest";
 import "../../src/elements/tool-permissions";
-import type { TcToolPermissions, ToolPermissionAgent, ToolPermissionMatrix, ToolPermissionSave, ToolPermissionTool, ToolPermissionValueChange } from "../../src/elements/tool-permissions";
+import type { TcToolPermissions, ToolPermissionAgent, ToolPermissionMatrix, ToolPermissionSave, ToolPermissionTool, ToolPermissionUsage, ToolPermissionValueChange } from "../../src/elements/tool-permissions";
 import { ToolPermissions } from "../../src/elements/react/tool-permissions";
 import { cleanup, fixture, settle } from "./helpers";
 
@@ -268,6 +268,34 @@ describe("tc-tool-permissions", () => {
     expect(el.querySelector('[role="gridcell"][tabindex="0"]')!.getAttribute("data-cell")).toBe("2:0");
   });
 
+  test("usage: each cell says how much the agent used the scope, or Unused; none without `usage`", async () => {
+    const el = await make();
+    expect(el.querySelector(".ui-tperm__use")).toBeNull();
+    const usage: ToolPermissionUsage = { coder: { "github/read": { calls: 6, last: Date.UTC(2026, 10, 3, 12) }, "github/pr": { calls: 1 } } };
+    el.locale = "en-US";
+    el.usage = usage;
+    await settle();
+    const use = (r: number, c: number) => cell(el, r, c).querySelector<HTMLElement>(".ui-tperm__use")!;
+    const sr = (r: number, c: number) => cell(el, r, c).querySelector(".ui-tperm__sr")!.textContent;
+    expect(el.querySelectorAll(".ui-tperm__use")).toHaveLength(8);
+    expect(use(0, 0).textContent).toBe("6× · Nov 3");
+    expect(use(0, 0).getAttribute("aria-hidden")).toBe("true");
+    expect(use(0, 0).title).toBe("6 calls, last Nov 3, 2026");
+    expect(sr(0, 0)).toBe("Allow, 6 calls, last Nov 3, 2026");
+    expect(use(1, 0).textContent).toBe("1×");
+    expect(sr(1, 0)).toBe("Ask, 1 call");
+    expect(use(0, 1).textContent).toBe("Unused");
+    expect(use(0, 1).hasAttribute("data-unused")).toBe(true);
+    expect(sr(0, 1)).toBe("Deny, never used");
+    // A change still reads first
+    cell(el, 0, 1).querySelector<HTMLElement>('[data-level="allow"]')!.click();
+    await settle();
+    expect(sr(0, 1)).toBe("Allow, changed from Deny, never used");
+    el.usage = undefined;
+    await settle();
+    expect(el.querySelector(".ui-tperm__use")).toBeNull();
+  });
+
   test("an empty element renders without errors", async () => {
     const el = await fixture<TcToolPermissions>(html`<tc-tool-permissions></tc-tool-permissions>`);
     expect(el.querySelector(".ui-tperm__empty")).toBeTruthy();
@@ -336,8 +364,8 @@ describe("tc-tool-permissions", () => {
   for (const theme of ["light", "dark"] as const) {
     test(`axe (${theme}): no violations in either look`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
-        <tc-tool-permissions description="What each agent may do." .agents=${agents} .tools=${tools} .value=${START}></tc-tool-permissions>
-        <tc-tool-permissions look="clean" .agents=${agents} .tools=${tools} .value=${START}></tc-tool-permissions>
+        <tc-tool-permissions description="What each agent may do." .agents=${agents} .tools=${tools} .value=${START} .usage=${{ coder: { "github/read": { calls: 6, last: Date.UTC(2026, 10, 3) } } }}></tc-tool-permissions>
+        <tc-tool-permissions look="clean" .agents=${agents} .tools=${tools} .value=${START} .usage=${{ ops: { "slack/post": { calls: 2 } } }}></tc-tool-permissions>
       </div>`);
       const [a, b] = wrap.querySelectorAll<TcToolPermissions>("tc-tool-permissions");
       // One with changes listed, one without

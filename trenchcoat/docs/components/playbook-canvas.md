@@ -44,7 +44,6 @@ runs for real. It is an editor of phases and steps, not a free-form canvas.
 
 - Setting up one review gate on its own – use [Gate Config](gate-config.md).
 - Going back to a point in a run that already happened – use [Run Checkpoints](run-checkpoints.md).
-- Handing tasks to agents – use [Delegate Board](delegate-board.md).
 - Setting only when an automation starts – use [Trigger Builder](trigger-builder.md).
 
 ## Anatomy
@@ -618,7 +617,6 @@ dry run's result, “Dry run: 4 of 6 steps run · 1 skipped · pauses at Lead si
 
 - [Gate Config](gate-config.md) – When a person decides – the conditions that pause a run, who reviews, what they see, and what they're allowed to do
 - [Run Checkpoints](run-checkpoints.md) – A run's restore points on a timeline – what each one captured, what going back discards, and “go back to step 4 and try again”, with earlier attempts kept as branches
-- [Delegate Board](delegate-board.md) – Hand work to your agents by dragging it onto them – each agent previews its new “busy until” time, or switch to Auto and every new task goes to whoever is free first
 - [Trigger Builder](trigger-builder.md) – “Run when X happens, or every Monday at 9” – an event or a schedule, conditions, a plain-language summary and the next run times
 
 ## Changelog

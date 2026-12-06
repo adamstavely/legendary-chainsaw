@@ -53,7 +53,6 @@ automation with If / else paths that join again, built top to bottom without arr
 - A linear automation – a trigger, steps in order and If / else paths that join again – use [Flow Builder](flow-builder.md), which lays
   it out for you and has undo and a test run.
 - A playbook set out phase by phase, without a free layout – use [Playbook Canvas](playbook-canvas.md).
-- Agents calling tools as a live network, laid out for you – use [Agent Graph](agent-graph.md).
 - Adding a step from a catalogue – use [Step Picker](step-picker.md), opened from this canvas's `tc-add-request`.
 - Editing one step's inputs – use [Step Inspector](step-inspector.md) for the selected step.
 
@@ -523,13 +522,13 @@ is a numbered list of the same steps.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.9 ms** | the gallery demo's data, 184 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of nodes replaced |
-| First on the page | 18 ms | default properties; includes adding its CSS to the document |
-| 100 items | 12 ms | nodes: first render, 1,421 nodes; update 1.5 ms |
-| 1,000 items | 89 ms | nodes: first render, 13,379 nodes; update 18 ms |
+| First render | **1.7 ms** | the gallery demo's data, 184 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of nodes replaced |
+| First on the page | 10 ms | default properties; includes adding its CSS to the document |
+| 100 items | 7.0 ms | nodes: first render, 1,421 nodes; update 0.8 ms |
+| 1,000 items | 85 ms | nodes: first render, 13,379 nodes; update 19 ms |
 
-1,000 items of nodes: 89 ms. It renders every item, so a first render passes 50 ms (a long task) at about 560 items – page or filter longer lists.
+1,000 items of nodes: 85 ms. It renders every item, so a first render passes 50 ms (a long task) at about 590 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

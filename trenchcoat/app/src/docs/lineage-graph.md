@@ -1,7 +1,7 @@
 ---
 pattern: grid
 status: new
-related: agent-graph, provenance-summary, claim-answer, trace-waterfall, sankey-chart
+related: provenance-summary, claim-answer, trace-waterfall, sankey-chart
 ---
 
 ## Overview
@@ -27,7 +27,6 @@ papers → cited by, one column per stage. A step can carry a short `status` pil
 
 ## When not to use
 
-- Watching agents and tools call each other live – use `agent-graph`.
 - Timing a run's steps and finding the slow one – use `trace-waterfall`.
 - Showing how much of a document is sourced, synthesised or original – use `provenance-summary`.
 - Marking up an answer claim by claim for the reader – use `claim-answer`.

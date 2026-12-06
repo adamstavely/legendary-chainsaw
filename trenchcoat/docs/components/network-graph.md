@@ -43,8 +43,8 @@ double-click it, or call `unpin()`, to let it go. The layout has no randomness: 
 picture, and a changed graph starts from the last layout, so nodes glide rather than jump. Above `canvas-threshold`
 nodes (1,500 by default) the links are painted on a canvas under the drawing.
 
-Unlike [Relationship Graph](relationship-graph.md), nothing is put in the middle, and unlike
-[Agent Graph](agent-graph.md) it isn't about agents and their calls: the layout comes from the links alone.
+Unlike [Relationship Graph](relationship-graph.md), nothing is put in the middle: the layout comes from the links
+alone.
 
 ### When to use
 
@@ -55,7 +55,6 @@ Unlike [Relationship Graph](relationship-graph.md), nothing is put in the middle
 ### When not to use
 
 - One person or organisation and their connections, ring by ring – use [Relationship Graph](relationship-graph.md).
-- Agents, their tools and live calls – use [Agent Graph](agent-graph.md).
 - How much a handful of groups exchange – use [Chord Chart](chord-chart.md).
 - Amounts flowing one way through stages – use [Sankey Chart](sankey-chart.md).
 
@@ -592,6 +591,5 @@ What it renders doesn't grow with links (tested to 1,000 items).
 ## Related
 
 - [Relationship Graph](relationship-graph.md) – Connections between people and organisations around one of them – direct and second-hand rings in a fixed layout, relationships drawn by strength, re-centring on click, and a panel and keyboard list of every connection
-- [Agent Graph](agent-graph.md) – Agents and the tools they call as a living network – a pulse along the link for every call and its answer, busy links growing thicker, agents that breathe while they work and turn amber when they need you
 - [Chord Chart](chord-chart.md) – What a handful of groups exchange with each other – an arc per group sized by what it sends and receives, a ribbon per pair showing both directions, the largest group and its ribbons in the accent, and a table view
 - [Sankey Chart](sankey-chart.md) – How an amount flows between stages – nodes in columns by step, flows as bands as wide as their value, one node and its flows in the accent, a node's or flow's path lit on hover, and a table view

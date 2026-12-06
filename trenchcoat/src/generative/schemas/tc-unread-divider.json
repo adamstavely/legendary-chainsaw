@@ -1,0 +1,75 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "@adamstavely/trenchcoat/generative/schemas/tc-unread-divider.json",
+  "title": "tc-unread-divider",
+  "description": "Marks where the unread messages begin in a conversation – the \"New\" line – brings it into view on arrival, and\noffers a way back to it while it's out of view.",
+  "type": "object",
+  "properties": {
+    "count": {
+      "type": "number",
+      "description": "How many messages are new; shown on the line and the pill, and said on arrival. Leave it out to say only \"New\""
+    },
+    "variant": {
+      "type": "string",
+      "enum": [
+        "dashed",
+        "dotted",
+        "line",
+        "wavy",
+        "zigzag"
+      ],
+      "description": "The line's style: \"wavy\" (default), \"zigzag\", \"line\" (straight), \"dashed\" or \"dotted\""
+    },
+    "read": {
+      "type": "boolean",
+      "description": "Everything is read: the line, the pill and the announcement go"
+    },
+    "noScroll": {
+      "type": "boolean",
+      "description": "Leave the thread's scroll alone on arrival"
+    },
+    "noJump": {
+      "type": "boolean",
+      "description": "No pill while the line is out of view"
+    },
+    "noMarkRead": {
+      "type": "boolean",
+      "description": "No Mark as read on the pill"
+    },
+    "labels": {
+      "type": "object",
+      "properties": {
+        "new": {
+          "type": "string"
+        },
+        "newCount": {
+          "type": "string"
+        },
+        "below": {
+          "type": "string"
+        },
+        "jump": {
+          "type": "string"
+        },
+        "jumpNoCount": {
+          "type": "string"
+        },
+        "markRead": {
+          "type": "string"
+        },
+        "arrived": {
+          "type": "string"
+        },
+        "arrivedNoCount": {
+          "type": "string"
+        },
+        "pill": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Rename the words"
+    }
+  },
+  "additionalProperties": false
+}

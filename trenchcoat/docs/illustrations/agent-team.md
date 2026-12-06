@@ -39,7 +39,7 @@ visible, and starts over when it comes back; with reduced motion it shows the fi
 
 ### When not to use
 
-- Showing a real team's live work – use [Agent Lanes](../components/agent-lanes.md) or [Agent Graph](../components/agent-graph.md).
+- Showing a real team's live work – use [Agent Lanes](../components/agent-lanes.md).
 - Inviting people (not agents) to a workspace – use [Team Invite](team-invite.md).
 - Showing one message fanning out to several channels – use [Outreach Branches](outreach-branches.md).
 

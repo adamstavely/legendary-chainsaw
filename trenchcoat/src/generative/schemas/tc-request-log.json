@@ -91,9 +91,6 @@
         "close": {
           "type": "string"
         },
-        "tokens": {
-          "type": "string"
-        },
         "median": {
           "type": "string"
         },
@@ -101,6 +98,9 @@
           "type": "string"
         },
         "copyFailed": {
+          "type": "string"
+        },
+        "requests": {
           "type": "string"
         },
         "latency": {
@@ -118,10 +118,22 @@
         "request": {
           "type": "string"
         },
+        "requestHeaders": {
+          "type": "string"
+        },
+        "responseHeaders": {
+          "type": "string"
+        },
+        "noHeaders": {
+          "type": "string"
+        },
+        "noBody": {
+          "type": "string"
+        },
         "endpoint": {
           "type": "string"
         },
-        "requests": {
+        "tokens": {
           "type": "string"
         },
         "cache": {
@@ -146,18 +158,6 @@
           "type": "string"
         },
         "headersTab": {
-          "type": "string"
-        },
-        "requestHeaders": {
-          "type": "string"
-        },
-        "responseHeaders": {
-          "type": "string"
-        },
-        "noHeaders": {
-          "type": "string"
-        },
-        "noBody": {
           "type": "string"
         },
         "copyCurl": {

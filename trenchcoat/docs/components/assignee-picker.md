@@ -42,7 +42,6 @@ Assign to me comes first when the page gives `me`. People follow, each with thei
 
 - Tagging people in text – use [Mention Picker](mention-picker.md).
 - Choosing from a list that isn't people – use [Combobox](combobox.md).
-- Handing tasks to agents – use [Delegate Board](delegate-board.md).
 
 ## Anatomy
 
@@ -544,5 +543,4 @@ What it renders doesn't grow with people (tested to 1,000 items).
 
 - [Mention Picker](mention-picker.md) – The / and @ picker inside a composer – grouped results, arrow keys and Enter, and the pick lands as a chip
 - [Combobox](combobox.md) – Pick one or many from a searchable, grouped list – chips with avatars, highlighted matches, create-on-the-fly and full keyboard support
-- [Delegate Board](delegate-board.md) – Hand work to your agents by dragging it onto them – each agent previews its new “busy until” time, or switch to Auto and every new task goes to whoever is free first
 - [Saved Views](saved-views.md) – Saved views as tabs above a list or table – counts, shared and default marks, rename in place, duplicate, share, set as default and delete with a confirmation, and Save changes, Save as new view and Reset when the view on screen has been edited

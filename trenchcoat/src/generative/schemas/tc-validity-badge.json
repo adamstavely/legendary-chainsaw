@@ -76,10 +76,10 @@
     "bandLabels": {
       "type": "object",
       "properties": {
-        "high": {
+        "stale": {
           "type": "string"
         },
-        "stale": {
+        "high": {
           "type": "string"
         },
         "good": {

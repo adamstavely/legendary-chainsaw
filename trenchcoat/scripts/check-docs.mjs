@@ -96,6 +96,10 @@ for (const slug of slugs) {
     // Every part in the class template – `${p}__chip ${p}__chip-more`, or written out as `ui-${p}__desc`
     for (const t of built.matchAll(/class=\$\{`([^`]*)`/g))
       for (const m of t[1].matchAll(/(?:^|[\s-])\$\{[a-zA-Z]+\}([-_]{1,2}[a-z0-9-]+)/g)) code += ` ui-${ui}${m[1]}`;
+    // … and `ui-${p}__name` the same way, or a literal class an imported helper renders: parts moved out of an element
+    // for the 30 KB budget (audit/shared-internals-adr.md) still belong to it
+    for (const m of built.matchAll(/ui-\$\{[a-zA-Z]+\}([-_]{1,2}[a-z0-9-]+)/g)) code += ` ui-${ui}${m[1]}`;
+    for (const m of built.matchAll(/class="([^"$]+)"/g)) code += ` ${m[1]}`;
   }
   for (const m of source.matchAll(/^\d+\.\s+\*\*.+?\*\*\s+`([^`]+)`/gm))
     for (const cls of m[1].match(/\.([\w-]+)/g) ?? []) if (!cls.startsWith(".tc-head") && !code.includes(cls.slice(1))) add(slug, `anatomy selector ${m[1]} names ${cls}, which the element never renders`);

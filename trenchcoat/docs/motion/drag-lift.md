@@ -338,5 +338,4 @@ Give the child a visible handle when it also holds text people might select or s
 
 - [List Motion](list-motion.md) – Rows that glide when reordered, added or removed, in any framework, instead of jumping
 - [Task Board](../blocks/task-board.md) – Kanban board with drag and drop, quick add, a detail panel, search, label filters and a compact view (uses `button`)
-- [Scheduled Runs](../components/scheduled-runs.md) – Agent tasks placed into a week's sessions under usage limits – pinned first, big tasks split into linked parts, small ones filling gaps, and an Unscheduled list
 - [Prioritisation Matrix](../components/prioritisation-matrix.md) – Value against effort as a 2 × 2 – numbered points you drag or move with the arrow keys, gathered when they overlap, and the items listed by quadrant beside it

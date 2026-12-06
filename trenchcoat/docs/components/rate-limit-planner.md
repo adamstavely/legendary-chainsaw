@@ -43,7 +43,6 @@ proposes start times that lower the peak; the page may accept them or not.
 ### When not to use
 
 - Live usage against each model's limits – use [Rate Limit Status](rate-limit-status.md).
-- Placing tasks into sessions under usage limits across a week – use [Scheduled Runs](scheduled-runs.md).
 - One recurring task and its next run – use [Schedule Card](schedule-card.md).
 - Several limits at once (per model, per key) – use one planner per limit.
 
@@ -518,6 +517,5 @@ polite status message with the new peak.
 ## Related
 
 - [Rate Limit Status](rate-limit-status.md) – How close each model is to its provider's rate limits – requests, input and output tokens a minute as meters, the headroom in words (Plenty, Near limit, Limited with a reset countdown), 429s in the last hour, the tier and a sparkline of the last hour's peak, tightest first
-- [Scheduled Runs](scheduled-runs.md) – Agent tasks placed into a week's sessions under usage limits – pinned first, big tasks split into linked parts, small ones filling gaps, and an Unscheduled list
 - [Schedule Card](schedule-card.md) – A recurring agent task at a glance – the schedule in words, a live countdown to the next run, the last runs as marks in words with when and how long, and Run now, Pause / Resume and Edit
 - [Budget Alerts](budget-alerts.md) – Spend alerts set by dragging markers along the month's budget – spent so far and the forecast hatched beyond it, a line at the budget, each alert a slider ("Alert at $4,000, 80% of budget") moved by pointer or keys, added by clicking the bar, with its channel, recipients and when the forecast crosses it

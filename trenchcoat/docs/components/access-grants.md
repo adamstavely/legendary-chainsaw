@@ -47,7 +47,6 @@ narrow the list to grants that changed since someone agreed to them, or that exp
 
 ### When not to use
 
-- Asking for one specific right at the moment it's needed – use [Permission Request](permission-request.md).
 - Setting which tools each agent may use (allow, ask, deny) – use [Tool Permissions](tool-permissions.md).
 - A person's own training, history and memory settings – use [Data Controls](data-controls.md).
 - What the assistant remembers – use [Memory Panel](memory-panel.md).
@@ -524,7 +523,6 @@ change is confirmed in a polite status message. The level and the expiry are sai
 
 ## Related
 
-- [Permission Request](permission-request.md) – An agent asks for one specific right – who, why and exactly what will happen – and you allow it once, for an hour or always; then it folds into one line with the time left and Revoke
 - [Tool Permissions](tool-permissions.md) – Which agent may use which tools – allow, ask or deny per cell, presets for the common setups, and a summary of what you changed
 - [Data Controls](data-controls.md) – A person's own data in an AI product – switches for improving the model with their chats, saving chat history and memory, each saying what it means and when it last changed, Export my data with its status, Delete all chats behind a confirmation that names how many go, and Delete account
 - [Memory Panel](memory-panel.md) – What the assistant remembers about you, grouped and editable – a master switch, category filters, and on every memory edit in place, pause or forget with Undo on the tray

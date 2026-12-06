@@ -1,7 +1,7 @@
 ---
 pattern: grid
 status: new
-related: permission-request, autonomy-dial, approval-card, data-table
+related: autonomy-dial, approval-card, data-table
 ---
 
 ## Overview
@@ -10,17 +10,19 @@ The setup screen for what each agent may do with each tool, decided ahead of tim
 Tools and their scopes are the rows (“GitHub · Push to main”), agents are the columns, and every cell is Allow, Ask
 or Deny. Presets such as “Read only” and “Ask first” set the whole matrix in one click, risky and destructive
 scopes are marked, and a destructive scope never offers Allow. A summary lists every cell that differs from what
-was last saved – “Coder · Slack post in channels, Ask → Allow” – with Reset and Save.
+was last saved – “Coder · Slack post in channels, Ask → Allow” – with Reset and Save. Give it `usage` and each cell
+also says how much that agent has used the scope – “9× · Nov 27”, or “Unused” – so a right nobody uses can be
+taken away.
 
 ## When to use
 
 - An admin or settings page where people decide which agents may read, write or act in connected tools.
 - Several agents that share the same tools but need different limits.
 - Reviewing and saving a batch of permission changes together, with a clear list of what will change.
+- Narrowing an agent's reach: with `usage`, the scopes it's allowed but never calls stand out.
 
 ## When not to use
 
-- An agent asking for a right in the middle of a run – use `permission-request`.
 - One overall setting for how much an agent does on its own – use `autonomy-dial`.
 - Approving a single action an agent is about to take – use `approval-card`.
 - A general table of values people edit and sort – use `data-table`.
@@ -32,8 +34,9 @@ was last saved – “Coder · Slack post in channels, Ask → Allow” – with
 3. **Tool** `.ui-tperm__group` – a row heading with the tool's mark and name
 4. **Scope** `.ui-tperm__scope` – a row: what the agent may do, its risk and a quiet description
 5. **Cell** `.ui-tperm__cell` – Allow, Ask and Deny as a small segmented control
-6. **Changes** `.ui-tperm__summary` – every cell that differs from what was saved
-7. **Save** `.ui-tperm__answer` – Reset and Save, with the number of changes
+6. **Use** `.ui-tperm__use` – with `usage`, under the cell: how many calls and the latest, or “Unused”
+7. **Changes** `.ui-tperm__summary` – every cell that differs from what was saved
+8. **Save** `.ui-tperm__answer` – Reset and Save, with the number of changes
 
 ## Looks
 
@@ -61,7 +64,8 @@ In the presets, ← / → / ↑ / ↓ move to the next or previous preset and ap
 
 The matrix is a `grid` named by the heading, with agents as column headers and each scope as a row header that
 includes its tool (“GitHub · Push to main”). A cell reads its choice and, if it differs from what was saved,
-“changed from” the old one – “Allow, changed from Ask” – and is described by “Space changes it, 1 Allow, 2 Ask, 3
+“changed from” the old one – “Allow, changed from Ask” – then, with `usage`, how it's been used – “Allow, 9 calls,
+last Nov 27, 2026” or “Ask, never used” – and is described by “Space changes it, 1 Allow, 2 Ask, 3
 Deny”. Every change is confirmed in a polite status message: “Coder, Slack Post in channels: Allow”, “Ask first
 applied”, “Changes undone”, “Saved 2 changes”. Presets are a `radiogroup` labelled “Presets”. The summary is a
 section headed “Changes” or “No changes”; Reset and Save are `aria-disabled` while nothing has changed.
@@ -73,12 +77,15 @@ section headed “Changes” or “No changes”; Reset and Save are `aria-disab
 - Mark `risk` honestly – “risky” for anything others see, “destructive” for anything hard to undo.
 - Give presets short names and a one-line `description`; it's the preset's tooltip.
 - Use `description` on the element to say when changes take effect (“Runs pick this up at their next step”).
+- Fill `usage` over a stated window and say which in `description` (“Use over the last 30 days”); it's keyed like
+  `value`, agent → `"tool/scope"` → `{ calls, last }`, with `last` in epoch ms.
 
 ## Do
 
 - Keep `saved` in step with what your server stored, so the summary shows only real changes.
 - Handle `tc-save` and store the value; call `preventDefault()` if the save fails, so the changes stay listed.
 - Set `levels` on a scope when only some choices make sense, rather than explaining it in the label.
+- Leave a scope out of `usage` when it hasn't been called; it reads “Unused”.
 
 ## Don't
 
@@ -86,6 +93,7 @@ section headed “Changes” or “No changes”; Reset and Save are `aria-disab
   and the cells further right are easy to miss.
 - Don't use it to grant one-off permissions mid-run; people expect those inline, at the moment of asking.
 - Don't hide the summary – it's how people check what a preset changed before saving.
+- Don't use it to watch a run – live calls, failures and replays belong in `trace-waterfall` or `tool-call-card`.
 
 ## Example
 
@@ -109,6 +117,7 @@ section headed “Changes” or “No changes”; Reset and Save are `aria-disab
     },
   ];
   perms.value = { coder: { "github/read": "allow", "github/push": "ask" } };
+  perms.usage = { coder: { "github/read": { calls: 214, last: Date.UTC(2026, 10, 28) } } };
   perms.addEventListener("tc-save", (e) => fetch("/api/permissions", { method: "PUT", body: JSON.stringify(e.detail.value) }));
 </script>
 ```

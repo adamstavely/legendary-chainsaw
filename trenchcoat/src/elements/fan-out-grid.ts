@@ -8,13 +8,17 @@ import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { dollars, duration as took } from "./internal/format";
 import { FocusRescueController, OnScreenController } from "./internal/controllers";
+import { feedKey, findingsFeed, newFindings, newestFirst, outcome, motionCss, placeTip, reportCss, tipCss } from "./internal/fan-out-report";
+import { ListMotionController } from "./internal/list-motion";
 
 /*
  * <tc-fan-out-grid> – the Lit port of src/components/fan-out-grid.tsx: one agent hands a big job to many workers, and
  * every task is a cell on a grid. Cells are tinted by state (queued, running with a sweeping shine, retrying, done,
  * failed); done, cost and the time left are counted on top; the counts under the card double as a filter. Point at a
  * cell (or move with the arrow keys) for a small window with the task's details – click or Enter keeps it open.
- * Failed tasks can be sent again with "Retry failed" (shown when `onRetry` is set). Standard puts the header on the
+ * Failed tasks can be sent again with "Retry failed" (shown when `onRetry` is set). Once the job ends with tasks that
+ * didn't finish, it says so – "34 of 40 finished · 6 didn't" – with them grouped by reason, each failed one with a Retry.
+ * `findings` adds a feed of what the workers found, by severity, scoped to the kept task. Standard puts the header on the
  * tray above the card; Clean drops the tray: one white card, the header its first row, the grid and the counts as a
  * quiet line under it.
  *
@@ -24,7 +28,7 @@ import { FocusRescueController, OnScreenController } from "./internal/controller
  * it connects and ticks every second while tasks run and it's on screen.
  */
 
-export type FanoutStatus = "queued" | "running" | "retrying" | "done" | "failed";
+export type FanoutStatus = "queued" | "running" | "retrying" | "done" | "failed" | "skipped";
 
 export type FanoutTask = {
   id: string;
@@ -43,16 +47,35 @@ export type FanoutTask = {
   result?: string;
   /** What went wrong – shown in the window of a failed or retrying task */
   error?: string;
+  /** Why it didn't finish, in a few words – failed and skipped tasks are grouped by it once the job ends (default: `error`) */
+  reason?: string;
+};
+
+export type FanoutSeverity = "info" | "low" | "medium" | "high" | "critical";
+export type FanoutFinding = {
+  id: string;
+  /** The id of the task that found it */
+  task?: string;
+  severity: FanoutSeverity;
+  /** What's wrong, in a line */
+  title: string;
+  /** More about it, shown when it's opened */
+  detail?: string;
+  /** When it was found, on the tasks' clock */
+  at?: number;
+  /** Where it is, such as a file and line */
+  location?: string;
 };
 
 export type FanoutSelectedChange = { selected: string | null };
 export type FanoutFilterChange = { filter: FanoutStatus | null };
 export type FanoutSelect = { task: FanoutTask | null };
+export type FanoutOpenFindingChange = { openFinding: string | null; finding: FanoutFinding | null };
 
-const ORDER: FanoutStatus[] = ["done", "running", "retrying", "failed", "queued"];
+const ORDER: FanoutStatus[] = ["done", "running", "retrying", "failed", "skipped", "queued"];
 /** The states the line under the grid counts – queued is simply what's left */
-const SHOWN: FanoutStatus[] = ["done", "running", "retrying", "failed"];
-const LABEL: Record<FanoutStatus, string> = { queued: "Queued", running: "Running", retrying: "Retrying", done: "Done", failed: "Failed" };
+const SHOWN: FanoutStatus[] = ["done", "running", "retrying", "failed", "skipped"];
+const LABEL: Record<FanoutStatus, string> = { queued: "Queued", running: "Running", retrying: "Retrying", done: "Done", failed: "Failed", skipped: "Skipped" };
 const SEC = 1000;
 
 /* The header's default icon: one job fanning out to many workers (drawn for Trenchcoat) */
@@ -68,6 +91,7 @@ let instances = 0;
  * @fires tc-selected-change - The task kept open changes ({ selected: string | null }); cancelable
  * @fires tc-filter-change - The state filter changes ({ filter: FanoutStatus | null }); cancelable
  * @fires tc-select - A task was picked with a click or Enter, or let go ({ task: FanoutTask | null })
+ * @fires tc-open-finding-change - A finding was opened or closed ({ openFinding, finding }: FanoutOpenFindingChange); cancelable
  */
 export class TcFanOutGrid extends TcElement {
   static override ui = "fog";
@@ -99,10 +123,19 @@ export class TcFanOutGrid extends TcElement {
   @property() accessor heading = "Fan-out";
   /** The header's icon (cloned); unset shows the default */
   @property({ attribute: false }) accessor icon: Element | undefined = undefined;
+  /** What the workers found, any order (newest first by `at`) – a feed under the grid, scoped to the kept task */
+  @property({ attribute: false }) accessor findings: FanoutFinding[] = [];
+  /** The open finding's id (null: none). Changed by the user unless a tc-open-finding-change listener calls
+   *  preventDefault() */
+  @property({ attribute: false }) accessor openFinding: string | null = null;
 
   @state() private accessor hover: number | null = null;
   @state() private accessor active: number | null = null;
-  @state() private accessor retrying = false;
+  @state() private accessor busy: string[] = [];
+  @state() private accessor collapsed: string[] = [];
+  @state() private accessor feedAt: string | null = null;
+  @state() private accessor announce = "";
+  private seen: Set<string> | null = null;
   @state() private accessor retryFailed = false;
   @state() private accessor tick: number | null = null;
 
@@ -127,6 +160,7 @@ export class TcFanOutGrid extends TcElement {
     super();
     // Retry goes away once nothing has failed – focus moves to the grid instead of <body> (WCAG 2.4.3)
     new FocusRescueController(this, () => this.grid);
+    new ListMotionController(this, () => this.querySelector(".ui-fog__feed"), { exits: false });
   }
 
   private get grid() {
@@ -184,24 +218,44 @@ export class TcFanOutGrid extends TcElement {
     });
     if (i >= 0) this.pick(i);
   };
-  private async retry() {
-    if (!this.onRetry || this.retrying) return;
+  // Every failed task, or one; a promise marks them retrying until it settles
+  private retry = async (ids = this.tasks.filter((t) => t.status === "failed").map((t) => t.id)) => {
+    if (!this.onRetry || this.busy.length) return;
     this.retryFailed = false;
     let result: void | Promise<unknown>;
     try {
-      result = this.onRetry(this.tasks.filter((t) => t.status === "failed").map((t) => t.id));
+      result = this.onRetry(ids);
     } catch {
       this.retryFailed = true;
       return;
     }
     if (!result || typeof (result as Promise<unknown>).then !== "function") return;
-    this.retrying = true;
+    this.busy = ids;
     try {
       await result;
     } catch {
       if (this.isConnected) this.retryFailed = true;
     }
-    if (this.isConnected) this.retrying = false;
+    if (this.isConnected) this.busy = [];
+  };
+  private openOne = (f: FanoutFinding) => {
+    this.feedAt = f.id;
+    const openFinding = this.openFinding === f.id ? null : f.id;
+    if (this.emit<FanoutOpenFindingChange>("tc-open-finding-change", { openFinding, finding: openFinding ? f : null }, { cancelable: true })) this.openFinding = openFinding;
+  };
+  private onFeedKey = (e: KeyboardEvent) => {
+    const id = (e.target as HTMLElement).closest<HTMLElement>(".ui-fog__finding")?.dataset.finding;
+    const ids = this.feed().map((f) => f.id);
+    const to = id === undefined ? null : feedKey(e, ids, ids.indexOf(id));
+    if (to === null || (to === "close" && !this.openFinding)) return;
+    e.preventDefault();
+    if (to === "close") return this.openOne(this.findings.find((f) => f.id === this.openFinding)!);
+    this.feedAt = to;
+    this.updateComplete.then(() => this.querySelector<HTMLElement>(`[data-finding="${CSS.escape(to)}"]`)?.focus());
+  };
+  private feed() {
+    const all = newestFirst(this.findings);
+    return this.selected && all.some((f) => f.task === this.selected) ? all.filter((f) => f.task === this.selected) : all;
   }
 
   /* ---------- Keyboard: arrows walk the grid, Enter keeps the window, Escape lets go ---------- */
@@ -253,7 +307,7 @@ export class TcFanOutGrid extends TcElement {
     const count = Object.fromEntries(ORDER.map((s) => [s, 0])) as Record<FanoutStatus, number>;
     for (const t of tasks) count[t.status]++;
     const total = tasks.length;
-    const settled = count.done + count.failed;
+    const settled = count.done + count.failed + count.skipped;
     const cost = tasks.reduce((sum, t) => sum + (t.cost ?? 0), 0);
     const finished = total > 0 && settled === total;
     const durations = tasks.filter((t) => t.status === "done" && t.start !== undefined && t.end !== undefined).map((t) => t.end! - t.start!);
@@ -267,6 +321,11 @@ export class TcFanOutGrid extends TcElement {
 
   protected override willUpdate(changed: PropertyValues) {
     super.willUpdate(changed);
+    // New findings are announced politely – never the first set
+    if (changed.has("findings")) {
+      if (this.seen) this.announce = newFindings(this.findings.filter((f) => !this.seen!.has(f.id))) || this.announce;
+      this.seen = new Set(this.findings.map((f) => f.id));
+    }
     this.toggleAttribute("data-offscreen", !this.screen.onScreen);
   }
 
@@ -305,24 +364,7 @@ export class TcFanOutGrid extends TcElement {
     this.ro?.disconnect();
     this.ro = undefined;
     if (!tip || !panel || !cell) return;
-    const place = () => {
-      const p = panel.getBoundingClientRect();
-      const scale = panel.offsetWidth ? p.width / panel.offsetWidth : 1;
-      const c = cell.getBoundingClientRect();
-      const cx = (c.left + c.width / 2 - p.left) / scale;
-      const top = (c.top - p.top) / scale;
-      const bottom = (c.bottom - p.top) / scale;
-      const w = tip.offsetWidth;
-      const h = tip.offsetHeight;
-      // Above the cell; below it only when there's no room above
-      const below = top - h - 10 < 4;
-      const x = Math.max(8, Math.min(cx - w / 2, panel.offsetWidth - w - 8));
-      tip.style.left = `${x}px`;
-      tip.style.top = `${below ? bottom + 10 : top - h - 10}px`;
-      tip.style.setProperty("--x", `${cx - x}px`);
-      tip.dataset.side = below ? "below" : "above";
-    };
-    place();
+    const place = placeTip(panel, tip, cell);
     if (typeof ResizeObserver === "function") {
       this.ro = new ResizeObserver(place);
       this.ro.observe(tip);
@@ -368,7 +410,8 @@ export class TcFanOutGrid extends TcElement {
 
     /* What a screen reader hears: the run in steps of ten percent, then the result (WCAG 4.1.3) */
     const step = total ? Math.floor((settled / total) * 10) : 0;
-    const said = finished ? `Finished: ${count.done} done, ${count.failed} failed, ${formatCost(cost)}.` : `${step * 10}% of ${total} tasks done.`;
+    const retrying = this.busy.length > 0;
+    const said = finished ? `Finished: ${count.done} done, ${count.failed} failed, ${count.skipped ? `${count.skipped} skipped, ` : ""}${formatCost(cost)}.` : `${step * 10}% of ${total} tasks done.`;
 
     // The states – each one a filter – and, while some failed, Retry: on the tray under the card (Standard), or as a
     // quiet line inside the panel, under the grid (Clean)
@@ -390,11 +433,11 @@ export class TcFanOutGrid extends TcElement {
         ? html`<button
             type="button"
             class="ui-fog__retry"
-            aria-disabled=${ifDefined(this.retrying ? "true" : undefined)}
-            aria-busy=${ifDefined(this.retrying ? "true" : undefined)}
+            aria-disabled=${ifDefined(retrying ? "true" : undefined)}
+            aria-busy=${ifDefined(retrying ? "true" : undefined)}
             ?data-error=${this.retryFailed}
             @click=${() => void this.retry()}
-          >${retryIcon}${this.retrying ? "Retrying…" : this.retryFailed ? "Couldn't retry – try again" : "Retry failed"}</button>`
+          >${retryIcon}${retrying ? "Retrying…" : this.retryFailed ? "Couldn't retry – try again" : "Retry failed"}</button>`
         : nothing}
       ${this.retryFailed ? html`<span class="ui-fog__sr" role="alert">Couldn't retry the failed tasks.</span>` : nothing}
     </div>`;
@@ -475,12 +518,15 @@ export class TcFanOutGrid extends TcElement {
         </div>
 
         ${look === "clean" ? foot : nothing}
+        ${finished ? outcome({ uid: this.uid, tasks, done: count.done, collapsed: this.collapsed, toggle: (k) => (this.collapsed = this.collapsed.includes(k) ? this.collapsed.filter((c) => c !== k) : [...this.collapsed, k]), busy: this.busy, retry: this.onRetry && this.retry }) : nothing}
+        ${findingsFeed({ uid: this.uid, all: this.findings, shown: this.feed(), tasks, open: this.openFinding, active: this.feedAt, now, scope: this.feed().length < this.findings.length ? { label: tasks.find((t) => t.id === pinned)?.label ?? String(pinned), clear: () => this.setSelected(null) } : undefined, toggle: this.openOne, onKey: this.onFeedKey })}
         ${tip}
       </div>
 
       ${look === "standard" ? foot : nothing}
 
       <div class="ui-fog__sr" aria-live="polite" aria-atomic="true" data-step=${step}>${said}</div>
+      <span class="ui-fog__sr" role="status">${this.announce}</span>
     `;
   }
 
@@ -602,22 +648,7 @@ export class TcFanOutGrid extends TcElement {
 :where([data-look="clean"], [data-look="clean"] *).ui-fog__cell[data-pinned] { box-shadow: inset 0 0 0 1px var(--tc-fan-out-grid-status-ink), 0 0 0 2px var(--tc-focus-ring); }
 :where([data-look="standard"], [data-look="standard"] *).ui-fog__cell[data-dim] { opacity: 0.2; }
 :where([data-look="clean"], [data-look="clean"] *).ui-fog__cell[data-dim] { opacity: 0.18; }
-/* ----- The window over a cell: can be hovered, closes with Escape ----- */
-.ui-fog__tip { position: absolute; top: 0; left: 0; z-index: 5; display: grid; gap: var(--tc-space-1); width: max-content; border-radius: var(--tc-menu-radius); background: var(--tc-menu-bg); box-shadow: var(--tc-menu-shadow); transform-origin: var(--x, 50%) bottom; animation: ui-fog-tip var(--tc-duration-fast) var(--tc-ease-move) both; }
-:where([data-look="standard"], [data-look="standard"] *).ui-fog__tip { max-width: min(290px, calc(100% - 16px)); padding: var(--tc-space-2-5) var(--tc-space-3-5) var(--tc-space-3); }
-:where([data-look="clean"], [data-look="clean"] *).ui-fog__tip { max-width: min(280px, calc(100% - 16px)); padding: var(--tc-space-2) var(--tc-space-3) var(--tc-space-2-5); }
-.ui-fog__tip[data-side="below"] { transform-origin: var(--x, 50%) top; }
-.ui-fog__tip-head { display: flex; align-items: center; gap: var(--tc-space-2); min-width: 0; }
-.ui-fog__tip-label { min-width: 0; overflow: hidden; font-weight: var(--tc-font-weight-strong); color: var(--tc-text-primary); white-space: nowrap; text-overflow: ellipsis; }
-.ui-fog__pill { flex: none; height: var(--tc-pill-h); margin-left: auto; padding: 0 var(--tc-pill-px); border-radius: var(--tc-pill-radius); background: var(--tc-fan-out-grid-status-bg); font-size: var(--tc-pill-font-size); font-weight: var(--tc-pill-font-weight); line-height: var(--tc-pill-h); color: var(--tc-fan-out-grid-status-ink); }
-.ui-fog__tip-meta { color: var(--tc-text-muted); font-variant-numeric: tabular-nums; }
-:where([data-look="standard"], [data-look="standard"] *).ui-fog__tip-meta { font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); }
-:where([data-look="clean"], [data-look="clean"] *).ui-fog__tip-meta { font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); }
-:where([data-look="standard"], [data-look="standard"] *) :is(.ui-fog__tip-result, .ui-fog__tip-error) { font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-normal); }
-:where([data-look="clean"], [data-look="clean"] *) :is(.ui-fog__tip-result, .ui-fog__tip-error) { font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); }
-:where([data-look="standard"], [data-look="standard"] *).ui-fog__tip-result { color: var(--tc-text-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-fog__tip-result { color: var(--tc-text-secondary); }
-.ui-fog__tip-error { color: var(--tc-status-danger-fg); }
+${tipCss}
 /* ----- Narrow: smaller cells, the numbers on a line of their own ----- */
 @container ui-fog (max-width: 520px) {
   /* Set on the card – a container query can't style the container itself */
@@ -635,16 +666,8 @@ export class TcFanOutGrid extends TcElement {
   .ui-fog__foot { flex-wrap: wrap; }
   .ui-fog__retry { margin-left: 0; }
 }
-@keyframes ui-fog-cell-in { from { opacity: 0; transform: scale(0.6); } }
-@keyframes ui-fog-pop { 0% { transform: scale(0.7); } 55% { transform: scale(1.18); } 100% { transform: scale(1); } }
-@keyframes ui-fog-cell-sweep { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
-@keyframes ui-fog-breathe { from { opacity: 0.55; } to { opacity: 1; } }
-@keyframes ui-fog-tip { from { opacity: 0; transform: translateY(3px) scale(0.97); } }
-@keyframes ui-fog-in { from { opacity: 0; transform: translateY(2px); } }
-@media (prefers-reduced-motion: reduce) {
-  [data-ui="fog"] *, [data-ui="fog"] *::before, [data-ui="fog"] *::after { animation: none !important; transition: none !important; }
-}
-`;
+${reportCss}
+${motionCss}`;
 }
 
 if (!customElements.get("tc-fan-out-grid")) customElements.define("tc-fan-out-grid", TcFanOutGrid);

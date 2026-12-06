@@ -47,16 +47,6 @@
     "events": []
   },
   {
-    "tag": "tc-agent-findings",
-    "name": "AgentFindings",
-    "description": "A group of agents checking something: one row per agent, beside a feed of what they've found.",
-    "events": [
-      "tc-selected-change",
-      "tc-agent-filter-change",
-      "tc-severity-filter-change"
-    ]
-  },
-  {
     "tag": "tc-agent-fleet",
     "name": "AgentFleet",
     "description": "Several top-level agents side by side – each card sums up its sub-agents; a click opens its tree beside it.",
@@ -64,26 +54,6 @@
       "tc-open-change",
       "tc-answer",
       "tc-resolve"
-    ]
-  },
-  {
-    "tag": "tc-agent-graph",
-    "name": "AgentGraph",
-    "description": "Agents and the tools they use, drawn as a living network with pulses along the links.",
-    "events": [
-      "tc-selected-change",
-      "tc-select",
-      "tc-paused-change"
-    ]
-  },
-  {
-    "tag": "tc-agent-handoff",
-    "name": "AgentHandoff",
-    "description": "A task passed along a chain of agents, with what carried over and what got lost at each handoff.",
-    "events": [
-      "tc-selected-change",
-      "tc-item-selected-change",
-      "tc-log-expanded-change"
     ]
   },
   {
@@ -145,19 +115,9 @@
       "tc-steps-change",
       "tc-run",
       "tc-retry",
-      "tc-cancel"
-    ]
-  },
-  {
-    "tag": "tc-agent-queue",
-    "name": "AgentQueue",
-    "description": "The work waiting for your agents, and how fast it moves: the queue, the workers, Done and Failed, and a depth chart.",
-    "events": [
-      "tc-paused-change",
-      "tc-concurrency-change",
-      "tc-open-change",
-      "tc-promote",
-      "tc-cancel"
+      "tc-cancel",
+      "tc-decision",
+      "tc-collapsed-change"
     ]
   },
   {
@@ -165,14 +125,6 @@
     "name": "AgentScene",
     "description": "The assistant in a small scene, for all clear, working and offline.",
     "events": []
-  },
-  {
-    "tag": "tc-agent-sequence",
-    "name": "AgentSequence",
-    "description": "One agent run as a sequence diagram: a lifeline per participant and each message an arrow between them.",
-    "events": [
-      "tc-open-change"
-    ]
   },
   {
     "tag": "tc-agent-steering",
@@ -198,15 +150,6 @@
     "name": "AgentTeam",
     "description": "A prompt builds a team of three agents, who pop in with their roles and tools.",
     "events": []
-  },
-  {
-    "tag": "tc-agent-trail",
-    "name": "AgentTrail",
-    "description": "The steps an agent works through as one quiet trail: done, the one it's on with its sub-steps, one waiting for a person, and what's next.",
-    "events": [
-      "tc-decision",
-      "tc-collapsed-change"
-    ]
   },
   {
     "tag": "tc-agent-tree",
@@ -373,7 +316,11 @@
       "tc-expire",
       "tc-edit",
       "tc-details-change",
-      "tc-evidence-select"
+      "tc-evidence-select",
+      "tc-scope-change",
+      "tc-revoke",
+      "tc-grant-expire",
+      "tc-requests-change"
     ]
   },
   {
@@ -382,16 +329,6 @@
     "description": "Several people signing off in order, with who's next, who's overdue, and Approve, Decline and Delegate for the person it's waiting on.",
     "events": [
       "tc-steps-change"
-    ]
-  },
-  {
-    "tag": "tc-approval-gates",
-    "name": "ApprovalGates",
-    "description": "The approval requests of an agent run as a stack of cards – decide the top one, and it drops into the decided list.",
-    "events": [
-      "tc-decide",
-      "tc-gates-change",
-      "tc-expanded-change"
     ]
   },
   {
@@ -1046,16 +983,6 @@
     ]
   },
   {
-    "tag": "tc-context-map",
-    "name": "ContextMap",
-    "description": "What fills an agent's context window, as a treemap.",
-    "events": [
-      "tc-agent-change",
-      "tc-view-change",
-      "tc-select"
-    ]
-  },
-  {
     "tag": "tc-context-tray",
     "name": "ContextTray",
     "description": "What the model can see, as chips with their token weight: remove (undoable), pin, and the total against the window.",
@@ -1113,16 +1040,6 @@
       "tc-review",
       "tc-supersede",
       "tc-dismiss"
-    ]
-  },
-  {
-    "tag": "tc-cost-waterfall",
-    "name": "CostWaterfall",
-    "description": "Where the money and tokens of one agent run went, as a waterfall of its steps stepping up to the total.",
-    "events": [
-      "tc-measure-change",
-      "tc-order-change",
-      "tc-open-change"
     ]
   },
   {
@@ -1223,23 +1140,6 @@
     ]
   },
   {
-    "tag": "tc-decision-tree",
-    "name": "DecisionTree",
-    "description": "An agent's open decision drawn as a tree of options and consequences – pick a path or write your own instruction.",
-    "events": [
-      "tc-decision-change"
-    ]
-  },
-  {
-    "tag": "tc-delegate-board",
-    "name": "DelegateBoard",
-    "description": "Hand work to agents by dragging it onto them – or by click and keyboard.",
-    "events": [
-      "tc-assign",
-      "tc-mode-change"
-    ]
-  },
-  {
     "tag": "tc-deploy-channels",
     "name": "DeployChannels",
     "description": "Where an agent can be reached – one row per channel with its status in words, the version it serves, last week's traffic and Set up, Configure, Pause or Resume.",
@@ -1255,15 +1155,6 @@
     "events": [
       "tc-edit-change",
       "tc-decisions-change"
-    ]
-  },
-  {
-    "tag": "tc-diff-timeline",
-    "name": "DiffTimeline",
-    "description": "What a coding agent changed in a pull request, edit by edit over time, with a replay scrubber.",
-    "events": [
-      "tc-selected-change",
-      "tc-time-change"
     ]
   },
   {
@@ -1574,7 +1465,8 @@
     "events": [
       "tc-selected-change",
       "tc-filter-change",
-      "tc-select"
+      "tc-select",
+      "tc-open-finding-change"
     ]
   },
   {
@@ -1988,15 +1880,6 @@
     ]
   },
   {
-    "tag": "tc-judge-bracket",
-    "name": "JudgeBracket",
-    "description": "An LLM judge picking the best of several attempts as a single-elimination bracket – rounds of matches that fill as",
-    "events": [
-      "tc-match-change",
-      "tc-accept"
-    ]
-  },
-  {
     "tag": "tc-judge-sampling",
     "name": "JudgeSampling",
     "description": "How much of an agent's traffic an LLM judge reads, and what it costs – a sampling rate per segment, rules that",
@@ -2150,17 +2033,6 @@
       "tc-connect",
       "tc-disconnect",
       "tc-test"
-    ]
-  },
-  {
-    "tag": "tc-memory-graph",
-    "name": "MemoryGraph",
-    "description": "What an agent remembers and the tools it can reach, around it – each memory with where it came from, each tool with",
-    "events": [
-      "tc-memories-change",
-      "tc-tools-change",
-      "tc-selected-change",
-      "tc-action"
     ]
   },
   {
@@ -2472,28 +2344,6 @@
     ]
   },
   {
-    "tag": "tc-partial-results",
-    "name": "PartialResults",
-    "description": "A bulk run that partly finished: what finished, what didn't and why, and a way to retry the rest.",
-    "events": [
-      "tc-collapsed-change",
-      "tc-retry",
-      "tc-continue",
-      "tc-export"
-    ]
-  },
-  {
-    "tag": "tc-permission-request",
-    "name": "PermissionRequest",
-    "description": "An agent asks for one specific right: what will happen, for how long, Allow or Deny – then one line with a countdown.",
-    "events": [
-      "tc-decision-change",
-      "tc-scope-change",
-      "tc-expire",
-      "tc-emergency-request"
-    ]
-  },
-  {
     "tag": "tc-person-hovercard",
     "name": "PersonHovercard",
     "description": "The profile card behind a name: picture, pronouns, title and team, status, local time, manager, Email, Message,",
@@ -2523,12 +2373,6 @@
       "tc-mark-click",
       "tc-export"
     ]
-  },
-  {
-    "tag": "tc-plan-vs-actual",
-    "name": "PlanVsActual",
-    "description": "An agent's plan against what really happens, as a live Gantt chart. Clean look only.",
-    "events": []
   },
   {
     "tag": "tc-playbook-canvas",
@@ -3037,17 +2881,6 @@
     ]
   },
   {
-    "tag": "tc-revision-loop",
-    "name": "RevisionLoop",
-    "description": "An agent improving its own work against a stated bar, round by round, with a visible end.",
-    "events": [
-      "tc-expanded-change",
-      "tc-stop",
-      "tc-accept",
-      "tc-extend"
-    ]
-  },
-  {
     "tag": "tc-ridgeline-chart",
     "name": "RidgelineChart",
     "description": "How values spread in several groups, as overlapping density ridges with a tick at each median, the highest median",
@@ -3085,14 +2918,6 @@
     "events": [
       "tc-roles-change",
       "tc-roles-save"
-    ]
-  },
-  {
-    "tag": "tc-root-cause-tree",
-    "name": "RootCauseTree",
-    "description": "A fault tree of what an agent suspects caused a failure – hypotheses ruled out one by one, and the way from the",
-    "events": [
-      "tc-selected-change"
     ]
   },
   {
@@ -3259,15 +3084,6 @@
       "tc-paused-change",
       "tc-edit",
       "tc-run-open"
-    ]
-  },
-  {
-    "tag": "tc-scheduled-runs",
-    "name": "ScheduledRuns",
-    "description": "Agent tasks placed into a week's sessions under usage limits.",
-    "events": [
-      "tc-placements-change",
-      "tc-mode-change"
     ]
   },
   {
@@ -3872,16 +3688,6 @@
     ]
   },
   {
-    "tag": "tc-tool-access-map",
-    "name": "ToolAccessMap",
-    "description": "One agent in the middle and every tool it can reach around it – used, failed, running, unused or off limits – with",
-    "events": [
-      "tc-selected-change",
-      "tc-agent-id-change",
-      "tc-replay"
-    ]
-  },
-  {
     "tag": "tc-tool-call-card",
     "name": "ToolCallCard",
     "description": "One tool call of an AI agent: name, summary, status with a live timer, arguments and result.",
@@ -4008,6 +3814,16 @@
     "description": "Where an answer's uncertainty comes from: the mix of kinds with their shares and meanings and a reading of what to",
     "events": [
       "tc-hidden-change"
+    ]
+  },
+  {
+    "tag": "tc-unread-divider",
+    "name": "UnreadDivider",
+    "description": "Marks where the unread messages begin in a conversation – the \"New\" line – brings it into view on arrival, and",
+    "events": [
+      "tc-seen",
+      "tc-jump",
+      "tc-mark-read"
     ]
   },
   {

@@ -1,7 +1,7 @@
 ---
 pattern: grid
 status: new
-related: agent-queue, progress-tracker, coverage-matrix, facet-sidebar, data-table
+related: progress-tracker, coverage-matrix, facet-sidebar, data-table
 ---
 
 ## Overview
@@ -19,7 +19,6 @@ it.
 
 ## When not to use
 
-- Work an agent is doing, with its own states and approvals – use `agent-queue`.
 - A checklist of steps toward one goal – use `progress-tracker`.
 - Items checked against many criteria – use `coverage-matrix`.
 - Many items with many columns to sort – use `data-table`.

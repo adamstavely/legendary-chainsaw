@@ -4,7 +4,7 @@
 
 # Test Run Result
 
-**Agents** · New
+**Workspace & sessions** · New
 
 A test run that shows only what failed – counts in words over a bar, each failure opening to its message, expected against received, the stack trimmed to the project's own frames and a link to the file and line, passed tests folded into one line, and Re-run failed
 

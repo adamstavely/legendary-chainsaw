@@ -1,7 +1,7 @@
 ---
 pattern: none
 status: stable
-related: agent-graph, trace-waterfall, agent-plan, approval-card
+related: trace-waterfall, agent-plan, approval-card
 ---
 
 ## Overview
@@ -23,7 +23,6 @@ run that passes from an agent to a person for approval and on to a tool reads in
 
 ## When not to use
 
-- Who calls which tool, as a network – use `agent-graph`.
 - The spans of a single run, measured to the millisecond – use `trace-waterfall`.
 - One agent's plan, step by step – use `agent-plan`.
 - One decision that needs full context and a written reason – use `approval-card`.

@@ -530,11 +530,11 @@ status message.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.2 ms** | the gallery demo's data, 259 DOM nodes – to layout, median of 7 |
+| First render | **2.1 ms** | the gallery demo's data, 259 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | one item of groups replaced |
-| First on the page | 21 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.4 ms | groups: first render, 259 nodes; update 0.3 ms |
-| 1,000 items | 3.4 ms | groups: first render, 259 nodes; update 0.4 ms |
+| First on the page | 11 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.0 ms | groups: first render, 259 nodes; update 0.2 ms |
+| 1,000 items | 2.1 ms | groups: first render, 259 nodes; update 0.3 ms |
 
 What it renders doesn't grow with groups (tested to 1,000 items).
 

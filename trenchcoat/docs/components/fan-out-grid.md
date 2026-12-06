@@ -9,7 +9,7 @@
 One agent hands a big job to many workers – every task a cell on a live grid that fills in as they get through it, with retries, failures, cost and the time left, and the details of any task on hover
 
 - **Element:** `<tc-fan-out-grid>`
-- **Size:** 12.6 KB gzip · 43.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 16.4 KB gzip · 56.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -31,6 +31,9 @@ One agent hands a big job to many workers, and every task is a cell on a grid th
 it. Cells are tinted by state – queued, running with a sweeping shine, retrying, done, failed – and the bar on top
 counts what is done, what it cost and the time left. Pointing at a cell, or moving to it with the arrow keys, shows
 the task's details; the counts under the grid filter it to one state, and failed tasks can be sent again together.
+Once the job ends with tasks that didn't finish, it says so in words – "34 of 40 finished · 6 didn't" – and lists the
+failed and skipped tasks grouped by reason, biggest group first, each failed one with its own Retry. With `findings`, a
+feed under the grid shows what the workers found along the way, newest first, with severity in words and a mark.
 People see the shape of a large run at once and can still find the one task that went wrong.
 
 ### When to use
@@ -38,13 +41,12 @@ People see the shape of a large run at once and can still find the one task that
 - Batch jobs an agent splits into dozens to thousands of similar tasks: enriching leads, tagging documents,
   checking pages.
 - Showing progress, failures and cost of a run while it goes on, and what to retry when it ends.
+- A bulk run that partly finished: what can be used now, and why the rest didn't finish.
+- Several workers checking something – a document, a dataset, a change – with what they find as it arrives.
 
 ### When not to use
 
-- A queue of different jobs waiting for an agent – use [Agent Queue](agent-queue.md).
 - A few attempts at the same task, compared side by side – use [Parallel Attempts](parallel-attempts.md).
-- A handful of dependent steps with planned times – use [Plan vs Actual](plan-vs-actual.md).
-- Assigning work between agents and people – use [Delegate Board](delegate-board.md).
 
 ## Anatomy
 
@@ -56,12 +58,15 @@ People see the shape of a large run at once and can still find the one task that
 4. **Details** `.ui-fog__tip` – the task's label and state, worker, time, cost, attempts, and its result or error
 5. **Counts** `.ui-fog__legend` – done, running, retrying and failed; each one filters the grid
 6. **Retry failed** `.ui-fog__retry` – sends the failed tasks again, while some have failed
+7. **Outcome** `.ui-fog__outcome` – once the job has ended with tasks that didn't finish: the `.ui-fog__headline`, then
+8. **Findings** `.ui-fog__findings` – `.ui-fog__totals` by severity, and the `.ui-fog__feed` of `.ui-fog__finding`s,
 
 ## Looks
 
 Standard puts the header on the gray tray above the grid's white card, with the counts and Retry on the tray under it.
 Clean has no tray: one white card, the header as its first row, then the grid with the counts as a quiet line under
-it. The cells, states and keys are the same in both.
+it. The cells, states and keys are the same in both. The outcome and the findings sit in the card under the grid –
+in Standard each behind a hairline. Skipped tasks are faint cells with a dash.
 
 ## Usage
 
@@ -77,23 +82,27 @@ it. The cells, states and keys are the same in both.
   const grid = document.querySelector("#job");
   grid.tasks = [
     { id: "t1", label: "northwind.io", status: "done", start: 0, end: 4200, cost: 0.012, result: "Found 3 contacts" },
-    { id: "t2", label: "acme.dev", status: "failed", start: 0, end: 3100, error: "Site blocked the crawler" },
+    { id: "t2", label: "acme.dev", status: "failed", start: 0, end: 3100, error: "403 from the homepage", reason: "Site blocked the crawler" },
     { id: "t3", label: "globex.com", status: "running", start: 3100, worker: "Researcher 2" },
   ];
+  grid.findings = [{ id: "f1", task: "t1", severity: "high", title: "Contact email bounces", at: 4200 }];
   grid.elapsed = 5000;
   grid.onRetry = (ids) => console.log("retry", ids);
   grid.addEventListener("tc-select", (e) => console.log(e.detail.task));
+  grid.addEventListener("tc-open-finding-change", (e) => console.log(e.detail.finding));
 </script>
 ```
 
 ### React / Next.js
 
 ```tsx
-import { FanoutGrid, type FanoutTask } from "@adamstavely/trenchcoat/react";
+import { FanoutGrid, type FanoutFinding, type FanoutTask } from "@adamstavely/trenchcoat/react";
 import "@adamstavely/trenchcoat/tokens.css";
 
-export function Enrichment({ tasks, elapsed, retry }: { tasks: FanoutTask[]; elapsed: number; retry: (ids: string[]) => Promise<void> }) {
-  return <FanoutGrid title="Lead enrichment" job={`Enrich ${tasks.length} leads`} tasks={tasks} elapsed={elapsed} workers={8} onRetry={retry} />;
+type Props = { tasks: FanoutTask[]; findings: FanoutFinding[]; elapsed: number; retry: (ids: string[]) => Promise<void> };
+
+export function Enrichment({ tasks, findings, elapsed, retry }: Props) {
+  return <FanoutGrid title="Lead enrichment" job={`Enrich ${tasks.length} leads`} tasks={tasks} findings={findings} elapsed={elapsed} workers={8} onRetry={retry} />;
 }
 ```
 
@@ -180,6 +189,8 @@ export class FanOutGridExample {
 | `formatCost` | – | `(amount: number) => string` | `dollars` | Formats every cost – defaults to dollars, e.g. "$0.014" |
 | `heading` | `heading` | `string` | `"Fan-out"` | The title in the header |
 | `icon` | – | `Element \| undefined` | `undefined` | The header's icon (cloned); unset shows the default |
+| `findings` | – | `FanoutFinding[]` | `[]` | What the workers found, any order (newest first by `at`) – a feed under the grid, scoped to the kept task |
+| `openFinding` | – | `string \| null` | `null` | The open finding's id (null: none). Changed by the user unless a tc-open-finding-change listener calls preventDefault() |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
@@ -190,6 +201,7 @@ export class FanOutGridExample {
 | `tc-selected-change` | – | Yes | The task kept open changes ({ selected: string \| null }); cancelable |
 | `tc-filter-change` | – | Yes | The state filter changes ({ filter: FanoutStatus \| null }); cancelable |
 | `tc-select` | – | No | A task was picked with a click or Enter, or let go ({ task: FanoutTask \| null }) |
+| `tc-open-finding-change` | – | Yes | A finding was opened or closed ({ openFinding, finding }: FanoutOpenFindingChange); cancelable |
 
 #### Component tokens
 
@@ -200,9 +212,9 @@ export class FanOutGridExample {
 | `--tc-fan-out-grid-cell` | `12px` | both |
 | `--tc-fan-out-grid-gap` | `12px` | both |
 
-#### Design tokens it reads (89)
+#### Design tokens it reads (79)
 
-`--tc-action-secondary-bg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-default`, `--tc-border-selected`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-md`, `--tc-control-px-sm`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-shimmer`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-duration-slowest`, `--tc-ease-in-out`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fan-out-grid-status-bg`, `--tc-fan-out-grid-status-edge`, `--tc-fan-out-grid-status-fill`, `--tc-fan-out-grid-status-ink`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-menu-bg`, `--tc-menu-radius`, `--tc-menu-shadow`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-2xs`, `--tc-radius-full`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-shadow-raised`, `--tc-shimmer`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-4-5`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-info-bg`, `--tc-status-info-fg`, `--tc-status-info-solid`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-success-solid`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-status-warning-solid`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-action-secondary-bg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-default`, `--tc-border-selected`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-md`, `--tc-control-px-sm`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-shimmer`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-duration-slowest`, `--tc-ease-in-out`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fan-out-grid-status-edge`, `--tc-fan-out-grid-status-fill`, `--tc-fan-out-grid-status-ink`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-radius-2xs`, `--tc-radius-full`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-shadow-raised`, `--tc-shimmer`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-4-5`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-info-bg`, `--tc-status-info-fg`, `--tc-status-info-solid`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-success-solid`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-status-warning-solid`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
 
 ## Frameworks
 
@@ -228,6 +240,8 @@ export class FanOutGridExample {
 | `filter` | `el.filter = …;` | `<… filter={…} />` | `<tc-fan-out-grid :filter="…">` | `<tc-fan-out-grid [filter]="…">` | `<tc-fan-out-grid {filter}>` |
 | `formatCost` | `el.formatCost = …;` | `<… formatCost={…} />` | `<tc-fan-out-grid :formatCost="…">` | `<tc-fan-out-grid [formatCost]="…">` | `<tc-fan-out-grid {formatCost}>` |
 | `icon` | `el.icon = …;` | `<… icon={…} />` | `<tc-fan-out-grid :icon="…">` | `<tc-fan-out-grid [icon]="…">` | `<tc-fan-out-grid {icon}>` |
+| `findings` | `el.findings = …;` | `<… findings={…} />` | `<tc-fan-out-grid :findings="…">` | `<tc-fan-out-grid [findings]="…">` | `<tc-fan-out-grid {findings}>` |
+| `openFinding` | `el.openFinding = …;` | `<… openFinding={…} />` | `<tc-fan-out-grid :openFinding="…">` | `<tc-fan-out-grid [openFinding]="…">` | `<tc-fan-out-grid {openFinding}>` |
 
 *Also attributes: `job`, `workers`, `now`, `started-at`, `elapsed`, `heading`, `hide-icon` – see the API table.*
 
@@ -238,10 +252,11 @@ export class FanOutGridExample {
 | `tc-selected-change` | Yes | `el.addEventListener("tc-selected-change", (e) => …)` | `onSelectedChange={…}` | `@tc-selected-change="…"` | `(tc-selected-change)="…($event)"` | `el.addEventListener("tc-selected-change", …)` |
 | `tc-filter-change` | Yes | `el.addEventListener("tc-filter-change", (e) => …)` | `onFilterChange={…}` | `@tc-filter-change="…"` | `(tc-filter-change)="…($event)"` | `el.addEventListener("tc-filter-change", …)` |
 | `tc-select` | No | `el.addEventListener("tc-select", (e) => …)` | `onSelect={…}` | `@tc-select="…"` | `(tc-select)="…($event)"` | `el.addEventListener("tc-select", …)` |
+| `tc-open-finding-change` | Yes | `el.addEventListener("tc-open-finding-change", (e) => …)` | `onOpenFindingChange={…}` | `@tc-open-finding-change="…"` | `(tc-open-finding-change)="…($event)"` | `el.addEventListener("tc-open-finding-change", …)` |
 
 ### Controlled
 
-The element changes `selected` and `filter` itself unless a listener calls `preventDefault()` on `tc-selected-change` or `tc-filter-change` – then the app decides and sets it. In React, the wrapper does that for you when you pass the value.
+The element changes `selected`, `filter` and `openFinding` itself unless a listener calls `preventDefault()` on `tc-selected-change`, `tc-filter-change` or `tc-open-finding-change` – then the app decides and sets it. In React, the wrapper does that for you when you pass the value.
 
 #### HTML
 
@@ -383,8 +398,12 @@ No slots: everything it shows comes from its properties.
 | `onFilterChange` | `(filter: FanoutStatus \| null) => void` | Called with the new filter, controlled or not |
 | `title` | `string` | The title on the bar (default "Fan-out") |
 | `icon` | `React.ReactNode` | A small mark before the title, e.g. the agent's logo |
+| `findings` | `FanoutFinding[]` | What the workers found – a feed under the grid, newest first, scoped to the kept task |
+| `openFinding` | `string \| null` | The open finding's id. Controlled when defined (null: none) |
+| `defaultOpenFinding` | `string \| null` | The finding open on mount when `openFinding` isn't controlled |
+| `onOpenFindingChange` | `(id: string \| null, finding: FanoutFinding \| null) => void` | Called with the finding opened (null when closed), controlled or not |
 
-*Renamed or hidden on the wrapper: `heading`, `icon`, `selected`, `filter`, `onSelect`, `job`*
+*Renamed or hidden on the wrapper: `heading`, `icon`, `selected`, `filter`, `onSelect`, `job`, `openFinding`*
 
 ## Accessibility
 
@@ -400,6 +419,9 @@ Follows the WAI-ARIA [Listbox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/
 | Enter / Space | Keeps the task's details open, or lets them go |
 | Escape | Closes the details and lets go of the kept task; with the pointer on a cell, hides its details |
 
+The findings are one tab stop: ↑ ↓ move between them, Home / End go to the ends, Enter or Space opens or closes one, and
+Escape closes it. The outcome's reason groups are buttons in the tab order; Enter or Space opens or closes one.
+
 ### Screen readers
 
 The grid is a listbox named with the number of tasks and how to use it (“140 tasks – arrow keys move, Enter keeps the
@@ -408,6 +430,11 @@ option named with its label and state (“northwind.io, failed”); the kept tas
 toggle buttons in a group named “Show only”. A polite live region reports progress in steps of ten percent (“40% of
 140 tasks done.”) and then the result (“Finished: 132 done, 8 failed, $1.84.”). If Retry failed fails, an alert says
 “Couldn't retry the failed tasks.”
+
+The outcome is a section named by its headline; each reason group is a button with `aria-expanded`, and each task's
+Retry is named with the task (“Retry Case 4”). Each finding is a button with `aria-expanded`; its severity is a word as
+well as a shape and a colour. The totals are a list named “Found so far”. A polite `role="status"` announces findings
+that arrive – one by its title and severity, several as a count – never the ones there at the start.
 
 ### Every component
 
@@ -435,9 +462,9 @@ toggle buttons in a group named “Show only”. A polite live region reports pr
 | color-mix() | 111 | 113 | 16.2 | 16.2 | tokens.css | Tints and washes mixed from the tokens. |
 | Container size queries | 105 | 110 | 16 | 16 | itself | Components adapt to the width they're given, not the window's. |
 | inert | 102 | 112 | 15.5 | 15.5 | internal/controllers | Closed and leaving parts are out of the tab order and hidden from screen readers. |
-| :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit | Focus rings for keyboard users. |
-| inset | 87 | 66 | 14.1 | 14.1 | itself | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit, internal/fan-out-report | Focus rings for keyboard users. |
+| inset | 87 | 66 | 14.1 | 14.1 | itself, internal/fan-out-report | – |
+| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, internal/fan-out-report, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | itself | – |
 | IntersectionObserver | 51 (Edge 15) | 55 | 12.1 | 12.2 | internal/controllers | – |
 
@@ -448,27 +475,29 @@ toggle buttons in a group named “Show only”. A polite live region reports pr
 | Feature | Chrome / Edge | Firefox | Safari | iOS | Used in | Without it |
 | --- | --- | --- | --- | --- | --- | --- |
 | adoptedStyleSheets | 73 (Edge 79) | 101 | 16.4 | 16.4 | internal/styles | Each element type's CSS goes into one &lt;style> element in &lt;head> instead – it looks and works the same. |
-| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | internal/card-head, internal/kit, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
+| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | internal/card-head, internal/kit, internal/fan-out-report, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 32.2 KB | 9.5 KB |
+| **This component alone** | 31.1 KB | 9.6 KB |
 | Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
+| `internal/fan-out-report` · Shared Trenchcoat code | 12.8 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
 | `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.7 KB | – |
+| `internal/list-motion` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/format` · Shared Trenchcoat code | 0.3 KB | – |
-| **Added to a page that already has Lit** | **43.2 KB** | **12.7 KB** |
-| With Lit – the first component on a page | 65.8 KB | 20.2 KB |
+| **Added to a page that already has Lit** | **56.5 KB** | **16.4 KB** |
+| With Lit – the first component on a page | 79.0 KB | 23.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -476,13 +505,13 @@ toggle buttons in a group named “Show only”. A polite live region reports pr
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **5.1 ms** | the gallery demo's data, 176 DOM nodes – to layout, median of 7 |
+| First render | **5.1 ms** | the gallery demo's data, 180 DOM nodes – to layout, median of 7 |
 | Typical update | **0.8 ms** | one item of tasks replaced |
-| First on the page | 11 ms | default properties; includes adding its CSS to the document |
-| 100 items | 4.0 ms | tasks: first render, 136 nodes; update 0.4 ms |
-| 1,000 items | 34 ms | tasks: first render, 1,036 nodes; update 2.7 ms |
+| First on the page | 12 ms | default properties; includes adding its CSS to the document |
+| 100 items | 4.0 ms | tasks: first render, 140 nodes; update 0.3 ms |
+| 1,000 items | 33 ms | tasks: first render, 1,040 nodes; update 3.1 ms |
 
-1,000 items of tasks: 34 ms, 1,036 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of tasks: 33 ms, 1,040 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 36 React commits (clean), 36 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -504,6 +533,12 @@ toggle buttons in a group named “Show only”. A polite live region reports pr
 - Write `error` as what went wrong, in a few words – “Site blocked the crawler”, not a stack trace.
 - Write `result` as one line of what came out: “Found 3 contacts”.
 - Name `job` with a verb and the number: “Enrich 240 leads”.
+- Give `reason` in a few plain words – “Timed out”, “Couldn't open the file” – and reuse the same words for the same
+  cause, since the outcome groups by it. Without it, tasks group by `error`. With both, the error shows under the task.
+- Mark tasks that were left out on purpose `skipped` (a duplicate, already done); they count as settled, and Retry
+  failed leaves them out.
+- Write a finding's `title` as what's wrong, in a line, and keep the evidence for `detail`. Give `task` so keeping that
+  task's cell scopes the feed to it, and `at` on the tasks' clock so the newest come first with how long ago.
 
 ## Do and don't
 
@@ -512,19 +547,20 @@ toggle buttons in a group named “Show only”. A polite live region reports pr
 - Pass `workers` so the time left counts what really runs at once.
 - Set `onRetry` when failed tasks can be run again; return a promise so the button waits while it runs.
 - Pass `elapsed` from the job's own clock, so the grid and the job agree.
+- Replace a task when its retry ends, finished or failed again, so it stops showing as retrying.
+- Keep finding ids stable between updates, so only new ones are announced.
 
 ### Don't
 
 - Don't use it for fewer than about twenty tasks – a list says more.
 - Don't change task ids as they are retried – the cell would jump and lose its place.
 - Don't hide failures behind a filter by default; let people choose to look away.
+- Don't treat a partial run as a failure and throw away what finished.
+- Don't treat an empty feed as all clear until every task has settled.
 
 ## Related
 
-- [Agent Queue](agent-queue.md) – The work waiting for your agents, and how fast it moves – jobs drop into a live queue, glide into free worker slots as growing bars and land in Done or Failed, while a depth chart shows the backlog build up when a rate limit pauses the workers and drain when they resume
 - [Parallel Attempts](parallel-attempts.md) – An agent tries the same task several ways at once and the best one wins – every attempt races as a row with its model, approach and live bar, then gets a score; the best is marked and picked, and you can switch to another
-- [Plan vs Actual](plan-vs-actual.md) – An agent's plan against what really happens – every step's bar grows over its dashed planned ghost, overruns turn amber, the steps after it slide right, and the expected finish moves away from the planned one
-- [Delegate Board](delegate-board.md) – Hand work to your agents by dragging it onto them – each agent previews its new “busy until” time, or switch to Auto and every new task goes to whoever is free first
 
 ## Changelog
 

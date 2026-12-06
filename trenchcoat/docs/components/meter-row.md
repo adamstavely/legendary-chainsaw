@@ -39,7 +39,7 @@ and a word as well as the colour.
 ### When not to use
 
 - Plan usage split by category – use [Usage Meter](usage-meter.md).
-- What fills a model's context – use [Context Window](context-window.md) or [Context Map](context-map.md).
+- What fills a model's context – use [Context Window](context-window.md).
 - A wait for something to finish – use [Progress Bar](../motion/progress-bar.md).
 
 ## Anatomy

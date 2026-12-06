@@ -10,7 +10,7 @@ import { isMac, tokenMs, prefersReducedMotion as reducedMotion } from "./interna
 
 /*
  * <tc-handoff> – the agent hands the task to a person mid-run, with the context it has, and takes it back when
- * they're done. Built on approval-card and permission-request: the same tray, card, pills, buttons and fold.
+ * they're done. Built on approval-card's patterns: the same tray, card, pills, buttons and fold.
  *   · waiting: "Coder needs you to sign in to Stripe" – why it stopped (a pill and its own words), what it did so
  *     far and what it needs from you; "Take over" (⌘↵)
  *   · active: you have control – the needs become a checklist, a note for the agent, "Hand back" (⌘↵) with how many

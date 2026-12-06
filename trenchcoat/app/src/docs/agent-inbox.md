@@ -1,7 +1,7 @@
 ---
 pattern: disclosure
 status: stable
-related: agent-queue, decision-inbox, approval-card, delegate-board
+related: decision-inbox, approval-card
 ---
 
 ## Overview
@@ -26,10 +26,8 @@ Reject, Retry, and Undo on done tasks marked `undoable` – so the morning's dec
 
 ## When not to use
 
-- A queue people work through one item at a time, in order – use `agent-queue`.
 - Decisions only, each with its options and context – use `decision-inbox`.
 - One action waiting for approval, inside a chat or a run – use `approval-card`.
-- Assigning and handing work between people and agents – use `delegate-board`.
 
 ## Anatomy
 

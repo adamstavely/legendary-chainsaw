@@ -56,7 +56,6 @@ an icon:
 ### When not to use
 
 - The approver's side, deciding on a request – use [Approval Card](approval-card.md).
-- An agent asking a person for a right – use [Permission Request](permission-request.md).
 - Setting rules for how data may be used – use [Data handling policy](data-handling-policy.md).
 - Granting many tools at once – use [Tool Permissions](tool-permissions.md).
 
@@ -548,7 +547,6 @@ problem. Sending, cancelling and the status line are announced politely: "Reques
 
 ## Related
 
-- [Permission Request](permission-request.md) – An agent asks for one specific right – who, why and exactly what will happen – and you allow it once, for an hour or always; then it folds into one line with the time left and Revoke
 - [Approval Card](approval-card.md) – An agent asks before it acts – risk badge, preview with an optional diff or arguments, Approve and Deny with shortcuts, a pausing countdown, and a smooth morph into a resolved row
 - [Data handling policy](data-handling-policy.md) – Organization data handling as a lifecycle – retention, logs and redaction, memory, training, deletion – led by the effective policy, with locked stages and deletion requests
 - [Tool Permissions](tool-permissions.md) – Which agent may use which tools – allow, ask or deny per cell, presets for the common setups, and a summary of what you changed

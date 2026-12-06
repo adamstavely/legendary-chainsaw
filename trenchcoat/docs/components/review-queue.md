@@ -4,7 +4,7 @@
 
 # Review Queue
 
-**Agents** · New
+**Evaluation & quality** · New
 
 Grade real outputs one at a time from the keyboard – the input, output and reference, pass or fail and 1–5 grades per criterion, a note and a suggested verdict, P / F / 1–5 / Enter / J / K / S / U shortcuts with a list on ?, progress with skipped ones counted, and Undo
 
