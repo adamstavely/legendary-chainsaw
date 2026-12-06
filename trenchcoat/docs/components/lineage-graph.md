@@ -486,11 +486,11 @@ column, each named with its column (“+80 more cited by”).
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.0 ms** | the gallery demo's data, 83 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of columns replaced |
-| First on the page | 9.1 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.0 ms | columns: first render, 83 nodes; update 0.1 ms |
-| 1,000 items | 1.1 ms | columns: first render, 83 nodes; update 0.2 ms |
+| First render | **2.9 ms** | the gallery demo's data, 83 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of columns replaced |
+| First on the page | 17 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.9 ms | columns: first render, 83 nodes; update 0.3 ms |
+| 1,000 items | 2.2 ms | columns: first render, 83 nodes; update 0.3 ms |
 
 What it renders doesn't grow with columns (tested to 1,000 items).
 

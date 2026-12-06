@@ -480,11 +480,11 @@ where it starts (“…; the forecast starts at May”), and forecast points are
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.5 ms** | the gallery demo's data, 63 DOM nodes – to layout, median of 7 |
-| Typical update | **0.9 ms** | one item of labels replaced |
+| First render | **1.2 ms** | the gallery demo's data, 63 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of labels replaced |
 | First on the page | 18 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.3 ms | labels: first render, 63 nodes; update 0.6 ms |
-| 1,000 items | 3.6 ms | labels: first render, 63 nodes; update 0.9 ms |
+| 100 items | 0.8 ms | labels: first render, 63 nodes; update 0.1 ms |
+| 1,000 items | 1.0 ms | labels: first render, 63 nodes; update 0.2 ms |
 
 What it renders doesn't grow with labels (tested to 1,000 items).
 

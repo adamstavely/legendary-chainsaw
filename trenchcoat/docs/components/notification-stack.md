@@ -347,13 +347,13 @@ on Sunday”. A status line says what happened: “Dismissed Scheduled maintenan
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.2 ms** | the gallery demo's data, 81 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of notices replaced |
-| First on the page | 1.9 ms | default properties; includes adding its CSS to the document |
-| 100 items | 9.9 ms | notices: first render, 2,001 nodes; update 1.4 ms |
-| 1,000 items | 122 ms | notices: first render, 20,001 nodes; update 13 ms |
+| First render | **1.9 ms** | the gallery demo's data, 81 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of notices replaced |
+| First on the page | 5.2 ms | default properties; includes adding its CSS to the document |
+| 100 items | 10 ms | notices: first render, 2,001 nodes; update 1.4 ms |
+| 1,000 items | 121 ms | notices: first render, 20,001 nodes; update 15 ms |
 
-1,000 items of notices: 122 ms. It renders every item, so a first render passes 50 ms (a long task) at about 410 items – page or filter longer lists.
+1,000 items of notices: 121 ms. It renders every item, so a first render passes 50 ms (a long task) at about 410 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (clean), 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

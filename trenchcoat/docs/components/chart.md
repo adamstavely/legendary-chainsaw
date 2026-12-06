@@ -349,7 +349,7 @@ The chart inside has its own keyboard model: Tab reaches its plot, arrows move t
 | [bubble-chart](bubble-chart.md) · Element it renders | 16.8 KB | – |
 | [candlestick-chart](candlestick-chart.md) · Element it renders | 15.5 KB | – |
 | [radar-chart](radar-chart.md) · Element it renders | 14.6 KB | – |
-| [sparkline](sparkline.md) · Element it renders | 14.4 KB | – |
+| [sparkline](sparkline.md) · Element it renders | 14.5 KB | – |
 | [calendar-heatmap](calendar-heatmap.md) · Element it renders | 14.2 KB | – |
 | [network-graph](network-graph.md) · Element it renders | 12.8 KB | – |
 | [bar-chart](bar-chart.md) · Element it renders | 11.7 KB | – |
@@ -381,8 +381,8 @@ The chart inside has its own keyboard model: Tab reaches its plot, arrows move t
 | [pie-chart](pie-chart.md) · Element it renders | 1.7 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
 | `src/internal/ease.ts` · Dependency | 0.0 KB | – |
-| **Added to a page that already has Lit** | **503.7 KB** | **161.7 KB** |
-| With Lit – the first component on a page | 522.4 KB | 167.6 KB |
+| **Added to a page that already has Lit** | **503.7 KB** | **161.8 KB** |
+| With Lit – the first component on a page | 522.5 KB | 167.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -390,9 +390,9 @@ The chart inside has its own keyboard model: Tab reaches its plot, arrows move t
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.3 ms** | the gallery demo's data, 0 DOM nodes – to layout, median of 7 |
-| Typical update | **1.1 ms** | re-render with the same data |
-| First on the page | 2.8 ms | default properties; includes adding its CSS to the document |
+| First render | **0.2 ms** | the gallery demo's data, 0 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | re-render with the same data |
+| First on the page | 1.0 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -36,6 +36,10 @@
     "required": {
       "type": "boolean",
       "description": "Require a nonempty value."
+    },
+    "nested": {
+      "type": "boolean",
+      "description": "Part of another component, which resets it: a form reset leaves it alone (the component draws it again)"
     }
   },
   "additionalProperties": false

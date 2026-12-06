@@ -62,6 +62,14 @@
      "readonly": false
     },
     {
+     "name": "nested",
+     "attribute": null,
+     "type": "boolean",
+     "default": "false",
+     "description": "Part of another component, which resets it: a form reset leaves it alone (the component draws it again)",
+     "readonly": false
+    },
+    {
      "name": "look",
      "attribute": "look",
      "type": "Look | undefined",
@@ -141,7 +149,8 @@
    "module": "@adamstavely/trenchcoat/radio-group",
    "data": [
     "options",
-    "value"
+    "value",
+    "nested"
    ],
    "attributes": [
     {
@@ -375,7 +384,7 @@
   "windowed": false
  },
  "size": {
-  "min": 26634,
-  "gzip": 7499
+  "min": 26773,
+  "gzip": 7547
  }
 }

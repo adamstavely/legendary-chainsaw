@@ -27,7 +27,31 @@ const PATTERNS = {
   // but not grow
   "KB over the 30 KB element budget": (source, file) =>
     file.startsWith("src/elements/") ? Math.max(0, Math.ceil(Buffer.byteLength(source) / 1024) - ELEMENT_BUDGET_KB) : 0,
+  // Rebuilt basics: an element should compose the shared control, not draw its own. Existing copies are in the
+  // baseline and are being moved over; a new one fails
+  "hand-rolled switch (use <tc-switch>)": elementsOnly(/role="switch"/g, ["switch.ts"]),
+  "native <select> (use <tc-select>)": elementsOnly(/<select[\s>]/g, ["select.ts"]),
+  "hand-rolled listbox or menu (use <tc-select>, <tc-combobox> or <tc-menu-morph>)": elementsOnly(
+    /role="(?:listbox|menu)"/g,
+    ["select.ts", "combobox.ts", "menu-morph.ts"],
+  ),
+  // A polyline whose points come from data is a chart: use <tc-sparkline> or a chart element
+  "hand-drawn data polyline (use <tc-sparkline> or a chart)": elementsOnly(
+    /points=["']?\$\{/g,
+    ["sparkline.ts", "gauge.ts"],
+    /-chart\.ts$/,
+  ),
 };
+
+/** Counts `re` in src/elements files other than the shared primitives that are allowed to own the pattern */
+function elementsOnly(re, primitives, primitiveRe) {
+  return (source, file) => {
+    if (!file.startsWith("src/elements/")) return 0;
+    const name = file.slice("src/elements/".length);
+    if (primitives.includes(name) || primitiveRe?.test(name)) return 0;
+    return source.match(re)?.length ?? 0;
+  };
+}
 
 const counts = {};
 for (const lib of LIBRARIES) {

@@ -470,11 +470,11 @@ Follows the WAI-ARIA [Listbox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.5 ms** | the gallery demo's data, 26 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of breakpoints replaced |
-| First on the page | 1.9 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.5 ms | breakpoints: first render, 26 nodes; update 0.0 ms |
-| 1,000 items | 0.4 ms | breakpoints: first render, 26 nodes; update 0.1 ms |
+| First render | **0.6 ms** | the gallery demo's data, 26 DOM nodes – to layout, median of 7 |
+| Typical update | **0.1 ms** | one item of breakpoints replaced |
+| First on the page | 1.8 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.4 ms | breakpoints: first render, 26 nodes; update 0.1 ms |
+| 1,000 items | 0.5 ms | breakpoints: first render, 26 nodes; update 0.0 ms |
 
 What it renders doesn't grow with breakpoints (tested to 1,000 items).
 

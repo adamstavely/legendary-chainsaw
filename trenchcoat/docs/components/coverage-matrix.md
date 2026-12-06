@@ -473,13 +473,13 @@ The legend is a list labelled “Legend”; the marks are hidden, the words read
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **5.1 ms** | the gallery demo's data, 293 DOM nodes – to layout, median of 7 |
-| Typical update | **0.7 ms** | one item of checks replaced |
-| First on the page | 17 ms | default properties; includes adding its CSS to the document |
-| 100 items | 29 ms | checks: first render, 3,998 nodes; update 3.1 ms |
-| 1,000 items | 166 ms | checks: first render, 39,098 nodes; update 14 ms |
+| First render | **3.8 ms** | the gallery demo's data, 293 DOM nodes – to layout, median of 7 |
+| Typical update | **0.6 ms** | one item of checks replaced |
+| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| 100 items | 25 ms | checks: first render, 3,998 nodes; update 2.8 ms |
+| 1,000 items | 167 ms | checks: first render, 39,098 nodes; update 14 ms |
 
-1,000 items of checks: 166 ms. It renders every item, so a first render passes 50 ms (a long task) at about 300 items – page or filter longer lists.
+1,000 items of checks: 167 ms. It renders every item, so a first render passes 50 ms (a long task) at about 300 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

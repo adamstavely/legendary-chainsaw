@@ -355,13 +355,13 @@ The chart is drawn for the eye and hidden from screen readers; its caption says 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.4 ms** | the gallery demo's data, 173 DOM nodes – to layout, median of 7 |
-| Typical update | **1.3 ms** | one item of days replaced |
-| First on the page | 19 ms | default properties; includes adding its CSS to the document |
-| 100 items | 8.8 ms | days: first render, 689 nodes; update 4.8 ms |
-| 1,000 items | 42 ms | days: first render, 6,089 nodes; update 24 ms |
+| First render | **1.5 ms** | the gallery demo's data, 173 DOM nodes – to layout, median of 7 |
+| Typical update | **0.7 ms** | one item of days replaced |
+| First on the page | 9.4 ms | default properties; includes adding its CSS to the document |
+| 100 items | 4.2 ms | days: first render, 689 nodes; update 2.5 ms |
+| 1,000 items | 31 ms | days: first render, 6,089 nodes; update 23 ms |
 
-1,000 items of days: 42 ms, 6,089 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of days: 31 ms, 6,089 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

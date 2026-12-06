@@ -358,7 +358,7 @@ the model to reconsider: hedged, then certain" – and the button then reads "As
 | --- | --- | --- |
 | First render | **0.7 ms** | the gallery demo's data, 2 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | re-render with the same data |
-| First on the page | 4.5 ms | default properties; includes adding its CSS to the document |
+| First on the page | 4.1 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

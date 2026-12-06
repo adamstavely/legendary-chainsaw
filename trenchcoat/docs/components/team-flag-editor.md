@@ -447,13 +447,13 @@ name includes the flag it acts on. A refused name is tied to its field with `ari
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.2 ms** | the gallery demo's data, 118 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of palette replaced |
-| First on the page | 19 ms | default properties; includes adding its CSS to the document |
-| 100 items | 7.2 ms | palette: first render, 394 nodes; update 1.7 ms |
-| 1,000 items | 32 ms | palette: first render, 3,094 nodes; update 7.4 ms |
+| First render | **1.2 ms** | the gallery demo's data, 118 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of palette replaced |
+| First on the page | 9.1 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.5 ms | palette: first render, 394 nodes; update 0.6 ms |
+| 1,000 items | 20 ms | palette: first render, 3,094 nodes; update 5.5 ms |
 
-1,000 items of palette: 32 ms, 3,094 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of palette: 20 ms, 3,094 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

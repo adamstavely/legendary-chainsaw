@@ -9,7 +9,7 @@
 One paper's impact on one card – venue, topic, grade and authors, downloads, views, citations and attention with a reads sparkline, mentions, who is reading, and peer, reader and sponsor feedback with a sentiment each
 
 - **Element:** `<tc-publication-impact>`
-- **Size:** 12.4 KB gzip · 45.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 16.2 KB gzip · 59.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -430,9 +430,10 @@ reads its kind, who and where, its sentiment in words, the quote and its date.
 | Feature | Chrome / Edge | Firefox | Safari | iOS | Used in | Why |
 | --- | --- | --- | --- | --- | --- | --- |
 | light-dark() | 123 | 120 | 17.5 | 17.5 | tokens.css | Every colour token is a light / dark pair; without it no colour token resolves. |
-| color-mix() | 111 | 113 | 16.2 | 16.2 | itself, tokens.css | Tints and washes mixed from the tokens. |
+| color-mix() | 111 | 113 | 16.2 | 16.2 | sparkline, tokens.css | Tints and washes mixed from the tokens. |
 | Container size queries | 105 | 110 | 16 | 16 | itself, audience-mix | Components adapt to the width they're given, not the window's. |
-| :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, audience-mix, internal/kit | Focus rings for keyboard users. |
+| :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, audience-mix, internal/kit, sparkline | Focus rings for keyboard users. |
+| aspect-ratio | 88 | 89 | 15 | 15 | itself | – |
 | :is() and :where() | 88 | 78 | 14 | 14 | itself, audience-mix, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 
 ### Progressive
@@ -443,18 +444,18 @@ reads its kind, who and where, its sentiment in words, the quote and its date.
 | --- | --- | --- | --- | --- | --- | --- |
 | text-wrap: balance | 114 | 121 | 17.5 | 17.5 | itself | Titles break where the line fills up instead of into even lines. |
 | adoptedStyleSheets | 73 (Edge 79) | 101 | 16.4 | 16.4 | internal/styles | Each element type's CSS goes into one &lt;style> element in &lt;head> instead – it looks and works the same. |
-| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | itself, audience-mix, internal/card-head, internal/kit, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
+| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | itself, audience-mix, internal/card-head, internal/kit, sparkline, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 23.6 KB | 6.9 KB |
-| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
+| **This component alone** | 23.3 KB | 6.8 KB |
+| Lit · the library every element is built on, the parts it uses | 18.8 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
 | `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
@@ -464,9 +465,10 @@ reads its kind, who and where, its sentiment in words, the quote and its date.
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
+| [sparkline](sparkline.md) · Element it renders | 14.3 KB | – |
 | [audience-mix](audience-mix.md) · Element it renders | 11.8 KB | – |
-| **Added to a page that already has Lit** | **45.5 KB** | **12.5 KB** |
-| With Lit – the first component on a page | 65.1 KB | 18.8 KB |
+| **Added to a page that already has Lit** | **59.6 KB** | **16.3 KB** |
+| With Lit – the first component on a page | 79.1 KB | 22.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -474,11 +476,11 @@ reads its kind, who and where, its sentiment in words, the quote and its date.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.5 ms** | the gallery demo's data, 173 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of reads replaced |
-| First on the page | 6.0 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.3 ms | reads: first render, 173 nodes; update 0.5 ms |
-| 1,000 items | 2.6 ms | reads: first render, 173 nodes; update 0.5 ms |
+| First render | **4.1 ms** | the gallery demo's data, 175 DOM nodes – to layout, median of 7 |
+| Typical update | **0.8 ms** | one item of reads replaced |
+| First on the page | 4.2 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.7 ms | reads: first render, 175 nodes; update 0.7 ms |
+| 1,000 items | 4.1 ms | reads: first render, 175 nodes; update 0.9 ms |
 
 What it renders doesn't grow with reads (tested to 1,000 items).
 

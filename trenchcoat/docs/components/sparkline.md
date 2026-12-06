@@ -208,6 +208,7 @@ export class SparklineExample {
 | `--tc-spk-h` | `1.25em` | both |
 | `--tc-spk-ink` | `var(--tc-chart-1)` | both |
 | `--tc-spk-stroke` | `1.5px` | both |
+| `--tc-spk-ref-ink` | `var(--tc-text-muted)` | not set – this fallback applies |
 
 #### Design tokens it reads (28)
 
@@ -359,11 +360,11 @@ screen readers – the summary already ends on it.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.6 ms** | the gallery demo's data, 7 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of values replaced |
-| First on the page | 5.7 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.7 ms | values: first render, 7 nodes; update 0.2 ms |
-| 1,000 items | 1.1 ms | values: first render, 7 nodes; update 0.8 ms |
+| First render | **0.2 ms** | the gallery demo's data, 7 DOM nodes – to layout, median of 7 |
+| Typical update | **0.1 ms** | one item of values replaced |
+| First on the page | 8.5 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.3 ms | values: first render, 7 nodes; update 0.1 ms |
+| 1,000 items | 0.6 ms | values: first render, 7 nodes; update 0.3 ms |
 
 What it renders doesn't grow with values (tested to 1,000 items).
 

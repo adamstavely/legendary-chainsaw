@@ -489,13 +489,13 @@ moves focus to the newest run.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.7 ms** | the gallery demo's data, 198 DOM nodes – to layout, median of 7 |
-| Typical update | **1.2 ms** | one item of runs replaced |
-| First on the page | 18 ms | default properties; includes adding its CSS to the document |
-| 100 items | 18 ms | runs: first render, 1,532 nodes; update 7.1 ms |
-| 1,000 items | 98 ms | runs: first render, 14,582 nodes; update 42 ms |
+| First render | **3.0 ms** | the gallery demo's data, 198 DOM nodes – to layout, median of 7 |
+| Typical update | **1.0 ms** | one item of runs replaced |
+| First on the page | 19 ms | default properties; includes adding its CSS to the document |
+| 100 items | 16 ms | runs: first render, 1,532 nodes; update 6.8 ms |
+| 1,000 items | 102 ms | runs: first render, 14,582 nodes; update 42 ms |
 
-1,000 items of runs: 98 ms. It renders every item, so a first render passes 50 ms (a long task) at about 510 items – page or filter longer lists.
+1,000 items of runs: 102 ms. It renders every item, so a first render passes 50 ms (a long task) at about 490 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

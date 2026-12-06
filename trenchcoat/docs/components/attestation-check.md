@@ -452,11 +452,11 @@ A verify that throws shows an alert, “Couldn't check this package.”, with Tr
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.9 ms** | the gallery demo's data, 30 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of accept replaced |
-| First on the page | 25 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.6 ms | accept: first render, 30 nodes; update 0.1 ms |
-| 1,000 items | 1.9 ms | accept: first render, 30 nodes; update 0.2 ms |
+| First render | **0.7 ms** | the gallery demo's data, 30 DOM nodes – to layout, median of 7 |
+| Typical update | **0.1 ms** | one item of accept replaced |
+| First on the page | 15 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.7 ms | accept: first render, 30 nodes; update 0.0 ms |
+| 1,000 items | 0.6 ms | accept: first render, 30 nodes; update 0.0 ms |
 
 What it renders doesn't grow with accept (tested to 1,000 items).
 

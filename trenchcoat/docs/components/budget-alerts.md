@@ -456,11 +456,11 @@ are confirmed in a polite status message.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.2 ms** | the gallery demo's data, 87 DOM nodes – to layout, median of 7 |
-| Typical update | **1.4 ms** | one item of alerts replaced |
-| First on the page | 19 ms | default properties; includes adding its CSS to the document |
-| 100 items | 36 ms | alerts: first render, 1,736 nodes; update 15 ms |
-| 1,000 items | 213 ms | alerts: first render, 17,036 nodes; update 118 ms |
+| First render | **1.6 ms** | the gallery demo's data, 87 DOM nodes – to layout, median of 7 |
+| Typical update | **0.6 ms** | one item of alerts replaced |
+| First on the page | 11 ms | default properties; includes adding its CSS to the document |
+| 100 items | 20 ms | alerts: first render, 1,736 nodes; update 11 ms |
+| 1,000 items | 213 ms | alerts: first render, 17,036 nodes; update 124 ms |
 
 1,000 items of alerts: 213 ms. It renders every item, so a first render passes 50 ms (a long task) at about 230 items – page or filter longer lists.
 

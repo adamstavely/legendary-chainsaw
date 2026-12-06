@@ -562,11 +562,11 @@ reason, such as "This calendar is read-only: Audit Summit (iCal feed)".
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **8.2 ms** | the gallery demo's data, 1,368 DOM nodes – to layout, median of 7 |
-| Typical update | **1.4 ms** | one item of events replaced |
+| First render | **8.4 ms** | the gallery demo's data, 1,368 DOM nodes – to layout, median of 7 |
+| Typical update | **1.5 ms** | one item of events replaced |
 | First on the page | 21 ms | default properties; includes adding its CSS to the document |
-| 100 items | 14 ms | events: first render, 2,008 nodes; update 1.8 ms |
-| 1,000 items | 85 ms | events: first render, 9,208 nodes; update 9.2 ms |
+| 100 items | 15 ms | events: first render, 2,008 nodes; update 2.1 ms |
+| 1,000 items | 85 ms | events: first render, 9,208 nodes; update 8.6 ms |
 
 1,000 items of events: 85 ms. It renders every item, so a first render passes 50 ms (a long task) at about 590 items – page or filter longer lists.
 

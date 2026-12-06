@@ -332,13 +332,13 @@ or `openable` it's an image, focusable so the description can be read. The marks
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.0 ms** | the gallery demo's data, 69 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of rows replaced |
-| First on the page | 18 ms | default properties; includes adding its CSS to the document |
-| 100 items | 13 ms | rows: first render, 1,605 nodes; update 4.2 ms |
-| 1,000 items | 65 ms | rows: first render, 16,005 nodes; update 19 ms |
+| First render | **1.6 ms** | the gallery demo's data, 69 DOM nodes – to layout, median of 7 |
+| Typical update | **0.6 ms** | one item of rows replaced |
+| First on the page | 17 ms | default properties; includes adding its CSS to the document |
+| 100 items | 14 ms | rows: first render, 1,605 nodes; update 4.4 ms |
+| 1,000 items | 59 ms | rows: first render, 16,005 nodes; update 24 ms |
 
-1,000 items of rows: 65 ms. It renders every item, so a first render passes 50 ms (a long task) at about 770 items – page or filter longer lists.
+1,000 items of rows: 59 ms. It renders every item, so a first render passes 50 ms (a long task) at about 840 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -9,7 +9,7 @@
 An agent workflow, phase by phase – triggers, intake, context, analysis and review as steps you add and order, with review gates, versions and a dry run
 
 - **Element:** `<tc-playbook-canvas>`
-- **Size:** 28.7 KB gzip · 116.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 31.7 KB gzip · 131.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -517,15 +517,15 @@ dry run's result, “Dry run: 4 of 6 steps run · 1 skipped · pauses at Lead si
 | Feature | Chrome / Edge | Firefox | Safari | iOS | Used in | Why |
 | --- | --- | --- | --- | --- | --- | --- |
 | light-dark() | 123 | 120 | 17.5 | 17.5 | tokens.css | Every colour token is a light / dark pair; without it no colour token resolves. |
-| Form association (ElementInternals) | 77 (Edge 79) | 98 | 16.4 | 16.4 | gate-config | The element's value is submitted with its form, and it takes part in form validation and reset. |
-| color-mix() | 111 | 113 | 16.2 | 16.2 | tokens.css | Tints and washes mixed from the tokens. |
+| Form association (ElementInternals) | 77 (Edge 79) | 98 | 16.4 | 16.4 | gate-config, internal/settings | The element's value is submitted with its form, and it takes part in form validation and reset. |
+| color-mix() | 111 | 113 | 16.2 | 16.2 | internal/settings, tokens.css | Tints and washes mixed from the tokens. |
 | Container size queries | 105 | 110 | 16 | 16 | itself, gate-config | Components adapt to the width they're given, not the window's. |
 | inert | 102 | 112 | 15.5 | 15.5 | internal/controllers | Closed and leaving parts are out of the tab order and hidden from screen readers. |
-| :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, segmented-control, internal/kit, gate-config | Focus rings for keyboard users. |
+| :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, segmented-control, internal/kit, gate-config, internal/settings | Focus rings for keyboard users. |
 | :has() | 105 | 121 | 15.4 | 15.4 | itself | Layout and state that depend on what's inside a part (an icon present, a focused field). |
-| inset | 87 | 66 | 14.1 | 14.1 | gate-config | – |
+| structuredClone() | 98 | 94 | 15.4 | 15.4 | internal/settings | – |
 | translate, scale and rotate properties | 104 | 72 | 14.1 | 14.1 | segmented-control | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, segmented-control, internal/base, gate-config, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | itself, segmented-control, internal/base, gate-config, internal/settings, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | segmented-control | – |
 | CSS masks (with the -webkit- prefix) | Any (Edge 79) | 53 | 4 | 3.2 | segmented-control | – |
 
@@ -552,6 +552,7 @@ dry run's result, “Dry run: 4 of 6 steps run · 1 skipped · pauses at Lead si
 | --- | --- | --- |
 | **This component alone** | 48.2 KB | 13.4 KB |
 | Lit · the library every element is built on, the parts it uses | 22.2 KB | – |
+| `internal/settings` · Shared Trenchcoat code | 14.5 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 2.8 KB | – |
 | `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
@@ -560,9 +561,10 @@ dry run's result, “Dry run: 4 of 6 steps run · 1 skipped · pauses at Lead si
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
 | [segmented-control](segmented-control.md) · Element it renders | 32.3 KB | – |
-| [gate-config](gate-config.md) · Element it renders | 23.4 KB | – |
-| **Added to a page that already has Lit** | **116.2 KB** | **28.8 KB** |
-| With Lit – the first component on a page | 139.0 KB | 36.3 KB |
+| [gate-config](gate-config.md) · Element it renders | 21.5 KB | – |
+| [switch](switch.md) · Element it renders | 2.8 KB | – |
+| **Added to a page that already has Lit** | **131.7 KB** | **31.9 KB** |
+| With Lit – the first component on a page | 154.3 KB | 39.3 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -570,13 +572,13 @@ dry run's result, “Dry run: 4 of 6 steps run · 1 skipped · pauses at Lead si
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **4.7 ms** | the gallery demo's data, 418 DOM nodes – to layout, median of 7 |
+| First render | **4.8 ms** | the gallery demo's data, 428 DOM nodes – to layout, median of 7 |
 | Typical update | **0.5 ms** | one item of stepTypes replaced |
 | First on the page | 21 ms | default properties; includes adding its CSS to the document |
-| 100 items | 5.8 ms | stepTypes: first render, 470 nodes; update 0.5 ms |
-| 1,000 items | 15 ms | stepTypes: first render, 985 nodes; update 4.1 ms |
+| 100 items | 5.0 ms | stepTypes: first render, 480 nodes; update 0.4 ms |
+| 1,000 items | 13 ms | stepTypes: first render, 995 nodes; update 3.6 ms |
 
-1,000 items of stepTypes: 15 ms, 985 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of stepTypes: 13 ms, 995 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

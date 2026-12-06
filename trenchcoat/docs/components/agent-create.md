@@ -9,7 +9,7 @@
 Describe an agent and get a working draft – a request with example chips, Generate, then the draft streamed in to edit: name, instructions, tools as switches, model, triggers, and the model's open questions to answer before Create
 
 - **Element:** `<tc-agent-create>`
-- **Size:** 8.7 KB gzip · 30.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.8 KB gzip · 45.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -212,9 +212,9 @@ export class AgentCreateExample {
 | `--tc-agcr-track-w` | `var(--tc-space-7)` | both |
 | `--tc-agcr-track-h` | `var(--tc-space-4)` | both |
 
-#### Design tokens it reads (64)
+#### Design tokens it reads (59)
 
-`--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-md`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-bg-sunken`, `--tc-field-font-size`, `--tc-field-h`, `--tc-field-h-sm`, `--tc-field-px`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-field-shadow-invalid`, `--tc-fill-default`, `--tc-fill-strong`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-radius-full`, `--tc-shadow-control`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-space-7`, `--tc-status-danger-fg`, `--tc-status-info-bg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-md`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-field-bg`, `--tc-field-bg-sunken`, `--tc-field-font-size`, `--tc-field-h`, `--tc-field-h-sm`, `--tc-field-px`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-field-shadow-invalid`, `--tc-fill-default`, `--tc-fill-strong`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-space-7`, `--tc-status-danger-fg`, `--tc-status-info-bg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
 
 ## Frameworks
 
@@ -424,10 +424,12 @@ Every field has a visible label; the tools are switches (`role="switch"`) with t
 | Feature | Chrome / Edge | Firefox | Safari | iOS | Used in | Why |
 | --- | --- | --- | --- | --- | --- | --- |
 | light-dark() | 123 | 120 | 17.5 | 17.5 | tokens.css | Every colour token is a light / dark pair; without it no colour token resolves. |
-| color-mix() | 111 | 113 | 16.2 | 16.2 | tokens.css | Tints and washes mixed from the tokens. |
+| Form association (ElementInternals) | 77 (Edge 79) | 98 | 16.4 | 16.4 | internal/settings | The element's value is submitted with its form, and it takes part in form validation and reset. |
+| color-mix() | 111 | 113 | 16.2 | 16.2 | internal/settings, tokens.css | Tints and washes mixed from the tokens. |
 | Container size queries | 105 | 110 | 16 | 16 | itself | Components adapt to the width they're given, not the window's. |
-| :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit | Focus rings for keyboard users. |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit, internal/settings | Focus rings for keyboard users. |
+| structuredClone() | 98 | 94 | 15.4 | 15.4 | internal/settings | – |
+| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, internal/settings, tokens.css | Every rule is keyed on :where() so the page can override it. |
 
 ### Progressive
 
@@ -446,16 +448,18 @@ Every field has a visible label; the tools are switches (`role="switch"`) with t
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 20.8 KB | 6.0 KB |
-| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
+| **This component alone** | 19.2 KB | 5.9 KB |
+| Lit · the library every element is built on, the parts it uses | 19.5 KB | – |
+| `internal/settings` · Shared Trenchcoat code | 14.5 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
 | `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **30.1 KB** | **8.8 KB** |
-| With Lit – the first component on a page | 49.9 KB | 15.2 KB |
+| [switch](switch.md) · Element it renders | 2.8 KB | – |
+| **Added to a page that already has Lit** | **45.9 KB** | **11.9 KB** |
+| With Lit – the first component on a page | 66.4 KB | 18.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -463,13 +467,13 @@ Every field has a visible label; the tools are switches (`role="switch"`) with t
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.2 ms** | the gallery demo's data, 78 DOM nodes – to layout, median of 7 |
+| First render | **1.4 ms** | the gallery demo's data, 84 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | one item of examples replaced |
-| First on the page | 9.3 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.8 ms | examples: first render, 175 nodes; update 0.2 ms |
-| 1,000 items | 7.3 ms | examples: first render, 1,075 nodes; update 0.7 ms |
+| First on the page | 9.4 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.0 ms | examples: first render, 181 nodes; update 0.1 ms |
+| 1,000 items | 7.9 ms | examples: first render, 1,081 nodes; update 0.6 ms |
 
-1,000 items of examples: 7.3 ms, 1,075 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of examples: 7.9 ms, 1,081 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

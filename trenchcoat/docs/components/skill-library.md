@@ -494,13 +494,13 @@ runs:", and Update says which skill ("Update to 1.5.0 – Contract reviewer"). F
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.2 ms** | the gallery demo's data, 172 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of skills replaced |
-| First on the page | 19 ms | default properties; includes adding its CSS to the document |
-| 100 items | 14 ms | skills: first render, 1,479 nodes; update 2.0 ms |
-| 1,000 items | 72 ms | skills: first render, 14,075 nodes; update 11 ms |
+| First render | **1.6 ms** | the gallery demo's data, 172 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of skills replaced |
+| First on the page | 8.7 ms | default properties; includes adding its CSS to the document |
+| 100 items | 7.8 ms | skills: first render, 1,479 nodes; update 1.5 ms |
+| 1,000 items | 92 ms | skills: first render, 14,075 nodes; update 13 ms |
 
-1,000 items of skills: 72 ms. It renders every item, so a first render passes 50 ms (a long task) at about 690 items – page or filter longer lists.
+1,000 items of skills: 92 ms. It renders every item, so a first render passes 50 ms (a long task) at about 540 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

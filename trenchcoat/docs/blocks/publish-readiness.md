@@ -9,7 +9,7 @@
 What must pass before something is released – a summary card that opens a dialog with the checks as a progress tracker, sign-offs to give, and each blocker linked (uses `@adamstavely/trenchcoat/react`: `dialog`, `progress-tracker`, `button`)
 
 - **Element:** `<tc-publish-readiness>`
-- **Size:** 25.1 KB gzip · 96.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 25.2 KB gzip · 97.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -465,7 +465,7 @@ off”). Blocker links read the blocker and where it is.
 | --- | --- | --- |
 | **This piece alone** | 17.5 KB | 6.1 KB |
 | Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
-| `internal/settings` · Shared Trenchcoat code | 14.3 KB | – |
+| `internal/settings` · Shared Trenchcoat code | 14.5 KB | – |
 | `internal/progress-css` · Shared Trenchcoat code | 13.8 KB | – |
 | `internal/progress-steps` · Shared Trenchcoat code | 9.1 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
@@ -480,8 +480,8 @@ off”). Blocker links read the blocker and where it is.
 | [progress-tracker](../components/progress-tracker.md) · Element it renders | 9.4 KB | – |
 | [dialog](../components/dialog.md) · Element it renders | 5.4 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **96.9 KB** | **25.2 KB** |
-| With Lit – the first component on a page | 118.9 KB | 32.6 KB |
+| **Added to a page that already has Lit** | **97.0 KB** | **25.2 KB** |
+| With Lit – the first component on a page | 119.0 KB | 32.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -489,9 +489,9 @@ off”). Blocker links read the blocker and where it is.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.4 ms** | default properties, 57 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | re-render with the same data |
-| First on the page | 24 ms | default properties; includes adding its CSS to the document |
+| First render | **1.1 ms** | default properties, 57 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | re-render with the same data |
+| First on the page | 12 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -1,7 +1,7 @@
 ---
 pattern: none
 status: new
-related: collaboration-stream, multiplayer-thread, session-list, notifications
+related: collaboration-stream, multiplayer-thread, chat-history, notifications
 ---
 
 ## Overview
@@ -25,7 +25,7 @@ where it is while the reader is in the thread: it marks where "new" began on thi
 
 - While the reader is still in the thread and scrolled up: Collaboration Stream's "New messages" pill takes them down
   to what just arrived – use `collaboration-stream`.
-- Showing which chats have something unread: use the unread dots in `session-list` or `session-tabs`.
+- Showing which chats have something unread: use the unread dots in `chat-history` or `session-tabs`.
 - A list of alerts with read state: use `notifications`.
 
 ## Anatomy

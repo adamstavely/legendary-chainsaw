@@ -495,7 +495,8 @@
     "progressive": false,
     "why": "The element's value is submitted with its form, and it takes part in form validation and reset.",
     "via": [
-     "gate-config"
+     "gate-config",
+     "internal/settings"
     ]
    },
    {
@@ -512,6 +513,7 @@
     "progressive": false,
     "why": "Tints and washes mixed from the tokens.",
     "via": [
+     "internal/settings",
      "tokens.css"
     ]
    },
@@ -567,7 +569,8 @@
      "itself",
      "segmented-control",
      "internal/kit",
-     "gate-config"
+     "gate-config",
+     "internal/settings"
     ]
    },
    {
@@ -588,19 +591,19 @@
     ]
    },
    {
-    "id": "inset",
-    "name": "inset",
-    "bcd": "css.properties.inset",
+    "id": "structured-clone",
+    "name": "structuredClone()",
+    "bcd": "api.structuredClone",
     "versions": {
-     "chrome": "87",
-     "edge": "87",
-     "firefox": "66",
-     "safari": "14.1",
-     "safari_ios": "14.1"
+     "chrome": "98",
+     "edge": "98",
+     "firefox": "94",
+     "safari": "15.4",
+     "safari_ios": "15.4"
     },
     "progressive": false,
     "via": [
-     "gate-config"
+     "internal/settings"
     ]
    },
    {
@@ -637,6 +640,7 @@
      "segmented-control",
      "internal/base",
      "gate-config",
+     "internal/settings",
      "tokens.css"
     ]
    },
@@ -804,13 +808,15 @@
     "CSS",
     "CSS (segmented-control)",
     "CSS (internal/kit › kitCss)",
-    "CSS (gate-config)"
+    "CSS (gate-config)",
+    "CSS (switch)",
+    "CSS (internal/settings › rawSettingsCss)"
    ]
   },
   "windowed": false
  },
  "size": {
-  "min": 119038,
-  "gzip": 29347
+  "min": 134897,
+  "gzip": 32468
  }
 }

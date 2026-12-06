@@ -477,9 +477,9 @@ as "1.5 times".
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **6.3 ms** | the gallery demo's data, 354 DOM nodes – to layout, median of 7 |
-| Typical update | **0.7 ms** | re-render with the same data |
-| First on the page | 23 ms | default properties; includes adding its CSS to the document |
+| First render | **3.6 ms** | the gallery demo's data, 354 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | re-render with the same data |
+| First on the page | 9.9 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -524,13 +524,13 @@ heading (“Minimize Setup guide”), and Minimize controls the body.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.2 ms** | the gallery demo's data, 77 DOM nodes – to layout, median of 7 |
-| Typical update | **0.8 ms** | one item of steps replaced |
-| First on the page | 19 ms | default properties; includes adding its CSS to the document |
-| 100 items | 13 ms | steps: first render, 923 nodes; update 2.4 ms |
-| 1,000 items | 74 ms | steps: first render, 9,023 nodes; update 14 ms |
+| First render | **1.4 ms** | the gallery demo's data, 77 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of steps replaced |
+| First on the page | 8.9 ms | default properties; includes adding its CSS to the document |
+| 100 items | 4.9 ms | steps: first render, 923 nodes; update 1.3 ms |
+| 1,000 items | 52 ms | steps: first render, 9,023 nodes; update 15 ms |
 
-1,000 items of steps: 74 ms. It renders every item, so a first render passes 50 ms (a long task) at about 670 items – page or filter longer lists.
+1,000 items of steps: 52 ms. It renders every item, so a first render passes 50 ms (a long task) at about 960 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 3 React commits (clean), 3 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

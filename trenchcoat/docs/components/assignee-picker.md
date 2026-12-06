@@ -500,11 +500,11 @@ The chip is a button named by the label and the assignee – "Assignee: Noor Had
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.8 ms** | the gallery demo's data, 8 DOM nodes – to layout, median of 7 |
+| First render | **0.4 ms** | the gallery demo's data, 8 DOM nodes – to layout, median of 7 |
 | Typical update | **0.1 ms** | one item of people replaced |
-| First on the page | 15 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.5 ms | people: first render, 8 nodes; update 0.0 ms |
-| 1,000 items | 0.5 ms | people: first render, 8 nodes; update 0.0 ms |
+| First on the page | 9.7 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.3 ms | people: first render, 8 nodes; update 0.0 ms |
+| 1,000 items | 0.2 ms | people: first render, 8 nodes; update 0.1 ms |
 
 What it renders doesn't grow with people (tested to 1,000 items).
 

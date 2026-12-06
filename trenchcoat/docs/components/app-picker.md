@@ -522,11 +522,11 @@ A tile is a link named by the app's name, described by its `description`; the cu
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.2 ms** | the gallery demo's data, 13 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of pinned replaced |
-| First on the page | 18 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.1 ms | pinned: first render, 13 nodes; update 0.0 ms |
-| 1,000 items | 1.1 ms | pinned: first render, 13 nodes; update 0.1 ms |
+| First render | **1.1 ms** | the gallery demo's data, 13 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of pinned replaced |
+| First on the page | 12 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.4 ms | pinned: first render, 13 nodes; update 0.1 ms |
+| 1,000 items | 1.1 ms | pinned: first render, 13 nodes; update 0.3 ms |
 
 What it renders doesn't grow with pinned (tested to 1,000 items).
 

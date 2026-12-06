@@ -121,43 +121,20 @@ describe("tc-breakdown-chart", () => {
     expect(total(b)).toBe("0");
   });
 
-  test("Select: picking or Esc returns focus to the button; arrows move; Tab closes", async () => {
+  // The keys, focus and closing are <tc-select>'s own, tested in select.test.ts
+  test("the pickers are labelled <tc-select>s whose own events stay inside", async () => {
     const el = await fixture<TcBreakdownChart>(html`<tc-breakdown-chart .records=${records} .dimensions=${dimensions} .measures=${twoMeasures}></tc-breakdown-chart>`);
-    const button = pickerButton(el, 0);
-    // The name holds the label and the value (2.5.3)
-    const name = button.getAttribute("aria-labelledby")!.split(" ").map((id) => document.getElementById(id)!.textContent).join(" ");
-    expect(name).toBe("Measure Points");
-    button.click();
-    await settle();
-    expect(document.activeElement).toBe(option(el, "Points"));
-    key(document.activeElement!, "ArrowDown");
-    expect(document.activeElement).toBe(option(el, "Tasks"));
-    key(document.activeElement!, "Escape");
-    await settle();
-    expect(el.querySelector('[role="listbox"]')).toBeNull();
-    expect(document.activeElement).toBe(button);
-    key(button, "ArrowDown");
-    await settle();
-    expect(el.querySelector('[role="listbox"]')).toBeTruthy();
-    option(el, "Tasks").click();
-    await settle();
-    expect(el.querySelector('[role="listbox"]')).toBeNull();
-    expect(document.activeElement).toBe(button);
-    expect(button.textContent!.trim()).toBe("Tasks");
-    button.click();
-    await settle();
-    key(document.activeElement!, "Tab");
-    await settle();
-    expect(el.querySelector('[role="listbox"]')).toBeNull();
-  });
-
-  test("a click outside closes an open menu", async () => {
-    const el = await fixture<TcBreakdownChart>(html`<tc-breakdown-chart .records=${records} .dimensions=${dimensions} .measures=${twoMeasures}></tc-breakdown-chart>`);
+    const selects = [...el.querySelectorAll<HTMLElement & { label: string; value: string }>("tc-select")];
+    expect(selects.map((s) => [s.label, s.value])).toEqual([["Measure", "points"], ["Slice", "year"], ["Segment", "team"]]);
+    let leaked = 0;
+    el.addEventListener("tc-value-change", () => leaked++);
     pickerButton(el, 0).click();
     await settle();
-    document.body.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
+    option(el, "Tasks").click();
     await settle();
-    expect(el.querySelector('[role="listbox"]')).toBeNull();
+    expect(leaked).toBe(0);
+    expect(selects[0].value).toBe("count");
+    expect(pickerButton(el, 0).textContent!.trim()).toBe("Tasks");
   });
 
   test("the hover breakdown opens on focus, isn't a live region, and Esc closes it without moving focus", async () => {
@@ -299,7 +276,7 @@ describe("tc-breakdown-chart", () => {
     const el = await ranked();
     await settle();
     expect(el.querySelector(".ui-bc__chart")!.closest("[hidden]")).not.toBeNull();
-    expect(el.querySelector('[role="listbox"]')!.getAttribute("aria-label")).toBe("Top spenders, ranked by cost");
+    expect(el.querySelector('.ui-bc__ranked')!.getAttribute("aria-label")).toBe("Top spenders, ranked by cost");
     expect(rowText(el)).toEqual([
       "1. Audit; $420, 53% of the total; Up 40% on the period before",
       "2. Maya; $200, 25% of the total; Down 20% on the period before",

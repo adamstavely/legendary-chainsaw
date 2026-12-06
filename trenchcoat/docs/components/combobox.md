@@ -533,11 +533,11 @@ selected”), and the first Backspace says which chip it marked (“Bug – pres
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.8 ms** | the gallery demo's data, 40 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of options replaced |
-| First on the page | 20 ms | default properties; includes adding its CSS to the document |
-| 100 items | 4.1 ms | options: first render, 40 nodes; update 0.9 ms |
-| 1,000 items | 3.7 ms | options: first render, 40 nodes; update 0.6 ms |
+| First render | **0.9 ms** | the gallery demo's data, 40 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of options replaced |
+| First on the page | 9.8 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.2 ms | options: first render, 40 nodes; update 0.3 ms |
+| 1,000 items | 1.5 ms | options: first render, 40 nodes; update 0.3 ms |
 
 What it renders doesn't grow with options (tested to 1,000 items).
 

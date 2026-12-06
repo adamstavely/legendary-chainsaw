@@ -539,11 +539,11 @@ the winner, “(writing)” while one streams – each controlling its answer's 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.2 ms** | the gallery demo's data, 38 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of reasons replaced |
-| First on the page | 19 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.7 ms | reasons: first render, 38 nodes; update 0.2 ms |
-| 1,000 items | 1.3 ms | reasons: first render, 38 nodes; update 0.1 ms |
+| First render | **0.9 ms** | the gallery demo's data, 38 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of reasons replaced |
+| First on the page | 9.3 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.8 ms | reasons: first render, 38 nodes; update 0.1 ms |
+| 1,000 items | 0.9 ms | reasons: first render, 38 nodes; update 0.1 ms |
 
 What it renders doesn't grow with reasons (tested to 1,000 items).
 

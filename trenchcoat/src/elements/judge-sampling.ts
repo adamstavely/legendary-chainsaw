@@ -3,6 +3,7 @@ import { property, state } from "lit/decorators.js";
 import { live } from "lit/directives/live.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
+import "./switch";
 
 /*
  * <tc-judge-sampling> – how much of an agent's live traffic an LLM judge reads, and what that costs. Each traffic
@@ -214,25 +215,19 @@ export class TcJudgeSampling extends TcElement {
   }
 
   private renderRule(rule: JudgeIncludeRule) {
-    const id = `${this.uid}-rule-${rule.id}`;
     const on = !!this.value.include[rule.id];
     return html`<li class="ui-jsm__rule">
-      <input
-        id=${id}
+      <tc-switch .nested=${true}
         class="ui-jsm__switch"
-        type="checkbox"
-        role="switch"
-        .checked=${live(on)}
-        aria-describedby=${`${id}-desc`}
-        @change=${(e: Event) => {
-          const input = e.target as HTMLInputElement;
-          if (!this.set({ ...this.value, include: { ...this.value.include, [rule.id]: input.checked } }, `include.${rule.id}`)) input.checked = on;
+        .label=${rule.label}
+        .description=${[rule.description, `about ${this.num(rule.chatsPerDay)} a day`].filter(Boolean).join(" · ")}
+        .value=${on}
+        @tc-value-change=${(e: CustomEvent<{ value: boolean }>) => {
+          // The inner control's event stops here: the page hears this element's tc-value-change only
+          e.stopPropagation();
+          if (e.detail.value !== on && !this.set({ ...this.value, include: { ...this.value.include, [rule.id]: e.detail.value } }, `include.${rule.id}`)) e.preventDefault();
         }}
-      />
-      <span class="ui-jsm__rule-text">
-        <label for=${id} class="ui-jsm__rule-name">${rule.label}</label>
-        <span class="ui-jsm__rule-desc" id=${`${id}-desc`}>${[rule.description, `about ${this.num(rule.chatsPerDay)} a day`].filter(Boolean).join(" · ")}</span>
-      </span>
+      ></tc-switch>
     </li>`;
   }
 
@@ -363,20 +358,7 @@ export class TcJudgeSampling extends TcElement {
 .ui-jsm__range::-moz-range-thumb { width: var(--tc-jsm-thumb); height: var(--tc-jsm-thumb); border: 0; border-radius: 50%; background: var(--tc-accent-solid); box-shadow: var(--tc-shadow-control); }
 /* ----- Always include ----- */
 .ui-jsm__rules { display: grid; gap: var(--tc-space-2); }
-.ui-jsm__rule { display: flex; align-items: flex-start; gap: var(--tc-space-2-5); }
-.ui-jsm__switch {
-  position: relative; flex: none; width: var(--tc-switch-w); height: var(--tc-switch-h); margin: var(--tc-space-0-5) 0 0; border-radius: var(--tc-switch-radius); background: var(--tc-switch-off);
-  appearance: none; -webkit-appearance: none; cursor: pointer; transition: background-color var(--tc-duration-moderate) var(--tc-ease-standard);
-}
-.ui-jsm__switch::after {
-  content: ""; position: absolute; top: calc((var(--tc-switch-h) - var(--tc-switch-knob)) / 2); left: calc((var(--tc-switch-h) - var(--tc-switch-knob)) / 2); width: var(--tc-switch-knob); height: var(--tc-switch-knob);
-  border-radius: 50%; background: var(--tc-switch-knob-bg); box-shadow: var(--tc-shadow-control); transition: transform var(--tc-duration-moderate) var(--tc-ease-move);
-}
-.ui-jsm__switch:checked { background: var(--tc-switch-on); }
-.ui-jsm__switch:checked::after { transform: translateX(calc(var(--tc-switch-w) - var(--tc-switch-h))); }
-.ui-jsm__rule-text { display: grid; gap: var(--tc-space-0-5); min-width: 0; }
-.ui-jsm__rule-name { font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); cursor: pointer; }
-.ui-jsm__rule-desc { font-size: var(--tc-font-size-xs); line-height: var(--tc-line-height-snug); color: var(--tc-text-muted); }
+.ui-jsm__rule { display: flex; }
 /* ----- Model and budget ----- */
 .ui-jsm__row { display: flex; flex-wrap: wrap; gap: var(--tc-space-3) var(--tc-space-4); }
 .ui-jsm__field { display: grid; gap: var(--tc-space-1); min-width: 0; }
@@ -407,10 +389,6 @@ export class TcJudgeSampling extends TcElement {
 @container (max-width: 480px) {
   .ui-jsm__estimates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ui-jsm__stat--wide { grid-column: 1 / -1; }
-}
-@media (forced-colors: active) {
-  .ui-jsm__switch { border: 1px solid CanvasText; }
-  .ui-jsm__switch::after { background: CanvasText; }
 }
 @media (prefers-reduced-motion: reduce) {
   [data-ui="jsm"] *, [data-ui="jsm"] *::before, [data-ui="jsm"] *::after { animation: none !important; transition: none !important; }

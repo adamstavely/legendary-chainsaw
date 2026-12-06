@@ -5,6 +5,7 @@ import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { pick } from "./internal/util";
 import { lucide } from "./internal/icons";
+import "./sparkline";
 
 /*
  * <tc-ops-overview> – an operations overview in one dense strip: a title, a one-line status ("All operations active ·
@@ -58,15 +59,6 @@ const HEALTH_MARK: Record<OpsHealth, () => ReturnType<typeof lucide>> = {
 };
 const upIcon = () => lucide(10, svg`<path d="m18 15-6-6-6 6"></path>`);
 const downIcon = () => lucide(10, svg`<path d="m6 9 6 6 6-6"></path>`);
-
-/** A sparkline path in a 64 × 20 box */
-function sparkPath(values: number[]) {
-  if (values.length < 2) return "";
-  const lo = Math.min(...values);
-  const hi = Math.max(...values);
-  const span = hi - lo || 1;
-  return values.map((v, i) => `${i ? "L" : "M"}${((i / (values.length - 1)) * 62 + 1).toFixed(1)} ${(19 - ((v - lo) / span) * 18).toFixed(1)}`).join("");
-}
 
 /**
  * An operations overview strip – a status line, a health pill and count tiles, each with its change since the last
@@ -140,7 +132,6 @@ export class TcOpsOverview extends TcElement {
 
   private renderTile(t: OpsTile, i: number) {
     const ch = this.changeOf(t);
-    const path = t.trend ? sparkPath(t.trend) : "";
     const body = html`<span class="ui-opo__label">${t.label}</span>
       <span class="ui-opo__value-row">
         <span class="ui-opo__value" data-tone=${t.tone ?? "neutral"}>${this.fmt(t.value)}</span>
@@ -151,7 +142,7 @@ export class TcOpsOverview extends TcElement {
           : nothing}
       </span>
       ${t.sub ? html`<span class="ui-opo__sub">${t.sub}</span>` : nothing}
-      ${path ? html`<svg class="ui-opo__spark" viewBox="0 0 64 20" preserveAspectRatio="none" aria-hidden="true"><path d=${path}></path></svg>` : nothing}`;
+      ${t.trend && t.trend.length > 1 ? html`<tc-sparkline class="ui-opo__spark" aria-hidden="true" .values=${t.trend} markers="none"></tc-sparkline>` : nothing}`;
     return this.actionable
       ? html`<li class="ui-opo__item">
           <button
@@ -256,9 +247,8 @@ button.ui-opo__tile:focus-visible { outline-offset: calc(-1 * var(--tc-focus-rin
 .ui-opo__change[data-tone="danger"] { color: var(--tc-status-danger-fg); }
 .ui-opo__change[data-tone="neutral"] { color: var(--tc-text-muted); }
 .ui-opo__sub { overflow: hidden; font-size: var(--tc-font-size-xs); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); text-overflow: ellipsis; white-space: nowrap; }
-.ui-opo__spark { width: 100%; max-width: 96px; height: 20px; margin-top: var(--tc-space-0-5); overflow: visible; }
-.ui-opo__spark path { fill: none; stroke: var(--tc-chart-1); stroke-width: 1.5px; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-.ui-opo__tile[data-tone="danger"] .ui-opo__spark path { stroke: var(--tc-status-danger-fg); }
+tc-sparkline.ui-opo__spark { display: block; width: 100%; max-width: 96px; margin-top: var(--tc-space-0-5); --tc-spk-w: 100%; --tc-spk-h: 20px; --tc-spk-ink: var(--tc-chart-1); }
+.ui-opo__tile[data-tone="danger"] .ui-opo__spark { --tc-spk-ink: var(--tc-status-danger-fg); }
 .ui-opo__empty { padding: var(--tc-space-6) var(--tc-space-4) !important; color: var(--tc-text-muted); text-align: center; }
 /* Narrow: two across, with lines between rows too */
 @container (max-width: 420px) {

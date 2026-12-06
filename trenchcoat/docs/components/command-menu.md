@@ -533,13 +533,13 @@ when results arrive the status region says how many (“5 results”), or the em
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.8 ms** | the gallery demo's data, 214 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of groups replaced |
-| First on the page | 28 ms | default properties; includes adding its CSS to the document |
-| 100 items | 15 ms | groups: first render, 1,384 nodes; update 1.9 ms |
-| 1,000 items | 13 ms | groups: first render, 1,384 nodes; update 2.5 ms |
+| First render | **1.8 ms** | the gallery demo's data, 214 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of groups replaced |
+| First on the page | 21 ms | default properties; includes adding its CSS to the document |
+| 100 items | 7.1 ms | groups: first render, 1,384 nodes; update 1.2 ms |
+| 1,000 items | 6.8 ms | groups: first render, 1,384 nodes; update 1.1 ms |
 
-1,000 items of groups: 13 ms, 1,384 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of groups: 6.8 ms, 1,384 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (clean), 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -471,11 +471,11 @@ the moving labels and the time are hidden from assistive technology.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.7 ms** | the gallery demo's data, 19 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of phases replaced |
-| First on the page | 18 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.9 ms | phases: first render, 19 nodes; update 0.2 ms |
-| 1,000 items | 1.7 ms | phases: first render, 19 nodes; update 0.2 ms |
+| First render | **0.4 ms** | the gallery demo's data, 19 DOM nodes – to layout, median of 7 |
+| Typical update | **0.1 ms** | one item of phases replaced |
+| First on the page | 8.2 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.4 ms | phases: first render, 19 nodes; update 0.0 ms |
+| 1,000 items | 0.2 ms | phases: first render, 19 nodes; update 0.0 ms |
 
 What it renders doesn't grow with phases (tested to 1,000 items).
 

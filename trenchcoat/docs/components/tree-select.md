@@ -523,11 +523,11 @@ status confirms picks (“Sciences, Physics selected”, “Optics checked. 3 se
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.2 ms** | the gallery demo's data, 18 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of options replaced |
-| First on the page | 16 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.5 ms | options: first render, 18 nodes; update 0.6 ms |
-| 1,000 items | 3.0 ms | options: first render, 18 nodes; update 0.9 ms |
+| First render | **0.3 ms** | the gallery demo's data, 18 DOM nodes – to layout, median of 7 |
+| Typical update | **0.1 ms** | one item of options replaced |
+| First on the page | 7.3 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.4 ms | options: first render, 18 nodes; update 0.2 ms |
+| 1,000 items | 1.0 ms | options: first render, 18 nodes; update 0.4 ms |
 
 What it renders doesn't grow with options (tested to 1,000 items).
 

@@ -70,7 +70,12 @@ describe("tc-score-summary", () => {
       expect(text(el.querySelector(".ui-ssm__change"))).toBe("Up 14 points from Q2");
       expect(el.querySelector(".ui-ssm__change")!.getAttribute("data-dir")).toBe("up");
       expect(text(el.querySelector(".ui-ssm__spark .ui-ssm__sr"))).toBe("Trend: Q1 +18, Q2 +24, now +38");
-      expect(el.querySelector(".ui-ssm__spark svg")!.getAttribute("aria-hidden")).toBe("true");
+      const spark = el.querySelector("tc-sparkline.ui-ssm__spark-chart")!;
+      expect(spark.getAttribute("aria-hidden")).toBe("true");
+      await expect.poll(() => spark.querySelector(".ui-spk__plot")).toBeTruthy();
+      const box = spark.querySelector(".ui-spk__plot")!.getBoundingClientRect();
+      expect([Math.round(box.width), Math.round(box.height)]).toEqual([96, 28]);
+      expect(spark.querySelectorAll('.ui-spk__dot[data-kind="last"]')).toHaveLength(1);
       expect(text(el.querySelector(".ui-ssm__target"))).toBe("Target +40 · 2 points below");
       expect(keys(el)).toEqual(["Detractors 17% 52", "Passives 29% 90", "Promoters 54% 170"]);
       const dist = el.querySelector(".ui-ssm__dist")!;

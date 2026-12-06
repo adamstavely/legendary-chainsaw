@@ -197,6 +197,14 @@
      "looks": [
       "both"
      ]
+    },
+    {
+     "name": "--tc-spk-ref-ink",
+     "value": "var(--tc-text-muted)",
+     "looks": [
+      "both"
+     ],
+     "fallback": true
     }
    ],
    "tokens": [
@@ -495,7 +503,7 @@
   "windowed": false
  },
  "size": {
-  "min": 25394,
-  "gzip": 8513
+  "min": 25417,
+  "gzip": 8520
  }
 }

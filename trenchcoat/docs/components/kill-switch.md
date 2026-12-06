@@ -371,13 +371,13 @@ Billing agent”.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.6 ms** | the gallery demo's data, 71 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of running replaced |
-| First on the page | 18 ms | default properties; includes adding its CSS to the document |
-| 100 items | 9.1 ms | running: first render, 743 nodes; update 0.8 ms |
-| 1,000 items | 60 ms | running: first render, 7,043 nodes; update 3.7 ms |
+| First render | **2.0 ms** | the gallery demo's data, 71 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of running replaced |
+| First on the page | 14 ms | default properties; includes adding its CSS to the document |
+| 100 items | 12 ms | running: first render, 743 nodes; update 0.9 ms |
+| 1,000 items | 52 ms | running: first render, 7,043 nodes; update 4.8 ms |
 
-1,000 items of running: 60 ms. It renders every item, so a first render passes 50 ms (a long task) at about 830 items – page or filter longer lists.
+1,000 items of running: 52 ms. It renders every item, so a first render passes 50 ms (a long task) at about 970 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -472,13 +472,13 @@ No slots: everything it shows comes from its properties.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.2 ms** | the gallery demo's data, 214 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of ingredients replaced |
-| First on the page | 19 ms | default properties; includes adding its CSS to the document |
-| 100 items | 8.9 ms | ingredients: first render, 1,132 nodes; update 1.1 ms |
-| 1,000 items | 55 ms | ingredients: first render, 10,312 nodes; update 4.2 ms |
+| First render | **1.4 ms** | the gallery demo's data, 214 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of ingredients replaced |
+| First on the page | 9.5 ms | default properties; includes adding its CSS to the document |
+| 100 items | 4.2 ms | ingredients: first render, 1,132 nodes; update 0.5 ms |
+| 1,000 items | 36 ms | ingredients: first render, 10,312 nodes; update 5.7 ms |
 
-1,000 items of ingredients: 55 ms. It renders every item, so a first render passes 50 ms (a long task) at about 910 items – page or filter longer lists.
+1,000 items of ingredients: 36 ms, 10,312 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

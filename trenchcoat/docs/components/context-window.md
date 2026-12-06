@@ -46,7 +46,7 @@ window was and is now, and how much was kept, folded into a summary or dropped.
 
 - Use [Context Tray](context-tray.md) instead when what matters is the attachments to the conversation, as chips in the composer
   with their weights, to pin or remove. This one shows the whole window, part by part, with compaction.
-- Going through what a compaction kept and dropped item by item – use [Compact Breakdown](compact-breakdown.md); `compaction` here is one line.
+- Explaining what a compaction kept and dropped – use [Segmented Bar](segmented-bar.md).
 - Usage against a plan or a billing limit – use [Usage Meter](usage-meter.md).
 - Spend and token caps that stop a run – use [Budget Guard](budget-guard.md).
 
@@ -402,13 +402,13 @@ set, and a new `compaction` once, in words: “Last compaction: 186K to 54K toke
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.8 ms** | the gallery demo's data, 359 DOM nodes – to layout, median of 7 |
+| First render | **3.3 ms** | the gallery demo's data, 359 DOM nodes – to layout, median of 7 |
 | Typical update | **0.9 ms** | one item of parts replaced |
-| First on the page | 15 ms | default properties; includes adding its CSS to the document |
-| 100 items | 12 ms | parts: first render, 2,468 nodes; update 2.1 ms |
-| 1,000 items | 116 ms | parts: first render, 22,448 nodes; update 11 ms |
+| First on the page | 16 ms | default properties; includes adding its CSS to the document |
+| 100 items | 14 ms | parts: first render, 2,468 nodes; update 2.2 ms |
+| 1,000 items | 114 ms | parts: first render, 22,448 nodes; update 11 ms |
 
-1,000 items of parts: 116 ms. It renders every item, so a first render passes 50 ms (a long task) at about 430 items – page or filter longer lists.
+1,000 items of parts: 114 ms. It renders every item, so a first render passes 50 ms (a long task) at about 440 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 3 React commits (clean), 3 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -454,7 +454,7 @@ set, and a new `compaction` once, in words: “Last compaction: 186K to 54K toke
 ## Related
 
 - [Context Tray](context-tray.md) – What the model can see, as chips – files, @-mentions and sources, each with its token weight; pin or remove them and watch the total against the window
-- [Compact Breakdown](compact-breakdown.md) – A total split into its parts in one small card – numbers roll, the bar glides and the ranked rows trade places when the period changes
+- [Segmented Bar](segmented-bar.md) – Shares of one whole as a single bar cut into parts, with a list of names, values and shares – largest first in the accent, the rest in quiet shades or chart inks, tall or thin, parts that grow and glide
 - [Usage Meter](usage-meter.md) – Plan usage and AI credits – a stacked credits meter by category, daily sparkline, limits and a button that speaks up near the limit
 - [Budget Guard](budget-guard.md) – Spend and token limits for a live run – progress against the cap, a warning as it nears it, a hard stop at it, and raising the cap right from the warning
 

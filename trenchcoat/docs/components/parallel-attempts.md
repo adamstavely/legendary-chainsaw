@@ -466,13 +466,13 @@ of 4 done, best: Attempt A. Using Attempt A.”
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.3 ms** | the gallery demo's data, 82 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of attempts replaced |
-| First on the page | 9.4 ms | default properties; includes adding its CSS to the document |
-| 100 items | 17 ms | attempts: first render, 1,618 nodes; update 2.3 ms |
-| 1,000 items | 205 ms | attempts: first render, 16,018 nodes; update 25 ms |
+| First render | **1.2 ms** | the gallery demo's data, 82 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of attempts replaced |
+| First on the page | 8.5 ms | default properties; includes adding its CSS to the document |
+| 100 items | 16 ms | attempts: first render, 1,618 nodes; update 2.3 ms |
+| 1,000 items | 194 ms | attempts: first render, 16,018 nodes; update 23 ms |
 
-1,000 items of attempts: 205 ms. It renders every item, so a first render passes 50 ms (a long task) at about 240 items – page or filter longer lists.
+1,000 items of attempts: 194 ms. It renders every item, so a first render passes 50 ms (a long task) at about 260 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 11 React commits (clean), 11 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -502,11 +502,11 @@ No slots: everything it shows comes from its properties.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.8 ms** | the gallery demo's data, 56 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of data replaced |
-| First on the page | 10 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.7 ms | data: first render, 217 nodes; update 0.4 ms |
-| 1,000 items | 3.3 ms | data: first render, 217 nodes; update 1.5 ms |
+| First render | **0.6 ms** | the gallery demo's data, 56 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of data replaced |
+| First on the page | 8.7 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.9 ms | data: first render, 217 nodes; update 0.4 ms |
+| 1,000 items | 3.3 ms | data: first render, 217 nodes; update 1.7 ms |
 
 1,000 items of data: 3.3 ms, 217 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
@@ -514,7 +514,7 @@ No slots: everything it shows comes from its properties.
 
 ### Runtime
 
-- At rest with the demo's data: **59 frames/s** on screen, **nothing** scrolled away, **nothing** under reduced motion (measured).
+- At rest with the demo's data: **58 frames/s** on screen, **nothing** scrolled away, **nothing** under reduced motion (measured).
 - Animation frames: `requestAnimationFrame` (internal/chart/motion – subscribeTick), `requestAnimationFrame` (internal/chart/motion – loop), `requestAnimationFrame, cancelled` (internal/popover – PopoverController).
 - Timers: `setTimeout` (internal/popover – PopoverController), `setTimeout` (internal/csv – saveText).
 - Stops or pauses off screen and under reduced motion.

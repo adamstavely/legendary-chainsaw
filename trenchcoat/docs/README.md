@@ -4,8 +4,8 @@
 
 A UI kit for AI-native products. Components, illustrations and motion are moving to Lit web components that any framework can use, packaged with one stylesheet, `tokens.css`. Blocks are single React files you can copy.
 
-- [Components](components/README.md): 403
-- [Blocks](blocks/README.md): 27
+- [Components](components/README.md): 365
+- [Blocks](blocks/README.md): 17
 - [Illustrations](illustrations/README.md): 32
 - [Motion](motion/README.md): 29
 
@@ -17,7 +17,7 @@ Motion → Components → Blocks, + Illustrations
 
 ### [Components](components/README.md)
 
-403 items · 403 files
+365 items · 365 files
 
 **Interactive building blocks for AI-native products**
 
@@ -27,13 +27,13 @@ Access Grants · Agent Create · Agent Face · Agent Fleet · Agent Inbox …
 
 ### [Blocks](blocks/README.md)
 
-27 items · 27 files
+17 items · 17 files
 
 **Ready-made sections built from components**
 
 Larger compositions such as a KPI board, a pricing table, an AI workspace or a task board. They combine several components with layout and sample data – drop one in to get a whole section of a page.
 
-Access Review · Agent Gallery · AI Side Pane · AI Workspace · App Directory …
+AI Side Pane · AI Workspace · Audit Trail · Case Review · Evidence Gallery …
 
 ### [Illustrations](illustrations/README.md)
 

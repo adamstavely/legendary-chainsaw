@@ -9,7 +9,7 @@
 one pull request at a glance: branches, review, checks, whether it can merge, and the button its state calls for.
 
 - **Element:** `<tc-pull-request>`
-- **Size:** 13.9 KB gzip · 52.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.0 KB gzip · 52.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -475,7 +475,7 @@ Mark ready, Update branch or Resolve, `role="status"` says what's under way, unl
 | --- | --- | --- |
 | **This component alone** | 24.6 KB | 7.7 KB |
 | Lit · the library every element is built on, the parts it uses | 19.5 KB | – |
-| `internal/settings` · Shared Trenchcoat code | 14.3 KB | – |
+| `internal/settings` · Shared Trenchcoat code | 14.5 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
 | `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
@@ -486,8 +486,8 @@ Mark ready, Update branch or Resolve, `role="status"` says what's under way, unl
 | `internal/util` · Shared Trenchcoat code | 0.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | [switch](switch.md) · Element it renders | 2.8 KB | – |
-| **Added to a page that already has Lit** | **52.0 KB** | **14.0 KB** |
-| With Lit – the first component on a page | 72.4 KB | 20.7 KB |
+| **Added to a page that already has Lit** | **52.2 KB** | **14.1 KB** |
+| With Lit – the first component on a page | 72.5 KB | 20.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -495,13 +495,13 @@ Mark ready, Update branch or Resolve, `role="status"` says what's under way, unl
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.8 ms** | the gallery demo's data, 68 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of mergeMethods replaced |
-| First on the page | 17 ms | default properties; includes adding its CSS to the document |
-| 100 items | 6.8 ms | mergeMethods: first render, 165 nodes; update 1.3 ms |
-| 1,000 items | 34 ms | mergeMethods: first render, 1,065 nodes; update 14 ms |
+| First render | **1.2 ms** | the gallery demo's data, 68 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of mergeMethods replaced |
+| First on the page | 8.4 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.1 ms | mergeMethods: first render, 165 nodes; update 0.5 ms |
+| 1,000 items | 18 ms | mergeMethods: first render, 1,065 nodes; update 11 ms |
 
-1,000 items of mergeMethods: 34 ms, 1,065 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of mergeMethods: 18 ms, 1,065 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -7,6 +7,7 @@ import { compact } from "./internal/format";
 import { pick } from "./internal/util";
 import { meterBar, meterTone } from "./internal/meter";
 import { lucide } from "./internal/icons";
+import "./sparkline";
 
 /*
  * <tc-rate-limit-status> – how close each model is to its provider's rate limits. One row per provider and model:
@@ -125,9 +126,6 @@ const MARK: Record<RateLimitHeadroom, () => ReturnType<typeof lucide>> = {
   near: () => lucide(12, svg`<path d="M12 9v4"></path><path d="M12 17h.01"></path><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path>`),
   limited: () => lucide(12, svg`<circle cx="12" cy="12" r="10"></circle><path d="m4.9 4.9 14.2 14.2"></path>`),
 };
-
-const SPARK_W = 96;
-const SPARK_H = 24;
 
 let uidCount = 0;
 
@@ -261,16 +259,9 @@ export class TcRateLimitStatus extends TcElement {
   private renderSpark(row: RateLimitRow) {
     const points = row.history ?? [];
     if (points.length < 2) return nothing;
-    const max = Math.max(1, ...points);
-    const step = SPARK_W / (points.length - 1);
-    const y = (v: number) => SPARK_H - 1 - (Math.max(0, v) / max) * (SPARK_H - 2);
-    const d = points.map((v, i) => `${i ? "L" : "M"}${(i * step).toFixed(1)} ${y(v).toFixed(1)}`).join(" ");
-    const limitY = y(1);
     const peak = Math.round(Math.max(...points) * 100);
     return html`<span class="ui-rlst__spark">
-      <svg viewBox=${`0 0 ${SPARK_W} ${SPARK_H}`} width=${SPARK_W} height=${SPARK_H} aria-hidden="true" preserveAspectRatio="none">
-        ${svg`<line class="ui-rlst__spark-limit" x1="0" x2=${SPARK_W} y1=${limitY} y2=${limitY}></line><path class="ui-rlst__spark-line" d=${d}></path>`}
-      </svg>
+      <tc-sparkline class="ui-rlst__spark-chart" aria-hidden="true" .values=${points} .min=${0} .reference=${1} markers="none"></tc-sparkline>
       <span class="ui-rlst__spark-text">${this.fill(this.words.peak, { p: `${peak}%` })}</span>
     </span>`;
   }
@@ -404,8 +395,7 @@ export class TcRateLimitStatus extends TcElement {
 .ui-rlst__throttled { color: var(--tc-text-muted); }
 .ui-rlst__throttled[data-some="true"] { color: var(--tc-status-danger-fg); }
 .ui-rlst__spark { display: inline-flex; align-items: center; gap: var(--tc-space-2); color: var(--tc-text-muted); }
-.ui-rlst__spark-line { fill: none; stroke: var(--tc-accent-text); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
-.ui-rlst__spark-limit { stroke: var(--tc-status-danger-fg); stroke-width: 1; stroke-dasharray: 2 2; vector-effect: non-scaling-stroke; }
+tc-sparkline.ui-rlst__spark-chart { display: block; flex: none; --tc-spk-w: 96px; --tc-spk-h: 24px; --tc-spk-ink: var(--tc-accent-text); --tc-spk-ref-ink: var(--tc-status-danger-fg); }
 .ui-rlst__empty { font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); }
 @container (max-width: 520px) {
   .ui-rlst__metrics { grid-template-columns: minmax(0, 1fr); gap: var(--tc-space-2); }
@@ -414,7 +404,6 @@ export class TcRateLimitStatus extends TcElement {
   .ui-rlst__meter { border: 1px solid CanvasText; }
   .ui-rlst__meter-fill { background: Highlight; }
   .ui-rlst__headroom, .ui-rlst__tier, .ui-rlst__count { border: 1px solid CanvasText; }
-  .ui-rlst__spark-line { stroke: CanvasText; }
 }
 @media (prefers-reduced-motion: reduce) {
   [data-ui="rlst"] *, [data-ui="rlst"] *::before, [data-ui="rlst"] *::after { animation: none !important; transition: none !important; }

@@ -368,13 +368,13 @@ readout repeat what the buttons say, so they're hidden from screen readers; the 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.1 ms** | the gallery demo's data, 85 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of kinds replaced |
-| First on the page | 17 ms | default properties; includes adding its CSS to the document |
-| 100 items | 5.4 ms | kinds: first render, 275 nodes; update 0.7 ms |
-| 1,000 items | 19 ms | kinds: first render, 2,075 nodes; update 4.9 ms |
+| First render | **1.1 ms** | the gallery demo's data, 85 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of kinds replaced |
+| First on the page | 15 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.6 ms | kinds: first render, 275 nodes; update 0.2 ms |
+| 1,000 items | 9.2 ms | kinds: first render, 2,075 nodes; update 3.4 ms |
 
-1,000 items of kinds: 19 ms, 2,075 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of kinds: 9.2 ms, 2,075 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

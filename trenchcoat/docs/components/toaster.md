@@ -356,9 +356,9 @@ Esc – focus goes to the next toast, to where it was before the hotkey, or to t
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.0 ms** | the gallery demo's data, 33 DOM nodes – to layout, median of 7 |
+| First render | **0.5 ms** | the gallery demo's data, 33 DOM nodes – to layout, median of 7 |
 | Typical update | **0.1 ms** | re-render with the same data |
-| First on the page | 3.4 ms | default properties; includes adding its CSS to the document |
+| First on the page | 3.1 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 4 React commits (clean), 4 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -370,13 +370,13 @@ adds something the name doesn't.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.8 ms** | the gallery demo's data, 58 DOM nodes – to layout, median of 7 |
-| Typical update | **0.9 ms** | one item of items replaced |
-| First on the page | 17 ms | default properties; includes adding its CSS to the document |
-| 100 items | 9.3 ms | items: first render, 668 nodes; update 3.4 ms |
-| 1,000 items | 37 ms | items: first render, 6,518 nodes; update 20 ms |
+| First render | **0.7 ms** | the gallery demo's data, 58 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of items replaced |
+| First on the page | 9.4 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.7 ms | items: first render, 668 nodes; update 1.4 ms |
+| 1,000 items | 21 ms | items: first render, 6,518 nodes; update 16 ms |
 
-1,000 items of items: 37 ms, 6,518 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of items: 21 ms, 6,518 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (clean), 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

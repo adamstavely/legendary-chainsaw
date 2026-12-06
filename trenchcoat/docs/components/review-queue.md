@@ -497,11 +497,11 @@ moves between items. The keys open in a modal `dialog` named "Keyboard shortcuts
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.3 ms** | the gallery demo's data, 147 DOM nodes – to layout, median of 7 |
+| First render | **1.9 ms** | the gallery demo's data, 147 DOM nodes – to layout, median of 7 |
 | Typical update | **0.4 ms** | one item of items replaced |
 | First on the page | 18 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.9 ms | items: first render, 147 nodes; update 0.2 ms |
-| 1,000 items | 2.7 ms | items: first render, 147 nodes; update 0.3 ms |
+| 100 items | 3.0 ms | items: first render, 147 nodes; update 0.4 ms |
+| 1,000 items | 3.5 ms | items: first render, 147 nodes; update 0.5 ms |
 
 What it renders doesn't grow with items (tested to 1,000 items).
 

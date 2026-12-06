@@ -4,6 +4,7 @@ import { ifDefined } from "lit/directives/if-defined.js";
 import { live } from "lit/directives/live.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
+import "./switch";
 
 /*
  * <tc-ai-column-create> – one prompt, filled in for every row of a table. Name the column, choose what it holds (text,
@@ -146,10 +147,18 @@ export class TcAiColumnCreate extends TcElement {
 
   /* ---------- Changes ---------- */
 
+  /** Proposes a change to the column; false when the app turned it down */
   private set<K extends AiColumnField>(field: K, v: AiColumnValue[K]) {
-    if (this.value[field] === v) return;
+    if (this.value[field] === v) return true;
     const value = { ...this.value, model: this.model, [field]: v };
-    if (this.emit<AiColumnValueChange>("tc-value-change", { value, field }, { cancelable: true })) this.value = value;
+    if (!this.emit<AiColumnValueChange>("tc-value-change", { value, field }, { cancelable: true })) return false;
+    this.value = value;
+    return true;
+  }
+  /** The web switch: its own tc-value-change is kept inside, and turned down when the app cancels this element's */
+  private onWebSwitch(e: CustomEvent<{ value: boolean }>) {
+    e.stopPropagation();
+    if (!this.set("web", e.detail.value)) e.preventDefault();
   }
 
   private insertVariable(id: string) {
@@ -333,11 +342,7 @@ export class TcAiColumnCreate extends TcElement {
             ${this.models.map((m) => html`<option value=${m.id} ?selected=${m.id === this.model}>${m.label}${m.description ? ` – ${m.description}` : ""}</option>`)}
           </select>
         </div>
-        <label class="ui-aic__switch">
-          <input type="checkbox" role="switch" data-field="web" .checked=${live(v.web)} @change=${(e: Event) => this.set("web", (e.target as HTMLInputElement).checked)} />
-          <span class="ui-aic__track" aria-hidden="true"></span>
-          <span>Search the web</span>
-        </label>
+        <tc-switch .nested=${true} class="ui-aic__switch" data-field="web" .label=${"Search the web"} .value=${v.web} @tc-value-change=${(e: CustomEvent<{ value: boolean }>) => this.onWebSwitch(e)}></tc-switch>
       </div>
       ${this.renderPreview()}
     </div>`;
@@ -432,14 +437,8 @@ export class TcAiColumnCreate extends TcElement {
 .ui-aic__chip:hover { background: var(--tc-fill-default); }
 .ui-aic__chip[data-used] { background: var(--tc-accent-subtle); color: var(--tc-accent-text); box-shadow: none; }
 .ui-aic__chip[data-unknown] { background: var(--tc-status-danger-bg); color: var(--tc-status-danger-fg); box-shadow: none; font-family: var(--tc-font-mono); }
-/* The web switch: a native checkbox drawn as a track */
-.ui-aic__switch { position: relative; display: inline-flex; align-items: center; gap: var(--tc-space-2); min-height: var(--tc-control-h-md); font-size: var(--tc-font-size-sm); color: var(--tc-text-primary); cursor: pointer; }
-.ui-aic__switch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.ui-aic__track { position: relative; flex: none; width: var(--tc-aic-track-w); height: var(--tc-aic-track-h); border-radius: var(--tc-radius-full); background: var(--tc-fill-strong); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard); }
-.ui-aic__track::after { content: ""; position: absolute; top: calc((var(--tc-aic-track-h) - var(--tc-aic-knob)) / 2); left: calc((var(--tc-aic-track-h) - var(--tc-aic-knob)) / 2); width: var(--tc-aic-knob); height: var(--tc-aic-knob); border-radius: var(--tc-radius-full); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-control); transition: transform var(--tc-duration-fast) var(--tc-ease-move); }
-.ui-aic__switch input:checked + .ui-aic__track { background: var(--tc-accent); }
-.ui-aic__switch input:checked + .ui-aic__track::after { transform: translateX(calc(var(--tc-aic-track-w) - var(--tc-aic-track-h))); }
-.ui-aic__switch input:focus-visible + .ui-aic__track { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
+/* The web switch: the shared one, at the size set here */
+.ui-aic__switch { display: flex; align-items: center; min-height: var(--tc-control-h-md); --tc-switch-w: var(--tc-aic-track-w); --tc-switch-h: var(--tc-aic-track-h); --tc-switch-knob: var(--tc-aic-knob); }
 /* The preview: three rows and their answers */
 .ui-aic__preview { display: grid; gap: var(--tc-space-1-5); padding: var(--tc-space-3); border-radius: var(--tc-radius-md); background: var(--tc-surface-sunken); }
 .ui-aic__preview-title { margin: 0; font-size: var(--tc-caption-font-size); font-weight: var(--tc-caption-font-weight); letter-spacing: var(--tc-caption-tracking); text-transform: var(--tc-caption-transform); color: var(--tc-caption-color); }
@@ -469,10 +468,6 @@ export class TcAiColumnCreate extends TcElement {
 }
 @media (prefers-reduced-motion: reduce) {
   [data-ui="aic"] *, [data-ui="aic"] *::before, [data-ui="aic"] *::after { animation: none !important; transition: none !important; }
-}
-@media (forced-colors: active) {
-  .ui-aic__track { border: 1px solid CanvasText; }
-  .ui-aic__switch input:checked + .ui-aic__track { background: Highlight; }
 }
 `;
 }

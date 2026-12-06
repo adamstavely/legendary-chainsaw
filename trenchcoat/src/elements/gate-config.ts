@@ -6,6 +6,7 @@ import { repeat } from "lit/directives/repeat.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import "./segmented-control";
+import "./switch";
 import type { SegmentOption, SegmentValueChange } from "./segmented-control";
 
 /*
@@ -196,10 +197,15 @@ export class TcGateConfig extends TcElement {
     return describeGate(this.value, { conditions: this.conditions, reviewers: this.reviewers, views: this.views, actions: this.actions });
   }
 
+  /** Proposes a change; false when the app turned it down */
   private commit(patch: Partial<GateConfigValue>) {
     const next: GateConfigValue = { ...this.value, ...patch };
-    if (this.emit<GateValueChange>("tc-value-change", { value: next }, { cancelable: true })) this.value = next;
-    else this.requestUpdate();
+    if (this.emit<GateValueChange>("tc-value-change", { value: next }, { cancelable: true })) {
+      this.value = next;
+      return true;
+    }
+    this.requestUpdate();
+    return false;
   }
   /** Flips one id in a list, keeping the order the options are listed in */
   private flip(ids: string[], id: string, order: { id: string }[]) {
@@ -247,24 +253,21 @@ export class TcGateConfig extends TcElement {
         this.conditions,
         (c) => c.id,
         (c) => {
-          const id = `${this.uid}-c-${c.id}`;
           return html`<li class="ui-gc__cond" ?data-on=${on.has(c.id)}>
-            <label class="ui-gc__cond-text" for=${id}>
-              <span class="ui-gc__cond-label" id=${`${id}-l`}>${c.label}</span>
-              ${c.description ? html`<span class="ui-gc__cond-desc" id=${`${id}-d`}>${c.description}</span>` : nothing}
-            </label>
-            <button
-              type="button"
-              role="switch"
-              id=${id}
+            <tc-switch .nested=${true}
               class="ui-gc__switch"
               data-id=${c.id}
-              aria-checked=${on.has(c.id) ? "true" : "false"}
-              aria-labelledby=${`${id}-l`}
-              aria-describedby=${ifDefined(c.description ? `${id}-d` : undefined)}
+              placement="end"
+              .label=${c.label}
+              .description=${c.description ?? ""}
+              .value=${on.has(c.id)}
               ?disabled=${disabled}
-              @click=${() => this.commit({ triggers: this.flip(this.value.triggers, c.id, this.conditions) })}
-            ><span></span></button>
+              @tc-value-change=${(e: CustomEvent<{ value: boolean }>) => {
+                // The inner control's event stops here: the page hears this element's tc-value-change only
+                e.stopPropagation();
+                if (e.detail.value !== this.value.triggers.includes(c.id) && !this.commit({ triggers: this.flip(this.value.triggers, c.id, this.conditions) })) e.preventDefault();
+              }}
+            ></tc-switch>
           </li>`;
         },
       )}
@@ -434,9 +437,9 @@ export class TcGateConfig extends TcElement {
   clip-path: inset(50%);
   white-space: nowrap;
 }
-.ui-gc__switch, .ui-gc__check { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.ui-gc__switch:focus-visible, .ui-gc__check:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
-.ui-gc__switch:disabled, .ui-gc__check:disabled, .ui-gc__input:disabled { cursor: not-allowed; opacity: 0.55; }
+.ui-gc__check { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ui-gc__check:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
+.ui-gc__check:disabled, .ui-gc__input:disabled { cursor: not-allowed; opacity: 0.55; }
 
 /* ---------- Header (cardHead): how often it pauses, at the right ---------- */
 .ui-gc__pill { display: inline-flex; flex: none; align-items: center; height: var(--tc-pill-h); padding: 0 var(--tc-pill-px); border-radius: var(--tc-pill-radius); background: var(--tc-status-warning-bg); color: var(--tc-status-warning-fg); font-size: var(--tc-pill-font-size); font-weight: var(--tc-pill-font-weight); line-height: var(--tc-line-height-tight); white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -458,37 +461,7 @@ export class TcGateConfig extends TcElement {
 .ui-gc__conds { display: grid; }
 .ui-gc__cond { display: flex; align-items: center; gap: var(--tc-space-3); min-height: 40px; padding: var(--tc-space-1-5) 0; border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-gc__cond:first-child { padding-top: 0; border-top: 0; }
-.ui-gc__cond-text { display: grid; flex: 1; min-width: 0; cursor: pointer; }
-.ui-gc__cond-label { color: var(--tc-text-secondary); transition: color var(--tc-duration-fast) var(--tc-ease-standard); }
-.ui-gc__cond[data-on] .ui-gc__cond-label { color: var(--tc-text-primary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-gc__cond[data-on] .ui-gc__cond-label { font-weight: var(--tc-font-weight-medium); }
-.ui-gc__cond-desc { color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); }
-/* The switch pattern; the off track is --tc-switch-off (≥ 3:1), on is the accent */
-.ui-gc__switch {
-  position: relative;
-  flex: none;
-  width: var(--tc-switch-w);
-  height: var(--tc-switch-h);
-  border-radius: var(--tc-switch-radius);
-  background: var(--tc-switch-off) !important;
-  transition: background-color var(--tc-duration-base) var(--tc-ease-standard);
-}
-.ui-gc__switch[aria-checked="true"] { background: var(--tc-switch-on) !important; }
-.ui-gc__switch span {
-  position: absolute;
-  top: var(--tc-space-0-5);
-  left: var(--tc-space-0-5);
-  width: var(--tc-switch-knob);
-  height: var(--tc-switch-knob);
-  border-radius: calc(var(--tc-switch-radius) - var(--tc-space-0-5));
-  background: var(--tc-switch-knob-bg);
-  box-shadow: var(--tc-shadow-control);
-  transition: transform var(--tc-duration-moderate) var(--tc-ease-move);
-}
-.ui-gc__switch[aria-checked="true"] span { transform: translateX(calc(var(--tc-switch-w) - var(--tc-switch-h))); }
-/* A hit area of at least 24 × 24 around the small switch */
-.ui-gc__switch::after { content: ""; position: absolute; inset: -8px -6px; }
-
+.ui-gc__switch { flex: 1; min-width: 0; }
 /* Reviewer: the field recipe, a native select */
 .ui-gc__input {
   width: 100%;
@@ -583,7 +556,7 @@ export class TcGateConfig extends TcElement {
 }
 @media (prefers-reduced-motion: reduce) {
   .ui-gc__sentence { animation: none; }
-  .ui-gc__switch, .ui-gc__switch span, .ui-gc__box, .ui-gc__box svg, .ui-gc__check, .ui-gc__input, .ui-gc__cond-label { transition: none; }
+  .ui-gc__box, .ui-gc__box svg, .ui-gc__check, .ui-gc__input { transition: none; }
 }
 [data-ui="gcfg"][data-disabled] .ui-gc__sentence { color: var(--tc-text-muted); }
 `;

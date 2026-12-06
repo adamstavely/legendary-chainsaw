@@ -535,13 +535,13 @@ plate shown”, “Warehouse 7 selected”. Status pills read their word; marks,
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.1 ms** | the gallery demo's data, 159 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of records replaced |
+| First render | **1.7 ms** | the gallery demo's data, 159 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of records replaced |
 | First on the page | 18 ms | default properties; includes adding its CSS to the document |
-| 100 items | 28 ms | records: first render, 3,183 nodes; update 4.4 ms |
-| 1,000 items | 148 ms | records: first render, 31,533 nodes; update 20 ms |
+| 100 items | 29 ms | records: first render, 3,183 nodes; update 4.7 ms |
+| 1,000 items | 145 ms | records: first render, 31,533 nodes; update 21 ms |
 
-1,000 items of records: 148 ms. It renders every item, so a first render passes 50 ms (a long task) at about 340 items – page or filter longer lists.
+1,000 items of records: 145 ms. It renders every item, so a first render passes 50 ms (a long task) at about 340 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

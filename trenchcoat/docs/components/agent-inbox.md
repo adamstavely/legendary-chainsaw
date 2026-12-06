@@ -504,13 +504,13 @@ its task (“Undo Tagged new datasets”); after it, the card says “Undone” 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.2 ms** | the gallery demo's data, 268 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of tasks replaced |
-| First on the page | 11 ms | default properties; includes adding its CSS to the document |
-| 100 items | 20 ms | tasks: first render, 4,372 nodes; update 2.3 ms |
-| 1,000 items | 221 ms | tasks: first render, 43,252 nodes; update 17 ms |
+| First render | **2.0 ms** | the gallery demo's data, 268 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of tasks replaced |
+| First on the page | 10 ms | default properties; includes adding its CSS to the document |
+| 100 items | 21 ms | tasks: first render, 4,372 nodes; update 2.4 ms |
+| 1,000 items | 223 ms | tasks: first render, 43,252 nodes; update 17 ms |
 
-1,000 items of tasks: 221 ms. It renders every item, so a first render passes 50 ms (a long task) at about 230 items – page or filter longer lists.
+1,000 items of tasks: 223 ms. It renders every item, so a first render passes 50 ms (a long task) at about 220 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 3 React commits (clean), 3 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

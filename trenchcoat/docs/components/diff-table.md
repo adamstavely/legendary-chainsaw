@@ -492,13 +492,13 @@ named after the row and column.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.8 ms** | the gallery demo's data, 241 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of rows replaced |
-| First on the page | 18 ms | default properties; includes adding its CSS to the document |
-| 100 items | 9.7 ms | rows: first render, 1,724 nodes; update 1.9 ms |
-| 1,000 items | 78 ms | rows: first render, 16,237 nodes; update 7.5 ms |
+| First render | **1.5 ms** | the gallery demo's data, 241 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of rows replaced |
+| First on the page | 8.5 ms | default properties; includes adding its CSS to the document |
+| 100 items | 6.7 ms | rows: first render, 1,724 nodes; update 1.3 ms |
+| 1,000 items | 57 ms | rows: first render, 16,237 nodes; update 8.1 ms |
 
-1,000 items of rows: 78 ms. It renders every item, so a first render passes 50 ms (a long task) at about 640 items – page or filter longer lists.
+1,000 items of rows: 57 ms. It renders every item, so a first render passes 50 ms (a long task) at about 880 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

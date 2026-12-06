@@ -52,6 +52,12 @@ describe("tc-sla-status", () => {
       expect(seg(el, "1:atRisk")).toBeNull();
       expect(grid.querySelector('[data-bar="none"] [data-tone="none"]')).toBeTruthy();
       expect(el.querySelector(".ui-sla__trend")!.getAttribute("aria-label")).toBe("On time over 3 weeks, from 88% to 94%");
+      const spark = el.querySelector<HTMLElement & { min?: number; max?: number }>("tc-sparkline.ui-sla__trend-chart")!;
+      expect(spark.getAttribute("aria-hidden")).toBe("true");
+      expect([spark.min, spark.max]).toEqual([0.8, 1]);
+      await expect.poll(() => spark.querySelector(".ui-spk__plot")).toBeTruthy();
+      const box = spark.querySelector(".ui-spk__plot")!.getBoundingClientRect();
+      expect(box.height).toBeCloseTo(el.querySelector(".ui-sla__trend")!.getBoundingClientRect().height, 0);
     });
   }
 

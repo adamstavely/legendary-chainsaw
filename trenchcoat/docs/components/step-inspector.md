@@ -481,11 +481,11 @@ focusable block.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.2 ms** | the gallery demo's data, 112 DOM nodes – to layout, median of 7 |
+| First render | **1.5 ms** | the gallery demo's data, 112 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | one item of upstream replaced |
-| First on the page | 8.4 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.1 ms | upstream: first render, 112 nodes; update 0.2 ms |
-| 1,000 items | 1.4 ms | upstream: first render, 112 nodes; update 0.5 ms |
+| First on the page | 12 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.2 ms | upstream: first render, 112 nodes; update 0.2 ms |
+| 1,000 items | 1.5 ms | upstream: first render, 112 nodes; update 0.5 ms |
 
 What it renders doesn't grow with upstream (tested to 1,000 items).
 

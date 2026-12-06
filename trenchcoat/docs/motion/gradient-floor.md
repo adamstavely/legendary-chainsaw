@@ -308,10 +308,10 @@ Both layers are `aria-hidden="true"`, so screen readers skip the floor and read 
 | Measure | Time | Details |
 | --- | --- | --- |
 | First render | **0.5 ms** | the gallery demo's data, 13 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of colors replaced |
-| First on the page | 7.1 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.2 ms | colors: first render, 13 nodes; update 0.1 ms |
-| 1,000 items | 1.0 ms | colors: first render, 13 nodes; update 0.1 ms |
+| Typical update | **0.2 ms** | one item of colors replaced |
+| First on the page | 2.6 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.4 ms | colors: first render, 13 nodes; update 0.1 ms |
+| 1,000 items | 0.4 ms | colors: first render, 13 nodes; update 0.1 ms |
 
 What it renders doesn't grow with colors (tested to 1,000 items).
 

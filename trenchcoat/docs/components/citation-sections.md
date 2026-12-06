@@ -341,13 +341,13 @@ readers. The details link reads its text, “See more details”.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.4 ms** | the gallery demo's data, 44 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of sections replaced |
-| First on the page | 18 ms | default properties; includes adding its CSS to the document |
-| 100 items | 14 ms | sections: first render, 614 nodes; update 3.8 ms |
-| 1,000 items | 76 ms | sections: first render, 6,014 nodes; update 33 ms |
+| First render | **0.8 ms** | the gallery demo's data, 44 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of sections replaced |
+| First on the page | 9.4 ms | default properties; includes adding its CSS to the document |
+| 100 items | 5.8 ms | sections: first render, 614 nodes; update 2.1 ms |
+| 1,000 items | 61 ms | sections: first render, 6,014 nodes; update 39 ms |
 
-1,000 items of sections: 76 ms. It renders every item, so a first render passes 50 ms (a long task) at about 660 items – page or filter longer lists.
+1,000 items of sections: 61 ms. It renders every item, so a first render passes 50 ms (a long task) at about 830 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

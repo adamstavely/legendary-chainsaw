@@ -499,13 +499,13 @@ hidden.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.7 ms** | the gallery demo's data, 255 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of messages replaced |
-| First on the page | 24 ms | default properties; includes adding its CSS to the document |
-| 100 items | 20 ms | messages: first render, 2,148 nodes; update 1.5 ms |
-| 1,000 items | 114 ms | messages: first render, 20,948 nodes; update 9.7 ms |
+| First render | **2.6 ms** | the gallery demo's data, 255 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of messages replaced |
+| First on the page | 12 ms | default properties; includes adding its CSS to the document |
+| 100 items | 12 ms | messages: first render, 2,148 nodes; update 1.0 ms |
+| 1,000 items | 118 ms | messages: first render, 20,948 nodes; update 10 ms |
 
-1,000 items of messages: 114 ms. It renders every item, so a first render passes 50 ms (a long task) at about 440 items – page or filter longer lists.
+1,000 items of messages: 118 ms. It renders every item, so a first render passes 50 ms (a long task) at about 420 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

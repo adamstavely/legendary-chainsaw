@@ -479,11 +479,11 @@ region, so the first invoice and the phase total are read out after each change.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.8 ms** | the gallery demo's data, 145 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of catalog replaced |
-| First on the page | 24 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.5 ms | catalog: first render, 145 nodes; update 0.5 ms |
-| 1,000 items | 4.8 ms | catalog: first render, 145 nodes; update 1.5 ms |
+| First render | **3.9 ms** | the gallery demo's data, 145 DOM nodes – to layout, median of 7 |
+| Typical update | **0.8 ms** | one item of catalog replaced |
+| First on the page | 23 ms | default properties; includes adding its CSS to the document |
+| 100 items | 4.5 ms | catalog: first render, 145 nodes; update 0.6 ms |
+| 1,000 items | 4.8 ms | catalog: first render, 145 nodes; update 1.4 ms |
 
 What it renders doesn't grow with catalog (tested to 1,000 items).
 

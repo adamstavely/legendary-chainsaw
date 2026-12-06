@@ -490,13 +490,13 @@ try again” when the action's promise rejects; while it runs the action button 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.6 ms** | the gallery demo's data, 68 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of variants replaced |
+| First render | **2.6 ms** | the gallery demo's data, 68 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of variants replaced |
 | First on the page | 18 ms | default properties; includes adding its CSS to the document |
 | 100 items | 21 ms | variants: first render, 1,263 nodes; update 2.3 ms |
-| 1,000 items | 130 ms | variants: first render, 12,363 nodes; update 22 ms |
+| 1,000 items | 123 ms | variants: first render, 12,363 nodes; update 21 ms |
 
-1,000 items of variants: 130 ms. It renders every item, so a first render passes 50 ms (a long task) at about 380 items – page or filter longer lists.
+1,000 items of variants: 123 ms. It renders every item, so a first render passes 50 ms (a long task) at about 410 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (clean), 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

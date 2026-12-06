@@ -38,8 +38,11 @@ class ManualObserver {
   }
 }
 
-const trigger = (el: Element) => el.querySelector<HTMLButtonElement>(".ui-wm-trigger")!;
-const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
+type Select = HTMLElement & { label: string; value: string };
+const select = (el: Element) => el.querySelector<Select>(".ui-wm-switch tc-select")!;
+const trigger = (el: Element) => el.querySelector<HTMLButtonElement>(".ui-wm-switch .ui-select__trigger")!;
+/** The name on the trigger */
+const shown = (el: Element) => trigger(el).querySelector(".ui-select__value")!.textContent;
 
 describe("tc-world-map", () => {
   test("the host is the root: data-ui, the frame, the map as a named image and the menu", async () => {
@@ -49,7 +52,7 @@ describe("tc-world-map", () => {
     const map = el.querySelector(".ui-wm-map")!;
     expect(map.getAttribute("role")).toBe("img");
     expect(map.getAttribute("aria-label")).toBe("World map with Europe highlighted");
-    expect(trigger(el).getAttribute("aria-label")).toBe("Continent: Europe");
+    expect(trigger(el).textContent!.replace(/\s+/g, " ").trim(), "the trigger's name").toBe("Continent: Europe");
     expect(el.querySelectorAll('[role="option"]').length).toBe(6);
     // The menu scales with the map: 242 of the 260 px the open list needs
     expect(Number(el.style.getPropertyValue("--tc-world-map-s"))).toBeCloseTo(242 / 260, 2);
@@ -86,52 +89,25 @@ describe("tc-world-map", () => {
     await settle();
     el.querySelectorAll<HTMLElement>('[role="option"]')[4].click();
     await settle();
-    expect(trigger(el).querySelector("span")!.textContent).toBe("Asia");
+    expect(shown(el)).toBe("Asia");
   });
 
-  test("opened with Enter, the active row shows at once; opened with a click it waits for the pointer", async () => {
+  // The keys, focus and closing are <tc-select>'s own, tested in select.test.ts
+  test("the menu is a <tc-select> named Continent with the six choices; its own tc-value-change stays inside", async () => {
     const el = await fixture<TcWorldMap>(html`<tc-world-map></tc-world-map>`);
-    const fill = el.querySelector<HTMLElement>(".ui-wm-fill")!;
-    trigger(el).dispatchEvent(new MouseEvent("click", { bubbles: true, detail: 0 }));
-    await settle();
-    expect(trigger(el).getAttribute("aria-expanded")).toBe("true");
-    expect(fill.style.opacity).toBe("1");
-    const panel = el.querySelector<HTMLElement>('[role="listbox"]')!;
-    expect(document.activeElement).toBe(panel);
-    key(panel, "Escape");
-    await settle();
-    expect(document.activeElement, "Escape returns to the trigger").toBe(trigger(el));
-    trigger(el).dispatchEvent(new MouseEvent("click", { bubbles: true, detail: 1 }));
-    await settle();
-    expect(fill.style.opacity).toBe("0");
-  });
-
-  test("the listbox keyboard: arrows, Home, End move the active descendant; Enter picks; a click outside closes", async () => {
-    const el = await fixture<TcWorldMap>(html`<tc-world-map></tc-world-map>`);
-    trigger(el).focus();
-    key(trigger(el), "ArrowDown");
-    await settle();
-    const panel = el.querySelector<HTMLElement>('[role="listbox"]')!;
-    const activeName = () => document.getElementById(panel.getAttribute("aria-activedescendant")!)!.textContent!.trim();
-    expect(activeName()).toBe("Europe");
-    key(panel, "ArrowDown");
-    await settle();
-    expect(activeName()).toBe("Africa");
-    key(panel, "End");
-    await settle();
-    expect(activeName()).toBe("Oceania");
-    key(panel, "Home");
-    await settle();
-    expect(activeName()).toBe("North America");
-    key(panel, "Enter");
-    await settle();
-    expect(el.continent).toBe("north-america");
-    expect(el.querySelector('[aria-selected="true"]')!.textContent!.trim()).toBe("North America");
+    expect([select(el).label, select(el).value]).toEqual(["Continent", el.continent]);
+    let leaked = 0;
+    const asked: string[] = [];
+    el.addEventListener("tc-value-change", () => leaked++);
+    el.addEventListener("tc-continent-change", (e) => asked.push((e as CustomEvent<WorldMapContinentChange>).detail.continent));
     trigger(el).click();
     await settle();
-    document.body.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
+    el.querySelectorAll<HTMLElement>('[role="option"]')[5].click();
     await settle();
-    expect(trigger(el).getAttribute("aria-expanded")).toBe("false");
+    expect(leaked).toBe(0);
+    expect(asked).toEqual(["oceania"]);
+    expect(el.continent).toBe("oceania");
+    expect(select(el).value).toBe("oceania");
   });
 
   test("the band is paused while off screen or in a hidden tab", async () => {
@@ -157,13 +133,10 @@ describe("tc-world-map", () => {
     expect(el.hasAttribute("data-paused")).toBe(false);
   });
 
-  test("styles: finite band loops, the keyboard ring, menu tokens, dark through data-tc-theme", () => {
+  test("styles: finite band loops, dark through data-tc-theme", () => {
     const css = TcWorldMap.css;
     expect(css).toContain("--tc-world-map-loops: 2;");
     expect(css).not.toMatch(/\binfinite\b/);
-    expect(css).toContain(".ui-wm-panel:focus-visible .ui-wm-fill");
-    expect(css).toMatch(/border-radius: var\(--tc-menu-radius/);
-    expect(css).toMatch(/border-radius: var\(--tc-menu-item-radius/);
     expect(css).toContain('[data-ui="wm"][data-paused] .ui-wm-band { animation-play-state: paused; }');
     expect(css).toContain(':where(.dark, [data-theme="dark"], [data-tc-theme="dark"]) { color-scheme: dark; }');
     expect(css).toContain(':where([data-tc-theme="system"]) { color-scheme: light dark; }');
@@ -195,10 +168,10 @@ describe("tc-world-map", () => {
     el.querySelectorAll<HTMLElement>('[role="option"]')[5].click();
     await settle();
     expect(onContinentChange).toHaveBeenCalledWith("oceania");
-    expect(trigger(el).querySelector("span")!.textContent).toBe("Europe");
+    expect(shown(el)).toBe("Europe");
     flushSync(() => root.render(React.createElement(WorldMap, { ...props, continent: "oceania" } as never)));
     await settle();
-    expect(trigger(el).querySelector("span")!.textContent).toBe("Oceania");
+    expect(shown(el)).toBe("Oceania");
     root.unmount();
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     const r2 = createRoot(document.body.appendChild(document.createElement("div")));

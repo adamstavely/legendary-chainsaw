@@ -472,11 +472,11 @@ couldn't be sent. Try again.”
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.7 ms** | the gallery demo's data, 49 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of contacts replaced |
-| First on the page | 22 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.6 ms | contacts: first render, 49 nodes; update 0.3 ms |
-| 1,000 items | 2.2 ms | contacts: first render, 49 nodes; update 0.1 ms |
+| First render | **1.0 ms** | the gallery demo's data, 49 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of contacts replaced |
+| First on the page | 11 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.8 ms | contacts: first render, 49 nodes; update 0.1 ms |
+| 1,000 items | 0.8 ms | contacts: first render, 49 nodes; update 0.1 ms |
 
 What it renders doesn't grow with contacts (tested to 1,000 items).
 

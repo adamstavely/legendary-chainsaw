@@ -438,13 +438,13 @@ The models are a `listbox` named as being in fallback order, with one tab stop. 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.3 ms** | the gallery demo's data, 49 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of attempts replaced |
-| First on the page | 17 ms | default properties; includes adding its CSS to the document |
-| 100 items | 11 ms | attempts: first render, 825 nodes; update 1.1 ms |
-| 1,000 items | 49 ms | attempts: first render, 8,025 nodes; update 6.5 ms |
+| First render | **0.8 ms** | the gallery demo's data, 49 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of attempts replaced |
+| First on the page | 8.2 ms | default properties; includes adding its CSS to the document |
+| 100 items | 4.0 ms | attempts: first render, 825 nodes; update 0.3 ms |
+| 1,000 items | 29 ms | attempts: first render, 8,025 nodes; update 3.9 ms |
 
-1,000 items of attempts: 49 ms, 8,025 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of attempts: 29 ms, 8,025 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

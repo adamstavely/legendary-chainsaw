@@ -512,13 +512,13 @@ confidence as a percentage; the cell's keys are in a hidden description. While c
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **5.8 ms** | the gallery demo's data, 610 DOM nodes – to layout, median of 7 |
-| Typical update | **1.8 ms** | one item of rows replaced |
-| First on the page | 18 ms | default properties; includes adding its CSS to the document |
-| 100 items | 5.0 ms | rows: first render, 607 nodes; update 1.4 ms |
-| 1,000 items | 4.5 ms | rows: first render, 610 nodes; update 1.5 ms |
+| First render | **3.8 ms** | the gallery demo's data, 610 DOM nodes – to layout, median of 7 |
+| Typical update | **1.4 ms** | one item of rows replaced |
+| First on the page | 8.6 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.6 ms | rows: first render, 607 nodes; update 0.9 ms |
+| 1,000 items | 3.7 ms | rows: first render, 610 nodes; update 1.2 ms |
 
-1,000 items of rows: 4.5 ms, 610 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of rows: 3.7 ms, 610 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -336,13 +336,13 @@ counts of 1,000 or more also get a tooltip with the full number (“1,299 likes�
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.3 ms** | the gallery demo's data, 37 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of actions replaced |
-| First on the page | 15 ms | default properties; includes adding its CSS to the document |
-| 100 items | 22 ms | actions: first render, 925 nodes; update 1.4 ms |
-| 1,000 items | 465 ms | actions: first render, 9,250 nodes; update 6.3 ms |
+| First render | **0.8 ms** | the gallery demo's data, 37 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of actions replaced |
+| First on the page | 8.0 ms | default properties; includes adding its CSS to the document |
+| 100 items | 11 ms | actions: first render, 925 nodes; update 1.0 ms |
+| 1,000 items | 477 ms | actions: first render, 9,250 nodes; update 6.8 ms |
 
-1,000 items of actions: 465 ms. It renders every item, so a first render passes 50 ms (a long task) at about 110 items – page or filter longer lists.
+1,000 items of actions: 477 ms. It renders every item, so a first render passes 50 ms (a long task) at about 100 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (clean), 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

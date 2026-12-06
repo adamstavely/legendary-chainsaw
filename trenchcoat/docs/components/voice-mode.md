@@ -482,13 +482,13 @@ streams in. The orb is hidden from assistive technology.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.2 ms** | the gallery demo's data, 34 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of turns replaced |
-| First on the page | 19 ms | default properties; includes adding its CSS to the document |
-| 100 items | 12 ms | turns: first render, 328 nodes; update 0.4 ms |
-| 1,000 items | 53 ms | turns: first render, 3,028 nodes; update 1.4 ms |
+| First render | **1.0 ms** | the gallery demo's data, 34 DOM nodes – to layout, median of 7 |
+| Typical update | **0.1 ms** | one item of turns replaced |
+| First on the page | 9.9 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.8 ms | turns: first render, 328 nodes; update 0.1 ms |
+| 1,000 items | 30 ms | turns: first render, 3,028 nodes; update 1.3 ms |
 
-1,000 items of turns: 53 ms. It renders every item, so a first render passes 50 ms (a long task) at about 950 items – page or filter longer lists.
+1,000 items of turns: 30 ms, 3,028 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

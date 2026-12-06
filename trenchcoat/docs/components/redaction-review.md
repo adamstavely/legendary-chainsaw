@@ -424,13 +424,13 @@ Each span is a button named "Redacted", its reason and its status, and the picke
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.1 ms** | the gallery demo's data, 52 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of redactions replaced |
-| First on the page | 19 ms | default properties; includes adding its CSS to the document |
-| 100 items | 8.3 ms | redactions: first render, 532 nodes; update 1.1 ms |
-| 1,000 items | 39 ms | redactions: first render, 5,032 nodes; update 4.9 ms |
+| First render | **0.8 ms** | the gallery demo's data, 52 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of redactions replaced |
+| First on the page | 8.7 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.1 ms | redactions: first render, 532 nodes; update 0.5 ms |
+| 1,000 items | 20 ms | redactions: first render, 5,032 nodes; update 3.5 ms |
 
-1,000 items of redactions: 39 ms, 5,032 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of redactions: 20 ms, 5,032 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

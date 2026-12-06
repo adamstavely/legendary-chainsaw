@@ -505,19 +505,19 @@ No slots: everything it shows comes from its properties.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.4 ms** | the gallery demo's data, 47 DOM nodes – to layout, median of 7 |
+| First render | **1.9 ms** | the gallery demo's data, 47 DOM nodes – to layout, median of 7 |
 | Typical update | **0.4 ms** | one item of data replaced |
-| First on the page | 9.1 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.9 ms | data: first render, 214 nodes; update 1.0 ms |
-| 1,000 items | 7.0 ms | data: first render, 214 nodes; update 2.9 ms |
+| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| 100 items | 5.9 ms | data: first render, 214 nodes; update 1.3 ms |
+| 1,000 items | 7.8 ms | data: first render, 214 nodes; update 3.4 ms |
 
-1,000 items of data: 7.0 ms, 214 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of data: 7.8 ms, 214 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 
-- At rest with the demo's data: **53 frames/s** on screen, **nothing** scrolled away, **nothing** under reduced motion (measured).
+- At rest with the demo's data: **52 frames/s** on screen, **nothing** scrolled away, **nothing** under reduced motion (measured).
 - Animation frames: `requestAnimationFrame` (internal/chart/motion – subscribeTick), `requestAnimationFrame` (internal/chart/motion – loop), `requestAnimationFrame, cancelled` (internal/popover – PopoverController).
 - Timers: `setTimeout` (internal/popover – PopoverController), `setTimeout` (internal/csv – saveText).
 - Stops or pauses off screen and under reduced motion.

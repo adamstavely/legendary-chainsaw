@@ -466,9 +466,9 @@ Follows the WAI-ARIA [Tabs pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tab
 | --- | --- | --- |
 | First render | **0.7 ms** | the gallery demo's data, 35 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | one item of variants replaced |
-| First on the page | 11 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.6 ms | variants: first render, 36 nodes; update 0.1 ms |
-| 1,000 items | 0.7 ms | variants: first render, 36 nodes; update 0.0 ms |
+| First on the page | 9.4 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.6 ms | variants: first render, 36 nodes; update 0.0 ms |
+| 1,000 items | 0.7 ms | variants: first render, 36 nodes; update 0.1 ms |
 
 1,000 items of variants: 0.7 ms, 36 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 

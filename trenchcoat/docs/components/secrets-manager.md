@@ -9,7 +9,7 @@
 The secrets agents run on, write-only – missing ones first with the agents that need them, expired and expiring next, Set value or Replace in a password field that's handed to the page and forgotten, Delete that names what will stop working, and new secrets by UPPER_SNAKE name
 
 - **Element:** `<tc-secrets-manager>`
-- **Size:** 12.6 KB gzip · 47.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.7 KB gzip · 47.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -445,7 +445,7 @@ Missing and Saved are headings over lists. Status is a word as well as a mark; t
 | --- | --- | --- |
 | **This component alone** | 22.0 KB | 6.8 KB |
 | Lit · the library every element is built on, the parts it uses | 21.2 KB | – |
-| `internal/settings` · Shared Trenchcoat code | 14.3 KB | – |
+| `internal/settings` · Shared Trenchcoat code | 14.5 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
 | `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
@@ -454,8 +454,8 @@ Missing and Saved are headings over lists. Status is a word as well as a mark; t
 | `internal/util` · Shared Trenchcoat code | 0.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | [secret-field](secret-field.md) · Element it renders | 1.4 KB | – |
-| **Added to a page that already has Lit** | **47.3 KB** | **12.7 KB** |
-| With Lit – the first component on a page | 69.4 KB | 20.0 KB |
+| **Added to a page that already has Lit** | **47.4 KB** | **12.7 KB** |
+| With Lit – the first component on a page | 69.6 KB | 20.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -463,13 +463,13 @@ Missing and Saved are headings over lists. Status is a word as well as a mark; t
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.4 ms** | the gallery demo's data, 92 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of secrets replaced |
-| First on the page | 17 ms | default properties; includes adding its CSS to the document |
-| 100 items | 16 ms | secrets: first render, 1,441 nodes; update 4.3 ms |
-| 1,000 items | 98 ms | secrets: first render, 14,221 nodes; update 26 ms |
+| First render | **1.1 ms** | the gallery demo's data, 92 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of secrets replaced |
+| First on the page | 7.7 ms | default properties; includes adding its CSS to the document |
+| 100 items | 8.4 ms | secrets: first render, 1,441 nodes; update 2.8 ms |
+| 1,000 items | 97 ms | secrets: first render, 14,221 nodes; update 26 ms |
 
-1,000 items of secrets: 98 ms. It renders every item, so a first render passes 50 ms (a long task) at about 510 items – page or filter longer lists.
+1,000 items of secrets: 97 ms. It renders every item, so a first render passes 50 ms (a long task) at about 520 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

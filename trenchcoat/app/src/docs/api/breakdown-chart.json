@@ -204,13 +204,6 @@
     "--tc-duration-slowest",
     "--tc-ease-move",
     "--tc-ease-standard",
-    "--tc-field-bg",
-    "--tc-field-font-size",
-    "--tc-field-h",
-    "--tc-field-px",
-    "--tc-field-radius",
-    "--tc-field-shadow",
-    "--tc-field-shadow-hover",
     "--tc-fill-default",
     "--tc-fill-subtle",
     "--tc-focus-outline",
@@ -232,13 +225,6 @@
     "--tc-line-height-snug",
     "--tc-line-height-tight",
     "--tc-menu-bg",
-    "--tc-menu-item-font-size",
-    "--tc-menu-item-h",
-    "--tc-menu-item-hover",
-    "--tc-menu-item-px",
-    "--tc-menu-item-radius",
-    "--tc-menu-item-selected-fg",
-    "--tc-menu-padding",
     "--tc-menu-radius",
     "--tc-menu-shadow",
     "--tc-radius-2xs",
@@ -266,8 +252,7 @@
     "--tc-text-secondary",
     "--tc-text-strong",
     "--tc-tray-inset",
-    "--tc-tray-radius",
-    "--tc-z-dropdown"
+    "--tc-tray-radius"
    ]
   }
  ],
@@ -599,6 +584,23 @@
     ]
    },
    {
+    "id": "inert",
+    "name": "inert",
+    "bcd": "api.HTMLElement.inert",
+    "versions": {
+     "chrome": "102",
+     "edge": "102",
+     "firefox": "112",
+     "safari": "15.5",
+     "safari_ios": "15.5"
+    },
+    "progressive": false,
+    "why": "Closed and leaving parts are out of the tab order and hidden from screen readers.",
+    "via": [
+     "select"
+    ]
+   },
+   {
     "id": "focus-visible",
     "name": ":focus-visible",
     "bcd": "css.selectors.focus-visible",
@@ -613,9 +615,10 @@
     "why": "Focus rings for keyboard users.",
     "via": [
      "itself",
+     "select",
+     "internal/kit",
      "internal/breakdown/ranked",
-     "sparkline",
-     "internal/kit"
+     "sparkline"
     ]
    },
    {
@@ -635,6 +638,22 @@
     ]
    },
    {
+    "id": "individual-transforms",
+    "name": "translate, scale and rotate properties",
+    "bcd": "css.properties.translate",
+    "versions": {
+     "chrome": "104",
+     "edge": "104",
+     "firefox": "72",
+     "safari": "14.1",
+     "safari_ios": "14.1"
+    },
+    "progressive": false,
+    "via": [
+     "select"
+    ]
+   },
+   {
     "id": "is-where",
     "name": ":is() and :where()",
     "bcd": "css.selectors.where",
@@ -649,8 +668,9 @@
     "why": "Every rule is keyed on :where() so the page can override it.",
     "via": [
      "itself",
-     "internal/breakdown/ranked",
+     "select",
      "internal/base",
+     "internal/breakdown/ranked",
      "tokens.css"
     ]
    },
@@ -689,6 +709,23 @@
     ]
    },
    {
+    "id": "starting-style",
+    "name": "@starting-style",
+    "bcd": "css.at-rules.starting-style",
+    "versions": {
+     "chrome": "117",
+     "edge": "117",
+     "firefox": "129",
+     "safari": "17.5",
+     "safari_ios": "17.5"
+    },
+    "progressive": true,
+    "without": "Parts appear without their entry transition.",
+    "via": [
+     "select"
+    ]
+   },
+   {
     "id": "adopted-stylesheets",
     "name": "adoptedStyleSheets",
     "bcd": "api.Document.adoptedStyleSheets",
@@ -719,11 +756,29 @@
     "progressive": true,
     "without": "In a forced-colours mode the browser's own adjustments apply, without the components' fixes.",
     "via": [
-     "internal/breakdown/ranked",
-     "sparkline",
+     "select",
      "internal/card-head",
      "internal/kit",
+     "internal/breakdown/ranked",
+     "sparkline",
      "tokens.css"
+    ]
+   },
+   {
+    "id": "overscroll-contain",
+    "name": "overscroll-behavior: contain",
+    "bcd": "css.properties.overscroll-behavior.contain",
+    "versions": {
+     "chrome": "63",
+     "edge": "18",
+     "firefox": "59",
+     "safari": "16",
+     "safari_ios": "16"
+    },
+    "progressive": true,
+    "without": "Scrolling past the end of a list carries on scrolling the page.",
+    "via": [
+     "select"
     ]
    }
   ]
@@ -731,6 +786,7 @@
  "runtime": {
   "timers": [],
   "frames": [
+   "requestAnimationFrame (select)",
    "requestAnimationFrame, cancelled (internal/controllers › SmoothHeightController)"
   ],
   "animations": 0,
@@ -743,22 +799,24 @@
   "clock": [],
   "listeners": [
    "document keydown",
-   "window pointerdown"
+   "document pointerdown (select)",
+   "window resize (select)"
   ],
   "pauses": {
    "offscreen": [],
    "hidden": [],
    "reducedMotion": [
     "CSS",
+    "CSS (select)",
+    "CSS (internal/kit › kitCss)",
     "CSS (internal/breakdown/ranked)",
-    "CSS (sparkline)",
-    "CSS (internal/kit › kitCss)"
+    "CSS (sparkline)"
    ]
   },
   "windowed": false
  },
  "size": {
-  "min": 75071,
-  "gzip": 20052
+  "min": 87153,
+  "gzip": 23565
  }
 }

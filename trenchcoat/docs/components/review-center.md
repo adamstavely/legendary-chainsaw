@@ -542,13 +542,13 @@ queue.” when saving fails.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.6 ms** | the gallery demo's data, 165 DOM nodes – to layout, median of 7 |
+| First render | **2.9 ms** | the gallery demo's data, 165 DOM nodes – to layout, median of 7 |
 | Typical update | **0.6 ms** | one item of items replaced |
-| First on the page | 25 ms | default properties; includes adding its CSS to the document |
-| 100 items | 15 ms | items: first render, 1,629 nodes; update 2.3 ms |
-| 1,000 items | 100 ms | items: first render, 15,354 nodes; update 20 ms |
+| First on the page | 23 ms | default properties; includes adding its CSS to the document |
+| 100 items | 14 ms | items: first render, 1,629 nodes; update 2.2 ms |
+| 1,000 items | 98 ms | items: first render, 15,354 nodes; update 19 ms |
 
-1,000 items of items: 100 ms. It renders every item, so a first render passes 50 ms (a long task) at about 500 items – page or filter longer lists.
+1,000 items of items: 98 ms. It renders every item, so a first render passes 50 ms (a long task) at about 510 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (clean), 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

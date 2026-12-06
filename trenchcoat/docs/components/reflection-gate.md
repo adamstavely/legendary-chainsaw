@@ -536,11 +536,11 @@ In the short version the form's name includes “Short version”, the one field
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.4 ms** | the gallery demo's data, 40 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of claims replaced |
-| First on the page | 13 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.9 ms | claims: first render, 40 nodes; update 0.2 ms |
-| 1,000 items | 2.2 ms | claims: first render, 40 nodes; update 0.1 ms |
+| First render | **0.7 ms** | the gallery demo's data, 40 DOM nodes – to layout, median of 7 |
+| Typical update | **0.1 ms** | one item of claims replaced |
+| First on the page | 10 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.8 ms | claims: first render, 40 nodes; update 0.0 ms |
+| 1,000 items | 0.6 ms | claims: first render, 40 nodes; update 0.0 ms |
 
 What it renders doesn't grow with claims (tested to 1,000 items).
 

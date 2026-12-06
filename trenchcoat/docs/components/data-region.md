@@ -477,11 +477,11 @@ stored is said in words, not only by its mark.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.0 ms** | the gallery demo's data, 104 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of timeZones replaced |
-| First on the page | 20 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.6 ms | timeZones: first render, 104 nodes; update 0.2 ms |
-| 1,000 items | 2.8 ms | timeZones: first render, 104 nodes; update 0.2 ms |
+| First render | **1.1 ms** | the gallery demo's data, 104 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of timeZones replaced |
+| First on the page | 19 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.0 ms | timeZones: first render, 104 nodes; update 0.1 ms |
+| 1,000 items | 0.6 ms | timeZones: first render, 104 nodes; update 0.1 ms |
 
 What it renders doesn't grow with timeZones (tested to 1,000 items).
 

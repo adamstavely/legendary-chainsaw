@@ -427,11 +427,11 @@ announces what the app returned, "Nothing more known.", "Couldn't load the detai
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.3 ms** | the gallery demo's data, 27 DOM nodes – to layout, median of 7 |
-| Typical update | **1.0 ms** | one item of kinds replaced |
-| First on the page | 4.3 ms | default properties; includes adding its CSS to the document |
-| 100 items | 4.2 ms | kinds: first render, 27 nodes; update 0.9 ms |
-| 1,000 items | 1.9 ms | kinds: first render, 27 nodes; update 0.7 ms |
+| First render | **1.0 ms** | the gallery demo's data, 27 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of kinds replaced |
+| First on the page | 3.1 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.0 ms | kinds: first render, 27 nodes; update 0.2 ms |
+| 1,000 items | 0.9 ms | kinds: first render, 27 nodes; update 0.3 ms |
 
 What it renders doesn't grow with kinds (tested to 1,000 items).
 

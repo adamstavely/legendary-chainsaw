@@ -2,16 +2,16 @@
 
 # Changelog
 
-## Unreleased – Clean by default, chart totals, a shield on the terms; Screens, Agent Recap and Agent Crew removed; a leaner Agents category; shared internals and a size budget; a React prop for every event; an unread divider
+## Unreleased – Clean by default, chart totals, a shield on the terms; Screens, Agent Recap and Agent Crew removed; a leaner Agents category; duplicates merged; shared internals and a size budget; a React prop for every event; an unread divider
 
 ### Clean is the default look
 - **Every component:** with no `look` set and no `<tc-look-provider>` around it, a component now draws in **Clean**, not Standard. To keep Standard, set `look="standard"` on the component or wrap the app in `<tc-look-provider look="standard">`. The React, Angular, Vue and Svelte wrappers follow the elements, so they default to Clean too. The gallery opens on Clean.
 
 ### An overall total on charts
-- **Charts whose values add up** – [Bar](../components/bar-chart.md), [Lollipop](../components/lollipop-chart.md), [Pie](../components/pie-chart.md), [Donut](../components/donut-chart.md), [Rose](../components/rose-chart.md), [Segmented Bar](../components/segmented-bar.md), [Waffle](../components/waffle-chart.md), [Marimekko](../components/marimekko-chart.md), [Treemap](../components/treemap.md), [Sunburst](../components/sunburst-chart.md), [Sankey](../components/sankey-chart.md), [Histogram](../components/histogram.md), [Pareto](../components/pareto-chart.md), [Streamgraph](../components/stream-graph.md), [Calendar Heatmap](../components/calendar-heatmap.md) and a stacked [Area chart](../components/area-chart.md) – show the overall total above the plot and as a **Total** row at the foot of the table view. Hierarchies and flows count each amount once: a Sunburst sums its inner ring, a Sankey what leaves its sources.
+- **Charts whose values add up** – [Bar](../components/bar-chart.md), Lollipop, [Pie](../components/pie-chart.md), Donut, [Rose](../components/rose-chart.md), [Segmented Bar](../components/segmented-bar.md), [Waffle](../components/waffle-chart.md), [Marimekko](../components/marimekko-chart.md), [Treemap](../components/treemap.md), [Sunburst](../components/sunburst-chart.md), [Sankey](../components/sankey-chart.md), [Histogram](../components/histogram.md), [Pareto](../components/pareto-chart.md), Streamgraph, [Calendar Heatmap](../components/calendar-heatmap.md) and a stacked Area chart – show the overall total above the plot and as a **Total** row at the foot of the table view. Hierarchies and flows count each amount once: a Sunburst sums its inner ring, a Sankey what leaves its sources.
 - Charts where a sum means nothing – percentages, prices, scores, ranks, positions, funnels and box plots – leave it off. The new `overall-total` property (`"auto"`, `"on"` or `"off"`) overrides either way; `"auto"` also leaves it off when `format` is `"percent"` or the unit is `%`. Rename it through `labels.total`.
-- **[Week Bars](../components/week-bars.md):** the table view ends with the week's total, as the headline already showed.
-- **Table views:** every chart's table – the charts above, plus [Heatmap](../components/heatmap.md), [Radar](../components/radar-chart.md), [Stage Bars](../components/stage-bars.md), [Spend Breakdown](../components/spend-breakdown.md) and [Quality Trend](../components/quality-trend.md) – sets its column headings in bold, as the Total row is, in both looks; the rules under the headings and above the Total row are twice as thick as the lines between rows. The total above the plot is bold too, its word and its figure.
+- **Week Bars:** the table view ends with the week's total, as the headline already showed.
+- **Table views:** every chart's table – the charts above, plus [Heatmap](../components/heatmap.md), [Radar](../components/radar-chart.md), Stage Bars, Spend Breakdown and [Quality Trend](../components/quality-trend.md) – sets its column headings in bold, as the Total row is, in both looks; the rules under the headings and above the Total row are twice as thick as the lines between rows. The total above the plot is bold too, its word and its figure.
 
 ### Priority List: momentum lines with gaps
 - **[Priority List](../components/priority-list.md):** a trend with a missing value no longer loses its whole line (`undefined`) or drops to 0 there (`null` or `""`); the line breaks at the gap and carries on. A flat trend runs through the middle of the line's box rather than along its floor, and a trend with fewer than two known values shows no line. `trend` now accepts `null` for a missing value.
@@ -37,6 +37,75 @@
 - **`hide-icon` on every component with a header icon.** `hide-icon` (`hideIcon`) turns off the boxed icon in a component's card header – all 331 components that draw one, charts included – and the header closes up around the title. A header picture (an avatar) stays, and an element nested inside keeps its own icon unless it sets `hide-icon` too.
 - **[AI Search](../components/ai-search.md) and [Command Menu](../components/command-menu.md) on one page.** Both default to ⌘K, and the element connected last takes it. The other one used to keep showing a ⌘K hint that did nothing. Now only the element that has the key shows the hint, and the hint comes back if the other element leaves the page. To give each one a working key, set a different `hotkey` on one of them.
 - **A size budget for elements.** `check:ratchet` now fails a new element module over 30 KB; existing ones can shrink but not grow. Shared behaviour moves into `src/elements/internal/` behind the existing tags (`audit/shared-internals-adr.md`).
+
+### Duplicates merged into the component they repeated
+
+**Breaking:** 34 elements are removed, each because another element did the same job (`audit/remaining-components-review.md`). The element that stays gains what the removed one added, so every use can move across. Their React and Angular wrappers, generative-UI schemas and docs pages go with them. Three new tags take the place of families that couldn't be combined before:
+
+- **[Text Details](../components/text-details.md)** (`tc-text-details`) finds contact details, identifiers, coordinates, ISBNs and times in one passage. Before, each kind had its own element, and two of them couldn't mark the same text. `kinds` picks the kinds, and a single cancelable `tc-lookup` replaces the five `tc-*-lookup` events.
+- **[Record List](../components/record-list.md)** (`tc-record-list`) covers accounts, assets, documents, contact points, places and a watchlist: masked identifiers shown one at a time, statuses, groups, stats, filters and selection.
+- **[Anomaly Card](../components/anomaly-card.md)** (`tc-anomaly-card`) covers a cost spike and a quality drop: what moved against the expected band, the likely causes, evidence, a remedy and dismiss-as-expected with Undo.
+
+| Removed | Use instead |
+|---|---|
+| `tc-account-list` | [Record List](../components/record-list.md) with `stats`, `amount` and `mask: "iban"` |
+| `tc-active-days` | [Calendar Heatmap](../components/calendar-heatmap.md) with `layout="month"` and `goal` (`tc-date-change` is now `tc-selected-change`) |
+| `tc-activity-calendar` | [Calendar Heatmap](../components/calendar-heatmap.md) with `levels`; `selected` is now an ISO date |
+| `tc-activity-clock` | [Heatmap](../components/heatmap.md) with `layout="clock"` |
+| `tc-area-chart` | [Line Chart](../components/line-chart.md) with `fill="area"` and `stack` |
+| `tc-asset-list` | [Record List](../components/record-list.md) with `groups` |
+| `tc-compact-breakdown` | [Segmented Bar](../components/segmented-bar.md) with `total` and `delta` |
+| `tc-contact-channels` | [Record List](../components/record-list.md) with `copyable`, a `mask` per kind and `actions` |
+| `tc-coordinate-details` | [Text Details](../components/text-details.md) with `kinds` coordinate |
+| `tc-cost-anomaly` | [Anomaly Card](../components/anomaly-card.md) |
+| `tc-coverage-ring` | [Gauge](../components/gauge.md) with `caption` and a `tc-segmented-bar` in its default slot |
+| `tc-document-list` | [Record List](../components/record-list.md) with `status-counts` |
+| `tc-donut-chart` | [Pie Chart](../components/pie-chart.md) with `inner-radius` (0.62 draws the old donut) |
+| `tc-entity-details` | [Text Details](../components/text-details.md) with `kinds` email, phone, url, handle |
+| `tc-filter-menu` | [Facet Sidebar](../components/facet-sidebar.md) with checkbox facets, `name` and `chipPrefix` |
+| `tc-identifier-details` | [Text Details](../components/text-details.md) with `kinds` doi, ip, hash, cve, tracking |
+| `tc-isbn-details` | [Text Details](../components/text-details.md) with `kinds` isbn |
+| `tc-lollipop-chart` | [Bar Chart](../components/bar-chart.md) with `mark="lollipop"` |
+| `tc-mission-timeline` (block) | [Mission Control](../blocks/mission-control.md) with `view="lanes"` |
+| `tc-place-list` | [Record List](../components/record-list.md) with `selectable` |
+| `tc-quality-drop` | [Anomaly Card](../components/anomaly-card.md), with a roll-back in `actions` |
+| `tc-running-now` | [Background Tasks](../components/background-tasks.md) with `needs-you` and `paused`, a task `agent` and `started`, `pausable` and `tc-task-action` |
+| `tc-score-ring` | [Gauge](../components/gauge.md) with `variant="segments"`, `parts`, `selected`, `metrics` and `caption` |
+| `tc-session-list` | [Chat History](../components/chat-history.md) with `group-by`, an item `status`, `branch`, `detail` and `unread`, and `archivable` |
+| `tc-setup-guide` | [Progress Tracker](../components/progress-tracker.md) with `groups`, `sequential`, `minimizable` and `closable` |
+| `tc-spend-breakdown` | [Breakdown Chart](../components/breakdown-chart.md): its daily view is a cost measure sliced by date; `view="ranked"` for the ranked one |
+| `tc-stage-bars` | [Funnel Chart](../components/funnel-chart.md) with `layout="list"` |
+| `tc-stream-graph` | [Line Chart](../components/line-chart.md) with `stack="stream"` |
+| `tc-time-details` | [Text Details](../components/text-details.md) with `kinds` time (`labels` is now `time-labels`) |
+| `tc-tips-panel` | [Progress Tracker](../components/progress-tracker.md) with a step `description`, `action` and `doneLabel`, and `tc-step-action` |
+| `tc-top-spenders` | [Breakdown Chart](../components/breakdown-chart.md) with `view="ranked"` and `limit` |
+| `tc-traceability-spine` | [Lineage Graph](../components/lineage-graph.md) with stage `columns`, a node `status` and a column `more` |
+| `tc-watchlist` | [Record List](../components/record-list.md) with `sort="status"`, `filters`, `limit` and `view-all` |
+| `tc-week-bars` | [Bar Chart](../components/bar-chart.md) with `reference-lines` for the goal and a `highlight` predicate |
+
+### Showcase components and blocks removed
+
+**Breaking:** these were demo pieces that no product would compose, and nothing in the library was built on them.
+
+| Removed | Use instead |
+|---|---|
+| `tc-project-card` | [Work Item](../components/work-item.md) |
+| `tc-stories` | [Digest](../components/digest.md) or [Away Summary](../components/away-summary.md) |
+| `tc-element-inspector`, `tc-network-log`, `tc-route-map`, `tc-web-vitals` | Nothing; the [Session Panel](../blocks/session-panel.md) block's browser view now shows the preview and [Console Panel](../components/console-panel.md) |
+| `tc-fine-tune-card` | Nothing |
+| `tc-subprocessor-list` | [Data Table](../components/data-table.md) on the page that lists the vendors |
+| Blocks `tc-pricing-plans`, `tc-agent-gallery`, `tc-metrics-dashboard`, `tc-client-context`, `tc-invoice-credit` | [Oversight Home](../blocks/oversight-home.md) for a dashboard |
+
+### Blocks that repeated a component
+
+**Breaking:** each of these blocks drew its own version of a component that already exists, without building on it.
+
+| Removed | Use instead |
+|---|---|
+| Block `tc-app-directory` | [Integration Picker](../components/integration-picker.md) |
+| Block `tc-run-inspector` | [Trace Waterfall](../components/trace-waterfall.md), which takes the same span tree |
+| Block `tc-access-review` | [Access Grants](../components/access-grants.md) |
+| Block `tc-kpi-board` | [Oversight Home](../blocks/oversight-home.md), built on [KPI Chart](../components/kpi-chart.md) |
 
 ### AI & chat review: fewer copies, clearer categories
 
@@ -241,7 +310,6 @@ Each React wrapper now takes an `onTc…` prop for every event its element fires
 - **[Context Window](../components/context-window.md):** `onTcCompact`, Compact was pressed on a part.
 - **[Facet Sidebar](../components/facet-sidebar.md):** `onTcQueryChange`, the search text on every keystroke and on Clear.
 - **[Message Actions](../components/message-actions.md):** `onTcFeedback`, a thumb pressed or taken back, or the feedback row sent (`{ feedback, reason? }`). The wrapper used to hide this event and offer nothing in its place.
-- **[Metrics Dashboard](../blocks/metrics-dashboard.md):** `onTcExport`, Export was pressed (`{ range, metric }`).
 - **[Voice Orb](../illustrations/voice-orb.md):** `onTcPress`, the orb was pressed (with `pressable`).
 - **[Integration Picker](../components/integration-picker.md):** `onTcBack` and `onTcClose` now carry `CustomEvent<Record<string, never>>` rather than `CustomEvent<object>`; handlers written for the old type still type-check.
 
@@ -279,7 +347,7 @@ Each React wrapper now takes an `onTc…` prop for every event its element fires
 ### Dashboard charts, finished thinking and Help Guide
 
 - **[Help Guide](../components/help-guide.md):** point-in-time help from the help center – [Help Video](../components/help-video.md)'s sibling for features explained in a written guide. A small guide icon (a page with its corner folded and lines of text cut through it) to put beside a heading, a field label or a toolbar, sized to the text around it, that links to one tutorial (`href`, in a new tab unless `same-tab`). A tooltip names the guide and its reading time (`minutes`), `label` puts words beside it, a check shows once it's been read (`tc-read-change`), and `updated-on` puts a small dot on its corner for `new-days` days after the guide changes, until it's opened (`tc-update-seen-change`). Opening fires a cancelable `tc-guide-open`, so an app can show the guide in its own panel instead of following the link.
-- **[Line Chart](../components/line-chart.md) and [Area Chart](../components/area-chart.md):** `compare` draws the emphasised series' last period as a quiet dashed line behind it, named in a small legend (`current-label`, `compare-label`), with this period's value and its change against last period in the tooltip ("410 · +17.1%") and in what the keyboard reads.
+- **[Line Chart](../components/line-chart.md) and Area Chart:** `compare` draws the emphasised series' last period as a quiet dashed line behind it, named in a small legend (`current-label`, `compare-label`), with this period's value and its change against last period in the tooltip ("410 · +17.1%") and in what the keyboard reads.
 - **[Bar Chart](../components/bar-chart.md):** `compare` marks last period on each bar – a dashed open box above it where last period was higher, a dashed line across it where it was lower – with the change in the tooltip; `live` marks the last bar as still counting – today's usage – so it breathes, reads "so far" (`live-label`) and grows as the page raises it.
 - **[Every chart](../components/README.md):** `sync` names a group; charts in it follow one pointer, each showing the same x with its own tooltip – a bar chart of requests and a line chart of spend read together. A chart someone is moving through with the keyboard keeps its own place.
 - **[Thinking State](../components/thinking-state.md):** finished, the header says how many sources its searches turned up beside the time – "Worked for 18s · 12 sources" – and so does the status message; `hide-tally` leaves it off.
@@ -350,12 +418,12 @@ Each React wrapper now takes an `onTc…` prop for every event its element fires
   | `--tc-pixel-loader-ink`, `-dot`, `-gap` | `--tc-thinking-loader-pixel-ink`, `-dot`, `-gap` |
   | `formatElapsed` from `pixel-loader` | `formatElapsed` from `thinking-loader` |
 - **Shared code, no change to any element's API or look:**
-  - [Running Now](../components/running-now.md) and [Background Tasks](../components/background-tasks.md) share one controller for "notify me when it's done" – the bell, its channels and the events.
-  - The five hover cards for things found in text – [Coordinate Details](../components/coordinate-details.md), [Entity Details](../components/entity-details.md), [Identifier Details](../components/identifier-details.md), [Time Details](../components/time-details.md) and [ISBN Details](../components/isbn-details.md) – share their card's open, pin, keyboard and announcement behaviour, and all use the shared lookup cache.
-  - [Account List](../components/account-list.md), [Asset List](../components/asset-list.md), [Contact Channels](../components/contact-channels.md) and [Document List](../components/document-list.md) share revealing one value at a time and their row-and-button keyboard.
+  - Running Now and [Background Tasks](../components/background-tasks.md) share one controller for "notify me when it's done" – the bell, its channels and the events.
+  - The five hover cards for things found in text – Coordinate Details, Entity Details, Identifier Details, Time Details and ISBN Details – share their card's open, pin, keyboard and announcement behaviour, and all use the shared lookup cache.
+  - Account List, Asset List, Contact Channels and Document List share revealing one value at a time and their row-and-button keyboard.
   - [AI Summary](../components/ai-summary.md) and [File Summary](../components/file-summary.md) share their status states, shimmer and caret, Copy and Regenerate, and Short / Detailed.
   - [Meter Row](../components/meter-row.md), [Usage Meter](../components/usage-meter.md) and [Rate Limit Status](../components/rate-limit-status.md) share one meter bar and its warning thresholds.
-  - [Gauge](../components/gauge.md) draws its arcs with the same geometry as the charts and [Score Ring](../components/score-ring.md).
+  - [Gauge](../components/gauge.md) draws its arcs with the same geometry as the charts and Score Ring.
 
 ### Audit, views, export, assignment and developer settings
 

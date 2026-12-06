@@ -550,13 +550,13 @@ button reads “Insert {{company}} 1×, Trading name”. A status region announc
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.1 ms** | the gallery demo's data, 166 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of variables replaced |
-| First on the page | 20 ms | default properties; includes adding its CSS to the document |
-| 100 items | 10 ms | variables: first render, 742 nodes; update 1.1 ms |
-| 1,000 items | 44 ms | variables: first render, 6,142 nodes; update 3.6 ms |
+| First render | **2.3 ms** | the gallery demo's data, 166 DOM nodes – to layout, median of 7 |
+| Typical update | **0.7 ms** | one item of variables replaced |
+| First on the page | 16 ms | default properties; includes adding its CSS to the document |
+| 100 items | 5.5 ms | variables: first render, 742 nodes; update 0.7 ms |
+| 1,000 items | 34 ms | variables: first render, 6,142 nodes; update 3.3 ms |
 
-1,000 items of variables: 44 ms, 6,142 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of variables: 34 ms, 6,142 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

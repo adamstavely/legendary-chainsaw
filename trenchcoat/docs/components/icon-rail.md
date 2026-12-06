@@ -439,13 +439,13 @@ a `menu` and whether it's open. The tooltip repeats the name, so it's hidden fro
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.7 ms** | the gallery demo's data, 43 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of items replaced |
-| First on the page | 4.7 ms | default properties; includes adding its CSS to the document |
+| First render | **1.2 ms** | the gallery demo's data, 43 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of items replaced |
+| First on the page | 4.1 ms | default properties; includes adding its CSS to the document |
 | 100 items | 8.2 ms | items: first render, 708 nodes; update 1.0 ms |
-| 1,000 items | 37 ms | items: first render, 7,008 nodes; update 5.0 ms |
+| 1,000 items | 31 ms | items: first render, 7,008 nodes; update 6.5 ms |
 
-1,000 items of items: 37 ms, 7,008 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of items: 31 ms, 7,008 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

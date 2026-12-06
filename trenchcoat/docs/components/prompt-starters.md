@@ -358,13 +358,13 @@ pencil are hidden from screen readers; → does the same.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.7 ms** | the gallery demo's data, 88 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of groups replaced |
-| First on the page | 4.8 ms | default properties; includes adding its CSS to the document |
-| 100 items | 28 ms | groups: first render, 2,292 nodes; update 2.1 ms |
-| 1,000 items | 162 ms | groups: first render, 22,692 nodes; update 18 ms |
+| First render | **1.2 ms** | the gallery demo's data, 88 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of groups replaced |
+| First on the page | 1.6 ms | default properties; includes adding its CSS to the document |
+| 100 items | 14 ms | groups: first render, 2,292 nodes; update 1.6 ms |
+| 1,000 items | 160 ms | groups: first render, 22,692 nodes; update 19 ms |
 
-1,000 items of groups: 162 ms. It renders every item, so a first render passes 50 ms (a long task) at about 310 items – page or filter longer lists.
+1,000 items of groups: 160 ms. It renders every item, so a first render passes 50 ms (a long task) at about 310 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

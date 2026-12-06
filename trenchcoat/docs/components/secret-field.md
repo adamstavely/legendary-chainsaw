@@ -9,7 +9,7 @@
 A masked credential input with an explicit reveal control
 
 - **Element:** `<tc-secret-field>`
-- **Size:** 7.4 KB gzip · 26.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.4 KB gzip · 26.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -69,12 +69,12 @@ import "@adamstavely/trenchcoat/secret-field";
 import "@adamstavely/trenchcoat/tokens.css";
 import type { TcSecretField } from "@adamstavely/trenchcoat/secret-field";
 
-defineProps<{ value: TcSecretField["value"] }>();
+defineProps<{ value: TcSecretField["value"]; nested: TcSecretField["nested"] }>();
 const onValueChange = (e: CustomEvent) => console.log(e.detail);
 </script>
 
 <template>
-  <tc-secret-field :value="value" @tc-value-change="onValueChange"></tc-secret-field>
+  <tc-secret-field :value="value" :nested="nested" @tc-value-change="onValueChange"></tc-secret-field>
 </template>
 ```
 
@@ -90,10 +90,11 @@ import type { TcSecretField } from "@adamstavely/trenchcoat/secret-field";
 @Component({
   selector: "app-secret-field-example",
   imports: [SecretField],
-  template: `<tc-secret-field [value]="value()" (tc-value-change)="onValueChange($event)"></tc-secret-field>`,
+  template: `<tc-secret-field [value]="value()" [nested]="nested()" (tc-value-change)="onValueChange($event)"></tc-secret-field>`,
 })
 export class SecretFieldExample {
   readonly value = input.required<TcSecretField["value"]>();
+  readonly nested = input.required<TcSecretField["nested"]>();
   onValueChange(e: CustomEvent) {
     console.log(e.detail);
   }
@@ -110,7 +111,7 @@ export class SecretFieldExample {
   import "@adamstavely/trenchcoat/tokens.css";
   import type { TcSecretField } from "@adamstavely/trenchcoat/secret-field";
 
-  let { value }: { value: TcSecretField["value"] } = $props();
+  let { value, nested }: { value: TcSecretField["value"]; nested: TcSecretField["nested"] } = $props();
   let el: TcSecretField;
   // Event names with dashes are listened to on the element
   $effect(() => {
@@ -120,7 +121,7 @@ export class SecretFieldExample {
   });
 </script>
 
-<tc-secret-field bind:this={el} {value}></tc-secret-field>
+<tc-secret-field bind:this={el} {value} {nested}></tc-secret-field>
 ```
 
 *Generated from the element's API and compiled in `examples/svelte` by `npm run check:snippets`. The Frameworks section below covers events, control, slots, server rendering and types.*
@@ -137,6 +138,7 @@ export class SecretFieldExample {
 | `name` | `name` | `string` | `""` | Form field name; objects and arrays are serialized as JSON. |
 | `disabled` | `disabled` | `boolean` | `false` | Disable editing and omit the control from form submission. |
 | `required` | `required` | `boolean` | `false` | Require a nonempty value. |
+| `nested` | – | `boolean` | `false` | Part of another component, which resets it: a form reset leaves it alone (the component draws it again) |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
@@ -171,6 +173,7 @@ export class SecretFieldExample {
 | Property | HTML | React / Next.js | Vue / Nuxt | Angular | Svelte |
 | --- | --- | --- | --- | --- | --- |
 | `value` | `el.value = …;` | `<… value={…} />` | `<tc-secret-field :value="…">` | `<tc-secret-field [value]="…">` | `<tc-secret-field {value}>` |
+| `nested` | `el.nested = …;` | `<… nested={…} />` | `<tc-secret-field :nested="…">` | `<tc-secret-field [nested]="…">` | `<tc-secret-field {nested}>` |
 
 *Also attributes: `label`, `description`, `name`, `disabled`, `required` – see the API table.*
 
@@ -426,15 +429,15 @@ Visible labels name native controls. Form panels group their controls under a he
 | --- | --- | --- |
 | **This component alone** | 3.5 KB | 1.8 KB |
 | Lit · the library every element is built on, the parts it uses | 19.5 KB | – |
-| `internal/settings` · Shared Trenchcoat code | 14.3 KB | – |
+| `internal/settings` · Shared Trenchcoat code | 14.5 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
 | `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **26.3 KB** | **7.4 KB** |
-| With Lit – the first component on a page | 46.9 KB | 14.2 KB |
+| **Added to a page that already has Lit** | **26.4 KB** | **7.5 KB** |
+| With Lit – the first component on a page | 47.0 KB | 14.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -442,9 +445,9 @@ Visible labels name native controls. Form panels group their controls under a he
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.7 ms** | the gallery demo's data, 8 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | re-render with the same data |
-| First on the page | 16 ms | default properties; includes adding its CSS to the document |
+| First render | **0.4 ms** | the gallery demo's data, 8 DOM nodes – to layout, median of 7 |
+| Typical update | **0.1 ms** | re-render with the same data |
+| First on the page | 8.4 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

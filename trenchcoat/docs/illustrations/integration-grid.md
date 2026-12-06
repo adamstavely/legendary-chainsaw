@@ -326,11 +326,11 @@ show (“Integrates with Notion, Stripe, Figma, …”). The tiles themselves ar
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.9 ms** | the gallery demo's data, 78 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of logos replaced |
-| First on the page | 8.8 ms | default properties; includes adding its CSS to the document |
-| 100 items | 4.3 ms | logos: first render, 78 nodes; update 0.4 ms |
-| 1,000 items | 2.5 ms | logos: first render, 78 nodes; update 0.3 ms |
+| First render | **1.2 ms** | the gallery demo's data, 78 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of logos replaced |
+| First on the page | 3.6 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.1 ms | logos: first render, 78 nodes; update 0.0 ms |
+| 1,000 items | 1.1 ms | logos: first render, 78 nodes; update 0.1 ms |
 
 What it renders doesn't grow with logos (tested to 1,000 items).
 

@@ -293,9 +293,9 @@ Decorative by default: the host is `aria-hidden="true"` and screen readers skip 
 | Measure | Time | Details |
 | --- | --- | --- |
 | First render | **0.7 ms** | the gallery demo's data, 34 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of models replaced |
-| First on the page | 6.0 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.4 ms | models: first render, 402 nodes; update 0.3 ms |
+| Typical update | **0.1 ms** | one item of models replaced |
+| First on the page | 5.9 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.5 ms | models: first render, 402 nodes; update 0.2 ms |
 | 1,000 items | 17 ms | models: first render, 4,002 nodes; update 1.6 ms |
 
 1,000 items of models: 17 ms, 4,002 nodes. It renders every item – past a few thousand, page through them or use a windowed list.

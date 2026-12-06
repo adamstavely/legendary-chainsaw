@@ -4,6 +4,7 @@ import { ifDefined } from "lit/directives/if-defined.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { npsBand, type ScoreSurveyKind } from "./score-survey";
+import "./sparkline";
 
 /*
  * <tc-score-summary> – the results of an NPS or CSAT survey: the score in big type with its name ("NPS +32",
@@ -253,19 +254,9 @@ export class TcScoreSummary extends TcElement {
   private spark(value: number) {
     const pts = [...this.trend.map((p) => p.value), value].filter((v) => Number.isFinite(v));
     if (pts.length < 2) return nothing;
-    const lo = Math.min(...pts);
-    const hi = Math.max(...pts);
-    const W = 96;
-    const H = 28;
-    const x = (i: number) => 2 + (i * (W - 4)) / (pts.length - 1);
-    const y = (v: number) => (hi === lo ? H / 2 : 2 + ((hi - v) * (H - 4)) / (hi - lo));
-    const line = pts.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
     const said = [...this.trend.map((p) => `${p.label} ${this.fmt(p.value)}`), `now ${this.fmt(value)}`].join(", ");
     return html`<span class="ui-ssm__spark">
-      <svg class="ui-ssm__spark-svg" viewBox=${`0 0 ${W} ${H}`} aria-hidden="true">
-        <polyline class="ui-ssm__spark-line" points=${line}></polyline>
-        <circle class="ui-ssm__spark-dot" cx=${x(pts.length - 1)} cy=${y(value)} r="2.5"></circle>
-      </svg>
+      <tc-sparkline class="ui-ssm__spark-chart" aria-hidden="true" .values=${pts}></tc-sparkline>
       <span class="ui-ssm__sr">Trend: ${said}</span>
     </span>`;
   }
@@ -435,9 +426,7 @@ export class TcScoreSummary extends TcElement {
 .ui-ssm__change { display: inline-flex; align-items: center; gap: var(--tc-space-1); font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-medium); color: var(--tc-text-muted); }
 .ui-ssm__change[data-dir="up"] { color: var(--tc-status-success-fg); }
 .ui-ssm__change[data-dir="down"] { color: var(--tc-status-danger-fg); }
-.ui-ssm__spark-svg { width: 96px; height: 28px; overflow: visible; }
-.ui-ssm__spark-line { fill: none; stroke: var(--tc-chart-1); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-.ui-ssm__spark-dot { fill: var(--tc-chart-1); }
+tc-sparkline.ui-ssm__spark-chart { display: block; --tc-spk-w: 96px; --tc-spk-h: 28px; --tc-spk-ink: var(--tc-chart-1); }
 .ui-ssm__meter { display: grid; gap: var(--tc-space-1); min-width: 0; }
 .ui-ssm__track { position: relative; display: block; height: var(--tc-meter-h); border-radius: var(--tc-meter-radius); background: var(--tc-meter-track); }
 .ui-ssm__fill { position: absolute; top: 0; bottom: 0; border-radius: var(--tc-meter-radius); background: var(--tc-meter-fill); }

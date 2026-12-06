@@ -554,13 +554,13 @@ described by its hint (“Priya Shah will be asked to accept. The run pauses unt
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.6 ms** | the gallery demo's data, 80 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of unresolved replaced |
-| First on the page | 19 ms | default properties; includes adding its CSS to the document |
-| 100 items | 8.4 ms | unresolved: first render, 501 nodes; update 0.5 ms |
-| 1,000 items | 37 ms | unresolved: first render, 4,401 nodes; update 2.1 ms |
+| First render | **1.2 ms** | the gallery demo's data, 80 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of unresolved replaced |
+| First on the page | 9.3 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.2 ms | unresolved: first render, 501 nodes; update 0.3 ms |
+| 1,000 items | 23 ms | unresolved: first render, 4,401 nodes; update 2.1 ms |
 
-1,000 items of unresolved: 37 ms, 4,401 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of unresolved: 23 ms, 4,401 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

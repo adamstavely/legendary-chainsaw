@@ -526,13 +526,13 @@ rating (“Clause summariser 412 answers, rated 0.91”).
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.6 ms** | the gallery demo's data, 185 DOM nodes – to layout, median of 7 |
+| First render | **1.6 ms** | the gallery demo's data, 185 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | one item of domains replaced |
-| First on the page | 22 ms | default properties; includes adding its CSS to the document |
-| 100 items | 11 ms | domains: first render, 1,241 nodes; update 1.0 ms |
-| 1,000 items | 48 ms | domains: first render, 11,141 nodes; update 4.0 ms |
+| First on the page | 12 ms | default properties; includes adding its CSS to the document |
+| 100 items | 4.7 ms | domains: first render, 1,241 nodes; update 0.7 ms |
+| 1,000 items | 36 ms | domains: first render, 11,141 nodes; update 4.0 ms |
 
-1,000 items of domains: 48 ms, 11,141 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of domains: 36 ms, 11,141 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

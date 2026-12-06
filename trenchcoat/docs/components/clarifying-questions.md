@@ -515,13 +515,13 @@ the reply, a `group` named “Answers sent” listing each prompt and answer.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.2 ms** | the gallery demo's data, 97 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of questions replaced |
-| First on the page | 25 ms | default properties; includes adding its CSS to the document |
-| 100 items | 30 ms | questions: first render, 2,654 nodes; update 2.6 ms |
-| 1,000 items | 146 ms | questions: first render, 26,354 nodes; update 11 ms |
+| First render | **1.3 ms** | the gallery demo's data, 97 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of questions replaced |
+| First on the page | 15 ms | default properties; includes adding its CSS to the document |
+| 100 items | 14 ms | questions: first render, 2,654 nodes; update 1.8 ms |
+| 1,000 items | 155 ms | questions: first render, 26,354 nodes; update 11 ms |
 
-1,000 items of questions: 146 ms. It renders every item, so a first render passes 50 ms (a long task) at about 340 items – page or filter longer lists.
+1,000 items of questions: 155 ms. It renders every item, so a first render passes 50 ms (a long task) at about 320 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

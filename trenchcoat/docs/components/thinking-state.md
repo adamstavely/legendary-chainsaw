@@ -495,11 +495,11 @@ Aims, Methods”. The summary's times are a list named “Time per step”; its 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.7 ms** | the gallery demo's data, 26 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of steps replaced |
-| First on the page | 14 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.4 ms | steps: first render, 26 nodes; update 0.1 ms |
-| 1,000 items | 3.6 ms | steps: first render, 26 nodes; update 0.4 ms |
+| First render | **0.7 ms** | the gallery demo's data, 26 DOM nodes – to layout, median of 7 |
+| Typical update | **0.1 ms** | one item of steps replaced |
+| First on the page | 9.2 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.5 ms | steps: first render, 26 nodes; update 0.0 ms |
+| 1,000 items | 1.0 ms | steps: first render, 26 nodes; update 0.2 ms |
 
 What it renders doesn't grow with steps (tested to 1,000 items).
 

@@ -478,10 +478,10 @@ Follows the WAI-ARIA [Tree view pattern](https://www.w3.org/WAI/ARIA/apg/pattern
 | First render | **2.0 ms** | the gallery demo's data, 272 DOM nodes – to layout, median of 7 |
 | Typical update | **0.4 ms** | one item of people replaced |
 | First on the page | 11 ms | default properties; includes adding its CSS to the document |
-| 100 items | 4.2 ms | people: first render, 691 nodes; update 0.5 ms |
-| 1,000 items | 30 ms | people: first render, 6,084 nodes; update 3.5 ms |
+| 100 items | 4.6 ms | people: first render, 691 nodes; update 0.5 ms |
+| 1,000 items | 29 ms | people: first render, 6,084 nodes; update 3.6 ms |
 
-1,000 items of people: 30 ms, 6,084 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of people: 29 ms, 6,084 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

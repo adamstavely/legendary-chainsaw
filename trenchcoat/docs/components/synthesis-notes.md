@@ -453,13 +453,13 @@ to the next note in the list, the one before, or the list's Add button; Undo ret
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.9 ms** | the gallery demo's data, 135 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of notes replaced |
-| First on the page | 21 ms | default properties; includes adding its CSS to the document |
-| 100 items | 14 ms | notes: first render, 1,750 nodes; update 1.2 ms |
-| 1,000 items | 75 ms | notes: first render, 17,050 nodes; update 5.6 ms |
+| First render | **1.0 ms** | the gallery demo's data, 135 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of notes replaced |
+| First on the page | 10 ms | default properties; includes adding its CSS to the document |
+| 100 items | 5.5 ms | notes: first render, 1,750 nodes; update 0.6 ms |
+| 1,000 items | 53 ms | notes: first render, 17,050 nodes; update 5.5 ms |
 
-1,000 items of notes: 75 ms. It renders every item, so a first render passes 50 ms (a long task) at about 660 items – page or filter longer lists.
+1,000 items of notes: 53 ms. It renders every item, so a first render passes 50 ms (a long task) at about 940 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

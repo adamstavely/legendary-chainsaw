@@ -370,13 +370,13 @@ grades work”. Copying is confirmed in a polite status message, “Full name co
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **4.2 ms** | the gallery demo's data, 180 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of sections replaced |
-| First on the page | 18 ms | default properties; includes adding its CSS to the document |
-| 100 items | 53 ms | sections: first render, 8,167 nodes; update 6.8 ms |
-| 1,000 items | 294 ms | sections: first render, 81,517 nodes; update 27 ms |
+| First render | **1.3 ms** | the gallery demo's data, 180 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of sections replaced |
+| First on the page | 8.2 ms | default properties; includes adding its CSS to the document |
+| 100 items | 30 ms | sections: first render, 8,167 nodes; update 5.6 ms |
+| 1,000 items | 304 ms | sections: first render, 81,517 nodes; update 28 ms |
 
-1,000 items of sections: 294 ms. It renders every item, so a first render passes 50 ms (a long task) at about 170 items – page or filter longer lists.
+1,000 items of sections: 304 ms. It renders every item, so a first render passes 50 ms (a long task) at about 160 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

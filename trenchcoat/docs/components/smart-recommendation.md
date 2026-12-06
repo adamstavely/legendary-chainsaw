@@ -495,11 +495,11 @@ Accept and Undo buttons are `aria-busy` and `aria-disabled` while the app works.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.5 ms** | the gallery demo's data, 29 DOM nodes – to layout, median of 7 |
-| Typical update | **0.7 ms** | one item of options replaced |
-| First on the page | 18 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.0 ms | options: first render, 29 nodes; update 0.5 ms |
-| 1,000 items | 1.3 ms | options: first render, 29 nodes; update 0.3 ms |
+| First render | **0.7 ms** | the gallery demo's data, 29 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of options replaced |
+| First on the page | 9.4 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.7 ms | options: first render, 29 nodes; update 0.2 ms |
+| 1,000 items | 0.7 ms | options: first render, 29 nodes; update 0.1 ms |
 
 What it renders doesn't grow with options (tested to 1,000 items).
 

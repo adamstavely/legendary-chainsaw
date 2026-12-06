@@ -98,7 +98,10 @@ describe("tc-rate-limit-status", () => {
       expect(rowEl(el, "general-3").querySelector(".ui-rlst__throttled")!.textContent).toBe("1 rate-limited request in the last hour");
       expect(rowEl(el, "small-2").querySelector(".ui-rlst__throttled")!.textContent).toBe("No rate-limited requests in the last hour");
       expect(large.querySelector(".ui-rlst__spark-text")!.textContent).toBe("Peak in the last hour: 102% of the limit");
-      expect(large.querySelector(".ui-rlst__spark svg")!.getAttribute("aria-hidden")).toBe("true");
+      const spark = large.querySelector<HTMLElement & { min?: number; reference?: number }>("tc-sparkline.ui-rlst__spark-chart")!;
+      expect(spark.getAttribute("aria-hidden")).toBe("true");
+      expect([spark.min, spark.reference]).toEqual([0, 1]);
+      await expect.poll(() => spark.querySelector(".ui-spk__ref")).toBeTruthy();
       expect(rowEl(el, "general-3").querySelector(".ui-rlst__spark")).toBeNull();
       expect(rowEl(el, "general-3").querySelectorAll('[role="meter"]')).toHaveLength(1);
       expect(el.querySelector(".ui-rlst__count")!.textContent).toBe("1 limited");

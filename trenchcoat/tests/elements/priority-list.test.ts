@@ -66,8 +66,12 @@ describe("tc-priority-list", () => {
 
   test("momentum: a line when there's a trend, the change's direction and tone; coverage low below the threshold; open pill wording", async () => {
     const el = await make();
-    expect(row(el, "climate").querySelector(".ui-prl__spark polyline")).toBeTruthy();
-    expect(row(el, "edge").querySelector("svg.ui-prl__spark")).toBeNull();
+    const spark = row(el, "climate").querySelector("tc-sparkline.ui-prl__spark")!;
+    expect(spark.getAttribute("aria-hidden")).toBe("true");
+    await expect.poll(() => spark.querySelector(".ui-spk__line")).toBeTruthy();
+    // The line and its last-point dot take the row's tone
+    expect(getComputedStyle(spark.querySelector(".ui-spk__plot")!).color).toBe(getComputedStyle(row(el, "climate").querySelector(".ui-prl__momentum")!).color);
+    expect(row(el, "edge").querySelector("tc-sparkline.ui-prl__spark")).toBeNull();
     expect(row(el, "climate").querySelector<HTMLElement>(".ui-prl__momentum")!.dataset.dir).toBe("down");
     expect(row(el, "carbon").querySelector<HTMLElement>(".ui-prl__momentum")!.dataset.dir).toBe("up");
     expect(row(el, "edge").querySelector<HTMLElement>(".ui-prl__momentum")!.dataset.dir).toBe("flat");
@@ -92,19 +96,22 @@ describe("tc-priority-list", () => {
       { id: "one-known", name: "One known value", priority: 2, health: "watch", trend: [null, 4, null], change: 0 },
     ];
     const el = await fixture<TcPriorityList>(html`<tc-priority-list .items=${items}></tc-priority-list>`);
-    const points = (id: string) => [...row(el, id).querySelectorAll(".ui-prl__spark polyline")].map((p) => p.getAttribute("points")!);
+    // The shared <tc-sparkline> draws the line: one path per run between gaps, a lone value as a dot
+    const paths = (id: string) => [...row(el, id).querySelectorAll(".ui-prl__spark .ui-spk__line")].map((p) => p.getAttribute("d")!);
     for (const id of ["gap-null", "gap-undef"]) {
-      // The line breaks at the gap: the first value stands alone, the rest is one line, and nothing is NaN or at 0
-      const lines = points(id);
-      expect(lines).toHaveLength(1);
-      expect(lines[0]).not.toContain("NaN");
-      expect(lines[0].split(" ")).toHaveLength(2);
-      expect(row(el, id).querySelector(".ui-prl__spark-lone")).toBeTruthy();
+      // The line breaks at the gap: the first value stands alone, the rest is one line, and nothing is NaN
+      const lines = paths(id);
+      expect(lines).toHaveLength(2);
+      expect(lines.join(" ")).not.toContain("NaN");
+      expect(lines[0]).toMatch(/l 0\.01 0$/);
+      expect(lines[1].split(" L ")).toHaveLength(2);
     }
-    // Flat: one level, halfway up the 20px box
-    expect(points("flat")[0].split(" ").map((p) => p.split(",")[1])).toEqual(["10.0", "10.0", "10.0"]);
+    // Flat: one level, halfway up
+    const ys = paths("flat")[0].replace(/^M /, "").split(" L ").map((p) => p.split(" ")[1]);
+    expect(new Set(ys).size).toBe(1);
+    expect(Number(ys[0])).toBeCloseTo(50, 0);
     // Fewer than two known values: no line, the line's room kept
-    expect(row(el, "one-known").querySelector("svg.ui-prl__spark")).toBeNull();
+    expect(row(el, "one-known").querySelector("tc-sparkline.ui-prl__spark")).toBeNull();
     expect(row(el, "one-known").querySelector(".ui-prl__spark[data-none]")).toBeTruthy();
   });
 
