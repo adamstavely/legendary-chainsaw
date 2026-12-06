@@ -11,7 +11,7 @@ import { adoptStyles } from "./internal/styles";
 import { copyText } from "./internal/util";
 
 /*
- * <tc-tool-call-card> and <tc-tool-call-group> – the Lit port of src/components/tool-call-card.tsx: one tool call of
+ * <tc-tool-call-card> and <tc-tool-call-group> – the Lit port of the former React tool-call-card component: one tool call of
  * an AI agent. A header with the tool's icon, its name in mono, a short summary and the status: a spinner with a live
  * timer, a check with the duration, or "Failed". Click it open to see the arguments and the result as highlighted
  * JSON, each with a copy button; long blocks are capped with a fade and "Show all". Errors show the message and a

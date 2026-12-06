@@ -447,7 +447,7 @@ A period change isn't announced on its own – the newly checked radio is.
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -455,16 +455,16 @@ A period change isn't announced on its own – the newly checked radio is.
 | --- | --- | --- |
 | **This component alone** | 28.8 KB | 8.0 KB |
 | Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
 | `src/internal/ease.ts` · Dependency | 0.0 KB | – |
-| **Added to a page that already has Lit** | **36.3 KB** | **10.2 KB** |
-| With Lit – the first component on a page | 59.0 KB | 17.8 KB |
+| **Added to a page that already has Lit** | **38.1 KB** | **10.8 KB** |
+| With Lit – the first component on a page | 60.7 KB | 18.3 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -472,13 +472,13 @@ A period change isn't announced on its own – the newly checked radio is.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.6 ms** | the gallery demo's data, 58 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of items replaced |
-| First on the page | 22 ms | default properties; includes adding its CSS to the document |
-| 100 items | 12 ms | items: first render, 628 nodes; update 2.4 ms |
-| 1,000 items | 58 ms | items: first render, 6,028 nodes; update 12 ms |
+| First render | **3.8 ms** | the gallery demo's data, 58 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of items replaced |
+| First on the page | 16 ms | default properties; includes adding its CSS to the document |
+| 100 items | 11 ms | items: first render, 628 nodes; update 2.4 ms |
+| 1,000 items | 45 ms | items: first render, 6,028 nodes; update 9.7 ms |
 
-1,000 items of items: 58 ms. It renders every item, so a first render passes 50 ms (a long task) at about 870 items – page or filter longer lists.
+1,000 items of items: 45 ms, 6,028 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 5 React commits (clean), 5 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -460,7 +460,7 @@ for <line>". A status region, there from the start, announces "Issued"; an error
 
 ## Performance
 
-*Measured 2026-11-30 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -468,8 +468,8 @@ for <line>". A status region, there from the start, announces "Issued"; an error
 | --- | --- | --- |
 | **This piece alone** | 27.2 KB | 8.5 KB |
 | Lit · the library every element is built on, the parts it uses | 21.4 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.3 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
@@ -478,8 +478,8 @@ for <line>". A status region, there from the start, announces "Issued"; an error
 | [segmented-control](../components/segmented-control.md) · Element it renders | 32.3 KB | – |
 | [button](../components/button.md) · Element it renders | 12.7 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **81.0 KB** | **20.1 KB** |
-| With Lit – the first component on a page | 103.1 KB | 27.4 KB |
+| **Added to a page that already has Lit** | **82.6 KB** | **20.5 KB** |
+| With Lit – the first component on a page | 104.6 KB | 27.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -487,7 +487,7 @@ for <line>". A status region, there from the start, announces "Issued"; an error
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.1 ms** | default properties, 185 DOM nodes – to layout, median of 7 |
+| First render | **3.8 ms** | default properties, 181 DOM nodes – to layout, median of 7 |
 | Typical update | **0.8 ms** | re-render with the same data |
 | First on the page | 31 ms | default properties; includes adding its CSS to the document |
 

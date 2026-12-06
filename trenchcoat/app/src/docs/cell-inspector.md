@@ -1,7 +1,7 @@
 ---
 pattern: disclosure
 status: new
-related: retrieval-inspector, cited-answer, data-table, version-history
+related: retrieval-inspector, ai-answer, data-table, version-history
 ---
 
 ## Overview
@@ -23,7 +23,7 @@ It's built to sit in a side panel beside the table: Escape, with nothing open in
 ## When not to use
 
 - Every chunk retrieval returned for one query – use `retrieval-inspector`.
-- An answer in a chat with its citations – use `cited-answer`.
+- An answer in a chat with its citations – use `ai-answer`.
 - The table itself – use `data-table`.
 - The versions of a prompt or an agent – use `version-history`.
 

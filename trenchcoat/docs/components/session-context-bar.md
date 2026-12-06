@@ -9,7 +9,7 @@
 The session's declared terms kept in view – intent, knowledge mode, scope, review, posture, limits, deadline and budget
 
 - **Element:** `<tc-session-context-bar>`
-- **Size:** 12.3 KB gzip · 39.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.5 KB gzip · 39.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -43,6 +43,8 @@ doesn't pass unnoticed.
 
 ### When not to use
 
+- Use [Session State](session-state.md) instead when the point is where the work stands – health, goal, open loops, pending artifacts
+  and context pressure. This one keeps the declared terms in view; that one says how the session is going.
 - Showing what's in the model's context window – use [Context Tray](context-tray.md).
 - A budget or quota on its own, in detail – use [Usage Meter](usage-meter.md) or [Budget Guard](budget-guard.md).
 - Stopping or pausing what's running – use [Kill Switch](kill-switch.md).
@@ -358,24 +360,25 @@ this session”. Changes are announced politely: “Posture: Elevated.”, sever
 
 ## Performance
 
-*Measured 2026-11-16 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 20.7 KB | 6.8 KB |
+| **This component alone** | 20.6 KB | 6.9 KB |
 | Lit · the library every element is built on, the parts it uses | 21.4 KB | – |
 | `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.3 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
+| `internal/meter` · Shared Trenchcoat code | 0.7 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **37.4 KB** | **11.9 KB** |
-| With Lit – the first component on a page | 60.0 KB | 19.2 KB |
+| **Added to a page that already has Lit** | **39.8 KB** | **12.6 KB** |
+| With Lit – the first component on a page | 62.2 KB | 20.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -383,13 +386,13 @@ this session”. Changes are announced politely: “Posture: Elevated.”, sever
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.0 ms** | the gallery demo's data, 66 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of terms replaced |
-| First on the page | 14 ms | default properties; includes adding its CSS to the document |
-| 100 items | 6.7 ms | terms: first render, 1,238 nodes; update 1.5 ms |
-| 1,000 items | 64 ms | terms: first render, 12,590 nodes; update 17 ms |
+| First render | **2.6 ms** | the gallery demo's data, 66 DOM nodes – to layout, median of 7 |
+| Typical update | **0.8 ms** | one item of terms replaced |
+| First on the page | 13 ms | default properties; includes adding its CSS to the document |
+| 100 items | 19 ms | terms: first render, 1,238 nodes; update 2.8 ms |
+| 1,000 items | 90 ms | terms: first render, 12,590 nodes; update 16 ms |
 
-1,000 items of terms: 64 ms. It renders every item, so a first render passes 50 ms (a long task) at about 780 items – page or filter longer lists.
+1,000 items of terms: 90 ms. It renders every item, so a first render passes 50 ms (a long task) at about 560 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -429,6 +432,7 @@ this session”. Changes are announced politely: “Posture: Elevated.”, sever
 
 ## Related
 
+- [Session State](session-state.md) – Where a long LLM session stands – a health pill, tiles for the primary goal, open loops, pending artifacts and context pressure with a meter that warns as it fills, and status chips, the tiles optionally opening what they count
 - [Context Tray](context-tray.md) – What the model can see, as chips – files, @-mentions and sources, each with its token weight; pin or remove them and watch the total against the window
 - [Usage Meter](usage-meter.md) – Plan usage and AI credits – a stacked credits meter by category, daily sparkline, limits and a button that speaks up near the limit
 - [Budget Guard](budget-guard.md) – Spend and token limits for a live run – progress against the cap, a warning as it nears it, a hard stop at it, and raising the cap right from the warning

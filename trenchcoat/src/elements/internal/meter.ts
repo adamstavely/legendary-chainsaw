@@ -2,7 +2,8 @@ import { html, type TemplateResult } from "lit";
 import { ifDefined } from "lit/directives/if-defined.js";
 
 /*
- * What the meters share – Meter Row, Usage Meter and Rate Limit Status: how full a value is against a warning and a
+ * What the meters share – Meter Row, Usage Meter, Rate Limit Status, Session State, Session Context Bar and Context
+ * Window: how full a value is against a warning and a
  * danger threshold, and the role="meter" element with its ARIA values. What sits inside the meter, and how it looks,
  * stays each element's own.
  *
@@ -32,6 +33,8 @@ export type MeterBarOptions = {
   valueText: string;
   /** What's drawn inside: the fill, and anything else the element shows in the meter */
   content: unknown;
+  /** Set as `data-tone`, for elements whose styles colour the meter by its tone */
+  tone?: string;
 };
 
 /**
@@ -44,6 +47,7 @@ export function meterBar(o: MeterBarOptions): TemplateResult {
     ? html`<span
         class=${o.cls}
         .role=${"meter"}
+        data-tone=${ifDefined(o.tone)}
         aria-labelledby=${ifDefined(o.labelledBy)}
         aria-label=${ifDefined(name)}
         aria-valuemin="0"
@@ -55,6 +59,7 @@ export function meterBar(o: MeterBarOptions): TemplateResult {
     : html`<div
         class=${o.cls}
         .role=${"meter"}
+        data-tone=${ifDefined(o.tone)}
         aria-labelledby=${ifDefined(o.labelledBy)}
         aria-label=${ifDefined(name)}
         aria-valuemin="0"

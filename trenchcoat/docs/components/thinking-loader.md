@@ -447,7 +447,7 @@ the moving labels and the time are hidden from assistive technology.
 
 ## Performance
 
-*Measured 2026-11-22 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -455,15 +455,15 @@ the moving labels and the time are hidden from assistive technology.
 | --- | --- | --- |
 | **This component alone** | 19.3 KB | 6.1 KB |
 | Lit · the library every element is built on, the parts it uses | 19.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
 | `internal/pixel-mark` · Shared Trenchcoat code | 3.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.3 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.6 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **29.9 KB** | **9.3 KB** |
-| With Lit – the first component on a page | 50.1 KB | 15.9 KB |
+| **Added to a page that already has Lit** | **31.5 KB** | **9.8 KB** |
+| With Lit – the first component on a page | 51.6 KB | 16.3 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -473,13 +473,13 @@ the moving labels and the time are hidden from assistive technology.
 | --- | --- | --- |
 | First render | **0.6 ms** | the gallery demo's data, 19 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | one item of phases replaced |
-| First on the page | 9.5 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.5 ms | phases: first render, 19 nodes; update 0.1 ms |
-| 1,000 items | 0.5 ms | phases: first render, 19 nodes; update 0.0 ms |
+| First on the page | 17 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.6 ms | phases: first render, 19 nodes; update 0.0 ms |
+| 1,000 items | 0.6 ms | phases: first render, 19 nodes; update 0.0 ms |
 
 What it renders doesn't grow with phases (tested to 1,000 items).
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 5 React commits (clean), 5 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 
@@ -520,3 +520,7 @@ What it renders doesn't grow with phases (tested to 1,000 items).
 - [Thinking State](thinking-state.md) – AI working panel with a live timer, searched sources and thinking steps that appear one by one
 - [AI Answer](ai-answer.md) – Streamed answer with source cards, citation chips that preview their source, copy, regenerate, feedback and follow-ups
 - [Chat Composer](chat-composer.md) – Prompt composer with model picker, voice input, app connections and approval request; an optional toolbar row switches the model, opens model settings and the prompt library, connects or disconnects the page context, and adds a disclaimer line – folding to fit a side pane
+
+## Changelog
+
+- **Leftover React sources removed:** `chat-composer`, `inline-diff`, `thinking-loader`, `thinking-state`, `approval-card`, `kpi-chart` and `tool-call-card` had Lit ports and nothing but their own tests used them. The elements and their React wrappers are unchanged.

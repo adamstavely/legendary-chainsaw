@@ -1,7 +1,7 @@
 ---
 pattern: disclosure
 status: new
-related: cited-answer, verification-queue, validity-badge, ai-answer
+related: ai-answer, verification-queue, validity-badge
 ---
 
 ## Overview
@@ -28,7 +28,7 @@ analytical, predictive or opinion – so people know how much uncertainty to exp
 
 ## When not to use
 
-- Every sentence comes from a retrieved source and you only need to show which – use `cited-answer`.
+- Every sentence comes from a retrieved source and you only need to show which – use `ai-answer` (its passages show what each sentence rests on).
 - Chat replies that are conversation, not claims – use `ai-answer`.
 - Reviewing claims collected across a session – use `verification-queue`.
 - Showing only how fresh a source is – use `validity-badge`.

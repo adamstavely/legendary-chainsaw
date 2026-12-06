@@ -9,7 +9,7 @@
 Where a long LLM session stands – a health pill, tiles for the primary goal, open loops, pending artifacts and context pressure with a meter that warns as it fills, and status chips, the tiles optionally opening what they count
 
 - **Element:** `<tc-session-state>`
-- **Size:** 7.7 KB gzip · 24.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.7 KB gzip · 24.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -41,7 +41,9 @@ knows in a glance whether it's on track and what's still open.
 
 ### When not to use
 
-- The session's declared terms – intent, scope, limits, budget – use [Session Context Bar](session-context-bar.md).
+- Use [Session Context Bar](session-context-bar.md) instead when the point is the terms the session was declared with – intent, scope,
+  review, limits, deadline, budget – kept in a sticky strip. This one says where the work stands; that one says
+  what it was set up to do.
 - What fills the context, part by part – use [Context Map](context-map.md) or [Context Window](context-window.md).
 - The agent's steps and their progress – use [Agent Plan](agent-plan.md).
 
@@ -337,22 +339,23 @@ and its mark is hidden. The chips are a list labelled “Status”; a chip that'
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 14.8 KB | 5.0 KB |
-| Lit · the library every element is built on, the parts it uses | 18.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| **This component alone** | 14.8 KB | 5.1 KB |
+| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **22.2 KB** | **7.2 KB** |
-| With Lit – the first component on a page | 41.8 KB | 13.5 KB |
+| `internal/meter` · Shared Trenchcoat code | 0.1 KB | – |
+| **Added to a page that already has Lit** | **24.2 KB** | **7.8 KB** |
+| With Lit – the first component on a page | 43.9 KB | 14.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -360,13 +363,13 @@ and its mark is hidden. The chips are a list labelled “Status”; a chip that'
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.4 ms** | the gallery demo's data, 46 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of chips replaced |
-| First on the page | 20 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.7 ms | chips: first render, 238 nodes; update 0.3 ms |
-| 1,000 items | 19 ms | chips: first render, 2,038 nodes; update 2.2 ms |
+| First render | **1.1 ms** | the gallery demo's data, 46 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of chips replaced |
+| First on the page | 15 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.5 ms | chips: first render, 238 nodes; update 0.5 ms |
+| 1,000 items | 14 ms | chips: first render, 2,038 nodes; update 1.7 ms |
 
-1,000 items of chips: 19 ms, 2,038 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of chips: 14 ms, 2,038 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

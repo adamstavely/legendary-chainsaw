@@ -303,22 +303,22 @@ show (“Integrates with Notion, Stripe, Figma, …”). The tiles themselves ar
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This piece alone** | 26.1 KB | 11.1 KB |
-| Lit · the library every element is built on, the parts it uses | 19.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.3 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| Lit · the library every element is built on, the parts it uses | 19.5 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **32.8 KB** | **13.3 KB** |
-| With Lit – the first component on a page | 53.5 KB | 20.2 KB |
+| **Added to a page that already has Lit** | **34.4 KB** | **13.9 KB** |
+| With Lit – the first component on a page | 55.0 KB | 20.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -326,10 +326,10 @@ show (“Integrates with Notion, Stripe, Figma, …”). The tiles themselves ar
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **4.4 ms** | the gallery demo's data, 78 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of logos replaced |
-| First on the page | 11 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.9 ms | logos: first render, 78 nodes; update 0.5 ms |
+| First render | **4.2 ms** | the gallery demo's data, 78 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of logos replaced |
+| First on the page | 9.5 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.7 ms | logos: first render, 78 nodes; update 0.6 ms |
 | 1,000 items | 3.5 ms | logos: first render, 78 nodes; update 0.4 ms |
 
 What it renders doesn't grow with logos (tested to 1,000 items).

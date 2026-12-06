@@ -1,7 +1,7 @@
 ---
 pattern: form
 status: new
-related: edit-region, image-grid, cited-answer, comment-thread
+related: edit-region, image-grid, ai-answer, comment-thread
 ---
 
 ## Overview
@@ -21,7 +21,7 @@ works without a pointer.
 ## When not to use
 
 - Changing part of an image – use `edit-region`.
-- Asking about text with citations to sources – use `cited-answer`.
+- Asking about text with citations to sources – use `ai-answer`.
 - Leaving notes on a design for people, not a model – use `comment-thread`.
 
 ## Anatomy

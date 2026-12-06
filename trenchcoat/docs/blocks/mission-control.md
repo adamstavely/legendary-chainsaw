@@ -385,18 +385,19 @@ The tree and the inbox announce their own changes.
 | **This piece alone** | 3.6 KB | 1.8 KB |
 | Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
 | `internal/mission` · Shared Trenchcoat code | 8.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 2.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/format` · Shared Trenchcoat code | 0.1 KB | – |
+| `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
 | [agent-tree](../components/agent-tree.md) · Element it renders | 47.1 KB | – |
 | [segmented-control](../components/segmented-control.md) · Element it renders | 32.3 KB | – |
 | [decision-inbox](../components/decision-inbox.md) · Element it renders | 16.2 KB | – |
-| **Added to a page that already has Lit** | **118.5 KB** | **29.1 KB** |
-| With Lit – the first component on a page | 140.6 KB | 36.5 KB |
+| **Added to a page that already has Lit** | **120.4 KB** | **29.6 KB** |
+| With Lit – the first component on a page | 142.4 KB | 37.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -404,9 +405,9 @@ The tree and the inbox announce their own changes.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **4.6 ms** | default properties, 92 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | re-render with the same data |
-| First on the page | 56 ms | default properties; includes adding its CSS to the document |
+| First render | **2.4 ms** | default properties, 83 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | re-render with the same data |
+| First on the page | 30 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

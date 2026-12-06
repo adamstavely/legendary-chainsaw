@@ -845,6 +845,21 @@ describe("tc-chat-composer: the toolbar row and the disclaimer (Part 6.3)", () =
       expect(body(el).getBoundingClientRect().height).toBeLessThan(full);
     });
 
+  for (const look of ["standard", "clean"] as const)
+    test(`${look}: hide-attach and model-switcher="none" leave the plus button and the model switch out`, async () => {
+      const el = await fixture<TcChatComposer>(html`<tc-chat-composer look=${look} demo></tc-chat-composer>`);
+      expect(button(el, "Add attachment")).toBeTruthy();
+      expect(el.querySelector(".ui-chat-composer__model")).toBeTruthy();
+      el.hideAttach = true;
+      el.modelSwitcher = "none";
+      await settle();
+      expect(button(el, "Add attachment")).toBeNull();
+      expect(el.querySelector(".ui-chat-composer__model, .ui-chat-composer__menu, tc-model-picker")).toBeNull();
+      // Voice input and Send stay
+      expect(button(el, "Voice input")).toBeTruthy();
+      expect(button(el, "Send message")).toBeTruthy();
+    });
+
   test("hide-project: once apps are connected the row folds away", async () => {
     for (const look of ["standard", "clean"] as const) {
       const el = await fixture<TcChatComposer>(html`<tc-chat-composer look=${look} load-ms="20" hide-project .onConnectApps=${() => Promise.resolve()}></tc-chat-composer>`);

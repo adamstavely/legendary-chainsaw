@@ -506,7 +506,7 @@ selected”), and the first Backspace says which chip it marked (“Bug – pres
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -514,8 +514,8 @@ selected”), and the first Backspace says which chip it marked (“Bug – pres
 | --- | --- | --- |
 | **This component alone** | 44.1 KB | 12.4 KB |
 | Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.3 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.9 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
@@ -524,8 +524,8 @@ selected”), and the first Backspace says which chip it marked (“Bug – pres
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **52.0 KB** | **14.8 KB** |
-| With Lit – the first component on a page | 74.7 KB | 22.3 KB |
+| **Added to a page that already has Lit** | **53.6 KB** | **15.4 KB** |
+| With Lit – the first component on a page | 76.3 KB | 22.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -533,11 +533,11 @@ selected”), and the first Backspace says which chip it marked (“Bug – pres
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.8 ms** | the gallery demo's data, 27 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of options replaced |
-| First on the page | 22 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.9 ms | options: first render, 27 nodes; update 1.0 ms |
-| 1,000 items | 3.5 ms | options: first render, 27 nodes; update 1.0 ms |
+| First render | **2.5 ms** | the gallery demo's data, 40 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of options replaced |
+| First on the page | 19 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.6 ms | options: first render, 40 nodes; update 1.1 ms |
+| 1,000 items | 3.1 ms | options: first render, 40 nodes; update 0.6 ms |
 
 What it renders doesn't grow with options (tested to 1,000 items).
 

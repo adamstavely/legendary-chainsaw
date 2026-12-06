@@ -1,7 +1,7 @@
 ---
 pattern: none
 status: new
-related: file-summary, ai-answer, cited-answer, synthesis-notes
+related: file-summary, ai-answer, synthesis-notes
 ---
 
 ## Overview
@@ -38,7 +38,7 @@ empty string hides it.
 ## When not to use
 
 - One file – use `file-summary`, which knows pages, timestamps and file types.
-- An answer to a question someone asked – use `ai-answer` or `cited-answer`.
+- An answer to a question someone asked – use `ai-answer`.
 - Conclusions a person wrote themselves, kept apart from the model's – use `synthesis-notes`.
 
 ## Anatomy

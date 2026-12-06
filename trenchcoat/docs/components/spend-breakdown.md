@@ -454,22 +454,22 @@ every number, with a caption. Switching the dimension and picking a slice are co
 
 ## Performance
 
-*Measured 2026-11-13 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 21.9 KB | 7.0 KB |
+| **This component alone** | 22.0 KB | 7.1 KB |
 | Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **29.3 KB** | **9.2 KB** |
-| With Lit – the first component on a page | 51.2 KB | 16.5 KB |
+| **Added to a page that already has Lit** | **31.3 KB** | **9.8 KB** |
+| With Lit – the first component on a page | 53.0 KB | 17.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -479,9 +479,9 @@ every number, with a caption. Switching the dimension and picking a slice are co
 | --- | --- | --- |
 | First render | **1.0 ms** | the gallery demo's data, 66 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | one item of entries replaced |
-| First on the page | 19 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.0 ms | entries: first render, 66 nodes; update 0.2 ms |
-| 1,000 items | 1.1 ms | entries: first render, 66 nodes; update 0.2 ms |
+| First on the page | 9.4 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.3 ms | entries: first render, 66 nodes; update 0.2 ms |
+| 1,000 items | 0.9 ms | entries: first render, 66 nodes; update 0.3 ms |
 
 What it renders doesn't grow with entries (tested to 1,000 items).
 

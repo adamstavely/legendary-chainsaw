@@ -1,7 +1,7 @@
 ---
 pattern: none
 status: new
-related: cited-answer, ai-answer, artifact-panel, dropzone
+related: ai-answer, artifact-panel, dropzone
 ---
 
 ## Overview
@@ -24,7 +24,7 @@ setting `summary`, `points` and `entities` as they arrive.
 
 ## When not to use
 
-- An answer to a question, with its sources – use `cited-answer` or `ai-answer`.
+- An answer to a question, with its sources – use `ai-answer`.
 - Files an agent produced, with versions to compare – use `artifact-panel`.
 - Choosing files to upload – use `dropzone`.
 
