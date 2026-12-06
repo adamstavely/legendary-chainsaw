@@ -1,7 +1,7 @@
 ---
 pattern: none
 status: stable
-related: agent-plan, handoff, approval-card
+related: run-controls, agent-plan, handoff, approval-card
 ---
 
 ## Overview
@@ -21,6 +21,8 @@ to the active step right away.
 
 ## When not to use
 
+- Use `run-controls` instead when there's no plan to show – one streamed answer to stop, resume, retry or steer,
+  with the next asks queued. This one is for multi-step runs, where a note lands in the step that used it.
 - Reviewing and editing the plan before the run starts – use `agent-plan`.
 - The agent stopping to hand the task to a person – use `handoff`.
 - The agent asking for permission before an action – use `approval-card`.

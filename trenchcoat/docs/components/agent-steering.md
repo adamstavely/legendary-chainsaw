@@ -9,7 +9,7 @@
 Steer an agent while it works – queue a note for the next step and watch it glide into the plan when the agent picks it up, or interrupt right away
 
 - **Element:** `<tc-agent-steering>`
-- **Size:** 13.4 KB gzip · 50.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.8 KB gzip · 51.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -42,6 +42,8 @@ to the active step right away.
 
 ### When not to use
 
+- Use [Run Controls](run-controls.md) instead when there's no plan to show – one streamed answer to stop, resume, retry or steer,
+  with the next asks queued. This one is for multi-step runs, where a note lands in the step that used it.
 - Reviewing and editing the plan before the run starts – use [Agent Plan](agent-plan.md).
 - The agent stopping to hand the task to a person – use [Handoff](handoff.md).
 - The agent asking for permission before an action – use [Approval Card](approval-card.md).
@@ -463,22 +465,24 @@ says what happened to each note: “Queued for the next step: …”, “Interru
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 39.6 KB | 10.3 KB |
-| Lit · the library every element is built on, the parts it uses | 19.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
+| **This component alone** | 39.1 KB | 10.3 KB |
+| Lit · the library every element is built on, the parts it uses | 21.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.8 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
+| `internal/queued-notes` · Shared Trenchcoat code | 1.0 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **48.7 KB** | **12.9 KB** |
-| With Lit – the first component on a page | 69.4 KB | 19.6 KB |
+| `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
+| **Added to a page that already has Lit** | **51.2 KB** | **13.9 KB** |
+| With Lit – the first component on a page | 73.3 KB | 21.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -486,13 +490,13 @@ says what happened to each note: “Queued for the next step: …”, “Interru
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **4.1 ms** | the gallery demo's data, 91 DOM nodes – to layout, median of 7 |
-| Typical update | **0.7 ms** | one item of steps replaced |
-| First on the page | 26 ms | default properties; includes adding its CSS to the document |
-| 100 items | 15 ms | steps: first render, 927 nodes; update 1.3 ms |
-| 1,000 items | 66 ms | steps: first render, 8,847 nodes; update 11 ms |
+| First render | **1.4 ms** | the gallery demo's data, 91 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of steps replaced |
+| First on the page | 17 ms | default properties; includes adding its CSS to the document |
+| 100 items | 5.2 ms | steps: first render, 927 nodes; update 0.7 ms |
+| 1,000 items | 49 ms | steps: first render, 8,847 nodes; update 14 ms |
 
-1,000 items of steps: 66 ms. It renders every item, so a first render passes 50 ms (a long task) at about 760 items – page or filter longer lists.
+1,000 items of steps: 49 ms, 8,847 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (clean), 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -532,6 +536,7 @@ says what happened to each note: “Queued for the next step: …”, “Interru
 
 ## Related
 
+- [Run Controls](run-controls.md) – Every control a running agent needs in one composer – Stop, then Resume from where the answer stopped, Retry or Dismiss; steer it mid-answer or queue what's next as numbered chips; Chat or Act, permissions and how full the context is, folding into More when narrow
 - [Agent Plan](agent-plan.md) – An agent's step-by-step plan to review before it runs – rename, drag to reorder, remove or add steps, then watch each one run with live timers and retry from a failed step
 - [Handoff](handoff.md) – The agent hands the task to you mid-run – what it did, why it stopped and what it needs – and takes it back when you're done
 - [Approval Card](approval-card.md) – An agent asks before it acts – risk badge, preview with an optional diff or arguments, Approve and Deny with shortcuts, a pausing countdown, and a smooth morph into a resolved row

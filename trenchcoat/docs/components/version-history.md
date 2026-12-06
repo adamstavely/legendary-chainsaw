@@ -378,7 +378,7 @@ changes.”, “Couldn't compare v1.2 with v1.3.”, “Restore of v1.1 requeste
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -386,14 +386,14 @@ changes.”, “Couldn't compare v1.2 with v1.3.”, “Restore of v1.1 requeste
 | --- | --- | --- |
 | **This component alone** | 37.3 KB | 10.4 KB |
 | Lit · the library every element is built on, the parts it uses | 21.4 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 2.8 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **47.4 KB** | **13.4 KB** |
-| With Lit – the first component on a page | 69.9 KB | 20.8 KB |
+| **Added to a page that already has Lit** | **49.2 KB** | **14.0 KB** |
+| With Lit – the first component on a page | 71.7 KB | 21.3 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -401,12 +401,12 @@ changes.”, “Couldn't compare v1.2 with v1.3.”, “Restore of v1.1 requeste
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.8 ms** | the gallery demo's data, 104 DOM nodes – to layout, median of 7 |
+| First render | **2.5 ms** | the gallery demo's data, 104 DOM nodes – to layout, median of 7 |
 | Typical update | **0.5 ms** | one item of versions replaced |
-| First on the page | 23 ms | default properties; includes adding its CSS to the document |
-| 10,000 items | 10 ms | versions: first render, 590 nodes; update 1.5 ms |
+| First on the page | 17 ms | default properties; includes adding its CSS to the document |
+| 10,000 items | 7.9 ms | versions: first render, 590 nodes; update 1.5 ms |
 
-Windowed: 10,000 items of versions render 590 nodes in 10 ms – only the rows near the viewport are in the page.
+Windowed: 10,000 items of versions render 590 nodes in 7.9 ms – only the rows near the viewport are in the page.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

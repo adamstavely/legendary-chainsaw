@@ -7,7 +7,7 @@ import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 
 /*
- * <tc-kpi-chart> – the Lit port of src/components/kpi-chart.tsx: a metric card with a multi-line chart and a hover
+ * <tc-kpi-chart> – the Lit port of the former React kpi-chart component: a metric card with a multi-line chart and a hover
  * tooltip. Standard puts the header on the gray tray above the white card that holds the value, chart and footer;
  * Clean is one white card with hairline shadows: the header is its first row, the value and chart sit in its body and
  * the footer in the card's last row.

@@ -16,6 +16,9 @@ fails, the thread says so and offers Try again. Times read as “12min ago” an
 - A comment anchored to a cell, paragraph or design element, where an assistant can be asked to act on it.
 - Showing what an assistant changed in reply to a request, with the details one click away.
 - A short exchange – a handful of replies – about one thing.
+- Which one: `comment-thread` for one comment and its replies, with an assistant answering; `comments-panel` for every
+  comment on a document – filters, resolve, `/edit` commands and a field for new comments. Both draw a comment the same
+  way (avatar, name, time, text, the `/edit` tag), so a comment looks alike in either.
 
 ## When not to use
 
@@ -26,7 +29,8 @@ fails, the thread says so and offers Try again. Times read as “12min ago” an
 ## Anatomy
 
 1. **Header** – the shared card header: a boxed icon, the heading, the message count and the close button
-2. **Message** `.ui-ct__msg` – avatar, name, time and text
+2. **Message** `.ui-ct__msg` – avatar, name, time and text: the shared comment pieces (`.tc-comment__meta`,
+   `.tc-comment__text`), drawn as in `comments-panel`
 3. **Status line** `.ui-ct__status-btn` – what the assistant did; folds open its details
 4. **Reply field** `.ui-ct__composer` – the input and the send button; left out with `readonly`
 

@@ -1,9 +1,9 @@
 import * as React from "react";
-import { type AnswerContinue, type AnswerFeedback, type AnswerRetry, type AnswerSource as AnswerSourceData } from "../ai-answer";
+import { type AnswerContinue, type AnswerFeedback, type AnswerRetry, type AnswerSource as AnswerSourceData, type AnswerSourceOpen } from "../ai-answer";
 import { h, isNode, useControlled, useStaged } from "./internal";
 import { RawAiAnswer as RawAIAnswer } from "./raw/ai-answer";
 
-export type { AnswerContinue, AnswerFeedback, AnswerInterruptReason, AnswerInterruption, AnswerRetry, AnswerUnavailable } from "../ai-answer";
+export type { AnswerContinue, AnswerDocumentLoader, AnswerFeedback, AnswerInterruptReason, AnswerInterruption, AnswerRetry, AnswerSegment, AnswerSourceOpen, AnswerUnavailable } from "../ai-answer";
 /** A source: the icon may be a React node */
 export type AnswerSource = Omit<AnswerSourceData, "icon"> & {
   /** A favicon or logo, ideally square */
@@ -13,7 +13,9 @@ export type AnswerSource = Omit<AnswerSourceData, "icon"> & {
 type RawAIAnswerProps = React.ComponentProps<typeof RawAIAnswer>;
 export type AIAnswerProps = Omit<
   RawAIAnswerProps,
-  "sources" | "feedback" | "animated" | "onCopy" | "onTcFeedbackChange" | "onTcFeedback" | "onTcFollowUp" | "onTcStop" | "onTcCopy" | "onTcContinue" | "onTcRetry"
+  | "sources" | "feedback" | "animated" | "onCopy" | "preview" | "openHandled" | "actionLabel"
+  | "onTcFeedbackChange" | "onTcFeedback" | "onTcFollowUp" | "onTcStop" | "onTcCopy" | "onTcContinue" | "onTcRetry"
+  | "onTcPreviewChange" | "onTcOpenSource" | "onTcAction" | "onTcSourceOpen"
 > & {
   /** The sources the answer cites, numbered from 1 in the order given – [1] in the answer is the first */
   sources: AnswerSource[];
@@ -39,18 +41,34 @@ export type AIAnswerProps = Omit<
   onContinue?: (reason: AnswerContinue["reason"]) => void;
   /** Retry an interrupted answer, or Try now / Use <fallback> while unavailable – clear the state and ask again */
   onRetry?: (retry: AnswerRetry) => void;
+  /** Id of the source whose passage is unfolded – controlled when defined (null: closed) */
+  preview?: string | null;
+  /** Id of the source whose passage is unfolded at first (uncontrolled) */
+  defaultPreview?: string | null;
+  /** Called when the unfolded passage changes (null = closed) */
+  onPreviewChange?: (id: string | null) => void;
+  /** Called by Open source. With it links don't navigate on their own – open the page yourself */
+  onOpenSource?: (source: AnswerSource) => void;
+  /** A button at the end of the last row, e.g. { label: "Follow up", onClick } */
+  action?: { label: string; onClick: () => void };
+  /** Called by View in document before the viewer opens; call `event.preventDefault()` to show the document your own way */
+  onSourceOpen?: (sourceId: string, event: CustomEvent<AnswerSourceOpen>) => void;
 };
 
 /** AI Answer – an assistant's answer with its sources, citation chips, actions, feedback and follow-ups; `interrupted` and `unavailable` are the page's to set and clear */
-export function AIAnswer({ sources, animate = true, feedback, defaultFeedback = null, onFeedbackChange, onFeedback, onFollowUp, onStop, onCopy, onContinue, onRetry, ...props }: AIAnswerProps) {
+export function AIAnswer({ sources, animate = true, feedback, defaultFeedback = null, onFeedbackChange, onFeedback, onFollowUp, onStop, onCopy, onContinue, onRetry, preview, defaultPreview = null, onPreviewChange, onOpenSource, action, onSourceOpen, ...props }: AIAnswerProps) {
   const { stage, els } = useStaged(sources.map((s, i) => [String(i), s.icon] as [string, React.ReactNode]).filter(([, icon]) => isNode(icon)));
   const data = React.useMemo(() => sources.map((s, i) => (isNode(s.icon) ? { ...s, icon: els[String(i)] } : s)) as AnswerSourceData[], [sources, els]);
   const f = useControlled(feedback, defaultFeedback, onFeedbackChange);
+  const p = useControlled<string | null | undefined>(preview, defaultPreview, (id) => onPreviewChange?.(id ?? null));
   return h(React.Fragment, null, stage, h(RawAIAnswer, {
     ...props,
     sources: data,
     animated: animate,
     feedback: f.value,
+    preview: p.value ?? null,
+    openHandled: !!onOpenSource,
+    actionLabel: action?.label ?? "",
     onTcFeedbackChange: (e: CustomEvent<{ feedback: AnswerFeedback | null }>) => f.handler(e.detail.feedback, e),
     onTcFeedback: (e: CustomEvent<{ value: "up" | "down"; reason?: string }>) => onFeedback?.(e.detail.value, e.detail.reason),
     onTcFollowUp: (e: CustomEvent<{ question: string }>) => onFollowUp?.(e.detail.question),
@@ -65,5 +83,12 @@ export function AIAnswer({ sources, animate = true, feedback, defaultFeedback = 
       if ((e.detail.from === "interrupted" ? props.interrupted : props.unavailable) !== undefined) e.preventDefault();
       onRetry?.(e.detail);
     },
+    onTcPreviewChange: (e: CustomEvent<{ preview: string | null }>) => p.handler(e.detail.preview, e),
+    onTcOpenSource: (e: CustomEvent<{ source: AnswerSourceData }>) => {
+      const i = data.indexOf(e.detail.source);
+      onOpenSource?.(i >= 0 ? sources[i] : (e.detail.source as AnswerSource));
+    },
+    onTcAction: () => action?.onClick(),
+    onTcSourceOpen: (e: CustomEvent<AnswerSourceOpen>) => onSourceOpen?.(e.detail.sourceId, e),
   }));
 }

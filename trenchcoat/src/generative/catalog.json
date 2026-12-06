@@ -280,7 +280,7 @@
   {
     "tag": "tc-ai-answer",
     "name": "AiAnswer",
-    "description": "An assistant's answer with its sources, citation chips, actions, feedback and follow-up questions.",
+    "description": "An assistant's answer with its sources, citation chips, the quoted passages behind them, actions, feedback and follow-up questions.",
     "events": [
       "tc-feedback-change",
       "tc-feedback",
@@ -288,7 +288,11 @@
       "tc-stop",
       "tc-copy",
       "tc-continue",
-      "tc-retry"
+      "tc-retry",
+      "tc-preview-change",
+      "tc-open-source",
+      "tc-source-open",
+      "tc-action"
     ]
   },
   {
@@ -919,17 +923,6 @@
     "description": "Where a work is cited – a donut of the counts by section (Intro, Methods, Results, Discussion, Other), a legend",
     "events": [
       "tc-open"
-    ]
-  },
-  {
-    "tag": "tc-cited-answer",
-    "name": "CitedAnswer",
-    "description": "An AI answer with numbered source markers, source chips and an in-place source preview.",
-    "events": [
-      "tc-preview-change",
-      "tc-open-source",
-      "tc-action",
-      "tc-source-open"
     ]
   },
   {
@@ -4579,7 +4572,7 @@
   {
     "tag": "tc-writing-assistant",
     "name": "WritingAssistant",
-    "description": "A compact AI chat card with suggestions, a growing prompt field and dictation.",
+    "description": "A compact AI chat card with suggestions, the chat composer and dictation.",
     "events": [
       "tc-messages-change",
       "tc-draft-change"

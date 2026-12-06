@@ -347,22 +347,22 @@ adds something the name doesn't.
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 22.0 KB | 6.2 KB |
+| **This component alone** | 22.0 KB | 6.3 KB |
 | Lit · the library every element is built on, the parts it uses | 21.4 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.3 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **28.7 KB** | **8.2 KB** |
-| With Lit – the first component on a page | 51.3 KB | 15.7 KB |
+| **Added to a page that already has Lit** | **30.3 KB** | **8.7 KB** |
+| With Lit – the first component on a page | 52.8 KB | 16.3 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -370,13 +370,13 @@ adds something the name doesn't.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.1 ms** | the gallery demo's data, 58 DOM nodes – to layout, median of 7 |
-| Typical update | **0.9 ms** | one item of items replaced |
-| First on the page | 14 ms | default properties; includes adding its CSS to the document |
-| 100 items | 9.5 ms | items: first render, 668 nodes; update 3.3 ms |
-| 1,000 items | 32 ms | items: first render, 6,518 nodes; update 15 ms |
+| First render | **0.6 ms** | the gallery demo's data, 58 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of items replaced |
+| First on the page | 8.9 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.1 ms | items: first render, 668 nodes; update 1.5 ms |
+| 1,000 items | 22 ms | items: first render, 6,518 nodes; update 13 ms |
 
-1,000 items of items: 32 ms, 6,518 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of items: 22 ms, 6,518 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (clean), 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

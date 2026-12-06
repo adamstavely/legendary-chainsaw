@@ -292,23 +292,24 @@ The canvas is hidden from assistive technology. Set `announce` to say what happe
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This piece alone** | 8.7 KB | 4.0 KB |
-| Lit · the library every element is built on, the parts it uses | 18.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.3 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/chart/motion` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **15.7 KB** | **6.2 KB** |
-| With Lit – the first component on a page | 35.4 KB | 12.5 KB |
+| `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
+| **Added to a page that already has Lit** | **17.4 KB** | **6.7 KB** |
+| With Lit – the first component on a page | 37.2 KB | 13.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -316,11 +317,11 @@ The canvas is hidden from assistive technology. Set `announce` to say what happe
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.6 ms** | the gallery demo's data, 1 DOM nodes – to layout, median of 7 |
+| First render | **0.5 ms** | the gallery demo's data, 1 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | one item of colors replaced |
-| First on the page | 4.7 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.5 ms | colors: first render, 1 nodes; update 0.1 ms |
-| 1,000 items | 0.7 ms | colors: first render, 1 nodes; update 0.0 ms |
+| First on the page | 1.7 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.4 ms | colors: first render, 1 nodes; update 0.0 ms |
+| 1,000 items | 0.4 ms | colors: first render, 1 nodes; update 0.0 ms |
 
 What it renders doesn't grow with colors (tested to 1,000 items).
 

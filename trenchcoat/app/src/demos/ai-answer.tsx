@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import type * as UI from "../../../src/elements/react";
+import type { AnswerSegment } from "../../../src/elements/ai-answer";
 import type { AnswerSource, AnswerUnavailable } from "../../../src/elements/react";
 import { caption, textButton } from "../demo-kit";
 
@@ -51,6 +52,61 @@ const QAS: QA[] = [
   },
 ];
 
+/* Passage mode: sources that quote the passage the answer relies on, the documents behind them, and the answer as
+   sentences naming the sources they cite – a chip unfolds its passage, View in document opens the whole text */
+const PASSAGE_SOURCES: AnswerSource[] = [
+  {
+    id: "edge",
+    title: "Why edge caching cut our p95 latency in half",
+    name: "Example Eng",
+    href: "https://engineering.example.com/edge-caching",
+    date: "Sep 12, 2026",
+    quote: "After moving product pages behind the edge cache, p95 latency dropped from 410 ms to 190 ms for visitors outside North America.",
+    highlight: ["p95 latency dropped from 410 ms to 190 ms"],
+  },
+  {
+    id: "notes",
+    title: "Latency budget – Q3 review",
+    name: "Latency Notes",
+    href: "https://notes.example.com/latency-q3",
+    date: "Oct 2, 2026",
+    quote: "Most of the remaining time is spent on the database round trip: 120 ms on average for a cart page, mostly from three sequential queries.",
+    highlight: ["database round trip", "three sequential queries"],
+  },
+  {
+    id: "docs",
+    title: "Stale-while-revalidate – caching guide",
+    name: "Example Docs",
+    href: "https://docs.example.dev/caching/swr",
+    date: "Jun 4, 2026",
+    quote: "With stale-while-revalidate, the cached page is served immediately while a fresh copy is fetched in the background, so users rarely wait on the origin.",
+  },
+];
+const PASSAGE_DOCUMENTS: Record<string, string> = {
+  edge: [
+    "Why edge caching cut our p95 latency in half",
+    "Product pages used to be rendered at the origin for every visitor. For anyone far from our two regions that meant a long round trip before the first byte.",
+    "In March we moved product pages behind the edge cache, with a five-minute lifetime and purge-on-publish. After moving product pages behind the edge cache, p95 latency dropped from 410 ms to 190 ms for visitors outside North America. Visitors close to the origin saw a smaller change, from 160 ms to 140 ms.",
+    "The cache hit rate settled at 93% after a week. Misses are mostly long-tail products that are rarely viewed.",
+  ].join("\n\n"),
+  notes: [
+    "Latency budget – Q3 review",
+    "The page budget is 250 ms at p95. Edge caching took most product pages under it; cart and checkout are still over.",
+    "Most of the remaining time is spent on the database round trip: 120 ms on average for a cart page, mostly from three sequential queries. Each waits for the one before, although only the last needs the others' results.",
+  ].join("\n\n"),
+  docs: [
+    "Stale-while-revalidate – caching guide",
+    "With stale-while-revalidate, the cached page is served immediately while a fresh copy is fetched in the background, so users rarely wait on the origin. Set the window to how stale a page may be: minutes for product pages, never for prices at checkout.",
+  ].join("\n\n"),
+};
+const PASSAGE_SEGMENTS: AnswerSegment[] = [
+  { text: "The biggest win so far came from the edge cache, which roughly halved p95 latency for visitors outside North America.", cite: ["edge"] },
+  { text: " Most of what's left is the database: a cart page spends about 120 ms on three queries that run one after another.", cite: ["notes"] },
+  { text: "Two changes would close most of the gap.", paragraph: true },
+  { text: " First, run the cart queries in parallel or fold them into one.", cite: ["notes"] },
+  { text: " Second, serve cached pages with stale-while-revalidate so users rarely wait on the origin at all.", cite: ["docs", "edge"] },
+];
+
 /** Feeds the answer in a few words at a time, like a model streaming its reply */
 function useStream(text: string) {
   const [shown, setShown] = useState("");
@@ -75,8 +131,8 @@ function useStream(text: string) {
   return { shown, streaming: shown.length < text.length };
 }
 
-/** What the demo shows: the normal stream, an answer cut off by the network, the rest of it, or a busy model */
-type Mode = "live" | "interrupted" | "continued" | "unavailable";
+/** What the demo shows: the normal stream, an answer cut off by the network, the rest of it, a busy model, or passages */
+type Mode = "live" | "interrupted" | "continued" | "unavailable" | "passages";
 
 export default function Demo({ ui }: { ui: typeof UI }) {
   const { AIAnswer } = ui;
@@ -94,6 +150,27 @@ export default function Demo({ ui }: { ui: typeof UI }) {
     setBusy(null);
     setNote("");
   };
+
+  if (mode === "passages")
+    return (
+      <div style={{ width: "100%", maxWidth: 600, display: "grid", gap: 8 }}>
+        <AIAnswer
+          question="Where is our page latency going?"
+          sources={PASSAGE_SOURCES}
+          segments={PASSAGE_SEGMENTS}
+          answer=""
+          documents={PASSAGE_DOCUMENTS}
+          pagesRead={14}
+          onFeedback={(v, reason) => setNote(v === "up" ? "Thanks for the feedback." : `Feedback: ${reason ?? "thumbs down"}`)}
+        />
+        <div style={{ ...caption, textAlign: "center", minHeight: 16 }}>
+          Click a citation to unfold its passage ·{" "}
+          <button type="button" style={textButton} onClick={restart}>
+            Back to the streamed answer
+          </button>
+        </div>
+      </div>
+    );
 
   return (
     <div style={{ width: "100%", maxWidth: 600, display: "grid", gap: 8 }}>
@@ -133,6 +210,10 @@ export default function Demo({ ui }: { ui: typeof UI }) {
           }}
         >
           Make the model busy
+        </button>{" "}
+        ·{" "}
+        <button type="button" style={textButton} onClick={() => setMode("passages")}>
+          Show passages
         </button>
       </div>
     </div>

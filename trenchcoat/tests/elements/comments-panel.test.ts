@@ -5,6 +5,7 @@ import { html } from "lit";
 import axe from "axe-core";
 import { afterEach, describe, expect, test, vi } from "vitest";
 import "../../src/elements/comments-panel";
+import "../../src/elements/comment-thread";
 import type { PanelComment, TcCommentsPanel } from "../../src/elements/comments-panel";
 import { cleanup, fixture, settle } from "./helpers";
 
@@ -20,7 +21,7 @@ const you = { name: "You" };
 const buttons = (el: Element, name: RegExp) => [...el.querySelectorAll<HTMLElement>("button")].filter((b) => name.test(b.getAttribute("aria-label") ?? b.textContent!.trim()));
 const button = (el: Element, name: RegExp) => buttons(el, name)[0];
 const runEdit = (el: Element) => button(el, /Run edit/);
-const texts = (el: Element) => [...el.querySelectorAll(".ui-cp__text")].map((p) => p.textContent!.trim());
+const texts = (el: Element) => [...el.querySelectorAll(".ui-cp__item .tc-comment__text")].map((p) => p.textContent!.trim());
 const fakeTimers = () => vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
 const advance = async (ms: number) => {
   for (let t = 0; t < ms; t += 100) {
@@ -185,6 +186,30 @@ for (const look of ["standard", "clean"] as const) {
       await settle();
       expect(el.querySelector('.ui-cp__resolve[aria-pressed="true"]')).toBeTruthy();
       expect(button(el, /^Questions/).getAttribute("aria-pressed")).toBe("true");
+    });
+
+    test("each entry is drawn the way comment-thread draws a message – one shared renderer", async () => {
+      const at = 1_000_000;
+      const author = { name: "Mia Chen" };
+      const wrap = await fixture(html`<div>
+        <tc-comments-panel look=${look} demo .comments=${[{ id: "p", author, createdAt: at, text: "/edit tighten the intro" }]} .currentUser=${you}></tc-comments-panel>
+        <tc-comment-thread look=${look} readonly .messages=${[{ id: "t", author, createdAt: at, text: "/edit tighten the intro" }]} .currentUser=${you}></tc-comment-thread>
+      </div>`);
+      const [panel, thread] = [wrap.querySelector(".ui-cp__item")!, wrap.querySelector(".ui-ct__msg")!];
+      const shape = (row: Element) => [...row.querySelectorAll("[class^='tc-comment__']")].map((n) => `${n.localName}.${n.className}:${n.children.length ? "" : n.textContent!.trim()}`);
+      expect(shape(panel)).toEqual(shape(thread));
+      expect(panel.querySelector(".tc-comment__command")!.textContent).toBe(look === "clean" ? "/edit" : "/Edit");
+      // The panel's own part of the row stays its own: Resolve sits at the end of the shared name row
+      expect(panel.querySelector(".tc-comment__meta > .ui-cp__resolve")).toBeTruthy();
+    });
+
+    test("an author's avatar may be an element, cloned per entry (as in comment-thread)", async () => {
+      const mark = document.createElement("span");
+      mark.className = "mark";
+      const author = { name: "Bot", avatar: mark };
+      const el = await fixture<TcCommentsPanel>(html`<tc-comments-panel look=${look} demo .comments=${[{ ...question, author }, { ...question, id: "q2", author }]} .currentUser=${you}></tc-comments-panel>`);
+      expect(el.querySelectorAll(".ui-cp__item .tc-comment__avatar > .mark")).toHaveLength(2);
+      expect(mark.isConnected).toBe(false);
     });
 
     test("uncontrolled: resolving applies and is reported", async () => {

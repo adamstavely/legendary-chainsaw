@@ -437,7 +437,7 @@ Missing and Saved are headings over lists. Status is a word as well as a mark; t
 
 ## Performance
 
-*Measured 2026-11-30 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -446,16 +446,16 @@ Missing and Saved are headings over lists. Status is a word as well as a mark; t
 | **This component alone** | 22.0 KB | 6.8 KB |
 | Lit · the library every element is built on, the parts it uses | 21.2 KB | – |
 | `internal/settings` · Shared Trenchcoat code | 14.3 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | [secret-field](secret-field.md) · Element it renders | 1.4 KB | – |
-| **Added to a page that already has Lit** | **45.5 KB** | **12.2 KB** |
-| With Lit – the first component on a page | 67.7 KB | 19.5 KB |
+| **Added to a page that already has Lit** | **47.3 KB** | **12.7 KB** |
+| With Lit – the first component on a page | 69.4 KB | 20.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -463,13 +463,13 @@ Missing and Saved are headings over lists. Status is a word as well as a mark; t
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.5 ms** | the gallery demo's data, 92 DOM nodes – to layout, median of 7 |
-| Typical update | **0.8 ms** | one item of secrets replaced |
-| First on the page | 18 ms | default properties; includes adding its CSS to the document |
-| 100 items | 19 ms | secrets: first render, 1,441 nodes; update 4.9 ms |
-| 1,000 items | 86 ms | secrets: first render, 14,221 nodes; update 27 ms |
+| First render | **0.9 ms** | the gallery demo's data, 92 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of secrets replaced |
+| First on the page | 7.6 ms | default properties; includes adding its CSS to the document |
+| 100 items | 7.9 ms | secrets: first render, 1,441 nodes; update 2.6 ms |
+| 1,000 items | 92 ms | secrets: first render, 14,221 nodes; update 26 ms |
 
-1,000 items of secrets: 86 ms. It renders every item, so a first render passes 50 ms (a long task) at about 580 items – page or filter longer lists.
+1,000 items of secrets: 92 ms. It renders every item, so a first render passes 50 ms (a long task) at about 540 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

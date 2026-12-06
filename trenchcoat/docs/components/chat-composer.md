@@ -9,7 +9,7 @@
 Prompt composer with model picker, voice input, app connections and approval request; an optional toolbar row switches the model, opens model settings and the prompt library, connects or disconnects the page context, and adds a disclaimer line – folding to fit a side pane
 
 - **Element:** `<tc-chat-composer>`
-- **Size:** 90.3 KB gzip · 388.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 90.3 KB gzip · 388.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -56,6 +56,8 @@ action such as Upgrade; a trial that's over says so, with Upgrade as its primary
 - When the agent needs app connections, a project or an approval before it can do its best work.
 - An assistant docked beside a page, where people choose whether it can see the page – turn on `pageContext` and the
   toolbar, and leave out what the pane doesn't offer with `hide-connect-apps`, `hide-project` and `hide-approval`.
+- A compact assistant that talks to one model and takes no files – add `model-switcher="none"` and `hide-attach`, as
+  `writing-assistant` does.
 - An agent with skills or slash commands – set `skills` (and `searchSkills` when the catalogue lives on a server), so
   people can find one by name or by what it does, without knowing the list by heart.
 - When the model can do more on request – search the web, research, think longer, make an image – and people should
@@ -297,6 +299,7 @@ export class ChatComposerExample {
 | `hideConnectApps` | `hide-connect-apps` | `boolean` | `false` | Leave out "Connect apps"; "Select a project" (unless hidden too) is offered straight away |
 | `hideProject` | `hide-project` | `boolean` | `false` | Leave out "Select a project"; once apps are connected the row folds away |
 | `hideApproval` | `hide-approval` | `boolean` | `false` | Leave out "Request approval" |
+| `hideAttach` | `hide-attach` | `boolean` | `false` | No plus (tc-attach) |
 | `placeholder` | `placeholder` | `string` | `"Start by typing..."` | Placeholder of the message field |
 | `value` | `value` | `string` | `""` | The message |
 | `models` | – | `ChatModel[]` | `[ { id: "auto", name: "Auto", description: "Picks the best model for each task" }, { id: "claude", name: "Claude", description: "Thoughtful writing and code" }, { id: "chatgpt", name: "ChatGPT", description: "Quick answers for everyday tasks" }, ]` | Models in the picker; the first one is selected by default. An empty list disables the picker |
@@ -317,7 +320,7 @@ export class ChatComposerExample {
 | `skillsPlaceholder` | `skills-placeholder` | `string` | `""` | The empty message's placeholder while skills are on – default: the placeholder plus "/ for skills" |
 | `context` | – | `ContextTrayItem[] \| undefined` | `undefined` | Opt-in: what's in context, as chips above the composer (tc-context-tray). Changes come as tc-items-change; the composer keeps the new list unless a listener prevents it |
 | `contextLimit` | `context-limit` | `number` | `0` | The context window the tray measures against, in tokens |
-| `modelSwitcher` | `model-switcher` | `"card" \| "toolbar"` | `"card"` | Where the model switch is: in the card (the default), or in the toolbar row as tc-model-picker's menu |
+| `modelSwitcher` | `model-switcher` | `"card" \| "toolbar" \| "none"` | `"card"` | Where the model switch is: in the card (default), in the toolbar row as tc-model-picker's menu, or "none" |
 | `settings` | – | `ModelSettingsValue \| undefined` | `undefined` | Opt-in: the model settings (by parameter id), edited in a popover from the toolbar. Changes come as tc-settings-change |
 | `settingsModel` | – | `ModelSettingsModel \| undefined` | `undefined` | The model the settings are for – only the parameters it supports are shown; unset shows them all |
 | `prompts` | – | `PromptTemplate[] \| undefined` | `undefined` | Opt-in: saved prompts, in a popover from the toolbar. A used prompt goes in at the caret (tc-prompt-pick) |
@@ -420,7 +423,7 @@ export class ChatComposerExample {
 | `tools` | `el.tools = …;` | `<… tools={…} />` | `<tc-chat-composer :tools="…">` | `<tc-chat-composer [tools]="…">` | `<tc-chat-composer {tools}>` |
 | `activeTools` | `el.activeTools = …;` | `<… activeTools={…} />` | `<tc-chat-composer :activeTools="…">` | `<tc-chat-composer [activeTools]="…">` | `<tc-chat-composer {activeTools}>` |
 
-*Also attributes: `hide-connect-apps`, `hide-project`, `hide-approval`, `placeholder`, `value`, `model`, `load-ms`, `dictation` and 12 more – see the API table.*
+*Also attributes: `hide-connect-apps`, `hide-project`, `hide-approval`, `hide-attach`, `placeholder`, `value`, `model`, `load-ms` and 13 more – see the API table.*
 
 ### Events
 
@@ -787,36 +790,36 @@ the token's tint is hidden from screen readers.
 
 ## Performance
 
-*Measured 2026-11-30 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 150.9 KB | 34.3 KB |
+| **This component alone** | 151.0 KB | 34.3 KB |
 | Lit · the library every element is built on, the parts it uses | 22.2 KB | – |
 | `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 3.8 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/util` · Shared Trenchcoat code | 1.1 KB | – |
+| `internal/util` · Shared Trenchcoat code | 1.2 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
+| `internal/format` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/trigger-tip` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| `internal/format` · Shared Trenchcoat code | 0.1 KB | – |
 | [prompt-library](prompt-library.md) · Element it renders | 47.7 KB | – |
 | [mention-picker](mention-picker.md) · Element it renders | 39.8 KB | – |
 | [model-picker](model-picker.md) · Element it renders | 36.3 KB | – |
 | [segmented-control](segmented-control.md) · Element it renders | 32.3 KB | – |
 | [model-settings](model-settings.md) · Element it renders | 30.7 KB | – |
-| [context-tray](context-tray.md) · Element it renders | 25.2 KB | – |
+| [context-tray](context-tray.md) · Element it renders | 25.0 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
 | `src/internal/ease.ts` · Dependency | 0.0 KB | – |
-| **Added to a page that already has Lit** | **386.6 KB** | **90.2 KB** |
-| With Lit – the first component on a page | 408.0 KB | 97.4 KB |
+| **Added to a page that already has Lit** | **388.6 KB** | **90.8 KB** |
+| With Lit – the first component on a page | 409.9 KB | 97.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -824,15 +827,15 @@ the token's tint is hidden from screen readers.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **6.8 ms** | the gallery demo's data, 304 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of skills replaced |
-| First on the page | 31 ms | default properties; includes adding its CSS to the document |
-| 100 items | 6.4 ms | skills: first render, 304 nodes; update 0.3 ms |
-| 1,000 items | 5.5 ms | skills: first render, 304 nodes; update 0.3 ms |
+| First render | **6.0 ms** | the gallery demo's data, 303 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of skills replaced |
+| First on the page | 24 ms | default properties; includes adding its CSS to the document |
+| 100 items | 5.8 ms | skills: first render, 303 nodes; update 0.3 ms |
+| 1,000 items | 5.5 ms | skills: first render, 303 nodes; update 0.3 ms |
 
 What it renders doesn't grow with skills (tested to 1,000 items).
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (clean), 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 
@@ -911,6 +914,7 @@ What it renders doesn't grow with skills (tested to 1,000 items).
 
 ## Changelog
 
+- **Leftover React sources removed:** `chat-composer`, `inline-diff`, `thinking-loader`, `thinking-state`, `approval-card`, `kpi-chart` and `tool-call-card` had Lit ports and nothing but their own tests used them. The elements and their React wrappers are unchanged.
 - **Skills in `tc-chat-composer`:** `skills`, `recentSkills`, `searchSkills`, `skill`. - **Typeahead:** typing `/` at the start of a message opens a ranked typeahead, grouped by source, with recent skills first. - **Token:** a pick adds a tinted `/skill` token with its argument hint. - **Events:** `tc-send` gains `skill` and `args`, and there is a new `tc-skill-change`. - **Toolbar:** an optional "/" button.
 - **`tc-chat-composer` toolbar:** - model picker, settings and prompt library; - page context you can connect and disconnect; - a disclaimer line under the input; - `hide*` props for each piece.
 - chat-composer (the Lit element and `trenchcoat/react`): opt-in `mentions` (a `tc-mention-picker` on the message) and `context` / `context-limit` (a `tc-context-tray` above it). Without them it renders as before.

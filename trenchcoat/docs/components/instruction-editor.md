@@ -523,7 +523,7 @@ button reads “Insert {{company}} 1×, Trading name”. A status region announc
 
 ## Performance
 
-*Measured 2026-11-30 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -531,17 +531,18 @@ button reads “Insert {{company}} 1×, Trading name”. A status region announc
 | --- | --- | --- |
 | **This component alone** | 35.6 KB | 9.9 KB |
 | Lit · the library every element is built on, the parts it uses | 22.2 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.9 KB | – |
+| `internal/text-diff` · Shared Trenchcoat code | 0.8 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| [inline-diff](inline-diff.md) · Element it renders | 42.3 KB | – |
+| [inline-diff](inline-diff.md) · Element it renders | 41.6 KB | – |
 | [segmented-control](segmented-control.md) · Element it renders | 32.3 KB | – |
-| **Added to a page that already has Lit** | **118.9 KB** | **28.0 KB** |
-| With Lit – the first component on a page | 141.8 KB | 35.5 KB |
+| **Added to a page that already has Lit** | **120.8 KB** | **28.5 KB** |
+| With Lit – the first component on a page | 143.6 KB | 36.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -549,13 +550,13 @@ button reads “Insert {{company}} 1×, Trading name”. A status region announc
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **5.3 ms** | the gallery demo's data, 171 DOM nodes – to layout, median of 7 |
-| Typical update | **0.9 ms** | one item of variables replaced |
-| First on the page | 29 ms | default properties; includes adding its CSS to the document |
-| 100 items | 11 ms | variables: first render, 747 nodes; update 1.1 ms |
-| 1,000 items | 46 ms | variables: first render, 6,147 nodes; update 3.8 ms |
+| First render | **2.4 ms** | the gallery demo's data, 166 DOM nodes – to layout, median of 7 |
+| Typical update | **0.6 ms** | one item of variables replaced |
+| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| 100 items | 5.2 ms | variables: first render, 742 nodes; update 0.7 ms |
+| 1,000 items | 34 ms | variables: first render, 6,142 nodes; update 3.4 ms |
 
-1,000 items of variables: 46 ms, 6,147 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of variables: 34 ms, 6,142 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -38,6 +38,29 @@
 - **`hide-icon` on every component with a header icon.** `hide-icon` (`hideIcon`) turns off the boxed icon in a component's card header – all 331 components that draw one, charts included – and the header closes up around the title. A header picture (an avatar) stays, and an element nested inside keeps its own icon unless it sets `hide-icon` too.
 - **A size budget for elements.** `check:ratchet` now fails a new element module over 30 KB; existing ones can shrink but not grow. Shared behaviour moves into `src/elements/internal/` behind the existing tags (`audit/shared-internals-adr.md`).
 
+### AI & chat review: fewer copies, clearer categories
+
+**Breaking:** `<tc-cited-answer>` is removed – AI Answer does what it did.
+
+- **[AI Answer](../components/ai-answer.md)** takes in Cited Answer. A source with a `quote` unfolds its passage from its citation chip, with the words that back the answer marked (`highlight`); pointing at a chip or source card lights the sentences that cite it and dims the rest; Esc folds the passage; View in document opens the document in a side sheet scrolled to the passage (`documents`, `loadDocument`). Also `segments`, `pages-read`, `preview` (cancelable `tc-preview-change`), `open-handled` with `tc-open-source`, `action-label` with `tc-action`, and cancelable `tc-source-open`. Not carried over: Cited Answer's host group label, hover caption line, Clean "+N" chip overflow, arrow keys between chips and letter glyphs.
+
+  | Cited Answer | AI Answer |
+  |---|---|
+  | `<tc-cited-answer>` / `CitedAnswer` | `<tc-ai-answer>` / `AIAnswer` |
+  | `CitedSegment`, `CitedSource`, `CitedDocumentLoader`, `CitedSourceOpen` | `AnswerSegment`, `AnswerSource`, `AnswerDocumentLoader`, `AnswerSourceOpen` |
+  | source `site`, `url` | `name`, `href` |
+  | source `id`, `quote`, `highlight`, `date`, `document`, `icon` | the same |
+  | `segments`, `pages-read`, `preview`, `open-handled`, `action-label`, `documents`, `loadDocument` | the same |
+  | `tc-preview-change`, `tc-open-source`, `tc-action`, `tc-source-open` | the same |
+  | `--tc-cited-answer-viewer-w` | `--tc-ai-answer-viewer-w` |
+- **[AI Answer](../components/ai-answer.md)'s action row is [Message Actions](../components/message-actions.md)**, the same bar as AI Side Pane and Conversation Branches. `feedback`, `feedbackReasons`, `hideActions`, `onRegenerate`, `tc-copy`, `tc-feedback` and `tc-feedback-change` keep working. The buttons now read "Copy message", "Regenerate response", "Good response" and "Bad response"; a thumbs-down reason is sent with Send; a restored `{ value: "down" }` no longer opens the reasons; "Copied" and "Thanks" are announced by the bar.
+- **[Writing Assistant](../components/writing-assistant.md)** is built on [Chat Composer](../components/chat-composer.md) and [Prompt Starters](../components/prompt-starters.md) instead of its own field, send button, mic and chips. Its props and events are unchanged. Dictation is the composer's: Voice input, then Use recording or Discard (Escape), with its one error message; Send is always shown and disabled while empty; a message sent while a reply streams waits and goes when it's in; → on a suggestion puts it in the field to edit first. The body is taller (440 px) to fit both.
+- **[Chat Composer](../components/chat-composer.md):** `hide-attach` leaves out the plus button, and `model-switcher="none"` leaves out the model switch.
+- **[Comments Panel](../components/comments-panel.md) and [Comment Thread](../components/comment-thread.md)** draw a comment the same way (`src/elements/internal/comment.ts`): avatar, name, time and text with the `/edit` tag. The inner classes are now `.tc-comment__meta`, `__avatar` (`--initials`), `__name`, `__time`, `__text` and `__command` in both, in place of `.ui-cp__…` / `.ui-ct__…`. The panel's avatars are 24 px in Standard (20 px in Clean) as in the thread, its Clean `/edit` tag matches the thread's, and `CommentAuthor.avatar` also takes an element. `--tc-comment-thread-avatar-ring`, `--tc-comments-panel-avatar-ring` and `--tc-comments-panel-initials-bg` still work.
+- **Overlapping pairs share their code** and each page says when to use the other: [Session State](../components/session-state.md) and [Session Context Bar](../components/session-context-bar.md) use the shared meter thresholds; [Run Controls](../components/run-controls.md) and [Agent Steering](../components/agent-steering.md) share one queued-notes list (`internal/queued-notes.ts` – removing a note in Run Controls now moves focus to the next one, its ✕ is named by `aria-label`, and Agent Steering's list is an `<ol>`); [Context Tray](../components/context-tray.md) and [Context Window](../components/context-window.md) share their token formatting.
+- **Categories:** Agent Face moves to Agents; Code Block, JSON Viewer, Before / After, Comment Thread and Comments Panel to Workspace & sessions; Speed Reader to Utilities.
+- **Leftover React sources removed:** `chat-composer`, `inline-diff`, `thinking-loader`, `thinking-state`, `approval-card`, `kpi-chart` and `tool-call-card` had Lit ports and nothing but their own tests used them. The elements and their React wrappers are unchanged.
+
 ### Two agent elements removed
 
 **Breaking:** `tc-agent-recap` and `tc-agent-crew` are removed. Each repeated an element that stays.

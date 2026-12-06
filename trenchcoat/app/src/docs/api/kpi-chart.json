@@ -277,6 +277,7 @@
   }
  ],
  "changelog": [
+  "**Leftover React sources removed:** `chat-composer`, `inline-diff`, `thinking-loader`, `thinking-state`, `approval-card`, `kpi-chart` and `tool-call-card` had Lit ports and nothing but their own tests used them. The elements and their React wrappers are unchanged.",
   "kpi-chart, progress-tracker, setup-guide and writing-assistant now sit on the Standard tray.",
   "kpi-chart `fill`, inline-diff `fill`, usage-meter `layout=\"wide\"` – what screens used to force by overriding internals."
  ],

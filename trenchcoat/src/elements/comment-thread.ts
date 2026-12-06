@@ -3,10 +3,9 @@ import { property, state } from "lit/decorators.js";
 import { styleMap } from "lit/directives/style-map.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
+import { adoptCommentStyles, commentMeta, commentText } from "./internal/comment";
 import { FocusRescueController, rescueFocus, SmoothHeightController } from "./internal/controllers";
 import type { Look } from "./internal/look";
-import { ifDefined } from "lit/directives/if-defined.js";
-import { safeMediaUrl } from "./internal/safe-media";
 
 /*
  * <tc-comment-thread> – the Lit port of src/components/comment-thread.tsx: one comment with its replies, including an
@@ -42,33 +41,7 @@ export type ThreadMessage = {
 /** What `onReply` may return: a message (or a promise of one) for the assistant's answer, or nothing */
 export type ThreadReplyResult = ThreadMessage | Promise<ThreadMessage | void> | void;
 
-function ago(time: number, now: number) {
-  const s = Math.max(0, Math.round((now - time) / 1000));
-  if (s < 45) return "just now";
-  const m = Math.round(s / 60);
-  if (m < 60) return `${m}min ago`;
-  const h = Math.round(m / 60);
-  return h < 24 ? `${h}h ago` : `${Math.round(h / 24)}d ago`;
-}
-
 let uidCount = 0;
-
-/** Clones an icon; ids inside it (SVG gradients) get a fresh suffix so copies don't point at each other */
-function cloneIcon(el: Element) {
-  const copy = el.cloneNode(true) as Element;
-  const withId = [copy, ...copy.querySelectorAll("[id]")].filter((n) => n.id);
-  if (!withId.length) return copy;
-  const suffix = `-c${++uidCount}`;
-  const ids = new Map(withId.map((n) => [n.id, n.id + suffix]));
-  for (const n of [copy, ...copy.querySelectorAll("*")]) {
-    for (const a of [...n.attributes]) {
-      if (a.name === "id" && ids.has(a.value)) n.setAttribute("id", ids.get(a.value)!);
-      else if (a.value.includes("url(#")) n.setAttribute(a.name, a.value.replace(/url\(#([^)]+)\)/g, (all, id: string) => (ids.has(id) ? `url(#${ids.get(id)})` : all)));
-      else if ((a.name === "href" || a.name === "xlink:href") && a.value.startsWith("#") && ids.has(a.value.slice(1))) n.setAttribute(a.name, `#${ids.get(a.value.slice(1))}`);
-    }
-  }
-  return copy;
-}
 
 /** Standard: lines drawn by attributes at the given size. Clean: 16px icons with thin, round lines (.ui-ct__glyph) */
 const icon = (look: Look, d: string, size = 16) =>
@@ -152,6 +125,7 @@ export class TcCommentThread extends TcElement {
   }
 
   override connectedCallback() {
+    adoptCommentStyles(this);
     super.connectedCallback();
     if (!this.hasAttribute("role")) this.setAttribute("role", "region");
     this.ownName ||= (this.hasAttribute("aria-label") && this.getAttribute("aria-label") !== this.heading) || this.hasAttribute("aria-labelledby");
@@ -255,32 +229,13 @@ export class TcCommentThread extends TcElement {
     this.open = next;
   }
 
-  private avatar(author: ThreadAuthor, look: Look) {
-    const size = look === "clean" ? 20 : 24;
-    if (author.avatar && typeof author.avatar !== "string") return html`<span class="ui-ct__avatar">${cloneIcon(author.avatar)}</span>`;
-    if (typeof author.avatar === "string") return html`<img class="ui-ct__avatar" src=${ifDefined(safeMediaUrl(author.avatar))} alt="" width=${size} height=${size} loading="lazy" />`;
-    const initials = author.name
-      .split(" ")
-      .map((p) => p[0])
-      .slice(0, 2)
-      .join("");
-    return html`<span class="ui-ct__avatar ui-ct__avatar--initials" aria-hidden="true">${initials}</span>`;
-  }
-
   private message(m: ThreadMessage, look: Look) {
     const clean = look === "clean";
     const isOpen = this.open.has(m.id);
-    const command = /^\/edit\b/i.test(m.text.trim());
     const hasDetails = !!m.details?.length;
     return html`<article class="ui-ct__msg" ?data-delayed=${this.firstIds?.has(m.id)}>
-      <div class="ui-ct__meta">
-        ${this.avatar(m.author, look)}
-        <span class="ui-ct__name">${m.author.name}</span>
-        <time class="ui-ct__time" datetime=${new Date(m.createdAt).toISOString()}>${ago(+m.createdAt, this.now)}</time>
-      </div>
-      ${m.text
-        ? html`<p class="ui-ct__text">${command ? html`<span class="ui-ct__command">${clean ? "/edit" : "/Edit"}</span> ${m.text.trim().replace(/^\/edit\s*/i, "")}` : m.text}</p>`
-        : nothing}
+      ${commentMeta(m.author, look, { time: m.createdAt, now: this.now })}
+      ${m.text ? commentText(m.text, look) : nothing}
       ${m.status
         ? html`<div class="ui-ct__status">
             <button type="button" class="ui-ct__status-btn" aria-expanded=${isOpen ? "true" : "false"} ?disabled=${!hasDetails} @click=${() => this.toggle(m.id)}>
@@ -323,7 +278,7 @@ export class TcCommentThread extends TcElement {
           ${messages.map((m) => this.message(m, look))}
           ${this.failed !== null && !this.thinking
             ? html`<article class="ui-ct__msg ui-ct__failed">
-                <p class="ui-ct__text">
+                <p class="tc-comment__text">
                   ${assistant ? `${assistant.name} couldn't answer.` : "Couldn't post the reply."}
                   <button type="button" class="ui-ct__retry" @click=${() => void this.answer(this.failed!)}>Try again</button>
                 </p>
@@ -331,8 +286,8 @@ export class TcCommentThread extends TcElement {
             : nothing}
           ${this.thinking && assistant
             ? html`<article class="ui-ct__msg" aria-label=${`${assistant.name} is thinking`}>
-                <div class="ui-ct__meta">${this.avatar(assistant, look)}<span class="ui-ct__name">${assistant.name}</span></div>
-                ${clean ? html`<p class="ui-ct__text"><span class="ui-ct__thinking" data-text="Thinking…">Thinking…</span></p>` : html`<p class="ui-ct__thinking">Thinking…</p>`}
+                ${commentMeta(assistant, look)}
+                ${clean ? html`<p class="tc-comment__text"><span class="ui-ct__thinking" data-text="Thinking…">Thinking…</span></p>` : html`<p class="ui-ct__thinking">Thinking…</p>`}
               </article>`
             : nothing}
         </div>
@@ -369,6 +324,7 @@ export class TcCommentThread extends TcElement {
 /* Colors and motion as variables – override them on [data-ui="ct"] */
 [data-ui="ct"] {
   --tc-comment-thread-avatar-ring: light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.08));
+  --tc-comment-avatar-ring: var(--tc-comment-thread-avatar-ring);
   /* Each message builds up piece by piece – this far apart */
   --tc-comment-thread-step: 60ms;
   box-sizing: border-box;
@@ -444,34 +400,6 @@ export class TcCommentThread extends TcElement {
 .ui-ct__msg > * { animation: ui-ct-in var(--tc-duration-slower) var(--tc-ease-move) both; animation-delay: var(--tc-comment-thread-d); }
 .ui-ct__msg > :nth-child(2) { animation-delay: calc(var(--tc-comment-thread-d) + var(--tc-duration-instant)); }
 .ui-ct__msg > :nth-child(3) { animation-delay: calc(var(--tc-comment-thread-d) + var(--tc-duration-instant) * 2); }
-.ui-ct__meta { display: flex; align-items: center; gap: var(--tc-space-2); min-width: 0; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ct__meta { gap: var(--tc-space-2); }
-.ui-ct__avatar { display: grid; place-items: center; flex: none; width: var(--tc-avatar-md); height: var(--tc-avatar-md); border-radius: 50%; object-fit: cover; overflow: hidden; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ct__avatar { width: var(--tc-avatar-sm); height: var(--tc-avatar-sm); }
-img.ui-ct__avatar { box-shadow: 0 0 0 var(--tc-hairline) var(--tc-comment-thread-avatar-ring); }
-.ui-ct__avatar svg { width: 100%; height: 100%; }
-.ui-ct__avatar--initials { background: var(--tc-accent-subtle); font-size: var(--tc-avatar-font-size); font-weight: var(--tc-avatar-font-weight); line-height: var(--tc-line-height-none); color: var(--tc-accent-text); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ct__avatar--initials { background: var(--tc-fill-default); color: var(--tc-text-secondary); }
-.ui-ct__name { min-width: 0; overflow: hidden; font-size: var(--tc-font-size-lg); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-normal); white-space: nowrap; text-overflow: ellipsis; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ct__name { font-size: var(--tc-font-size-md); color: var(--tc-text-strong); }
-.ui-ct__time { flex: none; margin-left: auto; font-size: var(--tc-font-size-sm); white-space: nowrap; color: var(--tc-text-muted); font-variant-numeric: tabular-nums; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ct__time { font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); }
-.ui-ct__text { margin: var(--tc-space-2) 0 0; font-size: var(--tc-font-size-lg); line-height: var(--tc-line-height-normal); overflow-wrap: break-word; color: var(--tc-text-secondary); }
-/* Clean: text and status line up with the name, not the avatar */
-:where([data-look="clean"], [data-look="clean"] *).ui-ct__text { margin: var(--tc-space-1) 0 0 var(--tc-space-7); font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-normal); color: var(--tc-text-primary); }
-.ui-ct__command { color: var(--tc-text-muted); }
-/* Clean "/edit": a small gray tag */
-:where([data-look="clean"], [data-look="clean"] *).ui-ct__command {
-  display: inline-block;
-  margin-right: 1px;
-  padding: 0 var(--tc-space-1);
-  border-radius: var(--tc-radius-badge);
-  background: var(--tc-fill-default);
-  font-size: var(--tc-font-size-sm);
-  font-weight: var(--tc-font-weight-medium);
-  line-height: var(--tc-line-height-snug);
-  color: var(--tc-text-secondary);
-}
 /* Status: a ghost row – a green check, the line, and a chevron to fold the details open */
 .ui-ct__status { margin-top: var(--tc-space-2); }
 :where([data-look="clean"], [data-look="clean"] *).ui-ct__status { margin: var(--tc-space-1) 0 0 22px; }
@@ -612,7 +540,7 @@ img.ui-ct__avatar { box-shadow: 0 0 0 var(--tc-hairline) var(--tc-comment-thread
 @keyframes ui-ct-in { from { opacity: 0; transform: translateY(4px); } }
 @keyframes ui-ct-shine { from { background-position: 100% 0; } to { background-position: 0% 0; } }
 /* A reply the assistant couldn't answer, with Try again */
-.ui-ct__failed .ui-ct__text { color: var(--tc-status-danger-fg); }
+.ui-ct__failed .tc-comment__text { color: var(--tc-status-danger-fg); }
 .ui-ct__retry { margin: 0; padding: 0; border: 0; background: none; font: inherit; font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
 /* The status region: read out, not shown */
 .ui-ct__live { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

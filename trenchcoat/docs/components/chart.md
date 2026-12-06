@@ -292,7 +292,7 @@ The chart inside has its own keyboard model: Tab reaches its plot, arrows move t
 
 ## Performance
 
-*Measured 2026-11-30 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -300,25 +300,27 @@ The chart inside has its own keyboard model: Tab reaches its plot, arrows move t
 | --- | --- | --- |
 | **This component alone** | 4.8 KB | 2.4 KB |
 | Lit · the library every element is built on, the parts it uses | 20.0 KB | – |
-| `internal/chart/element` · Shared Trenchcoat code | 19.4 KB | – |
-| `internal/chart/xy` · Shared Trenchcoat code | 18.2 KB | – |
+| `internal/chart/element` · Shared Trenchcoat code | 27.5 KB | – |
+| `internal/chart/xy` · Shared Trenchcoat code | 18.6 KB | – |
 | `internal/chart/spec` · Shared Trenchcoat code | 16.7 KB | – |
+| `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
 | `internal/chart/pie` · Shared Trenchcoat code | 6.3 KB | – |
 | `internal/chart/motion` · Shared Trenchcoat code | 5.1 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.6 KB | – |
 | `internal/chart/brush` · Shared Trenchcoat code | 4.3 KB | – |
 | `internal/chart/force` · Shared Trenchcoat code | 4.3 KB | – |
 | `internal/chart/stats` · Shared Trenchcoat code | 3.5 KB | – |
 | `internal/chart/parse` · Shared Trenchcoat code | 3.3 KB | – |
 | `internal/chart/geometry` · Shared Trenchcoat code | 3.2 KB | – |
 | `internal/chart/scale` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.1 KB | – |
+| `internal/chart/svg-export` · Shared Trenchcoat code | 3.1 KB | – |
 | `internal/chart/sankey` · Shared Trenchcoat code | 3.0 KB | – |
 | `internal/chart/series` · Shared Trenchcoat code | 2.5 KB | – |
 | `internal/chart/format` · Shared Trenchcoat code | 2.4 KB | – |
 | `internal/chart/loaders` · Shared Trenchcoat code | 2.3 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.2 KB | – |
 | `internal/chart/text` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/chart/hierarchy` · Shared Trenchcoat code | 2.1 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.9 KB | – |
 | `internal/chart/axis` · Shared Trenchcoat code | 1.9 KB | – |
 | `internal/chart/motion-controller` · Shared Trenchcoat code | 1.9 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
@@ -327,6 +329,7 @@ The chart inside has its own keyboard model: Tab reaches its plot, arrows move t
 | `internal/chart/bins` · Shared Trenchcoat code | 1.1 KB | – |
 | `internal/chart/chord` · Shared Trenchcoat code | 1.1 KB | – |
 | `internal/chart/hexbin` · Shared Trenchcoat code | 0.9 KB | – |
+| `internal/csv` · Shared Trenchcoat code | 0.7 KB | – |
 | `internal/chart/canvas` · Shared Trenchcoat code | 0.7 KB | – |
 | `internal/chart/highlight` · Shared Trenchcoat code | 0.6 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.5 KB | – |
@@ -335,13 +338,13 @@ The chart inside has its own keyboard model: Tab reaches its plot, arrows move t
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/chart/i18n` · Shared Trenchcoat code | 0.1 KB | – |
-| [heatmap](heatmap.md) · Element it renders | 30.1 KB | – |
+| [heatmap](heatmap.md) · Element it renders | 30.4 KB | – |
 | [gauge](gauge.md) · Element it renders | 19.9 KB | – |
 | [bubble-chart](bubble-chart.md) · Element it renders | 16.8 KB | – |
 | [candlestick-chart](candlestick-chart.md) · Element it renders | 15.5 KB | – |
+| [radar-chart](radar-chart.md) · Element it renders | 14.6 KB | – |
 | [sparkline](sparkline.md) · Element it renders | 14.4 KB | – |
-| [radar-chart](radar-chart.md) · Element it renders | 14.4 KB | – |
-| [calendar-heatmap](calendar-heatmap.md) · Element it renders | 13.6 KB | – |
+| [calendar-heatmap](calendar-heatmap.md) · Element it renders | 13.7 KB | – |
 | [network-graph](network-graph.md) · Element it renders | 12.8 KB | – |
 | [radial-bar-chart](radial-bar-chart.md) · Element it renders | 10.9 KB | – |
 | [combo-chart](combo-chart.md) · Element it renders | 10.5 KB | – |
@@ -353,30 +356,30 @@ The chart inside has its own keyboard model: Tab reaches its plot, arrows move t
 | [waffle-chart](waffle-chart.md) · Element it renders | 7.2 KB | – |
 | [box-plot](box-plot.md) · Element it renders | 7.2 KB | – |
 | [beeswarm-chart](beeswarm-chart.md) · Element it renders | 7.1 KB | – |
+| [sunburst-chart](sunburst-chart.md) · Element it renders | 6.8 KB | – |
 | [waterfall-chart](waterfall-chart.md) · Element it renders | 6.7 KB | – |
-| [sunburst-chart](sunburst-chart.md) · Element it renders | 6.6 KB | – |
+| [sankey-chart](sankey-chart.md) · Element it renders | 6.6 KB | – |
 | [dumbbell-chart](dumbbell-chart.md) · Element it renders | 6.5 KB | – |
 | [bullet-chart](bullet-chart.md) · Element it renders | 6.5 KB | – |
-| [sankey-chart](sankey-chart.md) · Element it renders | 6.4 KB | – |
-| [rose-chart](rose-chart.md) · Element it renders | 6.3 KB | – |
+| [rose-chart](rose-chart.md) · Element it renders | 6.4 KB | – |
 | [slope-chart](slope-chart.md) · Element it renders | 6.2 KB | – |
 | [stream-graph](stream-graph.md) · Element it renders | 6.1 KB | – |
 | [ridgeline-chart](ridgeline-chart.md) · Element it renders | 6.1 KB | – |
 | [chord-chart](chord-chart.md) · Element it renders | 6.0 KB | – |
 | [pareto-chart](pareto-chart.md) · Element it renders | 5.9 KB | – |
 | [bump-chart](bump-chart.md) · Element it renders | 5.8 KB | – |
-| [lollipop-chart](lollipop-chart.md) · Element it renders | 5.3 KB | – |
+| [lollipop-chart](lollipop-chart.md) · Element it renders | 5.4 KB | – |
 | [treemap](treemap.md) · Element it renders | 5.3 KB | – |
 | [funnel-chart](funnel-chart.md) · Element it renders | 4.9 KB | – |
 | [segmented-bar](segmented-bar.md) · Element it renders | 4.7 KB | – |
 | [marimekko-chart](marimekko-chart.md) · Element it renders | 4.5 KB | – |
 | [donut-chart](donut-chart.md) · Element it renders | 1.4 KB | – |
-| [area-chart](area-chart.md) · Element it renders | 0.8 KB | – |
+| [area-chart](area-chart.md) · Element it renders | 1.0 KB | – |
 | [line-chart](line-chart.md) · Element it renders | 0.8 KB | – |
 | [pie-chart](pie-chart.md) · Element it renders | 0.7 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **456.6 KB** | **146.5 KB** |
-| With Lit – the first component on a page | 473.6 KB | 151.6 KB |
+| **Added to a page that already has Lit** | **481.1 KB** | **154.5 KB** |
+| With Lit – the first component on a page | 498.0 KB | 159.5 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -384,9 +387,9 @@ The chart inside has its own keyboard model: Tab reaches its plot, arrows move t
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.4 ms** | the gallery demo's data, 0 DOM nodes – to layout, median of 7 |
-| Typical update | **0.8 ms** | re-render with the same data |
-| First on the page | 2.1 ms | default properties; includes adding its CSS to the document |
+| First render | **0.6 ms** | the gallery demo's data, 0 DOM nodes – to layout, median of 7 |
+| Typical update | **1.3 ms** | re-render with the same data |
+| First on the page | 3.0 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -42,7 +42,7 @@ works without a pointer.
 ### When not to use
 
 - Changing part of an image – use [Edit Region](edit-region.md).
-- Asking about text with citations to sources – use [Cited Answer](cited-answer.md).
+- Asking about text with citations to sources – use [AI Answer](ai-answer.md).
 - Leaving notes on a design for people, not a model – use [Comment Thread](comment-thread.md).
 
 ## Anatomy
@@ -484,7 +484,7 @@ removed” and “Answers ready” when `busy` turns off. While `busy` the card 
 
 ## Performance
 
-*Measured 2026-11-13 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -492,16 +492,16 @@ removed” and “Answers ready” when `busy` turns off. While `busy` the card 
 | --- | --- | --- |
 | **This component alone** | 24.8 KB | 7.7 KB |
 | Lit · the library every element is built on, the parts it uses | 19.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.0 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **32.6 KB** | **10.0 KB** |
-| With Lit – the first component on a page | 53.3 KB | 16.8 KB |
+| **Added to a page that already has Lit** | **34.4 KB** | **10.6 KB** |
+| With Lit – the first component on a page | 55.1 KB | 17.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -510,12 +510,12 @@ removed” and “Answers ready” when `busy` turns off. While `busy` the card 
 | Measure | Time | Details |
 | --- | --- | --- |
 | First render | **1.4 ms** | the gallery demo's data, 99 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of marks replaced |
-| First on the page | 11 ms | default properties; includes adding its CSS to the document |
+| Typical update | **0.3 ms** | one item of marks replaced |
+| First on the page | 19 ms | default properties; includes adding its CSS to the document |
 | 100 items | 14 ms | marks: first render, 2,255 nodes; update 1.4 ms |
-| 1,000 items | 107 ms | marks: first render, 22,055 nodes; update 7.7 ms |
+| 1,000 items | 85 ms | marks: first render, 22,055 nodes; update 8.2 ms |
 
-1,000 items of marks: 107 ms. It renders every item, so a first render passes 50 ms (a long task) at about 470 items – page or filter longer lists.
+1,000 items of marks: 85 ms. It renders every item, so a first render passes 50 ms (a long task) at about 590 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -554,5 +554,5 @@ removed” and “Answers ready” when `busy` turns off. While `busy` the card 
 
 - [Edit Region](edit-region.md) – Brush a mask over an image and say what should change – brush, eraser and a box you move from the keyboard, undo and redo, how much is selected, and Generate with the mask as a PNG at the image's size
 - [Image Grid](image-grid.md) – Generated images as a grid of variations – upscale, regenerate one tile, compare two, download, and alt text for every image
-- [Cited Answer](cited-answer.md) – An AI answer wired to its sources – point at a citation to light up its sentence and source, click to unfold the quoted passage with the matching words marked
+- [AI Answer](ai-answer.md) – Streamed answer with source cards, citation chips that preview their source, copy, regenerate, feedback and follow-ups
 - [Comment Thread](comment-thread.md) – One comment with replies – an assistant reports what it did, folds open details and answers @mentions

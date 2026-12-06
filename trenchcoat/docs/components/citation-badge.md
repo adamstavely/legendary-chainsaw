@@ -43,7 +43,7 @@ logo on top; there is no brand line otherwise. The whole badge is one control: a
 
 - Where in citing papers a work is cited – use [Citation Sections](citation-sections.md).
 - A paper's whole impact – use [Publication Impact](publication-impact.md).
-- The sources behind an AI answer – use [Cited Answer](cited-answer.md).
+- The sources behind an AI answer – use [AI Answer](ai-answer.md).
 
 ## Anatomy
 
@@ -308,23 +308,23 @@ or `openable` it's an image, focusable so the description can be read. The marks
 
 ## Performance
 
-*Measured 2026-11-11 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This component alone** | 12.7 KB | 4.7 KB |
-| Lit · the library every element is built on, the parts it uses | 18.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.3 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **19.7 KB** | **6.8 KB** |
-| With Lit – the first component on a page | 39.3 KB | 13.1 KB |
+| **Added to a page that already has Lit** | **21.3 KB** | **7.2 KB** |
+| With Lit – the first component on a page | 41.0 KB | 13.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -332,13 +332,13 @@ or `openable` it's an image, focusable so the description can be read. The marks
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.3 ms** | the gallery demo's data, 69 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of rows replaced |
-| First on the page | 16 ms | default properties; includes adding its CSS to the document |
-| 100 items | 14 ms | rows: first render, 1,605 nodes; update 3.9 ms |
-| 1,000 items | 59 ms | rows: first render, 16,005 nodes; update 22 ms |
+| First render | **2.2 ms** | the gallery demo's data, 69 DOM nodes – to layout, median of 7 |
+| Typical update | **0.8 ms** | one item of rows replaced |
+| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| 100 items | 13 ms | rows: first render, 1,605 nodes; update 4.2 ms |
+| 1,000 items | 73 ms | rows: first render, 16,005 nodes; update 19 ms |
 
-1,000 items of rows: 59 ms. It renders every item, so a first render passes 50 ms (a long task) at about 850 items – page or filter longer lists.
+1,000 items of rows: 73 ms. It renders every item, so a first render passes 50 ms (a long task) at about 680 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -375,7 +375,7 @@ or `openable` it's an image, focusable so the description can be read. The marks
 
 - [Citation Sections](citation-sections.md) – Where a work is cited – a donut of citing sections (Intro, Methods, Results, Discussion, Other) shaded darkest first, a legend with letter chips and counts, and the section under the pointer or focus with its share
 - [Publication Impact](publication-impact.md) – One paper's impact on one card – venue, topic, grade and authors, downloads, views, citations and attention with a reads sparkline, mentions, who is reading, and peer, reader and sponsor feedback with a sentiment each
-- [Cited Answer](cited-answer.md) – An AI answer wired to its sources – point at a citation to light up its sentence and source, click to unfold the quoted passage with the matching words marked
+- [AI Answer](ai-answer.md) – Streamed answer with source cards, citation chips that preview their source, copy, regenerate, feedback and follow-ups
 
 ## Changelog
 

@@ -520,7 +520,9 @@
    }
   }
  ],
- "changelog": [],
+ "changelog": [
+  "**Leftover React sources removed:** `chat-composer`, `inline-diff`, `thinking-loader`, `thinking-state`, `approval-card`, `kpi-chart` and `tool-call-card` had Lit ports and nothing but their own tests used them. The elements and their React wrappers are unchanged."
+ ],
  "frameworks": [
   {
    "tag": "tc-tool-call-card",

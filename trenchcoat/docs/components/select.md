@@ -479,7 +479,7 @@ disabled ones carry `aria-disabled`. Option ids come from their position, never 
 
 ## Performance
 
-*Measured 2026-11-16 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -487,14 +487,14 @@ disabled ones carry `aria-disabled`. Option ids come from their position, never 
 | --- | --- | --- |
 | **This component alone** | 19.6 KB | 6.6 KB |
 | Lit · the library every element is built on, the parts it uses | 19.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.3 KB | – |
-| `internal/base` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **26.4 KB** | **8.4 KB** |
-| With Lit – the first component on a page | 47.0 KB | 15.2 KB |
+| **Added to a page that already has Lit** | **28.0 KB** | **8.9 KB** |
+| With Lit – the first component on a page | 48.6 KB | 15.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -502,13 +502,13 @@ disabled ones carry `aria-disabled`. Option ids come from their position, never 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.2 ms** | the gallery demo's data, 35 DOM nodes – to layout, median of 7 |
+| First render | **2.5 ms** | the gallery demo's data, 35 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | one item of options replaced |
-| First on the page | 12 ms | default properties; includes adding its CSS to the document |
-| 100 items | 11 ms | options: first render, 441 nodes; update 0.3 ms |
-| 1,000 items | 26 ms | options: first render, 4,341 nodes; update 2.6 ms |
+| First on the page | 16 ms | default properties; includes adding its CSS to the document |
+| 100 items | 10 ms | options: first render, 441 nodes; update 0.6 ms |
+| 1,000 items | 36 ms | options: first render, 4,341 nodes; update 2.8 ms |
 
-1,000 items of options: 26 ms, 4,341 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of options: 36 ms, 4,341 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
