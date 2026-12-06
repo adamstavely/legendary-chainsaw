@@ -130,7 +130,10 @@ export abstract class XYChart<T = Row> extends TcChartElement<SeriesDraw, T> {
     const values: number[][] = [];
     const sums: boolean[] = [];
     const add = (name: string, vals: number[], sum: boolean) => {
-      if (sum || vals.some(Number.isFinite)) names.push(name), values.push(vals), sums.push(sum);
+      if (!sum && !vals.some(Number.isFinite)) return;
+      names.push(name);
+      values.push(vals);
+      sums.push(sum);
     };
     const read = (s: number, get: (r: T, k: number) => number) => m.keys.map((_, k) => (m.rows[s]?.[k] ? get(m.rows[s][k] as T, k) : NaN));
     m.series.forEach((sn, s) => {
