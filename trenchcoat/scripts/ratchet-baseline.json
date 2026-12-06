@@ -559,8 +559,7 @@
     "native <select> (use <tc-select>)": 1
   },
   "src/elements/flow-builder.ts": {
-    "KB over the 30 KB element budget": 12,
-    "hand-rolled listbox or menu (use <tc-select>, <tc-combobox> or <tc-menu-morph>)": 1
+    "KB over the 30 KB element budget": 12
   },
   "src/elements/friction-profile.ts": {
     "KB over the 30 KB element budget": 2

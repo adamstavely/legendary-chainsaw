@@ -9,7 +9,7 @@
 An automation built in place as a top-down flow – a + on every line opens a short step menu, If / else forks into named paths that join below, steps renamed, moved and removed with Undo and Redo, and a test run that sends a light down the line into the working step
 
 - **Element:** `<tc-flow-builder>`
-- **Size:** 21.5 KB gzip · 81.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 28.9 KB gzip · 105.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -28,23 +28,31 @@ The live example is in the gallery at `#/flow-builder`, at 320 px, 480 px or ful
 ## Overview
 
 An automation drawn as a top-down flow you build in place. The trigger sits at the top and the steps run down a column
-joined by lines. A + on every line opens a short menu of steps to insert there – AI step, Send message, Wait, If / else
-and Approval by default, or your own. If / else forks into named paths side by side that join again below, each path a
+joined by lines. A + on every line opens a `step-picker` by it – a searchable, grouped list of steps to insert there, AI
+step, Send message, Wait, If / else and Approval by default, or your own, with the ones added recently first. If / else forks into named paths side by side that join again below, each path a
 column of its own with its own + buttons. Steps are renamed in place, moved up and down within their path and removed,
 and Undo and Redo walk the edits back and forth. Test run asks the page to run the flow; while it does, a light runs down
 the line into the step that's working, and each step shows its status in a mark and a word.
+
+**Flow builder or workflow canvas?** Both edit a workflow of typed steps and show a run, with the same step kinds,
+labels, icons and step picker. Use the flow builder for a simple, mostly linear automation – a trigger, steps in order
+and If / else paths that join again – that people build top to bottom without arranging anything. Use
+`workflow-canvas` when steps connect freely: several outputs, paths that loop back or never rejoin, or a graph people
+lay out by hand and pan and zoom.
 
 ### When to use
 
 - Automation and agent products where people put together what happens after a trigger – onboarding, routing,
   follow-ups.
 - A flow that branches on a condition, built and tested in place, in a settings page, a side panel or a dialog.
+- A linear automation with If / else paths that join again below – the flow builder lays it out for you.
 
 ### When not to use
 
-- A free-form graph where any step connects to any other – use [Workflow Canvas](workflow-canvas.md).
+- A free-form graph where any step connects to any other, paths loop back or never rejoin, or people arrange the steps
+  themselves – use [Workflow Canvas](workflow-canvas.md).
 - Reviewing an agent's own plan before it runs – use [Agent Plan](agent-plan.md).
-- Choosing from a large catalogue of steps and tools – pair a + with [Step Picker](step-picker.md), or pass your own `options`.
+- Choosing a step outside a flow – use [Step Picker](step-picker.md) on its own; the flow builder already opens one from every +.
 - Setting when an automation starts – use [Trigger Builder](trigger-builder.md).
 
 ## Anatomy
@@ -54,17 +62,16 @@ the line into the step that's working, and each step shows its status in a mark 
 1. **Trigger** `.ui-flb__step[data-trigger]` – what starts the flow, at the top
 2. **Step** `.ui-flb__step` – its kind's icon, the kind, the title (click to rename), a detail line and, in a run, its
 3. **Line** `.ui-flb__link` – joins two steps; lit while the step below it is running
-4. **Add** `.ui-flb__add` – the + on a line, opening the menu
-5. **Menu** `.ui-flb__menu` – the steps that can go in there
-6. **Paths** `.ui-flb__branches` – an If / else's paths, side by side
-7. **Path name** `.ui-flb__path` – click to rename
-8. **Step actions** `.ui-flb__actions` – move up, move down and remove, shown on hover
-9. **Undo, Redo and Test run** `.ui-flb__tools`
+4. **Add** `.ui-flb__add` – the + on a line, opening the step picker by it
+5. **Paths** `.ui-flb__branches` – an If / else's paths, side by side
+6. **Path name** `.ui-flb__path` – click to rename
+7. **Step actions** `.ui-flb__actions` – move up, move down and remove, shown on hover
+8. **Undo, Redo and Test run** `.ui-flb__tools`
 
 ## Looks
 
 Standard is a white card on a gray tray, with the header on the tray. Clean is one white card with the header as its
-first row. Each kind's icon has its own colour – `--tc-flb-trigger`, `--tc-flb-llm`, `--tc-flb-tool`,
+first row. The step picker floats in the same look. Each kind's icon has its own colour – `--tc-flb-trigger`, `--tc-flb-llm`, `--tc-flb-tool`,
 `--tc-flb-condition`, `--tc-flb-approval`, `--tc-flb-output` and `--tc-flb-wait` – and `--tc-flb-step-w`,
 `--tc-flb-link-h` and `--tc-flb-line` size the cards and the lines. Narrower than 520 px, an If / else's paths stack.
 
@@ -197,8 +204,9 @@ export class FlowBuilderExample {
 | `description` | `description` | `string \| undefined` | `undefined` | One line under the heading |
 | `trigger` | – | `FlowTrigger` | `{ title: "When this happens" }` | What starts the flow, shown at the top |
 | `flow` | – | `FlowStep[]` | `[]` | The steps, in order, with If / else paths inside. Changed by the user unless a tc-flow-change listener calls preventDefault() |
-| `options` | – | `FlowStepOption[]` | `[ { id: "ai", kind: "llm", label: "AI step", description: "Asks a model to write, sort or pull out" }, { id: "message", kind: "output", label: "Send message", description: "Emails or posts to people you choose" }, { id: "wait", kind: "wait", label: "Wait", description: "Pauses for a time or until something happens" }, { id: "if-else", kind: "condition", label: "If / else", description: "Splits into two paths by a rule", branches: ["If", "Else"] }, { id: "approval", kind: "approval", label: "Approval", description: "Waits for a person to approve" }, ]` | The steps the + menu offers |
-| `kinds` | – | `Record<string, Partial<WorkflowKindInfo>>` | `{}` | Labels and icons for kinds, merged over the defaults |
+| `options` | – | `FlowStepOption[]` | `[ { id: "ai", kind: "llm", group: "ai", label: "AI step", description: "Asks a model to write, sort or pull out", keywords: "llm model classify summarise extract" }, { id: "message", kind: "output", group: "output", label: "Send message", description: "Emails or posts to people you choose", keywords: "email notify post" }, { id: "wait", kind: "wait", group: "logic", label: "Wait", description: "Pauses for a time or until something happens", keywords: "delay sleep timer" }, { id: "if-else", kind: "condition", group: "logic", label: "If / else", description: "Splits into two paths by a rule", branches: ["If", "Else"], keywords: "condition branch" }, { id: "approval", kind: "approval", group: "people", label: "Approval", description: "Waits for a person to approve", keywords: "review sign off human" }, ]` | The steps the + picker offers |
+| `groups` | – | `StepPickerGroup[]` | `defaultStepGroups` | The picker's groups, in order – the step picker's own by default (Triggers, AI, Tools, Logic, People, Output) |
+| `kinds` | – | `Record<string, Partial<WorkflowKindInfo>>` | `{}` | Labels and icons for kinds, merged over the shared workflow kinds (also passed to the picker) |
 | `statuses` | – | `Record<string, FlowStepStatus>` | `{}` | Each step's state in a test run, by step id – a light runs into the one that's "running" |
 | `statusLabels` | – | `Partial<Record<FlowStepStatus, string>>` | `{}` | The status words, merged over the defaults |
 | `readonly` | `readonly` | `boolean` | `false` | Leaves out the editing controls: no +, renaming, moving or removing |
@@ -240,9 +248,9 @@ export class FlowBuilderExample {
 | `--tc-flb-bg` | `var(--tc-surface-raised)` | standard, clean |
 | `--tc-flb-kind` | `var(--tc-icon-muted)` | not set – this fallback applies |
 
-#### Design tokens it reads (88)
+#### Design tokens it reads (78)
 
-`--tc-accent`, `--tc-accent-solid`, `--tc-accent-subtle`, `--tc-action-ghost-bg-hover`, `--tc-border-default`, `--tc-border-strong`, `--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-chart-1`, `--tc-chart-2`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-shimmer`, `--tc-ease-in-out`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-h-sm`, `--tc-field-radius`, `--tc-field-shadow-focus`, `--tc-fill-default`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-semibold`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-menu-bg`, `--tc-menu-item-font-size`, `--tc-menu-item-h`, `--tc-menu-item-hover`, `--tc-menu-item-px`, `--tc-menu-item-radius`, `--tc-menu-padding`, `--tc-menu-radius`, `--tc-menu-shadow`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-shadow-raised`, `--tc-shadow-raised-hover`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-space-6`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-info-fg`, `--tc-status-success-fg`, `--tc-status-success-solid`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-sunken`, `--tc-surface-tray`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-on-accent`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tone-amber-solid`, `--tc-tone-pink-solid`, `--tc-tone-teal-solid`, `--tc-tone-violet-solid`, `--tc-tracking-caps`, `--tc-tray-inset`, `--tc-tray-radius`, `--tc-z-dropdown`
+`--tc-accent`, `--tc-accent-solid`, `--tc-accent-subtle`, `--tc-action-ghost-bg-hover`, `--tc-border-default`, `--tc-border-strong`, `--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-chart-1`, `--tc-chart-2`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-shimmer`, `--tc-ease-in-out`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-h-sm`, `--tc-field-radius`, `--tc-field-shadow-focus`, `--tc-fill-default`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-semibold`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-shadow-raised`, `--tc-shadow-raised-hover`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-space-6`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-info-fg`, `--tc-status-success-fg`, `--tc-status-success-solid`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-sunken`, `--tc-surface-tray`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-on-accent`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tone-amber-solid`, `--tc-tone-pink-solid`, `--tc-tone-teal-solid`, `--tc-tone-violet-solid`, `--tc-tracking-caps`, `--tc-tray-inset`, `--tc-tray-radius`
 
 #### Functions
 
@@ -250,7 +258,7 @@ export class FlowBuilderExample {
 
 | Function | Description |
 | --- | --- |
-| `defaultFlowOptions: FlowStepOption[]` | The + menu's steps – replace with your own |
+| `defaultFlowOptions: FlowStepOption[]` | The + picker's steps – replace with your own |
 | `flowPlaceOf(flow: FlowStep[], id: string, list: unknown): { list: string; index: number; steps: FlowStep[] } \| null` | Where a step is: its path's id, its index and the path's steps; null when it isn't in the flow |
 | `flowStep(flow: FlowStep[], id: string): FlowStep \| null` | A step, or null |
 | `flowCount(flow: FlowStep[]): number` | How many steps, counting every path's |
@@ -278,6 +286,7 @@ export class FlowBuilderExample {
 | `trigger` | `el.trigger = …;` | `<… trigger={…} />` | `<tc-flow-builder :trigger="…">` | `<tc-flow-builder [trigger]="…">` | `<tc-flow-builder {trigger}>` |
 | `flow` | `el.flow = …;` | `<… flow={…} />` | `<tc-flow-builder :flow="…">` | `<tc-flow-builder [flow]="…">` | `<tc-flow-builder {flow}>` |
 | `options` | `el.options = …;` | `<… options={…} />` | `<tc-flow-builder :options="…">` | `<tc-flow-builder [options]="…">` | `<tc-flow-builder {options}>` |
+| `groups` | `el.groups = …;` | `<… groups={…} />` | `<tc-flow-builder :groups="…">` | `<tc-flow-builder [groups]="…">` | `<tc-flow-builder {groups}>` |
 | `kinds` | `el.kinds = …;` | `<… kinds={…} />` | `<tc-flow-builder :kinds="…">` | `<tc-flow-builder [kinds]="…">` | `<tc-flow-builder {kinds}>` |
 | `statuses` | `el.statuses = …;` | `<… statuses={…} />` | `<tc-flow-builder :statuses="…">` | `<tc-flow-builder [statuses]="…">` | `<tc-flow-builder {statuses}>` |
 | `statusLabels` | `el.statusLabels = …;` | `<… statusLabels={…} />` | `<tc-flow-builder :statusLabels="…">` | `<tc-flow-builder [statusLabels]="…">` | `<tc-flow-builder {statusLabels}>` |
@@ -432,7 +441,7 @@ The steps, the path names and the + buttons are one tab stop.
 |---|---|
 | ↑ / ↓ | Moves between steps, path names and + buttons, in reading order |
 | Home / End | Goes to the first or the last |
-| Enter / Space on a + | Opens the menu; ↑ / ↓ move in it, Enter adds the step, Escape closes it |
+| Enter / Space on a + | Opens the step picker with focus in its search; type to filter, ↑ / ↓ move, Enter adds the step, Escape clears the search and then closes it, back on the + |
 | Enter or F2 on a step or path name | Renames it; Enter keeps the new name, Escape leaves it as it was |
 | Alt + ↑ / ↓ on a step | Moves it up or down within its path |
 | Delete / Backspace on a step | Removes it, with the steps in its paths |
@@ -443,7 +452,8 @@ The steps, the path names and the + buttons are one tab stop.
 
 The flow is a group named by the heading. Each step is a button named by its kind, title and, in a run, its status
 (“AI step: Draft a correction, Running”), with a description of its keys. Each + is named by where it adds (“Add a step
-after Sort the request”) and opens a `menu` of `menuitem`s. An If / else's paths are a group, and each path's name is
+after Sort the request”), says it opens a dialog and whether it's expanded, and opens the step picker: a non-modal
+dialog headed “Add a step” and where (“After Sort the request”), with a combobox over a `listbox` of grouped options. An If / else's paths are a group, and each path's name is
 a button (“Path: Factual error”). Adding, removing, moving, renaming, undoing and redoing are confirmed in a polite
 status message.
 
@@ -471,14 +481,14 @@ status message.
 | --- | --- | --- | --- | --- | --- | --- |
 | light-dark() | 123 | 120 | 17.5 | 17.5 | tokens.css | Every colour token is a light / dark pair; without it no colour token resolves. |
 | color-mix() | 111 | 113 | 16.2 | 16.2 | tokens.css | Tints and washes mixed from the tokens. |
-| Container query units (cqi, cqw…) | 105 | 110 | 16 | 16 | itself | Sizes relative to the component's own width. |
-| Container size queries | 105 | 110 | 16 | 16 | itself, workflow-canvas | Components adapt to the width they're given, not the window's. |
+| Container size queries | 105 | 110 | 16 | 16 | itself, step-picker, workflow-canvas | Components adapt to the width they're given, not the window's. |
+| inert | 102 | 112 | 15.5 | 15.5 | internal/popover | Closed and leaving parts are out of the tab order and hidden from screen readers. |
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit, workflow-canvas | Focus rings for keyboard users. |
-| Array.prototype.at() | 92 | 90 | 15.4 | 15.4 | workflow-canvas | – |
-| inset | 87 | 66 | 14.1 | 14.1 | itself, workflow-canvas | – |
+| Array.prototype.at() | 92 | 90 | 15.4 | 15.4 | step-picker, workflow-canvas | – |
+| inset | 87 | 66 | 14.1 | 14.1 | itself, internal/popover, workflow-canvas | – |
 | translate, scale and rotate properties | 104 | 72 | 14.1 | 14.1 | itself | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, workflow-canvas, tokens.css | Every rule is keyed on :where() so the page can override it. |
-| ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | workflow-canvas | – |
+| :is() and :where() | 88 | 78 | 14 | 14 | itself, step-picker, internal/base, workflow-canvas, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | internal/popover, workflow-canvas | – |
 
 ### Progressive
 
@@ -486,8 +496,10 @@ status message.
 
 | Feature | Chrome / Edge | Firefox | Safari | iOS | Used in | Without it |
 | --- | --- | --- | --- | --- | --- | --- |
+| scrollbar-width | 121 | 64 | 18.2 | 18.2 | step-picker | Scrollbars keep the browser's default width. |
+| Popover API | 114 | 125 | 17 | 18.3 | internal/popover | Lists open fixed to the window instead of in the top layer, so a clipping ancestor or a modal can cover them. |
 | adoptedStyleSheets | 73 (Edge 79) | 101 | 16.4 | 16.4 | internal/styles | Each element type's CSS goes into one &lt;style> element in &lt;head> instead – it looks and works the same. |
-| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | itself, internal/card-head, internal/kit, workflow-canvas, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
+| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | itself, step-picker, internal/card-head, internal/kit, internal/popover, workflow-canvas, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
 
 ## Performance
 
@@ -528,12 +540,11 @@ What it renders doesn't grow with options (tested to 1,000 items).
 ### Runtime
 
 - At rest with the demo's data: **nothing** on screen, **nothing** scrolled away, **nothing** under reduced motion (measured).
-- No animation-frame loop.
-- No timers.
+- Animation frames: `requestAnimationFrame, cancelled` (internal/popover – PopoverController).
+- Timers: `setTimeout` (internal/popover – PopoverController).
 - 4 infinite CSS animations.
 - Stops or pauses under reduced motion.
-- Observers: `MutationObserver` (internal/base – TcElement), `MutationObserver` (internal/controllers – AriaForwardController), `ResizeObserver` (workflow-canvas).
-- Listens on the page: `document pointerdown`.
+- Observers: `MutationObserver` (internal/base – TcElement), `MutationObserver` (internal/controllers – AriaForwardController), `ResizeObserver` (internal/popover – PopoverController), `ResizeObserver` (workflow-canvas).
 - Doesn't read the clock.
 
 *Found in its source and the shared code it uses (gen-docs); “measured” rows come from `measure:perf`.*
@@ -548,11 +559,13 @@ What it renders doesn't grow with options (tested to 1,000 items).
 
 ### Do
 
-- Keep the + menu short; offer a fuller `step-picker` from your own menu item when there are many steps.
+- Give each option a `group` (the picker's Triggers, AI, Tools, Logic, People, Output, or your own `groups`) and
+  `keywords`, so search finds it; options without one are listed under “Other steps”.
 - Let people undo; it makes removing a step safe.
 
 ### Don't
 
+- Don't override the shared kind labels through `kinds` only to rename a step – name the step in its `title`.
 - Don't nest more than two If / elses deep – the paths get too narrow to read.
 - Don't run the real automation from Test run without saying so; test with sample data.
 
