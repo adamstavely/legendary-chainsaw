@@ -3,6 +3,7 @@ import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import { TcBeeswarmChart } from "../../beeswarm-chart";
 import type { ChartExport, ChartMarkClick, ChartMarkHover, ChartViewChange } from "../../internal/chart/element";
+import type { ChartPeriodChange } from "../../internal/chart/period";
 
 /** <tc-beeswarm-chart> as React sees it: every property a prop, every event an on… prop */
 export const RawBeeswarmChart = createComponent({
@@ -14,5 +15,6 @@ export const RawBeeswarmChart = createComponent({
     onTcMarkHover: "tc-mark-hover" as EventName<CustomEvent<ChartMarkHover>>,
     onTcMarkClick: "tc-mark-click" as EventName<CustomEvent<ChartMarkClick>>,
     onTcExport: "tc-export" as EventName<CustomEvent<ChartExport>>,
+    onTcPeriodChange: "tc-period-change" as EventName<CustomEvent<ChartPeriodChange>>,
   },
 });

@@ -6,16 +6,16 @@ Each component page has a **Performance** section: what the component costs to d
 and update, how far it scales, and what it does when nobody's using it. The numbers come from `npm run measure:perf`
 and live in `app/src/docs/perf.json`; each page says when it was measured.
 
-*442 components measured, on 2026-12-06, in headless Chromium 156.0.8078.4 on Apple M4 Pro.*
+*448 components measured, on 2026-12-06, in headless Chromium 156.0.8078.4 on Apple M4 Pro.*
 
 ### Largest, on a page that has Lit
 
 | Component | Gzip | Minified | Own code (gzip) |
 | --- | --- | --- | --- |
-| [generated-ui](../components/generated-ui.md) | 2667.8 KB | 10141.3 KB | 10.5 KB |
-| [small-multiples](../components/small-multiples.md) | 163.7 KB | 506.3 KB | 5.9 KB |
+| [generated-ui](../components/generated-ui.md) | 2725.4 KB | 10340.7 KB | 10.5 KB |
+| [small-multiples](../components/small-multiples.md) | 202.4 KB | 625.3 KB | 5.9 KB |
+| [chart](../components/chart.md) | 199.0 KB | 616.0 KB | 2.4 KB |
 | [ai-side-pane](../blocks/ai-side-pane.md) | 161.8 KB | 616.2 KB | 11.1 KB |
-| [chart](../components/chart.md) | 160.4 KB | 497.0 KB | 2.4 KB |
 | [ai-workspace](../blocks/ai-workspace.md) | 94.8 KB | 362.9 KB | 13.6 KB |
 | [writing-assistant](../components/writing-assistant.md) | 89.5 KB | 335.0 KB | 7.6 KB |
 | [chat-composer](../components/chat-composer.md) | 79.7 KB | 302.2 KB | 29.4 KB |
@@ -25,14 +25,14 @@ and live in `app/src/docs/perf.json`; each page says when it was measured.
 
 | Component | First render | Update | DOM nodes |
 | --- | --- | --- | --- |
+| [horizon-chart](../components/horizon-chart.md) | 21.3 ms | 7.7 ms | 4596 |
 | [eval-scorecard](../components/eval-scorecard.md) | 8.9 ms | 1.5 ms | 2074 |
 | [multi-calendar](../components/multi-calendar.md) | 8.7 ms | 1.5 ms | 1368 |
 | [retrieval-inspector](../components/retrieval-inspector.md) | 7.9 ms | 0.7 ms | 1336 |
 | [evaluation-dataset-editor](../components/evaluation-dataset-editor.md) | 7 ms | 1.8 ms | 1049 |
-| [network-graph](../components/network-graph.md) | 7 ms | 4.2 ms | 161 |
+| [network-graph](../components/network-graph.md) | 6.9 ms | 4.1 ms | 206 |
 | [memory-panel](../components/memory-panel.md) | 5.1 ms | 1 ms | 345 |
 | [fan-out-grid](../components/fan-out-grid.md) | 4.8 ms | 0.9 ms | 180 |
-| [json-viewer](../components/json-viewer.md) | 4.8 ms | 1.3 ms | 461 |
 
 ## Bundle
 

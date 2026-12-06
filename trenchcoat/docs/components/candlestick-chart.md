@@ -9,7 +9,7 @@
 A reading's open, high, low and close per period as candles – hollow when it rose, solid when it fell – with moving averages, a volume strip, the latest close tagged, a range to pick or zoom into, and a table view
 
 - **Element:** `<tc-candlestick-chart>`
-- **Size:** 29.3 KB gzip · 84.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 34.9 KB gzip · 102.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -40,6 +40,12 @@ left when the chart scrolls into view and glide when the data changes. Ported fr
 With `brush="select"`, dragging across the candles (or Shift+arrows and Enter) picks a range and shows its change
 from the first open to the last close, with its high and low, firing `tc-brush`; `brush="zoom"` narrows the chart to
 the range, with a Show all button to undo it.
+
+`annotations` marks the periods, as on [Line Chart](line-chart.md): `{ kind: "period", from, to, label }` shades a
+stretch, `{ kind: "event", at, label }` draws a line with a labelled flag (a defrost, a door alarm), and
+`{ kind: "forecast", from }` makes the candles from there paler with dashed outlines. `referenceLines` draw a dashed
+line at a value with a label – an alarm level – and the value axis stretches to take them in; `shade-weekends` shades
+the candles that fall on a Saturday or Sunday.
 
 ### When to use
 
@@ -193,6 +199,9 @@ export class CandlestickChartExample {
 | `yDomain` | – | `[number, number] \| undefined` | `undefined` | Fixes the value axis to [min, max] |
 | `candleLabels` | – | `Partial<CandlestickLabels>` | `{}` | The candlestick chart's own words, merged over defaultCandlestickLabels |
 | `brush` | `brush` | `BrushMode` | `"none"` | Dragging across the candles (or Shift+arrows, then Enter) picks a range: "select" shows its change, high and low; "zoom" narrows the chart to it |
+| `annotations` | – | `ChartAnnotation[]` | `[]` | Notes on x: shaded periods, events and where a forecast starts (ChartAnnotation) |
+| `referenceLines` | – | `ReferenceLine[]` | `[]` | Dashed lines at a value, with an optional label: [{ y: 100, label: "Limit" }] |
+| `shadeWeekends` | `shade-weekends` | `boolean` | `false` | Shades candles on a Saturday or Sunday |
 | `heading` | `heading` | `string` | `""` | The heading, and the chart's name |
 | `description` | `description` | `string \| undefined` | `undefined` | One line under the heading |
 | `altText` | `alt-text` | `string` | `""` | Your own words for what the chart shows – the point it makes ("Genomics processed nearly twice as many samples as Imaging"). Screen readers hear it with the chart, before the summary made from the data; Download as SVG keeps it |
@@ -212,6 +221,9 @@ export class CandlestickChartExample {
 | `labels` | – | `Partial<ChartLabels>` | `{}` | The words it shows and says, merged over defaultChartLabels |
 | `sync` | `sync` | `string \| undefined` | `undefined` | A group name: charts with the same one follow each other's pointer – pointing at a day in one shows that day, with its tooltip, in the others (matched by x) |
 | `overallTotal` | `overall-total` | `ChartTotal` | `"auto"` | The overall total above the plot and as the table's last row: "auto" shows it where the values add up (amounts such as counts or spend, not percentages, prices or scores), "on" always, "off" never |
+| `periodOptions` | – | `readonly ChartPeriod[]` | `[]` | Periods the chart can show – a menu button at the right of the header ("Last 30 days ▾"); picking one fires tc-period-change |
+| `currentPeriod` | `current-period` | `string \| undefined` | `undefined` | The id of the period showing, of `periodOptions` (the first when unset). Changed by the period menu unless a tc-period-change listener calls preventDefault() |
+| `pngScale` | `png-scale` | `number` | `2` | Device pixels per CSS pixel in Download as PNG and toPng() |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -222,7 +234,8 @@ export class CandlestickChartExample {
 | `tc-mark-hover` | – | No | The pointer or keyboard moved to a candle, or off them ({ event }: ChartMarkHover) |
 | `tc-mark-click` | – | No | A candle was clicked, or picked with Enter or Space ({ event }: ChartMarkClick) |
 | `tc-brush` | – | No | A range of candles was picked by dragging or Shift+arrows and Enter, or cleared ({ range }: CandlestickBrushChange) |
-| `tc-export` | – | Yes | Download CSV (table view) or Download SVG (chart view) was pressed ({ format, content, filename }: ChartExport); cancelable – without a listener preventing it, the file downloads |
+| `tc-export` | – | Yes | Download as CSV, SVG or PNG was picked in the ⋮ menu ({ format, content, filename }: ChartExport – `content` is text for CSV and SVG, a Blob for PNG); cancelable – without a listener preventing it, the file downloads |
+| `tc-period-change` | – | Yes | A period was picked in the header's period menu ({ period }: ChartPeriodChange); cancelable – prevented, `currentPeriod` stays as it was. Swap `data` for the new period |
 
 #### Methods
 
@@ -232,6 +245,7 @@ export class CandlestickChartExample {
 | `linkActive(key: string \| null)` | `void` | Shows the mark with this event key (or none) as active, as an echo of another chart – drawn, but with no tooltip, announcement or event – for charts that move together (tc-small-multiples). A mark the chart's own pointer or keyboard is on wins |
 | `toCsv()` | `void` | The table's numbers as CSV text – what Download CSV saves |
 | `toSvg()` | `void` | The drawing as SVG text, styles inlined, with the heading, total and legend above it – what Download SVG saves. Empty until the chart has drawn |
+| `toPng()` | `Promise<Blob>` | The drawing as a PNG picture at `pngScale` – what Download as PNG saves. Rejects (a ChartPngError) until the chart has drawn, or when the browser can't draw it |
 
 #### Component tokens
 
@@ -277,12 +291,15 @@ export class CandlestickChartExample {
 | `ma` | `el.ma = …;` | `<… ma={…} />` | `<tc-candlestick-chart :ma="…">` | `<tc-candlestick-chart [ma]="…">` | `<tc-candlestick-chart {ma}>` |
 | `yDomain` | `el.yDomain = …;` | `<… yDomain={…} />` | `<tc-candlestick-chart :yDomain="…">` | `<tc-candlestick-chart [yDomain]="…">` | `<tc-candlestick-chart {yDomain}>` |
 | `candleLabels` | `el.candleLabels = …;` | `<… candleLabels={…} />` | `<tc-candlestick-chart :candleLabels="…">` | `<tc-candlestick-chart [candleLabels]="…">` | `<tc-candlestick-chart {candleLabels}>` |
+| `annotations` | `el.annotations = …;` | `<… annotations={…} />` | `<tc-candlestick-chart :annotations="…">` | `<tc-candlestick-chart [annotations]="…">` | `<tc-candlestick-chart {annotations}>` |
+| `referenceLines` | `el.referenceLines = …;` | `<… referenceLines={…} />` | `<tc-candlestick-chart :referenceLines="…">` | `<tc-candlestick-chart [referenceLines]="…">` | `<tc-candlestick-chart {referenceLines}>` |
 | `data` | `el.data = …;` | `<… data={…} />` | `<tc-candlestick-chart :data="…">` | `<tc-candlestick-chart [data]="…">` | `<tc-candlestick-chart {data}>` |
 | `highlight` | `el.highlight = …;` | `<… highlight={…} />` | `<tc-candlestick-chart :highlight="…">` | `<tc-candlestick-chart [highlight]="…">` | `<tc-candlestick-chart {highlight}>` |
 | `format` | `el.format = …;` | `<… format={…} />` | `<tc-candlestick-chart :format="…">` | `<tc-candlestick-chart [format]="…">` | `<tc-candlestick-chart {format}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-candlestick-chart :labels="…">` | `<tc-candlestick-chart [labels]="…">` | `<tc-candlestick-chart {labels}>` |
+| `periodOptions` | `el.periodOptions = …;` | `<… periodOptions={…} />` | `<tc-candlestick-chart :periodOptions="…">` | `<tc-candlestick-chart [periodOptions]="…">` | `<tc-candlestick-chart {periodOptions}>` |
 
-*Also attributes: `max-candles`, `brush`, `heading`, `description`, `alt-text`, `unit`, `locale`, `height` and 10 more – see the API table.*
+*Also attributes: `max-candles`, `brush`, `shade-weekends`, `heading`, `description`, `alt-text`, `unit`, `locale` and 13 more – see the API table.*
 
 ### Events
 
@@ -293,12 +310,13 @@ export class CandlestickChartExample {
 | `tc-mark-click` | No | `el.addEventListener("tc-mark-click", (e) => …)` | `onMarkClick={…}` | `@tc-mark-click="…"` | `(tc-mark-click)="…($event)"` | `el.addEventListener("tc-mark-click", …)` |
 | `tc-brush` | No | `el.addEventListener("tc-brush", (e) => …)` | `onBrush={…}` | `@tc-brush="…"` | `(tc-brush)="…($event)"` | `el.addEventListener("tc-brush", …)` |
 | `tc-export` | Yes | `el.addEventListener("tc-export", (e) => …)` | `onTcExport={…}` | `@tc-export="…"` | `(tc-export)="…($event)"` | `el.addEventListener("tc-export", …)` |
+| `tc-period-change` | Yes | `el.addEventListener("tc-period-change", (e) => …)` | `ref.current.addEventListener("tc-period-change", …)` | `@tc-period-change="…"` | `(tc-period-change)="…($event)"` | `el.addEventListener("tc-period-change", …)` |
 
 *React: events without a prop are listened to on the element through a ref.*
 
 ### Controlled
 
-The element changes `view` itself unless a listener calls `preventDefault()` on `tc-view-change` – then the app decides and sets it. In React, the wrapper does that for you when you pass the value.
+The element changes `view` and `currentPeriod` itself unless a listener calls `preventDefault()` on `tc-view-change` or `tc-period-change` – then the app decides and sets it. In React, the wrapper does that for you when you pass the value.
 
 #### HTML
 
@@ -425,7 +443,7 @@ No slots: everything it shows comes from its properties.
 | `onMarkClick` | `(event: ChartEvent) => void` | A mark was clicked, or picked with Enter or Space |
 | `onBrush` | `(range: XRange \| null) => void` | A range of candles was picked (with `brush`), or cleared (null) |
 
-*Renamed or hidden on the wrapper: `heading`, `view`, `children`*
+*Renamed or hidden on the wrapper: `heading`, `view`, `currentPeriod`, `children`*
 
 ## Accessibility
 
@@ -447,6 +465,8 @@ No slots: everything it shows comes from its properties.
 - A table of every candle is always there for screen readers; View table in the ⋮ menu shows it to everyone.
 - Moving with the arrows announces the candle ("Oct 3, 2026: open -79.1, high -78.9, low -80.2, close -80, 3 of 30").
 - The drawing itself is hidden; up and down are told apart by shape and in the tooltip's words, not by colour alone.
+- Annotations and reference lines are listed after the chart ("Door alarm: Oct 4, 2026", "Alarm: -77"), counted in the
+  summary, and read with each candle they touch – "…, close -79.1 · Defrost" – in the table too.
 - `altText` (`alt-text`) – your own sentence for the point the chart makes ("Genomics processed nearly twice as many
   samples as Imaging"). It's read with the chart, before the summary made from the data, and goes into the SVG file's
   description. Write it when the chart has a takeaway; the numbers are already read.
@@ -479,12 +499,13 @@ No slots: everything it shows comes from its properties.
 | color-mix() | 111 | 113 | 16.2 | 16.2 | internal/chart/element, tokens.css | Tints and washes mixed from the tokens. |
 | Container size queries | 105 | 110 | 16 | 16 | internal/chart/element | Components adapt to the width they're given, not the window's. |
 | inert | 102 | 112 | 15.5 | 15.5 | internal/popover | Closed and leaving parts are out of the tab order and hidden from screen readers. |
-| :focus-visible | 86 | 85 | 15.4 | 15.4 | internal/chart/element, internal/kit | Focus rings for keyboard users. |
-| :has() | 105 | 121 | 15.4 | 15.4 | internal/chart/element | Layout and state that depend on what's inside a part (an icon present, a focused field). |
-| Array.prototype.at() | 92 | 90 | 15.4 | 15.4 | internal/chart/element | – |
+| :focus-visible | 86 | 85 | 15.4 | 15.4 | internal/chart/element, internal/chart/period, internal/kit | Focus rings for keyboard users. |
+| :has() | 105 | 121 | 15.4 | 15.4 | internal/chart/element, internal/chart/period | Layout and state that depend on what's inside a part (an icon present, a focused field). |
+| Array.prototype.at() | 92 | 90 | 15.4 | 15.4 | internal/chart/element, internal/chart/period | – |
 | Object.hasOwn() | 93 | 92 | 15.4 | 15.4 | internal/chart/accessor | – |
 | inset | 87 | 66 | 14.1 | 14.1 | internal/popover | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| translate, scale and rotate properties | 104 | 72 | 14.1 | 14.1 | internal/chart/element, internal/chart/png-export | – |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, internal/chart/annotations, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | internal/chart/element, internal/popover | – |
 | IntersectionObserver | 51 (Edge 15) | 55 | 12.1 | 12.2 | internal/chart/element | – |
 
@@ -497,7 +518,7 @@ No slots: everything it shows comes from its properties.
 | scrollbar-width | 121 | 64 | 18.2 | 18.2 | internal/chart/element | Scrollbars keep the browser's default width. |
 | Popover API | 114 | 125 | 17 | 18.3 | internal/popover | Lists open fixed to the window instead of in the top layer, so a clipping ancestor or a modal can cover them. |
 | adoptedStyleSheets | 73 (Edge 79) | 101 | 16.4 | 16.4 | internal/styles | Each element type's CSS goes into one &lt;style> element in &lt;head> instead – it looks and works the same. |
-| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | itself, internal/chart/element, internal/chart/brush, internal/card-head, internal/kit, internal/popover, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
+| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | itself, internal/chart/element, internal/chart/brush, internal/card-head, internal/kit, internal/popover, internal/chart/annotations, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
 
 ## Performance
 
@@ -507,30 +528,36 @@ No slots: everything it shows comes from its properties.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 18.2 KB | 7.6 KB |
+| **This component alone** | 18.8 KB | 7.7 KB |
 | Lit · the library every element is built on, the parts it uses | 15.5 KB | – |
-| `internal/chart/element` · Shared Trenchcoat code | 26.1 KB | – |
+| `internal/chart/element` · Shared Trenchcoat code | 28.0 KB | – |
 | `internal/popover` · Shared Trenchcoat code | 9.2 KB | – |
+| `internal/chart/annotations` · Shared Trenchcoat code | 6.9 KB | – |
 | `internal/chart/motion` · Shared Trenchcoat code | 5.1 KB | – |
 | `internal/chart/brush` · Shared Trenchcoat code | 4.3 KB | – |
+| `internal/chart/period` · Shared Trenchcoat code | 4.3 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
 | `internal/chart/svg-export` · Shared Trenchcoat code | 3.1 KB | – |
 | `internal/chart/format` · Shared Trenchcoat code | 2.4 KB | – |
 | `internal/chart/scale` · Shared Trenchcoat code | 2.2 KB | – |
 | `internal/chart/motion-controller` · Shared Trenchcoat code | 1.9 KB | – |
 | `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
+| `internal/chart/table` · Shared Trenchcoat code | 1.6 KB | – |
+| `internal/chart/png-export` · Shared Trenchcoat code | 1.6 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
+| `internal/chart/text` · Shared Trenchcoat code | 1.1 KB | – |
 | `internal/chart/axis` · Shared Trenchcoat code | 1.0 KB | – |
-| `internal/chart/text` · Shared Trenchcoat code | 0.8 KB | – |
 | `internal/chart/accessor` · Shared Trenchcoat code | 0.8 KB | – |
+| `internal/chart/reference` · Shared Trenchcoat code | 0.8 KB | – |
 | `internal/csv` · Shared Trenchcoat code | 0.7 KB | – |
+| `internal/chart/candles` · Shared Trenchcoat code | 0.6 KB | – |
 | `internal/chart/highlight` · Shared Trenchcoat code | 0.6 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/chart/parse` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **84.0 KB** | **29.3 KB** |
-| With Lit – the first component on a page | 100.1 KB | 34.7 KB |
+| **Added to a page that already has Lit** | **102.4 KB** | **35.1 KB** |
+| With Lit – the first component on a page | 118.3 KB | 40.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -538,13 +565,13 @@ No slots: everything it shows comes from its properties.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.3 ms** | the gallery demo's data, 128 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of data replaced |
-| First on the page | 9.4 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.9 ms | data: first render, 220 nodes; update 0.5 ms |
-| 1,000 items | 4.0 ms | data: first render, 220 nodes; update 2.1 ms |
+| First render | **2.3 ms** | the gallery demo's data, 132 DOM nodes – to layout, median of 7 |
+| Typical update | **0.9 ms** | one item of data replaced |
+| First on the page | 24 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.3 ms | data: first render, 224 nodes; update 1.1 ms |
+| 1,000 items | 6.5 ms | data: first render, 224 nodes; update 3.6 ms |
 
-1,000 items of data: 4.0 ms, 220 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of data: 6.5 ms, 224 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -552,7 +579,8 @@ No slots: everything it shows comes from its properties.
 
 - At rest with the demo's data: **56 frames/s** on screen, **nothing** scrolled away, **nothing** under reduced motion (measured).
 - Animation frames: `requestAnimationFrame` (internal/chart/motion – subscribeTick), `requestAnimationFrame` (internal/chart/motion – loop), `requestAnimationFrame, cancelled` (internal/popover – PopoverController).
-- Timers: `setTimeout` (internal/popover – PopoverController), `setTimeout` (internal/csv – saveText).
+- Timers: `setTimeout` (internal/popover – PopoverController), `setTimeout` (internal/chart/png-export – saveBlob), `setTimeout` (internal/csv – saveText).
+- 1 infinite CSS animation.
 - Stops or pauses off screen and under reduced motion.
 - Observers: `ResizeObserver` (internal/chart/element – TcChartElement), `IntersectionObserver` (internal/chart/element – TcChartElement), `MutationObserver` (internal/base – TcElement), `MutationObserver` (internal/controllers – AriaForwardController), `ResizeObserver` (internal/popover – PopoverController).
 - Listens on the page: `document pointerdown` (internal/chart/element – TcChartElement).

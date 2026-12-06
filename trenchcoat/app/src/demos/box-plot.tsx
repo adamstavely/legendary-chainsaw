@@ -3,7 +3,7 @@ import type * as UI from "../../../src/elements/react";
 import { caption, textButton } from "../demo-kit";
 
 /* A research institute's core facilities: how many days each lab's assays took to turn round this quarter and last
-   (“Show last quarter” glides the boxes to the other quarter), as boxes and as violins. */
+   (“Show last quarter” glides the boxes to the other quarter), as boxes, as violins and as a raincloud of every assay. */
 
 const LABS = ["Genomics", "Imaging", "Proteomics", "Metabolomics", "Flow cytometry"];
 // Centre and spread of each lab's turnaround, per quarter
@@ -57,6 +57,7 @@ export default function Demo({ ui }: { ui: typeof UI }) {
         <BoxPlot title="Assay turnaround" description={`${when}, days by lab`} unit=" d" data={QUARTERS[q]} />
         <BoxPlot title="Assay turnaround" description={`${when}, as violins`} unit=" d" variant="both" data={QUARTERS[q]} />
       </div>
+      <BoxPlot title="Assay turnaround" description={`${when}, every assay as a raincloud`} unit=" d" variant="raincloud" data={QUARTERS[q]} />
       <div style={{ ...caption, textAlign: "center" }}>
         Point at a lab, or Tab in and use the arrows.{" "}
         <button type="button" style={textButton} onClick={() => setQ(1 - q)}>

@@ -7,6 +7,7 @@ import { AXIS_FONT, categoricalInk, emphasisInk, TcChartElement, type ChartFrame
 import { makeTickFormatter } from "./internal/chart/format";
 import { roundRectPath } from "./internal/chart/geometry";
 import { referenceLabels, referenceLines, type ReferenceLine } from "./internal/chart/reference";
+import { annotationItems, annotationList, annotationsBehind, annotationsOver, annotationWords, bandAxis, hatchId, hatchPattern, noAnnotations, noteText, resolveAnnotations, trendLine, type ChartAnnotation, type ChartTrend } from "./internal/chart/annotations";
 import { resolveHighlight } from "./internal/chart/highlight";
 import { extent, fitDomain, scaleBand, scaleLinear } from "./internal/chart/scale";
 import { prepSeries, type SeriesModel } from "./internal/chart/series";
@@ -28,6 +29,8 @@ import type { Accessor, Row, TooltipData } from "./internal/chart/types";
  *     across the bar where it was lower – and the change in the tooltip
  *   · `live`: the last bar is still filling – today's usage – so it breathes, its value reads "so far", and as the page
  *     raises it the bar grows into its new height
+ *   · `annotations` (upright bars): shaded periods, events and where a forecast starts – bars from there are paler and
+ *     hatched; `trend` draws a least-squares line, `shade-weekends` shades date categories on a weekend
  *   · `sync` (on every chart): charts with the same name follow each other's pointer, matched by category
  *   · one tab stop: arrows move bar to bar, each read with its category, series and value
  * One white card, the header its first row.
@@ -85,6 +88,12 @@ export class TcBarChart<T = Row> extends TcChartElement<Seg, T> {
   @property({ type: Boolean }) accessor live = false;
   /** The words after a live value (default "so far") */
   @property({ attribute: "live-label" }) accessor liveLabel = "so far";
+  /** Notes on the categories, upright bars only: shaded periods ({ kind: "period", from, to, label }), events ({ kind: "event", at, label }) and where a forecast starts ({ kind: "forecast", from }) – paler, hatched bars from there */
+  @property({ attribute: false }) accessor annotations: ChartAnnotation[] = [];
+  /** A least-squares trend line through the bars (the emphasised series'), upright bars only: true or "linear" */
+  @property({ converter: (v: string | null): ChartTrend => (v === null || v === "false" ? false : v === "linear" ? "linear" : true) }) accessor trend: ChartTrend = false;
+  /** Shades categories that are dates on a Saturday or Sunday */
+  @property({ type: Boolean, attribute: "shade-weekends" }) accessor shadeWeekends = false;
 
   protected override get kind() {
     return this.pop ? "Lollipop chart" : "Bar chart";
@@ -95,7 +104,11 @@ export class TcBarChart<T = Row> extends TcChartElement<Seg, T> {
   protected override sums = true;
   protected override defaultDuration = 750;
   protected override stagger = 60;
-  protected override modelKeys = ["x", "y", "series", "mark", "referenceLines", "layout", "orientation", "sort", "yDomain", "compare", "compareLabel", "live", "liveLabel"];
+  protected override modelKeys = ["x", "y", "series", "mark", "referenceLines", "layout", "orientation", "sort", "yDomain", "compare", "compareLabel", "live", "liveLabel", "annotations", "trend", "shadeWeekends"];
+  private ann = noAnnotations;
+  private annItems: string[] = [];
+  private trendFit: ReturnType<typeof trendLine> = null;
+  private hatch = hatchId();
 
   private sm: SeriesModel<T> = { type: "band", keys: [], xnum: [], labels: [], series: [], values: [], rows: [] };
   private segs: Seg[] = [];
@@ -206,6 +219,14 @@ export class TcBarChart<T = Row> extends TcChartElement<Seg, T> {
         ? new Set(thinLabels(segs.map((sg) => band(model.keys[sg.k]) + band.bandwidth / 2), segs.map((sg) => this.valueText(sg, f)), AXIS_FONT, 4, 500, new Set(segs.flatMap((sg, j) => (sg.hi ? [j] : [])))))
         : null;
     this.geo = { left, top, bottom, x0, x1, catW, r, ticks, tickFmt, band, inner, v, shown, showValues };
+    // Annotations sit along the categories of upright bars
+    const centers = model.keys.map((key) => band(key) + band.bandwidth / 2);
+    const axis = bandAxis(model.keys, model.labels, centers, band.step / 2);
+    const ann = horizontal ? noAnnotations : resolveAnnotations(this.annotations, axis, { labels: model.labels, x0, x1, weekends: this.shadeWeekends });
+    this.ann = ann;
+    const hs = single ? 0 : ([...(hi ?? [])][0] ?? 0);
+    this.trendFit = this.trend && !horizontal && layout !== "percent" ? trendLine(axis.nums, centers, model.values[hs] ?? [], v, f.fv) : null;
+    this.annItems = horizontal ? [] : annotationItems(ann, layout === "percent" ? [] : this.referenceLines, this.trendFit, f.fv);
 
     const base = v(Math.max(dom[0], Math.min(0, dom[1])));
     const marks = segs.map((sg) => {
@@ -226,9 +247,10 @@ export class TcBarChart<T = Row> extends TcChartElement<Seg, T> {
       label: sg.cat,
       series: nS > 1 ? sg.series : undefined,
       value: sg.value,
-      formatted: `${f.fv(sg.value)}${sg.live ? ` ${this.liveLabel}` : ""}${layout === "percent" ? ` (${f.pct(sg.v1 - sg.v0)})` : ""}${sg.prev !== undefined ? `, ${this.compareLabel.toLowerCase()} ${f.fv(sg.prev)}${this.change(sg, f, ", ")}` : ""}`,
+      formatted: `${f.fv(sg.value)}${sg.live ? ` ${this.liveLabel}` : ""}${layout === "percent" ? ` (${f.pct(sg.v1 - sg.v0)})` : ""}${sg.prev !== undefined ? `, ${this.compareLabel.toLowerCase()} ${f.fv(sg.prev)}${this.change(sg, f, ", ")}` : ""}${noteText(ann, sg.k)}`,
     }));
-    const summary = single ? model.labels.map((l, k) => `${l} ${f.fv(model.values[0][k])}${this.live && k === lastK && !this.sort ? ` ${this.liveLabel}` : ""}`).join(", ") : `${model.keys.length} categories, ${nS} series: ${model.series.join(", ")}`;
+    const notes = this.annItems.length;
+    const summary = (single ? model.labels.map((l, k) => `${l} ${f.fv(model.values[0][k])}${this.live && k === lastK && !this.sort ? ` ${this.liveLabel}` : ""}`).join(", ") : `${model.keys.length} categories, ${nS} series: ${model.series.join(", ")}`) + (notes ? `; ${notes} annotation${notes > 1 ? "s" : ""}` : "");
     return { marks, events, summary };
   }
 
@@ -270,13 +292,22 @@ export class TcBarChart<T = Row> extends TcChartElement<Seg, T> {
 
   protected override headerLegend() {
     const model = this.sm;
-    if (model.series.length < 2) return nothing;
+    const many = model.series.length > 1;
+    if (!many && !this.trendFit) return nothing;
     return html`<ul class="tc-chart__legend" aria-label="Series">
-      ${model.series.map((s, si) => {
-        const ink = this.segs.find((o) => o.s === si)?.ink ?? categoricalInk(si);
-        return html`<li class="tc-chart__key"><span class="tc-chart__swatch" aria-hidden="true" style=${`background: ${ink}`}></span>${s}</li>`;
-      })}
+      ${many
+        ? model.series.map((s, si) => {
+            const ink = this.segs.find((o) => o.s === si)?.ink ?? categoricalInk(si);
+            return html`<li class="tc-chart__key"><span class="tc-chart__swatch" aria-hidden="true" style=${`background: ${ink}`}></span>${s}</li>`;
+          })
+        : nothing}
+      ${this.trendFit ? html`<li class="tc-chart__key"><span class="tc-chart__swatch" data-trend aria-hidden="true"></span>${annotationWords.trend}</li>` : nothing}
     </ul>`;
+  }
+
+  /** The annotations, listed for screen readers after the chart */
+  protected override overlay() {
+    return annotationList(this.annItems);
   }
 
   protected override draw(f: ChartFrame) {
@@ -290,7 +321,10 @@ export class TcBarChart<T = Row> extends TcChartElement<Seg, T> {
     const index = new Map(this.segs.map((sg, i) => [sg.key, i]));
     const m = this.motion;
     const refs = layout === "percent" ? [] : this.referenceLines;
+    const ann = this.ann;
     return svg`
+      ${ann.forecast ? svg`<defs>${hatchPattern(this.hatch)}</defs>` : nothing}
+      ${annotationsBehind(ann, top, H - bottom)}
       ${horizontal ? gridX({ ticks, x: v, y0: top, y1: H - bottom, fmt: tickFmt, locale: f.locale }) : gridY({ ticks, y: v, x0: left, x1: W, fmt: tickFmt, locale: f.locale })}
       ${horizontal ? referenceLines(refs, v, top - (refs.some((r) => r.label) ? 14 : 0), H - bottom, { horizontal, part: "ui-brc__ref" }) : referenceLines(refs, v, x0, x1, { part: "ui-brc__ref" })}
       ${m.items.map((it) => {
@@ -337,6 +371,8 @@ export class TcBarChart<T = Row> extends TcChartElement<Seg, T> {
         }
         const focus = this.active === i && this.via === "keyboard";
         const h = this.hover(i);
+        // From where a forecast starts: paler bars, hatched (or dashed stems) – not told by colour alone
+        const ahead = !!ann.ahead[sg.k];
         return svg`<g class="tc-chart__mark" opacity=${it.exiting ? 0.4 : this.dim(i)} @pointerenter=${h.enter} @click=${h.click}>
           ${layout === "grouped" || nS === 1
             ? horizontal
@@ -345,9 +381,9 @@ export class TcBarChart<T = Row> extends TcChartElement<Seg, T> {
             : nothing}
           ${ghost}
           ${pop
-            ? svg`<line class="ui-brc__stem" x1=${horizontal ? a : mid} x2=${dx} y1=${horizontal ? mid : a} y2=${dy} style=${`stroke: ${sg.ink}`}></line>
-                <circle class="ui-brc__dot" ?data-live=${!!sg.live} cx=${dx} cy=${dy} r=${rad} style=${`fill: ${nS === 1 && !sg.hi ? "var(--tc-plot-line-rest)" : sg.ink}`}></circle>`
-            : svg`<path class="ui-brc__bar" d=${d} style=${`fill: ${sg.ink}`} ?data-stacked=${layout !== "grouped" && nS > 1} ?data-live=${!!sg.live}></path>`}
+            ? svg`<line class="ui-brc__stem" ?data-ahead=${ahead} x1=${horizontal ? a : mid} x2=${dx} y1=${horizontal ? mid : a} y2=${dy} style=${`stroke: ${sg.ink}`}></line>
+                <circle class="ui-brc__dot" ?data-ahead=${ahead} ?data-live=${!!sg.live} cx=${dx} cy=${dy} r=${rad} style=${`fill: ${nS === 1 && !sg.hi ? "var(--tc-plot-line-rest)" : sg.ink}`}></circle>`
+            : svg`<path class="ui-brc__bar" d=${d} style=${`fill: ${sg.ink}`} ?data-ahead=${ahead} ?data-stacked=${layout !== "grouped" && nS > 1} ?data-live=${!!sg.live}></path>${ahead ? svg`<path d=${d} fill=${`url(#${this.hatch})`} pointer-events="none"></path>` : nothing}`}
           ${over}
           ${focus
             ? pop
@@ -363,6 +399,8 @@ export class TcBarChart<T = Row> extends TcChartElement<Seg, T> {
             return txt(catW, band(key) + band.bandwidth / 2, truncate(model.labels[k], catW - 4, AXIS_FONT, strong ? 700 : 500), { anchor: "end", strong });
           })}</g>`
         : axisXBand({ labels: model.labels, centers: model.keys.map((key) => band(key) + band.bandwidth / 2), y: H - bottom + 13, strong: nS === 1 ? this.hiSet : undefined })}
+      ${this.trendFit?.mark ?? nothing}
+      ${annotationsOver(ann, top, H - bottom)}
       ${referenceLabels(refs, v, horizontal ? 0 : x1, { horizontal })}`;
   }
 
@@ -379,6 +417,9 @@ export class TcBarChart<T = Row> extends TcChartElement<Seg, T> {
 /* Today's bar is still filling: it breathes */
 .ui-brc__bar[data-live], .ui-brc__dot[data-live] { animation: tc-brc-live var(--tc-duration-shimmer) var(--tc-ease-standard) infinite; }
 @keyframes tc-brc-live { 50% { opacity: 0.62; } }
+/* A forecast: paler, hatched bars; dashed stems */
+.ui-brc__bar[data-ahead], .ui-brc__dot[data-ahead] { fill-opacity: 0.45; }
+.ui-brc__stem[data-ahead] { stroke-dasharray: 3 2; }
 @media (prefers-reduced-motion: reduce) {
   .ui-brc__bar[data-live], .ui-brc__dot[data-live] { animation: none; opacity: 0.8; }
 }

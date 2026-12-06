@@ -40,10 +40,10 @@
         "confidence": {
           "type": "string"
         },
-        "claim": {
+        "method": {
           "type": "string"
         },
-        "method": {
+        "claim": {
           "type": "string"
         },
         "stakes": {

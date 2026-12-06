@@ -9,7 +9,7 @@
 Values over time as lines – one emphasised against quiet others or each in its own ink – with names at their ends, reference lines and the nearest point read across every series
 
 - **Element:** `<tc-line-chart>`
-- **Size:** 34.7 KB gzip · 98.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 42.0 KB gzip · 122.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -65,6 +65,23 @@ week against last week" on a dashboard card.
 show the same day at once, each with its own tooltip, matched by x. A chart a person is moving through with the
 keyboard keeps its own place. It works on every chart.
 
+`annotations` marks the x axis – shared with Bar and Candlestick Charts. `{ kind: "period", from, to, label }` shades a
+stretch; `{ kind: "event", at, label }` draws a line with a small labelled flag at the top (flags that would collide
+step down a row); `{ kind: "forecast", from }` draws the lines (and areas) after it again, paler and dashed. x values are
+written as the data writes them ("2026-03-09", a number or a category). `trend` (or `trend="linear"`) draws a
+least-squares line through the emphasised series, named Trend in the legend; `shade-weekends` shades Saturdays and
+Sundays on a daily date axis; `baseline-split` colours the emphasised line (or area) one way above a value and another
+below it, the legend saying which is which ("Above 55", "Below 55"). `referenceLines` stay as they were. None of them is
+for stacked areas.
+
+`live` streams: new points – from `push(point)` or a growing `data` – glide in from the right as the rest slide left,
+the y axis eases to fit, and a Live badge (`live-label`) sits in the header. `window` keeps only the last stretch of x
+in view (ms on a date axis, `window="60000"` for a minute; units on a number axis; points on categories). The pointer on
+the plot, or focus anywhere in the chart, pauses it – the badge says Paused and the drawing holds still while points
+keep arriving – and it catches up when they leave. The status region reads the newest point at most once every
+`announce-every` seconds (10 by default). With reduced motion (or `still`) points jump instead of gliding. With `sync`,
+a chart that's following another keeps its point as the window slides.
+
 ### When to use
 
 - A trend over time, with one series to watch against others.
@@ -82,7 +99,7 @@ keyboard keeps its own place. It works on every chart.
 
 *Turn on “Show anatomy” on the example to see each part numbered on the live component.*
 
-1. **Header** `.tc-head` – the icon, heading, description and the ⋮ Chart options menu (View table, Download as CSV, Download as SVG)
+1. **Header** `.tc-head` – the icon, heading, description and the ⋮ Chart options menu (View table, Download as CSV, Download as SVG, Download as PNG) and, given `periodOptions`, the period button beside it ("Last 30 days ▾")
 2. **Line** `.tc-xy__line` – one per series; the emphasised one thicker, in the accent
 3. **Area** `.tc-xy__area` – a filled series (`fill="area"` or a stack), with its edge `.tc-xy__edge`
 4. **Dot** `.tc-xy__dot` – the points, when there are few
@@ -243,6 +260,9 @@ export class LineChartExample {
 | `labels` | – | `Partial<ChartLabels>` | `{}` | The words it shows and says, merged over defaultChartLabels |
 | `sync` | `sync` | `string \| undefined` | `undefined` | A group name: charts with the same one follow each other's pointer – pointing at a day in one shows that day, with its tooltip, in the others (matched by x) |
 | `overallTotal` | `overall-total` | `ChartTotal` | `"auto"` | The overall total above the plot and as the table's last row: "auto" shows it where the values add up (amounts such as counts or spend, not percentages, prices or scores), "on" always, "off" never |
+| `periodOptions` | – | `readonly ChartPeriod[]` | `[]` | Periods the chart can show – a menu button at the right of the header ("Last 30 days ▾"); picking one fires tc-period-change |
+| `currentPeriod` | `current-period` | `string \| undefined` | `undefined` | The id of the period showing, of `periodOptions` (the first when unset). Changed by the period menu unless a tc-period-change listener calls preventDefault() |
+| `pngScale` | `png-scale` | `number` | `2` | Device pixels per CSS pixel in Download as PNG and toPng() |
 
 #### Events
 
@@ -252,7 +272,8 @@ export class LineChartExample {
 | `tc-mark-hover` | – | No | The pointer or keyboard moved to an x, or off the chart ({ event }: ChartMarkHover) |
 | `tc-mark-click` | – | No | An x was clicked, or picked with Enter or Space ({ event }: ChartMarkClick) |
 | `tc-brush` | – | No | A range of x was picked by dragging or Shift+arrows and Enter, or cleared ({ range }: ChartBrushChange) |
-| `tc-export` | – | Yes | Download CSV (table view) or Download SVG (chart view) was pressed ({ format, content, filename }: ChartExport); cancelable – without a listener preventing it, the file downloads |
+| `tc-export` | – | Yes | Download as CSV, SVG or PNG was picked in the ⋮ menu ({ format, content, filename }: ChartExport – `content` is text for CSV and SVG, a Blob for PNG); cancelable – without a listener preventing it, the file downloads |
+| `tc-period-change` | – | Yes | A period was picked in the header's period menu ({ period }: ChartPeriodChange); cancelable – prevented, `currentPeriod` stays as it was. Swap `data` for the new period |
 
 #### Methods
 
@@ -262,6 +283,7 @@ export class LineChartExample {
 | `linkActive(key: string \| null)` | `void` | Shows the mark with this event key (or none) as active, as an echo of another chart – drawn, but with no tooltip, announcement or event – for charts that move together (tc-small-multiples). A mark the chart's own pointer or keyboard is on wins |
 | `toCsv()` | `void` | The table's numbers as CSV text – what Download CSV saves |
 | `toSvg()` | `void` | The drawing as SVG text, styles inlined, with the heading, total and legend above it – what Download SVG saves. Empty until the chart has drawn |
+| `toPng()` | `Promise<Blob>` | The drawing as a PNG picture at `pngScale` – what Download as PNG saves. Rejects (a ChartPngError) until the chart has drawn, or when the browser can't draw it |
 
 ## Frameworks
 
@@ -286,8 +308,9 @@ export class LineChartExample {
 | `highlight` | `el.highlight = …;` | `<… highlight={…} />` | `<tc-line-chart :highlight="…">` | `<tc-line-chart [highlight]="…">` | `<tc-line-chart {highlight}>` |
 | `format` | `el.format = …;` | `<… format={…} />` | `<tc-line-chart :format="…">` | `<tc-line-chart [format]="…">` | `<tc-line-chart {format}>` |
 | `labels` | `el.labels = …;` | `<… labels={…} />` | `<tc-line-chart :labels="…">` | `<tc-line-chart [labels]="…">` | `<tc-line-chart {labels}>` |
+| `periodOptions` | `el.periodOptions = …;` | `<… periodOptions={…} />` | `<tc-line-chart :periodOptions="…">` | `<tc-line-chart [periodOptions]="…">` | `<tc-line-chart {periodOptions}>` |
 
-*Also attributes: `fill`, `stack`, `offset`, `reorder`, `heading`, `description`, `alt-text`, `unit` and 11 more – see the API table.*
+*Also attributes: `fill`, `stack`, `offset`, `reorder`, `heading`, `description`, `alt-text`, `unit` and 13 more – see the API table.*
 
 ### Events
 
@@ -298,12 +321,13 @@ export class LineChartExample {
 | `tc-mark-click` | No | `el.addEventListener("tc-mark-click", (e) => …)` | `onMarkClick={…}` | `@tc-mark-click="…"` | `(tc-mark-click)="…($event)"` | `el.addEventListener("tc-mark-click", …)` |
 | `tc-brush` | No | `el.addEventListener("tc-brush", (e) => …)` | `onBrush={…}` | `@tc-brush="…"` | `(tc-brush)="…($event)"` | `el.addEventListener("tc-brush", …)` |
 | `tc-export` | Yes | `el.addEventListener("tc-export", (e) => …)` | `onTcExport={…}` | `@tc-export="…"` | `(tc-export)="…($event)"` | `el.addEventListener("tc-export", …)` |
+| `tc-period-change` | Yes | `el.addEventListener("tc-period-change", (e) => …)` | `ref.current.addEventListener("tc-period-change", …)` | `@tc-period-change="…"` | `(tc-period-change)="…($event)"` | `el.addEventListener("tc-period-change", …)` |
 
 *React: events without a prop are listened to on the element through a ref.*
 
 ### Controlled
 
-The element changes `view` itself unless a listener calls `preventDefault()` on `tc-view-change` – then the app decides and sets it. In React, the wrapper does that for you when you pass the value.
+The element changes `view` and `currentPeriod` itself unless a listener calls `preventDefault()` on `tc-view-change` or `tc-period-change` – then the app decides and sets it. In React, the wrapper does that for you when you pass the value.
 
 #### HTML
 
@@ -430,7 +454,7 @@ No slots: everything it shows comes from its properties.
 | `onMarkClick` | `(event: ChartEvent) => void` | A mark was clicked, or picked with Enter or Space |
 | `onBrush` | `(range: XRange \| null) => void` | A range of x was picked (with `brush`), or cleared (null) |
 
-*Renamed or hidden on the wrapper: `heading`, `view`, `children`*
+*Renamed or hidden on the wrapper: `heading`, `view`, `currentPeriod`, `children`*
 
 ## Accessibility
 
@@ -451,11 +475,23 @@ No slots: everything it shows comes from its properties.
 - A table of every value is always there for screen readers; View table in the ⋮ menu shows it to everyone.
 - Moving with the arrows announces the point with its value and position ("Imaging: 96, 2 of 6").
 - The drawing itself is hidden; nothing is said by colour alone.
+- Annotations, reference lines, the trend and a baseline split are listed after the chart ("Launch: 3/9",
+  "Forecast: 3/12 – 3/15", "Goal: 60"), counted in the summary, and read with each point they touch – "3/9: 57 ·
+  Launch, 8 of 14" – in the table too.
+- A live chart reads its newest point in the status region at most once every `announce-every` seconds; while you're on
+  it with the keyboard it's paused and reads only where you are.
 - `altText` (`alt-text`) – your own sentence for the point the chart makes ("Genomics processed nearly twice as many
   samples as Imaging"). It's read with the chart, before the summary made from the data, and goes into the SVG file's
   description. Write it when the chart has a takeaway; the numbers are already read.
 - The ⋮ Chart options button is a menu button: Enter, Space or ↓ opens it on its first item, ↑ on its last; the arrows
-  move through View table, Download as CSV and Download as SVG; Escape closes it and focus goes back to the button.
+  move through View table, Download as CSV, Download as SVG and Download as PNG; Escape closes it and focus goes back to the button.
+- Download as PNG draws the same file as Download as SVG onto a picture at `pngScale` (2×) on the card's own
+  background, light or dark. While it's drawn the item says "Making the PNG…"; if the browser can't make it the menu
+  stays open, the item says "Couldn't make the PNG – try again" (announced too), and picking it again retries.
+  `tc-export` carries the PNG as a Blob (`format: "png"`); `toPng()` gives you one.
+- The period button is a menu button like ⋮, named "Period: Last 30 days": Enter, Space or a click opens it on the
+  period showing (checked ✓), ↓ on the first, ↑ on the last; the arrows, Home and End move; Escape closes it back to the
+  button.
 
 ### Every component
 
@@ -483,12 +519,13 @@ No slots: everything it shows comes from its properties.
 | color-mix() | 111 | 113 | 16.2 | 16.2 | internal/chart/element, tokens.css | Tints and washes mixed from the tokens. |
 | Container size queries | 105 | 110 | 16 | 16 | internal/chart/element | Components adapt to the width they're given, not the window's. |
 | inert | 102 | 112 | 15.5 | 15.5 | internal/popover | Closed and leaving parts are out of the tab order and hidden from screen readers. |
-| :focus-visible | 86 | 85 | 15.4 | 15.4 | internal/chart/element, internal/kit | Focus rings for keyboard users. |
-| :has() | 105 | 121 | 15.4 | 15.4 | internal/chart/element | Layout and state that depend on what's inside a part (an icon present, a focused field). |
-| Array.prototype.at() | 92 | 90 | 15.4 | 15.4 | internal/chart/element | – |
+| :focus-visible | 86 | 85 | 15.4 | 15.4 | internal/chart/element, internal/chart/period, internal/kit | Focus rings for keyboard users. |
+| :has() | 105 | 121 | 15.4 | 15.4 | internal/chart/element, internal/chart/period | Layout and state that depend on what's inside a part (an icon present, a focused field). |
+| Array.prototype.at() | 92 | 90 | 15.4 | 15.4 | internal/chart/element, internal/chart/period | – |
 | Object.hasOwn() | 93 | 92 | 15.4 | 15.4 | internal/chart/accessor | – |
 | inset | 87 | 66 | 14.1 | 14.1 | internal/popover | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| translate, scale and rotate properties | 104 | 72 | 14.1 | 14.1 | internal/chart/element, internal/chart/png-export | – |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/chart/xy, internal/base, internal/chart/annotations, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | internal/chart/element, internal/popover | – |
 | IntersectionObserver | 51 (Edge 15) | 55 | 12.1 | 12.2 | internal/chart/element | – |
 
@@ -501,7 +538,7 @@ No slots: everything it shows comes from its properties.
 | scrollbar-width | 121 | 64 | 18.2 | 18.2 | internal/chart/element | Scrollbars keep the browser's default width. |
 | Popover API | 114 | 125 | 17 | 18.3 | internal/popover | Lists open fixed to the window instead of in the top layer, so a clipping ancestor or a modal can cover them. |
 | adoptedStyleSheets | 73 (Edge 79) | 101 | 16.4 | 16.4 | internal/styles | Each element type's CSS goes into one &lt;style> element in &lt;head> instead – it looks and works the same. |
-| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | internal/chart/element, internal/card-head, internal/kit, internal/popover, internal/chart/brush, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
+| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | internal/chart/element, internal/card-head, internal/kit, internal/popover, internal/chart/brush, internal/chart/annotations, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
 
 ## Performance
 
@@ -513,11 +550,13 @@ No slots: everything it shows comes from its properties.
 | --- | --- | --- |
 | **This component alone** | 4.3 KB | 2.1 KB |
 | Lit · the library every element is built on, the parts it uses | 15.5 KB | – |
-| `internal/chart/element` · Shared Trenchcoat code | 26.2 KB | – |
-| `internal/chart/xy` · Shared Trenchcoat code | 18.7 KB | – |
+| `internal/chart/element` · Shared Trenchcoat code | 28.1 KB | – |
+| `internal/chart/xy` · Shared Trenchcoat code | 25.0 KB | – |
 | `internal/popover` · Shared Trenchcoat code | 9.2 KB | – |
+| `internal/chart/annotations` · Shared Trenchcoat code | 7.6 KB | – |
 | `internal/chart/motion` · Shared Trenchcoat code | 5.1 KB | – |
 | `internal/chart/brush` · Shared Trenchcoat code | 4.3 KB | – |
+| `internal/chart/period` · Shared Trenchcoat code | 4.3 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
 | `internal/chart/svg-export` · Shared Trenchcoat code | 3.1 KB | – |
 | `internal/chart/series` · Shared Trenchcoat code | 2.5 KB | – |
@@ -526,10 +565,13 @@ No slots: everything it shows comes from its properties.
 | `internal/chart/motion-controller` · Shared Trenchcoat code | 1.9 KB | – |
 | `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/chart/text` · Shared Trenchcoat code | 1.6 KB | – |
+| `internal/chart/table` · Shared Trenchcoat code | 1.6 KB | – |
+| `internal/chart/png-export` · Shared Trenchcoat code | 1.6 KB | – |
 | `internal/chart/axis` · Shared Trenchcoat code | 1.4 KB | – |
 | `internal/chart/geometry` · Shared Trenchcoat code | 1.4 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/chart/stack` · Shared Trenchcoat code | 1.3 KB | – |
+| `internal/chart/live` · Shared Trenchcoat code | 0.9 KB | – |
 | `internal/chart/accessor` · Shared Trenchcoat code | 0.9 KB | – |
 | `internal/chart/reference` · Shared Trenchcoat code | 0.8 KB | – |
 | `internal/chart/parse` · Shared Trenchcoat code | 0.7 KB | – |
@@ -539,8 +581,8 @@ No slots: everything it shows comes from its properties.
 | `internal/chart/lazy` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **98.0 KB** | **34.7 KB** |
-| With Lit – the first component on a page | 114.0 KB | 40.1 KB |
+| **Added to a page that already has Lit** | **122.2 KB** | **42.3 KB** |
+| With Lit – the first component on a page | 138.0 KB | 47.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -548,11 +590,11 @@ No slots: everything it shows comes from its properties.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.9 ms** | the gallery demo's data, 55 DOM nodes – to layout, median of 7 |
+| First render | **2.0 ms** | the gallery demo's data, 59 DOM nodes – to layout, median of 7 |
 | Typical update | **0.8 ms** | one item of data replaced |
-| First on the page | 20 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.9 ms | data: first render, 55 nodes; update 0.4 ms |
-| 1,000 items | 3.5 ms | data: first render, 55 nodes; update 1.4 ms |
+| First on the page | 21 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.3 ms | data: first render, 59 nodes; update 0.6 ms |
+| 1,000 items | 4.5 ms | data: first render, 59 nodes; update 1.6 ms |
 
 What it renders doesn't grow with data (tested to 1,000 items).
 
@@ -562,7 +604,8 @@ What it renders doesn't grow with data (tested to 1,000 items).
 
 - At rest with the demo's data: **59 frames/s** on screen, **nothing** scrolled away, **nothing** under reduced motion (measured).
 - Animation frames: `requestAnimationFrame` (internal/chart/motion – subscribeTick), `requestAnimationFrame` (internal/chart/motion – loop), `requestAnimationFrame, cancelled` (internal/popover – PopoverController).
-- Timers: `setTimeout` (internal/popover – PopoverController), `setTimeout` (internal/csv – saveText).
+- Timers: `setTimeout` (internal/popover – PopoverController), `setTimeout` (internal/chart/png-export – saveBlob), `setTimeout` (internal/csv – saveText), `setTimeout` (internal/chart/live – LiveVoice).
+- 1 infinite CSS animation.
 - Stops or pauses off screen and under reduced motion.
 - Observers: `ResizeObserver` (internal/chart/element – TcChartElement), `IntersectionObserver` (internal/chart/element – TcChartElement), `MutationObserver` (internal/base – TcElement), `MutationObserver` (internal/controllers – AriaForwardController), `ResizeObserver` (internal/popover – PopoverController).
 - Listens on the page: `document pointerdown` (internal/chart/element – TcChartElement).
@@ -572,9 +615,16 @@ What it renders doesn't grow with data (tested to 1,000 items).
 
 ## Content
 
+- Periods: give `periodOptions` (`[{ id: "30d", label: "Last 30 days" }, …]`) and the chart shows a period button at
+  the right of the header. Picking one fires a cancelable `tc-period-change` (`{ period }`) – swap `data` for that
+  period and the marks move to the new values; `currentPeriod` (`current-period`) is the one showing, controllable
+  (React: `period`, `defaultPeriod`, `onPeriodChange`). Keep the labels short and in the same form ("Last 7 days",
+  "Last 30 days").
 - Pass dates as ISO strings ("2026-03") or epoch ms; they're placed in time, not evenly.
 - Name series in a word or two; they're written at the lines' ends.
 - Label reference lines with what they mean ("Target 45 min"), not just the number.
+- Label annotations in a word or two ("Launch", "Outage") – they're written on small flags and read with the points.
+- A live chart needs a `window` once it's been running a while: without one every point stays and they bunch up.
 - Stack only series that add up to something meaningful.
 
 ## Do and don't

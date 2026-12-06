@@ -47,3 +47,18 @@ export function useControlled<T>(value: T | undefined, defaultValue: T, onChange
   );
   return { value: controlled ? value : own, handler, controlled };
 }
+
+/** The props a chart wrapper adds for the header's period switcher (the chart base's `currentPeriod` and tc-period-change) */
+export type ChartPeriodProps = {
+  /** The id of the period showing, of `periodOptions` – controlled when given */
+  period?: string;
+  /** The period on mount when `period` isn't controlled (by default the first of `periodOptions`) */
+  defaultPeriod?: string;
+  /** A period was picked in the header's period menu – swap `data` for it */
+  onPeriodChange?: (period: string) => void;
+};
+/** A chart's period, controlled or not: the raw chart's `currentPeriod` and `onTcPeriodChange` props */
+export function useChartPeriod({ period, defaultPeriod, onPeriodChange }: ChartPeriodProps) {
+  const p = useControlled<string | undefined>(period, defaultPeriod, onPeriodChange as ((next: string | undefined) => void) | undefined);
+  return { currentPeriod: p.value, onTcPeriodChange: (e: CustomEvent<{ period: string }>) => p.handler(e.detail.period, e) };
+}

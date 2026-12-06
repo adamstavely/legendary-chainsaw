@@ -2,7 +2,7 @@ import * as React from "react";
 import { type BubbleGroupsChange } from "../bubble-chart";
 import type { ChartMarkClick, ChartMarkHover, ChartView, ChartViewChange } from "../internal/chart/element";
 import type { ChartEvent } from "../internal/chart/types";
-import { h, useControlled } from "./internal";
+import { h, useChartPeriod, useControlled, type ChartPeriodProps } from "./internal";
 import { RawBubbleChart } from "./raw/bubble-chart";
 
 export type { ChartLabels, ChartMarkClick, ChartMarkHover, ChartView, ChartViewChange } from "../internal/chart/element";
@@ -10,8 +10,8 @@ export type { ChartEvent } from "../internal/chart/types";
 export type { BubbleGroupsChange, BubbleStat, BubbleTrend } from "../bubble-chart";
 
 type RawProps = React.ComponentProps<typeof RawBubbleChart>;
-type Owned = "heading" | "view" | "groups" | "onTcViewChange" | "onTcMarkHover" | "onTcMarkClick" | "onTcGroupsChange" | "children";
-export type BubbleChartProps = Omit<RawProps, Owned> & {
+type Owned = "heading" | "view" | "groups" | "onTcViewChange" | "currentPeriod" | "onTcPeriodChange" | "onTcMarkHover" | "onTcMarkClick" | "onTcGroupsChange" | "children";
+export type BubbleChartProps = Omit<RawProps, Owned> & ChartPeriodProps & {
   /** The heading, and the chart's name */
   title?: string;
   /** The chart or the table – controlled when given */
@@ -32,8 +32,9 @@ export type BubbleChartProps = Omit<RawProps, Owned> & {
   onGroupsChange?: (groups: string[]) => void;
 };
 
-export function BubbleChart({ title, view, defaultView = "chart", onViewChange, onMarkHover, onMarkClick, groups, defaultGroups, onGroupsChange, ...props }: BubbleChartProps) {
+export function BubbleChart({ title, view, defaultView = "chart", onViewChange, period, defaultPeriod, onPeriodChange, onMarkHover, onMarkClick, groups, defaultGroups, onGroupsChange, ...props }: BubbleChartProps) {
   const v = useControlled<ChartView>(view, defaultView, onViewChange);
+  const p = useChartPeriod({ period, defaultPeriod, onPeriodChange });
   const g = useControlled<string[] | undefined>(groups, defaultGroups, onGroupsChange ? (next) => onGroupsChange(next ?? []) : undefined);
   return h(RawBubbleChart, {
     ...props,
@@ -41,6 +42,8 @@ export function BubbleChart({ title, view, defaultView = "chart", onViewChange, 
     view: v.value,
     groups: g.value,
     onTcViewChange: (e: CustomEvent<ChartViewChange>) => v.handler(e.detail.view, e),
+    currentPeriod: p.currentPeriod,
+    onTcPeriodChange: p.onTcPeriodChange,
     onTcGroupsChange: (e: CustomEvent<BubbleGroupsChange>) => g.handler(e.detail.groups, e),
     onTcMarkHover: onMarkHover ? (e: CustomEvent<ChartMarkHover>) => onMarkHover(e.detail.event) : undefined,
     onTcMarkClick: onMarkClick ? (e: CustomEvent<ChartMarkClick>) => onMarkClick(e.detail.event) : undefined,

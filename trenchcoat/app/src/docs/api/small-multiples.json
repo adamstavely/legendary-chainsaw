@@ -387,7 +387,8 @@
     "why": "Focus rings for keyboard users.",
     "via": [
      "internal/kit",
-     "internal/chart/element"
+     "internal/chart/element",
+     "internal/chart/period"
     ]
    },
    {
@@ -404,7 +405,8 @@
     "progressive": false,
     "why": "Layout and state that depend on what's inside a part (an icon present, a focused field).",
     "via": [
-     "internal/chart/element"
+     "internal/chart/element",
+     "internal/chart/period"
     ]
    },
    {
@@ -519,7 +521,7 @@
   "windowed": false
  },
  "size": {
-  "min": 518403,
-  "gzip": 167602
+  "min": 640070,
+  "gzip": 206082
  }
 }

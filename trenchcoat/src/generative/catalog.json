@@ -436,7 +436,8 @@
       "tc-view-change",
       "tc-mark-hover",
       "tc-mark-click",
-      "tc-export"
+      "tc-export",
+      "tc-period-change"
     ]
   },
   {
@@ -447,7 +448,8 @@
       "tc-view-change",
       "tc-mark-hover",
       "tc-mark-click",
-      "tc-export"
+      "tc-export",
+      "tc-period-change"
     ]
   },
   {
@@ -499,7 +501,8 @@
       "tc-view-change",
       "tc-mark-hover",
       "tc-mark-click",
-      "tc-export"
+      "tc-export",
+      "tc-period-change"
     ]
   },
   {
@@ -554,7 +557,8 @@
       "tc-mark-hover",
       "tc-mark-click",
       "tc-groups-change",
-      "tc-export"
+      "tc-export",
+      "tc-period-change"
     ]
   },
   {
@@ -603,7 +607,8 @@
       "tc-view-change",
       "tc-mark-hover",
       "tc-mark-click",
-      "tc-export"
+      "tc-export",
+      "tc-period-change"
     ]
   },
   {
@@ -614,7 +619,8 @@
       "tc-view-change",
       "tc-mark-hover",
       "tc-mark-click",
-      "tc-export"
+      "tc-export",
+      "tc-period-change"
     ]
   },
   {
@@ -633,7 +639,8 @@
       "tc-mark-click",
       "tc-categories-change",
       "tc-selected-change",
-      "tc-export"
+      "tc-export",
+      "tc-period-change"
     ]
   },
   {
@@ -645,7 +652,8 @@
       "tc-mark-hover",
       "tc-mark-click",
       "tc-brush",
-      "tc-export"
+      "tc-export",
+      "tc-period-change"
     ]
   },
   {
@@ -784,7 +792,21 @@
       "tc-view-change",
       "tc-mark-hover",
       "tc-mark-click",
-      "tc-export"
+      "tc-export",
+      "tc-period-change"
+    ]
+  },
+  {
+    "tag": "tc-choropleth-map",
+    "name": "ChoroplethMap",
+    "description": "Regions shaded in steps by value, with a stepped legend, hatched no-data regions, a ranked list of the highest and",
+    "events": [
+      "tc-region-select",
+      "tc-view-change",
+      "tc-mark-hover",
+      "tc-mark-click",
+      "tc-export",
+      "tc-period-change"
     ]
   },
   {
@@ -842,6 +864,18 @@
     ]
   },
   {
+    "tag": "tc-cohort-chart",
+    "name": "CohortChart",
+    "description": "A retention grid – cohorts by periods since they started, each cell shaded by the share still active, a size-weighted",
+    "events": [
+      "tc-view-change",
+      "tc-mark-hover",
+      "tc-mark-click",
+      "tc-export",
+      "tc-period-change"
+    ]
+  },
+  {
     "tag": "tc-collaboration-stream",
     "name": "CollaborationStream",
     "description": "What agents say to each other in a run: a quiet chat with who-to-whom, files, details and a composer.",
@@ -891,7 +925,8 @@
       "tc-view-change",
       "tc-mark-hover",
       "tc-mark-click",
-      "tc-export"
+      "tc-export",
+      "tc-period-change"
     ]
   },
   {
@@ -1224,7 +1259,8 @@
       "tc-view-change",
       "tc-mark-hover",
       "tc-mark-click",
-      "tc-export"
+      "tc-export",
+      "tc-period-change"
     ]
   },
   {
@@ -1553,6 +1589,18 @@
     ]
   },
   {
+    "tag": "tc-flow-map",
+    "name": "FlowMap",
+    "description": "Curved arrows between places, as wide as their value – flows both ways side by side, a place's flows kept and",
+    "events": [
+      "tc-view-change",
+      "tc-mark-hover",
+      "tc-mark-click",
+      "tc-export",
+      "tc-period-change"
+    ]
+  },
+  {
     "tag": "tc-folder-status",
     "name": "FolderStatus",
     "description": "A folder scene that says where a folder stands – empty, shared, archived or locked.",
@@ -1582,7 +1630,8 @@
       "tc-view-change",
       "tc-mark-hover",
       "tc-mark-click",
-      "tc-export"
+      "tc-export",
+      "tc-period-change"
     ]
   },
   {
@@ -1737,7 +1786,8 @@
       "tc-view-change",
       "tc-mark-hover",
       "tc-mark-click",
-      "tc-export"
+      "tc-export",
+      "tc-period-change"
     ]
   },
   {
@@ -1748,7 +1798,20 @@
       "tc-view-change",
       "tc-mark-hover",
       "tc-mark-click",
-      "tc-export"
+      "tc-export",
+      "tc-period-change"
+    ]
+  },
+  {
+    "tag": "tc-horizon-chart",
+    "name": "HorizonChart",
+    "description": "Many time series in little height – each a row of folded bands, above the baseline in one hue rising from the foot",
+    "events": [
+      "tc-view-change",
+      "tc-mark-hover",
+      "tc-mark-click",
+      "tc-export",
+      "tc-period-change"
     ]
   },
   {
@@ -1967,7 +2030,8 @@
       "tc-mark-hover",
       "tc-mark-click",
       "tc-brush",
-      "tc-export"
+      "tc-export",
+      "tc-period-change"
     ]
   },
   {
@@ -2028,7 +2092,8 @@
       "tc-view-change",
       "tc-mark-hover",
       "tc-mark-click",
-      "tc-export"
+      "tc-export",
+      "tc-period-change"
     ]
   },
   {
@@ -2212,7 +2277,8 @@
       "tc-view-change",
       "tc-mark-hover",
       "tc-mark-click",
-      "tc-export"
+      "tc-export",
+      "tc-period-change"
     ]
   },
   {
@@ -2340,7 +2406,8 @@
       "tc-view-change",
       "tc-mark-hover",
       "tc-mark-click",
-      "tc-export"
+      "tc-export",
+      "tc-period-change"
     ]
   },
   {
@@ -2351,7 +2418,8 @@
       "tc-view-change",
       "tc-mark-hover",
       "tc-mark-click",
-      "tc-export"
+      "tc-export",
+      "tc-period-change"
     ]
   },
   {
@@ -2382,7 +2450,8 @@
       "tc-view-change",
       "tc-mark-hover",
       "tc-mark-click",
-      "tc-export"
+      "tc-export",
+      "tc-period-change"
     ]
   },
   {
@@ -2658,7 +2727,8 @@
       "tc-view-change",
       "tc-mark-hover",
       "tc-mark-click",
-      "tc-export"
+      "tc-export",
+      "tc-period-change"
     ]
   },
   {
@@ -2899,7 +2969,8 @@
       "tc-view-change",
       "tc-mark-hover",
       "tc-mark-click",
-      "tc-export"
+      "tc-export",
+      "tc-period-change"
     ]
   },
   {
@@ -2939,7 +3010,8 @@
       "tc-view-change",
       "tc-mark-hover",
       "tc-mark-click",
-      "tc-export"
+      "tc-export",
+      "tc-period-change"
     ]
   },
   {
@@ -3049,7 +3121,8 @@
       "tc-view-change",
       "tc-mark-hover",
       "tc-mark-click",
-      "tc-export"
+      "tc-export",
+      "tc-period-change"
     ]
   },
   {
@@ -3181,7 +3254,8 @@
       "tc-view-change",
       "tc-mark-hover",
       "tc-mark-click",
-      "tc-export"
+      "tc-export",
+      "tc-period-change"
     ]
   },
   {
@@ -3372,7 +3446,8 @@
       "tc-view-change",
       "tc-mark-hover",
       "tc-mark-click",
-      "tc-export"
+      "tc-export",
+      "tc-period-change"
     ]
   },
   {
@@ -3516,7 +3591,8 @@
       "tc-view-change",
       "tc-mark-hover",
       "tc-mark-click",
-      "tc-export"
+      "tc-export",
+      "tc-period-change"
     ]
   },
   {
@@ -3525,6 +3601,19 @@
     "description": "On or off for things that apply right away – label and second line, at the start or across a settings row.",
     "events": [
       "tc-value-change"
+    ]
+  },
+  {
+    "tag": "tc-symbol-map",
+    "name": "SymbolMap",
+    "description": "Symbols sized by value at places on a map, with shapes and colours by category, a size legend, clusters that part",
+    "events": [
+      "tc-point-select",
+      "tc-view-change",
+      "tc-mark-hover",
+      "tc-mark-click",
+      "tc-export",
+      "tc-period-change"
     ]
   },
   {
@@ -3690,6 +3779,19 @@
     ]
   },
   {
+    "tag": "tc-tile-grid-map",
+    "name": "TileGridMap",
+    "description": "A value per region as equal-size tiles that keep the map's rough shape, shaded on a stepped scale with a legend,",
+    "events": [
+      "tc-region-select",
+      "tc-view-change",
+      "tc-mark-hover",
+      "tc-mark-click",
+      "tc-export",
+      "tc-period-change"
+    ]
+  },
+  {
     "tag": "tc-todo-list",
     "name": "TodoList",
     "description": "A to-do list – add, tick off, edit, reorder and remove (with Undo), All / To do / Done tabs with counts, progress",
@@ -3785,7 +3887,8 @@
       "tc-view-change",
       "tc-mark-hover",
       "tc-mark-click",
-      "tc-export"
+      "tc-export",
+      "tc-period-change"
     ]
   },
   {
@@ -3862,7 +3965,8 @@
       "tc-view-change",
       "tc-mark-hover",
       "tc-mark-click",
-      "tc-export"
+      "tc-export",
+      "tc-period-change"
     ]
   },
   {
@@ -3895,7 +3999,8 @@
       "tc-view-change",
       "tc-mark-hover",
       "tc-mark-click",
-      "tc-export"
+      "tc-export",
+      "tc-period-change"
     ]
   },
   {
@@ -3906,7 +4011,8 @@
       "tc-view-change",
       "tc-mark-hover",
       "tc-mark-click",
-      "tc-export"
+      "tc-export",
+      "tc-period-change"
     ]
   },
   {

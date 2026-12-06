@@ -4,17 +4,22 @@
  * series, the draw-in, the React wrapper and axe. Filled (`fill="area"`): stacked by default for several series,
  * percent and overlapping stacks, categorical inks, one series' accent, the tooltip's shares. As a streamgraph
  * (`stack="stream"`): layers round a centre with the largest emphasised and the rest in shades, offset and reorder.
+ * Annotations (Clean, light and dark): periods, events and their staggered flags, a forecast, weekends, a trend, a
+ * baseline split, and how they're read. Live: the badge, the window, push(), the glide, pausing on hover and focus, the
+ * throttled status region and sync.
  */
+import axe from "axe-core";
 import { html } from "lit";
 import * as React from "react";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
+import { userEvent } from "vitest/browser";
 import { afterEach, describe, expect, test } from "vitest";
 import "../../src/elements/line-chart";
 import type { TcLineChart } from "../../src/elements/line-chart";
 import { LineChart } from "../../src/elements/react/line-chart";
-import { chartBasics, drawn, key, plot } from "./chart-kit";
-import { cleanup, fixture, settle } from "./helpers";
+import { chartBasics, chartMenu, drawn, key, plot } from "./chart-kit";
+import { cleanup, finish, fixture, parkPointer, settle } from "./helpers";
 
 afterEach(cleanup);
 
@@ -331,5 +336,219 @@ describe("tc-line-chart stack=stream", () => {
     await settle();
     await expect.poll(() => areas(el).length, { timeout: 4000 }).toBe(4);
     expect(names(el)).toContain("Materials");
+  });
+});
+
+// Fourteen days from Monday 2 March 2026: two weekends
+const DAILY = Array.from({ length: 14 }, (_, i) => ({ x: `2026-03-${String(i + 2).padStart(2, "0")}`, y: [40, 44, 47, 43, 52, 58, 61, 57, 63, 66, 62, 70, 74, 71][i] }));
+const makeNotes = (o: { fill?: string; scheme?: string; props?: Partial<TcLineChart> } = {}) =>
+  fixture<TcLineChart>(
+    html`<div style=${`width: 640px; color-scheme: ${o.scheme ?? "light"}`}><tc-line-chart still fill=${o.fill ?? "none"} heading="Sign-ups" .data=${DAILY}></tc-line-chart></div>`,
+  ).then(async (w) => {
+    const el = w.querySelector<TcLineChart>("tc-line-chart")!;
+    Object.assign(el, o.props ?? {});
+    return drawn(el);
+  });
+const NOTES = [
+  { kind: "period", from: "2026-03-04", to: "2026-03-06", label: "Promo" },
+  { kind: "event", at: "2026-03-09", label: "Launch" },
+  { kind: "event", at: "2026-03-10", label: "Outage" },
+  { kind: "forecast", from: "2026-03-12" },
+] as TcLineChart["annotations"];
+const srList = (el: Element) => [...el.querySelectorAll('ul[aria-label="Annotations"] li')].map((li) => li.textContent);
+const described = (el: Element) => document.getElementById(plot(el).getAttribute("aria-describedby")!)!.textContent!;
+
+describe("tc-line-chart annotations", () => {
+  test("a period is shaded, events are lines with flags that step down when they'd collide, a forecast dashes what follows", async () => {
+    const el = await makeNotes({ props: { annotations: NOTES } });
+    expect(el.querySelectorAll(".tc-chart__ann-period")).toHaveLength(1);
+    expect(el.querySelectorAll(".tc-chart__ann-line:not([data-forecast])")).toHaveLength(2);
+    expect(el.querySelectorAll(".tc-chart__ann-line[data-forecast]")).toHaveLength(1);
+    const flags = [...el.querySelectorAll(".tc-chart__ann-flag")];
+    expect(flags.map((f) => f.textContent!.trim())).toEqual(["Promo", "Launch", "Outage", "Forecast"]);
+    // Launch and Outage are a day apart – too close for one row
+    const ys = flags.map((f) => Number(f.querySelector("rect")!.getAttribute("y")));
+    expect(ys[2]).toBeGreaterThan(ys[1]);
+    // The line is drawn again after the forecast starts, paler and dashed, each copy clipped to its side
+    const ahead = el.querySelector<SVGGElement>(".tc-xy__ahead")!;
+    expect(ahead.querySelector(".tc-xy__line")).not.toBeNull();
+    expect(getComputedStyle(ahead).opacity).toBe("0.5");
+    expect(getComputedStyle(ahead.querySelector(".tc-xy__line")!).strokeDasharray).toMatch(/^5(px)?,? 4(px)?$/);
+  });
+
+  test("annotations are read with their points, listed after the chart and counted in the summary", async () => {
+    const el = await makeNotes({ props: { annotations: NOTES, referenceLines: [{ y: 60, label: "Goal" }] } });
+    expect(srList(el)).toEqual([expect.stringMatching(/^Promo: 3\/4 – 3\/6$/), expect.stringMatching(/^Launch: 3\/9$/), expect.stringMatching(/^Outage: 3\/10$/), expect.stringMatching(/^Forecast: 3\/12 – 3\/15$/), "Goal: 60"]);
+    expect(described(el)).toMatch(/, 5 annotations$/);
+    key(plot(el), "ArrowRight");
+    key(plot(el), "ArrowRight");
+    key(plot(el), "ArrowRight");
+    await settle();
+    expect(el.querySelector('[role="status"]')!.textContent).toMatch(/3\/4.*47 · Promo.*3 of 14/);
+    await chartMenu(el, ".tc-chart__toggle");
+    await settle();
+    const rows = [...el.querySelectorAll(".tc-chart__table tbody tr")].map((r) => [...r.children].map((c) => c.textContent!.trim()).join(" "));
+    expect(rows[7]).toMatch(/3\/9 57 · Launch/);
+    expect(rows[13]).toMatch(/3\/15 71 · Forecast/);
+  });
+
+  test("shade-weekends shades Saturday and Sunday on a daily axis; a trend line and its legend", async () => {
+    const el = await makeNotes({ props: { shadeWeekends: true, trend: true } });
+    expect(el.querySelectorAll(".tc-chart__ann-weekend")).toHaveLength(2);
+    expect(el.querySelector(".tc-chart__trend")).not.toBeNull();
+    expect([...el.querySelectorAll(".tc-chart__key")].map((k) => k.textContent!.trim())).toContain("Trend");
+    expect(srList(el)).toEqual(["Weekends shaded", expect.stringMatching(/^Trend: 41\.2 – 74\.2$/)]);
+    // A trend is fitted by least squares: rising data, a rising line (smaller y further right)
+    const t = el.querySelector(".tc-chart__trend")!;
+    expect(Number(t.getAttribute("y2"))).toBeLessThan(Number(t.getAttribute("y1")));
+    el.trend = false;
+    el.shadeWeekends = false;
+    await settle();
+    expect(el.querySelector(".tc-chart__trend, .tc-chart__ann-weekend")).toBeNull();
+  });
+
+  test("baseline-split colours the line above and below a value, and the legend says which is which", async () => {
+    const el = await makeNotes({ props: { baselineSplit: 55 } });
+    const ls = lines(el);
+    expect(ls.map((l) => l.style.stroke)).toEqual(["var(--tc-status-success-solid)", "var(--tc-status-danger-solid)"]);
+    expect(ls.map((l) => l.parentElement!.parentElement!.getAttribute("clip-path"))).toEqual([expect.stringMatching(/-up\)$/), expect.stringMatching(/-down\)$/)]);
+    expect([...el.querySelectorAll(".tc-chart__key")].map((k) => k.textContent!.trim())).toEqual(["Above 55", "Below 55"]);
+    expect(srList(el)).toEqual(["Above 55, below 55: coloured apart"]);
+  });
+
+  test("on an area: the split and the forecast apply to the fill too", async () => {
+    const el = await makeNotes({ fill: "area", props: { baselineSplit: 55, annotations: [{ kind: "forecast", from: "2026-03-12", label: "Projected" }] } });
+    expect(el.querySelectorAll(".tc-xy__ahead .tc-xy__area")).toHaveLength(2);
+    expect([...el.querySelectorAll(".tc-xy__area")].map((a) => (a as SVGElement).style.fill)).toContain("var(--tc-status-danger-solid)");
+    expect(srList(el)).toEqual([expect.stringMatching(/^Projected: 3\/12/), "Above 55, below 55: coloured apart"]);
+  });
+
+  test("React wrapper: annotations, trend, split and live reach the element", async () => {
+    const host = document.body.appendChild(document.createElement("div"));
+    host.style.width = "600px";
+    const root = createRoot(host);
+    await act(async () => root.render(React.createElement(LineChart, { title: "Sign-ups", data: DAILY, still: true, annotations: NOTES, trend: true, baselineSplit: 55, shadeWeekends: true, live: true, window: 7 * 86_400_000, announceEvery: 5 })));
+    const el = await drawn(host.querySelector<TcLineChart>("tc-line-chart")!);
+    expect([el.annotations, el.trend, el.baselineSplit, el.shadeWeekends, el.live, el.window, el.announceEvery]).toEqual([NOTES, true, 55, true, true, 7 * 86_400_000, 5]);
+    expect(el.querySelector(".tc-chart__live")).not.toBeNull();
+    await act(async () => root.unmount());
+    host.remove();
+  });
+
+  for (const scheme of ["light", "dark"])
+    test(`axe: clean, ${scheme}, annotated and live`, async () => {
+      const el = await makeNotes({ scheme, props: { annotations: NOTES, trend: true, shadeWeekends: true, baselineSplit: 55, live: true } });
+      key(plot(el), "ArrowRight");
+      await finish(el.parentElement!);
+      const r = await axe.run(el.parentElement!);
+      expect(r.violations.flatMap((v) => v.nodes.map((n) => `${v.id} ${n.html.slice(0, 90)}`))).toEqual([]);
+    });
+});
+
+const T0 = Date.UTC(2026, 2, 2, 9, 0, 0);
+const tick = (i: number) => ({ x: T0 + i * 1000, y: 50 + ((i * 7) % 11) });
+const makeLive = (o: { still?: boolean; props?: Partial<TcLineChart>; sync?: string } = {}) =>
+  fixture<HTMLElement>(
+    html`<div style="width: 640px"><tc-line-chart live ?still=${o.still} sync=${o.sync ?? ""} heading="Requests" x-type="date" .window=${10_000} .data=${Array.from({ length: 12 }, (_, i) => tick(i))}></tc-line-chart></div>`,
+  ).then(async (w) => {
+    const el = w.querySelector<TcLineChart>("tc-line-chart")!;
+    Object.assign(el, o.props ?? {});
+    return drawn(el);
+  });
+const badge = (el: Element) => el.querySelector(".tc-chart__live")!.textContent!.trim();
+const firstX = (el: Element) => Number(/^M\s*([-\d.]+)/.exec(lines(el)[0].getAttribute("d")!)![1]);
+
+describe("tc-line-chart live", () => {
+  afterEach(parkPointer);
+
+  test("a Live badge; the window keeps the last 10 s; push() adds a point", async () => {
+    const el = await makeLive({ still: true });
+    expect(badge(el)).toBe("Live");
+    expect(described(el)).toMatch(/, 12 points, live$/);
+    el.push(tick(12));
+    await settle();
+    expect(el.data).toHaveLength(13);
+    expect(described(el)).toMatch(/, 12 points, live$/);
+  });
+
+  test("new points glide in: the line moves left over time, not at once", async () => {
+    const el = await makeLive({ props: { duration: 600 } });
+    await expect.poll(() => el.querySelector(".tc-xy__line")?.getAttribute("d")).toBeTruthy();
+    await new Promise((r) => setTimeout(r, 700));
+    const before = firstX(el);
+    el.push(tick(12));
+    await settle();
+    const mid = firstX(el);
+    // Still on its way: past where it was, not yet where it's going
+    await expect.poll(() => firstX(el), { timeout: 2000 }).toBeLessThan(mid - 1);
+    expect(mid).toBeLessThanOrEqual(before + 0.5);
+  });
+
+  test("still (as with reduced motion): a push jumps straight to the new drawing", async () => {
+    const el = await makeLive({ still: true });
+    const d0 = lines(el)[0].getAttribute("d");
+    el.push(tick(12));
+    await settle();
+    const d1 = lines(el)[0].getAttribute("d");
+    expect(d1).not.toBe(d0);
+    await new Promise((r) => setTimeout(r, 100));
+    expect(lines(el)[0].getAttribute("d")).toBe(d1);
+  });
+
+  test("the pointer on the plot pauses it – 'Paused', the drawing held – and it resumes with what arrived", async () => {
+    const el = await makeLive({ still: true });
+    await userEvent.hover(plot(el));
+    await expect.poll(() => badge(el)).toBe("Paused");
+    const held = lines(el)[0].getAttribute("d");
+    el.push(tick(12));
+    await settle();
+    expect(lines(el)[0].getAttribute("d")).toBe(held);
+    await parkPointer();
+    await expect.poll(() => badge(el)).toBe("Live");
+    await expect.poll(() => lines(el)[0].getAttribute("d")).not.toBe(held);
+  });
+
+  test("keyboard focus pauses it too; arrows read the held points", async () => {
+    const el = await makeLive({ still: true });
+    plot(el).focus();
+    await expect.poll(() => badge(el)).toBe("Paused");
+    key(plot(el), "End");
+    await settle();
+    el.push(tick(12));
+    await settle();
+    expect(el.querySelector('[role="status"]')!.textContent).toMatch(/12 of 12/);
+    plot(el).blur();
+    await expect.poll(() => badge(el)).toBe("Live");
+  });
+
+  test("the status region reads the newest point at most once per announce-every seconds", async () => {
+    const el = await makeLive({ still: true, props: { announceEvery: 0.4 } });
+    const status = () => el.querySelector('[role="status"]')!.textContent!.trim();
+    expect(status()).toBe("");
+    el.push({ x: T0 + 12_000, y: 91 });
+    await settle();
+    expect(status()).toMatch(/: 91$/);
+    el.push({ x: T0 + 13_000, y: 92 });
+    el.push({ x: T0 + 14_000, y: 93 });
+    await settle();
+    expect(status()).toMatch(/: 91$/);
+    // The latest held reading is said once the gap is over
+    await expect.poll(status, { timeout: 2000 }).toMatch(/: 93$/);
+  });
+
+  test("with sync, the other chart follows by time and keeps its point as the window slides", async () => {
+    const wrap = await fixture<HTMLElement>(html`<div style="width: 640px"></div>`);
+    const a = await makeLive({ still: true, sync: "ops" });
+    const b = await makeLive({ still: true, sync: "ops" });
+    wrap.append(a.parentElement!, b.parentElement!);
+    plot(a).focus();
+    key(plot(a), "End");
+    key(plot(a), "ArrowLeft");
+    await settle();
+    expect(b.active).toBe(10);
+    b.push(tick(12));
+    await settle();
+    // The same moment, one place further left
+    expect(b.active).toBe(9);
   });
 });

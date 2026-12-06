@@ -8,7 +8,7 @@
 
 Self-contained UI pieces – agent views, chat and answer UIs, charts, inputs and feedback. Each one ships in a Standard and a Clean style with the same props. Start here when you need a single control or widget.
 
-364 items · 364 files
+370 items · 370 files
 
 ## Agents (39)
 
@@ -338,7 +338,7 @@ Self-contained UI pieces – agent views, chat and answer UIs, charts, inputs an
 - [Test Run Result](test-run-result.md) – A test run that shows only what failed – counts in words over a bar, each failure opening to its message, expected against received, the stack trimmed to the project's own frames and a link to the file and line, passed tests folded into one line, and Re-run failed
 - [Thread Header](thread-header.md) – The bar at the top of a chat thread – the title renamed in place, model and project chips, Share, side-panel toggles and a menu of actions, folding into the menu when narrow
 
-## Charts (33)
+## Charts (39)
 
 - [Bar Chart](bar-chart.md) – Values by category as bars – grouped, stacked or stacked to 100%, upright or lying down – the highest one emphasised, values at the bars' ends, bars that grow in and glide when the data changes, and a table view
 - [Beeswarm Chart](beeswarm-chart.md) – A distribution point by point – every value a dot pushed clear of the others, in one row or a row per group with its median marked – the highest group emphasised, dots that grow in, and a canvas for thousands of points
@@ -350,11 +350,15 @@ Self-contained UI pieces – agent views, chat and answer UIs, charts, inputs an
 - [Candlestick Chart](candlestick-chart.md) – A reading's open, high, low and close per period as candles – hollow when it rose, solid when it fell – with moving averages, a volume strip, the latest close tagged, a range to pick or zoom into, and a table view
 - [Chart](chart.md) – Any of the library's charts from a JSON spec – checked first, then drawn with the chart the spec names; what's wrong shown instead of a chart; the same specs draw as SVG on a server
 - [Chord Chart](chord-chart.md) – What a handful of groups exchange with each other – an arc per group sized by what it sends and receives, a ribbon per pair showing both directions, the largest group and its ribbons in the accent, and a table view
+- [Choropleth Map](choropleth-map.md) – Regions shaded in steps by value, with a stepped legend, hatched no-data regions, a ranked list of the highest and lowest, arrow keys between neighbouring regions, and a selected region.
+- [Cohort Chart](cohort-chart.md) – A retention grid: cohorts by periods since they started, shaded by the share still active, with a size-weighted average row, ▲/▼ on the strongest and weakest cohorts, and empty future cells.
 - [Combo Chart](combo-chart.md) – Bars and lines over one shared x, grouped or stacked bars with lines and dots, a second axis at the right when the ranges are far apart, and a legend that tells bars from lines and names their axis.
 - [Dumbbell Chart](dumbbell-chart.md) – Two values per item, before and after or target and actual, as a hollow and a solid dot joined by a bar, ordered by the second, the biggest move emphasised, bars that stretch in, and a table view
+- [Flow Map](flow-map.md) – Curved arrows between places as wide as their value, flows both ways side by side, and a place's flows listed with totals when it's pointed at or focused.
 - [Funnel Chart](funnel-chart.md) – How many are left at each step of a process as centred bars narrowing down the page, joined by curved necks, each step's rate against the one before or the first, the biggest drop emphasised, and a table view
 - [Hexbin Chart](hexbin-chart.md) – Thousands of points by x and y gathered into hexagons shaded by count, or the sum or mean of a value, with a ramp legend and the densest ringed.
 - [Histogram](histogram.md) – How raw numbers spread, as touching bars on round bin edges, with the tallest bin emphasised, a running total, a density curve and mean and median lines if wanted.
+- [Horizon Chart](horizon-chart.md) – Dozens of time series in little height, each folded into banded layers above and below a baseline, with a crosshair reading every row and sorting by latest or peak.
 - [Line Chart](line-chart.md) – Values over time as lines – one emphasised against quiet others or each in its own ink – with names at their ends, reference lines and the nearest point read across every series
 - [Marimekko Chart](marimekko-chart.md) – Two shares in one picture – columns as wide as their share of the whole, each stacked to 100% by series – one series emphasised and named in a legend, blocks that rise and glide when the data changes, and a table view
 - [Network Graph](network-graph.md) – Any nodes and links laid out by force, so clusters and bridges show for themselves, with groups in their own inks, the most-linked named, a node's neighbourhood lit on hover or focus, and nodes that can be dragged into place.
@@ -369,6 +373,8 @@ Self-contained UI pieces – agent views, chat and answer UIs, charts, inputs an
 - [Slope Chart](slope-chart.md) – How each item changed between two moments, as lines from first value to last, the biggest rise emphasised, names and values nudged apart on both sides, lines that draw themselves in, and a table view
 - [Small Multiples](small-multiples.md) – One chart repeated in a grid, a panel per value of a field – any chart a spec can draw – on a shared scale, with one legend, linked pointing and columns that fit the width.
 - [Sunburst Chart](sunburst-chart.md) – A hierarchy as rings, top level innermost – the largest leaf and its path to the centre emphasised, outer names and shares beside the circle, inner names on card-coloured chips, rings that sweep round in turn
+- [Symbol Map](symbol-map.md) – Symbols sized by value at places, shaped and coloured by category, with a size legend, overlapping symbols grouped into count bubbles, zoom and pan, and a detail card for the selected place.
+- [Tile Grid Map](tile-grid-map.md) – A value per region as equal-size square or hex tiles that keep the map's rough shape, stepped shades with a legend; US states built in, or your own grid.
 - [Treemap](treemap.md) – Parts of a whole as squarified tiles sized by value, nested under group headers with their shares – the largest emphasised, names and shares on card-coloured chips in tiles big enough, tiles that grow in and glide on change
 - [Venn Diagram](venn-diagram.md) – How two or three sets overlap, as circles sized by the sets, with each region's own count on a chip and the three largest drawn when there are more.
 - [Waffle Chart](waffle-chart.md) – Shares of a whole as a grid of 100 cells, one category emphasised with its share written large beside it, the rest in the chart inks with a legend, cells that pop in one by one and a share that counts up, and a table view

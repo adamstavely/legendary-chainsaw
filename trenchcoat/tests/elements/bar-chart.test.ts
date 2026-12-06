@@ -3,7 +3,10 @@
  * highlight, several series grouped, stacked and to 100% with their legend, lying-down bars, sort, the entrance,
  * data changes, the React wrapper and axe. Lollipops (`mark="lollipop"`): stems and dots, the order and emphasis,
  * upright and lying down. Reference lines: a goal line, with the bars at or over it emphasised by a predicate.
+ * Annotations (Clean, light and dark): periods, events, a forecast's paler hatched bars, weekends, a trend, and how
+ * they're listed and read.
  */
+import axe from "axe-core";
 import { html } from "lit";
 import * as React from "react";
 import { act } from "react";
@@ -13,7 +16,7 @@ import "../../src/elements/bar-chart";
 import type { TcBarChart } from "../../src/elements/bar-chart";
 import { BarChart } from "../../src/elements/react/bar-chart";
 import { chartBasics, chartMenu, drawn, key, plot } from "./chart-kit";
-import { cleanup, fixture, settle } from "./helpers";
+import { cleanup, finish, fixture, settle } from "./helpers";
 
 afterEach(cleanup);
 
@@ -241,4 +244,84 @@ describe("tc-bar-chart reference lines", () => {
     await act(async () => root.unmount());
     host.remove();
   });
+});
+
+// A week of daily sign-ups from Monday 2 March 2026, the last three days forecast
+const SIGNUPS = ["2026-03-02", "2026-03-03", "2026-03-04", "2026-03-05", "2026-03-06", "2026-03-07", "2026-03-08"].map((x, i) => ({ x, y: [30, 34, 31, 38, 41, 22, 19][i] }));
+const makeBarNotes = (scheme = "light", props: Partial<TcBarChart> = {}) =>
+  fixture<HTMLElement>(html`<div style=${`width: 600px; color-scheme: ${scheme}`}><tc-bar-chart still heading="Sign-ups" .data=${SIGNUPS}></tc-bar-chart></div>`).then(async (w) => {
+    const el = w.querySelector<TcBarChart>("tc-bar-chart")!;
+    Object.assign(el, props);
+    return drawn(el);
+  });
+const BAR_NOTES = [
+  { kind: "period", from: "2026-03-03", to: "2026-03-04", label: "Promo" },
+  { kind: "event", at: "2026-03-05", label: "Launch" },
+  { kind: "forecast", from: "2026-03-06" },
+] as TcBarChart["annotations"];
+const barList = (el: Element) => [...el.querySelectorAll('ul[aria-label="Annotations"] li')].map((li) => li.textContent);
+
+describe("tc-bar-chart annotations", () => {
+  test("a period shades its bars' bands, an event has a line and a flag, bars from the forecast on are paler and hatched", async () => {
+    const el = await makeBarNotes("light", { annotations: BAR_NOTES });
+    const period = el.querySelector(".tc-chart__ann-period")!;
+    const b = bars(el);
+    // The period covers the 2nd and 3rd bars
+    const [px, pw] = [Number(period.getAttribute("x")), Number(period.getAttribute("width"))];
+    const box = (i: number) => (b[i] as SVGGraphicsElement).getBBox();
+    expect(px).toBeLessThanOrEqual(box(1).x);
+    expect(px + pw).toBeGreaterThanOrEqual(box(2).x + box(2).width);
+    expect(px + pw).toBeLessThan(box(3).x);
+    expect(el.querySelectorAll(".tc-chart__ann-line:not([data-forecast])")).toHaveLength(1);
+    expect(b.map((x) => x.hasAttribute("data-ahead"))).toEqual([false, false, false, false, true, true, true]);
+    expect(getComputedStyle(b[5]).fillOpacity).toBe("0.45");
+    // Not by colour alone: each forecast bar is hatched
+    expect(el.querySelectorAll('path[fill^="url(#tc-chart-hatch-"]')).toHaveLength(3);
+    expect(el.querySelector("pattern.tc-chart__hatch")).not.toBeNull();
+  });
+
+  test("annotations, reference lines and the trend are listed, counted in the summary and read with each bar", async () => {
+    const el = await makeBarNotes("light", { annotations: BAR_NOTES, referenceLines: [{ y: 35, label: "Goal" }], trend: "linear" });
+    expect(barList(el)).toEqual(["Promo: 2026-03-03 – 2026-03-04", "Launch: 2026-03-05", "Forecast: 2026-03-06 – 2026-03-08", "Goal: 35", expect.stringMatching(/^Trend: \d+(\.\d+)? – \d+(\.\d+)?$/)]);
+    expect(document.getElementById(plot(el).getAttribute("aria-describedby")!)!.textContent).toMatch(/; 5 annotations$/);
+    expect([...el.querySelectorAll(".tc-chart__key")].map((k) => k.textContent!.trim())).toEqual(["Trend"]);
+    // Falling data, a falling trend (larger y further right)
+    const t = el.querySelector(".tc-chart__trend")!;
+    expect(Number(t.getAttribute("y2"))).toBeGreaterThan(Number(t.getAttribute("y1")));
+    key(plot(el), "ArrowRight");
+    key(plot(el), "ArrowRight");
+    await settle();
+    expect(el.querySelector('[role="status"]')!.textContent).toMatch(/^2026-03-03: 34 · Promo/);
+  });
+
+  test("shade-weekends shades the bars on Saturday and Sunday; lying-down bars take no annotations", async () => {
+    const el = await makeBarNotes("light", { shadeWeekends: true, annotations: BAR_NOTES });
+    expect(el.querySelectorAll(".tc-chart__ann-weekend")).toHaveLength(2);
+    el.orientation = "horizontal";
+    await settle();
+    expect(el.querySelector(".tc-chart__ann-weekend, .tc-chart__ann-period, [data-ahead]")).toBeNull();
+    expect(barList(el)).toEqual([]);
+  });
+
+  test("React wrapper: annotations, trend and shade-weekends reach the element", async () => {
+    const host = document.body.appendChild(document.createElement("div"));
+    host.style.width = "600px";
+    const root = createRoot(host);
+    await act(async () => root.render(React.createElement(BarChart, { title: "Sign-ups", data: SIGNUPS, still: true, annotations: BAR_NOTES, trend: "linear", shadeWeekends: true })));
+    const el = await drawn(host.querySelector<TcBarChart>("tc-bar-chart")!);
+    expect(el.querySelectorAll("[data-ahead]")).toHaveLength(3);
+    expect(el.querySelector(".tc-chart__trend")).not.toBeNull();
+    expect(el.querySelectorAll(".tc-chart__ann-weekend")).toHaveLength(2);
+    await act(async () => root.unmount());
+    host.remove();
+  });
+
+  for (const scheme of ["light", "dark"])
+    test(`axe: clean, ${scheme}, annotated`, async () => {
+      const el = await makeBarNotes(scheme, { annotations: BAR_NOTES, trend: true, shadeWeekends: true, referenceLines: [{ y: 35, label: "Goal" }] });
+      key(plot(el), "ArrowRight");
+      await finish(el.parentElement!);
+      const r = await axe.run(el.parentElement!);
+      expect(r.violations.flatMap((v) => v.nodes.map((n) => `${v.id} ${n.html.slice(0, 90)}`))).toEqual([]);
+    });
 });
