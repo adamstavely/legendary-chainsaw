@@ -2,7 +2,7 @@
 
 # Changelog
 
-## 0.40.0 – One design: Standard removed; larger header icons; Approval blast radius, reversibility, delayed runs and payments; content search and tags in Chat History; memory scope; up to six answers in Answer Arena; context, handoffs and steering in Agent Tree; slider ticks, tooltip delays, page-state actions; chart totals, a shield on the terms; Screens, Agent Recap and Agent Crew removed; a leaner Agents category; duplicates merged; shared internals and a size budget; a React prop for every event; an unread divider; dashboard spot illustrations
+## 0.40.1 – Charts: the table view matches Download as CSV
 
 ### Charts: the table view matches Download as CSV
 - **Every chart's table view now has the CSV's rows and columns** – both are built from one table (`internal/chart/table.ts`), so they can't drift apart.
@@ -12,6 +12,8 @@
 - **[Combo Chart](../components/combo-chart.md):** a column per field, each in its own axis' format. Its CSV used to hold only the first series.
 - **[Bubble Chart](../components/bubble-chart.md):** Point | Group | x | y | Size, named by `x-label` and `y-label`. The table and CSV used to have one Value column (y, or the size), and the CSV lost x.
 - Single-series charts keep label | value; other charts keep their columns. The screen reader's table under the chart now has the same column headings (`<th scope="col">`) as the visible one.
+
+## 0.40.0 – One design: Standard removed; larger header icons; Approval blast radius, reversibility, delayed runs and payments; content search and tags in Chat History; memory scope; up to six answers in Answer Arena; context, handoffs and steering in Agent Tree; slider ticks, tooltip delays, page-state actions; chart totals, a shield on the terms; Screens, Agent Recap and Agent Crew removed; a leaner Agents category; duplicates merged; shared internals and a size budget; a React prop for every event; an unread divider; dashboard spot illustrations
 
 ### One design: Standard removed
 - **Breaking – the Standard look is gone.** Every component, block, chart and token has one design: what was Clean. About 3,100 Standard-only CSS rules, the Standard token set and every branch on the look are removed; the light and dark themes are unchanged.
