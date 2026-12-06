@@ -66,6 +66,24 @@ function cleanTwins(): Plugin {
   };
 }
 
+// A frozen page can't time its own test out: Linux WebKit on CI now and then stops mid-file (the update-budgets test,
+// a few times a week) and the shard sat silent until the job's 30-minute limit. A test that might freeze reports each
+// step here (`await commands.watchdog("mounting tc-x")`) and null when done; this side, which keeps running, ends the run
+// when no report comes for WATCHDOG_MS, naming the last step reached
+const WATCHDOG_MS = 90_000;
+const watchdogs = new Map<string, ReturnType<typeof setTimeout>>();
+function watchdog(ctx: { sessionId: string; testPath?: string; project: { name: string } }, step: string | null) {
+  clearTimeout(watchdogs.get(ctx.sessionId));
+  watchdogs.delete(ctx.sessionId);
+  if (step === null) return;
+  const timer = setTimeout(() => {
+    const file = ctx.testPath ? ctx.testPath.replace(`${process.cwd()}/`, "") : "a test file";
+    console.error(`\n${process.env.GITHUB_ACTIONS ? "::error::" : ""}The page stopped responding: ${file} (${ctx.project.name}) sent nothing for ${WATCHDOG_MS / 1000} s after "${step}". Ending the run.\n`);
+    process.exit(1);
+  }, WATCHDOG_MS);
+  watchdogs.set(ctx.sessionId, timer);
+}
+
 export default defineConfig({
   root: here("app"),
   plugins: [cleanTwins(), uiAlias(), react()],
@@ -104,6 +122,7 @@ export default defineConfig({
             instances: [{ browser: "chromium" }, { browser: "firefox" }, { browser: "webkit" }],
             // Print styles are tested under real print media: await commands.emulateMedia("print"), then null to undo
             commands: {
+              watchdog,
               emulateMedia: async (ctx, media: "print" | "screen" | null) => {
                 if (ctx.provider.name !== "playwright") throw new Error("emulateMedia needs the Playwright provider");
                 await (ctx as unknown as { page: { emulateMedia(o: { media: "print" | "screen" | null }): Promise<void> } }).page.emulateMedia({ media });
