@@ -2,7 +2,7 @@
 
 # Changelog
 
-## Unreleased – One design: Standard removed; larger header icons; Approval blast radius, reversibility, delayed runs and payments; content search and tags in Chat History; memory scope; up to six answers in Answer Arena; context, handoffs and steering in Agent Tree; slider ticks, tooltip delays, page-state actions; chart totals, a shield on the terms; Screens, Agent Recap and Agent Crew removed; a leaner Agents category; duplicates merged; shared internals and a size budget; a React prop for every event; an unread divider
+## 0.40.0 – One design: Standard removed; larger header icons; Approval blast radius, reversibility, delayed runs and payments; content search and tags in Chat History; memory scope; up to six answers in Answer Arena; context, handoffs and steering in Agent Tree; slider ticks, tooltip delays, page-state actions; chart totals, a shield on the terms; Screens, Agent Recap and Agent Crew removed; a leaner Agents category; duplicates merged; shared internals and a size budget; a React prop for every event; an unread divider; dashboard spot illustrations
 
 ### One design: Standard removed
 - **Breaking – the Standard look is gone.** Every component, block, chart and token has one design: what was Clean. About 3,100 Standard-only CSS rules, the Standard token set and every branch on the look are removed; the light and dark themes are unchanged.
@@ -28,7 +28,10 @@
 - **Internals, within the 30 KB element budget:** new `internal/approval-extras.ts`, `chat-history-parts.ts`, `memory-panel-parts.ts`, `arena-parts.ts`, `agent-tree-parts.ts` and `page-state-actions.ts`.
 
 ### 34 new spot illustrations for creative tools
-- **Spot illustrations, `tools/`:** one for each creative tool – ASCII, Aura Carousel, Brick Mosaic, Bricks, Dither Lab, Donut Studio, Dot Ring Studio, Draw Tool, Editorial Pattern Studio, Energy Studio, Fine Details, Frozen, Frozen Matter, Glass, Grass World, Hero, Icon Composer, Kinetic Circle, Liquid Glass, Liquid Metal, Logo Sphere, Mesh FX, Mesh Gradient, Micrographics, Neon Globe, Neon Iceberg, Particle Typography, Polar Signals, Prism Flow, Spatial Gallery, Studio Room, Suminagashi Studio, Vesta Split Flap and Work with Masks. Each is a new drawing in the same soft style and follows the theme the same way; there are 258 in all now.
+- **Spot illustrations, `tools/`:** one for each creative tool – ASCII, Aura Carousel, Brick Mosaic, Bricks, Dither Lab, Donut Studio, Dot Ring Studio, Draw Tool, Editorial Pattern Studio, Energy Studio, Fine Details, Frozen, Frozen Matter, Glass, Grass World, Hero, Icon Composer, Kinetic Circle, Liquid Glass, Liquid Metal, Logo Sphere, Mesh FX, Mesh Gradient, Micrographics, Neon Globe, Neon Iceberg, Particle Typography, Polar Signals, Prism Flow, Spatial Gallery, Studio Room, Suminagashi Studio, Vesta Split Flap and Work with Masks. Each is a new drawing in the same soft style and follows the theme the same way.
+
+### Two spot illustrations for dashboard guidance
+- **Spot illustrations, `foundations/`:** Dashboard Design Process (`dashboard-process.svg`) – steps along a line to a checked one, with a loop back to the start – and Dashboard Design Tradeoffs (`dashboard-tradeoffs.svg`) – four sliders, three set high and one pulled down. They sit beside Dashboard Patterns and Dashboard Types; there are 260 spot illustrations in all now.
 
 
 ### An overall total on charts
