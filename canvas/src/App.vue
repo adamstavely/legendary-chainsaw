@@ -6,7 +6,7 @@ import PieceList from "./components/PieceList.vue";
 import type { Point } from "./canvas/geometry";
 import { useMedia } from "./composables/media";
 import { oneOf, persisted } from "./composables/persisted";
-import { CATEGORIES, LIBRARY_LABELS, PIECES, type Look, type Theme } from "./data/pieces";
+import { CATEGORIES, LIBRARY_LABELS, PIECES, type Theme } from "./data/pieces";
 import { createSetup } from "./create/api";
 import { NO_RIFF, riffSetup } from "./riff/api";
 
@@ -16,7 +16,6 @@ export type ViewName = "canvas" | "list";
 const prefersDark = useMedia("(prefers-color-scheme: dark)");
 const layout = persisted<LayoutName>("layout", "grid", oneOf("grid", "similar", "graph", "free"));
 const view = persisted<ViewName>("view", "canvas", oneOf("canvas", "list"));
-const look = persisted<Look>("look", "standard", oneOf("standard", "clean"));
 const theme = persisted<Theme>("theme", prefersDark.value ? "dark" : "light", oneOf("light", "dark"));
 const moved = persisted<Record<string, Point>>(
   "moved",
@@ -92,47 +91,42 @@ function resetLayout() {
 </script>
 
 <template>
-  <!-- The look provider is display: contents; the layout is the div inside it -->
-  <tc-look-provider :look="look">
-    <div class="app">
-      <a class="skip" href="#main">Skip to the pieces</a>
-      <AppToolbar
-        v-model:layout="layout"
-        v-model:view="view"
-        v-model:look="look"
-        v-model:theme="theme"
-        v-model:filters="filters"
-        v-model:creating="creating"
-        :pieces="pieces"
-        :libraries="LIBRARY_LABELS"
-        :can-reset="layout === 'free' && Object.keys(moved).length > 0"
-        :can-create="!!create"
-        @jump="jump"
-        @reset-layout="resetLayout"
-      />
-      <div class="body">
-        <main id="main" tabindex="-1" class="main">
-          <h2 class="sr-only">{{ view === "canvas" ? "Canvas" : "List" }} of pieces</h2>
-          <CanvasStage
-            v-if="view === 'canvas'"
-            ref="stage"
-            v-model:moved="moved"
-            :pieces="pieces"
-            :layout="layout"
-            :theme="theme"
-            :look="look"
-            :summary="summary"
-            :riff-setup="riff"
-            @announce="announce"
-            @similar="showSimilar"
-          />
-          <PieceList v-else :pieces="pieces" :layout="layout" :theme="theme" :look="look" :summary="summary" @show="jump" />
-        </main>
-        <CreatePanel v-if="creating && create" :agent="create.agent" :problem="create.problem" :categories="componentCategories" @close="closeCreate" />
-      </div>
-      <p role="status" class="sr-only" data-announcer>{{ announcement }}</p>
+  <div class="app">
+    <a class="skip" href="#main">Skip to the pieces</a>
+    <AppToolbar
+      v-model:layout="layout"
+      v-model:view="view"
+      v-model:theme="theme"
+      v-model:filters="filters"
+      v-model:creating="creating"
+      :pieces="pieces"
+      :libraries="LIBRARY_LABELS"
+      :can-reset="layout === 'free' && Object.keys(moved).length > 0"
+      :can-create="!!create"
+      @jump="jump"
+      @reset-layout="resetLayout"
+    />
+    <div class="body">
+      <main id="main" tabindex="-1" class="main">
+        <h2 class="sr-only">{{ view === "canvas" ? "Canvas" : "List" }} of pieces</h2>
+        <CanvasStage
+          v-if="view === 'canvas'"
+          ref="stage"
+          v-model:moved="moved"
+          :pieces="pieces"
+          :layout="layout"
+          :theme="theme"
+          :summary="summary"
+          :riff-setup="riff"
+          @announce="announce"
+          @similar="showSimilar"
+        />
+        <PieceList v-else :pieces="pieces" :layout="layout" :theme="theme" :summary="summary" @show="jump" />
+      </main>
+      <CreatePanel v-if="creating && create" :agent="create.agent" :problem="create.problem" :categories="componentCategories" @close="closeCreate" />
     </div>
-  </tc-look-provider>
+    <p role="status" class="sr-only" data-announcer>{{ announcement }}</p>
+  </div>
 </template>
 
 <style scoped>

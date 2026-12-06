@@ -37,7 +37,7 @@ canvas is mostly a new view over them.
 - **Level of detail.** When zoomed out, each card is its thumbnail. Past about 60% zoom, cards inside the viewport
   swap to the live demo. Live demos are capped at around 24 at once and unmounted when they scroll off. This keeps 440
   pieces smooth.
-- **Look and theme.** The canvas has its own switches: Standard or Clean, light or dark. Thumbnails swap with them.
+- **Theme.** The canvas has its own switch: light or dark. Thumbnails swap with it.
 - **Chrome.** As in the screenshot:
   - a "Jump to a piece" field (`tc-command-menu`), opened with ⌘K;
   - layout tabs;

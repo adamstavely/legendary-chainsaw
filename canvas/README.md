@@ -32,7 +32,7 @@ Then open http://localhost:5210.
 - **Zoom in** past 125% and the cards in view swap their thumbnail for the running piece. At most 12 run at once.
 - **Open a piece** (Enter, or click its title) to zoom to it and use it. Escape goes back to the canvas.
 - **Jump to a piece** (⌘K or Ctrl K) finds any piece by name or description. You can also filter by library and
-  category, switch the look (Standard or Clean) and the theme (light or dark), and use a **List** view that shows the
+  category, switch the theme (light or dark), and use a **List** view that shows the
   same pieces as a plain, scrollable list.
 
 ## The panel: Riff and Tune
@@ -102,7 +102,7 @@ schema, the docs page, the props, and the token list, which Claude caches), plus
 
 **New component** in the toolbar (dev server only) opens a panel: a name, a gallery section, what the component is and
 what it's for, and optionally a reference picture. **Build it** hands that to a coding agent, which follows the repo's
-`new-component` skill (`trenchcoat/.claude/skills/new-component`) through its steps 1 to 4 – the element in both looks,
+`new-component` skill (`trenchcoat/.claude/skills/new-component`) through its steps 1 to 4 – the element,
 the React wrapper, the demo, the docs page, the tests, and the integration pass with every check – and stops short of
 committing.
 
@@ -208,5 +208,5 @@ The tests have two parts:
   agents' commands and output, and a real build in a throwaway git repo and worktree, with a short Node script as the
   agent.
 - **Browser tests** (Chromium): keyboard use, opening and closing pieces, the Free and Similar layouts, More like
-  this, riffing and creating (with the endpoints stubbed), filters and the list view. axe checks the WCAG 2.2 AA and best-practice rules in both themes and both looks, and every docs example is
+  this, riffing and creating (with the endpoints stubbed), filters and the list view. axe checks the WCAG 2.2 AA and best-practice rules in both themes, and every docs example is
   mounted.

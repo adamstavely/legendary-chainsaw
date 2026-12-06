@@ -6,16 +6,8 @@ and the block built around it.
 
 Written by `npm run similarity`; don't edit by hand.
 
-| Piece                             | Looks like                          | Similarity |
-| --------------------------------- | ----------------------------------- | ---------- |
-| Response Examples (Components)    | Tool Call Card (Components)         | 0.935      |
-| Artifact Panel (Components)       | Tool Call Card (Components)         | 0.929      |
-| Artifact Panel (Components)       | Quickstart (Components)             | 0.928      |
-| Number Field (Components)         | Secret Field (Components)           | 0.928      |
-| Case Review (Blocks)              | Red-team Finding (Blocks)           | 0.927      |
-| Artifact Panel (Components)       | Response Examples (Components)      | 0.925      |
-| Access Grants (Components)        | Correction Propagation (Components) | 0.923      |
-| Code Block (Components)           | Response Examples (Components)      | 0.923      |
-| Collaboration Stream (Components) | Correction Propagation (Components) | 0.923      |
-| Eval Criteria Editor (Components) | Review Queue (Components)           | 0.923      |
-| Model Access (Components)         | Webhooks (Components)               | 0.920      |
+| Piece                       | Looks like                     | Similarity |
+| --------------------------- | ------------------------------ | ---------- |
+| Code Block (Components)     | Response Examples (Components) | 0.953      |
+| Case Review (Blocks)        | File Details (Blocks)          | 0.946      |
+| Artifact Panel (Components) | Response Examples (Components) | 0.922      |
