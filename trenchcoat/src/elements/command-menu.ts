@@ -191,7 +191,8 @@ export class TcCommandMenu extends TcElement {
   /** Runs a command (see CommandMenuRun); may return a promise */
   @property({ attribute: false }) accessor onRun: CommandMenuRun | undefined = undefined;
   /** Window shortcut that focuses the field: "mod+k" (⌘K on Apple devices, Ctrl K elsewhere), any other combination
-   *  like "ctrl+shift+p", or false for none. The most recently connected menu takes it */
+   *  like "ctrl+shift+p", or false for none. The most recently connected element on a combination takes it (an AI
+   *  search also defaults to ⌘K); one that doesn't hides its key hint */
   @property({ attribute: false }) accessor hotkey: string | false = "mod+k";
   /** Focus the field when the menu appears */
   @property({ type: Boolean, attribute: "autofocus" }) accessor autoFocus = false;
@@ -256,7 +257,7 @@ export class TcCommandMenu extends TcElement {
     super();
     // ⌘K / Ctrl K (or the chosen hotkey) focuses the field from anywhere
     // (only while connected: HotkeyController binds again in hostUpdated, which can run after a disconnect)
-    new HotkeyController(
+    this.hotkeys = new HotkeyController(
       this,
       () => this.isConnected && this.hotkey,
       () => {
@@ -265,6 +266,13 @@ export class TcCommandMenu extends TcElement {
         input?.select();
       },
     );
+  }
+
+  private hotkeys: HotkeyController;
+
+  /** @internal The hotkey to show as a hint: only while this menu holds it */
+  private get shownHotkey() {
+    return this.hotkey && this.hotkeys.owns ? this.hotkey : false;
   }
 
   /** @internal */
@@ -530,7 +538,8 @@ export class TcCommandMenu extends TcElement {
 
   /** @internal Standard: the tray below the card · Clean: the panel's last row – a hint, or what just ran */
   private footer(clean: boolean) {
-    const { status, ran, hotkey, mod } = this;
+    const { status, ran, mod } = this;
+    const hotkey = this.shownHotkey;
     const cross = clean ? html`<svg viewBox="0 0 16 16" aria-hidden="true">${svg`<path d="M5 5l6 6M11 5l-6 6"></path>`}</svg>` : html`<svg viewBox="0 0 24 24" aria-hidden="true">${svg`<path d="M7 7l10 10M17 7 7 17"></path>`}</svg>`;
     const check = clean ? html`<svg viewBox="0 0 16 16" aria-hidden="true">${svg`<path d="m3.5 8.5 3 3 6-7"></path>`}</svg>` : html`<svg viewBox="0 0 24 24" aria-hidden="true">${svg`<path d="m5 12.5 4.5 4.5L19 7.5"></path>`}</svg>`;
     return html`<footer class="ui-cm__foot">
@@ -556,8 +565,8 @@ export class TcCommandMenu extends TcElement {
       ? html`<svg viewBox="0 0 16 16" aria-hidden="true">${svg`<circle cx="7.25" cy="7.25" r="4.75"></circle><path d="m13.5 13.5-2.9-2.9"></path>`}</svg>`
       : html`<svg viewBox="0 0 24 24" aria-hidden="true">${svg`<circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path>`}</svg>`;
     const end = popover
-      ? this.hotkey
-        ? html`<span class="ui-cm__hotkey" aria-hidden="true">${comboKeys(this.hotkey, this.mod).map((k) => html`<kbd>${k}</kbd>`)}</span>`
+      ? this.shownHotkey
+        ? html`<span class="ui-cm__hotkey" aria-hidden="true">${comboKeys(this.shownHotkey, this.mod).map((k) => html`<kbd>${k}</kbd>`)}</span>`
         : nothing
       : clean
         ? html`<kbd class="ui-cm__enter" aria-hidden="true"><svg viewBox="0 0 16 16">${svg`<path d="M12.5 4v3a2 2 0 0 1-2 2h-7M6 6.5 3.5 9 6 11.5"></path>`}</svg></kbd>`

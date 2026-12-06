@@ -9,7 +9,7 @@
 One search box with an AI mode – recent and suggested searches as you type, a multi-line prompt with example prompts in AI mode, Search within file contents, removable scope chips, Clear and ⌘K
 
 - **Element:** `<tc-ai-search>`
-- **Size:** 10.7 KB gzip · 38.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.8 KB gzip · 38.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -183,7 +183,7 @@ export class AiSearchExample {
 | `scopes` | – | `AiSearchScope[]` | `[]` | Where the search looks, as chips inside the field; removable |
 | `aiLabel` | `ai-label` | `string` | `"AI mode"` | The AI mode switch's label |
 | `contentsLabel` | `contents-label` | `string` | `"Search within file contents"` | The contents switch's label |
-| `hotkey` | – | `string \| false` | `"mod+k"` | Focuses the field from anywhere ("mod+k" is ⌘K on Apple keyboards, Ctrl K elsewhere); false turns it off |
+| `hotkey` | – | `string \| false` | `"mod+k"` | Focuses the field from anywhere ("mod+k" is ⌘K on Apple keyboards, Ctrl K elsewhere); false turns it off. The newest element on a combination takes it; the others hide their hint |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events

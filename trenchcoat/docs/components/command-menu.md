@@ -9,7 +9,7 @@
 Search and run anything from one field – tool actions with logos and ⌘1–⌘5, everyday commands with icons
 
 - **Element:** `<tc-command-menu>`
-- **Size:** 20.1 KB gzip · 63.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 20.3 KB gzip · 63.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -220,7 +220,7 @@ export class CommandMenuExample {
 | `placeholder` | `placeholder` | `string` | `"Type a command or search…"` | Placeholder text in the search field |
 | `query` | `query` | `string` | `""` | The search text |
 | `onRun` | – | `CommandMenuRun \| undefined` | `undefined` | Runs a command (see CommandMenuRun); may return a promise |
-| `hotkey` | – | `string \| false` | `"mod+k"` | Window shortcut that focuses the field: "mod+k" (⌘K on Apple devices, Ctrl K elsewhere), any other combination like "ctrl+shift+p", or false for none. The most recently connected menu takes it |
+| `hotkey` | – | `string \| false` | `"mod+k"` | Window shortcut that focuses the field: "mod+k" (⌘K on Apple devices, Ctrl K elsewhere), any other combination like "ctrl+shift+p", or false for none. The most recently connected element on a combination takes it (an AI search also defaults to ⌘K); one that doesn't hides its key hint |
 | `autoFocus` | `autofocus` | `boolean` | `false` | Focus the field when the menu appears |
 | `maxRows` | `max-rows` | `number` | `200` | Most rows rendered at once – with more matches the menu shows the first ones and asks to keep typing |
 | `layout` | `layout` | `CommandMenuLayout` | `"panel"` | "panel" (the default): the full menu · "popover": a compact field for an app header that opens the results under it |

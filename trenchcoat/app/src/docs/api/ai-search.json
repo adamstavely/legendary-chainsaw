@@ -98,7 +98,7 @@
      "attribute": null,
      "type": "string | false",
      "default": "\"mod+k\"",
-     "description": "Focuses the field from anywhere (\"mod+k\" is ⌘K on Apple keyboards, Ctrl K elsewhere); false turns it off",
+     "description": "Focuses the field from anywhere (\"mod+k\" is ⌘K on Apple keyboards, Ctrl K elsewhere); false turns it off.\nThe newest element on a combination takes it; the others hide their hint",
      "readonly": false
     },
     {
@@ -665,7 +665,7 @@
   "windowed": false
  },
  "size": {
-  "min": 39123,
-  "gzip": 10952
+  "min": 39475,
+  "gzip": 11071
  }
 }
