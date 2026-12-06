@@ -2,7 +2,7 @@
 
 # Spot illustrations
 
-Small illustrations for page headers, cards, empty states and docs – 223 of them, in Trenchcoat's soft style: a tile,
+Small illustrations for page headers, cards, empty states and docs – 258 of them, in Trenchcoat's soft style: a tile,
 one pastel blue mark with a darker edge and ink, and a soft glow beneath. Each is a single self-contained SVG in
 `illustrations/spot/<folder>/<name>.svg`, with nothing to install and no stylesheet to load.
 
@@ -20,7 +20,7 @@ when it says something the words beside it don't. Keep the words beside the pict
 
 ## All of them
 
-224 illustrations
+258 illustrations
 
 ### Foundations and components (41)
 
@@ -181,13 +181,17 @@ when it says something the words beside it don't. Keep the words beside the pict
 - Memory Personalization – `ai/memory-personalization.svg`
 - Safe Exploration – `ai/safe-exploration.svg`
 
-### Tools and generators (30)
+### Tools and generators (64)
 
 - Alt Text Generator – `tools/alt-text-generator.svg`
 - APCA Calculator – `tools/apca-calculator.svg`
+- ASCII – `tools/ascii.svg`
+- Aura Carousel – `tools/aura-carousel.svg`
 - Badge Generator – `tools/badge-generator.svg`
 - Border Radius Generator – `tools/border-radius-generator.svg`
 - Box Shadow Generator – `tools/box-shadow-generator.svg`
+- Brick Mosaic – `tools/brick-mosaic.svg`
+- Bricks – `tools/bricks.svg`
 - Chart Builder – `tools/chart-builder.svg`
 - Color Contrast Checker – `tools/color-contrast-checker.svg`
 - Color Converter – `tools/color-converter.svg`
@@ -195,24 +199,54 @@ when it says something the words beside it don't. Keep the words beside the pict
 - CSS Animation Generator – `tools/css-animation-generator.svg`
 - CSS Converter – `tools/css-converter.svg`
 - Design Extractor – `tools/design-extractor.svg`
+- Dither Lab – `tools/dither-lab.svg`
 - Documentation Generator – `tools/documentation-generator.svg`
+- Donut Studio – `tools/donut-studio.svg`
+- Dot Ring Studio – `tools/dot-ring-studio.svg`
+- Draw Tool – `tools/draw-tool.svg`
+- Editorial Pattern Studio – `tools/editorial-pattern-studio.svg`
+- Energy Studio – `tools/energy-studio.svg`
+- Fine Details – `tools/fine-details.svg`
 - Font Scale – `tools/font-scale.svg`
 - Font Subsetting – `tools/font-subsetting.svg`
+- Frozen – `tools/frozen.svg`
+- Frozen Matter – `tools/frozen-matter.svg`
+- Glass – `tools/glass.svg`
 - Gradient Generator – `tools/gradient-generator.svg`
+- Grass World – `tools/grass-world.svg`
+- Hero – `tools/hero.svg`
 - HTML Escaper – `tools/html-escaper.svg`
 - HTML Viewer – `tools/html-viewer.svg`
+- Icon Composer – `tools/icon-composer.svg`
 - Image Compressor – `tools/image-compressor.svg`
+- Kinetic Circle – `tools/kinetic-circle.svg`
+- Liquid Glass – `tools/liquid-glass.svg`
+- Liquid Metal – `tools/liquid-metal.svg`
 - Loading Spinner Generator – `tools/loading-spinner-generator.svg`
+- Logo Sphere – `tools/logo-sphere.svg`
 - Lorem Ipsum Generator – `tools/lorem-ipsum-generator.svg`
 - Loupe Tool – `tools/loupe-tool.svg`
 - Map Maker – `tools/map-maker.svg`
+- Mesh FX – `tools/mesh-fx.svg`
+- Mesh Gradient – `tools/mesh-gradient.svg`
+- Micrographics – `tools/micrographics.svg`
+- Neon Globe – `tools/neon-globe.svg`
+- Neon Iceberg – `tools/neon-iceberg.svg`
+- Particle Typography – `tools/particle-typography.svg`
 - PNG to ICO – `tools/png-to-ico.svg`
+- Polar Signals – `tools/polar-signals.svg`
+- Prism Flow – `tools/prism-flow.svg`
 - Progress Generator – `tools/progress-generator.svg`
 - PX Converter – `tools/px-converter.svg`
 - SEO Tagging Generator – `tools/seo-tagging-generator.svg`
 - Spacing Scale Generator – `tools/spacing-scale-generator.svg`
+- Spatial Gallery – `tools/spatial-gallery.svg`
+- Studio Room – `tools/studio-room.svg`
+- Suminagashi Studio – `tools/suminagashi-studio.svg`
 - Table Generator – `tools/table-generator.svg`
 - Timeline Generator – `tools/timeline-generator.svg`
+- Vesta Split Flap – `tools/vesta-split-flap.svg`
+- Work with Masks – `tools/work-with-masks.svg`
 
 ### Admin and governance (16)
 

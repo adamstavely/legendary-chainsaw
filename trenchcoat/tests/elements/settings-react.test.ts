@@ -64,10 +64,13 @@ test("React dialog content stays interactive across renders and can close the mo
   await settle();
   await settle();
   const el = host.querySelector<TcDialog>("tc-dialog")!;
-  const count = [...el.querySelectorAll<HTMLButtonElement>("button")].find(
-    (b) => b.textContent === "Count 0",
-  )!;
-  expect(count.closest("dialog")).not.toBe(null);
+  const findCount = () =>
+    [...el.querySelectorAll<HTMLButtonElement>("button")].find(
+      (b) => b.textContent === "Count 0" && b.closest("dialog"),
+    );
+  // WebKit can take another frame to move the children into the open dialog
+  await expect.poll(findCount).toBeTruthy();
+  const count = findCount()!;
   count.click();
   await settle();
   expect(count.textContent).toBe("Count 1");

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" class="tcs-tools-frozen">
+  <title>Frozen</title>
+  <defs>
+    <filter id="tcs-tools-frozen-glow" x="-50%" y="-150%" width="200%" height="400%"><feGaussianBlur stdDeviation="7.5"/></filter>
+    <style>
+    svg.tcs-tools-frozen:root{color-scheme:light dark}
+    :where(.dark,[data-theme="dark"],[data-tc-theme="dark"]) .tcs-tools-frozen{color-scheme:dark}
+    :where(.light,[data-theme="light"],[data-tc-theme="light"]) .tcs-tools-frozen{color-scheme:light}
+    .tcs-tools-frozen .tile{fill:light-dark(#ffffff,#2a2a2e);stroke:light-dark(#e4e7ec,rgba(255,255,255,0.1))}
+    .tcs-tools-frozen .mark{fill:light-dark(#dce8fb,#263a5c);stroke:light-dark(#8fb0e8,#6f93d1)}
+    .tcs-tools-frozen .ink{stroke:light-dark(#2f5ea8,#cfdffb)}
+    .tcs-tools-frozen .ink-fill{fill:light-dark(#2f5ea8,#cfdffb);stroke:light-dark(#2f5ea8,#cfdffb)}
+    .tcs-tools-frozen .glow{fill:light-dark(rgba(120,160,230,0.22),rgba(120,160,230,0.11))}
+    </style>
+  </defs>
+  <ellipse class="glow" cx="100" cy="154" rx="52" ry="9" fill="rgba(120,160,230,0.22)" filter="url(#tcs-tools-frozen-glow)"/>
+  <rect class="tile" x="30" y="40" width="140" height="112" rx="14" fill="#ffffff" stroke="#e4e7ec" stroke-width="2"/>
+  <circle class="mark" cx="100" cy="94" r="38" fill="#dce8fb" stroke="#8fb0e8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="ink" style="stroke-width:3.5" d="M100 94 L127 94 M116 94 L121.7 88.3 M116 94 L121.7 99.7 M100 94 L113.5 117.4 M108 107.9 L115.7 109.9 M108 107.9 L105.9 115.6 M100 94 L86.5 117.4 M92 107.9 L94.1 115.6 M92 107.9 L84.3 109.9 M100 94 L73 94 M84 94 L78.3 99.7 M84 94 L78.3 88.3 M100 94 L86.5 70.6 M92 80.1 L84.3 78.1 M92 80.1 L94.1 72.4 M100 94 L113.5 70.6 M108 80.1 L105.9 72.4 M108 80.1 L115.7 78.1" fill="none" stroke="#2f5ea8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="ink-fill" cx="100" cy="94" r="3.5" fill="#2f5ea8" stroke="#2f5ea8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

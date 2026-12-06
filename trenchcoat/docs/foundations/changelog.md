@@ -16,6 +16,9 @@
 
 ## Unreleased – Clean by default, chart totals, a shield on the terms; Screens, Agent Recap and Agent Crew removed; a leaner Agents category; duplicates merged; shared internals and a size budget; a React prop for every event; an unread divider
 
+### 34 new spot illustrations for creative tools
+- **Spot illustrations, `tools/`:** one for each creative tool – ASCII, Aura Carousel, Brick Mosaic, Bricks, Dither Lab, Donut Studio, Dot Ring Studio, Draw Tool, Editorial Pattern Studio, Energy Studio, Fine Details, Frozen, Frozen Matter, Glass, Grass World, Hero, Icon Composer, Kinetic Circle, Liquid Glass, Liquid Metal, Logo Sphere, Mesh FX, Mesh Gradient, Micrographics, Neon Globe, Neon Iceberg, Particle Typography, Polar Signals, Prism Flow, Spatial Gallery, Studio Room, Suminagashi Studio, Vesta Split Flap and Work with Masks. Each is a new drawing in the same soft style and follows the theme the same way; there are 258 in all now.
+
 ### Clean is the default look
 - **Every component:** with no `look` set and no `<tc-look-provider>` around it, a component now draws in **Clean**, not Standard. To keep Standard, set `look="standard"` on the component or wrap the app in `<tc-look-provider look="standard">`. The React, Angular, Vue and Svelte wrappers follow the elements, so they default to Clean too. The gallery opens on Clean.
 
