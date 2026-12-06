@@ -18,7 +18,7 @@ and a word as well as the colour.
 ## When not to use
 
 - Plan usage split by category – use `usage-meter`.
-- What fills a model's context – use `context-window` or `context-map`.
+- What fills a model's context – use `context-window`.
 - A wait for something to finish – use `progress-bar`.
 
 ## Anatomy

@@ -41,7 +41,6 @@ Live, Paused or “You're in control”, with Pause and Take over at hand at eve
 
 ### When not to use
 
-- Showing several people's or agents' pointers on a shared canvas – use [Agent Cursors](agent-cursors.md).
 - An agent stopping to hand a decision or a task to a person, without a screen – use [Handoff](handoff.md).
 - Command-line work in a sandbox – use [Sandbox Log](sandbox-log.md).
 - Redirecting an agent with instructions while it runs – use [Agent Steering](agent-steering.md).
@@ -543,7 +542,6 @@ What it renders doesn't grow with actions (tested to 1,000 items).
 
 ## Related
 
-- [Agent Cursors](agent-cursors.md) – Agents working in a document like teammates in a multiplayer editor – live pointers with names, suggestions typed letter by letter, images they resize, code they fix and comments beside the page
 - [Handoff](handoff.md) – The agent hands the task to you mid-run – what it did, why it stopped and what it needs – and takes it back when you're done
 - [Sandbox Log](sandbox-log.md) – Command output from the agent's sandbox – a block per step with the command, exit code and time, streaming text in colour, copy and search, fast with long logs
 - [Agent Steering](agent-steering.md) – Steer an agent while it works – queue a note for the next step and watch it glide into the plan when the agent picks it up, or interrupt right away

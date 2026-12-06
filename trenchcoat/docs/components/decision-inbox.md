@@ -45,7 +45,6 @@ if it fails.
 
 - One action an agent wants to take, with a preview and a risk level to weigh – use [Approval Card](approval-card.md).
 - Background agent tasks with status, steps and more than two outcomes – use [Agent Inbox](agent-inbox.md).
-- An agent asking for a right it doesn't have yet (once, for an hour, always) – use [Permission Request](permission-request.md).
 - Suggestions people can take or leave, with no decision owed – use [Tips Panel](tips-panel.md).
 
 ## Anatomy
@@ -487,7 +486,6 @@ When nothing is left, the card says “Nothing waiting on you – new decisions 
 
 - [Approval Card](approval-card.md) – An agent asks before it acts – risk badge, preview with an optional diff or arguments, Approve and Deny with shortcuts, a pausing countdown, and a smooth morph into a resolved row
 - [Agent Inbox](agent-inbox.md) – All your background agent tasks in one calm list – live clocks and status tags, filter tabs with rolling counts, rows that unfold to the last steps with Approve, Reject, Retry or Open, and glide to their new place – or a recap of what changed while you were away, with Undo
-- [Permission Request](permission-request.md) – An agent asks for one specific right – who, why and exactly what will happen – and you allow it once, for an hour or always; then it folds into one line with the time left and Revoke
 - [Tips Panel](tips-panel.md) – Grid of short tips with one action each – taken tips turn into a done state
 
 ## Changelog

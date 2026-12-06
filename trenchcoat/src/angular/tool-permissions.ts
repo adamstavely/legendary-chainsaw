@@ -59,6 +59,14 @@ export class ToolPermissions {
   @Input() set resetLabel(v: TcToolPermissions["resetLabel"]) {
     this.#el.resetLabel = v;
   }
+  /** How much each agent used each scope, shown under its cell; unset shows none */
+  @Input() set usage(v: TcToolPermissions["usage"]) {
+    this.#el.usage = v;
+  }
+  /** Locale for the dates in `usage` */
+  @Input() set locale(v: TcToolPermissions["locale"]) {
+    this.#el.locale = v;
+  }
   /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcToolPermissions["look"]) {
     this.#el.look = v;

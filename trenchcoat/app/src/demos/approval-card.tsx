@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 import type * as UI from "../../../src/elements/react";
-import type { ApprovalDiff, ApprovalStatus } from "../../../src/elements/react";
+import type { ApprovalDiff, ApprovalRequest, ApprovalStatus } from "../../../src/elements/react";
 import { caption, textButton } from "../demo-kit";
 
 /* An agent asks before sending a campaign. Approve shows a spinner for a moment (the promise), then the tray folds
    into the compact row; Deny or letting the countdown run out does the same. A few seconds later a fresh request
    arrives, so the card can be tried again. The links under it swap in a request that shows exactly what it would
-   change: a file change as a diff, or a call's arguments. */
+   change (a file change as a diff, or a call's arguments), an agent asking for a right for a while ("How long"),
+   or a whole run's requests as a stack. */
 
 const MailIcon = () => (
   <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -17,7 +18,7 @@ const MailIcon = () => (
 
 const RECIPIENTS = ["maya@northwind.io", "j.okafor@lumen.co", "priya@fieldstone.app", "dev@harbor.so"];
 
-type Kind = "email" | "diff" | "args";
+type Kind = "email" | "diff" | "args" | "permission" | "run";
 
 const EMBARGO: ApprovalDiff = {
   path: "survey-2026/report.config.ts",
@@ -38,6 +39,48 @@ const MIGRATION_SCHEMA = {
     dry_run: { type: "boolean" as const, title: "Dry run" },
   },
 };
+
+/* An agent run stopped at three requests; one was decided earlier */
+const NOW = Date.UTC(2026, 10, 6, 14, 10);
+const REQUESTS: ApprovalRequest[] = [
+  {
+    id: "embargo",
+    heading: "Move the embargo forward a week",
+    agent: { name: "Writer" },
+    kind: "File change",
+    at: NOW - 60_000,
+    description: "The report goes public on November 13 instead of November 20.",
+    risk: "medium",
+    blocking: true,
+    diff: EMBARGO,
+    holds: ["Build the report site", "Publish to the archive"],
+    status: "pending",
+  },
+  {
+    id: "migration",
+    heading: "Run the station ID migration",
+    agent: { name: "Analyst" },
+    kind: "Command",
+    at: NOW - 3 * 60_000,
+    description: "Merges duplicate station IDs – 48,210 rows change.",
+    risk: "high",
+    args: MIGRATION,
+    argsSchema: MIGRATION_SCHEMA,
+    holds: ["Regenerate the coastal figures"],
+    status: "pending",
+  },
+  {
+    id: "newsletter",
+    heading: "Email 1,284 newsletter subscribers",
+    agent: { name: "Comms" },
+    kind: "Message",
+    at: NOW - 4 * 60_000,
+    description: "Announces the report the morning it goes public.",
+    args: { list: "survey-newsletter", recipients: 1284, send_at: "2026-11-13T09:05Z" },
+    status: "pending",
+  },
+  { id: "archive", heading: "Archive last year's raw files", agent: { name: "Analyst" }, kind: "Command", args: { source: "raw/2025", target: "cold-storage/2025" }, status: "approved", decidedAt: NOW - 6 * 60_000 },
+];
 
 const Recipients = () => (
   <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
@@ -63,16 +106,16 @@ export default function Demo({ ui }: { ui: typeof UI }) {
     setRound((r) => r + 1);
   };
 
-  // A new request a few seconds after each decision
+  // A new request a few seconds after each decision – a right granted for a while stays, so its countdown shows
   useEffect(() => {
-    if (status === "pending") return;
+    if (status === "pending" || (kind === "permission" && status === "approved")) return;
     const t = setTimeout(() => {
       setStatus("pending");
       setNote(null);
       setRound((r) => r + 1);
     }, 4500);
     return () => clearTimeout(t);
-  }, [status]);
+  }, [status, kind]);
 
   return (
     <div style={{ width: "100%", maxWidth: 460, display: "grid", gap: 10 }}>
@@ -109,6 +152,39 @@ export default function Demo({ ui }: { ui: typeof UI }) {
           allowAlways
           shortcuts
         />
+      ) : kind === "permission" ? (
+        <ApprovalCard
+          key={round}
+          title="Push to main"
+          agent={{ name: "Coder", model: "Claude Sonnet" }}
+          description="acme/web"
+          risk="medium"
+          why="The checkout fix passed all 214 tests on the branch."
+          details={[
+            { label: "src/checkout/payment.ts", value: "+48 −12" },
+            { label: "src/checkout/payment.test.ts", value: "+96" },
+          ]}
+          scopes={["once", "timed", "always"]}
+          defaultScope="timed"
+          duration={60}
+          status={status}
+          onStatusChange={(next, change) => {
+            setStatus(next);
+            if (next === "approved") setNote(change?.scope === "timed" ? "Coder may push to main for an hour – Revoke takes it back." : "Approved.");
+          }}
+          onRevoke={() => setNote("Revoked – Coder will ask again.")}
+          onDeny={() => setNote("Denied – Coder won't push.")}
+        />
+      ) : kind === "run" ? (
+        <ApprovalCard
+          key={round}
+          title="Approvals"
+          description="Publish the 2026 field-survey report"
+          defaultRequests={REQUESTS}
+          now={NOW}
+          editableArgs
+          onRequestsChange={(_all, { request, status: decided, note: said }) => setNote(`${request.heading}: ${decided}${said ? ` – “${said}”` : ""}`)}
+        />
       ) : (
         <ApprovalCard
           key={round}
@@ -142,7 +218,9 @@ export default function Demo({ ui }: { ui: typeof UI }) {
       <p style={{ ...caption, margin: 0, textAlign: "center" }}>
         Show a request with{" "}
         <button type="button" style={textButton} onClick={() => show("diff")}>a file change</button>,{" "}
-        <button type="button" style={textButton} onClick={() => show("args")}>a call's arguments to edit</button> or{" "}
+        <button type="button" style={textButton} onClick={() => show("args")}>a call's arguments to edit</button>,{" "}
+        <button type="button" style={textButton} onClick={() => show("permission")}>a right for a while</button>,{" "}
+        <button type="button" style={textButton} onClick={() => show("run")}>a run's requests</button> or{" "}
         <button type="button" style={textButton} onClick={() => show("email")}>a preview</button>
       </p>
     </div>

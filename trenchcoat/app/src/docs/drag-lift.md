@@ -1,7 +1,7 @@
 ---
 pattern: none
 status: new
-related: list-motion, task-board, scheduled-runs, prioritisation-matrix
+related: list-motion, task-board, prioritisation-matrix
 ---
 
 ## Overview

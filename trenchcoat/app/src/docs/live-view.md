@@ -1,7 +1,7 @@
 ---
 pattern: toolbar
 status: new
-related: agent-cursors, handoff, sandbox-log, agent-steering
+related: handoff, sandbox-log, agent-steering
 ---
 
 ## Overview
@@ -20,7 +20,6 @@ Live, Paused or “You're in control”, with Pause and Take over at hand at eve
 
 ## When not to use
 
-- Showing several people's or agents' pointers on a shared canvas – use `agent-cursors`.
 - An agent stopping to hand a decision or a task to a person, without a screen – use `handoff`.
 - Command-line work in a sandbox – use `sandbox-log`.
 - Redirecting an agent with instructions while it runs – use `agent-steering`.

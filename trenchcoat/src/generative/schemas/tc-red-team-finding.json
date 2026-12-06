@@ -35,16 +35,16 @@
     "severityLabels": {
       "type": "object",
       "properties": {
-        "low": {
-          "type": "string"
-        },
-        "medium": {
+        "critical": {
           "type": "string"
         },
         "high": {
           "type": "string"
         },
-        "critical": {
+        "medium": {
+          "type": "string"
+        },
+        "low": {
           "type": "string"
         }
       },

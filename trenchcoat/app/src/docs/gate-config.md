@@ -1,7 +1,7 @@
 ---
 pattern: switch
 status: new
-related: playbook-canvas, permission-request, policy-simulator, segmented-control
+related: playbook-canvas, policy-simulator, segmented-control
 ---
 
 ## Overview
@@ -20,7 +20,6 @@ control: with `name` it submits the config as JSON.
 
 ## When not to use
 
-- Asking a person to allow one specific action right now – use `permission-request`.
 - Testing an action against the policy set without running it – use `policy-simulator`.
 - Choosing one option from two to five – use `segmented-control`.
 

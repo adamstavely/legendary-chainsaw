@@ -1,7 +1,7 @@
 ---
 pattern: tabs
 status: new
-related: agent-handoff, agent-tree, tool-call-card, chat-composer, comment-thread
+related: agent-tree, tool-call-card, chat-composer, comment-thread
 ---
 
 ## Overview
@@ -22,7 +22,6 @@ writes to everyone or to one participant, with @ to name someone.
 
 ## When not to use
 
-- A task passed along a chain, where what carried over at each step matters – use `agent-handoff`.
 - Who started whom, with costs rolled up – use `agent-tree`.
 - One agent's single tool call in detail – use `tool-call-card`.
 - A person chatting with one assistant – use `chat-composer` with your own message list.

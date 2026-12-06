@@ -1,7 +1,7 @@
 ---
 pattern: none
 status: new
-related: approval-card, permission-request, agent-steering, live-view
+related: approval-card, agent-steering, live-view
 ---
 
 ## Overview
@@ -21,7 +21,6 @@ agent, and “Hand back” returns the task with what was done and what's still 
 ## When not to use
 
 - A yes or no on something the agent wants to do – use `approval-card`.
-- Allowing a tool or a scope before it runs – use `permission-request`.
 - Redirecting a running agent without stopping it – use `agent-steering`.
 - Watching and taking over the agent's screen – use `live-view`.
 

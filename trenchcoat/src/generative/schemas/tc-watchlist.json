@@ -56,10 +56,10 @@
     "riskLabels": {
       "type": "object",
       "properties": {
-        "low": {
+        "critical": {
           "type": "string"
         },
-        "critical": {
+        "low": {
           "type": "string"
         },
         "elevated": {

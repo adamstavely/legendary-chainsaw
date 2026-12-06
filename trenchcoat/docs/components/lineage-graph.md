@@ -41,7 +41,6 @@ record; switch to the event chain to read the same steps in the order they happe
 
 ### When not to use
 
-- Watching agents and tools call each other live – use [Agent Graph](agent-graph.md).
 - Timing a run's steps and finding the slow one – use [Trace Waterfall](trace-waterfall.md).
 - Showing how much of a document is sourced, synthesised or original – use [Provenance Summary](provenance-summary.md).
 - Marking up an answer claim by claim for the reader – use [Claim Answer](claim-answer.md).
@@ -533,7 +532,6 @@ What it renders doesn't grow with columns (tested to 1,000 items).
 
 ## Related
 
-- [Agent Graph](agent-graph.md) – Agents and the tools they call as a living network – a pulse along the link for every call and its answer, busy links growing thicker, agents that breathe while they work and turn amber when they need you
 - [Provenance Summary](provenance-summary.md) – What a document is made of – how much came from sources, from AI and from its authors, section by section
 - [Claim Answer](claim-answer.md) – An answer you can check claim by claim – where each came from (a source, the model's knowledge, an inference), how sure it is, and the strongest case against it
 - [Trace Waterfall](trace-waterfall.md) – Where the time and money of an agent run go – every LLM call, tool call and sub-agent as a bar on a live timeline, with tokens and cost per step, the slowest call marked and branches that fold into their parent

@@ -32,7 +32,6 @@ automation with If / else paths that join again, built top to bottom without arr
 - A linear automation – a trigger, steps in order and If / else paths that join again – use `flow-builder`, which lays
   it out for you and has undo and a test run.
 - A playbook set out phase by phase, without a free layout – use `playbook-canvas`.
-- Agents calling tools as a live network, laid out for you – use `agent-graph`.
 - Adding a step from a catalogue – use `step-picker`, opened from this canvas's `tc-add-request`.
 - Editing one step's inputs – use `step-inspector` for the selected step.
 

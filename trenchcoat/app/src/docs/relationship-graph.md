@@ -1,7 +1,7 @@
 ---
 pattern: listbox
 status: new
-related: money-flow, co-occurrence, agent-graph, profile-header
+related: money-flow, co-occurrence, profile-header
 ---
 
 ## Overview
@@ -25,7 +25,6 @@ keyboards and screen readers.
 
 - Money moving between parties – use [Money Flow](#/money-flow).
 - Who appears with whom across events, ranked – use [Co-occurrence](#/co-occurrence).
-- Agents and the work they hand each other – use [Agent Graph](#/agent-graph).
 - Hundreds of nodes at once – a radial ego view is for tens; filter or page the data first.
 
 ## Anatomy

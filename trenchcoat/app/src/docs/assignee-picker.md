@@ -1,7 +1,7 @@
 ---
 pattern: combobox
 status: new
-related: mention-picker, combobox, delegate-board, saved-views
+related: mention-picker, combobox, saved-views
 ---
 
 ## Overview
@@ -21,7 +21,6 @@ Assign to me comes first when the page gives `me`. People follow, each with thei
 
 - Tagging people in text – use `mention-picker`.
 - Choosing from a list that isn't people – use `combobox`.
-- Handing tasks to agents – use `delegate-board`.
 
 ## Anatomy
 

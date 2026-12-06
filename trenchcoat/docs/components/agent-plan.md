@@ -9,7 +9,7 @@
 An agent's step-by-step plan to review before it runs – rename, drag to reorder, remove or add steps, then watch each one run with live timers and retry from a failed step
 
 - **Element:** `<tc-agent-plan>`
-- **Size:** 16.4 KB gzip · 72.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 19.1 KB gzip · 84.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -34,15 +34,21 @@ from here”, and a thin line on the left fills as the plan moves along. People 
 clear view of where it is afterwards. The phase is always the app's: the plan never moves itself from review to
 running or done.
 
+`compact` shows the same steps as one quiet, read-only trail for a chat answer or a side panel: the goal with how far
+it is ("3/5") and Hide steps in the header, a mark per step, the current step's detail and a short light down its line.
+In either presentation, the current step branches into its `substeps`, the one under way with a live timer, and a step
+with `approval` waits behind a dashed ring with "Needs your OK", Approve and Decline.
+
 ### When to use
 
 - Before an agent starts a multi-step task, so people can correct the approach while it's still cheap.
 - Showing the progress of a run that follows a known list of steps.
 - Letting people retry from the step that failed instead of starting over.
+- `compact`: showing where an agent is in a task inside a chat answer, a side panel or a task card, without a full plan.
+- A step that needs a person, such as merging, sending or paying, so people see the stop coming.
 
 ### When not to use
 
-- Comparing what was planned with what actually happened, after the run – use [Plan vs Actual](plan-vs-actual.md).
 - Going back to an earlier point of a run and trying again from there – use [Run Checkpoints](run-checkpoints.md).
 - Approving a single action, not a whole plan – use [Approval Card](approval-card.md).
 - Timing every call and sub-step of a run in detail – use [Trace Waterfall](trace-waterfall.md).
@@ -56,13 +62,16 @@ running or done.
 4. **Step buttons** `.ui-pl__aside` – move up, move down and remove on hover or focus in review; the timer or duration while running
 5. **Add step** `.ui-pl__add` – a field that adds a step at the end
 6. **Footer** `.ui-pl__foot` – Cancel and Run plan in review; the run's status and elapsed time afterwards
+7. **Sub-steps** `.ui-pl__subs` – a `.ui-pl__substep` each under the current step, with `.ui-pl__clock` on the one under way
+8. **Decision** `.ui-pl__decide` – Approve and Decline on a step with `approval`
 
 ## Looks
 
 Standard is a white card on a gray tray, with the header on the tray above it and the footer – the hint, Cancel and
 Run plan, later the run's status – on the tray below it. Clean keeps everything in one white card, the header as its
 first row and the footer as its last with a secondary Cancel; a running status line shimmers, and the done and failed
-marks sit in round badges.
+marks sit in round badges. Compact keeps the look's header placement – on the tray in Standard, the card's first row in
+Clean. A page can set `--tc-pl-tmark`, `--tc-pl-submark` and `--tc-pl-light` (how long the light takes down the trail).
 
 ## Usage
 
@@ -200,6 +209,8 @@ export class AgentPlanExample {
 | `rerunnable` | `rerunnable` | `boolean` | `false` | Shows "Run again" once the plan is done (fires tc-run) |
 | `runner` | – | `((steps: AgentPlanStep[]) => void \| Promise<unknown>) \| undefined` | `undefined` | Called on run (as well as tc-run). May return a promise: the button waits, and if it rejects the plan stays in review and says so |
 | `retrier` | – | `((stepId: string) => void \| Promise<unknown>) \| undefined` | `undefined` | Called on retry (as well as tc-retry). May return a promise: the button waits, and says so if it rejects |
+| `compact` | `compact` | `boolean` | `false` | A quiet, read-only trail for a chat answer or a side panel: "3/5" and Hide steps, no editing or footer |
+| `collapsed` | `collapsed` | `boolean` | `false` | The compact trail folded to its header. Changed by the user unless tc-collapsed-change is prevented |
 | `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
@@ -211,6 +222,8 @@ export class AgentPlanExample {
 | `tc-run` | – | No | "Run plan" or "Run again" pressed (detail: { steps: AgentPlanStep[] }, in their final order) |
 | `tc-retry` | – | No | "Retry from here" pressed on a failed step (detail: { stepId: string }) |
 | `tc-cancel` | – | No | "Cancel" pressed (shown with `cancellable`); detail: null |
+| `tc-decision` | – | Yes | Approve or Decline on a step that waits for a person ({ decision, step, steps }: AgentPlanDecisionDetail); cancelable – prevented, the step stays as it was |
+| `tc-collapsed-change` | – | Yes | Hide steps or Show steps in the compact trail ({ collapsed }: AgentPlanCollapsedChange); cancelable – prevented, `collapsed` stays as it was |
 
 #### Component tokens
 
@@ -252,7 +265,7 @@ export class AgentPlanExample {
 | `runner` | `el.runner = …;` | `<… runner={…} />` | `<tc-agent-plan :runner="…">` | `<tc-agent-plan [runner]="…">` | `<tc-agent-plan {runner}>` |
 | `retrier` | `el.retrier = …;` | `<… retrier={…} />` | `<tc-agent-plan :retrier="…">` | `<tc-agent-plan [retrier]="…">` | `<tc-agent-plan {retrier}>` |
 
-*Also attributes: `status`, `heading`, `estimate`, `cancellable`, `retryable`, `rerunnable`, `hide-icon` – see the API table.*
+*Also attributes: `status`, `heading`, `estimate`, `cancellable`, `retryable`, `rerunnable`, `compact`, `collapsed` and 1 more – see the API table.*
 
 ### Events
 
@@ -262,10 +275,14 @@ export class AgentPlanExample {
 | `tc-run` | No | `el.addEventListener("tc-run", (e) => …)` | `onTcRun={…}` | `@tc-run="…"` | `(tc-run)="…($event)"` | `el.addEventListener("tc-run", …)` |
 | `tc-retry` | No | `el.addEventListener("tc-retry", (e) => …)` | `onTcRetry={…}` | `@tc-retry="…"` | `(tc-retry)="…($event)"` | `el.addEventListener("tc-retry", …)` |
 | `tc-cancel` | No | `el.addEventListener("tc-cancel", (e) => …)` | `onCancel={…}` | `@tc-cancel="…"` | `(tc-cancel)="…($event)"` | `el.addEventListener("tc-cancel", …)` |
+| `tc-decision` | Yes | `el.addEventListener("tc-decision", (e) => …)` | `onDecision={…}` | `@tc-decision="…"` | `(tc-decision)="…($event)"` | `el.addEventListener("tc-decision", …)` |
+| `tc-collapsed-change` | Yes | `el.addEventListener("tc-collapsed-change", (e) => …)` | `ref.current.addEventListener("tc-collapsed-change", …)` | `@tc-collapsed-change="…"` | `(tc-collapsed-change)="…($event)"` | `el.addEventListener("tc-collapsed-change", …)` |
+
+*React: events without a prop are listened to on the element through a ref.*
 
 ### Controlled
 
-The element changes `steps` itself unless a listener calls `preventDefault()` on `tc-steps-change` – then the app decides and sets it. In React, the wrapper does that for you when you pass the value.
+The element changes `steps` and `collapsed` itself unless a listener calls `preventDefault()` on `tc-steps-change` or `tc-collapsed-change` – then the app decides and sets it. In React, the wrapper does that for you when you pass the value.
 
 #### HTML
 
@@ -404,8 +421,12 @@ No slots: everything it shows comes from its properties.
 | `onRetry` | `(stepId: string) => void \| Promise<unknown>` | Shows "Retry from here" on failed steps. May return a promise: the button waits, and says so if it rejects |
 | `title` | `string` | The goal of the plan, shown as the heading |
 | `estimate` | `string` | Estimated run time shown in review, e.g. "~2 min" |
+| `onDecision` | `(decision: AgentPlanDecision, step: PlanStep, steps: PlanStep[]) => void` | Approve or Decline on a step that waits for a person – gets the steps as they'd be after it. With controlled `steps`, apply them yourself |
+| `collapsed` | `boolean` | The compact trail folded to its header – controlled when given |
+| `defaultCollapsed` | `boolean` | Folded on mount when `collapsed` isn't controlled |
+| `onCollapsedChange` | `(collapsed: boolean) => void` | Hide steps or Show steps was pressed |
 
-*Renamed or hidden on the wrapper: `steps`, `heading`, `estimate`, `cancellable`, `retryable`, `rerunnable`, `runner`, `retrier`, `onChange`*
+*Renamed or hidden on the wrapper: `steps`, `heading`, `estimate`, `cancellable`, `retryable`, `rerunnable`, `runner`, `retrier`, `collapsed`, `onChange`*
 
 ## Accessibility
 
@@ -421,6 +442,7 @@ No slots: everything it shows comes from its properties.
 | Enter | In the rename field, saves; in Add step, adds the step |
 | Escape | In the rename field, cancels; in Add step, clears it |
 | ↑ | In an empty Add step field, goes back to the last step |
+| Enter / Space | On Approve or Decline, decides; in compact, on Hide steps, folds or opens the trail |
 
 ### Screen readers
 
@@ -431,6 +453,11 @@ each step says its status (“, In progress”, “, Done”), the current one i
 “took 2.2s”. A polite live region confirms every edit (“Moved “Pull churned accounts” to position 1 of 5”, “Removed
 …”, “Added … as step 6”) and the run: “Running plan”, “Step 2 done: …”, “Step 4 failed: … ”, “Plan done in 14s”.
 After Run plan, focus moves to the run's status line.
+
+Sub-steps are a list named after their step, each with its status in words. Approve and Decline name the step they act
+on (“Approve: Open the pull request”), and a step that comes to wait is announced (“Step 4 needs your OK: …”). In
+compact, the trail is an ordered list named after the goal, each step says its status in words, the count reads “3/5
+steps done”, and Hide steps reports whether the trail is open (`aria-expanded`). The light and the marks are decorative.
 
 ### Every component
 
@@ -461,7 +488,7 @@ After Run plan, focus moves to the run's status line.
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit | Focus rings for keyboard users. |
 | inset | 87 | 66 | 14.1 | 14.1 | itself | – |
 | translate, scale and rotate properties | 104 | 72 | 14.1 | 14.1 | itself | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, internal/agent-plan-trail, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | itself | – |
 | IntersectionObserver | 51 (Edge 15) | 55 | 12.1 | 12.2 | internal/controllers | – |
 | CSS masks (with the -webkit- prefix) | Any (Edge 79) | 53 | 4 | 3.2 | itself | – |
@@ -473,27 +500,29 @@ After Run plan, focus moves to the run's status line.
 | Feature | Chrome / Edge | Firefox | Safari | iOS | Used in | Without it |
 | --- | --- | --- | --- | --- | --- | --- |
 | adoptedStyleSheets | 73 (Edge 79) | 101 | 16.4 | 16.4 | internal/styles | Each element type's CSS goes into one &lt;style> element in &lt;head> instead – it looks and works the same. |
-| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | internal/card-head, internal/kit, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
+| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | internal/card-head, internal/kit, internal/agent-plan-trail, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 61.9 KB | 13.2 KB |
+| **This component alone** | 60.8 KB | 12.9 KB |
 | Lit · the library every element is built on, the parts it uses | 20.8 KB | – |
+| `internal/agent-plan-trail` · Shared Trenchcoat code | 9.9 KB | – |
 | `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/agent-plan-parts` · Shared Trenchcoat code | 2.7 KB | – |
 | `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.8 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **72.8 KB** | **16.5 KB** |
-| With Lit – the first component on a page | 94.7 KB | 23.7 KB |
+| **Added to a page that already has Lit** | **84.2 KB** | **19.2 KB** |
+| With Lit – the first component on a page | 105.8 KB | 26.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -501,13 +530,13 @@ After Run plan, focus moves to the run's status line.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.4 ms** | the gallery demo's data, 169 DOM nodes – to layout, median of 7 |
+| First render | **1.5 ms** | the gallery demo's data, 169 DOM nodes – to layout, median of 7 |
 | Typical update | **0.4 ms** | one item of steps replaced |
 | First on the page | 13 ms | default properties; includes adding its CSS to the document |
-| 100 items | 12 ms | steps: first render, 2,829 nodes; update 1.4 ms |
-| 1,000 items | 132 ms | steps: first render, 28,029 nodes; update 11 ms |
+| 100 items | 11 ms | steps: first render, 2,829 nodes; update 1.3 ms |
+| 1,000 items | 137 ms | steps: first render, 28,029 nodes; update 11 ms |
 
-1,000 items of steps: 132 ms. It renders every item, so a first render passes 50 ms (a long task) at about 380 items – page or filter longer lists.
+1,000 items of steps: 137 ms. It renders every item, so a first render passes 50 ms (a long task) at about 370 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (clean), 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 
@@ -516,7 +545,7 @@ After Run plan, focus moves to the run's status line.
 - At rest with the demo's data: **nothing** on screen, **nothing** scrolled away, **nothing** under reduced motion (measured).
 - Animation frames: `requestAnimationFrame`.
 - Timers: `setInterval, cleared`, `setTimeout`.
-- 2 infinite CSS animations.
+- 3 infinite CSS animations.
 - Stops or pauses off screen, in a hidden tab and under reduced motion.
 - Observers: `ResizeObserver`, `MutationObserver` (internal/base – TcElement), `MutationObserver` (internal/controllers – AriaForwardController), `MutationObserver` (internal/controllers – FocusRescueController), `IntersectionObserver` (internal/controllers – OnScreenController).
 - Listens on the page: `document visibilitychange`, `document visibilitychange` (internal/controllers – OnScreenController).
@@ -539,17 +568,20 @@ After Run plan, focus moves to the run's status line.
 - Keep the plan short – five to eight steps – and merge steps people wouldn't tell apart.
 - Return a promise from `runner` (or `onRun`) – the button waits, and a failure keeps the plan in review with a
   message.
-- Set each step's `status` as the run moves; the timers and durations follow on their own.
+- Set each step's `status` as the run moves; the timers and durations follow on their own. Pass `started` (epoch ms)
+  when the step began before the plan was on screen.
+- Listen for `tc-decision` to really approve or decline a step, and prevent it when the decision didn't go through.
+- Group a long run into a few steps with `substeps` rather than dozens of steps.
 
 ### Don't
 
 - Don't expect Run plan to switch the plan to running – set `status` yourself once the run has really started.
 - Don't set `retryable` unless retrying from that step really works.
 - Don't let the agent rewrite steps people edited without telling them.
+- Don't use `compact` for review: it can't be edited and has no Run plan.
 
 ## Related
 
-- [Plan vs Actual](plan-vs-actual.md) – An agent's plan against what really happens – every step's bar grows over its dashed planned ghost, overruns turn amber, the steps after it slide right, and the expected finish moves away from the planned one
 - [Run Checkpoints](run-checkpoints.md) – A run's restore points on a timeline – what each one captured, what going back discards, and “go back to step 4 and try again”, with earlier attempts kept as branches
 - [Approval Card](approval-card.md) – An agent asks before it acts – risk badge, preview with an optional diff or arguments, Approve and Deny with shortcuts, a pausing countdown, and a smooth morph into a resolved row
 - [Trace Waterfall](trace-waterfall.md) – Where the time and money of an agent run go – every LLM call, tool call and sub-agent as a bar on a live timeline, with tokens and cost per step, the slowest call marked and branches that fold into their parent

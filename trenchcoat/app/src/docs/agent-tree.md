@@ -1,7 +1,7 @@
 ---
 pattern: none
 status: stable
-related: agent-graph, agent-lanes, agent-steering, trace-waterfall, fan-out-grid
+related: agent-lanes, agent-steering, trace-waterfall, fan-out-grid
 ---
 
 ## Overview
@@ -21,7 +21,6 @@ retry ones that failed, without hunting for them in the tree.
 
 ## When not to use
 
-- Agents calling tools and each other as a network rather than a hierarchy – use `agent-graph`.
 - When each agent was busy over time – use `agent-lanes`.
 - Where the time and money of one run went, call by call – use `trace-waterfall`.
 - Many identical workers on one job – use `fan-out-grid`.

@@ -41,7 +41,6 @@ plain data, listens for the actions and passes the new statuses.
 
 - A process's full output – use [Terminal](terminal.md) or [Sandbox Log](sandbox-log.md), opened from View output.
 - One-off tasks that finish, with progress – use [Background Tasks](background-tasks.md).
-- Jobs that run on a schedule – use [Scheduled Runs](scheduled-runs.md).
 
 ## Anatomy
 

@@ -1,7 +1,7 @@
 ---
 pattern: none
 status: new
-related: rate-limit-status, scheduled-runs, schedule-card, budget-alerts
+related: rate-limit-status, schedule-card, budget-alerts
 ---
 
 ## Overview
@@ -22,7 +22,6 @@ proposes start times that lower the peak; the page may accept them or not.
 ## When not to use
 
 - Live usage against each model's limits – use `rate-limit-status`.
-- Placing tasks into sessions under usage limits across a week – use `scheduled-runs`.
 - One recurring task and its next run – use `schedule-card`.
 - Several limits at once (per model, per key) – use one planner per limit.
 

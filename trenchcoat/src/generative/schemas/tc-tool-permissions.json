@@ -75,6 +75,20 @@
       "type": "string",
       "description": "The text of the button that puts back what was last saved"
     },
+    "usage": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {
+          "$ref": "#/definitions/ToolUse"
+        }
+      },
+      "description": "How much each agent used each scope, shown under its cell; unset shows none"
+    },
+    "locale": {
+      "type": "string",
+      "description": "Locale for the dates in `usage`"
+    },
     "hideIcon": {
       "type": "boolean",
       "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
@@ -190,6 +204,22 @@
         "label"
       ],
       "additionalProperties": false
+    },
+    "ToolUse": {
+      "type": "object",
+      "properties": {
+        "calls": {
+          "type": "number"
+        },
+        "last": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "calls"
+      ],
+      "additionalProperties": false,
+      "description": "How much an agent used one tool scope"
     }
   }
 }

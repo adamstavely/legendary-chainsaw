@@ -71,7 +71,7 @@ the preview's width when horizontal (40%).
 ### HTML
 
 ```html
-<tc-preview-card heading="Agent Cursors" description="Agents working in a document like teammates" src="/shots/cursors.png" href="/agent-cursors" badge="New"></tc-preview-card>
+<tc-preview-card heading="Agent Plan" description="An agent proposes a plan; a person adjusts it, then watches it run" src="/shots/plan.png" href="/agent-plan" badge="New"></tc-preview-card>
 
 <script type="module">
   import "@adamstavely/trenchcoat/preview-card";
@@ -86,7 +86,7 @@ import { PreviewCard } from "@adamstavely/trenchcoat/react";
 import "@adamstavely/trenchcoat/tokens.css";
 
 export function Tile() {
-  return <PreviewCard title="Agent Cursors" description="Agents working in a document like teammates" src="/shots/cursors.png" href="/agent-cursors" badge="New" />;
+  return <PreviewCard title="Agent Plan" description="An agent proposes a plan; a person adjusts it, then watches it run" src="/shots/plan.png" href="/agent-plan" badge="New" />;
 }
 ```
 

@@ -456,7 +456,7 @@ focusable block.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -471,9 +471,9 @@ focusable block.
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.0 KB | – |
-| [workflow-canvas](workflow-canvas.md) · Element it renders | 39.0 KB | – |
-| **Added to a page that already has Lit** | **74.8 KB** | **20.1 KB** |
-| With Lit – the first component on a page | 96.9 KB | 27.4 KB |
+| [workflow-canvas](workflow-canvas.md) · Element it renders | 39.2 KB | – |
+| **Added to a page that already has Lit** | **75.0 KB** | **20.1 KB** |
+| With Lit – the first component on a page | 97.1 KB | 27.5 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -483,9 +483,9 @@ focusable block.
 | --- | --- | --- |
 | First render | **1.2 ms** | the gallery demo's data, 112 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | one item of upstream replaced |
-| First on the page | 7.7 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.5 ms | upstream: first render, 112 nodes; update 0.2 ms |
-| 1,000 items | 1.5 ms | upstream: first render, 112 nodes; update 0.5 ms |
+| First on the page | 8.4 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.1 ms | upstream: first render, 112 nodes; update 0.2 ms |
+| 1,000 items | 1.4 ms | upstream: first render, 112 nodes; update 0.5 ms |
 
 What it renders doesn't grow with upstream (tested to 1,000 items).
 

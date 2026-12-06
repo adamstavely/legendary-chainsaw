@@ -46,7 +46,6 @@ keyboards and screen readers.
 
 - Money moving between parties – use [Money Flow](money-flow.md).
 - Who appears with whom across events, ranked – use [Co-occurrence](co-occurrence.md).
-- Agents and the work they hand each other – use [Agent Graph](agent-graph.md).
 - Hundreds of nodes at once – a radial ego view is for tens; filter or page the data first.
 
 ## Anatomy
@@ -509,7 +508,6 @@ Follows the WAI-ARIA [Listbox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/
 
 - [Money Flow](money-flow.md) – How money moved between entities – people, companies, shells and banks in columns, transfers as bands sized by amount with flag chips, an entity's or a transfer's flows lit with a readout in words, a list of every transfer and a table view
 - [Co-Occurrence](co-occurrence.md) – Who keeps turning up alongside a subject – accounts, cards, devices or people ranked by shared events, each with a strength in words and bars, a score, the share of events, a count per source and when last seen, opening onto the shared events themselves
-- [Agent Graph](agent-graph.md) – Agents and the tools they call as a living network – a pulse along the link for every call and its answer, busy links growing thicker, agents that breathe while they work and turn amber when they need you
 - [Profile Header](profile-header.md) – The top of a person's or an account's page – picture or initials, name, status and tags, other names as chips, a line of key facts, the page's actions and a row of section tabs
 
 ## Changelog

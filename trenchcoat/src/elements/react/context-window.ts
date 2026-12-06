@@ -3,7 +3,7 @@ import { type ContextPart } from "../context-window";
 import { h, isNode, useStaged } from "./internal";
 import { RawContextWindow } from "./raw/context-window";
 
-export type { ContextItem, ContextPart } from "../context-window";
+export type { ContextCompactionSummary, ContextItem, ContextPart } from "../context-window";
 
 type RawContextWindowProps = React.ComponentProps<typeof RawContextWindow>;
 export type ContextWindowProps = Omit<RawContextWindowProps, "heading" | "modelIcon" | "actionLabel" | "onTcRemoveItem" | "onTcAction" | "limit" | "parts"> & {
