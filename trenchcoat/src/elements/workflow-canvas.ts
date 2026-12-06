@@ -26,7 +26,7 @@ import { clamp } from "./internal/util";
  *     .edges=${[{ from: "a", to: "b" }]} @tc-add-request=${(e) => openPicker(e.detail.after)}></tc-workflow-canvas>
  */
 
-export type WorkflowKind = "trigger" | "llm" | "tool" | "condition" | "approval" | "output" | (string & {});
+export type WorkflowKind = "trigger" | "llm" | "tool" | "condition" | "approval" | "output" | "wait" | (string & {});
 export type WorkflowStatus = "idle" | "running" | "done" | "failed" | "skipped";
 export type WorkflowNode = {
   id: string;
@@ -59,7 +59,9 @@ const FIT_MIN = 0.75;
 const MAX_ZOOM = 2;
 const PAD = 32;
 
-/* ---------- Kinds and their icons: Lucide (ISC, lucide.dev) ---------- */
+/* ---------- Kinds and their icons: Lucide (ISC, lucide.dev) ----------
+ * The one set of step-kind labels and icons for tc-workflow-canvas, tc-flow-builder and tc-step-picker; each takes a
+ * `kinds` property merged over it. */
 
 export type WorkflowKindInfo = { label: string; icon: TemplateResult };
 export const defaultWorkflowKinds: Record<string, WorkflowKindInfo> = {
@@ -86,6 +88,10 @@ export const defaultWorkflowKinds: Record<string, WorkflowKindInfo> = {
   output: {
     label: "Output",
     icon: svg`<path d="M14.54 21.69a.5.5 0 0 0 .94-.03l6.5-19a.5.5 0 0 0-.64-.63l-19 6.5a.5.5 0 0 0-.02.93l7.93 3.18a2 2 0 0 1 1.11 1.11z"></path><path d="m21.85 2.15-10.94 10.94"></path>`,
+  },
+  wait: {
+    label: "Wait",
+    icon: svg`<circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path>`,
   },
 };
 /** A box – for kinds the page names without an icon */
@@ -172,7 +178,7 @@ export class TcWorkflowCanvas extends TcElement {
   @property({ reflect: true }) accessor view: WorkflowView = "canvas";
   /** Watching only: no moving, connecting, adding or removing */
   @property({ type: Boolean, reflect: true }) accessor readonly = false;
-  /** Labels and icons for kinds, merged over the defaults (trigger, llm, tool, condition, approval, output) */
+  /** Labels and icons for kinds, merged over the defaults (trigger, llm, tool, condition, approval, output, wait) */
   @property({ attribute: false }) accessor kinds: Record<string, Partial<WorkflowKindInfo>> = {};
   /** Words for each run status, merged over `defaultWorkflowStatusLabels` */
   @property({ attribute: false }) accessor statusLabels: Partial<Record<WorkflowStatus, string>> = {};
@@ -893,6 +899,7 @@ export class TcWorkflowCanvas extends TcElement {
   --tc-wfc-condition: var(--tc-tone-teal-solid);
   --tc-wfc-approval: var(--tc-tone-pink-solid);
   --tc-wfc-output: var(--tc-status-success-solid);
+  --tc-wfc-wait: var(--tc-chart-2);
   --tc-wfc-dot: 10px;
 }
 :where([data-look="standard"], [data-look="standard"] *)[data-ui="wfc"] { --tc-wfc-bg: var(--tc-surface-on-tray); }
@@ -958,6 +965,7 @@ export class TcWorkflowCanvas extends TcElement {
 [data-kind="condition"] { --tc-wfc-kind: var(--tc-wfc-condition); }
 [data-kind="approval"] { --tc-wfc-kind: var(--tc-wfc-approval); }
 [data-kind="output"] { --tc-wfc-kind: var(--tc-wfc-output); }
+[data-kind="wait"] { --tc-wfc-kind: var(--tc-wfc-wait); }
 .ui-wfc__node-text, .ui-wfc__row-text { display: grid; min-width: 0; }
 .ui-wfc__node-kind { font-size: var(--tc-font-size-2xs); font-weight: var(--tc-font-weight-semibold); line-height: var(--tc-line-height-tight); letter-spacing: var(--tc-tracking-caps); text-transform: uppercase; color: var(--tc-text-muted); }
 .ui-wfc__node-title { overflow: hidden; font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-snug); color: var(--tc-text-primary); text-overflow: ellipsis; white-space: nowrap; }
