@@ -1,7 +1,7 @@
 /*
  * <tc-test-run-panel> in real browsers: the badge and the log, sending (Enter, Shift+Enter, prevented, while busy),
  * tool calls folded into cards, Save as test case, the Variables strip, Reset, the reply announcement, the wrapper,
- * axe in both looks and themes.
+ * axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -34,27 +34,25 @@ const type = (input: HTMLInputElement | HTMLTextAreaElement, value: string) => {
 };
 
 describe("tc-test-run-panel", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the host is the root; the badge, an empty log, a labelled field and Send held back`, async () => {
-      const el = await fixture<TcTestRunPanel>(html`<tc-test-run-panel look=${look} agent="Policy QA" version="v14"></tc-test-run-panel>`);
-      expect(el.dataset.ui).toBe("trp");
-      expect(el.dataset.look).toBe(look);
-      expect(getComputedStyle(el).display).toBe("block");
-      expect(el.querySelector(".tc-head__title")!.textContent).toBe("Test");
-      expect(text(el.querySelector(".ui-trp__badge"))).toBe("Testing draft v14");
-      const log = el.querySelector(".ui-trp__log")!;
-      expect(log.getAttribute("role")).toBe("log");
-      expect(log.getAttribute("aria-busy")).toBe("false");
-      expect(text(log)).toMatch(/^Send a message to try the agent/);
-      const f = field(el);
-      expect(el.querySelector<HTMLLabelElement>(`label[for="${f.id}"]`)!.textContent).toBe("Message the agent");
-      expect(el.querySelector(".ui-trp__send")!.getAttribute("aria-disabled")).toBe("true");
-      expect(el.querySelector(".ui-trp__reset")!.hasAttribute("disabled")).toBe(true);
-      el.target = "live";
-      await settle();
-      expect(text(el.querySelector(".ui-trp__badge"))).toBe("Testing live v14");
-    });
-  }
+  test(`the host is the root; the badge, an empty log, a labelled field and Send held back`, async () => {
+    const el = await fixture<TcTestRunPanel>(html`<tc-test-run-panel look=clean agent="Policy QA" version="v14"></tc-test-run-panel>`);
+    expect(el.dataset.ui).toBe("trp");
+    expect(el.dataset.look).toBe("clean");
+    expect(getComputedStyle(el).display).toBe("block");
+    expect(el.querySelector(".tc-head__title")!.textContent).toBe("Test");
+    expect(text(el.querySelector(".ui-trp__badge"))).toBe("Testing draft v14");
+    const log = el.querySelector(".ui-trp__log")!;
+    expect(log.getAttribute("role")).toBe("log");
+    expect(log.getAttribute("aria-busy")).toBe("false");
+    expect(text(log)).toMatch(/^Send a message to try the agent/);
+    const f = field(el);
+    expect(el.querySelector<HTMLLabelElement>(`label[for="${f.id}"]`)!.textContent).toBe("Message the agent");
+    expect(el.querySelector(".ui-trp__send")!.getAttribute("aria-disabled")).toBe("true");
+    expect(el.querySelector(".ui-trp__reset")!.hasAttribute("disabled")).toBe(true);
+    el.target = "live";
+    await settle();
+    expect(text(el.querySelector(".ui-trp__badge"))).toBe("Testing live v14");
+  });
 
   test("Enter sends the text and the variables, and clears the field; Shift+Enter doesn't; prevented, the text stays", async () => {
     const el = await fixture<TcTestRunPanel>(html`<tc-test-run-panel .variables=${[{ key: "region", value: "EU" }]}></tc-test-run-panel>`);

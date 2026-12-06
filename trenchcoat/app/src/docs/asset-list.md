@@ -43,10 +43,9 @@ fires a cancelable event, so a page can ask for a reason or log it first.
 8. **Show identifier** `.ui-asl__reveal` – shows or masks the identifier again
 9. **Open** `.ui-asl__open` – opens the asset
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it and medium-weight names. Clean is one
-white card with the header as its first row. The pills, masking and buttons are the same in both.
+One white card with the header as its first row.
 
 ## Keyboard
 

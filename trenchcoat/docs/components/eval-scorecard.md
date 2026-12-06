@@ -9,7 +9,7 @@
 Test cases run against prompt or model versions – pass and fail per case, the score across versions, and a failing case opened beside its expected answer
 
 - **Element:** `<tc-eval-scorecard>`
-- **Size:** 25.5 KB gzip · 103.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 23.6 KB gzip · 88.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -69,12 +69,11 @@ table.
 8. **Runs** `.ui-evs__pick` – the runs as radio buttons, the baseline marked
 9. **Picked run** `.ui-evs__run-detail` – its pass rate, its change in words, Set as baseline and its regressions
 
-## Looks
+## Appearance
 
-Standard puts the header on a gray tray and the scorecard on a white card inside it. Clean is one white card, the header as its first row, with
-hairline dividers, uppercase captions on the grid and the open case, and plain text on its marked words. Wide (from
-860 px), the open case sits beside the grid; narrower, it opens below, the columns tighten and the case's tags give
-way.
+One white card, the header as its first row, with hairline dividers, uppercase captions on the grid and the open case,
+and plain text on its marked words. Wide (from 860 px), the open case sits beside the grid; narrower, it opens below,
+the columns tighten and the case's tags give way.
 
 The run history's bars are grey for a run level with the baseline, green for one that gained and red for one that
 lost points or broke cases; the baseline's own bar and line use `--tc-eval-scorecard-line`. Their height is
@@ -218,7 +217,6 @@ export class EvalScorecardExample {
 | `formatRate` | – | `(rate: number) => string` | `percent` | Formats a pass rate (0–1) – defaults to a whole percentage, e.g. "86%" |
 | `runs` | – | `EvalRun[]` | `[]` | Runs of the whole set, oldest first – turns on the run history. A run whose id is a version's id gets its regressions from `cases` |
 | `baseline` | `baseline` | `string \| null` | `null` | The id of the run the others are compared with; null uses the run marked `baseline`, else the first. Changed by Set as baseline unless tc-baseline-change is prevented |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -235,14 +233,14 @@ export class EvalScorecardExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-eval-scorecard-col` | `48px` | both, clean |
-| `--tc-eval-scorecard-row` | `34px` | both, clean |
-| `--tc-eval-scorecard-line` | `var(--tc-accent)` | both |
-| `--tc-eval-scorecard-side` | `400px` | both |
-| `--tc-eval-scorecard-history` | `72px` | both |
-| `--tc-eval-scorecard-bar-gap` | `6px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-eval-scorecard-col` | `48px` |
+| `--tc-eval-scorecard-row` | `34px` |
+| `--tc-eval-scorecard-line` | `var(--tc-accent)` |
+| `--tc-eval-scorecard-side` | `400px` |
+| `--tc-eval-scorecard-history` | `72px` |
+| `--tc-eval-scorecard-bar-gap` | `6px` |
 
 #### Design tokens it reads (95)
 
@@ -477,7 +475,7 @@ moves focus to the picked run and says “Baseline: Run 5”.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

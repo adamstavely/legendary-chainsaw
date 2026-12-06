@@ -16,7 +16,7 @@ import { safeUrl } from "./internal/safe-url";
  *   · a checkable section (What you should do) gives each item a real checkbox; `done` holds the ticked ids and each
  *     tick fires a cancelable tc-done-change
  *   · `status="summarising"` shows a shimmer in place of the sections; "done" is announced politely
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-digest .matters=${["The deadline moved up a day."]} .actions=${["Send the revised deck by Thursday."]}></tc-digest>
  */
@@ -203,24 +203,8 @@ export class TcDigest extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="dig"] {
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="dig"] {
+/* One quiet white card */
+[data-ui="dig"] {
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -243,15 +227,14 @@ export class TcDigest extends TcElement {
 [data-ui="dig"] ul { margin: 0; padding: 0; list-style: none; }
 [data-ui="dig"] h4, [data-ui="dig"] p { margin: 0; }
 .ui-dig__sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-dig__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 /* ----- The header: a reading-time glyph and the estimate ----- */
 .ui-dig__glyph { display: grid; place-items: center; width: 100%; height: 100%; font-size: var(--tc-font-size-xs); font-weight: var(--tc-font-weight-strong); line-height: var(--tc-line-height-none); letter-spacing: var(--tc-tracking-tight); color: var(--tc-text-primary); font-variant-numeric: tabular-nums; }
 .ui-dig__time { display: inline-flex; flex: none; align-items: center; height: var(--tc-pill-h-lg); padding: 0 var(--tc-pill-px-lg); border-radius: var(--tc-pill-radius); background: var(--tc-status-success-bg); color: var(--tc-status-success-fg); font-size: var(--tc-pill-font-size-lg); font-weight: var(--tc-pill-font-weight); line-height: var(--tc-line-height-tight); white-space: nowrap; font-variant-numeric: tabular-nums; }
 /* ----- The sections: a two-column grid of quiet panels ----- */
 .ui-dig__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--tc-space-3); padding: var(--tc-space-4); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dig__grid { padding-top: var(--tc-space-2); }
+.ui-dig__grid { padding-top: var(--tc-space-2); }
 .ui-dig__section { display: grid; align-content: start; gap: var(--tc-space-2); min-width: 0; padding: var(--tc-space-3) var(--tc-space-3-5); border-radius: var(--tc-radius-lg); background: var(--tc-surface-sunken); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-subtle); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dig__section { border-radius: var(--tc-radius-md); background: none; box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
+.ui-dig__section { border-radius: var(--tc-radius-md); background: none; box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
 .ui-dig__label { font-size: var(--tc-font-size-md); font-weight: var(--tc-font-weight-strong); line-height: var(--tc-line-height-snug); color: var(--tc-text-primary); }
 .ui-dig__list { display: grid; gap: var(--tc-space-1); }
 .ui-dig__item { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--tc-space-1) var(--tc-space-2); padding-left: var(--tc-space-4); color: var(--tc-text-primary); line-height: var(--tc-line-height-snug); }

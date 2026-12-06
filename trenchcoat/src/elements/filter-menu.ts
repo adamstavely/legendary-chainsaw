@@ -13,7 +13,7 @@ import { FocusRescueController, RowWindowController, SmoothHeightController, res
  * Active filters sit on top as removable chips; below, collapsible groups list their options as checkboxes with a
  * count of what's picked. Every group head and visible option is a plain button in the Tab order; arrow keys also
  * move through them, Enter or Space picks, ← and → fold a group. Folded options are inert. Heights glide when
- * groups open or chips come and go. Standard puts the header on the tray above a white card. Clean has no tray – one
+ * groups open or chips come and go. One
  * white card with the header as its first row, chips kept on one line (as many as fit,
  * "+N" for the rest) and the keyboard hints as the card's last row.
  *
@@ -46,28 +46,22 @@ export type FilterOpenChange = { open: string[] };
 type Row = { kind: "group"; group: FilterGroup } | { kind: "option"; group: FilterGroup; option: FilterOption; i: number };
 type Chip = { group: FilterGroup; option: FilterOption; label: string };
 
-/** Gap between chips, in px – matches the Clean CSS */
+/** Gap between chips, in px – matches the CSS */
 const CHIP_GAP = 4;
 /** A group with more options than this renders only the ones near the viewport */
 const WINDOW_FROM = 60;
 const OVERSCAN = 20;
 let instances = 0;
 
-const chevron = (clean: boolean) =>
-  clean
-    ? html`<svg class="ui-fm__chevron" viewBox="0 0 16 16" aria-hidden="true">${svg`<path d="M4.5 6.25 8 9.75l3.5-3.5"></path>`}</svg>`
-    : html`<svg class="ui-fm__chevron" viewBox="0 0 24 24" aria-hidden="true">${svg`<path d="M6.5 9.5 12 15l5.5-5.5"></path>`}</svg>`;
-const check = (clean: boolean) =>
-  clean ? html`<svg viewBox="0 0 16 16">${svg`<path d="m4.25 8.25 2.5 2.5 5-5.5"></path>`}</svg>` : html`<svg viewBox="0 0 24 24">${svg`<path d="m6 12.5 4 4 8-9"></path>`}</svg>`;
-const kbdIcon = (d: string) => html`<kbd><svg viewBox="0 0 24 24">${svg`<path d=${d}></path>`}</svg></kbd>`;
+const chevron = () =>
+  html`<svg class="ui-fm__chevron" viewBox="0 0 16 16" aria-hidden="true">${svg`<path d="M4.5 6.25 8 9.75l3.5-3.5"></path>`}</svg>`;
+const check = () => html`<svg viewBox="0 0 16 16">${svg`<path d="m4.25 8.25 2.5 2.5 5-5.5"></path>`}</svg>`;
 const filters = (n: number) => `${n} filter${n === 1 ? "" : "s"}`;
 
-/** The keyboard hints – Standard: in the tray below the card · Clean: the last row of the card, under a hairline */
-const hintsRow = (clean: boolean) =>
+/** The keyboard hints – the last row of the card, under a hairline */
+const hintsRow = () =>
   html`<div class="ui-fm__hints" aria-hidden="true">
-    ${clean
-      ? html`<span class="ui-fm__hint"><kbd>↑</kbd><kbd>↓</kbd><span>to navigate</span></span><span class="ui-fm__hint"><kbd>↵</kbd><span>to select</span></span>`
-      : html`<span class="ui-fm__hint">${kbdIcon("M12 5v14m0 0-5-5m5 5 5-5")}${kbdIcon("M12 19V5m0 0-5 5m5-5 5 5")}To navigate</span><span class="ui-fm__hint">${kbdIcon("M18 6v6.5a2 2 0 0 1-2 2H7m0 0 3.5-3.5M7 14.5 10.5 18")}To select</span>`}
+    <span class="ui-fm__hint"><kbd>↑</kbd><kbd>↓</kbd><span>to navigate</span></span><span class="ui-fm__hint"><kbd>↵</kbd><span>to select</span></span>
   </div>`;
 
 /**
@@ -91,12 +85,12 @@ export class TcFilterMenu extends TcElement {
   @property({ type: Boolean, reflect: true }) accessor disabled = false;
   /** The heading, next to Clear all */
   @property() accessor heading = "Filters";
-  /** Show the keyboard hints at the bottom (Clean: as the last row of the card); hints="false" hides them */
+  /** Show the keyboard hints at the bottom (as the last row of the card); hints="false" hides them */
   @property({ converter: { fromAttribute: (v: string | null) => v !== "false" } }) accessor hints = true;
 
-  /** @internal Clean: how many chips fit on the line */
+  /** @internal How many chips fit on the line */
   @state() private accessor fit = Infinity;
-  /** @internal Clean: "+N" shows every chip (wrapping) until pressed again */
+  /** @internal "+N" shows every chip (wrapping) until pressed again */
   @state() private accessor allChips = false;
   /** @internal One quiet status line: how many filters are on, after a change (not on mount) */
   @state() private accessor status = "";
@@ -218,10 +212,7 @@ export class TcFilterMenu extends TcElement {
         else this.pendingFocus = null;
       }
     }
-    // Clean – one line only: as many chips as fit, the rest hide behind "+N". A hidden copy of the chips (plus a
-    // "+99" sample) is measured to know their widths before they are placed.
-    const clean = this.resolvedLook === "clean";
-    const want = clean && !this.allChips ? `${this.lastChipKey}` : "";
+    const want = !this.allChips ? `${this.lastChipKey}` : "";
     if (want !== this.placedFor) {
       this.placedFor = want;
       this.ro?.disconnect();
@@ -315,7 +306,7 @@ export class TcFilterMenu extends TcElement {
   };
 
   /** @internal The options of one group – all of them, or for a long group the window plus the focused one */
-  private optionList(g: FilterGroup, panelId: string, clean: boolean): TemplateResult {
+  private optionList(g: FilterGroup, panelId: string): TemplateResult {
     const option = (o: FilterOption) => {
       const on = this.isOn(g.id, o.id);
       return html`<button
@@ -328,7 +319,7 @@ export class TcFilterMenu extends TcElement {
         data-focus-key=${`opt:${panelId}`}
         @click=${() => !this.disabled && this.toggle(g.id, o.id)}
       >
-        <span class="ui-fm__box" aria-hidden="true">${check(clean)}</span>${clean ? html`<span class="ui-fm__option-label">${o.label}</span>` : o.label}
+        <span class="ui-fm__box" aria-hidden="true">${check()}</span><span class="ui-fm__option-label">${o.label}</span>
       </button>`;
     };
     const win = this.windows.get(g.id);
@@ -349,18 +340,16 @@ export class TcFilterMenu extends TcElement {
   }
 
   protected override render() {
-    const clean = this.resolvedLook === "clean";
     const open = new Set(this.openIds);
     const disabled = this.disabled;
     const chips = this.chips;
-    const wrapAll = clean && this.allChips;
-    const shown = clean && !wrapAll ? chips.slice(0, this.fit) : chips;
-    const hidden = clean && !wrapAll ? chips.slice(this.fit) : [];
+    const wrapAll = this.allChips;
+    const shown = !wrapAll ? chips.slice(0, this.fit) : chips;
+    const hidden = !wrapAll ? chips.slice(this.fit) : [];
     const chipKeyOf = (c: Chip) => `${c.group.id}:${c.option.id}`;
 
-    // Standard: chips wrap onto as many lines as they need · Clean: one line, with a hidden copy to measure and "+N"
-    const chipRow = clean
-      ? html`<div class="ui-fm__chips" ?data-empty=${chips.length === 0} ?data-wrap=${wrapAll}>
+    // One line, with a hidden copy to measure and "+N"
+    const chipRow = html`<div class="ui-fm__chips" ?data-empty=${chips.length === 0} ?data-wrap=${wrapAll}>
           <div class="ui-fm__measure" aria-hidden="true">
             ${repeat(chips, chipKeyOf, (c) => html`<span class="ui-fm__chip"><span class="ui-fm__chip-label">${c.label}</span><span class="ui-fm__chip-x"></span></span>`)}
             <span class="ui-fm__chip ui-fm__more">+99</span>
@@ -387,12 +376,7 @@ export class TcFilterMenu extends TcElement {
                 ? "Show less"
                 : html`${keyed(hidden.length, html`<span class="ui-fm__roll" aria-hidden="true">+${hidden.length}</span>`)}<span class="ui-fm__sr">${`Show ${hidden.length} more: ${hidden.map((c) => c.label).join(", ")}`}</span>`}</button>`
             : nothing}
-        </div>`
-      : html`<div class="ui-fm__chips">${repeat(
-          shown,
-          chipKeyOf,
-          (c, i) => html`<span class="ui-fm__chip">${c.label}<button type="button" aria-label=${`Remove ${c.label}`} data-focus-key=${`chip-x:${i}`} ?disabled=${disabled} @click=${() => this.toggle(c.group.id, c.option.id)}><svg viewBox="0 0 24 24" aria-hidden="true">${svg`<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"></path>`}</svg></button></span>`,
-        )}</div>`;
+        </div>`;
 
     const head = cardHead({
       icon: funnelIcon,
@@ -421,19 +405,15 @@ export class TcFilterMenu extends TcElement {
                 aria-controls=${panelId}
                 @click=${() => this.toggleGroup(g.id)}
               >
-                ${chevron(clean)}
+                ${chevron()}
                 <span class="ui-fm__group-label">${g.label}</span>
                 <span class="ui-fm__group-count">${g.options.length}</span>
-                <span class="ui-fm__group-picked">${clean
-                  ? count > 0
+                <span class="ui-fm__group-picked">${count > 0
                     ? keyed(count, html`<span class="ui-fm__roll">${filters(count)}</span>`)
-                    : nothing
-                  : count > 0
-                    ? filters(count)
-                    : ""}</span>
+                    : nothing}</span>
               </button>
               <div class="ui-fm__panel" id=${panelId} role="group" aria-label=${g.label} .inert=${!isOpen}>
-                <div class="ui-fm__panel-inner" data-group=${g.id} style=${ifDefined(windowed ? "row-gap: 0" : undefined)}>${this.optionList(g, panelId, clean)}</div>
+                <div class="ui-fm__panel-inner" data-group=${g.id} style=${ifDefined(windowed ? "row-gap: 0" : undefined)}>${this.optionList(g, panelId)}</div>
               </div>
             </section>`;
           },
@@ -442,27 +422,15 @@ export class TcFilterMenu extends TcElement {
     `;
 
     return html`
-      ${head}${clean ? body : html`<div class="ui-fm__card">${body}</div>`}
+      ${head}${body}
       <div class="ui-fm__sr" role="status">${this.status}</div>
       ${this.name ? repeat(chips, chipKeyOf, (c) => html`<input type="hidden" name=${`${this.name}[${c.group.id}]`} .value=${c.option.id} ?disabled=${disabled} />`) : nothing}
-      ${this.hints ? hintsRow(clean) : nothing}
+      ${this.hints ? hintsRow() : nothing}
     `;
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="fm"] {
-  width: 100%;
-  max-width: 420px;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-primary);
-  -webkit-font-smoothing: antialiased;
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="fm"] {
+[data-ui="fm"] {
   /* Strokes are shadows: a 0.5px hairline plus a soft lift */
   box-sizing: border-box;
   width: 100%;
@@ -481,14 +449,7 @@ export class TcFilterMenu extends TcElement {
 [data-ui="fm"] *, [data-ui="fm"] *::before, [data-ui="fm"] *::after { box-sizing: border-box; }
 [data-ui="fm"] button:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-fm__sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-:where([data-look="standard"], [data-look="standard"] *):where([data-ui="fm"]) button { font: inherit; color: inherit; margin: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-:where([data-look="standard"], [data-look="standard"] *).ui-fm__card {
-  padding: var(--tc-space-4) var(--tc-space-4) var(--tc-space-2-5);
-  border-radius: var(--tc-card-radius);
-  background: var(--tc-surface-on-tray);
-  box-shadow: var(--tc-card-shadow);
-}
-/* ---------- The header (cardHead): on the tray in Standard, the card's first row in Clean; Clear all at its right ---------- */
+/* ---------- The header (cardHead): the card's first row; Clear all at its right ---------- */
 /* Clear all: the ghost button recipe */
 .ui-fm__clear {
   border: 0;
@@ -499,75 +460,20 @@ export class TcFilterMenu extends TcElement {
   transition: color var(--tc-duration-fast) var(--tc-ease-standard), background-color var(--tc-duration-fast) var(--tc-ease-standard), opacity var(--tc-duration-base) var(--tc-ease-standard);
 }
 .ui-fm__clear:hover:not(:disabled) { color: var(--tc-text-primary) !important; background: var(--tc-action-ghost-bg-hover); }
-:where([data-look="standard"], [data-look="standard"] *).ui-fm__clear {
-  height: var(--tc-control-h-sm);
-  padding: 0 var(--tc-control-px-sm);
-  border-radius: var(--tc-control-radius-sm);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-fm__clear:disabled { opacity: 0.45; cursor: default; }
-:where([data-look="clean"], [data-look="clean"] *):where([data-ui="fm"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-:where([data-look="clean"], [data-look="clean"] *):where([data-ui="fm"]) svg { display: block; flex: none; }
-:where([data-look="clean"], [data-look="clean"] *).ui-fm__clear {
+:where([data-ui="fm"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+:where([data-ui="fm"]) svg { display: block; flex: none; }
+.ui-fm__clear {
   height: var(--tc-control-h-md);
   padding: 0 var(--tc-control-px-sm) !important;
   border-radius: var(--tc-control-radius-md);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-fm__clear:disabled { color: var(--tc-text-disabled) !important; cursor: default; }
+.ui-fm__clear:disabled { color: var(--tc-text-disabled) !important; cursor: default; }
 /* ---------- Chips ---------- */
 .ui-fm__chips-outer { overflow: hidden; }
 /* The chips' narrow layout reads this row's width. Not the host's: WebKit resets the page's scroll when a container
    that holds a long windowed group re-renders */
-:where([data-look="clean"], [data-look="clean"] *).ui-fm__chips-outer { container-type: inline-size; }
+.ui-fm__chips-outer { container-type: inline-size; }
 .ui-fm__chips-outer[data-smooth] { transition: height var(--tc-duration-slow) var(--tc-ease-move); }
-:where([data-look="standard"], [data-look="standard"] *).ui-fm__chips { display: flex; flex-wrap: wrap; gap: var(--tc-space-1-5); }
-:where([data-look="standard"], [data-look="standard"] *).ui-fm__chips:not(:empty) { padding-bottom: var(--tc-space-3); }
-:where([data-look="standard"], [data-look="standard"] *).ui-fm__chips:empty { padding-top: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-fm__chip {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--tc-space-0-5);
-  height: 30px;
-  padding: 0 var(--tc-space-1) 0 var(--tc-space-2-5);
-  border-radius: var(--tc-radius-lg);
-  background: var(--tc-fill-default);
-  font-size: var(--tc-font-size-md);
-  color: var(--tc-text-secondary);
-  white-space: nowrap;
-  animation: ui-fm-chip-in var(--tc-duration-moderate) var(--tc-ease-move) both;
-}
-/* The × is a 24px target; its negative margin keeps the chip's size */
-:where([data-look="standard"], [data-look="standard"] *).ui-fm__chip button {
-  display: grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  margin: 0 -1px !important;
-  padding: 0;
-  border: 0;
-  border-radius: var(--tc-radius-sm);
-  background: none;
-  color: var(--tc-icon-muted);
-  transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-fm__chip button:hover { background: var(--tc-fill-hover); color: var(--tc-text-primary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-fm__chip svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
-/* ---------- Groups ---------- */
-:where([data-look="standard"], [data-look="standard"] *).ui-fm__groups { display: grid; padding-top: var(--tc-space-1-5); }
-:where([data-look="standard"], [data-look="standard"] *).ui-fm__group-head {
-  display: flex;
-  align-items: center;
-  gap: var(--tc-space-2);
-  width: calc(100% + 12px);
-  height: 36px;
-  margin: var(--tc-space-0-5) -6px 0 !important;
-  padding: 0 var(--tc-space-2) 0 var(--tc-space-1-5);
-  border: 0;
-  border-radius: var(--tc-radius-lg);
-  background: none;
-  text-align: left;
-  transition: background-color var(--tc-duration-fast) var(--tc-ease-standard);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-fm__group-head:hover { background: var(--tc-fill-hover); }
 .ui-fm__chevron {
   width: 16px;
   height: 16px;
@@ -578,12 +484,11 @@ export class TcFilterMenu extends TcElement {
   transform: rotate(-90deg);
   transition: transform var(--tc-duration-moderate) var(--tc-ease-move);
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-fm__chevron { stroke: var(--tc-text-secondary); stroke-width: 1.8; }
-:where([data-look="clean"], [data-look="clean"] *).ui-fm__chips { position: relative; display: flex; flex-wrap: nowrap; gap: var(--tc-space-1); padding: 0 var(--tc-space-4) var(--tc-space-3); overflow: hidden; }
-:where([data-look="clean"], [data-look="clean"] *).ui-fm__chips[data-wrap] { flex-wrap: wrap; }
-:where([data-look="clean"], [data-look="clean"] *).ui-fm__chips[data-empty] { padding-bottom: 0; }
-:where([data-look="clean"], [data-look="clean"] *).ui-fm__measure { position: absolute; top: 0; left: 0; display: flex; gap: var(--tc-space-1); width: max-content; visibility: hidden; pointer-events: none; }
-:where([data-look="clean"], [data-look="clean"] *).ui-fm__chip {
+.ui-fm__chips { position: relative; display: flex; flex-wrap: nowrap; gap: var(--tc-space-1); padding: 0 var(--tc-space-4) var(--tc-space-3); overflow: hidden; }
+.ui-fm__chips[data-wrap] { flex-wrap: wrap; }
+.ui-fm__chips[data-empty] { padding-bottom: 0; }
+.ui-fm__measure { position: absolute; top: 0; left: 0; display: flex; gap: var(--tc-space-1); width: max-content; visibility: hidden; pointer-events: none; }
+.ui-fm__chip {
   display: inline-flex;
   flex: none;
   align-items: center;
@@ -599,9 +504,9 @@ export class TcFilterMenu extends TcElement {
   white-space: nowrap;
   animation: ui-fm-chip-in var(--tc-duration-moderate) var(--tc-ease-move) both;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-fm__chip-label { max-width: 180px; overflow: hidden; text-overflow: ellipsis; }
+.ui-fm__chip-label { max-width: 180px; overflow: hidden; text-overflow: ellipsis; }
 /* A 24px target drawn as an 18px square: the hover fill is inset, the margins keep the chip's size */
-:where([data-look="clean"], [data-look="clean"] *).ui-fm__chip-x {
+.ui-fm__chip-x {
   position: relative;
   display: grid;
   place-items: center;
@@ -612,16 +517,16 @@ export class TcFilterMenu extends TcElement {
   color: var(--tc-icon-muted);
   transition: color var(--tc-duration-fast) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-fm__chip-x::before { content: ""; position: absolute; inset: 3px; border-radius: var(--tc-radius-xs); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="clean"], [data-look="clean"] *).ui-fm__chip-x:hover { color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-fm__chip-x:hover::before { background: var(--tc-fill-default); }
-:where([data-look="clean"], [data-look="clean"] *).ui-fm__chip-x svg { position: relative; width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; }
-:where([data-look="clean"], [data-look="clean"] *).ui-fm__more { padding: 0 var(--tc-space-2) !important; color: var(--tc-text-secondary); font-variant-numeric: tabular-nums; text-align: center; }
-:where([data-look="clean"], [data-look="clean"] *).ui-fm__more:hover { color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-fm__roll { display: inline-block; animation: ui-fm-roll var(--tc-duration-slow) var(--tc-ease-move) both; }
+.ui-fm__chip-x::before { content: ""; position: absolute; inset: 3px; border-radius: var(--tc-radius-xs); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard); }
+.ui-fm__chip-x:hover { color: var(--tc-text-primary); }
+.ui-fm__chip-x:hover::before { background: var(--tc-fill-default); }
+.ui-fm__chip-x svg { position: relative; width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; }
+.ui-fm__more { padding: 0 var(--tc-space-2) !important; color: var(--tc-text-secondary); font-variant-numeric: tabular-nums; text-align: center; }
+.ui-fm__more:hover { color: var(--tc-text-primary); }
+.ui-fm__roll { display: inline-block; animation: ui-fm-roll var(--tc-duration-slow) var(--tc-ease-move) both; }
 /* ---------- Groups ---------- */
-:where([data-look="clean"], [data-look="clean"] *).ui-fm__groups { display: grid; padding: var(--tc-space-1); border-top: var(--tc-hairline) solid var(--tc-divider); }
-:where([data-look="clean"], [data-look="clean"] *).ui-fm__group-head {
+.ui-fm__groups { display: grid; padding: var(--tc-space-1); border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-fm__group-head {
   display: flex;
   align-items: center;
   gap: var(--tc-space-2);
@@ -632,16 +537,13 @@ export class TcFilterMenu extends TcElement {
   /* Hover comes in crisp and fades out when the pointer moves on */
   transition: background-color var(--tc-duration-fast) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-fm__group-head:hover { background: var(--tc-fill-subtle); transition-duration: var(--tc-duration-instant); }
+.ui-fm__group-head:hover { background: var(--tc-fill-subtle); transition-duration: var(--tc-duration-instant); }
 .ui-fm__group-head:focus-visible, .ui-fm__option:focus-visible { outline-offset: -2px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-fm__chevron { stroke: var(--tc-icon-muted); stroke-width: 1.1; }
+.ui-fm__chevron { stroke: var(--tc-icon-muted); stroke-width: 1.1; }
 .ui-fm__group[data-open] .ui-fm__chevron { transform: none; }
-:where([data-look="standard"], [data-look="standard"] *).ui-fm__group-label { font-size: var(--tc-font-size-lg); font-weight: var(--tc-font-weight-medium); }
-:where([data-look="standard"], [data-look="standard"] *).ui-fm__group-count { font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); font-variant-numeric: tabular-nums; }
-:where([data-look="standard"], [data-look="standard"] *).ui-fm__group-picked { margin-left: auto; font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-fm__group-label { font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); white-space: nowrap; }
-:where([data-look="clean"], [data-look="clean"] *).ui-fm__group-count { font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); font-variant-numeric: tabular-nums; }
-:where([data-look="clean"], [data-look="clean"] *).ui-fm__group-picked { display: inline-flex; margin-left: auto; overflow: hidden; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ui-fm__group-label { font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); white-space: nowrap; }
+.ui-fm__group-count { font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); font-variant-numeric: tabular-nums; }
+.ui-fm__group-picked { display: inline-flex; margin-left: auto; overflow: hidden; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ui-fm__panel {
   display: grid;
   grid-template-rows: 0fr;
@@ -656,51 +558,6 @@ export class TcFilterMenu extends TcElement {
   opacity: 0;
   transition: opacity var(--tc-duration-base) var(--tc-ease-standard), padding var(--tc-duration-slow) var(--tc-ease-move);
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-fm__panel-inner { gap: 1px; }
-:where([data-look="standard"], [data-look="standard"] *).ui-fm__group[data-open] .ui-fm__panel-inner { opacity: 1; padding: var(--tc-space-0-5) 0 var(--tc-space-1-5); }
-:where([data-look="standard"], [data-look="standard"] *).ui-fm__option {
-  display: flex;
-  align-items: center;
-  gap: var(--tc-space-3);
-  width: calc(100% + 12px);
-  height: 34px;
-  margin: 0 -6px !important;
-  padding: 0 var(--tc-space-1-5);
-  border: 0;
-  border-radius: var(--tc-radius-lg);
-  background: none;
-  font-size: var(--tc-font-size-lg);
-  color: var(--tc-text-secondary) !important;
-  text-align: left;
-  transition: background-color var(--tc-duration-fast) var(--tc-ease-standard);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-fm__option:hover { background: var(--tc-fill-hover); }
-/* Checkbox: its edge is its only cue at rest, so it uses the control border (≥ 3:1) */
-:where([data-look="standard"], [data-look="standard"] *).ui-fm__box {
-  display: grid;
-  place-items: center;
-  width: 20px;
-  height: 20px;
-  flex: none;
-  border-radius: var(--tc-radius-sm);
-  background: var(--tc-surface-control);
-  box-shadow: inset 0 0 0 1px var(--tc-border-control);
-  transition: background-color var(--tc-duration-base) var(--tc-ease-standard), box-shadow var(--tc-duration-base) var(--tc-ease-standard);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-fm__box svg {
-  width: 14px;
-  height: 14px;
-  fill: none;
-  stroke: var(--tc-text-on-inverse);
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 20;
-  stroke-dashoffset: 20;
-  transition: stroke-dashoffset var(--tc-duration-moderate) var(--tc-ease-move);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-fm__option[aria-checked="true"] .ui-fm__box { background: var(--tc-surface-inverse); box-shadow: inset 0 0 0 1px var(--tc-surface-inverse); }
-:where([data-look="standard"], [data-look="standard"] *).ui-fm__option[aria-checked="true"] .ui-fm__box svg { stroke-dashoffset: 0; }
 /* ---------- Keyboard hints ---------- */
 .ui-fm__hint kbd {
   display: inline-grid;
@@ -717,14 +574,9 @@ export class TcFilterMenu extends TcElement {
   font-weight: var(--tc-kbd-font-weight);
   color: var(--tc-kbd-fg);
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-fm__hints { display: flex; justify-content: space-between; gap: var(--tc-space-3); padding: var(--tc-space-2-5) var(--tc-space-2) var(--tc-space-1); }
-:where([data-look="standard"], [data-look="standard"] *).ui-fm__hint { display: inline-flex; align-items: center; gap: var(--tc-space-1); font-size: var(--tc-font-size-sm); color: var(--tc-text-secondary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-fm__hint kbd { padding: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-fm__hint kbd:last-of-type { margin-right: var(--tc-space-1); }
-:where([data-look="standard"], [data-look="standard"] *).ui-fm__hint svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *).ui-fm__group[data-open] .ui-fm__panel-inner { opacity: 1; padding: 0 0 var(--tc-space-1); }
+.ui-fm__group[data-open] .ui-fm__panel-inner { opacity: 1; padding: 0 0 var(--tc-space-1); }
 /* Options sit under the group's label, the checkbox lined up with its text */
-:where([data-look="clean"], [data-look="clean"] *).ui-fm__option {
+.ui-fm__option {
   display: flex;
   align-items: center;
   gap: var(--tc-space-2);
@@ -735,10 +587,10 @@ export class TcFilterMenu extends TcElement {
   color: var(--tc-text-primary);
   transition: background-color var(--tc-duration-fast) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-fm__option:hover { background: var(--tc-fill-subtle); transition-duration: var(--tc-duration-instant); }
-:where([data-look="clean"], [data-look="clean"] *).ui-fm__option-label { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ui-fm__option:hover { background: var(--tc-fill-subtle); transition-duration: var(--tc-duration-instant); }
+.ui-fm__option-label { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 /* Checkbox: 14px with a control-border edge (≥ 3:1), blue when picked; the check draws itself in */
-:where([data-look="clean"], [data-look="clean"] *).ui-fm__box {
+.ui-fm__box {
   display: grid;
   place-items: center;
   flex: none;
@@ -749,7 +601,7 @@ export class TcFilterMenu extends TcElement {
   box-shadow: inset 0 0 0 1px var(--tc-border-control);
   transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-fm__box svg {
+.ui-fm__box svg {
   width: 12px;
   height: 12px;
   fill: none;
@@ -761,10 +613,10 @@ export class TcFilterMenu extends TcElement {
   stroke-dashoffset: 12;
   transition: stroke-dashoffset var(--tc-duration-moderate) var(--tc-ease-move);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-fm__option[aria-checked="true"] .ui-fm__box { background: var(--tc-accent); box-shadow: none; }
-:where([data-look="clean"], [data-look="clean"] *).ui-fm__option[aria-checked="true"] .ui-fm__box svg { stroke-dashoffset: 0; transition-delay: 40ms; }
+.ui-fm__option[aria-checked="true"] .ui-fm__box { background: var(--tc-accent); box-shadow: none; }
+.ui-fm__option[aria-checked="true"] .ui-fm__box svg { stroke-dashoffset: 0; transition-delay: 40ms; }
 /* ---------- Keyboard hints: the last row of the card ---------- */
-:where([data-look="clean"], [data-look="clean"] *).ui-fm__hints {
+.ui-fm__hints {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -776,25 +628,25 @@ export class TcFilterMenu extends TcElement {
   line-height: var(--tc-line-height-tight);
   color: var(--tc-text-muted);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-fm__hint { display: inline-flex; align-items: center; gap: var(--tc-space-0-5); white-space: nowrap; }
-:where([data-look="clean"], [data-look="clean"] *).ui-fm__hint > span { margin-left: var(--tc-space-1); }
+.ui-fm__hint { display: inline-flex; align-items: center; gap: var(--tc-space-0-5); white-space: nowrap; }
+.ui-fm__hint > span { margin-left: var(--tc-space-1); }
 @keyframes ui-fm-chip-in { from { opacity: 0; transform: scale(0.9); } }
 @keyframes ui-fm-roll { from { opacity: 0; transform: translateY(60%); } to { opacity: 1; transform: none; } }
 /* Narrow: a bit less side padding, shorter chips */
 @container (max-width: 320px) {
-:where([data-look="clean"], [data-look="clean"] *).ui-fm__chips { padding-left: var(--tc-space-3-5); padding-right: var(--tc-space-3-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-fm__chip-label { max-width: 132px; }
+.ui-fm__chips { padding-left: var(--tc-space-3-5); padding-right: var(--tc-space-3-5); }
+.ui-fm__chip-label { max-width: 132px; }
 }
 /* Touch screens: taller rows and buttons */
 @media (hover: none) and (pointer: coarse) {
-:where([data-look="clean"], [data-look="clean"] *).ui-fm__clear { height: 36px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-fm__chip { height: 32px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-fm__chip-x { width: 32px; height: 32px; margin: 0 -4px !important; }
-:where([data-look="clean"], [data-look="clean"] *).ui-fm__group-head { height: 44px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-fm__option { height: 44px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-fm__box { width: 18px; height: 18px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-fm__box svg { width: 14px; height: 14px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-fm__hints { display: none; }
+.ui-fm__clear { height: 36px; }
+.ui-fm__chip { height: 32px; }
+.ui-fm__chip-x { width: 32px; height: 32px; margin: 0 -4px !important; }
+.ui-fm__group-head { height: 44px; }
+.ui-fm__option { height: 44px; }
+.ui-fm__box { width: 18px; height: 18px; }
+.ui-fm__box svg { width: 14px; height: 14px; }
+.ui-fm__hints { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
 [data-ui="fm"] *, [data-ui="fm"] *::before, [data-ui="fm"] *::after { animation: none !important; transition: none !important; }

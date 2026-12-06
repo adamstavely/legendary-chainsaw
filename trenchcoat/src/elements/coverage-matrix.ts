@@ -17,7 +17,7 @@ import { lucideLight as lucide } from "./internal/icons";
  *     ⌘/Ctrl+Home / End to the first and last cell, Page Up / Down five rows; Enter or Space opens a cell's detail,
  *     Escape closes it; Tab leaves the grid
  *   · a total is the share covered, with partial counting as `partialWeight` (half by default)
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-coverage-matrix .checks=${checks} .parts=${parts} .coverage=${coverage}></tc-coverage-matrix>
  */
@@ -353,24 +353,8 @@ export class TcCoverageMatrix extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="cov"] {
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="cov"] {
+/* One quiet white card */
+[data-ui="cov"] {
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -393,16 +377,15 @@ export class TcCoverageMatrix extends TcElement {
 [data-ui="cov"] ul { margin: 0; padding: 0; list-style: none; }
 [data-ui="cov"] h3, [data-ui="cov"] h4, [data-ui="cov"] p { margin: 0; }
 [data-ui="cov"] svg { display: block; flex: none; }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="cov"] svg[stroke-width] { stroke-width: 1.6; }
+[data-ui="cov"] svg[stroke-width] { stroke-width: 1.6; }
 .ui-cov__sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-cov__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-/* ----- The header (cardHead, with the overall share at its right) – on the tray in Standard, the card's first row in
-   Clean – then the legend ----- */
+/* ----- The header (cardHead, with the overall share at its right) – the card's first row –
+   then the legend ----- */
 .ui-cov__overall { display: grid; flex: none; justify-items: end; }
 .ui-cov__overall-num { font-size: var(--tc-font-size-xl); font-weight: var(--tc-font-weight-strong); line-height: var(--tc-line-height-tight); letter-spacing: var(--tc-tracking-tight); color: var(--tc-text-primary); font-variant-numeric: tabular-nums; }
 .ui-cov__overall-label { font-size: var(--tc-font-size-xs); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); }
 .ui-cov__legend { display: flex; flex-wrap: wrap; gap: var(--tc-space-1-5) var(--tc-space-4); padding: var(--tc-space-4) var(--tc-space-4) 0 !important; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-secondary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cov__legend { padding-top: var(--tc-space-1) !important; }
+.ui-cov__legend { padding-top: var(--tc-space-1) !important; }
 .ui-cov__legend-item { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); }
 .ui-cov__legend-count { color: var(--tc-text-muted); font-variant-numeric: tabular-nums; }
 .ui-cov__legend .ui-cov__swatch { width: 16px; height: 16px; border-radius: var(--tc-radius-xs); }
@@ -419,11 +402,9 @@ export class TcCoverageMatrix extends TcElement {
 .ui-cov__grid th, .ui-cov__grid td { padding: 0; font-weight: inherit; text-align: left; vertical-align: middle; }
 /* The first column stays put while the parts scroll sideways */
 .ui-cov__grid th:first-child { position: sticky; left: 0; z-index: 1; }
-:where([data-look="standard"], [data-look="standard"] *).ui-cov__grid th:first-child { background: var(--tc-surface-on-tray); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cov__grid th:first-child { background: var(--tc-surface-raised); }
+.ui-cov__grid th:first-child { background: var(--tc-surface-raised); }
 .ui-cov__corner { min-width: 148px; padding: var(--tc-space-2) var(--tc-space-4) !important; vertical-align: bottom !important; }
 .ui-cov__corner-label, .ui-cov__part-label { font-size: var(--tc-font-size-xs); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); }
-:where([data-look="standard"], [data-look="standard"] *):is(.ui-cov__corner-label, .ui-cov__part-label) { font-weight: var(--tc-font-weight-medium); }
 .ui-cov__part { min-width: 56px; max-width: 104px; padding: var(--tc-space-3) var(--tc-space-1) var(--tc-space-2) !important; text-align: center !important; vertical-align: bottom !important; }
 .ui-cov__part-label { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: break-word; }
 .ui-cov__part--total { min-width: 72px; padding-right: var(--tc-space-4) !important; }
@@ -438,8 +419,7 @@ export class TcCoverageMatrix extends TcElement {
 .ui-cov__cell:focus-visible > .ui-cov__swatch { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-cov__cell[data-open] > .ui-cov__swatch { box-shadow: inset 0 0 0 1.5px currentColor; }
 .ui-cov__row:hover > th, .ui-cov__row:hover > td { background-color: var(--tc-fill-subtle); }
-:where([data-look="standard"], [data-look="standard"] *).ui-cov__row:hover > th:first-child { background: linear-gradient(var(--tc-fill-subtle), var(--tc-fill-subtle)), var(--tc-surface-on-tray); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cov__row:hover > th:first-child { background: linear-gradient(var(--tc-fill-subtle), var(--tc-fill-subtle)), var(--tc-surface-raised); }
+.ui-cov__row:hover > th:first-child { background: linear-gradient(var(--tc-fill-subtle), var(--tc-fill-subtle)), var(--tc-surface-raised); }
 /* Totals: the share and a slim meter */
 .ui-cov__total { padding: var(--tc-space-1) var(--tc-space-2) !important; outline: none; }
 .ui-cov__row > .ui-cov__total:last-child { padding-right: var(--tc-space-4) !important; }
@@ -451,7 +431,6 @@ export class TcCoverageMatrix extends TcElement {
 .ui-cov__meter-fill { display: block; height: 100%; border-radius: inherit; background: var(--tc-meter-fill); }
 .ui-cov__row--total > th, .ui-cov__row--total > td { border-top: var(--tc-hairline) solid var(--tc-border-default); }
 .ui-cov__row--total .ui-cov__check-label { font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); }
-:where([data-look="standard"], [data-look="standard"] *).ui-cov__row--total .ui-cov__check-label { font-weight: var(--tc-font-weight-medium); }
 .ui-cov__row--total > .ui-cov__total { padding-top: var(--tc-space-2) !important; padding-bottom: var(--tc-space-2-5) !important; }
 .ui-cov__empty { padding: var(--tc-space-6) var(--tc-space-4) !important; color: var(--tc-text-muted); text-align: center; }
 /* ----- A cell's detail ----- */

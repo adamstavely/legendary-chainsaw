@@ -1,7 +1,7 @@
 /*
  * <tc-access-grants> in real browsers: grouping and order, the summary and tabs, expiry in words, the changed notice
  * and Review, Revoke's inline confirmation, Renew, the one tab stop for the buttons, the React wrapper and axe in both
- * looks and both themes.
+ * themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -44,13 +44,13 @@ const btn = (root: Element, label: string) => [...root.querySelectorAll<HTMLButt
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, composed: true }));
 
 describe("tc-access-grants", () => {
-  test("the host, the header and the card in both looks", async () => {
+  test("the host, the header and the card", async () => {
     const el = await grants();
     expect(el.dataset.ui).toBe("acg");
     expect(el.dataset.look).toBe("clean");
-    el.look = "standard";
+    el.look = "clean";
     await settle();
-    expect(el.dataset.look).toBe("standard");
+    expect(el.dataset.look).toBe("clean");
     expect(el.querySelector("h3.tc-head__title")!.textContent).toBe("Assistant access");
     el.look = "clean";
     await settle();
@@ -274,21 +274,19 @@ describe("tc-access-grants", () => {
     await act(async () => root2.unmount());
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    for (const theme of ["light", "dark"] as const) {
-      test(`axe: no violations – ${look}, ${theme}`, async () => {
-        const wrap = await fixture(
-          html`<div data-tc-theme=${theme} style="padding: 16px; background: ${theme === "dark" ? "#0e0e10" : "#fff"}">
-            <tc-access-grants look=${look} heading="Assistant access" description="Fraud review" .grants=${GRANTS} .now=${NOW}></tc-access-grants>
-          </div>`,
-        );
-        const el = wrap.querySelector<TcAccessGrants>("tc-access-grants")!;
-        btn(row(el, "Read cases in Team North"), "Review")!.click();
-        await settle();
-        await finish(wrap);
-        const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
-        expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
-      });
-    }
+  for (const theme of ["light", "dark"] as const) {
+    test(`axe: no violations – clean, ${theme}`, async () => {
+      const wrap = await fixture(
+        html`<div data-tc-theme=${theme} style="padding: 16px; background: ${theme === "dark" ? "#0e0e10" : "#fff"}">
+          <tc-access-grants look=clean heading="Assistant access" description="Fraud review" .grants=${GRANTS} .now=${NOW}></tc-access-grants>
+        </div>`,
+      );
+      const el = wrap.querySelector<TcAccessGrants>("tc-access-grants")!;
+      btn(row(el, "Read cases in Team North"), "Review")!.click();
+      await settle();
+      await finish(wrap);
+      const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
+      expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+    });
   }
 });

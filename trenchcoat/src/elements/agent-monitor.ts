@@ -15,7 +15,7 @@ import { duration } from "./internal/format";
  *   · the strip and the list are one tab stop each: ← → or ↑ ↓ move, Home / End go to the ends, Enter or Space picks,
  *     Escape closes the detail
  *   · tools are words, with an icon only if the page passes one
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-agent-monitor name="Literature scout" status="running" .startedAt=${at} .steps=${steps} .cost=${0.42}></tc-agent-monitor>
  */
@@ -365,12 +365,7 @@ export class TcAgentMonitor extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="amn"] {
-  position: relative; display: block; box-sizing: border-box; width: 100%;
-  padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray);
-  container-type: inline-size; font-family: var(--tc-font-sans); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-normal); color: var(--tc-text-primary); text-align: left; -webkit-font-smoothing: antialiased;
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="amn"] {
+[data-ui="amn"] {
   position: relative; display: block; box-sizing: border-box; width: 100%;
   border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow);
   container-type: inline-size; font-family: var(--tc-font-sans); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-normal); color: var(--tc-text-primary); text-align: left; -webkit-font-smoothing: antialiased;
@@ -380,7 +375,6 @@ export class TcAgentMonitor extends TcElement {
 [data-ui="amn"] *, [data-ui="amn"] *::before, [data-ui="amn"] *::after { box-sizing: border-box; }
 [data-ui="amn"] :where(p, h4, ul, dl, dd) { margin: 0; }
 [data-ui="amn"] :where(ul) { padding: 0; list-style: none; }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="amn"] .ui-amn__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-amn__card { display: grid; gap: var(--tc-space-3); padding: var(--tc-space-4); }
 .ui-amn__state { color: var(--tc-text-secondary); font-size: var(--tc-font-size-xs); font-weight: var(--tc-font-weight-medium); white-space: nowrap; }
 .ui-amn__state[data-status="running"] { color: var(--tc-status-info-fg); }

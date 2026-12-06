@@ -9,7 +9,7 @@
 Who is reading – a sector mix as bars, an internal-versus-external split and the top places, each with its share, and the row under the pointer or focus named in full
 
 - **Element:** `<tc-audience-mix>`
-- **Size:** 7.7 KB gzip · 23.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.2 KB gzip · 21.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -55,11 +55,10 @@ percentages come from its own total. A readout under the groups names the row un
 4. **Split key** `.ui-audm__split-key` – both shares in words under the split
 5. **Readout** `.ui-audm__readout` – the row under the pointer or focus, named in full
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray. Clean is one white card with the header as its
-first row. The bars use `--tc-audm-ink` (by default `--tc-chart-1`); set it on the element to change them. With
-`embedded` there is no card or header, for use inside another component.
+One white card with the header as its first row. The bars use `--tc-audm-ink` (by default `--tc-chart-1`); set it on
+the element to change them. With `embedded` there is no card or header, for use inside another component.
 
 ## Usage
 
@@ -170,20 +169,19 @@ export class AudienceMixExample {
 | `unit` | `unit` | `string` | `"readers"` | What the shares are of, for the readout: "54% of readers" |
 | `embedded` | `embedded` | `boolean` | `false` | No card or header – for use inside another component |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for numbers, e.g. "en-GB"; by default the browser's |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Component tokens
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-audm-ink` | `var(--tc-chart-1)` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-audm-ink` | `var(--tc-chart-1)` |
 
-#### Design tokens it reads (44)
+#### Design tokens it reads (40)
 
-`--tc-border-strong`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-chart-1`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-strong`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-meter-radius`, `--tc-meter-track`, `--tc-radius-2xs`, `--tc-radius-sm`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-border-strong`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-chart-1`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-strong`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-meter-radius`, `--tc-meter-track`, `--tc-radius-2xs`, `--tc-radius-sm`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`
 
 ## Frameworks
 
@@ -267,7 +265,7 @@ the rows say, so they're hidden from screen readers.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -291,7 +289,7 @@ the rows say, so they're hidden from screen readers.
 | color-mix() | 111 | 113 | 16.2 | 16.2 | tokens.css | Tints and washes mixed from the tokens. |
 | Container size queries | 105 | 110 | 16 | 16 | itself | Components adapt to the width they're given, not the window's. |
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit | Focus rings for keyboard users. |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 
 ### Progressive
 

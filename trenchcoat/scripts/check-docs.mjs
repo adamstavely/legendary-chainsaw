@@ -42,7 +42,7 @@ const REQUIRED = {
   utilities: ["Overview", "When to use", "When not to use", "Example"],
 };
 // Pieces that aren't components to operate, though the README lists them with the components
-const UTILITIES = new Set(["look-provider"]);
+const UTILITIES = new Set();
 
 const examples = [];
 const PERF = "app/src/docs/perf.json";
@@ -98,6 +98,9 @@ for (const slug of slugs) {
     // for the 30 KB budget (audit/shared-internals-adr.md) still belong to it
     for (const m of built.matchAll(/ui-\$\{[a-zA-Z]+\}([-_]{1,2}[a-z0-9-]+)/g)) code += ` ui-${ui}${m[1]}`;
     for (const m of built.matchAll(/class="([^"$]+)"/g)) code += ` ${m[1]}`;
+    // … and a modifier named at run time (`ui-x__btn--${o.name}`): any string literal in the source can be its name
+    const words = [...new Set([...built.matchAll(/"([a-z][a-z0-9-]*)"/g)].map((w) => w[1]))];
+    for (const m of built.matchAll(/(ui-[a-z0-9]+__[a-z0-9-]+--)\$\{/g)) for (const w of words) code += ` ${m[1]}${w}`;
   }
   for (const m of source.matchAll(/^\d+\.\s+\*\*.+?\*\*\s+`([^`]+)`/gm))
     for (const cls of m[1].match(/\.([\w-]+)/g) ?? []) if (!cls.startsWith(".tc-head") && !code.includes(cls.slice(1))) add(slug, `anatomy selector ${m[1]} names ${cls}, which the element never renders`);

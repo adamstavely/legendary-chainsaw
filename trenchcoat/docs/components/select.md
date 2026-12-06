@@ -9,7 +9,7 @@
 A plain single-choice dropdown – a secondary-button trigger with the chosen option opens a list with a check on it, optional descriptions and disabled options, arrow keys and type-ahead
 
 - **Element:** `<tc-select>`
-- **Size:** 8.9 KB gzip · 28.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.5 KB gzip · 26.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -53,11 +53,10 @@ optional description line under each. Options can be disabled: they show, but ca
 3. **List** `.ui-select__list` – the options, in a popover under the trigger, or above it when there's too little room
 4. **Option** `.ui-select__option` – label, optional description, and a check on the chosen one
 
-## Looks
+## Appearance
 
-Both looks use the same trigger, list and keys. The trigger takes the secondary button's tokens and the list the menu
-pattern's, so Standard's is a white button with a ring and a 32 px height, Clean's a 28 px button with a hairline
-shadow; the visible label follows the fields' labels in each look.
+The trigger takes the secondary button's tokens and the list the menu pattern's, so it is a 28 px button with a
+hairline shadow; the visible label follows the fields' labels.
 
 ## Usage
 
@@ -180,7 +179,6 @@ export class SelectExample {
 | `placement` | `placement` | `"auto" \| "bottom" \| "top"` | `"auto"` | Which side of the trigger the list opens on: "auto" (default) opens below unless there's more room above and too little below, as near the bottom of the window |
 | `disabled` | `disabled` | `boolean` | `false` | Turns the control off; the hidden form input is disabled too |
 | `name` | `name` | `string \| undefined` | `undefined` | Submits the chosen value with a native form, through a hidden input |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -189,9 +187,9 @@ export class SelectExample {
 | `tc-value-change` | – | Yes | An option was picked (`{ value: string }`: SelectValueChange); cancelable – prevent it to keep `value` (controlled use) |
 | `tc-open-change` | – | Yes | The list opens or closes (`{ open: boolean }`: SelectOpenChange); cancelable |
 
-#### Design tokens it reads (56)
+#### Design tokens it reads (54)
 
-`--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-lg`, `--tc-control-h-md`, `--tc-control-px-md`, `--tc-control-radius-md`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-slow`, `--tc-ease-decelerate`, `--tc-ease-emphasized`, `--tc-ease-standard`, `--tc-focus-outline`, `--tc-focus-ring`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-menu-bg`, `--tc-menu-item-font-size`, `--tc-menu-item-h`, `--tc-menu-item-hover`, `--tc-menu-item-px`, `--tc-menu-item-radius`, `--tc-menu-item-selected-fg`, `--tc-menu-padding`, `--tc-menu-radius`, `--tc-menu-shadow`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tracking-snug`, `--tc-z-dropdown`
+`--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-lg`, `--tc-control-h-md`, `--tc-control-px-md`, `--tc-control-radius-md`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-slow`, `--tc-ease-decelerate`, `--tc-ease-emphasized`, `--tc-ease-standard`, `--tc-focus-outline`, `--tc-focus-ring`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-menu-bg`, `--tc-menu-item-font-size`, `--tc-menu-item-h`, `--tc-menu-item-hover`, `--tc-menu-item-px`, `--tc-menu-item-radius`, `--tc-menu-item-selected-fg`, `--tc-menu-padding`, `--tc-menu-radius`, `--tc-menu-shadow`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-text-disabled`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-z-dropdown`
 
 ## Frameworks
 
@@ -439,7 +437,7 @@ disabled ones carry `aria-disabled`. Option ids come from their position, never 
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -464,7 +462,7 @@ disabled ones carry `aria-disabled`. Option ids come from their position, never 
 | inert | 102 | 112 | 15.5 | 15.5 | itself | Closed and leaving parts are out of the tab order and hidden from screen readers. |
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit | Focus rings for keyboard users. |
 | translate, scale and rotate properties | 104 | 72 | 14.1 | 14.1 | itself | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 
 ### Progressive
 

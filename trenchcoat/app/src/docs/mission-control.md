@@ -33,10 +33,10 @@ them, and the events and decisions keep the ones whose `agentId` it kept. Narrow
 4. **Agents** `tc-agent-tree` – who runs under whom, filtered
 5. **Needs you** `[data-ui="mctl"] > div > aside` – the Decision Inbox, filtered
 
-## Looks
+## Appearance
 
-The block is a page section, not a card. “Since you looked” sits on the gray tray in Standard and on a white card in
-Clean; the tree and the inbox carry the look the rest of the way. Clean sets the heading in a lighter weight.
+The block is a page section, not a card. “Since you looked” sits on a white card, and the heading is set in a lighter
+weight; the tree and the inbox follow.
 
 ## Keyboard
 

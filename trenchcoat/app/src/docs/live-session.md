@@ -33,11 +33,10 @@ agent's tab in the stream picks it here too. Narrow, the plan goes under the str
 4. **Step** `.ui-lses__step` – a step's mark, title, detail and agent
 5. **Context** `.ui-lses__context` – how full the shared context is
 
-## Looks
+## Appearance
 
-The block is a page section, not a card. In Standard the plan is a gray tray with its steps on a white card; in Clean
-it's one white card. The stream and the meter carry the look the rest of the way. The picked agent's steps take the
-accent tint with a bar on the left; the others' titles go muted but stay readable.
+The block is a page section, not a card. The plan is one white card. The picked agent's steps take the accent tint
+with a bar on the left; the others' titles go muted but stay readable.
 
 ## Keyboard
 

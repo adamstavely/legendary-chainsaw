@@ -18,8 +18,7 @@ import { cardHead } from "./internal/card-head";
  *   <tc-compact-breakdown heading="Revenue" .items=${[{ label: "Search", value: 40 }]} .periods=${periods}>
  *   </tc-compact-breakdown>
  *
- * The host is the group (role="group"), named by the heading. Standard sets a white card on a gray tray that holds the
- * header above it and the footer line below; Clean is one white card with hairline shadows, the footer as its last row.
+ * The host is the group (role="group"), named by the heading. One white card with hairline shadows, the footer as its last row.
  */
 
 export type BreakdownItem = {
@@ -270,7 +269,6 @@ export class TcCompactBreakdown extends TcElement {
   }
 
   protected override render() {
-    const clean = this.resolvedLook === "clean";
     const format = this.format;
     const shown = this.shown;
     const now = this.now();
@@ -309,7 +307,7 @@ export class TcCompactBreakdown extends TcElement {
               </div>`
           : nothing,
       })}
-      <div class=${clean ? "ui-cb__body" : "ui-cb__card"}>
+      <div class="ui-cb__body">
         <div class="ui-cb__figure">
           <p class="ui-cb__big" aria-hidden="true">${format(shown["#figure"] ?? 0)}</p>
           ${delta !== undefined && !activeRow
@@ -382,30 +380,7 @@ export class TcCompactBreakdown extends TcElement {
 
   static override css = /* css */ `
 /* Colors and motion as variables – override them on [data-ui="cb"] */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="cb"] {
-  /* Series colours, largest part first */
-  --tc-compact-breakdown-series-1: light-dark(#2f6bff, #5b8cff);
-  --tc-compact-breakdown-series-2: light-dark(#74a0ff, #3d63c9);
-  --tc-compact-breakdown-series-3: light-dark(#b4cbff, #2c4388);
-  --tc-compact-breakdown-series-4: light-dark(#a8a8ae, #6b6b73);
-  --tc-compact-breakdown-series-5: light-dark(#d4d4d8, #3d3d42);
-  box-sizing: border-box;
-  container-type: inline-size;
-  display: grid;
-  width: 100%;
-  max-width: 360px;
-  /* The tray the card sits on */
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: 1.45;
-  color: var(--tc-text-secondary);
-  -webkit-font-smoothing: antialiased;
-}
-/* Colors and motion as variables – override them on [data-ui="cb"] */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="cb"] {
+[data-ui="cb"] {
   /* Parts: the accent blue, then lighter tints of it, then a gray */
   --tc-compact-breakdown-series-1: light-dark(rgba(0, 96, 226, 0.765), #4d8dff);
   --tc-compact-breakdown-series-2: light-dark(rgba(0, 96, 226, 0.5), rgba(77, 141, 255, 0.62));
@@ -434,31 +409,11 @@ export class TcCompactBreakdown extends TcElement {
 :where([data-ui="cb"]) :is(h3, p, ul) { margin: 0; padding: 0; }
 :where([data-ui="cb"]) ul { list-style: none; }
 [data-ui="cb"] button:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
-:where([data-ui="cb"][data-look="clean"]) svg { display: block; flex: none; }
+:where([data-ui="cb"]) svg { display: block; flex: none; }
 [data-ui="cb"] b { font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); }
 .ui-cb__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-:where([data-look="standard"], [data-look="standard"] *).ui-cb__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); padding: var(--tc-space-3) var(--tc-space-3-5) var(--tc-space-2); }
-/* The header (cardHead) is on the tray above the card; the period switch sits at its right */
-/* The period switch: the segmented-control recipe – a track with a raised thumb that slides to the chosen option */
-:where([data-look="standard"], [data-look="standard"] *).ui-cb__switch { position: relative; display: grid; grid-auto-columns: auto; grid-auto-flow: column; flex: none; padding: var(--tc-seg-pad); border-radius: var(--tc-seg-track-radius); background: var(--tc-seg-track-bg); }
-:where([data-look="standard"], [data-look="standard"] *).ui-cb__pill {
-  position: absolute;
-  top: 0;
-  left: 0;
-  border-radius: calc(var(--tc-seg-track-radius) - var(--tc-seg-pad));
-  background: var(--tc-seg-thumb-bg);
-  box-shadow: var(--tc-seg-thumb-shadow);
-  opacity: 0;
-  pointer-events: none;
-  transition: transform var(--tc-duration-slower) var(--tc-ease-move), width var(--tc-duration-slower) var(--tc-ease-move);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-cb__option { position: relative; z-index: 1; height: 24px; padding: 0 var(--tc-space-2); border-radius: calc(var(--tc-seg-track-radius) - var(--tc-seg-pad)); font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-medium); color: var(--tc-text-muted); white-space: nowrap; transition: color var(--tc-duration-base) var(--tc-ease-standard); }
-:where([data-look="standard"], [data-look="standard"] *).ui-cb__option:hover { color: var(--tc-text-primary); }
-/* The chosen period: primary text in the strong weight, on the raised thumb */
-:where([data-look="standard"], [data-look="standard"] *).ui-cb__option[aria-checked="true"] { color: var(--tc-text-primary); font-weight: var(--tc-font-weight-strong); }
 /* The big number and the change against the period before */
 .ui-cb__figure { display: flex; align-items: center; gap: var(--tc-space-2); }
-:where([data-look="standard"], [data-look="standard"] *).ui-cb__big { font-size: var(--tc-font-size-3xl); font-weight: var(--tc-font-weight-semibold); line-height: var(--tc-line-height-display); letter-spacing: var(--tc-tracking-tight); color: var(--tc-text-primary); font-variant-numeric: tabular-nums; }
 /* A status pill (header size) */
 .ui-cb__delta {
   display: inline-flex;
@@ -475,11 +430,11 @@ export class TcCompactBreakdown extends TcElement {
   font-variant-numeric: tabular-nums;
   animation: ui-cb-pop var(--tc-duration-slower) var(--tc-ease-move) both;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-cb__body { padding: 0 var(--tc-space-4) var(--tc-space-2-5); }
+.ui-cb__body { padding: 0 var(--tc-space-4) var(--tc-space-2-5); }
 /* The header (cardHead) is the card's first row; the period switch sits at its right */
 /* The "button switch": separate chips with a hairline; the light-gray fill slides to the chosen one */
-:where([data-look="clean"], [data-look="clean"] *).ui-cb__switch { position: relative; display: grid; grid-auto-columns: auto; grid-auto-flow: column; gap: var(--tc-space-1); flex: none; }
-:where([data-look="clean"], [data-look="clean"] *).ui-cb__pill {
+.ui-cb__switch { position: relative; display: grid; grid-auto-columns: auto; grid-auto-flow: column; gap: var(--tc-space-1); flex: none; }
+.ui-cb__pill {
   position: absolute;
   top: 0;
   left: 0;
@@ -489,7 +444,7 @@ export class TcCompactBreakdown extends TcElement {
   pointer-events: none;
   transition: transform var(--tc-duration-base) var(--tc-ease-move), width var(--tc-duration-base) var(--tc-ease-move);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-cb__option {
+.ui-cb__option {
   position: relative;
   z-index: 1;
   height: var(--tc-control-h-md);
@@ -504,76 +459,61 @@ export class TcCompactBreakdown extends TcElement {
   transition: color var(--tc-duration-instant) var(--tc-ease-standard), background-color var(--tc-duration-instant) var(--tc-ease-standard);
 }
 /* The chosen period: primary text, and its chip edge in the selected colour (≥ 3:1) so the choice isn't a fill alone */
-:where([data-look="clean"], [data-look="clean"] *).ui-cb__option[aria-checked="true"] { color: var(--tc-text-primary); box-shadow: inset 0 0 0 1px var(--tc-border-selected); }
+.ui-cb__option[aria-checked="true"] { color: var(--tc-text-primary); box-shadow: inset 0 0 0 1px var(--tc-border-selected); }
 @media (hover: hover) {
-:where([data-look="clean"], [data-look="clean"] *).ui-cb__option[aria-checked="false"]:hover { background: var(--tc-fill-subtle); }
+.ui-cb__option[aria-checked="false"]:hover { background: var(--tc-fill-subtle); }
 }
 /* The big number and the change against the period before */
-:where([data-look="clean"], [data-look="clean"] *).ui-cb__big { font-size: var(--tc-font-size-3xl); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-display); letter-spacing: var(--tc-tracking-tight); color: var(--tc-text-strong); font-variant-numeric: tabular-nums; }
+.ui-cb__big { font-size: var(--tc-font-size-3xl); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-display); letter-spacing: var(--tc-tracking-tight); color: var(--tc-text-strong); font-variant-numeric: tabular-nums; }
 .ui-cb__delta[data-up] { background: var(--tc-status-success-bg); color: var(--tc-status-success-fg); }
 .ui-cb__delta svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="standard"], [data-look="standard"] *).ui-cb__delta svg { stroke-width: 1.6; }
-:where([data-look="clean"], [data-look="clean"] *).ui-cb__delta svg { stroke-width: 1.3; }
+.ui-cb__delta svg { stroke-width: 1.3; }
 /* The caption under the big number: a minimum height, so larger text grows it instead of being clipped */
 .ui-cb__caption { overflow: hidden; color: var(--tc-text-muted); font-variant-numeric: tabular-nums; }
-:where([data-look="standard"], [data-look="standard"] *).ui-cb__caption { min-height: 18px; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); }
 .ui-cb__caption-in { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); }
-:where([data-look="standard"], [data-look="standard"] *).ui-cb__caption-in { animation: ui-cb-in var(--tc-duration-moderate) var(--tc-ease-move) both; }
 /* The stacked bar – parts keep their place and color, only the widths glide */
 .ui-cb__bar { display: flex; gap: var(--tc-space-0-5); padding: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-cb__bar { height: 8px; margin-top: var(--tc-space-3); border-radius: var(--tc-radius-xs); }
 /* Shares as flex-grow, so the 2px gaps come out of the bar instead of making it wider than the card */
 .ui-cb__seg { flex: 0 1 0; height: 100%; min-width: 2px; border-radius: var(--tc-radius-2xs); }
-:where([data-look="standard"], [data-look="standard"] *).ui-cb__seg { transition: opacity var(--tc-duration-base) var(--tc-ease-standard), transform var(--tc-duration-moderate) var(--tc-ease-move); }
-:where([data-look="standard"], [data-look="standard"] *).ui-cb__seg:first-child { border-radius: var(--tc-radius-xs) var(--tc-radius-2xs) var(--tc-radius-2xs) var(--tc-radius-xs); }
-:where([data-look="standard"], [data-look="standard"] *).ui-cb__seg:last-child { border-radius: var(--tc-radius-2xs) var(--tc-radius-xs) var(--tc-radius-xs) var(--tc-radius-2xs); }
-:where([data-look="standard"], [data-look="standard"] *).ui-cb__bar[data-active] .ui-cb__seg:not([data-active]) { opacity: 0.25; }
-:where([data-look="clean"], [data-look="clean"] *).ui-cb__caption { min-height: 16px; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cb__caption-in { animation: ui-cb-in-clean var(--tc-duration-moderate) var(--tc-ease-move) both; }
+.ui-cb__caption { min-height: 16px; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); }
+.ui-cb__caption-in { animation: ui-cb-in-clean var(--tc-duration-moderate) var(--tc-ease-move) both; }
 /* The stacked bar – parts keep their place and color, only the widths glide */
-:where([data-look="clean"], [data-look="clean"] *).ui-cb__bar { height: 6px; margin-top: var(--tc-space-4); border-radius: var(--tc-radius-full); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cb__seg { transition: opacity var(--tc-duration-fast) var(--tc-ease-standard), transform var(--tc-duration-base) var(--tc-ease-move); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cb__seg:first-child { border-radius: var(--tc-radius-full) var(--tc-radius-2xs) var(--tc-radius-2xs) var(--tc-radius-full); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cb__seg:last-child { border-radius: var(--tc-radius-2xs) var(--tc-radius-full) var(--tc-radius-full) var(--tc-radius-2xs); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cb__bar[data-active] .ui-cb__seg:not([data-active]) { opacity: 0.3; }
+.ui-cb__bar { height: 6px; margin-top: var(--tc-space-4); border-radius: var(--tc-radius-full); }
+.ui-cb__seg { transition: opacity var(--tc-duration-fast) var(--tc-ease-standard), transform var(--tc-duration-base) var(--tc-ease-move); }
+.ui-cb__seg:first-child { border-radius: var(--tc-radius-full) var(--tc-radius-2xs) var(--tc-radius-2xs) var(--tc-radius-full); }
+.ui-cb__seg:last-child { border-radius: var(--tc-radius-2xs) var(--tc-radius-full) var(--tc-radius-full) var(--tc-radius-2xs); }
+.ui-cb__bar[data-active] .ui-cb__seg:not([data-active]) { opacity: 0.3; }
 .ui-cb__seg[data-active] { transform: scaleY(1.5); }
 /* The ranked list */
 .ui-cb__list { position: relative; display: grid; }
-:where([data-look="standard"], [data-look="standard"] *).ui-cb__list { margin-top: var(--tc-space-2); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cb__list { margin-top: var(--tc-space-2-5); }
+.ui-cb__list { margin-top: var(--tc-space-2-5); }
 .ui-cb__row { display: grid; grid-template-rows: 1fr; transition: grid-template-rows var(--tc-duration-slow) var(--tc-ease-move), opacity var(--tc-duration-base) var(--tc-ease-standard); }
 .ui-cb__row[data-leaving] { grid-template-rows: 0fr; opacity: 0; pointer-events: none; }
 /* Rows get their height from padding around a 20px line, so larger text grows them instead of being clipped
    (min-height 0 lets a leaving row fold away) */
 .ui-cb__item { display: flex; align-items: center; min-height: 0; margin: 0 -8px; padding: var(--tc-space-1) var(--tc-space-2); overflow: hidden; line-height: var(--tc-line-height-normal); cursor: default; }
-:where([data-look="standard"], [data-look="standard"] *).ui-cb__item { gap: var(--tc-space-2); border-radius: var(--tc-radius-md); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), opacity var(--tc-duration-base) var(--tc-ease-standard); }
-:where([data-look="standard"], [data-look="standard"] *).ui-cb__item[data-active] { background: var(--tc-fill-hover); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cb__item {
+.ui-cb__item {
   gap: var(--tc-space-2-5);
   padding: var(--tc-space-1-5) var(--tc-space-2);
   border-radius: var(--tc-radius-sm);
   /* The hover wash is short and crisp – no long glide between rows */
   transition: background-color var(--tc-duration-instant) var(--tc-ease-decelerate), opacity var(--tc-duration-fast) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-cb__item[data-active] { background: var(--tc-fill-subtle); }
+.ui-cb__item[data-active] { background: var(--tc-fill-subtle); }
 .ui-cb__list[data-active] .ui-cb__item:not([data-active]) { opacity: 0.45; }
 .ui-cb__swatch { flex: none; width: 8px; height: 8px; border-radius: var(--tc-radius-2xs); }
 .ui-cb__label { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-:where([data-look="standard"], [data-look="standard"] *).ui-cb__label { color: var(--tc-text-secondary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cb__label { color: var(--tc-text-primary); }
+.ui-cb__label { color: var(--tc-text-primary); }
 .ui-cb__value { color: var(--tc-text-primary); font-weight: var(--tc-font-weight-medium); font-variant-numeric: tabular-nums; }
 .ui-cb__share { width: 34px; text-align: right; color: var(--tc-text-muted); font-variant-numeric: tabular-nums; }
-/* The line on the gray tray */
-:where([data-look="standard"], [data-look="standard"] *).ui-cb__foot { display: flex; align-items: center; min-height: 34px; padding: var(--tc-space-1) var(--tc-space-2-5) 0; overflow: hidden; font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); white-space: nowrap; }
 .ui-cb__foot-in { overflow: hidden; text-overflow: ellipsis; }
-:where([data-look="standard"], [data-look="standard"] *).ui-cb__foot-in { animation: ui-cb-in var(--tc-duration-slow) var(--tc-ease-move) both; }
 @keyframes ui-cb-in {
   from { opacity: 0; transform: translateY(5px); filter: blur(2px); }
   to { opacity: 1; transform: none; filter: none; }
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-cb__share { font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); }
+.ui-cb__share { font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); }
 /* The last row inside the card */
-:where([data-look="clean"], [data-look="clean"] *).ui-cb__foot {
+.ui-cb__foot {
   display: flex;
   align-items: center;
   min-height: 40px;
@@ -585,7 +525,7 @@ export class TcCompactBreakdown extends TcElement {
   color: var(--tc-text-muted);
   white-space: nowrap;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-cb__foot-in { animation: ui-cb-in-clean var(--tc-duration-slow) var(--tc-ease-move) both; }
+.ui-cb__foot-in { animation: ui-cb-in-clean var(--tc-duration-slow) var(--tc-ease-move) both; }
 @keyframes ui-cb-in-clean {
   from { opacity: 0; transform: translateY(4px); filter: blur(2px); }
   to { opacity: 1; transform: none; filter: none; }
@@ -597,26 +537,21 @@ export class TcCompactBreakdown extends TcElement {
 /* Narrow cards: the share column goes, the values stay */
 @container (max-width: 250px) {
 .ui-cb__share { display: none; }
-:where([data-look="standard"], [data-look="standard"] *).ui-cb__option { padding: 0 var(--tc-space-1-5); }
-}
-@media (hover: none) and (pointer: coarse) {
-:where([data-look="standard"], [data-look="standard"] *).ui-cb__option { height: 32px; padding: 0 var(--tc-space-2-5); }
-:where([data-look="standard"], [data-look="standard"] *).ui-cb__item { padding-block: var(--tc-space-2); }
 }
 /* Narrow cards: tighter chips, then the share column goes and the values stay */
 @container (max-width: 320px) {
-:where([data-look="clean"], [data-look="clean"] *).ui-cb__body { padding: 0 var(--tc-space-3-5) var(--tc-space-2); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cb__foot { padding: 0 var(--tc-space-3-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cb__switch { gap: var(--tc-space-0-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cb__option { padding: var(--tc-space-1) var(--tc-space-2); }
+.ui-cb__body { padding: 0 var(--tc-space-3-5) var(--tc-space-2); }
+.ui-cb__foot { padding: 0 var(--tc-space-3-5); }
+.ui-cb__switch { gap: var(--tc-space-0-5); }
+.ui-cb__option { padding: var(--tc-space-1) var(--tc-space-2); }
 }
 @container (max-width: 250px) {
-:where([data-look="clean"], [data-look="clean"] *).ui-cb__option { padding: var(--tc-space-1) var(--tc-space-1-5); }
+.ui-cb__option { padding: var(--tc-space-1) var(--tc-space-1-5); }
 }
 @media (hover: none) and (pointer: coarse) {
-:where([data-look="clean"], [data-look="clean"] *).ui-cb__option { height: 32px; padding: var(--tc-space-1-5) var(--tc-space-2-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cb__item { padding-block: var(--tc-space-2-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-cb__foot { min-height: 44px; }
+.ui-cb__option { height: 32px; padding: var(--tc-space-1-5) var(--tc-space-2-5); }
+.ui-cb__item { padding-block: var(--tc-space-2-5); }
+.ui-cb__foot { min-height: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {
   [data-ui="cb"] *, [data-ui="cb"] *::before, [data-ui="cb"] *::after { animation: none !important; transition: none !important; }

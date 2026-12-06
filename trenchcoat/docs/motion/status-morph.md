@@ -9,7 +9,7 @@
 One state's mark changing into the next with its word – pending, checking, done, failed or warning – with polite announcing on request
 
 - **Element:** `<tc-status-morph>`
-- **Size:** 5.3 KB gzip · 14.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 4.9 KB gzip · 13.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -47,9 +47,9 @@ One state's mark changing into the next, with its word. The old mark fades and s
 1. **Mark** `.ui-smo-mark` – holds `.ui-smo-icon`, the state's mark
 2. **Word** `.ui-smo-word` – the state in words
 
-## Looks
+## Appearance
 
-No look of its own. It follows the status tokens, `--tc-duration-moderate` and `--tc-ease-move`, and sizes to the surrounding text.
+It has no surface of its own. It follows the status tokens, `--tc-duration-moderate` and `--tc-ease-move`, and sizes to the surrounding text.
 
 ## Usage
 
@@ -206,7 +206,7 @@ The word is plain text and the mark is hidden. Changes aren't announced unless `
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

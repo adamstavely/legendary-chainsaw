@@ -42,13 +42,11 @@ rating the app gives each one.
 6. **Agent ranking** `.ui-rlg__agents` – agents in order of the rating the app gives them
 7. **Recommendation** `.ui-rlg__advice` – the recommended review level and the sentence that explains it
 
-## Looks
+## Appearance
 
-Standard sets a white card in the gray tray, with the level in force and the switch on the tray below. Clean is one
-white card with a shadow: the footer becomes its last row under a hairline, the arc and trend line are thinner, and
-the trend's and sections' labels are small captions. Both show the same dial, signals, table, ranking and
-recommendation. Below 400px the table puts each domain on two lines – the name and its band, then the confidence and
-the accuracy – and each agent's bar drops under its name.
+One white card with a shadow: the footer becomes its last row under a hairline, the arc and trend line are thinner,
+and the trend's and sections' labels are small captions. Below 400px the table puts each domain on two lines – the
+name and its band, then the confidence and the accuracy – and each agent's bar drops under its name.
 
 ## Keyboard
 

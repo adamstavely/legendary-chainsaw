@@ -10,7 +10,7 @@ import { ToolbarController } from "./internal/controllers";
  * Each word's optimal recognition point – the letter just left of its middle – is drawn in the accent colour and in
  * bold, and always sits on the guide marks at the centre of the frame. Sentence ends, commas and long words stay up a
  * little longer. Pause, and the sentence around the word appears under the frame with the word marked.
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-speed-reader heading="Lighthouse history" wpm="350" .text=${passage}></tc-speed-reader>
  *
@@ -440,15 +440,8 @@ export class TcSpeedReader extends TcElement {
   text-align: left;
   -webkit-font-smoothing: antialiased;
 }
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="spr"] {
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  color: var(--tc-text-secondary);
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="spr"] {
+/* One quiet white card */
+[data-ui="spr"] {
   overflow: hidden;
   border-radius: var(--tc-card-radius);
   background: var(--tc-surface-raised);
@@ -461,8 +454,7 @@ export class TcSpeedReader extends TcElement {
 [data-ui="spr"] button:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 [data-ui="spr"] p { margin: 0; }
 .ui-spr__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-:where([data-look="standard"], [data-look="standard"] *).ui-spr__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-spr__card { border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-spr__card { border-top: var(--tc-hairline) solid var(--tc-divider); }
 
 .ui-spr__pill { display: inline-flex; align-items: center; height: var(--tc-control-h-sm); padding: 0 var(--tc-space-2-5); border-radius: var(--tc-radius-full); background: var(--tc-fill-subtle); color: var(--tc-text-secondary); font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-medium); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ui-spr__pill[data-on] { background: var(--tc-accent-subtle); color: var(--tc-accent-text); }
@@ -518,7 +510,7 @@ export class TcSpeedReader extends TcElement {
 .ui-spr__play:disabled { background: var(--tc-fill-subtle); box-shadow: none; }
 .ui-spr__glyph { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 .ui-spr__play .ui-spr__glyph { fill: currentColor; stroke-width: 1.5; }
-:where([data-look="clean"], [data-look="clean"] *).ui-spr__glyph { stroke-width: 1.4; }
+.ui-spr__glyph { stroke-width: 1.4; }
 
 .ui-spr__settings { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: end; gap: var(--tc-space-4); }
 .ui-spr__field { display: grid; gap: var(--tc-space-1-5); min-width: 0; }
@@ -534,8 +526,8 @@ export class TcSpeedReader extends TcElement {
 .ui-spr__range:disabled { cursor: not-allowed; }
 .ui-spr__range::-webkit-slider-runnable-track { height: var(--tc-meter-h); border-radius: var(--tc-meter-radius); background: linear-gradient(to right, var(--tc-meter-fill) var(--fill), var(--tc-meter-track) var(--fill)); }
 .ui-spr__range::-moz-range-track { height: var(--tc-meter-h); border-radius: var(--tc-meter-radius); background: linear-gradient(to right, var(--tc-meter-fill) var(--fill), var(--tc-meter-track) var(--fill)); }
-:where([data-look="clean"], [data-look="clean"] *).ui-spr__range::-webkit-slider-runnable-track { background: linear-gradient(to right, var(--tc-accent) var(--fill), var(--tc-meter-track) var(--fill)); }
-:where([data-look="clean"], [data-look="clean"] *).ui-spr__range::-moz-range-track { background: linear-gradient(to right, var(--tc-accent) var(--fill), var(--tc-meter-track) var(--fill)); }
+.ui-spr__range::-webkit-slider-runnable-track { background: linear-gradient(to right, var(--tc-accent) var(--fill), var(--tc-meter-track) var(--fill)); }
+.ui-spr__range::-moz-range-track { background: linear-gradient(to right, var(--tc-accent) var(--fill), var(--tc-meter-track) var(--fill)); }
 .ui-spr__range::-webkit-slider-thumb { width: 16px; height: 16px; margin-top: calc((var(--tc-meter-h) - var(--tc-space-4)) / 2); border: 0; border-radius: 50%; background: var(--tc-switch-knob-bg); box-shadow: var(--tc-shadow-control), 0 0 0 1px var(--tc-border-control); appearance: none; -webkit-appearance: none; }
 .ui-spr__range::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 50%; background: var(--tc-switch-knob-bg); box-shadow: var(--tc-shadow-control), 0 0 0 1px var(--tc-border-control); }
 .ui-spr__range:focus-visible { outline: none; }

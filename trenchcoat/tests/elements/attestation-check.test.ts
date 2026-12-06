@@ -1,5 +1,5 @@
 /*
- * <tc-attestation-check> in real browsers: the host and both looks, a hash checked (validation, events, the result
+ * <tc-attestation-check> in real browsers: the host, a hash checked (validation, events, the result
  * card), a file picked or dropped (handed to verify as a File, nothing else), a verify that throws, controlled use,
  * focus, Check another, the React wrapper and axe.
  */
@@ -33,10 +33,10 @@ const INVALID: AttestationResult = {
   chain: { ok: false, detail: "Link 17 doesn't match" },
   reasons: ["A record changed after signing."],
 };
-const looks = ["standard", "clean"] as const;
+const looks = ["clean"] as const;
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const plain = (s: string | null | undefined) => (s ?? "").replace(/\s+/g, " ").trim();
-const make = (verify?: (input: string | File) => AttestationResult | Promise<AttestationResult>, look = "standard") =>
+const make = (verify?: (input: string | File) => AttestationResult | Promise<AttestationResult>, look = "clean") =>
   fixture<TcAttestationCheck>(html`<tc-attestation-check look=${look} .verify=${verify}></tc-attestation-check>`);
 const typeHash = async (el: Element, value: string) => {
   const input = el.querySelector<HTMLInputElement>(".ui-atc__field input")!;

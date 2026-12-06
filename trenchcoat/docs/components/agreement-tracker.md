@@ -9,7 +9,7 @@
 How often the AI agreed with you versus pushed back this session – it turns amber on a run of agreement and points to the counter-argument
 
 - **Element:** `<tc-agreement-tracker>`
-- **Size:** 9.3 KB gzip · 31.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.7 KB gzip · 28.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -56,11 +56,10 @@ works as a small card beside a conversation or as one compact strip inside it.
 4. **Key** `.ui-agr__key` – what the three marks mean
 5. **Warning** `.ui-agr__warn` – at the threshold: why it turned amber, and Show the other side
 
-## Looks
+## Appearance
 
-Standard puts the header and the warning on the gray tray around a white card; when the tracker is warned the tray
-itself turns amber. Clean is one white card with lighter figures and thinner icons: the warning is its last row on an
-amber tint, with a thin amber rule down the left edge. Inline, Standard is a tinted strip and Clean a white one.
+One white card with lighter figures and thinner icons: the warning is its last row on an amber tint, with a thin amber
+rule down the left edge. Inline, it's a white strip.
 
 ## Usage
 
@@ -184,7 +183,6 @@ export class AgreementTrackerExample {
 | `warningText` | `warning-text` | `string` | `"The last {n} answers agreed with you. The strongest case against may show what agreement hides."` | The warning at the threshold; {n} is replaced by the length of the run |
 | `stats` | – | `AgreementStats` | – | The counts, the rate and the current run |
 | `warned` | – | `` | – | Whether the run of agreements has reached the threshold |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -197,17 +195,17 @@ export class AgreementTrackerExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-agreement-tracker-agreed-bg` | `var(--tc-fill-strong)` | both |
-| `--tc-agreement-tracker-agreed-fg` | `var(--tc-text-secondary)` | both |
-| `--tc-agreement-tracker-pushed-bg` | `var(--tc-tone-teal-bg)` | both |
-| `--tc-agreement-tracker-pushed-fg` | `var(--tc-tone-teal-fg)` | both |
-| `--tc-agreement-tracker-turn` | `18px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-agreement-tracker-agreed-bg` | `var(--tc-fill-strong)` |
+| `--tc-agreement-tracker-agreed-fg` | `var(--tc-text-secondary)` |
+| `--tc-agreement-tracker-pushed-bg` | `var(--tc-tone-teal-bg)` |
+| `--tc-agreement-tracker-pushed-fg` | `var(--tc-tone-teal-fg)` |
+| `--tc-agreement-tracker-turn` | `18px` |
 
-#### Design tokens it reads (83)
+#### Design tokens it reads (80)
 
-`--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-default`, `--tc-border-subtle`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-ease-move`, `--tc-ease-spring`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-strong`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-2xl`, `--tc-font-size-3xl`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-display`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-radius-sm`, `--tc-radius-xl`, `--tc-radius-xs`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-status-warning-bg`, `--tc-status-warning-border`, `--tc-status-warning-fg`, `--tc-status-warning-solid`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-surface-well`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-on-accent`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tone-teal-bg`, `--tc-tone-teal-fg`, `--tc-tracking-tight`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-default`, `--tc-border-subtle`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-ease-move`, `--tc-ease-spring`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-strong`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-2xl`, `--tc-font-size-3xl`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-display`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-radius-sm`, `--tc-radius-xl`, `--tc-radius-xs`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-status-warning-bg`, `--tc-status-warning-border`, `--tc-status-warning-fg`, `--tc-status-warning-solid`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-well`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-on-accent`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tone-teal-bg`, `--tc-tone-teal-fg`, `--tc-tracking-tight`
 
 #### Functions
 
@@ -302,7 +300,7 @@ after – and clears when a push-back ends the run.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

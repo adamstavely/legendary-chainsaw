@@ -9,7 +9,7 @@
 A total split into its parts in one small card – numbers roll, the bar glides and the ranked rows trade places when the period changes
 
 - **Element:** `<tc-compact-breakdown>`
-- **Size:** 10.7 KB gzip · 38.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.6 KB gzip · 29.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -57,11 +57,9 @@ the big number to that part's value.
 5. **Parts** `.ui-cb__list` – each part's colour, label, value and share, largest first
 6. **Footer** `.ui-cb__foot` – the largest part, or your own line
 
-## Looks
+## Appearance
 
-Standard sets the card in white on a gray tray, with the header in the tray above it and the footer line below. Clean is a single white
-card with hairline shadows, the header as its first row and the footer as its last. The numbers, the bar and the ranking move the same way
-in both.
+A single white card with hairline shadows, the header as its first row and the footer as its last.
 
 ## Usage
 
@@ -193,7 +191,6 @@ export class CompactBreakdownExample {
 | `format` | – | `(value: number) => string` | `defaultFormat` | Formats every value, e.g. (n) => `$${Math.round(n).toLocaleString("en-US")}` |
 | `totalLabel` | `total-label` | `string` | `"Total"` | Text under the big number while nothing is hovered |
 | `footer` | – | `Element \| string \| null \| undefined` | `undefined` | Replaces the footer line: text, or an element (cloned); null hides it; unset shows the largest part |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -206,17 +203,17 @@ export class CompactBreakdownExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-compact-breakdown-series-1` | `light-dark(rgba(0, 96, 226, 0.765), #4d8dff)` | standard, clean |
-| `--tc-compact-breakdown-series-2` | `light-dark(rgba(0, 96, 226, 0.5), rgba(77, 141, 255, 0.62))` | standard, clean |
-| `--tc-compact-breakdown-series-3` | `light-dark(rgba(0, 96, 226, 0.32), rgba(77, 141, 255, 0.4))` | standard, clean |
-| `--tc-compact-breakdown-series-4` | `light-dark(rgba(0, 96, 226, 0.18), rgba(77, 141, 255, 0.22))` | standard, clean |
-| `--tc-compact-breakdown-series-5` | `light-dark(rgba(0, 0, 0, 0.14), rgba(255, 255, 255, 0.16))` | standard, clean |
+| Custom property | Value |
+| --- | --- |
+| `--tc-compact-breakdown-series-1` | `light-dark(rgba(0, 96, 226, 0.765), #4d8dff)` |
+| `--tc-compact-breakdown-series-2` | `light-dark(rgba(0, 96, 226, 0.5), rgba(77, 141, 255, 0.62))` |
+| `--tc-compact-breakdown-series-3` | `light-dark(rgba(0, 96, 226, 0.32), rgba(77, 141, 255, 0.4))` |
+| `--tc-compact-breakdown-series-4` | `light-dark(rgba(0, 96, 226, 0.18), rgba(77, 141, 255, 0.22))` |
+| `--tc-compact-breakdown-series-5` | `light-dark(rgba(0, 0, 0, 0.14), rgba(255, 255, 255, 0.16))` |
 
-#### Design tokens it reads (72)
+#### Design tokens it reads (56)
 
-`--tc-border-default`, `--tc-border-selected`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-moderate`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-ease-decelerate`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-hover`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-3xl`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-line-height-display`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-pill-font-size-lg`, `--tc-pill-font-weight`, `--tc-pill-h-lg`, `--tc-pill-radius`, `--tc-radius-2xs`, `--tc-radius-full`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-seg-pad`, `--tc-seg-thumb-bg`, `--tc-seg-thumb-shadow`, `--tc-seg-track-bg`, `--tc-seg-track-radius`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tracking-tight`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-border-default`, `--tc-border-selected`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-moderate`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-ease-decelerate`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-3xl`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-line-height-display`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-pill-font-size-lg`, `--tc-pill-font-weight`, `--tc-pill-h-lg`, `--tc-pill-radius`, `--tc-radius-2xs`, `--tc-radius-full`, `--tc-radius-sm`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3-5`, `--tc-space-4`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tracking-tight`
 
 ## Frameworks
 
@@ -408,7 +405,7 @@ A period change isn't announced on its own – the newly checked radio is.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -480,7 +477,7 @@ A period change isn't announced on its own – the newly checked radio is.
 
 1,000 items of items: 45 ms, 6,028 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 5 React commits (clean), 5 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

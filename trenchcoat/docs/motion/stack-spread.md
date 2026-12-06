@@ -9,7 +9,7 @@
 An overlapping row – reviewers' initials, file chips, tags – that fans apart on hover or focus, each item lifting as the pointer passes, with "+N" past a maximum
 
 - **Element:** `<tc-stack-spread>`
-- **Size:** 5.7 KB gzip · 16.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 5.4 KB gzip · 15.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -48,9 +48,9 @@ An overlapping row that fans apart: the reviewers on a case as initials, a pile 
 2. **Item** `[data-sspr-item]` – your own items; the ones past `max` have `data-sspr-over` and are hidden
 3. **Count** `.ui-sspr__more` – "+N" for the items past `max`
 
-## Looks
+## Appearance
 
-No look of its own. The items keep theirs; a ring in the surface colour (`box-shadow: 0 0 0 2px var(--tc-surface-raised)`) separates overlapping avatars. A page can override `--tc-sspr-overlap` (`--tc-space-2-5`), `--tc-sspr-gap` (`--tc-space-1`) and `--tc-sspr-lift` (`--tc-space-0-5`). It follows `--tc-duration-moderate` and `--tc-ease-move`. Spreading moves the items towards the end of the line without moving anything around it, so leave room after it. With reduced motion nothing fans: the items sit apart with a small gap. Right to left, it fans to the left.
+The items keep their own styling; a ring in the surface colour (`box-shadow: 0 0 0 2px var(--tc-surface-raised)`) separates overlapping avatars. A page can override `--tc-sspr-overlap` (`--tc-space-2-5`), `--tc-sspr-gap` (`--tc-space-1`) and `--tc-sspr-lift` (`--tc-space-0-5`). It follows `--tc-duration-moderate` and `--tc-ease-move`. Spreading moves the items towards the end of the line without moving anything around it, so leave room after it. With reduced motion nothing fans: the items sit apart with a small gap. Right to left, it fans to the left.
 
 ## Usage
 
@@ -150,13 +150,13 @@ export class StackSpreadExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-sspr-overlap` | `var(--tc-space-2-5)` | both |
-| `--tc-sspr-gap` | `var(--tc-space-1)` | both |
-| `--tc-sspr-lift` | `var(--tc-space-0-5)` | both |
-| `--tc-sspr-dir` | `1` | both |
-| `--tc-sspr-n` | `1` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-sspr-overlap` | `var(--tc-space-2-5)` |
+| `--tc-sspr-gap` | `var(--tc-space-1)` |
+| `--tc-sspr-lift` | `var(--tc-space-0-5)` |
+| `--tc-sspr-dir` | `1` |
+| `--tc-sspr-n` | `1` |
 
 #### Design tokens it reads (19)
 
@@ -223,7 +223,7 @@ The row is a group named by `label` ("Items" by default; name it, such as "Revie
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

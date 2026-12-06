@@ -12,7 +12,7 @@ import { cleanup, finish, fixture, settle } from "./helpers";
 /*
  * <tc-citation-sections> in real browsers: a segment per section with citations, the shades darkest first, the
  * legend's names and shares, segment and legend highlighting each other with the readout, the roving legend, the
- * details link, the React wrapper and axe in both looks and both themes.
+ * details link, the React wrapper and axe in both themes.
  */
 
 afterEach(cleanup);
@@ -20,7 +20,7 @@ afterEach(cleanup);
 const COUNTS = { intro: 107, methods: 13, results: 11, discussion: 114, other: 120 };
 const legend = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-cts__row")];
 const readout = (el: Element) => el.querySelector(".ui-cts__readout")!.textContent!.replace(/\s+/g, " ").trim();
-const make = (look: "standard" | "clean" = "standard") => fixture<TcCitationSections>(html`<tc-citation-sections look=${look} .counts=${COUNTS}></tc-citation-sections>`);
+const make = (look: "clean" = "clean") => fixture<TcCitationSections>(html`<tc-citation-sections look=${look} .counts=${COUNTS}></tc-citation-sections>`);
 const runAxe = async (wrap: Element) => {
   await finish(wrap);
   const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
@@ -38,27 +38,25 @@ const react = async (node: React.ReactElement) => {
 };
 
 describe("tc-citation-sections", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: five segments, a legend named by the caption, rows read with count and share`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("cts");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelectorAll(".ui-cts__seg")).toHaveLength(5);
-      const list = el.querySelector(".ui-cts__legend")!;
-      expect(document.getElementById(list.getAttribute("aria-labelledby")!)!.textContent).toBe("Sections");
-      expect(legend(el).map((r) => r.getAttribute("aria-label"))).toEqual([
-        "Intro, 107 citations, 29%",
-        "Methods, 13 citations, 4%",
-        "Results, 11 citations, 3%",
-        "Discussion, 114 citations, 31%",
-        "Other, 120 citations, 33%",
-      ]);
-      expect([...el.querySelectorAll(".ui-cts__chip text")].map((t) => t.textContent)).toEqual(["I", "M", "R", "D", "O"]);
-      expect(el.querySelectorAll(".ui-cts__legend [tabindex='0']")).toHaveLength(1);
-      expect(readout(el)).toBe("365 in all");
-      expect(el.querySelector(".ui-cts__source")).toBeNull();
-    });
-  }
+  test(`five segments, a legend named by the caption, rows read with count and share`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("cts");
+    expect(el.dataset.look).toBe("clean");
+    expect(el.querySelectorAll(".ui-cts__seg")).toHaveLength(5);
+    const list = el.querySelector(".ui-cts__legend")!;
+    expect(document.getElementById(list.getAttribute("aria-labelledby")!)!.textContent).toBe("Sections");
+    expect(legend(el).map((r) => r.getAttribute("aria-label"))).toEqual([
+      "Intro, 107 citations, 29%",
+      "Methods, 13 citations, 4%",
+      "Results, 11 citations, 3%",
+      "Discussion, 114 citations, 31%",
+      "Other, 120 citations, 33%",
+    ]);
+    expect([...el.querySelectorAll(".ui-cts__chip text")].map((t) => t.textContent)).toEqual(["I", "M", "R", "D", "O"]);
+    expect(el.querySelectorAll(".ui-cts__legend [tabindex='0']")).toHaveLength(1);
+    expect(readout(el)).toBe("365 in all");
+    expect(el.querySelector(".ui-cts__source")).toBeNull();
+  });
 
   test("shades run darkest first; a section with no citations has no segment", async () => {
     const el = await fixture<TcCitationSections>(html`<tc-citation-sections .counts=${{ ...COUNTS, results: 0 }}></tc-citation-sections>`);

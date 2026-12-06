@@ -51,7 +51,6 @@ export class TestRunResult {
   @Input() set noRerun(v: TcTestRunResult["noRerun"] | "" | "true" | "false") {
     this.#el.noRerun = typeof v === "string" ? v !== "false" : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcTestRunResult["look"]) {
     this.#el.look = v;
   }

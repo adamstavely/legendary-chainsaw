@@ -41,10 +41,9 @@ one row at a time and fires a cancelable event, so a page can ask for a reason o
 8. **Show number** `.ui-dlst__reveal` – shows or masks the number again
 9. **View** `.ui-dlst__view` – opens the document
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it and medium-weight document types. Clean
-is one white card with the header as its first row. The pills, masking and buttons are the same in both.
+One white card with the header as its first row.
 
 ## Keyboard
 

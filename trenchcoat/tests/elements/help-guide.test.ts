@@ -1,6 +1,6 @@
 /*
  * <tc-help-guide> in real browsers: the link and its name, new tab or same tab, size, label and tooltip, opening (and
- * handing the guide to the page), read, the Updated dot, cancelable events, the React wrapper and axe in both looks
+ * handing the guide to the page), read, the Updated dot, cancelable events, the React wrapper and axe
  * and both themes.
  */
 import { html } from "lit";
@@ -33,24 +33,22 @@ const guide = (extra = html``) =>
   fixture<TcHelpGuide>(html`<tc-help-guide heading="Write a risk rule" href=${HREF} minutes="5" .now=${NOW}>${extra}</tc-help-guide>`);
 
 describe("tc-help-guide", () => {
-  for (const look of ["standard", "clean"]) {
-    test(`renders in ${look}: one link with the guide page, named after the guide`, async () => {
-      const wrap = await fixture<HTMLElement>(html`<div><tc-help-guide look=${look} heading="Write a risk rule" href=${HREF} minutes="5"></tc-help-guide></div>`);
-      const el = wrap.querySelector<TcHelpGuide>("tc-help-guide")!;
-      expect(el.dataset.ui).toBe("hgd");
-      expect(el.dataset.look).toBe(look);
-      const a = link(el);
-      expect(a.tagName).toBe("A");
-      expect(a.getAttribute("href")).toBe(HREF);
-      expect(a.target).toBe("_blank");
-      expect(a.rel).toBe("noopener");
-      expect(text(a.querySelector(".tc-sr-only"))).toBe("Read guide: Write a risk rule, 5 min read, opens in a new tab");
-      expect(text(a.querySelector(".ui-hgd__tip"))).toBe("Write a risk rule · 5 min read");
-      expect(a.querySelector(".ui-hgd__icon mask")).not.toBeNull();
-      expect(a.querySelector(".ui-hgd__seen")).toBeNull();
-      expect(a.querySelector(".ui-hgd__new")).toBeNull();
-    });
-  }
+  test(`renders in: one link with the guide page, named after the guide`, async () => {
+    const wrap = await fixture<HTMLElement>(html`<div><tc-help-guide look=clean heading="Write a risk rule" href=${HREF} minutes="5"></tc-help-guide></div>`);
+    const el = wrap.querySelector<TcHelpGuide>("tc-help-guide")!;
+    expect(el.dataset.ui).toBe("hgd");
+    expect(el.dataset.look).toBe("clean");
+    const a = link(el);
+    expect(a.tagName).toBe("A");
+    expect(a.getAttribute("href")).toBe(HREF);
+    expect(a.target).toBe("_blank");
+    expect(a.rel).toBe("noopener");
+    expect(text(a.querySelector(".tc-sr-only"))).toBe("Read guide: Write a risk rule, 5 min read, opens in a new tab");
+    expect(text(a.querySelector(".ui-hgd__tip"))).toBe("Write a risk rule · 5 min read");
+    expect(a.querySelector(".ui-hgd__icon mask")).not.toBeNull();
+    expect(a.querySelector(".ui-hgd__seen")).toBeNull();
+    expect(a.querySelector(".ui-hgd__new")).toBeNull();
+  });
 
   test("same-tab drops the new tab; sizes follow the text; a label replaces the tooltip; read adds a check", async () => {
     const el = await fixture<HTMLElement>(html`<div style="font-size: 20px">
@@ -199,19 +197,17 @@ describe("React", () => {
 });
 
 describe("accessibility", () => {
-  for (const look of ["standard", "clean"]) {
-    for (const scheme of ["light", "dark"]) {
-      test(`no axe violations, ${look} ${scheme}`, async () => {
-        const wrap = await fixture<HTMLElement>(
-          html`<div data-look=${look} style=${`color-scheme: ${scheme}; background: Canvas; color: CanvasText`}>
-            <h2>Risk rules <tc-help-guide look=${look} heading="Write a risk rule" href=${HREF} minutes="5" updated-on="2026-11-17" .now=${NOW}></tc-help-guide></h2>
-            <p>Reassign <tc-help-guide look=${look} heading="Reassign cases in bulk" href=${HREF} label="Read the guide" size="sm" read></tc-help-guide></p>
-          </div>`,
-        );
-        await finish(wrap);
-        const { violations } = await axe.run(wrap);
-        expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
-      });
-    }
+  for (const scheme of ["light", "dark"]) {
+    test(`no axe violations, ${scheme}`, async () => {
+      const wrap = await fixture<HTMLElement>(
+        html`<div data-look=clean style=${`color-scheme: ${scheme}; background: Canvas; color: CanvasText`}>
+          <h2>Risk rules <tc-help-guide look=clean heading="Write a risk rule" href=${HREF} minutes="5" updated-on="2026-11-17" .now=${NOW}></tc-help-guide></h2>
+          <p>Reassign <tc-help-guide look=clean heading="Reassign cases in bulk" href=${HREF} label="Read the guide" size="sm" read></tc-help-guide></p>
+        </div>`,
+      );
+      await finish(wrap);
+      const { violations } = await axe.run(wrap);
+      expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
+    });
   }
 });

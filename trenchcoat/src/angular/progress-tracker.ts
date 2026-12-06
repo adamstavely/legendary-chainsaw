@@ -43,15 +43,14 @@ export class ProgressTracker {
   @Input() set readonly(v: TcProgressTracker["readonly"] | "" | "true" | "false") {
     this.#el.readonly = typeof v === "string" ? v !== "false" : v;
   }
-  /** How done steps look: "strike" draws a line through them, "plain" only grays them */
+  /** How done steps are drawn: "strike" draws a line through them, "plain" only grays them */
   @Input() set doneStyle(v: TcProgressTracker["doneStyle"]) {
     this.#el.doneStyle = v;
   }
-  /** The card's width: "compact" (up to 360 px), "wide" (up to 560 px) or "fill" (no maximum) */
+  /** The card's width: "compact" (up to 340 px), "wide" (up to 560 px) or "fill" (no maximum) */
   @Input() set fit(v: TcProgressTracker["fit"]) {
     this.#el.fit = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcProgressTracker["look"]) {
     this.#el.look = v;
   }

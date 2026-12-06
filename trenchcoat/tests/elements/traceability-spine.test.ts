@@ -1,7 +1,7 @@
 /*
  * <tc-traceability-spine> in real browsers: stage columns with counts, cards and their pills, lines between linked
  * cards, tracing a card's path up and down, the keyboard, "+N more", controlled use, the React wrapper and axe in
- * both looks and both themes.
+ * both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -41,31 +41,29 @@ const NODES: SpineNode[] = [
 const card = (el: Element, id: string) => el.querySelector<HTMLElement>(`[data-node="${id}"]`)!;
 const key = (target: Element, k: string, init: KeyboardEventInit = {}) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true, ...init }));
 const lit = (el: Element) => [...el.querySelectorAll<HTMLElement>("[data-node][data-on]")].map((c) => c.dataset.node).sort();
-const make = (look: "standard" | "clean" = "standard", selected: string | null = null) =>
+const make = (look: "clean" = "clean", selected: string | null = null) =>
   fixture<TcTraceabilitySpine>(html`<div style="width: 1200px"><tc-traceability-spine look=${look} heading="Neuromorphic computing" description="Questions to outcomes." .stages=${STAGES} .nodes=${NODES} .selected=${selected}></tc-traceability-spine></div>`).then((w) => w.querySelector("tc-traceability-spine")!);
 
 describe("tc-traceability-spine", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: a column per stage with its count, cards with their pills, one tab stop and a legend`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("tsp");
-      expect(el.dataset.look).toBe(look);
-      const board = el.querySelector('[role="group"]')!;
-      expect(document.getElementById(board.getAttribute("aria-labelledby")!)!.textContent).toBe("Neuromorphic computing");
-      expect([...el.querySelectorAll(".ui-tsp__stage")].map((s) => [...s.children].map((c) => c.textContent).join(" "))).toEqual(["Questions 3", "Gaps 3", "Work in flight 2", "Papers 1", "Cited by 82"]);
-      expect([...el.querySelectorAll(".ui-tsp__legend-item")].map((i) => i.textContent!.replace("→", "").trim())).toEqual(["Questions", "Gaps", "Work in flight", "Papers", "Cited by"]);
-      expect(el.querySelectorAll("[data-node]")).toHaveLength(11);
-      expect(board.querySelectorAll('[tabindex="0"]')).toHaveLength(1);
-      expect(card(el, "q1").getAttribute("tabindex")).toBe("0");
-      // Kind, status, flag, progress and people
-      expect(card(el, "g2").querySelector(".ui-tsp__kind")!.textContent).toBe("Gap");
-      expect([...card(el, "g2").querySelectorAll(".ui-tsp__pill")].map((p) => p.textContent)).toEqual(["High", "Uncovered"]);
-      expect(card(el, "w1").querySelector(".ui-tsp__pct")!.textContent).toBe("60%");
-      expect([...card(el, "w1").querySelectorAll(".ui-tsp__avatar")].map((a) => a.textContent)).toEqual(["JT", "EC"]);
-      expect(card(el, "w1").querySelector(".ui-tsp__sr")!.textContent).toBe("Jonah Tran, Elena Castellanos");
-      expect(el.querySelector(".ui-tsp__more")!.textContent).toBe("+80 more citing works");
-    });
-  }
+  test(`a column per stage with its count, cards with their pills, one tab stop and a legend`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("tsp");
+    expect(el.dataset.look).toBe("clean");
+    const board = el.querySelector('[role="group"]')!;
+    expect(document.getElementById(board.getAttribute("aria-labelledby")!)!.textContent).toBe("Neuromorphic computing");
+    expect([...el.querySelectorAll(".ui-tsp__stage")].map((s) => [...s.children].map((c) => c.textContent).join(" "))).toEqual(["Questions 3", "Gaps 3", "Work in flight 2", "Papers 1", "Cited by 82"]);
+    expect([...el.querySelectorAll(".ui-tsp__legend-item")].map((i) => i.textContent!.replace("→", "").trim())).toEqual(["Questions", "Gaps", "Work in flight", "Papers", "Cited by"]);
+    expect(el.querySelectorAll("[data-node]")).toHaveLength(11);
+    expect(board.querySelectorAll('[tabindex="0"]')).toHaveLength(1);
+    expect(card(el, "q1").getAttribute("tabindex")).toBe("0");
+    // Kind, status, flag, progress and people
+    expect(card(el, "g2").querySelector(".ui-tsp__kind")!.textContent).toBe("Gap");
+    expect([...card(el, "g2").querySelectorAll(".ui-tsp__pill")].map((p) => p.textContent)).toEqual(["High", "Uncovered"]);
+    expect(card(el, "w1").querySelector(".ui-tsp__pct")!.textContent).toBe("60%");
+    expect([...card(el, "w1").querySelectorAll(".ui-tsp__avatar")].map((a) => a.textContent)).toEqual(["JT", "EC"]);
+    expect(card(el, "w1").querySelector(".ui-tsp__sr")!.textContent).toBe("Jonah Tran, Elena Castellanos");
+    expect(el.querySelector(".ui-tsp__more")!.textContent).toBe("+80 more citing works");
+  });
 
   test("lines join each linked pair, from the earlier card's right edge to the later card's left edge", async () => {
     const el = await make();
@@ -146,7 +144,7 @@ describe("tc-traceability-spine", () => {
   });
 
   test("“+N more” fires tc-action with the stage; preventDefault() keeps the trace; nodes going away clear it", async () => {
-    const el = await make("standard", "p1");
+    const el = await make("clean", "p1");
     const actions: SpineAction[] = [];
     el.addEventListener("tc-action", (e) => actions.push((e as CustomEvent<SpineAction>).detail));
     el.querySelector<HTMLButtonElement>(".ui-tsp__more")!.click();

@@ -263,8 +263,7 @@ export class TcSensitivityLabelPicker extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="slp"],
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="slp"] {
+[data-ui="slp"] {
   display: inline-block; max-width: 100%; min-width: 0; font-family: var(--tc-font-sans); font-size: var(--tc-control-font-size); line-height: var(--tc-line-height-tight); color: var(--tc-text-primary); text-align: left; vertical-align: middle; -webkit-font-smoothing: antialiased;
 }
 /* The list's width and the mark's colour – override them on the element */

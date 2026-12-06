@@ -1,6 +1,6 @@
 /*
  * <tc-fact-sheet> in real browsers: sections and facts, source tags with grades and bands, conflicting and missing
- * values, the grade scale, copying, the React wrapper and axe in both looks and both themes.
+ * values, the grade scale, copying, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -43,7 +43,7 @@ const SECTIONS: FactSection[] = [
 ];
 
 const row = (el: Element, id: string) => el.querySelector<HTMLElement>(`[data-fact="${id}"]`)!;
-const make = (look: "standard" | "clean" = "standard") => fixture<TcFactSheet>(html`<tc-fact-sheet look=${look} description="Due diligence." .sections=${SECTIONS}></tc-fact-sheet>`);
+const make = (look: "clean" = "clean") => fixture<TcFactSheet>(html`<tc-fact-sheet look=${look} description="Due diligence." .sections=${SECTIONS}></tc-fact-sheet>`);
 
 describe("tc-fact-sheet", () => {
   test("factBand and gradeWords: the Admiralty scale", () => {
@@ -55,23 +55,21 @@ describe("tc-fact-sheet", () => {
     expect(gradeWords("nope")).toBe("");
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: sections as regions holding description lists; values, lists and "Not known"`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("fsh");
-      expect(el.dataset.look).toBe(look);
-      const sections = el.querySelectorAll("section");
-      expect(sections).toHaveLength(2);
-      expect(document.getElementById(sections[0].getAttribute("aria-labelledby")!)!.textContent).toBe("Identity");
-      expect(sections[0].querySelectorAll("dt")).toHaveLength(3);
-      expect(row(el, "name").querySelector(".ui-fsh__text")!.textContent).toBe("Elena Ruiz");
-      expect([...row(el, "nat").querySelectorAll(".ui-fsh__items li")].map((l) => l.textContent)).toEqual(["Spanish", "Portuguese"]);
-      expect(row(el, "tax").querySelector(".ui-fsh__missing")!.textContent).toBe("Not known");
-      el.missingLabel = "Unknown";
-      await settle();
-      expect(row(el, "tax").querySelector(".ui-fsh__missing")!.textContent).toBe("Unknown");
-    });
-  }
+  test(`sections as regions holding description lists; values, lists and "Not known"`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("fsh");
+    expect(el.dataset.look).toBe("clean");
+    const sections = el.querySelectorAll("section");
+    expect(sections).toHaveLength(2);
+    expect(document.getElementById(sections[0].getAttribute("aria-labelledby")!)!.textContent).toBe("Identity");
+    expect(sections[0].querySelectorAll("dt")).toHaveLength(3);
+    expect(row(el, "name").querySelector(".ui-fsh__text")!.textContent).toBe("Elena Ruiz");
+    expect([...row(el, "nat").querySelectorAll(".ui-fsh__items li")].map((l) => l.textContent)).toEqual(["Spanish", "Portuguese"]);
+    expect(row(el, "tax").querySelector(".ui-fsh__missing")!.textContent).toBe("Not known");
+    el.missingLabel = "Unknown";
+    await settle();
+    expect(row(el, "tax").querySelector(".ui-fsh__missing")!.textContent).toBe("Unknown");
+  });
 
   test("source tags: label and grade, a band from the grade (or set), bars as well as tint, and a full spoken text", async () => {
     const el = await make();

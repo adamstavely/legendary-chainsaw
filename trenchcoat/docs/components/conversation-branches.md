@@ -9,7 +9,7 @@
 Edit a past message and the conversation forks – a 2 / 3 switcher on the edited message, and each branch's replies below it
 
 - **Element:** `<tc-conversation-branches>`
-- **Size:** 23.1 KB gzip · 92.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 20.5 KB gzip · 75.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -56,11 +56,9 @@ shows until they arrive.
 5. **Reply actions** `.ui-cvb__actions` – the message-actions bar under each reply
 6. **Caption** `.ui-cvb__caption` – how many messages and branches, and where you are
 
-## Looks
+## Appearance
 
-Standard sets the thread on a white card in the gray tray, with the caption on the tray below it. Clean is one white
-card with the caption as its last row, and draws the edit and arrow icons as 16 px glyphs. Both switch branches
-and edit the same way.
+One white card with the caption as its last row, and the edit and arrow icons drawn as 16 px glyphs.
 
 ## Usage
 
@@ -185,8 +183,7 @@ export class ConversationBranchesExample {
 | `label` | `label` | `string` | `"Conversation"` | Accessible name of the conversation |
 | `userName` | `user-name` | `string` | `"You"` | Who "you" are, for screen readers |
 | `assistantName` | `assistant-name` | `string` | `"Assistant"` | Who answers, for screen readers |
-| `caption` | `caption` | `string \| undefined` | `undefined` | The caption line (Standard: on the tray, Clean: the card's last row); unset, it sums up the branches |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
+| `caption` | `caption` | `string \| undefined` | `undefined` | The caption line (the card's last row); unset, it sums up the branches |
 
 #### Events
 
@@ -196,9 +193,9 @@ export class ConversationBranchesExample {
 | `tc-messages-change` | – | Yes | Messages were added (a new branch, its replies); detail `{ messages: BranchMessage[] }`. Cancelable: prevent it to control `messages` |
 | `tc-edit` | – | Yes | Send was pressed on an edited message ({ messageId, text, message, respondWith }: BranchEditDetail). Cancelable: prevent it to drop the edit. Call `respondWith(replies \| promise)` to answer the new branch |
 
-#### Design tokens it reads (66)
+#### Design tokens it reads (57)
 
-`--tc-accent`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-reveal-slow`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-ease-in-out`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-fill-default`, `--tc-fill-hover`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-relaxed`, `--tc-line-height-tight`, `--tc-radius-2xl`, `--tc-radius-lg`, `--tc-radius-xl`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-status-danger-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-strong`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-reveal-slow`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-ease-in-out`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-radius-lg`, `--tc-radius-xl`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-status-danger-fg`, `--tc-surface-raised`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-strong`
 
 ## Frameworks
 
@@ -402,7 +399,7 @@ ready” and “Couldn't write a reply”.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

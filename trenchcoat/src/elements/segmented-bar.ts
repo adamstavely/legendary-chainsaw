@@ -16,7 +16,7 @@ import type { Accessor, Row, TooltipData } from "./internal/chart/types";
  * slim bar for a card or a row. Parts grow in from the left when the chart comes on screen and glide when the data
  * changes. Not Segmented Control, which is a set of buttons.
  *   · one tab stop: arrows move part to part, each read with its value and share
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-segmented-bar heading="Compute by lab" .data=${[{ label: "Genomics", value: 420 }, …]}></tc-segmented-bar>
  */

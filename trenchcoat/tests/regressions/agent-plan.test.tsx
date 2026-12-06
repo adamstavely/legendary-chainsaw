@@ -2,11 +2,9 @@
 import { Profiler } from "react";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, test, vi } from "vitest";
-import * as standard from "@components/agent-plan";
-import * as clean from "@components/agent-plan-clean";
+import * as clean from "@components/agent-plan";
 
 const styles = [
-  ["standard", standard],
   ["clean", clean],
 ] as const;
 

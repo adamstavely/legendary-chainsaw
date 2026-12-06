@@ -92,14 +92,6 @@
      "default": "undefined",
      "description": "Submits the chosen value with a native form, through a hidden input",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -171,11 +163,9 @@
     "--tc-space-1-5",
     "--tc-space-2",
     "--tc-text-disabled",
-    "--tc-text-muted",
     "--tc-text-placeholder",
     "--tc-text-primary",
     "--tc-text-secondary",
-    "--tc-tracking-snug",
     "--tc-z-dropdown"
    ]
   }
@@ -448,7 +438,6 @@
     "progressive": false,
     "why": "Every rule is keyed on :where() so the page can override it.",
     "via": [
-     "itself",
      "internal/base",
      "tokens.css"
     ]
@@ -552,7 +541,7 @@
   "windowed": false
  },
  "size": {
-  "min": 28650,
-  "gzip": 9091
+  "min": 26746,
+  "gzip": 8665
  }
 }

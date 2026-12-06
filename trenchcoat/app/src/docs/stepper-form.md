@@ -32,12 +32,11 @@ to “Step 2 of 4 · Team”.
 3. **Field** `.ui-sf__field` – a label, the control and the hint or message under it
 4. **Footer** `.ui-sf__foot` – Back and Continue (Finish on the last step)
 
-## Looks
+## Appearance
 
-Standard puts the steps on a gray tray above a white card, numbered “1.”, “2.” and so on, with Back and Continue at
-the bottom of the card. Clean is one white card with hairline shadows: a thin progress bar per step along its top
-with a small capitalised label under it, and Back and Continue in a last row under a hairline. Both slide, shake and
-check off steps the same way, and the footer stays in view while a long step scrolls.
+One white card with hairline shadows: a thin progress bar per step along its top with a small capitalised label under
+it, and Back and Continue in a last row under a hairline. Steps slide, shake and check off, and the footer stays in
+view while a long step scrolls.
 
 Choice cards share one row while each is at least `--tc-sf-choice-min` (168px) wide; with more cards than fit they
 wrap onto more rows, and on a phone they stack as full-width rows. `tc-stepper-input` takes a `<textarea>` as well as

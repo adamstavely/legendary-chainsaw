@@ -1,6 +1,6 @@
 /*
  * <tc-diff-table> in real browsers: edited cells and whole rows, deciding one, a row or all, undo, controlled use, the
- * keyboard and the popover, streaming, narrow width, the React wrapper and axe in both looks and both themes.
+ * keyboard and the popover, streaming, narrow width, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -35,7 +35,7 @@ const EDITS: DiffTableEdit[] = [
   { id: "e3", row: "v1", column: "owner", from: "R. Okafor", to: "J. Park" },
 ];
 
-const make = (look: "standard" | "clean" = "standard") =>
+const make = (look: "clean" = "clean") =>
   fixture<TcDiffTable>(html`<tc-diff-table look=${look} heading="Proposed register cleanup" .columns=${COLUMNS} .rows=${ROWS} .edits=${EDITS}></tc-diff-table>`);
 const cell = (el: Element, at: string) => el.querySelector<HTMLElement>(`[data-at="${at}"]`)!;
 const count = (el: Element) => el.querySelector(".ui-dftb__count")!.textContent;
@@ -45,27 +45,25 @@ const at = () => (document.activeElement as HTMLElement).dataset.at;
 const bar = (el: Element, i: number) => el.querySelectorAll<HTMLElement>(".ui-dftb__bar button")[i];
 
 describe("tc-diff-table", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: edited cells show old and new, whole rows are marked, the count adds them up`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("dftb");
-      expect(el.dataset.look).toBe(look);
-      const table = el.querySelector("table")!;
-      expect(table.getAttribute("role")).toBe("grid");
-      expect(table.getAttribute("aria-labelledby")).toBe(el.querySelector(".tc-head__title")!.id);
-      const review = cell(el, "1:2");
-      expect(review.dataset.state).toBe("pending");
-      expect(review.querySelector("del")!.textContent).toContain("Jan 2026");
-      expect(review.querySelector("ins")!.textContent).toContain("Jan 2027");
-      expect(review.textContent!.replace(/\s+/g, " ").trim()).toBe("Was Jan 2026, Now Jan 2027, pending");
-      expect(el.querySelector('tr[data-id="v3"]')!.getAttribute("data-row-state")).toBe("pending");
-      expect(cell(el, "2:0").textContent).toContain("Removed row:");
-      expect(cell(el, "3:0").textContent).toContain("New row:");
-      expect(count(el)).toBe("5 pending");
-      expect(el.querySelectorAll('table [tabindex="0"]')).toHaveLength(1);
-      expect(el.querySelectorAll('th[role="rowheader"]')).toHaveLength(4);
-    });
-  }
+  test(`edited cells show old and new, whole rows are marked, the count adds them up`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("dftb");
+    expect(el.dataset.look).toBe("clean");
+    const table = el.querySelector("table")!;
+    expect(table.getAttribute("role")).toBe("grid");
+    expect(table.getAttribute("aria-labelledby")).toBe(el.querySelector(".tc-head__title")!.id);
+    const review = cell(el, "1:2");
+    expect(review.dataset.state).toBe("pending");
+    expect(review.querySelector("del")!.textContent).toContain("Jan 2026");
+    expect(review.querySelector("ins")!.textContent).toContain("Jan 2027");
+    expect(review.textContent!.replace(/\s+/g, " ").trim()).toBe("Was Jan 2026, Now Jan 2027, pending");
+    expect(el.querySelector('tr[data-id="v3"]')!.getAttribute("data-row-state")).toBe("pending");
+    expect(cell(el, "2:0").textContent).toContain("Removed row:");
+    expect(cell(el, "3:0").textContent).toContain("New row:");
+    expect(count(el)).toBe("5 pending");
+    expect(el.querySelectorAll('table [tabindex="0"]')).toHaveLength(1);
+    expect(el.querySelectorAll('th[role="rowheader"]')).toHaveLength(4);
+  });
 
   test("A and R decide the focused edit; the cell keeps its new or old value and says so", async () => {
     const el = await make();
@@ -233,7 +231,7 @@ describe("tc-diff-table", () => {
     test(`axe (${theme}): no violations in either look, with decisions and the popover open`, async () => {
       const wrap = document.body.appendChild(document.createElement("div"));
       wrap.style.colorScheme = theme;
-      wrap.innerHTML = `<tc-diff-table look="standard"></tc-diff-table><tc-diff-table look="clean"></tc-diff-table>`;
+      wrap.innerHTML = `<tc-diff-table look="clean"></tc-diff-table><tc-diff-table look="clean"></tc-diff-table>`;
       wrap.querySelectorAll<TcDiffTable>("tc-diff-table").forEach((el) => {
         el.columns = COLUMNS;
         el.rows = ROWS;

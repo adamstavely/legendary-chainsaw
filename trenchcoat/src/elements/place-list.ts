@@ -14,7 +14,7 @@ import { lucideLight as lucide } from "./internal/icons";
  * tc-selected-change, so a page can show it on a map such as tc-world-map.
  *   · the list is a single-select listbox: ↑ / ↓ move, Home / End to the ends, Enter or Space selects or clears,
  *     Escape clears
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-place-list .places=${[{ id: "p1", type: "residence", status: "confirmed",
  *     address: "14 Harbour Row, Leith, Edinburgh", since: Date.parse("2021-06-01") }]}></tc-place-list>
@@ -230,24 +230,8 @@ export class TcPlaceList extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="plc"] {
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="plc"] {
+/* One quiet white card */
+[data-ui="plc"] {
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -268,9 +252,8 @@ export class TcPlaceList extends TcElement {
 [data-ui="plc"] ul { margin: 0; padding: 0; list-style: none; }
 [data-ui="plc"] p { margin: 0; }
 [data-ui="plc"] svg { display: block; flex: none; }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="plc"] svg[stroke-width] { stroke-width: 1.6; }
+[data-ui="plc"] svg[stroke-width] { stroke-width: 1.6; }
 .ui-plc__sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-plc__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-plc__count { font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 /* Tones */
 [data-ui="plc"] [data-tone="success"] { --tc-plc-tone: var(--tc-status-success-fg); --tc-plc-tone-bg: var(--tc-status-success-bg); }
@@ -290,7 +273,6 @@ export class TcPlaceList extends TcElement {
 .ui-plc__main { display: grid; gap: var(--tc-space-0-5); min-width: 0; }
 .ui-plc__head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-1) var(--tc-space-2); }
 .ui-plc__name { color: var(--tc-text-primary); line-height: var(--tc-line-height-snug); }
-:where([data-look="standard"], [data-look="standard"] *).ui-plc__name { font-weight: var(--tc-font-weight-medium); }
 .ui-plc__type { font-size: var(--tc-font-size-xs); color: var(--tc-text-muted); }
 .ui-plc__status { display: inline-flex; align-items: center; gap: var(--tc-space-1); height: var(--tc-pill-h); padding: 0 var(--tc-pill-px); border-radius: var(--tc-pill-radius); font-size: var(--tc-pill-font-size); font-weight: var(--tc-pill-font-weight); line-height: var(--tc-line-height-tight); white-space: nowrap; background: var(--tc-plc-tone-bg); color: var(--tc-plc-tone); }
 .ui-plc__address { font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); color: var(--tc-text-secondary); }

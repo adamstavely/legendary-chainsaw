@@ -9,7 +9,7 @@ import { cardHead } from "./internal/card-head";
  * its reason. A reviewer can reveal one at a time to check it, approve or reject it, and move between spans with the arrow
  * keys. Text under a hidden bar isn't in the page's markup, but it's still in `blocks`, so this isn't what makes a document
  * safe: the server has to produce the redacted copy. Share waits until nothing's left to review.
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-redaction-review .blocks=${blocks} .redactions=${redactions}></tc-redaction-review>
  */
@@ -274,19 +274,13 @@ export class TcRedactionReview extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="rdq"] {
-  position: relative; display: block; box-sizing: border-box; width: 100%;
-  padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray);
-  container-type: inline-size; font-family: var(--tc-font-sans); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-normal); color: var(--tc-text-primary); text-align: left; -webkit-font-smoothing: antialiased;
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="rdq"] {
+[data-ui="rdq"] {
   position: relative; display: block; box-sizing: border-box; width: 100%;
   border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow);
   container-type: inline-size; font-family: var(--tc-font-sans); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-normal); color: var(--tc-text-primary); text-align: left; -webkit-font-smoothing: antialiased;
 }
 [data-ui="rdq"] *, [data-ui="rdq"] *::before, [data-ui="rdq"] *::after { box-sizing: border-box; }
 [data-ui="rdq"] :where(p, h4) { margin: 0; }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="rdq"] .ui-rdq__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-rdq__left { color: var(--tc-text-secondary); font-size: var(--tc-font-size-xs); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ui-rdq__doc { display: grid; gap: var(--tc-space-3); padding: var(--tc-space-4); }
 .ui-rdq__page { color: var(--tc-text-secondary); font-size: var(--tc-font-size-xs); font-weight: var(--tc-font-weight-medium); }

@@ -110,14 +110,6 @@
      "readonly": false
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -176,17 +168,11 @@
    "cssProperties": [
     {
      "name": "--tc-prob-indent",
-     "value": "var(--tc-space-4)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-space-4)"
     },
     {
      "name": "--tc-prob-mark-nudge",
-     "value": "3px",
-     "looks": [
-      "both"
-     ]
+     "value": "3px"
     }
    ],
    "tokens": [
@@ -239,15 +225,11 @@
     "--tc-status-success-fg",
     "--tc-status-warning-bg",
     "--tc-status-warning-fg",
-    "--tc-surface-on-tray",
     "--tc-surface-raised",
-    "--tc-surface-tray",
     "--tc-text-muted",
     "--tc-text-placeholder",
     "--tc-text-primary",
-    "--tc-text-secondary",
-    "--tc-tray-inset",
-    "--tc-tray-radius"
+    "--tc-text-secondary"
    ]
   }
  ],
@@ -576,7 +558,6 @@
     "progressive": false,
     "why": "Every rule is keyed on :where() so the page can override it.",
     "via": [
-     "itself",
      "internal/base",
      "tokens.css"
     ]
@@ -658,7 +639,7 @@
   "windowed": false
  },
  "size": {
-  "min": 33599,
-  "gzip": 10310
+  "min": 31740,
+  "gzip": 9890
  }
 }

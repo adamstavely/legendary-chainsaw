@@ -34,10 +34,9 @@ response as an agent ledger – every change made in response, newest first, eac
 7. **Scenario** and **Evidence** `.ui-rtf__pair` – side by side, stacked when narrow
 8. **Response timeline** – the `tc-agent-ledger`
 
-## Looks
+## Appearance
 
-Standard puts each card's header on a gray tray above a white card. Clean is one white card per section, with the
-header as its first row and a medium-weight title. The ledger follows the same look.
+One white card per section, with the header as its first row and a medium-weight title. The ledger matches.
 
 ## Keyboard
 

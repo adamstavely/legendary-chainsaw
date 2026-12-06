@@ -117,12 +117,11 @@ export function usersOf(slugs) {
   return users;
 }
 
-/** The pages' slugs: every element module in src/elements, and the look provider */
+/** The pages' slugs: every element module in src/elements */
 export const allSlugs = () => [
   ...readdirSync(join(ROOT, "src/elements"))
     .filter((f) => f.endsWith(".ts") && !["index.ts", "react.ts"].includes(f) && !f.endsWith(".d.ts") && / /.test(f) === false)
     .map((f) => f.slice(0, -3)),
-  "look-provider",
 ];
 
 async function bcdCheck() {

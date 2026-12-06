@@ -9,7 +9,7 @@
 The changes to a set of files – totals, a row per file with its status and lines added and removed, opening to a line diff
 
 - **Element:** `<tc-diff-viewer>`
-- **Size:** 27.6 KB gzip · 103.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 25.4 KB gzip · 87.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -60,9 +60,9 @@ what it did, and who made it when. Play shows the edits one after another and st
 7. **Diff** `.ui-dfv__body` – a `tc-code-block` in its diff view
 8. **Edits** `.ui-dfv__steps` – with `steps`: Previous, Play, Next and the slider `.ui-dfv__range`, the edit's place
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row.
+One white card with the header as its first row.
 
 ## Usage
 
@@ -180,7 +180,6 @@ export class DiffViewerExample {
 | `steps` | – | `DiffStep[]` | `[]` | A run of edits to walk one at a time, oldest first; set, it shows the current edit's files in place of `files` |
 | `step` | `step` | `number` | `0` | With `steps`, the edit shown – its place in `steps`, from 0 |
 | `playMs` | `play-ms` | `number` | `2500` | With `steps`, how long Play shows each edit, in ms |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -190,9 +189,9 @@ export class DiffViewerExample {
 | `tc-expanded-change` | – | Yes | A file was opened or closed, or all of them ({ expanded, path }: DiffViewerExpandedChange); cancelable – prevented, `expanded` stays as it was |
 | `tc-step-change` | – | Yes | With `steps`, another edit was shown ({ step, id }: DiffViewerStepChange); cancelable – prevented, `step` stays as it was (controlled use: set `step` from the event); Play stops when `step` doesn't follow |
 
-#### Design tokens it reads (37)
+#### Design tokens it reads (33)
 
-`--tc-accent`, `--tc-border-default`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-space-1`, `--tc-space-2`, `--tc-space-3`, `--tc-space-6`, `--tc-status-danger-fg`, `--tc-status-success-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent`, `--tc-border-default`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-space-1`, `--tc-space-2`, `--tc-space-3`, `--tc-space-6`, `--tc-status-danger-fg`, `--tc-status-success-fg`, `--tc-surface-raised`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`
 
 #### Functions
 
@@ -396,7 +395,7 @@ who ask for reduced motion – the edits stay a step away with the buttons, the 
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -422,7 +421,7 @@ who ask for reduced motion – the edits stay a step away with the buttons, the 
 | inert | 102 | 112 | 15.5 | 15.5 | inline-diff | Closed and leaving parts are out of the tab order and hidden from screen readers. |
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, code-block, internal/kit, inline-diff | Focus rings for keyboard users. |
 | :has() | 105 | 121 | 15.4 | 15.4 | inline-diff | Layout and state that depend on what's inside a part (an icon present, a focused field). |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, code-block, internal/base, inline-diff, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, inline-diff, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | Async Clipboard (writeText) | 66 (Edge 79) | 63 | 13.1 | 13.4 | code-block | Copy buttons. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | inline-diff | – |
 | IntersectionObserver | 51 (Edge 15) | 55 | 12.1 | 12.2 | internal/controllers | – |

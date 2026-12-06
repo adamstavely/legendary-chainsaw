@@ -29,7 +29,6 @@ The model can't place components that only make sense under the app's control:
 - dialogs and the terms dialog;
 - the chat composer and other inputs that own the page's state;
 - anything with a global shortcut;
-- the look provider;
 - page decoration and motion.
 
 `isGeneratable(tag)` says whether a tag is in.

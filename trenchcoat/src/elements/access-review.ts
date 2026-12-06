@@ -13,7 +13,7 @@ import { formatDate, initials } from "./internal/util";
  * or removes each one, and keeping someone flagged needs a written reason, which goes in the record. Keep all authorized
  * settles the routine rows at once. Submit waits until every row has a decision.
  * This records what the reviewer decided; the page applies it and keeps the record.
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-access-review heading="Q4 access review" .items=${items}></tc-access-review>
  */
@@ -251,12 +251,7 @@ export class TcAccessReview extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="acr"] {
-  position: relative; display: block; box-sizing: border-box; width: 100%;
-  padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray);
-  container-type: inline-size; font-family: var(--tc-font-sans); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-normal); color: var(--tc-text-primary); text-align: left; -webkit-font-smoothing: antialiased;
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="acr"] {
+[data-ui="acr"] {
   position: relative; display: block; box-sizing: border-box; width: 100%;
   border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow);
   container-type: inline-size; font-family: var(--tc-font-sans); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-normal); color: var(--tc-text-primary); text-align: left; -webkit-font-smoothing: antialiased;
@@ -264,7 +259,6 @@ export class TcAccessReview extends TcElement {
 [data-ui="acr"] { --tc-acr-avatar: 32px; }
 [data-ui="acr"] *, [data-ui="acr"] *::before, [data-ui="acr"] *::after { box-sizing: border-box; }
 [data-ui="acr"] :where(p) { margin: 0; }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="acr"] .ui-acr__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-acr__progress { color: var(--tc-text-secondary); font-size: var(--tc-font-size-xs); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ui-acr__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--tc-space-2); padding: var(--tc-space-3) var(--tc-space-4); }
 .ui-acr__filters { display: flex; flex-wrap: wrap; gap: var(--tc-space-1); }

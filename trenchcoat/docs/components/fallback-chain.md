@@ -9,7 +9,7 @@
 One request finding a model that answers, as a small flow – each model in fallback order, waiting, trying, failed, answered or skipped, with reasons and timings
 
 - **Element:** `<tc-fallback-chain>`
-- **Size:** 7.5 KB gzip · 23.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.1 KB gzip · 21.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -50,9 +50,9 @@ One request finding a model that answers, as a small flow: the request, then eac
 4. **Summary** `.ui-fbc__summary` – how it went
 5. **Detail** `.ui-fbc__detail` – `.ui-fbc__reason` and `.ui-fbc__took`
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row. The flow runs across on a wide page and down on a narrow one.
+One white card with the header as its first row. The flow runs across on a wide page and down on a narrow one.
 
 ## Usage
 
@@ -166,7 +166,6 @@ export class FallbackChainExample {
 | `selected` | `selected` | `string \| null` | `null` | The open model's id. Changed by the user unless a tc-selected-change listener calls preventDefault() |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale for durations |
 | `labels` | – | `Partial<FallbackChainLabels>` | `{}` | Rename any of the words |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -179,15 +178,15 @@ export class FallbackChainExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-fbc-bg` | `var(--tc-surface-on-tray)` | both, standard |
-| `--tc-fbc-link` | `var(--tc-space-4)` | both |
-| `--tc-fbc-beat` | `var(--tc-duration-reveal)` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-fbc-bg` | `var(--tc-surface-raised)` |
+| `--tc-fbc-link` | `var(--tc-space-4)` |
+| `--tc-fbc-beat` | `var(--tc-duration-reveal)` |
 
-#### Design tokens it reads (36)
+#### Design tokens it reads (32)
 
-`--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-radius-md`, `--tc-duration-reveal`, `--tc-ease-move`, `--tc-fill-hover`, `--tc-fill-selected`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-meter-fill`, `--tc-meter-track`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-status-danger-fg`, `--tc-status-info-fg`, `--tc-status-success-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-radius-md`, `--tc-duration-reveal`, `--tc-ease-move`, `--tc-fill-hover`, `--tc-fill-selected`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-meter-fill`, `--tc-meter-track`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-status-danger-fg`, `--tc-status-info-fg`, `--tc-status-success-fg`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`
 
 ## Frameworks
 
@@ -377,7 +376,7 @@ The models are a `listbox` named as being in fallback order, with one tab stop. 
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

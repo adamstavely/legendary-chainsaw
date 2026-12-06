@@ -9,7 +9,7 @@
 A blurred colour gradient that glows up from the bottom edge – two layers that drift and morph, then settle
 
 - **Element:** `<tc-gradient-floor>`
-- **Size:** 6.7 KB gzip · 17.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 6.4 KB gzip · 16.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -158,11 +158,11 @@ export class GradientFloorExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-gradient-floor-bg` | `light-dark(#fafafa, #111113)` | both |
-| `--tc-gradient-floor-drift` | `2.5s` | both |
-| `--tc-gradient-floor-passes` | `infinite` | not set – this fallback applies |
+| Custom property | Value |
+| --- | --- |
+| `--tc-gradient-floor-bg` | `light-dark(#fafafa, #111113)` |
+| `--tc-gradient-floor-drift` | `2.5s` |
+| `--tc-gradient-floor-passes` | `infinite` – not set; this fallback applies |
 
 #### Design tokens it reads (1)
 
@@ -244,7 +244,7 @@ Both layers are `aria-hidden="true"`, so screen readers skip the floor and read 
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -315,7 +315,7 @@ Both layers are `aria-hidden="true"`, so screen readers skip the floor and read 
 
 What it renders doesn't grow with colors (tested to 1,000 items).
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

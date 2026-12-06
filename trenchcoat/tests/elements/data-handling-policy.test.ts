@@ -1,7 +1,7 @@
 /*
- * <tc-data-handling-policy> in real browsers: the rows and both looks, the effective policy beside each choice, locks,
+ * <tc-data-handling-policy> in real browsers: the rows and the effective policy beside each choice, locks,
  * every control and its keyboard, controlled use, the form, the deletion dialog (focus in, trapped, restored) and its
- * pending request, the React wrapper and axe in both looks and both themes.
+ * pending request, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -32,7 +32,7 @@ const DELETIONS: DataPolicyDeletion[] = [
   { id: "d2", label: "Memory", state: "in-progress" },
 ];
 
-const make = (look: "standard" | "clean" = "standard", extra: Partial<TcDataHandlingPolicy> = {}) =>
+const make = (look: "clean" = "clean", extra: Partial<TcDataHandlingPolicy> = {}) =>
   fixture<TcDataHandlingPolicy>(html`<tc-data-handling-policy
     look=${look}
     .value=${VALUE}
@@ -76,29 +76,27 @@ const finish = async (root: Element) => {
 };
 
 describe("tc-data-handling-policy", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the host, a group named by the heading, and the lifecycle led by what's in effect`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("dhp");
-      expect(el.dataset.look).toBe(look);
-      expect(el.getAttribute("role")).toBe("group");
-      expect(el.getAttribute("aria-label")).toBe("Data handling");
-      expect(el.querySelector(".ui-dhp__flow")!.getAttribute("aria-label")).toBe("Data lifecycle");
-      expect([...el.querySelectorAll(".ui-dhp__stage-name")].map((l) => l.textContent)).toEqual(["Conversations", "Logs", "Memory", "Training", "Deleted"]);
-      expect([...el.querySelectorAll(".ui-dhp__stage-what")].map((l) => l.textContent)).toEqual(["Kept 90 days", "Full content", "Across conversations", "Not used for training", "After 90 days"]);
-      expect(text(tile(el, "retention").querySelector(".ui-dhp__stage-state"))).toBe("Changing to 30 days");
-      expect(text(tile(el, "logging").querySelector(".ui-dhp__stage-line"))).toBe("2 kinds redacted");
-      expect(text(tile(el, "deleted").querySelector(".ui-dhp__stage-line"))).toBe("1 request open");
-      // The last stage isn't a control
-      expect(el.querySelector('button.ui-dhp__stage-btn[data-stage="deleted"]')).toBeNull();
-      expect(el.querySelector(".ui-dhp__panel")).toBeNull();
-      await openStage(el, "memory");
-      expect(seg(el, "memory").dataset.look).toBe(look);
-      // Each segmented control is named by its row's label
-      expect(document.getElementById(seg(el, "memory").querySelector('[role="radiogroup"]')!.getAttribute("aria-labelledby")!)!.textContent).toBe("Remember facts");
-      expect(text(row(el, "memory").querySelector(".ui-dhp__hint"))).toBe("Remembered facts are kept until someone deletes them.");
-    });
-  }
+  test(`the host, a group named by the heading, and the lifecycle led by what's in effect`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("dhp");
+    expect(el.dataset.look).toBe("clean");
+    expect(el.getAttribute("role")).toBe("group");
+    expect(el.getAttribute("aria-label")).toBe("Data handling");
+    expect(el.querySelector(".ui-dhp__flow")!.getAttribute("aria-label")).toBe("Data lifecycle");
+    expect([...el.querySelectorAll(".ui-dhp__stage-name")].map((l) => l.textContent)).toEqual(["Conversations", "Logs", "Memory", "Training", "Deleted"]);
+    expect([...el.querySelectorAll(".ui-dhp__stage-what")].map((l) => l.textContent)).toEqual(["Kept 90 days", "Full content", "Across conversations", "Not used for training", "After 90 days"]);
+    expect(text(tile(el, "retention").querySelector(".ui-dhp__stage-state"))).toBe("Changing to 30 days");
+    expect(text(tile(el, "logging").querySelector(".ui-dhp__stage-line"))).toBe("2 kinds redacted");
+    expect(text(tile(el, "deleted").querySelector(".ui-dhp__stage-line"))).toBe("1 request open");
+    // The last stage isn't a control
+    expect(el.querySelector('button.ui-dhp__stage-btn[data-stage="deleted"]')).toBeNull();
+    expect(el.querySelector(".ui-dhp__panel")).toBeNull();
+    await openStage(el, "memory");
+    expect(seg(el, "memory").dataset.look).toBe("clean");
+    // Each segmented control is named by its row's label
+    expect(document.getElementById(seg(el, "memory").querySelector('[role="radiogroup"]')!.getAttribute("aria-labelledby")!)!.textContent).toBe("Remember facts");
+    expect(text(row(el, "memory").querySelector(".ui-dhp__hint"))).toBe("Remembered facts are kept until someone deletes them.");
+  });
 
   test("a stage opens its controls in place: aria-expanded, focus moves in; Done and Escape close and restore focus", async () => {
     const el = await make();
@@ -199,7 +197,7 @@ describe("tc-data-handling-policy", () => {
   });
 
   test("every control fires tc-value-change with the field; arrows move a segmented choice", async () => {
-    const el = await make("standard", { locks: [] });
+    const el = await make("clean", { locks: [] });
     const seen: [string | null, DataHandlingPolicyValue][] = [];
     el.addEventListener("tc-value-change", (e) => {
       const d = (e as CustomEvent<DataPolicyChange>).detail;

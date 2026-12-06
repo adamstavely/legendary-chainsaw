@@ -51,7 +51,6 @@ export class VoiceOrb {
   @Input() set pressable(v: TcVoiceOrb["pressable"] | "" | "true" | "false") {
     this.#el.pressable = typeof v === "string" ? v !== "false" : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcVoiceOrb["look"]) {
     this.#el.look = v;
   }

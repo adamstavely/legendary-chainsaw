@@ -108,14 +108,6 @@
      "default": "undefined",
      "description": "Issues the credit note, with the credited amount per line (before tax). Return a promise to show Issuing… until it\nsettles; a rejection keeps the note editable and shows its message so it can be issued again",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -150,59 +142,35 @@
    "cssProperties": [
     {
      "name": "--tc-iv-figure-size",
-     "value": "2.5rem",
-     "looks": [
-      "both"
-     ]
+     "value": "2.5rem"
     },
     {
      "name": "--tc-iv-figure-size-narrow",
-     "value": "1.875rem",
-     "looks": [
-      "both"
-     ]
+     "value": "1.875rem"
     },
     {
      "name": "--tc-iv-space-44px",
-     "value": "44px",
-     "looks": [
-      "both"
-     ]
+     "value": "44px"
     },
     {
      "name": "--tc-iv-space-36px",
-     "value": "36px",
-     "looks": [
-      "both"
-     ]
+     "value": "36px"
     },
     {
      "name": "--tc-iv-space-9px",
-     "value": "9px",
-     "looks": [
-      "both"
-     ]
+     "value": "9px"
     },
     {
      "name": "--tc-iv-space-7px",
-     "value": "7px",
-     "looks": [
-      "both"
-     ]
+     "value": "7px"
     },
     {
      "name": "--tc-iv-space-22px",
-     "value": "22px",
-     "looks": [
-      "both"
-     ]
+     "value": "22px"
     },
     {
      "name": "--tc-iv-track--0_035em",
-     "value": "-0.035em",
-     "looks": [
-      "both"
-     ]
+     "value": "-0.035em"
     }
    ],
    "tokens": [
@@ -773,7 +741,7 @@
   "windowed": false
  },
  "size": {
-  "min": 84548,
-  "gzip": 20940
+  "min": 71779,
+  "gzip": 19585
  }
 }

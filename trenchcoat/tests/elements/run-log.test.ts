@@ -1,7 +1,7 @@
 /*
  * <tc-run-log> in real browsers: columns, status words, relative and absolute times, chips, search and range, errors
  * that open in place, opening a run, the keyboard, live runs held behind Show new, empty and narrow states, the React
- * wrapper and axe in both looks and both themes.
+ * wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -24,7 +24,7 @@ const RUNS: RunLogRun[] = [
   { id: "c", status: "running", agent: "Invoice matcher", trigger: "Webhook", startedAt: NOW - 1 * MIN, steps: 3 },
   { id: "d", status: "succeeded", agent: "Vendor risk monitor", trigger: "Schedule", startedAt: NOW - 3 * 86_400_000, duration: 70_000, cost: 0.05 },
 ];
-const make = (look: "standard" | "clean" = "standard", runs = RUNS) => fixture<TcRunLog>(html`<tc-run-log look=${look} locale="en-US" .now=${NOW} .runs=${runs}></tc-run-log>`);
+const make = (look: "clean" = "clean", runs = RUNS) => fixture<TcRunLog>(html`<tc-run-log look=${look} locale="en-US" .now=${NOW} .runs=${runs}></tc-run-log>`);
 const rows = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-runl__row")];
 const ids = (el: Element) => rows(el).map((r) => r.dataset.id);
 const text = (el: Element | null) => el?.textContent!.replace(/\s+/g, " ").trim();
@@ -36,24 +36,22 @@ const key = async (el: TcRunLog, k: string, target: Element = document.activeEle
 };
 
 describe("tc-run-log", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: a grid of runs, newest first, with words, times and one tab stop`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("runl");
-      expect(el.dataset.look).toBe(look);
-      const grid = el.querySelector('[role="treegrid"]')!;
-      expect(grid.getAttribute("aria-labelledby")).toBe(el.querySelector("h3")!.id);
-      expect([...grid.querySelectorAll('[role="columnheader"]')].map(text)).toEqual(["Status", "Agent", "Trigger", "Started", "Duration", "Steps", "Tokens", "Cost", "User"]);
-      expect(ids(el)).toEqual(["c", "a", "b", "d"]);
-      const cells = (i: number) => [...rows(el)[i].querySelectorAll('[role="gridcell"]')].map(text);
-      expect(cells(1)).toEqual(["Succeeded", "Policy Q&A", "Chat", "6 minutes ago", "4.2 s", "2", "3,100", "$0.01", "R. Okafor"]);
-      expect(cells(0)[4]).toBe("–");
-      expect(cells(3)[3]).toBe("3 days ago");
-      expect(cells(3)[4]).toBe("1 min 10 s");
-      expect(el.querySelectorAll('.ui-runl__row[tabindex="0"]')).toHaveLength(1);
-      expect(text(el.querySelector(".ui-runl__foot"))!.replace(/\s*·\s*/g, " · ")).toBe("4 runs · 1 failed · $0.35");
-    });
-  }
+  test(`a grid of runs, newest first, with words, times and one tab stop`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("runl");
+    expect(el.dataset.look).toBe("clean");
+    const grid = el.querySelector('[role="treegrid"]')!;
+    expect(grid.getAttribute("aria-labelledby")).toBe(el.querySelector("h3")!.id);
+    expect([...grid.querySelectorAll('[role="columnheader"]')].map(text)).toEqual(["Status", "Agent", "Trigger", "Started", "Duration", "Steps", "Tokens", "Cost", "User"]);
+    expect(ids(el)).toEqual(["c", "a", "b", "d"]);
+    const cells = (i: number) => [...rows(el)[i].querySelectorAll('[role="gridcell"]')].map(text);
+    expect(cells(1)).toEqual(["Succeeded", "Policy Q&A", "Chat", "6 minutes ago", "4.2 s", "2", "3,100", "$0.01", "R. Okafor"]);
+    expect(cells(0)[4]).toBe("–");
+    expect(cells(3)[3]).toBe("3 days ago");
+    expect(cells(3)[4]).toBe("1 min 10 s");
+    expect(el.querySelectorAll('.ui-runl__row[tabindex="0"]')).toHaveLength(1);
+    expect(text(el.querySelector(".ui-runl__foot"))!.replace(/\s*·\s*/g, " · ")).toBe("4 runs · 1 failed · $0.35");
+  });
 
   test("without now, started is a date and time", async () => {
     const el = await fixture<TcRunLog>(html`<tc-run-log locale="en-US" .runs=${RUNS}></tc-run-log>`);
@@ -167,7 +165,7 @@ describe("tc-run-log", () => {
   });
 
   test("no runs and narrow width", async () => {
-    const empty = await make("standard", []);
+    const empty = await make("clean", []);
     expect(text(empty.querySelector(".ui-runl__empty"))).toBe("No runs yet");
     const el = await make();
     el.style.width = "380px";
@@ -196,12 +194,11 @@ describe("tc-run-log", () => {
     await act(async () => root.unmount());
   });
 
-  for (const look of ["standard", "clean"] as const)
-    for (const theme of ["light", "dark"] as const)
-      test(`axe: ${look} ${theme}`, async () => {
+  for (const theme of ["light", "dark"] as const)
+      test(`axe: ${theme}`, async () => {
         document.documentElement.classList.toggle("dark", theme === "dark");
         document.documentElement.style.colorScheme = theme;
-        const el = await make(look);
+        const el = await make("clean");
         el.live = true;
         el.expanded = ["b"];
         await el.updateComplete;

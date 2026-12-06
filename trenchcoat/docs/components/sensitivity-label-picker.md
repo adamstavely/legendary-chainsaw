@@ -9,7 +9,7 @@
 Sets a file's classification – a mark and word on a small button, a list of labels with what each means, and a reason asked before lowering it
 
 - **Element:** `<tc-sensitivity-label-picker>`
-- **Size:** 10.3 KB gzip · 30.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.9 KB gzip · 29.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -49,10 +49,10 @@ Raising it happens at once, and lowering it first asks why, because it may let m
 3. **Option** `.ui-slp__option` – `.ui-slp__name` and `.ui-slp__about`
 4. **Reason** `.ui-slp__ask` – asked before lowering, with a required `.ui-slp__reason`
 
-## Looks
+## Appearance
 
-The same control in Standard and Clean, drawn from the shared button and menu tokens. A page can set
-`--tc-slp-list-width` and `--tc-slp-mark`. A label's `color` overrides the mark's colour.
+Drawn from the shared button and menu tokens. A page can set `--tc-slp-list-width` and `--tc-slp-mark`. A label's
+`color` overrides the mark's colour.
 
 ## Usage
 
@@ -158,7 +158,6 @@ export class SensitivityLabelPickerExample {
 | `fileName` | `file-name` | `string` | `""` | The file's name, so the control says which file it's for |
 | `disabled` | `disabled` | `boolean` | `false` | Show the label without letting it change |
 | `labels` | – | `Partial<SensitivityLabelPickerWords>` | `{}` | Rename any of the words |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -170,11 +169,11 @@ export class SensitivityLabelPickerExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-slp-list-width` | `300px` | both |
-| `--tc-slp-mark` | `var(--tc-text-primary)` | both |
-| `--tc-icon-size-md` | `16px` | not set – this fallback applies |
+| Custom property | Value |
+| --- | --- |
+| `--tc-slp-list-width` | `300px` |
+| `--tc-slp-mark` | `var(--tc-text-primary)` |
+| `--tc-icon-size-md` | `16px` – not set; this fallback applies |
 
 #### Design tokens it reads (34)
 
@@ -413,7 +412,7 @@ the label's word, so colour is never the only cue. The reason is `aria-required`
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

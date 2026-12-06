@@ -18,8 +18,7 @@ import { ListMotionController } from "./internal/list-motion";
  * cell (or move with the arrow keys) for a small window with the task's details – click or Enter keeps it open.
  * Failed tasks can be sent again with "Retry failed" (shown when `onRetry` is set). Once the job ends with tasks that
  * didn't finish, it says so – "34 of 40 finished · 6 didn't" – with them grouped by reason, each failed one with a Retry.
- * `findings` adds a feed of what the workers found, by severity, scoped to the kept task. Standard puts the header on the
- * tray above the card; Clean drops the tray: one white card, the header its first row, the grid and the counts as a
+ * `findings` adds a feed of what the workers found, by severity, scoped to the kept task. One white card, the header its first row, the grid and the counts as a
  * quiet line under it.
  *
  *   <tc-fan-out-grid heading="Lead enrichment" job="Enrich 140 leads" .tasks=${tasks} .elapsed=${4200}></tc-fan-out-grid>
@@ -388,7 +387,6 @@ export class TcFanOutGrid extends TcElement {
   }
 
   protected override render() {
-    const look = this.resolvedLook;
     const tasks = this.tasks;
     const { count, total, settled, cost, finished, eta } = this.numbers();
     const formatCost = this.formatCost;
@@ -413,8 +411,8 @@ export class TcFanOutGrid extends TcElement {
     const retrying = this.busy.length > 0;
     const said = finished ? `Finished: ${count.done} done, ${count.failed} failed, ${count.skipped ? `${count.skipped} skipped, ` : ""}${formatCost(cost)}.` : `${step * 10}% of ${total} tasks done.`;
 
-    // The states – each one a filter – and, while some failed, Retry: on the tray under the card (Standard), or as a
-    // quiet line inside the panel, under the grid (Clean)
+    // The states – each one a filter – and, while some failed, Retry: a
+    // quiet line inside the panel, under the grid
     const foot = html`<div class="ui-fog__foot">
       <div class="ui-fog__legend" role="group" aria-label="Show only">
         ${SHOWN.map(
@@ -517,13 +515,12 @@ export class TcFanOutGrid extends TcElement {
           )}
         </div>
 
-        ${look === "clean" ? foot : nothing}
+        ${foot}
         ${finished ? outcome({ uid: this.uid, tasks, done: count.done, collapsed: this.collapsed, toggle: (k) => (this.collapsed = this.collapsed.includes(k) ? this.collapsed.filter((c) => c !== k) : [...this.collapsed, k]), busy: this.busy, retry: this.onRetry && this.retry }) : nothing}
         ${findingsFeed({ uid: this.uid, all: this.findings, shown: this.feed(), tasks, open: this.openFinding, active: this.feedAt, now, scope: this.feed().length < this.findings.length ? { label: tasks.find((t) => t.id === pinned)?.label ?? String(pinned), clear: () => this.setSelected(null) } : undefined, toggle: this.openOne, onKey: this.onFeedKey })}
         ${tip}
       </div>
 
-      ${look === "standard" ? foot : nothing}
 
       <div class="ui-fog__sr" aria-live="polite" aria-atomic="true" data-step=${step}>${said}</div>
       <span class="ui-fog__sr" role="status">${this.announce}</span>
@@ -547,15 +544,7 @@ export class TcFanOutGrid extends TcElement {
   text-align: left;
   -webkit-font-smoothing: antialiased;
 }
-/* Standard: a tray with the bar and the counts, the card with the grid on it */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="fog"] {
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  font-size: var(--tc-font-size-lg);
-  color: var(--tc-text-muted);
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="fog"] { font-size: var(--tc-font-size-md); color: var(--tc-text-secondary); }
+[data-ui="fog"] { font-size: var(--tc-font-size-md); color: var(--tc-text-secondary); }
 [data-ui="fog"] *, [data-ui="fog"] *::before, [data-ui="fog"] *::after { box-sizing: border-box; }
 :where([data-ui="fog"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; letter-spacing: inherit; text-align: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 [data-ui="fog"] button:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
@@ -564,55 +553,44 @@ export class TcFanOutGrid extends TcElement {
 .ui-fog__n { font-variant-numeric: tabular-nums; }
 /* ----- The header (cardHead): what runs – the job is its quiet line – and how far it is, at its right ----- */
 .ui-fog__sum { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-0-5) var(--tc-space-3-5); color: var(--tc-text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
-:where([data-look="standard"], [data-look="standard"] *).ui-fog__sum { font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-snug); }
-:where([data-look="clean"], [data-look="clean"] *).ui-fog__sum { font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); }
+.ui-fog__sum { font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); }
 .ui-fog__sum b { font-weight: var(--tc-font-weight-strong); color: var(--tc-text-primary); }
 .ui-fog__time[data-done] { color: var(--tc-status-success-fg); }
-:where([data-look="standard"], [data-look="standard"] *).ui-fog__time[data-done] { font-weight: var(--tc-font-weight-medium); }
 /* ----- The card with the grid ----- */
 .ui-fog__panel { position: relative; display: grid; border-radius: var(--tc-card-radius); box-shadow: var(--tc-card-shadow); }
-:where([data-look="standard"], [data-look="standard"] *).ui-fog__panel { padding: var(--tc-space-4-5); background: var(--tc-surface-on-tray); }
-/* Clean: one white card – the header is its first row, then the grid and the counts */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="fog"] { border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-fog__panel { gap: var(--tc-space-3-5); padding: 0 var(--tc-space-4) var(--tc-space-3-5); background: none; box-shadow: none; }
-/* ----- A swatch and a count per state – each one a filter – and Retry: on the tray (Standard), in the panel (Clean) ----- */
+/* One white card – the header is its first row, then the grid and the counts */
+[data-ui="fog"] { border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+.ui-fog__panel { gap: var(--tc-space-3-5); padding: 0 var(--tc-space-4) var(--tc-space-3-5); background: none; box-shadow: none; }
+/* ----- A swatch and a count per state – each one a filter – and Retry: in the panel ----- */
 .ui-fog__foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-1) var(--tc-space-3); min-width: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-fog__foot { padding: var(--tc-space-2) var(--tc-space-1-5) var(--tc-space-1) var(--tc-space-2); }
 .ui-fog__legend { display: flex; flex-wrap: wrap; gap: 0 var(--tc-space-0-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-fog__legend { margin: -3px -6px; }
+.ui-fog__legend { margin: -3px -6px; }
 .ui-fog__key { display: inline-flex; align-items: center; height: var(--tc-control-h-sm); color: var(--tc-text-muted); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="standard"], [data-look="standard"] *).ui-fog__key { gap: var(--tc-space-2); padding: 0 var(--tc-space-2); border-radius: var(--tc-radius-full); font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-snug); }
-:where([data-look="clean"], [data-look="clean"] *).ui-fog__key { gap: var(--tc-space-1-5); padding: 0 var(--tc-space-1-5); border-radius: var(--tc-control-radius-sm); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); }
-:where([data-look="standard"], [data-look="standard"] *).ui-fog__key:hover { background: var(--tc-fill-default); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-fog__key:hover { background: var(--tc-fill-default); color: var(--tc-text-primary); }
+.ui-fog__key { gap: var(--tc-space-1-5); padding: 0 var(--tc-space-1-5); border-radius: var(--tc-control-radius-sm); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); }
+.ui-fog__key:hover { background: var(--tc-fill-default); color: var(--tc-text-primary); }
 /* The picked state: a lifted chip with a ≥3:1 edge, not a fill alone (WCAG 1.4.11) */
 .ui-fog__key[aria-pressed="true"] { color: var(--tc-text-primary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-fog__key[aria-pressed="true"] { background: var(--tc-surface-raised); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-selected), var(--tc-shadow-raised); }
-:where([data-look="clean"], [data-look="clean"] *).ui-fog__key[aria-pressed="true"] { background: var(--tc-fill-default); box-shadow: inset 0 0 0 1px var(--tc-border-selected); }
+.ui-fog__key[aria-pressed="true"] { background: var(--tc-fill-default); box-shadow: inset 0 0 0 1px var(--tc-border-selected); }
 /* States that don't occur yet stay out of the line – on narrow containers they hold their place */
 .ui-fog__key[data-zero] { display: none; }
 /* Stepped back while another state is picked: the swatch fades, the text stays readable (WCAG 1.4.3) */
 .ui-fog__key:is([data-off], [data-zero]) .ui-fog__swatch { opacity: 0.4; }
 .ui-fog__key[data-off] .ui-fog__n { color: inherit; }
 .ui-fog__key .ui-fog__n { color: var(--tc-text-primary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-fog__key .ui-fog__n { font-weight: var(--tc-font-weight-semibold); }
 .ui-fog__swatch { position: relative; overflow: hidden; border-radius: var(--tc-radius-2xs); background: var(--tc-fan-out-grid-status-fill); box-shadow: inset 0 0 0 1px var(--tc-fan-out-grid-status-edge); }
-:where([data-look="standard"], [data-look="standard"] *).ui-fog__swatch { width: 9px; height: 9px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-fog__swatch { width: 8px; height: 8px; }
-/* Retry looks like Button: secondary in Standard, ghost in Clean – in the danger colour */
+.ui-fog__swatch { width: 8px; height: 8px; }
+/* Retry looks like Button ghost – in the danger colour */
 .ui-fog__retry { display: inline-flex; align-items: center; margin-left: auto; font-size: var(--tc-control-font-size); font-weight: var(--tc-control-font-weight); color: var(--tc-status-danger-fg); animation: ui-fog-in var(--tc-duration-moderate) var(--tc-ease-move) both; }
-:where([data-look="standard"], [data-look="standard"] *).ui-fog__retry { gap: var(--tc-space-1-5); height: var(--tc-control-h-md); padding: 0 var(--tc-control-px-md) 0 10px; border-radius: var(--tc-control-radius-md); background: var(--tc-action-secondary-bg); box-shadow: var(--tc-action-secondary-shadow); transition: box-shadow var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="standard"], [data-look="standard"] *).ui-fog__retry:hover { box-shadow: var(--tc-action-secondary-shadow-hover); }
-:where([data-look="clean"], [data-look="clean"] *).ui-fog__retry { gap: var(--tc-space-1); height: var(--tc-control-h-sm); margin: -3px -6px -3px auto; padding: 0 var(--tc-control-px-sm); border-radius: var(--tc-control-radius-sm); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="clean"], [data-look="clean"] *).ui-fog__retry:hover { background: var(--tc-status-danger-bg); }
-:where([data-look="clean"], [data-look="clean"] *).ui-fog__retry > svg { width: 13px; height: 13px; }
+.ui-fog__retry { gap: var(--tc-space-1); height: var(--tc-control-h-sm); margin: -3px -6px -3px auto; padding: 0 var(--tc-control-px-sm); border-radius: var(--tc-control-radius-sm); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard); }
+.ui-fog__retry:hover { background: var(--tc-status-danger-bg); }
+.ui-fog__retry > svg { width: 13px; height: 13px; }
 /*
  * Every state's colours in one place. State never rests on hue alone (WCAG 1.4.1 / 1.4.11): done is a solid cell,
  * running, retrying and failed are outlined in their solid colour (≥ 3:1) – retrying with a dot, failed with a cross –
  * and queued is a faint empty cell
  */
 [data-ui="fog"] [data-status="queued"] { --tc-fan-out-grid-status-bg: var(--tc-fill-default); --tc-fan-out-grid-status-fill: var(--tc-fill-default); --tc-fan-out-grid-status-edge: var(--tc-border-default); --tc-fan-out-grid-status-ink: var(--tc-text-muted); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="fog"] [data-status="queued"] { --tc-fan-out-grid-status-bg: var(--tc-fill-subtle); --tc-fan-out-grid-status-fill: var(--tc-fill-subtle); }
+[data-ui="fog"] [data-status="queued"] { --tc-fan-out-grid-status-bg: var(--tc-fill-subtle); --tc-fan-out-grid-status-fill: var(--tc-fill-subtle); }
 [data-ui="fog"] [data-status="running"] { --tc-fan-out-grid-status-bg: var(--tc-status-info-bg); --tc-fan-out-grid-status-fill: var(--tc-status-info-bg); --tc-fan-out-grid-status-edge: var(--tc-status-info-solid); --tc-fan-out-grid-status-ink: var(--tc-status-info-fg); }
 [data-ui="fog"] [data-status="retrying"] { --tc-fan-out-grid-status-bg: var(--tc-status-warning-bg); --tc-fan-out-grid-status-fill: var(--tc-status-warning-bg); --tc-fan-out-grid-status-edge: var(--tc-status-warning-solid); --tc-fan-out-grid-status-ink: var(--tc-status-warning-fg); }
 [data-ui="fog"] [data-status="done"] { --tc-fan-out-grid-status-bg: var(--tc-status-success-bg); --tc-fan-out-grid-status-fill: var(--tc-status-success-solid); --tc-fan-out-grid-status-edge: var(--tc-status-success-solid); --tc-fan-out-grid-status-ink: var(--tc-status-success-fg); }
@@ -631,8 +609,7 @@ export class TcFanOutGrid extends TcElement {
 .ui-fog__grid:focus { outline: none; }
 .ui-fog__grid:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-fog__cell { position: relative; width: var(--tc-fan-out-grid-cell); height: var(--tc-fan-out-grid-cell); background: var(--tc-fan-out-grid-status-fill); box-shadow: inset 0 0 0 1px var(--tc-fan-out-grid-status-edge); overflow: hidden; cursor: pointer; transition: background-color var(--tc-duration-slow) var(--tc-ease-standard), box-shadow var(--tc-duration-base) var(--tc-ease-standard), opacity var(--tc-duration-base) var(--tc-ease-standard), transform var(--tc-duration-fast) var(--tc-ease-move); animation: ui-fog-cell-in var(--tc-duration-slower) var(--tc-ease-move) calc(var(--i, 0) * 0.01 * var(--tc-duration-base)) backwards; }
-:where([data-look="standard"], [data-look="standard"] *).ui-fog__cell { border-radius: var(--tc-radius-xs); }
-:where([data-look="clean"], [data-look="clean"] *).ui-fog__cell { border-radius: var(--tc-radius-2xs); }
+.ui-fog__cell { border-radius: var(--tc-radius-2xs); }
 /*
  * Running: a shine sweeps across, each cell a little out of step with the next. It moves with transform (composited),
  * runs three times and stops (WCAG 2.2.2), and pauses off-screen
@@ -642,19 +619,15 @@ export class TcFanOutGrid extends TcElement {
 .ui-fog__cell:is([data-status="done"], [data-status="failed"]) { animation: ui-fog-pop var(--tc-duration-slower) var(--tc-ease-move); }
 [data-ui="fog"][data-offscreen] .ui-fog__cell, [data-ui="fog"][data-offscreen] .ui-fog__cell::before { animation-play-state: paused; }
 .ui-fog__cell:hover, .ui-fog__cell[data-on] { transform: scale(1.3); z-index: 1; }
-:where([data-look="standard"], [data-look="standard"] *).ui-fog__cell:is(:hover, [data-on]) { box-shadow: inset 0 0 0 1.5px var(--tc-fan-out-grid-status-ink); }
-:where([data-look="clean"], [data-look="clean"] *).ui-fog__cell:is(:hover, [data-on]) { box-shadow: inset 0 0 0 1px var(--tc-fan-out-grid-status-ink); }
-:where([data-look="standard"], [data-look="standard"] *).ui-fog__cell[data-pinned] { box-shadow: inset 0 0 0 1.5px var(--tc-fan-out-grid-status-ink), 0 0 0 2px var(--tc-focus-ring); }
-:where([data-look="clean"], [data-look="clean"] *).ui-fog__cell[data-pinned] { box-shadow: inset 0 0 0 1px var(--tc-fan-out-grid-status-ink), 0 0 0 2px var(--tc-focus-ring); }
-:where([data-look="standard"], [data-look="standard"] *).ui-fog__cell[data-dim] { opacity: 0.2; }
-:where([data-look="clean"], [data-look="clean"] *).ui-fog__cell[data-dim] { opacity: 0.18; }
+.ui-fog__cell:is(:hover, [data-on]) { box-shadow: inset 0 0 0 1px var(--tc-fan-out-grid-status-ink); }
+.ui-fog__cell[data-pinned] { box-shadow: inset 0 0 0 1px var(--tc-fan-out-grid-status-ink), 0 0 0 2px var(--tc-focus-ring); }
+.ui-fog__cell[data-dim] { opacity: 0.18; }
 ${tipCss}
 /* ----- Narrow: smaller cells, the numbers on a line of their own ----- */
 @container ui-fog (max-width: 520px) {
   /* Set on the card – a container query can't style the container itself */
   .ui-fog__panel { --tc-fan-out-grid-cell: 10px; --tc-fan-out-grid-gap: 14px; }
-  :where([data-look="standard"], [data-look="standard"] *).ui-fog__panel { padding: var(--tc-space-3-5); }
-  :where([data-look="clean"], [data-look="clean"] *).ui-fog__panel { padding: 0 var(--tc-space-3) var(--tc-space-3); }
+  .ui-fog__panel { padding: 0 var(--tc-space-3) var(--tc-space-3); }
   /* The counts in a fixed two-by-two grid, Retry beside it – nothing moves when a state shows up or Retry appears */
   .ui-fog__foot { flex-wrap: nowrap; align-items: center; }
   .ui-fog__legend { display: grid; grid-template-columns: repeat(2, max-content); }

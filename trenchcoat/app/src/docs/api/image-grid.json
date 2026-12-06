@@ -86,14 +86,6 @@
      "readonly": false
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -152,34 +144,21 @@
    "cssProperties": [
     {
      "name": "--tc-image-grid-well",
-     "value": "var(--tc-fill-subtle)",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "var(--tc-fill-subtle)"
     },
     {
      "name": "--tc-image-grid-cols",
      "value": "2",
-     "looks": [
-      "both"
-     ],
      "fallback": true
     },
     {
      "name": "--tc-image-grid-ratio",
      "value": "1",
-     "looks": [
-      "both"
-     ],
      "fallback": true
     },
     {
      "name": "--tc-image-grid-split",
      "value": "50%",
-     "looks": [
-      "both"
-     ],
      "fallback": true
     }
    ],
@@ -243,7 +222,6 @@
     "--tc-pill-h",
     "--tc-pill-px",
     "--tc-pill-radius",
-    "--tc-radius-2xl",
     "--tc-radius-full",
     "--tc-radius-lg",
     "--tc-radius-md",
@@ -270,16 +248,12 @@
     "--tc-status-warning-fg",
     "--tc-surface-overlay",
     "--tc-surface-raised",
-    "--tc-surface-tray",
-    "--tc-surface-well",
     "--tc-text-disabled",
     "--tc-text-muted",
     "--tc-text-placeholder",
     "--tc-text-primary",
     "--tc-text-secondary",
-    "--tc-tracking-caps",
-    "--tc-tray-inset",
-    "--tc-tray-radius"
+    "--tc-tracking-caps"
    ]
   }
  ],
@@ -859,7 +833,7 @@
   "windowed": false
  },
  "size": {
-  "min": 58010,
-  "gzip": 16192
+  "min": 52141,
+  "gzip": 15436
  }
 }

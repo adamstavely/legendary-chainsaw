@@ -55,7 +55,4 @@
   <output id="value">{JSON.stringify(who)}</output>
   <output id="submitted">{submitted ? JSON.stringify(submitted) : ""}</output>
   <tc-data-table bind:this={table} id="table" heading="Accounts" {columns} rows={$state.snapshot(rows)} {renderCell}></tc-data-table>
-  <tc-look-provider look="clean">
-    <tc-button id="clean" variant="ghost" label="Clean"></tc-button>
-  </tc-look-provider>
 </main>

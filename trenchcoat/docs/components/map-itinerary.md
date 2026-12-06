@@ -9,7 +9,7 @@
 A trip planned day by day – the days as tabs, each day's stops in order with times, kinds and travel between them, and the stops on a map drawn from their coordinates, the chosen day's route standing out and tiles loading only on request
 
 - **Element:** `<tc-map-itinerary>`
-- **Size:** 11.9 KB gzip · 38.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.4 KB gzip · 35.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -63,12 +63,10 @@ tiles wait behind **Show map tiles**, which says which site they load from.
 9. **Fit** `.ui-mit__fit` – Show all days or Zoom to the day
 10. **Tiles prompt** `.ui-mit__tiles-ask` – where tiles would load from, and Show map tiles
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it and medium-weight stop names. Clean is
-one white card with the header as its first row. The map, markers and routes are the same in both. The list's width
-is the component token `--tc-mit-side`, and the number badges' size is `--tc-mit-num`. Below 640 px of width the map
-moves above the list.
+One white card with the header as its first row. The list's width is the component token `--tc-mit-side`, and the
+number badges' size is `--tc-mit-num`. Below 640 px of width the map moves above the list.
 
 ## Usage
 
@@ -211,7 +209,6 @@ export class MapItineraryExample {
 | `tileAttribution` | `tile-attribution` | `string \| undefined` | `undefined` | The tiles' credit, shown on the map once they load, e.g. "© OpenStreetMap contributors" |
 | `tileNote` | `tile-note` | `string \| undefined` | `undefined` | Says where the tiles load from beside Show map tiles; by default the template's host |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for dates, e.g. "en-GB"; by default the browser's |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -225,14 +222,14 @@ export class MapItineraryExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-mit-side` | `300px` | both |
-| `--tc-mit-num` | `22px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-mit-side` | `300px` |
+| `--tc-mit-num` | `22px` |
 
-#### Design tokens it reads (49)
+#### Design tokens it reads (45)
 
-`--tc-accent`, `--tc-accent-solid`, `--tc-border-selected`, `--tc-border-strong`, `--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-fill-selected`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-radius-full`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-status-warning-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-sunken`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-on-accent`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent`, `--tc-accent-solid`, `--tc-border-selected`, `--tc-border-strong`, `--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-fill-selected`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-radius-full`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-status-warning-fg`, `--tc-surface-raised`, `--tc-surface-sunken`, `--tc-text-muted`, `--tc-text-on-accent`, `--tc-text-primary`, `--tc-text-secondary`
 
 #### Functions
 
@@ -435,7 +432,7 @@ fit.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

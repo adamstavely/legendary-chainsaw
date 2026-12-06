@@ -126,7 +126,7 @@ const resolver = (calls: Calls, books = BOOKS, ms = 0): IsbnResolver =>
   };
 
 const make = (o: { look?: string; resolve?: IsbnResolver; text?: string } = {}) =>
-  fixture<TcIsbnDetails>(html`<tc-isbn-details style="width: 520px" look=${o.look ?? "standard"} hover-delay="60" .text=${o.text ?? TEXT} .resolve=${o.resolve}></tc-isbn-details>`);
+  fixture<TcIsbnDetails>(html`<tc-isbn-details style="width: 520px" look=${o.look ?? "clean"} hover-delay="60" .text=${o.text ?? TEXT} .resolve=${o.resolve}></tc-isbn-details>`);
 const marksOf = (el: Element) => [...el.querySelectorAll<HTMLButtonElement>(".ui-isbn__mark")];
 const card = (el: Element) => el.querySelector<HTMLElement>(".ui-isbn__pop");
 const status = (el: Element) => plain(el.querySelector('[role="status"]')!.textContent);
@@ -149,22 +149,20 @@ const opened = async (el: TcIsbnDetails, check: (c: HTMLElement) => boolean = ()
 };
 
 describe("tc-isbn-details", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: only valid ISBNs become marks; the text is unchanged`, async () => {
-      const el = await make({ look });
-      expect(el.dataset.ui).toBe("isbn");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector(".ui-isbn__text")!.textContent).toBe(TEXT);
-      expect(marksOf(el).map((m) => m.textContent)).toEqual(["978-0-306-40615-7", "0-8044-2957-X", "979-10-90636-07-1"]);
-      expect(el.isbns.map((m) => m.isbn13)).toEqual(["9780306406157", "9780804429573", "9791090636071"]);
-      const m = marksOf(el)[0];
-      expect(m.tagName).toBe("BUTTON");
-      expect(m.getAttribute("aria-haspopup")).toBe("dialog");
-      expect(m.getAttribute("aria-expanded")).toBe("false");
-      expect(plain(document.getElementById(m.getAttribute("aria-describedby")!)!.textContent)).toBe("Book details. Tab moves into them");
-      expect(card(el)).toBeNull();
-    });
-  }
+  test(`only valid ISBNs become marks; the text is unchanged`, async () => {
+    const el = await make({ look: "clean" });
+    expect(el.dataset.ui).toBe("isbn");
+    expect(el.dataset.look).toBe("clean");
+    expect(el.querySelector(".ui-isbn__text")!.textContent).toBe(TEXT);
+    expect(marksOf(el).map((m) => m.textContent)).toEqual(["978-0-306-40615-7", "0-8044-2957-X", "979-10-90636-07-1"]);
+    expect(el.isbns.map((m) => m.isbn13)).toEqual(["9780306406157", "9780804429573", "9791090636071"]);
+    const m = marksOf(el)[0];
+    expect(m.tagName).toBe("BUTTON");
+    expect(m.getAttribute("aria-haspopup")).toBe("dialog");
+    expect(m.getAttribute("aria-expanded")).toBe("false");
+    expect(plain(document.getElementById(m.getAttribute("aria-describedby")!)!.textContent)).toBe("Book details. Tab moves into them");
+    expect(card(el)).toBeNull();
+  });
 
   test("hover opens the card after the intent delay; it shows the book and both forms", async () => {
     const calls: Calls = [];

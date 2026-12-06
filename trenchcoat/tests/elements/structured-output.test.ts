@@ -1,7 +1,7 @@
 /*
  * <tc-structured-output> in real browsers: the tolerant parser on text that stops anywhere, the schema check as it
  * arrives, the tree keyboard, folding (controlled), copy as JSON and TypeScript, tc-validate, the wrapper, and axe in
- * both looks and both themes.
+ * both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -40,23 +40,21 @@ const issueText = (r: Element) => [...r.querySelectorAll(".ui-so__issue")].map((
 const press = (target: Element, key: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }));
 
 async function make(text: string, opts: { schema?: StructuredOutputSchema; streaming?: boolean; look?: string } = {}) {
-  return fixture<TcStructuredOutput>(html`<tc-structured-output look=${opts.look ?? "standard"} .text=${text} .schema=${opts.schema} ?streaming=${!!opts.streaming}></tc-structured-output>`);
+  return fixture<TcStructuredOutput>(html`<tc-structured-output look=${opts.look ?? "clean"} .text=${text} .schema=${opts.schema} ?streaming=${!!opts.streaming}></tc-structured-output>`);
 }
 
 describe("tc-structured-output", () => {
   test("the host is the root, in either look; the tree is named by the heading", async () => {
-    for (const look of ["standard", "clean"]) {
-      const el = await make(`{"a":1}`, { look });
-      expect(el.dataset.ui).toBe("so");
-      expect(el.dataset.look).toBe(look);
-      const tree = el.querySelector('[role="tree"]')!;
-      expect(document.getElementById(tree.getAttribute("aria-labelledby")!)!.textContent).toBe("Output");
-      el.heading = "Ticket";
-      await settle();
-      expect(document.getElementById(tree.getAttribute("aria-labelledby")!)!.textContent).toBe("Ticket");
-      // Clean puts the head inside the card
-      expect(!!el.querySelector(".ui-so__card > .ui-so__head")).toBe(look === "clean");
-    }
+    const el = await make(`{"a":1}`, { look: "clean" });
+    expect(el.dataset.ui).toBe("so");
+    expect(el.dataset.look).toBe("clean");
+    const tree = el.querySelector('[role="tree"]')!;
+    expect(document.getElementById(tree.getAttribute("aria-labelledby")!)!.textContent).toBe("Output");
+    el.heading = "Ticket";
+    await settle();
+    expect(document.getElementById(tree.getAttribute("aria-labelledby")!)!.textContent).toBe("Ticket");
+    // The head sits inside the card
+    expect(!!el.querySelector(".ui-so__card > .ui-so__head")).toBe(true);
   });
 
   test("text that stops anywhere still shows: an open string, a key waiting for its value, a half-typed literal", async () => {
@@ -338,12 +336,11 @@ describe("tc-structured-output", () => {
   });
 
   for (const theme of ["light", "dark"] as const)
-    for (const look of ["standard", "clean"] as const)
-      test(`axe: no violations (${look}, ${theme})`, async () => {
+    test(`axe: no violations (clean, ${theme})`, async () => {
         const wrap = await fixture<HTMLElement>(html`<div data-tc-theme=${theme}>
-          <tc-structured-output look=${look} .schema=${SCHEMA} .text=${`{"name": "A", "age": 200, "tags": ["x"], "address": {}}`}></tc-structured-output>
-          <tc-structured-output look=${look} heading="Streaming" streaming .text=${`{"name": "Ann", "tags": ["x`}></tc-structured-output>
-          <tc-structured-output look=${look} heading="Broken" .text=${`{"a" 1}`}></tc-structured-output>
+          <tc-structured-output look=clean .schema=${SCHEMA} .text=${`{"name": "A", "age": 200, "tags": ["x"], "address": {}}`}></tc-structured-output>
+          <tc-structured-output look=clean heading="Streaming" streaming .text=${`{"name": "Ann", "tags": ["x`}></tc-structured-output>
+          <tc-structured-output look=clean heading="Broken" .text=${`{"a" 1}`}></tc-structured-output>
         </div>`);
         wrap.getAnimations({ subtree: true }).filter((a) => a.effect?.getTiming().iterations !== Infinity).forEach((a) => a.finish());
         const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

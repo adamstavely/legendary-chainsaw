@@ -1,7 +1,7 @@
 /*
- * <tc-stage-bars> in real browsers: the looks and the listbox, the shares and widths, the headline following the
+ * <tc-stage-bars> in real browsers: the listbox, the shares and widths, the headline following the
  * pointer and the keys, picking a stage (and preventing it), the period switch, the table view, empty and narrow, the
- * entrance, the React wrapper and axe in both looks and both themes.
+ * entrance, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -28,9 +28,9 @@ const RANGES: StageBarsRange[] = [
   { id: "30d", label: "30 days", delta: -3.1, stages: STAGES.map((s) => ({ ...s, value: s.value * 4 })) },
 ];
 
-const make = (o: { look?: "standard" | "clean"; width?: number; ranges?: StageBarsRange[]; stages?: StageBarsStage[]; still?: boolean } = {}) =>
+const make = (o: { look?: "clean"; width?: number; ranges?: StageBarsRange[]; stages?: StageBarsStage[]; still?: boolean } = {}) =>
   fixture<HTMLElement>(
-    html`<div style=${`width: ${o.width ?? 520}px`}><tc-stage-bars look=${o.look ?? "standard"} heading="Case pipeline" delta="2.4" ?still=${o.still ?? true} .stages=${o.stages ?? STAGES} .ranges=${o.ranges}></tc-stage-bars></div>`,
+    html`<div style=${`width: ${o.width ?? 520}px`}><tc-stage-bars look=${o.look ?? "clean"} heading="Case pipeline" delta="2.4" ?still=${o.still ?? true} .stages=${o.stages ?? STAGES} .ranges=${o.ranges}></tc-stage-bars></div>`,
   ).then((w) => w.querySelector<TcStageBars>("tc-stage-bars")!);
 const rows = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-stgb__row")];
 const pillWidth = (el: Element, i: number) => rows(el)[i].querySelector<HTMLElement>(".ui-stgb__pill")!.getBoundingClientRect().width;
@@ -39,18 +39,16 @@ const big = (el: Element) => el.querySelector(".ui-stgb__big")!.textContent!.rep
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
 
 describe("tc-stage-bars", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the host, a listbox named by the heading, one tab stop`, async () => {
-      const el = await make({ look });
-      expect(el.dataset.ui).toBe("stgb");
-      expect(el.dataset.look).toBe(look);
-      const list = el.querySelector('[role="listbox"]')!;
-      expect(document.getElementById(list.getAttribute("aria-labelledby")!)!.textContent).toBe("Case pipeline");
-      expect(rows(el).map((r) => r.getAttribute("role"))).toEqual(["option", "option", "option", "option"]);
-      expect(rows(el).map((r) => r.tabIndex)).toEqual([0, -1, -1, -1]);
-      expect(el.querySelector(".ui-stgb__tiles")!.getAttribute("aria-hidden")).toBe("true");
-    });
-  }
+  test(`the host, a listbox named by the heading, one tab stop`, async () => {
+    const el = await make({ look: "clean" });
+    expect(el.dataset.ui).toBe("stgb");
+    expect(el.dataset.look).toBe("clean");
+    const list = el.querySelector('[role="listbox"]')!;
+    expect(document.getElementById(list.getAttribute("aria-labelledby")!)!.textContent).toBe("Case pipeline");
+    expect(rows(el).map((r) => r.getAttribute("role"))).toEqual(["option", "option", "option", "option"]);
+    expect(rows(el).map((r) => r.tabIndex)).toEqual([0, -1, -1, -1]);
+    expect(el.querySelector(".ui-stgb__tiles")!.getAttribute("aria-hidden")).toBe("true");
+  });
 
   test("shares of the first stage, pill widths in proportion, counts and the change chip", async () => {
     const el = await make();
@@ -204,18 +202,16 @@ describe("tc-stage-bars", () => {
     host.remove();
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    for (const scheme of ["light", "dark"] as const) {
-      test(`axe: ${look}, ${scheme}`, async () => {
-        document.documentElement.style.colorScheme = scheme;
-        const wrap = await fixture<HTMLElement>(html`<div style="width: 520px; background: var(--tc-surface-raised)">
-          <tc-stage-bars look=${look} heading="Case pipeline" delta="2.4" .ranges=${RANGES} .stage=${1}></tc-stage-bars>
-        </div>`);
-        await finish(wrap);
-        const { violations } = await axe.run(wrap);
-        document.documentElement.style.colorScheme = "";
-        expect(violations.map((v) => v.id)).toEqual([]);
-      });
-    }
+  for (const scheme of ["light", "dark"] as const) {
+    test(`axe: clean, ${scheme}`, async () => {
+      document.documentElement.style.colorScheme = scheme;
+      const wrap = await fixture<HTMLElement>(html`<div style="width: 520px; background: var(--tc-surface-raised)">
+        <tc-stage-bars look=clean heading="Case pipeline" delta="2.4" .ranges=${RANGES} .stage=${1}></tc-stage-bars>
+      </div>`);
+      await finish(wrap);
+      const { violations } = await axe.run(wrap);
+      document.documentElement.style.colorScheme = "";
+      expect(violations.map((v) => v.id)).toEqual([]);
+    });
   }
 });

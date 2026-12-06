@@ -36,10 +36,10 @@ settles, and a rejection keeps the note editable with the error.
 7. **Totals** `.ui-iv__totals` – subtotal, tax and the total or adjustment
 8. **Issue** `.ui-iv__issue` – the Issue / Edit button and any error
 
-## Looks
+## Appearance
 
-One look in both Standard and Clean, as the block it came from: a gray tray whose cards are the two sheets, with the
-lines to credit in a tray and card of their own. `--tc-iv-figure-size` sets the display amount.
+A gray tray whose cards are the two sheets, with the lines to credit in a tray and card of their own.
+`--tc-iv-figure-size` sets the display amount.
 
 ## Keyboard
 

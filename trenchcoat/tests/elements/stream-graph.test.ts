@@ -25,9 +25,9 @@ const HOURS = [
 const WEEKS = ["W1", "W2", "W3", "W4", "W5", "W6"];
 const DATA = WEEKS.flatMap((x, k) => LABS.map((series, s) => ({ x, series, y: HOURS[s][k] })));
 
-const make = (o: { look?: "standard" | "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
+const make = (o: { look?: "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
   fixture<TcStreamGraph>(
-    html`<div style="width: 600px"><tc-stream-graph look=${o.look ?? "standard"} ?bare=${o.bare} ?still=${o.still} heading="GPU hours" .series=${"series"} .data=${o.data ?? DATA}></tc-stream-graph></div>`,
+    html`<div style="width: 600px"><tc-stream-graph look=${o.look ?? "clean"} ?bare=${o.bare} ?still=${o.still} heading="GPU hours" .series=${"series"} .data=${o.data ?? DATA}></tc-stream-graph></div>`,
   ).then((w) => w.querySelector("tc-stream-graph")!);
 const layers = (el: Element) => [...el.querySelectorAll<SVGPathElement>(".ui-stm__layer")];
 const names = (el: Element) => [...el.querySelectorAll(".tc-chart__value")].map((t) => t.textContent);

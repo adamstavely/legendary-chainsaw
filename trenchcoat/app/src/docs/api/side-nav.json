@@ -76,14 +76,6 @@
      "default": "{}",
      "description": "The collapse button's words, merged over defaultSideNavLabels",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -106,95 +98,57 @@
    "cssProperties": [
     {
      "name": "--tc-snav-width",
-     "value": "248px",
-     "looks": [
-      "both"
-     ]
+     "value": "248px"
     },
     {
      "name": "--tc-snav-rail",
-     "value": "60px",
-     "looks": [
-      "both"
-     ]
+     "value": "60px"
     },
     {
      "name": "--tc-snav-icon",
-     "value": "18px",
-     "looks": [
-      "both"
-     ]
+     "value": "18px"
     },
     {
      "name": "--tc-snav-current",
-     "value": "var(--tc-fill-default)",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "var(--tc-fill-default)"
     },
     {
      "name": "--tc-snav-current-shadow",
-     "value": "none",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "none"
     },
     {
      "name": "--tc-snav-head-gap",
      "value": "var(--tc-space-2)",
-     "looks": [
-      "both"
-     ],
      "fallback": true
     },
     {
      "name": "--tc-snav-brand-weight",
      "value": "var(--tc-font-weight-semibold)",
-     "looks": [
-      "both"
-     ],
      "fallback": true
     },
     {
      "name": "--tc-snav-brand-size",
      "value": "1em",
-     "looks": [
-      "both"
-     ],
      "fallback": true
     },
     {
      "name": "--tc-snav-brand-line-height",
      "value": "1.2",
-     "looks": [
-      "both"
-     ],
      "fallback": true
     },
     {
      "name": "--tc-snav-logo-size",
      "value": "28px",
-     "looks": [
-      "both"
-     ],
      "fallback": true
     },
     {
      "name": "--tc-snav-item-gap",
      "value": "var(--tc-space-0-5)",
-     "looks": [
-      "both"
-     ],
      "fallback": true
     },
     {
      "name": "--tc-snav-item-height",
      "value": "var(--tc-control-h-md)",
-     "looks": [
-      "both"
-     ],
      "fallback": true
     }
    ],
@@ -208,7 +162,6 @@
     "--tc-caption-line-height",
     "--tc-caption-tracking",
     "--tc-caption-transform",
-    "--tc-card-shadow",
     "--tc-control-h-md",
     "--tc-duration-fast",
     "--tc-duration-moderate",
@@ -239,7 +192,6 @@
     "--tc-space-2",
     "--tc-space-3",
     "--tc-surface-raised",
-    "--tc-surface-tray",
     "--tc-text-disabled",
     "--tc-text-primary",
     "--tc-text-secondary"
@@ -542,7 +494,7 @@
   "windowed": false
  },
  "size": {
-  "min": 24862,
-  "gzip": 8030
+  "min": 23172,
+  "gzip": 7610
  }
 }

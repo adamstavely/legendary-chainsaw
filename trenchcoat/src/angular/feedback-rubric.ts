@@ -55,7 +55,6 @@ export class FeedbackRubric {
   @Input() set submitLabel(v: TcFeedbackRubric["submitLabel"]) {
     this.#el.submitLabel = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcFeedbackRubric["look"]) {
     this.#el.look = v;
   }

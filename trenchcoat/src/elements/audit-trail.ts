@@ -14,7 +14,7 @@ import "./collapse";
  * showing as CSV – with a changes column when any have changes – and any cell a spreadsheet would read as a formula made
  * safe. It only shows the record: it can't change it, and it isn't what keeps it tamper-proof. Date ranges are measured
  * from `now`, or the clock when it isn't given.
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-audit-trail .events=${[{ id: "e1", at: 1793000000000, actor: "Noor Haddad", action: "shared", target: "Trial 12.pdf" }]}></tc-audit-trail>
  */
@@ -400,19 +400,13 @@ export class TcAuditTrail extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="aud"] {
-  position: relative; display: block; box-sizing: border-box; width: 100%;
-  padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray);
-  container-type: inline-size; font-family: var(--tc-font-sans); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-normal); color: var(--tc-text-primary); text-align: left; -webkit-font-smoothing: antialiased;
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="aud"] {
+[data-ui="aud"] {
   position: relative; display: block; box-sizing: border-box; width: 100%;
   border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow);
   container-type: inline-size; font-family: var(--tc-font-sans); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-normal); color: var(--tc-text-primary); text-align: left; -webkit-font-smoothing: antialiased;
 }
 [data-ui="aud"] *, [data-ui="aud"] *::before, [data-ui="aud"] *::after { box-sizing: border-box; }
 [data-ui="aud"] :where(p) { margin: 0; }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="aud"] .ui-aud__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-aud__count { color: var(--tc-text-secondary); font-size: var(--tc-font-size-xs); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ui-aud__bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-2); padding: var(--tc-space-3) var(--tc-space-4); }
 .ui-aud__search-wrap { display: flex; flex: 1 1 12em; align-items: center; height: var(--tc-control-h-sm); padding: 0 var(--tc-field-px); border-radius: var(--tc-field-radius); background: var(--tc-field-bg); box-shadow: var(--tc-field-shadow); }

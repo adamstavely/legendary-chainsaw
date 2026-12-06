@@ -1,5 +1,5 @@
 /*
- * <tc-running-now> in real browsers: the host and both looks, the pill's words and ring, the panel (groups, focus,
+ * <tc-running-now> in real browsers: the host, the pill's words and ring, the panel (groups, focus,
  * keys, Escape), actions as a cancelable event, elapsed times from `now` and the own clock, debounced announcements,
  * "All done", the React wrapper and axe. Notify when done: opt-in bells on tasks still going, the cancelable
  * tc-notify-change, tc-notify when a watched task finishes, channels, the wrapper and axe.
@@ -26,13 +26,13 @@ const TASKS: RunningTask[] = [
   { id: "classify", title: "Classify contracts", status: "running", started: NOW - 45_000 },
   { id: "dedupe", title: "Find duplicates", status: "failed" },
 ];
-const looks = ["standard", "clean"] as const;
+const looks = ["clean"] as const;
 const plain = (s: string | null | undefined) => (s ?? "").replace(/\s+/g, " ").trim();
 /** The pill's words as seen: without the comma that's only for screen readers */
 const seen = (el: Element) => plain([...pill(el).querySelectorAll(".ui-rnw__part, .ui-rnw__dot")].map((n) => n.textContent).join(" "));
 
 const make = (o: { look?: string; tasks?: RunningTask[]; now?: number | null } = {}) =>
-  fixture<TcRunningNow>(html`<tc-running-now look=${o.look ?? "standard"} .tasks=${o.tasks ?? TASKS} .now=${o.now === null ? undefined : (o.now ?? NOW)}></tc-running-now>`);
+  fixture<TcRunningNow>(html`<tc-running-now look=${o.look ?? "clean"} .tasks=${o.tasks ?? TASKS} .now=${o.now === null ? undefined : (o.now ?? NOW)}></tc-running-now>`);
 const pill = (el: Element) => el.querySelector<HTMLButtonElement>(".ui-rnw__pill")!;
 const pop = (el: Element) => el.querySelector<HTMLElement>(".ui-rnw__pop");
 const row = (el: Element, id: string) => el.querySelector<HTMLElement>(`.ui-rnw__row[data-id="${id}"]`)!;
@@ -210,7 +210,7 @@ describe("tc-running-now", () => {
   describe("notify when done", () => {
     const makeN = (o: { look?: string; channels?: string[]; notify?: string[] } = {}) =>
       fixture<TcRunningNow>(
-        html`<tc-running-now look=${o.look ?? "standard"} notifiable .tasks=${TASKS} .now=${NOW} .notify=${o.notify ?? []} .notifyChannels=${o.channels ?? []}></tc-running-now>`,
+        html`<tc-running-now look=${o.look ?? "clean"} notifiable .tasks=${TASKS} .now=${NOW} .notify=${o.notify ?? []} .notifyChannels=${o.channels ?? []}></tc-running-now>`,
       );
     const bell = (el: Element, id: string) => row(el, id).querySelector<HTMLButtonElement>(".ui-rnw__bell");
 
@@ -363,7 +363,7 @@ describe("tc-running-now", () => {
   });
 
   describe("pause and resume", () => {
-    const pausable = (look = "standard", tasks: RunningTask[] = TASKS) =>
+    const pausable = (look = "clean", tasks: RunningTask[] = TASKS) =>
       fixture<TcRunningNow>(html`<tc-running-now look=${look} pausable .tasks=${tasks} .now=${NOW}></tc-running-now>`);
 
     test("off by default: no Pause button", async () => {
@@ -410,7 +410,7 @@ describe("tc-running-now", () => {
     });
 
     test("only paused tasks left: the pill says how many are paused, not Nothing running", async () => {
-      const el = await pausable("standard", [{ id: "a", title: "Index the archive", status: "paused", progress: 0.3 }]);
+      const el = await pausable("clean", [{ id: "a", title: "Index the archive", status: "paused", progress: 0.3 }]);
       expect(seen(el)).toBe("1 paused");
       expect(pill(el).dataset.state).toBe("busy");
     });
@@ -438,7 +438,7 @@ describe("tc-running-now", () => {
     });
 
     for (const theme of ["light", "dark"] as const)
-      test(`axe: a paused task and Pause buttons, both looks (${theme})`, async () => {
+      test(`axe: a paused task and Pause buttons (${theme})`, async () => {
         const tasks: RunningTask[] = [...TASKS, { id: "paused", title: "Index the archive", agent: "Records agent", status: "paused", progress: 0.3, started: NOW - 120_000 }];
         const wrap = await fixture(html`<div data-tc-theme=${theme} style=${theme === "dark" ? "background: #0e0e10; color-scheme: dark; padding: 8px" : "padding: 8px"}>
           <tc-running-now pausable .tasks=${tasks} .now=${NOW}></tc-running-now>

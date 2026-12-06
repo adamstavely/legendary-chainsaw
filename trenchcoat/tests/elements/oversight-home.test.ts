@@ -1,7 +1,7 @@
 /*
  * <tc-oversight-home> in real browsers: the intro, the focus band and its action, a KPI chart per number (with the
  * change's sign once), the services table sorted worst first with its filter, switching roles (tc-role-change and
- * preventDefault), tc-open-focus, narrow layout, the React wrapper and axe in both looks and both themes.
+ * preventDefault), tc-open-focus, narrow layout, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -48,7 +48,7 @@ const ROLES: OversightRole[] = [
   },
 ];
 
-const make = (look: "standard" | "clean" = "standard", width = 1100) =>
+const make = (look: "clean" = "clean", width = 1100) =>
   fixture<TcOversightHome>(html`<tc-oversight-home look=${look} style=${`width: ${width}px`} .roles=${ROLES}></tc-oversight-home>`);
 const text = (el: Element | null) => el?.textContent!.replace(/\s+/g, " ").trim();
 const switches = (el: Element) => [...el.querySelectorAll<TcSegmentedControl>("tc-segmented-control")];
@@ -56,34 +56,32 @@ const rows = (el: Element) => (el.querySelector("tc-data-table") as unknown as {
 const pick = (seg: Element, value: string) => seg.dispatchEvent(new CustomEvent("tc-value-change", { detail: { value }, bubbles: true, composed: true, cancelable: true }));
 
 describe("tc-oversight-home", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the intro, the focus band, a chart per KPI and the services worst first`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("ovh");
-      expect(el.dataset.look).toBe(look);
-      expect(text(el.querySelector(".ui-ovh__eyebrow"))).toBe("Tuesday · Review");
-      expect(el.querySelector("h2")!.textContent).toBe("5 decisions are waiting for you.");
-      expect(text(el.querySelector(".ui-ovh__summary"))).toBe("Your review load.");
-      expect(switches(el)[0].options.map((o) => o.label)).toEqual(["Reviewer", "Platform"]);
-      expect(switches(el)[0].value).toBe("reviewer");
-      expect(text(el.querySelector(".ui-ovh__focus-title"))).toBe("5 decisions awaiting review");
-      expect(el.querySelector(".ui-ovh__focus")!.getAttribute("aria-labelledby")).toBe(el.querySelector(".ui-ovh__focus-title")!.id);
-      expect(el.querySelector(".ui-ovh__focus tc-button")!.getAttribute("label")).toBe("Start reviewing");
-      const charts = [...el.querySelectorAll<TcKpiChart>("tc-kpi-chart")];
-      expect(charts.map((c) => c.heading)).toEqual(["Awaiting review", "Median review time"]);
-      expect(charts.every((c) => c.dataset.look === look)).toBe(true);
-      expect(charts[0].series.map((s) => s.label)).toEqual(["This week", "Last week"]);
-      expect(charts[1].series).toHaveLength(1);
-      expect(charts[0].lowerIsBetter).toBe(true);
-      // The chart puts the sign in front once: "−28%", "+6%"
-      await expect.poll(() => text(charts[0].querySelector(".ui-kpi__delta"))).toBe("−28%");
-      expect(text(charts[1].querySelector(".ui-kpi__delta"))).toBe("+6%");
-      expect(rows(el).map((r) => r.id)).toEqual(["adv", "verify", "fb", "policy"]);
-      expect(rows(el)[0].state).toBe("Down");
-      expect(text(el.querySelector(".ui-ovh__posture-note"))).toBe("2 of 4 need attention");
-      expect(text(el.querySelector(".ui-ovh__note"))).toBe("Your team's workspaces only.");
-    });
-  }
+  test(`the intro, the focus band, a chart per KPI and the services worst first`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("ovh");
+    expect(el.dataset.look).toBe("clean");
+    expect(text(el.querySelector(".ui-ovh__eyebrow"))).toBe("Tuesday · Review");
+    expect(el.querySelector("h2")!.textContent).toBe("5 decisions are waiting for you.");
+    expect(text(el.querySelector(".ui-ovh__summary"))).toBe("Your review load.");
+    expect(switches(el)[0].options.map((o) => o.label)).toEqual(["Reviewer", "Platform"]);
+    expect(switches(el)[0].value).toBe("reviewer");
+    expect(text(el.querySelector(".ui-ovh__focus-title"))).toBe("5 decisions awaiting review");
+    expect(el.querySelector(".ui-ovh__focus")!.getAttribute("aria-labelledby")).toBe(el.querySelector(".ui-ovh__focus-title")!.id);
+    expect(el.querySelector(".ui-ovh__focus tc-button")!.getAttribute("label")).toBe("Start reviewing");
+    const charts = [...el.querySelectorAll<TcKpiChart>("tc-kpi-chart")];
+    expect(charts.map((c) => c.heading)).toEqual(["Awaiting review", "Median review time"]);
+    expect(charts.every((c) => c.dataset.look === "clean")).toBe(true);
+    expect(charts[0].series.map((s) => s.label)).toEqual(["This week", "Last week"]);
+    expect(charts[1].series).toHaveLength(1);
+    expect(charts[0].lowerIsBetter).toBe(true);
+    // The chart puts the sign in front once: "−28%", "+6%"
+    await expect.poll(() => text(charts[0].querySelector(".ui-kpi__delta"))).toBe("−28%");
+    expect(text(charts[1].querySelector(".ui-kpi__delta"))).toBe("+6%");
+    expect(rows(el).map((r) => r.id)).toEqual(["adv", "verify", "fb", "policy"]);
+    expect(rows(el)[0].state).toBe("Down");
+    expect(text(el.querySelector(".ui-ovh__posture-note"))).toBe("2 of 4 need attention");
+    expect(text(el.querySelector(".ui-ovh__note"))).toBe("Your team's workspaces only.");
+  });
 
   test("the services filter shows one state at a time, with counts", async () => {
     const el = await make();
@@ -158,7 +156,7 @@ describe("tc-oversight-home", () => {
   });
 
   test("narrow: KPIs stack in one column", async () => {
-    const el = await make("standard", 360);
+    const el = await make("clean", 360);
     const [a, b] = [...el.querySelectorAll("tc-kpi-chart")].map((c) => c.getBoundingClientRect());
     expect(b.top).toBeGreaterThanOrEqual(a.bottom - 1);
     expect(a.width).toBeLessThanOrEqual(360);

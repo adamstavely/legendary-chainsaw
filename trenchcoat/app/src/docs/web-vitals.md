@@ -33,11 +33,9 @@ earlier readings. LCP, INP, CLS, FCP and TTFB know their usual limits; any other
 7. **Count** `.ui-wvit__count` – how many measures are good, in the header
 8. **Device switch** `.ui-wvit__devs` – Mobile and Desktop
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row.
-The tiles reflow from a grid to one column as it narrows. A page can set `--tc-wvit-tile-min`, the narrowest a tile gets
-before the grid drops a column, and `--tc-wvit-track-h`, the track's thickness.
+One white card, with the header as its first row. The tiles reflow from a grid to one column as it narrows. A page can set `--tc-wvit-tile-min`, the narrowest a tile gets before the grid drops a column, and `--tc-wvit-track-h`, the track's thickness.
 
 ## Keyboard
 

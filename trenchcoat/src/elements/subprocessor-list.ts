@@ -16,7 +16,7 @@ import { lucideLight as lucide } from "./internal/icons";
  *     each vendor becomes a card with its labels shown
  *   · status carries a word and a mark as well as a tint, so colour is never the only cue
  *   · query, category and location are properties the page may own, changed through cancelable events
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-subprocessor-list .subprocessors=${[{ id: "nh", name: "Northwind Hosting", purpose: "Cloud hosting",
  *     categories: ["Customer content"], location: "Ireland", transfer: "Within the EEA", status: "active" }]}>
@@ -375,24 +375,8 @@ export class TcSubprocessorList extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="sbp"] {
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="sbp"] {
+/* One quiet white card */
+[data-ui="sbp"] {
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -415,8 +399,7 @@ export class TcSubprocessorList extends TcElement {
 [data-ui="sbp"] ul { margin: 0; padding: 0; list-style: none; }
 [data-ui="sbp"] p { margin: 0; }
 [data-ui="sbp"] svg { display: block; flex: none; }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="sbp"] svg[stroke-width] { stroke-width: 1.6; }
-:where([data-look="standard"], [data-look="standard"] *).ui-sbp__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
+[data-ui="sbp"] svg[stroke-width] { stroke-width: 1.6; }
 .ui-sbp__count { font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); white-space: nowrap; }
 .ui-sbp__count-new { color: var(--tc-status-info-fg); }
 /* ----- Search, filters and Export ----- */

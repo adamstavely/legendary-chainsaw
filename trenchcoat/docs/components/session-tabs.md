@@ -9,7 +9,7 @@
 Open chats as tabs above a thread – status as a mark and a word, unread dots, close, drag or Alt+Shift+arrows to reorder, and a menu of the tabs scrolled out of view
 
 - **Element:** `<tc-session-tabs>`
-- **Size:** 9.3 KB gzip · 29.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.9 KB gzip · 27.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -58,11 +58,9 @@ button lists the ones out of view.
 7. **More** `.ui-stab__more` – the count of tabs out of view, opening `.ui-stab__menu`
 8. **New** `.ui-stab__new` – the "+" button
 
-## Looks
+## Appearance
 
-Standard puts the strip on the gray tray, with the open tab a white card on it. Clean is one white bar; the open tab is
-filled, with an accent underline. Component tokens: `--tc-stab-min` and `--tc-stab-max` (a tab's narrowest and widest),
-`--tc-stab-fade` (how far the edges fade).
+One white bar; the open tab is filled, with an accent underline. Component tokens: `--tc-stab-min` and `--tc-stab-max` (a tab's narrowest and widest), `--tc-stab-fade` (how far the edges fade).
 
 ## Usage
 
@@ -185,7 +183,6 @@ export class SessionTabsExample {
 | `order` | – | `string[]` | `[]` | The tabs' ids in the order shown; empty follows `tabs`. Changed by moving a tab unless a tc-order-change listener calls preventDefault() |
 | `hideCreate` | `hide-create` | `boolean` | `false` | Hides the "+" button |
 | `labels` | – | `Partial<SessionTabsLabels>` | `{}` | Rename any of the words, over the defaults |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -200,17 +197,17 @@ export class SessionTabsExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-stab-min` | `96px` | both |
-| `--tc-stab-max` | `220px` | both |
-| `--tc-stab-fade` | `24px` | both |
-| `--tc-stab-dot` | `6px` | both |
-| `--tc-stab-menu-w` | `240px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-stab-min` | `96px` |
+| `--tc-stab-max` | `220px` |
+| `--tc-stab-fade` | `24px` |
+| `--tc-stab-dot` | `6px` |
+| `--tc-stab-menu-w` | `240px` |
 
-#### Design tokens it reads (47)
+#### Design tokens it reads (44)
 
-`--tc-accent`, `--tc-accent-text`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-duration-fast`, `--tc-duration-reveal-slow`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-hover`, `--tc-fill-selected`, `--tc-focus-outline`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-icon-muted`, `--tc-line-height-snug`, `--tc-menu-bg`, `--tc-menu-item-font-size`, `--tc-menu-item-h`, `--tc-menu-item-hover`, `--tc-menu-item-px`, `--tc-menu-item-radius`, `--tc-menu-item-selected-fg`, `--tc-menu-padding`, `--tc-menu-radius`, `--tc-menu-shadow`, `--tc-radius-full`, `--tc-radius-md`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-status-danger-fg`, `--tc-status-info-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-radius`, `--tc-z-drag`, `--tc-z-dropdown`
+`--tc-accent`, `--tc-accent-text`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-duration-fast`, `--tc-duration-reveal-slow`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-hover`, `--tc-fill-selected`, `--tc-focus-outline`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-icon-muted`, `--tc-line-height-snug`, `--tc-menu-bg`, `--tc-menu-item-font-size`, `--tc-menu-item-h`, `--tc-menu-item-hover`, `--tc-menu-item-px`, `--tc-menu-item-radius`, `--tc-menu-item-selected-fg`, `--tc-menu-padding`, `--tc-menu-radius`, `--tc-menu-shadow`, `--tc-radius-full`, `--tc-radius-md`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-status-danger-fg`, `--tc-status-info-fg`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-z-drag`, `--tc-z-dropdown`
 
 #### Functions
 
@@ -423,7 +420,7 @@ many tabs it holds and opens a `menu`.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

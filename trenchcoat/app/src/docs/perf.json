@@ -32577,57 +32577,6 @@
     "errors": []
    }
   },
-  "look-provider": {
-   "measuredAt": "2026-10-27",
-   "hash": "5a059478875cc0ce",
-   "bundle": {
-    "own": {
-     "min": 2595,
-     "gzip": 1446
-    },
-    "shared": [
-     {
-      "name": "Lit",
-      "kind": "lit",
-      "min": 17813
-     }
-    ],
-    "withoutLit": {
-     "min": 2595,
-     "gzip": 1446
-    },
-    "withLit": {
-     "min": 21728,
-     "gzip": 7967
-    }
-   },
-   "render": {
-    "tag": "tc-look-provider",
-    "source": "demo",
-    "runs": 7,
-    "cold": 0.8,
-    "first": 0.1,
-    "update": 0.1,
-    "updateKind": "re-render with the same data",
-    "nodes": 0,
-    "scale": null,
-    "idle": {
-     "visible": {
-      "frames": 0,
-      "timers": 0
-     },
-     "away": {
-      "frames": 0,
-      "timers": 0
-     },
-     "reducedMotion": {
-      "frames": 0,
-      "timers": 0
-     }
-    },
-    "errors": []
-   }
-  },
   "loupe": {
    "measuredAt": "2026-12-05",
    "hash": "644f82b97a87f919",

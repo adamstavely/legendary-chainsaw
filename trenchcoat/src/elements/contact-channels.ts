@@ -16,7 +16,7 @@ import { formatDate, pick } from "./internal/util";
  *   · the rows' buttons are one tab stop: ↑ / ↓ move between rows (across groups), ← / → between a row's buttons,
  *     Home / End to the first and last row
  *   · states carry a word and a mark as well as a tint, so colour is never the only cue
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-contact-channels .channels=${[{ id: "e1", kind: "email", value: "elena.ruiz@example.com", role: "Primary",
  *     state: "verified" }]}></tc-contact-channels>
@@ -295,24 +295,8 @@ export class TcContactChannels extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="cch"] {
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="cch"] {
+/* One quiet white card */
+[data-ui="cch"] {
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -335,9 +319,8 @@ export class TcContactChannels extends TcElement {
 [data-ui="cch"] ul { margin: 0; padding: 0; list-style: none; }
 [data-ui="cch"] p, [data-ui="cch"] h4 { margin: 0; }
 [data-ui="cch"] svg { display: block; flex: none; }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="cch"] svg[stroke-width] { stroke-width: 1.6; }
+[data-ui="cch"] svg[stroke-width] { stroke-width: 1.6; }
 .ui-cch__sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-cch__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-cch__total { flex: none; font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); white-space: nowrap; }
 .ui-cch__total-n { font-weight: var(--tc-font-weight-strong); color: var(--tc-text-primary); font-variant-numeric: tabular-nums; }
 /* ----- A group: its kind, then its rows ----- */
@@ -354,7 +337,6 @@ export class TcContactChannels extends TcElement {
 .ui-cch__value[data-masked] { color: var(--tc-text-secondary); }
 .ui-cch__meta { display: flex; flex-wrap: wrap; gap: var(--tc-space-0-5) var(--tc-space-3); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); color: var(--tc-text-muted); }
 .ui-cch__role { color: var(--tc-text-secondary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-cch__role { font-weight: var(--tc-font-weight-medium); }
 .ui-cch__note { font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); color: var(--tc-text-secondary); }
 .ui-cch__row[data-tone="danger"] .ui-cch__note { color: var(--tc-status-danger-fg); }
 .ui-cch__row[data-tone="warning"] .ui-cch__note { color: var(--tc-status-warning-fg); }

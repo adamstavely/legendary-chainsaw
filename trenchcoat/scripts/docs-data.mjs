@@ -21,7 +21,7 @@ export const ROOT = import.meta.url.startsWith("file:") ? resolve(dirname(new UR
 const ELEMENTS = join(ROOT, "src/elements");
 
 /** The module that defines a page's element(s) */
-export const entryOf = (slug) => join(ELEMENTS, slug === "look-provider" ? "internal/look.ts" : `${slug}.ts`);
+export const entryOf = (slug) => join(ELEMENTS, `${slug}.ts`);
 /** "internal/controllers", "code-block" – a module's name as the pages show it */
 export const labelOf = (file) => (file.startsWith(`${ELEMENTS}/`) ? relative(ELEMENTS, file) : relative(ROOT, file)).replace(/\.ts$/, "");
 

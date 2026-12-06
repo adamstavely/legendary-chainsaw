@@ -1,6 +1,6 @@
 /*
  * <tc-diff-viewer> in real browsers: statuses and counts, opening, the keyboard, controlled use, the React wrapper and
- * axe in both looks and both themes.
+ * axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -22,7 +22,7 @@ const FILES: DiffFile[] = [
   { path: "src/moved.ts", previousPath: "lib/moved.ts", before: "x\n", after: "x\n" },
   { path: "map.png", binary: true },
 ];
-const make = (look: "standard" | "clean" = "standard", files = FILES) => fixture<TcDiffViewer>(html`<tc-diff-viewer look=${look} .files=${files}></tc-diff-viewer>`);
+const make = (look: "clean" = "clean", files = FILES) => fixture<TcDiffViewer>(html`<tc-diff-viewer look=${look} .files=${files}></tc-diff-viewer>`);
 const row = (el: Element, path: string) => el.querySelector<HTMLButtonElement>(`[data-path="${path}"] .ui-dfv__toggle`)!;
 
 describe("tc-diff-viewer", () => {
@@ -42,18 +42,16 @@ describe("tc-diff-viewer", () => {
     expect(diffFileCounts({ path: "big", before: before.join("\n"), after: after.join("\n") })).toEqual({ additions: 200, deletions: 200 });
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: totals, a row per file, the first ones open`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("dfv");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelectorAll(".ui-dfv__file")).toHaveLength(5);
-      expect(el.querySelector(".ui-dfv__totals")!.textContent).toContain("5 files");
-      expect(el.querySelectorAll("tc-code-block")).toHaveLength(3);
-      expect(row(el, "src/new.ts").textContent).toContain("Added");
-      expect(row(el, "src/moved.ts").textContent).toContain("lib/moved.ts →");
-    });
-  }
+  test(`totals, a row per file, the first ones open`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("dfv");
+    expect(el.dataset.look).toBe("clean");
+    expect(el.querySelectorAll(".ui-dfv__file")).toHaveLength(5);
+    expect(el.querySelector(".ui-dfv__totals")!.textContent).toContain("5 files");
+    expect(el.querySelectorAll("tc-code-block")).toHaveLength(3);
+    expect(row(el, "src/new.ts").textContent).toContain("Added");
+    expect(row(el, "src/moved.ts").textContent).toContain("lib/moved.ts →");
+  });
 
   test("an open file draws a diff with its changes", async () => {
     const el = await make();
@@ -116,7 +114,7 @@ describe("tc-diff-viewer", () => {
   });
 
   test("no files says so", async () => {
-    const el = await make("standard", []);
+    const el = await make("clean", []);
     expect(el.querySelector(".ui-dfv__empty")!.textContent).toBe("No changes");
     expect(el.querySelector(".ui-dfv__totals")).toBeNull();
   });
@@ -146,12 +144,11 @@ describe("tc-diff-viewer", () => {
     await act(async () => root.unmount());
   });
 
-  for (const look of ["standard", "clean"] as const)
-    for (const theme of ["light", "dark"] as const)
-      test(`axe: ${look} ${theme}`, async () => {
+  for (const theme of ["light", "dark"] as const)
+      test(`axe: ${theme}`, async () => {
         document.documentElement.classList.toggle("dark", theme === "dark");
         document.documentElement.style.colorScheme = theme;
-        const el = await make(look);
+        const el = await make("clean");
         await finish(el.parentElement!);
         const r = await axe.run(el);
         document.documentElement.classList.remove("dark");
@@ -167,27 +164,25 @@ const EDITS: DiffStep[] = [
   { id: "e2", label: "Tightened the aims", author: "Lin Park", at: "May 2", files: [{ path: "report/aims.md", before: "Aims\n", after: "Aims, in two lines\n" }] },
   { id: "e3", label: "Added the budget", at: "May 3", files: [{ path: "report/aims.md", before: "a\n", after: "a\n" }, { path: "report/budget.md", after: "Budget\n" }] },
 ];
-const stepsOf = (look: "standard" | "clean" = "standard", extra = "") =>
+const stepsOf = (look: "clean" = "clean", extra = "") =>
   fixture<TcDiffViewer>(html`<tc-diff-viewer look=${look} .steps=${EDITS} play-ms=${extra ? 300 : 2500}></tc-diff-viewer>`);
 const btn = (el: Element, name: string) => el.querySelector<HTMLButtonElement>(`.ui-dfv__steps button[aria-label="${name}"]`)!;
 const range = (el: Element) => el.querySelector<HTMLInputElement>(".ui-dfv__range")!;
 const paths = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-dfv__file")].map((f) => f.dataset.path);
 
 describe("tc-diff-viewer steps", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: shows the first edit's files, what it did, who and when`, async () => {
-      const el = await stepsOf(look);
-      const group = el.querySelector(".ui-dfv__steps")!;
-      expect(group.getAttribute("role")).toBe("group");
-      expect(group.getAttribute("aria-label")).toBe("Edits");
-      expect(paths(el)).toEqual(["report/aims.md"]);
-      expect(el.querySelector(".ui-dfv__step-label")!.textContent).toBe("Drafted the aims");
-      expect(el.querySelector(".ui-dfv__step-meta")!.textContent).toBe("Ada Okafor · May 1");
-      expect(el.querySelector(".ui-dfv__step-count")!.textContent).toBe("1 / 3");
-      expect(range(el).getAttribute("aria-valuetext")).toBe("Edit 1 of 3: Drafted the aims, by Ada Okafor, May 1");
-      expect(btn(el, "Previous edit").disabled).toBe(true);
-    });
-  }
+  test(`shows the first edit's files, what it did, who and when`, async () => {
+    const el = await stepsOf("clean");
+    const group = el.querySelector(".ui-dfv__steps")!;
+    expect(group.getAttribute("role")).toBe("group");
+    expect(group.getAttribute("aria-label")).toBe("Edits");
+    expect(paths(el)).toEqual(["report/aims.md"]);
+    expect(el.querySelector(".ui-dfv__step-label")!.textContent).toBe("Drafted the aims");
+    expect(el.querySelector(".ui-dfv__step-meta")!.textContent).toBe("Ada Okafor · May 1");
+    expect(el.querySelector(".ui-dfv__step-count")!.textContent).toBe("1 / 3");
+    expect(range(el).getAttribute("aria-valuetext")).toBe("Edit 1 of 3: Drafted the aims, by Ada Okafor, May 1");
+    expect(btn(el, "Previous edit").disabled).toBe(true);
+  });
 
   test("next, previous and the slider walk the edits, each with its own diff, and say which", async () => {
     const seen: [number, string][] = [];
@@ -241,7 +236,7 @@ describe("tc-diff-viewer steps", () => {
   test("Play walks to the last edit and stops; Pause stops it", async () => {
     vi.useFakeTimers({ toFake: ["setInterval", "clearInterval"] });
     try {
-      const el = await stepsOf("standard", "fast");
+      const el = await stepsOf("clean", "fast");
       btn(el, "Play the edits").click();
       await el.updateComplete;
       expect(btn(el, "Pause")).toBeTruthy();
@@ -308,12 +303,11 @@ describe("tc-diff-viewer steps", () => {
     }
   });
 
-  for (const look of ["standard", "clean"] as const)
-    for (const theme of ["light", "dark"] as const)
-      test(`axe with steps: ${look} ${theme}`, async () => {
+  for (const theme of ["light", "dark"] as const)
+      test(`axe with steps: ${theme}`, async () => {
         document.documentElement.classList.toggle("dark", theme === "dark");
         document.documentElement.style.colorScheme = theme;
-        const el = await stepsOf(look);
+        const el = await stepsOf("clean");
         btn(el, "Next edit").click();
         await finish(el.parentElement!);
         const r = await axe.run(el);

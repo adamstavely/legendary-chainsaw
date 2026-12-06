@@ -38,13 +38,12 @@ taller really means more. `today` marks a day of the latest week. The bars grow 
 8. **Day name** `.ui-wkb__label` – under each bar; today's in the strong weight with a dot under it
 9. **Table** `.ui-wkb__table` – the table view: each day's total and whether it met the goal
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row. Inks are component tokens on the element: `--tc-wkb-met` for days at or over the goal (all days when there's no
-goal), `--tc-wkb-rest` for the others and `--tc-wkb-goal` for the line; `--tc-wkb-plot-h` sets the bars' height.
-While a day is in front, the other bars fade by colour, not opacity. `still` (or the system's reduced-motion setting)
-draws everything at once.
+One white card, with the header as its first row. Inks are component tokens on the element: `--tc-wkb-met` for days at
+or over the goal (all days when there's no goal), `--tc-wkb-rest` for the others and `--tc-wkb-goal` for the line;
+`--tc-wkb-plot-h` sets the bars' height. While a day is in front, the other bars fade by colour, not opacity. `still`
+(or the system's reduced-motion setting) draws everything at once.
 
 ## Keyboard
 

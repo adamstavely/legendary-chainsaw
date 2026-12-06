@@ -9,7 +9,7 @@
 Swaps content with a soft blur while the box glides smoothly to the size of what comes next
 
 - **Element:** `<tc-blur-crossfade>`
-- **Size:** 5.9 KB gzip · 16.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 5.5 KB gzip · 15.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -143,10 +143,10 @@ export class BlurCrossfadeExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-blur-crossfade-duration` | `420ms` | both |
-| `--tc-blur-crossfade-blur` | `10px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-blur-crossfade-duration` | `420ms` |
+| `--tc-blur-crossfade-blur` | `10px` |
 
 #### Design tokens it reads (5)
 
@@ -230,7 +230,7 @@ announced – if the change matters, say it in a live region of your own.
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -296,7 +296,7 @@ announced – if the change matters, say it in a live region of your own.
 | Typical update | **0.1 ms** | re-render with the same data |
 | First on the page | 1.5 ms | default properties; includes adding its CSS to the document |
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 6 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

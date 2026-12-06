@@ -1,12 +1,12 @@
 // Exports tokens/tokens.css in the Design Tokens Community Group format (DTCG Format Module 2025.10), so design tools
 // (Style Dictionary, Penpot, Tokens Studio …) can read the same dictionary the components use (remediation Phase 2).
 //
-//   tokens/dtcg/primitives.json       the look- and theme-independent primitives (--tc-gray-*, --tc-space-* …)
-//   tokens/dtcg/<look>-<theme>.json   every semantic and pattern token for one look and theme: standard-light,
-//                                     standard-dark, clean-light, clean-dark. A token that's another token in the CSS
-//                                     (var(--tc-gray-900)) is an alias ({gray.900}), and so is a shadow layer's or a
-//                                     border's colour and width; anything else is its value, resolved for that look and
-//                                     theme – color-mix() and calc() have no DTCG form, so those are baked
+//   tokens/dtcg/primitives.json       the theme-independent primitives (--tc-gray-*, --tc-space-* …)
+//   tokens/dtcg/<theme>.json          every semantic and pattern token for one theme: light, dark. A token that's
+//                                     another token in the CSS (var(--tc-gray-900)) is an alias ({gray.900}), and so is
+//                                     a shadow layer's or a border's colour and width; anything else is its value,
+//                                     resolved for that theme – color-mix() and calc() have no DTCG form, so those are
+//                                     baked
 //   tokens/dtcg/tokens-studio/        the same sets with string values ("#0b0d10", "4px"), Tokens Studio's types
 //                                     (boxShadow, fontWeights …) and DEFAULT for $root – Tokens Studio's DTCG mode
 //                                     doesn't read 2025.10 colour and dimension objects yet – with $themes.json and
@@ -21,7 +21,7 @@
 //   node scripts/tokens-dtcg.mjs            write tokens/dtcg/
 //   node scripts/tokens-dtcg.mjs --check    fail when a file is out of date, an alias doesn't resolve, or a token,
 //                                           resolved through the export, isn't what a browser computes from
-//                                           tokens.css for that look and theme (Chromium via Playwright)
+//                                           tokens.css for that theme (Chromium via Playwright)
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
@@ -40,7 +40,7 @@ function block(selectorStart) {
   return Object.fromEntries([...css.slice(open + 1, close).matchAll(/(--tc-[\w-]+)\s*:\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]));
 }
 const primitives = block(":where(:root) {");
-const LOOKS = { standard: block(':where(:root, [data-tc-look="standard"]'), clean: block(':where([data-tc-look="clean"]') };
+const SEMANTIC = block(":where(:root, [data-look]) {");
 const THEMES = ["light", "dark"];
 
 /** Splits a list at its top-level commas (or spaces) */
@@ -192,7 +192,7 @@ function typed(name, v) {
 
 /* ---------- Building the sets ---------- */
 
-/** Every token of one look and theme, resolved to its CSS value */
+/** Every token of one theme, resolved to its CSS value */
 function resolver(decls, theme) {
   const memo = new Map();
   const resolve = (name, seen = new Set()) => {
@@ -205,7 +205,7 @@ function resolver(decls, theme) {
   return resolve;
 }
 
-const ALL = [...new Set([...Object.keys(primitives), ...Object.keys(LOOKS.standard), ...Object.keys(LOOKS.clean)])];
+const ALL = [...new Set([...Object.keys(primitives), ...Object.keys(SEMANTIC)])];
 const setPath = (tree, path, token) => {
   let at = tree;
   for (const p of path.slice(0, -1)) at = at[p] ??= {};
@@ -319,16 +319,14 @@ function studioTree(node) {
 }
 
 const files = new Map();
-const prim = buildSet(Object.keys(primitives), primitives, "light", "Trenchcoat primitives: raw values, the same in every look and theme. Components use the semantic and pattern tokens in the look and theme sets, which point here.");
+const prim = buildSet(Object.keys(primitives), primitives, "light", "Trenchcoat primitives: raw values, the same in every theme. Components use the semantic and pattern tokens in the theme sets, which point here.");
 files.set("primitives.json", prim.tree);
 const modes = [];
-for (const look of Object.keys(LOOKS)) {
-  for (const theme of THEMES) {
-    const decls = { ...primitives, ...LOOKS[look] };
-    const set = buildSet(Object.keys(LOOKS[look]), decls, theme, `Trenchcoat's ${look[0].toUpperCase()}${look.slice(1)} look in the ${theme} theme: every semantic and pattern token. Aliases point at primitives.json.`);
-    files.set(`${look}-${theme}.json`, set.tree);
-    modes.push({ look, theme, set: `${look}-${theme}` });
-  }
+for (const theme of THEMES) {
+  const decls = { ...primitives, ...SEMANTIC };
+  const set = buildSet(Object.keys(SEMANTIC), decls, theme, `Trenchcoat in the ${theme} theme: every semantic and pattern token. Aliases point at primitives.json.`);
+  files.set(`${theme}.json`, set.tree);
+  modes.push({ semantic: true, theme, set: theme });
 }
 for (const [file, tree] of [...files]) files.set(`tokens-studio/${file}`, studioTree(tree));
 files.set("tokens-studio/$metadata.json", { tokenSetOrder: ["primitives", ...modes.map((m) => m.set)] });
@@ -336,7 +334,7 @@ files.set(
   "tokens-studio/$themes.json",
   modes.map((m) => ({
     id: m.set,
-    name: `${m.look[0].toUpperCase()}${m.look.slice(1)} · ${m.theme[0].toUpperCase()}${m.theme.slice(1)}`,
+    name: `${m.theme[0].toUpperCase()}${m.theme.slice(1)}`,
     group: "Trenchcoat",
     selectedTokenSets: { primitives: "source", [m.set]: "enabled" },
   })),
@@ -368,11 +366,11 @@ function tokensOf(tree, path = []) {
 }
 
 // 1. Every alias resolves, and the export says what this script read from the CSS (catches a broken alias or path)
-for (const m of [{ set: "primitives", look: null, theme: "light" }, ...modes]) {
+for (const m of [{ set: "primitives", semantic: false, theme: "light" }, ...modes]) {
   const set = files.get(`${m.set}.json`);
-  const decls = m.look ? { ...primitives, ...LOOKS[m.look] } : primitives;
+  const decls = m.semantic ? { ...primitives, ...SEMANTIC } : primitives;
   const resolve = resolver(decls, m.theme);
-  for (const name of Object.keys(m.look ? LOOKS[m.look] : primitives)) {
+  for (const name of Object.keys(m.semantic ? SEMANTIC : primitives)) {
     const want = typeToken(name, decls, m.theme, resolve);
     if (!want) continue;
     const got = viaExport(set, pathOf(name, ALL));
@@ -381,7 +379,7 @@ for (const m of [{ set: "primitives", look: null, theme: "light" }, ...modes]) {
   }
 }
 
-// 2. Independently of how this script reads CSS: a browser computes every token from tokens.css, per look and theme,
+// 2. Independently of how this script reads CSS: a browser computes every token from tokens.css, per theme,
 // and each must match the export resolved through its aliases
 async function browserCheck() {
   let chromium;
@@ -400,9 +398,9 @@ async function browserCheck() {
   }
   const page = await browser.newPage();
   const cssText = readFileSync(DICTIONARY, "utf8");
-  const sets = [{ set: "primitives", look: "standard", theme: "light" }, ...modes];
+  const sets = [{ set: "primitives", theme: "light" }, ...modes];
   for (const m of sets) {
-    await page.setContent(`<!doctype html><html data-tc-look="${m.look}" data-tc-theme="${m.theme}"><head><style>${cssText}</style></head><body><div id="p"></div></body></html>`);
+    await page.setContent(`<!doctype html><html data-tc-theme="${m.theme}"><head><style>${cssText}</style></head><body><div id="p"></div></body></html>`);
     const set = files.get(`${m.set}.json`);
     const items = tokensOf(set).map(([name, path]) => ({ name, path, ...viaExport(set, path) }));
     const computed = await page.evaluate((list) => {

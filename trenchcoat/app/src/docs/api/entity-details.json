@@ -76,14 +76,6 @@
      "default": null,
      "description": "The addresses, numbers, links and handles found in `text`, in order",
      "readonly": true
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -136,7 +128,6 @@
    "ui": "ent",
    "cssProperties": [],
    "tokens": [
-    "--tc-accent-highlight",
     "--tc-accent-subtle",
     "--tc-accent-text",
     "--tc-border-default",
@@ -583,7 +574,7 @@
   "windowed": false
  },
  "size": {
-  "min": 47393,
-  "gzip": 16385
+  "min": 45438,
+  "gzip": 16015
  }
 }

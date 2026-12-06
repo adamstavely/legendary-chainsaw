@@ -1,7 +1,7 @@
 /*
  * <tc-run-inspector> in real browsers: the run's numbers, the tree of agent cards with their calls as bars, opening a
  * call under its row in a Tool Call Card (click, keyboard, Escape back to the row), tc-selected-change and
- * preventDefault, Show N more, a live run, narrow layout, the React wrapper and axe in both looks and both themes.
+ * preventDefault, Show N more, a live run, narrow layout, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -46,7 +46,7 @@ const RUN: TraceSpan = {
   ],
 };
 
-const make = (look: "standard" | "clean" = "standard", width = 900) =>
+const make = (look: "clean" = "clean", width = 900) =>
   fixture<TcRunInspector>(html`<tc-run-inspector look=${look} style=${`width: ${width}px`} .root=${RUN}></tc-run-inspector>`);
 const text = (el: Element | null) => el?.textContent!.replace(/\s+/g, " ").trim();
 const call = (el: Element, id: string) => el.querySelector<HTMLButtonElement>(`[data-call="${id}"]`)!;
@@ -61,26 +61,24 @@ describe("tc-run-inspector", () => {
     expect(runNumbers(live, 7000).duration).toBe(7000);
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: numbers, agent cards and their calls`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("rins");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector("h2")!.textContent).toBe("Run inspector");
-      expect(stats(el)).toEqual({ Status: "Failed", Duration: "1m 40s", Cost: "$0.35", Tokens: "5.0k", Calls: "4", Errors: "2" });
-      const cards = [...el.querySelectorAll<HTMLElement>(".ui-rins__card")];
-      expect(cards.map((c) => c.dataset.agent)).toEqual(["run", "tr"]);
-      expect(text(cards[1].querySelector(".ui-rins__role"))).toBe("Sub-agent · Sonnet 5.5");
-      expect(text(cards[1].querySelector(".ui-rins__status"))).toBe("Failed");
-      expect(cards[1].querySelectorAll(".ui-rins__call").length).toBe(3);
-      expect(text(call(el, "t1").querySelector(".ui-rins__call-status"))).toBe("Failed");
-      // One tab stop per card's calls
-      expect([...cards[1].querySelectorAll(".ui-rins__call")].map((b) => b.getAttribute("tabindex"))).toEqual(["0", "-1", "-1"]);
-      const bar = call(el, "t2").querySelector<HTMLElement>(".ui-rins__bar")!;
-      expect(parseFloat(bar.style.left)).toBeCloseTo(6, 0);
-      expect(parseFloat(bar.style.width)).toBeCloseTo(54, 0);
-    });
-  }
+  test(`numbers, agent cards and their calls`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("rins");
+    expect(el.dataset.look).toBe("clean");
+    expect(el.querySelector("h2")!.textContent).toBe("Run inspector");
+    expect(stats(el)).toEqual({ Status: "Failed", Duration: "1m 40s", Cost: "$0.35", Tokens: "5.0k", Calls: "4", Errors: "2" });
+    const cards = [...el.querySelectorAll<HTMLElement>(".ui-rins__card")];
+    expect(cards.map((c) => c.dataset.agent)).toEqual(["run", "tr"]);
+    expect(text(cards[1].querySelector(".ui-rins__role"))).toBe("Sub-agent · Sonnet 5.5");
+    expect(text(cards[1].querySelector(".ui-rins__status"))).toBe("Failed");
+    expect(cards[1].querySelectorAll(".ui-rins__call").length).toBe(3);
+    expect(text(call(el, "t1").querySelector(".ui-rins__call-status"))).toBe("Failed");
+    // One tab stop per card's calls
+    expect([...cards[1].querySelectorAll(".ui-rins__call")].map((b) => b.getAttribute("tabindex"))).toEqual(["0", "-1", "-1"]);
+    const bar = call(el, "t2").querySelector<HTMLElement>(".ui-rins__bar")!;
+    expect(parseFloat(bar.style.left)).toBeCloseTo(6, 0);
+    expect(parseFloat(bar.style.width)).toBeCloseTo(54, 0);
+  });
 
   test("a click opens the call under its row with its error, and closes it again", async () => {
     const el = await make();
@@ -156,7 +154,7 @@ describe("tc-run-inspector", () => {
   });
 
   test("narrow: no page scroll", async () => {
-    const el = await make("standard", 340);
+    const el = await make("clean", 340);
     expect(el.scrollWidth).toBeLessThanOrEqual(341);
   });
 

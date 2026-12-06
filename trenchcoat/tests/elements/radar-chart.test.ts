@@ -2,7 +2,7 @@
  * <tc-radar-chart> in real browsers: the drawing and how it's read, the scale (largest value, 100 for %, `max`), the
  * axes' names and one series' values on them, the web and circle rings and their `levels`, several series and their
  * legend, the motion (growing from the centre on screen, gliding on a data change, `still` and reduced motion
- * snapping), the table view and its switch, empty data, the React wrapper and axe in both looks and both themes.
+ * snapping), the table view and its switch, empty data, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -27,7 +27,7 @@ const THREE: RadarSeries[] = [
   { name: "Imaging", values: [3, 4, null] },
   { name: "Field ecology", values: [2, 5, 3] },
 ];
-const make = (look: "standard" | "clean" = "standard") =>
+const make = (look: "clean" = "clean") =>
   fixture<TcRadarChart>(html`<tc-radar-chart look=${look} still heading="Activity overview" unit="%" .axes=${AXES} .series=${ONE}></tc-radar-chart>`);
 const plot = (el: Element) => el.querySelector<HTMLElement>(".ui-rdr__plot")!;
 const read = (el: Element) =>
@@ -41,19 +41,17 @@ const points = (el: Element, k = 0) =>
   el.querySelectorAll<SVGPolygonElement>(".ui-rdr__shape")[k].getAttribute("points")!.split(" ").map((p) => p.split(",").map(Number));
 
 describe("tc-radar-chart", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: an image named by the heading and read as its numbers`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("rdr");
-      expect(el.dataset.look).toBe(look);
-      expect(plot(el).getAttribute("role")).toBe("img");
-      expect(read(el)).toBe("Activity overview, Code review 0%, Issues 0%, Pull requests 10%, Commits 90%");
-      expect(el.querySelector(".ui-rdr__labels")!.getAttribute("aria-hidden")).toBe("true");
-      expect(el.querySelector(".ui-rdr__svg")!.getAttribute("aria-hidden")).toBe("true");
-      // One tab stop: the Table button
-      expect([...el.querySelectorAll("button, [tabindex]")].map((b) => b.textContent!.trim())).toEqual(["Table"]);
-    });
-  }
+  test(`an image named by the heading and read as its numbers`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("rdr");
+    expect(el.dataset.look).toBe("clean");
+    expect(plot(el).getAttribute("role")).toBe("img");
+    expect(read(el)).toBe("Activity overview, Code review 0%, Issues 0%, Pull requests 10%, Commits 90%");
+    expect(el.querySelector(".ui-rdr__labels")!.getAttribute("aria-hidden")).toBe("true");
+    expect(el.querySelector(".ui-rdr__svg")!.getAttribute("aria-hidden")).toBe("true");
+    // One tab stop: the Table button
+    expect([...el.querySelectorAll("button, [tabindex]")].map((b) => b.textContent!.trim())).toEqual(["Table"]);
+  });
 
   test("the axes: one per name, clockwise from the top; names at their ends with one series' value over each", async () => {
     const el = await make();

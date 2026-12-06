@@ -20,9 +20,9 @@ const ROWS = [
   { month: "2026-02", hot: 120, warm: 330, archive: 650 },
   { month: "2026-03", hot: 150, warm: 350, archive: 700 },
 ];
-const make = (o: { look?: "standard" | "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
+const make = (o: { look?: "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
   fixture<TcAreaChart>(
-    html`<div style="width: 640px"><tc-area-chart look=${o.look ?? "standard"} ?bare=${o.bare} ?still=${o.still} heading="Storage by tier" unit=" TB" .x=${"month"} .y=${["hot", "warm", "archive"]} .data=${o.data ?? ROWS}></tc-area-chart></div>`,
+    html`<div style="width: 640px"><tc-area-chart look=${o.look ?? "clean"} ?bare=${o.bare} ?still=${o.still} heading="Storage by tier" unit=" TB" .x=${"month"} .y=${["hot", "warm", "archive"]} .data=${o.data ?? ROWS}></tc-area-chart></div>`,
   ).then((w) => w.querySelector("tc-area-chart")!);
 const areas = (el: Element) => [...el.querySelectorAll<SVGPathElement>(".tc-xy__area")];
 

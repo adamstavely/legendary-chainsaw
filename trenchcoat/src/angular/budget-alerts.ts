@@ -59,7 +59,6 @@ export class BudgetAlerts {
   @Input() set timeZone(v: TcBudgetAlerts["timeZone"]) {
     this.#el.timeZone = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcBudgetAlerts["look"]) {
     this.#el.look = v;
   }

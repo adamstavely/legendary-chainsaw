@@ -63,7 +63,6 @@ export class Terminal {
   @Input() set stopLabel(v: TcTerminal["stopLabel"]) {
     this.#el.stopLabel = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcTerminal["look"]) {
     this.#el.look = v;
   }

@@ -48,13 +48,13 @@ keyboard keeps its own place. It works on every chart.
 4. **Cursor** `.tc-xy__cursor` – the line at the pointed-at x
 5. **Tooltip** `.tc-chart__tip` – the x and every layer's value (and share, at 100%)
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row; `bare` drops both, for a chart inside another component. Inks come from the chart tokens through overridable
-component tokens on the element: `--tc-plot-accent` and `--tc-plot-rest` for emphasis, `--tc-plot-ink-1` … `-6` for
-categories, `--tc-plot-grid` for grid lines. Values are written in the text inks, beside marks rather than on them, so
-they stay legible whatever the inks are. `still` (or the system's reduced-motion setting) draws everything at once.
+One white card with the header as its first row; `bare` drops the card and its header, for a chart inside another
+component. Inks come from the chart tokens through overridable component tokens on the element: `--tc-plot-accent` and
+`--tc-plot-rest` for emphasis, `--tc-plot-ink-1` … `-6` for categories, `--tc-plot-grid` for grid lines. Values are
+written in the text inks, beside marks rather than on them, so they stay legible whatever the inks are. `still` (or
+the system's reduced-motion setting) draws everything at once.
 
 ## Keyboard
 

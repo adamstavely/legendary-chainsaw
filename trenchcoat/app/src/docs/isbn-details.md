@@ -33,11 +33,10 @@ component asks for them, caches them by ISBN and shows loading, an error with Re
 4. **Cover** `.ui-isbn__cover` – the cover image, or a book icon when there's none
 5. **Both forms** `.ui-isbn__ids` – the ISBN-13 and ISBN-10, each with Copy
 
-## Looks
+## Appearance
 
-Standard tints each ISBN with a soft accent fill and a solid underline, and gives the cover a raised shadow. Clean
-marks the number with a dotted underline only and frames the cover with a hairline. The card is the shared floating
-surface in both looks, with the menu radius and shadow of each.
+Each ISBN is marked with a dotted underline only, and the cover is framed with a hairline. The card is the shared
+floating surface, with the menu radius and shadow.
 
 ## Keyboard
 

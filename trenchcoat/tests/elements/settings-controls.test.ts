@@ -175,10 +175,9 @@ describe("settings controls", () => {
     "tooltip",
     "dialog",
   ];
-  for (const look of ["standard", "clean"])
-    test.each(tags)(`%s: accessible in ${look}`, async (slug) => {
+  test.each(tags)(`%s: accessible in clean`, async (slug) => {
       const el = document.createElement(`tc-${slug}`);
-      el.setAttribute("look", look);
+      el.setAttribute("look", "clean");
       document.body.append(el);
       await settle();
       const result = await axe.run(el, {

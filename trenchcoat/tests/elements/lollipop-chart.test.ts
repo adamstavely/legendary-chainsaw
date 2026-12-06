@@ -21,9 +21,9 @@ const LABS = [
   { label: "Climate", value: 291 },
   { label: "Neuro", value: 377 },
 ];
-const make = (o: { look?: "standard" | "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
+const make = (o: { look?: "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
   fixture<TcLollipopChart>(
-    html`<div style="width: 600px"><tc-lollipop-chart look=${o.look ?? "standard"} ?bare=${o.bare} ?still=${o.still} heading="GPU hours" .data=${o.data ?? LABS}></tc-lollipop-chart></div>`,
+    html`<div style="width: 600px"><tc-lollipop-chart look=${o.look ?? "clean"} ?bare=${o.bare} ?still=${o.still} heading="GPU hours" .data=${o.data ?? LABS}></tc-lollipop-chart></div>`,
   ).then((w) => w.querySelector("tc-lollipop-chart")!);
 const dots = (el: Element) => [...el.querySelectorAll<SVGCircleElement>(".ui-lpp__dot")];
 const stems = (el: Element) => [...el.querySelectorAll<SVGLineElement>(".ui-lpp__stem")];

@@ -22,7 +22,7 @@ import { lucideLight as lucide } from "./internal/icons";
  *     mailto: link, Message fires tc-action
  *   · times come from `now`, or the element's own clock, read again every minute; "your time" is `viewer-timezone`,
  *     by default the browser's
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-team-roster .members=${[{ id: "a", name: "Ana Lima", role: "Data engineer", timezone: "America/Sao_Paulo" }]}></tc-team-roster>
  */
@@ -543,7 +543,7 @@ export class TcTeamRoster extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="clean"], [data-look="standard"] *, [data-look="clean"] *)[data-ui="ros"] {
+[data-ui="ros"] {
   position: relative;
   box-sizing: border-box;
   display: block;
@@ -556,11 +556,8 @@ export class TcTeamRoster extends TcElement {
   text-align: left;
   -webkit-font-smoothing: antialiased;
 }
-/* Standard: a gray tray holding a white card. Clean: one white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="ros"] { padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ros__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="ros"] { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ros__card { border-top: var(--tc-hairline) solid var(--tc-divider); }
+[data-ui="ros"] { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+.ui-ros__card { border-top: var(--tc-hairline) solid var(--tc-divider); }
 [data-ui="ros"] *, [data-ui="ros"] *::before, [data-ui="ros"] *::after { box-sizing: border-box; }
 :where([data-ui="ros"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 [data-ui="ros"] :is(button, a, select, input):focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }

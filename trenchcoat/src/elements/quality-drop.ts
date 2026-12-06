@@ -13,7 +13,7 @@ import { cardHead } from "./internal/card-head";
  *   · Dismiss as expected folds the card to one line with Undo
  *   · `status` ("open", "rolled-back", "dismissed") changes on its own; preventDefault() on tc-status-change keeps
  *     control, and on tc-rollback keeps the card open
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-quality-drop criterion="Correctness" .from=${4.4} .to=${3.6} .at=${…} .cause=${…}></tc-quality-drop>
  */
@@ -333,7 +333,7 @@ export class TcQualityDrop extends TcElement {
   -webkit-font-smoothing: antialiased;
   container: ui-qdr / inline-size;
 }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="qdr"] {
+[data-ui="qdr"] {
   padding: 0;
   border-radius: var(--tc-card-radius);
   background: var(--tc-surface-raised);
@@ -348,7 +348,7 @@ export class TcQualityDrop extends TcElement {
 .ui-qdr__glyph { display: block; flex: none; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .ui-qdr__muted { color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); }
 .ui-qdr__card { display: grid; gap: var(--tc-space-3-5); padding: var(--tc-space-4); border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-qdr__card { border-top: var(--tc-hairline) solid var(--tc-divider); border-radius: 0 0 var(--tc-card-radius) var(--tc-card-radius); background: none; box-shadow: none; }
+.ui-qdr__card { border-top: var(--tc-hairline) solid var(--tc-divider); border-radius: 0 0 var(--tc-card-radius) var(--tc-card-radius); background: none; box-shadow: none; }
 .ui-qdr__state { display: inline-flex; align-items: center; gap: var(--tc-space-1); height: var(--tc-pill-h); padding: 0 var(--tc-pill-px); border-radius: var(--tc-pill-radius); font-size: var(--tc-pill-font-size); font-weight: var(--tc-pill-font-weight); white-space: nowrap; }
 .ui-qdr__state[data-status="rolled-back"] { background: var(--tc-status-success-bg); color: var(--tc-status-success-fg); }
 .ui-qdr__state[data-status="dismissed"] { background: var(--tc-fill-subtle); color: var(--tc-text-secondary); }
@@ -356,7 +356,7 @@ export class TcQualityDrop extends TcElement {
 /* ----- What fell ----- */
 .ui-qdr__top { display: grid; gap: var(--tc-space-0-5); }
 .ui-qdr__headline { font-size: var(--tc-font-size-lg); font-weight: var(--tc-font-weight-semibold); line-height: var(--tc-line-height-snug); color: var(--tc-text-strong); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-qdr__headline { font-weight: var(--tc-font-weight-medium); }
+.ui-qdr__headline { font-weight: var(--tc-font-weight-medium); }
 .ui-qdr__num { font-variant-numeric: tabular-nums; }
 .ui-qdr__card:not([data-done]) .ui-qdr__num:last-child { color: var(--tc-status-danger-fg); }
 .ui-qdr__when { font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); font-variant-numeric: tabular-nums; }

@@ -30,10 +30,9 @@ view are drawn.
 6. **Status** `.ui-ftr__status` – a letter for its Git status
 7. **Actions** `.ui-ftr__actions` – buttons in the header
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row. A
-page can set `--tc-file-tree-indent`, the step for each level.
+One white card with the header as its first row. A page can set `--tc-file-tree-indent`, the step for each level.
 
 ## Keyboard
 

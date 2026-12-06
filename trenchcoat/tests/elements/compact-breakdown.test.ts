@@ -23,16 +23,13 @@ const checked = (el: Element) => el.querySelector('[role="radio"][aria-checked="
 
 describe("tc-compact-breakdown", () => {
   test("the host is the root and the group, named by the heading", async () => {
-    const el = await fixture<TcCompactBreakdown>(html`<tc-compact-breakdown look="standard" heading="Revenue" .items=${items}></tc-compact-breakdown>`);
+    const el = await fixture<TcCompactBreakdown>(html`<tc-compact-breakdown heading="Revenue" .items=${items}></tc-compact-breakdown>`);
     expect(el.dataset.ui).toBe("cb");
-    expect(el.dataset.look).toBe("standard");
+    expect(el.dataset.look).toBe("clean");
     expect(el.getAttribute("role")).toBe("group");
     const title = document.getElementById(el.getAttribute("aria-labelledby")!);
     expect(title?.textContent).toBe("Revenue");
-    expect(el.querySelector(".ui-cb__card")).toBeTruthy();
-    el.look = "clean";
-    await settle();
-    expect(el.dataset.look).toBe("clean");
+    expect(el.querySelector(".ui-cb__card")).toBeNull();
     expect(el.querySelector(".ui-cb__body")).toBeTruthy();
   });
 

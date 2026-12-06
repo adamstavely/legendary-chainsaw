@@ -1,7 +1,7 @@
 /*
  * <tc-loupe> in real browsers: on and off (the hotkey, Escape, Close, the start button), finding components and their
  * cards, the breakpoints, the layout scan, following the page, the lists' keys, the helpers, the React wrapper and axe
- * in both looks and both themes.
+ * in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -33,7 +33,7 @@ async function make(opts: { look?: string; active?: boolean; floating?: boolean 
       <tc-button>Save</tc-button>
       <div data-ds-component="Hidden" style="display: none">x</div>
     </section>
-    <tc-loupe look=${opts.look ?? "standard"} .floating=${opts.floating ?? false} .hotkey=${"mod+shift+l"} ?active=${opts.active ?? false}></tc-loupe>
+    <tc-loupe look=${opts.look ?? "clean"} .floating=${opts.floating ?? false} .hotkey=${"mod+shift+l"} ?active=${opts.active ?? false}></tc-loupe>
   </div>`);
   const el = wrap.querySelector<TcLoupe>("tc-loupe")!;
   el.root = wrap.querySelector("#page");
@@ -56,30 +56,28 @@ describe("tc-loupe", () => {
     expect(breakpointRange({ id: "a", min: 640, max: 1023 })).toBe("640–1023 px");
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: off and in the page, a card with Inspect; on, the panel, its lists and the outlines`, async () => {
-      const { el } = await make({ look });
-      expect(el.dataset.ui).toBe("lpe");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector('[role="region"]')!.getAttribute("aria-labelledby")).toBe(el.querySelector(".tc-head__title")!.id);
-      expect(el.querySelector(".ui-lpe__layer")).toBeNull();
-      el.querySelector<HTMLButtonElement>(".ui-lpe__start")!.click();
-      await settle();
-      await frame();
-      await settle();
-      expect(el.active).toBe(true);
-      // The marked components and the library's button; not the hidden one, not the Loupe
-      expect(names(el)).toEqual(["PageHeader", "StatCard", "StatCard", "Button"]);
-      expect(el.querySelectorAll(".ui-lpe__outline")).toHaveLength(4);
-      expect([...el.querySelectorAll('[role="switch"]')].map((s) => [text(s), s.getAttribute("aria-checked")])).toEqual([
-        ["Components 4", "true"],
-        ["Breakpoints", "true"],
-        ["Layouts", "false"],
-      ]);
-      expect(el.querySelector(".ui-lpe__ruler")).not.toBeNull();
-      expect(text(el.querySelector(".tc-head__sub"))).toMatch(new RegExp(`^${window.innerWidth} × ${window.innerHeight} · `));
-    });
-  }
+  test(`off and in the page, a card with Inspect; on, the panel, its lists and the outlines`, async () => {
+    const { el } = await make({ look: "clean" });
+    expect(el.dataset.ui).toBe("lpe");
+    expect(el.dataset.look).toBe("clean");
+    expect(el.querySelector('[role="region"]')!.getAttribute("aria-labelledby")).toBe(el.querySelector(".tc-head__title")!.id);
+    expect(el.querySelector(".ui-lpe__layer")).toBeNull();
+    el.querySelector<HTMLButtonElement>(".ui-lpe__start")!.click();
+    await settle();
+    await frame();
+    await settle();
+    expect(el.active).toBe(true);
+    // The marked components and the library's button; not the hidden one, not the Loupe
+    expect(names(el)).toEqual(["PageHeader", "StatCard", "StatCard", "Button"]);
+    expect(el.querySelectorAll(".ui-lpe__outline")).toHaveLength(4);
+    expect([...el.querySelectorAll('[role="switch"]')].map((s) => [text(s), s.getAttribute("aria-checked")])).toEqual([
+      ["Components 4", "true"],
+      ["Breakpoints", "true"],
+      ["Layouts", "false"],
+    ]);
+    expect(el.querySelector(".ui-lpe__ruler")).not.toBeNull();
+    expect(text(el.querySelector(".tc-head__sub"))).toMatch(new RegExp(`^${window.innerWidth} × ${window.innerHeight} · `));
+  });
 
   test("the card: hover a component for its name, path, size and safe links; the outline follows", async () => {
     const { el, page } = await make({ active: true });

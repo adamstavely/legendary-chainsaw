@@ -1,5 +1,5 @@
 /*
- * <tc-correction-propagation> in real browsers: the host and both looks, the correction, grouping and progress, the
+ * <tc-correction-propagation> in real browsers: the host, the correction, grouping and progress, the
  * three actions and Undo (events, states, nothing rewritten), controlled use, focus, the React wrapper and axe.
  */
 import { html } from "lit";
@@ -21,13 +21,13 @@ const LIST: CorrectionCandidate[] = [
   { id: "a2", title: "Board slide" },
   { id: "a3", title: "Team FAQ", state: "reviewed" },
 ];
-const looks = ["standard", "clean"] as const;
+const looks = ["clean"] as const;
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const plain = (s: string | null | undefined) => (s ?? "").replace(/\s+/g, " ").trim();
 const make = (attrs: { look?: string; states?: Record<string, string> } = {}) =>
   fixture<TcCorrectionPropagation>(
     html`<tc-correction-propagation
-      look=${attrs.look ?? "standard"}
+      look=${attrs.look ?? "clean"}
       heading="Reach"
       claim="Capped at 15%"
       correction="Capped at 10%"

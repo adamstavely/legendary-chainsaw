@@ -12,7 +12,7 @@ import { cardHead } from "./internal/card-head";
  *   · every edit fires tc-draft-change with the whole draft, so the page can own it
  *   · while the draft streams in, its sections are aria-busy and Create waits, saying why
  *   · "Writing the draft…" and "Draft ready" are announced once each
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-agent-create .examples=${["Match invoices to purchase orders"]}></tc-agent-create>
  */
@@ -363,12 +363,7 @@ export class TcAgentCreate extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="agcr"] {
-  position: relative; display: block; box-sizing: border-box; width: 100%;
-  padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray);
-  container-type: inline-size; font-family: var(--tc-font-sans); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-normal); color: var(--tc-text-primary); text-align: left; -webkit-font-smoothing: antialiased;
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="agcr"] {
+[data-ui="agcr"] {
   position: relative; display: block; box-sizing: border-box; width: 100%;
   border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow);
   container-type: inline-size; font-family: var(--tc-font-sans); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-normal); color: var(--tc-text-primary); text-align: left; -webkit-font-smoothing: antialiased;
@@ -378,7 +373,6 @@ export class TcAgentCreate extends TcElement {
 [data-ui="agcr"] *, [data-ui="agcr"] *::before, [data-ui="agcr"] *::after { box-sizing: border-box; }
 [data-ui="agcr"] :where(p, h4, ul) { margin: 0; }
 [data-ui="agcr"] :where(ul) { padding: 0; list-style: none; }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="agcr"] .ui-agcr__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-agcr__card { display: grid; gap: var(--tc-space-5); padding: var(--tc-space-4); }
 .ui-agcr__describe, .ui-agcr__draft { display: grid; gap: var(--tc-space-3); }
 .ui-agcr__draft { padding-top: var(--tc-space-4); border-top: 1px solid var(--tc-border-subtle); }

@@ -52,14 +52,6 @@
      "default": "false",
      "description": "Leave the drawing out of the accessibility tree, for when the text beside it says the same",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [],
@@ -76,94 +68,55 @@
    "cssProperties": [
     {
      "name": "--tc-atomic-design-tile",
-     "value": "light-dark(#ffffff, #2a2a2e)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#ffffff, #2a2a2e)"
     },
     {
      "name": "--tc-atomic-design-edge",
-     "value": "light-dark(#e4e7ec, rgba(255, 255, 255, 0.1))",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#e4e7ec, rgba(255, 255, 255, 0.1))"
     },
     {
      "name": "--tc-atomic-design-line",
-     "value": "light-dark(#e6e9ee, #44464d)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#e6e9ee, #44464d)"
     },
     {
      "name": "--tc-atomic-design-faint",
-     "value": "light-dark(#c9ced6, #5f636c)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#c9ced6, #5f636c)"
     },
     {
      "name": "--tc-atomic-design-mark",
-     "value": "light-dark(#fbe7cf, #5a4426)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#fbe7cf, #5a4426)"
     },
     {
      "name": "--tc-atomic-design-mark-edge",
-     "value": "light-dark(#e9b872, #c79a57)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#e9b872, #c79a57)"
     },
     {
      "name": "--tc-atomic-design-ink",
-     "value": "light-dark(#8a5a17, #f3d6a6)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#8a5a17, #f3d6a6)"
     },
     {
      "name": "--tc-atomic-design-sky",
-     "value": "light-dark(#dce8fb, #263a5c)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#dce8fb, #263a5c)"
     },
     {
      "name": "--tc-atomic-design-hill",
-     "value": "light-dark(#a6dcdc, #3f7f80)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#a6dcdc, #3f7f80)"
     },
     {
      "name": "--tc-atomic-design-hill-far",
-     "value": "light-dark(#d9f2f2, #1d3c3d)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#d9f2f2, #1d3c3d)"
     },
     {
      "name": "--tc-atomic-design-glow",
-     "value": "light-dark(rgba(250, 176, 130, 0.22), rgba(250, 176, 130, 0.1))",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(rgba(250, 176, 130, 0.22), rgba(250, 176, 130, 0.1))"
     },
     {
      "name": "--tc-atomic-design-soft",
-     "value": "12px",
-     "looks": [
-      "both"
-     ]
+     "value": "12px"
     },
     {
      "name": "--tc-atomic-design-beat",
-     "value": "3s",
-     "looks": [
-      "both"
-     ]
+     "value": "3s"
     }
    ],
    "tokens": [
@@ -428,7 +381,7 @@
   "windowed": false
  },
  "size": {
-  "min": 26699,
-  "gzip": 8927
+  "min": 25317,
+  "gzip": 8585
  }
 }

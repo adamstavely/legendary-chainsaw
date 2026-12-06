@@ -32,10 +32,10 @@ logo on top; there is no brand line otherwise. The whole badge is one control: a
 4. **Count** `.ui-ctb__count` – each kind's count, in tabular numbers
 5. **Tooltip** `.ui-ctb__tip` – each kind in words, its count and what it means
 
-## Looks
+## Appearance
 
-Standard is a white badge with a soft shadow. Clean is a hairline badge with thinner marks. `layout="labelled"` shows
-each kind's name, mark and count; `layout="compact"` only the mark and the count, the numbers right-aligned.
+A hairline badge with thin marks. `layout="labelled"` shows each kind's name, mark and count; `layout="compact"` only
+the mark and the count, the numbers right-aligned.
 
 ## Keyboard
 

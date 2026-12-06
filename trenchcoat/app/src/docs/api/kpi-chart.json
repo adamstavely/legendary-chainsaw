@@ -126,14 +126,6 @@
      "readonly": false
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -156,12 +148,10 @@
    "cssProperties": [],
    "tokens": [
     "--tc-border-strong",
-    "--tc-border-subtle",
     "--tc-caption-tracking",
     "--tc-card-radius",
     "--tc-card-shadow",
     "--tc-divider",
-    "--tc-duration-base",
     "--tc-duration-fast",
     "--tc-duration-instant",
     "--tc-duration-quick",
@@ -173,8 +163,6 @@
     "--tc-font-sans",
     "--tc-font-size-2xs",
     "--tc-font-size-3xl",
-    "--tc-font-size-4xl",
-    "--tc-font-size-lg",
     "--tc-font-size-md",
     "--tc-font-size-sm",
     "--tc-font-size-xs",
@@ -184,7 +172,6 @@
     "--tc-kpi-chart-shift",
     "--tc-line-height-display",
     "--tc-line-height-normal",
-    "--tc-line-height-snug",
     "--tc-line-height-tight",
     "--tc-menu-bg",
     "--tc-menu-radius",
@@ -202,23 +189,17 @@
     "--tc-space-3",
     "--tc-space-3-5",
     "--tc-space-4",
-    "--tc-space-4-5",
     "--tc-space-5",
-    "--tc-space-6",
     "--tc-status-danger-bg",
     "--tc-status-danger-fg",
     "--tc-status-success-bg",
     "--tc-status-success-fg",
-    "--tc-surface-on-tray",
     "--tc-surface-raised",
-    "--tc-surface-tray",
     "--tc-text-muted",
     "--tc-text-primary",
     "--tc-text-secondary",
     "--tc-text-strong",
-    "--tc-tracking-tight",
-    "--tc-tray-inset",
-    "--tc-tray-radius"
+    "--tc-tracking-tight"
    ]
   }
  ],
@@ -480,7 +461,6 @@
     "progressive": false,
     "why": "Every rule is keyed on :where() so the page can override it.",
     "via": [
-     "itself",
      "internal/base",
      "tokens.css"
     ]
@@ -547,7 +527,7 @@
   "windowed": false
  },
  "size": {
-  "min": 37796,
-  "gzip": 10747
+  "min": 29270,
+  "gzip": 9786
  }
 }

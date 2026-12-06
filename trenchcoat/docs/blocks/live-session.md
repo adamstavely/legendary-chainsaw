@@ -9,7 +9,7 @@
 Work with a team of agents while they work – their conversation with a composer in the middle, the team's plan ticking off beside it, the shared context under it; picking an agent points at its steps and its messages (uses `collaboration-stream`, `meter-row`, `segmented-control`)
 
 - **Element:** `<tc-live-session>`
-- **Size:** 36.2 KB gzip · 139.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 34.2 KB gzip · 123.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -23,7 +23,7 @@ Work with a team of agents while they work – their conversation with a compose
 
 ## Example
 
-The live example is in the gallery at `#/blocks/live-session`, in both looks; Replay restarts its animations.
+The live example is in the gallery at `#/blocks/live-session`; Replay restarts its animations.
 
 ## Overview
 
@@ -54,11 +54,10 @@ agent's tab in the stream picks it here too. Narrow, the plan goes under the str
 4. **Step** `.ui-lses__step` – a step's mark, title, detail and agent
 5. **Context** `.ui-lses__context` – how full the shared context is
 
-## Looks
+## Appearance
 
-The block is a page section, not a card. In Standard the plan is a gray tray with its steps on a white card; in Clean
-it's one white card. The stream and the meter carry the look the rest of the way. The picked agent's steps take the
-accent tint with a bar on the left; the others' titles go muted but stay readable.
+The block is a page section, not a card. The plan is one white card. The picked agent's steps take the accent tint
+with a bar on the left; the others' titles go muted but stay readable.
 
 ## Usage
 
@@ -216,7 +215,6 @@ export class LiveSessionExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | A locale for the stream's times |
 | `timeZone` | `time-zone` | `string \| undefined` | `undefined` | A time zone for the stream's times, e.g. "Europe/Vienna" |
 | `labels` | – | `Partial<LiveSessionLabels>` | `{}` | Rename any of the words |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -225,9 +223,9 @@ export class LiveSessionExample {
 | --- | --- | --- | --- |
 | `tc-agent-change` | – | Yes | An agent was picked, or the whole team ({ agent, participant }: LiveSessionAgentChange); cancelable – prevented, `agent` stays as it was |
 
-#### Design tokens it reads (46)
+#### Design tokens it reads (43)
 
-`--tc-accent-solid`, `--tc-accent-subtle`, `--tc-accent-text`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-duration-base`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-font-sans`, `--tc-font-size-2xl`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-semibold`, `--tc-head-glyph-stroke`, `--tc-line-height-display-sm`, `--tc-line-height-loose`, `--tc-line-height-normal`, `--tc-radius-badge`, `--tc-radius-full`, `--tc-radius-md`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-info-bg`, `--tc-status-info-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tracking-tight`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent-solid`, `--tc-accent-subtle`, `--tc-accent-text`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-duration-base`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-font-sans`, `--tc-font-size-2xl`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-semibold`, `--tc-head-glyph-stroke`, `--tc-line-height-display-sm`, `--tc-line-height-loose`, `--tc-line-height-normal`, `--tc-radius-badge`, `--tc-radius-full`, `--tc-radius-md`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-info-bg`, `--tc-status-info-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tracking-tight`, `--tc-tray-radius`
 
 ## Frameworks
 
@@ -426,7 +424,7 @@ words. Marks are hidden. The stream announces its own messages.
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -454,7 +452,7 @@ words. Marks are hidden. The stream announces its own messages.
 | :has() | 105 | 121 | 15.4 | 15.4 | mention-picker | Layout and state that depend on what's inside a part (an icon present, a focused field). |
 | inset | 87 | 66 | 14.1 | 14.1 | mention-picker, meter-row | – |
 | translate, scale and rotate properties | 104 | 72 | 14.1 | 14.1 | segmented-control | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, collaboration-stream, mention-picker, internal/base, meter-row, segmented-control, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | collaboration-stream, mention-picker, internal/base, segmented-control, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | mention-picker, segmented-control | – |
 | CSS masks (with the -webkit- prefix) | Any (Edge 79) | 53 | 4 | 3.2 | segmented-control | – |
 

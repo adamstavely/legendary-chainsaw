@@ -12,7 +12,7 @@ import { cardHead } from "./internal/card-head";
  * (email or chat) and to whom, and a line says when the forecast crosses it ("Forecast crosses 80% around 24 Nov").
  *   · every marker is a slider: ← / → 1%, Shift or Page Up / Down 10%, Home / End to the ends, Delete removes it
  *   · the forecast date needs `now` and `end`; the element never reads the clock
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-budget-alerts budget="5000" spent="2100" forecast="5400" .alerts=${[{ id: "a1", at: 0.8, channel: "email", recipients: ["finance@…"] }]}></tc-budget-alerts>
  */
@@ -343,13 +343,7 @@ export class TcBudgetAlerts extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="bal"] {
-  position: relative; display: block; box-sizing: border-box; width: 100%;
-  padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray);
-  container-type: inline-size; font-family: var(--tc-font-sans); font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-secondary); text-align: left; -webkit-font-smoothing: antialiased;
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="bal"] {
+[data-ui="bal"] {
   position: relative; display: block; box-sizing: border-box; width: 100%; overflow: hidden;
   border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow);
   container-type: inline-size; font-family: var(--tc-font-sans); font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-normal);
@@ -360,7 +354,6 @@ export class TcBudgetAlerts extends TcElement {
 :where([data-ui="bal"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
 [data-ui="bal"] button:focus-visible, [data-ui="bal"] select:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 [data-ui="bal"] ul, [data-ui="bal"] p { margin: 0; padding: 0; list-style: none; }
-:where([data-look="standard"], [data-look="standard"] *).ui-bal__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-bal__summary { display: grid; justify-items: end; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); font-variant-numeric: tabular-nums; }
 .ui-bal__summary-num { font-size: var(--tc-font-size-lg); font-weight: var(--tc-font-weight-strong); color: var(--tc-text-primary); }
 .ui-bal__summary-forecast { font-size: var(--tc-font-size-xs); color: var(--tc-text-muted); }

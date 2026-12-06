@@ -9,7 +9,7 @@
 World map with one highlighted continent and a pastel band along its coastline, switchable between all six
 
 - **Element:** `<tc-world-map>`
-- **Size:** 19.2 KB gzip · 56.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 18.9 KB gzip · 55.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -172,18 +172,18 @@ export class WorldMapExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-world-map-travel` | `14s` | both |
-| `--tc-world-map-loops` | `2` | both |
-| `--tc-world-map-chevron` | `light-dark(#737373, #8f8f8f)` | both |
-| `--tc-world-map-menu-shadow` | `light-dark(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.4))` | both |
-| `--tc-world-map-menu-shadow-near` | `light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.35))` | both |
-| `--tc-world-map-drop` | `light-dark(rgba(31, 33, 40, 0.1), rgba(0, 0, 0, 0.45))` | both |
-| `--tc-world-map-land` | `light-dark(#e8e8e8, #2a2a2d)` | both |
-| `--tc-world-map-focus` | `light-dark(#ffffff, #46464c)` | both |
-| `--tc-world-map-focus-edge` | `light-dark(#e2e2e2, rgba(255, 255, 255, 0.12))` | both |
-| `--tc-world-map-s` | `1` | not set – this fallback applies |
+| Custom property | Value |
+| --- | --- |
+| `--tc-world-map-travel` | `14s` |
+| `--tc-world-map-loops` | `2` |
+| `--tc-world-map-chevron` | `light-dark(#737373, #8f8f8f)` |
+| `--tc-world-map-menu-shadow` | `light-dark(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.4))` |
+| `--tc-world-map-menu-shadow-near` | `light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.35))` |
+| `--tc-world-map-drop` | `light-dark(rgba(31, 33, 40, 0.1), rgba(0, 0, 0, 0.45))` |
+| `--tc-world-map-land` | `light-dark(#e8e8e8, #2a2a2d)` |
+| `--tc-world-map-focus` | `light-dark(#ffffff, #46464c)` |
+| `--tc-world-map-focus-edge` | `light-dark(#e2e2e2, rgba(255, 255, 255, 0.12))` |
+| `--tc-world-map-s` | `1` – not set; this fallback applies |
 
 #### Design tokens it reads (38)
 
@@ -370,7 +370,7 @@ region: the new name reaches screen readers through the trigger when focus retur
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -438,7 +438,7 @@ region: the new name reaches screen readers through the trigger when focus retur
 | Typical update | **0.1 ms** | re-render with the same data |
 | First on the page | 7.3 ms | default properties; includes adding its CSS to the document |
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

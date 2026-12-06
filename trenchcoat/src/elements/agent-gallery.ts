@@ -9,7 +9,7 @@ import "./button";
  * <tc-agent-gallery> – a showcase: slim vertical panels side by side, each with the same soft gradient artwork in its
  * own colours. The panel in the middle is open and shows a product screen; pick a side panel (or use the arrows) and
  * it glides open in the middle while the current one folds into a slim panel at the side. The Lit port of
- * blocks/agent-gallery.tsx – one look for both looks, as the block had.
+ * blocks/agent-gallery.tsx – as the block had.
  * The list is laid out three times in a row and the track slides so the open panel sits in the middle: moving any
  * distance is one glide, and afterwards the position quietly jumps back into the middle copy.
  * Keyboard: ←/→ on the panels move one agent; each side panel is a button ("Show <agent>"); the arrow buttons below

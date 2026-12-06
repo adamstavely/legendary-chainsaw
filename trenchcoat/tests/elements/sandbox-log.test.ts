@@ -31,7 +31,7 @@ const STEPS: SandboxLogStep[] = [
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const on = (el: Element, name: string, fn: (e: CustomEvent<Record<string, any>>) => void) => el.addEventListener(name, fn as EventListener);
 const mount = (steps: SandboxLogStep[] = STEPS, extra: Partial<TcSandboxLog> = {}) =>
-  fixture<TcSandboxLog>(html`<tc-sandbox-log look=${extra.look ?? "standard"} .steps=${steps} .open=${extra.open} .maxHeight=${extra.maxHeight ?? 320}></tc-sandbox-log>`);
+  fixture<TcSandboxLog>(html`<tc-sandbox-log look=${extra.look ?? "clean"} .steps=${steps} .open=${extra.open} .maxHeight=${extra.maxHeight ?? 320}></tc-sandbox-log>`);
 const toggles = (el: Element) => [...el.querySelectorAll<HTMLButtonElement>(".ui-sbl__toggle")];
 const lineTexts = (el: Element, id: string) => [...el.querySelectorAll(`.ui-sbl__lines[data-step="${id}"] .ui-sbl__txt`)].map((t) => t.textContent);
 const input = (el: Element) => el.querySelector<HTMLInputElement>(".ui-sbl__input")!;
@@ -47,21 +47,18 @@ const finishAnimations = () => {
 };
 
 describe("tc-sandbox-log", () => {
-  test("the host is the root and a region named by the heading, in either look", async () => {
+  test("the host is the root and a region named by the heading", async () => {
     const el = await mount();
     expect(el.dataset.ui).toBe("sbl");
-    expect(el.dataset.look).toBe("standard");
+    expect(el.dataset.look).toBe("clean");
     expect(el.getAttribute("role")).toBe("region");
     expect(el.getAttribute("aria-label")).toBe("Sandbox");
-    expect(el.querySelector(".ui-sbl__card")).toBeTruthy();
     el.heading = "Build machine";
     el.environment = "ubuntu-24.04";
-    el.look = "clean";
     await settle();
-    expect(el.dataset.look).toBe("clean");
     expect(el.getAttribute("aria-label")).toBe("Build machine");
     expect(el.querySelector(".ui-sbl__env")!.textContent).toBe("ubuntu-24.04");
-    // Clean is one card: no inner card
+    // One card: no inner card
     expect(el.querySelector(".ui-sbl__card")).toBeNull();
   });
 
@@ -421,7 +418,7 @@ describe("tc-sandbox-log", () => {
   });
 
   for (const theme of ["light", "dark"] as const)
-    test(`axe: no violations in either look (${theme}), with a search open`, async () => {
+    test(`axe: no violations (${theme}), with a search open`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme}>
         <tc-sandbox-log .steps=${STEPS} query="e"></tc-sandbox-log>
         <tc-sandbox-log look="clean" heading="Clean" environment="node 22" .steps=${STEPS} query="e"></tc-sandbox-log>

@@ -76,14 +76,6 @@
      "default": "false",
      "description": "Makes the orb a button (a native one inside) that fires tc-press",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -100,17 +92,11 @@
    "cssProperties": [
     {
      "name": "--tc-voice-orb-accent",
-     "value": "light-dark(#2f6bff, #6f9bff)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#2f6bff, #6f9bff)"
     },
     {
      "name": "--tc-voice-orb-blink",
-     "value": "1.2s",
-     "looks": [
-      "both"
-     ]
+     "value": "1.2s"
     }
    ],
    "tokens": [
@@ -409,7 +395,7 @@
   "windowed": false
  },
  "size": {
-  "min": 27487,
-  "gzip": 10466
+  "min": 26098,
+  "gzip": 10128
  }
 }

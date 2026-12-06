@@ -39,7 +39,7 @@ import { PopoverController } from "./internal/popover";
  *
  * Keyboard. The pill is a button; Enter or Space opens the panel and focus goes to the first task. ↑ ↓ Home End move
  * between tasks (one tab stop); Tab reaches the focused task's action. Escape closes the panel back to the pill.
- * Standard: a filled pill and filled rings; Clean: a hairline pill, thinner rings. The panel uses the menu surface.
+ * A hairline pill, thinner rings. The panel uses the menu surface.
  */
 
 export type RunningTaskStatus = "running" | "paused" | "needs-you" | "done" | "failed";
@@ -542,10 +542,8 @@ export class TcRunningNow extends TcElement {
   white-space: nowrap;
   transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard);
 }
-:where([data-look="standard"], [data-look="standard"] *) .ui-rnw__pill { background: var(--tc-fill-default); }
-:where([data-look="standard"], [data-look="standard"] *) .ui-rnw__pill:hover, :where([data-look="standard"], [data-look="standard"] *) .ui-rnw__pill[aria-expanded="true"] { background: var(--tc-fill-hover); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-rnw__pill { background: var(--tc-surface-raised); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); font-weight: var(--tc-font-weight-regular); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-rnw__pill:hover, :where([data-look="clean"], [data-look="clean"] *) .ui-rnw__pill[aria-expanded="true"] { box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-strong); color: var(--tc-text-primary); }
+.ui-rnw__pill { background: var(--tc-surface-raised); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); font-weight: var(--tc-font-weight-regular); }
+.ui-rnw__pill:hover, .ui-rnw__pill[aria-expanded="true"] { box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-strong); color: var(--tc-text-primary); }
 .ui-rnw__text { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); font-variant-numeric: tabular-nums; }
 .ui-rnw__need { color: var(--tc-status-warning-fg); }
 .ui-rnw__dot { color: var(--tc-text-muted); }
@@ -554,10 +552,9 @@ export class TcRunningNow extends TcElement {
 /* ---- Rings ---- */
 .ui-rnw__ring { display: inline-grid; flex: none; place-items: center; width: var(--tc-rnw-ring); height: var(--tc-rnw-ring); transform: rotate(-90deg); overflow: visible; }
 .ui-rnw__track, .ui-rnw__arc { fill: none; stroke-width: 3; }
-:where([data-look="clean"], [data-look="clean"] *) :is(.ui-rnw__track, .ui-rnw__arc) { stroke-width: 2.25; }
+:is(.ui-rnw__track, .ui-rnw__arc) { stroke-width: 2.25; }
 .ui-rnw__track { stroke: var(--tc-meter-track); }
 .ui-rnw__arc { stroke: var(--tc-meter-fill); stroke-linecap: round; stroke-dasharray: 100; transition: stroke-dashoffset var(--tc-duration-slowest) var(--tc-ease-move); }
-:where([data-look="standard"], [data-look="standard"] *) .ui-rnw__arc { stroke: var(--tc-surface-inverse); }
 .ui-rnw__pill[data-state="attention"] .ui-rnw__arc, .ui-rnw__row[data-status="needs-you"] .ui-rnw__arc { stroke: var(--tc-status-warning-solid); }
 .ui-rnw__ring[data-spin] { animation: ui-rnw-spin var(--tc-duration-shimmer) linear infinite; }
 [data-offscreen] .ui-rnw__ring[data-spin] { animation-play-state: paused; }
@@ -602,7 +599,7 @@ export class TcRunningNow extends TcElement {
 .ui-rnw__row .ui-rnw__ring { --tc-rnw-ring: 20px; }
 .ui-rnw__main { display: grid; min-width: 0; }
 .ui-rnw__name { overflow: hidden; font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-snug); white-space: nowrap; text-overflow: ellipsis; }
-:where([data-look="clean"], [data-look="clean"] *) .ui-rnw__name { font-weight: var(--tc-font-weight-regular); }
+.ui-rnw__name { font-weight: var(--tc-font-weight-regular); }
 .ui-rnw__meta { overflow: hidden; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); color: var(--tc-text-secondary); white-space: nowrap; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
 .ui-rnw__row[data-status="failed"] .ui-rnw__meta { color: var(--tc-status-danger-fg); }
 .ui-rnw__act {

@@ -9,7 +9,7 @@
 Pick one or many from a searchable, grouped list – chips with avatars, highlighted matches, create-on-the-fly and full keyboard support
 
 - **Element:** `<tc-combobox>`
-- **Size:** 15.3 KB gzip · 53.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.3 KB gzip · 46.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -57,11 +57,10 @@ resets with the form.
 5. **Toggle** `.ui-cbx__toggle` – opens and closes the list
 6. **List** `.ui-cbx__pop` – the grouped options, the typed text marked in each
 
-## Looks
+## Appearance
 
-Standard sets the field in the gray tray and lets it grow line by line as chips are added. Clean is a white field
-with a hairline shadow that stays one line high; chips that don't fit fold into a “+N” count. Both open the same
-list, glide to their new height, and use the same keys.
+A white field with a hairline shadow that stays one line high; chips that don't fit fold into a “+N” count. It opens a
+list and glides to its new height.
 
 ## Usage
 
@@ -182,14 +181,13 @@ export class ComboboxExample {
 | `creatable` | `creatable` | `boolean` | `false` | Offer "Create “…”" when nothing matches the typed text exactly |
 | `createOption` | – | `((text: string) => ComboboxOption \| void \| Promise<ComboboxOption \| void>) \| undefined` | `undefined` | Turns typed text into an option – defaults to { value: text, label: text }. May return a promise: the create row shows that it's working, and a rejection shows an error there so it can be tried again |
 | `createLabel` | – | `(text: string) => string` | – | Text of the create row |
-| `maxVisibleTags` | `max-visible-tags` | `number \| undefined` | `undefined` | Show at most this many chips, the rest as "+3" (Clean always stays one line) |
+| `maxVisibleTags` | `max-visible-tags` | `number \| undefined` | `undefined` | Show at most this many chips, the rest as "+3" (it always stays one line) |
 | `label` | `label` | `string` | `""` | Visible label above the field (or use a page &lt;label for>) |
 | `emptyText` | `empty-text` | `string` | `"No results"` | Shown when nothing matches |
 | `name` | `name` | `string` | `""` | Submitted with the form: one entry per picked value |
 | `disabled` | `disabled` | `boolean` | `false` | Can't be changed or focused; also disabled inside a disabled &lt;fieldset> |
 | `required` | `required` | `boolean` | `false` | At least one value must be picked before the form submits |
 | `invalid` | `invalid` | `boolean` | `false` | Shows the field as invalid (red edge, aria-invalid on the input) |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -208,14 +206,14 @@ export class ComboboxExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-combobox-chip-initial-size` | `7px` | both, clean |
-| `--tc-combobox-chip-border-armed` | `light-dark(rgba(0, 0, 0, 0.27), rgba(255, 255, 255, 0.3))` | standard, clean |
+| Custom property | Value |
+| --- | --- |
+| `--tc-combobox-chip-initial-size` | `7px` |
+| `--tc-combobox-chip-border-armed` | `light-dark(rgba(0, 0, 0, 0.27), rgba(255, 255, 255, 0.3))` |
 
-#### Design tokens it reads (89)
+#### Design tokens it reads (83)
 
-`--tc-accent-highlight`, `--tc-action-ghost-bg-hover`, `--tc-avatar-font-size`, `--tc-avatar-font-weight`, `--tc-avatar-md`, `--tc-avatar-sm`, `--tc-border-default`, `--tc-border-strong`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-moderate`, `--tc-duration-quick`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-ease-decelerate`, `--tc-ease-move`, `--tc-ease-spring`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-font-size`, `--tc-field-h`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-field-shadow-invalid`, `--tc-fill-default`, `--tc-fill-strong`, `--tc-focus-ring`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xl`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-icon-muted`, `--tc-kbd-bg`, `--tc-kbd-fg`, `--tc-kbd-font-size`, `--tc-kbd-font-weight`, `--tc-kbd-h`, `--tc-kbd-px`, `--tc-kbd-radius`, `--tc-kbd-shadow`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-menu-bg`, `--tc-menu-item-font-size`, `--tc-menu-item-h`, `--tc-menu-item-hover`, `--tc-menu-item-px`, `--tc-menu-item-radius`, `--tc-menu-item-selected-fg`, `--tc-menu-padding`, `--tc-menu-radius`, `--tc-menu-shadow`, `--tc-radius-2xs`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-10`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tracking-normal`, `--tc-tray-inset`, `--tc-tray-radius`, `--tc-z-dropdown`
+`--tc-accent-highlight`, `--tc-action-ghost-bg-hover`, `--tc-avatar-font-size`, `--tc-avatar-font-weight`, `--tc-avatar-sm`, `--tc-border-default`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-moderate`, `--tc-duration-quick`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-ease-decelerate`, `--tc-ease-move`, `--tc-ease-spring`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-font-size`, `--tc-field-h`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-field-shadow-invalid`, `--tc-fill-default`, `--tc-fill-strong`, `--tc-focus-ring`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xl`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-icon-muted`, `--tc-kbd-bg`, `--tc-kbd-fg`, `--tc-kbd-font-size`, `--tc-kbd-font-weight`, `--tc-kbd-h`, `--tc-kbd-px`, `--tc-kbd-radius`, `--tc-kbd-shadow`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-menu-bg`, `--tc-menu-item-font-size`, `--tc-menu-item-h`, `--tc-menu-item-hover`, `--tc-menu-item-px`, `--tc-menu-item-radius`, `--tc-menu-item-selected-fg`, `--tc-menu-padding`, `--tc-menu-radius`, `--tc-menu-shadow`, `--tc-radius-2xs`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-10`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tracking-normal`, `--tc-z-dropdown`
 
 ## Frameworks
 
@@ -465,7 +463,7 @@ selected”), and the first Backspace says which chip it marked (“Bug – pres
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -541,7 +539,7 @@ selected”), and the first Backspace says which chip it marked (“Bug – pres
 
 What it renders doesn't grow with options (tested to 1,000 items).
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (clean), 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 
@@ -575,7 +573,7 @@ What it renders doesn't grow with options (tested to 1,000 items).
 
 - Don't use it for fewer than about six options – a visible choice is faster.
 - Don't put actions (“Delete project”) in the list next to values.
-- Don't hide which options are picked: keep the chips visible, or use Clean's “+N” for the overflow.
+- Don't hide which options are picked: keep the chips visible, or use the “+N” for the overflow.
 
 ## Related
 

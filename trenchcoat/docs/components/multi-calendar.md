@@ -9,7 +9,7 @@
 A calendar of calendars: many people's Google, Outlook, Exchange and iCal calendars in one Day, Week, Month, Agenda or People view, with show/hide per calendar, conflicts across a person's calendars, and create, edit, drag-to-move and delete on writable ones
 
 - **Element:** `<tc-multi-calendar>`
-- **Size:** 27.9 KB gzip · 103.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 27.5 KB gzip · 101.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -66,11 +66,9 @@ two of their own calendars, both events are marked as a conflict, which no singl
 8. **Chip** `.ui-mcal__chip` – a one-line event: all-day events, Month and Agenda
 9. **Popover** `.ui-mcal__pop` – an event's details with Edit and Delete, or the editor
 
-## Looks
+## Appearance
 
-**Both looks.** The toolbar, sidebar and views are the same in Standard and Clean:
-- **Standard:** a white card on a gray tray, with the header on the tray above it.
-- **Clean:** one white card, with the header as its first row.
+**Layout.** One white card, with the header as its first row.
 
 **Calendar colours.** Calendars take the library's six chart colours in turn. A calendar's `color` (1–6) picks one.
 
@@ -235,7 +233,6 @@ export class MultiCalendarExample {
 | `readonly` | `readonly` | `boolean` | `false` | View only: no creating, editing, moving or deleting anywhere |
 | `now` | `now` | `number \| undefined` | `undefined` | The current time, epoch ms – for a fixed clock (tests, screenshots); by default the element keeps its own |
 | `labels` | – | `Partial<MultiCalendarLabels>` | `{}` | Any of the words it shows (see defaultMultiCalendarLabels) |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -253,19 +250,19 @@ export class MultiCalendarExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-mcal-hour` | `48px` | both |
-| `--tc-mcal-gutter` | `44px` | both |
-| `--tc-mcal-side` | `240px` | both |
-| `--tc-mcal-height` | `600px` | both |
-| `--tc-mcal-col-min` | `112px` | both |
-| `--tc-mcal-hairline` | `1px` | both |
-| `--tc-mcal-bg` | `var(--tc-surface-raised)` | standard, clean |
+| Custom property | Value |
+| --- | --- |
+| `--tc-mcal-hour` | `48px` |
+| `--tc-mcal-gutter` | `44px` |
+| `--tc-mcal-side` | `240px` |
+| `--tc-mcal-height` | `600px` |
+| `--tc-mcal-col-min` | `112px` |
+| `--tc-mcal-hairline` | `1px` |
+| `--tc-mcal-bg` | `var(--tc-surface-raised)` |
 
-#### Design tokens it reads (86)
+#### Design tokens it reads (82)
 
-`--tc-accent`, `--tc-accent-solid`, `--tc-accent-text`, `--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-border-default`, `--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-h-sm`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-field-shadow-invalid`, `--tc-fill-default`, `--tc-fill-hover`, `--tc-fill-strong`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xl`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-strong`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-mcal-colw`, `--tc-mcal-ink`, `--tc-menu-shadow`, `--tc-pill-radius`, `--tc-radius-full`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-seg-pad`, `--tc-seg-thumb-bg`, `--tc-seg-thumb-shadow`, `--tc-seg-track-bg`, `--tc-seg-track-radius`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-space-8`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-warning-bg`, `--tc-status-warning-border`, `--tc-status-warning-fg`, `--tc-surface-inverse`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-on-inverse`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tracking-caps`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent`, `--tc-accent-solid`, `--tc-accent-text`, `--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-border-default`, `--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-h-sm`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-field-shadow-invalid`, `--tc-fill-default`, `--tc-fill-hover`, `--tc-fill-strong`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xl`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-strong`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-mcal-colw`, `--tc-mcal-ink`, `--tc-menu-shadow`, `--tc-pill-radius`, `--tc-radius-full`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-seg-pad`, `--tc-seg-thumb-bg`, `--tc-seg-thumb-shadow`, `--tc-seg-track-bg`, `--tc-seg-track-radius`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-space-8`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-warning-bg`, `--tc-status-warning-border`, `--tc-status-warning-fg`, `--tc-surface-inverse`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-on-inverse`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tracking-caps`
 
 #### Functions
 
@@ -490,7 +487,7 @@ reason, such as "This calendar is read-only: Audit Summit (iCal feed)".
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -517,7 +514,7 @@ reason, such as "This calendar is read-only: Audit Summit (iCal feed)".
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit | Focus rings for keyboard users. |
 | aspect-ratio | 88 | 89 | 15 | 15 | itself | – |
 | inset | 87 | 66 | 14.1 | 14.1 | itself, internal/popover | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | itself, internal/popover | – |
 
 ### Progressive

@@ -1,7 +1,7 @@
 /*
  * <tc-score-summary> in real browsers: NPS and CSAT from counts or scores, bands rounded to 100, the change and the
  * sparkline, the target, the distribution as a toolbar with picking, empty data, controlled use, the wrapper, axe in
- * both looks and themes.
+ * both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -52,47 +52,45 @@ describe("tc-score-summary", () => {
     expect(summarizeScores("nps", [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 7]).value).toBe(88);
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: NPS – the score with its name, the count, the change, the target, the bands and a bar per score`, async () => {
-      const el = await fixture<TcScoreSummary>(html`<tc-score-summary
-        look=${look}
-        description="Riverside Library app · Q3"
-        .responses=${Q3}
-        .trend=${[{ label: "Q1", value: 18 }, { label: "Q2", value: 24 }]}
-        target="40"
-      ></tc-score-summary>`);
-      expect(el.dataset.ui).toBe("ssm");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector(".tc-head__title")!.textContent).toBe("Net Promoter Score");
-      expect(el.querySelector(".ui-ssm__card")!.getAttribute("aria-labelledby")).toBe(el.querySelector(".tc-head__title")!.id);
-      expect(text(el.querySelector(".ui-ssm__total"))).toBe("312 responses");
-      expect(text(el.querySelector(".ui-ssm__hero"))).toBe("NPS +38");
-      expect(text(el.querySelector(".ui-ssm__change"))).toBe("Up 14 points from Q2");
-      expect(el.querySelector(".ui-ssm__change")!.getAttribute("data-dir")).toBe("up");
-      expect(text(el.querySelector(".ui-ssm__spark .ui-ssm__sr"))).toBe("Trend: Q1 +18, Q2 +24, now +38");
-      expect(el.querySelector(".ui-ssm__spark svg")!.getAttribute("aria-hidden")).toBe("true");
-      expect(text(el.querySelector(".ui-ssm__target"))).toBe("Target +40 · 2 points below");
-      expect(keys(el)).toEqual(["Detractors 17% 52", "Passives 29% 90", "Promoters 54% 170"]);
-      const dist = el.querySelector(".ui-ssm__dist")!;
-      expect(dist.getAttribute("role")).toBe("toolbar");
-      expect(document.getElementById(dist.getAttribute("aria-labelledby")!)!.textContent).toBe("Answers by score");
-      expect(bars(el)).toHaveLength(11);
-      expect(text(bars(el)[9])).toBe("74 9: 74 responses, 24%");
-      expect(bars(el).map((b) => b.dataset.band)).toEqual([...Array(7).fill("detractor"), "passive", "passive", "promoter", "promoter"]);
-      expect(bars(el).filter((b) => b.tabIndex === 0)).toHaveLength(1);
-    });
+  test(`NPS – the score with its name, the count, the change, the target, the bands and a bar per score`, async () => {
+    const el = await fixture<TcScoreSummary>(html`<tc-score-summary
+      look=clean
+      description="Riverside Library app · Q3"
+      .responses=${Q3}
+      .trend=${[{ label: "Q1", value: 18 }, { label: "Q2", value: 24 }]}
+      target="40"
+    ></tc-score-summary>`);
+    expect(el.dataset.ui).toBe("ssm");
+    expect(el.dataset.look).toBe("clean");
+    expect(el.querySelector(".tc-head__title")!.textContent).toBe("Net Promoter Score");
+    expect(el.querySelector(".ui-ssm__card")!.getAttribute("aria-labelledby")).toBe(el.querySelector(".tc-head__title")!.id);
+    expect(text(el.querySelector(".ui-ssm__total"))).toBe("312 responses");
+    expect(text(el.querySelector(".ui-ssm__hero"))).toBe("NPS +38");
+    expect(text(el.querySelector(".ui-ssm__change"))).toBe("Up 14 points from Q2");
+    expect(el.querySelector(".ui-ssm__change")!.getAttribute("data-dir")).toBe("up");
+    expect(text(el.querySelector(".ui-ssm__spark .ui-ssm__sr"))).toBe("Trend: Q1 +18, Q2 +24, now +38");
+    expect(el.querySelector(".ui-ssm__spark svg")!.getAttribute("aria-hidden")).toBe("true");
+    expect(text(el.querySelector(".ui-ssm__target"))).toBe("Target +40 · 2 points below");
+    expect(keys(el)).toEqual(["Detractors 17% 52", "Passives 29% 90", "Promoters 54% 170"]);
+    const dist = el.querySelector(".ui-ssm__dist")!;
+    expect(dist.getAttribute("role")).toBe("toolbar");
+    expect(document.getElementById(dist.getAttribute("aria-labelledby")!)!.textContent).toBe("Answers by score");
+    expect(bars(el)).toHaveLength(11);
+    expect(text(bars(el)[9])).toBe("74 9: 74 responses, 24%");
+    expect(bars(el).map((b) => b.dataset.band)).toEqual([...Array(7).fill("detractor"), "passive", "passive", "promoter", "promoter"]);
+    expect(bars(el).filter((b) => b.tabIndex === 0)).toHaveLength(1);
+  });
 
-    test(`${look}: CSAT – the share of 4s and 5s, five bands by word, the change from previous`, async () => {
-      const el = await fixture<TcScoreSummary>(html`<tc-score-summary look=${look} kind="csat" .responses=${CSAT} previous="82" compared-to="last quarter"></tc-score-summary>`);
-      expect(el.querySelector(".tc-head__title")!.textContent).toBe("Customer satisfaction");
-      expect(text(el.querySelector(".ui-ssm__hero"))).toBe("CSAT 80%");
-      expect(text(el.querySelector(".ui-ssm__change"))).toBe("Down 2 points from last quarter");
-      expect(el.querySelector(".ui-ssm__spark")).toBeNull();
-      expect(el.querySelector(".ui-ssm__target")).toBeNull();
-      expect(keys(el).map((k) => k.split(" ").slice(0, -2).join(" "))).toEqual(["Very dissatisfied", "Dissatisfied", "Neutral", "Satisfied", "Very satisfied"]);
-      expect(bars(el).map((b) => b.dataset.score)).toEqual(["1", "2", "3", "4", "5"]);
-    });
-  }
+  test(`CSAT – the share of 4s and 5s, five bands by word, the change from previous`, async () => {
+    const el = await fixture<TcScoreSummary>(html`<tc-score-summary look=clean kind="csat" .responses=${CSAT} previous="82" compared-to="last quarter"></tc-score-summary>`);
+    expect(el.querySelector(".tc-head__title")!.textContent).toBe("Customer satisfaction");
+    expect(text(el.querySelector(".ui-ssm__hero"))).toBe("CSAT 80%");
+    expect(text(el.querySelector(".ui-ssm__change"))).toBe("Down 2 points from last quarter");
+    expect(el.querySelector(".ui-ssm__spark")).toBeNull();
+    expect(el.querySelector(".ui-ssm__target")).toBeNull();
+    expect(keys(el).map((k) => k.split(" ").slice(0, -2).join(" "))).toEqual(["Very dissatisfied", "Dissatisfied", "Neutral", "Satisfied", "Very satisfied"]);
+    expect(bars(el).map((b) => b.dataset.score)).toEqual(["1", "2", "3", "4", "5"]);
+  });
 
   test("a list of scores; one response; negative NPS; no change; target met", async () => {
     const el = await fixture<TcScoreSummary>(html`<tc-score-summary .scores=${[2]} previous="-100" target="-100"></tc-score-summary>`);

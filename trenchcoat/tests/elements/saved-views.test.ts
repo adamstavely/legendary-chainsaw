@@ -1,7 +1,7 @@
 /*
  * <tc-saved-views> in real browsers: the tablist and its names, one tab stop and the arrow keys, opening a view, View
  * options (rename in place, duplicate, share, set as default, delete with a confirmation), the Edited bar (save,
- * reset, save as new), + New view, the More views menu at a narrow width, the React wrapper and axe in both looks and
+ * reset, save as new), + New view, the More views menu at a narrow width, the React wrapper and axe and
  * both themes.
  */
 import { html } from "lit";
@@ -28,7 +28,7 @@ const tabs = (el: Element) => [...el.querySelectorAll<HTMLButtonElement>('[role=
 const key = (el: Element, k: string, init: KeyboardEventInit = {}) => el.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true, ...init }));
 const make = (attrs: { look?: string; dirty?: boolean; width?: number } = {}) =>
   fixture<HTMLElement>(
-    html`<div style=${`width: ${attrs.width ?? 760}px`}><tc-saved-views look=${attrs.look ?? "standard"} active="mine" controls="case-list" ?dirty=${attrs.dirty} .views=${VIEWS}></tc-saved-views></div>`,
+    html`<div style=${`width: ${attrs.width ?? 760}px`}><tc-saved-views look=${attrs.look ?? "clean"} active="mine" controls="case-list" ?dirty=${attrs.dirty} .views=${VIEWS}></tc-saved-views></div>`,
   ).then((w) => w.querySelector<TcSavedViews>("tc-saved-views")!);
 /** Collects the details of an event */
 const listen = <T>(el: Element, name: string, prevent = false) => {
@@ -46,27 +46,25 @@ const openOptions = async (el: TcSavedViews) => {
 };
 
 describe("tc-saved-views", () => {
-  for (const look of ["standard", "clean"]) {
-    test(`renders in ${look}: a named tablist, each tab read with its count and marks, one tab stop`, async () => {
-      const el = await make({ look });
-      expect(el.dataset.ui).toBe("svw");
-      expect(el.dataset.look).toBe(look);
-      const list = el.querySelector('[role="tablist"]')!;
-      expect(list.getAttribute("aria-label")).toBe("Saved views");
-      const t = tabs(el);
-      expect(t.map((b) => text(b))).toEqual([
-        "My open cases 14 , 14, default view",
-        "High risk this week 6 , 6, shared with the team",
-        "Waiting on customer 9 , 9, by Tomas Lind, shared with the team",
-        "All cases 212 , 212",
-      ]);
-      expect(t.map((b) => b.tabIndex)).toEqual([0, -1, -1, -1]);
-      expect(t[0].getAttribute("aria-selected")).toBe("true");
-      expect(t[0].getAttribute("aria-controls")).toBe("case-list");
-      expect(el.querySelector(".ui-svw__options .tc-sr-only")!.textContent).toBe("Options for My open cases");
-      expect(el.querySelector(".ui-svw__dirty")).toBeNull();
-    });
-  }
+  test(`renders in: a named tablist, each tab read with its count and marks, one tab stop`, async () => {
+    const el = await make({ look: "clean" });
+    expect(el.dataset.ui).toBe("svw");
+    expect(el.dataset.look).toBe("clean");
+    const list = el.querySelector('[role="tablist"]')!;
+    expect(list.getAttribute("aria-label")).toBe("Saved views");
+    const t = tabs(el);
+    expect(t.map((b) => text(b))).toEqual([
+      "My open cases 14 , 14, default view",
+      "High risk this week 6 , 6, shared with the team",
+      "Waiting on customer 9 , 9, by Tomas Lind, shared with the team",
+      "All cases 212 , 212",
+    ]);
+    expect(t.map((b) => b.tabIndex)).toEqual([0, -1, -1, -1]);
+    expect(t[0].getAttribute("aria-selected")).toBe("true");
+    expect(t[0].getAttribute("aria-controls")).toBe("case-list");
+    expect(el.querySelector(".ui-svw__options .tc-sr-only")!.textContent).toBe("Options for My open cases");
+    expect(el.querySelector(".ui-svw__dirty")).toBeNull();
+  });
 
   test("arrows move the tab stop, Home and End go to the ends, Enter opens; a prevented change keeps the view", async () => {
     const el = await make();
@@ -329,23 +327,21 @@ describe("React", () => {
 });
 
 describe("accessibility", () => {
-  for (const look of ["standard", "clean"]) {
-    for (const scheme of ["light", "dark"]) {
-      test(`no axe violations, ${look} ${scheme}, edited and with the menu open`, async () => {
-        const wrap = await fixture<HTMLElement>(
-          html`<div data-look=${look} style=${`width: 760px; color-scheme: ${scheme}; background: Canvas; color: CanvasText`}>
-            <tc-saved-views look=${look} active="mine" dirty .views=${VIEWS}></tc-saved-views>
-          </div>`,
-        );
-        const el = wrap.querySelector<TcSavedViews>("tc-saved-views")!;
-        await finish(wrap);
-        let { violations } = await axe.run(wrap);
-        expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
-        await openOptions(el);
-        await finish(wrap);
-        ({ violations } = await axe.run(wrap));
-        expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
-      });
-    }
+  for (const scheme of ["light", "dark"]) {
+    test(`no axe violations, ${scheme}, edited and with the menu open`, async () => {
+      const wrap = await fixture<HTMLElement>(
+        html`<div data-look=clean style=${`width: 760px; color-scheme: ${scheme}; background: Canvas; color: CanvasText`}>
+          <tc-saved-views look=clean active="mine" dirty .views=${VIEWS}></tc-saved-views>
+        </div>`,
+      );
+      const el = wrap.querySelector<TcSavedViews>("tc-saved-views")!;
+      await finish(wrap);
+      let { violations } = await axe.run(wrap);
+      expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
+      await openOptions(el);
+      await finish(wrap);
+      ({ violations } = await axe.run(wrap));
+      expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
+    });
   }
 });

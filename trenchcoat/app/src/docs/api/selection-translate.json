@@ -52,14 +52,6 @@
      "default": "\"Text\"",
      "description": "The text's accessible name",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -101,10 +93,7 @@
    "cssProperties": [
     {
      "name": "--tc-selection-translate-card-w",
-     "value": "340px",
-     "looks": [
-      "both"
-     ]
+     "value": "340px"
     }
    ],
    "tokens": [
@@ -113,13 +102,6 @@
     "--tc-accent-text",
     "--tc-action-ghost-bg-hover",
     "--tc-action-ghost-fg",
-    "--tc-action-primary-bg",
-    "--tc-action-primary-bg-hover",
-    "--tc-action-primary-fg",
-    "--tc-action-primary-shadow",
-    "--tc-action-secondary-bg",
-    "--tc-action-secondary-fg",
-    "--tc-action-secondary-shadow",
     "--tc-caption-font-size",
     "--tc-caption-font-weight",
     "--tc-caption-line-height",
@@ -572,7 +554,7 @@
   "windowed": false
  },
  "size": {
-  "min": 54451,
-  "gzip": 17253
+  "min": 52066,
+  "gzip": 16830
  }
 }

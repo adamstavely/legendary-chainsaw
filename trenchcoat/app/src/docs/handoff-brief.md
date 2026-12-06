@@ -45,13 +45,12 @@ Priya to accept” – with Cancel handoff.
 7. **Takes over** `.ui-hob__takes` – what the receiver of a run takes over
 8. **Receiver and choices** `.ui-hob__form` – Hand to, whether the run pauses until they accept, and a note
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray, the state and sections on a white card, and the Accept row back on the
-tray. Clean is one white card with the Accept row as its last row under a hairline. Both colour the state – red
-when blocked, green once accepted – and number each section, turning the number into a check when it's
-acknowledged. A run sits in a well, its status a dot and a word – green and pulsing while running, amber while it
-waits for input – and the waiting line after Hand off is quiet, with a turning mark.
+One white card with the Accept row as its last row under a hairline. The state is coloured – red when blocked, green
+once accepted – and each section is numbered, the number turning into a check when it's acknowledged. A run sits in a
+well, its status a dot and a word – green and pulsing while running, amber while it waits for input – and the waiting
+line after Hand off is quiet, with a turning mark.
 
 ## Keyboard
 

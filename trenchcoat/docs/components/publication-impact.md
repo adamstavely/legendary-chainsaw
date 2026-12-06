@@ -9,7 +9,7 @@
 One paper's impact on one card – venue, topic, grade and authors, downloads, views, citations and attention with a reads sparkline, mentions, who is reading, and peer, reader and sponsor feedback with a sentiment each
 
 - **Element:** `<tc-publication-impact>`
-- **Size:** 12.4 KB gzip · 45.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.9 KB gzip · 42.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -56,10 +56,9 @@ Peer / Reader / Sponsor and summed up as “2 positive · 1 mixed”.
 5. **Filter** `.ui-pubi__filter` – All / Peer / Reader / Sponsor
 6. **Quote** `.ui-pubi__quote` – kind, who and where, sentiment, the quote and its date
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray. Clean is one white card. Sections are divided by hairlines in both. The
-sparkline uses `--tc-pubi-ink` (by default `--tc-chart-1`).
+One white card. Sections are divided by hairlines. The sparkline uses `--tc-pubi-ink` (by default `--tc-chart-1`).
 
 ## Usage
 
@@ -193,7 +192,6 @@ export class PublicationImpactExample {
 | `kindLabels` | – | `Partial<Record<PublicationFeedbackKind, string>>` | `{}` | The feedback kinds' names, merged over the defaults (Peer, Reader, Sponsor) |
 | `sentimentLabels` | – | `Partial<Record<PublicationSentiment, string>>` | `{}` | The sentiments' names, merged over the defaults (Positive, Mixed, Negative) |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for dates and numbers, e.g. "en-GB"; by default the browser's |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -205,13 +203,13 @@ export class PublicationImpactExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-pubi-ink` | `var(--tc-chart-1)` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-pubi-ink` | `var(--tc-chart-1)` |
 
-#### Design tokens it reads (87)
+#### Design tokens it reads (83)
 
-`--tc-accent-subtle`, `--tc-accent-text`, `--tc-avatar-font-size`, `--tc-avatar-font-weight`, `--tc-avatar-sm`, `--tc-border-default`, `--tc-border-strong`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-chart-1`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-moderate`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-eyebrow-color`, `--tc-eyebrow-font-size`, `--tc-eyebrow-font-weight`, `--tc-eyebrow-line-height`, `--tc-eyebrow-tracking`, `--tc-eyebrow-transform`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-2xl`, `--tc-font-size-3xl`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xl`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-display`, `--tc-line-height-display-sm`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-pubi-bg`, `--tc-pubi-fg`, `--tc-radius-full`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-seg-pad`, `--tc-seg-thumb-bg`, `--tc-seg-thumb-shadow`, `--tc-seg-track-bg`, `--tc-seg-track-radius`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-info-bg`, `--tc-status-info-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tracking-tight`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent-subtle`, `--tc-accent-text`, `--tc-avatar-font-size`, `--tc-avatar-font-weight`, `--tc-avatar-sm`, `--tc-border-default`, `--tc-border-strong`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-chart-1`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-moderate`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-eyebrow-color`, `--tc-eyebrow-font-size`, `--tc-eyebrow-font-weight`, `--tc-eyebrow-line-height`, `--tc-eyebrow-tracking`, `--tc-eyebrow-transform`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-2xl`, `--tc-font-size-3xl`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xl`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-display`, `--tc-line-height-display-sm`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-pubi-bg`, `--tc-pubi-fg`, `--tc-radius-full`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-seg-pad`, `--tc-seg-thumb-bg`, `--tc-seg-thumb-shadow`, `--tc-seg-track-bg`, `--tc-seg-track-radius`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-info-bg`, `--tc-status-info-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tracking-tight`
 
 #### Functions
 
@@ -409,7 +407,7 @@ reads its kind, who and where, its sentiment in words, the quote and its date.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -433,7 +431,7 @@ reads its kind, who and where, its sentiment in words, the quote and its date.
 | color-mix() | 111 | 113 | 16.2 | 16.2 | itself, tokens.css | Tints and washes mixed from the tokens. |
 | Container size queries | 105 | 110 | 16 | 16 | itself, audience-mix | Components adapt to the width they're given, not the window's. |
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, audience-mix, internal/kit | Focus rings for keyboard users. |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, audience-mix, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 
 ### Progressive
 

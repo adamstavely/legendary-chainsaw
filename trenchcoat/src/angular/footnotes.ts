@@ -31,7 +31,6 @@ export class Footnotes {
   @Input() set numbered(v: TcFootnotes["numbered"] | "" | "true" | "false") {
     this.#el.numbered = typeof v === "string" ? v !== "false" : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcFootnotes["look"]) {
     this.#el.look = v;
   }

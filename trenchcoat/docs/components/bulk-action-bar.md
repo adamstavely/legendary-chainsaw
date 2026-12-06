@@ -9,7 +9,7 @@
 What can be done to everything selected – how many, the page's actions, Select all and Clear, a question before danger, and Undo for a few seconds afterwards
 
 - **Element:** `<tc-bulk-action-bar>`
-- **Size:** 6.6 KB gzip · 19.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 6.1 KB gzip · 17.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -50,9 +50,9 @@ What can be done to everything selected. It appears when `count` is above zero, 
 5. **Question** `.ui-bab__question` – asked before a danger action with `confirm`
 6. **Undo** `.ui-bab__undo` – on offer after an action, with `.ui-bab__left` for the time left
 
-## Looks
+## Appearance
 
-The same in Standard and Clean, drawn from the shared button tokens. `sticky` keeps it at the bottom of the scrolling area.
+Drawn from the shared button tokens. `sticky` keeps it at the bottom of the scrolling area.
 
 ## Usage
 
@@ -161,7 +161,6 @@ export class BulkActionBarExample {
 | `undoSeconds` | `undo-seconds` | `number` | `8` | How long Undo stays, in seconds |
 | `sticky` | `sticky` | `boolean` | `false` | Stay at the bottom of the scrolling area |
 | `labels` | – | `Partial<BulkActionBarLabels>` | `{}` | Rename any of the words |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -172,9 +171,9 @@ export class BulkActionBarExample {
 | `tc-clear` | – | No | Clear was pressed (detail: null) |
 | `tc-undo` | – | Yes | Undo was pressed ({ action }: BulkUndoDetail); cancelable – prevented, Undo stays on offer |
 
-#### Design tokens it reads (25)
+#### Design tokens it reads (24)
 
-`--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-weight`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-fill-hover`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-line-height-tight`, `--tc-space-1`, `--tc-space-2`, `--tc-space-3`, `--tc-status-danger-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-text-primary`, `--tc-text-secondary`
+`--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-weight`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-fill-hover`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-line-height-tight`, `--tc-space-1`, `--tc-space-2`, `--tc-space-3`, `--tc-status-danger-fg`, `--tc-surface-raised`, `--tc-text-primary`, `--tc-text-secondary`
 
 ## Frameworks
 
@@ -255,7 +254,7 @@ It's a `toolbar` with a name. `role="status"` announces the count as it changes,
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -279,7 +278,7 @@ It's a `toolbar` with a name. `role="status"` announces the count as it changes,
 | color-mix() | 111 | 113 | 16.2 | 16.2 | tokens.css | Tints and washes mixed from the tokens. |
 | Container size queries | 105 | 110 | 16 | 16 | itself | Components adapt to the width they're given, not the window's. |
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit | Focus rings for keyboard users. |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | IntersectionObserver | 51 (Edge 15) | 55 | 12.1 | 12.2 | internal/controllers | – |
 
 ### Progressive

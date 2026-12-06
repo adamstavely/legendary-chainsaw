@@ -62,7 +62,6 @@ export class AgentPlan {
   @Input() set collapsed(v: TcAgentPlan["collapsed"] | "" | "true" | "false") {
     this.#el.collapsed = typeof v === "string" ? v !== "false" : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcAgentPlan["look"]) {
     this.#el.look = v;
   }

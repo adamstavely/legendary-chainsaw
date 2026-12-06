@@ -1,7 +1,7 @@
 /*
  * <tc-digest> in real browsers: the default sections from matters / actions / changes / ignore, the page's own
  * sections, the reading-time estimate, checkable actions with a cancelable tc-done-change, source chips with a
- * cancelable tc-cite-open, the summarising shimmer and its announcement, the React wrapper and axe in both looks and
+ * cancelable tc-cite-open, the summarising shimmer and its announcement, the React wrapper and axe and
  * both themes.
  */
 import { html } from "lit";
@@ -22,34 +22,32 @@ const ACTIONS: DigestItem[] = [{ id: "deck", text: "Send the revised deck by Thu
 const CHANGES: DigestItem[] = ["1 new deadline", "1 corrected number"];
 const IGNORE: DigestItem[] = ["Repeated background section"];
 
-const make = (look: "standard" | "clean" = "standard") =>
+const make = (look: "clean" = "clean") =>
   fixture<TcDigest>(html`<tc-digest look=${look} description="A week of updates." .matters=${MATTERS} .actions=${ACTIONS} .changes=${CHANGES} .ignore=${IGNORE}></tc-digest>`);
 const text = (n: Element) => n.textContent!.replace(/\s+/g, " ").trim();
 const checks = (el: Element) => [...el.querySelectorAll<HTMLInputElement>(".ui-dig__check")];
 
 describe("tc-digest", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: four named sections, the actions as checkboxes, Safe to ignore quieter`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("dig");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector(".tc-head__title")!.textContent).toBe("One-minute digest");
-      const sections = [...el.querySelectorAll<HTMLElement>(".ui-dig__section")];
-      expect(sections.map((s) => document.getElementById(s.getAttribute("aria-labelledby")!)!.textContent)).toEqual(["What matters", "What you should do", "What changed", "Safe to ignore"]);
-      expect(sections.map((s) => s.hasAttribute("data-quiet"))).toEqual([false, false, false, true]);
-      expect(sections[0].querySelectorAll("li")).toHaveLength(3);
-      // Each action is a real checkbox with its text as the label
-      expect(checks(el)).toHaveLength(2);
-      expect(checks(el).map((c) => c.labels![0].textContent)).toEqual(["Send the revised deck by Thursday.", "Confirm the new budget number."]);
-      expect(checks(el).map((c) => c.dataset.id)).toEqual(["deck", "actions:1"]);
-      // Sources: a button without href, a link with one
-      const sources = [...el.querySelectorAll<HTMLElement>(".ui-dig__source")];
-      expect(sources.map((s) => [s.tagName, s.textContent])).toEqual([
-        ["BUTTON", "Kickoff notes"],
-        ["A", "Budget v4"],
-      ]);
-    });
-  }
+  test(`four named sections, the actions as checkboxes, Safe to ignore quieter`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("dig");
+    expect(el.dataset.look).toBe("clean");
+    expect(el.querySelector(".tc-head__title")!.textContent).toBe("One-minute digest");
+    const sections = [...el.querySelectorAll<HTMLElement>(".ui-dig__section")];
+    expect(sections.map((s) => document.getElementById(s.getAttribute("aria-labelledby")!)!.textContent)).toEqual(["What matters", "What you should do", "What changed", "Safe to ignore"]);
+    expect(sections.map((s) => s.hasAttribute("data-quiet"))).toEqual([false, false, false, true]);
+    expect(sections[0].querySelectorAll("li")).toHaveLength(3);
+    // Each action is a real checkbox with its text as the label
+    expect(checks(el)).toHaveLength(2);
+    expect(checks(el).map((c) => c.labels![0].textContent)).toEqual(["Send the revised deck by Thursday.", "Confirm the new budget number."]);
+    expect(checks(el).map((c) => c.dataset.id)).toEqual(["deck", "actions:1"]);
+    // Sources: a button without href, a link with one
+    const sources = [...el.querySelectorAll<HTMLElement>(".ui-dig__source")];
+    expect(sources.map((s) => [s.tagName, s.textContent])).toEqual([
+      ["BUTTON", "Kickoff notes"],
+      ["A", "Budget v4"],
+    ]);
+  });
 
   test("the estimate: from the words shown at wpm, with a glyph in minutes; overridable", async () => {
     const el = await make();

@@ -126,14 +126,6 @@
      "readonly": false
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -173,54 +165,31 @@
    "cssProperties": [
     {
      "name": "--tc-live-view-c",
-     "value": "var(--tc-accent)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-accent)"
     },
     {
      "name": "--tc-live-view-outline",
-     "value": "#ffffff",
-     "looks": [
-      "both"
-     ]
+     "value": "#ffffff"
     },
     {
      "name": "--tc-live-view-glide",
-     "value": "var(--tc-duration-slower)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-duration-slower)"
     },
     {
      "name": "--tc-live-view-blink",
-     "value": "1100ms",
-     "looks": [
-      "both"
-     ]
+     "value": "1100ms"
     },
     {
      "name": "--tc-live-view-wash",
-     "value": "light-dark(rgba(255, 255, 255, 0.45), rgba(0, 0, 0, 0.45))",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(rgba(255, 255, 255, 0.45), rgba(0, 0, 0, 0.45))"
     },
     {
      "name": "--tc-live-view-inset",
-     "value": "var(--tc-space-2)",
-     "looks": [
-      "both",
-      "clean"
-     ]
+     "value": "var(--tc-space-2)"
     },
     {
      "name": "--tc-live-view-screen-radius",
-     "value": "var(--tc-radius-sm)",
-     "looks": [
-      "both",
-      "clean"
-     ]
+     "value": "var(--tc-radius-sm)"
     }
    ],
    "tokens": [
@@ -714,7 +683,7 @@
   "windowed": false
  },
  "size": {
-  "min": 39768,
-  "gzip": 12539
+  "min": 37872,
+  "gzip": 12144
  }
 }

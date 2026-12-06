@@ -34,11 +34,10 @@ explained and ends.
 5. **Reason and end time** `.ui-frp__fields` – what a mode such as Deadline asks before it's applied
 6. **Footer** `.ui-frp__foot` – the mode in force with its end time and reason, or Keep and Apply while previewing
 
-## Looks
+## Appearance
 
-Standard sets the header on the gray tray above a white card, with the status and actions on the tray below; the
-switch is a gray track with a raised white pill. Clean is one white card with a shadow: the switch becomes separate
-chips, and the status and actions become the card's last row under a hairline.
+One white card with a shadow: the switch is a set of separate chips, and the status and actions are the card's last
+row under a hairline.
 
 ## Keyboard
 

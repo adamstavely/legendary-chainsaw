@@ -84,14 +84,6 @@
      "default": "false",
      "description": "Offer Pause on running tasks and Resume on paused ones",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -126,10 +118,7 @@
    "cssProperties": [
     {
      "name": "--tc-rnw-ring",
-     "value": "16px",
-     "looks": [
-      "both"
-     ]
+     "value": "16px"
     }
    ],
    "tokens": [
@@ -161,8 +150,6 @@
     "--tc-duration-slowest",
     "--tc-ease-move",
     "--tc-ease-standard",
-    "--tc-fill-default",
-    "--tc-fill-hover",
     "--tc-focus-outline",
     "--tc-focus-ring-offset",
     "--tc-focus-ring-width",
@@ -195,7 +182,6 @@
     "--tc-status-success-fg",
     "--tc-status-warning-fg",
     "--tc-status-warning-solid",
-    "--tc-surface-inverse",
     "--tc-surface-raised",
     "--tc-surface-well",
     "--tc-text-muted",
@@ -719,7 +705,7 @@
   "windowed": false
  },
  "size": {
-  "min": 46864,
-  "gzip": 14615
+  "min": 44766,
+  "gzip": 14211
  }
 }

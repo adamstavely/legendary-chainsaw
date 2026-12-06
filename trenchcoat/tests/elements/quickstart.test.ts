@@ -1,7 +1,7 @@
 /*
  * <tc-quickstart> in real browsers: the language tabs and their keyboard, the four steps, the masked key with Reveal,
  * Copy with the real key and its warning, the snippets per language, Run it with the response, the remembered
- * language, renamed labels, the React wrapper and axe in both looks and both themes.
+ * language, renamed labels, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -38,7 +38,7 @@ beforeEach(() => {
 });
 afterEach(cleanup);
 
-const make = (look: "standard" | "clean" = "standard") =>
+const make = (look: "clean" = "clean") =>
   fixture<TcQuickstart>(html`<tc-quickstart look=${look} base-url="https://records.example.org/" .endpoint=${ENDPOINT} api-key=${KEY} env-var="RECORDS_API_KEY"></tc-quickstart>`);
 const tabs = (el: Element) => [...el.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
 const code = (el: Element, step: string) => el.querySelector(`[data-step="${step}"] .ui-qks__pre`)!.textContent!;
@@ -69,31 +69,29 @@ describe("tc-quickstart", () => {
     expect(quickstartSnippet("go", "https://a.example", { method: "GET", path: "/v1/status" })).not.toContain('"strings"');
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: tabs with one tab stop, four numbered steps, and the key masked`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("qks");
-      expect(el.dataset.look).toBe(look);
-      expect(tabs(el).map((t) => t.textContent!.trim())).toEqual(["cURL", "Python", "TypeScript", "Go"]);
-      expect(tabs(el).filter((t) => t.tabIndex === 0)).toHaveLength(1);
-      expect(tabs(el)[0].getAttribute("aria-selected")).toBe("true");
-      const panel = el.querySelector('[role="tabpanel"]')!;
-      expect(panel.getAttribute("aria-labelledby")).toBe(tabs(el)[0].id);
-      expect(tabs(el)[0].getAttribute("aria-controls")).toBe(panel.id);
-      expect([...el.querySelectorAll(".ui-qks__step-title")].map((h) => h.textContent)).toEqual([
-        "Step 1: Install",
-        "Step 2: Set your key",
-        "Step 3: Send a request",
-        "Step 4: See the response",
-      ]);
-      expect(code(el, "install")).toBe("curl --version");
-      expect(code(el, "key")).toBe('export RECORDS_API_KEY="sk-test-••••••••0000"');
-      expect(code(el, "request")).toContain("$RECORDS_API_KEY");
-      expect(code(el, "request")).not.toContain(KEY);
-      expect(copyBtn(el, "key").textContent!.replace(/\s+/g, " ").trim()).toBe("Copy Set your key");
-      expect(el.querySelector(".ui-qks__response")!.textContent).toContain("Run the request to see its response here.");
-    });
-  }
+  test(`tabs with one tab stop, four numbered steps, and the key masked`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("qks");
+    expect(el.dataset.look).toBe("clean");
+    expect(tabs(el).map((t) => t.textContent!.trim())).toEqual(["cURL", "Python", "TypeScript", "Go"]);
+    expect(tabs(el).filter((t) => t.tabIndex === 0)).toHaveLength(1);
+    expect(tabs(el)[0].getAttribute("aria-selected")).toBe("true");
+    const panel = el.querySelector('[role="tabpanel"]')!;
+    expect(panel.getAttribute("aria-labelledby")).toBe(tabs(el)[0].id);
+    expect(tabs(el)[0].getAttribute("aria-controls")).toBe(panel.id);
+    expect([...el.querySelectorAll(".ui-qks__step-title")].map((h) => h.textContent)).toEqual([
+      "Step 1: Install",
+      "Step 2: Set your key",
+      "Step 3: Send a request",
+      "Step 4: See the response",
+    ]);
+    expect(code(el, "install")).toBe("curl --version");
+    expect(code(el, "key")).toBe('export RECORDS_API_KEY="sk-test-••••••••0000"');
+    expect(code(el, "request")).toContain("$RECORDS_API_KEY");
+    expect(code(el, "request")).not.toContain(KEY);
+    expect(copyBtn(el, "key").textContent!.replace(/\s+/g, " ").trim()).toBe("Copy Set your key");
+    expect(el.querySelector(".ui-qks__response")!.textContent).toContain("Run the request to see its response here.");
+  });
 
   test("Reveal key toggles the key, and Copy copies the real key with a warning", async () => {
     const el = await make();

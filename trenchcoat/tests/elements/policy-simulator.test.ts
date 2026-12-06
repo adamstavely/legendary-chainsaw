@@ -1,6 +1,6 @@
 /*
  * <tc-policy-simulator> in real browsers: the form, evaluate() and its result, the trace disclosure, examples as a
- * toolbar, controlled use, the React wrapper and axe in both looks and both themes.
+ * toolbar, controlled use, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -27,7 +27,7 @@ const RESULT: PolicySimResult = {
 };
 const STOP: PolicySimResult = { decision: "hard-stop", rule: { id: "HS-01", name: "Production data deletion" }, reason: "Targets production.", trace: [{ rule: "Production data deletion", ruleId: "HS-01", outcome: "matched", ms: 2 }] };
 
-const make = (look: "standard" | "clean" = "standard", extra: Partial<TcPolicySimulator> = {}) =>
+const make = (look: "clean" = "clean", extra: Partial<TcPolicySimulator> = {}) =>
   fixture<TcPolicySimulator>(html`<tc-policy-simulator look=${look} description="Try it first." .evaluate=${extra.evaluate} .result=${extra.result} .examples=${extra.examples ?? []} action=${extra.action ?? ""}></tc-policy-simulator>`);
 const actionField = (el: Element) => el.querySelector<HTMLInputElement>(".ui-psim__action")!;
 const select = (el: Element) => el.querySelector<HTMLSelectElement>("select")!;
@@ -44,29 +44,27 @@ const finish = async (root: Element) => {
 };
 
 describe("tc-policy-simulator", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the host, the labelled form and the empty result`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("psim");
-      expect(el.dataset.look).toBe(look);
-      const form = el.querySelector("form")!;
-      expect(document.getElementById(form.getAttribute("aria-labelledby")!)!.textContent).toBe("Policy simulator");
-      // The header first: on the tray above the form card in Standard, the first row in Clean
-      expect(el.querySelector(":scope > .ui-psim__sr + .tc-head + .ui-psim__card")).toBeTruthy();
-      // Every field is named by its label
-      expect(actionField(el).labels![0].textContent).toBe("Action");
-      expect(select(el).labels![0].textContent).toBe("Rule class");
-      expect(contextField(el).labels![0].textContent).toContain("Context");
-      expect([...select(el).options].map((o) => o.textContent)).toEqual(["Read", "Write", "Communicate", "Spend", "Delete"]);
-      expect(el.querySelector(".ui-psim__hint")!.textContent).toBe("Looks something up; changes nothing");
-      expect(el.querySelector(".ui-psim__empty")).toBeTruthy();
-      expect(el.querySelector(".ui-psim__dry")!.textContent).toContain("nothing is executed");
-    });
-  }
+  test(`the host, the labelled form and the empty result`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("psim");
+    expect(el.dataset.look).toBe("clean");
+    const form = el.querySelector("form")!;
+    expect(document.getElementById(form.getAttribute("aria-labelledby")!)!.textContent).toBe("Policy simulator");
+    // The header first: the first row
+    expect(el.querySelector(":scope > .ui-psim__sr + .tc-head + .ui-psim__card")).toBeTruthy();
+    // Every field is named by its label
+    expect(actionField(el).labels![0].textContent).toBe("Action");
+    expect(select(el).labels![0].textContent).toBe("Rule class");
+    expect(contextField(el).labels![0].textContent).toContain("Context");
+    expect([...select(el).options].map((o) => o.textContent)).toEqual(["Read", "Write", "Communicate", "Spend", "Delete"]);
+    expect(el.querySelector(".ui-psim__hint")!.textContent).toBe("Looks something up; changes nothing");
+    expect(el.querySelector(".ui-psim__empty")).toBeTruthy();
+    expect(el.querySelector(".ui-psim__dry")!.textContent).toContain("nothing is executed");
+  });
 
   test("Simulate without an action marks the field invalid and focuses it; evaluate isn't called", async () => {
     let calls = 0;
-    const el = await make("standard", { evaluate: () => (calls++, RESULT) });
+    const el = await make("clean", { evaluate: () => (calls++, RESULT) });
     run(el).click();
     await settle();
     expect(calls).toBe(0);
@@ -80,7 +78,7 @@ describe("tc-policy-simulator", () => {
 
   test("evaluate gets the input; the decision, the rule, the reason and the trace show; tc-simulate and tc-result fire", async () => {
     const seen: PolicySimInput[] = [];
-    const el = await make("standard", { evaluate: (i: PolicySimInput) => (seen.push(i), RESULT) });
+    const el = await make("clean", { evaluate: (i: PolicySimInput) => (seen.push(i), RESULT) });
     const events: string[] = [];
     el.addEventListener("tc-simulate", (e) => events.push(`simulate:${(e as CustomEvent<PolicySimRun>).detail.input.action}`));
     el.addEventListener("tc-result", (e) => events.push(`result:${(e as CustomEvent<PolicySimResultEvent>).detail.result.decision}`));
@@ -113,7 +111,7 @@ describe("tc-policy-simulator", () => {
   test("a promise: busy while it runs, then the result; a rejection shows the error", async () => {
     let resolve: (r: PolicySimResult) => void = () => {};
     let fail = false;
-    const el = await make("standard", { action: "Delete backups", evaluate: () => (fail ? Promise.reject(new Error("down")) : new Promise<PolicySimResult>((r) => (resolve = r))) });
+    const el = await make("clean", { action: "Delete backups", evaluate: () => (fail ? Promise.reject(new Error("down")) : new Promise<PolicySimResult>((r) => (resolve = r))) });
     run(el).click();
     await settle();
     expect(run(el).getAttribute("aria-disabled")).toBe("true");
@@ -154,7 +152,7 @@ describe("tc-policy-simulator", () => {
   });
 
   test("examples: a toolbar with one tab stop; a chip fills the form", async () => {
-    const el = await make("standard", { examples: [{ label: "Refund", action: "Refund $2,400", ruleClass: "spend", context: "amount: 2400" }, { label: "Lookup", action: "Find an invoice", ruleClass: "nope" }] });
+    const el = await make("clean", { examples: [{ label: "Refund", action: "Refund $2,400", ruleClass: "spend", context: "amount: 2400" }, { label: "Lookup", action: "Find an invoice", ruleClass: "nope" }] });
     const chips = [...el.querySelectorAll<HTMLButtonElement>(".ui-psim__example")];
     expect(el.querySelector('[role="toolbar"]')).toBeTruthy();
     expect(chips.map((c) => c.tabIndex)).toEqual([0, -1]);
@@ -177,7 +175,7 @@ describe("tc-policy-simulator", () => {
 
   test("controlled: preventDefault() keeps the fields; a prevented tc-simulate skips evaluate", async () => {
     let calls = 0;
-    const el = await make("standard", { action: "Refund", evaluate: () => (calls++, RESULT) });
+    const el = await make("clean", { action: "Refund", evaluate: () => (calls++, RESULT) });
     el.addEventListener("tc-input-change", (e) => e.preventDefault());
     type(actionField(el), "Something else");
     await settle();
@@ -194,7 +192,7 @@ describe("tc-policy-simulator", () => {
   });
 
   test("a result goes out of date when the inputs change; labels can be renamed", async () => {
-    const el = await make("standard", { action: "Refund", result: RESULT });
+    const el = await make("clean", { action: "Refund", result: RESULT });
     expect(el.querySelector(".ui-psim__stale")).toBeNull();
     type(actionField(el), "Refund twice");
     await settle();
@@ -206,7 +204,7 @@ describe("tc-policy-simulator", () => {
   });
 
   test("focus stays in the element when the trace goes away", async () => {
-    const el = await make("standard", { result: RESULT });
+    const el = await make("clean", { result: RESULT });
     const toggle = el.querySelector<HTMLButtonElement>(".ui-psim__trace-toggle")!;
     toggle.focus();
     el.result = { ...RESULT, trace: [] };

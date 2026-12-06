@@ -1,6 +1,6 @@
 /*
  * <tc-handoff> in real browsers: the three states, the checklist and note, the events and controlled use, focus,
- * the keyboard, the React wrapper and axe in both looks and both themes.
+ * the keyboard, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -25,7 +25,7 @@ const button = (el: Element, name: RegExp) => [...el.querySelectorAll<HTMLButton
 const boxes = (el: Element) => [...el.querySelectorAll<HTMLInputElement>('input[type="checkbox"]')];
 const status = (el: Element) => el.querySelector('[role="status"]')!.textContent;
 const key = (target: Element, k: string, init: KeyboardEventInit = {}) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true, ...init }));
-const make = (look: "standard" | "clean" = "standard", extra: Partial<TcHandoff> = {}) =>
+const make = (look: "clean" = "clean", extra: Partial<TcHandoff> = {}) =>
   fixture<TcHandoff>(html`<tc-handoff
     look=${look}
     .agent=${agent}
@@ -49,7 +49,7 @@ describe("tc-handoff", () => {
   test("the host is the root: a group named by its heading and described by the reason", async () => {
     const el = await make();
     expect(el.dataset.ui).toBe("hand");
-    expect(el.dataset.look).toBe("standard");
+    expect(el.dataset.look).toBe("clean");
     expect(el.dataset.status).toBe("waiting");
     expect(el.getAttribute("role")).toBe("group");
     expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("Scout needs you to sign in to TAP Air");
@@ -61,26 +61,24 @@ describe("tc-handoff", () => {
     expect(el.querySelector('.tc-head__aside > .ui-hand__pill[data-tone="warning"]')).toBeTruthy();
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the look reaches the host, and status follows its property through all three shapes`, async () => {
-      const el = await make(look);
-      expect(el.dataset.look).toBe(look);
-      expect(button(el, /^Take over/)).toBeTruthy();
-      expect(boxes(el)).toHaveLength(0);
-      el.status = "active";
-      await settle();
-      expect(el.dataset.status).toBe("active");
-      expect(boxes(el)).toHaveLength(2);
-      expect(el.querySelector("textarea")).toBeTruthy();
-      expect(button(el, /^Hand back to Scout/)).toBeTruthy();
-      expect(el.querySelector(".ui-hand__title")!.textContent).toContain("You have control");
-      el.status = "returned";
-      await settle();
-      expect(el.querySelector(".ui-hand__result-head")!.textContent).toContain("Back with Scout");
-      expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.classList.contains("ui-hand__result-head")).toBe(true);
-      expect(el.hasAttribute("aria-describedby")).toBe(false);
-    });
-  }
+  test(`the look reaches the host, and status follows its property through all three shapes`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.look).toBe("clean");
+    expect(button(el, /^Take over/)).toBeTruthy();
+    expect(boxes(el)).toHaveLength(0);
+    el.status = "active";
+    await settle();
+    expect(el.dataset.status).toBe("active");
+    expect(boxes(el)).toHaveLength(2);
+    expect(el.querySelector("textarea")).toBeTruthy();
+    expect(button(el, /^Hand back to Scout/)).toBeTruthy();
+    expect(el.querySelector(".ui-hand__title")!.textContent).toContain("You have control");
+    el.status = "returned";
+    await settle();
+    expect(el.querySelector(".ui-hand__result-head")!.textContent).toContain("Back with Scout");
+    expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.classList.contains("ui-hand__result-head")).toBe(true);
+    expect(el.hasAttribute("aria-describedby")).toBe(false);
+  });
 
   test("what it did: N more and Show less; the meta shows", async () => {
     const el = await make();
@@ -138,7 +136,7 @@ describe("tc-handoff", () => {
   });
 
   test("controlled: preventDefault() keeps status, checked and note", async () => {
-    const el = await make("standard", { status: "active", checked: ["signin"], note: "hi" });
+    const el = await make("clean", { status: "active", checked: ["signin"], note: "hi" });
     const seen: unknown[] = [];
     for (const name of ["tc-status-change", "tc-checked-change", "tc-note-change"]) {
       el.addEventListener(name, (e) => {
@@ -187,7 +185,7 @@ describe("tc-handoff", () => {
   });
 
   test("focus follows the shape: the first open need after Take over, the main button after Hand back", async () => {
-    const el = await make("standard", { checked: ["signin"] });
+    const el = await make("clean", { checked: ["signin"] });
     button(el, /^Take over/).focus();
     button(el, /^Take over/).click();
     await settle();

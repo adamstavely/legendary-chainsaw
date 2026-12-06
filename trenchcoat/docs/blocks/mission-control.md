@@ -9,7 +9,7 @@
 The home of an agent product – what happened since you looked as a small chart and a line in words, who runs under whom, and what needs you on the side, with one status filter (All, Running, Waiting, Failed) for all three; narrow, what needs you comes first (uses `agent-tree`, `decision-inbox`, `segmented-control`)
 
 - **Element:** `<tc-mission-control>`
-- **Size:** 29.5 KB gzip · 120.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 26.9 KB gzip · 95.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -23,7 +23,7 @@ The home of an agent product – what happened since you looked as a small chart
 
 ## Example
 
-The live example is in the gallery at `#/blocks/mission-control`, in both looks; Replay restarts its animations.
+The live example is in the gallery at `#/blocks/mission-control`; Replay restarts its animations.
 
 ## Overview
 
@@ -54,10 +54,10 @@ them, and the events and decisions keep the ones whose `agentId` it kept. Narrow
 4. **Agents** `tc-agent-tree` – who runs under whom, filtered
 5. **Needs you** `[data-ui="mctl"] > div > aside` – the Decision Inbox, filtered
 
-## Looks
+## Appearance
 
-The block is a page section, not a card. “Since you looked” sits on the gray tray in Standard and on a white card in
-Clean; the tree and the inbox carry the look the rest of the way. Clean sets the heading in a lighter weight.
+The block is a page section, not a card. “Since you looked” sits on a white card, and the heading is set in a lighter
+weight; the tree and the inbox follow.
 
 ## Usage
 
@@ -217,7 +217,6 @@ export class MissionControlExample {
 | `selectable` | `selectable` | `boolean` | `false` | Agent cards are buttons that fire tc-select |
 | `resolver` | – | `((agent: TreeAgent, action: AgentTreeResolution) => void \| Promise<unknown>) \| undefined` | `undefined` | Answers from the tree's "needs you" and "failed" windows; it may return a promise – the Agent Tree's `resolver` |
 | `formatCost` | – | `(amount: number) => string` | `dollars` | Formats every cost – dollars by default, e.g. "$0.42" |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -329,7 +328,7 @@ The tree and the inbox announce their own changes.
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -357,7 +356,7 @@ The tree and the inbox announce their own changes.
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | agent-tree, internal/kit, decision-inbox, segmented-control | Focus rings for keyboard users. |
 | :has() | 105 | 121 | 15.4 | 15.4 | agent-tree | Layout and state that depend on what's inside a part (an icon present, a focused field). |
 | translate, scale and rotate properties | 104 | 72 | 14.1 | 14.1 | agent-tree, segmented-control | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | agent-tree, internal/base, internal/mission, decision-inbox, segmented-control, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | agent-tree, internal/base, decision-inbox, segmented-control, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | agent-tree, segmented-control | – |
 | IntersectionObserver | 51 (Edge 15) | 55 | 12.1 | 12.2 | internal/controllers | – |
 | CSS masks (with the -webkit- prefix) | Any (Edge 79) | 53 | 4 | 3.2 | segmented-control | – |

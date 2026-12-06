@@ -1,6 +1,6 @@
 /*
  * <tc-meter-row> in real browsers: the figures, thresholds with a mark and a word, bad numbers, the button, compact, the
- * React wrapper and axe in both looks and both themes.
+ * React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -100,21 +100,19 @@ describe("tc-meter-row", () => {
     await act(async () => root.unmount());
   });
 
-  for (const look of ["standard", "clean"]) {
-    for (const scheme of ["light", "dark"]) {
-      test(`axe: ${look}, ${scheme}`, async () => {
-        document.documentElement.style.colorScheme = scheme;
-        const wrap = await fixture<HTMLElement>(html`<div style="background: var(--tc-surface-raised)">
-          <tc-meter-row look=${look} label="One" value="0.2"></tc-meter-row>
-          <tc-meter-row look=${look} label="Two" value="0.85" interactive></tc-meter-row>
-          <tc-meter-row look=${look} label="Three" value="0.99" compact></tc-meter-row>
-        </div>`);
-        await finish(wrap);
-        const { violations } = await axe.run(wrap);
-        document.documentElement.style.colorScheme = "";
-        expect(violations.map((v) => v.id)).toEqual([]);
-      });
-    }
+  for (const scheme of ["light", "dark"]) {
+    test(`axe: clean, ${scheme}`, async () => {
+      document.documentElement.style.colorScheme = scheme;
+      const wrap = await fixture<HTMLElement>(html`<div style="background: var(--tc-surface-raised)">
+        <tc-meter-row look=clean label="One" value="0.2"></tc-meter-row>
+        <tc-meter-row look=clean label="Two" value="0.85" interactive></tc-meter-row>
+        <tc-meter-row look=clean label="Three" value="0.99" compact></tc-meter-row>
+      </div>`);
+      await finish(wrap);
+      const { violations } = await axe.run(wrap);
+      document.documentElement.style.colorScheme = "";
+      expect(violations.map((v) => v.id)).toEqual([]);
+    });
   }
 });
 

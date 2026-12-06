@@ -9,7 +9,7 @@
 Complete assistant app – sidebar, welcome, streaming chat and projects, built on the Chat Composer (uses `chat-composer`, `button`)
 
 - **Element:** `<tc-ai-workspace>`
-- **Size:** 105.5 KB gzip · 450.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 94.9 KB gzip · 363.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -23,7 +23,7 @@ Complete assistant app – sidebar, welcome, streaming chat and projects, built 
 
 ## Example
 
-The live example is in the gallery at `#/blocks/ai-workspace`, in both looks; Replay restarts its animations.
+The live example is in the gallery at `#/blocks/ai-workspace`; Replay restarts its animations.
 
 ## Overview
 
@@ -65,11 +65,9 @@ narrow container it becomes an overlay that starts closed.
 10. **Project card** `.ui-aw__project` – a project with its options menu
 11. **Dialog** `.ui-aw__dialog` – Create project
 
-## Looks
+## Appearance
 
-Standard sets the sidebar on a sunken frame and the main panel as a white card with a hairline border. Clean uses the
-tray colour for the frame, the card shadow on the panel and the Clean composer and buttons. Everything else – the
-orb, menus, project cards and dialog – is the same in both.
+The frame uses the tray colour and the panel the card shadow.
 
 ## Usage
 
@@ -188,7 +186,6 @@ export class AiWorkspaceExample {
 | `conversations` | – | `AiWorkspaceConversation[]` | `[ { id: "c1", title: "Summarize interview notes", messages: [ { id: "m1", role: "user", text: "Summarize the notes from this week's customer interviews." }, { id: "m2", role: "assistant", text: "Three themes stood out:\n\n1. People compare plans in a table before they read anything else.\n2. Seat pricing feels fair once the per-seat price is visible.\n3. Two interviewees asked for an annual invoice for their finance team.", }, ], }, { id: "c2", title: "Draft launch email", messages: [ { id: "m3", role: "user", text: "Draft a launch email for the new pricing." }, { id: "m4", role: "assistant", text: "Subject: Pricing is live\n\nHi everyone – our new plans are out today. Existing customers keep their price." }, ], }, { id: "c3", title: "Rewrite onboarding copy", messages: [ { id: "m5", role: "user", text: "Make the onboarding copy shorter." }, { id: "m6", role: "assistant", text: "Here's a tighter version: “Create your first project – it takes a minute.”" }, ], }, { id: "c4", title: "Plan sprint goals", messages: [ { id: "m7", role: "user", text: "Help me plan goals for the next sprint." }, { id: "m8", role: "assistant", text: "Pick one outcome per team and two stretch goals. Want a template?" }, ], }, ]` | The conversations, newest first |
 | `projects` | – | `AiWorkspaceProject[]` | `[ { id: "p1", name: "Brand Refresh", description: "Logo, colors and type for the new identity", updatedDaysAgo: 2 }, { id: "p2", name: "Customer Research", description: "Interview notes and survey results", updatedDaysAgo: 5 }, { id: "p3", name: "Pricing Page", description: "Plans, copy and the comparison table", updatedDaysAgo: 7 }, { id: "p4", name: "Mobile App", description: "Navigation patterns and offline mode", updatedDaysAgo: 10 }, { id: "p5", name: "Help Center", description: "Guides, FAQs and release notes", updatedDaysAgo: 12 }, { id: "p6", name: "Q4 Planning", description: "Goals, budgets and the launch calendar", updatedDaysAgo: 14 }, ]` | The projects |
 | `respond` | – | `AiWorkspaceRespond \| undefined` | `undefined` | Your model call – resolve with the full answer; a rejection shows an error with Try again. The demo answers without it |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -208,12 +205,12 @@ export class AiWorkspaceExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-aw-side` | `240px` | both |
-| `--tc-aw-h` | `640px` | both |
-| `--tc-aw-chat-w` | `620px` | both |
-| `--tc-aw-page-w` | `640px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-aw-side` | `240px` |
+| `--tc-aw-h` | `640px` |
+| `--tc-aw-chat-w` | `620px` |
+| `--tc-aw-page-w` | `640px` |
 
 #### Design tokens it reads (111)
 
@@ -422,7 +419,7 @@ typing isn't read word by word; a failed answer is an alert. The dialog is modal
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -517,7 +514,7 @@ typing isn't read word by word; a failed answer is an alert. The dialog is modal
 | Typical update | **0.3 ms** | re-render with the same data |
 | First on the page | 20 ms | default properties; includes adding its CSS to the document |
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

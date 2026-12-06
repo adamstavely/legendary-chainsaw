@@ -35,7 +35,6 @@ export class RedactionReview {
   @Input() set labels(v: TcRedactionReview["labels"]) {
     this.#el.labels = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcRedactionReview["look"]) {
     this.#el.look = v;
   }

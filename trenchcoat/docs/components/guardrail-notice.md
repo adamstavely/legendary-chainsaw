@@ -9,8 +9,8 @@
 When a policy blocks, redacts or rewrites content – which policy, why, what changed with personal data masked, and a way to ask for review
 
 - **Element:** `<tc-guardrail-notice>`
-- **Size:** 9.7 KB gzip · 33.7 KB min, on a page that has Lit · [Performance](#performance)
-- **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
+- **Size:** 8.9 KB gzip · 29.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
 | --- | --- |
@@ -53,11 +53,10 @@ lets people ask for a person to look at the decision again, so a guardrail that 
 4. **What changed** `.ui-grn__changes` – the original and what went out, side by side, with removed, added and masked runs marked
 5. **Actions** `.ui-grn__actions` – Show what changed, and Request review (then “Review requested”)
 
-## Looks
+## Appearance
 
-Standard sets the notice on a white card in the gray tray with the buttons on the tray below it; as a banner it is
-one band in the action's tone. Clean is one white card with a thin rule in the action's tone down its left edge,
-lighter type and thinner icons; inline, its buttons sit in its last row.
+One white card with a thin rule in the action's tone down its left edge, lighter type and thinner icons; inline, its
+buttons sit in its last row. As a banner it is one band in the action's tone.
 
 ## Usage
 
@@ -184,7 +183,6 @@ export class GuardrailNoticeExample {
 | `reviewLabel` | `review-label` | `string` | `"Request review"` | The label of the review button |
 | `requestedLabel` | `requested-label` | `string` | `"Review requested"` | What the button says once a review is requested |
 | `dismissible` | `dismissible` | `boolean` | `false` | Shows a close button that fires tc-dismiss |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -198,16 +196,16 @@ export class GuardrailNoticeExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-guardrail-notice-icon` | `24px` | both, clean |
-| `--tc-guardrail-notice-fg` | `var(--tc-status-danger-fg)` | both |
-| `--tc-guardrail-notice-bg` | `var(--tc-status-danger-bg)` | both |
-| `--tc-guardrail-notice-border` | `var(--tc-status-danger-border)` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-guardrail-notice-icon` | `24px` |
+| `--tc-guardrail-notice-fg` | `var(--tc-status-danger-fg)` |
+| `--tc-guardrail-notice-bg` | `var(--tc-status-danger-bg)` |
+| `--tc-guardrail-notice-border` | `var(--tc-status-danger-border)` |
 
-#### Design tokens it reads (87)
+#### Design tokens it reads (81)
 
-`--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-strong`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-line-height-relaxed`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-2xs`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-radius-xl`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-status-danger-bg`, `--tc-status-danger-border`, `--tc-status-danger-fg`, `--tc-status-info-bg`, `--tc-status-info-border`, `--tc-status-info-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-border`, `--tc-status-warning-fg`, `--tc-subtitle-color`, `--tc-subtitle-font-size`, `--tc-subtitle-line-height`, `--tc-surface-inverse`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-surface-well`, `--tc-text-muted`, `--tc-text-on-inverse`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-title-color`, `--tc-title-font-size`, `--tc-title-font-weight`, `--tc-title-line-height`, `--tc-title-tracking`, `--tc-tracking-caps`, `--tc-tracking-snug`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-strong`, `--tc-card-radius`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-line-height-relaxed`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-2xs`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-status-danger-bg`, `--tc-status-danger-border`, `--tc-status-danger-fg`, `--tc-status-info-bg`, `--tc-status-info-border`, `--tc-status-info-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-border`, `--tc-status-warning-fg`, `--tc-subtitle-color`, `--tc-subtitle-font-size`, `--tc-subtitle-line-height`, `--tc-surface-inverse`, `--tc-surface-raised`, `--tc-surface-well`, `--tc-text-muted`, `--tc-text-on-inverse`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-title-color`, `--tc-title-font-size`, `--tc-title-font-weight`, `--tc-title-line-height`, `--tc-title-tracking`, `--tc-tracking-caps`, `--tc-tracking-snug`
 
 ## Frameworks
 
@@ -405,7 +403,7 @@ is read with “Masked: ” before what the app gave (“Masked: •••• 48
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -415,7 +413,7 @@ is read with “Masked: ” before what the app gave (“Masked: •••• 48
 | Browser | Works fully from | Set by |
 | --- | --- | --- |
 | Chrome / Edge | **123** | light-dark() |
-| Firefox | **121** | :has() |
+| Firefox | **120** | light-dark() |
 | Safari (macOS) | **17.5** | light-dark() |
 | Safari (iOS, iPadOS) | **17.5** | light-dark() |
 
@@ -430,7 +428,6 @@ is read with “Masked: ” before what the app gave (“Masked: •••• 48
 | Container size queries | 105 | 110 | 16 | 16 | itself | Components adapt to the width they're given, not the window's. |
 | inert | 102 | 112 | 15.5 | 15.5 | internal/controllers | Closed and leaving parts are out of the tab order and hidden from screen readers. |
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit | Focus rings for keyboard users. |
-| :has() | 105 | 121 | 15.4 | 15.4 | itself | Layout and state that depend on what's inside a part (an icon present, a focused field). |
 | :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 
 ### Progressive

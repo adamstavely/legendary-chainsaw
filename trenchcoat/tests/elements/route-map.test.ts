@@ -31,24 +31,22 @@ const ROUTES: RouteItem[] = [
   },
   { id: "admin", path: "/admin", status: "unvisited", children: [{ id: "reports", path: "/admin/reports", status: "unvisited" }] },
 ];
-const make = (look: "standard" | "clean" = "standard") => fixture<TcRouteMap>(html`<tc-route-map look=${look} .routes=${ROUTES} .now=${NOW} locale="en-US"></tc-route-map>`);
+const make = (look: "clean" = "clean") => fixture<TcRouteMap>(html`<tc-route-map look=${look} .routes=${ROUTES} .now=${NOW} locale="en-US"></tc-route-map>`);
 const row = (el: Element, id: string) => el.querySelector<HTMLElement>(`.ui-rmap__row[data-id="${id}"]`)!;
 const ids = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-rmap__row")].map((r) => r.dataset.id);
 const text = (el: Element | null) => el!.textContent!.replace(/\s+/g, " ").trim();
 const chip = (el: Element, s: string) => el.querySelector<HTMLElement>(`.ui-rmap__chip[data-status="${s}"]`)!;
 
 describe("tc-route-map", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: a named list of route buttons with one tab stop, in path order`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("rmap");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector("ul")!.getAttribute("aria-label")).toBe("Routes");
-      expect(ids(el)).toEqual(["home", "grants", "grant", "apply", "admin", "reports"]);
-      expect([...el.querySelectorAll<HTMLElement>(".ui-rmap__row")].filter((b) => b.tabIndex === 0)).toHaveLength(1);
-      expect(row(el, "apply").style.getPropertyValue("--tc-rmap-level")).toBe("2");
-    });
-  }
+  test(`a named list of route buttons with one tab stop, in path order`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("rmap");
+    expect(el.dataset.look).toBe("clean");
+    expect(el.querySelector("ul")!.getAttribute("aria-label")).toBe("Routes");
+    expect(ids(el)).toEqual(["home", "grants", "grant", "apply", "admin", "reports"]);
+    expect([...el.querySelectorAll<HTMLElement>(".ui-rmap__row")].filter((b) => b.tabIndex === 0)).toHaveLength(1);
+    expect(row(el, "apply").style.getPropertyValue("--tc-rmap-level")).toBe("2");
+  });
 
   test("each row: path with the parent's part quieter and params picked out, status word, load, last visit", async () => {
     const el = await make();
@@ -209,7 +207,7 @@ describe("tc-route-map", () => {
     test(`axe (${theme}): no violations in either look`, async () => {
       const wrap = document.body.appendChild(document.createElement("div"));
       wrap.style.colorScheme = theme;
-      wrap.innerHTML = `<tc-route-map look="standard" heading="A"></tc-route-map><tc-route-map look="clean" heading="B"></tc-route-map><tc-route-map look="clean"></tc-route-map>`;
+      wrap.innerHTML = `<tc-route-map look="clean" heading="A"></tc-route-map><tc-route-map look="clean" heading="B"></tc-route-map><tc-route-map look="clean"></tc-route-map>`;
       wrap.querySelectorAll<TcRouteMap>("tc-route-map").forEach((el, i) => {
         if (i < 2) {
           el.routes = ROUTES;

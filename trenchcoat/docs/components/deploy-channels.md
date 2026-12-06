@@ -9,7 +9,7 @@
 Where an agent can be reached, one row per channel – live first, status as a mark and a word, the version it serves, last week's messages, and Set up, Configure, Pause or Resume
 
 - **Element:** `<tc-deploy-channels>`
-- **Size:** 7.9 KB gzip · 24.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.4 KB gzip · 21.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -59,11 +59,11 @@ board.
 8. **Actions** `.ui-dpc__actions` – Set up, Configure, Pause or Resume
 9. **Summary** `.ui-dpc__summary` – in the header: how many are live, and how many need attention
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row.
-Component tokens: `--tc-dpc-spark-w` and `--tc-dpc-spark-h` size the traffic line, `--tc-dpc-mark` the status mark and
-`--tc-dpc-icon` the row's icon. Below 640 px a row's version, traffic and actions move under its name.
+One white card with the header as its first row. Component tokens: `--tc-dpc-spark-w` and `--tc-dpc-spark-h` size the
+traffic line, `--tc-dpc-mark` the status mark and `--tc-dpc-icon` the row's icon. Below 640 px a row's version,
+traffic and actions move under its name.
 
 ## Usage
 
@@ -189,7 +189,6 @@ export class DeployChannelsExample {
 | `channels` | – | `DeployChannel[]` | `[]` | The channels. Pause and Resume change a row's status here unless a tc-channels-change listener prevents it |
 | `labels` | – | `DeployChannelsLabelsInput` | `{}` | Words the component uses, merged over defaultDeployChannelsLabels |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale for numbers; unset follows the page |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -203,16 +202,16 @@ export class DeployChannelsExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-dpc-spark-w` | `56px` | both |
-| `--tc-dpc-spark-h` | `16px` | both |
-| `--tc-dpc-mark` | `8px` | both |
-| `--tc-dpc-icon` | `18px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-dpc-spark-w` | `56px` |
+| `--tc-dpc-spark-h` | `16px` |
+| `--tc-dpc-mark` | `8px` |
+| `--tc-dpc-icon` | `18px` |
 
-#### Design tokens it reads (58)
+#### Design tokens it reads (54)
 
-`--tc-accent`, `--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-2xs`, `--tc-radius-full`, `--tc-space-1`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-info-bg`, `--tc-status-info-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent`, `--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-2xs`, `--tc-radius-full`, `--tc-space-1`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-info-bg`, `--tc-status-info-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`
 
 #### Functions
 
@@ -405,7 +404,7 @@ announced ("API paused") in a polite status region.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

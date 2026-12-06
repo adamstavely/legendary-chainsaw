@@ -9,7 +9,7 @@
 Times in text, found and underlined – hover or focus one for “Your local time”: the time in the reader’s own zone, with the weekday and date when the day changes; times without a zone, versions and rooms stay plain
 
 - **Element:** `<tc-time-details>`
-- **Size:** 11.9 KB gzip · 32.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.6 KB gzip · 30.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -60,10 +60,10 @@ alone and version numbers stay plain text.
 6. **Date** `.ui-tmd__date` – the weekday and date, when a date was written or the reader's day differs, and
 7. **Same zone** `.ui-tmd__same` – "Your time zone too", when the reader is in the zone it was written in
 
-## Looks
+## Appearance
 
-Standard underlines each time with an accent-coloured dotted line and tints it on hover. Clean uses a muted dotted
-line in the text's colour that darkens on hover. The tooltip is the shared floating surface in both.
+Each time has a muted dotted underline in the text's colour that darkens on hover. The tooltip is the shared floating
+surface.
 
 ## Usage
 
@@ -177,7 +177,6 @@ export class TimeDetailsExample {
 | `hoverDelay` | `hover-delay` | `number` | `300` | How long the pointer rests on a time before its tooltip opens, ms |
 | `labels` | – | `Partial<TimeDetailsLabels>` | `{}` | The words the tooltip uses, merged over the defaults |
 | `times` | – | `TimeMatch[]` | – | The times found in `text`, in order |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -192,9 +191,9 @@ export class TimeDetailsExample {
 | `openCard(index: unknown)` | `void` | Opens the tooltip for the time at `index` in `times`, pinned open |
 | `closeCard()` | `void` | Closes the open tooltip, if any |
 
-#### Design tokens it reads (18)
+#### Design tokens it reads (16)
 
-`--tc-accent-subtle`, `--tc-accent-text`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-focus-outline`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-sm`, `--tc-font-weight-strong`, `--tc-line-height-relaxed`, `--tc-line-height-snug`, `--tc-radius-2xs`, `--tc-space-0-5`, `--tc-space-2`, `--tc-space-3`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`
+`--tc-duration-fast`, `--tc-ease-standard`, `--tc-focus-outline`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-sm`, `--tc-font-weight-strong`, `--tc-line-height-relaxed`, `--tc-line-height-snug`, `--tc-radius-2xs`, `--tc-space-0-5`, `--tc-space-2`, `--tc-space-3`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`
 
 #### Functions
 
@@ -286,7 +285,7 @@ tooltip itself repeats those words for sighted readers and is hidden from assist
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

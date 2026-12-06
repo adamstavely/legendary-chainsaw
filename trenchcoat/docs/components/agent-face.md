@@ -9,7 +9,7 @@
 Donovan's animated face, which shows what the agent is doing – nine states that blend on springs, blinks and glances, a nod or a hop, sharp from 16 to 256 px and resting when it isn't busy
 
 - **Element:** `<tc-agent-face>`
-- **Size:** 9.8 KB gzip · 26.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.4 KB gzip · 25.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -47,9 +47,9 @@ for a moment, so an agent that changes its mind quickly doesn't make the face fl
 
 1. **Face** `.ui-afc__face` – the `<agent-face>` element, which holds the canvas
 
-## Looks
+## Appearance
 
-There's no Standard or Clean, because the face has no card. It has one gradient and floating white hands with a thin black outline, which read on light and dark surfaces. At 26 px and below there are no hands.
+The face has no card. It has one gradient and floating white hands with a thin black outline, which read on light and dark surfaces. At 26 px and below there are no hands.
 Motion overhangs the box without moving the layout, so leave some room around it, and don't clip a parent to its size.
 
 ## Usage
@@ -150,7 +150,6 @@ export class AgentFaceExample {
 | `restAfter` | `rest-after` | `number \| undefined` | `undefined` | How long, in ms, before the small movements fade out when Donovan isn't busy |
 | `seed` | `seed` | `number \| undefined` | `undefined` | Makes the small movements repeatable |
 | `amplitude` | `amplitude` | `number \| null` | `null` | How loud the agent is, 0 to 1, to drive the mouth while speaking; unset, it makes up speech |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Methods
 
@@ -226,7 +225,7 @@ who it names, or `label` for one name in every state. Changes stay silent unless
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

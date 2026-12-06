@@ -5,7 +5,6 @@ import { repeat } from "lit/directives/repeat.js";
 import { styleMap } from "lit/directives/style-map.js";
 import { TcElement } from "./internal/base";
 import { ToolbarController } from "./internal/controllers";
-import type { Look } from "./internal/look";
 import { meterBar, meterTone } from "./internal/meter";
 import { PopoverController } from "./internal/popover";
 import { tokenMs } from "./internal/util";
@@ -25,8 +24,7 @@ import { tokenMs } from "./internal/util";
  *   · keyboard: the bar is a toolbar – one tab stop, ← → Home End between the editable chips and "+N more". In the
  *     list, ↑ ↓ Home End move and Escape closes it, back to "+N more"
  * It's a strip, not a card: no header, it sticks to the top of its scroller (`sticky`, `sticky-top`).
- * Standard: chips as white pills on the gray tray strip. Clean: a white strip with the terms as plain text between
- * hairlines, quieter labels.
+ * A white strip with the terms as plain text between hairlines, quieter labels.
  *
  *   <tc-session-context-bar .terms=${[{ id: "intent", value: "Compare two suppliers" }, …]}></tc-session-context-bar>
  */
@@ -65,10 +63,10 @@ export const SESSION_TERM_LABELS: Record<string, string> = {
   budget: "Budget used",
 };
 
-const lockIcon = (look: Look) =>
-  html`<svg viewBox="0 0 16 16" width="14" height="14" class="ui-scxb__icon" stroke-width=${look === "clean" ? 1.2 : 1.5} aria-hidden="true">${svg`<path d="M4.75 7.25h6.5c.55 0 1 .45 1 1v4c0 .55-.45 1-1 1h-6.5c-.55 0-1-.45-1-1v-4c0-.55.45-1 1-1ZM5.75 7.25V5.5a2.25 2.25 0 0 1 4.5 0v1.75"></path>`}</svg>`;
-const editIcon = (look: Look) =>
-  html`<svg viewBox="0 0 16 16" width="12" height="12" class="ui-scxb__icon ui-scxb__edit" stroke-width=${look === "clean" ? 1.2 : 1.5} aria-hidden="true">${svg`<path d="m4.5 6.25 3.5 3.5 3.5-3.5"></path>`}</svg>`;
+const lockIcon = () =>
+  html`<svg viewBox="0 0 16 16" width="14" height="14" class="ui-scxb__icon" stroke-width=${1.2} aria-hidden="true">${svg`<path d="M4.75 7.25h6.5c.55 0 1 .45 1 1v4c0 .55-.45 1-1 1h-6.5c-.55 0-1-.45-1-1v-4c0-.55.45-1 1-1ZM5.75 7.25V5.5a2.25 2.25 0 0 1 4.5 0v1.75"></path>`}</svg>`;
+const editIcon = () =>
+  html`<svg viewBox="0 0 16 16" width="12" height="12" class="ui-scxb__icon ui-scxb__edit" stroke-width=${1.2} aria-hidden="true">${svg`<path d="m4.5 6.25 3.5 3.5 3.5-3.5"></path>`}</svg>`;
 
 let instances = 0;
 const same = (a: SessionTerm, b: SessionTerm) => a.value === b.value && (a.tone ?? "neutral") === (b.tone ?? "neutral") && a.meter === b.meter;
@@ -178,7 +176,7 @@ export class TcSessionContextBar extends TcElement {
     this.setAttribute("aria-label", this.label);
     this.style.setProperty("--tc-session-context-bar-top", `${this.stickyTop}px`);
     this.toggleAttribute("data-sticky", this.sticky);
-    if (changed.has("terms") || changed.has("maxVisible") || changed.has("locked") || changed.has("editable") || changed.has("look") || changed.has("contextLook")) this.measure();
+    if (changed.has("terms") || changed.has("maxVisible") || changed.has("locked") || changed.has("editable")) this.measure();
   }
 
   /* ---------- What changed ---------- */
@@ -308,7 +306,7 @@ export class TcSessionContextBar extends TcElement {
         : nothing}<span class="ui-scxb__value">${t.value}</span>${this.meter(t, inButton)}`;
   }
 
-  private chip(t: SessionTerm, i: number, look: Look) {
+  private chip(t: SessionTerm, i: number) {
     const off = i >= this.visibleCount;
     const flash = this.flashing.includes(t.id);
     if (this.isEditable(t))
@@ -322,13 +320,13 @@ export class TcSessionContextBar extends TcElement {
         aria-hidden=${ifDefined(off ? "true" : undefined)}
         title=${t.description ?? `${this.labelOf(t)}: ${t.value}`}
         @click=${(e: Event) => this.edit(t, e.currentTarget as HTMLElement)}
-      >${this.body(t, true)}<span class="ui-scxb__sr">, change</span>${editIcon(look)}</button>`;
+      >${this.body(t, true)}<span class="ui-scxb__sr">, change</span>${editIcon()}</button>`;
     return html`<span class="ui-scxb__chip" data-id=${t.id} data-tone=${ifDefined(t.tone)} ?data-off=${off} ?data-flash=${flash} aria-hidden=${ifDefined(off ? "true" : undefined)} title=${t.description ?? `${this.labelOf(t)}: ${t.value}`}
       >${this.body(t, false)}</span
     >`;
   }
 
-  private more(look: Look) {
+  private more() {
     const hidden = this.terms.slice(this.visibleCount);
     const n = hidden.length;
     const popId = `${this.uid}-more`;
@@ -355,7 +353,7 @@ export class TcSessionContextBar extends TcElement {
               const inner = html`<span class="ui-scxb__item-top">${this.body(t, this.isEditable(t))}</span>${t.description ? html`<span class="ui-scxb__item-desc">${t.description}</span>` : nothing}`;
               return html`<li class="ui-scxb__item" data-id=${t.id} ?data-flash=${this.flashing.includes(t.id)}>
                 ${this.isEditable(t)
-                  ? html`<button type="button" class="ui-scxb__item-btn" @click=${(e: Event) => this.edit(t, e.currentTarget as HTMLElement)}>${inner}<span class="ui-scxb__sr">, change</span>${editIcon(look)}</button>`
+                  ? html`<button type="button" class="ui-scxb__item-btn" @click=${(e: Event) => this.edit(t, e.currentTarget as HTMLElement)}>${inner}<span class="ui-scxb__sr">, change</span>${editIcon()}</button>`
                   : html`<div class="ui-scxb__item-static">${inner}</div>`}
               </li>`;
             },
@@ -366,7 +364,6 @@ export class TcSessionContextBar extends TcElement {
   }
 
   protected override render() {
-    const look = this.resolvedLook;
     const controls = this.terms.some((t) => this.isEditable(t)) || this.visibleCount < this.terms.length;
     return html`
       <div
@@ -376,9 +373,9 @@ export class TcSessionContextBar extends TcElement {
         @keydown=${this.tools.onKeyDown}
         @focusin=${this.tools.onFocusIn}
       >
-        ${this.locked ? html`<span class="ui-scxb__lock" title="Fixed for this session">${lockIcon(look)}<span class="ui-scxb__sr">Fixed for this session</span></span>` : nothing}
-        <div class="ui-scxb__chips">${repeat(this.terms, (t) => t.id, (t, i) => this.chip(t, i, look))}</div>
-        ${this.terms.length ? this.more(look) : html`<span class="ui-scxb__empty">No terms declared for this session</span>`}
+        ${this.locked ? html`<span class="ui-scxb__lock" title="Fixed for this session">${lockIcon()}<span class="ui-scxb__sr">Fixed for this session</span></span>` : nothing}
+        <div class="ui-scxb__chips">${repeat(this.terms, (t) => t.id, (t, i) => this.chip(t, i))}</div>
+        ${this.terms.length ? this.more() : html`<span class="ui-scxb__empty">No terms declared for this session</span>`}
       </div>
       <span class="ui-scxb__sr" role="status">${this.said}</span>
     `;
@@ -397,8 +394,7 @@ export class TcSessionContextBar extends TcElement {
   -webkit-font-smoothing: antialiased;
 }
 [data-ui="scxb"][data-sticky] { position: sticky; top: var(--tc-session-context-bar-top, 0px); z-index: var(--tc-z-sticky); }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="scxb"] { background: var(--tc-surface-tray); box-shadow: inset 0 calc(var(--tc-hairline) * -1) 0 var(--tc-divider); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="scxb"] { background: var(--tc-surface-raised); box-shadow: inset 0 calc(var(--tc-hairline) * -1) 0 var(--tc-divider); font-weight: var(--tc-font-weight-regular); }
+[data-ui="scxb"] { background: var(--tc-surface-raised); box-shadow: inset 0 calc(var(--tc-hairline) * -1) 0 var(--tc-divider); font-weight: var(--tc-font-weight-regular); }
 [data-ui="scxb"] *, [data-ui="scxb"] *::before, [data-ui="scxb"] *::after { box-sizing: border-box; }
 :where([data-ui="scxb"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 :where([data-ui="scxb"]) :is(ul, li) { margin: 0; padding: 0; list-style: none; }
@@ -416,20 +412,18 @@ export class TcSessionContextBar extends TcElement {
 .ui-scxb__bar { display: flex; align-items: center; gap: var(--tc-space-2); min-width: 0; min-height: 44px; padding: var(--tc-space-2) var(--tc-space-2-5); }
 .ui-scxb__lock { display: grid; flex: none; place-items: center; color: var(--tc-text-muted); }
 .ui-scxb__chips { position: relative; display: flex; flex: 0 1 auto; align-items: center; gap: var(--tc-space-1-5); min-width: 0; }
-:where([data-look="clean"], [data-look="clean"] *) .ui-scxb__chips { gap: 0; }
+.ui-scxb__chips { gap: 0; }
 .ui-scxb__chip { position: relative; display: inline-flex; flex: 0 1 auto; align-items: center; gap: var(--tc-space-1-5); min-width: 0; max-width: 16rem; height: var(--tc-control-h-sm); padding: 0 var(--tc-space-2); border-radius: var(--tc-control-radius-sm); white-space: nowrap; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-scxb__chips[data-measure] > .ui-scxb__chip { flex-shrink: 0; }
 .ui-scxb__chip[data-off] { position: absolute; top: 0; left: 0; visibility: hidden; pointer-events: none; }
-:where([data-look="standard"], [data-look="standard"] *) .ui-scxb__chip { background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="standard"], [data-look="standard"] *) button.ui-scxb__chip:hover { box-shadow: var(--tc-card-shadow-hover); }
-/* Clean: plain text between hairlines */
-:where([data-look="clean"], [data-look="clean"] *) .ui-scxb__chip { padding: 0 var(--tc-space-2-5); border-radius: var(--tc-radius-md); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-scxb__chip:not([data-off]) + .ui-scxb__chip:not([data-off])::before { content: ""; position: absolute; top: 25%; bottom: 25%; left: 0; width: var(--tc-hairline); background: var(--tc-divider); }
-:where([data-look="clean"], [data-look="clean"] *) button.ui-scxb__chip:hover { background: var(--tc-fill-subtle); }
+/* Plain text between hairlines */
+.ui-scxb__chip { padding: 0 var(--tc-space-2-5); border-radius: var(--tc-radius-md); }
+.ui-scxb__chip:not([data-off]) + .ui-scxb__chip:not([data-off])::before { content: ""; position: absolute; top: 25%; bottom: 25%; left: 0; width: var(--tc-hairline); background: var(--tc-divider); }
+button.ui-scxb__chip:hover { background: var(--tc-fill-subtle); }
 .ui-scxb__label { flex: none; color: var(--tc-caption-color); font-size: var(--tc-caption-font-size); font-weight: var(--tc-caption-font-weight); letter-spacing: var(--tc-caption-tracking); text-transform: var(--tc-caption-transform); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-scxb__label { color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-regular); letter-spacing: normal; text-transform: none; }
+.ui-scxb__label { color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-regular); letter-spacing: normal; text-transform: none; }
 .ui-scxb__value { min-width: 0; overflow: hidden; color: var(--tc-text-primary); font-weight: var(--tc-font-weight-medium); text-overflow: ellipsis; }
-:where([data-look="clean"], [data-look="clean"] *) .ui-scxb__value { font-weight: var(--tc-font-weight-regular); }
+.ui-scxb__value { font-weight: var(--tc-font-weight-regular); }
 .ui-scxb__dot { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--tc-session-context-bar-tone); }
 .ui-scxb__meter { position: relative; flex: none; width: 32px; height: 4px; overflow: hidden; border-radius: var(--tc-radius-full); background: var(--tc-fill-strong); }
 .ui-scxb__meter-fill { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: var(--tc-session-context-bar-tone); transition: width var(--tc-duration-slow) var(--tc-ease-move); }

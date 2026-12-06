@@ -9,7 +9,7 @@
 A portfolio's topics or projects by priority – a tier badge, owner and team, health in words, momentum as a line with its change, coverage as a bar, what's open and the work in flight, with health filters and groups per priority
 
 - **Element:** `<tc-priority-list>`
-- **Size:** 12.3 KB gzip · 41.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.7 KB gzip · 39.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -74,10 +74,9 @@ the code badge instead; a failed logo isn't retried, so it never flickers, and t
 10. **Work** `.ui-prl__work` – how much work is in flight
 11. **Figure** `.ui-prl__fig` – a value in one of the page's `figures` columns
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header and the filters on the tray above it. Clean is one white
-card with the header as its first row. The rows are the same in both.
+One white card with the header as its first row.
 
 The columns fold on the list's own width, not the window's, so it works in a side column as well as a full page, and
 the name always keeps at least 140px from 300px up. As the list narrows, the momentum line folds to just its change
@@ -220,7 +219,6 @@ export class PriorityListExample {
 | `coverageWarn` | `coverage-warn` | `number` | `0.45` | Coverage under this share, from 0 to 1, is drawn in the danger colour |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for numbers, e.g. "de"; by default the browser's |
 | `empty` | `empty` | `string` | `"Nothing to show."` | Shown when nothing matches |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -234,17 +232,17 @@ export class PriorityListExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-prl-cols` | `minmax(0, 1fr) 108px 120px 72px 40px` | both |
-| `--tc-prl-f-momentum` | `0px` | not set – this fallback applies |
-| `--tc-prl-f-coverage` | `0px` | not set – this fallback applies |
-| `--tc-prl-f-open` | `0px` | not set – this fallback applies |
-| `--tc-prl-f-work` | `0px` | not set – this fallback applies |
+| Custom property | Value |
+| --- | --- |
+| `--tc-prl-cols` | `minmax(0, 1fr) 108px 120px 72px 40px` |
+| `--tc-prl-f-momentum` | `0px` – not set; this fallback applies |
+| `--tc-prl-f-coverage` | `0px` – not set; this fallback applies |
+| `--tc-prl-f-open` | `0px` – not set; this fallback applies |
+| `--tc-prl-f-work` | `0px` – not set; this fallback applies |
 
-#### Design tokens it reads (78)
+#### Design tokens it reads (74)
 
-`--tc-border-default`, `--tc-border-selected`, `--tc-border-strong`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-selected`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-meter-fill`, `--tc-meter-radius`, `--tc-meter-track`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-prl-c-coverage`, `--tc-prl-c-momentum`, `--tc-prl-c-open`, `--tc-prl-c-work`, `--tc-prl-figs`, `--tc-prl-freed`, `--tc-prl-lead`, `--tc-radius-full`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-success-fg`, `--tc-status-warning-fg`, `--tc-surface-control`, `--tc-surface-inverse`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-on-inverse`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-border-default`, `--tc-border-selected`, `--tc-border-strong`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-selected`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-meter-fill`, `--tc-meter-radius`, `--tc-meter-track`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-prl-c-coverage`, `--tc-prl-c-momentum`, `--tc-prl-c-open`, `--tc-prl-c-work`, `--tc-prl-figs`, `--tc-prl-freed`, `--tc-prl-lead`, `--tc-radius-full`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-success-fg`, `--tc-status-warning-fg`, `--tc-surface-control`, `--tc-surface-inverse`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-on-inverse`, `--tc-text-primary`, `--tc-text-secondary`
 
 #### Functions
 
@@ -441,7 +439,7 @@ that's pressed while its health is shown. With `grouped`, each group is a region
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

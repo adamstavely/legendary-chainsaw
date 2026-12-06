@@ -9,7 +9,7 @@
 An original and its edit in one frame with a divider to drag between them – labelled sides, arrow keys on the divider, vertical stacking, and a switch to side by side
 
 - **Element:** `<tc-before-after>`
-- **Size:** 8.2 KB gzip · 24.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.7 KB gzip · 22.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -57,10 +57,10 @@ Each side is labelled where there's room. Side by side puts the two in labelled 
 5. **Side by side** `.ui-bfa__mode` – the header's switch to two columns
 6. **Columns** `.ui-bfa__pair` – the two images side by side, each with its caption
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card holding the frame. Clean is one white card with the
-header as its first row. `--tc-before-after-handle` sets the handle's size; it grows on touch screens.
+One white card with the header as its first row. `--tc-before-after-handle` sets the handle's size; it grows on touch
+screens.
 
 ## Usage
 
@@ -175,7 +175,6 @@ export class BeforeAfterExample {
 | `orientation` | `orientation` | `BeforeAfterOrientation` | `"horizontal"` | "horizontal": the divider moves left and right; "vertical": up and down, the original above |
 | `mode` | `mode` | `BeforeAfterMode` | `"slider"` | "slider", or "side-by-side" for two columns |
 | `hideMode` | `hide-mode` | `boolean` | `false` | Hides the Side by side switch |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -189,13 +188,13 @@ export class BeforeAfterExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-before-after-handle` | `40px` | standard, clean, both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-before-after-handle` | `40px` |
 
-#### Design tokens it reads (42)
+#### Design tokens it reads (36)
 
-`--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-regular`, `--tc-gray-0`, `--tc-gray-900`, `--tc-gray-950`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-md`, `--tc-shadow-raised`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-surface-well`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-card-radius`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-regular`, `--tc-gray-0`, `--tc-gray-900`, `--tc-gray-950`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-md`, `--tc-shadow-raised`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-surface-raised`, `--tc-surface-well`, `--tc-text-muted`, `--tc-text-primary`
 
 ## Frameworks
 
@@ -393,7 +392,7 @@ its label as the caption.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

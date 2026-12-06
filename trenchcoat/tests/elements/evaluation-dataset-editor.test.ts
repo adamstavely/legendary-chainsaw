@@ -45,7 +45,7 @@ const many = (n: number): EvaluationCase[] => Array.from({ length: n }, (_, i) =
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- detail types differ per event
 const on = (el: Element, name: string, fn: (e: CustomEvent<any>) => void) => el.addEventListener(name, fn as EventListener);
-const mount = (value: EvaluationDatasetValue = VALUE, look: "standard" | "clean" = "standard") =>
+const mount = (value: EvaluationDatasetValue = VALUE, look: "clean" = "clean") =>
   fixture<TcEvaluationDatasetEditor>(html`<tc-evaluation-dataset-editor style="width: 760px" look=${look} .value=${value}></tc-evaluation-dataset-editor>`);
 const grid = (el: Element) => el.querySelector<HTMLElement>(".ui-eds__grid")!;
 const key = (target: Element, k: string, o: KeyboardEventInit = {}) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true, ...o }));
@@ -109,7 +109,7 @@ describe("tc-evaluation-dataset-editor", () => {
   test("the host is a group named by the heading, in either look; counts and the problem pill", async () => {
     const el = await mount();
     expect(el.dataset.ui).toBe("eds");
-    expect(el.dataset.look).toBe("standard");
+    expect(el.dataset.look).toBe("clean");
     expect(el.getAttribute("role")).toBe("group");
     expect(el.getAttribute("aria-label")).toBe("Evaluation set");
     expect(el.querySelector(".ui-eds__summary")!.textContent).toBe("4 cases");
@@ -530,7 +530,7 @@ describe("tc-evaluation-dataset-editor", () => {
     test(`axe: no violations in either look (${theme})`, async () => {
       const broken: EvaluationDatasetValue = { cases: [...CASES, { id: "e", input: "", assertions: [{ id: "k", type: "schema", value: "{" }], tags: ["x"], split: "nowhere" }] };
       const wrap = await fixture(html`<div data-tc-theme=${theme}>
-        <tc-evaluation-dataset-editor look="standard" .value=${broken} .versions=${[V1]} compare="v1" .open=${"e"} description="Support"></tc-evaluation-dataset-editor>
+        <tc-evaluation-dataset-editor look="clean" .value=${broken} .versions=${[V1]} compare="v1" .open=${"e"} description="Support"></tc-evaluation-dataset-editor>
         <tc-evaluation-dataset-editor look="clean" heading="Clean" .value=${VALUE} .versions=${[V1]} compare="v1" .open=${"a"}></tc-evaluation-dataset-editor>
         <tc-evaluation-dataset-editor look="clean" heading="Empty"></tc-evaluation-dataset-editor>
         <tc-evaluation-dataset-editor look="clean" .value=${broken} .versions=${[V1]} compare="v1" .open=${"e"} description="Support"></tc-evaluation-dataset-editor>
@@ -569,9 +569,9 @@ describe("tc-evaluation-dataset-editor", () => {
     { type: "regex", value: "x" },
   ];
   const from = (el: Element) => el.querySelector<HTMLElement>(".ui-eds__from");
-  const mountRun = (o: { run?: EvaluationRun | null; look?: "standard" | "clean"; types?: typeof EVALUATION_ASSERTION_TYPES } = {}) =>
+  const mountRun = (o: { run?: EvaluationRun | null; look?: "clean"; types?: typeof EVALUATION_ASSERTION_TYPES } = {}) =>
     fixture<TcEvaluationDatasetEditor>(
-      html`<tc-evaluation-dataset-editor style="width: 760px" look=${o.look ?? "standard"} .value=${VALUE} .fromRun=${o.run === undefined ? RUN : o.run} .runChecks=${SUGGEST} .assertionTypes=${o.types ?? [...EVALUATION_ASSERTION_TYPES, NOT]}></tc-evaluation-dataset-editor>`,
+      html`<tc-evaluation-dataset-editor style="width: 760px" look=${o.look ?? "clean"} .value=${VALUE} .fromRun=${o.run === undefined ? RUN : o.run} .runChecks=${SUGGEST} .assertionTypes=${o.types ?? [...EVALUATION_ASSERTION_TYPES, NOT]}></tc-evaluation-dataset-editor>`,
     );
 
   test("evaluationRunChecks: the page's suggestions the set knows, plus a schema check for a JSON object output", () => {

@@ -34,11 +34,10 @@ away, and Add limit picks a kind and a member, team or key from the page's list.
 6. **Remove** `.ui-spl__remove`
 7. **Add limit** `.ui-spl__add` – kind, who, amount, period and action
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray. Clean is one white card with the header as its
-first row. Meters use the meter tokens; near the cap (80%) they turn the warning colour and over it the danger colour,
-and the row says so in words.
+One white card, with the header as its first row. Meters use the meter tokens; near the cap (80%) they turn the
+warning colour and over it the danger colour, and the row says so in words.
 
 ## Keyboard
 

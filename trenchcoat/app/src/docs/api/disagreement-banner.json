@@ -84,14 +84,6 @@
      "default": "false",
      "description": "Dismissed: the banner shows nothing",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -120,25 +112,15 @@
    "cssProperties": [
     {
      "name": "--tc-disagreement-banner-strike",
-     "value": "light-dark(rgba(229, 72, 77, 0.6), rgba(255, 120, 120, 0.7))",
-     "looks": [
-      "both",
-      "clean"
-     ]
+     "value": "light-dark(rgba(229, 72, 77, 0.6), rgba(255, 120, 120, 0.7))"
     },
     {
      "name": "--tc-disagreement-banner-del-hot",
-     "value": "light-dark(rgba(220, 60, 60, 0.2), rgba(240, 90, 90, 0.28))",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(rgba(220, 60, 60, 0.2), rgba(240, 90, 90, 0.28))"
     },
     {
      "name": "--tc-disagreement-banner-ins-hot",
-     "value": "light-dark(rgba(34, 160, 90, 0.22), rgba(60, 200, 120, 0.28))",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(rgba(34, 160, 90, 0.22), rgba(60, 200, 120, 0.28))"
     }
    ],
    "tokens": [
@@ -600,7 +582,7 @@
   "windowed": false
  },
  "size": {
-  "min": 72829,
-  "gzip": 18114
+  "min": 58158,
+  "gzip": 16246
  }
 }

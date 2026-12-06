@@ -12,14 +12,6 @@
      "default": "false",
      "description": "Turn dragging off",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -48,46 +40,28 @@
    "cssProperties": [
     {
      "name": "--tc-drag-lift-scale",
-     "value": "1.02",
-     "looks": [
-      "both"
-     ]
+     "value": "1.02"
     },
     {
      "name": "--tc-drag-lift-shadow",
-     "value": "var(--tc-menu-shadow)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-menu-shadow)"
     },
     {
      "name": "--tc-drag-lift-gap",
-     "value": "var(--tc-border-strong)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-border-strong)"
     },
     {
      "name": "--tc-drag-lift-radius",
-     "value": "var(--tc-control-radius-md)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-control-radius-md)"
     },
     {
      "name": "--tc-dlf-x",
      "value": "0",
-     "looks": [
-      "both"
-     ],
      "fallback": true
     },
     {
      "name": "--tc-dlf-y",
      "value": "0",
-     "looks": [
-      "both"
-     ],
      "fallback": true
     }
    ],
@@ -338,7 +312,7 @@
   "windowed": false
  },
  "size": {
-  "min": 14870,
-  "gzip": 5384
+  "min": 13495,
+  "gzip": 4994
  }
 }

@@ -13,7 +13,7 @@ import { cardHead } from "./internal/card-head";
  * so the page can show more about one.
  *   · the rows are a listbox: ↑ / ↓ move between them, Home / End to the first and last; Enter or Space selects a row,
  *     or clears it if it's selected; Escape clears it; Tab leaves the list
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-biometric-status .modalities=${[{ id: "iris", label: "Iris", kind: "iris", status: "enrolled", quality: 0.92 }]}></tc-biometric-status>
  */
@@ -223,24 +223,8 @@ export class TcBiometricStatus extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="bios"] {
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="bios"] {
+/* One quiet white card */
+[data-ui="bios"] {
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -262,17 +246,15 @@ export class TcBiometricStatus extends TcElement {
 [data-ui="bios"] p { margin: 0; }
 [data-ui="bios"] svg { display: block; flex: none; }
 .ui-bios__sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-bios__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 /* ----- The header's count ----- */
 .ui-bios__count { display: grid; flex: none; justify-items: end; }
 .ui-bios__count-num { font-size: var(--tc-font-size-md); font-weight: var(--tc-font-weight-strong); line-height: var(--tc-line-height-normal); color: var(--tc-text-primary); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .ui-bios__count-label { font-size: var(--tc-font-size-xs); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); }
 /* ----- The match score: a label, the score and a hero meter ----- */
 .ui-bios__match { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--tc-space-2) var(--tc-space-3); padding: var(--tc-space-4); border-bottom: var(--tc-hairline) solid var(--tc-divider); }
-:where([data-look="clean"], [data-look="clean"] *).ui-bios__match { padding-top: var(--tc-space-2); }
+.ui-bios__match { padding-top: var(--tc-space-2); }
 .ui-bios__match-text { display: grid; min-width: 0; }
 .ui-bios__match-label { color: var(--tc-text-primary); line-height: var(--tc-line-height-snug); }
-:where([data-look="standard"], [data-look="standard"] *).ui-bios__match-label { font-weight: var(--tc-font-weight-medium); }
 .ui-bios__match-value { font-size: var(--tc-font-size-2xl); font-weight: var(--tc-font-weight-strong); line-height: var(--tc-line-height-tight); letter-spacing: var(--tc-tracking-tight); color: var(--tc-text-primary); font-variant-numeric: tabular-nums; }
 .ui-bios__meter--match { grid-column: 1 / -1; width: 100% !important; height: var(--tc-meter-h-hero) !important; }
 /* ----- The rows: icon, name and detail, status, quality ----- */
@@ -286,7 +268,6 @@ export class TcBiometricStatus extends TcElement {
 .ui-bios__icon { display: grid; place-items: center; width: var(--tc-avatar-md); height: var(--tc-avatar-md); border-radius: var(--tc-avatar-radius-agent); background: var(--tc-fill-default); color: var(--tc-icon-muted); }
 .ui-bios__text { display: grid; min-width: 0; }
 .ui-bios__name { color: var(--tc-text-primary); line-height: var(--tc-line-height-snug); }
-:where([data-look="standard"], [data-look="standard"] *).ui-bios__name { font-weight: var(--tc-font-weight-medium); }
 .ui-bios__detail { overflow: hidden; font-size: var(--tc-font-size-xs); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); text-overflow: ellipsis; white-space: nowrap; }
 .ui-bios__pill { display: inline-flex; align-items: center; justify-self: start; gap: var(--tc-space-1); height: var(--tc-pill-h); padding: 0 var(--tc-pill-px); border-radius: var(--tc-pill-radius); font-size: var(--tc-pill-font-size); font-weight: var(--tc-pill-font-weight); line-height: var(--tc-line-height-tight); white-space: nowrap; }
 .ui-bios__pill[data-status="enrolled"], .ui-bios__pill[data-status="on-file"] { background: var(--tc-status-success-bg); color: var(--tc-status-success-fg); }
@@ -294,13 +275,13 @@ export class TcBiometricStatus extends TcElement {
 .ui-bios__pill[data-status="in-progress"] { background: var(--tc-status-info-bg); color: var(--tc-status-info-fg); }
 .ui-bios__pill[data-status="missing"] { background: var(--tc-fill-default); color: var(--tc-text-muted); }
 .ui-bios__pill[data-status="expired"] { background: var(--tc-status-danger-bg); color: var(--tc-status-danger-fg); }
-/* Clean's status tints are see-through: on a selected row they'd stack on the blue fill and lose contrast, so lay them on the card's own surface */
-:where([data-look="clean"], [data-look="clean"] *).ui-bios__row[data-selected] .ui-bios__pill[data-status="enrolled"],
-:where([data-look="clean"], [data-look="clean"] *).ui-bios__row[data-selected] .ui-bios__pill[data-status="on-file"] { background: linear-gradient(var(--tc-status-success-bg), var(--tc-status-success-bg)), var(--tc-surface-raised); }
-:where([data-look="clean"], [data-look="clean"] *).ui-bios__row[data-selected] .ui-bios__pill[data-status="partial"] { background: linear-gradient(var(--tc-status-warning-bg), var(--tc-status-warning-bg)), var(--tc-surface-raised); }
-:where([data-look="clean"], [data-look="clean"] *).ui-bios__row[data-selected] .ui-bios__pill[data-status="in-progress"] { background: linear-gradient(var(--tc-status-info-bg), var(--tc-status-info-bg)), var(--tc-surface-raised); }
-:where([data-look="clean"], [data-look="clean"] *).ui-bios__row[data-selected] .ui-bios__pill[data-status="missing"] { background: linear-gradient(var(--tc-fill-default), var(--tc-fill-default)), var(--tc-surface-raised); }
-:where([data-look="clean"], [data-look="clean"] *).ui-bios__row[data-selected] .ui-bios__pill[data-status="expired"] { background: linear-gradient(var(--tc-status-danger-bg), var(--tc-status-danger-bg)), var(--tc-surface-raised); }
+/* The status tints are see-through: on a selected row they'd stack on the blue fill and lose contrast, so lay them on the card's own surface */
+.ui-bios__row[data-selected] .ui-bios__pill[data-status="enrolled"],
+.ui-bios__row[data-selected] .ui-bios__pill[data-status="on-file"] { background: linear-gradient(var(--tc-status-success-bg), var(--tc-status-success-bg)), var(--tc-surface-raised); }
+.ui-bios__row[data-selected] .ui-bios__pill[data-status="partial"] { background: linear-gradient(var(--tc-status-warning-bg), var(--tc-status-warning-bg)), var(--tc-surface-raised); }
+.ui-bios__row[data-selected] .ui-bios__pill[data-status="in-progress"] { background: linear-gradient(var(--tc-status-info-bg), var(--tc-status-info-bg)), var(--tc-surface-raised); }
+.ui-bios__row[data-selected] .ui-bios__pill[data-status="missing"] { background: linear-gradient(var(--tc-fill-default), var(--tc-fill-default)), var(--tc-surface-raised); }
+.ui-bios__row[data-selected] .ui-bios__pill[data-status="expired"] { background: linear-gradient(var(--tc-status-danger-bg), var(--tc-status-danger-bg)), var(--tc-surface-raised); }
 .ui-bios__quality { display: flex; align-items: center; gap: var(--tc-space-2); min-width: 0; }
 .ui-bios__meter { display: block; flex: 1; height: var(--tc-meter-h); overflow: hidden; border-radius: var(--tc-meter-radius); background: var(--tc-meter-track); }
 .ui-bios__meter-fill { display: block; height: 100%; border-radius: inherit; background: var(--tc-meter-fill); }

@@ -11,7 +11,7 @@ import "./agent-tree";
  * whom, in the library's Agent Tree; on the side, what needs you, in the library's Decision Inbox. One filter at the
  * top – All, Running, Waiting, Failed – applies to all three: the tree keeps the agents with that status (and the
  * agents above them, so the way down stays), and the events and decisions keep the ones whose `agentId` it kept.
- * Narrow, it stacks with what needs you first. A page section, not a card: the tree and the inbox carry the look.
+ * Narrow, it stacks with what needs you first. A page section, not a card: the tree and the inbox are cards.
  *
  *   <tc-mission-control .root=${orchestrator} .events=${since} .decisions=${waiting} .since=${lastVisit}></tc-mission-control>
  *
@@ -73,7 +73,6 @@ export class TcMissionControl extends TcMissionBase {
   protected renderAgents(filter: MissionFilter) {
     const root = this.root ?? { id: "", name: "", task: "", status: "queued" };
     return html`<tc-agent-tree
-      look=${this.resolvedLook}
       heading=${this.l.agents}
       .root=${filterAgentTree(root, filter)}
       .now=${this.now}

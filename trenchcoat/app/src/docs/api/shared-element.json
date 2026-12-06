@@ -12,14 +12,6 @@
      "default": "false",
      "description": "Whether the detail shows. Changed by the user unless a tc-open-change listener calls preventDefault()",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -260,7 +252,7 @@
   "windowed": false
  },
  "size": {
-  "min": 13672,
-  "gzip": 5174
+  "min": 12297,
+  "gzip": 4774
  }
 }

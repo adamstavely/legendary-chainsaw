@@ -9,7 +9,7 @@
 What an answer could and couldn't see – each source category current, stale or missing, with a request for coverage
 
 - **Element:** `<tc-evidence-coverage>`
-- **Size:** 9.1 KB gzip · 28.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.6 KB gzip · 26.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -57,11 +57,10 @@ request; the component shows it pending, sent, or failed with Retry.
 4. **Status** `.ui-evc__state` – Current, Stale with its age, or No coverage
 5. **Request coverage** `.ui-evc__act` – the request, or where it stands
 
-## Looks
+## Appearance
 
-Standard puts the header and count on the gray tray above a white card holding the summary and rows. Clean is one
-white card with the header as its first row and slightly thinner glyphs. The inline shape has no card in either
-look: a summary line with a Sources button, and a sunken panel for the rows.
+One white card with the header as its first row and slightly thinner glyphs. The inline shape has no card: a summary
+line with a Sources button, and a sunken panel for the rows.
 
 ## Usage
 
@@ -184,7 +183,6 @@ export class EvidenceCoverageExample {
 | `inline` | `inline` | `boolean` | `false` | A quiet line under an answer instead of a card |
 | `open` | `open` | `boolean` | `false` | Inline: whether the rows are folded out |
 | `locale` | `locale` | `string` | `"en-US"` | Locale for joining names into a sentence |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -194,9 +192,9 @@ export class EvidenceCoverageExample {
 | `tc-coverage-request` | – | Yes | Request coverage (or Retry) was pressed ({ id, source }: CoverageRequestDetail); cancelable – prevented, the app sets the source's `request` itself |
 | `tc-open-change` | – | Yes | The inline disclosure opened or closed ({ open }: EvidenceCoverageOpenChange); cancelable |
 
-#### Design tokens it reads (53)
+#### Design tokens it reads (50)
 
-`--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-slowest`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-lg`, `--tc-radius-sm`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-surface-well`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-slowest`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-lg`, `--tc-radius-sm`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-well`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`
 
 ## Frameworks
 
@@ -392,7 +390,7 @@ for Field reports.”
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

@@ -1,7 +1,7 @@
 /*
  * <tc-status-tracker> in real browsers: the steps on a line with their marks, words and dates, the line filling as
  * steps clear, the current step, the count and legend, a step's record on click or Enter, the keyboard, the vertical
- * layout, controlled use, the React wrapper and axe in both looks and both themes.
+ * layout, controlled use, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -34,39 +34,37 @@ const named = (b: Element) => {
   return c.textContent!.replace(/\s+/g, " ").replace(/ ,/g, ",").trim();
 };
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
-const make = (look: "standard" | "clean" = "standard", selected: string | null = null) =>
+const make = (look: "clean" = "clean", selected: string | null = null) =>
   fixture<TcStatusTracker>(html`<div style="width: 900px"><tc-status-tracker look=${look} heading="Pipeline" noun="Gate" hint="click a gate" .steps=${STEPS} .selected=${selected}></tc-status-tracker></div>`).then(
     (w) => w.querySelector("tc-status-tracker")!,
   );
 
 describe("tc-status-tracker", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: an ordered list of steps with marks, words and dates; the count, the legend, one tab stop`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("stk");
-      expect(el.dataset.look).toBe(look);
-      const list = el.querySelector("ol.ui-stk__list")!;
-      expect(document.getElementById(list.getAttribute("aria-labelledby")!)!.textContent).toBe("Pipeline");
-      expect(el.querySelector(".tc-head__sub")!.textContent).toBe("2 of 5 gates cleared · click a gate");
-      expect(list.querySelectorAll(":scope > li")).toHaveLength(5);
-      // Marks: ✓ for cleared, × for blocked, the number otherwise
-      expect(item(el, 0).querySelector(".ui-stk__marker svg")).toBeTruthy();
-      expect(item(el, 2).querySelector(".ui-stk__num")!.textContent).toBe("3");
-      expect(item(el, 3).querySelector(".ui-stk__num")).toBeNull();
-      expect(item(el, 4).querySelector(".ui-stk__num")!.textContent).toBe("5");
-      expect(item(el, 2).querySelector(".ui-stk__marker .ui-stk__bang")).toBeTruthy();
-      // Words under each marker
-      expect(item(el, 0).querySelector(".ui-stk__noun")!.textContent).toBe("Gate 1");
-      expect(item(el, 0).querySelector(".ui-stk__status")!.textContent).toBe("Cleared");
-      expect(item(el, 0).querySelector(".ui-stk__date")!.lastChild!.textContent).toBe(new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" }).format(OCT12));
-      expect(item(el, 4).querySelector(".ui-stk__status")!.textContent).toBe("Not reached");
-      // The legend names the statuses in use, in order
-      expect([...el.querySelectorAll(".ui-stk__key")].map((k) => k.textContent!.trim())).toEqual(["Cleared", "Pending", "Blocked", "Not reached"]);
-      // One tab stop, on the current step
-      expect(list.querySelectorAll('[tabindex="0"]')).toHaveLength(1);
-      expect(step(el, 2).getAttribute("tabindex")).toBe("0");
-    });
-  }
+  test(`an ordered list of steps with marks, words and dates; the count, the legend, one tab stop`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("stk");
+    expect(el.dataset.look).toBe("clean");
+    const list = el.querySelector("ol.ui-stk__list")!;
+    expect(document.getElementById(list.getAttribute("aria-labelledby")!)!.textContent).toBe("Pipeline");
+    expect(el.querySelector(".tc-head__sub")!.textContent).toBe("2 of 5 gates cleared · click a gate");
+    expect(list.querySelectorAll(":scope > li")).toHaveLength(5);
+    // Marks: ✓ for cleared, × for blocked, the number otherwise
+    expect(item(el, 0).querySelector(".ui-stk__marker svg")).toBeTruthy();
+    expect(item(el, 2).querySelector(".ui-stk__num")!.textContent).toBe("3");
+    expect(item(el, 3).querySelector(".ui-stk__num")).toBeNull();
+    expect(item(el, 4).querySelector(".ui-stk__num")!.textContent).toBe("5");
+    expect(item(el, 2).querySelector(".ui-stk__marker .ui-stk__bang")).toBeTruthy();
+    // Words under each marker
+    expect(item(el, 0).querySelector(".ui-stk__noun")!.textContent).toBe("Gate 1");
+    expect(item(el, 0).querySelector(".ui-stk__status")!.textContent).toBe("Cleared");
+    expect(item(el, 0).querySelector(".ui-stk__date")!.lastChild!.textContent).toBe(new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" }).format(OCT12));
+    expect(item(el, 4).querySelector(".ui-stk__status")!.textContent).toBe("Not reached");
+    // The legend names the statuses in use, in order
+    expect([...el.querySelectorAll(".ui-stk__key")].map((k) => k.textContent!.trim())).toEqual(["Cleared", "Pending", "Blocked", "Not reached"]);
+    // One tab stop, on the current step
+    expect(list.querySelectorAll('[tabindex="0"]')).toHaveLength(1);
+    expect(step(el, 2).getAttribute("tabindex")).toBe("0");
+  });
 
   test("the line fills after each cleared step; the current step is the first not cleared and reads in full", async () => {
     const el = await make();
@@ -174,7 +172,7 @@ describe("tc-status-tracker", () => {
   });
 
   test("statuses can be renamed and added; the noun can change or go; controlled: preventDefault() keeps the record", async () => {
-    const el = await make("standard", "red");
+    const el = await make("clean", "red");
     el.statuses = { waived: { label: "Waived", tone: "info", mark: "check", done: true }, cleared: { label: "Passed", tone: "success", mark: "check", done: true } };
     el.steps = [...STEPS.slice(0, 4), { id: "pilot", label: "Pilot", status: "waived" }];
     await settle();

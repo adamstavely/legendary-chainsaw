@@ -9,7 +9,7 @@
 How raw numbers spread, as touching bars on round bin edges, with the tallest bin emphasised, a running total, a density curve and mean and median lines if wanted.
 
 - **Element:** `<tc-histogram>`
-- **Size:** 26.5 KB gzip · 76.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 26.1 KB gzip · 73.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -60,13 +60,12 @@ the chart scrolls into view and glide when the data changes.
 6. **Axis** `.tc-chart__grid` – the count grid and its values; the value ticks under the bars
 7. **Tooltip** `.tc-chart__tip` – the bin's range, count and share (and running total)
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row; `bare` drops both. Bars take `--tc-plot-accent` and `--tc-plot-rest`, parted by a hairline of `--tc-plot-bg`. The
-density curve and marker lines take component tokens, `--tc-hst-density` and `--tc-hst-marker`. No text sits on a
-bar; the markers' names are on the card above the plot. `still` (or the system's reduced-motion setting) draws
-everything at once.
+One white card with the header as its first row; `bare` drops it. Bars take `--tc-plot-accent` and `--tc-plot-rest`,
+parted by a hairline of `--tc-plot-bg`. The density curve and marker lines take component tokens, `--tc-hst-density`
+and `--tc-hst-marker`. No text sits on a bar; the markers' names are on the card above the plot. `still` (or the
+system's reduced-motion setting) draws everything at once.
 
 ## Usage
 
@@ -193,7 +192,6 @@ export class HistogramExample {
 | `labels` | – | `Partial<ChartLabels>` | `{}` | The words it shows and says, merged over defaultChartLabels |
 | `sync` | `sync` | `string \| undefined` | `undefined` | A group name: charts with the same one follow each other's pointer – pointing at a day in one shows that day, with its tooltip, in the others (matched by x) |
 | `overallTotal` | `overall-total` | `ChartTotal` | `"auto"` | The overall total above the plot and as the table's last row: "auto" shows it where the values add up (amounts such as counts or spend, not percentages, prices or scores), "on" always, "off" never |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -218,10 +216,10 @@ export class HistogramExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-hst-density` | `var(--tc-text-primary)` | both |
-| `--tc-hst-marker` | `var(--tc-text-primary)` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-hst-density` | `var(--tc-text-primary)` |
+| `--tc-hst-marker` | `var(--tc-text-primary)` |
 
 #### Design tokens it reads (3)
 
@@ -424,7 +422,7 @@ No slots: everything it shows comes from its properties.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -453,7 +451,7 @@ No slots: everything it shows comes from its properties.
 | Array.prototype.at() | 92 | 90 | 15.4 | 15.4 | internal/chart/element | – |
 | Object.hasOwn() | 93 | 92 | 15.4 | 15.4 | internal/chart/accessor | – |
 | inset | 87 | 66 | 14.1 | 14.1 | internal/popover | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, internal/chart/element, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | internal/chart/element, internal/popover | – |
 | IntersectionObserver | 51 (Edge 15) | 55 | 12.1 | 12.2 | internal/chart/element | – |
 

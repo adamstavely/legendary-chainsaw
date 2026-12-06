@@ -9,7 +9,7 @@
 Isometric stack of five layers with a list beside it – the chosen entry lifts its layer out in color; steps through twice and rests (`rounds`)
 
 - **Element:** `<tc-layer-stack>`
-- **Size:** 7.7 KB gzip · 22.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.4 KB gzip · 21.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -182,20 +182,20 @@ export class LayerStackExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-layer-stack-u` | `calc(100cqw / 600)` | both |
-| `--tc-layer-stack-row` | `calc(52 * var(--tc-layer-stack-u))` | both |
-| `--tc-layer-stack-accent` | `light-dark(#2f6bff, #6b95ff)` | both |
-| `--tc-layer-stack-accent-deep` | `light-dark(#2557d9, #2f6bff)` | both |
-| `--tc-layer-stack-tint` | `light-dark(#e9f0ff, #1f2c4d)` | both |
-| `--tc-layer-stack-glow` | `light-dark(rgba(47, 107, 255, 0.28), rgba(47, 107, 255, 0.3))` | both |
-| `--tc-layer-stack-face` | `light-dark(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.04))` | both |
-| `--tc-layer-stack-edge` | `light-dark(rgba(10, 10, 10, 0.11), rgba(255, 255, 255, 0.13))` | both |
-| `--tc-layer-stack-side` | `light-dark(#ececef, #26262a)` | both |
-| `--tc-layer-stack-face-above` | `light-dark(rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.025))` | both |
-| `--tc-layer-stack-side-above` | `light-dark(rgba(236, 236, 239, 0.55), rgba(38, 38, 42, 0.5))` | both |
-| `--tc-layer-stack-panel` | `light-dark(#f5f5f5, #161618)` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-layer-stack-u` | `calc(100cqw / 600)` |
+| `--tc-layer-stack-row` | `calc(52 * var(--tc-layer-stack-u))` |
+| `--tc-layer-stack-accent` | `light-dark(#2f6bff, #6b95ff)` |
+| `--tc-layer-stack-accent-deep` | `light-dark(#2557d9, #2f6bff)` |
+| `--tc-layer-stack-tint` | `light-dark(#e9f0ff, #1f2c4d)` |
+| `--tc-layer-stack-glow` | `light-dark(rgba(47, 107, 255, 0.28), rgba(47, 107, 255, 0.3))` |
+| `--tc-layer-stack-face` | `light-dark(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.04))` |
+| `--tc-layer-stack-edge` | `light-dark(rgba(10, 10, 10, 0.11), rgba(255, 255, 255, 0.13))` |
+| `--tc-layer-stack-side` | `light-dark(#ececef, #26262a)` |
+| `--tc-layer-stack-face-above` | `light-dark(rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.025))` |
+| `--tc-layer-stack-side-above` | `light-dark(rgba(236, 236, 239, 0.55), rgba(38, 38, 42, 0.5))` |
+| `--tc-layer-stack-panel` | `light-dark(#f5f5f5, #161618)` |
 
 #### Design tokens it reads (14)
 
@@ -392,7 +392,7 @@ have no panels: the change is visual only, so put anything people must read in t
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -465,7 +465,7 @@ have no panels: the change is visual only, so put anything people must read in t
 
 What it renders doesn't grow with items (tested to 1,000 items).
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

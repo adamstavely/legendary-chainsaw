@@ -18,8 +18,7 @@ import { FocusRescueController, RequestController } from "./internal/controllers
  *   </tc-evidence-coverage>
  *
  * Two shapes:
- *   · a card (default) – Standard: the header on the gray tray above a white card; Clean: one white card, the header
- *     its first row;
+ *   · a card (default) – one white card, the header its first row;
  *   · `inline` – a quiet line under an answer: the summary and a "Sources" disclosure that folds out the rows.
  * Keyboard: Tab reaches each Request coverage (and Retry) button, and the disclosure when inline; Enter or Space
  * presses them. Nothing else is a control.
@@ -264,22 +263,15 @@ export class TcEvidenceCoverage extends TcElement {
       ? html`<span class="ui-evc__pill" data-tone=${this.tone}>${current} of ${this.sources.length} current</span>`
       : undefined;
     const head = cardHead({ icon: headIcon, title: this.heading, subtitle: this.scope || undefined, id: `${this.uid}-title`, aside });
-    const clean = this.resolvedLook === "clean";
-    return html`${clean ? nothing : head}
+    return html`
       <div class="ui-evc__card">
-        ${clean ? head : nothing}
+        ${head}
         <div class="ui-evc__body">${this.renderSummary()}${this.sources.length ? this.renderRows() : nothing}</div>
       </div>
       ${live}`;
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="evc"]:not([inline]) {
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  color: var(--tc-text-secondary);
-}
 [data-ui="evc"] {
   box-sizing: border-box;
   container-type: inline-size;
@@ -298,11 +290,11 @@ export class TcEvidenceCoverage extends TcElement {
 :where([data-ui="evc"]) :is(p, ul) { margin: 0; padding: 0; }
 :where([data-ui="evc"]) ul { list-style: none; }
 [data-ui="evc"] svg { display: block; flex: none; }
-/* The white card (Clean: the one card) */
+/* The white card */
 .ui-evc__card { min-width: 0; overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-evc__card { background: var(--tc-surface-raised); }
+.ui-evc__card { background: var(--tc-surface-raised); }
 .ui-evc__body { display: grid; gap: var(--tc-space-3); padding: var(--tc-space-4); }
-:where([data-look="clean"], [data-look="clean"] *).ui-evc__body { padding-top: var(--tc-space-1); }
+.ui-evc__body { padding-top: var(--tc-space-1); }
 /* The header pill: how many are current */
 .ui-evc__pill { display: inline-flex; align-items: center; height: var(--tc-pill-h); padding: 0 var(--tc-pill-px); border-radius: var(--tc-pill-radius); font-size: var(--tc-pill-font-size); font-weight: var(--tc-pill-font-weight); line-height: var(--tc-line-height-tight); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .ui-evc__pill[data-tone="current"] { background: var(--tc-status-success-bg); color: var(--tc-status-success-fg); }
@@ -314,7 +306,7 @@ export class TcEvidenceCoverage extends TcElement {
 /* Status colours: a glyph and a word, never colour alone */
 .ui-evc__glyph { display: grid; flex: none; place-items: center; width: 16px; height: 16px; }
 .ui-evc__glyph > svg { width: 16px; height: 16px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-evc__glyph > svg { stroke-width: 1.5; }
+.ui-evc__glyph > svg { stroke-width: 1.5; }
 .ui-evc__glyph[data-status="current"] { color: var(--tc-status-success-fg); }
 .ui-evc__glyph[data-status="stale"] { color: var(--tc-status-warning-fg); }
 .ui-evc__glyph[data-status="none"] { color: var(--tc-status-danger-fg); }

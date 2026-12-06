@@ -55,7 +55,6 @@ export class DisagreementBanner {
   @Input() set dismissed(v: TcDisagreementBanner["dismissed"] | "" | "true" | "false") {
     this.#el.dismissed = typeof v === "string" ? v !== "false" : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcDisagreementBanner["look"]) {
     this.#el.look = v;
   }

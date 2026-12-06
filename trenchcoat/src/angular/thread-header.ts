@@ -55,7 +55,6 @@ export class ThreadHeader {
   @Input() set labels(v: TcThreadHeader["labels"]) {
     this.#el.labels = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcThreadHeader["look"]) {
     this.#el.look = v;
   }

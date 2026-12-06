@@ -1,7 +1,7 @@
 /*
- * <tc-color-picker> in real browsers: the colour maths, the structure in both looks, the square and sliders by
+ * <tc-color-picker> in real browsers: the colour maths, the structure, the square and sliders by
  * pointer and keyboard, the HEX / RGB / CMYK fields with errors, swatches, the previous colour, Copy, the eyedropper
- * where there is one, preventDefault on every event, the React wrapper and axe in both looks and both themes.
+ * where there is one, preventDefault on every event, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -26,7 +26,7 @@ import { cleanup, finish, fixture, settle } from "./helpers";
 afterEach(cleanup);
 
 const SWATCHES = [{ value: "#3a6df0", name: "Primary" }, { value: "#f97316", name: "Accent" }, "#0f9d76"];
-const make = (look: "standard" | "clean" = "standard", extra: Partial<TcColorPicker> = {}) =>
+const make = (look: "clean" = "clean", extra: Partial<TcColorPicker> = {}) =>
   fixture<TcColorPicker>(html`<tc-color-picker look=${look} value="#3a6df0" .swatches=${SWATCHES} .eyedropper=${extra.eyedropper ?? true} ?alpha=${extra.alpha ?? false}></tc-color-picker>`);
 const changes = (el: Element) => {
   const seen: ColorPickerValueChange[] = [];
@@ -71,41 +71,39 @@ describe("colour maths", () => {
 });
 
 describe("tc-color-picker", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: header, the square and hue sliders, preview, format, fields, Copy and swatches`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("clp");
-      expect(el.dataset.look).toBe(look);
-      expect(q(el, ".tc-head__title").textContent).toBe("Colour");
-      const card = q(el, ".ui-clp__card");
-      expect(card.getAttribute("role")).toBe("group");
-      expect(card.getAttribute("aria-labelledby")).toBe(q(el, ".tc-head__title").id);
-      const sliders = [...el.querySelectorAll<HTMLElement>('[role="slider"]')];
-      expect(sliders.map((s) => s.getAttribute("aria-label"))).toEqual(["Saturation and brightness", "Hue"]);
-      const area = sliders[0];
-      expect(area.getAttribute("aria-valuetext")).toBe("saturation 76%, brightness 94%, blue");
-      expect(document.getElementById(area.getAttribute("aria-describedby")!)!.textContent).toContain("Hold Shift");
-      expect(sliders[1].getAttribute("aria-valuenow")).toBe("223");
-      expect(sliders[1].getAttribute("aria-valuetext")).toBe("223 degrees, blue");
-      expect(q(el, 'tc-segmented-control [role="radiogroup"]').getAttribute("aria-label")).toBe("Format");
-      expect(q(el, "tc-segmented-control").getAttribute("look")).toBe(look);
-      expect([...el.querySelectorAll(".ui-clp__field")].map((f) => f.textContent!.replace(/\s+/g, " ").trim())).toEqual(["HEXHex"]);
-      expect(q<HTMLInputElement>(el, '[data-field="hex"] input').value).toBe("#3a6df0");
-      expect(q(el, ".ui-clp__copy").textContent!.trim()).toBe("Copy #3a6df0");
-      expect(q(el, ".ui-clp__chip--new").getAttribute("aria-label")).toBe("New colour #3a6df0, blue");
-      expect(q(el, ".ui-clp__chip--previous").textContent!.trim()).toBe("Previous colour #3a6df0, put it back");
-      const swatches = [...el.querySelectorAll<HTMLElement>(".ui-clp__swatch")];
-      expect(q(el, ".ui-clp__swatches").getAttribute("role")).toBe("radiogroup");
-      expect(swatches.map((s) => s.getAttribute("aria-label"))).toEqual(["Primary, #3a6df0", "Accent, #f97316", "#0f9d76"]);
-      expect(swatches.map((s) => s.getAttribute("aria-checked"))).toEqual(["true", "false", "false"]);
-      expect(swatches.map((s) => s.tabIndex)).toEqual([0, -1, -1]);
-      // One tab stop per slider, the fields and buttons in order, one for the swatches
-      expect([...el.querySelectorAll<HTMLElement>("[tabindex='0'], button:not([tabindex]), input")].length).toBeGreaterThan(5);
-      // No alpha: no opacity slider or field
-      expect(el.querySelector(".ui-clp__alpha")).toBeNull();
-      expect(el.querySelector('[data-field="a"]')).toBeNull();
-    });
-  }
+  test(`header, the square and hue sliders, preview, format, fields, Copy and swatches`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("clp");
+    expect(el.dataset.look).toBe("clean");
+    expect(q(el, ".tc-head__title").textContent).toBe("Colour");
+    const card = q(el, ".ui-clp__card");
+    expect(card.getAttribute("role")).toBe("group");
+    expect(card.getAttribute("aria-labelledby")).toBe(q(el, ".tc-head__title").id);
+    const sliders = [...el.querySelectorAll<HTMLElement>('[role="slider"]')];
+    expect(sliders.map((s) => s.getAttribute("aria-label"))).toEqual(["Saturation and brightness", "Hue"]);
+    const area = sliders[0];
+    expect(area.getAttribute("aria-valuetext")).toBe("saturation 76%, brightness 94%, blue");
+    expect(document.getElementById(area.getAttribute("aria-describedby")!)!.textContent).toContain("Hold Shift");
+    expect(sliders[1].getAttribute("aria-valuenow")).toBe("223");
+    expect(sliders[1].getAttribute("aria-valuetext")).toBe("223 degrees, blue");
+    expect(q(el, 'tc-segmented-control [role="radiogroup"]').getAttribute("aria-label")).toBe("Format");
+    expect(q(el, "tc-segmented-control").dataset.look).toBe("clean");
+    expect([...el.querySelectorAll(".ui-clp__field")].map((f) => f.textContent!.replace(/\s+/g, " ").trim())).toEqual(["HEXHex"]);
+    expect(q<HTMLInputElement>(el, '[data-field="hex"] input').value).toBe("#3a6df0");
+    expect(q(el, ".ui-clp__copy").textContent!.trim()).toBe("Copy #3a6df0");
+    expect(q(el, ".ui-clp__chip--new").getAttribute("aria-label")).toBe("New colour #3a6df0, blue");
+    expect(q(el, ".ui-clp__chip--previous").textContent!.trim()).toBe("Previous colour #3a6df0, put it back");
+    const swatches = [...el.querySelectorAll<HTMLElement>(".ui-clp__swatch")];
+    expect(q(el, ".ui-clp__swatches").getAttribute("role")).toBe("radiogroup");
+    expect(swatches.map((s) => s.getAttribute("aria-label"))).toEqual(["Primary, #3a6df0", "Accent, #f97316", "#0f9d76"]);
+    expect(swatches.map((s) => s.getAttribute("aria-checked"))).toEqual(["true", "false", "false"]);
+    expect(swatches.map((s) => s.tabIndex)).toEqual([0, -1, -1]);
+    // One tab stop per slider, the fields and buttons in order, one for the swatches
+    expect([...el.querySelectorAll<HTMLElement>("[tabindex='0'], button:not([tabindex]), input")].length).toBeGreaterThan(5);
+    // No alpha: no opacity slider or field
+    expect(el.querySelector(".ui-clp__alpha")).toBeNull();
+    expect(el.querySelector('[data-field="a"]')).toBeNull();
+  });
 
   test("the square and hue by keyboard: arrows, Shift, Page and Home / End; the hue survives black", async () => {
     const el = await make();
@@ -267,7 +265,7 @@ describe("tc-color-picker", () => {
   });
 
   test("alpha: an opacity slider and field, eight-digit values, a checkerboard behind", async () => {
-    const el = await make("standard", { alpha: true });
+    const el = await make("clean", { alpha: true });
     const seen = changes(el);
     const alpha = q(el, ".ui-clp__alpha");
     expect(alpha.getAttribute("aria-label")).toBe("Opacity");

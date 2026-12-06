@@ -9,7 +9,7 @@
 How well service levels are met – the share on time, a Met / At risk / Breached split in words and marks, a weekly trend, a bar per type of request with a readout, and a period chooser
 
 - **Element:** `<tc-sla-status>`
-- **Size:** 15.2 KB gzip · 59.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.8 KB gzip · 46.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -58,11 +58,9 @@ type of request – Review, Approval, Clearance – so the type that's slipping 
 6. **Segment** `.ui-sla__seg` – an outcome's part of a bar, sized by its count
 7. **Readout** `.ui-sla__readout` – the segment under the pointer or focus
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it and a medium-weight whole-period row.
-Clean is one white card with the header as its first row. The bars, marks and readout are the same in both. In a narrow
-container each bar's label sits above it.
+One white card, with the header as its first row. In a narrow container each bar's label sits above it.
 
 ## Usage
 
@@ -182,7 +180,6 @@ export class SlaStatusExample {
 | `period` | `period` | `string` | `"30d"` | The period shown. Changed by the user unless a tc-period-change listener calls preventDefault() |
 | `unit` | `unit` | `string` | `"requests"` | What the counts are, after the number: "12 requests" |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for numbers, e.g. "de"; by default the browser's |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -191,9 +188,9 @@ export class SlaStatusExample {
 | --- | --- | --- | --- |
 | `tc-period-change` | – | Yes | A period was picked ({ period }: SlaPeriodChange); cancelable – prevented, `period` stays as it was |
 
-#### Design tokens it reads (45)
+#### Design tokens it reads (40)
 
-`--tc-card-radius`, `--tc-card-shadow`, `--tc-chart-1`, `--tc-divider`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-focus-ring`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-3xl`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-meter-radius`, `--tc-meter-track`, `--tc-radius-full`, `--tc-radius-xs`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tracking-tight`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-card-radius`, `--tc-card-shadow`, `--tc-chart-1`, `--tc-divider`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-focus-ring`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-3xl`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-regular`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-meter-radius`, `--tc-meter-track`, `--tc-radius-full`, `--tc-radius-xs`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tracking-tight`
 
 #### Functions
 
@@ -391,7 +388,7 @@ period chooser is a radio group labelled “Period”.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -417,7 +414,7 @@ period chooser is a radio group labelled “Period”.
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, segmented-control, internal/kit | Focus rings for keyboard users. |
 | :has() | 105 | 121 | 15.4 | 15.4 | itself | Layout and state that depend on what's inside a part (an icon present, a focused field). |
 | translate, scale and rotate properties | 104 | 72 | 14.1 | 14.1 | segmented-control | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, segmented-control, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | segmented-control, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | segmented-control | – |
 | CSS masks (with the -webkit- prefix) | Any (Edge 79) | 53 | 4 | 3.2 | segmented-control | – |
 

@@ -39,12 +39,11 @@ window was and is now, and how much was kept, folded into a summary or dropped.
 6. **Caption** `.ui-cw__caption` – the `status`, what's left, what was saved, or the hovered part's share
 7. **Action** `.ui-cw__action` – an optional button such as “New chat”
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray: the header sits on the tray above the card, the caption and the action below it, the percentage
-is a pill, and the icons are 12px. Clean is one white card with hairline shadows: the header is its first row, the
-caption and the action its last row, the percentage is a tag, the icons are 16px with finer strokes, and “Compacting…” shimmers. In a narrow
-container both lay the field out with two thirds as many columns.
+One white card with hairline shadows: the header is its first row, the caption and the action its last row, the
+percentage is a tag, the icons are 16px with finer strokes, and “Compacting…” shimmers. In a narrow container the
+field is laid out with two thirds as many columns.
 
 ## Keyboard
 

@@ -2,7 +2,7 @@
  * <tc-active-days> in real browsers: a block per month from the first with data, each day a ring towards the goal –
  * met, part, no data, still to come – the month's days at goal, best streak and busiest weekday following the focused
  * month, the readout, selecting a day, the grid keyboard with month jumps, week-start, `month`, controlled use, the
- * React wrapper and axe in both looks and both themes.
+ * React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -33,7 +33,7 @@ const DAYS: ActiveDaysDay[] = [
   { date: "not a date", value: 99 },
 ];
 
-const make = (look: "standard" | "clean" = "standard") =>
+const make = (look: "clean" = "clean") =>
   fixture<TcActiveDays>(html`<tc-active-days look=${look} unit="reviews" goal="40" .now=${NOW} .days=${DAYS}></tc-active-days>`);
 const cell = (el: Element, iso: string) => el.querySelector<HTMLElement>(`[data-date="${iso}"]`)!;
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
@@ -41,29 +41,27 @@ const long = (y: number, m: number, d: number) => new Intl.DateTimeFormat(undefi
 const facts = (el: Element) => [...el.querySelectorAll(".ui-acd__stat dd")].map((d) => d.textContent!.trim());
 
 describe("tc-active-days", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: a grid with a block per month and the weekdays, one tab stop on today`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("acd");
-      expect(el.dataset.look).toBe(look);
-      const grid = el.querySelector('[role="grid"]')!;
-      expect(document.getElementById(grid.getAttribute("aria-labelledby")!)!.textContent).toBe("Active days");
-      const monthName = new Intl.DateTimeFormat(undefined, { month: "long", year: "numeric" });
-      expect([...grid.querySelectorAll(".ui-acd__month-name")].map((m) => m.textContent)).toEqual([monthName.format(new Date(2026, 8, 1)), monthName.format(new Date(2026, 9, 1))]);
-      // Sunday first
-      expect([...grid.querySelectorAll('[role="columnheader"] .ui-acd__sr')].map((h) => h.textContent)).toEqual(
-        [4, 5, 6, 7, 8, 9, 10].map((d) => new Intl.DateTimeFormat(undefined, { weekday: "long" }).format(new Date(1970, 0, d, 12))),
-      );
-      // October 2026 starts on a Thursday: four blanks, then 31 days over five weeks
-      const oct = grid.querySelector('[data-month="2026-10"]')!;
-      expect(oct.querySelectorAll("tr")).toHaveLength(6);
-      expect(oct.querySelectorAll("[data-out]")).toHaveLength(4);
-      expect(oct.querySelectorAll("[data-date]")).toHaveLength(31);
-      expect(grid.querySelectorAll('[tabindex="0"]')).toHaveLength(1);
-      expect(cell(el, "2026-10-27").tabIndex).toBe(0);
-      expect(cell(el, "2026-10-27").hasAttribute("data-today")).toBe(true);
-    });
-  }
+  test(`a grid with a block per month and the weekdays, one tab stop on today`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("acd");
+    expect(el.dataset.look).toBe("clean");
+    const grid = el.querySelector('[role="grid"]')!;
+    expect(document.getElementById(grid.getAttribute("aria-labelledby")!)!.textContent).toBe("Active days");
+    const monthName = new Intl.DateTimeFormat(undefined, { month: "long", year: "numeric" });
+    expect([...grid.querySelectorAll(".ui-acd__month-name")].map((m) => m.textContent)).toEqual([monthName.format(new Date(2026, 8, 1)), monthName.format(new Date(2026, 9, 1))]);
+    // Sunday first
+    expect([...grid.querySelectorAll('[role="columnheader"] .ui-acd__sr')].map((h) => h.textContent)).toEqual(
+      [4, 5, 6, 7, 8, 9, 10].map((d) => new Intl.DateTimeFormat(undefined, { weekday: "long" }).format(new Date(1970, 0, d, 12))),
+    );
+    // October 2026 starts on a Thursday: four blanks, then 31 days over five weeks
+    const oct = grid.querySelector('[data-month="2026-10"]')!;
+    expect(oct.querySelectorAll("tr")).toHaveLength(6);
+    expect(oct.querySelectorAll("[data-out]")).toHaveLength(4);
+    expect(oct.querySelectorAll("[data-date]")).toHaveLength(31);
+    expect(grid.querySelectorAll('[tabindex="0"]')).toHaveLength(1);
+    expect(cell(el, "2026-10-27").tabIndex).toBe(0);
+    expect(cell(el, "2026-10-27").hasAttribute("data-today")).toBe(true);
+  });
 
   test("each day: met, part of the goal, no data or still to come – with its ring, check and name", async () => {
     const el = await make();

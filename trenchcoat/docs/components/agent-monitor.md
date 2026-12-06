@@ -9,7 +9,7 @@
 One agent at work as a compact card – its current step with a clock and the cost so far, a strip of steps sized by duration, the finished steps, and Pause and Stop
 
 - **Element:** `<tc-agent-monitor>`
-- **Size:** 9.1 KB gzip · 28.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.7 KB gzip · 26.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -50,9 +50,9 @@ One agent at work, as a compact card: its current step with a clock and the cost
 4. **Finished** `.ui-amn__steps` – each `.ui-amn__step-row` with `.ui-amn__tool`
 5. **Actions** `.ui-amn__actions` – Pause or Resume, and Stop
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row. A page can set `--tc-amn-strip` and `--tc-amn-segment-min`.
+One white card with the header as its first row. A page can set `--tc-amn-strip` and `--tc-amn-segment-min`.
 
 ## Usage
 
@@ -170,7 +170,6 @@ export class AgentMonitorExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale for the cost |
 | `labels` | – | `Partial<AgentMonitorLabels>` | `{}` | Rename any of the words |
 | `ticking` | – | `` | – | Whether the clock is ticking, for the page and for tests |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -184,14 +183,14 @@ export class AgentMonitorExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-amn-strip` | `var(--tc-space-4)` | both |
-| `--tc-amn-segment-min` | `var(--tc-space-2)` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-amn-strip` | `var(--tc-space-4)` |
+| `--tc-amn-segment-min` | `var(--tc-space-2)` |
 
-#### Design tokens it reads (33)
+#### Design tokens it reads (29)
 
-`--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-fill-hover`, `--tc-fill-selected`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-line-height-normal`, `--tc-meter-fill`, `--tc-radius-2xs`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-status-danger-fg`, `--tc-status-info-fg`, `--tc-status-success-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-fill-hover`, `--tc-fill-selected`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-line-height-normal`, `--tc-meter-fill`, `--tc-radius-2xs`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-status-danger-fg`, `--tc-status-info-fg`, `--tc-status-success-fg`, `--tc-surface-raised`, `--tc-text-primary`, `--tc-text-secondary`
 
 #### Functions
 
@@ -387,7 +386,7 @@ The strip is a named group with one tab stop, and each segment's name says the s
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

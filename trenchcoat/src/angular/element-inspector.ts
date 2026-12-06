@@ -47,7 +47,6 @@ export class ElementInspector {
   @Input() set labels(v: TcElementInspector["labels"]) {
     this.#el.labels = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcElementInspector["look"]) {
     this.#el.look = v;
   }

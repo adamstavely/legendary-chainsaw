@@ -16,8 +16,7 @@ import {
  * Mission Timeline – the home of an agent product on one clock. The same frame as Mission Control – what happened
  * since you looked on top, what needs you on the side, one status filter for all three – with every agent on its own
  * lane of a live timeline in the middle, in the library's Agent Lanes. Narrow, it stacks with what needs you first.
- * The block is the <tc-mission-timeline> element through `@adamstavely/trenchcoat/react`. The look follows the nearest
- * <LookProvider>, or the `look` prop.
+ * The block is the <tc-mission-timeline> element through `@adamstavely/trenchcoat/react`.
  */
 
 export type { MissionDecision, MissionLaneAgent, MissionLaneTask, MissionEvent, MissionFilter, MissionLabels } from "@adamstavely/trenchcoat/react";
@@ -54,7 +53,7 @@ type OwnProps = {
   title?: string;
   /** Rename any of the words */
   labels?: Partial<MissionLabels>;
-  /** "standard" or "clean"; unset follows the nearest LookProvider */
+  /** @deprecated Ignored: Trenchcoat has one design */
   look?: Look;
   className?: string;
   /** The root element – the <tc-mission-timeline> element */
@@ -63,13 +62,12 @@ type OwnProps = {
 
 export type MissionTimelineProps = Omit<ComponentPropsWithoutRef<"div">, keyof OwnProps> & OwnProps;
 
-export function MissionTimeline({ agents, tasks, events = [], decisions = [], since, now, span = 30 * 60_000, filter, defaultFilter, onFilterChange, onApprove, onReject, onOpenTask, onDecide, title, labels, look, className, ref, ...rest }: MissionTimelineProps) {
+export function MissionTimeline({ agents, tasks, events = [], decisions = [], since, now, span = 30 * 60_000, filter, defaultFilter, onFilterChange, onApprove, onReject, onOpenTask, onDecide, title, labels, look: _look, className, ref, ...rest }: MissionTimelineProps) {
   return (
     <TcMissionTimeline
       {...(rest as object)}
       ref={ref as Ref<never>}
       className={["ui-mtl", className].filter(Boolean).join(" ")}
-      look={look}
       agents={agents}
       tasks={tasks}
       events={events}

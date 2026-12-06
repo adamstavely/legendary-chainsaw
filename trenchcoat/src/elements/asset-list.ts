@@ -15,7 +15,7 @@ import { pick } from "./internal/util";
  *   · the rows' buttons are one tab stop: ↑ / ↓ move between rows (across groups), ← / → between a row's buttons
  *     (Show identifier, Open), Home / End to the first and last row
  *   · statuses carry a word and a mark as well as a tint, so colour is never the only cue
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-asset-list .groups=${[{ id: "v", label: "Vehicles", assets: [{ id: "a1", kind: "car", name: "Audi A6 Avant",
  *     identifier: "AB-441-KX", identifierLabel: "Plate", status: "confirmed" }] }]}></tc-asset-list>
@@ -240,24 +240,8 @@ export class TcAssetList extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="asl"] {
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="asl"] {
+/* One quiet white card */
+[data-ui="asl"] {
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -280,9 +264,8 @@ export class TcAssetList extends TcElement {
 [data-ui="asl"] ul { margin: 0; padding: 0; list-style: none; }
 [data-ui="asl"] p, [data-ui="asl"] h4 { margin: 0; }
 [data-ui="asl"] svg { display: block; flex: none; }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="asl"] svg[stroke-width] { stroke-width: 1.6; }
+[data-ui="asl"] svg[stroke-width] { stroke-width: 1.6; }
 .ui-asl__sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-asl__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-asl__total { flex: none; font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); white-space: nowrap; }
 .ui-asl__total-n { font-weight: var(--tc-font-weight-strong); color: var(--tc-text-primary); font-variant-numeric: tabular-nums; }
 /* ----- A group: its header with the count, then its rows ----- */
@@ -295,7 +278,6 @@ export class TcAssetList extends TcElement {
 .ui-asl__icon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--tc-radius-md); background: var(--tc-fill-subtle); color: var(--tc-icon-muted); }
 .ui-asl__main { display: grid; gap: var(--tc-space-0-5); min-width: 0; }
 .ui-asl__name { overflow: hidden; color: var(--tc-text-primary); line-height: var(--tc-line-height-snug); text-overflow: ellipsis; white-space: nowrap; }
-:where([data-look="standard"], [data-look="standard"] *).ui-asl__name { font-weight: var(--tc-font-weight-medium); }
 .ui-asl__meta { display: flex; flex-wrap: wrap; gap: var(--tc-space-0-5) var(--tc-space-3); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); color: var(--tc-text-muted); }
 .ui-asl__id { font-family: var(--tc-font-mono); font-size: var(--tc-font-size-xs); color: var(--tc-text-secondary); }
 .ui-asl__id-label { font-family: var(--tc-font-sans); color: var(--tc-text-muted); }

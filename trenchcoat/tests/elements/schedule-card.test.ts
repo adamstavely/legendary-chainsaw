@@ -1,7 +1,7 @@
 /*
  * <tc-schedule-card> in real browsers: the schedule and next run, the countdown from `now` and from its own clock, the
  * strip of runs in words, the strip's keyboard, Run now / Pause / Resume / Edit, controlled use, the React wrapper and
- * axe in both looks and both themes.
+ * axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -28,7 +28,7 @@ const RUNS: ScheduleRun[] = [
 
 const run = (el: Element, id: string) => el.querySelector<HTMLButtonElement>(`[data-run="${id}"]`)!;
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
-const make = (look: "standard" | "clean" = "standard") =>
+const make = (look: "clean" = "clean") =>
   fixture<TcScheduleCard>(
     html`<tc-schedule-card look=${look} heading="Ledger reconciliation" schedule="Every Monday at 09:00, Europe/London" .nextRun=${NEXT} .now=${NOW} .runs=${RUNS}></tc-schedule-card>`,
   );
@@ -43,28 +43,26 @@ describe("tc-schedule-card", () => {
     expect(scheduleCountdown(-5)).toBe("in 0 s");
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: heading, schedule, next run with its countdown, and the runs in words`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("scd");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector(".tc-head__title")!.textContent).toBe("Ledger reconciliation");
-      expect(el.textContent).toContain("Every Monday at 09:00, Europe/London");
-      const time = el.querySelector("time.ui-scd__next-at")!;
-      expect(time.getAttribute("datetime")).toBe(new Date(NEXT).toISOString());
-      expect(el.querySelector(".ui-scd__countdown")!.textContent).toBe("in 2 h 10 min");
-      expect(el.querySelectorAll(".ui-scd__run")).toHaveLength(4);
-      expect(run(el, "b").querySelector(".tc-sr-only")!.textContent).toMatch(/^Failed, .+, took 1m 01s, 3 invoices didn't match$/);
-      expect(run(el, "c").querySelector(".tc-sr-only")!.textContent).toMatch(/^Skipped, /);
-      expect(run(el, "a").dataset.tone).toBe("success");
-      expect(run(el, "b").dataset.tone).toBe("danger");
-      expect(run(el, "b").querySelector(".ui-scd__tip")!.getAttribute("aria-hidden")).toBe("true");
-      expect(el.querySelector(".ui-scd__tally")!.textContent).toBe("2 of 4 succeeded");
-      // One tab stop in the strip: the newest run
-      expect(el.querySelectorAll('.ui-scd__run[tabindex="0"]')).toHaveLength(1);
-      expect(run(el, "d").tabIndex).toBe(0);
-    });
-  }
+  test(`heading, schedule, next run with its countdown, and the runs in words`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("scd");
+    expect(el.dataset.look).toBe("clean");
+    expect(el.querySelector(".tc-head__title")!.textContent).toBe("Ledger reconciliation");
+    expect(el.textContent).toContain("Every Monday at 09:00, Europe/London");
+    const time = el.querySelector("time.ui-scd__next-at")!;
+    expect(time.getAttribute("datetime")).toBe(new Date(NEXT).toISOString());
+    expect(el.querySelector(".ui-scd__countdown")!.textContent).toBe("in 2 h 10 min");
+    expect(el.querySelectorAll(".ui-scd__run")).toHaveLength(4);
+    expect(run(el, "b").querySelector(".tc-sr-only")!.textContent).toMatch(/^Failed, .+, took 1m 01s, 3 invoices didn't match$/);
+    expect(run(el, "c").querySelector(".tc-sr-only")!.textContent).toMatch(/^Skipped, /);
+    expect(run(el, "a").dataset.tone).toBe("success");
+    expect(run(el, "b").dataset.tone).toBe("danger");
+    expect(run(el, "b").querySelector(".ui-scd__tip")!.getAttribute("aria-hidden")).toBe("true");
+    expect(el.querySelector(".ui-scd__tally")!.textContent).toBe("2 of 4 succeeded");
+    // One tab stop in the strip: the newest run
+    expect(el.querySelectorAll('.ui-scd__run[tabindex="0"]')).toHaveLength(1);
+    expect(run(el, "d").tabIndex).toBe(0);
+  });
 
   test("the countdown follows `now`, says Due now when it's passed, and the strip keeps only the last max-runs", async () => {
     const el = await make();

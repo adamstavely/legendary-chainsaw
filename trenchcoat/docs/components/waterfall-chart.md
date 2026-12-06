@@ -9,7 +9,7 @@
 How a starting figure becomes an ending one – steps up and down bridged by dashed connectors, totals on the baseline, rises and falls in the status inks with a legend, signed changes beside each bar and a table view
 
 - **Element:** `<tc-waterfall-chart>`
-- **Size:** 25.0 KB gzip · 72.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 24.6 KB gzip · 70.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -58,13 +58,12 @@ into view and glide when the data changes. Ported from ztd-charts (MIT).
 5. **Axis** `.tc-chart__grid` – the grid lines and their values; the step names under the bars, totals in bold
 6. **Tooltip** `.tc-chart__tip` – the step's change and the running level after it
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row; `bare` drops both, for a chart inside another component. Rises and falls use the status inks through component
-tokens on the element – `--tc-wfl-up`, `--tc-wfl-down` and `--tc-wfl-total` – and the emphasised step
-`--tc-plot-accent`. Values are written in the text inks beside the bars, never on them. `still` (or the system's
-reduced-motion setting) draws everything at once.
+One white card, with the header as its first row. `bare` drops the card, for a chart inside another component. Rises
+and falls use the status inks through component tokens on the element – `--tc-wfl-up`, `--tc-wfl-down` and
+`--tc-wfl-total` – and the emphasised step `--tc-plot-accent`. Values are written in the text inks beside the bars,
+never on them. `still` (or the system's reduced-motion setting) draws everything at once.
 
 ## Usage
 
@@ -198,7 +197,6 @@ export class WaterfallChartExample {
 | `labels` | – | `Partial<ChartLabels>` | `{}` | The words it shows and says, merged over defaultChartLabels |
 | `sync` | `sync` | `string \| undefined` | `undefined` | A group name: charts with the same one follow each other's pointer – pointing at a day in one shows that day, with its tooltip, in the others (matched by x) |
 | `overallTotal` | `overall-total` | `ChartTotal` | `"auto"` | The overall total above the plot and as the table's last row: "auto" shows it where the values add up (amounts such as counts or spend, not percentages, prices or scores), "on" always, "off" never |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -223,11 +221,11 @@ export class WaterfallChartExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-wfl-up` | `var(--tc-status-success-solid)` | both |
-| `--tc-wfl-down` | `var(--tc-status-danger-solid)` | both |
-| `--tc-wfl-total` | `var(--tc-plot-rest)` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-wfl-up` | `var(--tc-status-success-solid)` |
+| `--tc-wfl-down` | `var(--tc-status-danger-solid)` |
+| `--tc-wfl-total` | `var(--tc-plot-rest)` |
 
 #### Design tokens it reads (5)
 
@@ -429,7 +427,7 @@ No slots: everything it shows comes from its properties.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -458,7 +456,7 @@ No slots: everything it shows comes from its properties.
 | Array.prototype.at() | 92 | 90 | 15.4 | 15.4 | internal/chart/element | – |
 | Object.hasOwn() | 93 | 92 | 15.4 | 15.4 | internal/chart/accessor | – |
 | inset | 87 | 66 | 14.1 | 14.1 | internal/popover | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, internal/chart/element, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | internal/chart/element, internal/popover | – |
 | IntersectionObserver | 51 (Edge 15) | 55 | 12.1 | 12.2 | internal/chart/element | – |
 

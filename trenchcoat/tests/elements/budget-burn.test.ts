@@ -1,6 +1,6 @@
 /*
  * <tc-budget-burn> in real browsers: rows with spent against budget, burn and pace in words, the pace marker, totals,
- * sorting by budget or burn, opening a row, the roving keyboard, the React wrapper and axe in both looks and both
+ * sorting by budget or burn, opening a row, the roving keyboard, the React wrapper and axe and both
  * themes.
  */
 import { html } from "lit";
@@ -26,25 +26,23 @@ const row = (el: Element, id: string) => el.querySelector<HTMLElement>(`[data-id
 const order = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-bburn__row")].map((r) => r.dataset.id);
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
 const sortBtn = (el: Element, name: string) => [...el.querySelectorAll<HTMLButtonElement>(".ui-bburn__sort-btn")].find((b) => b.textContent === name)!;
-const make = (look: "standard" | "clean" = "standard") => fixture<TcBudgetBurn>(html`<tc-budget-burn look=${look} locale="en-US" period="0.5" .items=${ITEMS}></tc-budget-burn>`);
+const make = (look: "clean" = "clean") => fixture<TcBudgetBurn>(html`<tc-budget-burn look=${look} locale="en-US" period="0.5" .items=${ITEMS}></tc-budget-burn>`);
 
 describe("tc-budget-burn", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: rows of buttons sorted by budget, one tab stop, spent / budget, burn and pace in words`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("bburn");
-      expect(el.dataset.look).toBe(look);
-      const list = el.querySelector("ul")!;
-      expect(document.getElementById(list.getAttribute("aria-labelledby")!)!.textContent).toBe("Budget burn");
-      expect(order(el)).toEqual(["a", "b", "c"]);
-      expect(el.querySelectorAll('.ui-bburn__row[tabindex="0"]')).toHaveLength(1);
-      expect(row(el, "a").querySelector(".ui-bburn__money")!.textContent).toBe("$1M / $4M");
-      expect(row(el, "a").querySelector(".ui-bburn__pct")!.textContent).toBe("25%");
-      expect([...el.querySelectorAll<HTMLElement>(".ui-bburn__pace")].map((p) => p.dataset.pace)).toEqual(["behind", "ahead", "on"]);
-      expect(row(el, "b").querySelector(".ui-bburn__pace")!.textContent).toContain("Ahead of pace");
-      expect(row(el, "a").querySelector(".ui-bburn__sr")!.textContent).toBe("Alpha, Sofia Almeida; $1M of $4M spent, 25%; Behind pace; 2 FTE; priority 1");
-    });
-  }
+  test(`rows of buttons sorted by budget, one tab stop, spent / budget, burn and pace in words`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("bburn");
+    expect(el.dataset.look).toBe("clean");
+    const list = el.querySelector("ul")!;
+    expect(document.getElementById(list.getAttribute("aria-labelledby")!)!.textContent).toBe("Budget burn");
+    expect(order(el)).toEqual(["a", "b", "c"]);
+    expect(el.querySelectorAll('.ui-bburn__row[tabindex="0"]')).toHaveLength(1);
+    expect(row(el, "a").querySelector(".ui-bburn__money")!.textContent).toBe("$1M / $4M");
+    expect(row(el, "a").querySelector(".ui-bburn__pct")!.textContent).toBe("25%");
+    expect([...el.querySelectorAll<HTMLElement>(".ui-bburn__pace")].map((p) => p.dataset.pace)).toEqual(["behind", "ahead", "on"]);
+    expect(row(el, "b").querySelector(".ui-bburn__pace")!.textContent).toContain("Ahead of pace");
+    expect(row(el, "a").querySelector(".ui-bburn__sr")!.textContent).toBe("Alpha, Sofia Almeida; $1M of $4M spent, 25%; Behind pace; 2 FTE; priority 1");
+  });
 
   test("the pace marker, totals, the team's initials; no period hides pace", async () => {
     const el = await make();

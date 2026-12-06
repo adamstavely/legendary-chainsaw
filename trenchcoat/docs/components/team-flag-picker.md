@@ -9,7 +9,7 @@
 Picks one of a team's flags for a file – a small button with the flag's colour and name, opening a list of flags with what each one means.
 
 - **Element:** `<tc-team-flag-picker>`
-- **Size:** 9.6 KB gzip · 28.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.3 KB gzip · 26.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -52,10 +52,9 @@ defines the flags in `team-flag-editor`.
 4. **Option** `.ui-tfp__option` – a flag's name and `.ui-tfp__meaning`, with `.ui-tfp__check` on the current one
 5. **Manage** `.ui-tfp__manage` – the link to the team's flags, with `manageable`
 
-## Looks
+## Appearance
 
-The same control in Standard and Clean, drawn from the shared secondary-button and menu tokens. A page can set
-`--tc-tfp-list-width`.
+Drawn from the shared secondary-button and menu tokens. A page can set `--tc-tfp-list-width`.
 
 ## Usage
 
@@ -166,7 +165,6 @@ export class TeamFlagPickerExample {
 | `manageable` | `manageable` | `boolean` | `false` | Show a link to the team's flags at the foot of the list, for people who may edit them |
 | `disabled` | `disabled` | `boolean` | `false` | Show the flag without letting it change |
 | `labels` | – | `Partial<TeamFlagPickerLabels>` | `{}` | Rename any of the words |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -179,10 +177,10 @@ export class TeamFlagPickerExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-tfp-list-width` | `300px` | both |
-| `--tc-icon-size-md` | `16px` | not set – this fallback applies |
+| Custom property | Value |
+| --- | --- |
+| `--tc-tfp-list-width` | `300px` |
+| `--tc-icon-size-md` | `16px` – not set; this fallback applies |
 
 #### Design tokens it reads (26)
 
@@ -428,7 +426,7 @@ announces a pick.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -453,7 +451,7 @@ announces a pick.
 | inert | 102 | 112 | 15.5 | 15.5 | internal/popover | Closed and leaving parts are out of the tab order and hidden from screen readers. |
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit | Focus rings for keyboard users. |
 | inset | 87 | 66 | 14.1 | 14.1 | internal/popover | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | internal/popover | – |
 
 ### Progressive

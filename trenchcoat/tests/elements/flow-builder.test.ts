@@ -1,7 +1,7 @@
 /*
  * <tc-flow-builder> in real browsers: the trigger, steps and If / else paths, the + opening tc-step-picker and adding a
  * step where it was pressed, shared kind labels, renaming, moving and removing, undo and redo, the one tab stop, a test run's light and statuses, read-only,
- * the narrow layout, the React wrapper and axe in both looks and both themes.
+ * the narrow layout, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -41,7 +41,7 @@ const FLOW: FlowStep[] = [
   },
   { id: "log", kind: "output", title: "Log it" },
 ];
-const make = (look: "standard" | "clean" = "standard", flow = FLOW) =>
+const make = (look: "clean" = "clean", flow = FLOW) =>
   fixture<TcFlowBuilder>(html`<tc-flow-builder look=${look} heading="Corrections" .trigger=${{ title: "Form submitted" }} .flow=${flow}></tc-flow-builder>`);
 const nav = (el: Element, key: string) => el.querySelector<HTMLElement>(`[data-nav="${key}"]`)!;
 const key = (t: Element, k: string, init: KeyboardEventInit = {}) => t.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true, ...init }));
@@ -53,25 +53,23 @@ const changes = (el: Element) => {
 const titles = (steps: FlowStep[]) => steps.map((s) => s.title);
 
 describe("tc-flow-builder", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the trigger, steps and paths, a + on every line and one tab stop`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("flb");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector("[data-trigger] .ui-flb__title")!.textContent).toBe("Form submitted");
-      expect(el.querySelectorAll(".ui-flb__step:not([data-trigger])").length).toBe(6);
-      expect(el.querySelector(".ui-flb__count")!.textContent).toBe("6 steps");
-      expect([...el.querySelectorAll(".ui-flb__path")].map((p) => p.textContent!.trim())).toEqual(["Path: Factual error", "Path: Anything else"]);
-      expect(el.querySelector(".ui-flb__branches")!.getAttribute("aria-label")).toBe("Paths of Is it a factual error?");
-      // root: 4 (+) – before, between and after 3 steps; yes: 3; no: 2
-      expect(el.querySelectorAll(".ui-flb__add").length).toBe(9);
-      expect(nav(el, "add:root:1").textContent).toContain("Add a step after Sort the request");
-      expect(nav(el, "add:no:0").textContent).toContain("Add a step at the start of Anything else");
-      const stops = [...el.querySelectorAll("[data-nav]")].filter((n) => n.getAttribute("tabindex") === "0");
-      expect(stops.length).toBe(1);
-      expect(nav(el, "step:draft").textContent).toBe("AI: Draft a correction");
-    });
-  }
+  test(`the trigger, steps and paths, a + on every line and one tab stop`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("flb");
+    expect(el.dataset.look).toBe("clean");
+    expect(el.querySelector("[data-trigger] .ui-flb__title")!.textContent).toBe("Form submitted");
+    expect(el.querySelectorAll(".ui-flb__step:not([data-trigger])").length).toBe(6);
+    expect(el.querySelector(".ui-flb__count")!.textContent).toBe("6 steps");
+    expect([...el.querySelectorAll(".ui-flb__path")].map((p) => p.textContent!.trim())).toEqual(["Path: Factual error", "Path: Anything else"]);
+    expect(el.querySelector(".ui-flb__branches")!.getAttribute("aria-label")).toBe("Paths of Is it a factual error?");
+    // root: 4 (+) – before, between and after 3 steps; yes: 3; no: 2
+    expect(el.querySelectorAll(".ui-flb__add").length).toBe(9);
+    expect(nav(el, "add:root:1").textContent).toContain("Add a step after Sort the request");
+    expect(nav(el, "add:no:0").textContent).toContain("Add a step at the start of Anything else");
+    const stops = [...el.querySelectorAll("[data-nav]")].filter((n) => n.getAttribute("tabindex") === "0");
+    expect(stops.length).toBe(1);
+    expect(nav(el, "step:draft").textContent).toBe("AI: Draft a correction");
+  });
 
   test("the helpers insert, remove, move, rename, find and count in nested paths", () => {
     const added = flowInsert(FLOW, { list: "yes", index: 1 }, { id: "x", kind: "wait", title: "Wait a day" });
@@ -186,7 +184,7 @@ describe("tc-flow-builder", () => {
   });
 
   test("step kinds use the shared workflow labels and icons, and the page's own kinds reach the picker", async () => {
-    const el = await make("standard", [{ id: "w", kind: "wait", title: "Wait a day" }, { id: "o", kind: "output", title: "Log it" }]);
+    const el = await make("clean", [{ id: "w", kind: "wait", title: "Wait a day" }, { id: "o", kind: "output", title: "Log it" }]);
     expect([...el.querySelectorAll(".ui-flb__step:not([data-trigger]) .ui-flb__kind")].map((k) => k.textContent)).toEqual(["Wait", "Output"]);
     el.kinds = { output: { label: "Message" } };
     el.options = [{ id: "m", kind: "output", group: "output", label: "Send message" }];
@@ -343,7 +341,7 @@ describe("tc-flow-builder", () => {
   });
 
   test("an empty flow has one + and says 0 steps", async () => {
-    const el = await make("standard", []);
+    const el = await make("clean", []);
     expect(el.querySelectorAll(".ui-flb__add").length).toBe(1);
     expect(el.querySelector(".ui-flb__count")!.textContent).toBe("0 steps");
     expect(nav(el, "add:root:0").getAttribute("tabindex")).toBe("0");
@@ -387,7 +385,7 @@ describe("tc-flow-builder", () => {
   for (const theme of ["light", "dark"] as const) {
     test(`axe (${theme}): no violations in either look, with a run and the picker open`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
-        <tc-flow-builder look="standard" heading="Corrections" .flow=${FLOW} .statuses=${{ classify: "done", factual: "done", draft: "running", reply: "skipped" }}></tc-flow-builder>
+        <tc-flow-builder look="clean" heading="Corrections" .flow=${FLOW} .statuses=${{ classify: "done", factual: "done", draft: "running", reply: "skipped" }}></tc-flow-builder>
         <tc-flow-builder look="clean" heading="Corrections, clean" .flow=${FLOW}></tc-flow-builder>
       </div>`);
       wrap.querySelector<HTMLElement>('tc-flow-builder[look="clean"] [data-nav="add:root:1"]')!.click();

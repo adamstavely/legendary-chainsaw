@@ -9,7 +9,7 @@
 Visual, hearing, motor and cognitive needs on pastel tiles, with arrows up from the four principles that serve them – perceivable, operable, understandable and robust – for an accessibility statement or design guide
 
 - **Element:** `<tc-accessibility-principles>`
-- **Size:** 6.7 KB gzip · 19.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 6.3 KB gzip · 17.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -54,11 +54,11 @@ that explains how the product is built.
 4. **Gear** `.ui-acp-gear` – in the cognitive head; it turns a few times and rests
 5. **Words** `.ui-acp-caption` – optional words under the drawing, from `caption`
 
-## Looks
+## Appearance
 
-One look. Colours follow the page theme through `light-dark()`, with a `.dark` class, `data-theme`, `data-tc-theme` or
-the system setting. It has no background of its own, so it takes on whatever it sits on. Its frame is 4 : 3, taller
-than the 3 : 2 state illustrations, so the words fit.
+Colours follow the page theme through `light-dark()`, with a `.dark` class, `data-theme`, `data-tc-theme` or the
+system setting. It has no background of its own, so it takes on whatever it sits on. Its frame is 4 : 3, taller than
+the 3 : 2 state illustrations, so the words fit.
 
 ## Usage
 
@@ -159,16 +159,16 @@ export class AccessibilityPrinciplesExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-accessibility-principles-tile` | `light-dark(#ffffff, #2a2a2e)` | both |
-| `--tc-accessibility-principles-edge` | `light-dark(#e4e7ec, rgba(255, 255, 255, 0.1))` | both |
-| `--tc-accessibility-principles-mark` | `light-dark(#e0eef5, #1f3542)` | both |
-| `--tc-accessibility-principles-mark-edge` | `light-dark(#9cc6da, #5d93ad)` | both |
-| `--tc-accessibility-principles-ink` | `light-dark(#245a73, #cfe7f2)` | both |
-| `--tc-accessibility-principles-glow` | `light-dark(rgba(120, 175, 205, 0.26), rgba(120, 175, 205, 0.12))` | both |
-| `--tc-accessibility-principles-soft` | `12px` | both |
-| `--tc-accessibility-principles-beat` | `3s` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-accessibility-principles-tile` | `light-dark(#ffffff, #2a2a2e)` |
+| `--tc-accessibility-principles-edge` | `light-dark(#e4e7ec, rgba(255, 255, 255, 0.1))` |
+| `--tc-accessibility-principles-mark` | `light-dark(#e0eef5, #1f3542)` |
+| `--tc-accessibility-principles-mark-edge` | `light-dark(#9cc6da, #5d93ad)` |
+| `--tc-accessibility-principles-ink` | `light-dark(#245a73, #cfe7f2)` |
+| `--tc-accessibility-principles-glow` | `light-dark(rgba(120, 175, 205, 0.26), rgba(120, 175, 205, 0.12))` |
+| `--tc-accessibility-principles-soft` | `12px` |
+| `--tc-accessibility-principles-beat` | `3s` |
 
 #### Design tokens it reads (12)
 
@@ -238,7 +238,7 @@ the text beside it already says the same, and it's left out of the accessibility
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

@@ -1,6 +1,6 @@
 /*
  * <tc-pull-request> in real browsers: the summary in words, the button each state calls for, why Merge waits, the
- * switch and method with their cancelable events, the empty state, the React wrapper and axe in both looks and themes.
+ * switch and method with their cancelable events, the empty state, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -16,7 +16,7 @@ import { cleanup, finish, fixture, settle } from "./helpers";
 afterEach(cleanup);
 
 const NOW = Date.UTC(2026, 10, 2, 15, 0);
-const make = (look: "standard" | "clean" = "standard") =>
+const make = (look: "clean" = "clean") =>
   fixture<TcPullRequest>(html`<tc-pull-request
     look=${look}
     number="128"
@@ -38,25 +38,23 @@ const make = (look: "standard" | "clean" = "standard") =>
 const text = (el: Element, sel: string) => el.querySelector(sel)?.textContent?.replace(/\s+/g, " ").trim();
 
 describe("tc-pull-request", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the summary in words`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("prq");
-      expect(el.dataset.look).toBe(look);
-      expect(text(el, ".ui-prq__state")).toBe("Open");
-      expect(text(el, ".ui-prq__title")).toBe("Add the booking calendar #128");
-      expect(text(el, ".ui-prq__branches")).toBe("feature/booking-calendar→ into main");
-      expect(text(el, ".ui-prq__lines")).toContain("412 lines added");
-      expect(text(el, ".ui-prq__by")).toBe("r.okafor · 42 min. ago");
-      expect(text(el, ".ui-prq__review")).toBe("Approved by m.lindqvist");
-      expect(text(el, ".ui-prq__checks .ui-prq__value")).toBe("5 of 6 passed, 1 pending");
-      expect(el.querySelectorAll(".ui-prq__seg")).toHaveLength(3);
-      expect(text(el, ".ui-prq__mergeable")).toBe("No conflicts with the base branch");
-      const merge = el.querySelector<HTMLButtonElement>(".ui-prq__primary")!;
-      expect(merge.textContent).toBe("Merge");
-      expect(merge.disabled).toBe(false);
-    });
-  }
+  test(`the summary in words`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("prq");
+    expect(el.dataset.look).toBe("clean");
+    expect(text(el, ".ui-prq__state")).toBe("Open");
+    expect(text(el, ".ui-prq__title")).toBe("Add the booking calendar #128");
+    expect(text(el, ".ui-prq__branches")).toBe("feature/booking-calendar→ into main");
+    expect(text(el, ".ui-prq__lines")).toContain("412 lines added");
+    expect(text(el, ".ui-prq__by")).toBe("r.okafor · 42 min. ago");
+    expect(text(el, ".ui-prq__review")).toBe("Approved by m.lindqvist");
+    expect(text(el, ".ui-prq__checks .ui-prq__value")).toBe("5 of 6 passed, 1 pending");
+    expect(el.querySelectorAll(".ui-prq__seg")).toHaveLength(3);
+    expect(text(el, ".ui-prq__mergeable")).toBe("No conflicts with the base branch");
+    const merge = el.querySelector<HTMLButtonElement>(".ui-prq__primary")!;
+    expect(merge.textContent).toBe("Merge");
+    expect(merge.disabled).toBe(false);
+  });
 
   test("Merge waits, with a reason, on conflicts, rules, unknown and failing checks", async () => {
     const el = await make();
@@ -227,7 +225,7 @@ describe("tc-pull-request", () => {
     test(`axe (${theme}): no violations in either look`, async () => {
       const wrap = document.body.appendChild(document.createElement("div"));
       wrap.style.cssText = `color-scheme: ${theme}; width: 380px`;
-      wrap.innerHTML = `<tc-pull-request look="standard"></tc-pull-request><tc-pull-request look="clean"></tc-pull-request><tc-pull-request look="clean" state="draft"></tc-pull-request><tc-pull-request look="standard" heading="Empty"></tc-pull-request>`;
+      wrap.innerHTML = `<tc-pull-request look="clean"></tc-pull-request><tc-pull-request look="clean"></tc-pull-request><tc-pull-request look="clean" state="draft"></tc-pull-request><tc-pull-request look="clean" heading="Empty"></tc-pull-request>`;
       const els = [...wrap.querySelectorAll<TcPullRequest>("tc-pull-request")];
       els.slice(0, 3).forEach((el, i) => {
         Object.assign(el, { number: 128 + i, prTitle: "Add the booking calendar", head: "feature/booking-calendar", base: "main", url: "https://example.org/pr", author: "r.okafor", updatedAt: NOW, now: NOW, additions: 4, deletions: 2, files: 1, review: "changes", reviewers: [{ name: "m.lindqvist", state: "changes" }] });

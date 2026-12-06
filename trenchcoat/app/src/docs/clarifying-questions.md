@@ -32,11 +32,10 @@ thread reads as a conversation.
 4. **Short answer** `.ui-clq__text` – a field, with You decide beside it
 5. **Send** `.ui-clq__foot` – “1 of 3 answered”, Skip, and Send answers
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray and the questions on a white card below it, with answers as white chips and the progress and Send
-on the tray below. Clean is one white card with the header as its first row: answers are flat gray chips, the radio and check marks are thinner, and
-Send sits in the card's last row. In both, the picked answer is tinted with the accent and ringed.
+One white card with the header as its first row: answers are flat gray chips, the radio and check marks are thin, and
+Send sits in the card's last row. The picked answer is tinted with the accent and ringed.
 
 ## Keyboard
 

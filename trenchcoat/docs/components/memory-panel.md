@@ -9,7 +9,7 @@
 What the assistant remembers about you, grouped and editable – a master switch, category filters, and on every memory edit in place, pause or forget with Undo on the tray
 
 - **Element:** `<tc-memory-panel>`
-- **Size:** 19.9 KB gzip · 86.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 17.9 KB gzip · 65.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -70,13 +70,11 @@ picked tone so people hear the difference, and `instructions` in their own words
 7. **Personality** `.ui-mp__persona` – “How it talks to you”: the tones (`.ui-mp__tone`), the picked one's sample
 8. **Tray** `.ui-mp__foot` – the counts (and how many wait) or what you point at, then Undo after a forget
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray: the counts, Undo and the action sit on the tray below the card, chips are
-outlined when picked, and the icons are 14px outlines. Clean is one white card with hairline shadows: the tray is
-the card's last row, the picked chip is a soft gray fill, and the icons are 16px with thin strokes or solid shapes.
-Both fold rows and groups away instead of letting them jump, and in a narrow panel the chips drop their counts and
-the switch keeps only its track.
+One white card with hairline shadows: the counts, Undo and the action are the card's last row, the picked chip is a
+soft gray fill, and the icons are 16px with thin strokes or solid shapes. Rows and groups fold away instead of
+jumping, and in a narrow panel the chips drop their counts and the switch keeps only its track.
 
 ## Usage
 
@@ -209,7 +207,7 @@ export class MemoryPanelExample {
 | `categories` | – | `string[] \| undefined` | `undefined` | Order of the groups and the choices for new memories – defaults to the categories in the order they appear |
 | `heading` | `heading` | `string` | `"Memory"` | The heading, and the group's name |
 | `maxHeight` | `max-height` | `number` | `360` | Height of the list before it scrolls, in px |
-| `undoFor` | `undo-for` | `number` | `5000` | How long Undo stays on the tray (Clean: in the card's last row), in ms. It waits while the pointer or focus is on the tray and starts over after; `Infinity` keeps it until the next forget (WCAG 2.2.1) |
+| `undoFor` | `undo-for` | `number` | `5000` | How long Undo stays in the card's last row, in ms. It waits while the pointer or focus is on the tray and starts over after; `Infinity` keeps it until the next forget (WCAG 2.2.1) |
 | `addedSource` | `added-source` | `string` | `"You added"` | Source given to memories added here |
 | `actionLabel` | `action-label` | `string` | `""` | A button on the tray that fires tc-action – Undo takes its place for a moment |
 | `onAdd` | – | `((memory: Memory) => MemoryCallbackResult) \| undefined` | `undefined` | Called with a memory added here |
@@ -223,7 +221,6 @@ export class MemoryPanelExample {
 | `instructions` | `instructions` | `string` | `""` | What else the assistant should know about how to answer, in the person's own words |
 | `instructionsMax` | `instructions-max` | `number` | `500` | The most characters `instructions` may have |
 | `hidePersonality` | `hide-personality` | `boolean` | `false` | Leaves out the Personality section |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -237,17 +234,9 @@ export class MemoryPanelExample {
 | `tc-tone-change` | – | Yes | A tone was picked in Personality; detail `{ tone: string }`. Cancelable: preventDefault() keeps the current one |
 | `tc-instructions-change` | – | Yes | The instructions were typed in; detail `{ instructions: string }`. Cancelable: preventDefault() keeps them as they were |
 
-#### Component tokens
+#### Design tokens it reads (97)
 
-*Custom properties on the element – set them on the element or an ancestor to adjust it.*
-
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-memory-panel-well` | `light-dark(#f4f4f5, #222225)` | standard |
-
-#### Design tokens it reads (109)
-
-`--tc-accent`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-default`, `--tc-border-selected`, `--tc-border-strong`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-md`, `--tc-control-px-sm`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-moderate`, `--tc-duration-quick`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-ease-decelerate`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-bg-sunken`, `--tc-field-font-size`, `--tc-field-h`, `--tc-field-px`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-fill-default`, `--tc-fill-hover`, `--tc-fill-selected`, `--tc-fill-strong`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-memory-panel-max`, `--tc-radius-badge`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-shadow-control`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-4-5`, `--tc-space-5`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-switch-h`, `--tc-switch-knob`, `--tc-switch-knob-bg`, `--tc-switch-off`, `--tc-switch-on`, `--tc-switch-radius`, `--tc-switch-w`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-default`, `--tc-border-selected`, `--tc-border-strong`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-px-md`, `--tc-control-radius-md`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-moderate`, `--tc-duration-quick`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-ease-decelerate`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-bg-sunken`, `--tc-field-font-size`, `--tc-field-h`, `--tc-field-px`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-fill-default`, `--tc-fill-selected`, `--tc-fill-strong`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-memory-panel-max`, `--tc-radius-badge`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-shadow-control`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-5`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-raised`, `--tc-switch-h`, `--tc-switch-knob`, `--tc-switch-knob-bg`, `--tc-switch-off`, `--tc-switch-on`, `--tc-switch-radius`, `--tc-switch-w`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`
 
 #### Functions
 
@@ -486,7 +475,7 @@ waiting memory's Keep, or to New memory.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -506,7 +495,7 @@ waiting memory's Keep, or to New memory.
 
 | Feature | Chrome / Edge | Firefox | Safari | iOS | Used in | Why |
 | --- | --- | --- | --- | --- | --- | --- |
-| light-dark() | 123 | 120 | 17.5 | 17.5 | itself, tokens.css | Every colour token is a light / dark pair; without it no colour token resolves. |
+| light-dark() | 123 | 120 | 17.5 | 17.5 | tokens.css | Every colour token is a light / dark pair; without it no colour token resolves. |
 | color-mix() | 111 | 113 | 16.2 | 16.2 | tokens.css | Tints and washes mixed from the tokens. |
 | Container size queries | 105 | 110 | 16 | 16 | itself | Components adapt to the width they're given, not the window's. |
 | inert | 102 | 112 | 15.5 | 15.5 | itself, internal/controllers | Closed and leaving parts are out of the tab order and hidden from screen readers. |
@@ -563,7 +552,7 @@ waiting memory's Keep, or to New memory.
 
 1,000 items of memories: 94 ms. It renders every item, so a first render passes 50 ms (a long task) at about 530 items – page or filter longer lists.
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (clean), 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

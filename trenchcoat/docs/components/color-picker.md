@@ -9,7 +9,7 @@
 Pick a colour – a saturation and brightness square, hue and opacity sliders, HEX / RGB / CMYK fields that convert as you type, an eyedropper where the browser has one, swatches, Copy, and the previous colour one press away
 
 - **Element:** `<tc-color-picker>`
-- **Size:** 19.1 KB gzip · 71.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 17.4 KB gzip · 58.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -64,12 +64,12 @@ print tool's colour management.
 8. **Error** `.ui-clp__error` – what's wrong with what was typed
 9. **Swatches** `.ui-clp__swatches` – one `.ui-clp__swatch` per colour, the picked one ticked
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it. Clean is one white card with the header
-as its first row. The picker is at most `--tc-clp-max-w` (360 px) wide; below 300 px the square gets shorter and the
-fields wrap two to a row. Component tokens: `--tc-clp-area-h` (the square's height), `--tc-clp-thumb`,
-`--tc-clp-track-h`, `--tc-clp-chip` and `--tc-clp-check` (the checkerboard behind see-through colours).
+One white card with the header as its first row. The picker is at most `--tc-clp-max-w` (360 px) wide; below 300 px
+the square gets shorter and the fields wrap two to a row. Component tokens: `--tc-clp-area-h` (the square's height),
+`--tc-clp-thumb`, `--tc-clp-track-h`, `--tc-clp-chip` and `--tc-clp-check` (the checkerboard behind see-through
+colours).
 
 ## Usage
 
@@ -191,7 +191,6 @@ export class ColorPickerExample {
 | `disabled` | `disabled` | `boolean` | `false` | Nothing can be changed or focused except Copy |
 | `readonly` | `readonly` | `boolean` | `false` | The colour shows and can be copied, but not changed |
 | `labels` | – | `Partial<ColorPickerLabels>` | `{}` | The picker's words, merged over defaultColorPickerLabels |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -206,19 +205,19 @@ export class ColorPickerExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-clp-max-w` | `360px` | both |
-| `--tc-clp-area-h` | `176px` | both |
-| `--tc-clp-thumb` | `16px` | both |
-| `--tc-clp-track-h` | `12px` | both |
-| `--tc-clp-chip` | `40px` | both |
-| `--tc-clp-check` | `8px` | both |
-| `--tc-clp-ring` | `2px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-clp-max-w` | `360px` |
+| `--tc-clp-area-h` | `176px` |
+| `--tc-clp-thumb` | `16px` |
+| `--tc-clp-track-h` | `12px` |
+| `--tc-clp-chip` | `40px` |
+| `--tc-clp-check` | `8px` |
+| `--tc-clp-ring` | `2px` |
 
-#### Design tokens it reads (53)
+#### Design tokens it reads (50)
 
-`--tc-action-ghost-bg-hover`, `--tc-border-selected`, `--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-quick`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-h-sm`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-field-shadow-invalid`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-radius-full`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-shadow-color-strong`, `--tc-shadow-control`, `--tc-space-1`, `--tc-space-12`, `--tc-space-16`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-status-danger-fg`, `--tc-status-success-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-sunken`, `--tc-surface-tray`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-action-ghost-bg-hover`, `--tc-border-selected`, `--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-quick`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-h-sm`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-field-shadow-invalid`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-radius-full`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-shadow-color-strong`, `--tc-shadow-control`, `--tc-space-1`, `--tc-space-12`, `--tc-space-16`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-status-danger-fg`, `--tc-status-success-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-sunken`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`
 
 #### Functions
 
@@ -468,7 +467,7 @@ the new half an image with the colour's hex. Copy announces what it copied.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

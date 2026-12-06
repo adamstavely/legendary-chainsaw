@@ -9,7 +9,7 @@
 The automated checks on a change – a summary in words and a row for each, failing first, with Re-run, or just a mark and "5/11" for a list row.
 
 - **Element:** `<tc-check-status>`
-- **Size:** 7.9 KB gzip · 23.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.4 KB gzip · 21.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -53,10 +53,9 @@ passed, 1 failed", and each check is a row with a mark and a word, the failing o
 5. **Re-run** `.ui-cks__retry` – on failing checks, with `retryable`
 6. **Compact** `.ui-cks__compact` – the mark and `.ui-cks__tally`, in place of the rest
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row.
-`bare` drops the tray and card, for a place that already has one.
+One white card with the header as its first row. `bare` drops the card, for a place that already has one.
 
 ## Usage
 
@@ -173,7 +172,6 @@ export class CheckStatusExample {
 | `retryable` | `retryable` | `boolean` | `false` | Offers Re-run on failing checks |
 | `bare` | `bare` | `boolean` | `false` | Drops the tray and card |
 | `statusLabels` | – | `Partial<CheckStatusLabels>` | `{}` | Rename any state's word, over the defaults |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -183,9 +181,9 @@ export class CheckStatusExample {
 | `tc-open` | – | No | A check's row was pressed ({ id, check }: CheckOpen) |
 | `tc-retry` | – | No | Re-run was pressed on a failing check ({ id, check }: CheckRetry) |
 
-#### Design tokens it reads (31)
+#### Design tokens it reads (27)
 
-`--tc-accent-text`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-divider`, `--tc-fill-hover`, `--tc-focus-outline`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-radius-md`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-status-danger-fg`, `--tc-status-info-fg`, `--tc-status-success-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent-text`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-divider`, `--tc-fill-hover`, `--tc-focus-outline`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-radius-md`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-status-danger-fg`, `--tc-status-info-fg`, `--tc-status-success-fg`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`
 
 #### Functions
 
@@ -282,7 +280,7 @@ summary, not "5/11". Pressing Re-run is announced through `role="status"`.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

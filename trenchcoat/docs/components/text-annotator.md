@@ -9,7 +9,7 @@
 Highlight text in a document in a colour and comment on it – marks in the text, comments in the margin, edit, resolve and filter
 
 - **Element:** `<tc-text-annotator>`
-- **Size:** 21.8 KB gzip · 71.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 21.3 KB gzip · 69.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -55,12 +55,10 @@ annotations: every change is a cancelable event.
 4. **Rail** `.ui-tan__rail` – the notes, each beside its highlight (under the text when narrow)
 5. **Note** `.ui-tan__note` – who and when, the comment, and Edit, Resolve and Remove
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray and the document on a white card; each note is a small raised card with a
-coloured edge. Clean is one white card with the header as its first row, notes as quiet rows that tint on hover, and
-thinner icons. Both use the highlight colour tokens (`--tc-highlight-*`); Clean's fills
-are a step lighter in the light theme.
+One white card, with the header as its first row. Notes are quiet rows that tint on hover, and the icons are thin. It
+uses the highlight colour tokens (`--tc-highlight-*`); the fills are a step lighter in the light theme.
 
 ## Usage
 
@@ -180,7 +178,6 @@ export class TextAnnotatorExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale times are written in (default: the browser's) |
 | `textLabel` | `text-label` | `string` | `"Document text"` | The text's accessible name |
 | `emptyText` | `empty-text` | `string` | `"Select text to highlight it or add a comment."` | Shown in the rail before there are any annotations |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -195,15 +192,15 @@ export class TextAnnotatorExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-text-annotator-rail` | `248px` | both |
-| `--tc-text-annotator-measure` | `68ch` | both |
-| `--tc-text-annotator-panel-bg` | `var(--tc-surface-raised)` | standard, clean |
+| Custom property | Value |
+| --- | --- |
+| `--tc-text-annotator-rail` | `248px` |
+| `--tc-text-annotator-measure` | `68ch` |
+| `--tc-text-annotator-panel-bg` | `var(--tc-surface-raised)` |
 
-#### Design tokens it reads (97)
+#### Design tokens it reads (89)
 
-`--tc-accent`, `--tc-accent-highlight`, `--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-border-default`, `--tc-border-selected`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-shimmer`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-font-size`, `--tc-field-px`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-fill-hover`, `--tc-fill-selected`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-lg-plus`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-highlight-blue-bg`, `--tc-highlight-blue-fg`, `--tc-highlight-green-bg`, `--tc-highlight-green-fg`, `--tc-highlight-pink-bg`, `--tc-highlight-pink-fg`, `--tc-highlight-purple-bg`, `--tc-highlight-purple-fg`, `--tc-highlight-yellow-bg`, `--tc-highlight-yellow-fg`, `--tc-icon-muted`, `--tc-line-height-loose`, `--tc-line-height-relaxed`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-menu-item-hover`, `--tc-pill-font-size`, `--tc-pill-font-size-lg`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-h-lg`, `--tc-pill-px`, `--tc-pill-px-lg`, `--tc-pill-radius`, `--tc-radius-2xs`, `--tc-radius-lg`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-shadow-raised`, `--tc-shadow-raised-hover`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-space-6`, `--tc-status-danger-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-surface-control`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent`, `--tc-accent-highlight`, `--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-border-default`, `--tc-border-selected`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-shimmer`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-font-size`, `--tc-field-px`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-fill-hover`, `--tc-fill-selected`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-lg-plus`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-highlight-blue-bg`, `--tc-highlight-blue-fg`, `--tc-highlight-green-bg`, `--tc-highlight-green-fg`, `--tc-highlight-pink-bg`, `--tc-highlight-pink-fg`, `--tc-highlight-purple-bg`, `--tc-highlight-purple-fg`, `--tc-highlight-yellow-bg`, `--tc-highlight-yellow-fg`, `--tc-icon-muted`, `--tc-line-height-loose`, `--tc-line-height-relaxed`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-menu-item-hover`, `--tc-pill-font-size`, `--tc-pill-font-size-lg`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-h-lg`, `--tc-pill-px`, `--tc-pill-px-lg`, `--tc-pill-radius`, `--tc-radius-2xs`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-space-6`, `--tc-status-danger-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`
 
 ## Frameworks
 
@@ -457,7 +454,7 @@ A polite status region says what happened:
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

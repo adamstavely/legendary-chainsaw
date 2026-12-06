@@ -1,7 +1,7 @@
 /*
- * <tc-client-context> in real browsers: structure in both looks, the client switcher and its keyboard, sync, the
+ * <tc-client-context> in real browsers: structure, the client switcher and its keyboard, sync, the
  * timeline (search, filter, mentions, add, remove), reports, financials, settings, events and preventDefault, timers on
- * disconnect, narrow width, the React wrapper and axe in both looks and both themes. Ports the jsdom regressions of the
+ * disconnect, narrow width, the React wrapper and axe in both themes. Ports the jsdom regressions of the
  * React block (tests/regressions/blocks-client-context.test.tsx).
  */
 import { html } from "lit";
@@ -38,7 +38,7 @@ const client = (id: string, name: string, context: ContextEntry[] = [note(`${id}
 });
 const TWO = [client("a", "Alpha"), client("b", "Beta")];
 
-const make = (look: "standard" | "clean" = "standard", clients = TWO) =>
+const make = (look: "clean" = "clean", clients = TWO) =>
   fixture<TcClientContext>(html`<tc-client-context look=${look} .clients=${clients} .me=${me}></tc-client-context>`);
 const button = (el: Element, name: string | RegExp) =>
   [...el.querySelectorAll<HTMLButtonElement>("button")].find((b) => {
@@ -56,23 +56,21 @@ const type = async (field: HTMLInputElement | HTMLTextAreaElement, value: string
 };
 
 describe("tc-client-context", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: header, KPI cards, section tabs and the timeline`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("cx");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector(".ui-cx__name")!.textContent).toBe("Alpha");
-      expect(el.querySelector(".ui-cx__meta")!.textContent).toBe("Alpha Ltd");
-      expect(el.querySelectorAll(".ui-cx__kpi")).toHaveLength(1);
-      expect([...el.querySelectorAll("[role='tab']")].map(tabName)).toEqual(["Context", "Reports", "Financials", "Settings"]);
-      expect(tab(el, "Context").getAttribute("aria-selected")).toBe("true");
-      const panel = el.querySelector("[role='tabpanel']")!;
-      expect(panel.getAttribute("aria-label")).toBe("Context");
-      expect(tab(el, "Context").getAttribute("aria-controls")).toBe(panel.id);
-      expect(el.querySelectorAll(".ui-cx__item")).toHaveLength(1);
-      expect(el.querySelector(".ui-cx__note")!.textContent).toBe("Alpha goal");
-    });
-  }
+  test(`header, KPI cards, section tabs and the timeline`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("cx");
+    expect(el.dataset.look).toBe("clean");
+    expect(el.querySelector(".ui-cx__name")!.textContent).toBe("Alpha");
+    expect(el.querySelector(".ui-cx__meta")!.textContent).toBe("Alpha Ltd");
+    expect(el.querySelectorAll(".ui-cx__kpi")).toHaveLength(1);
+    expect([...el.querySelectorAll("[role='tab']")].map(tabName)).toEqual(["Context", "Reports", "Financials", "Settings"]);
+    expect(tab(el, "Context").getAttribute("aria-selected")).toBe("true");
+    const panel = el.querySelector("[role='tabpanel']")!;
+    expect(panel.getAttribute("aria-label")).toBe("Context");
+    expect(tab(el, "Context").getAttribute("aria-controls")).toBe(panel.id);
+    expect(el.querySelectorAll(".ui-cx__item")).toHaveLength(1);
+    expect(el.querySelector(".ui-cx__note")!.textContent).toBe("Alpha goal");
+  });
 
   test("the sync button is named by what it shows; its result goes to a status region present from the start", async () => {
     const el = await make();
@@ -152,7 +150,7 @@ describe("tc-client-context", () => {
   });
 
   test("context from the page lands, replacing local edits for that client only", async () => {
-    const el = await make("standard", [client("a", "Alpha")]);
+    const el = await make("clean", [client("a", "Alpha")]);
     const added: ClientContextAdd[] = [];
     el.addEventListener("tc-add-context", (e) => added.push((e as CustomEvent<ClientContextAdd>).detail));
     await type(el.querySelector("textarea")!, "Local note");
@@ -173,7 +171,7 @@ describe("tc-client-context", () => {
   });
 
   test("a prevented tc-add-context isn't added; ⌘ Enter adds", async () => {
-    const el = await make("standard", [client("a", "Alpha")]);
+    const el = await make("clean", [client("a", "Alpha")]);
     const block = (e: Event) => e.preventDefault();
     el.addEventListener("tc-add-context", block);
     const box = el.querySelector("textarea")!;
@@ -189,7 +187,7 @@ describe("tc-client-context", () => {
 
   test("removing a note moves focus to the next note's remove button, the last one to the note box", async () => {
     const mine = (id: string, text: string) => note(id, text, me);
-    const el = await make("standard", [client("a", "Alpha", [mine("x", "First"), mine("y", "Second")])]);
+    const el = await make("clean", [client("a", "Alpha", [mine("x", "First"), mine("y", "Second")])]);
     const [first] = el.querySelectorAll<HTMLButtonElement>(".ui-cx__remove");
     first.focus();
     first.click();
@@ -202,7 +200,7 @@ describe("tc-client-context", () => {
   });
 
   test("attaching files: chips, removal moves focus, Attach stays focusable when every file is attached", async () => {
-    const el = await make("standard", [client("a", "Alpha")]);
+    const el = await make("clean", [client("a", "Alpha")]);
     const attach = () => el.querySelector<HTMLButtonElement>(".ui-cx__attach button")!;
     for (let i = 0; i < 3; i++) {
       attach().click();
@@ -223,7 +221,7 @@ describe("tc-client-context", () => {
   });
 
   test("search highlights and filters; Clear keeps focus in the field; Show everything resets", async () => {
-    const el = await make("standard", [client("a", "Alpha", [note("1", "Budget goal"), note("2", "Hiring plan")])]);
+    const el = await make("clean", [client("a", "Alpha", [note("1", "Budget goal"), note("2", "Hiring plan")])]);
     const search = el.querySelector<HTMLInputElement>(".ui-cx__search input")!;
     await type(search, "budget");
     expect(el.querySelectorAll(".ui-cx__item")).toHaveLength(1);
@@ -243,7 +241,7 @@ describe("tc-client-context", () => {
   });
 
   test("the filter menu shows one kind with counts and returns focus to its button", async () => {
-    const el = await make("standard", [client("a", "Alpha", [note("1", "Goal"), { id: "i", kind: "integration", when: "1w ago", app: "Stripe", connected: true }])]);
+    const el = await make("clean", [client("a", "Alpha", [note("1", "Goal"), { id: "i", kind: "integration", when: "1w ago", app: "Stripe", connected: true }])]);
     const filter = () => el.querySelector<HTMLButtonElement>(".ui-cx__filter-btn button")!;
     expect(filter().getAttribute("aria-label")).toBe("Show: All");
     filter().click();
@@ -258,7 +256,7 @@ describe("tc-client-context", () => {
   });
 
   test("@ suggests reports; Enter inserts the first; a mention chip opens the report", async () => {
-    const el = await make("standard", [client("a", "Alpha", [note("1", "See the @Monthly P&L")])]);
+    const el = await make("clean", [client("a", "Alpha", [note("1", "See the @Monthly P&L")])]);
     const box = el.querySelector("textarea")!;
     await type(box, "Check @Mon");
     expect(el.querySelector(".ui-cx__composer [role='status']")!.textContent).toBe("1 report to mention – Enter inserts Monthly P&L");
@@ -326,7 +324,7 @@ describe("tc-client-context", () => {
   });
 
   test("settings: Stripe connects and logs to the timeline; switches toggle per client", async () => {
-    const el = await make("standard", [client("a", "Alpha", [])]);
+    const el = await make("clean", [client("a", "Alpha", [])]);
     tab(el, "Settings").click();
     await settle(el);
     button(el, "Connect Stripe").click();
@@ -343,7 +341,7 @@ describe("tc-client-context", () => {
   });
 
   test("an avatar with an unsafe URL renders the initial instead", async () => {
-    const el = await make("standard", [client("a", "Alpha", [note("1", "Hi", { name: "Eve", avatar: "javascript:alert(1)" } as never)])]);
+    const el = await make("clean", [client("a", "Alpha", [note("1", "Hi", { name: "Eve", avatar: "javascript:alert(1)" } as never)])]);
     expect(el.querySelector(".ui-cx__item img")).toBeNull();
     expect(el.querySelector(".ui-cx__item .ui-cx__avatar--initial")!.textContent).toBe("E");
   });
@@ -432,7 +430,7 @@ describe("tc-client-context – axe", () => {
   for (const theme of ["light", "dark"] as const) {
     test(`axe (${theme}): no violations in either look, Context and Reports open`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
-        <tc-client-context look="standard" .me=${me}></tc-client-context>
+        <tc-client-context look="clean" .me=${me}></tc-client-context>
         <tc-client-context look="clean" .me=${me}></tc-client-context>
       </div>`);
       const [, clean] = wrap.querySelectorAll("tc-client-context");

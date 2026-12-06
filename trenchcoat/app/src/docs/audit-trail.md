@@ -34,10 +34,10 @@ when any of them have changes.
 3. **Event** `.ui-aud__event` – `.ui-aud__time`, who did what in `.ui-aud__line`, and `.ui-aud__outcome`
 4. **Details** `.ui-aud__more` – opens `.ui-aud__detail` and `.ui-aud__changes`, the Field / Before / After table, where `.ui-aud__kind` says added or removed
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row.
-At narrow widths the search takes the whole first row and the filters wrap onto the next.
+One white card with the header as its first row. At narrow widths the search takes the whole first row and the filters
+wrap onto the next.
 
 ## Keyboard
 

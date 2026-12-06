@@ -40,11 +40,10 @@ grid. Each has Email, which opens a `mailto:` link, and Message, which fires `tc
 5. **Local time** `.ui-ros__when` – their time, ahead or behind, in or outside working hours
 6. **Actions** `.ui-ros__actions` – Email and Message
 
-## Looks
+## Appearance
 
-Standard sets the header on a gray tray above a white card; Clean is one white card with the header as its first row.
-The list is rows divided by hairlines; the grid is cards with a hairline round each. Avatars without a picture take a
-tone from the name, so the same person always looks the same.
+One white card, with the header as its first row. The list is rows divided by hairlines; the grid is cards with a
+hairline round each. Avatars without a picture take a tone from the name, so the same person always looks the same.
 
 ## Keyboard
 

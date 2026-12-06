@@ -51,11 +51,10 @@ marks). Pairs out of range, prices, scores, version numbers and numbers inside w
 6. **Open in** `.ui-crd__links` – mapping tools, each opening in a new tab
 7. **Map** `.ui-crd__map` – Show map and where it loads from, then the embedded map
 
-## Looks
+## Appearance
 
-Standard tints each position with a soft accent fill and a solid underline, and gives the place a tinted pin (or a
-raised picture). Clean marks the position with a dotted underline only and frames the pin with a hairline. The card
-is the shared floating surface in both looks. Override `--tc-crd-map-h` on the element to change the map's height.
+The position is marked with a dotted underline only and the pin is framed with a hairline. The card is the shared
+floating surface. Override `--tc-crd-map-h` on the element to change the map's height.
 
 ## Keyboard
 

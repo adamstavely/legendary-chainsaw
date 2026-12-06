@@ -1,6 +1,6 @@
 /*
  * <tc-session-list> in real browsers: pinned first and the grouping, status in words, the filter, selecting, Pin and
- * Archive with their cancelable events, the one tab stop, the React wrapper and axe in both looks and both themes.
+ * Archive with their cancelable events, the one tab stop, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -24,22 +24,20 @@ const SESSIONS: SessionItem[] = [
   { id: "d", title: "Chart upgrade", status: "failed", project: "facility-reports", updated: NOW - 50 * 60 * M },
   { id: "e", title: "Explain scheduling", status: "idle", updated: new Date(NOW - 3 * 24 * 60 * M).toISOString() },
 ];
-const make = (look: "standard" | "clean" = "standard") => fixture<TcSessionList>(html`<tc-session-list look=${look} .sessions=${SESSIONS} .now=${NOW}></tc-session-list>`);
+const make = (look: "clean" = "clean") => fixture<TcSessionList>(html`<tc-session-list look=${look} .sessions=${SESSIONS} .now=${NOW}></tc-session-list>`);
 const ids = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-sesl__row")].map((r) => r.dataset.row);
 const heads = (el: Element) => [...el.querySelectorAll(".ui-sesl__group-head")].map((h) => h.textContent);
 const row = (el: Element, id: string) => el.querySelector<HTMLElement>(`[data-row="${id}"]`)!;
 
 describe("tc-session-list", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: pinned first, then by project, newest first, one tab stop`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("sesl");
-      expect(el.dataset.look).toBe(look);
-      expect(heads(el)).toEqual(["Pinned", "facility-reports", "sample-tracker", "Other"]);
-      expect(ids(el)).toEqual(["c", "d", "b", "a", "e"]);
-      expect(el.querySelectorAll('button[tabindex="0"]')).toHaveLength(1);
-    });
-  }
+  test(`pinned first, then by project, newest first, one tab stop`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("sesl");
+    expect(el.dataset.look).toBe("clean");
+    expect(heads(el)).toEqual(["Pinned", "facility-reports", "sample-tracker", "Other"]);
+    expect(ids(el)).toEqual(["c", "d", "b", "a", "e"]);
+    expect(el.querySelectorAll('button[tabindex="0"]')).toHaveLength(1);
+  });
 
   test("each row says its status and unread in words, with branch, detail and time", async () => {
     const el = await make();
@@ -192,7 +190,7 @@ describe("tc-session-list", () => {
     test(`axe (${theme}): no violations in either look`, async () => {
       const wrap = document.body.appendChild(document.createElement("div"));
       wrap.style.cssText = `color-scheme: ${theme}; width: 340px`;
-      wrap.innerHTML = `<tc-session-list look="standard"></tc-session-list><tc-session-list look="clean" group-by="status"></tc-session-list><tc-session-list look="clean" heading="Empty"></tc-session-list>`;
+      wrap.innerHTML = `<tc-session-list look="clean"></tc-session-list><tc-session-list look="clean" group-by="status"></tc-session-list><tc-session-list look="clean" heading="Empty"></tc-session-list>`;
       const els = [...wrap.querySelectorAll<TcSessionList>("tc-session-list")];
       for (const el of els.slice(0, 2)) Object.assign(el, { sessions: SESSIONS, now: NOW, selected: "b" });
       await settle(wrap);

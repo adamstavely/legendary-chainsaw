@@ -9,7 +9,7 @@
 A card that tilts in 3D towards the pointer, with a soft glare that follows it and a smooth spring back
 
 - **Element:** `<tc-tilt-card>`
-- **Size:** 5.8 KB gzip · 16.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 5.4 KB gzip · 15.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -157,17 +157,17 @@ export class TiltCardExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-tilt-card-shadow` | `0 1px 2px light-dark(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.4)), 0 8px 24px -12px light-dark(rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.6))` | both |
-| `--tc-tilt-card-shadow-active` | `0 2px 4px light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.4)), 0 24px 48px -16px light-dark(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.75))` | both |
-| `--tc-tilt-card-glare-color` | `light-dark(rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0.24))` | both |
-| `--tc-tilt-card-rx` | `0deg` | both |
-| `--tc-tilt-card-ry` | `0deg` | both |
-| `--tc-tilt-card-gx` | `50%` | both |
-| `--tc-tilt-card-gy` | `50%` | both |
-| `--tc-tilt-card-lift` | `0px` | both |
-| `--tc-tilt-card-s` | `1` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-tilt-card-shadow` | `0 1px 2px light-dark(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.4)), 0 8px 24px -12px light-dark(rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.6))` |
+| `--tc-tilt-card-shadow-active` | `0 2px 4px light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.4)), 0 24px 48px -16px light-dark(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.75))` |
+| `--tc-tilt-card-glare-color` | `light-dark(rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0.24))` |
+| `--tc-tilt-card-rx` | `0deg` |
+| `--tc-tilt-card-ry` | `0deg` |
+| `--tc-tilt-card-gx` | `50%` |
+| `--tc-tilt-card-gy` | `50%` |
+| `--tc-tilt-card-lift` | `0px` |
+| `--tc-tilt-card-s` | `1` |
 
 #### Design tokens it reads (11)
 
@@ -247,7 +247,7 @@ order you wrote it.
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -311,7 +311,7 @@ order you wrote it.
 | Typical update | **0.1 ms** | re-render with the same data |
 | First on the page | 7.4 ms | default properties; includes adding its CSS to the document |
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

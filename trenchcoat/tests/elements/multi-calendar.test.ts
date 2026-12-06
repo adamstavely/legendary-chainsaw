@@ -2,7 +2,7 @@
  * <tc-multi-calendar> in real browsers: the layout maths on its own (wall time in a zone, overlaps, clipping, daylight
  * saving, conflicts), then the element – structure per look, the views, showing and hiding calendars, conflicts and
  * read-only marks, creating, editing, moving, resizing and deleting (and each refused by preventDefault or a read-only
- * calendar), the keyboard, narrow widths, a time zone, the React wrapper, and axe in both looks and both themes.
+ * calendar), the keyboard, narrow widths, a time zone, the React wrapper, and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -56,10 +56,10 @@ const EVENTS: CalendarEvent[] = [
   { id: "close", calendarId: "theo-work", title: "Quarter close", start: at(30, 10), end: at(30, 11), status: "cancelled" },
 ];
 
-const make = (opts: { look?: "standard" | "clean"; view?: string; width?: number; events?: CalendarEvent[]; extra?: Record<string, unknown> } = {}) =>
+const make = (opts: { look?: "clean"; view?: string; width?: number; events?: CalendarEvent[]; extra?: Record<string, unknown> } = {}) =>
   fixture<HTMLDivElement>(
     html`<div style=${`width: ${opts.width ?? 1100}px`}>
-      <tc-multi-calendar look=${opts.look ?? "standard"} view=${opts.view ?? "week"} .now=${NOW} .date=${NOW} .calendars=${CALENDARS} .events=${opts.events ?? EVENTS}></tc-multi-calendar>
+      <tc-multi-calendar look=${opts.look ?? "clean"} view=${opts.view ?? "week"} .now=${NOW} .date=${NOW} .calendars=${CALENDARS} .events=${opts.events ?? EVENTS}></tc-multi-calendar>
     </div>`,
   ).then(async (wrap) => {
     const el = wrap.querySelector<TcMultiCalendar>("tc-multi-calendar")!;
@@ -173,31 +173,29 @@ describe("calendar layout maths", () => {
 });
 
 describe("tc-multi-calendar", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: a toolbar, the sidebar and a week grid with one tab stop`, async () => {
-      const el = await make({ look });
-      expect(el.dataset.ui).toBe("mcal");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector(".tc-head__title")!.textContent).toBe("Calendars");
-      const views = el.querySelector('[role="radiogroup"][aria-label="View"]')!;
-      expect([...views.querySelectorAll('[role="radio"]')].map((r) => r.textContent!.trim())).toEqual(["Day", "Week", "Month", "Agenda", "People"]);
-      expect(views.querySelector('[aria-checked="true"]')!.textContent!.trim()).toBe("Week");
-      const grid = el.querySelector('.ui-mcal__grid[role="grid"]')!;
-      expect(document.getElementById(grid.getAttribute("aria-labelledby")!)!.textContent).toMatch(/Oct 26 – Nov 1, 2026/);
-      expect(grid.querySelectorAll('[role="columnheader"]')).toHaveLength(8);
-      expect(grid.querySelectorAll('.ui-mcal__gbody [role="row"]')).toHaveLength(48);
-      expect(grid.querySelectorAll('[tabindex="0"]')).toHaveLength(1);
-      // Today's column is marked; the slot tab stop is today at the start of the working day
-      expect(grid.querySelector(".ui-mcal__colhead[data-today]")!.textContent).toContain("28");
-      expect(grid.querySelector('[tabindex="0"]')!.getAttribute("data-cell")).toBe(`${colOf(28)}:18`);
-      // The sidebar: people and their calendars, a box each
-      const groups = [...el.querySelectorAll(".ui-mcal__group-head")].map((g) => g.textContent!.trim());
-      expect(groups).toEqual(["MCMaya Chen", "TOTheo Okafor", "PRPriya Raman"]);
-      expect(el.querySelectorAll(".ui-mcal__check")).toHaveLength(6);
-      expect(el.querySelector(".ui-mcal__count-value")!.textContent).toBe("6/6");
-      expect(el.querySelector(".ui-mcal__now")).not.toBeNull();
-    });
-  }
+  test(`a toolbar, the sidebar and a week grid with one tab stop`, async () => {
+    const el = await make({ look: "clean" });
+    expect(el.dataset.ui).toBe("mcal");
+    expect(el.dataset.look).toBe("clean");
+    expect(el.querySelector(".tc-head__title")!.textContent).toBe("Calendars");
+    const views = el.querySelector('[role="radiogroup"][aria-label="View"]')!;
+    expect([...views.querySelectorAll('[role="radio"]')].map((r) => r.textContent!.trim())).toEqual(["Day", "Week", "Month", "Agenda", "People"]);
+    expect(views.querySelector('[aria-checked="true"]')!.textContent!.trim()).toBe("Week");
+    const grid = el.querySelector('.ui-mcal__grid[role="grid"]')!;
+    expect(document.getElementById(grid.getAttribute("aria-labelledby")!)!.textContent).toMatch(/Oct 26 – Nov 1, 2026/);
+    expect(grid.querySelectorAll('[role="columnheader"]')).toHaveLength(8);
+    expect(grid.querySelectorAll('.ui-mcal__gbody [role="row"]')).toHaveLength(48);
+    expect(grid.querySelectorAll('[tabindex="0"]')).toHaveLength(1);
+    // Today's column is marked; the slot tab stop is today at the start of the working day
+    expect(grid.querySelector(".ui-mcal__colhead[data-today]")!.textContent).toContain("28");
+    expect(grid.querySelector('[tabindex="0"]')!.getAttribute("data-cell")).toBe(`${colOf(28)}:18`);
+    // The sidebar: people and their calendars, a box each
+    const groups = [...el.querySelectorAll(".ui-mcal__group-head")].map((g) => g.textContent!.trim());
+    expect(groups).toEqual(["MCMaya Chen", "TOTheo Okafor", "PRPriya Raman"]);
+    expect(el.querySelectorAll(".ui-mcal__check")).toHaveLength(6);
+    expect(el.querySelector(".ui-mcal__count-value")!.textContent).toBe("6/6");
+    expect(el.querySelector(".ui-mcal__now")).not.toBeNull();
+  });
 
   test("events: placed by time and overlap, with the person, marks and words a screen reader needs", async () => {
     const el = await make();
@@ -374,6 +372,8 @@ describe("tc-multi-calendar", () => {
     const deletes: MultiCalendarEventDelete[] = [];
     el.addEventListener("tc-event-update", (e) => updates.push((e as CustomEvent<MultiCalendarEventUpdate>).detail));
     el.addEventListener("tc-event-delete", (e) => deletes.push((e as CustomEvent<MultiCalendarEventDelete>).detail));
+    // The fixture is wider than the test viewport: bring the event into view, as a person clicking it would have
+    ev(el, "review")!.scrollIntoView({ block: "nearest", inline: "nearest" });
     ev(el, "review")!.click();
     await settle();
     await expect.poll(() => pop(el)?.getAttribute("role")).toBe("dialog");
@@ -448,6 +448,8 @@ describe("tc-multi-calendar", () => {
     const el = await make();
     let asked = 0;
     for (const name of ["tc-event-update", "tc-event-delete", "tc-event-create"]) el.addEventListener(name, () => asked++);
+    // The fixture is wider than the test viewport: bring the event into view, as a person clicking it would have
+    ev(el, "keynote")!.scrollIntoView({ block: "nearest", inline: "nearest" });
     ev(el, "keynote")!.click();
     await settle();
     const detail = pop(el)!;

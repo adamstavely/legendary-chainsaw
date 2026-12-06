@@ -9,7 +9,7 @@
 Webhook endpoints: address, events, an on/off switch and delivery health in words ("3 of 48 failed in the last 24 hours"), recent deliveries with status, timing, attempt and Retry, Add and Edit in place (https only, events with All events), Send test event, Delete asked in place, and a masked signing secret
 
 - **Element:** `<tc-webhooks>`
-- **Size:** 11.0 KB gzip · 38.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.6 KB gzip · 36.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -58,9 +58,9 @@ The element only shows and asks: the server sends, signs and retries.
 6. **Deliveries** `.ui-whe__deliveries` – each `.ui-whe__delivery` with `.ui-whe__d-result` and `.ui-whe__retry`
 7. **Form** `.ui-whe__form` – `.ui-whe__url-input`, the description, `.ui-whe__all-events` and the event checkboxes
 
-## Looks
+## Appearance
 
-Standard sets the header on a gray tray above a white card; Clean is one white card with the header as its first row. The switch uses the switch tokens; delivery results and health use the status colours with a dot and a word. Narrow, an endpoint's switch drops under its address and each delivery stacks into two lines.
+One white card, with the header as its first row. The switch uses the switch tokens; delivery results and health use the status colours with a dot and a word. Narrow, an endpoint's switch drops under its address and each delivery stacks into two lines.
 
 ## Usage
 
@@ -190,7 +190,6 @@ export class WebhooksExample {
 | `now` | `now` | `number \| undefined` | `undefined` | "Now" in epoch ms; unset, the clock's |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale for times |
 | `labels` | – | `Partial<WebhooksLabels>` | `{}` | Rename any of the words |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -204,9 +203,9 @@ export class WebhooksExample {
 | `tc-endpoint-test` | – | No | Send test event was pressed ({ id }: WebhookEndpointTest) |
 | `tc-delivery-retry` | – | No | Retry was pressed on a failed delivery ({ endpointId, deliveryId }: WebhookDeliveryRetry) |
 
-#### Design tokens it reads (60)
+#### Design tokens it reads (56)
 
-`--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-bg-sunken`, `--tc-field-h-sm`, `--tc-field-px`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-field-shadow-invalid`, `--tc-fill-hover`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-line-height-relaxed`, `--tc-radius-full`, `--tc-radius-sm`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-6`, `--tc-status-danger-fg`, `--tc-status-success-fg`, `--tc-status-warning-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-switch-h`, `--tc-switch-knob`, `--tc-switch-knob-bg`, `--tc-switch-off`, `--tc-switch-on`, `--tc-switch-radius`, `--tc-switch-w`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-bg-sunken`, `--tc-field-h-sm`, `--tc-field-px`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-field-shadow-invalid`, `--tc-fill-hover`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-line-height-relaxed`, `--tc-radius-full`, `--tc-radius-sm`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-6`, `--tc-status-danger-fg`, `--tc-status-success-fg`, `--tc-status-warning-fg`, `--tc-surface-raised`, `--tc-switch-h`, `--tc-switch-knob`, `--tc-switch-knob-bg`, `--tc-switch-off`, `--tc-switch-on`, `--tc-switch-radius`, `--tc-switch-w`, `--tc-text-primary`, `--tc-text-secondary`
 
 #### Functions
 
@@ -308,7 +307,7 @@ Endpoints are a list labelled by the heading. Each switch is a `switch` named wi
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

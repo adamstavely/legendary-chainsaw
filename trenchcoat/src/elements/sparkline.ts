@@ -14,7 +14,7 @@ import { TcElement } from "./internal/base";
  *   · read as one picture: “Samples per day: from 112 to 148, high 152, low 98”
  *   · `interactive` makes it one tab stop: ← / → step through the points with a tooltip, Home / End to the ends,
  *     Escape hides the tooltip; pointing at it does the same
- * No tray or card: it's inline, in both looks.
+ * No tray or card: it's inline.
  *
  *   <tc-sparkline label="Samples per day" .values=${[112, 120, 98, 131, 148]} good="up"></tc-sparkline>
  */
@@ -348,7 +348,7 @@ export class TcSparkline extends TcElement {
   }
 
   static override css = /* css */ `
-/* Inline in both looks: it sits in the text, as tall as a line */
+/* Inline: it sits in the text, as tall as a line */
 [data-ui="spk"] {
   --tc-spk-w: 5em;
   --tc-spk-h: 1.25em;

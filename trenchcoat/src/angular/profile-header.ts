@@ -75,7 +75,6 @@ export class ProfileHeader {
   @Input() set tabsLabel(v: TcProfileHeader["tabsLabel"]) {
     this.#el.tabsLabel = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcProfileHeader["look"]) {
     this.#el.look = v;
   }

@@ -9,7 +9,7 @@
 A typical day as a strip of blocks by kind of place or activity – Home, Work, Transit – one row per kind of day, with hour ticks, a now marker, a legend and the block under the pointer named in full
 
 - **Element:** `<tc-day-rhythm>`
-- **Size:** 8.1 KB gzip · 24.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.6 KB gzip · 22.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -58,11 +58,10 @@ full: “Work · 08:00–18:00 · Harbour office”.
 5. **Readout** `.ui-drh__readout` – the block under the pointer or focus, in full
 6. **Legend** `.ui-drh__legend` – each kind and its colour
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it and medium-weight row names. Clean is
-one white card with the header as its first row. The strips, ticks and legend are the same in both. A kind takes a
-chart colour, `--tc-chart-1` to `-6` in order, or the one its `color` names.
+One white card with the header as its first row. A kind takes a chart colour, `--tc-chart-1` to `-6` in order, or the
+one its `color` names.
 
 ## Usage
 
@@ -191,7 +190,6 @@ export class DayRhythmExample {
 | `kinds` | – | `RhythmKind[]` | `[]` | The kinds of place or activity, in legend order |
 | `rows` | – | `RhythmRow[]` | `[]` | The strips, top to bottom |
 | `now` | `now` | `number \| undefined` | `undefined` | A marker at this time, in minutes from midnight; none when unset |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -204,13 +202,13 @@ export class DayRhythmExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-drh-bg` | `var(--tc-surface-raised)` | standard, clean |
+| Custom property | Value |
+| --- | --- |
+| `--tc-drh-bg` | `var(--tc-surface-raised)` |
 
-#### Design tokens it reads (41)
+#### Design tokens it reads (37)
 
-`--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-divider`, `--tc-drh-color`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-fill-subtle`, `--tc-focus-ring`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-radius-2xs`, `--tc-radius-full`, `--tc-radius-md`, `--tc-radius-xs`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-surface-inverse`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-on-inverse`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-divider`, `--tc-drh-color`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-fill-subtle`, `--tc-focus-ring`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-radius-2xs`, `--tc-radius-full`, `--tc-radius-md`, `--tc-radius-xs`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-surface-inverse`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-on-inverse`, `--tc-text-primary`, `--tc-text-secondary`
 
 #### Functions
 
@@ -307,7 +305,7 @@ readout repeat what the buttons say, so they're hidden from screen readers; the 
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

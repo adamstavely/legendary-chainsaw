@@ -34,11 +34,10 @@ resets with the form.
 5. **Toggle** `.ui-cbx__toggle` – opens and closes the list
 6. **List** `.ui-cbx__pop` – the grouped options, the typed text marked in each
 
-## Looks
+## Appearance
 
-Standard sets the field in the gray tray and lets it grow line by line as chips are added. Clean is a white field
-with a hairline shadow that stays one line high; chips that don't fit fold into a “+N” count. Both open the same
-list, glide to their new height, and use the same keys.
+A white field with a hairline shadow that stays one line high; chips that don't fit fold into a “+N” count. It opens a
+list and glides to its new height.
 
 ## Keyboard
 
@@ -75,7 +74,7 @@ selected”), and the first Backspace says which chip it marked (“Bug – pres
 
 - Don't use it for fewer than about six options – a visible choice is faster.
 - Don't put actions (“Delete project”) in the list next to values.
-- Don't hide which options are picked: keep the chips visible, or use Clean's “+N” for the overflow.
+- Don't hide which options are picked: keep the chips visible, or use the “+N” for the overflow.
 
 ## Example
 

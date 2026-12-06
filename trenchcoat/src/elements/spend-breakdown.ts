@@ -11,7 +11,7 @@ import { cardHead } from "./internal/card-head";
  * page (tc-slice-select) and fades the others in the daily view. The total sits in the header in the page's currency.
  *   · the ranked slices are one tab stop: ↑ / ↓ / Home / End move, Enter or Space picks or clears a slice
  *   · the page owns the data per period: it listens for tc-period-change and passes that period's `entries`
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-spend-breakdown currency="USD" .entries=${[{ date: "2026-11-02", cost: 412, by: { model: "large-1", team: "Audit" } }]}></tc-spend-breakdown>
  */
@@ -368,13 +368,7 @@ export class TcSpendBreakdown extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="spb"] {
-  position: relative; display: block; box-sizing: border-box; width: 100%;
-  padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray);
-  container-type: inline-size; font-family: var(--tc-font-sans); font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-secondary); text-align: left; -webkit-font-smoothing: antialiased;
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="spb"] {
+[data-ui="spb"] {
   position: relative; display: block; box-sizing: border-box; width: 100%; overflow: hidden;
   border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow);
   container-type: inline-size; font-family: var(--tc-font-sans); font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-normal);
@@ -384,12 +378,11 @@ export class TcSpendBreakdown extends TcElement {
 :where([data-ui="spb"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
 [data-ui="spb"] button:focus-visible, [data-ui="spb"] select:focus-visible, .ui-spb__slice:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 [data-ui="spb"] ul, [data-ui="spb"] p, [data-ui="spb"] figure { margin: 0; padding: 0; list-style: none; }
-:where([data-look="standard"], [data-look="standard"] *).ui-spb__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-spb__total { display: grid; justify-items: end; line-height: var(--tc-line-height-snug); }
 .ui-spb__total-num { font-size: var(--tc-font-size-lg); font-weight: var(--tc-font-weight-strong); color: var(--tc-text-primary); font-variant-numeric: tabular-nums; }
 .ui-spb__total-change { font-size: var(--tc-font-size-xs); color: var(--tc-text-muted); }
 .ui-spb__bar-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--tc-space-2) var(--tc-space-3); padding: var(--tc-space-3) var(--tc-space-4); border-bottom: var(--tc-hairline) solid var(--tc-divider); }
-:where([data-look="clean"], [data-look="clean"] *).ui-spb__bar-row { padding-top: var(--tc-space-1); }
+.ui-spb__bar-row { padding-top: var(--tc-space-1); }
 .ui-spb__controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-2); }
 .ui-spb__seg { display: inline-flex; flex-wrap: wrap; padding: var(--tc-seg-pad); border-radius: var(--tc-seg-track-radius); background: var(--tc-seg-track-bg); }
 .ui-spb__seg-btn { height: calc(var(--tc-control-h-sm) - var(--tc-seg-pad) * 2); padding: 0 var(--tc-space-2-5) !important; border-radius: calc(var(--tc-seg-track-radius) - var(--tc-seg-pad)); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-none); color: var(--tc-text-secondary); white-space: nowrap; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard); }

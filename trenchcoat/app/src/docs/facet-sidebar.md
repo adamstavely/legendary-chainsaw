@@ -34,11 +34,10 @@ the URL or a store.
 5. **Range** `.ui-fct__range` – a track with two thumbs, and From and To fields
 6. **Show more** `.ui-fct__more` – the rest of a long facet
 
-## Looks
+## Appearance
 
-Standard puts the header and Clear all on a gray tray above a white card; Clean is one white card. Picked boxes are
-filled (ink in Standard, accent in Clean) with a tick that draws itself, and a facet's badge says how many of its
-options are on. It's made for a sidebar about 280 px wide.
+One white card. Picked boxes are filled with the accent and a tick that draws itself, and a facet's badge says how
+many of its options are on. It's made for a sidebar about 280 px wide.
 
 A page can set `--tc-fct-thumb` (the range thumbs' size).
 

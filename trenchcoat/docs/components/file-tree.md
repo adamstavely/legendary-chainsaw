@@ -9,7 +9,7 @@
 A project's files – folders that fold, a filter, an icon per kind of file and a Git status, with search inside files left to the page
 
 - **Element:** `<tc-file-tree>`
-- **Size:** 9.9 KB gzip · 29.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.5 KB gzip · 27.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -53,10 +53,9 @@ view are drawn.
 6. **Status** `.ui-ftr__status` – a letter for its Git status
 7. **Actions** `.ui-ftr__actions` – buttons in the header
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row. A
-page can set `--tc-file-tree-indent`, the step for each level.
+One white card with the header as its first row. A page can set `--tc-file-tree-indent`, the step for each level.
 
 ## Usage
 
@@ -171,7 +170,6 @@ export class FileTreeExample {
 | `maxHeight` | `max-height` | `number` | `480` | Height in px at which the tree scrolls |
 | `actions` | – | `FileTreeActionItem[]` | `[]` | Buttons in the header |
 | `labels` | – | `Partial<FileTreeLabels>` | `{}` | Renames the words it uses |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -186,9 +184,9 @@ export class FileTreeExample {
 | `tc-search` | – | No | "?" and text then Enter, with `searchable` ({ query }: FileTreeSearch) |
 | `tc-action` | – | No | A header button was pressed ({ id }: FileTreeAction) |
 
-#### Design tokens it reads (47)
+#### Design tokens it reads (43)
 
-`--tc-accent-text`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-font-size`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-file-tree-indent`, `--tc-file-tree-level`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-status-danger-fg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-tone-violet-fg`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent-text`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-font-size`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-file-tree-indent`, `--tc-file-tree-level`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-status-danger-fg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-tone-violet-fg`
 
 #### Functions
 
@@ -397,7 +395,7 @@ A Git status is read as a word. `role="status"` says how many files match the fi
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -420,7 +418,7 @@ A Git status is read as a word. `role="status"` says how many files match the fi
 | light-dark() | 123 | 120 | 17.5 | 17.5 | tokens.css | Every colour token is a light / dark pair; without it no colour token resolves. |
 | color-mix() | 111 | 113 | 16.2 | 16.2 | tokens.css | Tints and washes mixed from the tokens. |
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit | Focus rings for keyboard users. |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 
 ### Progressive
 

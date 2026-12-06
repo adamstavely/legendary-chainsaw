@@ -9,7 +9,7 @@
 Where you are in a hierarchy as a trail of links: the current page last, the middle folding into "…" when it doesn't fit or passes `max`, a cancelable `tc-navigate` for routing, and Copy path
 
 - **Element:** `<tc-breadcrumbs>`
-- **Size:** 8.0 KB gzip · 23.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.7 KB gzip · 22.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -59,11 +59,10 @@ button that copies the trail as text.
 7. **Menu** `.ui-crumb__menu` – the folded steps as a list of links
 8. **Copy path** `.ui-crumb__copy` – copies the trail as text
 
-## Looks
+## Appearance
 
-Standard is secondary text with chevrons and a little room between steps. Clean is a size smaller, muted and
-tighter, with the current page in medium weight. Neither is a card. `--tc-crumb-label-max` on `tc-breadcrumbs` sets
-how long a label grows before it's cut (it shows in full on hover).
+Small, muted and tight text, with the current page in medium weight. It isn't a card. `--tc-crumb-label-max` on
+`tc-breadcrumbs` sets how long a label grows before it's cut (it shows in full on hover).
 
 ## Usage
 
@@ -188,7 +187,6 @@ export class BreadcrumbsExample {
 | `copyPath` | `copy-path` | `boolean` | `false` | Adds a button that copies the trail as text |
 | `pathSeparator` | `path-separator` | `string` | `" / "` | What the copied trail is joined with |
 | `label` | `label` | `string` | `"Breadcrumb"` | The navigation landmark's name |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -201,14 +199,14 @@ export class BreadcrumbsExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-crumb-label-max` | `220px` | both |
-| `--tc-crumb-gap` | `var(--tc-space-0-5)` | standard, clean |
+| Custom property | Value |
+| --- | --- |
+| `--tc-crumb-label-max` | `220px` |
+| `--tc-crumb-gap` | `var(--tc-space-0-5)` |
 
-#### Design tokens it reads (32)
+#### Design tokens it reads (31)
 
-`--tc-duration-fast`, `--tc-duration-moderate`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-focus-ring`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-icon-muted`, `--tc-line-height-tight`, `--tc-menu-bg`, `--tc-menu-item-font-size`, `--tc-menu-item-h`, `--tc-menu-item-hover`, `--tc-menu-item-px`, `--tc-menu-item-radius`, `--tc-menu-padding`, `--tc-menu-radius`, `--tc-menu-shadow`, `--tc-radius-sm`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-z-dropdown`
+`--tc-duration-fast`, `--tc-duration-moderate`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-focus-ring`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-icon-muted`, `--tc-line-height-tight`, `--tc-menu-bg`, `--tc-menu-item-font-size`, `--tc-menu-item-h`, `--tc-menu-item-hover`, `--tc-menu-item-px`, `--tc-menu-item-radius`, `--tc-menu-padding`, `--tc-menu-radius`, `--tc-menu-shadow`, `--tc-radius-sm`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-primary`, `--tc-z-dropdown`
 
 #### Functions
 
@@ -303,7 +301,7 @@ page is `aria-current="page"`. Separators are hidden. “…” is named “Show
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

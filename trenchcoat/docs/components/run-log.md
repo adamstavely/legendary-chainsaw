@@ -9,7 +9,7 @@
 Every agent run on one line – status as a mark and a word, agent, trigger, when, duration, steps, tokens, cost and user; status, agent and trigger chips, search and a time range, failed runs that open to their error, and in live mode new runs held behind "Show 3 new runs" instead of shifting the list
 
 - **Element:** `<tc-run-log>`
-- **Size:** 10.6 KB gzip · 34.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.2 KB gzip · 32.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -59,13 +59,13 @@ rows the reader is looking at – until they're let in.
 7. **Footer** `.ui-runl__foot` – how many runs show, how many failed and what they cost
 8. **Empty** `.ui-runl__empty` – "No runs yet", or "No runs match" with Clear filters `.ui-runl__clear`
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row. Each status has a mark and a word as well as a colour: a check for Succeeded, a cross for Failed, a dot for
-Running and Queued, a slash for Cancelled. Failed runs have a chevron that turns when their error is open, and the error
-sits on a red-tinted row in a monospace face. A page can set `--tc-runl-cols` and `--tc-runl-cols-narrow`, the column
-widths, and `--tc-runl-icon`. When the card is narrower than 560 px only status, agent, started and cost show.
+One white card with the header as its first row. Each status has a mark and a word as well as a colour: a check for
+Succeeded, a cross for Failed, a dot for Running and Queued, a slash for Cancelled. Failed runs have a chevron that
+turns when their error is open, and the error sits on a red-tinted row in a monospace face. A page can set
+`--tc-runl-cols` and `--tc-runl-cols-narrow`, the column widths, and `--tc-runl-icon`. When the card is narrower than
+560 px only status, agent, started and cost show.
 
 ## Usage
 
@@ -184,7 +184,6 @@ export class RunLogExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | Locale for dates, numbers and amounts |
 | `maxHeight` | `max-height` | `number` | `420` | Height in px at which the list scrolls |
 | `labels` | – | `Partial<RunLogLabels>` | `{}` | Renames the words it uses |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -202,15 +201,15 @@ export class RunLogExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-runl-cols` | `7.5rem minmax(6rem, 1.4fr) minmax(5rem, 1fr) 6.5rem 4.5rem 3.5rem 4rem 4.5rem minmax(4rem, 1fr)` | both |
-| `--tc-runl-cols-narrow` | `6.5rem minmax(0, 1fr) 5.5rem 4.5rem` | both |
-| `--tc-runl-icon` | `14px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-runl-cols` | `7.5rem minmax(6rem, 1.4fr) minmax(5rem, 1fr) 6.5rem 4.5rem 3.5rem 4rem 4.5rem minmax(4rem, 1fr)` |
+| `--tc-runl-cols-narrow` | `6.5rem minmax(0, 1fr) 5.5rem 4.5rem` |
+| `--tc-runl-icon` | `14px` |
 
-#### Design tokens it reads (47)
+#### Design tokens it reads (43)
 
-`--tc-accent-subtle`, `--tc-accent-text`, `--tc-border-control`, `--tc-border-default`, `--tc-border-selected`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-fill-selected`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-pill-radius`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-6`, `--tc-space-8`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-info-fg`, `--tc-status-success-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent-subtle`, `--tc-accent-text`, `--tc-border-control`, `--tc-border-default`, `--tc-border-selected`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-fill-selected`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-pill-radius`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-6`, `--tc-space-8`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-info-fg`, `--tc-status-success-fg`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`
 
 #### Functions
 
@@ -426,7 +425,7 @@ moves focus to the newest run.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -451,7 +450,7 @@ moves focus to the newest run.
 | Container size queries | 105 | 110 | 16 | 16 | itself | Components adapt to the width they're given, not the window's. |
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit | Focus rings for keyboard users. |
 | :has() | 105 | 121 | 15.4 | 15.4 | itself | Layout and state that depend on what's inside a part (an icon present, a focused field). |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | Intl.RelativeTimeFormat | 71 (Edge 79) | 65 | 14 | 14 | itself | – |
 
 ### Progressive

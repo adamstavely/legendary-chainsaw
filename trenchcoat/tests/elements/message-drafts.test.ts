@@ -1,6 +1,6 @@
 /*
  * <tc-message-drafts> in real browsers: the SMS length, the tabs, editing, Copy, Send and the receipt, the sms: link,
- * controlled use, the React wrapper and axe in both looks and both themes.
+ * controlled use, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -20,7 +20,7 @@ const VARIANTS: MessageVariant[] = [
   { id: "brief", tone: "Brief", text: "Review moved to Thu 2pm." },
   { id: "formal", tone: "Formal", text: "Hello Sam, the review is now on Thursday at 14:00." },
 ];
-const make = (look = "standard", variants = VARIANTS) =>
+const make = (look = "clean", variants = VARIANTS) =>
   fixture<TcMessageDrafts>(html`<tc-message-drafts look=${look} recipient="Sam Okafor" to="+1 555 0142" .variants=${variants}></tc-message-drafts>`);
 const text = (el: Element | null | undefined) => (el?.textContent ?? "").replace(/\s+/g, " ").trim();
 const tabs = (el: Element) => [...el.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
@@ -55,22 +55,20 @@ describe("SMS length", () => {
 });
 
 describe("tc-message-drafts", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the recipient, a tab per variant, the draft and its length`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("mdr");
-      expect(el.dataset.look).toBe(look);
-      expect(text(el.querySelector(".tc-head__sub, .tc-head__subtitle") ?? el.querySelector(".tc-head"))).toContain("To Sam Okafor · +1 555 0142");
-      expect(tabs(el).map((t) => text(t))).toEqual(["Friendly", "Brief", "Formal"]);
-      expect(tabs(el).map((t) => t.tabIndex)).toEqual([0, -1, -1]);
-      expect(tabs(el)[0].getAttribute("aria-selected")).toBe("true");
-      expect(el.querySelector('[role="tabpanel"]')!.getAttribute("aria-labelledby")).toBe(tabs(el)[0].id);
-      expect(area(el).value).toBe(VARIANTS[0].text);
-      expect(text(el.querySelector(".ui-mdr__meta"))).toBe("50 characters · 1 message");
-      expect(area(el).getAttribute("aria-describedby")).toBe(el.querySelector(".ui-mdr__meta")!.id);
-      expect(text(el.querySelector(`label[for="${area(el).id}"]`))).toBe("Friendly message");
-    });
-  }
+  test(`the recipient, a tab per variant, the draft and its length`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("mdr");
+    expect(el.dataset.look).toBe("clean");
+    expect(text(el.querySelector(".tc-head__sub, .tc-head__subtitle") ?? el.querySelector(".tc-head"))).toContain("To Sam Okafor · +1 555 0142");
+    expect(tabs(el).map((t) => text(t))).toEqual(["Friendly", "Brief", "Formal"]);
+    expect(tabs(el).map((t) => t.tabIndex)).toEqual([0, -1, -1]);
+    expect(tabs(el)[0].getAttribute("aria-selected")).toBe("true");
+    expect(el.querySelector('[role="tabpanel"]')!.getAttribute("aria-labelledby")).toBe(tabs(el)[0].id);
+    expect(area(el).value).toBe(VARIANTS[0].text);
+    expect(text(el.querySelector(".ui-mdr__meta"))).toBe("50 characters · 1 message");
+    expect(area(el).getAttribute("aria-describedby")).toBe(el.querySelector(".ui-mdr__meta")!.id);
+    expect(text(el.querySelector(`label[for="${area(el).id}"]`))).toBe("Friendly message");
+  });
 
   test("the tabs: click and arrow keys pick a variant; cancelable", async () => {
     const el = await make();
@@ -162,12 +160,12 @@ describe("tc-message-drafts", () => {
     el.openLink = true;
     await settle();
     expect(el.querySelector("a.ui-mdr__btn")!.getAttribute("href")).toBe(smsHref("+1 555 0142", VARIANTS[0].text));
-    const one = await make("standard", [VARIANTS[0]]);
+    const one = await make("clean", [VARIANTS[0]]);
     expect(one.querySelector('[role="tablist"]')).toBeNull();
     expect(one.querySelector(".ui-mdr__panel")!.getAttribute("role")).toBe("group");
-    const many = await make("standard", [...VARIANTS, { id: "d", tone: "Warm", text: "d" }, { id: "e", tone: "Extra", text: "e" }]);
+    const many = await make("clean", [...VARIANTS, { id: "d", tone: "Warm", text: "d" }, { id: "e", tone: "Extra", text: "e" }]);
     expect(tabs(many)).toHaveLength(4);
-    const none = await make("standard", []);
+    const none = await make("clean", []);
     expect(text(none.querySelector(".ui-mdr__none"))).toBe("Write a message to send.");
   });
 

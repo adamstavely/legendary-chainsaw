@@ -9,7 +9,7 @@
 Email addresses, phone numbers, links and @handles in text, found and marked – hover, focus or right-click one for its domain, country or site (with an http warning), Copy, Write email / Call / Open, and what your directory knows about it
 
 - **Element:** `<tc-entity-details>`
-- **Size:** 16.0 KB gzip · 46.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 15.6 KB gzip · 44.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -62,10 +62,9 @@ address stay plain text.
 6. **What the app knows** `.ui-ent__more` – a name, a sentence, more fields and links; or loading, an error with
 7. **Actions** `.ui-ent__actions` – Copy, and Write email, Call or Open
 
-## Looks
+## Appearance
 
-Standard tints each mark with a soft accent fill and a solid underline, and gives the kind a tinted icon. Clean marks
-with a dotted underline only and frames the icon with a hairline. The card is the shared floating surface in both.
+Marks use a dotted underline only and the icon is framed with a hairline. The card is the shared floating surface.
 
 ## Usage
 
@@ -189,7 +188,6 @@ export class EntityDetailsExample {
 | `notFoundText` | `not-found-text` | `string` | `"Nothing more known."` | What the card says when the app knows nothing more |
 | `errorText` | `error-text` | `string` | `"Couldn't load the details."` | What the card says when the lookup failed |
 | `entities` | – | `EntityMatch[]` | – | The addresses, numbers, links and handles found in `text`, in order |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -208,9 +206,9 @@ export class EntityDetailsExample {
 | `openCard(index: unknown)` | `void` | Opens the card for the entity at `index` in `entities`, pinned open; focus stays where it is |
 | `closeCard()` | `void` | Closes the open card, if any |
 
-#### Design tokens it reads (40)
+#### Design tokens it reads (39)
 
-`--tc-accent-highlight`, `--tc-accent-subtle`, `--tc-accent-text`, `--tc-border-default`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-shimmer`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-strong`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-relaxed`, `--tc-line-height-snug`, `--tc-radius-2xs`, `--tc-radius-full`, `--tc-radius-md`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-status-danger-fg`, `--tc-status-success-fg`, `--tc-status-warning-fg`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`
+`--tc-accent-subtle`, `--tc-accent-text`, `--tc-border-default`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-shimmer`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-strong`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-relaxed`, `--tc-line-height-snug`, `--tc-radius-2xs`, `--tc-radius-full`, `--tc-radius-md`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-status-danger-fg`, `--tc-status-success-fg`, `--tc-status-warning-fg`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`
 
 #### Functions
 
@@ -317,7 +315,7 @@ known.", "Couldn't load the details." and "Copied …".
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

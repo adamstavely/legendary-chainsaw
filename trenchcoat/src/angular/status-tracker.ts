@@ -59,7 +59,6 @@ export class StatusTracker {
   @Input() set locale(v: TcStatusTracker["locale"]) {
     this.#el.locale = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcStatusTracker["look"]) {
     this.#el.look = v;
   }

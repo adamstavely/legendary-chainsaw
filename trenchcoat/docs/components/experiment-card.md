@@ -9,7 +9,7 @@
 An A/B test in two lines that quietly unfolds on hover – variants linked to a tiny chart, a metric switch with rolling numbers, and a winner you pick with a click
 
 - **Element:** `<tc-experiment-card>`
-- **Size:** 12.4 KB gzip · 50.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.1 KB gzip · 37.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -57,12 +57,10 @@ picks it as the winner, and an action – “Ship One-page checkout” – appea
 5. **Variant** `.ui-xc__row` – key, name, value, lift against the control and a bar; press to pick it
 6. **Tray** `.ui-xc__foot` – what's under the pointer or picked, and the action
 
-## Looks
+## Appearance
 
-Standard sets the white card on a gray tray, the metric switch as a segmented control with a sliding thumb and the
-line and action on the tray below. Clean is one white card with hairline shadows: the metrics become separate
-outlined options, the tray its last row, and icons a size up with thinner lines. Both roll the numbers and link
-columns to rows the same way.
+One white card with hairline shadows: the metrics are separate outlined options, the line and action are its last row,
+and icons are a size up with thinner lines. The numbers and link columns roll to rows.
 
 ## Usage
 
@@ -195,11 +193,10 @@ export class ExperimentCardExample {
 | `winner` | `winner` | `string \| null` | `null` | The id of the variant picked as the winner, or null |
 | `status` | – | `ExperimentStatus \| undefined` | `undefined` | The tag under the title, e.g. { label: "Running", tone: "green" } |
 | `note` | `note` | `string` | `""` | Short text next to the status, e.g. "Day 9 of 14" |
-| `action` | – | `ExperimentAction \| undefined` | `undefined` | The button that appears on the tray once a winner is picked |
-| `hint` | `hint` | `string \| Element \| undefined` | `undefined` | Replaces the line on the tray while nothing is hovered or picked: text, or an element (cloned) |
+| `action` | – | `ExperimentAction \| undefined` | `undefined` | The button that appears in the card's last row once a winner is picked |
+| `hint` | `hint` | `string \| Element \| undefined` | `undefined` | Replaces the line in the card's last row while nothing is hovered or picked: text, or an element (cloned) |
 | `trigger` | `trigger` | `"hover" \| "click"` | `"hover"` | "hover" opens under the pointer (taps and the keyboard still toggle), "click" only on click |
-| `open` | `open` | `boolean` | `false` | Whether the card is unfolded, showing the metric switch, the variants and the tray |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
+| `open` | `open` | `boolean` | `false` | Whether the card is unfolded, showing the metric switch, the variants and the last row |
 
 #### Events
 
@@ -213,17 +210,17 @@ export class ExperimentCardExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-experiment-card-series-control` | `light-dark(rgba(0, 0, 0, 0.22), rgba(255, 255, 255, 0.3))` | standard, clean |
-| `--tc-experiment-card-series-1` | `light-dark(rgba(0, 96, 226, 0.765), #4d8dff)` | standard, clean |
-| `--tc-experiment-card-series-2` | `light-dark(#5b5bd6, #8585f0)` | standard, clean |
-| `--tc-experiment-card-series-3` | `#e8a20c` | standard, clean |
-| `--tc-experiment-card-series-4` | `#1a9a52` | standard, clean |
+| Custom property | Value |
+| --- | --- |
+| `--tc-experiment-card-series-control` | `light-dark(rgba(0, 0, 0, 0.22), rgba(255, 255, 255, 0.3))` |
+| `--tc-experiment-card-series-1` | `light-dark(rgba(0, 96, 226, 0.765), #4d8dff)` |
+| `--tc-experiment-card-series-2` | `light-dark(#5b5bd6, #8585f0)` |
+| `--tc-experiment-card-series-3` | `#e8a20c` |
+| `--tc-experiment-card-series-4` | `#1a9a52` |
 
-#### Design tokens it reads (104)
+#### Design tokens it reads (91)
 
-`--tc-action-primary-bg`, `--tc-action-primary-bg-active`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-border-default`, `--tc-border-selected`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-md`, `--tc-control-px-sm`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-moderate`, `--tc-duration-quick`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-duration-slowest`, `--tc-ease-decelerate`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-experiment-card-color`, `--tc-experiment-card-size`, `--tc-experiment-card-tag-bg`, `--tc-experiment-card-tag-fg`, `--tc-fill-default`, `--tc-fill-selected`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-meter-h`, `--tc-meter-radius`, `--tc-meter-track`, `--tc-pill-font-size`, `--tc-pill-font-size-lg`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-h-lg`, `--tc-pill-px`, `--tc-pill-px-lg`, `--tc-pill-radius`, `--tc-radius-2xs`, `--tc-radius-badge`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-seg-pad`, `--tc-seg-thumb-bg`, `--tc-seg-thumb-shadow`, `--tc-seg-track-bg`, `--tc-seg-track-radius`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-info-bg`, `--tc-status-info-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-subtitle-color`, `--tc-subtitle-font-size`, `--tc-subtitle-line-height`, `--tc-surface-raised`, `--tc-surface-sunken`, `--tc-text-muted`, `--tc-text-on-inverse`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-title-color`, `--tc-title-font-size`, `--tc-title-font-weight`, `--tc-title-line-height`, `--tc-title-tracking`, `--tc-tone-violet-bg`, `--tc-tone-violet-fg`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-action-primary-bg`, `--tc-action-primary-bg-active`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-border-default`, `--tc-border-selected`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-px-md`, `--tc-control-radius-md`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-moderate`, `--tc-duration-quick`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-duration-slowest`, `--tc-ease-decelerate`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-experiment-card-color`, `--tc-experiment-card-size`, `--tc-experiment-card-tag-bg`, `--tc-experiment-card-tag-fg`, `--tc-fill-default`, `--tc-fill-selected`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-meter-h`, `--tc-meter-radius`, `--tc-meter-track`, `--tc-pill-font-size`, `--tc-pill-font-size-lg`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-h-lg`, `--tc-pill-px`, `--tc-pill-px-lg`, `--tc-pill-radius`, `--tc-radius-2xs`, `--tc-radius-badge`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-info-bg`, `--tc-status-info-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-subtitle-color`, `--tc-subtitle-font-size`, `--tc-subtitle-line-height`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-on-inverse`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-title-color`, `--tc-title-font-size`, `--tc-title-font-weight`, `--tc-title-line-height`, `--tc-title-tracking`, `--tc-tone-violet-bg`, `--tc-tone-violet-fg`
 
 ## Frameworks
 
@@ -392,8 +389,8 @@ No slots: everything it shows comes from its properties.
 | `onWinnerChange` | `(id: string \| null) => void` | Called with the id of the variant picked as the winner, or null when the pick is cleared |
 | `status` | `{ label: string; tone?: ExperimentTone }` | The tag under the title, e.g. { label: "Running", tone: "green" } |
 | `note` | `string` | Short text next to the status, e.g. "Day 9 of 14" |
-| `action` | `{ label: string \| ((variant: ExperimentVariant) => string); onClick: (variant: ExperimentVariant) => void \| Promise<unknown> }` | The button that appears on the tray (Clean: in the last row) once a winner is picked. `label` gets the picked variant. `onClick` may return a promise: the button waits while it runs, and a rejection says so on the tray and lets you try again |
-| `hint` | `React.ReactNode` | Replaces the line on the tray (Clean: in the last row) while nothing is hovered or picked |
+| `action` | `{ label: string \| ((variant: ExperimentVariant) => string); onClick: (variant: ExperimentVariant) => void \| Promise<unknown> }` | The button that appears in the card's last row once a winner is picked. `label` gets the picked variant. `onClick` may return a promise: the button waits while it runs, and a rejection says so in the last row and lets you try again |
+| `hint` | `React.ReactNode` | Replaces the line in the card's last row while nothing is hovered or picked |
 | `trigger` | `"hover" \| "click"` | "hover" opens under the pointer (taps and the keyboard still toggle), "click" only on click |
 | `open` | `boolean` | Controlled open state |
 | `defaultOpen` | `boolean` | Whether the card starts unfolded when `open` isn't controlled |
@@ -426,7 +423,7 @@ try again” when the action's promise rejects; while it runs the action button 
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -498,7 +495,7 @@ try again” when the action's promise rejects; while it runs the action button 
 
 1,000 items of variants: 106 ms. It renders every item, so a first render passes 50 ms (a long task) at about 470 items – page or filter longer lists.
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (clean), 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

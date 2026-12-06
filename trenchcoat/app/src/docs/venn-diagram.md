@@ -37,12 +37,12 @@ chart scrolls into view and glide when the data changes.
 6. **Note** `.ui-vnn__note` – under the drawing when more than three sets were given
 7. **Tooltip** `.tc-chart__tip` – the region, its count and its share of everyone
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row; `bare` drops both. Circles take `--tc-plot-ink-1` to `-3` at `--tc-vnn-fill-opacity`; the active region is lit in
-`--tc-plot-accent` at `--tc-vnn-active-opacity`. Counts never sit on a fill directly – each is on a chip of
-`--tc-plot-bg`. `still` (or the system's reduced-motion setting) draws everything at once.
+One white card, with the header as its first row. `bare` drops the card. Circles take `--tc-plot-ink-1` to `-3` at
+`--tc-vnn-fill-opacity`; the active region is lit in `--tc-plot-accent` at `--tc-vnn-active-opacity`. Counts never sit
+on a fill directly – each is on a chip of `--tc-plot-bg`. `still` (or the system's reduced-motion setting) draws
+everything at once.
 
 ## Keyboard
 

@@ -9,7 +9,7 @@
 One agent's profile – status, model, tools, owner, live and draft versions, two weeks of runs as a daily chart that switches to a table, success rate, median run and cost, recent failures with their errors, and Edit, Run test and Pause
 
 - **Element:** `<tc-agent-summary>`
-- **Size:** 8.6 KB gzip · 28.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.2 KB gzip · 26.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -51,9 +51,10 @@ One agent's profile on a card: its status, model, tools, owner, and which versio
 5. **Failures** `.ui-agsm__failure-list` – each `.ui-agsm__failure` with its `.ui-agsm__error`
 6. **Actions** `.ui-agsm__actions` – Edit, Run test, and Pause or Resume
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row. A page can set `--tc-agsm-chart-h`, the chart's height, and `--tc-agsm-mark`, the status mark's size.
+One white card with the header as its first row. A page can set `--tc-agsm-chart-h`, the chart's height, and
+`--tc-agsm-mark`, the status mark's size.
 
 ## Usage
 
@@ -184,7 +185,6 @@ export class AgentSummaryExample {
 | `actions` | `actions` | `boolean` | `true` | Offer Edit, Run test and Pause / Resume; set actions="false" to only show |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale for dates, numbers and money |
 | `labels` | – | `Partial<AgentSummaryLabels>` | `{}` | Rename any of the words |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -197,14 +197,14 @@ export class AgentSummaryExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-agsm-chart-h` | `var(--tc-space-16)` | both |
-| `--tc-agsm-mark` | `var(--tc-space-2)` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-agsm-chart-h` | `var(--tc-space-16)` |
+| `--tc-agsm-mark` | `var(--tc-space-2)` |
 
-#### Design tokens it reads (42)
+#### Design tokens it reads (38)
 
-`--tc-action-secondary-shadow`, `--tc-border-selected`, `--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-radius-md`, `--tc-fill-default`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-line-height-normal`, `--tc-meter-fill`, `--tc-radius-2xs`, `--tc-radius-badge`, `--tc-radius-full`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-16`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-success-solid`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-status-warning-solid`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-action-secondary-shadow`, `--tc-border-selected`, `--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-radius-md`, `--tc-fill-default`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-line-height-normal`, `--tc-meter-fill`, `--tc-radius-2xs`, `--tc-radius-badge`, `--tc-radius-full`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-16`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-success-solid`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-status-warning-solid`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`
 
 #### Functions
 
@@ -294,7 +294,7 @@ The chart is drawn for the eye and hidden from screen readers; its caption says 
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

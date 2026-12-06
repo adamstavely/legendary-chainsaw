@@ -34,22 +34,20 @@ describe("tc-change-summary", () => {
     expect(el.getAttribute("aria-label")).toBe("Weekly metrics");
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the tone is said in words, not only by colour`, async () => {
-      const el = await fixture<TcChangeSummary>(html`<tc-change-summary look=${look} .changes=${changes}></tc-change-summary>`);
-      const dds = [...el.querySelectorAll("dd")].map((d) => d.textContent!.replace(/\s+/g, " ").trim());
-      expect(dds).toEqual(["Good change: Up 6.1% to 18.2K", "Bad change: Up 0.4 points", "No change"]);
-      // Bad is outlined as well as red (WCAG 1.4.1)
-      const bad = el.querySelector<HTMLElement>('.ui-cs__trend[data-tone="bad"]')!;
-      expect(getComputedStyle(bad).boxShadow).toMatch(/inset/);
-    });
+  test(`the tone is said in words, not only by colour`, async () => {
+    const el = await fixture<TcChangeSummary>(html`<tc-change-summary look=clean .changes=${changes}></tc-change-summary>`);
+    const dds = [...el.querySelectorAll("dd")].map((d) => d.textContent!.replace(/\s+/g, " ").trim());
+    expect(dds).toEqual(["Good change: Up 6.1% to 18.2K", "Bad change: Up 0.4 points", "No change"]);
+    // Bad is outlined as well as red (WCAG 1.4.1)
+    const bad = el.querySelector<HTMLElement>('.ui-cs__trend[data-tone="bad"]')!;
+    expect(getComputedStyle(bad).boxShadow).toMatch(/inset/);
+  });
 
-    test(`${look}: text that may be cut off keeps its full value in a title`, async () => {
-      const el = await fixture<TcChangeSummary>(html`<tc-change-summary look=${look} .changes=${changes}></tc-change-summary>`);
-      expect(el.querySelector(".ui-cs__label")!.getAttribute("title")).toBe("Active users");
-      expect(el.querySelector(".ui-cs__text")!.getAttribute("title")).toBe("Up 6.1% to 18.2K");
-    });
-  }
+  test(`text that may be cut off keeps its full value in a title`, async () => {
+    const el = await fixture<TcChangeSummary>(html`<tc-change-summary look=clean .changes=${changes}></tc-change-summary>`);
+    expect(el.querySelector(".ui-cs__label")!.getAttribute("title")).toBe("Active users");
+    expect(el.querySelector(".ui-cs__text")!.getAttribute("title")).toBe("Up 6.1% to 18.2K");
+  });
 
   test("a custom icon is cloned in place of the default", async () => {
     const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");

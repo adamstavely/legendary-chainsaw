@@ -1,7 +1,7 @@
 /*
  * <tc-money-flow> in real browsers: entities in columns worked out from the transfers, bands sized by amount with
  * labels and flags, lighting an entity's or a transfer's flows with a readout, selection by click and keyboard, the
- * transfers list and the table, re-layout on resize, controlled use, the React wrapper and axe in both looks and
+ * transfers list and the table, re-layout on resize, controlled use, the React wrapper and axe and
  * both themes.
  */
 import { html } from "lit";
@@ -44,35 +44,33 @@ const readout = (el: Element) => el.querySelector(".ui-mfl__readout")!.textConte
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
 const euro = (n: number) => new Intl.NumberFormat(undefined, { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(n);
 const day = (ms: number) => new Intl.DateTimeFormat(undefined, { day: "numeric", month: "short" }).format(ms);
-const make = (look: "standard" | "clean" = "standard", width = 760) =>
+const make = (look: "clean" = "clean", width = 760) =>
   fixture<HTMLDivElement>(html`<div style=${`width: ${width}px`}><tc-money-flow look=${look} description="Last 90 days." .nodes=${NODES} .transfers=${TRANSFERS}></tc-money-flow></div>`).then(
     (w) => w.querySelector("tc-money-flow")!,
   );
 const left = (el: Element, id: string) => node(el, id).getBoundingClientRect().left;
 
 describe("tc-money-flow", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: entities as cards with their kind, bands and labels for each valid transfer, the total in the header`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("mfl");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelectorAll(".ui-mfl__node")).toHaveLength(6);
-      expect(node(el, "op").querySelector(".ui-mfl__node-kind")!.textContent!.trim()).toBe("Company · France");
-      expect(node(el, "hold").querySelector(".ui-mfl__node-kind")!.textContent!.trim()).toBe("Shell entity");
-      // Transfers to unknown entities or to themselves are left out
-      expect([...el.querySelectorAll("[data-band]")].map((b) => b.getAttribute("data-band"))).toEqual(["t1", "t2", "t3", "t4", "t5"]);
-      expect(el.querySelector('[data-label="t2"]')!.textContent).toContain("Layering");
-      expect(band(el, "t2").hasAttribute("data-flag")).toBe(true);
-      // Width follows the amount
-      const w = (id: string) => parseFloat(band(el, id).querySelector<SVGPathElement>(".ui-mfl__band-line")!.style.strokeWidth);
-      expect(w("t2")).toBeGreaterThan(w("t4"));
-      expect(w("t4")).toBeGreaterThan(w("t3"));
-      expect([...el.querySelector(".ui-mfl__total")!.children].map((c) => c.textContent).join(" ")).toBe(`5 transfers ${euro(58000 + 240000 + 9500 + 180000 + 55000)}`);
-      // One tab stop for the entities, one for the transfers
-      expect(el.querySelectorAll('.ui-mfl__nodes button[tabindex="0"]')).toHaveLength(1);
-      expect(el.querySelectorAll('.ui-mfl__transfers button[tabindex="0"]')).toHaveLength(1);
-    });
-  }
+  test(`entities as cards with their kind, bands and labels for each valid transfer, the total in the header`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("mfl");
+    expect(el.dataset.look).toBe("clean");
+    expect(el.querySelectorAll(".ui-mfl__node")).toHaveLength(6);
+    expect(node(el, "op").querySelector(".ui-mfl__node-kind")!.textContent!.trim()).toBe("Company · France");
+    expect(node(el, "hold").querySelector(".ui-mfl__node-kind")!.textContent!.trim()).toBe("Shell entity");
+    // Transfers to unknown entities or to themselves are left out
+    expect([...el.querySelectorAll("[data-band]")].map((b) => b.getAttribute("data-band"))).toEqual(["t1", "t2", "t3", "t4", "t5"]);
+    expect(el.querySelector('[data-label="t2"]')!.textContent).toContain("Layering");
+    expect(band(el, "t2").hasAttribute("data-flag")).toBe(true);
+    // Width follows the amount
+    const w = (id: string) => parseFloat(band(el, id).querySelector<SVGPathElement>(".ui-mfl__band-line")!.style.strokeWidth);
+    expect(w("t2")).toBeGreaterThan(w("t4"));
+    expect(w("t4")).toBeGreaterThan(w("t3"));
+    expect([...el.querySelector(".ui-mfl__total")!.children].map((c) => c.textContent).join(" ")).toBe(`5 transfers ${euro(58000 + 240000 + 9500 + 180000 + 55000)}`);
+    // One tab stop for the entities, one for the transfers
+    expect(el.querySelectorAll('.ui-mfl__nodes button[tabindex="0"]')).toHaveLength(1);
+    expect(el.querySelectorAll('.ui-mfl__transfers button[tabindex="0"]')).toHaveLength(1);
+  });
 
   test("columns: payers to the left of who they paid; a given column wins", async () => {
     const el = await make();
@@ -191,7 +189,7 @@ describe("tc-money-flow", () => {
   });
 
   test("re-lays out when its width changes; too narrow for its columns, it keeps its size and scrolls", async () => {
-    const el = await make("standard", 1400);
+    const el = await make("clean", 1400);
     await expect.poll(() => left(el, "bank") - left(el, "dir")).toBeGreaterThan(900);
     const before = left(el, "bank") - left(el, "dir");
     el.parentElement!.style.width = "1100px";
@@ -209,7 +207,7 @@ describe("tc-money-flow", () => {
   });
 
   test("keeps following its width after it's moved to another place in the page", async () => {
-    const el = await make("standard", 1400);
+    const el = await make("clean", 1400);
     await expect.poll(() => left(el, "bank") - left(el, "dir")).toBeGreaterThan(900);
     const before = left(el, "bank") - left(el, "dir");
     const other = document.createElement("div");

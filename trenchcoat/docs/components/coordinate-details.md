@@ -9,7 +9,7 @@
 Coordinates in text, checked and marked – hover, focus or right-click one for the place, decimal and DMS with Copy, mapping links and a map that loads only on request
 
 - **Element:** `<tc-coordinate-details>`
-- **Size:** 20.2 KB gzip · 66.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 19.7 KB gzip · 63.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -62,11 +62,10 @@ marks). Pairs out of range, prices, scores, version numbers and numbers inside w
 6. **Open in** `.ui-crd__links` – mapping tools, each opening in a new tab
 7. **Map** `.ui-crd__map` – Show map and where it loads from, then the embedded map
 
-## Looks
+## Appearance
 
-Standard tints each position with a soft accent fill and a solid underline, and gives the place a tinted pin (or a
-raised picture). Clean marks the position with a dotted underline only and frames the pin with a hairline. The card
-is the shared floating surface in both looks. Override `--tc-crd-map-h` on the element to change the map's height.
+The position is marked with a dotted underline only and the pin is framed with a hairline. The card is the shared
+floating surface. Override `--tc-crd-map-h` on the element to change the map's height.
 
 ## Usage
 
@@ -193,7 +192,6 @@ export class CoordinateDetailsExample {
 | `notFoundText` | `not-found-text` | `string` | `"No details for this place"` | What the card says when there are no details for a place |
 | `errorText` | `error-text` | `string` | `"Couldn't load the details."` | What the card says when the lookup failed |
 | `coordinates` | – | `CoordinateMatch[]` | – | The coordinates found in `text`, in order |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -216,13 +214,13 @@ export class CoordinateDetailsExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-crd-map-h` | `160px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-crd-map-h` | `160px` |
 
-#### Design tokens it reads (41)
+#### Design tokens it reads (39)
 
-`--tc-accent-highlight`, `--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-border-default`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-shimmer`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-strong`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-relaxed`, `--tc-line-height-snug`, `--tc-radius-2xs`, `--tc-radius-md`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-status-danger-fg`, `--tc-status-success-fg`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`
+`--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-border-default`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-shimmer`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-strong`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-relaxed`, `--tc-line-height-snug`, `--tc-radius-2xs`, `--tc-radius-md`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-status-danger-fg`, `--tc-status-success-fg`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`
 
 #### Functions
 
@@ -330,7 +328,7 @@ are "Copy decimal" and "Copy DMS"; each link says it opens in a new tab. A polit
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -358,7 +356,7 @@ are "Copy decimal" and "Copy DMS"; each link says it opens in a new tab. A polit
 | :has() | 105 | 121 | 15.4 | 15.4 | itself | Layout and state that depend on what's inside a part (an icon present, a focused field). |
 | aspect-ratio | 88 | 89 | 15 | 15 | itself | – |
 | inset | 87 | 66 | 14.1 | 14.1 | itself, internal/popover | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, geo-location, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | Async Clipboard (writeText) | 66 (Edge 79) | 63 | 13.1 | 13.4 | internal/util | Copy buttons. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | internal/popover | – |
 

@@ -1,7 +1,7 @@
 /*
- * tc-unread-divider: the separator and its name in both looks, the count and renamed words, bringing itself into view
+ * tc-unread-divider: the separator and its name, the count and renamed words, bringing itself into view
  * on arrival, the pill at the right edge while it's out of view, Jump and Mark as read with their events, tc-seen once,
- * the arrival announcement, the React wrapper and axe in both looks and both themes.
+ * the arrival announcement, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -38,26 +38,24 @@ const rule = (el: Element) => el.querySelector<HTMLElement>(".ui-unr__rule")!;
 const pill = () => document.querySelector<HTMLElement>(".ui-unr__pill");
 
 describe("tc-unread-divider", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: a separator named "New messages below", the word on the line, waves either side`, async () => {
-      const el = await fixture<TcUnreadDivider>(html`<tc-unread-divider look=${look}></tc-unread-divider>`);
-      await settle();
-      expect(el.dataset.ui).toBe("unr");
-      expect(el.dataset.look).toBe(look);
-      const r = rule(el);
-      expect(r.getAttribute("role")).toBe("separator");
-      const name = document.getElementById(r.getAttribute("aria-labelledby")!)!.textContent!.replace(/\s+/g, " ").trim();
-      expect(name).toBe("New messages below");
-      const word = el.querySelector(".ui-unr__word")!;
-      expect([...word.childNodes].filter((n) => n.nodeType === Node.TEXT_NODE).map((n) => n.textContent).join("").trim()).toBe("New");
-      expect(el.querySelectorAll(".ui-unr__wave")).toHaveLength(2);
-      // The two waves don't share a pattern id
-      const ids = [...el.querySelectorAll("pattern")].map((p) => p.id);
-      expect(new Set(ids).size).toBe(2);
-      // Not a tab stop: focus only lands here from Jump
-      expect(el.tabIndex).toBe(-1);
-    });
-  }
+  test(`a separator named "New messages below", the word on the line, waves either side`, async () => {
+    const el = await fixture<TcUnreadDivider>(html`<tc-unread-divider look=clean></tc-unread-divider>`);
+    await settle();
+    expect(el.dataset.ui).toBe("unr");
+    expect(el.dataset.look).toBe("clean");
+    const r = rule(el);
+    expect(r.getAttribute("role")).toBe("separator");
+    const name = document.getElementById(r.getAttribute("aria-labelledby")!)!.textContent!.replace(/\s+/g, " ").trim();
+    expect(name).toBe("New messages below");
+    const word = el.querySelector(".ui-unr__word")!;
+    expect([...word.childNodes].filter((n) => n.nodeType === Node.TEXT_NODE).map((n) => n.textContent).join("").trim()).toBe("New");
+    expect(el.querySelectorAll(".ui-unr__wave")).toHaveLength(2);
+    // The two waves don't share a pattern id
+    const ids = [...el.querySelectorAll("pattern")].map((p) => p.id);
+    expect(new Set(ids).size).toBe(2);
+    // Not a tab stop: focus only lands here from Jump
+    expect(el.tabIndex).toBe(-1);
+  });
 
   test("variant: wavy and zigzag draw a pattern; line, dashed and dotted a rule in that style", async () => {
     const el = await fixture<TcUnreadDivider>(html`<tc-unread-divider></tc-unread-divider>`);
@@ -194,23 +192,21 @@ describe("tc-unread-divider", () => {
     host.remove();
   });
 
-  test("axe: no violations, in both looks and both themes, with the pill showing", async () => {
+  test("axe: no violations, in both themes, with the pill showing", async () => {
     for (const scheme of ["light", "dark"]) {
-      for (const look of ["standard", "clean"]) {
-        const wrap = await fixture<HTMLElement>(html`<div style=${`background: Canvas; color: CanvasText; color-scheme: ${scheme}`}>
-          <div class="thread" style="height: 240px; overflow-y: auto; padding: 0 8px">
-            ${msgs(3)}<tc-unread-divider look=${look} count="12"></tc-unread-divider>${msgs(12, 3)}
-          </div>
-        </div>`);
-        const box = wrap.querySelector<HTMLElement>(".thread")!;
-        await settle();
-        box.scrollTop = box.scrollHeight;
-        await expect.poll(() => pill(), { timeout: 3000 }).not.toBeNull();
-        await finish(wrap);
-        const { violations } = await axe.run(wrap);
-        expect(violations.map((v) => `${scheme}/${look}: ${v.id} ${v.nodes.map((n) => n.target).join(" ")}`)).toEqual([]);
-        cleanup();
-      }
+      const wrap = await fixture<HTMLElement>(html`<div style=${`background: Canvas; color: CanvasText; color-scheme: ${scheme}`}>
+        <div class="thread" style="height: 240px; overflow-y: auto; padding: 0 8px">
+          ${msgs(3)}<tc-unread-divider look=clean count="12"></tc-unread-divider>${msgs(12, 3)}
+        </div>
+      </div>`);
+      const box = wrap.querySelector<HTMLElement>(".thread")!;
+      await settle();
+      box.scrollTop = box.scrollHeight;
+      await expect.poll(() => pill(), { timeout: 3000 }).not.toBeNull();
+      await finish(wrap);
+      const { violations } = await axe.run(wrap);
+      expect(violations.map((v) => `${scheme}/clean: ${v.id} ${v.nodes.map((n) => n.target).join(" ")}`)).toEqual([]);
+      cleanup();
     }
   });
 });

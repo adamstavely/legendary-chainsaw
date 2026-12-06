@@ -1,7 +1,7 @@
 /*
  * <tc-relationship-graph> in real browsers: the ego and its rings in a fixed order, re-centring, depth, the kinds
  * legend, selecting nodes and relationships, the panel, the node list's keys, fitting the width, the React wrapper and
- * axe in both looks and both themes.
+ * axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -32,7 +32,7 @@ const EDGES: RelationEdge[] = [
   { id: "f1", from: "fund", to: "uni", label: "funds", weight: 5 },
   { from: "fund", to: "inst", label: "funds", weight: 2 },
 ];
-const make = (look = "standard", depth: 1 | 2 = 1) =>
+const make = (look = "clean", depth: 1 | 2 = 1) =>
   fixture<TcRelationshipGraph>(html`<tc-relationship-graph look=${look} heading="Consortium" style="width: 760px" .depth=${depth} .nodes=${NODES} .edges=${EDGES}></tc-relationship-graph>`);
 const text = (el: Element | null | undefined) =>
   [...(el?.childNodes ?? [])].map((n) => (n.nodeType === Node.COMMENT_NODE ? "" : (n.textContent ?? ""))).join("").replace(/\s+/g, " ").trim();
@@ -46,27 +46,25 @@ describe("tc-relationship-graph", () => {
     expect(relationEdgeId({ id: "x", from: "a", to: "b" })).toBe("x");
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the first person in the middle, their connections around them, people before organisations`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("rgr");
-      expect(el.dataset.look).toBe(look);
-      expect(el.centre!.id).toBe("ines");
-      expect(order(el)).toEqual(["Ines Okafor", "Mira Lindqvist", "Northfield University"]);
-      expect(text(options(el)[1].querySelector(".ui-rgr__option-meta"))).toBe("Direct · Person · 2 connections");
-      expect(el.querySelector(".ui-rgr__svg")!.getAttribute("aria-hidden")).toBe("true");
-      expect(el.querySelectorAll(".ui-rgr__node")).toHaveLength(3);
-      // The two relationships between placed nodes, thick and thin by weight
-      expect([...el.querySelectorAll(".ui-rgr__edge")].map((e) => e.getAttribute("data-weight")).sort()).toEqual(["3", "5"]);
-      expect(el.querySelector('.ui-rgr__node[data-id="uni"] rect')).not.toBeNull();
-      expect(el.querySelector('.ui-rgr__node[data-id="mira"] circle')).not.toBeNull();
-      // The panel: the ego's connections by relationship
-      expect([...el.querySelectorAll(".ui-rgr__group-name")].map(text)).toEqual(["Employs 1", "Co-author 1"]);
-    });
-  }
+  test(`the first person in the middle, their connections around them, people before organisations`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("rgr");
+    expect(el.dataset.look).toBe("clean");
+    expect(el.centre!.id).toBe("ines");
+    expect(order(el)).toEqual(["Ines Okafor", "Mira Lindqvist", "Northfield University"]);
+    expect(text(options(el)[1].querySelector(".ui-rgr__option-meta"))).toBe("Direct · Person · 2 connections");
+    expect(el.querySelector(".ui-rgr__svg")!.getAttribute("aria-hidden")).toBe("true");
+    expect(el.querySelectorAll(".ui-rgr__node")).toHaveLength(3);
+    // The two relationships between placed nodes, thick and thin by weight
+    expect([...el.querySelectorAll(".ui-rgr__edge")].map((e) => e.getAttribute("data-weight")).sort()).toEqual(["3", "5"]);
+    expect(el.querySelector('.ui-rgr__node[data-id="uni"] rect')).not.toBeNull();
+    expect(el.querySelector('.ui-rgr__node[data-id="mira"] circle')).not.toBeNull();
+    // The panel: the ego's connections by relationship
+    expect([...el.querySelectorAll(".ui-rgr__group-name")].map(text)).toEqual(["Employs 1", "Co-author 1"]);
+  });
 
   test("depth 2 adds the outer ring, each beside the node it hangs off – the same order every time", async () => {
-    const el = await make("standard", 2);
+    const el = await make("clean", 2);
     expect(order(el)).toEqual(["Ines Okafor", "Mira Lindqvist", "Northfield University", "Harbour Lane Institute", "Tomás Reyes", "Tidewater Foundation"]);
     expect(el.querySelectorAll('.ui-rgr__node[data-ring="2"]')).toHaveLength(3);
     const seen: number[] = [];
@@ -132,7 +130,7 @@ describe("tc-relationship-graph", () => {
   });
 
   test("selecting a relationship shows it in the panel; the legend hides and shows kinds", async () => {
-    const el = await make("standard", 2);
+    const el = await make("clean", 2);
     const sel: RelationSelectedChange[] = [];
     el.addEventListener("tc-selected-change", (e) => sel.push((e as CustomEvent<RelationSelectedChange>).detail));
     const edge = [...el.querySelectorAll(".ui-rgr__edge")].find((e) => e.querySelector(".ui-rgr__line")!.getAttribute("x1") !== null)!;

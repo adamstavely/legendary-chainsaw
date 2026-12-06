@@ -21,10 +21,7 @@ describe("tc-reaction-bar", () => {
   test("the host is the root and the group, named Reactions", async () => {
     const el = await fixture<TcReactionBar>(html`<tc-reaction-bar></tc-reaction-bar>`);
     expect(el.dataset.ui).toBe("rb");
-    expect(el.dataset.look).toBe("clean"); // Clean is the default look
-    el.look = "standard";
-    await settle();
-    expect(el.dataset.look).toBe("standard");
+    expect(el.dataset.look).toBe("clean");
     expect(el.getAttribute("role")).toBe("group");
     expect(el.getAttribute("aria-label")).toBe("Reactions");
     expect([...el.querySelectorAll("button")].map((b) => b.dataset.kind)).toEqual(["like", "comment", "repost", "share"]);
@@ -36,55 +33,53 @@ describe("tc-reaction-bar", () => {
     expect(el.getAttribute("aria-label")).toBe("Post reactions");
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: an action added after mount renders and toggles`, async () => {
-      const el = await fixture<TcReactionBar>(html`<tc-reaction-bar look=${look} .actions=${["like"]} .reactions=${{ like: { count: 1 }, share: { count: 5 } }}></tc-reaction-bar>`);
-      el.actions = ["like", "share"];
-      await settle();
-      const share = btn(el, "share");
-      expect(share.getAttribute("aria-label")).toBe("Share, 5 shares");
-      share.click();
-      await settle();
-      expect(share.getAttribute("aria-pressed")).toBe("true");
-      expect(share.getAttribute("aria-label")).toBe("Share, 6 shares");
-    });
+  test(`an action added after mount renders and toggles`, async () => {
+    const el = await fixture<TcReactionBar>(html`<tc-reaction-bar look=clean .actions=${["like"]} .reactions=${{ like: { count: 1 }, share: { count: 5 } }}></tc-reaction-bar>`);
+    el.actions = ["like", "share"];
+    await settle();
+    const share = btn(el, "share");
+    expect(share.getAttribute("aria-label")).toBe("Share, 5 shares");
+    share.click();
+    await settle();
+    expect(share.getAttribute("aria-pressed")).toBe("true");
+    expect(share.getAttribute("aria-label")).toBe("Share, 6 shares");
+  });
 
-    test(`${look}: taps apply locally while the property stays the same, and a new value wins`, async () => {
-      const onReact = vi.fn();
-      const el = await fixture<TcReactionBar>(html`<tc-reaction-bar look=${look} .actions=${["like"]} .reactions=${{ like: { count: 1 } }} @tc-reaction-change=${(e: CustomEvent<ReactionChange>) => onReact(e.detail)}></tc-reaction-bar>`);
-      expect(btn(el, "like").getAttribute("aria-label")).toBe("Like, 1 like");
-      btn(el, "like").click();
-      await settle();
-      expect(onReact).toHaveBeenCalledWith({ key: "like", state: { active: true, count: 2 } });
-      el.reactions = { like: { count: 1 } }; // a fresh object with the same value keeps the tap
-      await settle();
-      expect(btn(el, "like").getAttribute("aria-label")).toBe("Like, 2 likes");
-      el.reactions = { like: { count: 10 } };
-      await settle();
-      expect(btn(el, "like").getAttribute("aria-label")).toBe("Like, 10 likes");
-      expect(btn(el, "like").getAttribute("aria-pressed")).toBe("false");
-    });
+  test(`taps apply locally while the property stays the same, and a new value wins`, async () => {
+    const onReact = vi.fn();
+    const el = await fixture<TcReactionBar>(html`<tc-reaction-bar look=clean .actions=${["like"]} .reactions=${{ like: { count: 1 } }} @tc-reaction-change=${(e: CustomEvent<ReactionChange>) => onReact(e.detail)}></tc-reaction-bar>`);
+    expect(btn(el, "like").getAttribute("aria-label")).toBe("Like, 1 like");
+    btn(el, "like").click();
+    await settle();
+    expect(onReact).toHaveBeenCalledWith({ key: "like", state: { active: true, count: 2 } });
+    el.reactions = { like: { count: 1 } }; // a fresh object with the same value keeps the tap
+    await settle();
+    expect(btn(el, "like").getAttribute("aria-label")).toBe("Like, 2 likes");
+    el.reactions = { like: { count: 10 } };
+    await settle();
+    expect(btn(el, "like").getAttribute("aria-label")).toBe("Like, 10 likes");
+    expect(btn(el, "like").getAttribute("aria-pressed")).toBe("false");
+  });
 
-    test(`${look}: the name contains the count as shown (2.5.3); the exact count is in the title`, async () => {
-      const el = await fixture<TcReactionBar>(html`<tc-reaction-bar look=${look} .actions=${["like"]} .reactions=${{ like: { count: 1299 } }}></tc-reaction-bar>`);
-      const like = btn(el, "like");
-      expect(like.getAttribute("aria-label")).toBe("Like, 1.3K likes");
-      expect(like.getAttribute("title")).toBe("1,299 likes");
-      expect(el.querySelector(".ui-rb__digits")!.textContent).toBe("1.3K");
-    });
+  test(`the name contains the count as shown (2.5.3); the exact count is in the title`, async () => {
+    const el = await fixture<TcReactionBar>(html`<tc-reaction-bar look=clean .actions=${["like"]} .reactions=${{ like: { count: 1299 } }}></tc-reaction-bar>`);
+    const like = btn(el, "like");
+    expect(like.getAttribute("aria-label")).toBe("Like, 1.3K likes");
+    expect(like.getAttribute("title")).toBe("1,299 likes");
+    expect(el.querySelector(".ui-rb__digits")!.textContent).toBe("1.3K");
+  });
 
-    test(`${look}: pressed has a non-colour cue`, async () => {
-      const el = await fixture<TcReactionBar>(html`<tc-reaction-bar look=${look} .reactions=${{ like: { count: 2, active: true } }}></tc-reaction-bar>`);
-      const fill = btn(el, "like").querySelector<SVGPathElement>(".ui-rb__fill")!;
-      expect(getComputedStyle(fill).fill).not.toMatch(/transparent|rgba\(0, 0, 0, 0\)|none/);
-    });
-  }
+  test(`pressed has a non-colour cue`, async () => {
+    const el = await fixture<TcReactionBar>(html`<tc-reaction-bar look=clean .reactions=${{ like: { count: 2, active: true } }}></tc-reaction-bar>`);
+    const fill = btn(el, "like").querySelector<SVGPathElement>(".ui-rb__fill")!;
+    expect(getComputedStyle(fill).fill).not.toMatch(/transparent|rgba\(0, 0, 0, 0\)|none/);
+  });
 
-  test("styles: focus uses the ring token, pressed has a heavier line and a selected hairline", async () => {
+  test("styles: focus uses the ring token, pressed has a filled icon and a selected hairline", async () => {
     await fixture(html`<tc-reaction-bar></tc-reaction-bar>`);
     const css = sheet();
     expect(css).toMatch(/\.ui-rb__btn:focus-visible\s*{\s*outline: var\(--tc-focus-outline/);
-    expect(css).toMatch(/\[aria-pressed="true"\] \.ui-rb__icon svg\s*{\s*stroke-width/);
+    expect(css).toMatch(/\[aria-pressed="true"\] \.ui-rb__fill\s*{\s*fill: currentColor/i);
     expect(css).toMatch(/\[aria-pressed="true"\][^{]*{[^}]*box-shadow: inset 0 0 0 1px var\(--tc-border-selected/);
   });
 
@@ -131,7 +126,7 @@ describe("tc-reaction-bar", () => {
     expect(el.querySelector(".ui-rb__icon")!.hasAttribute("data-pop")).toBe(false);
   });
 
-  test("axe: no violations in either look", async () => {
+  test("axe: no violations", async () => {
     const wrap = await fixture(html`<div>
       <tc-reaction-bar .reactions=${{ like: { count: 1299 }, share: { count: 4, active: true } }}></tc-reaction-bar>
       <tc-reaction-bar look="clean" aria-label="Clean reactions" .reactions=${{ like: { count: 1299 }, share: { count: 4, active: true } }}></tc-reaction-bar>

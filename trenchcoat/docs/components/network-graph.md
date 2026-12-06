@@ -9,7 +9,7 @@
 Any nodes and links laid out by force, so clusters and bridges show for themselves, with groups in their own inks, the most-linked named, a node's neighbourhood lit on hover or focus, and nodes that can be dragged into place.
 
 - **Element:** `<tc-network-graph>`
-- **Size:** 28.4 KB gzip · 80.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 27.9 KB gzip · 78.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -68,14 +68,13 @@ alone.
 4. **Name** `.tc-chart__value` – on a chip of the card's colour `.ui-nwg__chip` beside the node
 5. **Tooltip** `.tc-chart__tip` – the node's name, group, number of links and who it's linked to
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row; `bare` drops both, for a chart inside another component. Groups take `--tc-plot-ink-1` to `--tc-plot-ink-6`;
-without groups the emphasised node takes `--tc-plot-accent` and the rest `--tc-plot-rest`. Links use
-`--tc-nwg-link` (by default `--tc-plot-line-rest`); nodes are parted by a ring of `--tc-plot-bg`. Names sit on chips
-of the card's colour, never on a node or across a line. `still` (or the system's reduced-motion setting) draws
-everything at once.
+One white card with the header as its first row; `bare` drops it, for a chart inside another component. Groups take
+`--tc-plot-ink-1` to `--tc-plot-ink-6`; without groups the emphasised node takes `--tc-plot-accent` and the rest
+`--tc-plot-rest`. Links use `--tc-nwg-link` (by default `--tc-plot-line-rest`); nodes are parted by a ring of
+`--tc-plot-bg`. Names sit on chips of the card's colour, never on a node or across a line. `still` (or the system's
+reduced-motion setting) draws everything at once.
 
 ## Usage
 
@@ -224,7 +223,6 @@ export class NetworkGraphExample {
 | `labels` | – | `Partial<ChartLabels>` | `{}` | The words it shows and says, merged over defaultChartLabels |
 | `sync` | `sync` | `string \| undefined` | `undefined` | A group name: charts with the same one follow each other's pointer – pointing at a day in one shows that day, with its tooltip, in the others (matched by x) |
 | `overallTotal` | `overall-total` | `ChartTotal` | `"auto"` | The overall total above the plot and as the table's last row: "auto" shows it where the values add up (amounts such as counts or spend, not percentages, prices or scores), "on" always, "off" never |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -250,9 +248,9 @@ export class NetworkGraphExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-nwg-link` | `var(--tc-plot-line-rest)` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-nwg-link` | `var(--tc-plot-line-rest)` |
 
 #### Design tokens it reads (4)
 
@@ -461,7 +459,7 @@ Dragging is for the pointer only; everything it shows is reachable from the keyb
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -490,7 +488,7 @@ Dragging is for the pointer only; everything it shows is reachable from the keyb
 | Array.prototype.at() | 92 | 90 | 15.4 | 15.4 | internal/chart/element | – |
 | Object.hasOwn() | 93 | 92 | 15.4 | 15.4 | internal/chart/accessor | – |
 | inset | 87 | 66 | 14.1 | 14.1 | internal/popover | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, internal/chart/element, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | internal/chart/element, internal/popover | – |
 | IntersectionObserver | 51 (Edge 15) | 55 | 12.1 | 12.2 | internal/chart/element | – |
 

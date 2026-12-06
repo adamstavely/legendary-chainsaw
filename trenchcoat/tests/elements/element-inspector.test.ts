@@ -1,6 +1,6 @@
 /*
  * <tc-element-inspector> in real browsers: the tree as markup, folding and keys, choosing, highlight events, the box
- * model and styles, empty states, narrow width, the React wrapper and axe in both looks and both themes.
+ * model and styles, empty states, narrow width, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -40,30 +40,28 @@ const DETAILS: InspectorDetails = {
     { property: "gap", value: "12px" },
   ],
 };
-const make = (look: "standard" | "clean" = "standard") =>
+const make = (look: "clean" = "clean") =>
   fixture<TcElementInspector>(html`<tc-element-inspector look=${look} .nodes=${NODES} .expanded=${["body"]}></tc-element-inspector>`);
 const row = (el: Element, id: string) => el.querySelector<HTMLElement>(`.ui-elin__row[data-id="${id}"]`)!;
 const ids = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-elin__row")].map((r) => r.dataset.id);
 const key = (k: string) => (document.activeElement as HTMLElement).dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true }));
 
 describe("tc-element-inspector", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: a named tree with one tab stop`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("elin");
-      expect(el.dataset.look).toBe(look);
-      const tree = el.querySelector('[role="tree"]')!;
-      expect(tree.getAttribute("aria-label")).toBe("Elements");
-      expect(el.querySelector(".tc-head__title")!.textContent).toBe("Elements");
-      expect(ids(el)).toEqual(["body", "h1", "form"]);
-      expect([...el.querySelectorAll<HTMLElement>('[role="treeitem"]')].filter((r) => r.tabIndex === 0)).toHaveLength(1);
-      expect(row(el, "body").getAttribute("aria-expanded")).toBe("true");
-      expect(row(el, "form").getAttribute("aria-expanded")).toBe("false");
-      expect(row(el, "h1").hasAttribute("aria-expanded")).toBe(false);
-      expect(row(el, "form").getAttribute("aria-level")).toBe("2");
-      expect(row(el, "form").getAttribute("aria-posinset")).toBe("2");
-    });
-  }
+  test(`a named tree with one tab stop`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("elin");
+    expect(el.dataset.look).toBe("clean");
+    const tree = el.querySelector('[role="tree"]')!;
+    expect(tree.getAttribute("aria-label")).toBe("Elements");
+    expect(el.querySelector(".tc-head__title")!.textContent).toBe("Elements");
+    expect(ids(el)).toEqual(["body", "h1", "form"]);
+    expect([...el.querySelectorAll<HTMLElement>('[role="treeitem"]')].filter((r) => r.tabIndex === 0)).toHaveLength(1);
+    expect(row(el, "body").getAttribute("aria-expanded")).toBe("true");
+    expect(row(el, "form").getAttribute("aria-expanded")).toBe("false");
+    expect(row(el, "h1").hasAttribute("aria-expanded")).toBe(false);
+    expect(row(el, "form").getAttribute("aria-level")).toBe("2");
+    expect(row(el, "form").getAttribute("aria-posinset")).toBe("2");
+  });
 
   test("rows read like markup: id and class first, text inline, folded ones closed with …", async () => {
     const el = await make();
@@ -223,7 +221,7 @@ describe("tc-element-inspector", () => {
     test(`axe (${theme}): no violations in either look`, async () => {
       const wrap = document.body.appendChild(document.createElement("div"));
       wrap.style.colorScheme = theme;
-      wrap.innerHTML = `<tc-element-inspector look="standard" heading="A"></tc-element-inspector><tc-element-inspector look="clean" heading="B"></tc-element-inspector><tc-element-inspector look="clean"></tc-element-inspector>`;
+      wrap.innerHTML = `<tc-element-inspector look="clean" heading="A"></tc-element-inspector><tc-element-inspector look="clean" heading="B"></tc-element-inspector><tc-element-inspector look="clean"></tc-element-inspector>`;
       wrap.querySelectorAll<TcElementInspector>("tc-element-inspector").forEach((el, i) => {
         if (i < 2) {
           el.nodes = NODES;

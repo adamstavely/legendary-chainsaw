@@ -213,7 +213,7 @@ export function nextTabbable(from: Element, skip: Array<Element | null | undefin
   return null;
 }
 
-/** The shared surface: --tc-menu-* in both looks, at --tc-z-popover (or in the top layer). Adopted once per document */
+/** The shared surface: --tc-menu-*, at --tc-z-popover (or in the top layer). Adopted once per document */
 export const popoverCss = /* css */ `
 .tc-pop { position: fixed; inset: auto; top: 0; left: 0; z-index: var(--tc-z-popover); box-sizing: border-box; max-width: calc(100vw - var(--tc-space-4)); margin: 0; border: 0; overflow: visible; padding: var(--tc-menu-padding); border-radius: var(--tc-menu-radius); background: var(--tc-menu-bg); box-shadow: var(--tc-menu-shadow); color: var(--tc-text-primary); font-family: var(--tc-font-sans); }
 .tc-pop:not([data-placed]) { visibility: hidden; }
@@ -554,7 +554,15 @@ export class PopoverController implements ReactiveController {
     this.reposition();
     if (this.focusOnOpen) {
       this.focusOnOpen = false;
-      this.focusFirst();
+      // An anchor the host has only just rendered can measure out of place for a frame (Safari, inside a scroller), and
+      // a popover hidden as offscreen can't take focus: place it again on the next frame, then focus
+      if (this.placement?.offscreen && this.options.popover()?.hasAttribute("data-offscreen")) {
+        requestAnimationFrame(() => {
+          if (!this.open) return;
+          this.reposition();
+          this.focusFirst();
+        });
+      } else this.focusFirst();
     }
   }
 

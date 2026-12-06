@@ -54,7 +54,6 @@ export class CorrectionPropagation {
   @Input() set emptyText(v: TcCorrectionPropagation["emptyText"]) {
     this.#el.emptyText = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcCorrectionPropagation["look"]) {
     this.#el.look = v;
   }

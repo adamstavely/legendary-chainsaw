@@ -21,7 +21,7 @@ import type { Accessor, ChartEvent, Row, TooltipData } from "./internal/chart/ty
  * left to right, when the chart comes on screen. Above `canvas-threshold` points (2000) the dots are painted on a
  * canvas under the SVG, which keeps the axes, medians and the active dot.
  *   · one tab stop: arrows move dot to dot in data order, each read with its group and value
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-beeswarm-chart heading="Assay times" .data=${[{ value: 12, group: "Lab A" }, { value: 18, group: "Lab B" }]}></tc-beeswarm-chart>
  */

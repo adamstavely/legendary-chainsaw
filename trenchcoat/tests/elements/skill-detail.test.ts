@@ -36,7 +36,7 @@ const RUNS: SkillDetailRun[] = [
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const on = (el: Element, name: string, fn: (e: CustomEvent<any>) => void) => el.addEventListener(name, fn as EventListener);
-const mount = (look: "standard" | "clean" = "standard", tools = TOOLS) =>
+const mount = (look: "clean" = "clean", tools = TOOLS) =>
   fixture<TcSkillDetail>(html`<tc-skill-detail
     look=${look}
     heading="Contract reviewer"
@@ -58,11 +58,10 @@ const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEve
 const sw = (el: Element) => $<HTMLButtonElement>(el, ".ui-skd__switch");
 
 describe("tc-skill-detail", () => {
-  for (const look of ["standard", "clean"] as const)
-    test(`structure (${look}): a region named by the skill, sections labelled, the switch named Enabled`, async () => {
-      const el = await mount(look);
+  test(`structure (clean): a region named by the skill, sections labelled, the switch named Enabled`, async () => {
+      const el = await mount("clean");
       expect(el.dataset.ui).toBe("skd");
-      expect(el.dataset.look).toBe(look);
+      expect(el.dataset.look).toBe("clean");
       expect(el.getAttribute("role")).toBe("region");
       expect(el.getAttribute("aria-label")).toBe("Contract reviewer");
       expect($$(el, ".ui-skd__section .ui-skd__label").map((h) => h.textContent)).toEqual(["When it's used", "Tools it can use", "Files", "Recent runs"]);
@@ -88,7 +87,7 @@ describe("tc-skill-detail", () => {
   });
 
   test("a safe skill turns on straight away; turning off never asks", async () => {
-    const el = await mount("standard", SAFE);
+    const el = await mount("clean", SAFE);
     const seen: boolean[] = [];
     on(el, "tc-enabled-change", (e) => seen.push(e.detail.enabled));
     sw(el).click();
@@ -130,7 +129,7 @@ describe("tc-skill-detail", () => {
   });
 
   test("tc-enabled-change prevented: it stays off", async () => {
-    const el = await mount("standard", SAFE);
+    const el = await mount("clean", SAFE);
     on(el, "tc-enabled-change", (e) => e.preventDefault());
     sw(el).click();
     await settle();

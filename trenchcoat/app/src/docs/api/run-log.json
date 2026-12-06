@@ -110,14 +110,6 @@
      "readonly": false
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -170,24 +162,15 @@
    "cssProperties": [
     {
      "name": "--tc-runl-cols",
-     "value": "7.5rem minmax(6rem, 1.4fr) minmax(5rem, 1fr) 6.5rem 4.5rem 3.5rem 4rem 4.5rem minmax(4rem, 1fr)",
-     "looks": [
-      "both"
-     ]
+     "value": "7.5rem minmax(6rem, 1.4fr) minmax(5rem, 1fr) 6.5rem 4.5rem 3.5rem 4rem 4.5rem minmax(4rem, 1fr)"
     },
     {
      "name": "--tc-runl-cols-narrow",
-     "value": "6.5rem minmax(0, 1fr) 5.5rem 4.5rem",
-     "looks": [
-      "both"
-     ]
+     "value": "6.5rem minmax(0, 1fr) 5.5rem 4.5rem"
     },
     {
      "name": "--tc-runl-icon",
-     "value": "14px",
-     "looks": [
-      "both"
-     ]
+     "value": "14px"
     }
    ],
    "tokens": [
@@ -229,15 +212,11 @@
     "--tc-status-danger-fg",
     "--tc-status-info-fg",
     "--tc-status-success-fg",
-    "--tc-surface-on-tray",
     "--tc-surface-raised",
-    "--tc-surface-tray",
     "--tc-text-muted",
     "--tc-text-placeholder",
     "--tc-text-primary",
-    "--tc-text-secondary",
-    "--tc-tray-inset",
-    "--tc-tray-radius"
+    "--tc-text-secondary"
    ]
   }
  ],
@@ -590,7 +569,6 @@
     "progressive": false,
     "why": "Every rule is keyed on :where() so the page can override it.",
     "via": [
-     "itself",
      "internal/base",
      "tokens.css"
     ]
@@ -688,7 +666,7 @@
   "windowed": false
  },
  "size": {
-  "min": 35079,
-  "gzip": 10855
+  "min": 33220,
+  "gzip": 10437
  }
 }

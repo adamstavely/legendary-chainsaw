@@ -33,7 +33,7 @@
     },
     "undoFor": {
       "type": "number",
-      "description": "How long Undo stays on the tray (Clean: in the card's last row), in ms. It waits while the pointer or focus is on the tray and starts over after; `Infinity` keeps it until the next forget (WCAG 2.2.1)"
+      "description": "How long Undo stays in the card's last row, in ms. It waits while the pointer or focus is on the tray and starts over after; `Infinity` keeps it until the next forget (WCAG 2.2.1)"
     },
     "addedSource": {
       "type": "string",

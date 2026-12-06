@@ -20,7 +20,7 @@ import { safeMediaUrl } from "./internal/safe-media";
  * Under the screen a caption says what the step is ("Step 4 of 9 · Picking a date"). In the header: Live / Paused /
  * You're in control, and a toolbar with Pause (Resume) and Take over (Hand back). While you have control the
  * overlays step aside, the screen gets a ring, and a click on it reports where in the frame it landed
- * (tc-screen-click), for the app to forward. Clean has no tray – one white card with the header inside it.
+ * (tc-screen-click), for the app to forward. There is no tray – one white card with the header inside it.
  *
  *   <tc-live-view heading="Booking a table" src=${frameUrl} .actions=${actions} step="4" steps="9"></tc-live-view>
  *
@@ -479,7 +479,7 @@ export class TcLiveView extends TcElement {
     const ratio = `${w} / ${h}`;
     const headingId = `${this.uid}-h`;
 
-    // The header (.tc-head): on the tray above the card in Standard, the card's first row in Clean
+    // The header (.tc-head): the card's first row
     const head = cardHead({
       icon: svg`<rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8"></path><path d="M12 17v4"></path><path d="m10 7.5 4 2.5-4 2.5z"></path>`,
       title: this.heading || "Live view",
@@ -626,8 +626,8 @@ export class TcLiveView extends TcElement {
   -webkit-font-smoothing: antialiased;
   container: ui-lv / inline-size;
 }
-/* Clean: no tray – one white card, the header inside it */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="lv"] {
+/* No tray – one white card, the header inside it */
+[data-ui="lv"] {
   --tc-live-view-inset: var(--tc-space-2);
   --tc-live-view-screen-radius: var(--tc-radius-sm);
   padding: 0;
@@ -639,7 +639,7 @@ export class TcLiveView extends TcElement {
 [data-ui="lv"] svg { display: block; flex: none; }
 /* ----- The header's place in the grid; at its right the state and the toolbar ----- */
 .ui-lv__bar { grid-area: bar; min-width: 0; }
-:where([data-look="clean"], [data-look="clean"] *).ui-lv__bar { border-bottom: var(--tc-hairline) solid var(--tc-divider); }
+.ui-lv__bar { border-bottom: var(--tc-hairline) solid var(--tc-divider); }
 .ui-lv__state { display: inline-flex; flex: none; align-items: center; gap: var(--tc-space-1-5); height: var(--tc-pill-h); padding: 0 var(--tc-pill-px); border-radius: var(--tc-pill-radius); background: var(--tc-fill-default); font-size: var(--tc-pill-font-size); font-weight: var(--tc-pill-font-weight); color: var(--tc-text-secondary); white-space: nowrap; }
 .ui-lv__state[data-state="live"] { background: var(--tc-status-danger-bg); color: var(--tc-status-danger-fg); }
 .ui-lv__state[data-state="user"] { background: var(--tc-status-info-bg); color: var(--tc-status-info-fg); }
@@ -649,9 +649,9 @@ export class TcLiveView extends TcElement {
 /* Live: the dot breathes a few times when the stream starts, then holds */
 .ui-lv__state[data-state="live"] .ui-lv__dot { animation: ui-lv-breathe var(--tc-duration-shimmer) var(--tc-ease-in-out) 3; }
 .ui-lv__tools { display: flex; flex: none; gap: var(--tc-space-1-5); }
-/* Pause / Take over: Button's secondary and primary – small on the tray, the default size in Clean */
+/* Pause / Take over: Button's secondary and primary – the default size */
 .ui-lv__btn { appearance: none; display: inline-flex; align-items: center; gap: var(--tc-space-1-5); height: var(--tc-control-h-sm); margin: 0; padding: 0 var(--tc-control-px-sm) 0 var(--tc-space-2); border: 0; border-radius: var(--tc-control-radius-sm); background: var(--tc-action-secondary-bg); box-shadow: var(--tc-action-secondary-shadow); font: inherit; font-size: var(--tc-control-font-size); font-weight: var(--tc-control-font-weight); letter-spacing: normal; color: var(--tc-action-secondary-fg); white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard), transform var(--tc-duration-fast) var(--tc-ease-move); }
-:where([data-look="clean"], [data-look="clean"] *).ui-lv__btn { height: var(--tc-control-h-md); border-radius: var(--tc-control-radius-md); }
+.ui-lv__btn { height: var(--tc-control-h-md); border-radius: var(--tc-control-radius-md); }
 .ui-lv__btn:hover { box-shadow: var(--tc-action-secondary-shadow-hover); }
 .ui-lv__btn--primary { background: var(--tc-action-primary-bg); box-shadow: var(--tc-action-primary-shadow); color: var(--tc-action-primary-fg); }
 .ui-lv__btn--primary:hover { background: var(--tc-action-primary-bg-hover); box-shadow: var(--tc-action-primary-shadow); }
@@ -659,12 +659,12 @@ export class TcLiveView extends TcElement {
 .ui-lv__btn:active { transform: scale(0.97); }
 .ui-lv__btn:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-lv__icon { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *).ui-lv__icon { stroke-width: 1.4; }
+.ui-lv__icon { stroke-width: 1.4; }
 /* The pause bars and the play triangle are solid shapes */
 .ui-lv__icon .ui-lv__solid { fill: currentColor; stroke: none; }
 /* ----- The card under the screen and the caption ----- */
 .ui-lv__card { grid-row: 2 / 4; grid-column: 1; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-lv__card { display: none; }
+.ui-lv__card { display: none; }
 /* The screen, your stream (slot="screen") and the overlays share one cell, stacked */
 .ui-lv__screen, [data-ui="lv"] > [slot="screen"], .ui-lv__over {
   grid-area: screen;
@@ -694,7 +694,7 @@ export class TcLiveView extends TcElement {
 /* Typing: the pointer holds still and the flag follows the text */
 .ui-lv__ptr { position: absolute; top: -0.6px; left: -2.3px; display: block; transform-origin: 2px 1px; }
 .ui-lv__arrow { width: 19px; height: 23px; overflow: visible; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.28)); }
-:where([data-look="clean"], [data-look="clean"] *).ui-lv__arrow { width: 17px; height: 21px; filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.24)); }
+.ui-lv__arrow { width: 17px; height: 21px; filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.24)); }
 .ui-lv__arrow path { fill: var(--tc-live-view-c); stroke: var(--tc-live-view-outline); stroke-width: 1.4; paint-order: stroke; }
 /* A click: the arrow presses in around its tip once it arrives */
 .ui-lv__ptr[data-press] { animation: ui-lv-press var(--tc-duration-moderate) var(--tc-ease-standard) var(--tc-live-view-glide) both; }
@@ -702,12 +702,12 @@ export class TcLiveView extends TcElement {
 .ui-lv__ring { position: absolute; top: -14px; left: -14px; width: 28px; height: 28px; border: 2px solid var(--tc-live-view-c); border-radius: 50%; opacity: 0.55; animation: ui-lv-ring var(--tc-duration-reveal) var(--tc-ease-out) var(--tc-live-view-glide) both; }
 /* The flag: the name, what is typed, the keys or the scroll */
 .ui-lv__flag { position: absolute; top: 21px; left: 14px; display: inline-flex; align-items: center; gap: var(--tc-space-1-5); max-width: 260px; padding: var(--tc-tooltip-py) var(--tc-tooltip-px); border-radius: var(--tc-radius-md); background: var(--tc-surface-inverse); box-shadow: var(--tc-shadow-overlay); font-size: var(--tc-tooltip-font-size); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-tight); letter-spacing: normal; color: var(--tc-text-on-inverse); white-space: nowrap; }
-:where([data-look="clean"], [data-look="clean"] *).ui-lv__flag { top: 19px; left: 13px; border-radius: var(--tc-radius-sm); font-weight: var(--tc-font-weight-regular); }
+.ui-lv__flag { top: 19px; left: 13px; border-radius: var(--tc-radius-sm); font-weight: var(--tc-font-weight-regular); }
 .ui-lv__track[data-flip-x] .ui-lv__flag { left: -6px; translate: -100% 0; }
 .ui-lv__track[data-flip-y] .ui-lv__flag { top: -8px; translate: 0 -100%; }
 .ui-lv__track[data-flip-x][data-flip-y] .ui-lv__flag { translate: -100% -100%; }
 .ui-lv__who { flex: none; font-weight: var(--tc-font-weight-strong); }
-:where([data-look="clean"], [data-look="clean"] *).ui-lv__who { font-weight: var(--tc-font-weight-medium); }
+.ui-lv__who { font-weight: var(--tc-font-weight-medium); }
 .ui-lv__who + * { padding-left: var(--tc-space-1-5); border-left: 1px solid color-mix(in srgb, var(--tc-text-on-inverse) 24%, transparent); }
 /* What is typed: the latest letters stay in view, the start fades out under a long text */
 .ui-lv__typed { min-width: 0; font-family: var(--tc-font-mono); font-size: var(--tc-font-size-xs); white-space: pre; }
@@ -722,7 +722,7 @@ export class TcLiveView extends TcElement {
 .ui-lv__badge .ui-lv__icon { width: 12px; height: 12px; }
 /* ----- The caption: the step's number, then what it is ----- */
 .ui-lv__cap { grid-area: cap; display: flex; align-items: center; gap: var(--tc-space-2); min-width: 0; min-height: 44px; padding: var(--tc-space-2) var(--tc-space-3-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-lv__cap { min-height: 40px; padding: var(--tc-space-2) var(--tc-space-3-5) var(--tc-space-2-5); }
+.ui-lv__cap { min-height: 40px; padding: var(--tc-space-2) var(--tc-space-3-5) var(--tc-space-2-5); }
 .ui-lv__step { flex: none; font-weight: var(--tc-font-weight-medium); color: var(--tc-text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ui-lv__step::after { content: "·"; margin-left: var(--tc-space-2); color: var(--tc-text-disabled); }
 .ui-lv__cap-text { min-width: 0; overflow: hidden; color: var(--tc-text-primary); white-space: nowrap; text-overflow: ellipsis; animation: ui-lv-caption var(--tc-duration-slow) var(--tc-ease-move) both; }

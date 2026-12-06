@@ -100,14 +100,6 @@
      "default": null,
      "description": "The coordinates found in `text`, in order",
      "readonly": true
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -161,14 +153,10 @@
    "cssProperties": [
     {
      "name": "--tc-crd-map-h",
-     "value": "160px",
-     "looks": [
-      "both"
-     ]
+     "value": "160px"
     }
    ],
    "tokens": [
-    "--tc-accent-highlight",
     "--tc-accent-subtle",
     "--tc-accent-text",
     "--tc-action-ghost-bg-hover",
@@ -198,7 +186,6 @@
     "--tc-line-height-snug",
     "--tc-radius-2xs",
     "--tc-radius-md",
-    "--tc-shadow-raised",
     "--tc-space-0-5",
     "--tc-space-1",
     "--tc-space-1-5",
@@ -519,7 +506,6 @@
     "via": [
      "itself",
      "internal/base",
-     "geo-location",
      "tokens.css"
     ]
    },
@@ -644,7 +630,7 @@
   "windowed": false
  },
  "size": {
-  "min": 67731,
-  "gzip": 20636
+  "min": 64604,
+  "gzip": 20136
  }
 }

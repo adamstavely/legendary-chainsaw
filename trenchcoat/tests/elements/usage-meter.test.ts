@@ -23,7 +23,7 @@ const PERIODS = [
   { id: "now", label: "This month" },
   { id: "last", label: "Last month" },
 ];
-const looks = ["standard", "clean"] as const;
+const looks = ["clean"] as const;
 const plain = (s: string | null | undefined) => (s ?? "").replace(/ /g, " ");
 /** The count-in takes 1.2 s: waits until every meter at or under `root` has finished rolling and shows its real number */
 const counted = async (root: Element, big = "6,000") => {
@@ -31,7 +31,7 @@ const counted = async (root: Element, big = "6,000") => {
   await expect.poll(() => meters.every((m) => m["frame"] === 0 && m.querySelector(".ui-um__big")?.textContent === big), { timeout: 5000 }).toBe(true);
   await settle();
 };
-const meter = (look: string = "standard") =>
+const meter = (look: string = "clean") =>
   fixture<TcUsageMeter>(html`<tc-usage-meter look=${look} total="10000" unit="credits" .used=${USED} .limits=${LIMITS} .daily=${DAILY}></tc-usage-meter>`);
 const key = async (target: Element, k: string) => {
   target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));

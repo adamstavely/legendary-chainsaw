@@ -214,14 +214,6 @@
      "readonly": false
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -287,43 +279,26 @@
    "cssProperties": [
     {
      "name": "--tc-rbr-track",
-     "value": "var(--tc-plot-grid)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-plot-grid)"
     },
     {
      "name": "--tc-rbr-ring-tint",
-     "value": "18%",
-     "looks": [
-      "both"
-     ]
+     "value": "18%"
     },
     {
      "name": "--tc-rbr-lap-mix",
-     "value": "70%",
-     "looks": [
-      "both"
-     ]
+     "value": "70%"
     },
     {
      "name": "--tc-rbr-lap-ink",
-     "value": "var(--tc-zinc-950)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-zinc-950)"
     },
     {
      "name": "--tc-rbr-tile-min",
-     "value": "112px",
-     "looks": [
-      "both"
-     ]
+     "value": "112px"
     }
    ],
    "tokens": [
-    "--tc-card-radius",
-    "--tc-card-shadow",
     "--tc-control-h-sm",
     "--tc-duration-fast",
     "--tc-ease-standard",
@@ -344,7 +319,6 @@
     "--tc-space-2",
     "--tc-space-3",
     "--tc-space-4",
-    "--tc-surface-on-tray",
     "--tc-surface-sunken",
     "--tc-text-muted",
     "--tc-text-on-accent",
@@ -728,9 +702,7 @@
     "progressive": false,
     "why": "Every rule is keyed on :where() so the page can override it.",
     "via": [
-     "itself",
      "internal/base",
-     "internal/chart/element",
      "tokens.css"
     ]
    },
@@ -880,7 +852,7 @@
   "windowed": false
  },
  "size": {
-  "min": 76301,
-  "gzip": 25271
+  "min": 73301,
+  "gzip": 24776
  }
 }

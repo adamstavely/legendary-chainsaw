@@ -59,7 +59,6 @@ export class GapExposure {
   @Input() set empty(v: TcGapExposure["empty"]) {
     this.#el.empty = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcGapExposure["look"]) {
     this.#el.look = v;
   }

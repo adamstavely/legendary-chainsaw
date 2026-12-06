@@ -46,7 +46,6 @@ export class AgentTree {
   @Input() set selectable(v: TcAgentTree["selectable"] | "" | "true" | "false") {
     this.#el.selectable = typeof v === "string" ? v !== "false" : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcAgentTree["look"]) {
     this.#el.look = v;
   }

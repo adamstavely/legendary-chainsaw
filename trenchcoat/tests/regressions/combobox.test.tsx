@@ -1,11 +1,9 @@
 /* combobox: Phase 3 contract – form integration, IME, controllable value/open, async create */
 import { act, fireEvent, render } from "@testing-library/react";
 import { describe, expect, test, vi } from "vitest";
-import * as standard from "@components/combobox";
-import * as clean from "@components/combobox-clean";
+import * as clean from "@components/combobox";
 
 const styles = [
-  ["standard", standard],
   ["clean", clean],
 ] as const;
 

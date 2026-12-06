@@ -1,7 +1,7 @@
 /*
  * <tc-spend-breakdown> in real browsers: slices by dimension with cost, share and change in words, the total, the
  * dimension, period and view switches, picking a slice, the roving keyboard, the daily and table views, the React
- * wrapper and axe in both looks and both themes.
+ * wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -32,26 +32,24 @@ const ids = (el: Element) => slices(el).map((s) => s.dataset.slice);
 const slice = (el: Element, id: string) => el.querySelector<HTMLElement>(`[data-slice="${id}"]`)!;
 const seg = (el: Element, attr: string, value: string) => el.querySelector<HTMLButtonElement>(`[data-${attr}="${value}"]`)!;
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
-const make = (look: "standard" | "clean" = "standard") =>
+const make = (look: "clean" = "clean") =>
   fixture<TcSpendBreakdown>(html`<tc-spend-breakdown look=${look} locale="en-US" .entries=${ENTRIES} .previous=${PREVIOUS}></tc-spend-breakdown>`);
 
 describe("tc-spend-breakdown", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: a listbox of slices biggest first, one tab stop, cost, share and change in words, the total in the header`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("spb");
-      expect(el.dataset.look).toBe(look);
-      const list = el.querySelector('[role="listbox"]')!;
-      expect(document.getElementById(list.getAttribute("aria-labelledby")!)!.textContent).toBe("AI spend");
-      expect(ids(el)).toEqual(["large-1", "small-2", "Unassigned"]);
-      expect(el.querySelectorAll('.ui-spb__slice[tabindex="0"]')).toHaveLength(1);
-      const words = (id: string) => slice(el, id).textContent!.replace(/\s+/g, " ").trim();
-      expect(words("large-1")).toBe("large-1 $600, 60% of the total , Up 20%");
-      expect(words("small-2")).toContain("About the same");
-      expect(words("Unassigned")).toContain("New");
-      expect(el.querySelector(".ui-spb__total")!.textContent!.replace(/\s+/g, " ")).toContain("$1,000Up 25% on the period before");
-    });
-  }
+  test(`a listbox of slices biggest first, one tab stop, cost, share and change in words, the total in the header`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("spb");
+    expect(el.dataset.look).toBe("clean");
+    const list = el.querySelector('[role="listbox"]')!;
+    expect(document.getElementById(list.getAttribute("aria-labelledby")!)!.textContent).toBe("AI spend");
+    expect(ids(el)).toEqual(["large-1", "small-2", "Unassigned"]);
+    expect(el.querySelectorAll('.ui-spb__slice[tabindex="0"]')).toHaveLength(1);
+    const words = (id: string) => slice(el, id).textContent!.replace(/\s+/g, " ").trim();
+    expect(words("large-1")).toBe("large-1 $600, 60% of the total , Up 20%");
+    expect(words("small-2")).toContain("About the same");
+    expect(words("Unassigned")).toContain("New");
+    expect(el.querySelector(".ui-spb__total")!.textContent!.replace(/\s+/g, " ")).toContain("$1,000Up 25% on the period before");
+  });
 
   test("spendSlices sums by dimension and gives each slice's cost before", () => {
     const s = spendSlices(ENTRIES, "team", PREVIOUS);

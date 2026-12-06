@@ -9,7 +9,7 @@
 An agent asks before it acts – risk badge, preview with an optional diff or arguments, Approve and Deny with shortcuts, a pausing countdown, and a smooth morph into a resolved row
 
 - **Element:** `<tc-approval-card>`
-- **Size:** 27.1 KB gzip · 98.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 26.3 KB gzip · 94.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -102,18 +102,15 @@ note, and the arguments as approved and as asked.
 9. **Resolved row** `.ui-ap__resolved` – what was decided and when; a timed approval's time left, Revoke and the drain bar
 10. **Stack** `.ui-ap__stack` – with `requests`: the strip `.ui-ap__stats`, a meta line `.ui-ap__meta`, the top
 
-## Looks
+## Appearance
 
-Standard puts the header on a gray tray, above a white card with the preview and “Always allow”, and the countdown
-and buttons on the tray below it. In Standard the preview sits in its own gray box. Clean is one white card with the header as its first row: the preview
-as plain rows under a hairline, then “Always allow” and the countdown, with Edit, Deny and Approve at the bottom. `actions="tray"` or `actions="card"` moves the buttons
-in either look. The diff and the arguments sit in a white box on Standard's gray preview and on a soft fill in
-Clean; `--tc-approval-card-code-max` (220px) is the height they scroll past.
+One white card with the header as its first row: the preview as plain rows under a hairline, then “Always allow” and
+the countdown, with Edit, Deny and Approve at the bottom. `actions="tray"` or `actions="card"` moves the buttons. The
+diff and the arguments sit on a soft fill; `--tc-approval-card-code-max` (220px) is the height they scroll past.
 
-“How long” is a segmented track in Standard, the chosen option raised in white, and separate chips in Clean. With
-`requests`, Standard puts the header on the tray above a white card holding the strip, the stack and the decided list;
-Clean is one white card with the header as its first row. The top request is an approval card in the same look, with
-up to two cards peeking out under it by `--tc-approval-card-peek` (6px).
+“How long” is a set of separate chips. With `requests`, one white card with the header as its first row holds the
+strip, the stack and the decided list. The top request is an approval card, with up to two cards peeking out under it
+by `--tc-approval-card-peek` (6px).
 
 ## Usage
 
@@ -337,7 +334,7 @@ export class ApprovalCardExample {
 | `cancelLabel` | `cancel-label` | `string` | `"Cancel"` | The note's Cancel button label |
 | `shortcuts` | `shortcuts` | `boolean` | `true` | Show ⌘↵ / Esc hints on the buttons (the shortcuts work either way). Default true |
 | `label` | – | `string \| Element \| undefined` | `undefined` | Small label on the gray tray above the card, e.g. "Step 4 · gmail.send": text, or an element (cloned) |
-| `actions` | `actions` | `"tray" \| "card" \| undefined` | `undefined` | Where the buttons sit: on the gray tray below the card or inside the white card. Default: "tray" in the Standard look, "card" in the Clean look |
+| `actions` | `actions` | `"tray" \| "card" \| undefined` | `undefined` | Where the buttons sit: on the gray tray below the card or inside the white card. Default: "card" |
 | `why` | `why` | `string \| undefined` | `undefined` | "Why you're seeing this": one line on what made the agent ask, e.g. the rule or threshold it met |
 | `whyLabel` | `why-label` | `string` | `"Why you're seeing this"` | The heading of the `why` line |
 | `consequences` | – | `ApprovalConsequences \| undefined` | `undefined` | What happens if the person approves, and if they deny – one sentence each |
@@ -365,7 +362,6 @@ export class ApprovalCardExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | Locale for the requests' time of day |
 | `editedArgs` | – | `ApprovalArgs \| undefined` | – | The arguments as they'd be approved now: `args` with the person's changes |
 | `argsEdited` | – | `` | – | Some argument differs from `args` |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -387,15 +383,15 @@ export class ApprovalCardExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-approval-card-primary-kbd-fg` | `light-dark(rgba(255, 255, 255, 0.72), rgba(25, 25, 27, 0.72))` | both |
-| `--tc-approval-card-spin` | `800ms` | both |
-| `--tc-approval-card-code-max` | `220px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-approval-card-primary-kbd-fg` | `light-dark(rgba(255, 255, 255, 0.72), rgba(25, 25, 27, 0.72))` |
+| `--tc-approval-card-spin` | `800ms` |
+| `--tc-approval-card-code-max` | `220px` |
 
-#### Design tokens it reads (88)
+#### Design tokens it reads (85)
 
-`--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-primary-bg`, `--tc-action-primary-bg-active`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-control`, `--tc-border-control-hover`, `--tc-border-default`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-md`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-moderate`, `--tc-duration-quick`, `--tc-duration-shimmer`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-duration-slowest`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-hairline`, `--tc-kbd-bg`, `--tc-kbd-fg`, `--tc-kbd-font-size`, `--tc-kbd-font-weight`, `--tc-kbd-h`, `--tc-kbd-on-inverse-bg`, `--tc-kbd-px`, `--tc-kbd-radius`, `--tc-kbd-shadow`, `--tc-line-height-none`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-pill-font-size-lg`, `--tc-pill-font-weight`, `--tc-pill-h-lg`, `--tc-pill-px-lg`, `--tc-pill-radius`, `--tc-radius-lg`, `--tc-radius-xs`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-control`, `--tc-surface-inverse`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-on-inverse`, `--tc-text-primary`, `--tc-tracking-normal`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-primary-bg`, `--tc-action-primary-bg-active`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-control`, `--tc-border-control-hover`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-md`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-moderate`, `--tc-duration-quick`, `--tc-duration-shimmer`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-duration-slowest`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-hairline`, `--tc-kbd-bg`, `--tc-kbd-fg`, `--tc-kbd-font-size`, `--tc-kbd-font-weight`, `--tc-kbd-h`, `--tc-kbd-on-inverse-bg`, `--tc-kbd-px`, `--tc-kbd-radius`, `--tc-kbd-shadow`, `--tc-line-height-none`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-pill-font-size-lg`, `--tc-pill-font-weight`, `--tc-pill-h-lg`, `--tc-pill-px-lg`, `--tc-pill-radius`, `--tc-radius-xs`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-control`, `--tc-surface-inverse`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-on-inverse`, `--tc-text-primary`, `--tc-tracking-normal`, `--tc-tray-inset`, `--tc-tray-radius`
 
 ## Frameworks
 
@@ -667,7 +663,7 @@ embargo forward a week. Next: Run the station ID migration.”
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -693,7 +689,7 @@ embargo forward a week. Next: Run the station ID migration.”
 | inert | 102 | 112 | 15.5 | 15.5 | itself, internal/controllers | Closed and leaving parts are out of the tab order and hidden from screen readers. |
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/approval-parts, internal/approval-stack, internal/kit | Focus rings for keyboard users. |
 | inset | 87 | 66 | 14.1 | 14.1 | itself | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/approval-parts, internal/approval-stack, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | itself | – |
 
 ### Progressive

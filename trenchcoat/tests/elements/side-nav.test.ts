@@ -1,7 +1,7 @@
 /*
  * <tc-side-nav> in real browsers: the landmark, brand and current page, links and buttons, sections and badges,
  * tc-navigate (prevented, and left to the browser on modifier clicks), disabled items, arrow keys, folding into a
- * rail, the page's children after the items, the React wrapper and axe in both looks and both themes.
+ * rail, the page's children after the items, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -36,7 +36,7 @@ const ITEMS: SideNavItem[] = [
 const text = (el: Element | null | undefined) => (el?.textContent ?? "").replace(/\s+/g, " ").trim();
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
 const link = (el: Element, id: string) => el.querySelector<HTMLElement>(`[data-index="${ITEMS.findIndex((i) => i.id === id)}"] .ui-snav__link`)!;
-const make = (look = "standard", extra = html``) =>
+const make = (look = "clean", extra = html``) =>
   fixture<TcSideNav>(html`<tc-side-nav look=${look} brand="Halden Institute" brand-href="#home" current="portfolio" .items=${ITEMS} style="height: 480px">${extra}</tc-side-nav>`);
 
 describe("tc-side-nav", () => {
@@ -48,28 +48,26 @@ describe("tc-side-nav", () => {
     ]);
   });
 
-  for (const look of ["standard", "clean"]) {
-    test(`${look}: a named nav of links; the current item is aria-current; the brand links home`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("snav");
-      expect(el.dataset.look).toBe(look);
-      const nav = el.querySelector(".ui-snav__nav")!;
-      expect(nav.tagName).toBe("NAV");
-      expect(nav.getAttribute("aria-label")).toBe("Main");
-      expect([...el.querySelectorAll(".ui-snav__label")].map(text)).toEqual(ITEMS.map((i) => i.label));
-      const current = el.querySelectorAll("[aria-current=page]");
-      expect(current.length).toBe(1);
-      expect(text(current[0])).toBe("Portfolio 12");
-      expect(link(el, "home").getAttribute("href")).toBe("#home");
-      expect(link(el, "studies").tagName).toBe("BUTTON");
-      expect(el.querySelector<HTMLAnchorElement>("a.ui-snav__brand")!.getAttribute("href")).toBe("#home");
-      expect(text(el.querySelector(".ui-snav__brand"))).toBe("Halden Institute");
-      // A section names its list
-      const list = el.querySelectorAll(".ui-snav__list")[1];
-      expect(text(document.getElementById(list.getAttribute("aria-labelledby")!))).toBe("Institute");
-      expect(el.querySelectorAll(".ui-snav__icon svg").length).toBe(ITEMS.length);
-    });
-  }
+  test(`a named nav of links; the current item is aria-current; the brand links home`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("snav");
+    expect(el.dataset.look).toBe("clean");
+    const nav = el.querySelector(".ui-snav__nav")!;
+    expect(nav.tagName).toBe("NAV");
+    expect(nav.getAttribute("aria-label")).toBe("Main");
+    expect([...el.querySelectorAll(".ui-snav__label")].map(text)).toEqual(ITEMS.map((i) => i.label));
+    const current = el.querySelectorAll("[aria-current=page]");
+    expect(current.length).toBe(1);
+    expect(text(current[0])).toBe("Portfolio 12");
+    expect(link(el, "home").getAttribute("href")).toBe("#home");
+    expect(link(el, "studies").tagName).toBe("BUTTON");
+    expect(el.querySelector<HTMLAnchorElement>("a.ui-snav__brand")!.getAttribute("href")).toBe("#home");
+    expect(text(el.querySelector(".ui-snav__brand"))).toBe("Halden Institute");
+    // A section names its list
+    const list = el.querySelectorAll(".ui-snav__list")[1];
+    expect(text(document.getElementById(list.getAttribute("aria-labelledby")!))).toBe("Institute");
+    expect(el.querySelectorAll(".ui-snav__icon svg").length).toBe(ITEMS.length);
+  });
 
   test("tc-navigate carries id, href and item; prevented, the link isn't followed and current stays", async () => {
     const el = await make();
@@ -171,7 +169,7 @@ describe("tc-side-nav", () => {
   });
 
   test("the page's children come after the items, and sit at the bottom", async () => {
-    const el = await make("standard", html`<div class="promo">Review in 6 days <button type="button">Prep brief</button></div>`);
+    const el = await make("clean", html`<div class="promo">Review in 6 days <button type="button">Prep brief</button></div>`);
     const promo = el.querySelector(".promo")!;
     const nav = el.querySelector(".ui-snav__nav")!;
     expect(nav.compareDocumentPosition(promo) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();

@@ -9,7 +9,7 @@
 A synchronized slider and numeric input
 
 - **Element:** `<tc-slider-field>`
-- **Size:** 7.6 KB gzip · 26.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.2 KB gzip · 25.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -141,7 +141,6 @@ export class SliderFieldExample {
 | `name` | `name` | `string` | `""` | Form field name; objects and arrays are serialized as JSON. |
 | `disabled` | `disabled` | `boolean` | `false` | Disable editing and omit the control from form submission. |
 | `required` | `required` | `boolean` | `false` | Require a nonempty value. |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -380,11 +379,11 @@ Arrow keys change the slider by one step. The numeric field supports typing and 
 
 ### Screen readers
 
-Visible labels name native controls. Form panels group their controls under a heading and announce action results through a status region. Standard and Clean use the same semantics.
+Visible labels name native controls. Form panels group their controls under a heading and announce action results through a status region.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

@@ -24,23 +24,17 @@ const button = (el: Element, name: string) =>
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
 
 describe("tc-voice-mode", () => {
-  test("the host is the root, in both looks; the orb shows the state", async () => {
-    const el = await fixture<TcVoiceMode>(html`<tc-voice-mode look="standard" state="listening" .turns=${turns}></tc-voice-mode>`);
+  test("the host is the root; the orb shows the state", async () => {
+    const el = await fixture<TcVoiceMode>(html`<tc-voice-mode state="listening" .turns=${turns}></tc-voice-mode>`);
     expect(el.dataset.ui).toBe("vm");
-    expect(el.dataset.look).toBe("standard");
+    expect(el.dataset.look).toBe("clean");
     expect(el.dataset.state).toBe("listening");
     const orb = el.querySelector("tc-voice-orb")!;
     expect(orb.state).toBe("listening");
-    expect(orb.size).toBe(148);
+    expect(orb.size).toBe(128);
     expect(orb.getAttribute("aria-hidden")).toBe("true");
     expect(el.querySelector(".ui-vm__state")!.textContent!.trim()).toBe("Listening");
-    // Standard: the controls sit on the tray, outside the card
-    expect(el.querySelector(".ui-vm__card .ui-vm__bar")).toBeNull();
-    el.look = "clean";
-    await settle();
-    expect(el.dataset.look).toBe("clean");
-    // The card is rebuilt for the other look: a new orb
-    expect(el.querySelector("tc-voice-orb")!.size).toBe(128);
+    // The controls sit inside the card
     expect(el.querySelector(".ui-vm__card .ui-vm__bar")).toBeTruthy();
   });
 
@@ -256,7 +250,7 @@ describe("tc-voice-mode", () => {
   });
 
   for (const theme of ["light", "dark"] as const)
-    test(`axe: no violations in either look (${theme})`, async () => {
+    test(`axe: no violations (${theme})`, async () => {
       const partial: VoiceTurn[] = [...turns, { id: "u2", role: "user", text: "Yes, and add", partial: true }];
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="background: Canvas">
         <tc-voice-mode heading="Atlas" state="speaking" .turns=${partial}></tc-voice-mode>

@@ -15,7 +15,7 @@ import type { Accessor, Row, TooltipData } from "./internal/chart/types";
  * picks others). Names and counts sit at the left, rates against the step before (or the first, `rate-base="first"`)
  * at the right. The bars widen out step after step when the chart comes on screen and glide when the data changes.
  *   · one tab stop: arrows move step to step, each read with its count and rate
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-funnel-chart heading="Grant pipeline" .data=${[{ label: "Submitted", value: 240 }, …]}></tc-funnel-chart>
  */

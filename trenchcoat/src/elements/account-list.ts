@@ -16,7 +16,7 @@ import { pick } from "./internal/util";
  *   · the rows' buttons are one tab stop: ↑ / ↓ move between rows, ← / → between a row's buttons (Show identifier,
  *     View), Home / End to the first and last row
  *   · statuses carry a word and a mark as well as a tint, so colour is never the only cue
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-account-list .accounts=${[{ id: "a1", institution: "Banque Rhône", country: "France", type: "Business operating",
  *     number: "FR7630006000011234567890189", status: "flagged" }]}></tc-account-list>
@@ -252,24 +252,8 @@ export class TcAccountList extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="acl"] {
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="acl"] {
+/* One quiet white card */
+[data-ui="acl"] {
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -292,9 +276,8 @@ export class TcAccountList extends TcElement {
 [data-ui="acl"] ul { margin: 0; padding: 0; list-style: none; }
 [data-ui="acl"] p, [data-ui="acl"] dl, [data-ui="acl"] dd { margin: 0; }
 [data-ui="acl"] svg { display: block; flex: none; }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="acl"] svg[stroke-width] { stroke-width: 1.6; }
+[data-ui="acl"] svg[stroke-width] { stroke-width: 1.6; }
 .ui-acl__sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-acl__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 /* ----- The header's count and the stats strip ----- */
 .ui-acl__count { display: inline-flex; align-items: center; gap: var(--tc-space-1); height: var(--tc-pill-h); padding: 0 var(--tc-pill-px); border-radius: var(--tc-pill-radius); font-size: var(--tc-pill-font-size); font-weight: var(--tc-pill-font-weight); line-height: var(--tc-line-height-tight); background: var(--tc-fill-default); color: var(--tc-text-secondary); white-space: nowrap; }
 .ui-acl__count-n { font-variant-numeric: tabular-nums; color: var(--tc-text-primary); }
@@ -309,7 +292,6 @@ export class TcAccountList extends TcElement {
 .ui-acl__icon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--tc-radius-md); background: var(--tc-fill-subtle); color: var(--tc-icon-muted); }
 .ui-acl__main { display: grid; gap: var(--tc-space-0-5); min-width: 0; }
 .ui-acl__title { overflow: hidden; color: var(--tc-text-primary); line-height: var(--tc-line-height-snug); text-overflow: ellipsis; white-space: nowrap; }
-:where([data-look="standard"], [data-look="standard"] *).ui-acl__inst { font-weight: var(--tc-font-weight-medium); }
 .ui-acl__where { color: var(--tc-text-secondary); }
 .ui-acl__meta { display: flex; flex-wrap: wrap; gap: var(--tc-space-0-5) var(--tc-space-3); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); color: var(--tc-text-muted); }
 .ui-acl__number { font-family: var(--tc-font-mono); font-size: var(--tc-font-size-xs); color: var(--tc-text-secondary); }

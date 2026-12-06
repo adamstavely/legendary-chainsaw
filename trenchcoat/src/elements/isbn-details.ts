@@ -30,8 +30,7 @@ import { safeMediaUrl } from "./internal/safe-media";
  * next mark; Esc closes the card and returns focus to the mark. The pointer can move from the mark into the card – it
  * stays open while the pointer is over either. Results are announced in a polite status region.
  *
- * Standard tints each mark with a soft accent fill and a solid underline, and frames the cover with a raised shadow;
- * Clean marks with a dotted underline only and gives the cover a hairline.
+ * Marks have a dotted underline only, and the cover has a hairline.
  */
 
 /** What parseIsbn() finds: the ISBN in both forms (no ISBN-10 for 979 numbers). Invalid input gives `isbn13: ""` */
@@ -458,14 +457,12 @@ export class TcIsbnDetails extends TcElement {
 [data-ui="isbn"] :is(button, [tabindex]):focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-isbn__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ui-isbn__glyph { display: block; flex: none; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
-:where([data-look="clean"], [data-look="clean"] *).ui-isbn__glyph { stroke-width: 1.4; }
+.ui-isbn__glyph { stroke-width: 1.4; }
 .ui-isbn__text { white-space: pre-wrap; overflow-wrap: break-word; }
 /* ----- The marks ----- */
 .ui-isbn__mark { display: inline; padding: 0 var(--tc-space-0-5); border-radius: var(--tc-radius-2xs); color: var(--tc-accent-text); font-variant-numeric: tabular-nums; white-space: nowrap; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; box-decoration-break: clone; -webkit-box-decoration-break: clone; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), text-decoration-color var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="standard"], [data-look="standard"] *).ui-isbn__mark { background: var(--tc-accent-subtle); text-decoration-color: color-mix(in srgb, var(--tc-accent-text) 45%, transparent); }
-:where([data-look="standard"], [data-look="standard"] *).ui-isbn__mark:is(:hover, [data-open]) { background: var(--tc-accent-highlight); text-decoration-color: currentColor; }
-:where([data-look="clean"], [data-look="clean"] *).ui-isbn__mark { padding: 0; text-decoration-style: dotted; text-decoration-thickness: 1.5px; text-decoration-color: color-mix(in srgb, var(--tc-accent-text) 60%, transparent); }
-:where([data-look="clean"], [data-look="clean"] *).ui-isbn__mark:is(:hover, [data-open]) { background: var(--tc-accent-subtle); text-decoration-color: currentColor; }
+.ui-isbn__mark { padding: 0; text-decoration-style: dotted; text-decoration-thickness: 1.5px; text-decoration-color: color-mix(in srgb, var(--tc-accent-text) 60%, transparent); }
+.ui-isbn__mark:is(:hover, [data-open]) { background: var(--tc-accent-subtle); text-decoration-color: currentColor; }
 .ui-isbn__mark:focus-visible { outline-offset: 1px; }
 /* ----- The card (internal/popover.ts places it) ----- */
 .tc-pop.ui-isbn__pop { display: grid; gap: var(--tc-space-3); width: 320px; padding: var(--tc-space-3); font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-snug); text-align: left; -webkit-font-smoothing: antialiased; }
@@ -474,8 +471,7 @@ export class TcIsbnDetails extends TcElement {
 .ui-isbn__pop :is(button, [tabindex]):focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-isbn__book { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: var(--tc-space-3); align-items: start; }
 .ui-isbn__cover { position: relative; display: grid; place-items: center; width: 64px; aspect-ratio: 2 / 3; overflow: hidden; border-radius: var(--tc-radius-xs); background: var(--tc-fill-subtle); color: var(--tc-icon-muted); }
-:where([data-look="standard"], [data-look="standard"] *) .ui-isbn__cover:not([data-loading]) { box-shadow: var(--tc-shadow-raised); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-isbn__cover { box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
+.ui-isbn__cover { box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
 /* No book to show: a smaller placeholder */
 .ui-isbn__pop:is([data-status="empty"], [data-status="error"]) .ui-isbn__book { grid-template-columns: 40px minmax(0, 1fr); }
 .ui-isbn__pop:is([data-status="empty"], [data-status="error"]) .ui-isbn__cover { width: 40px; }

@@ -9,7 +9,7 @@
 Connected teammates – a cursor drags a new one into the empty slot, the line turns solid and they go online
 
 - **Element:** `<tc-team-invite>`
-- **Size:** 7.8 KB gzip · 23.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.5 KB gzip · 22.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -156,23 +156,23 @@ export class TeamInviteExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-team-invite-u` | `calc(100cqw / 600)` | both |
-| `--tc-team-invite-bubble-ring` | `light-dark(rgba(10, 10, 10, 0.06), rgba(255, 255, 255, 0.08))` | both |
-| `--tc-team-invite-face` | `light-dark(#eef0f4, #2e2e33)` | both |
-| `--tc-team-invite-line-a` | `light-dark(#e4e7ec, rgba(255, 255, 255, 0.14))` | both |
-| `--tc-team-invite-line-b` | `light-dark(#e4e7ec, rgba(255, 255, 255, 0.14))` | both |
-| `--tc-team-invite-dash` | `light-dark(#e4e7ec, rgba(255, 255, 255, 0.14))` | both |
-| `--tc-team-invite-plus` | `light-dark(#c4c4c4, #5c5c61)` | both |
-| `--tc-team-invite-online` | `light-dark(#34c46a, #3fd17a)` | both |
-| `--tc-team-invite-dot-ring` | `light-dark(#e2f6e9, #24392c)` | both |
-| `--tc-team-invite-dot-edge` | `light-dark(rgba(52, 196, 106, 0.1), rgba(63, 209, 122, 0.12))` | both |
-| `--tc-team-invite-cursor` | `#141b34` | both |
-| `--tc-team-invite-shadow` | `0 calc(10 * var(--tc-team-invite-u)) calc(24 * var(--tc-team-invite-u)) light-dark(rgba(0, 0, 0, 0.07), rgba(0, 0, 0, 0.4)), 0 calc(2 * var(--tc-team-invite-u)) calc(5 * var(--tc-team-invite-u)) light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.3))` | both |
-| `--tc-team-invite-lift` | `0 calc(18 * var(--tc-team-invite-u)) calc(34 * var(--tc-team-invite-u)) light-dark(rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.5)), 0 calc(3 * var(--tc-team-invite-u)) calc(8 * var(--tc-team-invite-u)) light-dark(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.3))` | both |
-| `--tc-team-invite-loop` | `4.4s` | both |
-| `--tc-team-invite-runs` | `2.7` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-team-invite-u` | `calc(100cqw / 600)` |
+| `--tc-team-invite-bubble-ring` | `light-dark(rgba(10, 10, 10, 0.06), rgba(255, 255, 255, 0.08))` |
+| `--tc-team-invite-face` | `light-dark(#eef0f4, #2e2e33)` |
+| `--tc-team-invite-line-a` | `light-dark(#e4e7ec, rgba(255, 255, 255, 0.14))` |
+| `--tc-team-invite-line-b` | `light-dark(#e4e7ec, rgba(255, 255, 255, 0.14))` |
+| `--tc-team-invite-dash` | `light-dark(#e4e7ec, rgba(255, 255, 255, 0.14))` |
+| `--tc-team-invite-plus` | `light-dark(#c4c4c4, #5c5c61)` |
+| `--tc-team-invite-online` | `light-dark(#34c46a, #3fd17a)` |
+| `--tc-team-invite-dot-ring` | `light-dark(#e2f6e9, #24392c)` |
+| `--tc-team-invite-dot-edge` | `light-dark(rgba(52, 196, 106, 0.1), rgba(63, 209, 122, 0.12))` |
+| `--tc-team-invite-cursor` | `#141b34` |
+| `--tc-team-invite-shadow` | `0 calc(10 * var(--tc-team-invite-u)) calc(24 * var(--tc-team-invite-u)) light-dark(rgba(0, 0, 0, 0.07), rgba(0, 0, 0, 0.4)), 0 calc(2 * var(--tc-team-invite-u)) calc(5 * var(--tc-team-invite-u)) light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.3))` |
+| `--tc-team-invite-lift` | `0 calc(18 * var(--tc-team-invite-u)) calc(34 * var(--tc-team-invite-u)) light-dark(rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.5)), 0 calc(3 * var(--tc-team-invite-u)) calc(8 * var(--tc-team-invite-u)) light-dark(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.3))` |
+| `--tc-team-invite-loop` | `4.4s` |
+| `--tc-team-invite-runs` | `2.7` |
 
 #### Design tokens it reads (3)
 
@@ -248,7 +248,7 @@ hidden from assistive technology. Nothing in it can be operated.
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -322,7 +322,7 @@ hidden from assistive technology. Nothing in it can be operated.
 
 What it renders doesn't grow with avatars (tested to 1,000 items).
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

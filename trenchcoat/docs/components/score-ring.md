@@ -9,7 +9,7 @@
 One overall score from weighted sub-scores – a ring with a segment per part as long as its weight and filled to its score, the score and its band in the middle, a row per part that isolates its segment, and the metrics behind the score
 
 - **Element:** `<tc-score-ring>`
-- **Size:** 11.6 KB gzip · 35.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.2 KB gzip · 33.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -59,12 +59,11 @@ screen.
 5. **Row** `.ui-scrg__row` – a sub-score's swatch, name, share of the score and value
 6. **Metrics** `.ui-scrg__metrics` – the facts behind the score, each with its unit and change
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it. Clean is one white card with the header
-as its first row. The ring, rows and metrics are the same in both. Segments take the chart palette in turn unless a
-sub-score gives its own `color`. `--tc-scrg-track` sets the empty part of each segment and `--tc-scrg-size` the ring's
-size (152 px); set either on the element. When the card is narrower than 420 px the rows sit under the ring.
+One white card with the header as its first row. Segments take the chart palette in turn unless a sub-score gives its
+own `color`. `--tc-scrg-track` sets the empty part of each segment and `--tc-scrg-size` the ring's size (152 px); set
+either on the element. When the card is narrower than 420 px the rows sit under the ring.
 
 ## Usage
 
@@ -188,7 +187,6 @@ export class ScoreRingExample {
 | `subscore` | `subscore` | `string \| null` | `null` | The selected sub-score's id, isolated until cleared. Changed by the user unless a tc-subscore-change listener calls preventDefault() |
 | `still` | `still` | `boolean` | `false` | Draw without motion |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for numbers, e.g. "de"; by default the browser's |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -207,14 +205,14 @@ export class ScoreRingExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-scrg-track` | `var(--tc-meter-track)` | both |
-| `--tc-scrg-size` | `152px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-scrg-track` | `var(--tc-meter-track)` |
+| `--tc-scrg-size` | `152px` |
 
-#### Design tokens it reads (53)
+#### Design tokens it reads (49)
 
-`--tc-border-subtle`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-fill-hover`, `--tc-fill-selected`, `--tc-focus-outline`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-4xl`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-line-height-display`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-meter-track`, `--tc-radius-2xs`, `--tc-radius-sm`, `--tc-scrg-ink`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-space-6`, `--tc-status-danger-fg`, `--tc-status-info-fg`, `--tc-status-success-fg`, `--tc-status-warning-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tracking-tight`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-border-subtle`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-fill-hover`, `--tc-fill-selected`, `--tc-focus-outline`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-4xl`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-line-height-display`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-meter-track`, `--tc-radius-2xs`, `--tc-radius-sm`, `--tc-scrg-ink`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-space-6`, `--tc-status-danger-fg`, `--tc-status-info-fg`, `--tc-status-success-fg`, `--tc-status-warning-fg`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tracking-tight`
 
 #### Functions
 
@@ -410,7 +408,7 @@ The metrics are a description list.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

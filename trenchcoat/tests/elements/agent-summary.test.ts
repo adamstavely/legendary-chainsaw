@@ -1,6 +1,6 @@
 /*
  * <tc-agent-summary> in real browsers: the facts, the figures worked out from the days, the chart and its table, the
- * failures, the actions, narrow width, the React wrapper and axe in both looks and both themes.
+ * failures, the actions, narrow width, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -160,17 +160,15 @@ describe("React", () => {
 });
 
 describe("accessibility", () => {
-  for (const look of ["standard", "clean"]) {
-    for (const scheme of ["light", "dark"]) {
-      test(`no axe violations, ${look} ${scheme}`, async () => {
-        const wrap = await fixture<HTMLElement>(
-          html`<div data-look=${look} style=${`color-scheme: ${scheme}; background: Canvas`}><tc-agent-summary name="Invoice matcher" status="failing" model="Model M" owner="Finance" live-version="v12" draft-version="v13" .tools=${["Ledger search"]} .days=${DAYS} .medianDuration=${41_000} .cost=${12.8} .failures=${FAILURES}></tc-agent-summary></div>`,
-        );
-        wrap.querySelector<HTMLElement>(".ui-agsm__toggle")!.click();
-        await finish(wrap);
-        const { violations } = await axe.run(wrap);
-        expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
-      });
-    }
+  for (const scheme of ["light", "dark"]) {
+    test(`no axe violations, ${scheme}`, async () => {
+      const wrap = await fixture<HTMLElement>(
+        html`<div data-look=clean style=${`color-scheme: ${scheme}; background: Canvas`}><tc-agent-summary name="Invoice matcher" status="failing" model="Model M" owner="Finance" live-version="v12" draft-version="v13" .tools=${["Ledger search"]} .days=${DAYS} .medianDuration=${41_000} .cost=${12.8} .failures=${FAILURES}></tc-agent-summary></div>`,
+      );
+      wrap.querySelector<HTMLElement>(".ui-agsm__toggle")!.click();
+      await finish(wrap);
+      const { violations } = await axe.run(wrap);
+      expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
+    });
   }
 });

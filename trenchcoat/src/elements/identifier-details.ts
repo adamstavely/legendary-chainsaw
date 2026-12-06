@@ -39,8 +39,7 @@ import { safeUrl } from "./internal/safe-url";
  * the next mark; the Menu key or Shift + F10 opens the card and moves into it; Esc closes the card and returns focus
  * to the mark. Results are announced in a polite status region.
  *
- * Standard tints each mark with a soft accent fill and a solid underline; Clean marks with a dotted underline only.
- * Identifiers are set in the monospace face in both.
+ * Each mark gets a dotted underline only. Identifiers are set in the monospace face.
  */
 
 /** What can be found: DOIs, IP addresses, file hashes, CVE ids and parcel tracking numbers */
@@ -676,20 +675,18 @@ export class TcIdentifierDetails extends TcElement {
 :where([data-ui="idd"]) ul { list-style: none; }
 [data-ui="idd"] :is(button, a, [tabindex]):focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-idd__glyph { display: block; flex: none; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
-:where([data-look="clean"], [data-look="clean"] *).ui-idd__glyph { stroke-width: 1.4; }
+.ui-idd__glyph { stroke-width: 1.4; }
 .ui-idd__text { white-space: pre-wrap; overflow-wrap: break-word; }
 /* ----- The marks ----- */
 .ui-idd__mark { display: inline; padding: 0 var(--tc-space-0-5); border-radius: var(--tc-radius-2xs); color: var(--tc-accent-text); font-family: var(--tc-font-mono); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; overflow-wrap: anywhere; word-break: break-all; box-decoration-break: clone; -webkit-box-decoration-break: clone; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), text-decoration-color var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="standard"], [data-look="standard"] *).ui-idd__mark { background: var(--tc-accent-subtle); text-decoration-color: color-mix(in srgb, var(--tc-accent-text) 45%, transparent); }
-:where([data-look="standard"], [data-look="standard"] *).ui-idd__mark:is(:hover, [data-open]) { background: var(--tc-accent-highlight); text-decoration-color: currentColor; }
-:where([data-look="clean"], [data-look="clean"] *).ui-idd__mark { padding: 0; text-decoration-style: dotted; text-decoration-thickness: 1.5px; text-decoration-color: color-mix(in srgb, var(--tc-accent-text) 60%, transparent); }
-:where([data-look="clean"], [data-look="clean"] *).ui-idd__mark:is(:hover, [data-open]) { background: var(--tc-accent-subtle); text-decoration-color: currentColor; }
+.ui-idd__mark { padding: 0; text-decoration-style: dotted; text-decoration-thickness: 1.5px; text-decoration-color: color-mix(in srgb, var(--tc-accent-text) 60%, transparent); }
+.ui-idd__mark:is(:hover, [data-open]) { background: var(--tc-accent-subtle); text-decoration-color: currentColor; }
 .ui-idd__mark:focus-visible { outline-offset: 1px; }
 /* ----- The card (internal/popover.ts places it) ----- */
 .tc-pop.ui-idd__pop { display: grid; gap: var(--tc-space-3); width: 340px; padding: var(--tc-space-3); font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-snug); text-align: left; -webkit-font-smoothing: antialiased; }
 .ui-idd__head { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: var(--tc-space-3); align-items: center; }
 .ui-idd__badge { display: grid; place-items: center; width: 40px; aspect-ratio: 1; border-radius: var(--tc-radius-md); background: var(--tc-accent-subtle); color: var(--tc-accent-text); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-idd__badge { background: var(--tc-fill-subtle); color: var(--tc-icon-muted); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
+.ui-idd__badge { background: var(--tc-fill-subtle); color: var(--tc-icon-muted); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
 .ui-idd__icon { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
 .ui-idd__id { display: grid; gap: var(--tc-space-0-5); min-width: 0; }
 .ui-idd__kind { color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); }

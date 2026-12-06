@@ -35,13 +35,12 @@ data changes the bars re-sort and glide. `keep-order` keeps the rows' order, and
 5. **Value** `.tc-chart__value` – the running share where the emphasised bars end
 6. **Tooltip** `.tc-chart__tip` – the item's value, its share and the running share
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row; `bare` drops both, for a chart inside another component. Bars take `--tc-plot-accent` and `--tc-plot-rest`, the
-line and its dots `--tc-plot-line-rest`, and the threshold `--tc-plot-zero` – override any on the element. Values are
-written in the text inks beside the line, never on a bar. `still` (or the system's reduced-motion setting) draws
-everything at once.
+One white card with the header as its first row; `bare` drops the card, for a chart inside another component. Bars
+take `--tc-plot-accent` and `--tc-plot-rest`, the line and its dots `--tc-plot-line-rest`, and the threshold
+`--tc-plot-zero` – override any on the element. Values are written in the text inks beside the line, never on a bar.
+`still` (or the system's reduced-motion setting) draws everything at once.
 
 ## Keyboard
 

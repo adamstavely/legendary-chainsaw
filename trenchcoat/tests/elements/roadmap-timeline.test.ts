@@ -1,7 +1,7 @@
 /*
  * <tc-roadmap-timeline> in real browsers: lanes, bars, milestones, the Today line, dependency arrows (late ones
  * marked), the scale switch, the grid's keys, selection and its details, an empty chart, the React wrapper and axe in
- * both looks and both themes.
+ * both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -27,7 +27,7 @@ const ITEMS: RoadmapItem[] = [
   { id: "q2", lane: "b", label: "Ingest", start: "2027-03-08", end: "2027-05-21", status: "at-risk", dependsOn: ["q1"] },
   { id: "q3", lane: "b", label: "Launch", start: "2027-06-15", milestone: true, dependsOn: ["q2"] },
 ];
-const make = (look = "standard", extra: Partial<TcRoadmapTimeline> = {}) =>
+const make = (look = "clean", extra: Partial<TcRoadmapTimeline> = {}) =>
   fixture<TcRoadmapTimeline>(html`<tc-roadmap-timeline look=${look} locale="en-GB" heading="Plan" today="2027-04-07" .lanes=${LANES} .items=${ITEMS} .scale=${extra.scale ?? "month"}></tc-roadmap-timeline>`);
 const cells = (el: Element) => [...el.querySelectorAll<HTMLElement>('[role="gridcell"][data-item]')];
 const cell = (el: Element, id: string) => el.querySelector<HTMLElement>(`[data-item="${id}"]`)!;
@@ -41,22 +41,20 @@ describe("tc-roadmap-timeline", () => {
     expect(Number.isNaN(dayNumber("soon"))).toBe(true);
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: a grid with a row per lane, cells in date order, statuses as words and marks, one tab stop`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("rdm");
-      expect(el.dataset.look).toBe(look);
-      const grid = el.querySelector('[role="grid"]')!;
-      expect(grid.getAttribute("aria-labelledby")).toBe(el.querySelector(".tc-head__title")!.id);
-      expect([...el.querySelectorAll('[role="rowheader"]')].map(text)).toEqual(["Sensors Marine lab", "Portal"]);
-      expect(cells(el).map((c) => c.dataset.item)).toEqual(["p1", "p2", "q1", "q2", "q3"]);
-      expect(cell(el, "q2").getAttribute("aria-label")).toBe("Ingest, 8 Mar to 21 May 2027, At risk");
-      expect(cell(el, "p2").getAttribute("aria-label")).toContain("50% done");
-      expect(cell(el, "q3").getAttribute("aria-label")).toMatch(/^Launch, milestone, 15 Jun 2027, Planned$/);
-      expect(cells(el).filter((c) => c.tabIndex === 0)).toHaveLength(1);
-      expect([...el.querySelectorAll(".ui-rdm__key")].map(text)).toEqual(["Planned", "Active", "Done", "At risk", "Milestone"]);
-    });
-  }
+  test(`a grid with a row per lane, cells in date order, statuses as words and marks, one tab stop`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("rdm");
+    expect(el.dataset.look).toBe("clean");
+    const grid = el.querySelector('[role="grid"]')!;
+    expect(grid.getAttribute("aria-labelledby")).toBe(el.querySelector(".tc-head__title")!.id);
+    expect([...el.querySelectorAll('[role="rowheader"]')].map(text)).toEqual(["Sensors Marine lab", "Portal"]);
+    expect(cells(el).map((c) => c.dataset.item)).toEqual(["p1", "p2", "q1", "q2", "q3"]);
+    expect(cell(el, "q2").getAttribute("aria-label")).toBe("Ingest, 8 Mar to 21 May 2027, At risk");
+    expect(cell(el, "p2").getAttribute("aria-label")).toContain("50% done");
+    expect(cell(el, "q3").getAttribute("aria-label")).toMatch(/^Launch, milestone, 15 Jun 2027, Planned$/);
+    expect(cells(el).filter((c) => c.tabIndex === 0)).toHaveLength(1);
+    expect([...el.querySelectorAll(".ui-rdm__key")].map(text)).toEqual(["Planned", "Active", "Done", "At risk", "Milestone"]);
+  });
 
   test("geometry: bars from start to end, later work further right, Today on its day, progress filled", async () => {
     const el = await make();

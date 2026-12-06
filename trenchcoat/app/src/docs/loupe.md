@@ -8,7 +8,7 @@ related: tooltip, command-menu, isbn-details, dialog
 
 A design-system inspector laid over the live page, for the people who build it. Turn it on with ⌘⇧L / Ctrl Shift L
 (or `active`). Every component on the page gets an outline: the elements marked `data-ds-component` and the
-library's own elements. Point at one for a card with its name, where its code lives, its size and look, and links to
+library's own elements. Point at one for a card with its name, where its code lives, its size, and links to
 its docs, source and design file. A ruler across the top of the window marks each breakpoint and the window's width,
 and the panel says which breakpoint applies. With Layouts on, flex and grid containers are outlined and listed with
 their direction, gap and alignment.
@@ -36,15 +36,15 @@ reach every one. Escape turns it off.
 3. **Breakpoints** `.ui-lpe__bps` – each breakpoint and its range, the current one marked
 4. **Components list** `.ui-lpe__list` – every component found; pick one to scroll to it and keep its card up
 5. **Outline** `.ui-lpe__outline` – round each component, named when it's the one in focus
-6. **Card** `.ui-lpe__card` – the component's name, path, size, look and links
+6. **Card** `.ui-lpe__card` – the component's name, path, size and links
 7. **Ruler** `.ui-lpe__ruler` – breakpoints across the top of the window, with the window's width
 8. **Layout outline** `.ui-lpe__layout` – round a flex or grid container, with its direction and gap
 
-## Looks
+## Appearance
 
-Standard puts the panel's header on a gray tray above a white card; Clean is one white card with the header as its
-first row. Floating (the default) the panel sits at the window's bottom right with an overlay shadow, and shows only
-while it's on, unless you add `launcher`. With `floating` off, it's a card in the page with an Inspect button.
+One white card with the panel's header as its first row. Floating (the default) the panel sits at the window's bottom
+right with an overlay shadow, and shows only while it's on, unless you add `launcher`. With `floating` off, it's a
+card in the page with an Inspect button.
 
 A page can set `--tc-lpe-outline` (the component outline colour), `--tc-lpe-layout` (layouts), `--tc-lpe-w` (the
 panel's width) and `--tc-lpe-ruler-h`. Breakpoints are coloured from the theme's tones, in order.

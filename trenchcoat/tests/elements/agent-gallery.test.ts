@@ -2,7 +2,7 @@
  * <tc-agent-gallery> in real browsers: the head, the tripled track with the open panel in the middle, picking a side
  * panel or using the arrows and keys, the quiet jump back into the middle copy, focus that never drops to <body>,
  * the persistent live caption, controlled `index`, narrow width, the React wrapper and the block on it, and axe in
- * both looks and both themes. Ported from the jsdom regressions of blocks/agent-gallery.tsx.
+ * both themes. Ported from the jsdom regressions of blocks/agent-gallery.tsx.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -30,7 +30,7 @@ const item = (id: string, name: string): GalleryItem => ({
 });
 const ITEMS = [item("a", "Alpha"), item("b", "Beta"), item("c", "Gamma"), item("d", "Delta")];
 
-const make = (extra: { index?: number; items?: GalleryItem[] } = {}, look: "standard" | "clean" = "standard") =>
+const make = (extra: { index?: number; items?: GalleryItem[] } = {}, look: "clean" = "clean") =>
   fixture<HTMLElement>(html`<div style="width: 1100px"><tc-agent-gallery look=${look} .items=${extra.items ?? ITEMS} .index=${extra.index}></tc-agent-gallery></div>`).then(
     (w) => w.querySelector("tc-agent-gallery")!,
   );
@@ -41,22 +41,20 @@ const arrow = (el: Element, label: string) => [...el.querySelectorAll<HTMLButton
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
 
 describe("<tc-agent-gallery>", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`structure (${look}): a named carousel, three copies of the panels, the middle one open`, async () => {
-      const el = await make({}, look);
-      expect(el.dataset.ui).toBe("ag");
-      expect(el.dataset.look).toBe(look);
-      expect(el.getAttribute("aria-roledescription")).toBe("carousel");
-      expect(el.getAttribute("aria-label")).toBe("Agents that run your playbook");
-      expect(el.querySelectorAll(".ui-ag__panel")).toHaveLength(12);
-      expect(el.querySelectorAll(".ui-ag__panel[data-open]")).toHaveLength(1);
-      expect(caption(el)).toBe("Gamma.");
-      const open = el.querySelector(".ui-ag__panel[data-open] .ui-ag__screen")!;
-      expect(open.getAttribute("role")).toBe("group");
-      expect(open.getAttribute("aria-label")).toBe("Gamma workspace");
-      expect(open.hasAttribute("aria-hidden")).toBe(false);
-    });
-  }
+  test(`structure (clean): a named carousel, three copies of the panels, the middle one open`, async () => {
+    const el = await make({}, "clean");
+    expect(el.dataset.ui).toBe("ag");
+    expect(el.dataset.look).toBe("clean");
+    expect(el.getAttribute("aria-roledescription")).toBe("carousel");
+    expect(el.getAttribute("aria-label")).toBe("Agents that run your playbook");
+    expect(el.querySelectorAll(".ui-ag__panel")).toHaveLength(12);
+    expect(el.querySelectorAll(".ui-ag__panel[data-open]")).toHaveLength(1);
+    expect(caption(el)).toBe("Gamma.");
+    const open = el.querySelector(".ui-ag__panel[data-open] .ui-ag__screen")!;
+    expect(open.getAttribute("role")).toBe("group");
+    expect(open.getAttribute("aria-label")).toBe("Gamma workspace");
+    expect(open.hasAttribute("aria-hidden")).toBe(false);
+  });
 
   test("defaults: seven made-up agents, the middle one open", async () => {
     const el = await fixture<TcAgentGallery>(html`<tc-agent-gallery></tc-agent-gallery>`);

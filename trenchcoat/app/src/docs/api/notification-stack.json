@@ -12,14 +12,6 @@
      "default": "[]",
      "description": "The notices to show, front first",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -36,25 +28,7 @@
    "cssProperties": [
     {
      "name": "--tc-notification-stack-art-stroke",
-     "value": "light-dark(rgba(0, 0, 0, 0.07), rgba(255, 255, 255, 0.07))",
-     "looks": [
-      "standard",
-      "clean"
-     ]
-    },
-    {
-     "name": "--tc-notification-stack-art-dot",
-     "value": "light-dark(#d4d4d4, rgba(255, 255, 255, 0.22))",
-     "looks": [
-      "standard"
-     ]
-    },
-    {
-     "name": "--tc-notification-stack-art-fill",
-     "value": "light-dark(#f5f5f5, rgba(255, 255, 255, 0.04))",
-     "looks": [
-      "standard"
-     ]
+     "value": "light-dark(rgba(0, 0, 0, 0.07), rgba(255, 255, 255, 0.07))"
     }
    ],
    "tokens": [
@@ -64,16 +38,13 @@
     "--tc-action-secondary-fg",
     "--tc-action-secondary-shadow",
     "--tc-action-secondary-shadow-hover",
-    "--tc-border-default",
     "--tc-card-radius",
     "--tc-card-shadow",
     "--tc-control-font-size",
     "--tc-control-font-weight",
     "--tc-control-h-md",
-    "--tc-control-h-sm",
     "--tc-control-px-md",
     "--tc-control-radius-md",
-    "--tc-control-radius-sm",
     "--tc-duration-fast",
     "--tc-duration-moderate",
     "--tc-duration-slow",
@@ -87,13 +58,11 @@
     "--tc-focus-ring-offset",
     "--tc-font-sans",
     "--tc-font-size-2xs",
-    "--tc-font-size-lg",
     "--tc-font-size-md",
     "--tc-font-weight-regular",
     "--tc-icon-muted",
     "--tc-line-height-none",
     "--tc-line-height-normal",
-    "--tc-pill-font-size",
     "--tc-pill-font-weight",
     "--tc-pill-h",
     "--tc-pill-px",
@@ -106,11 +75,7 @@
     "--tc-space-3",
     "--tc-space-3-5",
     "--tc-space-4",
-    "--tc-space-4-5",
-    "--tc-space-5",
-    "--tc-surface-overlay",
     "--tc-surface-raised",
-    "--tc-text-muted",
     "--tc-text-primary",
     "--tc-text-secondary",
     "--tc-title-color",
@@ -415,7 +380,7 @@
   "windowed": false
  },
  "size": {
-  "min": 29176,
-  "gzip": 8756
+  "min": 22988,
+  "gzip": 8009
  }
 }

@@ -28,9 +28,9 @@ What can be done to everything selected. It appears when `count` is above zero, 
 5. **Question** `.ui-bab__question` – asked before a danger action with `confirm`
 6. **Undo** `.ui-bab__undo` – on offer after an action, with `.ui-bab__left` for the time left
 
-## Looks
+## Appearance
 
-The same in Standard and Clean, drawn from the shared button tokens. `sticky` keeps it at the bottom of the scrolling area.
+Drawn from the shared button tokens. `sticky` keeps it at the bottom of the scrolling area.
 
 ## Keyboard
 

@@ -1,7 +1,7 @@
 /*
  * <tc-retrieval-inspector> in real browsers: the numbers, the rows (score against the cutoff, freshness through
  * tc-validity-badge, used with its citation), the listbox keyboard (APG, selection follows focus), the open chunk, the
- * filter (controlled and not), the misses, 10,000 chunks windowed, the wrapper, axe in both looks and themes.
+ * filter (controlled and not), the misses, 10,000 chunks windowed, the wrapper, axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -32,75 +32,73 @@ const pair = (f: Element) => `${text(f.querySelector("dt"))} ${text(f.querySelec
 const active = (el: Element) => document.getElementById(list(el).getAttribute("aria-activedescendant") ?? "");
 
 describe("tc-retrieval-inspector", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the host is the root; the numbers; a row per chunk with its score, freshness and use`, async () => {
-      const el = await fixture<TcRetrievalInspector>(html`<tc-retrieval-inspector look=${look} query="refund window" cutoff="0.5" .now=${NOW} .chunks=${CHUNKS} .misses=${MISSES}></tc-retrieval-inspector>`);
-      expect(el.dataset.ui).toBe("rti");
-      expect(el.dataset.look).toBe(look);
-      expect(getComputedStyle(el).display).toBe("block");
-      expect(text(el.querySelector(".tc-head__title"))).toBe("Retrieval");
-      expect(text(el.querySelector(".ui-rti__query"))).toBe("“refund window”");
-      expect([...el.querySelectorAll(".ui-rti__stat")].map(pair)).toEqual(["Retrieved 3", "Used 1", "Below cutoff 1", "Missed 1"]);
-      expect(list(el).getAttribute("aria-labelledby")).toBe(el.querySelector(".tc-head__title")!.id);
-      const opts = options(el);
-      expect(opts).toHaveLength(3);
-      expect(opts.map((o) => [o.getAttribute("aria-posinset"), o.getAttribute("aria-setsize")])).toEqual([["1", "3"], ["2", "3"], ["3", "3"]]);
-      // What a screen reader hears for a row
-      expect(text(opts[0])).toMatch(/^Rank 1: Returns policy, §2\.1, score 0\.91\. Damaged items can be returned within 30 days\. Used as 1/);
-      expect(text(opts[2])).toContain("0.31, below the cutoff");
-      expect(opts[2].hasAttribute("data-below")).toBe(true);
-      // Score bars on a 0–1 scale, the cutoff marked halfway
-      expect(opts[0].querySelector<HTMLElement>(".ui-rti__fill")!.style.width).toBe("91%");
-      expect(opts[0].querySelector<HTMLElement>(".ui-rti__cut")!.style.left).toBe("50%");
-      // Freshness: the validity badge, counted to `now`; none without a date
-      await settle();
-      const badges = opts.map((o) => o.querySelector("tc-validity-badge"));
-      expect(badges[0]!.compact).toBe(true);
-      expect(badges[0]!.querySelector(".ui-vb__mark")!.getAttribute("data-band")).toBe("high");
-      expect(badges[1]!.superseded).toBe(true);
-      expect(badges[1]!.querySelector(".ui-vb__mark")!.getAttribute("data-band")).toBe("stale");
-      expect(badges[2]).toBeNull();
-      expect(text(opts[0].querySelector(".ui-rti__used"))).toBe("Used as 1");
-      expect(opts[1].querySelector(".ui-rti__used")).toBeNull();
-      // The misses the app reports
-      const misses = el.querySelector(".ui-rti__misses")!;
-      expect(text(misses.querySelector("h4"))).toBe("Missed, 1");
-      expect(text(misses.querySelector(".ui-rti__miss"))).toContain("Marked relevant in the eval set");
-    });
+  test(`the host is the root; the numbers; a row per chunk with its score, freshness and use`, async () => {
+    const el = await fixture<TcRetrievalInspector>(html`<tc-retrieval-inspector look=clean query="refund window" cutoff="0.5" .now=${NOW} .chunks=${CHUNKS} .misses=${MISSES}></tc-retrieval-inspector>`);
+    expect(el.dataset.ui).toBe("rti");
+    expect(el.dataset.look).toBe("clean");
+    expect(getComputedStyle(el).display).toBe("block");
+    expect(text(el.querySelector(".tc-head__title"))).toBe("Retrieval");
+    expect(text(el.querySelector(".ui-rti__query"))).toBe("“refund window”");
+    expect([...el.querySelectorAll(".ui-rti__stat")].map(pair)).toEqual(["Retrieved 3", "Used 1", "Below cutoff 1", "Missed 1"]);
+    expect(list(el).getAttribute("aria-labelledby")).toBe(el.querySelector(".tc-head__title")!.id);
+    const opts = options(el);
+    expect(opts).toHaveLength(3);
+    expect(opts.map((o) => [o.getAttribute("aria-posinset"), o.getAttribute("aria-setsize")])).toEqual([["1", "3"], ["2", "3"], ["3", "3"]]);
+    // What a screen reader hears for a row
+    expect(text(opts[0])).toMatch(/^Rank 1: Returns policy, §2\.1, score 0\.91\. Damaged items can be returned within 30 days\. Used as 1/);
+    expect(text(opts[2])).toContain("0.31, below the cutoff");
+    expect(opts[2].hasAttribute("data-below")).toBe(true);
+    // Score bars on a 0–1 scale, the cutoff marked halfway
+    expect(opts[0].querySelector<HTMLElement>(".ui-rti__fill")!.style.width).toBe("91%");
+    expect(opts[0].querySelector<HTMLElement>(".ui-rti__cut")!.style.left).toBe("50%");
+    // Freshness: the validity badge, counted to `now`; none without a date
+    await settle();
+    const badges = opts.map((o) => o.querySelector("tc-validity-badge"));
+    expect(badges[0]!.compact).toBe(true);
+    expect(badges[0]!.querySelector(".ui-vb__mark")!.getAttribute("data-band")).toBe("high");
+    expect(badges[1]!.superseded).toBe(true);
+    expect(badges[1]!.querySelector(".ui-vb__mark")!.getAttribute("data-band")).toBe("stale");
+    expect(badges[2]).toBeNull();
+    expect(text(opts[0].querySelector(".ui-rti__used"))).toBe("Used as 1");
+    expect(opts[1].querySelector(".ui-rti__used")).toBeNull();
+    // The misses the app reports
+    const misses = el.querySelector(".ui-rti__misses")!;
+    expect(text(misses.querySelector("h4"))).toBe("Missed, 1");
+    expect(text(misses.querySelector(".ui-rti__miss"))).toContain("Marked relevant in the eval set");
+  });
 
-    test(`${look}: listbox keyboard – focus marks the first; arrows, Home, End and Page keys pick; Esc closes`, async () => {
-      const el = await fixture<TcRetrievalInspector>(html`<tc-retrieval-inspector look=${look} .chunks=${CHUNKS}></tc-retrieval-inspector>`);
-      const picks: (string | null)[] = [];
-      el.addEventListener("tc-selected-change", (e) => picks.push((e as CustomEvent<RetrievalSelectedChange>).detail.selected));
-      const box = list(el);
-      box.focus();
-      await settle();
-      expect(active(el)).toBe(options(el)[0]);
-      expect(el.selected).toBeNull();
-      key(box, "ArrowDown");
-      await settle();
-      expect(picks).toEqual(["b"]);
-      expect(active(el)).toBe(options(el)[1]);
-      expect(options(el)[1].getAttribute("aria-selected")).toBe("true");
-      expect(text(el.querySelector(".ui-rti__detail-title"))).toBe("Rank 2: Holiday returns");
-      key(box, "End");
-      await settle();
-      key(box, "ArrowDown");
-      await settle();
-      key(box, "PageUp");
-      await settle();
-      key(box, "Home");
-      await settle();
-      expect(picks).toEqual(["b", "c", "a"]);
-      key(box, "Escape");
-      await settle();
-      expect(picks).toEqual(["b", "c", "a", null]);
-      expect(el.querySelector(".ui-rti__detail")).toBeNull();
-      options(el)[2].click();
-      await settle();
-      expect(el.selected).toBe("c");
-    });
-  }
+  test(`listbox keyboard – focus marks the first; arrows, Home, End and Page keys pick; Esc closes`, async () => {
+    const el = await fixture<TcRetrievalInspector>(html`<tc-retrieval-inspector look=clean .chunks=${CHUNKS}></tc-retrieval-inspector>`);
+    const picks: (string | null)[] = [];
+    el.addEventListener("tc-selected-change", (e) => picks.push((e as CustomEvent<RetrievalSelectedChange>).detail.selected));
+    const box = list(el);
+    box.focus();
+    await settle();
+    expect(active(el)).toBe(options(el)[0]);
+    expect(el.selected).toBeNull();
+    key(box, "ArrowDown");
+    await settle();
+    expect(picks).toEqual(["b"]);
+    expect(active(el)).toBe(options(el)[1]);
+    expect(options(el)[1].getAttribute("aria-selected")).toBe("true");
+    expect(text(el.querySelector(".ui-rti__detail-title"))).toBe("Rank 2: Holiday returns");
+    key(box, "End");
+    await settle();
+    key(box, "ArrowDown");
+    await settle();
+    key(box, "PageUp");
+    await settle();
+    key(box, "Home");
+    await settle();
+    expect(picks).toEqual(["b", "c", "a"]);
+    key(box, "Escape");
+    await settle();
+    expect(picks).toEqual(["b", "c", "a", null]);
+    expect(el.querySelector(".ui-rti__detail")).toBeNull();
+    options(el)[2].click();
+    await settle();
+    expect(el.selected).toBe("c");
+  });
 
   test("the open chunk: score against the cutoff, use, place and freshness; the query's words marked; Open source; Close", async () => {
     const el = await fixture<TcRetrievalInspector>(html`<tc-retrieval-inspector open-handled query="How do I return damaged items?" cutoff="0.5" .now=${NOW} .chunks=${CHUNKS} selected="a"></tc-retrieval-inspector>`);

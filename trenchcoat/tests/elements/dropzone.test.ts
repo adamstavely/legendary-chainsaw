@@ -65,40 +65,38 @@ describe("tc-dropzone", () => {
     expect(el.querySelector(".ui-dz__foot")!.textContent!.trim()).toBe("No files yet");
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: removing a row aborts its upload, and the aborted upload reports no error`, async () => {
-      const { onUpload, signals } = hangingUpload();
-      const el = await fixture<TcDropzone>(html`<tc-dropzone look=${look} .onUpload=${onUpload}></tc-dropzone>`);
-      await drop(el, [pdf()]);
-      await flushPromises();
-      expect(onUpload).toHaveBeenCalledTimes(1);
-      expect(signals[0].aborted).toBe(false);
-      button(el, "Remove report.pdf").click();
-      expect(signals[0].aborted).toBe(true);
-      await flushPromises();
-      expect(el.textContent).not.toMatch(/Aborted|Upload failed/);
-      expect(button(el, "Retry report.pdf")).toBeUndefined();
-    });
+  test(`removing a row aborts its upload, and the aborted upload reports no error`, async () => {
+    const { onUpload, signals } = hangingUpload();
+    const el = await fixture<TcDropzone>(html`<tc-dropzone look=clean .onUpload=${onUpload}></tc-dropzone>`);
+    await drop(el, [pdf()]);
+    await flushPromises();
+    expect(onUpload).toHaveBeenCalledTimes(1);
+    expect(signals[0].aborted).toBe(false);
+    button(el, "Remove report.pdf").click();
+    expect(signals[0].aborted).toBe(true);
+    await flushPromises();
+    expect(el.textContent).not.toMatch(/Aborted|Upload failed/);
+    expect(button(el, "Retry report.pdf")).toBeUndefined();
+  });
 
-    test(`${look}: a failed upload shows its error and can be retried with a fresh signal`, async () => {
-      const signals: AbortSignal[] = [];
-      const onUpload = vi.fn((_f: File, _p: (p: number) => void, signal: AbortSignal) => {
-        signals.push(signal);
-        return signals.length === 1 ? Promise.reject(new Error("Server said no")) : Promise.resolve();
-      });
-      const el = await fixture<TcDropzone>(html`<tc-dropzone look=${look} .onUpload=${onUpload}></tc-dropzone>`);
-      await drop(el, [pdf()]);
-      await flushPromises();
-      expect(el.querySelector(".ui-dz__error")!.textContent).toBe("Server said no");
-      expect(el.querySelector('[role="status"]')!.textContent).toBe("report.pdf: Server said no");
-      button(el, "Retry report.pdf").click();
-      await flushPromises();
-      expect(onUpload).toHaveBeenCalledTimes(2);
-      expect(signals[1]).not.toBe(signals[0]);
-      expect(el.querySelector(".ui-dz__error")).toBeNull();
-      expect(el.querySelector(".ui-dz__done")!.getAttribute("aria-label")).toBe("Uploaded");
+  test(`a failed upload shows its error and can be retried with a fresh signal`, async () => {
+    const signals: AbortSignal[] = [];
+    const onUpload = vi.fn((_f: File, _p: (p: number) => void, signal: AbortSignal) => {
+      signals.push(signal);
+      return signals.length === 1 ? Promise.reject(new Error("Server said no")) : Promise.resolve();
     });
-  }
+    const el = await fixture<TcDropzone>(html`<tc-dropzone look=clean .onUpload=${onUpload}></tc-dropzone>`);
+    await drop(el, [pdf()]);
+    await flushPromises();
+    expect(el.querySelector(".ui-dz__error")!.textContent).toBe("Server said no");
+    expect(el.querySelector('[role="status"]')!.textContent).toBe("report.pdf: Server said no");
+    button(el, "Retry report.pdf").click();
+    await flushPromises();
+    expect(onUpload).toHaveBeenCalledTimes(2);
+    expect(signals[1]).not.toBe(signals[0]);
+    expect(el.querySelector(".ui-dz__error")).toBeNull();
+    expect(el.querySelector(".ui-dz__done")!.getAttribute("aria-label")).toBe("Uploaded");
+  });
 
   test("removing the element aborts running uploads", async () => {
     const { onUpload, signals } = hangingUpload();
@@ -242,50 +240,48 @@ describe("tc-dropzone", () => {
     expect(area(el).hasAttribute("data-dragging")).toBe(false);
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: Remove moves focus to the next row's Remove, the last one to the previous row, then the drop area`, async () => {
-      const el = await fixture<TcDropzone>(html`<tc-dropzone look=${look} demo .value=${[done("a", "a.pdf"), done("b", "b.pdf"), done("c", "c.pdf")]}></tc-dropzone>`);
-      const removeOf = (n: string) => button(el, `Remove ${n}`);
-      removeOf("a.pdf").focus();
-      removeOf("a.pdf").click();
-      expect(document.activeElement).toBe(removeOf("b.pdf"));
-      await settle();
-      removeOf("c.pdf").focus();
-      removeOf("c.pdf").click();
-      expect(document.activeElement).toBe(removeOf("b.pdf"));
-      await settle();
-      removeOf("b.pdf").click();
-      expect(document.activeElement).toBe(area(el));
-      await settle();
-      // The folding rows are inert meanwhile (on a slow runner the first may already have folded away)
-      const folding = el.querySelectorAll("li[data-removing]");
-      expect(folding.length).toBeGreaterThan(0);
-      expect(el.querySelectorAll("li[data-removing][inert]").length).toBe(folding.length);
-      await expect.poll(() => el.querySelectorAll("li").length, { timeout: 3000 }).toBe(0);
-      await settle();
-      expect(document.activeElement).toBe(area(el));
-    });
+  test(`Remove moves focus to the next row's Remove, the last one to the previous row, then the drop area`, async () => {
+    const el = await fixture<TcDropzone>(html`<tc-dropzone look=clean demo .value=${[done("a", "a.pdf"), done("b", "b.pdf"), done("c", "c.pdf")]}></tc-dropzone>`);
+    const removeOf = (n: string) => button(el, `Remove ${n}`);
+    removeOf("a.pdf").focus();
+    removeOf("a.pdf").click();
+    expect(document.activeElement).toBe(removeOf("b.pdf"));
+    await settle();
+    removeOf("c.pdf").focus();
+    removeOf("c.pdf").click();
+    expect(document.activeElement).toBe(removeOf("b.pdf"));
+    await settle();
+    removeOf("b.pdf").click();
+    expect(document.activeElement).toBe(area(el));
+    await settle();
+    // The folding rows are inert meanwhile (on a slow runner the first may already have folded away)
+    const folding = el.querySelectorAll("li[data-removing]");
+    expect(folding.length).toBeGreaterThan(0);
+    expect(el.querySelectorAll("li[data-removing][inert]").length).toBe(folding.length);
+    await expect.poll(() => el.querySelectorAll("li").length, { timeout: 3000 }).toBe(0);
+    await settle();
+    expect(document.activeElement).toBe(area(el));
+  });
 
-    test(`${look}: Clear moves focus to the drop area`, async () => {
-      const el = await fixture<TcDropzone>(html`<tc-dropzone look=${look} demo .value=${[done("a", "a.pdf")]}></tc-dropzone>`);
-      expect(el.querySelector(".ui-dz__summary-done")!.textContent).toBe("1 file uploaded");
-      const clear = button(el, "Clear");
-      clear.focus();
-      clear.click();
-      expect(document.activeElement).toBe(area(el));
-    });
+  test(`Clear moves focus to the drop area`, async () => {
+    const el = await fixture<TcDropzone>(html`<tc-dropzone look=clean demo .value=${[done("a", "a.pdf")]}></tc-dropzone>`);
+    expect(el.querySelector(".ui-dz__summary-done")!.textContent).toBe("1 file uploaded");
+    const clear = button(el, "Clear");
+    clear.focus();
+    clear.click();
+    expect(document.activeElement).toBe(area(el));
+  });
 
-    test(`${look}: Retry moves focus to the row's Remove before it goes away`, async () => {
-      const onUpload = vi.fn(() => Promise.reject(new Error("Nope")));
-      const el = await fixture<TcDropzone>(html`<tc-dropzone look=${look} .onUpload=${onUpload}></tc-dropzone>`);
-      await drop(el, [pdf()]);
-      await flushPromises();
-      const retry = button(el, "Retry report.pdf");
-      retry.focus();
-      retry.click();
-      expect(document.activeElement).toBe(button(el, "Remove report.pdf"));
-    });
-  }
+  test(`Retry moves focus to the row's Remove before it goes away`, async () => {
+    const onUpload = vi.fn(() => Promise.reject(new Error("Nope")));
+    const el = await fixture<TcDropzone>(html`<tc-dropzone look=clean .onUpload=${onUpload}></tc-dropzone>`);
+    await drop(el, [pdf()]);
+    await flushPromises();
+    const retry = button(el, "Retry report.pdf");
+    retry.focus();
+    retry.click();
+    expect(document.activeElement).toBe(button(el, "Remove report.pdf"));
+  });
 
   test("names: the file input is labelled, Uploaded is an image, the announcer is a status from the start", async () => {
     const el = await fixture<TcDropzone>(html`<tc-dropzone demo .value=${[done("a", "a.pdf")]}></tc-dropzone>`);

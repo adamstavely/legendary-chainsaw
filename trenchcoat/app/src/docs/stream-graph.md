@@ -35,13 +35,13 @@ and glide to new values when the data changes. Ported from ztd-charts (MIT).
 4. **Cursor** `.ui-stm__cursor` – the line at the x under the pointer or keyboard
 5. **Tooltip** `.tc-chart__tip` – the x and every series' value there, largest first
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row; `bare` drops both, for a chart inside another component. Inks come from the chart tokens through overridable
-component tokens on the element: `--tc-plot-accent` for the emphasised layer and `--tc-plot-rest` in shades for the
-rest, parted by lines of `--tc-plot-bg`. Names are written in the text inks beside the layers rather than on them, so
-they stay legible whatever the inks are. `still` (or the system's reduced-motion setting) draws everything at once.
+One white card, with the header as its first row. `bare` drops the card, for a chart inside another component. Inks
+come from the chart tokens through overridable component tokens on the element: `--tc-plot-accent` for the emphasised
+layer and `--tc-plot-rest` in shades for the rest, parted by lines of `--tc-plot-bg`. Names are written in the text
+inks beside the layers rather than on them, so they stay legible whatever the inks are. `still` (or the system's
+reduced-motion setting) draws everything at once.
 
 ## Keyboard
 

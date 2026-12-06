@@ -141,7 +141,7 @@ const resolver = (calls: Calls, places = PLACES, ms = 0): CoordinateResolver =>
 
 const make = (o: { look?: string; resolve?: CoordinateResolver; text?: string; trigger?: string; embed?: string } = {}) =>
   fixture<TcCoordinateDetails>(
-    html`<tc-coordinate-details style="width: 520px" look=${o.look ?? "standard"} hover-delay="60" trigger=${o.trigger ?? "both"} embed=${o.embed ?? "click"} .text=${o.text ?? TEXT} .resolve=${o.resolve}></tc-coordinate-details>`,
+    html`<tc-coordinate-details style="width: 520px" look=${o.look ?? "clean"} hover-delay="60" trigger=${o.trigger ?? "both"} embed=${o.embed ?? "click"} .text=${o.text ?? TEXT} .resolve=${o.resolve}></tc-coordinate-details>`,
   );
 const marksOf = (el: Element) => [...el.querySelectorAll<HTMLButtonElement>(".ui-crd__mark")];
 const card = (el: Element) => el.querySelector<HTMLElement>(".ui-crd__pop");
@@ -166,21 +166,19 @@ const opened = async (el: TcCoordinateDetails, check: (c: HTMLElement) => boolea
 };
 
 describe("tc-coordinate-details", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: only real coordinates become marks; the text is unchanged`, async () => {
-      const el = await make({ look });
-      expect(el.dataset.ui).toBe("crd");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector(".ui-crd__text")!.textContent).toBe(TEXT);
-      expect(marksOf(el).map((m) => m.textContent)).toEqual(["57.0412, -3.6127", "50°49′12″N 1°05′24″W", "N 51.5007 W 0.1246"]);
-      const m = marksOf(el)[0];
-      expect(m.tagName).toBe("BUTTON");
-      expect(m.getAttribute("aria-haspopup")).toBe("dialog");
-      expect(m.getAttribute("aria-expanded")).toBe("false");
-      expect(plain(document.getElementById(m.getAttribute("aria-describedby")!)!.textContent)).toBe("Place details. Tab moves into them");
-      expect(card(el)).toBeNull();
-    });
-  }
+  test(`only real coordinates become marks; the text is unchanged`, async () => {
+    const el = await make({ look: "clean" });
+    expect(el.dataset.ui).toBe("crd");
+    expect(el.dataset.look).toBe("clean");
+    expect(el.querySelector(".ui-crd__text")!.textContent).toBe(TEXT);
+    expect(marksOf(el).map((m) => m.textContent)).toEqual(["57.0412, -3.6127", "50°49′12″N 1°05′24″W", "N 51.5007 W 0.1246"]);
+    const m = marksOf(el)[0];
+    expect(m.tagName).toBe("BUTTON");
+    expect(m.getAttribute("aria-haspopup")).toBe("dialog");
+    expect(m.getAttribute("aria-expanded")).toBe("false");
+    expect(plain(document.getElementById(m.getAttribute("aria-describedby")!)!.textContent)).toBe("Place details. Tab moves into them");
+    expect(card(el)).toBeNull();
+  });
 
   test("hover opens the card after the intent delay: the place, both notations, links and Show map", async () => {
     const calls: Calls = [];

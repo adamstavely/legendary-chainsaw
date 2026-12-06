@@ -1,7 +1,7 @@
 /*
  * <tc-signature-pad> in real browsers: the pad's name and state, drawing with pointer events, undo and clear, the
  * cancelable tc-value-change, typed mode from the keyboard, readonly / disabled / invalid, the form, export, the
- * stroke outline, a narrow width, the React wrapper and axe in both looks and both themes.
+ * stroke outline, a narrow width, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -28,7 +28,7 @@ const STORED: SignatureValue = {
 const pad = (el: Element) => el.querySelector<HTMLElement>(".ui-sigp__surface")!;
 const btn = (el: Element, cls: string) => el.querySelector<HTMLButtonElement>(`.ui-sigp__${cls}`)!;
 const strokes = (el: Element) => el.querySelectorAll(".ui-sigp__stroke").length;
-const make = (look: "standard" | "clean" = "standard", extra = html``) =>
+const make = (look: "clean" = "clean", extra = html``) =>
   fixture<TcSignaturePad>(html`<div style="width: 480px">
     <tc-signature-pad look=${look} heading="Data-access agreement" signer="Noor Haddad" .date=${DATE} locale="en-GB" statement="By signing you accept section 4."></tc-signature-pad>${extra}
   </div>`).then((wrap) => wrap.querySelector("tc-signature-pad")!);
@@ -46,24 +46,22 @@ async function draw(el: TcSignaturePad, path: [number, number][], pointerType = 
 const LINE: [number, number][] = [[0.1, 0.5], [0.2, 0.45], [0.35, 0.55], [0.5, 0.5]];
 
 describe("tc-signature-pad", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the pad is an image named by the heading and its state; signer, date and statement below`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("sigp");
-      expect(el.dataset.look).toBe(look);
-      expect(pad(el).getAttribute("role")).toBe("img");
-      expect(pad(el).getAttribute("aria-label")).toBe("Data-access agreement: Not signed yet");
-      expect(el.querySelector(".ui-sigp__placeholder")!.textContent).toBe("Sign here");
-      expect(el.querySelector("h3")!.textContent).toBe("Data-access agreement");
-      expect(el.querySelector(".ui-sigp__signer")!.textContent).toBe("Noor Haddad");
-      expect(el.querySelector(".ui-sigp__date")!.textContent).toContain("10 Nov 2026");
-      expect(pad(el).getAttribute("aria-describedby")).toBe(el.querySelector(".ui-sigp__statement")!.id);
-      expect(el.querySelector('[role="toolbar"]')!.getAttribute("aria-labelledby")).toBe(el.querySelector("h3")!.id);
-      expect([...el.querySelectorAll(".ui-sigp__tools button")].map((b) => b.textContent!.trim())).toEqual(["Undo", "Clear", "Type instead"]);
-      expect(btn(el, "undo").disabled).toBe(true);
-      expect(btn(el, "clear").disabled).toBe(true);
-    });
-  }
+  test(`the pad is an image named by the heading and its state; signer, date and statement below`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("sigp");
+    expect(el.dataset.look).toBe("clean");
+    expect(pad(el).getAttribute("role")).toBe("img");
+    expect(pad(el).getAttribute("aria-label")).toBe("Data-access agreement: Not signed yet");
+    expect(el.querySelector(".ui-sigp__placeholder")!.textContent).toBe("Sign here");
+    expect(el.querySelector("h3")!.textContent).toBe("Data-access agreement");
+    expect(el.querySelector(".ui-sigp__signer")!.textContent).toBe("Noor Haddad");
+    expect(el.querySelector(".ui-sigp__date")!.textContent).toContain("10 Nov 2026");
+    expect(pad(el).getAttribute("aria-describedby")).toBe(el.querySelector(".ui-sigp__statement")!.id);
+    expect(el.querySelector('[role="toolbar"]')!.getAttribute("aria-labelledby")).toBe(el.querySelector("h3")!.id);
+    expect([...el.querySelectorAll(".ui-sigp__tools button")].map((b) => b.textContent!.trim())).toEqual(["Undo", "Clear", "Type instead"]);
+    expect(btn(el, "undo").disabled).toBe(true);
+    expect(btn(el, "clear").disabled).toBe(true);
+  });
 
   test("drawing: a stroke per pointer drag, normalised to the pad, with timing; the value event fires on stroke end", async () => {
     const el = await make();

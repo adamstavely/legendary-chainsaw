@@ -16,7 +16,7 @@ import type { JsonValue } from "./json-viewer";
  *   · the list is one tab stop, a grid of rows: ↑ / ↓ / Home / End move, Enter or Space open a request, Esc closes it
  *   · keys named in `redact` (authorization, api keys, tokens…) are masked in headers and bodies wherever they appear
  *   · narrow, the endpoint, tokens and cache columns are left out
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-request-log .requests=${[{ id: "q1", at: 1762412400000, provider: "Provider", model: "large-1", endpoint: "/v1/messages", status: 200, latency: 840 }]}>
  *   </tc-request-log>
@@ -561,17 +561,7 @@ export class TcRequestLog extends TcElement {
   --tc-rqlg-icon: 14px;
 }
 [data-ui="rqlg"] *, [data-ui="rqlg"] *::before, [data-ui="rqlg"] *::after { box-sizing: border-box; }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="rqlg"] {
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-}
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="rqlg"] .ui-rqlg__card {
-  border-radius: var(--tc-card-radius);
-  background: var(--tc-surface-on-tray);
-  box-shadow: var(--tc-card-shadow);
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="rqlg"] {
+[data-ui="rqlg"] {
   border-radius: var(--tc-card-radius);
   background: var(--tc-surface-raised);
   box-shadow: var(--tc-card-shadow);

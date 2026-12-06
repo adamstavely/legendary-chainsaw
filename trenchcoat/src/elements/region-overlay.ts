@@ -15,7 +15,7 @@ import { clamp } from "./internal/util";
  * regions are a list beside it with the label, the kind, the confidence in a word and a percentage, and the text the
  * model read. The two are linked: pointing at a box lights up its row, and moving through the list lights up its box.
  * Chips filter by kind, a slider hides regions under a confidence, and Show boxes takes the outlines off to see the
- * image plainly. Standard puts the header on the gray tray above the white card; Clean is one white card.
+ * image plainly. One white card.
  *
  *   <tc-region-overlay src="/scans/form-12.png" alt="Scanned audit form" .regions=${regions}></tc-region-overlay>
  *
@@ -399,7 +399,6 @@ export class TcRegionOverlay extends TcElement {
   }
 
   protected override render() {
-    const clean = this.resolvedLook === "clean";
     const vis = this.visible;
     const n = this.regions.length;
     const head = cardHead({
@@ -411,36 +410,14 @@ export class TcRegionOverlay extends TcElement {
     });
     const body = html`${this.renderTools()}<div class="ui-rgo__body">${this.renderImage(vis)}${this.renderList(vis)}</div>`;
     return html`
-      ${clean ? html`<div class="ui-rgo__card">${head}${body}</div>` : html`${head}<div class="ui-rgo__card">${body}</div>`}
+      ${html`<div class="ui-rgo__card">${head}${body}</div>`}
       <span class="ui-rgo__sr" id=${`${this.uid}-keys`}>Arrows move between regions, Enter selects, Escape clears</span>
     `;
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="rgo"] {
-  /* The side list's width, and the most the image grows to */
-  --tc-region-overlay-side: 300px;
-  --tc-region-overlay-image-max: 520px;
-  box-sizing: border-box;
-  container-type: inline-size;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  width: 100%;
-  max-width: 900px;
-  min-width: 0;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-secondary);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="rgo"] {
+/* One white card */
+[data-ui="rgo"] {
   --tc-region-overlay-side: 300px;
   --tc-region-overlay-image-max: 520px;
   box-sizing: border-box;
@@ -463,9 +440,8 @@ export class TcRegionOverlay extends TcElement {
 :where([data-ui="rgo"]) svg { display: block; flex: none; }
 [data-ui="rgo"] button:focus-visible, .ui-rgo__option:focus-visible, .ui-rgo__slider input:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-rgo__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-:where([data-look="standard"], [data-look="standard"] *).ui-rgo__card { min-width: 0; overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rgo__card { min-width: 0; overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rgo__card > .tc-head + .ui-rgo__tools { border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-rgo__card { min-width: 0; overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); }
+.ui-rgo__card > .tc-head + .ui-rgo__tools { border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-rgo__total { font-size: var(--tc-font-size-sm); font-variant-numeric: tabular-nums; color: var(--tc-text-muted); white-space: nowrap; }
 /* ----- Tools: kind chips, the threshold, Show boxes ----- */
 .ui-rgo__tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-2) var(--tc-space-4); padding: var(--tc-space-2-5) var(--tc-space-4); border-bottom: var(--tc-hairline) solid var(--tc-divider); font-size: var(--tc-font-size-sm); }
@@ -486,7 +462,7 @@ export class TcRegionOverlay extends TcElement {
 /* ----- The image with its boxes, and the list ----- */
 .ui-rgo__body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, var(--tc-region-overlay-side)); }
 .ui-rgo__stage { display: grid; place-items: center; min-width: 0; padding: var(--tc-space-4); border-right: var(--tc-hairline) solid var(--tc-divider); background: var(--tc-surface-well); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rgo__stage { background: var(--tc-fill-subtle); }
+.ui-rgo__stage { background: var(--tc-fill-subtle); }
 .ui-rgo__frame { position: relative; width: 100%; max-width: var(--tc-region-overlay-image-max); border-radius: var(--tc-radius-xs); background: var(--tc-gray-0); box-shadow: var(--tc-shadow-raised); }
 .ui-rgo__img { display: block; width: 100%; height: auto; border-radius: inherit; user-select: none; -webkit-user-drag: none; }
 .ui-rgo__noimg { display: grid; place-items: center; aspect-ratio: 4 / 3; font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); }
@@ -507,11 +483,10 @@ export class TcRegionOverlay extends TcElement {
 .ui-rgo__option { display: grid; gap: var(--tc-space-0-5); min-height: var(--tc-control-h-sm); padding: var(--tc-space-2) var(--tc-space-2-5); border-radius: var(--tc-radius-md); outline: none; cursor: pointer; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-rgo__option:hover, .ui-rgo__option[data-lit] { background: var(--tc-fill-subtle); }
 .ui-rgo__option[aria-selected="true"] { background: var(--tc-fill-default); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rgo__option[aria-selected="true"] { background: var(--tc-accent-subtle); }
+.ui-rgo__option[aria-selected="true"] { background: var(--tc-accent-subtle); }
 .ui-rgo__row { display: flex; align-items: center; gap: var(--tc-space-2); min-width: 0; }
 .ui-rgo__n { display: grid; place-items: center; flex: none; min-width: 18px; height: 18px; padding: 0 var(--tc-space-1); border-radius: var(--tc-radius-2xs); background: var(--tc-fill-default); font-size: var(--tc-font-size-2xs); font-weight: var(--tc-font-weight-medium); font-variant-numeric: tabular-nums; color: var(--tc-text-secondary); }
 .ui-rgo__label { flex: 1; min-width: 0; overflow: hidden; color: var(--tc-text-primary); white-space: nowrap; text-overflow: ellipsis; }
-:where([data-look="standard"], [data-look="standard"] *).ui-rgo__label { font-weight: var(--tc-font-weight-medium); }
 .ui-rgo__conf { display: inline-flex; flex: none; align-items: center; gap: var(--tc-space-1); font-size: var(--tc-font-size-xs); line-height: var(--tc-line-height-tight); font-variant-numeric: tabular-nums; color: var(--tc-text-muted); }
 .ui-rgo__conf[data-level="low"] { color: var(--tc-status-warning-fg); }
 .ui-rgo__word { font-weight: var(--tc-font-weight-medium); }

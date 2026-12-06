@@ -27,9 +27,9 @@ const DATA = [
   { sets: ["Genomics", "Imaging", "Proteomics"], size: 4 },
 ];
 
-const make = (o: { look?: "standard" | "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
+const make = (o: { look?: "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
   fixture<TcVennDiagram>(
-    html`<div style="width: 600px"><tc-venn-diagram look=${o.look ?? "standard"} ?bare=${o.bare} ?still=${o.still} heading="Researchers by lab" .data=${o.data ?? DATA}></tc-venn-diagram></div>`,
+    html`<div style="width: 600px"><tc-venn-diagram look=${o.look ?? "clean"} ?bare=${o.bare} ?still=${o.still} heading="Researchers by lab" .data=${o.data ?? DATA}></tc-venn-diagram></div>`,
   ).then((w) => w.querySelector("tc-venn-diagram")!);
 const circles = (el: Element) =>
   [...el.querySelectorAll<SVGCircleElement>(".ui-vnn__circle")].map((c) => ({ x: Number(c.getAttribute("cx")), y: Number(c.getAttribute("cy")), r: Number(c.getAttribute("r")) }));

@@ -9,7 +9,7 @@
 A form field for signing – draw with a mouse, pen or finger in ink that follows speed and pressure, or type the name in a script face; undo and clear, the signer, the date and a statement below, submitted with the form, and exported as SVG or an image
 
 - **Element:** `<tc-signature-pad>`
-- **Size:** 10.2 KB gzip · 30.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.7 KB gzip · 28.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -57,11 +57,10 @@ clears on a form reset. `toSVG()` and `toDataURL()` export what was signed.
 6. **Statement** `.ui-sigp__statement` – what signing means, from `statement`
 7. **Error** `.ui-sigp__error` – `error-message`, while `invalid`
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card that holds the pad, the toolbar and the signer line.
-Clean is one white card with the header as its first row. In both the pad is a sunken field with a dashed baseline and
-the ink is the strongest text colour, so it follows light and dark themes.
+One white card, with the header as its first row. The pad is a sunken field with a dashed baseline and the ink is the
+strongest text colour, so it follows light and dark themes.
 
 Component tokens a page can override on the element: `--tc-sigp-pad-h` (the pad's height, 160 px),
 `--tc-sigp-pad-min-h` (its height in narrow containers, 120 px), `--tc-sigp-line-inset` (how far the baseline sits
@@ -211,7 +210,6 @@ export class SignaturePadExample {
 | `name` | `name` | `string` | `""` | The form field's name; the value is submitted as JSON |
 | `labels` | – | `Partial<SignatureLabels>` | `{}` | Words the page can rename (merged over defaultSignatureLabels) |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for the date, e.g. "de"; by default the browser's |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -233,16 +231,16 @@ export class SignaturePadExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-sigp-script-font` | `"Segoe Script", "Bradley Hand", "Snell Roundhand", "Brush Script MT", "Apple Chancery", cursive` | both |
-| `--tc-sigp-pad-h` | `var(--tc-sigp-pad-min-h)` | both |
-| `--tc-sigp-pad-min-h` | `120px` | both |
-| `--tc-sigp-line-inset` | `28%` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-sigp-script-font` | `"Segoe Script", "Bradley Hand", "Snell Roundhand", "Brush Script MT", "Apple Chancery", cursive` |
+| `--tc-sigp-pad-h` | `var(--tc-sigp-pad-min-h)` |
+| `--tc-sigp-pad-min-h` | `120px` |
+| `--tc-sigp-line-inset` | `28%` |
 
-#### Design tokens it reads (46)
+#### Design tokens it reads (42)
 
-`--tc-border-strong`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-lg`, `--tc-duration-base`, `--tc-ease-out`, `--tc-field-bg`, `--tc-field-bg-sunken`, `--tc-field-font-size`, `--tc-field-h`, `--tc-field-px`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-field-shadow-invalid`, `--tc-font-sans`, `--tc-font-size-3xl`, `--tc-font-size-4xl`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xl`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-space-1`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-status-danger-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-sunken`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-border-strong`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-lg`, `--tc-duration-base`, `--tc-ease-out`, `--tc-field-bg`, `--tc-field-bg-sunken`, `--tc-field-font-size`, `--tc-field-h`, `--tc-field-px`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-field-shadow-invalid`, `--tc-font-sans`, `--tc-font-size-3xl`, `--tc-font-size-4xl`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xl`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-space-1`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-status-danger-fg`, `--tc-surface-raised`, `--tc-surface-sunken`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`
 
 #### Functions
 
@@ -495,7 +493,7 @@ name”. The error and the statement describe the pad and the field (`aria-descr
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

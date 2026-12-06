@@ -9,7 +9,7 @@
 AI chat input that types itself over a glass keyboard – every key press sends a wave up the gradient floor; after typing each prompt once the scene rests
 
 - **Element:** `<tc-glow-keyboard>`
-- **Size:** 12.9 KB gzip · 38.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.6 KB gzip · 37.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -245,7 +245,7 @@ are hidden. Reduced motion keeps the scene still and skips the self-typing; typi
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -320,7 +320,7 @@ are hidden. Reduced motion keeps the scene still and skips the self-typing; typi
 
 What it renders doesn't grow with prompts (tested to 1,000 items).
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

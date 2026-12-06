@@ -67,7 +67,6 @@ export class RetrievalInspector {
   @Input() set formatScore(v: TcRetrievalInspector["formatScore"]) {
     this.#el.formatScore = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcRetrievalInspector["look"]) {
     this.#el.look = v;
   }

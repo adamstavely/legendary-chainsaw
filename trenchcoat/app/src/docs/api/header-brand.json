@@ -36,14 +36,6 @@
      "default": "false",
      "description": "On a dark header bar: draw the brand in the dark theme's colours whatever the page's theme",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -61,41 +53,26 @@
     {
      "name": "--tc-hb-gap",
      "value": "var(--tc-space-2)",
-     "looks": [
-      "both"
-     ],
      "fallback": true
     },
     {
      "name": "--tc-hb-weight",
      "value": "var(--tc-font-weight-semibold)",
-     "looks": [
-      "both"
-     ],
      "fallback": true
     },
     {
      "name": "--tc-hb-name-size",
      "value": "var(--tc-font-size-lg)",
-     "looks": [
-      "both"
-     ],
      "fallback": true
     },
     {
      "name": "--tc-hb-line-height",
      "value": "1.1",
-     "looks": [
-      "both"
-     ],
      "fallback": true
     },
     {
      "name": "--tc-hb-logo-size",
      "value": "24px",
-     "looks": [
-      "both"
-     ],
      "fallback": true
     }
    ],
@@ -107,8 +84,7 @@
     "--tc-font-weight-semibold",
     "--tc-radius-md",
     "--tc-space-2",
-    "--tc-text-primary",
-    "--tc-tracking-snug"
+    "--tc-text-primary"
    ]
   }
  ],
@@ -347,7 +323,7 @@
   "windowed": false
  },
  "size": {
-  "min": 13757,
-  "gzip": 5194
+  "min": 12266,
+  "gzip": 4778
  }
 }

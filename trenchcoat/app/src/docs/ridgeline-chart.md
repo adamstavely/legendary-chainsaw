@@ -35,13 +35,12 @@ ztd-charts (MIT).
 6. **Axis** `.tc-chart__grid` – the value grid lines and their values below
 7. **Tooltip** `.tc-chart__tip` – the median and sample size
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row; `bare` drops both, for a chart inside another component. Ridges take `--tc-plot-accent` and `--tc-plot-rest`,
-their outlines `--tc-plot-line-rest`; the median tick is the component token `--tc-rdl-median`
-(`--tc-rdl-median-on-accent` on the accent ridge). No text sits on a ridge. `still` (or the system's reduced-motion
-setting) draws everything at once.
+One white card with the header as its first row; `bare` drops the card, for a chart inside another component. Ridges
+take `--tc-plot-accent` and `--tc-plot-rest`, their outlines `--tc-plot-line-rest`; the median tick is the component
+token `--tc-rdl-median` (`--tc-rdl-median-on-accent` on the accent ridge). No text sits on a ridge. `still` (or the
+system's reduced-motion setting) draws everything at once.
 
 ## Keyboard
 

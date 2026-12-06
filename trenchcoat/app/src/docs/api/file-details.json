@@ -132,14 +132,6 @@
      "default": "undefined",
      "description": "The locale for sizes and dates",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -168,10 +160,7 @@
    "cssProperties": [
     {
      "name": "--tc-fld-preview",
-     "value": "88px",
-     "looks": [
-      "both"
-     ]
+     "value": "88px"
     }
    ],
    "tokens": [
@@ -505,10 +494,8 @@
     "progressive": false,
     "why": "Every rule is keyed on :where() so the page can override it.",
     "via": [
-     "itself",
      "file-summary",
      "internal/base",
-     "team-flag-picker",
      "version-history",
      "share-panel",
      "tokens.css"
@@ -717,7 +704,7 @@
   "windowed": false
  },
  "size": {
-  "min": 129519,
-  "gzip": 35214
+  "min": 125059,
+  "gzip": 34314
  }
 }

@@ -36,14 +36,6 @@
      "default": "false",
      "description": "Round shape, e.g. for avatars – uses width for both sides",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [],
@@ -87,14 +79,6 @@
      "type": "number",
      "default": "1.6",
      "description": "Seconds for one pass of the highlight",
-     "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
      "readonly": false
     }
    ],
@@ -155,14 +139,6 @@
      "type": "number | string",
      "default": "12",
      "description": "Height of each skeleton line – a number is px, a string any CSS length",
-     "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
      "readonly": false
     }
    ],
@@ -775,7 +751,7 @@
   "windowed": false
  },
  "size": {
-  "min": 20863,
-  "gzip": 7110
+  "min": 19481,
+  "gzip": 6727
  }
 }

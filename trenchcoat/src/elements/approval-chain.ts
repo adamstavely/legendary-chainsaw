@@ -12,7 +12,7 @@ import { formatDate, initials } from "./internal/util";
  * Decline, which needs a note, and Delegate, from `delegates`. Approving moves the chain on; after a decline, the rest
  * show as not reached. Overdue needs `now`: the element doesn't read the clock.
  * It only records what people chose. The page checks who may decide, and keeps the record.
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-approval-chain actor="Noor Haddad" .steps=${steps} .now=${now}></tc-approval-chain>
  */
@@ -310,12 +310,7 @@ export class TcApprovalChain extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="apc"] {
-  position: relative; display: block; box-sizing: border-box; width: 100%;
-  padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray);
-  container-type: inline-size; font-family: var(--tc-font-sans); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-normal); color: var(--tc-text-primary); text-align: left; -webkit-font-smoothing: antialiased;
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="apc"] {
+[data-ui="apc"] {
   position: relative; display: block; box-sizing: border-box; width: 100%;
   border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow);
   container-type: inline-size; font-family: var(--tc-font-sans); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-normal); color: var(--tc-text-primary); text-align: left; -webkit-font-smoothing: antialiased;
@@ -323,7 +318,6 @@ export class TcApprovalChain extends TcElement {
 [data-ui="apc"] { --tc-apc-mark: 28px; }
 [data-ui="apc"] *, [data-ui="apc"] *::before, [data-ui="apc"] *::after { box-sizing: border-box; }
 [data-ui="apc"] :where(p) { margin: 0; }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="apc"] .ui-apc__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-apc__summary { color: var(--tc-text-secondary); font-size: var(--tc-font-size-xs); font-weight: var(--tc-font-weight-medium); }
 .ui-apc__summary[data-tone="danger"] { color: var(--tc-status-danger-fg); }
 .ui-apc__summary[data-tone="warning"] { color: var(--tc-status-warning-fg); }

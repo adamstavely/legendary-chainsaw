@@ -31,11 +31,10 @@ remove one by one, or all at once with Clear all. Every part works from the keyb
 4. **Option** `.ui-fm__option` – a checkbox for one value of the facet
 5. **Keyboard hints** `.ui-fm__hints` – the keys that work here; `hints="false"` hides them
 
-## Looks
+## Appearance
 
-Standard sets the menu in a white card on a gray tray, with the header on the tray above it and the keyboard hints below, dark checkboxes and
-chips that wrap onto as many lines as they need. Clean is one white card with the header as its first row: chips stay on one line – as many as fit,
-then a “+N” button that shows the rest – checkboxes are smaller and blue, and the hints are the card's last row.
+One white card with the header as its first row: chips stay on one line – as many as fit, then a “+N” button that
+shows the rest – checkboxes are smaller and blue, and the hints are the card's last row.
 
 ## Keyboard
 
@@ -56,7 +55,7 @@ When a chip is removed, focus moves to the chip that took its place, so people c
 
 Each group head is a button with `aria-expanded` and `aria-controls`; the options are a group named after the facet,
 each a `role="checkbox"` button with `aria-checked`, and folded groups are inert. Chip buttons are named “Remove
-Qualified” (with the `chipPrefix`: “Remove Score: 90–100”); Clean's “+N” is named “Show 2 more: …” with the hidden
+Qualified” (with the `chipPrefix`: “Remove Score: 90–100”); the “+N” is named “Show 2 more: …” with the hidden
 filters, and has `aria-expanded`. After each change a status region says how many filters are on – “3 filters
 active”, or “No filters”. `disabled` marks every option `aria-disabled`.
 

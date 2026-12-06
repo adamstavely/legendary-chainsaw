@@ -43,7 +43,6 @@ export class FallbackChain {
   @Input() set labels(v: TcFallbackChain["labels"]) {
     this.#el.labels = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcFallbackChain["look"]) {
     this.#el.look = v;
   }

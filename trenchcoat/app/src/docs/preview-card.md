@@ -29,20 +29,19 @@ The title is a link (`href`) or a button that fires `tc-open`, and its hit area 
 
 ## Anatomy
 
-1. **Stage** `.ui-pvc__stage` – the area behind the preview: the tray in Standard, a well in Clean
+1. **Stage** `.ui-pvc__stage` – the area behind the preview, a sunken well
 2. **Frame** `.ui-pvc__frame` – the rounded frame, holding the picture `.ui-pvc__img` or under the live preview
 3. **Badge** `.ui-pvc__badge` – the optional tag at the top right
-4. **Body** `.ui-pvc__body` – the words: in Standard, a white card on the tray
+4. **Body** `.ui-pvc__body` – the words
 5. **Title** `.ui-pvc__title` – a heading holding the link `.ui-pvc__link`, on one line
 6. **Description** `.ui-pvc__description` – up to two lines
 7. **Placeholder** `.ui-pvc__shimmer` and `.ui-pvc__bar` – shown while `loading`
 
-## Looks
+## Appearance
 
-Standard sets the preview on a gray tray and the words on a white card below it. Clean is one white card, with the
-preview on a sunken well above a hairline. Both lift a little on hover and ring the whole card on focus. A page can set
-`--tc-pvc-pad`, the preview's margin, `--tc-pvc-ratio`, the frame's shape (16 / 10 by default), and `--tc-pvc-side`,
-the preview's width when horizontal (40%).
+One white card, with the preview on a sunken well above a hairline. It lifts a little on hover and rings the whole
+card on focus. A page can set `--tc-pvc-pad`, the preview's margin, `--tc-pvc-ratio`, the frame's shape (16 / 10 by
+default), and `--tc-pvc-side`, the preview's width when horizontal (40%).
 
 ## Keyboard
 

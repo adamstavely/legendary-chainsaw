@@ -59,7 +59,6 @@ export class DateRangePicker {
   @Input() set today(v: TcDateRangePicker["today"]) {
     this.#el.today = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcDateRangePicker["look"]) {
     this.#el.look = v;
   }

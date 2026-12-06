@@ -36,14 +36,6 @@
      "default": "dollars",
      "description": "Formats every cost – dollars by default, e.g. \"$0.42\"",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -355,7 +347,6 @@
     "via": [
      "agent-tree",
      "internal/base",
-     "internal/mission",
      "decision-inbox",
      "segmented-control",
      "tokens.css"
@@ -549,7 +540,7 @@
   "windowed": false
  },
  "size": {
-  "min": 123259,
-  "gzip": 30167
+  "min": 97448,
+  "gzip": 27580
  }
 }

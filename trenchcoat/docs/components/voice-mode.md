@@ -9,7 +9,7 @@
 A spoken conversation with the model – live transcript, listening and speaking states, interrupt, mute and end, with captions for every turn
 
 - **Element:** `<tc-voice-mode>`
-- **Size:** 15.0 KB gzip · 46.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.1 KB gzip · 41.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -59,11 +59,10 @@ Set `orb-variant` to change the orb's face: `sphere`, `ring`, `wave`, `bars`, `b
 5. **Interrupt** `.ui-vm__interrupt` – stops the assistant while it thinks or speaks
 6. **End** `.ui-vm__end` – ends the conversation
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the controls on the tray below it and a larger orb. Clean is one white
-card with hairline shadows; the controls are its last row and the orb is a little smaller. Both caption the same
-way and blink the state dots a few times before they hold still.
+One white card with hairline shadows; the controls are its last row. It captions the state and blinks the state dots a
+few times before they hold still.
 
 ## Usage
 
@@ -189,7 +188,6 @@ export class VoiceModeExample {
 | `userName` | `user-name` | `string` | `"You"` | The person's name on their turns |
 | `placeholder` | `placeholder` | `string` | `"Start talking – your words show up here."` | Shown while there are no turns yet |
 | `labels` | – | `VoiceModeLabels` | `{}` | The line under the orb, per state and while muted |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -204,14 +202,14 @@ export class VoiceModeExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-voice-mode-blink` | `var(--tc-duration-reveal-slow)` | both |
-| `--tc-voice-orb-accent` | `var(--tc-accent)` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-voice-mode-blink` | `var(--tc-duration-reveal-slow)` |
+| `--tc-voice-orb-accent` | `var(--tc-accent)` |
 
-#### Design tokens it reads (72)
+#### Design tokens it reads (64)
 
-`--tc-accent`, `--tc-accent-text`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-selected`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-lg`, `--tc-control-h-md`, `--tc-control-px-md`, `--tc-control-px-sm`, `--tc-control-radius-md`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-reveal-slow`, `--tc-duration-slow`, `--tc-ease-emphasized`, `--tc-ease-in-out`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-hover`, `--tc-fill-selected`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-relaxed`, `--tc-radius-2xs`, `--tc-radius-md`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-status-danger-bg`, `--tc-status-danger-border`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-title-color`, `--tc-title-font-size`, `--tc-title-font-weight`, `--tc-title-line-height`, `--tc-title-tracking`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent`, `--tc-accent-text`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-selected`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-lg`, `--tc-control-h-md`, `--tc-control-px-md`, `--tc-control-px-sm`, `--tc-control-radius-md`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-reveal-slow`, `--tc-duration-slow`, `--tc-ease-emphasized`, `--tc-ease-in-out`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-selected`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-radius-2xs`, `--tc-radius-md`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-status-danger-bg`, `--tc-status-danger-border`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-surface-raised`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-title-color`, `--tc-title-font-size`, `--tc-title-font-weight`, `--tc-title-line-height`, `--tc-title-tracking`
 
 ## Frameworks
 
@@ -415,7 +413,7 @@ streams in. The orb is hidden from assistive technology.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -497,7 +495,7 @@ streams in. The orb is hidden from assistive technology.
 - At rest with the demo's data: **60 frames/s** on screen, **nothing** scrolled away, **nothing** under reduced motion (measured).
 - Animation frames: `requestAnimationFrame, cancelled` (voice-orb).
 - No timers.
-- 2 infinite CSS animations.
+- 1 infinite CSS animation.
 - Stops or pauses off screen, in a hidden tab and under reduced motion.
 - Observers: `IntersectionObserver` (voice-orb), `MutationObserver` (voice-orb), `MutationObserver` (internal/base – TcElement), `MutationObserver` (internal/controllers – AriaForwardController), `IntersectionObserver` (internal/controllers – OffScreenController).
 - Listens on the page: `document visibilitychange` (voice-orb).

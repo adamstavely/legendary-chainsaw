@@ -55,7 +55,6 @@ export class Dropzone {
   @Input() set demo(v: TcDropzone["demo"] | "" | "true" | "false") {
     this.#el.demo = typeof v === "string" ? v !== "false" : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcDropzone["look"]) {
     this.#el.look = v;
   }

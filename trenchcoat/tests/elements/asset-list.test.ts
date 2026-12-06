@@ -1,6 +1,6 @@
 /*
  * <tc-asset-list> in real browsers: groups and counts, masked identifiers and revealing them, statuses, Open, the
- * roving keyboard across groups, controlled use, the React wrapper and axe in both looks and both themes.
+ * roving keyboard across groups, controlled use, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -37,30 +37,28 @@ const GROUPS: AssetGroup[] = [
 
 const rowOf = (el: Element, id: string) => el.querySelector<HTMLElement>(`[data-id="${id}"]`)!;
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
-const make = (look: "standard" | "clean" = "standard") => fixture<TcAssetList>(html`<tc-asset-list look=${look} description="Review." .groups=${GROUPS}></tc-asset-list>`);
+const make = (look: "clean" = "clean") => fixture<TcAssetList>(html`<tc-asset-list look=${look} description="Review." .groups=${GROUPS}></tc-asset-list>`);
 
 describe("tc-asset-list", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: groups with headers and counts, empty groups left out, a row per asset with its details and status`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("asl");
-      expect(el.dataset.look).toBe(look);
-      const heads = [...el.querySelectorAll(".ui-asl__group-head")].map((h) => h.textContent!.replace(/\s+/g, " ").trim());
-      expect(heads).toEqual(["Vehicles2 assets", "Devices2 assets"]);
-      expect(el.querySelector(".ui-asl__total")!.textContent!.replace(/\s+/g, " ").trim()).toBe("4 assets");
-      const car = rowOf(el, "car");
-      expect(car.querySelector(".ui-asl__name")!.textContent).toBe("Audi A6");
-      expect(car.querySelector(".ui-asl__detail")!.textContent).toBe("Black · 2023");
-      expect(car.querySelector(".ui-asl__link")!.textContent).toBe("Registered to customer");
-      expect(car.querySelector(".ui-asl__pill")!.textContent!.trim()).toBe("Confirmed");
-      expect(rowOf(el, "phone").querySelector(".ui-asl__pill")!.textContent!.trim()).toBe("In analysis");
-      // A status the element doesn't know is named from its key, in a neutral tone
-      expect(rowOf(el, "key").querySelector(".ui-asl__pill")!.textContent!.trim()).toBe("Custom");
-      expect(rowOf(el, "key").dataset.tone).toBe("neutral");
-      // One tab stop across all groups
-      expect(el.querySelectorAll('button[tabindex="0"]')).toHaveLength(1);
-    });
-  }
+  test(`groups with headers and counts, empty groups left out, a row per asset with its details and status`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("asl");
+    expect(el.dataset.look).toBe("clean");
+    const heads = [...el.querySelectorAll(".ui-asl__group-head")].map((h) => h.textContent!.replace(/\s+/g, " ").trim());
+    expect(heads).toEqual(["Vehicles2 assets", "Devices2 assets"]);
+    expect(el.querySelector(".ui-asl__total")!.textContent!.replace(/\s+/g, " ").trim()).toBe("4 assets");
+    const car = rowOf(el, "car");
+    expect(car.querySelector(".ui-asl__name")!.textContent).toBe("Audi A6");
+    expect(car.querySelector(".ui-asl__detail")!.textContent).toBe("Black · 2023");
+    expect(car.querySelector(".ui-asl__link")!.textContent).toBe("Registered to customer");
+    expect(car.querySelector(".ui-asl__pill")!.textContent!.trim()).toBe("Confirmed");
+    expect(rowOf(el, "phone").querySelector(".ui-asl__pill")!.textContent!.trim()).toBe("In analysis");
+    // A status the element doesn't know is named from its key, in a neutral tone
+    expect(rowOf(el, "key").querySelector(".ui-asl__pill")!.textContent!.trim()).toBe("Custom");
+    expect(rowOf(el, "key").dataset.tone).toBe("neutral");
+    // One tab stop across all groups
+    expect(el.querySelectorAll('button[tabindex="0"]')).toHaveLength(1);
+  });
 
   test("identifiers are masked to their last four until revealed; a reveal is cancelable and announced", async () => {
     const el = await make();

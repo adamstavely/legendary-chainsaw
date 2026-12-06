@@ -22,7 +22,7 @@ import { plural, clamp } from "./internal/util";
  * `rows` is the value: every edit, skip, keep and merge fires a cancelable tc-rows-change ({ rows, change, id }).
  * Import fires a cancelable tc-import ({ rows, skipped }). The table is a WAI-ARIA grid with one tab stop: arrows move
  * cell by cell, Home / End to the row's ends, Enter or F2 edits a cell (Enter saves, Escape cancels).
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  */
 
 /** A table with a check: rows checked before they land (Lucide table-properties, ISC) */
@@ -562,7 +562,6 @@ export class TcImportReview extends TcElement {
 
   protected override render() {
     const w = this.w;
-    const clean = this.resolvedLook === "clean";
     const k = this.counts();
     const view = this.view();
     const shown = view.slice(0, this.shownCount);
@@ -634,36 +633,15 @@ export class TcImportReview extends TcElement {
       ${why ? html`<span class="tc-sr-only" id=${`${this.uid}-why`}>${why}</span>` : nothing}
     </div>`;
     return html`
-      ${clean ? html`<div class="ui-imr__card">${head}${body}${foot}</div>` : html`${head}<div class="ui-imr__card">${body}</div>${foot}`}
+      ${html`<div class="ui-imr__card">${head}${body}${foot}</div>`}
       <span class="tc-sr-only" id=${`${this.uid}-keys`}>Enter or F2 edits the cell, arrows move between cells</span>
       <span class="tc-sr-only" role="status">${this.said}</span>
     `;
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card; the summary and Import sit on the tray below it */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="imr"] {
-  --tc-import-review-height: 420px;
-  --tc-import-review-cell-w: 170px;
-  box-sizing: border-box;
-  container-type: inline-size;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  width: 100%;
-  max-width: 960px;
-  min-width: 0;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-secondary);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one white card, its last row the summary */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="imr"] {
+/* One white card, its last row the summary */
+[data-ui="imr"] {
   --tc-import-review-height: 420px;
   --tc-import-review-cell-w: 170px;
   box-sizing: border-box;
@@ -685,11 +663,9 @@ export class TcImportReview extends TcElement {
 :where([data-ui="imr"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 :where([data-ui="imr"]) svg { display: block; flex: none; }
 [data-ui="imr"] button:focus-visible, .ui-imr__cell:focus-visible, .ui-imr__num:focus-visible, .ui-imr__status-cell:focus-visible { outline: var(--tc-focus-outline); outline-offset: calc(var(--tc-focus-ring-width) * -1); }
-:where([data-look="standard"], [data-look="standard"] *).ui-imr__glyph { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *).ui-imr__glyph { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="standard"], [data-look="standard"] *).ui-imr__card { min-width: 0; overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-imr__card { min-width: 0; overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); }
-:where([data-look="clean"], [data-look="clean"] *).ui-imr__card > .tc-head + .ui-imr__body { border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-imr__glyph { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.ui-imr__card { min-width: 0; overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); }
+.ui-imr__card > .tc-head + .ui-imr__body { border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-imr__body { display: grid; min-width: 0; }
 /* The tabs: underlined, with a count each */
 .ui-imr__tabs { display: flex; gap: var(--tc-space-1); padding: 0 var(--tc-space-3); border-bottom: var(--tc-hairline) solid var(--tc-divider); overflow-x: auto; }
@@ -704,7 +680,6 @@ export class TcImportReview extends TcElement {
 .ui-imr__grid { display: grid; grid-template-columns: auto repeat(var(--tc-imr-cols), minmax(120px, var(--tc-import-review-cell-w))) minmax(140px, auto) auto; width: max-content; min-width: 100%; font-size: var(--tc-font-size-sm); }
 .ui-imr__row { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; }
 .ui-imr__row > * { min-width: 0; padding: var(--tc-space-1-5) var(--tc-space-3); border-bottom: var(--tc-hairline) solid var(--tc-divider); background: var(--tc-surface-raised); }
-:where([data-look="standard"], [data-look="standard"] *).ui-imr__row > * { background: var(--tc-surface-on-tray); }
 .ui-imr__head > * { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); white-space: nowrap; }
 .ui-imr__req { margin-left: var(--tc-space-0-5); color: var(--tc-status-danger-fg); }
 .ui-imr__num { position: sticky; left: 0; z-index: 1; font-variant-numeric: tabular-nums; color: var(--tc-text-muted); text-align: right; outline: none; }
@@ -732,9 +707,9 @@ export class TcImportReview extends TcElement {
 .ui-imr__empty { margin: 0; padding: var(--tc-space-8) var(--tc-space-4); font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); text-align: center; }
 .ui-imr__more { margin: 0 var(--tc-space-3); }
 .ui-imr__more-n { color: var(--tc-text-muted); font-weight: var(--tc-font-weight-regular); }
-/* The tray below the card (Standard) / the card's last row (Clean) */
+/* The card's last row */
 .ui-imr__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--tc-space-3); min-height: 44px; padding: var(--tc-space-1) var(--tc-space-1) var(--tc-space-1) var(--tc-space-3); font-size: var(--tc-font-size-sm); font-variant-numeric: tabular-nums; color: var(--tc-text-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-imr__foot { min-height: 48px; padding: var(--tc-space-2) var(--tc-space-2) var(--tc-space-2) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-imr__foot { min-height: 48px; padding: var(--tc-space-2) var(--tc-space-2) var(--tc-space-2) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-imr__foot-text { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--tc-space-4); row-gap: var(--tc-space-1); min-width: 0; }
 .ui-imr__summary { color: var(--tc-text-secondary); }
 .ui-imr__check { display: inline-flex; align-items: center; flex-wrap: wrap; gap: var(--tc-space-1-5); color: var(--tc-text-secondary); cursor: pointer; }

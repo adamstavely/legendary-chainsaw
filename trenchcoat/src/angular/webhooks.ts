@@ -51,7 +51,6 @@ export class Webhooks {
   @Input() set labels(v: TcWebhooks["labels"]) {
     this.#el.labels = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcWebhooks["look"]) {
     this.#el.look = v;
   }

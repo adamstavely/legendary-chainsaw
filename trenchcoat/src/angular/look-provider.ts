@@ -4,7 +4,7 @@ import type { TcLookProvider } from "@adamstavely/trenchcoat/look-provider";
 import "@adamstavely/trenchcoat/look-provider";
 
 /**
- * <tc-look-provider> for Angular: Sets the default look for every Trenchcoat element inside it. Renders nothing of its own (display: contents).
+ * <tc-look-provider> for Angular:
  * 
  * imports: [LookProvider] in a standalone component – no CUSTOM_ELEMENTS_SCHEMA, and bindings are type-checked.
  */
@@ -15,7 +15,6 @@ export class LookProvider {
   get element(): TcLookProvider {
     return this.#el;
   }
-  /** The look every Trenchcoat element inside takes unless it sets its own: "standard" or "clean" */
   @Input() set look(v: TcLookProvider["look"]) {
     this.#el.look = v;
   }

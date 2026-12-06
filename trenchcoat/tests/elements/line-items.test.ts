@@ -1,7 +1,7 @@
 /*
  * <tc-line-items> in real browsers: the grid and its totals, editing with locale numbers, Check and Low confidence,
  * the stated-total match, adding and removing rows, streaming, Confirm, the keyboard, narrow width, the React wrapper
- * and axe in both looks and both themes.
+ * and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -21,7 +21,7 @@ const ROWS: LineItem[] = [
   { id: "hotel", description: "Hotel", category: "Lodging", quantity: 3, unitPrice: 148.5, uncertain: ["quantity"] },
   { id: "taxi", description: "Taxi", amount: 24, confidence: 0.5, flag: "Receipt is hard to read" },
 ];
-const make = (look: "standard" | "clean" = "standard") =>
+const make = (look: "clean" = "clean") =>
   fixture<TcLineItems>(html`<tc-line-items look=${look} heading="Claim" currency="EUR" locale="en-GB" .items=${ROWS}></tc-line-items>`);
 const cell = (el: Element, row: number, col: number) => el.querySelector<HTMLElement>(`[data-row="${row}"][data-col="${col}"]`)!;
 const total = (el: Element) => el.querySelector(".ui-lni__total dd")!.textContent!.trim();
@@ -42,21 +42,19 @@ async function type(el: TcLineItems, text: string) {
 }
 
 describe("tc-line-items", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: a grid with column headers, the amounts and the total, one tab stop`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("lni");
-      expect(el.dataset.look).toBe(look);
-      const grid = el.querySelector('[role="grid"]')!;
-      expect(grid.getAttribute("aria-labelledby")).toBe(el.querySelector(".tc-head__title")!.id);
-      expect([...el.querySelectorAll('[role="columnheader"]')].map((c) => c.textContent!.trim())).toEqual(["Description", "Qty", "Unit price", "Amount", "Remove"]);
-      expect(el.querySelectorAll('.ui-lni__row[data-id]')).toHaveLength(3);
-      expect(cell(el, 1, 3).textContent).toContain("€445.50");
-      expect(total(el)).toBe("€1,109.50");
-      expect(el.querySelectorAll('[tabindex="0"]')).toHaveLength(1);
-      expect(el.querySelector(".ui-lni__count")!.textContent).toBe("3 items");
-    });
-  }
+  test(`a grid with column headers, the amounts and the total, one tab stop`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("lni");
+    expect(el.dataset.look).toBe("clean");
+    const grid = el.querySelector('[role="grid"]')!;
+    expect(grid.getAttribute("aria-labelledby")).toBe(el.querySelector(".tc-head__title")!.id);
+    expect([...el.querySelectorAll('[role="columnheader"]')].map((c) => c.textContent!.trim())).toEqual(["Description", "Qty", "Unit price", "Amount", "Remove"]);
+    expect(el.querySelectorAll('.ui-lni__row[data-id]')).toHaveLength(3);
+    expect(cell(el, 1, 3).textContent).toContain("€445.50");
+    expect(total(el)).toBe("€1,109.50");
+    expect(el.querySelectorAll('[tabindex="0"]')).toHaveLength(1);
+    expect(el.querySelector(".ui-lni__count")!.textContent).toBe("3 items");
+  });
 
   test("helpers: amounts, totals with tax, and numbers in the locale's writing", () => {
     expect(lineAmount({ id: "a", description: "", quantity: 2, unitPrice: 3.5 })).toBe(7);
@@ -279,7 +277,7 @@ describe("tc-line-items", () => {
     test(`axe (${theme}): no violations in either look`, async () => {
       const wrap = document.body.appendChild(document.createElement("div"));
       wrap.style.cssText = `color-scheme: ${theme}`;
-      wrap.innerHTML = `<tc-line-items look="standard" currency="EUR" stated-total="1000"></tc-line-items><tc-line-items look="clean" currency="EUR" tax-rate="0.2"></tc-line-items>`;
+      wrap.innerHTML = `<tc-line-items look="clean" currency="EUR" stated-total="1000"></tc-line-items><tc-line-items look="clean" currency="EUR" tax-rate="0.2"></tc-line-items>`;
       wrap.querySelectorAll<TcLineItems>("tc-line-items").forEach((el) => (el.items = ROWS));
       await settle(wrap);
       await finish(wrap);

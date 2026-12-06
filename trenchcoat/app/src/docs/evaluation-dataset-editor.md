@@ -47,15 +47,13 @@ and its row is marked From run.
 6. **New case from run** `.ui-eds__from` – with `fromRun`: input, expected output (or the bad output and the right
    one), run details, suggested checks, tags, split, Add to dataset and Discard
 
-## Looks
+## Appearance
 
-Standard puts the header on a gray tray above a white card, with a square mark tile, a semibold title and the open
-row filled gray; the prompt has a gray rule down its side. Clean is one white card with hairline dividers: a rounded
-mark, caption-style column heads and labels, round split dots and tag chips, an accent rule beside the prompt, and the
-open row and picked split tinted with the accent. Wide, the open case sits beside the table, the table runs as tall
-as it and the tags move under each input; the prompt and the rules sit side by side once the case has 480 px, stacked
-below that. Under 600 px the table keeps the case (tags under it) and its split, the case sits below and the header's
-buttons wrap under the title (icons only under 400 px).
+One white card with hairline dividers: a rounded mark, caption-style column heads and labels, round split dots and tag
+chips, an accent rule beside the prompt, and the open row and picked split tinted with the accent. Wide, the open case
+sits beside the table, the table runs as tall as it and the tags move under each input; the prompt and the rules sit
+side by side once the case has 480 px, stacked below that. Under 600 px the table keeps the case (tags under it) and
+its split, the case sits below and the header's buttons wrap under the title (icons only under 400 px).
 
 ## Keyboard
 

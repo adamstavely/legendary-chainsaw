@@ -1,7 +1,7 @@
 /*
  * <tc-activity-calendar> in real browsers: a column per week and a row per weekday ending on `end`, month and weekday
  * names, shading by level, missing days as 0 and null as no data, the total and readout, selecting a day, the grid
- * keyboard, week-start, controlled use, the React wrapper and axe in both looks and both themes.
+ * keyboard, week-start, controlled use, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -32,35 +32,33 @@ const DAYS: ActivityCalendarDay[] = [
 
 const cellOn = (el: Element, at: number) => el.querySelector<HTMLElement>(`[data-date="${at}"]`)!;
 const key = (target: Element, k: string, init: KeyboardEventInit = {}) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true, ...init }));
-const make = (look: "standard" | "clean" = "standard", weeks = 6) =>
+const make = (look: "clean" = "clean", weeks = 6) =>
   fixture<TcActivityCalendar>(html`<tc-activity-calendar look=${look} unit="reviews" .weeks=${weeks} .end=${END} .days=${DAYS}></tc-activity-calendar>`);
 
 describe("tc-activity-calendar", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: a grid of weekday rows and week columns ending on \`end\`, one tab stop on the last day`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("acal");
-      expect(el.dataset.look).toBe(look);
-      const grid = el.querySelector('[role="grid"]')!;
-      expect(document.getElementById(grid.getAttribute("aria-labelledby")!)!.textContent).toBe("Activity");
-      const rows = grid.querySelectorAll('tbody [role="row"]');
-      expect(rows).toHaveLength(7);
-      // Sunday first: the rows' headers are the weekdays from Sunday
-      const weekday = new Intl.DateTimeFormat(undefined, { weekday: "short" });
-      expect([...grid.querySelectorAll('[role="rowheader"] .ui-acal__sr')].map((h) => h.textContent)).toEqual([4, 5, 6, 7, 8, 9, 10].map((d) => weekday.format(day(10, d))));
-      expect(rows[0].querySelectorAll('[role="gridcell"]')).toHaveLength(6);
-      // The last column runs Sun 25 – Sat 31; days after Tue 27 are blank
-      expect(cellOn(el, day(10, 27)).dataset.cell).toBe("5:2");
-      expect(rows[3].querySelectorAll('[role="gridcell"]')[5].hasAttribute("data-out")).toBe(true);
-      // The first column starts on Sunday 20 September
-      expect(cellOn(el, day(9, 20)).dataset.cell).toBe("0:0");
-      expect(grid.querySelectorAll('[tabindex="0"]')).toHaveLength(1);
-      expect(cellOn(el, day(10, 27)).getAttribute("tabindex")).toBe("0");
-      // Month names over the week holding the 1st (Oct 1 is in column 1, too close to the first column's "Sep")
-      const months = [...grid.querySelectorAll(".ui-acal__month > span[aria-hidden='false']")].map((m) => m.textContent);
-      expect(months).toEqual([new Intl.DateTimeFormat(undefined, { month: "short" }).format(day(10, 1))]);
-    });
-  }
+  test(`a grid of weekday rows and week columns ending on \`end\`, one tab stop on the last day`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("acal");
+    expect(el.dataset.look).toBe("clean");
+    const grid = el.querySelector('[role="grid"]')!;
+    expect(document.getElementById(grid.getAttribute("aria-labelledby")!)!.textContent).toBe("Activity");
+    const rows = grid.querySelectorAll('tbody [role="row"]');
+    expect(rows).toHaveLength(7);
+    // Sunday first: the rows' headers are the weekdays from Sunday
+    const weekday = new Intl.DateTimeFormat(undefined, { weekday: "short" });
+    expect([...grid.querySelectorAll('[role="rowheader"] .ui-acal__sr')].map((h) => h.textContent)).toEqual([4, 5, 6, 7, 8, 9, 10].map((d) => weekday.format(day(10, d))));
+    expect(rows[0].querySelectorAll('[role="gridcell"]')).toHaveLength(6);
+    // The last column runs Sun 25 – Sat 31; days after Tue 27 are blank
+    expect(cellOn(el, day(10, 27)).dataset.cell).toBe("5:2");
+    expect(rows[3].querySelectorAll('[role="gridcell"]')[5].hasAttribute("data-out")).toBe(true);
+    // The first column starts on Sunday 20 September
+    expect(cellOn(el, day(9, 20)).dataset.cell).toBe("0:0");
+    expect(grid.querySelectorAll('[tabindex="0"]')).toHaveLength(1);
+    expect(cellOn(el, day(10, 27)).getAttribute("tabindex")).toBe("0");
+    // Month names over the week holding the 1st (Oct 1 is in column 1, too close to the first column's "Sep")
+    const months = [...grid.querySelectorAll(".ui-acal__month > span[aria-hidden='false']")].map((m) => m.textContent);
+    expect(months).toEqual([new Intl.DateTimeFormat(undefined, { month: "short" }).format(day(10, 1))]);
+  });
 
   test("levels: scaled to the busiest day; missing days are 0; null is outlined; two entries on one day add up", async () => {
     const el = await make();

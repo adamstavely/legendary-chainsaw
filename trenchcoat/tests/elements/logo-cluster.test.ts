@@ -42,7 +42,7 @@ describe("tc-logo-cluster", () => {
     const [notion, spotify] = el.querySelectorAll<HTMLElement>(".ui-lc-bubble");
     expect(spotify.style.color).toBe("rgb(30, 215, 96)");
     expect(notion.style.color).toBe("");
-    expect(getComputedStyle(notion).color).toBe("rgb(23, 23, 23)");
+    expect(getComputedStyle(notion).color).toBe("rgba(0, 0, 0, 0.88)");
   });
 
   test("the entrance plays once it is in view; off screen the ring pauses", async () => {

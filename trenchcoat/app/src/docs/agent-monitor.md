@@ -27,9 +27,9 @@ One agent at work, as a compact card: its current step with a clock and the cost
 4. **Finished** `.ui-amn__steps` – each `.ui-amn__step-row` with `.ui-amn__tool`
 5. **Actions** `.ui-amn__actions` – Pause or Resume, and Stop
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row. A page can set `--tc-amn-strip` and `--tc-amn-segment-min`.
+One white card with the header as its first row. A page can set `--tc-amn-strip` and `--tc-amn-segment-min`.
 
 ## Keyboard
 

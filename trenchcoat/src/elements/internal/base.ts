@@ -1,7 +1,6 @@
-import { consume, ContextProvider } from "@lit/context";
 import { LitElement, type PropertyValues } from "lit";
 import { property } from "lit/decorators.js";
-import { lookContext, type Look } from "./look";
+import type { Look } from "./look";
 import { cardHeadCss } from "./card-head";
 import { kitCss } from "./kit";
 import { adoptStyles } from "./styles";
@@ -11,9 +10,7 @@ import { clearForwardedAria } from "./controllers";
  * The base of every Trenchcoat element (audit/lit-port-plan.md, decisions L4 and L6):
  *   · light DOM – the element renders into itself, so ARIA id links reach the page and the existing ui-* CSS applies;
  *   · the host is the component's root: it carries data-ui="<name>" (what its CSS is keyed on – a framework rewriting
- *     `class` can't remove it) and data-look, the resolved look;
- *   · `look` comes from the attribute, else the nearest <tc-look-provider> or Trenchcoat element with a look, else
- *     "clean"; an element passes its look on to the elements inside it;
+ *     `class` can't remove it) and data-look="clean", the marker the design tokens are declared on;
  *   · the element type's CSS is adopted into the document once.
  * Children a framework renders into the element stay where the framework put them – an element never moves them
  * (React and Vue remove children from the parent they inserted them into). It renders its own parts alongside them
@@ -28,26 +25,13 @@ export abstract class TcElement extends LitElement {
    *  the caller's content as they did around the React versions */
   static looks = true;
 
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
-  @property({ reflect: true })
+  /** @deprecated Trenchcoat has one design: the look is ignored and will be removed in the next major release */
+  @property({ attribute: "look" })
   accessor look: Look | undefined = undefined;
 
   /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
   @property({ type: Boolean, attribute: "hide-icon", reflect: true })
   accessor hideIcon = false;
-
-  /** @internal The look from the nearest <tc-look-provider> */
-  @consume({ context: lookContext, subscribe: true })
-  accessor contextLook: Look | undefined = undefined;
-
-  /** @internal Passes the look on to the Trenchcoat elements inside, so `look="standard"` on an element holds for
-   *  everything it draws – a child with its own `look` still wins */
-  private lookPassOn = new ContextProvider(this, { context: lookContext, initialValue: undefined });
-
-  /** @internal The look in use: `look`, else the provider's, else "clean" */
-  get resolvedLook(): Look {
-    return this.look ?? this.contextLook ?? "clean";
-  }
 
   protected override createRenderRoot() {
     // Lit's range otherwise runs to the end of the host, and a template that changes shape clears the children a
@@ -101,8 +85,7 @@ export abstract class TcElement extends LitElement {
   protected override willUpdate(changed: PropertyValues) {
     super.willUpdate(changed);
     if (!(this.constructor as typeof TcElement).looks) delete this.dataset.look;
-    else if (this.dataset.look !== this.resolvedLook) this.dataset.look = this.resolvedLook;
-    this.lookPassOn.setValue(this.look ?? this.contextLook);
+    else if (this.dataset.look !== "clean") this.dataset.look = "clean";
   }
 
   override removeAttribute(name: string) {

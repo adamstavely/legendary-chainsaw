@@ -22,7 +22,7 @@ import { initials } from "./internal/util";
  *   · a branch where someone waits for you has an Answer button – it opens the tree, where the "needs you" window is
  *   · narrow containers open the tree under its card instead
  * The cards are one tab stop: arrows move between them, Enter or Space opens, Escape closes.
- * Standard: the header on a gray tray, the cards white on it. Clean: one white card, the agents on hairline cards.
+ * One white card, the agents on hairline cards.
  *
  *   <tc-agent-fleet .agents=${[lead, support, release]} .resolver=${(agent, action) => api.answer(agent.id, action)}></tc-agent-fleet>
  *
@@ -284,7 +284,7 @@ export class TcAgentFleet extends TcElement {
       a.id,
       html`<section class="ui-flt__panel" id=${`${this.uid}-tree`} aria-label=${`${a.name} and its sub-agents`}>
         <button type="button" class="ui-flt__close" @click=${(e: Event) => this.closePanel(e)}>${closeIcon()}<span class="tc-sr-only">Close ${a.name}'s tree</span></button>
-        <tc-agent-tree look=${this.resolvedLook} heading=${a.name} .root=${a} .now=${this.now} .formatCost=${this.formatCost} .resolver=${this.resolver}></tc-agent-tree>
+        <tc-agent-tree heading=${a.name} .root=${a} .now=${this.now} .formatCost=${this.formatCost} .resolver=${this.resolver}></tc-agent-tree>
       </section>`,
     );
   }
@@ -325,24 +325,7 @@ export class TcAgentFleet extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="flt"] {
-  --tc-agent-fleet-card-min: 220px;
-  --tc-agent-fleet-column: 260px;
-  box-sizing: border-box;
-  width: 100%;
-  min-width: 0;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  letter-spacing: var(--tc-tracking-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="flt"] {
+[data-ui="flt"] {
   --tc-agent-fleet-card-min: 220px;
   --tc-agent-fleet-column: 250px;
   box-sizing: border-box;
@@ -371,18 +354,17 @@ export class TcAgentFleet extends TcElement {
 .ui-flt__sum-tag[data-tone="warning"] { background: var(--tc-status-warning-bg); color: var(--tc-status-warning-fg); }
 .ui-flt__sum-tag[data-tone="danger"] { background: var(--tc-status-danger-bg); color: var(--tc-status-danger-fg); }
 .ui-flt__sum-cost { color: var(--tc-text-primary); font-weight: var(--tc-font-weight-semibold); }
-:where([data-look="clean"], [data-look="clean"] *).ui-flt__sum-cost { font-weight: var(--tc-font-weight-medium); }
+.ui-flt__sum-cost { font-weight: var(--tc-font-weight-medium); }
 /* ----- Cards: a grid, or a column beside the open tree ----- */
 .ui-flt__body { display: grid; gap: var(--tc-space-3); min-width: 0; }
-:where([data-look="clean"], [data-look="clean"] *).ui-flt__body { padding: 0 var(--tc-space-3); }
+.ui-flt__body { padding: 0 var(--tc-space-3); }
 .ui-flt__body[data-open] { grid-template-columns: var(--tc-agent-fleet-column) minmax(0, 1fr); align-items: start; }
 .ui-flt__cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--tc-agent-fleet-card-min), 1fr)); gap: var(--tc-space-2); min-width: 0; }
 .ui-flt__body[data-open] .ui-flt__cards { grid-template-columns: minmax(0, 1fr); }
 .ui-flt__item { display: grid; gap: var(--tc-space-2); min-width: 0; }
 .ui-flt__empty { padding: var(--tc-space-6) 0; font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); text-align: center; }
 .ui-flt__card { position: relative; display: grid; gap: var(--tc-space-1-5); min-width: 0; padding: var(--tc-space-2-5) var(--tc-space-3); border-radius: var(--tc-card-radius); transition: box-shadow var(--tc-duration-base) var(--tc-ease-standard), background-color var(--tc-duration-base) var(--tc-ease-standard); animation: ui-flt-rise var(--tc-duration-slow) var(--tc-ease-move) both; }
-:where([data-look="standard"], [data-look="standard"] *).ui-flt__card { background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-flt__card { background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); }
+.ui-flt__card { background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); }
 .ui-flt__card:hover { box-shadow: var(--tc-card-shadow-hover); }
 .ui-flt__card[data-open] { box-shadow: 0 0 0 1.5px var(--tc-accent-solid), var(--tc-card-shadow); }
 /* The card's main button covers the card; Answer sits above it */
@@ -393,7 +375,7 @@ export class TcAgentFleet extends TcElement {
 .ui-flt__avatar > svg { width: 14px; height: 14px; }
 .ui-flt__who { display: grid; flex: 1; min-width: 0; }
 .ui-flt__name-shown { overflow: hidden; font-weight: var(--tc-font-weight-semibold); line-height: var(--tc-line-height-tight); color: var(--tc-text-primary); white-space: nowrap; text-overflow: ellipsis; }
-:where([data-look="clean"], [data-look="clean"] *).ui-flt__name-shown { font-weight: var(--tc-font-weight-medium); color: var(--tc-text-strong); }
+.ui-flt__name-shown { font-weight: var(--tc-font-weight-medium); color: var(--tc-text-strong); }
 .ui-flt__model { overflow: hidden; font-size: var(--tc-font-size-xs); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); white-space: nowrap; text-overflow: ellipsis; }
 .ui-flt__status { display: inline-flex; flex: none; align-items: center; gap: var(--tc-space-1); height: var(--tc-pill-h); padding: 0 var(--tc-pill-px); border-radius: var(--tc-pill-radius); background: var(--tc-fill-default); font-size: var(--tc-pill-font-size); font-weight: var(--tc-pill-font-weight); line-height: var(--tc-line-height-tight); color: var(--tc-text-secondary); white-space: nowrap; }
 .ui-flt__status[data-status="running"] { background: var(--tc-accent-subtle); color: var(--tc-accent-text); }
@@ -414,11 +396,10 @@ export class TcAgentFleet extends TcElement {
 .ui-flt__time { font-weight: var(--tc-font-weight-regular); color: var(--tc-text-muted); }
 /* ----- The open tree ----- */
 .ui-flt__panel { position: relative; min-width: 0; animation: ui-flt-open var(--tc-duration-slow) var(--tc-ease-move) both; }
-:where([data-look="standard"], [data-look="standard"] *).ui-flt__panel { padding: var(--tc-space-3); border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-flt__close { position: absolute; top: var(--tc-space-1); right: var(--tc-space-1); z-index: 4; display: grid; place-items: center; width: var(--tc-control-h-sm); height: var(--tc-control-h-sm); border-radius: var(--tc-control-radius-sm); color: var(--tc-text-muted); }
 .ui-flt__close:hover { background: var(--tc-fill-hover); color: var(--tc-text-primary); }
 .ui-flt__panel > tc-agent-tree { padding-right: var(--tc-space-8); }
-[data-ui="flt"]:not([data-wide]) :where([data-look="clean"], [data-look="clean"] *).ui-flt__panel { padding-left: var(--tc-space-3); border-left: 2px solid var(--tc-accent-solid); }
+[data-ui="flt"]:not([data-wide]) .ui-flt__panel { padding-left: var(--tc-space-3); border-left: 2px solid var(--tc-accent-solid); }
 @keyframes ui-flt-rise { from { opacity: 0; transform: translateY(6px) scale(0.98); } }
 @keyframes ui-flt-open { from { opacity: 0; transform: translateX(-12px); } }
 @keyframes ui-flt-spin { to { transform: rotate(360deg); } }

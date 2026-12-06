@@ -63,7 +63,6 @@ export class FileTree {
   @Input() set labels(v: TcFileTree["labels"]) {
     this.#el.labels = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcFileTree["look"]) {
     this.#el.look = v;
   }

@@ -9,7 +9,7 @@
 One value against its range as a 270° dial, a half dial or a bar – the value in big type with the band it's in, bands and ticks round it, a target line and the change since last time; optionally a slider you drag or move with the keys
 
 - **Element:** `<tc-gauge>`
-- **Size:** 9.5 KB gzip · 30.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.0 KB gzip · 28.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -65,14 +65,13 @@ drag or move with the arrow keys – on every shape, the ticks ring included.
 9. **Change** `.ui-gau__change` – the change since `previous`
 10. **Target text** `.ui-gau__target-text` – the target's name and value
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray; Clean is one white card. The dial is the same in both. The fill takes the
-current band's solid status colour (`--tc-gau-ink` without bands, from `tone`), and `size` sets the dial to 112, 168 or
-216 px through `--tc-gau-dial`, which a page can also set directly. On the ticks ring the lit marks take the same
-colour and the unlit ones the meter's track; `ticks` sets how many marks there are (2–120), and by default the count
-fits `size` – about one per 8 px of ring, 25 at `sm`, 38 at `md` and 48 at `lg`. With reduced motion the marks change
-at once.
+One white card. The fill takes the current band's solid status colour (`--tc-gau-ink` without bands, from `tone`), and
+`size` sets the dial to 112, 168 or 216 px through `--tc-gau-dial`, which a page can also set directly. On the ticks
+ring the lit marks take the same colour and the unlit ones the meter's track; `ticks` sets how many marks there are
+(2–120), and by default the count fits `size` – about one per 8 px of ring, 25 at `sm`, 38 at `md` and 48 at `lg`.
+With reduced motion the marks change at once.
 
 ## Usage
 
@@ -204,7 +203,6 @@ export class GaugeExample {
 | `editable` | `editable` | `boolean` | `false` | Makes it a slider the user can move |
 | `step` | `step` | `number` | `1` | How far an arrow key moves it, when editable |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for numbers, e.g. "de"; by default the browser's |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -216,17 +214,17 @@ export class GaugeExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-gau-dial` | `168px` | both |
-| `--tc-gau-ink` | `var(--tc-status-info-solid)` | both |
-| `--tc-gau-band` | `var(--tc-text-muted)` | both |
-| `--tc-gau-tick-w` | `2` | both |
-| `--tc-gau-delay` | `0` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-gau-dial` | `168px` |
+| `--tc-gau-ink` | `var(--tc-status-info-solid)` |
+| `--tc-gau-band` | `var(--tc-text-muted)` |
+| `--tc-gau-tick-w` | `2` |
+| `--tc-gau-delay` | `0` |
 
-#### Design tokens it reads (53)
+#### Design tokens it reads (49)
 
-`--tc-card-radius`, `--tc-card-shadow`, `--tc-chart-neutral`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-slowest`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-3xl`, `--tc-font-size-4xl`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xl`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-strong`, `--tc-gau-word`, `--tc-line-height-display`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-meter-track`, `--tc-radius-full`, `--tc-radius-md`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-info-fg`, `--tc-status-info-solid`, `--tc-status-success-fg`, `--tc-status-success-solid`, `--tc-status-warning-fg`, `--tc-status-warning-solid`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tracking-tight`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-card-radius`, `--tc-card-shadow`, `--tc-chart-neutral`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-slowest`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-3xl`, `--tc-font-size-4xl`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xl`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-strong`, `--tc-gau-word`, `--tc-line-height-display`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-meter-track`, `--tc-radius-full`, `--tc-radius-md`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-info-fg`, `--tc-status-info-solid`, `--tc-status-success-fg`, `--tc-status-success-solid`, `--tc-status-warning-fg`, `--tc-status-warning-solid`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tracking-tight`
 
 ## Frameworks
 
@@ -453,7 +451,7 @@ they're hidden; the change (“Up 4% from last time”) and the target (“Targe
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -478,7 +476,7 @@ they're hidden; the change (“Up 4% from last time”) and the target (“Targe
 | Container size queries | 105 | 110 | 16 | 16 | itself | Components adapt to the width they're given, not the window's. |
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit | Focus rings for keyboard users. |
 | inset | 87 | 66 | 14.1 | 14.1 | itself | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 
 ### Progressive
 

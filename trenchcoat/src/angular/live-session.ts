@@ -67,7 +67,6 @@ export class LiveSession {
   @Input() set labels(v: TcLiveSession["labels"]) {
     this.#el.labels = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcLiveSession["look"]) {
     this.#el.look = v;
   }

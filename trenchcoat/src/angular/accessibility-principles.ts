@@ -31,7 +31,6 @@ export class AccessibilityPrinciples {
   @Input() set decorative(v: TcAccessibilityPrinciples["decorative"] | "" | "true" | "false") {
     this.#el.decorative = typeof v === "string" ? v !== "false" : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcAccessibilityPrinciples["look"]) {
     this.#el.look = v;
   }

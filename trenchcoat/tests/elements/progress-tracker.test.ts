@@ -37,24 +37,22 @@ describe("tc-progress-tracker", () => {
     const el = await fixture<TcProgressTracker>(html`<tc-progress-tracker .steps=${steps}></tc-progress-tracker>`);
     expect(el.dataset.ui).toBe("progress");
     expect(el.dataset.look).toBe("clean"); // Clean is the default look
-    el.look = "standard";
+    el.look = "clean";
     await settle();
-    expect(el.dataset.look).toBe("standard");
+    expect(el.dataset.look).toBe("clean");
     expect(el.querySelector("h3")!.textContent).toBe("Getting started");
     expect(bar(el).getAttribute("aria-label")).toBe("Getting started");
     expect(bar(el).getAttribute("aria-valuetext")).toBe("1 of 2 done");
     expect(el.hasAttribute("data-complete")).toBe(false);
   });
 
-  test("the header comes first – on the tray above the card in Standard, the card's first row in Clean – and holds the count", async () => {
-    for (const look of ["standard", "clean"] as const) {
-      const el = await fixture<TcProgressTracker>(html`<tc-progress-tracker look=${look} .steps=${steps}></tc-progress-tracker>`);
-      const head = el.querySelector(":scope > .tc-head:first-child")!;
-      expect(head.querySelector("h3.tc-head__title")!.textContent).toBe("Getting started");
-      expect(head.querySelector(".tc-head__aside .ui-progress__count")!.textContent).toBe("1/2");
-      expect(el.querySelector(":scope > .tc-head + .ui-progress__body > [role='progressbar'] + .ui-progress__list")).toBeTruthy();
-      cleanup();
-    }
+  test("the header comes first – the card's first row – and holds the count", async () => {
+    const el = await fixture<TcProgressTracker>(html`<tc-progress-tracker look=clean .steps=${steps}></tc-progress-tracker>`);
+    const head = el.querySelector(":scope > .tc-head:first-child")!;
+    expect(head.querySelector("h3.tc-head__title")!.textContent).toBe("Getting started");
+    expect(head.querySelector(".tc-head__aside .ui-progress__count")!.textContent).toBe("1/2");
+    expect(el.querySelector(":scope > .tc-head + .ui-progress__body > [role='progressbar'] + .ui-progress__list")).toBeTruthy();
+    cleanup();
   });
 
   test("a toggle fires tc-done-change once with the ids and every step's flag", async () => {
@@ -265,23 +263,20 @@ describe("tc-progress-tracker", () => {
 
   test("done-style plain: no line through done steps; fit widens or fills", async () => {
     const wrap = await fixture(html`<div style="width: 900px">
-      <tc-progress-tracker look="standard" .steps=${steps}></tc-progress-tracker>
-      <tc-progress-tracker look="standard" done-style="plain" fit="wide" .steps=${steps}></tc-progress-tracker>
-      <tc-progress-tracker look="clean" done-style="plain" fit="fill" .steps=${steps}></tc-progress-tracker>
       <tc-progress-tracker .steps=${steps}></tc-progress-tracker>
+      <tc-progress-tracker done-style="plain" fit="wide" .steps=${steps}></tc-progress-tracker>
+      <tc-progress-tracker done-style="plain" fit="fill" .steps=${steps}></tc-progress-tracker>
     </div>`);
     for (const a of wrap.getAnimations({ subtree: true })) a.finish();
-    const [strike, plain, fill, clean] = [...wrap.querySelectorAll<TcProgressTracker>("tc-progress-tracker")];
+    const [strike, plain, fill] = [...wrap.querySelectorAll<TcProgressTracker>("tc-progress-tracker")];
     const line = (el: Element) => getComputedStyle(el.querySelector('[data-status="done"] .ui-progress__label > span')!).backgroundSize;
     expect(line(strike)).toMatch(/^100%/);
     expect(line(plain)).toMatch(/^0%/);
     expect(line(fill)).toMatch(/^0%/);
-    expect(strike.getBoundingClientRect().width).toBe(360);
+    // Compact is a little narrower than its 360px ceiling
+    expect(strike.getBoundingClientRect().width).toBe(340);
     expect(plain.getBoundingClientRect().width).toBe(560);
     expect(fill.getBoundingClientRect().width).toBe(900);
-    // Compact in Clean (the default look) is a little narrower
-    expect(line(clean)).toMatch(/^100%/);
-    expect(clean.getBoundingClientRect().width).toBe(340);
     expect(plain.doneStyle).toBe("plain");
   });
 
@@ -300,7 +295,7 @@ describe("tc-progress-tracker", () => {
   });
 
   for (const scheme of ["light", "dark"] as const)
-    test(`axe: the step states in both looks (${scheme})`, async () => {
+    test(`axe: the step states (${scheme})`, async () => {
       const wrap = await fixture(html`<div style=${`color-scheme: ${scheme}`}>
         <tc-progress-tracker .steps=${states}></tc-progress-tracker>
         <tc-progress-tracker look="clean" readonly heading="Clean" .steps=${states}></tc-progress-tracker>
@@ -310,7 +305,7 @@ describe("tc-progress-tracker", () => {
       expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
     });
 
-  test("axe: no violations in either look", async () => {
+  test("axe: no violations", async () => {
     const wrap = await fixture(html`<div>
       <tc-progress-tracker .steps=${steps} auto-play interval="100000"></tc-progress-tracker>
       <tc-progress-tracker look="clean" heading="Clean" .steps=${steps}></tc-progress-tracker>

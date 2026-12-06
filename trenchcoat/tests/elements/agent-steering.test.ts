@@ -197,13 +197,11 @@ describe("tc-agent-steering", () => {
     expect(el.querySelector(".ui-st__note-tag")!.textContent).toBe("Picked up");
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the field and queue sit ${look === "clean" ? "inside" : "under"} the card`, async () => {
-      const el = await fixture<TcAgentSteering>(html`<tc-agent-steering look=${look} heading="Run" .steps=${steps} .queue=${queue}></tc-agent-steering>`);
-      expect(!!el.querySelector(".ui-st__card .ui-st__compose")).toBe(look === "clean");
-      expect(!!el.querySelector(".ui-st__card .ui-st__queue")).toBe(look === "clean");
-    });
-  }
+  test(`the field and queue sit ${"inside"} the card`, async () => {
+    const el = await fixture<TcAgentSteering>(html`<tc-agent-steering look=clean heading="Run" .steps=${steps} .queue=${queue}></tc-agent-steering>`);
+    expect(!!el.querySelector(".ui-st__card .ui-st__compose")).toBe(true);
+    expect(!!el.querySelector(".ui-st__card .ui-st__queue")).toBe(true);
+  });
 
   test("axe: no violations in either look", async () => {
     const wrap = await fixture(html`<div>

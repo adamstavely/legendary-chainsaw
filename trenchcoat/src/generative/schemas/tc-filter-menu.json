@@ -43,7 +43,7 @@
     },
     "hints": {
       "type": "boolean",
-      "description": "Show the keyboard hints at the bottom (Clean: as the last row of the card); hints=\"false\" hides them"
+      "description": "Show the keyboard hints at the bottom (as the last row of the card); hints=\"false\" hides them"
     },
     "hideIcon": {
       "type": "boolean",

@@ -26,7 +26,7 @@ import type { Accessor, Row, TooltipData } from "./internal/chart/types";
  * biggest category, still shaded by its total, and the legend becomes a row of category toggles that filter the grid
  * (`categories`, `tc-categories-change`); the tooltip and the keyboard read the day's breakdown.
  *   · one tab stop: ↑ ↓ move a day, ← → a week; each day is read with its value
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-calendar-heatmap heading="Samples logged" .data=${[{ date: "2026-03-02", value: 14 }]}></tc-calendar-heatmap>
  */

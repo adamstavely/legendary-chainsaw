@@ -9,7 +9,7 @@
 Filters beside search results, with counts – checkbox, radio, range and date facets that fold, the filters in use as removable chips with Clear all, Show more and a search box in long facets
 
 - **Element:** `<tc-facet-sidebar>`
-- **Size:** 10.6 KB gzip · 35.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.1 KB gzip · 33.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -57,11 +57,10 @@ the URL or a store.
 5. **Range** `.ui-fct__range` – a track with two thumbs, and From and To fields
 6. **Show more** `.ui-fct__more` – the rest of a long facet
 
-## Looks
+## Appearance
 
-Standard puts the header and Clear all on a gray tray above a white card; Clean is one white card. Picked boxes are
-filled (ink in Standard, accent in Clean) with a tick that draws itself, and a facet's badge says how many of its
-options are on. It's made for a sidebar about 280 px wide.
+One white card. Picked boxes are filled with the accent and a tick that draws itself, and a facet's badge says how
+many of its options are on. It's made for a sidebar about 280 px wide.
 
 A page can set `--tc-fct-thumb` (the range thumbs' size).
 
@@ -171,7 +170,6 @@ export class FacetSidebarExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for numbers and dates, e.g. "en-GB"; by default the browser's |
 | `searchLabel` | `search-label` | `string \| undefined` | `undefined` | Shows a search box above the filters, labelled with this – "Search topics"; unset, there's none |
 | `query` | `query` | `string` | `""` | The search box's text. Changed by the user, firing tc-query-change |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -186,13 +184,13 @@ export class FacetSidebarExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-fct-thumb` | `var(--tc-space-4)` | clean |
+| Custom property | Value |
+| --- | --- |
+| `--tc-fct-thumb` | `var(--tc-space-4)` |
 
-#### Design tokens it reads (68)
+#### Design tokens it reads (64)
 
-`--tc-accent`, `--tc-accent-text`, `--tc-border-control`, `--tc-border-control-hover`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-font-size`, `--tc-field-h`, `--tc-field-px`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-fill-selected`, `--tc-fill-strong`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-menu-item-hover`, `--tc-menu-item-radius`, `--tc-meter-h`, `--tc-meter-radius`, `--tc-meter-track`, `--tc-pill-h`, `--tc-pill-h-lg`, `--tc-radius-full`, `--tc-radius-xs`, `--tc-shadow-control`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-space-6`, `--tc-surface-control`, `--tc-surface-inverse`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-switch-knob-bg`, `--tc-text-muted`, `--tc-text-on-accent`, `--tc-text-on-inverse`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent`, `--tc-accent-text`, `--tc-border-control`, `--tc-border-control-hover`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-font-size`, `--tc-field-h`, `--tc-field-px`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-fill-selected`, `--tc-fill-strong`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-menu-item-hover`, `--tc-menu-item-radius`, `--tc-meter-h`, `--tc-meter-radius`, `--tc-meter-track`, `--tc-pill-h`, `--tc-pill-h-lg`, `--tc-radius-full`, `--tc-radius-xs`, `--tc-shadow-control`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-space-6`, `--tc-surface-control`, `--tc-surface-inverse`, `--tc-surface-raised`, `--tc-switch-knob-bg`, `--tc-text-muted`, `--tc-text-on-accent`, `--tc-text-on-inverse`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`
 
 #### Functions
 
@@ -453,7 +451,7 @@ Follows the WAI-ARIA [Disclosure pattern](https://www.w3.org/WAI/ARIA/apg/patter
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

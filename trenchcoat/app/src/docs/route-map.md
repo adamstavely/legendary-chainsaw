@@ -32,10 +32,10 @@ above a match stay, quieter, so the shape holds.
 6. **Load time** `.ui-rmap__load` – "610 ms", "2.4 s"
 7. **Last visited** `.ui-rmap__visited` – "3 min. ago", or a dash for never
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row.
-A page can set `--tc-rmap-indent`, the step per level. Below about 30rem the names and the last-visited column hide.
+One white card with the header as its first row. A page can set `--tc-rmap-indent`, the step per level. Below about
+30rem the names and the last-visited column hide.
 
 ## Keyboard
 

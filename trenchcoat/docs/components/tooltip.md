@@ -9,7 +9,7 @@
 Keyboard, pointer and touch help text
 
 - **Element:** `<tc-tooltip>`
-- **Size:** 7.5 KB gzip · 26.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.1 KB gzip · 25.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -115,7 +115,6 @@ export class TooltipExample {
 | --- | --- | --- | --- | --- |
 | `label` | `label` | `string` | `"More information"` | Accessible name of the help trigger. |
 | `text` | `text` | `string` | `""` | Plain-text help content. |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 ## Frameworks
 
@@ -171,11 +170,11 @@ Tab focuses the help trigger. Focus opens the description; Escape dismisses it. 
 
 ### Screen readers
 
-Visible labels name native controls. Form panels group their controls under a heading and announce action results through a status region. Standard and Clean use the same semantics.
+Visible labels name native controls. Form panels group their controls under a heading and announce action results through a status region.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

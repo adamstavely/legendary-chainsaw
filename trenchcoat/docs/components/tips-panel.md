@@ -9,8 +9,8 @@
 Grid of short tips with one action each – taken tips turn into a done state
 
 - **Element:** `<tc-tips-panel>`
-- **Size:** 7.7 KB gzip · 25.8 KB min, on a page that has Lit · [Performance](#performance)
-- **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
+- **Size:** 7.0 KB gzip · 20.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
 | --- | --- |
@@ -55,12 +55,10 @@ act on right away and then forget about.
 4. **Primary action** `.ui-tp__btn--primary` – the dark button, for the one tip that matters most
 5. **Footer** `.ui-tp__foot` – the Close button, when the panel can be closed
 
-## Looks
+## Appearance
 
-Standard is a gray tray with the header and footer on it and the tips in a white card; tips are bordered tiles that
-turn gray when done. Clean drops the tray: one white card with a hairline shadow and a divider under the header,
-quieter tip tiles and a green check on done tips. Both lay the tips out in three columns, two below 560px and one
-below 380px, and scroll the tips inside the card.
+One white card with a hairline shadow and a divider under the header, quiet tip tiles and a green check on done tips.
+The tips are laid out in three columns, two below 560px and one below 380px, and scroll inside the card.
 
 ## Usage
 
@@ -207,7 +205,6 @@ export class TipsPanelExample {
 | `done` | – | `string[]` | `[]` | Ids of the tips whose action was taken |
 | `closable` | `closable` | `boolean` | `false` | Shows the Close button in the footer |
 | `closeLabel` | `close-label` | `string` | `"Close"` | Text of the Close button |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -222,13 +219,13 @@ export class TipsPanelExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-tips-panel-max-height` | `420px` | standard, clean |
+| Custom property | Value |
+| --- | --- |
+| `--tc-tips-panel-max-height` | `420px` |
 
-#### Design tokens it reads (66)
+#### Design tokens it reads (55)
 
-`--tc-accent-text`, `--tc-action-primary-bg`, `--tc-action-primary-bg-active`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-default`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-px-md`, `--tc-control-radius-md`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-kbd-bg`, `--tc-kbd-fg`, `--tc-kbd-font-size`, `--tc-kbd-font-weight`, `--tc-kbd-h`, `--tc-kbd-px`, `--tc-kbd-radius`, `--tc-kbd-shadow`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-xl`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent-text`, `--tc-action-primary-bg`, `--tc-action-primary-bg-active`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-default`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-px-md`, `--tc-control-radius-md`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-kbd-bg`, `--tc-kbd-fg`, `--tc-kbd-font-size`, `--tc-kbd-font-weight`, `--tc-kbd-h`, `--tc-kbd-px`, `--tc-kbd-radius`, `--tc-kbd-shadow`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`
 
 ## Frameworks
 
@@ -424,7 +421,7 @@ each action is a button with the action's text. A status region announces each a
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -434,7 +431,7 @@ each action is a button with the action's text. A status region announces each a
 | Browser | Works fully from | Set by |
 | --- | --- | --- |
 | Chrome / Edge | **123** | light-dark() |
-| Firefox | **121** | :has() |
+| Firefox | **120** | light-dark() |
 | Safari (macOS) | **17.5** | light-dark() |
 | Safari (iOS, iPadOS) | **17.5** | light-dark() |
 
@@ -449,7 +446,6 @@ each action is a button with the action's text. A status region announces each a
 | Container size queries | 105 | 110 | 16 | 16 | itself | Components adapt to the width they're given, not the window's. |
 | inert | 102 | 112 | 15.5 | 15.5 | internal/controllers | Closed and leaving parts are out of the tab order and hidden from screen readers. |
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit | Focus rings for keyboard users. |
-| :has() | 105 | 121 | 15.4 | 15.4 | itself | Layout and state that depend on what's inside a part (an icon present, a focused field). |
 | :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 
 ### Progressive
@@ -495,7 +491,7 @@ each action is a button with the action's text. A status region announces each a
 
 1,000 items of tips: 62 ms. It renders every item, so a first render passes 50 ms (a long task) at about 810 items – page or filter longer lists.
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (clean), 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

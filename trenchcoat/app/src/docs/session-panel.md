@@ -30,10 +30,9 @@ Changes fold open here; the other sections are rows that tell the page to open t
 
 A section with nothing to show is left out.
 
-## Looks
+## Appearance
 
-Each section is a `tc-panel-card`, so Standard puts it on the gray tray and Clean makes it one white card. Its contents
-are drawn `bare`, so nothing looks doubled.
+Each section is a `tc-panel-card`, drawn as one white card. Its contents are drawn `bare`, so nothing looks doubled.
 
 ## Keyboard
 

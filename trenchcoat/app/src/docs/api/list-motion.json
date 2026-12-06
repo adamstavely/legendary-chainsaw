@@ -28,14 +28,6 @@
      "default": null,
      "description": "How many rows it holds, without the copies of rows that are leaving",
      "readonly": true
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [],
@@ -254,7 +246,7 @@
   "windowed": false
  },
  "size": {
-  "min": 13453,
-  "gzip": 5186
+  "min": 12078,
+  "gzip": 4784
  }
 }

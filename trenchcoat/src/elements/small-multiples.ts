@@ -22,7 +22,7 @@ import { adoptStyles } from "./internal/styles";
  *   · columns fit the width (`min-panel-width`, 220px), or `columns`, never so many a panel drops under 160px
  *   · pointing at an x in one panel shows the same x in every panel (linkActive), without their tooltips
  *   · each panel is a list item and its own tab stop, its chart named by the facet value
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-small-multiples facet="lab" .spec=${{ type: "line", data: rows, encoding: { x: "month", y: "samples" } }}></tc-small-multiples>
  */
@@ -58,7 +58,7 @@ type Row = Record<string, unknown>;
 type Panel = { key: string; props: Record<string, unknown> };
 
 /** Properties a spec never sets on a panel: its own working state, and what the grid decides */
-const PRIVATE = new Set(["look", "contextLook", "measured", "active", "via", "onScreen", "zoomed", "brushTick", "bare", "description"]);
+const PRIVATE = new Set(["look", "measured", "active", "via", "onScreen", "zoomed", "brushTick", "bare", "description"]);
 /** Charts whose series take the chart inks in order, so one legend can name them for every panel */
 const SERIES_TYPES = new Set(["tc-line-chart", "tc-area-chart", "tc-bar-chart"]);
 /** A panel never narrower than this, whatever `columns` asks */
@@ -148,7 +148,7 @@ export class TcSmallMultiples extends TcElement {
   }
 
   override connectedCallback() {
-    // The legend's look is the charts'
+    // The legend takes the charts' styles
     for (const [key, css] of chartSheets) adoptStyles(key, css, this.ownerDocument);
     super.connectedCallback();
   }
@@ -406,22 +406,8 @@ export class TcSmallMultiples extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="sml"] {
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="sml"] {
+/* One quiet white card */
+[data-ui="sml"] {
   display: block;
   box-sizing: border-box;
   width: 100%;
@@ -434,9 +420,8 @@ export class TcSmallMultiples extends TcElement {
   color: var(--tc-text-secondary);
   text-align: left;
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-sml__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-sml__card { padding: var(--tc-space-4); }
-:where([data-look="clean"], [data-look="clean"] *).ui-sml__card { padding-top: var(--tc-space-2); }
+.ui-sml__card { padding-top: var(--tc-space-2); }
 /* The grid: as many columns as fit, every panel the same width */
 .ui-sml__grid {
   display: grid;

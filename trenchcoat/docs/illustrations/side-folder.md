@@ -9,7 +9,7 @@
 Glassy blue folder on its side, documents sliding out to the right as the pocket swings open on hover
 
 - **Element:** `<tc-side-folder>`
-- **Size:** 6.1 KB gzip · 16.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 5.7 KB gzip · 15.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -142,10 +142,10 @@ export class SideFolderExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-side-folder-paper` | `light-dark(#ffffff, #dfe5ea)` | both |
-| `--tc-side-folder-paper-end` | `light-dark(#eaf2f8, #c3cfd9)` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-side-folder-paper` | `light-dark(#ffffff, #dfe5ea)` |
+| `--tc-side-folder-paper-end` | `light-dark(#eaf2f8, #c3cfd9)` |
 
 #### Design tokens it reads (2)
 
@@ -210,7 +210,7 @@ that label.
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -279,7 +279,7 @@ that label.
 | Typical update | **0.1 ms** | re-render with the same data |
 | First on the page | 6.0 ms | default properties; includes adding its CSS to the document |
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

@@ -76,14 +76,6 @@
      "default": "\"Close\"",
      "description": "The built-in button's text, e.g. \"Cancel\" beside a primary action.",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -417,7 +409,7 @@
   "windowed": false
  },
  "size": {
-  "min": 32591,
-  "gzip": 9237
+  "min": 31163,
+  "gzip": 8856
  }
 }

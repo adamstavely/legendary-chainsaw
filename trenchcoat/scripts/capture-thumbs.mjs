@@ -1,10 +1,9 @@
 // Thumbnails for the gallery's overview pages: a small WebP of every entry's demo, in light and dark, into
-// app/src/thumbs/<library>/<slug>.<theme>.webp (Clean: <slug>.clean.<theme>.webp). The gallery imports them through
+// app/src/thumbs/<library>/<slug>.<theme>.webp. The gallery imports them through
 // import.meta.glob, so the standalone single-file build inlines them – keep the total small (about 2 MB).
 //   npm run capture:thumbs                    every entry (a few minutes); drops thumbnails of entries that have gone
 //   npm run capture:thumbs -- <id>…           only those (button, blocks/kpi-board, illustrations/voice-orb …)
 //   npm run capture:thumbs -- --missing       only entries without both themes
-//   npm run capture:thumbs -- --clean         also the Clean look of entries that have one (mind the size budget)
 // Each demo mounts alone on app/thumb.html under a fake clock with reduced motion, runs 3 simulated seconds so its
 // entrance animations finish, then is cropped to its content at 16:10, centred, and scaled to 320 × 200.
 import { chromium } from "@playwright/test";
@@ -20,10 +19,9 @@ const QUALITY = Number(process.env.THUMB_QUALITY ?? 0.7);
 const THEMES = ["light", "dark"];
 const args = process.argv.slice(2);
 const missing = args.includes("--missing");
-const withClean = args.includes("--clean");
 const asked = args.filter((a) => !a.startsWith("--"));
 
-const fileFor = (e, look, theme) => join(OUT, e.library, `${e.slug}${look === "clean" ? ".clean" : ""}.${theme}.webp`);
+const fileFor = (e, theme) => join(OUT, e.library, `${e.slug}.${theme}.webp`);
 
 const port = await new Promise((resolve) => {
   const s = netServer().listen(0, () => {
@@ -46,8 +44,8 @@ await listPage.close();
 for (const id of asked) if (!entries.some((e) => e.id === id)) throw new Error(`no gallery entry ${id}`);
 let jobs = entries
   .filter((e) => !asked.length || asked.includes(e.id))
-  .flatMap((e) => [{ e, look: "standard" }, ...(withClean && e.looks.includes("clean") ? [{ e, look: "clean" }] : [])]);
-if (missing) jobs = jobs.filter(({ e, look }) => THEMES.some((t) => !existsSync(fileFor(e, look, t))));
+  .map((e) => ({ e }));
+if (missing) jobs = jobs.filter(({ e }) => THEMES.some((t) => !existsSync(fileFor(e, t))));
 if (!jobs.length) {
   console.log("thumbs: nothing to capture");
   await browser.close();
@@ -136,13 +134,13 @@ function frame(layout) {
   return { x: Math.round(cx - w / 2 + scrollX), y: Math.round(y + scrollY), width: Math.round(w), height: Math.round(h) };
 }
 
-async function shoot({ e, look }) {
+async function shoot({ e }) {
   const page = await context.newPage();
   const errors = [];
   page.on("pageerror", (err) => errors.push(String(err.message).split("\n")[0]));
   try {
     await page.clock.install({ time: new Date("2026-10-24T12:00:00Z") });
-    await page.goto(`${base}?id=${encodeURIComponent(e.id)}&look=${look}`);
+    await page.goto(`${base}?id=${encodeURIComponent(e.id)}`);
     await page.waitForSelector("body[data-ready]", { timeout: 60_000 });
     // Small steps with a real pause between, so layout observers (which fire on real frames) catch up
     const settle = async (ms) => {
@@ -166,7 +164,7 @@ async function shoot({ e, look }) {
       // One frame for both themes, measured on the light render
       clip ??= await page.evaluate(frame, e.layout);
       const png = await page.screenshot({ clip, fullPage: true, animations: "disabled" });
-      const file = fileFor(e, look, theme);
+      const file = fileFor(e, theme);
       mkdirSync(dirname(file), { recursive: true });
       writeFileSync(file, Buffer.from(await encode(png), "base64"));
     }
@@ -188,13 +186,13 @@ await Promise.all(
       for (let attempt = 1; ; attempt++) {
         try {
           const errors = await shoot(job);
-          if (errors.length) warned.push(`${job.e.id} (${job.look}): ${errors[0]}`);
+          if (errors.length) warned.push(`${job.e.id}: ${errors[0]}`);
           done++;
           if (done % 20 === 0) console.log(`${done}/${jobs.length}`);
           break;
         } catch (error) {
           if (attempt === 2) {
-            failed.push(`${job.e.id} (${job.look}): ${String(error.message).split("\n")[0]}`);
+            failed.push(`${job.e.id}: ${String(error.message).split("\n")[0]}`);
             break;
           }
         }
@@ -216,7 +214,7 @@ const walk = (dir) => {
 };
 walk(OUT);
 if (!asked.length && !missing) {
-  const keep = new Set(entries.flatMap((e) => ["standard", "clean"].flatMap((l) => THEMES.map((t) => fileFor(e, l, t)))));
+  const keep = new Set(entries.flatMap((e) => THEMES.map((t) => fileFor(e, t))));
   for (const p of all.filter((p) => !keep.has(p))) rmSync(p);
 }
 all.length = 0;

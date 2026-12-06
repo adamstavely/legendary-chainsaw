@@ -60,14 +60,6 @@
      "default": "{}",
      "description": "Rename the words",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -109,39 +101,23 @@
    "cssProperties": [
     {
      "name": "--tc-unr-color",
-     "value": "var(--tc-accent)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-accent)"
     },
     {
      "name": "--tc-unr-word",
-     "value": "var(--tc-text-secondary)",
-     "looks": [
-      "both",
-      "clean"
-     ]
+     "value": "var(--tc-text-secondary)"
     },
     {
      "name": "--tc-unr-wave-h",
-     "value": "6px",
-     "looks": [
-      "both"
-     ]
+     "value": "6px"
     },
     {
      "name": "--tc-unr-line-w",
-     "value": "var(--tc-hairline)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-hairline)"
     },
     {
      "name": "--tc-unr-dot",
-     "value": "2px",
-     "looks": [
-      "both"
-     ]
+     "value": "2px"
     }
    ],
    "tokens": [
@@ -389,7 +365,6 @@
     "progressive": false,
     "why": "Every rule is keyed on :where() so the page can override it.",
     "via": [
-     "itself",
      "internal/base",
      "tokens.css"
     ]
@@ -512,7 +487,7 @@
   "windowed": false
  },
  "size": {
-  "min": 29317,
-  "gzip": 10071
+  "min": 27835,
+  "gzip": 9709
  }
 }

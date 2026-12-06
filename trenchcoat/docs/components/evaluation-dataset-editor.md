@@ -9,7 +9,7 @@
 Edit an eval set's cases, checks, tags and splits, compare it with an earlier version, and import or export it as JSON Lines
 
 - **Element:** `<tc-evaluation-dataset-editor>`
-- **Size:** 22.3 KB gzip · 86.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 21.9 KB gzip · 84.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -68,15 +68,13 @@ and its row is marked From run.
 5. **Open case** `.ui-eds__read` – the quoted prompt beside the rules it has to pass, with its split and tags; Edit
 6. **New case from run** `.ui-eds__from` – with `fromRun`: input, expected output (or the bad output and the right
 
-## Looks
+## Appearance
 
-Standard puts the header on a gray tray above a white card, with a square mark tile, a semibold title and the open
-row filled gray; the prompt has a gray rule down its side. Clean is one white card with hairline dividers: a rounded
-mark, caption-style column heads and labels, round split dots and tag chips, an accent rule beside the prompt, and the
-open row and picked split tinted with the accent. Wide, the open case sits beside the table, the table runs as tall
-as it and the tags move under each input; the prompt and the rules sit side by side once the case has 480 px, stacked
-below that. Under 600 px the table keeps the case (tags under it) and its split, the case sits below and the header's
-buttons wrap under the title (icons only under 400 px).
+One white card with hairline dividers: a rounded mark, caption-style column heads and labels, round split dots and tag
+chips, an accent rule beside the prompt, and the open row and picked split tinted with the accent. Wide, the open case
+sits beside the table, the table runs as tall as it and the tags move under each input; the prompt and the rules sit
+side by side once the case has 480 px, stacked below that. Under 600 px the table keeps the case (tags under it) and
+its split, the case sits below and the header's buttons wrap under the title (icons only under 400 px).
 
 ## Usage
 
@@ -215,7 +213,6 @@ export class EvaluationDatasetEditorExample {
 | `runChecks` | – | `EvaluationCheckSuggestion[]` | `[]` | Checks to offer for the run's case – kept when the set knows their type |
 | `problems` | – | `EvaluationIssue[]` | – | Every problem in the set, in case order |
 | `comparison` | – | `EvaluationComparison \| null` | – | What changed since the compared version; null when not comparing |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -233,11 +230,11 @@ export class EvaluationDatasetEditorExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-evaluation-dataset-editor-row` | `38px` | both, clean |
-| `--tc-evaluation-dataset-editor-side` | `380px` | both |
-| `--tc-evaluation-dataset-editor-columns` | `minmax(0, 1fr) 148px 168px 104px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-evaluation-dataset-editor-row` | `38px` |
+| `--tc-evaluation-dataset-editor-side` | `380px` |
+| `--tc-evaluation-dataset-editor-columns` | `minmax(0, 1fr) 148px 168px 104px` |
 
 #### Design tokens it reads (138)
 
@@ -528,7 +525,7 @@ case from run discarded”, and the new case's row starts with its “From run�
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

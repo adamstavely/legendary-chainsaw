@@ -27,9 +27,9 @@ One request finding a model that answers, as a small flow: the request, then eac
 4. **Summary** `.ui-fbc__summary` – how it went
 5. **Detail** `.ui-fbc__detail` – `.ui-fbc__reason` and `.ui-fbc__took`
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row. The flow runs across on a wide page and down on a narrow one.
+One white card with the header as its first row. The flow runs across on a wide page and down on a narrow one.
 
 ## Keyboard
 

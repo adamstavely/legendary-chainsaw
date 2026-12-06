@@ -78,14 +78,6 @@
      "readonly": false
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -125,27 +117,12 @@
    "ui": "cpr",
    "cssProperties": [
     {
-     "name": "--tc-correction-propagation-tray-bg",
-     "value": "var(--tc-surface-tray)",
-     "looks": [
-      "standard"
-     ]
-    },
-    {
      "name": "--tc-correction-propagation-panel-bg",
-     "value": "var(--tc-surface-raised)",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "var(--tc-surface-raised)"
     },
     {
      "name": "--tc-correction-propagation-tile-bg",
-     "value": "var(--tc-surface-control)",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "var(--tc-surface-control)"
     }
    ],
    "tokens": [
@@ -181,7 +158,6 @@
     "--tc-focus-outline",
     "--tc-focus-ring-offset",
     "--tc-font-sans",
-    "--tc-font-size-lg",
     "--tc-font-size-md",
     "--tc-font-size-sm",
     "--tc-font-weight-medium",
@@ -203,8 +179,6 @@
     "--tc-pill-px",
     "--tc-pill-px-lg",
     "--tc-pill-radius",
-    "--tc-radius-lg",
-    "--tc-radius-md",
     "--tc-radius-sm",
     "--tc-shadow-raised",
     "--tc-space-0-5",
@@ -226,18 +200,14 @@
     "--tc-status-warning-fg",
     "--tc-status-warning-solid",
     "--tc-surface-control",
-    "--tc-surface-on-tray",
     "--tc-surface-raised",
-    "--tc-surface-tray",
     "--tc-text-disabled",
     "--tc-text-muted",
     "--tc-text-primary",
     "--tc-text-secondary",
     "--tc-text-strong",
     "--tc-tone-violet-bg",
-    "--tc-tone-violet-fg",
-    "--tc-tray-inset",
-    "--tc-tray-radius"
+    "--tc-tone-violet-fg"
    ]
   }
  ],
@@ -568,7 +538,7 @@
   "windowed": false
  },
  "size": {
-  "min": 35702,
-  "gzip": 10142
+  "min": 31897,
+  "gzip": 9495
  }
 }

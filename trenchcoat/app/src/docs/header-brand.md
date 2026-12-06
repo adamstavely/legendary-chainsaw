@@ -27,12 +27,11 @@ so a large name sits whole in the bar.
 2. **Logo** `.ui-hb__logo` – the `icon`, cloned, in a square box `--tc-hb-logo-size` wide
 3. **Name** `.ui-hb__name` – the product's name, at `--tc-hb-name-size`
 
-## Looks
+## Appearance
 
-Standard and Clean differ only in their tokens' values: the name's colour, weight and tracking. Size the brand from
-the page with `--tc-hb-name-size` (default `--tc-font-size-lg`), `--tc-hb-logo-size` (24px), `--tc-hb-weight`
-(semibold) and `--tc-hb-gap` (`--tc-space-2`); `--tc-hb-line-height` (1.1) is relative to the name's size. On a dark
-bar, `inverse` draws the brand in the dark theme's colours whatever the page's theme.
+Size the brand from the page with `--tc-hb-name-size` (default `--tc-font-size-lg`), `--tc-hb-logo-size` (24px),
+`--tc-hb-weight` (semibold) and `--tc-hb-gap` (`--tc-space-2`); `--tc-hb-line-height` (1.1) is relative to the name's
+size. On a dark bar, `inverse` draws the brand in the dark theme's colours whatever the page's theme.
 
 ## Keyboard
 

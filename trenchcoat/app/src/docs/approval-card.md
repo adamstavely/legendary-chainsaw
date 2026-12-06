@@ -87,18 +87,15 @@ note, and the arguments as approved and as asked.
     request `.ui-ap__top` (a `tc-approval-card`), what it holds `.ui-ap__holds`, and the decided list `.ui-ap__decided`
     with a row `.ui-ap__row` per decision, folding open to `.ui-ap__fold`
 
-## Looks
+## Appearance
 
-Standard puts the header on a gray tray, above a white card with the preview and “Always allow”, and the countdown
-and buttons on the tray below it. In Standard the preview sits in its own gray box. Clean is one white card with the header as its first row: the preview
-as plain rows under a hairline, then “Always allow” and the countdown, with Edit, Deny and Approve at the bottom. `actions="tray"` or `actions="card"` moves the buttons
-in either look. The diff and the arguments sit in a white box on Standard's gray preview and on a soft fill in
-Clean; `--tc-approval-card-code-max` (220px) is the height they scroll past.
+One white card with the header as its first row: the preview as plain rows under a hairline, then “Always allow” and
+the countdown, with Edit, Deny and Approve at the bottom. `actions="tray"` or `actions="card"` moves the buttons. The
+diff and the arguments sit on a soft fill; `--tc-approval-card-code-max` (220px) is the height they scroll past.
 
-“How long” is a segmented track in Standard, the chosen option raised in white, and separate chips in Clean. With
-`requests`, Standard puts the header on the tray above a white card holding the strip, the stack and the decided list;
-Clean is one white card with the header as its first row. The top request is an approval card in the same look, with
-up to two cards peeking out under it by `--tc-approval-card-peek` (6px).
+“How long” is a set of separate chips. With `requests`, one white card with the header as its first row holds the
+strip, the stack and the decided list. The top request is an approval card, with up to two cards peeking out under it
+by `--tc-approval-card-peek` (6px).
 
 ## Keyboard
 

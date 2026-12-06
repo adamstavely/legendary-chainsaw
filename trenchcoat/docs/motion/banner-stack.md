@@ -9,7 +9,7 @@
 Notices that pile up instead of pushing the page down – the newest on top, older ones peeking smaller and dimmed behind it, spreading into a list on hover or focus and sliding away when dismissed
 
 - **Element:** `<tc-banner-stack>`
-- **Size:** 6.6 KB gzip · 19.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 6.2 KB gzip · 17.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -49,9 +49,12 @@ Notices that pile up instead of pushing the page down. The newest sits on top an
 3. **Dismiss** `[data-dismiss]` – any button inside a banner that dismisses it
 4. **Status** `.ui-bst__status` – the polite message that reads out a banner that arrives
 
-## Looks
+## Appearance
 
-No look of its own. The banners keep theirs; give them a background and a radius so the pile reads as cards. A page can override `--tc-bst-peek` and `--tc-bst-gap` (both `--tc-space-2`), `--tc-bst-shrink` (0.05 per step back) and `--tc-bst-dim`, the tray-coloured veil over the ones behind. It follows `--tc-duration-slow` and `--tc-ease-move`. With reduced motion everything changes at once.
+The banners keep their own appearance; give them a background and a radius so the pile reads as cards. A page can
+override `--tc-bst-peek` and `--tc-bst-gap` (both `--tc-space-2`), `--tc-bst-shrink` (0.05 per step back) and
+`--tc-bst-dim`, the tray-coloured veil over the ones behind. It follows `--tc-duration-slow` and `--tc-ease-move`.
+With reduced motion everything changes at once.
 
 ## Usage
 
@@ -182,16 +185,16 @@ export class BannerStackExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-bst-peek` | `var(--tc-space-2)` | both |
-| `--tc-bst-gap` | `var(--tc-space-2)` | both |
-| `--tc-bst-shrink` | `0.05` | both |
-| `--tc-bst-dim` | `color-mix(in srgb, var(--tc-surface-tray) 55%, transparent)` | both |
-| `--tc-bst-front` | `0px` | both |
-| `--tc-bst-total` | `0px` | both |
-| `--tc-bst-n` | `0` | both |
-| `--tc-bst-shown` | `0` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-bst-peek` | `var(--tc-space-2)` |
+| `--tc-bst-gap` | `var(--tc-space-2)` |
+| `--tc-bst-shrink` | `0.05` |
+| `--tc-bst-dim` | `color-mix(in srgb, var(--tc-surface-tray) 55%, transparent)` |
+| `--tc-bst-front` | `0px` |
+| `--tc-bst-total` | `0px` |
+| `--tc-bst-n` | `0` |
+| `--tc-bst-shown` | `0` |
 
 #### Design tokens it reads (15)
 
@@ -378,7 +381,7 @@ The stack is a region named by `label` ("Notices" by default). The banners are r
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

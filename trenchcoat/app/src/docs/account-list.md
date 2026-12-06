@@ -43,10 +43,9 @@ log it first.
 8. **Show identifier** `.ui-acl__reveal` – shows or masks the identifier again
 9. **View** `.ui-acl__view` – opens the account
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it and medium-weight institution names.
-Clean is one white card with the header as its first row. The stats, pills, masking and buttons are the same in both.
+One white card with the header as its first row.
 
 ## Keyboard
 

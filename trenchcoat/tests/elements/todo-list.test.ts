@@ -1,6 +1,6 @@
 /*
  * <tc-todo-list> in real browsers: adding, ticking off, editing, moving, removing with Undo, clearing done, the tabs,
- * controlled use, read only, the React wrapper and axe in both looks and both themes.
+ * controlled use, read only, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -20,7 +20,7 @@ const ITEMS: TodoItem[] = [
   { id: "b", text: "Print posters" },
   { id: "c", text: "Order badges" },
 ];
-const make = (look = "standard", items = ITEMS) => fixture<TcTodoList>(html`<tc-todo-list look=${look} heading="Prep" .items=${items}></tc-todo-list>`);
+const make = (look = "clean", items = ITEMS) => fixture<TcTodoList>(html`<tc-todo-list look=${look} heading="Prep" .items=${items}></tc-todo-list>`);
 /** Each to-do's words as shown – the text, without the screen-reader-only ", edit" */
 const texts = (el: Element) =>
   [...el.querySelectorAll(".ui-todo__item .ui-todo__text")].map((t) => [...t.childNodes].filter((n) => n.nodeType === Node.TEXT_NODE).map((n) => n.textContent).join("").trim());
@@ -38,20 +38,18 @@ const changes = (el: Element) => {
 };
 
 describe("tc-todo-list", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the heading, tabs with counts, the add box, the list and the progress`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("todo");
-      expect(el.dataset.look).toBe(look);
-      expect([...el.querySelectorAll('[role="tab"]')].map((t) => t.textContent!.replace(/\s+/g, " ").trim())).toEqual(["All 3", "To do 2", "Done 1"]);
-      expect(el.querySelector(".ui-todo__list")!.getAttribute("aria-labelledby")).toBe(el.querySelector(".tc-head__title")!.id);
-      expect(texts(el)).toEqual(["Book the hall", "Print posters", "Order badges"]);
-      expect(box(el, "a").checked).toBe(true);
-      expect(box(el, "b").getAttribute("aria-label")).toBe("Print posters");
-      expect(el.querySelector('[role="progressbar"]')!.getAttribute("aria-valuetext")).toBe("1 of 3 done");
-      expect(el.querySelector<HTMLButtonElement>(".ui-todo__add-btn")!.disabled).toBe(true);
-    });
-  }
+  test(`the heading, tabs with counts, the add box, the list and the progress`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("todo");
+    expect(el.dataset.look).toBe("clean");
+    expect([...el.querySelectorAll('[role="tab"]')].map((t) => t.textContent!.replace(/\s+/g, " ").trim())).toEqual(["All 3", "To do 2", "Done 1"]);
+    expect(el.querySelector(".ui-todo__list")!.getAttribute("aria-labelledby")).toBe(el.querySelector(".tc-head__title")!.id);
+    expect(texts(el)).toEqual(["Book the hall", "Print posters", "Order badges"]);
+    expect(box(el, "a").checked).toBe(true);
+    expect(box(el, "b").getAttribute("aria-label")).toBe("Print posters");
+    expect(el.querySelector('[role="progressbar"]')!.getAttribute("aria-valuetext")).toBe("1 of 3 done");
+    expect(el.querySelector<HTMLButtonElement>(".ui-todo__add-btn")!.disabled).toBe(true);
+  });
 
   test("add: Enter adds to the end (or the start); blank adds nothing; the box clears", async () => {
     const el = await make();
@@ -161,7 +159,7 @@ describe("tc-todo-list", () => {
   });
 
   test("ids that aren't valid selectors work: remove, Undo, move and edit keep focus", async () => {
-    const el = await make("standard", [
+    const el = await make("clean", [
       { id: "1.5", text: "Dotted" },
       { id: "task:1", text: "Coloned" },
       { id: "a b", text: "Spaced" },
@@ -210,7 +208,7 @@ describe("tc-todo-list", () => {
   });
 
   test("duplicate ids: the first is kept, so actions act on exactly one to-do", async () => {
-    const el = await make("standard", [
+    const el = await make("clean", [
       { id: "x", text: "First" },
       { id: "x", text: "Second" },
       { id: "y", text: "Other" },
@@ -234,7 +232,7 @@ describe("tc-todo-list", () => {
     el.filter = "done";
     await settle();
     expect(text(el.querySelector(".ui-todo__empty"))).toBe("Nothing ticked off yet.");
-    const empty = await make("standard", []);
+    const empty = await make("clean", []);
     expect(text(empty.querySelector(".ui-todo__empty"))).toBe("Nothing to do yet – add the first one above.");
     expect(empty.querySelector('[role="tab"]')).toBeNull();
     expect(empty.querySelector(".ui-todo__foot")).toBeNull();

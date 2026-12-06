@@ -9,7 +9,7 @@
 What a document is made of – how much came from sources, from AI and from its authors, section by section
 
 - **Element:** `<tc-provenance-summary>`
-- **Size:** 9.0 KB gzip · 28.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.4 KB gzip · 25.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -57,11 +57,10 @@ app supplies the amounts; the kinds' names are properties.
 4. **Segment** `.ui-pvs__cell` – one kind's share of a row; pressing it opens the lineage
 5. **Footer** `.ui-pvs__foot` – the section with the smallest share from sources
 
-## Looks
+## Appearance
 
-Standard sets a white card in the gray tray, with the footer on the tray below. Clean is one white card with a
-shadow, the footer as its last row under a hairline, and slightly smaller legend figures. Both use the source-type
-colours: green for sources, violet for AI synthesis, gray for original writing.
+One white card with a shadow, the footer as its last row under a hairline, and slightly smaller legend figures. It
+uses the source-type colours: green for sources, violet for AI synthesis, gray for original writing.
 
 ## Usage
 
@@ -185,7 +184,6 @@ export class ProvenanceSummaryExample {
 | `totalLabel` | `total-label` | `string` | `"Whole document"` | The name of the whole-document row |
 | `totalOnly` | `total-only` | `boolean` | `false` | Hide the per-section rows and show the total only |
 | `locale` | `locale` | `string` | `"en-US"` | Locale for numbers |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -198,15 +196,15 @@ export class ProvenanceSummaryExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-provenance-summary-sourced` | `var(--tc-source-grounded-fg)` | standard, clean |
-| `--tc-provenance-summary-synthesis` | `var(--tc-source-model-fg)` | standard, clean |
-| `--tc-provenance-summary-original` | `var(--tc-text-muted)` | standard, clean |
+| Custom property | Value |
+| --- | --- |
+| `--tc-provenance-summary-sourced` | `var(--tc-source-grounded-fg)` |
+| `--tc-provenance-summary-synthesis` | `var(--tc-source-model-fg)` |
+| `--tc-provenance-summary-original` | `var(--tc-text-muted)` |
 
-#### Design tokens it reads (47)
+#### Design tokens it reads (39)
 
-`--tc-card-radius`, `--tc-card-shadow`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-slow`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-2xl`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xl`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-line-height-display`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-meter-h`, `--tc-meter-h-hero`, `--tc-meter-radius`, `--tc-meter-track`, `--tc-radius-2xs`, `--tc-source-grounded-fg`, `--tc-source-model-fg`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-surface-raised`, `--tc-surface-sunken`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tracking-snug`, `--tc-tracking-tight`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-card-radius`, `--tc-card-shadow`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-slow`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xl`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-line-height-display`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-meter-h`, `--tc-meter-h-hero`, `--tc-meter-radius`, `--tc-meter-track`, `--tc-radius-2xs`, `--tc-source-grounded-fg`, `--tc-source-model-fg`, `--tc-space-0-5`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-strong`, `--tc-tracking-snug`
 
 ## Frameworks
 
@@ -300,7 +298,7 @@ a list named “In total”.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

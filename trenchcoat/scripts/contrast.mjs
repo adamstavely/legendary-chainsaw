@@ -1,4 +1,4 @@
-// WCAG contrast of the token dictionary, per look and theme, with translucent colours alpha-blended over the
+// WCAG contrast of the token dictionary, per theme, with translucent colours alpha-blended over the
 // real surfaces they sit on (tokens/tokens.css → scripts/tokens.mjs).
 //   node scripts/contrast.mjs            fail if any required pair is below its minimum
 //   node scripts/contrast.mjs --table    also print the full markdown table (audit/design-tokens/contrast.md)
@@ -11,7 +11,6 @@ import { fallbacks } from "./tokens.mjs";
 const at = process.argv.indexOf("--dictionary");
 const OTHER = at > 0 ? process.argv[at + 1] : null;
 const FB = OTHER ? fallbacks(OTHER) : fallbacks();
-const LOOKS = ["standard", "clean"];
 const THEMES = ["light", "dark"];
 
 /* ---------- parsing ---------- */
@@ -149,19 +148,19 @@ checks.push({ group: "Focus ring on the gallery stage (3.0)", fg: "text-muted", 
 const info = [];
 for (const t of ["text-disabled", "border-default", "border-strong", "border-subtle"]) for (const s of ["surface-raised", "surface-sunken"]) info.push({ fg: t, bg: [s] });
 
-function value(look, theme, token) {
+function value(theme, token) {
   if (typeof token === "object") return token[theme];
-  const v = FB[look][`--tc-${token}`];
+  const v = FB[`--tc-${token}`];
   if (v === undefined) {
     if (OTHER) return null;
-    throw new Error(`${look}: no token --tc-${token}`);
+    throw new Error(`no token --tc-${token}`);
   }
   return pick(v, theme).trim();
 }
-function measure(c, look, theme) {
-  if ([c.fg, ...c.bg].some((t) => value(look, theme, t) === null)) return NaN;
-  const bg = blend(...c.bg.map((t) => value(look, theme, t)));
-  const fg = blend(...c.bg.map((t) => value(look, theme, t)), value(look, theme, c.fg));
+function measure(c, theme) {
+  if ([c.fg, ...c.bg].some((t) => value(theme, t) === null)) return NaN;
+  const bg = blend(...c.bg.map((t) => value(theme, t)));
+  const fg = blend(...c.bg.map((t) => value(theme, t)), value(theme, c.fg));
   return ratio(fg, bg);
 }
 const labelOf = (c) => c.label ?? `${c.fg} on ${c.bg.map((b) => (typeof b === "object" ? "stage" : short(b))).join(" + ")}`;
@@ -170,18 +169,17 @@ const rows = [];
 const failures = [];
 for (const c of checks) {
   const r = {};
-  for (const look of LOOKS)
-    for (const theme of THEMES) {
-      const v = measure(c, look, theme);
-      r[`${look}/${theme}`] = v;
-      if (v < c.min) failures.push(`${look}/${theme}: ${labelOf(c)} = ${v.toFixed(2)} (needs ${c.min})`);
-    }
+  for (const theme of THEMES) {
+    const v = measure(c, theme);
+    r[theme] = v;
+    if (v < c.min) failures.push(`${theme}: ${labelOf(c)} = ${v.toFixed(2)} (needs ${c.min})`);
+  }
   rows.push({ group: c.group, label: labelOf(c), min: c.min, r });
 }
 
 function table() {
-  const cols = LOOKS.flatMap((l) => THEMES.map((t) => `${l}/${t}`));
-  const head = `| Pair | ${cols.map((c) => c.replace("standard", "Std").replace("clean", "Clean")).join(" | ")} |\n|---|${cols.map(() => "---:").join("|")}|`;
+  const cols = THEMES;
+  const head = `| Pair | ${cols.map((c) => c[0].toUpperCase() + c.slice(1)).join(" | ")} |\n|---|${cols.map(() => "---:").join("|")}|`;
   let md = "";
   for (const group of [...new Set(rows.map((r) => r.group))]) {
     md += `\n### ${group}\n\n${head}\n`;
@@ -189,7 +187,7 @@ function table() {
       md += `| ${row.label} | ${cols.map((c) => (Number.isNaN(row.r[c]) ? "–" : row.r[c] < row.min ? `**${row.r[c].toFixed(2)}** ✗` : row.r[c].toFixed(2))).join(" | ")} |\n`;
   }
   md += `\n### Decorative tokens (no minimum – never the only cue, never meaningful text)\n\n${head}\n`;
-  for (const c of info) md += `| ${labelOf(c)} | ${cols.map((col) => measure(c, ...col.split("/")).toFixed(2)).join(" | ")} |\n`;
+  for (const c of info) md += `| ${labelOf(c)} | ${cols.map((col) => measure(c, col).toFixed(2)).join(" | ")} |\n`;
   return md;
 }
 
@@ -208,4 +206,4 @@ if (failures.length) {
   console.error(`contrast: ${failures.length} pairs below the minimum\n  ${failures.join("\n  ")}`);
   process.exit(1);
 }
-console.log(`contrast ok: ${rows.length} pairs × 4 look/theme combinations`);
+console.log(`contrast ok: ${rows.length} pairs × 2 themes`);

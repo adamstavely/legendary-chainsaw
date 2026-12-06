@@ -6,7 +6,6 @@ import { repeat } from "lit/directives/repeat.js";
 import { reducedMotion } from "../internal/reduced-motion";
 import { TcElement } from "./internal/base";
 import { FocusRescueController, rescueFocus } from "./internal/controllers";
-import type { Look } from "./internal/look";
 import { adoptStyles } from "./internal/styles";
 
 /*
@@ -21,7 +20,7 @@ import { adoptStyles } from "./internal/styles";
  *
  *   <tc-message-actions text="Hello" .versions=${["Hello", "Hi"]}></tc-message-actions>
  *
- * Clean uses ghost icon buttons with thin or solid 16px glyphs, a pressed action takes the selected-tab look, the
+ * Ghost icon buttons with thin or solid 16px glyphs, a pressed action takes the selected-tab style, the
  * feedback reasons are tab buttons and Send is the dark chip.
  *
  * Report (opt-in with `reportable`): a flag at the end of the bar opens a short form – why (harmful, unsafe advice,
@@ -85,29 +84,12 @@ const synthesis = () => (typeof window !== "undefined" && window.speechSynthesis
 
 /* ---------- Icons ---------- */
 
-/* Standard: 24-unit outline icons drawn at 16px */
-const glyph = (d: string) => html`<svg viewBox="0 0 24 24" class="ui-ma__glyph" aria-hidden="true">${svg`<path d=${d}></path>`}</svg>`;
-const paths = {
-  copy: "M9 9.5A1.5 1.5 0 0 1 10.5 8h8A1.5 1.5 0 0 1 20 9.5v9a1.5 1.5 0 0 1-1.5 1.5h-8A1.5 1.5 0 0 1 9 18.5zM15 8V5.5A1.5 1.5 0 0 0 13.5 4h-8A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H9",
-  check: "M5.5 12.5l4.2 4.2L18.5 7.8",
-  redo: "M19.5 12a7.5 7.5 0 1 1-2.2-5.3L19.5 9M19.5 4.5V9H15",
-  thumb: "M7.5 10.5v9M7.5 10.5l3.3-6a1.8 1.8 0 0 1 3.3 1.2l-.6 3.8H18a2 2 0 0 1 2 2.3l-1.2 6.4a2 2 0 0 1-2 1.8H5a1 1 0 0 1-1-1v-7.5a1 1 0 0 1 1-1z",
-  speaker: "M11 5.5 6.8 9H4v6h2.8l4.2 3.5zM15.2 9.2a4 4 0 0 1 0 5.6M17.9 6.6a7.8 7.8 0 0 1 0 10.8",
-  prev: "m14.5 7-5 5 5 5",
-  next: "m9.5 7 5 5-5 5",
-  close: "m7.5 7.5 9 9m0-9-9 9",
-  /* After Lucide's flag (ISC) */
-  flag: "M5 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM5 22v-7",
-  /* A wand with two sparkles */
-  wand: "M4.5 19.5 15 9M13.5 7.5l3 3M18 3.5v3M16.5 5h3M19.5 11.5v2M18.5 12.5h2M9 3.5v2M8 4.5h2",
-};
-
-/* Clean: 16px glyphs, thin or solid */
-const cleanGlyph = (d: string, solid?: boolean) =>
+/* 16px glyphs, thin or solid */
+const glyph = (d: string, solid?: boolean) =>
   html`<svg viewBox="0 0 16 16" class="ui-ma__glyph" data-solid=${ifDefined(solid ? "" : undefined)} aria-hidden="true">${svg`<path d=${d}></path>`}</svg>`;
 /** The speaker: a solid body with two thin sound waves */
 const speakerIcon = html`<svg viewBox="0 0 16 16" class="ui-ma__glyph" aria-hidden="true">${svg`<path class="ui-ma__fill" d="M7.4 3.2a.6.6 0 0 1 1 .46v8.68a.6.6 0 0 1-1 .46L4.6 10.5H3A1.5 1.5 0 0 1 1.5 9V7A1.5 1.5 0 0 1 3 5.5h1.6l2.8-2.3Z"></path><path d="M10.6 6.2a2.6 2.6 0 0 1 0 3.6M12.4 4.4a5.2 5.2 0 0 1 0 7.2"></path>`}</svg>`;
-const cleanPaths = {
+const paths = {
   copy: "M5.5 2A1.5 1.5 0 0 0 4 3.5V4h5A3 3 0 0 1 12 7v5h.5a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 12.5 2h-7ZM3.5 5A1.5 1.5 0 0 0 2 6.5v6A1.5 1.5 0 0 0 3.5 14H9a1.5 1.5 0 0 0 1.5-1.5v-6A1.5 1.5 0 0 0 9 5H3.5Z",
   check: "M1.5 8a6.5 6.5 0 1 1 13 0 6.5 6.5 0 0 1-13 0Zm8.9-1.2a.5.5 0 0 0-.8-.6L7.44 9.23 6.35 8.15a.5.5 0 1 0-.7.7l1.5 1.5a.5.5 0 0 0 .76-.06l2.5-3.5Z",
   tick: "M3.5 8.5 6.5 11.5 12.5 4.5",
@@ -121,34 +103,19 @@ const cleanPaths = {
 };
 
 type IconName = "copy" | "copied" | "redo" | "prev" | "next" | "thumb" | "speaker" | "close" | "sent" | "flag" | "wand";
-/** Each look's icons; Clean's previous arrow is the next one, mirrored by its CSS */
-const ICONS: Record<Look, Record<IconName, TemplateResult>> = {
-  standard: {
-    copy: glyph(paths.copy),
-    copied: glyph(paths.check),
-    redo: glyph(paths.redo),
-    prev: glyph(paths.prev),
-    next: glyph(paths.next),
-    thumb: glyph(paths.thumb),
-    speaker: glyph(paths.speaker),
-    close: glyph(paths.close),
-    sent: glyph(paths.check),
-    flag: glyph(paths.flag),
-    wand: glyph(paths.wand),
-  },
-  clean: {
-    copy: cleanGlyph(cleanPaths.copy, true),
-    copied: cleanGlyph(cleanPaths.check, true),
-    redo: cleanGlyph(cleanPaths.redo),
-    prev: cleanGlyph(cleanPaths.next, true),
-    next: cleanGlyph(cleanPaths.next, true),
-    thumb: cleanGlyph(cleanPaths.thumb, true),
-    speaker: speakerIcon,
-    close: cleanGlyph(cleanPaths.close),
-    sent: cleanGlyph(cleanPaths.tick),
-    flag: cleanGlyph(cleanPaths.flag),
-    wand: cleanGlyph(cleanPaths.wand),
-  },
+/** The icons; the previous arrow is the next one, mirrored by its CSS */
+const ICONS: Record<IconName, TemplateResult> = {
+  copy: glyph(paths.copy, true),
+  copied: glyph(paths.check, true),
+  redo: glyph(paths.redo),
+  prev: glyph(paths.next, true),
+  next: glyph(paths.next, true),
+  thumb: glyph(paths.thumb, true),
+  speaker: speakerIcon,
+  close: glyph(paths.close),
+  sent: glyph(paths.tick),
+  flag: glyph(paths.flag),
+  wand: glyph(paths.wand),
 };
 
 const DEFAULT_ACTIONS: MessageActionKey[] = ["copy", "regenerate", "feedback", "speak"];
@@ -920,7 +887,7 @@ export class TcMessageActions extends TcElement {
   }
 
   protected override render() {
-    const icon = ICONS[this.resolvedLook];
+    const icon = ICONS;
     const copied = this.copyResult?.ok === true;
     const copyFailed = this.copyResult?.ok === false;
     const busy = this.regenerating || this.regenPending;
@@ -1031,21 +998,8 @@ export class TcMessageActions extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="ma"] {
-  box-sizing: border-box;
-  display: block;
-  width: 100%;
-  min-width: 0;
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-secondary);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
 /* Colors and motion as variables – override them on [data-ui="ma"] */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="ma"] {
+[data-ui="ma"] {
   /* Strokes are shadows: a 0.5px hairline plus a soft lift */
   box-sizing: border-box;
   display: block;
@@ -1065,9 +1019,7 @@ export class TcMessageActions extends TcElement {
 [data-ui="ma"] button:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 [data-ui="ma"] svg { display: block; flex: none; }
 .ui-ma__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-/* ----- The bar: quiet until the message is hovered, something inside is focused or busy ----- */
-:where([data-look="standard"], [data-look="standard"] *).ui-ma__bar { display: flex; align-items: center; gap: var(--tc-space-0-5); min-height: var(--tc-control-h-sm); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ma__bar { display: flex; align-items: center; gap: var(--tc-space-0-5); min-height: var(--tc-control-h-md); }
+.ui-ma__bar { display: flex; align-items: center; gap: var(--tc-space-0-5); min-height: var(--tc-control-h-md); }
 /* Quiet: the icons step back to the muted icon tone (≥ 3:1) instead of fading the whole bar, which took icons and
    the version count below contrast (WCAG 1.4.3 / 1.4.11) */
 [data-ui="ma"][data-quiet] { --tc-message-actions-quiet: var(--tc-icon-muted); }
@@ -1076,29 +1028,22 @@ export class TcMessageActions extends TcElement {
 [data-ui="ma"][data-quiet][data-active],
 :where([data-ui-message]:hover, [data-ui-message]:focus-within) [data-ui="ma"][data-quiet] { --tc-message-actions-quiet: initial; }
 .ui-ma__item { position: relative; display: inline-flex; flex: none; }
-:where([data-look="standard"], [data-look="standard"] *).ui-ma__btn { display: grid; place-items: center; width: var(--tc-control-h-sm); height: var(--tc-control-h-sm); border-radius: var(--tc-control-radius-sm); color: var(--tc-message-actions-quiet, var(--tc-text-muted)); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ma__btn:hover { background: var(--tc-fill-hover); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ma__btn { display: grid; place-items: center; width: var(--tc-control-h-md); height: var(--tc-control-h-md); border-radius: var(--tc-control-radius-md); color: var(--tc-icon-muted); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ma__btn:hover { background: var(--tc-fill-subtle); color: var(--tc-text-primary); }
+.ui-ma__btn { display: grid; place-items: center; width: var(--tc-control-h-md); height: var(--tc-control-h-md); border-radius: var(--tc-control-radius-md); color: var(--tc-icon-muted); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard); }
+.ui-ma__btn:hover { background: var(--tc-fill-subtle); color: var(--tc-text-primary); }
 .ui-ma__btn:active .ui-ma__icon { transform: scale(0.9); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ma__btn[aria-pressed="true"] { color: var(--tc-text-primary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ma__btn--speak[aria-pressed="true"] { color: var(--tc-accent-text); background: var(--tc-accent-subtle); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ma__btn[aria-pressed="true"],
-:where([data-look="clean"], [data-look="clean"] *).ui-ma__btn[aria-pressed="true"]:hover { background: var(--tc-fill-selected); box-shadow: inset 0 0 0 1px var(--tc-border-selected); color: var(--tc-accent-text); }
+.ui-ma__btn[aria-pressed="true"],
+.ui-ma__btn[aria-pressed="true"]:hover { background: var(--tc-fill-selected); box-shadow: inset 0 0 0 1px var(--tc-border-selected); color: var(--tc-accent-text); }
 .ui-ma__btn--copy[data-done] { color: var(--tc-status-success-fg); }
 /* Report: a reported reply keeps the flag, and its button says so */
 .ui-ma__btn--report[data-done] { color: var(--tc-text-secondary); cursor: default; }
 .ui-ma__icon { position: relative; display: grid; place-items: center; width: 16px; height: 16px; transition: transform var(--tc-duration-fast) var(--tc-ease-move); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ma__glyph { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ma__glyph { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ma__glyph[data-solid] { fill: currentColor; stroke: none; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ma__fill { fill: currentColor; stroke: none; }
+.ui-ma__glyph { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
+.ui-ma__glyph[data-solid] { fill: currentColor; stroke: none; }
+.ui-ma__fill { fill: currentColor; stroke: none; }
 /* Two icons on top of each other – one blurs away while the other comes in */
 .ui-ma__morph { display: grid; }
 .ui-ma__layer { grid-area: 1 / 1; display: grid; place-items: center; opacity: 0; transform: scale(0.6); filter: blur(2px); transition: opacity var(--tc-duration-base) var(--tc-ease-standard), transform var(--tc-duration-slow) var(--tc-ease-move), filter var(--tc-duration-base) var(--tc-ease-standard); }
 .ui-ma__layer[data-on] { opacity: 1; transform: none; filter: none; }
-:where([data-look="standard"], [data-look="standard"] *).ui-ma__layer--check .ui-ma__glyph { stroke-width: 2; stroke-dasharray: 22; stroke-dashoffset: 22; }
-:where([data-look="standard"], [data-look="standard"] *).ui-ma__layer--check[data-on] .ui-ma__glyph { stroke-dashoffset: 0; transition: stroke-dashoffset var(--tc-duration-slow) var(--tc-ease-move) 60ms; }
 /* Regenerate spins once per press, and keeps going while busy */
 .ui-ma__spin { display: grid; place-items: center; }
 .ui-ma__spin[data-spin] { animation: ui-ma-spin var(--tc-duration-reveal) var(--tc-ease-move); }
@@ -1107,28 +1052,18 @@ export class TcMessageActions extends TcElement {
 /* Refine: the wand pulses while a rewrite is written */
 .ui-ma__btn[data-busy] .ui-ma__wand { animation: ui-ma-pulse var(--tc-duration-reveal-slow) var(--tc-ease-in-out) infinite; }
 .ui-ma__btn--refine[aria-expanded="true"] { color: var(--tc-text-primary); }
-/* Thumbs: down is the same glyph turned around; a vote fills it with a little pop */
-:where([data-look="standard"], [data-look="standard"] *).ui-ma__btn--down .ui-ma__glyph { transform: rotate(180deg); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ma__thumb .ui-ma__glyph { transition: fill var(--tc-duration-base) var(--tc-ease-standard); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ma__btn[aria-pressed="true"] .ui-ma__thumb { animation: ui-ma-pop var(--tc-duration-slower) var(--tc-ease-move); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ma__btn[aria-pressed="true"] .ui-ma__thumb .ui-ma__glyph { fill: currentColor; }
-/* Read aloud: four bars that bounce while it plays */
-:where([data-look="standard"], [data-look="standard"] *).ui-ma__eq { display: flex; align-items: center; justify-content: center; gap: var(--tc-space-0-5); width: 16px; height: 16px; }
-:where([data-look="standard"], [data-look="standard"] *).ui-ma__eq i { display: block; width: 2px; height: 12px; border-radius: var(--tc-radius-2xs); background: currentColor; transform: scaleY(0.3); }
 /* Thumbs: down is the same glyph turned upside down; a vote gives it a little pop */
-:where([data-look="clean"], [data-look="clean"] *).ui-ma__btn--down .ui-ma__glyph { transform: scaleY(-1); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ma__btn[aria-pressed="true"] .ui-ma__thumb { animation: ui-ma-pop-clean var(--tc-duration-slower) var(--tc-ease-move); }
+.ui-ma__btn--down .ui-ma__glyph { transform: scaleY(-1); }
+.ui-ma__btn[aria-pressed="true"] .ui-ma__thumb { animation: ui-ma-pop-clean var(--tc-duration-slower) var(--tc-ease-move); }
 /* Read aloud: four bars in the accent blue that bounce while it plays */
-:where([data-look="clean"], [data-look="clean"] *).ui-ma__eq { display: flex; align-items: center; justify-content: center; gap: var(--tc-space-0-5); width: 16px; height: 16px; color: var(--tc-accent-text); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ma__eq i { display: block; width: 2px; height: 11px; border-radius: var(--tc-radius-2xs); background: currentColor; transform: scaleY(0.3); }
+.ui-ma__eq { display: flex; align-items: center; justify-content: center; gap: var(--tc-space-0-5); width: 16px; height: 16px; color: var(--tc-accent-text); }
+.ui-ma__eq i { display: block; width: 2px; height: 11px; border-radius: var(--tc-radius-2xs); background: currentColor; transform: scaleY(0.3); }
 .ui-ma__eq[data-on] i { animation: ui-ma-eq var(--tc-duration-reveal-slow) var(--tc-ease-in-out) infinite; }
 .ui-ma__eq[data-on] i:nth-child(2) { animation-delay: -300ms; animation-duration: var(--tc-duration-reveal); }
 .ui-ma__eq[data-on] i:nth-child(3) { animation-delay: -520ms; animation-duration: var(--tc-duration-reveal-slow); }
 .ui-ma__eq[data-on] i:nth-child(4) { animation-delay: -140ms; animation-duration: var(--tc-duration-reveal-slow); }
-/* ----- Tooltips: above the button, on hover after a beat, on keyboard focus, and briefly after Copy ----- */
-:where([data-look="standard"], [data-look="standard"] *).ui-ma__tip { position: absolute; bottom: calc(100% + 6px); left: 50%; z-index: 3; display: block; width: max-content; padding: var(--tc-space-1) var(--tc-space-2); border-radius: var(--tc-tooltip-radius); background: var(--tc-tooltip-bg); font-size: var(--tc-font-size-xs); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-tight); color: var(--tc-tooltip-fg); white-space: nowrap; visibility: hidden; opacity: 0; transform: translate(-50%, 3px); transition: opacity var(--tc-duration-fast) var(--tc-ease-standard), transform var(--tc-duration-base) var(--tc-ease-move), visibility 0s linear var(--tc-duration-base); }
 /* ----- Tooltips: a small white popover above the button – on hover after a beat, on keyboard focus, and briefly after Copy ----- */
-:where([data-look="clean"], [data-look="clean"] *).ui-ma__tip { position: absolute; bottom: calc(100% + 6px); left: 50%; z-index: 3; display: block; width: max-content; padding: var(--tc-space-0-5) var(--tc-space-2); border-radius: var(--tc-tooltip-radius); background: var(--tc-surface-overlay); box-shadow: var(--tc-shadow-overlay); font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-normal); color: var(--tc-text-primary); white-space: nowrap; visibility: hidden; opacity: 0; transform: translate(-50%, 3px); transition: opacity var(--tc-duration-fast) var(--tc-ease-standard), transform var(--tc-duration-base) var(--tc-ease-move), visibility 0s linear var(--tc-duration-base); }
+.ui-ma__tip { position: absolute; bottom: calc(100% + 6px); left: 50%; z-index: 3; display: block; width: max-content; padding: var(--tc-space-0-5) var(--tc-space-2); border-radius: var(--tc-tooltip-radius); background: var(--tc-surface-overlay); box-shadow: var(--tc-shadow-overlay); font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-normal); color: var(--tc-text-primary); white-space: nowrap; visibility: hidden; opacity: 0; transform: translate(-50%, 3px); transition: opacity var(--tc-duration-fast) var(--tc-ease-standard), transform var(--tc-duration-base) var(--tc-ease-move), visibility 0s linear var(--tc-duration-base); }
 .ui-ma__btn:focus-visible + .ui-ma__tip,
 .ui-ma__item[data-flash] .ui-ma__tip { visibility: visible; opacity: 1; transform: translate(-50%, 0); transition-delay: 0ms; }
 @media (hover: hover) {
@@ -1141,17 +1076,13 @@ export class TcMessageActions extends TcElement {
 .ui-ma__versions { display: grid; grid-template-columns: 0fr; opacity: 0; transition: grid-template-columns var(--tc-duration-slower) var(--tc-ease-move), opacity var(--tc-duration-base) var(--tc-ease-standard); }
 .ui-ma__versions[data-open] { grid-template-columns: 1fr; opacity: 1; transition: grid-template-columns var(--tc-duration-slower) var(--tc-ease-move), opacity var(--tc-duration-slow) var(--tc-ease-standard) var(--tc-duration-instant); }
 .ui-ma__versions-clip { display: flex; align-items: center; min-width: 0; overflow: hidden; padding-left: var(--tc-space-0-5); padding-right: var(--tc-space-0-5); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ma__step { display: grid; flex: none; place-items: center; width: 24px; height: var(--tc-control-h-sm); border-radius: var(--tc-control-radius-sm); color: var(--tc-text-muted); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard), opacity var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ma__step .ui-ma__glyph { width: 14px; height: 14px; }
-:where([data-look="standard"], [data-look="standard"] *).ui-ma__step:hover:not(:disabled) { background: var(--tc-fill-hover); color: var(--tc-text-primary); }
 .ui-ma__step:disabled { cursor: default; color: var(--tc-text-disabled); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ma__count { display: inline-flex; align-items: center; gap: var(--tc-space-0-5); padding: 0 1px; font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ma__step { display: grid; flex: none; place-items: center; width: 24px; height: var(--tc-control-h-md); border-radius: var(--tc-control-radius-md); color: var(--tc-icon-muted); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard), opacity var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ma__step[data-dir="prev"] .ui-ma__glyph { transform: scaleX(-1); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ma__step:hover:not(:disabled) { background: var(--tc-fill-subtle); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ma__count { display: inline-flex; align-items: center; gap: var(--tc-space-0-5); padding: 0 var(--tc-space-0-5); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ui-ma__step { display: grid; flex: none; place-items: center; width: 24px; height: var(--tc-control-h-md); border-radius: var(--tc-control-radius-md); color: var(--tc-icon-muted); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard), opacity var(--tc-duration-fast) var(--tc-ease-standard); }
+.ui-ma__step[data-dir="prev"] .ui-ma__glyph { transform: scaleX(-1); }
+.ui-ma__step:hover:not(:disabled) { background: var(--tc-fill-subtle); color: var(--tc-text-primary); }
+.ui-ma__count { display: inline-flex; align-items: center; gap: var(--tc-space-0-5); padding: 0 var(--tc-space-0-5); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .ui-ma__count-now { color: var(--tc-text-primary); font-weight: var(--tc-font-weight-medium); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ma__count > .ui-ma__swap:last-child { color: var(--tc-text-muted); }
+.ui-ma__count > .ui-ma__swap:last-child { color: var(--tc-text-muted); }
 /* ----- Swapping text ----- */
 .ui-ma__swap { display: inline-grid; min-width: 0; }
 .ui-ma__swap-item { grid-area: 1 / 1; display: inline-flex; align-items: center; justify-content: center; gap: var(--tc-space-1); min-width: 0; animation: ui-ma-in var(--tc-duration-slow) var(--tc-ease-standard) both; }
@@ -1160,46 +1091,32 @@ export class TcMessageActions extends TcElement {
 .ui-ma__fold { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows var(--tc-duration-slower) var(--tc-ease-move), opacity var(--tc-duration-base) var(--tc-ease-standard); }
 .ui-ma__fold[data-open] { grid-template-rows: 1fr; opacity: 1; transition: grid-template-rows var(--tc-duration-slower) var(--tc-ease-move), opacity var(--tc-duration-slow) var(--tc-ease-standard) var(--tc-duration-instant); }
 .ui-ma__clip { min-height: 0; overflow: hidden; margin: -4px; padding: var(--tc-space-1); }
-  /* the 4px keep the card's hairline and the field's focus halo from being clipped */
-:where([data-look="standard"], [data-look="standard"] *).ui-ma__panel { max-width: 440px; margin: var(--tc-space-1-5) 0 0; padding: var(--tc-space-3) var(--tc-space-3-5) var(--tc-space-3-5); border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
-/* Clean: no card of its own – the row sits in the card the bar sits in */
-:where([data-look="clean"], [data-look="clean"] *).ui-ma__panel { padding: var(--tc-space-2-5) var(--tc-space-2) var(--tc-space-2); }
+/* No card of its own – the row sits in the card the bar sits in */
+.ui-ma__panel { padding: var(--tc-space-2-5) var(--tc-space-2) var(--tc-space-2); }
 .ui-ma__panel-head { display: flex; align-items: center; justify-content: space-between; gap: var(--tc-space-2); min-height: 24px; }
-:where([data-look="standard"], [data-look="standard"] *).ui-ma__ask { font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ma__close { display: grid; flex: none; place-items: center; width: 24px; height: 24px; margin-right: -4px; border-radius: var(--tc-control-radius-sm); color: var(--tc-text-muted); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ma__close .ui-ma__glyph { width: 14px; height: 14px; }
-:where([data-look="standard"], [data-look="standard"] *).ui-ma__close:hover { background: var(--tc-fill-hover); color: var(--tc-text-primary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ma__chips { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-1-5); margin-top: var(--tc-space-1-5); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ma__chip { height: var(--tc-control-h-sm); padding: 0 var(--tc-control-px-sm); border-radius: var(--tc-control-radius-sm); background: var(--tc-fill-default); font-size: var(--tc-font-size-sm); color: var(--tc-text-secondary); white-space: nowrap; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard), opacity var(--tc-duration-base) var(--tc-ease-standard); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ma__chip:hover:not(:disabled) { background: var(--tc-fill-strong); color: var(--tc-text-primary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ma__chip[aria-pressed="true"],
-:where([data-look="standard"], [data-look="standard"] *).ui-ma__chip[aria-pressed="true"]:hover:not(:disabled) { background: var(--tc-fill-selected); box-shadow: inset 0 0 0 1px var(--tc-border-selected); color: var(--tc-accent-text); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ma__ask { font-size: var(--tc-font-size-md); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-normal); color: var(--tc-text-strong); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ma__close { display: grid; flex: none; place-items: center; width: 24px; height: 24px; margin-right: -4px; border-radius: var(--tc-control-radius-sm); color: var(--tc-icon-muted); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ma__close:hover { background: var(--tc-fill-subtle); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ma__chips { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-2); margin-top: var(--tc-space-2); }
-/* Reasons: the tab-button look – a hairline, gray text; the picked one gets the gray fill */
-:where([data-look="clean"], [data-look="clean"] *).ui-ma__chip { height: var(--tc-control-h-md); padding: 4px var(--tc-control-px-md); border-radius: var(--tc-control-radius-md); box-shadow: inset 0 0 0 0.5px var(--tc-border-default); font-size: var(--tc-font-size-md); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-normal); color: var(--tc-text-secondary); white-space: nowrap; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard), opacity var(--tc-duration-base) var(--tc-ease-standard); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ma__chip:hover:not(:disabled) { background: var(--tc-fill-subtle); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ma__chip[aria-pressed="true"],
-:where([data-look="clean"], [data-look="clean"] *).ui-ma__chip[aria-pressed="true"]:hover:not(:disabled) { background: var(--tc-fill-selected); box-shadow: inset 0 0 0 1px var(--tc-border-selected); color: var(--tc-accent-text); }
+.ui-ma__ask { font-size: var(--tc-font-size-md); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-normal); color: var(--tc-text-strong); }
+.ui-ma__close { display: grid; flex: none; place-items: center; width: 24px; height: 24px; margin-right: -4px; border-radius: var(--tc-control-radius-sm); color: var(--tc-icon-muted); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }
+.ui-ma__close:hover { background: var(--tc-fill-subtle); color: var(--tc-text-primary); }
+.ui-ma__chips { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-2); margin-top: var(--tc-space-2); }
+/* Reasons: the tab-button style – a hairline, gray text; the picked one gets the gray fill */
+.ui-ma__chip { height: var(--tc-control-h-md); padding: 4px var(--tc-control-px-md); border-radius: var(--tc-control-radius-md); box-shadow: inset 0 0 0 0.5px var(--tc-border-default); font-size: var(--tc-font-size-md); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-normal); color: var(--tc-text-secondary); white-space: nowrap; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard), opacity var(--tc-duration-base) var(--tc-ease-standard); }
+.ui-ma__chip:hover:not(:disabled) { background: var(--tc-fill-subtle); color: var(--tc-text-primary); }
+.ui-ma__chip[aria-pressed="true"],
+.ui-ma__chip[aria-pressed="true"]:hover:not(:disabled) { background: var(--tc-fill-selected); box-shadow: inset 0 0 0 1px var(--tc-border-selected); color: var(--tc-accent-text); }
 .ui-ma__chip:disabled { cursor: default; }
 .ui-ma__chip:disabled:not([aria-pressed="true"]) { opacity: 0.45; }
-:where([data-look="standard"], [data-look="standard"] *).ui-ma__send { display: inline-flex; align-items: center; justify-content: center; min-width: 58px; height: var(--tc-control-h-sm); margin-left: auto; padding: 0 var(--tc-control-px-sm); border-radius: var(--tc-control-radius-sm); background: var(--tc-action-primary-bg); box-shadow: var(--tc-action-primary-shadow); font-size: var(--tc-control-font-size); font-weight: var(--tc-control-font-weight); color: var(--tc-action-primary-fg); white-space: nowrap; transition: background-color var(--tc-duration-base) var(--tc-ease-standard), color var(--tc-duration-base) var(--tc-ease-standard), opacity var(--tc-duration-base) var(--tc-ease-standard); }
 .ui-ma__send:hover:not(:disabled):not([data-sent]) { background: var(--tc-action-primary-bg-hover); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ma__send:disabled { cursor: default; opacity: 0.32; }
 /* Send: the dark chip; once sent a soft green fill */
-:where([data-look="clean"], [data-look="clean"] *).ui-ma__send { display: inline-flex; align-items: center; justify-content: center; min-width: 60px; height: var(--tc-control-h-md); margin-left: auto; padding: 0 var(--tc-control-px-md); border-radius: var(--tc-control-radius-md); background: var(--tc-action-primary-bg); box-shadow: var(--tc-action-primary-shadow); font-size: var(--tc-control-font-size); font-weight: var(--tc-control-font-weight); line-height: var(--tc-line-height-normal); color: var(--tc-action-primary-fg); white-space: nowrap; transition: background-color var(--tc-duration-base) var(--tc-ease-standard), color var(--tc-duration-base) var(--tc-ease-standard), opacity var(--tc-duration-base) var(--tc-ease-standard); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ma__send:disabled { cursor: default; opacity: 0.3; }
+.ui-ma__send { display: inline-flex; align-items: center; justify-content: center; min-width: 60px; height: var(--tc-control-h-md); margin-left: auto; padding: 0 var(--tc-control-px-md); border-radius: var(--tc-control-radius-md); background: var(--tc-action-primary-bg); box-shadow: var(--tc-action-primary-shadow); font-size: var(--tc-control-font-size); font-weight: var(--tc-control-font-weight); line-height: var(--tc-line-height-normal); color: var(--tc-action-primary-fg); white-space: nowrap; transition: background-color var(--tc-duration-base) var(--tc-ease-standard), color var(--tc-duration-base) var(--tc-ease-standard), opacity var(--tc-duration-base) var(--tc-ease-standard); }
+.ui-ma__send:disabled { cursor: default; opacity: 0.3; }
 .ui-ma__send[data-sent] { cursor: default; background: var(--tc-status-success-bg); box-shadow: none; color: var(--tc-status-success-fg); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ma__send .ui-ma__glyph { width: 13px; height: 13px; stroke-width: 2.2; }
 /* The "Other" field: the field pattern – a ≥ 3:1 edge, and the focus ring with its halo instead of an outline */
 .ui-ma__input { display: block; width: 100%; height: var(--tc-field-h); margin-top: var(--tc-space-2); padding: 0 var(--tc-field-px); border: 0; border-radius: var(--tc-field-radius); background: var(--tc-field-bg); box-shadow: var(--tc-field-shadow); font: inherit; font-size: var(--tc-field-font-size); color: var(--tc-text-primary); outline: none; transition: box-shadow var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-ma__input:hover { box-shadow: var(--tc-field-shadow-hover); }
 .ui-ma__input:focus { box-shadow: var(--tc-field-shadow-focus); }
 .ui-ma__input::placeholder { color: var(--tc-text-placeholder); }
 [data-ui="ma-text"] { overflow: hidden; transition: height var(--tc-duration-slow) var(--tc-ease-move); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ma__send .ui-ma__glyph { width: 14px; height: 14px; stroke-width: 1.5; }
+.ui-ma__send .ui-ma__glyph { width: 14px; height: 14px; stroke-width: 1.5; }
 /* ----- Message text that crossfades between versions (MessageText) ----- */
 .ui-ma-text__swap { display: grid; }
 .ui-ma-text__swap > .ui-ma__swap-item { display: block; animation: ui-ma-text-in var(--tc-duration-slower) var(--tc-ease-standard) both; }
@@ -1239,18 +1156,14 @@ export class TcMessageActions extends TcElement {
 }
 @media (pointer: coarse) {
 [data-ui="ma"][data-quiet] { --tc-message-actions-quiet: initial; }
-:where([data-look="standard"], [data-look="standard"] *).ui-ma__btn { width: 38px; height: 38px; border-radius: var(--tc-radius-lg); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ma__step { width: 28px; height: 38px; }
-:where([data-look="standard"], [data-look="standard"] *).ui-ma__chip,
-:where([data-look="standard"], [data-look="standard"] *).ui-ma__send { height: 34px; }
 .ui-ma__close { width: 32px; height: 32px; }
 .ui-ma__input { height: 38px; }
 }
 @media (pointer: coarse) {
-:where([data-look="clean"], [data-look="clean"] *).ui-ma__btn { width: 36px; height: 36px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ma__step { width: 28px; height: 36px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ma__chip,
-:where([data-look="clean"], [data-look="clean"] *).ui-ma__send { height: 34px; padding-top: var(--tc-space-2); padding-bottom: var(--tc-space-2); }
+.ui-ma__btn { width: 36px; height: 36px; }
+.ui-ma__step { width: 28px; height: 36px; }
+.ui-ma__chip,
+.ui-ma__send { height: 34px; padding-top: var(--tc-space-2); padding-bottom: var(--tc-space-2); }
 }
 @media (prefers-reduced-motion: reduce) {
   [data-ui="ma"] *, [data-ui="ma"] *::before, [data-ui="ma"] *::after, [data-ui="ma-text"], [data-ui="ma-text"] * { animation: none !important; transition: none !important; }

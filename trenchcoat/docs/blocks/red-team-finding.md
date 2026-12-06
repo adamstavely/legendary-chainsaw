@@ -9,7 +9,7 @@
 What an adversarial test broke – a findings list, then the picked one's severity, failed invariants, scenario, evidence and a response timeline with undo (uses `@adamstavely/trenchcoat/react`: `agent-ledger`, `button`)
 
 - **Element:** `<tc-red-team-finding>`
-- **Size:** 19.1 KB gzip · 75.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 17.6 KB gzip · 63.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -23,7 +23,7 @@ What an adversarial test broke – a findings list, then the picked one's severi
 
 ## Example
 
-The live example is in the gallery at `#/blocks/red-team-finding`, in both looks; Replay restarts its animations.
+The live example is in the gallery at `#/blocks/red-team-finding`; Replay restarts its animations.
 
 ## Overview
 
@@ -54,10 +54,9 @@ response as an agent ledger – every change made in response, newest first, eac
 6. **Failed invariants** `.ui-rtf__rules`
 7. **Scenario** and **Evidence** `.ui-rtf__pair` – side by side, stacked when narrow
 
-## Looks
+## Appearance
 
-Standard puts each card's header on a gray tray above a white card. Clean is one white card per section, with the
-header as its first row and a medium-weight title. The ledger follows the same look.
+One white card per section, with the header as its first row and a medium-weight title. The ledger matches.
 
 ## Usage
 
@@ -198,7 +197,6 @@ export class RedTeamFindingExample {
 | `severityLabels` | – | `Partial<Record<FindingSeverity, string>> \| undefined` | `undefined` | Words for the severities – merged over the plain-English defaults |
 | `statusLabels` | – | `Partial<Record<FindingStatus, string>> \| undefined` | `undefined` | Words for the statuses – merged over the plain-English defaults |
 | `heading` | `heading` | `string` | `"Findings"` | The list's heading – "Findings" by default |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -213,10 +211,10 @@ export class RedTeamFindingExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-rtf-list-min` | `240px` | both |
-| `--tc-rtf-list-max` | `320px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-rtf-list-min` | `240px` |
+| `--tc-rtf-list-max` | `320px` |
 
 #### Design tokens it reads (64)
 
@@ -424,7 +422,7 @@ not only colours; the failed-invariant marks are hidden, the rule ids are read.
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

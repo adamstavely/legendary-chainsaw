@@ -9,7 +9,7 @@
 One section of a side panel – a heading, a short value and content that glides open and shut, or a row that opens something else.
 
 - **Element:** `<tc-panel-card>`
-- **Size:** 5.9 KB gzip · 16.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 5.3 KB gzip · 14.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -50,12 +50,11 @@ link it has no content, and the whole row opens something else, such as a detail
 3. **Title** `.ui-pnc__title` – the section's name
 4. **Chevron** `.ui-pnc__chevron` – points right when shut, down when open
 5. **Value** `.ui-pnc__value` – the short text at the right
-6. **Card** `.ui-pnc__card` – the white surface behind the content in Standard
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row.
-`bare` drops the tray and shadow. A page can set `--tc-pnc-pad`, the space around the content.
+One white card with the header as its first row. `bare` drops the shadow. A page can set `--tc-pnc-pad`, the space
+around the content.
 
 ## Usage
 
@@ -164,7 +163,6 @@ export class PanelCardExample {
 | `mode` | `mode` | `PanelCardMode` | `"fold"` | "fold" opens and shuts the content; "link" makes the whole row a button that fires tc-open |
 | `expanded` | `expanded` | `boolean` | `false` | Whether the content shows, in "fold" mode |
 | `bare` | `bare` | `boolean` | `false` | Drops the tray and shadow, for a card that sits in something else's surface |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -177,14 +175,14 @@ export class PanelCardExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-pnc-pad` | `var(--tc-space-3)` | both |
-| `--tc-pnc-glyph` | `var(--tc-space-3-5)` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-pnc-pad` | `var(--tc-space-3)` |
+| `--tc-pnc-glyph` | `var(--tc-space-3-5)` |
 
-#### Design tokens it reads (24)
+#### Design tokens it reads (20)
 
-`--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-control-radius-md`, `--tc-duration-base`, `--tc-ease-move`, `--tc-focus-outline`, `--tc-focus-ring-width`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-line-height-normal`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-3-5`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-control-radius-md`, `--tc-duration-base`, `--tc-ease-move`, `--tc-focus-outline`, `--tc-focus-ring-width`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-line-height-normal`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-3-5`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`
 
 ## Frameworks
 
@@ -359,7 +357,7 @@ isn't drawn, so it's neither read nor reached.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -382,8 +380,7 @@ isn't drawn, so it's neither read nor reached.
 | light-dark() | 123 | 120 | 17.5 | 17.5 | tokens.css | Every colour token is a light / dark pair; without it no colour token resolves. |
 | color-mix() | 111 | 113 | 16.2 | 16.2 | tokens.css | Tints and washes mixed from the tokens. |
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit | Focus rings for keyboard users. |
-| inset | 87 | 66 | 14.1 | 14.1 | itself | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 
 ### Progressive
 

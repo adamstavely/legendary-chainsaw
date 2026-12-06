@@ -27,8 +27,7 @@ import { compact } from "./internal/format";
  *     depth, texts } (cancelable) and, unless prevented, lists them as queued sources through tc-sources-change
  *     ({ type: "add" }) until the app passes the real ones in `sources`
  * Keyboard: ↑ ↓ Home End Page Up / Page Down move through the list and pick; Delete asks to remove the picked source;
- * Escape closes it. Standard is a gray tray holding the header and Add source, with the list on a white card; Clean is
- * one white card with hairline dividers, quieter pills and thinner icons.
+ * Escape closes it. One white card with hairline dividers, quieter pills and thinner icons.
  *
  *   <tc-knowledge-source-manager .sources=${sources} now=${today}></tc-knowledge-source-manager>
  */
@@ -852,7 +851,7 @@ export class TcKnowledgeSourceManager extends TcElement {
       ["all", "All", all.length],
       ["attention", "Needs attention", attention],
     ];
-    // The header (.tc-head): on the tray above the card in Standard, the card's first row in Clean
+    // The header (.tc-head): the card's first row
     return html`
       ${cardHead({
         icon: mark,
@@ -931,8 +930,8 @@ export class TcKnowledgeSourceManager extends TcElement {
   -webkit-font-smoothing: antialiased;
   container: ui-ksm / inline-size;
 }
-/* Clean: no tray – one white card with hairline dividers */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="ksm"] { padding: 0; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+/* No tray – one white card with hairline dividers */
+[data-ui="ksm"] { padding: 0; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
 [data-ui="ksm"] *, [data-ui="ksm"] *::before, [data-ui="ksm"] *::after { box-sizing: border-box; }
 [data-ui="ksm"] svg { display: block; flex: none; }
 [data-ui="ksm"] :is(p, h4, dl, dd, ul) { margin: 0; }
@@ -942,7 +941,7 @@ export class TcKnowledgeSourceManager extends TcElement {
 [data-ui="ksm"] button:disabled { cursor: not-allowed; opacity: 0.55; }
 .ui-ksm__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ui-ksm__glyph { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *) .ui-ksm__glyph { stroke-width: 1.6; }
+.ui-ksm__glyph { stroke-width: 1.6; }
 
 /* ----- The header on the tray: the title, what's there, and Add source ----- */
 /* ----- Buttons: secondary, small; danger and ghost ----- */
@@ -961,7 +960,7 @@ export class TcKnowledgeSourceManager extends TcElement {
 [data-ui="ksm"] .ui-ksm__icon-btn:hover { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary); }
 /* ----- The card: the filter, the list and the open source ----- */
 .ui-ksm__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ksm__card { border-top: var(--tc-hairline) solid var(--tc-divider); border-radius: 0 0 var(--tc-card-radius) var(--tc-card-radius); background: none; box-shadow: none; }
+.ui-ksm__card { border-top: var(--tc-hairline) solid var(--tc-divider); border-radius: 0 0 var(--tc-card-radius) var(--tc-card-radius); background: none; box-shadow: none; }
 .ui-ksm__filters { display: flex; align-items: center; padding: var(--tc-space-2-5) var(--tc-space-3); border-bottom: var(--tc-hairline) solid var(--tc-divider); }
 .ui-ksm__show { display: flex; flex: none; padding: var(--tc-seg-pad); border-radius: var(--tc-seg-track-radius); background: var(--tc-seg-track-bg); }
 .ui-ksm__opt { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); height: calc(var(--tc-control-h-sm) - 2 * var(--tc-seg-pad)); padding: 0 var(--tc-space-2-5); border-radius: calc(var(--tc-seg-track-radius) - var(--tc-seg-pad)); font-size: var(--tc-control-font-size); font-weight: var(--tc-control-font-weight); color: var(--tc-text-secondary); white-space: nowrap; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard); }
@@ -980,12 +979,12 @@ export class TcKnowledgeSourceManager extends TcElement {
 .ui-ksm__row[aria-selected="true"] .ui-ksm__meta:not([data-failed]) { color: var(--tc-text-secondary); }
 .ui-ksm__list:focus-visible .ui-ksm__row[data-active] { border-radius: var(--tc-radius-sm); outline: var(--tc-focus-outline); outline-offset: calc(-1 * var(--tc-focus-ring-width)); }
 .ui-ksm__kind { display: grid; grid-row: 1 / 3; place-items: center; width: 28px; height: 28px; border-radius: var(--tc-radius-md); background: var(--tc-fill-default); color: var(--tc-text-secondary); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-ksm__kind { border-radius: var(--tc-radius-sm); background: none; box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); color: var(--tc-icon-muted); }
+.ui-ksm__kind { border-radius: var(--tc-radius-sm); background: none; box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); color: var(--tc-icon-muted); }
 .ui-ksm__kind[data-kind="site"] { background: var(--tc-tone-teal-bg); color: var(--tc-tone-teal-fg); }
 .ui-ksm__kind[data-kind="connector"] { background: var(--tc-tone-violet-bg); color: var(--tc-tone-violet-fg); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-ksm__kind:is([data-kind="site"], [data-kind="connector"]) { background: none; }
+.ui-ksm__kind:is([data-kind="site"], [data-kind="connector"]) { background: none; }
 .ui-ksm__kind-svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *) .ui-ksm__kind-svg { stroke-width: 1.35; }
+.ui-ksm__kind-svg { stroke-width: 1.35; }
 .ui-ksm__line { display: flex; align-items: center; gap: var(--tc-space-1-5); min-width: 0; overflow: hidden; white-space: nowrap; }
 .ui-ksm__name { flex: 0 1 auto; min-width: 0; overflow: hidden; font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); text-overflow: ellipsis; }
 .ui-ksm__flag { display: inline-flex; flex: none; align-items: center; height: var(--tc-pill-h); padding: 0 var(--tc-pill-px); border-radius: var(--tc-pill-radius); background: var(--tc-status-warning-bg); font-size: var(--tc-pill-font-size); font-weight: var(--tc-pill-font-weight); line-height: var(--tc-line-height-tight); color: var(--tc-status-warning-fg); }
@@ -1001,8 +1000,8 @@ export class TcKnowledgeSourceManager extends TcElement {
 .ui-ksm__state[data-state="ready"] { background: var(--tc-status-success-bg); color: var(--tc-status-success-fg); }
 .ui-ksm__state[data-state="indexing"] { background: var(--tc-status-info-bg); color: var(--tc-status-info-fg); }
 .ui-ksm__state[data-state="failed"] { background: var(--tc-status-danger-bg); color: var(--tc-status-danger-fg); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-ksm__state[data-state] { gap: var(--tc-space-1); height: var(--tc-pill-h); padding: 0; background: none; font-weight: var(--tc-font-weight-regular); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-ksm__state-icon { stroke-width: 1.35; }
+.ui-ksm__state[data-state] { gap: var(--tc-space-1); height: var(--tc-pill-h); padding: 0; background: none; font-weight: var(--tc-font-weight-regular); }
+.ui-ksm__state-icon { stroke-width: 1.35; }
 /* Indexing: a hairline of progress along the row's foot */
 .ui-ksm__bar { position: absolute; right: var(--tc-space-4); bottom: 0; left: var(--tc-space-3); height: 2px; overflow: hidden; border-radius: var(--tc-radius-full); background: var(--tc-fill-default); }
 .ui-ksm__bar > span, .ui-ksm__progress > span { display: block; height: 100%; border-radius: inherit; background: var(--tc-status-info-solid); transition: width var(--tc-duration-slow) var(--tc-ease-standard); }
@@ -1012,7 +1011,7 @@ export class TcKnowledgeSourceManager extends TcElement {
 .ui-ksm__detail-head { display: flex; align-items: flex-start; gap: var(--tc-space-2-5); min-width: 0; }
 .ui-ksm__detail-titles { display: grid; flex: 1; min-width: 0; }
 .ui-ksm__detail-title { font-size: var(--tc-font-size-md); font-weight: var(--tc-font-weight-semibold); line-height: var(--tc-line-height-snug); color: var(--tc-text-strong); overflow-wrap: anywhere; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ksm__detail-title { font-weight: var(--tc-font-weight-medium); }
+.ui-ksm__detail-title { font-weight: var(--tc-font-weight-medium); }
 .ui-ksm__location { font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); color: var(--tc-text-muted); overflow-wrap: anywhere; }
 .ui-ksm__close { margin: calc(-1 * var(--tc-space-1)) calc(-1 * var(--tc-space-1-5)) 0 0; }
 .ui-ksm__status { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-2) var(--tc-space-3); }
@@ -1042,7 +1041,7 @@ export class TcKnowledgeSourceManager extends TcElement {
 /* ----- Add sources: the drop area, links, pasted text and what's waiting ----- */
 .ui-ksm__adder { display: grid; gap: var(--tc-space-3); padding: var(--tc-space-3) var(--tc-space-4) var(--tc-space-4); border-bottom: var(--tc-hairline) solid var(--tc-divider); }
 .ui-ksm__adder-title { font-size: var(--tc-font-size-md); font-weight: var(--tc-font-weight-semibold); color: var(--tc-text-strong); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ksm__adder-title { font-weight: var(--tc-font-weight-medium); }
+.ui-ksm__adder-title { font-weight: var(--tc-font-weight-medium); }
 .ui-ksm__drop { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--tc-space-2) var(--tc-space-3); padding: var(--tc-space-4); border: var(--tc-hairline) dashed var(--tc-border-strong); border-radius: var(--tc-radius-lg); background: var(--tc-fill-subtle); color: var(--tc-icon-muted); text-align: center; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), border-color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-ksm__drop[data-over] { border-color: var(--tc-accent); background: var(--tc-fill-selected); }
 .ui-ksm__drop-text { color: var(--tc-text-secondary); font-size: var(--tc-font-size-sm); }

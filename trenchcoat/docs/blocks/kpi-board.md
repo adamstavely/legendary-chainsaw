@@ -9,7 +9,7 @@
 The top of a dashboard – three trend cards, an overview chart that compares this period with the last, and a focus card; hover shows any day's value and every number rolls when the range changes (uses `button`)
 
 - **Element:** `<tc-kpi-board>`
-- **Size:** 16.1 KB gzip · 56.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 15.7 KB gzip · 54.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -23,7 +23,7 @@ The top of a dashboard – three trend cards, an overview chart that compares th
 
 ## Example
 
-The live example is in the gallery at `#/blocks/kpi-board`, in both looks; Replay restarts its animations.
+The live example is in the gallery at `#/blocks/kpi-board`; Replay restarts its animations.
 
 ## Overview
 
@@ -55,11 +55,11 @@ its new value while the lines draw in again.
 4. **Tooltip** `.ui-kb__tip` – this period and the last at the day under the pointer
 5. **Focus card** `.ui-kb__focus` – one product's total, change, line and legend (`.ui-kb__legend`)
 
-## Looks
+## Appearance
 
-One look in both Standard and Clean, as the block it came from: cards straight on the page. In Clean, numbers that
-would be written in the translucent chart blue use the accent text colour instead. `--tc-kpi-board-stagger` sets
-the delay between cards rising in, and `--tc-kpi-board-well` the chart fill.
+Cards sit straight on the page, as in the block it came from. Numbers that would be written in the translucent chart
+blue use the accent text colour instead. `--tc-kpi-board-stagger` sets the delay between cards rising in, and
+`--tc-kpi-board-well` the chart fill.
 
 ## Usage
 
@@ -201,7 +201,6 @@ export class KpiBoardExample {
 | `action` | – | `KpiButton \| undefined` | `undefined` | The button at the bottom of the focus card |
 | `rangeId` | – | `` | – | The range in effect: `range`, else the first |
 | `segmentId` | – | `` | – | The segment in effect: `segment`, else the first ("" when there is no filter) |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -216,23 +215,23 @@ export class KpiBoardExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-kb-space-5px` | `5px` | both |
-| `--tc-kb-space-0_5px` | `0.5px` | both |
-| `--tc-kb-space-7px` | `7px` | both |
-| `--tc-kb-space-9px` | `9px` | both |
-| `--tc-kb-space-11px` | `11px` | both |
-| `--tc-kb-space-3px` | `3px` | both |
-| `--tc-kpi-board-well` | `light-dark(#f6f6f8, #202024)` | both |
-| `--tc-kpi-board-stagger` | `60ms` | both |
-| `--tc-kpi-board-series-soft` | `light-dark(#a9c4ff, #37508f)` | both |
-| `--tc-kpi-board-tip-bg` | `light-dark(#1c1c20, #2c2c32)` | both |
-| `--tc-kpi-board-tip-fg` | `rgba(255, 255, 255, 0.72)` | both |
-| `--tc-kpi-board-tip-strong` | `#ffffff` | both |
-| `--tc-kpi-board-tip-total` | `#4ade9b` | both |
-| `--tc-kpi-board-tip-series` | `#7ea2ff` | both |
-| `--tc-kpi-board-tip-series-soft` | `#8c9bc4` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-kb-space-5px` | `5px` |
+| `--tc-kb-space-0_5px` | `0.5px` |
+| `--tc-kb-space-7px` | `7px` |
+| `--tc-kb-space-9px` | `9px` |
+| `--tc-kb-space-11px` | `11px` |
+| `--tc-kb-space-3px` | `3px` |
+| `--tc-kpi-board-well` | `light-dark(#f6f6f8, #202024)` |
+| `--tc-kpi-board-stagger` | `60ms` |
+| `--tc-kpi-board-series-soft` | `light-dark(#a9c4ff, #37508f)` |
+| `--tc-kpi-board-tip-bg` | `light-dark(#1c1c20, #2c2c32)` |
+| `--tc-kpi-board-tip-fg` | `rgba(255, 255, 255, 0.72)` |
+| `--tc-kpi-board-tip-strong` | `#ffffff` |
+| `--tc-kpi-board-tip-total` | `#4ade9b` |
+| `--tc-kpi-board-tip-series` | `#7ea2ff` |
+| `--tc-kpi-board-tip-series-soft` | `#8c9bc4` |
 
 #### Design tokens it reads (73)
 
@@ -446,7 +445,7 @@ number, and reads the final one afterwards.
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -517,7 +516,7 @@ number, and reads the final one afterwards.
 | Typical update | **0.2 ms** | re-render with the same data |
 | First on the page | 4.7 ms | default properties; includes adding its CSS to the document |
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

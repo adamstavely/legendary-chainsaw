@@ -9,7 +9,7 @@
 Plan when agent runs happen under one API rate limit – the day's load as a stepped area against the limit with the overflow hatched, the peak and time over in words, a bar per run to drag or move with the arrow keys, fixed runs, and Spread out to lower the peak
 
 - **Element:** `<tc-rate-limit-planner>`
-- **Size:** 10.3 KB gzip · 32.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.9 KB gzip · 29.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -59,12 +59,11 @@ proposes start times that lower the peak; the page may accept them or not.
 7. **Bar** `.ui-rlp__bar` – the run on the axis; drag it or use the keys. Striped where it runs while over the limit;
 8. **Spread out** `.ui-rlp__spread`
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray. Clean is one white card with the header as its
-first row. The load uses the accent, the limit and the overflow the danger colour. `--tc-rlp-names` sets the name
-column, `--tc-rlp-chart-h` the chart's height, `--tc-rlp-bar-h` a bar's height and `--tc-rlp-min` the narrowest the
-axis gets before it scrolls sideways.
+One white card with the header as its first row. The load uses the accent, the limit and the overflow the danger
+colour. `--tc-rlp-names` sets the name column, `--tc-rlp-chart-h` the chart's height, `--tc-rlp-bar-h` a bar's height
+and `--tc-rlp-min` the narrowest the axis gets before it scrolls sideways.
 
 ## Usage
 
@@ -189,7 +188,6 @@ export class RateLimitPlannerExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for numbers and times, e.g. "en-GB"; by default the browser's |
 | `timeZone` | `time-zone` | `string \| undefined` | `undefined` | The time zone times are shown in, e.g. "Europe/London"; by default the browser's |
 | `summary` | – | `` | – | The peak, when it is, and the stretches over the limit |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -212,17 +210,17 @@ export class RateLimitPlannerExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-rlp-names` | `148px` | both |
-| `--tc-rlp-chart-h` | `140px` | both |
-| `--tc-rlp-bar-h` | `18px` | both |
-| `--tc-rlp-min` | `640px` | both |
-| `--tc-rlp-bg` | `var(--tc-surface-raised)` | standard, clean |
+| Custom property | Value |
+| --- | --- |
+| `--tc-rlp-names` | `148px` |
+| `--tc-rlp-chart-h` | `140px` |
+| `--tc-rlp-bar-h` | `18px` |
+| `--tc-rlp-min` | `640px` |
+| `--tc-rlp-bg` | `var(--tc-surface-raised)` |
 
-#### Design tokens it reads (55)
+#### Design tokens it reads (51)
 
-`--tc-accent`, `--tc-accent-solid`, `--tc-accent-subtle`, `--tc-border-strong`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-md`, `--tc-divider`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-fill-strong`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-2xs`, `--tc-radius-sm`, `--tc-shadow-raised-hover`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-space-6`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-on-accent`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent`, `--tc-accent-solid`, `--tc-accent-subtle`, `--tc-border-strong`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-md`, `--tc-divider`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-fill-strong`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-2xs`, `--tc-radius-sm`, `--tc-shadow-raised-hover`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-space-6`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-on-accent`, `--tc-text-primary`, `--tc-text-secondary`
 
 #### Functions
 
@@ -414,7 +412,7 @@ polite status message with the new peak.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -440,7 +438,7 @@ polite status message with the new peak.
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit | Focus rings for keyboard users. |
 | inset | 87 | 66 | 14.1 | 14.1 | itself | – |
 | translate, scale and rotate properties | 104 | 72 | 14.1 | 14.1 | itself | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 
 ### Progressive
 

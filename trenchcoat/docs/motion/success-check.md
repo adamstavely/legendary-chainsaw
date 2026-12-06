@@ -9,7 +9,7 @@
 A small tick that draws itself once, for shared or saved, and then rests
 
 - **Element:** `<tc-success-check>`
-- **Size:** 4.7 KB gzip · 12.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 4.3 KB gzip · 11.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -46,9 +46,9 @@ A small tick that draws itself once, for moments like shared or saved, then rest
 1. **Ring** `.ui-sck-ring` – the circle, drawn first
 2. **Tick** `.ui-sck-tick` – drawn after it
 
-## Looks
+## Appearance
 
-No look of its own. A page can set `--tc-success-check-size` and `--tc-success-check-color`.
+It has no surface of its own. A page can set `--tc-success-check-size` and `--tc-success-check-color`.
 
 ## Usage
 
@@ -135,10 +135,10 @@ export class SuccessCheckExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-success-check-size` | `1.25em` | both |
-| `--tc-success-check-color` | `var(--tc-status-success-fg)` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-success-check-size` | `1.25em` |
+| `--tc-success-check-color` | `var(--tc-status-success-fg)` |
 
 #### Design tokens it reads (4)
 
@@ -202,7 +202,7 @@ Decorative by default and skipped, so put the words beside it. With `label` it's
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

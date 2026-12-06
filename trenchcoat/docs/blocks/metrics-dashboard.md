@@ -9,7 +9,7 @@
 Sales overview – KPI cards pick the metric, one chart switches between dotted line and bars, with top products and channels (uses `button`, `segmented-control`)
 
 - **Element:** `<tc-metrics-dashboard>`
-- **Size:** 23.1 KB gzip · 90.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 21.3 KB gzip · 77.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -23,7 +23,7 @@ Sales overview – KPI cards pick the metric, one chart switches between dotted 
 
 ## Example
 
-The live example is in the gallery at `#/blocks/metrics-dashboard`, in both looks; Replay restarts its animations.
+The live example is in the gallery at `#/blocks/metrics-dashboard`; Replay restarts its animations.
 
 ## Overview
 
@@ -55,12 +55,11 @@ new values and the chart redraws when the period or metric changes.
 6. **Tooltip** `.ui-md__tip` – the highlighted point's date and value, and the previous period's
 7. **List** `.ui-md__list` – top products or channels, each row with a bar for its share
 
-## Looks
+## Appearance
 
-Standard puts the bar and the KPI cards on a gray tray, with the chart and lists on a white card below. Clean is one
-white card: the bar is its first row and the KPIs are a row of tabs split by hairlines, the chosen one with an accent
-line at its foot. `--tc-md-plot-h` sets the plot's height, `--tc-md-area` the fill under the line and `--tc-md-prev`
-the previous period's colour.
+One white card: the bar is its first row and the KPIs are a row of tabs split by hairlines, the chosen one with an
+accent line at its foot. `--tc-md-plot-h` sets the plot's height, `--tc-md-area` the fill under the line and
+`--tc-md-prev` the previous period's colour.
 
 ## Usage
 
@@ -165,7 +164,6 @@ export class MetricsDashboardExample {
 | `compare` | `compare` | `boolean` | `false` | Shows the previous period beside the current one |
 | `now` | `now` | `number \| undefined` | `undefined` | Last day of the sample data, as epoch ms – today by default |
 | `onExport` | – | `((range: RangeKey, metric: MetricKey) => void \| Promise<unknown>) \| undefined` | `undefined` | Called when Export is pressed, with the current range and metric. Return a promise to show Exporting… until it settles |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -181,15 +179,15 @@ export class MetricsDashboardExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-md-area` | `color-mix(in srgb, var(--tc-chart-1) 18%, transparent)` | both |
-| `--tc-md-prev` | `var(--tc-icon-muted)` | both |
-| `--tc-md-plot-h` | `168px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-md-area` | `color-mix(in srgb, var(--tc-chart-1) 18%, transparent)` |
+| `--tc-md-prev` | `var(--tc-icon-muted)` |
+| `--tc-md-plot-h` | `168px` |
 
-#### Design tokens it reads (79)
+#### Design tokens it reads (76)
 
-`--tc-accent-subtle`, `--tc-border-default`, `--tc-border-selected`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-card-shadow-hover`, `--tc-chart-1`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-moderate`, `--tc-duration-reveal-slow`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-duration-slowest`, `--tc-ease-in-out`, `--tc-ease-move`, `--tc-ease-spring`, `--tc-ease-standard`, `--tc-fill-hover`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-2xl`, `--tc-font-size-3xl`, `--tc-font-size-lg-plus`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-display-sm`, `--tc-line-height-relaxed`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-2xs`, `--tc-radius-md`, `--tc-radius-xs`, `--tc-seg-thumb-bg`, `--tc-shadow-control`, `--tc-shadow-overlay`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-4-5`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-switch-h`, `--tc-switch-knob`, `--tc-switch-knob-bg`, `--tc-switch-off`, `--tc-switch-on`, `--tc-switch-radius`, `--tc-switch-w`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tone-rose-bg`, `--tc-tone-rose-fg`, `--tc-tooltip-bg`, `--tc-tooltip-fg`, `--tc-tooltip-font-size`, `--tc-tooltip-radius`, `--tc-tracking-snug`, `--tc-tracking-tight`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent-subtle`, `--tc-border-default`, `--tc-border-selected`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-card-shadow-hover`, `--tc-chart-1`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-moderate`, `--tc-duration-reveal-slow`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-duration-slowest`, `--tc-ease-in-out`, `--tc-ease-move`, `--tc-ease-spring`, `--tc-ease-standard`, `--tc-fill-hover`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-2xl`, `--tc-font-size-3xl`, `--tc-font-size-lg-plus`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-display-sm`, `--tc-line-height-relaxed`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-2xs`, `--tc-radius-md`, `--tc-radius-xs`, `--tc-seg-thumb-bg`, `--tc-shadow-control`, `--tc-shadow-overlay`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-4-5`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-switch-h`, `--tc-switch-knob`, `--tc-switch-knob-bg`, `--tc-switch-off`, `--tc-switch-on`, `--tc-switch-radius`, `--tc-switch-w`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tone-rose-bg`, `--tc-tone-rose-fg`, `--tc-tooltip-bg`, `--tc-tooltip-fg`, `--tc-tooltip-font-size`, `--tc-tooltip-radius`, `--tc-tracking-snug`, `--tc-tracking-tight`
 
 #### Functions
 
@@ -406,7 +404,7 @@ previous period". Export says "Exported" or "Export failed" in a status message.
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -482,7 +480,7 @@ previous period". Export says "Exported" or "Export failed" in a status message.
 | Typical update | **1.7 ms** | re-render with the same data |
 | First on the page | 33 ms | default properties; includes adding its CSS to the document |
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

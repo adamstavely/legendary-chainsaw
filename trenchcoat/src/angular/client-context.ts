@@ -34,7 +34,6 @@ export class ClientContext {
   @Input() set tab(v: TcClientContext["tab"]) {
     this.#el.tab = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcClientContext["look"]) {
     this.#el.look = v;
   }

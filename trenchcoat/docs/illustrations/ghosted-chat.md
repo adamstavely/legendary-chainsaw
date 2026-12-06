@@ -9,7 +9,7 @@
 Unanswered chat messages marked as read, with a thumbs-down reply on hover; the red shine sweeps three times
 
 - **Element:** `<tc-ghosted-chat>`
-- **Size:** 7.3 KB gzip · 22.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 6.9 KB gzip · 20.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -56,11 +56,10 @@ icon.
 3. **Last message** `.ui-gc-bubble-last` – “Hello?”, with the red shine and the glow under it
 4. **Reply** `.ui-gc-reply` – the 👎 bubble that pops in on hover
 
-## Looks
+## Appearance
 
-One look. Colours follow the page theme through `light-dark()`: in dark the bubbles turn charcoal and the glow
-under the last one is a little fainter. It works with a `.dark` class, `data-theme`, `data-tc-theme` or the system
-setting.
+Colours follow the page theme through `light-dark()`: in dark the bubbles turn charcoal and the glow under the last
+one is a little fainter. It works with a `.dark` class, `data-theme`, `data-tc-theme` or the system setting.
 
 ## Usage
 
@@ -158,20 +157,20 @@ export class GhostedChatExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-ghosted-chat-bubble-shadow` | `0 2px 6px light-dark(rgba(28, 29, 31, 0.08), rgba(0, 0, 0, 0.35)), 0 1px 2px light-dark(rgba(28, 29, 31, 0.05), rgba(0, 0, 0, 0.4))` | both |
-| `--tc-ghosted-chat-reply-shadow` | `0 4px 12px light-dark(rgba(21, 94, 239, 0.22), rgba(0, 0, 0, 0.4)), 0 1px 2px light-dark(rgba(21, 94, 239, 0.18), rgba(0, 0, 0, 0.4))` | both |
-| `--tc-ghosted-chat-glow-1` | `light-dark(rgba(255, 160, 171, 0.6), rgba(255, 160, 171, 0.45))` | both |
-| `--tc-ghosted-chat-glow-2` | `light-dark(rgba(255, 184, 158, 0.6), rgba(255, 184, 158, 0.45))` | both |
-| `--tc-ghosted-chat-glow-3` | `light-dark(rgba(200, 168, 229, 0.6), rgba(200, 168, 229, 0.45))` | both |
-| `--tc-ghosted-chat-glow-4` | `light-dark(rgba(168, 181, 255, 0.6), rgba(168, 181, 255, 0.45))` | both |
-| `--tc-ghosted-chat-at-status` | `100ms` | both |
-| `--tc-ghosted-chat-at-1` | `500ms` | both |
-| `--tc-ghosted-chat-at-2` | `1300ms` | both |
-| `--tc-ghosted-chat-at-3` | `2300ms` | both |
-| `--tc-ghosted-chat-at-read` | `3200ms` | both |
-| `--tc-ghosted-chat-shine` | `4.5s` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-ghosted-chat-bubble-shadow` | `0 2px 6px light-dark(rgba(28, 29, 31, 0.08), rgba(0, 0, 0, 0.35)), 0 1px 2px light-dark(rgba(28, 29, 31, 0.05), rgba(0, 0, 0, 0.4))` |
+| `--tc-ghosted-chat-reply-shadow` | `0 4px 12px light-dark(rgba(21, 94, 239, 0.22), rgba(0, 0, 0, 0.4)), 0 1px 2px light-dark(rgba(21, 94, 239, 0.18), rgba(0, 0, 0, 0.4))` |
+| `--tc-ghosted-chat-glow-1` | `light-dark(rgba(255, 160, 171, 0.6), rgba(255, 160, 171, 0.45))` |
+| `--tc-ghosted-chat-glow-2` | `light-dark(rgba(255, 184, 158, 0.6), rgba(255, 184, 158, 0.45))` |
+| `--tc-ghosted-chat-glow-3` | `light-dark(rgba(200, 168, 229, 0.6), rgba(200, 168, 229, 0.45))` |
+| `--tc-ghosted-chat-glow-4` | `light-dark(rgba(168, 181, 255, 0.6), rgba(168, 181, 255, 0.45))` |
+| `--tc-ghosted-chat-at-status` | `100ms` |
+| `--tc-ghosted-chat-at-1` | `500ms` |
+| `--tc-ghosted-chat-at-2` | `1300ms` |
+| `--tc-ghosted-chat-at-3` | `2300ms` |
+| `--tc-ghosted-chat-at-read` | `3200ms` |
+| `--tc-ghosted-chat-shine` | `4.5s` |
 
 #### Design tokens it reads (26)
 
@@ -237,7 +236,7 @@ clearing `label` makes it decorative again.
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -305,7 +304,7 @@ clearing `label` makes it decorative again.
 | Typical update | **1.2 ms** | re-render with the same data |
 | First on the page | 19 ms | default properties; includes adding its CSS to the document |
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

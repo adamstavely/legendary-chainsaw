@@ -50,10 +50,9 @@ address stay plain text.
    Retry, or "Nothing more known."
 7. **Actions** `.ui-ent__actions` – Copy, and Write email, Call or Open
 
-## Looks
+## Appearance
 
-Standard tints each mark with a soft accent fill and a solid underline, and gives the kind a tinted icon. Clean marks
-with a dotted underline only and frames the icon with a hairline. The card is the shared floating surface in both.
+Marks use a dotted underline only and the icon is framed with a hairline. The card is the shared floating surface.
 
 ## Keyboard
 

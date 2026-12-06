@@ -1,8 +1,8 @@
 /*
- * <tc-text-to-speech> in real browsers, with speech synthesis stubbed (no real voices): the structure in both looks,
+ * <tc-text-to-speech> in real browsers, with speech synthesis stubbed (no real voices): the structure,
  * sentence splitting, reading sentence by sentence with word marks from boundary events (and without them), pause,
  * resume, stop and skips, reading from a clicked or focused sentence, the speed, pitch and voice with preventDefault,
- * voices that load late, the unsupported state, the React wrapper and axe in both looks and both themes.
+ * voices that load late, the unsupported state, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -73,7 +73,7 @@ const VOICES: Voice[] = [
   { voiceURI: "v-amelie", name: "Amélie", lang: "fr-CA", default: false, localService: true },
 ];
 
-const make = (look: "standard" | "clean" = "standard", text = TEXT) =>
+const make = (look: "clean" = "clean", text = TEXT) =>
   fixture<TcTextToSpeech>(html`<tc-text-to-speech look=${look} heading="Harrow Point light" description="Audio guide" .text=${text}></tc-text-to-speech>`);
 const sentences = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-tts__sentence")];
 const button = (el: Element, name: string) => [...el.querySelectorAll<HTMLButtonElement>(".ui-tts__bar button")].find((b) => b.textContent!.trim() === name)!;
@@ -124,36 +124,34 @@ describe("splitSentences", () => {
 });
 
 describe("tc-text-to-speech", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: header, the passage as one tab stop, the toolbar, progress and settings`, async () => {
-      installSpeech(VOICES);
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("tts");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector(".tc-head__title")!.textContent).toBe("Harrow Point light");
-      expect(el.querySelector(".tc-head__sub")!.textContent).toBe("Audio guide");
-      expect(el.querySelector(".ui-tts__card")!.getAttribute("aria-labelledby")).toBe(el.querySelector(".tc-head__title")!.id);
-      expect(el.querySelectorAll(".ui-tts__para")).toHaveLength(2);
-      const s = sentences(el);
-      expect(s).toHaveLength(4);
-      expect(s.every((x) => x.getAttribute("role") === "button")).toBe(true);
-      expect(s.map((x) => x.tabIndex)).toEqual([0, -1, -1, -1]);
-      expect(document.getElementById(s[0].getAttribute("aria-describedby")!)!.textContent).toContain("Enter reads from this sentence");
-      expect(el.querySelector(".ui-tts__passage")!.getAttribute("aria-label")).toBe("Passage");
-      const bar = el.querySelector(".ui-tts__bar")!;
-      expect(bar.getAttribute("role")).toBe("toolbar");
-      expect([...bar.querySelectorAll("button")].map((b) => b.textContent!.trim())).toEqual(["Previous sentence", "Play", "Next sentence", "Stop"]);
-      // One tab stop: the first enabled button
-      expect([...bar.querySelectorAll("button")].filter((b) => b.tabIndex === 0)).toHaveLength(1);
-      expect(button(el, "Previous sentence").disabled).toBe(true);
-      expect(button(el, "Stop").disabled).toBe(true);
-      expect(progress(el)).toBe("Sentence 1 of 4·Under a minute left");
-      expect([...el.querySelectorAll("option")].map((o) => o.textContent!.trim())).toEqual(["Default voice", "Ava – en-US", "Moira – en-IE", "Amélie – fr-CA"]);
-      expect(el.querySelector(".ui-tts__value")!.textContent).toBe("1.0×");
-      expect(el.state).toBe("idle");
-      expect(el.querySelector(".ui-tts__pill")).toBeNull();
-    });
-  }
+  test(`header, the passage as one tab stop, the toolbar, progress and settings`, async () => {
+    installSpeech(VOICES);
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("tts");
+    expect(el.dataset.look).toBe("clean");
+    expect(el.querySelector(".tc-head__title")!.textContent).toBe("Harrow Point light");
+    expect(el.querySelector(".tc-head__sub")!.textContent).toBe("Audio guide");
+    expect(el.querySelector(".ui-tts__card")!.getAttribute("aria-labelledby")).toBe(el.querySelector(".tc-head__title")!.id);
+    expect(el.querySelectorAll(".ui-tts__para")).toHaveLength(2);
+    const s = sentences(el);
+    expect(s).toHaveLength(4);
+    expect(s.every((x) => x.getAttribute("role") === "button")).toBe(true);
+    expect(s.map((x) => x.tabIndex)).toEqual([0, -1, -1, -1]);
+    expect(document.getElementById(s[0].getAttribute("aria-describedby")!)!.textContent).toContain("Enter reads from this sentence");
+    expect(el.querySelector(".ui-tts__passage")!.getAttribute("aria-label")).toBe("Passage");
+    const bar = el.querySelector(".ui-tts__bar")!;
+    expect(bar.getAttribute("role")).toBe("toolbar");
+    expect([...bar.querySelectorAll("button")].map((b) => b.textContent!.trim())).toEqual(["Previous sentence", "Play", "Next sentence", "Stop"]);
+    // One tab stop: the first enabled button
+    expect([...bar.querySelectorAll("button")].filter((b) => b.tabIndex === 0)).toHaveLength(1);
+    expect(button(el, "Previous sentence").disabled).toBe(true);
+    expect(button(el, "Stop").disabled).toBe(true);
+    expect(progress(el)).toBe("Sentence 1 of 4·Under a minute left");
+    expect([...el.querySelectorAll("option")].map((o) => o.textContent!.trim())).toEqual(["Default voice", "Ava – en-US", "Moira – en-IE", "Amélie – fr-CA"]);
+    expect(el.querySelector(".ui-tts__value")!.textContent).toBe("1.0×");
+    expect(el.state).toBe("idle");
+    expect(el.querySelector(".ui-tts__pill")).toBeNull();
+  });
 
   test("plays sentence by sentence, marks the spoken word, and ends at the last sentence", async () => {
     const speech = installSpeech();
@@ -338,7 +336,7 @@ describe("tc-text-to-speech", () => {
 
   test("empty text, new text while reading, and leaving the page cancels the speech", async () => {
     const speech = installSpeech();
-    const el = await make("standard", "");
+    const el = await make("clean", "");
     expect(el.querySelector(".ui-tts__empty")!.textContent).toBe("Nothing to read yet.");
     expect(button(el, "Play").disabled).toBe(true);
     el.text = TEXT;
@@ -411,7 +409,7 @@ describe("tc-text-to-speech", () => {
     test(`axe (${theme}): no violations in either look, reading with a word marked, and unsupported`, async () => {
       const speech = installSpeech(VOICES);
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base); display: grid; gap: 16px">
-        <tc-text-to-speech look="standard" heading="Harrow Point light" description="Audio guide" .text=${TEXT}></tc-text-to-speech>
+        <tc-text-to-speech look="clean" heading="Harrow Point light" description="Audio guide" .text=${TEXT}></tc-text-to-speech>
         <tc-text-to-speech look="clean" heading="Harrow Point light" description="Audio guide" .text=${TEXT}></tc-text-to-speech>
         <tc-text-to-speech look="clean" heading="Harrow Point light" .text=${TEXT}></tc-text-to-speech>
       </div>`);

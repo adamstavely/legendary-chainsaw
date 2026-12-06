@@ -35,8 +35,7 @@ import { copyText, isMac, plural } from "./internal/util";
  * to its mark. Screen readers hear each mark's colour and comment count before its text, and every action in a polite
  * status region.
  *
- * Standard sets the header on the gray tray and the document on a white card, with the rail's notes as small raised
- * cards; Clean is one white card whose notes are quiet rows separated by hairlines, with thinner icons.
+ * One white card whose notes are quiet rows separated by hairlines, with thinner icons.
  */
 
 /** The highlighter colours – the --tc-highlight-<color>-bg / -fg tokens */
@@ -773,7 +772,6 @@ export class TcTextAnnotator extends TcElement {
   protected override render() {
     const all = this.annotations;
     const list = all.filter((a) => this.shown(a));
-    const clean = this.resolvedLook === "clean";
     const titleId = `${this.uid}-title`;
     const comments = all.filter((a) => a.comment?.trim() && !a.resolved).length;
     const head = cardHead({
@@ -787,9 +785,8 @@ export class TcTextAnnotator extends TcElement {
     const draft = this.draft;
     if (draft) notes.splice(notes.filter((a) => a.start <= draft.start).length, 0, draft);
     return html`
-      ${clean ? nothing : head}
       <div class="ui-tan__card">
-        ${clean ? head : nothing}
+        ${head}
         ${this.renderFilters(all)}
         <div class="ui-tan__body">
           <div class="ui-tan__doc">
@@ -833,13 +830,7 @@ export class TcTextAnnotator extends TcElement {
   text-align: left;
   -webkit-font-smoothing: antialiased;
 }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="tan"] {
-  --tc-text-annotator-panel-bg: var(--tc-surface-on-tray);
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="tan"] { --tc-text-annotator-panel-bg: var(--tc-surface-raised); }
+[data-ui="tan"] { --tc-text-annotator-panel-bg: var(--tc-surface-raised); }
 [data-ui="tan"] *, [data-ui="tan"] *::before, [data-ui="tan"] *::after { box-sizing: border-box; }
 :where([data-ui="tan"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 :where([data-ui="tan"]) :is(p, ul, li, q) { margin: 0; padding: 0; }
@@ -847,8 +838,7 @@ export class TcTextAnnotator extends TcElement {
 [data-ui="tan"] :is(button, [tabindex], textarea):focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-tan__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; user-select: none; -webkit-user-select: none; }
 .ui-tan__glyph { display: block; flex: none; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="standard"], [data-look="standard"] *).ui-tan__glyph { stroke-width: 1.8; }
-:where([data-look="clean"], [data-look="clean"] *).ui-tan__glyph { stroke-width: 1.4; }
+.ui-tan__glyph { stroke-width: 1.4; }
 /* Each colour's fill and ink */
 [data-ui="tan"] [data-color="yellow"] { --tan-bg: var(--tc-highlight-yellow-bg); --tan-fg: var(--tc-highlight-yellow-fg); }
 [data-ui="tan"] [data-color="green"] { --tan-bg: var(--tc-highlight-green-bg); --tan-fg: var(--tc-highlight-green-fg); }
@@ -861,7 +851,7 @@ export class TcTextAnnotator extends TcElement {
 .ui-tan__card { display: grid; min-width: 0; border-radius: var(--tc-card-radius); background: var(--tc-text-annotator-panel-bg); box-shadow: var(--tc-card-shadow); }
 /* Filters: a row of toggles above the document */
 .ui-tan__filters { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-2) var(--tc-space-3); padding: var(--tc-space-3) var(--tc-space-4); border-bottom: var(--tc-hairline) solid var(--tc-divider); }
-:where([data-look="clean"], [data-look="clean"] *).ui-tan__card > .tc-head + .ui-tan__filters { padding-top: 0; }
+.ui-tan__card > .tc-head + .ui-tan__filters { padding-top: 0; }
 .ui-tan__filterbar { display: flex; flex-wrap: wrap; gap: var(--tc-space-1-5); min-width: 0; }
 .ui-tan__filterbar:empty { display: none; }
 .ui-tan__filter { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); height: var(--tc-pill-h-lg); padding: 0 var(--tc-pill-px-lg); border-radius: var(--tc-pill-radius); box-shadow: inset 0 0 0 1px var(--tc-border-default); color: var(--tc-text-secondary); font-size: var(--tc-pill-font-size-lg); font-weight: var(--tc-pill-font-weight); line-height: var(--tc-line-height-tight); white-space: nowrap; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }
@@ -873,11 +863,11 @@ export class TcTextAnnotator extends TcElement {
 .ui-tan__clear:hover { text-decoration: underline; }
 /* The document and the rail side by side */
 .ui-tan__body { display: grid; grid-template-columns: minmax(0, 1fr) var(--tc-text-annotator-rail); gap: var(--tc-space-5); align-items: start; padding: var(--tc-space-5) var(--tc-space-4) var(--tc-space-5) var(--tc-space-6); }
-:where([data-look="clean"], [data-look="clean"] *).ui-tan__body { gap: var(--tc-space-6); padding: var(--tc-space-4) var(--tc-space-4) var(--tc-space-5) var(--tc-space-5); }
+.ui-tan__body { gap: var(--tc-space-6); padding: var(--tc-space-4) var(--tc-space-4) var(--tc-space-5) var(--tc-space-5); }
 [data-ui="tan"][data-narrow] .ui-tan__body { grid-template-columns: minmax(0, 1fr); gap: var(--tc-space-4); padding: var(--tc-space-4); }
 .ui-tan__doc { position: relative; min-width: 0; }
 .ui-tan__text { max-width: var(--tc-text-annotator-measure); color: var(--tc-text-primary); font-size: var(--tc-font-size-lg-plus); line-height: var(--tc-line-height-loose); white-space: pre-wrap; overflow-wrap: break-word; cursor: text; border-radius: var(--tc-radius-xs); }
-:where([data-look="clean"], [data-look="clean"] *).ui-tan__text { font-size: var(--tc-font-size-lg); line-height: var(--tc-line-height-relaxed); color: var(--tc-text-secondary); }
+.ui-tan__text { font-size: var(--tc-font-size-lg); line-height: var(--tc-line-height-relaxed); color: var(--tc-text-secondary); }
 .ui-tan__text:focus-visible { outline-offset: var(--tc-space-1); }
 .ui-tan__text::selection, .ui-tan__text ::selection { background: var(--tc-accent-highlight); }
 /* The caret in caret mode: drawn by the selection controller */
@@ -898,10 +888,8 @@ export class TcTextAnnotator extends TcElement {
 [data-ui="tan"][data-narrow] .ui-tan__rail { display: grid; gap: var(--tc-space-2); padding-top: var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-tan__empty { color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); }
 .ui-tan__note { display: grid; gap: var(--tc-space-1-5); padding: var(--tc-space-2-5) var(--tc-space-3); border-left: 3px solid var(--tan-bg); color: var(--tc-text-secondary); font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-snug); }
-:where([data-look="standard"], [data-look="standard"] *).ui-tan__note { border-radius: var(--tc-radius-lg); background: var(--tc-surface-control); box-shadow: var(--tc-shadow-raised); }
-:where([data-look="standard"], [data-look="standard"] *).ui-tan__note[data-hot] { box-shadow: var(--tc-shadow-raised-hover); }
-:where([data-look="clean"], [data-look="clean"] *).ui-tan__note { border-radius: var(--tc-radius-sm); padding: var(--tc-space-2) var(--tc-space-2-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-tan__note[data-hot] { background: var(--tc-fill-hover); }
+.ui-tan__note { border-radius: var(--tc-radius-sm); padding: var(--tc-space-2) var(--tc-space-2-5); }
+.ui-tan__note[data-hot] { background: var(--tc-fill-hover); }
 .ui-tan__note[data-resolved]:not([data-editing]) { color: var(--tc-text-muted); }
 .ui-tan__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-1) var(--tc-space-1-5); min-width: 0; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); }
 .ui-tan__dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--tan-fg); }

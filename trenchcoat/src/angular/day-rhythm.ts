@@ -35,7 +35,6 @@ export class DayRhythm {
   @Input() set now(v: TcDayRhythm["now"] | `${number}`) {
     this.#el.now = typeof v === "string" ? Number(v) : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcDayRhythm["look"]) {
     this.#el.look = v;
   }

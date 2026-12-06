@@ -9,7 +9,7 @@
 Presets and two calendars with a hover preview, comparison with the previous period or year, full keyboard control
 
 - **Element:** `<tc-date-range-picker>`
-- **Size:** 14.4 KB gzip · 66.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.2 KB gzip · 42.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -56,12 +56,10 @@ changes until Apply, so people can explore freely; with `name` the range submits
 5. **Summary** `.ui-drp__summary` – the picked range, its length in days and the Compare control
 6. **Buttons** `.ui-drp__buttons` – Cancel and Apply
 
-## Looks
+## Appearance
 
-Standard shows the comparison on a second line of the trigger, sets the presets and calendars on a white card inside a
-gray tray, and puts the summary and buttons on the tray; a highlight glides between the presets and between the
-Compare options. Clean has no tray: a white one-line field, with the comparison beside the range, opens one white
-popover. In both, a narrow panel turns the presets into a row of chips and shows one month.
+A white one-line field, with the comparison beside the range, opens one white popover. A narrow panel turns the
+presets into a row of chips and shows one month.
 
 ## Usage
 
@@ -190,7 +188,6 @@ export class DateRangePickerExample {
 | `max` | – | `Date \| undefined` | `undefined` | Days after this can't be picked – defaults to today |
 | `min` | – | `Date \| undefined` | `undefined` | Days before this can't be picked – unset, there is no lower limit |
 | `today` | – | `Date \| undefined` | `undefined` | "Today" for the presets – defaults to the real day, read when the element connects |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -204,16 +201,16 @@ export class DateRangePickerExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-date-range-picker-band` | `light-dark(#5796ec, #3364bf)` | standard, clean |
-| `--tc-date-range-picker-compare-bg` | `light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.1))` | standard, clean |
-| `--tc-date-range-picker-compare-border` | `light-dark(rgba(0, 0, 0, 0.32), rgba(255, 255, 255, 0.36))` | standard, clean |
-| `--tc-date-range-picker-panel-width` | `min(652px, calc(100vw - 32px))` | not set – this fallback applies |
+| Custom property | Value |
+| --- | --- |
+| `--tc-date-range-picker-compare-bg` | `light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.1))` |
+| `--tc-date-range-picker-band` | `light-dark(#5796ec, #3364bf)` |
+| `--tc-date-range-picker-compare-border` | `light-dark(rgba(0, 0, 0, 0.32), rgba(255, 255, 255, 0.36))` |
+| `--tc-date-range-picker-panel-width` | `min(652px, calc(100vw - 32px))` – not set; this fallback applies |
 
-#### Design tokens it reads (80)
+#### Design tokens it reads (69)
 
-`--tc-accent`, `--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-primary-bg`, `--tc-action-primary-bg-active`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-default`, `--tc-border-selected`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-px-md`, `--tc-control-radius-md`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-quick`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-ease-move`, `--tc-ease-spring`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-h`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-hover`, `--tc-fill-default`, `--tc-fill-hover`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-icon-muted`, `--tc-line-height-display-sm`, `--tc-line-height-loose`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-radius-2xl`, `--tc-radius-2xs`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-shadow-overlay`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-6`, `--tc-surface-raised`, `--tc-surface-sunken`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-on-accent`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tracking-caps`, `--tc-tray-inset`, `--tc-tray-radius`, `--tc-z-dropdown`
+`--tc-accent`, `--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-primary-bg`, `--tc-action-primary-bg-active`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-default`, `--tc-border-selected`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-px-md`, `--tc-control-radius-md`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-quick`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-ease-move`, `--tc-ease-spring`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-h`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-hover`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-icon-muted`, `--tc-line-height-display-sm`, `--tc-line-height-loose`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-radius-2xs`, `--tc-radius-lg`, `--tc-radius-sm`, `--tc-shadow-overlay`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-6`, `--tc-surface-raised`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-on-accent`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tracking-caps`, `--tc-z-dropdown`
 
 #### Functions
 
@@ -484,7 +481,7 @@ show (“September 2026 – October 2026”) and the pick: “Start Oct 1, 2026 
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -555,7 +552,7 @@ show (“September 2026 – October 2026”) and the pick: “Start Oct 1, 2026 
 
 1,000 items of presets: 15 ms, 1,221 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (clean), 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

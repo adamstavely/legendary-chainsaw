@@ -9,7 +9,7 @@
 A button that grows into its menu – the surface stretches out of the button's box, the items rise in turn, and it shrinks back into the button on closing, with the menu button pattern's keys
 
 - **Element:** `<tc-menu-morph>`
-- **Size:** 7.7 KB gzip · 21.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.3 KB gzip · 19.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -359,7 +359,7 @@ you give it an `aria-label`, is labelled by the button. Items are `role="menuite
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

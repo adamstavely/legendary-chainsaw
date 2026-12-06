@@ -20,14 +20,6 @@
      "default": "undefined",
      "description": "Describes the scene to assistive tech (role=\"img\"); without it the illustration is decorative and hidden",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [],
@@ -37,164 +29,95 @@
    "cssProperties": [
     {
      "name": "--tc-project-flow-bg",
-     "value": "transparent",
-     "looks": [
-      "both"
-     ]
+     "value": "transparent"
     },
     {
      "name": "--tc-project-flow-fade",
-     "value": "light-dark(#ffffff, #141414)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#ffffff, #141414)"
     },
     {
      "name": "--tc-project-flow-dot",
-     "value": "light-dark(#f2f2f2, #272727)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#f2f2f2, #272727)"
     },
     {
      "name": "--tc-project-flow-card",
-     "value": "light-dark(#ffffff, #1a1a1a)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#ffffff, #1a1a1a)"
     },
     {
      "name": "--tc-project-flow-card-edge",
-     "value": "light-dark(#efeeee, #202020)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#efeeee, #202020)"
     },
     {
      "name": "--tc-project-flow-card-border",
-     "value": "2px",
-     "looks": [
-      "both"
-     ]
+     "value": "2px"
     },
     {
      "name": "--tc-project-flow-title",
-     "value": "light-dark(#1b1b1b, #ffffff)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#1b1b1b, #ffffff)"
     },
     {
      "name": "--tc-project-flow-sub",
-     "value": "light-dark(#737373, rgba(255, 255, 255, 0.6))",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#737373, rgba(255, 255, 255, 0.6))"
     },
     {
      "name": "--tc-project-flow-pill",
-     "value": "light-dark(#fdf7e8, #352d19)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#fdf7e8, #352d19)"
     },
     {
      "name": "--tc-project-flow-pill-edge",
-     "value": "light-dark(#ffebb9, #352d19)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#ffebb9, #352d19)"
     },
     {
      "name": "--tc-project-flow-pill-text",
-     "value": "light-dark(#8a6510, #eeb629)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#8a6510, #eeb629)"
     },
     {
      "name": "--tc-project-flow-pill-weight",
-     "value": "500",
-     "looks": [
-      "both"
-     ]
+     "value": "500"
     },
     {
      "name": "--tc-project-flow-tile",
-     "value": "light-dark(#ffffff, #292929)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#ffffff, #292929)"
     },
     {
      "name": "--tc-project-flow-tile-end",
-     "value": "light-dark(#f8f8f8, #292929)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#f8f8f8, #292929)"
     },
     {
      "name": "--tc-project-flow-avatar-purple",
-     "value": "light-dark(#f0e8fd, #2e2653)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#f0e8fd, #2e2653)"
     },
     {
      "name": "--tc-project-flow-avatar-yellow",
-     "value": "light-dark(#fdf7e8, #352d19)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#fdf7e8, #352d19)"
     },
     {
      "name": "--tc-project-flow-avatar-pink",
-     "value": "light-dark(#fde8e8, #59274b)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#fde8e8, #59274b)"
     },
     {
      "name": "--tc-project-flow-client-backdrop",
-     "value": "light-dark(rgba(189, 189, 189, 0.2), rgba(218, 218, 218, 0.2))",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(rgba(189, 189, 189, 0.2), rgba(218, 218, 218, 0.2))"
     },
     {
      "name": "--tc-project-flow-client-glow",
-     "value": "light-dark(rgba(190, 190, 190, 0.6), rgba(0, 0, 0, 0.6))",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(rgba(190, 190, 190, 0.6), rgba(0, 0, 0, 0.6))"
     },
     {
      "name": "--tc-project-flow-line",
-     "value": "light-dark(#e8e8e8, rgba(255, 255, 255, 0.8))",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#e8e8e8, rgba(255, 255, 255, 0.8))"
     },
     {
      "name": "--tc-project-flow-title-size",
-     "value": "37.618px",
-     "looks": [
-      "both"
-     ]
+     "value": "37.618px"
     },
     {
      "name": "--tc-project-flow-sub-size",
-     "value": "26.333px",
-     "looks": [
-      "both"
-     ]
+     "value": "26.333px"
     },
     {
      "name": "--tc-project-flow-pill-size",
-     "value": "20.674px",
-     "looks": [
-      "both"
-     ]
+     "value": "20.674px"
     }
    ],
    "tokens": [
@@ -511,7 +434,7 @@
   "windowed": false
  },
  "size": {
-  "min": 98332,
-  "gzip": 27512
+  "min": 96957,
+  "gzip": 27262
  }
 }

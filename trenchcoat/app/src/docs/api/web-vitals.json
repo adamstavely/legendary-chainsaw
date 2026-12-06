@@ -54,14 +54,6 @@
      "readonly": false
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -84,17 +76,11 @@
    "cssProperties": [
     {
      "name": "--tc-wvit-tile-min",
-     "value": "13rem",
-     "looks": [
-      "both"
-     ]
+     "value": "13rem"
     },
     {
      "name": "--tc-wvit-track-h",
-     "value": "var(--tc-space-1-5)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-space-1-5)"
     }
    ],
    "tokens": [
@@ -138,13 +124,10 @@
     "--tc-surface-control",
     "--tc-surface-on-tray",
     "--tc-surface-raised",
-    "--tc-surface-tray",
     "--tc-text-muted",
     "--tc-text-primary",
     "--tc-text-secondary",
-    "--tc-text-strong",
-    "--tc-tray-inset",
-    "--tc-tray-radius"
+    "--tc-text-strong"
    ]
   }
  ],
@@ -389,7 +372,6 @@
     "progressive": false,
     "why": "Every rule is keyed on :where() so the page can override it.",
     "via": [
-     "itself",
      "internal/base",
      "tokens.css"
     ]
@@ -453,7 +435,7 @@
   "windowed": false
  },
  "size": {
-  "min": 22908,
-  "gzip": 7888
+  "min": 21011,
+  "gzip": 7448
  }
 }

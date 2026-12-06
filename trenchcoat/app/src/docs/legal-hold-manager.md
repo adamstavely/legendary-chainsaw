@@ -28,9 +28,9 @@ one needs a written reason, and says how many items it frees.
 4. **Add** `.ui-lhm__add` – adds an item
 5. **Release** `.ui-lhm__release` – opens `.ui-lhm__confirm`, with a required `.ui-lhm__note`
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row.
+One white card with the header as its first row.
 
 ## Keyboard
 

@@ -2,7 +2,7 @@
  * <tc-app-directory> in real browsers: the tray and card, categories and counts, search and the filter menu, the
  * connect flow (the short Connecting… state, a promise from onToggle that keeps the card pending and a rejection that
  * leaves it unconnected with an error), controlled `connected`, focus that never drops to <body>, the announcement,
- * the React wrapper and the block on it, narrow width and axe in both looks and both themes.
+ * the React wrapper and the block on it, narrow width and axe in both themes.
  * Ported from the jsdom regressions of blocks/app-directory.tsx.
  */
 import { html } from "lit";
@@ -22,7 +22,7 @@ afterEach(cleanup);
 const app = (id: string, name: string, extra: Partial<DirectoryApp> = {}): DirectoryApp => ({ id, name, vendor: "Acme", description: `${name} does things.`, categories: ["docs"], essential: true, ...extra });
 const APPS = [app("slack", "Slack"), app("notion", "Notion"), app("figma", "Figma")];
 
-const make = (props: Partial<TcAppDirectory> = {}, look: "standard" | "clean" = "standard") =>
+const make = (props: Partial<TcAppDirectory> = {}, look: "clean" = "clean") =>
   fixture<HTMLElement>(html`<div style="width: 1100px"><tc-app-directory look=${look} .apps=${APPS} .onToggle=${props.onToggle} .connected=${props.connected}></tc-app-directory></div>`).then(
     (w) => w.querySelector("tc-app-directory")!,
   );
@@ -33,20 +33,18 @@ const button = (el: Element, label: string) => [...el.querySelectorAll<HTMLButto
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
 
 describe("<tc-app-directory>", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`structure (${look}): a named region, the bar, categories with counts and one card per app`, async () => {
-      const el = await make({}, look);
-      expect(el.dataset.ui).toBe("adir");
-      expect(el.dataset.look).toBe(look);
-      expect(el.getAttribute("role")).toBe("region");
-      expect(el.getAttribute("aria-label")).toBe("Integrations");
-      expect(el.querySelector(".ui-adir__bar-meta")!.textContent).toBe("0 connected");
-      const nav = el.querySelector("nav[aria-label='Categories']")!;
-      expect(nav.querySelector("[aria-current='true']")!.textContent).toContain("Essentials");
-      expect(el.querySelectorAll(".ui-adir__app:not(.ui-adir__discover)")).toHaveLength(3);
-      expect(el.querySelector(".ui-adir__heading")!.textContent).toContain("Essentials");
-    });
-  }
+  test(`structure (clean): a named region, the bar, categories with counts and one card per app`, async () => {
+    const el = await make({}, "clean");
+    expect(el.dataset.ui).toBe("adir");
+    expect(el.dataset.look).toBe("clean");
+    expect(el.getAttribute("role")).toBe("region");
+    expect(el.getAttribute("aria-label")).toBe("Integrations");
+    expect(el.querySelector(".ui-adir__bar-meta")!.textContent).toBe("0 connected");
+    const nav = el.querySelector("nav[aria-label='Categories']")!;
+    expect(nav.querySelector("[aria-current='true']")!.textContent).toContain("Essentials");
+    expect(el.querySelectorAll(".ui-adir__app:not(.ui-adir__discover)")).toHaveLength(3);
+    expect(el.querySelector(".ui-adir__heading")!.textContent).toContain("Essentials");
+  });
 
   test("defaults: the built-in apps and categories, Discover more and View all", async () => {
     const el = await fixture<TcAppDirectory>(html`<tc-app-directory></tc-app-directory>`);

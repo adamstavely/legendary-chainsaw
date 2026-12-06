@@ -84,14 +84,6 @@
      "default": "null",
      "description": "How loud the agent is, 0 to 1, to drive the mouth while speaking; unset, it makes up speech",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [],
@@ -388,7 +380,7 @@
   "windowed": false
  },
  "size": {
-  "min": 27497,
-  "gzip": 10002
+  "min": 26117,
+  "gzip": 9669
  }
 }

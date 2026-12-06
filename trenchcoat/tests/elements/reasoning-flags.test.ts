@@ -1,5 +1,5 @@
 /*
- * <tc-reasoning-flags> in real browsers: the host and both looks, spans and markers from the flags (overlapping and
+ * <tc-reasoning-flags> in real browsers: the host, spans and markers from the flags (overlapping and
  * custom kinds), the summary chip, the explanation card by hover (intent delay, moving into it) and by keyboard (focus,
  * Tab in and out, Escape), tooltip vs dialog, "Ask the model to reconsider", the React wrapper and axe.
  */
@@ -31,7 +31,7 @@ const plain = (s: string | null | undefined) => (s ?? "").replace(/\s+/g, " ").t
 const make = (o: { look?: string; flags?: ReasoningFlag[]; reconsider?: boolean; noSummary?: boolean } = {}) =>
   fixture<TcReasoningFlags>(html`<tc-reasoning-flags
     style="width: 560px"
-    look=${o.look ?? "standard"}
+    look=${o.look ?? "clean"}
     hover-delay="60"
     .text=${TEXT}
     .flags=${o.flags ?? FLAGS}
@@ -50,25 +50,23 @@ const ready = async (el: Element, ms = 20) => {
 };
 
 describe("tc-reasoning-flags", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: inline – no header; spans and markers from the flags; the text is unchanged`, async () => {
-      const el = await make({ look });
-      expect(el.dataset.ui).toBe("rfl");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector(".tc-head")).toBeNull();
-      expect(el.querySelector(".ui-rfl__text")!.textContent!.length).toBeGreaterThan(0);
-      // The markers are the only extra text-less nodes: the text itself reads as written
-      const text = el.querySelector(".ui-rfl__text")!;
-      expect([...text.childNodes].map((n) => (n.nodeType === Node.COMMENT_NODE || (n instanceof Element && n.matches(".ui-rfl__marker")) ? "" : n.textContent)).join("")).toBe(TEXT);
-      expect(markers(el).map((m) => m.getAttribute("aria-label"))).toEqual([
-        "Reasoning flag: Circular reasoning",
-        "Reasoning flag: Unsourced figure",
-        "Reasoning flag: Hedged, then certain",
-        "Reasoning flag: Self-contradiction",
-      ]);
-      expect(spans(el, 0).map((s) => s.textContent).join("")).toBe("The new cache is faster because it serves requests more quickly");
-    });
-  }
+  test(`inline – no header; spans and markers from the flags; the text is unchanged`, async () => {
+    const el = await make({ look: "clean" });
+    expect(el.dataset.ui).toBe("rfl");
+    expect(el.dataset.look).toBe("clean");
+    expect(el.querySelector(".tc-head")).toBeNull();
+    expect(el.querySelector(".ui-rfl__text")!.textContent!.length).toBeGreaterThan(0);
+    // The markers are the only extra text-less nodes: the text itself reads as written
+    const text = el.querySelector(".ui-rfl__text")!;
+    expect([...text.childNodes].map((n) => (n.nodeType === Node.COMMENT_NODE || (n instanceof Element && n.matches(".ui-rfl__marker")) ? "" : n.textContent)).join("")).toBe(TEXT);
+    expect(markers(el).map((m) => m.getAttribute("aria-label"))).toEqual([
+      "Reasoning flag: Circular reasoning",
+      "Reasoning flag: Unsourced figure",
+      "Reasoning flag: Hedged, then certain",
+      "Reasoning flag: Self-contradiction",
+    ]);
+    expect(spans(el, 0).map((s) => s.textContent).join("")).toBe("The new cache is faster because it serves requests more quickly");
+  });
 
   test("overlapping flags: the inner span is marked for both; each marker sits where its flag ends", async () => {
     const el = await make();

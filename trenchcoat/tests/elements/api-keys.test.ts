@@ -1,7 +1,7 @@
 /*
  * <tc-api-keys> in real browsers: masked keys, status in words, last use, the folded inactive keys, Create key's form
  * and its checks, the secret shown once, Revoke with its question, cancelable events, the React wrapper and axe in
- * both looks and both themes.
+ * both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -37,19 +37,17 @@ const status = (el: Element, id: string) => text(row(el, id).querySelector(".ui-
 const button = (root: Element, cls: string) => root.querySelector<HTMLButtonElement>(cls)!;
 
 describe("tc-api-keys", () => {
-  for (const look of ["standard", "clean"]) {
-    test(`renders in ${look}: the heading, Create key and a list of the active keys`, async () => {
-      const wrap = await fixture<HTMLElement>(html`<div><tc-api-keys look=${look} .keys=${KEYS} .now=${NOW}></tc-api-keys></div>`);
-      const el = wrap.querySelector<TcApiKeys>("tc-api-keys")!;
-      expect(el.dataset.ui).toBe("akm");
-      expect(el.dataset.look).toBe(look);
-      expect(text(el.querySelector(".tc-head__title"))).toBe("API keys");
-      expect(text(button(el, ".ui-akm__create"))).toBe("Create key");
-      const list = el.querySelector(".ui-akm__list")!;
-      expect(document.getElementById(list.getAttribute("aria-labelledby")!)).toBe(el.querySelector(".tc-head__title"));
-      expect(list.querySelectorAll(":scope > .ui-akm__row")).toHaveLength(3);
-    });
-  }
+  test(`renders in: the heading, Create key and a list of the active keys`, async () => {
+    const wrap = await fixture<HTMLElement>(html`<div><tc-api-keys look=clean .keys=${KEYS} .now=${NOW}></tc-api-keys></div>`);
+    const el = wrap.querySelector<TcApiKeys>("tc-api-keys")!;
+    expect(el.dataset.ui).toBe("akm");
+    expect(el.dataset.look).toBe("clean");
+    expect(text(el.querySelector(".tc-head__title"))).toBe("API keys");
+    expect(text(button(el, ".ui-akm__create"))).toBe("Create key");
+    const list = el.querySelector(".ui-akm__list")!;
+    expect(document.getElementById(list.getAttribute("aria-labelledby")!)).toBe(el.querySelector(".tc-head__title"));
+    expect(list.querySelectorAll(":scope > .ui-akm__row")).toHaveLength(3);
+  });
 
   test("each key: masked value, permissions, who made it, last use and status in words", async () => {
     const el = await keys();
@@ -302,23 +300,21 @@ describe("React", () => {
 });
 
 describe("accessibility", () => {
-  for (const look of ["standard", "clean"]) {
-    for (const scheme of ["light", "dark"]) {
-      test(`no axe violations, ${look} ${scheme}, with the secret, the form and inactive keys open`, async () => {
-        const wrap = await fixture<HTMLElement>(
-          html`<div data-look=${look} style=${`color-scheme: ${scheme}; background: Canvas; color: CanvasText`}>
-            <tc-api-keys look=${look} .keys=${KEYS} .scopes=${SCOPES} .now=${NOW} .revealed=${{ id: "a", secret: "tc_test_0123456789abcdef" }}></tc-api-keys>
-          </div>`,
-        );
-        const el = wrap.querySelector<TcApiKeys>("tc-api-keys")!;
-        button(el, ".ui-akm__create").click();
-        button(el, ".ui-akm__inactive-toggle").click();
-        await settle();
-        button(el, ".ui-akm__submit").click();
-        await finish(wrap);
-        const { violations } = await axe.run(wrap);
-        expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
-      });
-    }
+  for (const scheme of ["light", "dark"]) {
+    test(`no axe violations, ${scheme}, with the secret, the form and inactive keys open`, async () => {
+      const wrap = await fixture<HTMLElement>(
+        html`<div data-look=clean style=${`color-scheme: ${scheme}; background: Canvas; color: CanvasText`}>
+          <tc-api-keys look=clean .keys=${KEYS} .scopes=${SCOPES} .now=${NOW} .revealed=${{ id: "a", secret: "tc_test_0123456789abcdef" }}></tc-api-keys>
+        </div>`,
+      );
+      const el = wrap.querySelector<TcApiKeys>("tc-api-keys")!;
+      button(el, ".ui-akm__create").click();
+      button(el, ".ui-akm__inactive-toggle").click();
+      await settle();
+      button(el, ".ui-akm__submit").click();
+      await finish(wrap);
+      const { violations } = await axe.run(wrap);
+      expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
+    });
   }
 });

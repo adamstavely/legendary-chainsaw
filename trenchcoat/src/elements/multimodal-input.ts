@@ -21,7 +21,7 @@ import { safeMediaUrl } from "./internal/safe-media";
  * The element uploads nothing and estimates nothing: a tc-value-change of type "add" hands the app the new files, and
  * the app reports progress, failures, durations, page counts and tokens back through `value`. Images get a local
  * thumbnail (an object URL, revoked when the tile goes) until the app gives a `preview`.
- * Standard is a white card on a gray tray, with the totals on the tray; Clean is one white card with hairline
+ * One white card with hairline
  * shadows, the totals as its last row, quieter tiles and thinner icons.
  *
  *   <tc-multimodal-input .accept=${["image/*", "audio/*", ".pdf"]} budget="32000"></tc-multimodal-input>
@@ -453,7 +453,6 @@ export class TcMultimodalInput extends TcElement {
 
   protected override render() {
     const v = this.value;
-    const clean = this.resolvedLook === "clean";
     const blocked = this.blocked;
     const canSend = !this.disabled && !blocked && (!!this.text.trim() || v.length > 0);
     const inputId = `${this.uid}-file`;
@@ -520,7 +519,7 @@ export class TcMultimodalInput extends TcElement {
           ?disabled=${this.disabled}
           @click=${() => this.querySelector<HTMLInputElement>(`#${this.uid}-file`)?.click()}
         >${clip()}</button>
-        ${clean ? this.renderTotals() : html`<span class="ui-mmi__spacer"></span>`}
+        ${this.renderTotals()}
         <button type="button" class="ui-mmi__send" aria-label=${this.sendLabel} title=${blocked || this.sendLabel} ?disabled=${!canSend} @click=${() => this.trySend()}>${send()}</button>
       </div>
       ${this.dragging
@@ -529,7 +528,6 @@ export class TcMultimodalInput extends TcElement {
     </div>`;
     return html`
       ${box}
-      ${clean ? nothing : this.renderTotals()}
       <span class="ui-mmi__sr" role="status">${this.spoken}</span>
     `;
   }
@@ -549,8 +547,6 @@ export class TcMultimodalInput extends TcElement {
   -webkit-font-smoothing: antialiased;
   container: ui-mmi / inline-size;
 }
-/* Standard: a gray tray around the white box; the totals sit on the tray */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="mmi"] { padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); }
 [data-ui="mmi"] *, [data-ui="mmi"] *::before, [data-ui="mmi"] *::after { box-sizing: border-box; }
 [data-ui="mmi"] svg { display: block; flex: none; }
 [data-ui="mmi"] ul { margin: 0; padding: 0; list-style: none; }
@@ -559,22 +555,22 @@ export class TcMultimodalInput extends TcElement {
 [data-ui="mmi"] button:disabled { cursor: not-allowed; }
 .ui-mmi__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ui-mmi__glyph { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *) .ui-mmi__glyph { stroke-width: 1.5; }
+.ui-mmi__glyph { stroke-width: 1.5; }
 .ui-mmi__file { display: none; }
 /* ----- The box: tiles, the message, the tools ----- */
 .ui-mmi__box { position: relative; display: grid; gap: var(--tc-space-2); padding: var(--tc-space-2-5); border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); transition: box-shadow var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-mmi__box:focus-within { box-shadow: var(--tc-card-shadow), 0 0 0 var(--tc-focus-halo-width) var(--tc-focus-halo); }
-:where([data-look="clean"], [data-look="clean"] *).ui-mmi__box { padding: var(--tc-space-3); background: var(--tc-surface-raised); }
+.ui-mmi__box { padding: var(--tc-space-3); background: var(--tc-surface-raised); }
 .ui-mmi__box[data-dragging] { box-shadow: var(--tc-card-shadow), inset 0 0 0 1.5px var(--tc-accent); }
 .ui-mmi__drop { position: absolute; inset: 0; display: grid; place-items: center; border-radius: inherit; background: var(--tc-accent-subtle); color: var(--tc-accent-text); font-weight: var(--tc-font-weight-medium); pointer-events: none; animation: ui-mmi-in var(--tc-duration-fast) var(--tc-ease-standard) both; }
 .ui-mmi__drop > span { display: inline-flex; align-items: center; gap: var(--tc-space-2); }
 /* Tiles: a thumbnail, the name, the state; their buttons on the right */
 .ui-mmi__tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(188px, 1fr)); gap: var(--tc-space-1-5); }
 .ui-mmi__tile { position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: var(--tc-space-2-5); min-width: 0; height: 56px; padding: var(--tc-space-2) var(--tc-space-1) var(--tc-space-2) var(--tc-space-2); overflow: hidden; border-radius: var(--tc-radius-lg); background: var(--tc-fill-subtle); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-subtle); animation: ui-mmi-in var(--tc-duration-moderate) var(--tc-ease-move) both; }
-:where([data-look="clean"], [data-look="clean"] *).ui-mmi__tile { border-radius: var(--tc-radius-md); background: var(--tc-surface-raised); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
+.ui-mmi__tile { border-radius: var(--tc-radius-md); background: var(--tc-surface-raised); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
 .ui-mmi__tile[data-status="failed"] { background: var(--tc-status-danger-bg); box-shadow: inset 0 0 0 1px var(--tc-status-danger-border); }
 .ui-mmi__thumb { position: relative; display: grid; place-items: center; width: 40px; height: 40px; overflow: hidden; border-radius: var(--tc-radius-md); background: var(--tc-fill-default); color: var(--tc-text-secondary); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-mmi__thumb { border-radius: var(--tc-radius-sm); }
+.ui-mmi__thumb { border-radius: var(--tc-radius-sm); }
 .ui-mmi__thumb[data-kind="image"] { background: var(--tc-tone-violet-bg); color: var(--tc-tone-violet-fg); }
 .ui-mmi__thumb[data-kind="audio"] { background: var(--tc-tone-amber-bg); color: var(--tc-tone-amber-fg); }
 .ui-mmi__thumb[data-kind="video"] { background: var(--tc-tone-pink-bg); color: var(--tc-tone-pink-fg); }
@@ -582,7 +578,7 @@ export class TcMultimodalInput extends TcElement {
 .ui-mmi__thumb[data-image] { background: var(--tc-fill-default); }
 .ui-mmi__thumb img { width: 100%; height: 100%; object-fit: cover; }
 .ui-mmi__kind-svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *) .ui-mmi__kind-svg { stroke-width: 1.35; }
+.ui-mmi__kind-svg { stroke-width: 1.35; }
 .ui-mmi__play { position: absolute; width: 16px; height: 16px; fill: var(--tc-text-on-inverse); stroke: none; filter: drop-shadow(0 0 1px var(--tc-shadow-color-strong)); }
 .ui-mmi__badge { position: absolute; right: var(--tc-space-0-5); bottom: var(--tc-space-0-5); padding: 0 var(--tc-space-1); border-radius: var(--tc-radius-xs); background: var(--tc-surface-inverse); color: var(--tc-text-on-inverse); font-size: var(--tc-font-size-2xs); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-normal); font-variant-numeric: tabular-nums; }
 .ui-mmi__info { display: grid; min-width: 0; }
@@ -607,18 +603,16 @@ export class TcMultimodalInput extends TcElement {
 .ui-mmi__message::placeholder { color: var(--tc-text-placeholder); }
 .ui-mmi__message:disabled { cursor: not-allowed; }
 .ui-mmi__tools { display: flex; align-items: center; gap: var(--tc-space-2); }
-.ui-mmi__spacer { flex: 1; }
 .ui-mmi__attach { color: var(--tc-text-secondary); }
 /* Send: a square primary action at control height */
 .ui-mmi__send { display: grid; flex: none; place-items: center; width: var(--tc-control-h-md); height: var(--tc-control-h-md); border-radius: var(--tc-control-radius-md); background: var(--tc-action-primary-bg); box-shadow: var(--tc-action-primary-shadow); color: var(--tc-action-primary-fg); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), transform var(--tc-duration-quick) var(--tc-ease-standard); }
 .ui-mmi__send:hover:not(:disabled) { background: var(--tc-action-primary-bg-hover); }
 .ui-mmi__send:active:not(:disabled) { transform: scale(0.96); }
-:where([data-look="clean"], [data-look="clean"] *).ui-mmi__send { width: var(--tc-control-h-sm); height: var(--tc-control-h-sm); border-radius: var(--tc-control-radius-sm); }
+.ui-mmi__send { width: var(--tc-control-h-sm); height: var(--tc-control-h-sm); border-radius: var(--tc-control-radius-sm); }
 [data-ui="mmi"] .ui-mmi__send:disabled { background: var(--tc-fill-strong); box-shadow: none; color: var(--tc-text-muted); }
-/* ----- The totals: on the tray (Standard), or the box's last row (Clean) ----- */
+/* ----- The totals: the box's last row ----- */
 .ui-mmi__totals { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-1) var(--tc-space-3); min-width: 0; color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); font-variant-numeric: tabular-nums; }
-:where([data-look="standard"], [data-look="standard"] *).ui-mmi__totals { padding: var(--tc-space-2) var(--tc-space-2) var(--tc-space-0-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-mmi__totals { flex: 1; }
+.ui-mmi__totals { flex: 1; }
 .ui-mmi__count { color: var(--tc-text-secondary); }
 .ui-mmi__tokens { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); color: var(--tc-text-secondary); }
 .ui-mmi__tokens[data-over] { color: var(--tc-status-danger-fg); }

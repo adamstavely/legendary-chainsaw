@@ -53,11 +53,10 @@ running ones, its ring still and "Paused" in its line, and the pill counts it �
 8. **Bell** `.ui-rnw__bell` – notify me when this task finishes (`notifiable`); highlighted while it's on
 9. **Channels** `.ui-rnw__channels` – how to be told, with `notifyChannels`
 
-## Looks
+## Appearance
 
-Standard is a filled pill with ink rings; Clean is a hairline pill on white, with thinner rings and regular-weight task
-titles. The panel uses the menu surface in both, with a plain title row. A page can set `--tc-rnw-ring` for the pill's
-ring size.
+A hairline pill on white, with thin rings and regular-weight task titles. The panel uses the menu surface, with a
+plain title row. A page can set `--tc-rnw-ring` for the pill's ring size.
 
 ## Keyboard
 

@@ -9,7 +9,7 @@
 Value against effort as a 2 × 2 – numbered points you drag or move with the arrow keys, gathered when they overlap, and the items listed by quadrant beside it
 
 - **Element:** `<tc-prioritisation-matrix>`
-- **Size:** 9.3 KB gzip · 30.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.8 KB gzip · 28.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -57,12 +57,11 @@ Points on the same spot gather into one with a count; click it to fan them out.
 4. **Cluster** `.ui-pmx__cluster` – items on the same spot, with a count
 5. **Lists** `.ui-pmx__lists` – the items by quadrant, with their scores
 
-## Looks
+## Appearance
 
-Standard sets the header on a gray tray above a white card; Clean is one white card with the header as its first row.
-Quick wins are tinted success, Big bets info and Time sinks warning, while Fill-ins are neutral. Each point is ringed
-in its quadrant's colour, and the quadrant's name is always written. A page can set `--tc-pmx-point` (the point's
-size) and `--tc-pmx-plot-max` (the plot's largest width).
+One white card with the header as its first row. Quick wins are tinted success, Big bets info and Time sinks warning,
+while Fill-ins are neutral. Each point is ringed in its quadrant's colour, and the quadrant's name is always written.
+A page can set `--tc-pmx-point` (the point's size) and `--tc-pmx-plot-max` (the plot's largest width).
 
 ## Usage
 
@@ -170,7 +169,6 @@ export class PrioritisationMatrixExample {
 | `yLabel` | `y-label` | `string` | `"Value"` | The up axis's name |
 | `labels` | – | `Partial<PrioritisationLabels>` | `{}` | Names for the quadrants |
 | `readonly` | `readonly` | `boolean` | `false` | Points can't be moved |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -183,14 +181,14 @@ export class PrioritisationMatrixExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-pmx-point` | `28px` | clean |
-| `--tc-pmx-plot-max` | `420px` | clean |
+| Custom property | Value |
+| --- | --- |
+| `--tc-pmx-point` | `28px` |
+| `--tc-pmx-plot-max` | `420px` |
 
-#### Design tokens it reads (56)
+#### Design tokens it reads (52)
 
-`--tc-border-default`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-menu-item-hover`, `--tc-menu-item-radius`, `--tc-pill-h`, `--tc-radius-2xs`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-shadow-control`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-space-6`, `--tc-status-info-bg`, `--tc-status-info-fg`, `--tc-status-info-solid`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-success-solid`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-status-warning-solid`, `--tc-surface-inverse`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-on-accent`, `--tc-text-on-inverse`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-border-default`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-menu-item-hover`, `--tc-menu-item-radius`, `--tc-pill-h`, `--tc-radius-2xs`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-shadow-control`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-space-6`, `--tc-status-info-bg`, `--tc-status-info-fg`, `--tc-status-info-solid`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-success-solid`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-status-warning-solid`, `--tc-surface-inverse`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-on-accent`, `--tc-text-on-inverse`, `--tc-text-primary`, `--tc-text-secondary`
 
 #### Functions
 
@@ -393,7 +391,7 @@ Follows the WAI-ARIA [Button pattern](https://www.w3.org/WAI/ARIA/apg/patterns/b
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

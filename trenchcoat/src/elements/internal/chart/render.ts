@@ -1,8 +1,8 @@
 /*
  * Charts as SVG text, without a browser (ztd-charts' renderSpecToSVG, MIT, © 2026 Junhan2, rebuilt for Lit): a spec is
  * checked, its chart is built off-screen, drawn with every mark where it ends, and the Lit template turned into a
- * string. The chart's CSS goes in with it, and the design tokens it uses are resolved to plain values for one look and
- * one theme, so the SVG stands alone – in a file, an email, a README or a PDF.
+ * string. The chart's CSS goes in with it, and the design tokens it uses are resolved to plain values for one
+ * theme, so the SVG stands alone – in a file, an email, a README or a PDF.
  *
  * In Node, call installDomShim() first (it gives Lit the minimal DOM it needs); a browser needs nothing.
  */
@@ -99,6 +99,7 @@ export function templateToString(t: TemplateResult): string {
 
 /* ---------- Tokens to values ---------- */
 
+/** @deprecated Trenchcoat has one design now; a look passed to the renderer is ignored */
 export type RenderLook = "standard" | "clean";
 export type RenderTheme = "light" | "dark";
 
@@ -163,18 +164,22 @@ function topLevelBlocks(css: string): [string, string][] {
 }
 
 /**
- * The tokens as name → value for one look and theme, from tokens.css: the base block, then the look's block over it,
- * light-dark() settled for the theme
+ * The tokens as name → value for one theme, from tokens.css: the base block, then the semantic block over it,
+ * light-dark() settled for the theme. The older (tokensCss, look, theme) call still works; its look is ignored
  */
-export function tokenValues(tokensCss: string, look: RenderLook, theme: RenderTheme): Map<string, string> {
+export function tokenValues(tokensCss: string, theme?: RenderTheme): Map<string, string>;
+/** @deprecated The look is ignored: pass (tokensCss, theme) */
+export function tokenValues(tokensCss: string, look: RenderLook, theme: RenderTheme): Map<string, string>;
+export function tokenValues(tokensCss: string, a?: RenderTheme | RenderLook, b?: RenderTheme): Map<string, string> {
+  const theme: RenderTheme = b ?? (a === "dark" ? "dark" : "light");
   const vars = new Map<string, string>();
   const blocks = topLevelBlocks(tokensCss.replace(/\/\*[\s\S]*?\*\//g, ""));
   const take = (body: string) => {
     for (const m of body.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)) vars.set(m[1], pickScheme(m[2].trim(), theme));
   };
-  // The base (:root alone), then the look's own block – the standard one also matches :root, so it comes after
+  // The base (:root alone), then the semantic block (on :root and every host), in that order
   for (const [sel, body] of blocks) if (/^\s*:where\(:root\)\s*$/.test(sel)) take(body);
-  for (const [sel, body] of blocks) if (sel.includes(`[data-look="${look}"]`)) take(body);
+  for (const [sel, body] of blocks) if (/^\s*:where\(:root,\s*\[data-look\]\)\s*$/.test(sel)) take(body);
   // Tokens built on other tokens, settled to plain values
   for (const [k, v] of vars) if (v.includes("var(")) vars.set(k, pickScheme(resolveVars(v, vars), theme));
   return vars;
@@ -236,7 +241,7 @@ export type RenderOptions = {
   width?: number;
   /** The plot's height in px; by default the chart's own for its width */
   height?: number;
-  /** "standard" (default) or "clean" – their chart inks differ */
+  /** @deprecated Ignored: Trenchcoat has one design */
   look?: RenderLook;
   /** "light" (default) or "dark" */
   theme?: RenderTheme;
@@ -266,7 +271,6 @@ export async function renderChartToSVG(spec: ChartSpec, load: ChartLoader, optio
   if (options.height !== undefined) el.height = options.height;
   // The plot is as wide as asked: the SVG is the plot, without the card's padding
   const width = Math.max(120, Math.round(options.width ?? 720));
-  const look = options.look ?? "standard";
   const theme = options.theme ?? "light";
   const drawn = el.drawStatic(width);
   const body = templateToString(drawn.content);
@@ -275,14 +279,14 @@ export async function renderChartToSVG(spec: ChartSpec, load: ChartLoader, optio
   let markup = `${options.background === false ? "" : `<rect x="0" y="0" width="${drawn.width}" height="${drawn.height}" style="fill: var(--tc-plot-bg)"></rect>`}${body}`;
   let rootStyle = "font-family: var(--tc-font-sans); color: var(--tc-text-secondary)";
   if (options.tokensCss) {
-    const vars = tokenValues(options.tokensCss, look, theme);
-    // The charts' own tokens: the plot inks on [data-chart] (and the look's), then each chart's on its host
-    const own = (re: RegExp, keep = (_m: RegExpMatchArray) => true) => {
-      for (const m of css.matchAll(re)) if (keep(m)) for (const d of m[m.length - 1].matchAll(/(--tc-[\w-]+)\s*:\s*([^;]+);/g)) vars.set(d[1], d[2].trim());
+    const vars = tokenValues(options.tokensCss, theme);
+    // The charts' own tokens: the plot inks on [data-chart], in source order, then each chart's on its host
+    const own = (keep: (sel: string) => boolean) => {
+      for (const m of css.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/(?<![^;{}])\s*([^{};]*)\{([^{}]*)\}/g))
+        if (selectors(m[1]).some((sel) => keep(sel.trim()))) for (const d of m[2].matchAll(/(--tc-[\w-]+)\s*:\s*([^;]+);/g)) vars.set(d[1], d[2].trim());
     };
-    own(/(?:^|\n)\[data-chart\]\s*\{([^{}]*)\}/g);
-    own(/:where\(\[data-look="(\w+)"\][^{]*\)\[data-chart\][^{]*\{([^{}]*)\}/g, (m) => m[1] === look);
-    own(/\[data-ui="[\w-]+"\]\s*\{([^{}]*)\}/g);
+    own((sel) => sel === "[data-chart]");
+    own((sel) => /^\[data-ui="[\w-]+"\]$/.test(sel));
     // Set at run time by the tooltip, which a still drawing never shows
     vars.set("--tc-chart-tip-x", "-50%");
     css = resolveVars(css, vars);
@@ -292,7 +296,7 @@ export async function renderChartToSVG(spec: ChartSpec, load: ChartLoader, optio
   const id = `tc-chart-svg-${++svgCount}`;
   css = scopeCss(css, id);
   return [
-    `<svg xmlns="http://www.w3.org/2000/svg" id="${id}" viewBox="0 0 ${drawn.width} ${drawn.height}" width="${drawn.width}" height="${drawn.height}" role="img" aria-label="${escAttr(title)}" data-chart="" data-ui="${escAttr(String(Cls.ui ?? ""))}" data-look="${look}" style="${escAttr(rootStyle)}; color-scheme: ${theme}">`,
+    `<svg xmlns="http://www.w3.org/2000/svg" id="${id}" viewBox="0 0 ${drawn.width} ${drawn.height}" width="${drawn.width}" height="${drawn.height}" role="img" aria-label="${escAttr(title)}" data-chart="" data-ui="${escAttr(String(Cls.ui ?? ""))}" data-look="clean" style="${escAttr(rootStyle)}; color-scheme: ${theme}">`,
     `<title>${escText(title)}</title><desc>${escText(drawn.summary)}</desc>`,
     `<style>${css.replace(/<\/style/gi, "<\\/style")}</style>`,
     markup,

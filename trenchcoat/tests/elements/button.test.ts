@@ -25,13 +25,13 @@ describe("tc-button", () => {
   });
 
   test("look comes from the attribute, else the nearest tc-look-provider", async () => {
-    const wrap = await fixture(html`<tc-look-provider look="clean"><tc-button label="A"></tc-button><tc-button label="B" look="standard"></tc-button></tc-look-provider>`);
+    const wrap = await fixture(html`<tc-look-provider look="clean"><tc-button label="A"></tc-button><tc-button label="B" look="clean"></tc-button></tc-look-provider>`);
     const [a, b] = wrap.querySelectorAll<TcButton>("tc-button");
     expect(a.dataset.look).toBe("clean");
-    expect(b.dataset.look).toBe("standard");
-    (wrap as HTMLElement & { look: string }).look = "standard";
+    expect(b.dataset.look).toBe("clean");
+    (wrap as HTMLElement & { look: string }).look = "clean";
     await settle(wrap);
-    expect(a.dataset.look).toBe("standard");
+    expect(a.dataset.look).toBe("clean");
   });
 
   test("the label is a native button's text, so it's the accessible name", async () => {

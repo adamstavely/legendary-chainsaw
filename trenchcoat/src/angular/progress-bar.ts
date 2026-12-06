@@ -27,7 +27,6 @@ export class ProgressBar {
   @Input() set done(v: TcProgressBar["done"] | "" | "true" | "false") {
     this.#el.done = typeof v === "string" ? v !== "false" : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcProgressBar["look"]) {
     this.#el.look = v;
   }

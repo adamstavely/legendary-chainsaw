@@ -47,7 +47,6 @@ export class Confetti {
   @Input() set announce(v: TcConfetti["announce"]) {
     this.#el.announce = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcConfetti["look"]) {
     this.#el.look = v;
   }

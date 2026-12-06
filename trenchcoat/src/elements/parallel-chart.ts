@@ -23,7 +23,7 @@ import type { Accessor, Row, TooltipData } from "./internal/chart/types";
  * the data changes. Above `canvas-threshold` rows (1,500 by default) the lines are painted on a canvas under the SVG,
  * revealed left to right.
  *   · one tab stop: arrows move row to row, each read with every measure
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-parallel-chart heading="Instruments" .data=${[{ label: "Cryo-EM", uptime: 97, cost: 41, queue: 6 }]}></tc-parallel-chart>
  */

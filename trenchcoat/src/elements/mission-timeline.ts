@@ -88,7 +88,6 @@ export class TcMissionTimeline extends TcMissionBase {
     const ids = new Set(agents.map((a) => a.id));
     const tasks = (this.tasks ?? []).filter((t) => ids.has(t.agentId));
     return html`<tc-agent-lanes
-      look=${this.resolvedLook}
       heading=${this.l.agents}
       .agents=${agents}
       .tasks=${tasks}

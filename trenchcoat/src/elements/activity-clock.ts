@@ -18,7 +18,7 @@ import { formatDate, isMac } from "./internal/util";
  *   · the clocks are a WAI-ARIA grid, a row per day: ← / → move an hour, ↑ / ↓ a day, Page Up / Down between AM and
  *     PM, Home / End to the day's first and last hour, ⌘/Ctrl+Home / End to the first and last hour shown; Enter or
  *     Space selects the hour, Escape clears it; Tab leaves the grid
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-activity-clock .days=${[{ date: Date.parse("2026-10-27"), values: [0, 0, 1, …24 values] }]}></tc-activity-clock>
  */
@@ -326,24 +326,8 @@ export class TcActivityClock extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="aclk"] {
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="aclk"] {
+/* One quiet white card */
+[data-ui="aclk"] {
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -366,14 +350,13 @@ export class TcActivityClock extends TcElement {
 [data-ui="aclk"] p { margin: 0; }
 [data-ui="aclk"] svg { display: block; flex: none; }
 .ui-aclk__sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-aclk__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 /* ----- The header's busiest hour ----- */
 .ui-aclk__peak { display: grid; flex: none; justify-items: end; }
 .ui-aclk__peak-label { font-size: var(--tc-font-size-xs); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); }
 .ui-aclk__peak-value { font-size: var(--tc-font-size-md); font-weight: var(--tc-font-weight-strong); line-height: var(--tc-line-height-normal); color: var(--tc-text-primary); white-space: nowrap; }
 /* ----- The clocks ----- */
 .ui-aclk__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: var(--tc-space-4) var(--tc-space-3); padding: var(--tc-space-4); }
-:where([data-look="clean"], [data-look="clean"] *).ui-aclk__grid { padding-top: var(--tc-space-2); }
+.ui-aclk__grid { padding-top: var(--tc-space-2); }
 .ui-aclk__day { display: grid; justify-items: center; gap: var(--tc-space-1-5); min-width: 0; }
 .ui-aclk__clock { position: relative; width: 100%; max-width: 160px; aspect-ratio: 1; margin-top: var(--tc-space-3-5); }
 .ui-aclk__face { width: 100%; height: 100%; overflow: visible; }
@@ -394,7 +377,6 @@ export class TcActivityClock extends TcElement {
 .ui-aclk__centre-label { font-size: var(--tc-font-size-2xs); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); white-space: nowrap; }
 .ui-aclk__centre-value { font-size: var(--tc-font-size-md); font-weight: var(--tc-font-weight-strong); line-height: var(--tc-line-height-tight); color: var(--tc-text-primary); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ui-aclk__weekday { font-size: var(--tc-font-size-xs); color: var(--tc-text-secondary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-aclk__weekday { font-weight: var(--tc-font-weight-medium); }
 .ui-aclk__date { font-size: var(--tc-font-size-xl); letter-spacing: var(--tc-tracking-tight); }
 /* ----- The legend: the shades, no data, and which ring is which ----- */
 .ui-aclk__legend { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-1-5) var(--tc-space-4); padding: var(--tc-space-3) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); font-size: var(--tc-font-size-xs); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); }

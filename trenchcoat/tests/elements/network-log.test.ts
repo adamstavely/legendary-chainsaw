@@ -1,7 +1,7 @@
 /*
  * <tc-network-log> in real browsers: columns and formatting, status tones, the waterfall, type chips, choosing a
  * request and its details (headers, a JSON body, a text body), the keyboard, the footer, empty states, narrow width,
- * the React wrapper and axe in both looks and both themes.
+ * the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -25,7 +25,7 @@ const REQUESTS: NetworkRequest[] = [
   { id: "api", method: "GET", url: `${H}/api/grants`, status: 200, type: "fetch", size: 9_310, start: 500, duration: 500, requestHeaders: { accept: "application/json" }, responseHeaders: { "content-type": "application/json" }, body: { total: 24 } },
   { id: "save", method: "POST", url: `${H}/api/drafts`, status: 0, type: "fetch", start: 900, duration: 100 },
 ];
-const make = (look: "standard" | "clean" = "standard", requests: NetworkRequest[] = REQUESTS) => fixture<TcNetworkLog>(html`<tc-network-log look=${look} .requests=${requests}></tc-network-log>`);
+const make = (look: "clean" = "clean", requests: NetworkRequest[] = REQUESTS) => fixture<TcNetworkLog>(html`<tc-network-log look=${look} .requests=${requests}></tc-network-log>`);
 const rows = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-netl__row")];
 const names = (el: Element) => [...el.querySelectorAll(".ui-netl__row .ui-netl__file")].map((n) => n.textContent);
 const chip = (el: Element, t: string) => el.querySelector<HTMLElement>(`.ui-netl__chip[data-type="${t}"]`)!;
@@ -36,26 +36,24 @@ const key = async (el: TcNetworkLog, k: string, target: Element = document.activ
 };
 
 describe("tc-network-log", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: a grid of requests with formatted cells, tones and one tab stop`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("netl");
-      expect(el.dataset.look).toBe(look);
-      const grid = el.querySelector('[role="grid"]')!;
-      expect(grid.getAttribute("aria-label")).toBe("Network");
-      expect([...grid.querySelectorAll('[role="columnheader"]')].map((c) => c.textContent)).toEqual(["Status", "Method", "Name", "Type", "Size", "Time", "Waterfall"]);
-      expect(names(el)).toEqual(["grants", "app.js", "inter.woff2", "logo.svg", "grants", "drafts"]);
-      const cells = (i: number) => [...rows(el)[i].querySelectorAll('[role="gridcell"]')].map((c) => c.textContent!.trim());
-      expect(cells(1).slice(0, 6)).toEqual(["200", "GET", `app.js${H}/static/app.js?v=4`, "JS", "213 kB", "300 ms"]);
-      expect(cells(5)[0]).toBe("failed");
-      expect(cells(5)[4]).toBe("–");
-      expect(rows(el).map((r) => r.dataset.tone)).toEqual(["success", "success", "neutral", "danger", "success", "danger"]);
-      expect(el.querySelectorAll('.ui-netl__row[tabindex="0"]')).toHaveLength(1);
-      expect(el.querySelector(".ui-netl__failed")!.textContent).toBe("2 failed");
-      expect([...el.querySelector(".ui-netl__foot")!.children].map((s) => s.textContent!.replace(/\s+/g, " ").trim()).join(" ")).toBe("6 requests · 237 kB · Finished 1 s");
-      await expect.poll(() => el.querySelector('[role="status"]')!.textContent).toBe("6 requests");
-    });
-  }
+  test(`a grid of requests with formatted cells, tones and one tab stop`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("netl");
+    expect(el.dataset.look).toBe("clean");
+    const grid = el.querySelector('[role="grid"]')!;
+    expect(grid.getAttribute("aria-label")).toBe("Network");
+    expect([...grid.querySelectorAll('[role="columnheader"]')].map((c) => c.textContent)).toEqual(["Status", "Method", "Name", "Type", "Size", "Time", "Waterfall"]);
+    expect(names(el)).toEqual(["grants", "app.js", "inter.woff2", "logo.svg", "grants", "drafts"]);
+    const cells = (i: number) => [...rows(el)[i].querySelectorAll('[role="gridcell"]')].map((c) => c.textContent!.trim());
+    expect(cells(1).slice(0, 6)).toEqual(["200", "GET", `app.js${H}/static/app.js?v=4`, "JS", "213 kB", "300 ms"]);
+    expect(cells(5)[0]).toBe("failed");
+    expect(cells(5)[4]).toBe("–");
+    expect(rows(el).map((r) => r.dataset.tone)).toEqual(["success", "success", "neutral", "danger", "success", "danger"]);
+    expect(el.querySelectorAll('.ui-netl__row[tabindex="0"]')).toHaveLength(1);
+    expect(el.querySelector(".ui-netl__failed")!.textContent).toBe("2 failed");
+    expect([...el.querySelector(".ui-netl__foot")!.children].map((s) => s.textContent!.replace(/\s+/g, " ").trim()).join(" ")).toBe("6 requests · 237 kB · Finished 1 s");
+    await expect.poll(() => el.querySelector('[role="status"]')!.textContent).toBe("6 requests");
+  });
 
   test("the waterfall places each bar by start and duration across the whole span", async () => {
     const el = await make();
@@ -166,12 +164,12 @@ describe("tc-network-log", () => {
   });
 
   test("a type the log doesn't know shows as Other, never a built-in's text", async () => {
-    const el = await make("standard", [{ ...REQUESTS[0], type: "toString" as NetworkRequest["type"] }]);
+    const el = await make("clean", [{ ...REQUESTS[0], type: "toString" as NetworkRequest["type"] }]);
     expect(el.querySelector(".ui-netl__row .ui-netl__type")!.textContent).toBe("Other");
   });
 
   test("no requests and nothing matching say so", async () => {
-    const el = await make("standard", []);
+    const el = await make("clean", []);
     expect(el.querySelector(".ui-netl__empty")!.textContent).toBe("No requests");
     el.requests = REQUESTS;
     el.types = ["style"];
@@ -206,12 +204,11 @@ describe("tc-network-log", () => {
     await act(async () => root.unmount());
   });
 
-  for (const look of ["standard", "clean"] as const)
-    for (const theme of ["light", "dark"] as const)
-      test(`axe: ${look} ${theme}`, async () => {
+  for (const theme of ["light", "dark"] as const)
+      test(`axe: ${theme}`, async () => {
         document.documentElement.classList.toggle("dark", theme === "dark");
         document.documentElement.style.colorScheme = theme;
-        const el = await make(look);
+        const el = await make("clean");
         el.selected = "api";
         await finish(el.parentElement!);
         const r = await axe.run(el);

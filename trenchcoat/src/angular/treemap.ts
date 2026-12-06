@@ -122,7 +122,6 @@ export class Treemap {
   @Input() set overallTotal(v: TcTreemap["overallTotal"]) {
     this.#el.overallTotal = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcTreemap["look"]) {
     this.#el.look = v;
   }

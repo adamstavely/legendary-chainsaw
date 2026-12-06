@@ -48,13 +48,11 @@ picked tone so people hear the difference, and `instructions` in their own words
    reply (`.ui-mp__sample`), and instructions (`.ui-mp__instr`) with a character count (`.ui-mp__instr-count`)
 8. **Tray** `.ui-mp__foot` – the counts (and how many wait) or what you point at, then Undo after a forget
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray: the counts, Undo and the action sit on the tray below the card, chips are
-outlined when picked, and the icons are 14px outlines. Clean is one white card with hairline shadows: the tray is
-the card's last row, the picked chip is a soft gray fill, and the icons are 16px with thin strokes or solid shapes.
-Both fold rows and groups away instead of letting them jump, and in a narrow panel the chips drop their counts and
-the switch keeps only its track.
+One white card with hairline shadows: the counts, Undo and the action are the card's last row, the picked chip is a
+soft gray fill, and the icons are 16px with thin strokes or solid shapes. Rows and groups fold away instead of
+jumping, and in a narrow panel the chips drop their counts and the switch keeps only its track.
 
 ## Keyboard
 

@@ -286,14 +286,6 @@
      "readonly": false
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -365,31 +357,20 @@
    "cssProperties": [
     {
      "name": "--tc-bbl-trend",
-     "value": "var(--tc-text-primary)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-text-primary)"
     },
     {
      "name": "--tc-bbl-muted",
-     "value": "var(--tc-border-default)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-border-default)"
     },
     {
      "name": "--tc-bbl-stat-min",
-     "value": "120px",
-     "looks": [
-      "both"
-     ]
+     "value": "120px"
     }
    ],
    "tokens": [
     "--tc-bbl-key",
     "--tc-border-default",
-    "--tc-card-radius",
-    "--tc-card-shadow",
     "--tc-focus-outline",
     "--tc-focus-ring-offset",
     "--tc-font-size-lg",
@@ -408,7 +389,6 @@
     "--tc-space-4",
     "--tc-status-danger-fg",
     "--tc-status-success-fg",
-    "--tc-surface-on-tray",
     "--tc-surface-sunken",
     "--tc-text-muted",
     "--tc-text-primary",
@@ -838,9 +818,7 @@
     "progressive": false,
     "why": "Every rule is keyed on :where() so the page can override it.",
     "via": [
-     "itself",
      "internal/base",
-     "internal/chart/element",
      "tokens.css"
     ]
    },
@@ -990,7 +968,7 @@
   "windowed": false
  },
  "size": {
-  "min": 87198,
-  "gzip": 30264
+  "min": 84294,
+  "gzip": 29764
  }
 }

@@ -12,7 +12,7 @@ import { formatDate } from "./internal/util";
  * expected (with Undo).
  *   · the chart is drawn for sighted readers and summed up in a sentence; "Show as table" swaps in a real table
  *   · evidence rows are buttons (tc-evidence-open); every action is a plain button
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-cost-anomaly .days=${[{ date: …, spend: 410, expected: 400, low: 340, high: 470 }, …]} .causes=${[…]}></tc-cost-anomaly>
  */
@@ -299,25 +299,8 @@ export class TcCostAnomaly extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="coa"] {
-  position: relative;
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="coa"] {
+/* One quiet white card */
+[data-ui="coa"] {
   position: relative;
   display: block;
   box-sizing: border-box;
@@ -341,13 +324,12 @@ export class TcCostAnomaly extends TcElement {
 [data-ui="coa"] ul, [data-ui="coa"] h4, [data-ui="coa"] figure { margin: 0; padding: 0; list-style: none; }
 [data-ui="coa"] p { margin: 0; }
 .ui-coa__sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-coa__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-coa__status { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); padding: var(--tc-space-0-5) var(--tc-space-2); border-radius: var(--tc-radius-full); background: var(--tc-status-danger-bg); color: var(--tc-status-danger-fg); font-size: var(--tc-font-size-xs); font-weight: var(--tc-font-weight-medium); white-space: nowrap; }
 .ui-coa__status[data-status="expected"] { background: var(--tc-fill-subtle); color: var(--tc-text-secondary); }
 .ui-coa__dot { width: var(--tc-space-1-5); height: var(--tc-space-1-5); border-radius: var(--tc-radius-full); background: currentColor; }
 /* ----- Headline ----- */
 .ui-coa__head { display: grid; gap: var(--tc-space-0-5); padding: var(--tc-space-4) var(--tc-space-4) var(--tc-space-2); }
-:where([data-look="clean"], [data-look="clean"] *).ui-coa__head { padding-top: var(--tc-space-1); }
+.ui-coa__head { padding-top: var(--tc-space-1); }
 .ui-coa__headline { color: var(--tc-text-secondary); font-size: var(--tc-font-size-lg); line-height: var(--tc-line-height-snug); }
 .ui-coa__headline strong { color: var(--tc-text-primary); font-weight: var(--tc-font-weight-strong); font-variant-numeric: tabular-nums; }
 .ui-coa__subline { font-size: var(--tc-font-size-sm); color: var(--tc-text-secondary); font-variant-numeric: tabular-nums; }

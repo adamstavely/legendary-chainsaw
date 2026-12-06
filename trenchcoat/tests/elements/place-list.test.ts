@@ -1,6 +1,6 @@
 /*
  * <tc-place-list> in real browsers: types with icons, statuses in words, addresses, coordinates and periods, picking
- * a place, the listbox keyboard, controlled use, the React wrapper and axe in both looks and both themes.
+ * a place, the listbox keyboard, controlled use, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -24,37 +24,35 @@ const PLACES: PlaceRecord[] = [
 
 const opt = (el: Element, id: string) => el.querySelector<HTMLElement>(`[data-place="${id}"]`)!;
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
-const make = (look: "standard" | "clean" = "standard") => fixture<TcPlaceList>(html`<tc-place-list look=${look} description="A review." .places=${PLACES}></tc-place-list>`);
+const make = (look: "clean" = "clean") => fixture<TcPlaceList>(html`<tc-place-list look=${look} description="A review." .places=${PLACES}></tc-place-list>`);
 const month = (y: number, m: number) => new Intl.DateTimeFormat(undefined, { month: "short", year: "numeric" }).format(new Date(y, m - 1, 1));
 
 describe("tc-place-list", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: a listbox of places with type, status, address, coordinates and period`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("plc");
-      expect(el.dataset.look).toBe(look);
-      const box = el.querySelector('[role="listbox"]')!;
-      expect(document.getElementById(box.getAttribute("aria-labelledby")!)!.textContent).toBe("Places");
-      expect(box.querySelectorAll('[role="option"]')).toHaveLength(4);
-      const hq = opt(el, "hq");
-      expect(hq.querySelector(".ui-plc__name")!.textContent).toBe("Registered office");
-      expect(hq.querySelector(".ui-plc__type")!.textContent).toBe("Work");
-      expect(hq.querySelector(".ui-plc__status")!.textContent).toBe("Confirmed");
-      expect(hq.querySelector(".ui-plc__coords")!.textContent).toBe("Coordinates 55.9763, -3.1722");
-      expect(hq.querySelector(".ui-plc__span")!.textContent).toBe(`${month(2021, 6)} –`);
-      expect(opt(el, "wh").querySelector(".ui-plc__span")!.textContent).toBe("Deliveries 2025 –");
-      expect(opt(el, "old").querySelector(".ui-plc__name")!.textContent).toBe("Former");
-      expect(opt(el, "old").querySelector(".ui-plc__span")!.textContent).toBe(`${month(2017, 2)} – ${month(2020, 11)}`);
-      // An unknown type reads as its key, with the pin icon and no status
-      expect(opt(el, "x").querySelector(".ui-plc__name")!.textContent).toBe("Warehouse-b");
-      expect(opt(el, "x").querySelector(".ui-plc__status")).toBeNull();
-      expect(el.querySelector(".ui-plc__count")!.textContent).toBe("4 places");
-      expect(box.querySelectorAll('[tabindex="0"]')).toHaveLength(1);
-      el.coordinates = false;
-      await settle();
-      expect(el.querySelector(".ui-plc__coords")).toBeNull();
-    });
-  }
+  test(`a listbox of places with type, status, address, coordinates and period`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("plc");
+    expect(el.dataset.look).toBe("clean");
+    const box = el.querySelector('[role="listbox"]')!;
+    expect(document.getElementById(box.getAttribute("aria-labelledby")!)!.textContent).toBe("Places");
+    expect(box.querySelectorAll('[role="option"]')).toHaveLength(4);
+    const hq = opt(el, "hq");
+    expect(hq.querySelector(".ui-plc__name")!.textContent).toBe("Registered office");
+    expect(hq.querySelector(".ui-plc__type")!.textContent).toBe("Work");
+    expect(hq.querySelector(".ui-plc__status")!.textContent).toBe("Confirmed");
+    expect(hq.querySelector(".ui-plc__coords")!.textContent).toBe("Coordinates 55.9763, -3.1722");
+    expect(hq.querySelector(".ui-plc__span")!.textContent).toBe(`${month(2021, 6)} –`);
+    expect(opt(el, "wh").querySelector(".ui-plc__span")!.textContent).toBe("Deliveries 2025 –");
+    expect(opt(el, "old").querySelector(".ui-plc__name")!.textContent).toBe("Former");
+    expect(opt(el, "old").querySelector(".ui-plc__span")!.textContent).toBe(`${month(2017, 2)} – ${month(2020, 11)}`);
+    // An unknown type reads as its key, with the pin icon and no status
+    expect(opt(el, "x").querySelector(".ui-plc__name")!.textContent).toBe("Warehouse-b");
+    expect(opt(el, "x").querySelector(".ui-plc__status")).toBeNull();
+    expect(el.querySelector(".ui-plc__count")!.textContent).toBe("4 places");
+    expect(box.querySelectorAll('[tabindex="0"]')).toHaveLength(1);
+    el.coordinates = false;
+    await settle();
+    expect(el.querySelector(".ui-plc__coords")).toBeNull();
+  });
 
   test("picking: a click selects, again clears; tc-selected-change carries the place; cancelable", async () => {
     const el = await make();

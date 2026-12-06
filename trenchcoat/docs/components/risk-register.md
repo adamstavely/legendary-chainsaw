@@ -9,7 +9,7 @@
 A 5 × 5 likelihood × impact heat grid with counts and moves since the last review, beside a sortable register whose risks open with their mitigation and can be rescored
 
 - **Element:** `<tc-risk-register>`
-- **Size:** 12.0 KB gzip · 41.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.5 KB gzip · 39.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -56,12 +56,12 @@ rescore it.
 5. **Register** `.ui-rrg__table` – score, risk, owner, status and trend, sortable
 6. **Detail** `.ui-rrg__detail` – the mitigation and the likelihood and impact pickers
 
-## Looks
+## Appearance
 
-Standard sets the header and legend on a gray tray above a white card; Clean is one white card with the header as
-its first row. Bands use the theme's status and tone fills. A page can recolour them with `--tc-rrg-low`,
-`--tc-rrg-medium`, `--tc-rrg-high` and `--tc-rrg-critical`, and resize the cells with `--tc-rrg-cell` (44px). Narrow,
-the grid sits above the register; narrower still, the register's rows become cards.
+One white card with the header and legend as its first row. Bands use the theme's status and tone fills. A page can
+recolour them with `--tc-rrg-low`, `--tc-rrg-medium`, `--tc-rrg-high` and `--tc-rrg-critical`, and resize the cells
+with `--tc-rrg-cell` (44px). Narrow, the grid sits above the register; narrower still, the register's rows become
+cards.
 
 ## Usage
 
@@ -168,7 +168,6 @@ export class RiskRegisterExample {
 | `sortDir` | `sort-dir` | `RiskSortDir` | `"desc"` | Which way the register is sorted |
 | `labels` | – | `Partial<RiskLabels>` | `{}` | The words for the five likelihood and impact levels |
 | `readonly` | `readonly` | `boolean` | `false` | Read only: risks can be opened but not rescored |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -184,17 +183,17 @@ export class RiskRegisterExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-rrg-cell` | `38px` | clean, both |
-| `--tc-rrg-low` | `var(--tc-status-success-bg)` | clean |
-| `--tc-rrg-medium` | `var(--tc-tone-amber-bg)` | clean |
-| `--tc-rrg-high` | `var(--tc-status-warning-bg)` | clean |
-| `--tc-rrg-critical` | `var(--tc-status-danger-bg)` | clean |
+| Custom property | Value |
+| --- | --- |
+| `--tc-rrg-cell` | `38px` |
+| `--tc-rrg-low` | `var(--tc-status-success-bg)` |
+| `--tc-rrg-medium` | `var(--tc-tone-amber-bg)` |
+| `--tc-rrg-high` | `var(--tc-status-warning-bg)` |
+| `--tc-rrg-critical` | `var(--tc-status-danger-bg)` |
 
-#### Design tokens it reads (72)
+#### Design tokens it reads (68)
 
-`--tc-action-ghost-bg-hover`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-selected`, `--tc-fill-strong`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-h-lg`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-2xs`, `--tc-radius-full`, `--tc-radius-xs`, `--tc-seg-pad`, `--tc-seg-thumb-bg`, `--tc-seg-thumb-shadow`, `--tc-seg-track-bg`, `--tc-seg-track-radius`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-info-bg`, `--tc-status-info-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tone-amber-bg`, `--tc-tone-amber-fg`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-action-ghost-bg-hover`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-selected`, `--tc-fill-strong`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-h-lg`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-2xs`, `--tc-radius-full`, `--tc-radius-xs`, `--tc-seg-pad`, `--tc-seg-thumb-bg`, `--tc-seg-thumb-shadow`, `--tc-seg-track-bg`, `--tc-seg-track-radius`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-info-bg`, `--tc-status-info-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tone-amber-bg`, `--tc-tone-amber-fg`
 
 #### Functions
 
@@ -416,7 +415,7 @@ Follows the WAI-ARIA [Grid pattern](https://www.w3.org/WAI/ARIA/apg/patterns/gri
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

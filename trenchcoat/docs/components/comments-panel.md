@@ -9,7 +9,7 @@
 Comment feed with filters, runnable /edit commands, resolve and a composer
 
 - **Element:** `<tc-comments-panel>`
-- **Size:** 14.7 KB gzip · 55.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.4 KB gzip · 43.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -57,14 +57,12 @@ the composer at the bottom. Times read “4min ago” and stay current while the
 5. **Run edit** `.ui-cp__actions` – Run edit, or “Edit applied” with Undo
 6. **Composer** `.ui-cp__composer` – your avatar, the field and Send
 
-## Looks
+## Appearance
 
-Standard puts the heading and the composer on a gray tray with the feed on a white card between them; the filters are
-a segmented track with a raised thumb and Run edit looks like a secondary button. Clean is one white card with
-hairline shadows: the filters are separate buttons, the composer is the card's last row under a hairline, Run edit is
-the white button with a hairline shadow and a play glyph, and “Running…” shimmers. In both, Resolve shows on hover
-(always on touch screens) and a resolved comment is struck through. Avatars are 24 px in Standard and 20 px in Clean,
-where `/edit` is a small gray tag – the same as in `comment-thread`.
+One white card with hairline shadows: the filters are separate buttons, the composer is the card's last row under a
+hairline, Run edit is the white button with a hairline shadow and a play glyph, and “Running…” shimmers. Resolve shows
+on hover (always on touch screens) and a resolved comment is struck through. Avatars are 20 px, and `/edit` is a small
+gray tag – the same as in `comment-thread`.
 
 ## Usage
 
@@ -196,7 +194,6 @@ export class CommentsPanelExample {
 | `resolved` | – | `string[]` | `[]` | Ids of resolved comments |
 | `filter` | `filter` | `CommentsFilter` | `"all"` | The filter tab |
 | `closable` | `closable` | `boolean` | `false` | Shows a close button in the header, which fires tc-close |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -212,18 +209,16 @@ export class CommentsPanelExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-comments-panel-initials-bg` | `light-dark(#eef3ff, rgba(47, 107, 255, 0.16))` | standard |
-| `--tc-comments-panel-avatar-ring` | `light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.14))` | standard, clean |
-| `--tc-comment-initials-bg` | `var(--tc-comments-panel-initials-bg)` | standard |
-| `--tc-comment-avatar-ring` | `var(--tc-comments-panel-avatar-ring)` | standard, clean |
-| `--tc-comments-panel-shimmer` | `light-dark(rgba(255, 255, 255, 0.82), #ffffff)` | clean |
-| `--tc-comments-panel-max-height` | `360px` | not set – this fallback applies |
+| Custom property | Value |
+| --- | --- |
+| `--tc-comments-panel-shimmer` | `light-dark(rgba(255, 255, 255, 0.82), #ffffff)` |
+| `--tc-comments-panel-avatar-ring` | `light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.14))` |
+| `--tc-comment-avatar-ring` | `var(--tc-comments-panel-avatar-ring)` |
+| `--tc-comments-panel-max-height` | `360px` – not set; this fallback applies |
 
-#### Design tokens it reads (100)
+#### Design tokens it reads (83)
 
-`--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-selected`, `--tc-border-strong`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-md`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-quick`, `--tc-duration-reveal`, `--tc-duration-shimmer`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-radius`, `--tc-field-shadow-focus`, `--tc-fill-default`, `--tc-fill-strong`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-menu-bg`, `--tc-menu-item-font-size`, `--tc-menu-item-h`, `--tc-menu-item-hover`, `--tc-menu-item-px`, `--tc-menu-item-radius`, `--tc-menu-item-selected-fg`, `--tc-menu-padding`, `--tc-menu-radius`, `--tc-menu-shadow`, `--tc-radius-badge`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-seg-pad`, `--tc-seg-thumb-bg`, `--tc-seg-thumb-shadow`, `--tc-seg-track-bg`, `--tc-seg-track-radius`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-7`, `--tc-status-danger-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-surface-inverse`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-on-inverse`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tray-inset`, `--tc-tray-radius`, `--tc-z-dropdown`
+`--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-selected`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-md`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-quick`, `--tc-duration-reveal`, `--tc-duration-shimmer`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-radius`, `--tc-field-shadow-focus`, `--tc-fill-default`, `--tc-fill-strong`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-menu-bg`, `--tc-menu-item-font-size`, `--tc-menu-item-h`, `--tc-menu-item-hover`, `--tc-menu-item-px`, `--tc-menu-item-radius`, `--tc-menu-item-selected-fg`, `--tc-menu-padding`, `--tc-menu-radius`, `--tc-menu-shadow`, `--tc-radius-badge`, `--tc-radius-lg`, `--tc-radius-sm`, `--tc-seg-pad`, `--tc-seg-thumb-bg`, `--tc-seg-thumb-shadow`, `--tc-seg-track-bg`, `--tc-seg-track-radius`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-7`, `--tc-status-danger-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-z-dropdown`
 
 ## Frameworks
 
@@ -424,7 +419,7 @@ alerts: “The edit couldn't be applied.”, “The edit couldn't be undone.”,
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -451,7 +446,7 @@ alerts: “The edit couldn't be applied.”, “The edit couldn't be undone.”,
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit | Focus rings for keyboard users. |
 | :has() | 105 | 121 | 15.4 | 15.4 | itself | Layout and state that depend on what's inside a part (an icon present, a focused field). |
 | inset | 87 | 66 | 14.1 | 14.1 | itself | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, internal/comment, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | internal/controllers | – |
 | IntersectionObserver | 51 (Edge 15) | 55 | 12.1 | 12.2 | itself | – |
 
@@ -502,14 +497,14 @@ alerts: “The edit couldn't be applied.”, “The edit couldn't be undone.”,
 
 1,000 items of comments: 97 ms. It renders every item, so a first render passes 50 ms (a long task) at about 520 items – page or filter longer lists.
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (clean), 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 
 - At rest with the demo's data: **nothing** on screen, **nothing** scrolled away, **nothing** under reduced motion (measured).
 - Animation frames: `requestAnimationFrame`, `requestAnimationFrame, cancelled` (internal/controllers – SmoothHeightController).
 - Timers: `setInterval, cleared`, `setTimeout`.
-- 2 infinite CSS animations.
+- 1 infinite CSS animation.
 - Stops or pauses off screen, in a hidden tab and under reduced motion.
 - Observers: `IntersectionObserver`, `MutationObserver` (internal/base – TcElement), `MutationObserver` (internal/controllers – AriaForwardController), `MutationObserver` (internal/controllers – FocusRescueController), `ResizeObserver` (internal/controllers – SmoothHeightController).
 - Listens on the page: `document visibilitychange`, `window pointerdown`.

@@ -1,7 +1,7 @@
 /*
  * <tc-data-controls> in real browsers: the switches with what they mean and when they changed, the history note,
  * cancelable tc-value-change, Export my data and its status, Delete all chats behind a modal confirmation, Delete
- * account, renamed labels, the React wrapper and axe in both looks and both themes.
+ * account, renamed labels, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -19,33 +19,31 @@ afterEach(cleanup);
 const VALUE: DataControlsValue = { training: false, history: true, memory: true };
 const SEPT = new Date(2026, 8, 3).getTime();
 const sw = (el: Element, field: string) => el.querySelector<HTMLButtonElement>(`[data-field="${field}"] .ui-dcl__switch`)!;
-const make = (look: "standard" | "clean" = "standard") =>
+const make = (look: "clean" = "clean") =>
   fixture<TcDataControls>(
     html`<tc-data-controls look=${look} heading="Your data" chat-count="342" memory-href="/settings/memory" .value=${VALUE} .changed=${{ training: SEPT }} locale="en-GB"></tc-data-controls>`,
   );
 
 describe("tc-data-controls", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: three switches named by their setting, described by what they mean, with when they changed`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("dcl");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector(".tc-head__title")!.textContent).toBe("Your data");
-      const switches = [...el.querySelectorAll<HTMLButtonElement>(".ui-dcl__switch")];
-      expect(switches).toHaveLength(3);
-      for (const s of switches) expect(s.getAttribute("role")).toBe("switch");
-      const t = sw(el, "training");
-      expect(t.getAttribute("aria-checked")).toBe("false");
-      expect(document.getElementById(t.getAttribute("aria-labelledby")!)!.textContent).toBe("Improve the model with my chats");
-      expect(document.getElementById(t.getAttribute("aria-describedby")!)!.textContent).toBe("Your chats aren't used to train models.");
-      // ICU versions differ on "Sep" and "Sept"
-      expect(el.querySelector('[data-field="training"] .ui-dcl__when')!.textContent).toMatch(/^Changed 3 Sept? 2026$/);
-      expect(el.querySelector('[data-field="training"] time')!.getAttribute("datetime")).toBe(new Date(SEPT).toISOString());
-      expect(el.querySelector('[data-field="history"] .ui-dcl__when')!.textContent).toBe("Never changed");
-      expect(el.querySelector<HTMLAnchorElement>('[data-field="memory"] .ui-dcl__link')!.getAttribute("href")).toBe("/settings/memory");
-      expect(el.querySelector(".ui-dcl__note")).toBeNull();
-    });
-  }
+  test(`three switches named by their setting, described by what they mean, with when they changed`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("dcl");
+    expect(el.dataset.look).toBe("clean");
+    expect(el.querySelector(".tc-head__title")!.textContent).toBe("Your data");
+    const switches = [...el.querySelectorAll<HTMLButtonElement>(".ui-dcl__switch")];
+    expect(switches).toHaveLength(3);
+    for (const s of switches) expect(s.getAttribute("role")).toBe("switch");
+    const t = sw(el, "training");
+    expect(t.getAttribute("aria-checked")).toBe("false");
+    expect(document.getElementById(t.getAttribute("aria-labelledby")!)!.textContent).toBe("Improve the model with my chats");
+    expect(document.getElementById(t.getAttribute("aria-describedby")!)!.textContent).toBe("Your chats aren't used to train models.");
+    // ICU versions differ on "Sep" and "Sept"
+    expect(el.querySelector('[data-field="training"] .ui-dcl__when')!.textContent).toMatch(/^Changed 3 Sept? 2026$/);
+    expect(el.querySelector('[data-field="training"] time')!.getAttribute("datetime")).toBe(new Date(SEPT).toISOString());
+    expect(el.querySelector('[data-field="history"] .ui-dcl__when')!.textContent).toBe("Never changed");
+    expect(el.querySelector<HTMLAnchorElement>('[data-field="memory"] .ui-dcl__link')!.getAttribute("href")).toBe("/settings/memory");
+    expect(el.querySelector(".ui-dcl__note")).toBeNull();
+  });
 
   test("flipping a switch fires a cancelable tc-value-change with the whole value and the field; history off says chats are deleted after 30 days", async () => {
     const el = await make();

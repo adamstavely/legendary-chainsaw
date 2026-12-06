@@ -67,7 +67,6 @@ export class ReviewCenter {
   @Input() set shortcuts(v: TcReviewCenter["shortcuts"] | "" | "true" | "false") {
     this.#el.shortcuts = typeof v === "string" ? v !== "false" : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcReviewCenter["look"]) {
     this.#el.look = v;
   }

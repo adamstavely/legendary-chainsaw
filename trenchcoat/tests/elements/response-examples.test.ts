@@ -1,6 +1,6 @@
 /*
  * <tc-response-examples> in real browsers: a tab per status with its class in a mark and a word, the panel's
- * description, headers and body, media types, the keyboard, controlled status, the React wrapper and axe in both looks
+ * description, headers and body, media types, the keyboard, controlled status, the React wrapper and axe
  * and both themes.
  */
 import { html } from "lit";
@@ -33,7 +33,7 @@ const EXAMPLES: ResponseExample[] = [
   { status: 503, body: { error: "unavailable" } },
 ];
 
-const make = (look: "standard" | "clean" = "standard") =>
+const make = (look: "clean" = "clean") =>
   fixture<TcResponseExamples>(html`<tc-response-examples look=${look} heading="GET /records/{id}" .examples=${EXAMPLES}></tc-response-examples>`);
 const tabs = (el: Element) => [...el.querySelectorAll<HTMLElement>('[role="tab"]')];
 const code = (el: Element) => el.querySelector<TcCodeBlock>("tc-code-block");
@@ -49,32 +49,30 @@ describe("tc-response-examples", () => {
     expect(responseBodyText({ mediaType: "application/json", body: [1] })).toBe("[\n  1\n]");
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: a tab per status with its class in words; the first shows`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("rex");
-      expect(el.dataset.look).toBe(look);
-      const t = tabs(el);
-      expect(t.map((x) => x.textContent!.replace(/\s+/g, " ").trim())).toEqual([
-        "200 OK , Success",
-        "304 Not modified , Redirect",
-        "404 Not found , Client error",
-        "429 Rate limited , Client error",
-        "503 Service unavailable , Server error",
-      ]);
-      expect(t.map((x) => x.dataset.class)).toEqual(["success", "redirect", "client", "client", "server"]);
-      expect(t.filter((x) => x.tabIndex === 0)).toHaveLength(1);
-      expect(t[0].getAttribute("aria-selected")).toBe("true");
-      const panel = el.querySelector<HTMLElement>('[role="tabpanel"]')!;
-      expect(panel.id).toBe(t[0].getAttribute("aria-controls"));
-      expect(panel.getAttribute("aria-labelledby")).toBe(t[0].id);
-      expect(el.querySelector('[role="tablist"]')!.getAttribute("aria-labelledby")).toBe(el.querySelector(".tc-head__title")!.id);
-      expect(panel.querySelector(".ui-rex__desc")!.textContent).toBe("The record.");
-      expect(code(el)!.code).toBe('{\n  "id": "REC-1",\n  "tags": [\n    "a"\n  ]\n}');
-      expect(code(el)!.language).toBe("json");
-      expect(code(el)!.bare).toBe(true);
-    });
-  }
+  test(`a tab per status with its class in words; the first shows`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("rex");
+    expect(el.dataset.look).toBe("clean");
+    const t = tabs(el);
+    expect(t.map((x) => x.textContent!.replace(/\s+/g, " ").trim())).toEqual([
+      "200 OK , Success",
+      "304 Not modified , Redirect",
+      "404 Not found , Client error",
+      "429 Rate limited , Client error",
+      "503 Service unavailable , Server error",
+    ]);
+    expect(t.map((x) => x.dataset.class)).toEqual(["success", "redirect", "client", "client", "server"]);
+    expect(t.filter((x) => x.tabIndex === 0)).toHaveLength(1);
+    expect(t[0].getAttribute("aria-selected")).toBe("true");
+    const panel = el.querySelector<HTMLElement>('[role="tabpanel"]')!;
+    expect(panel.id).toBe(t[0].getAttribute("aria-controls"));
+    expect(panel.getAttribute("aria-labelledby")).toBe(t[0].id);
+    expect(el.querySelector('[role="tablist"]')!.getAttribute("aria-labelledby")).toBe(el.querySelector(".tc-head__title")!.id);
+    expect(panel.querySelector(".ui-rex__desc")!.textContent).toBe("The record.");
+    expect(code(el)!.code).toBe('{\n  "id": "REC-1",\n  "tags": [\n    "a"\n  ]\n}');
+    expect(code(el)!.language).toBe("json");
+    expect(code(el)!.bare).toBe(true);
+  });
 
   test("headers fold behind a disclosure", async () => {
     const el = await make();
@@ -205,7 +203,7 @@ describe("tc-response-examples", () => {
     test(`axe (${theme}): no violations in either look`, async () => {
       const wrap = document.body.appendChild(document.createElement("div"));
       wrap.style.cssText = `color-scheme: ${theme}`;
-      wrap.innerHTML = `<tc-response-examples look="standard" headers-open></tc-response-examples><tc-response-examples look="clean" status="429" headers-open></tc-response-examples>`;
+      wrap.innerHTML = `<tc-response-examples look="clean" headers-open></tc-response-examples><tc-response-examples look="clean" status="429" headers-open></tc-response-examples>`;
       wrap.querySelectorAll<TcResponseExamples>("tc-response-examples").forEach((el) => (el.examples = EXAMPLES));
       await settle(wrap);
       await finish(wrap);

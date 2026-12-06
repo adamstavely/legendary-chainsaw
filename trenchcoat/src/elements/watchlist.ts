@@ -15,7 +15,7 @@ import { safeMediaUrl } from "./internal/safe-media";
  * risk, each with its count.
  *   · the rows are one tab stop: ↑ / ↓ move between them, Home / End to the ends; Enter or a click fires tc-open
  *   · rows are sorted by risk, then name (`sort`); `limit` shows only the first few
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-watchlist .items=${[{ id: "acc-1", name: "Northwind Traders", ref: "ACC-4471", group: "Case 22-1187", risk: "critical" }]}></tc-watchlist>
  */
@@ -198,24 +198,8 @@ export class TcWatchlist extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="wls"] {
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="wls"] {
+/* One quiet white card */
+[data-ui="wls"] {
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -239,21 +223,20 @@ export class TcWatchlist extends TcElement {
 :where([data-ui="wls"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 [data-ui="wls"] button:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-wls__sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-wls__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 /* ----- The header: the count beside the title, View all at the right ----- */
 .ui-wls__count { display: inline-flex; align-items: center; height: var(--tc-pill-h); margin-left: var(--tc-space-2); padding: 0 var(--tc-pill-px); border-radius: var(--tc-pill-radius); background: var(--tc-fill-default); font-size: var(--tc-pill-font-size); font-weight: var(--tc-pill-font-weight); line-height: var(--tc-line-height-tight); color: var(--tc-text-secondary); font-variant-numeric: tabular-nums; vertical-align: middle; }
 .ui-wls__all { flex: none; height: var(--tc-control-h-sm); padding: 0 var(--tc-space-2) !important; border-radius: var(--tc-control-radius-sm); font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-medium); color: var(--tc-accent-text); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-wls__all:hover { background: var(--tc-action-ghost-bg-hover); }
 /* ----- The filters ----- */
 .ui-wls__filters { display: flex; flex-wrap: wrap; gap: var(--tc-space-1-5); padding: var(--tc-space-3) var(--tc-space-3) 0; }
-:where([data-look="clean"], [data-look="clean"] *).ui-wls__filters { padding-top: 0; }
+.ui-wls__filters { padding-top: 0; }
 .ui-wls__filter { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); height: var(--tc-control-h-sm); padding: 0 var(--tc-space-2-5) !important; border-radius: var(--tc-radius-full); background: var(--tc-fill-subtle) !important; box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); font-size: var(--tc-font-size-sm); color: var(--tc-text-secondary); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-wls__filter:hover { background: var(--tc-fill-default) !important; }
 .ui-wls__filter[aria-pressed="true"] { background: var(--tc-fill-selected) !important; box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-selected); color: var(--tc-text-primary); }
 .ui-wls__filter-count { color: var(--tc-text-muted); font-variant-numeric: tabular-nums; }
 /* ----- The rows ----- */
 .ui-wls__list { padding: var(--tc-space-1-5) !important; }
-:where([data-look="clean"], [data-look="clean"] *).ui-wls__list { padding-top: var(--tc-space-1) !important; }
+.ui-wls__list { padding-top: var(--tc-space-1) !important; }
 .ui-wls__item + .ui-wls__item { border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-wls__row { display: flex; align-items: center; gap: var(--tc-space-3); width: 100%; min-height: 52px; padding: var(--tc-space-2) var(--tc-space-2-5) !important; border-radius: var(--tc-radius-md); text-align: left; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-wls__row:hover { background: var(--tc-fill-subtle); }

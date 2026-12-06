@@ -84,14 +84,6 @@
      "default": "undefined",
      "description": "The language for numbers, e.g. \"en-GB\"; by default the browser's",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -123,7 +115,6 @@
     "--tc-line-height-snug",
     "--tc-line-height-tight",
     "--tc-radius-lg",
-    "--tc-shadow-control",
     "--tc-shadow-overlay",
     "--tc-shadow-raised-hover",
     "--tc-space-1",
@@ -390,7 +381,7 @@
   "windowed": false
  },
  "size": {
-  "min": 21804,
-  "gzip": 7390
+  "min": 20147,
+  "gzip": 6972
  }
 }

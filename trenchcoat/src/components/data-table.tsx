@@ -25,12 +25,12 @@ import { useSmoothHeight } from "../internal/use-smooth-height";
  * Select a cell or a range, edit in place, copy and paste with Excel or Sheets, undo, sort, and check rows.
  * The styles are injected below, so no extra files are needed.
  *
- * Two looks, picked with the `look` prop (Standard by default). Clean has no tray – one white card with hairline shadows; title, table and
- * actions all sit inside it, with quiet gray type, hairline row dividers, tinted tags (also in the tag picker)
- * and a soft blue fill for selections. Its icons are 16px with thin 1.1px lines.
+ * One white card with hairline shadows; title, table and actions all sit inside it, with quiet gray type, hairline
+ * row dividers, tinted tags (also in the tag picker) and a soft blue fill for selections. Its icons are 16px with
+ * thin 1.1px lines.
  */
+/** @deprecated Trenchcoat has one design; the look is ignored */
 export type Look = "standard" | "clean";
-const DEFAULT_LOOK: Look = "standard";
 const ROOT_CLASS = "ui-dt";
 
 export type DataColumn = {
@@ -60,7 +60,7 @@ export type TagTone = "blue" | "violet" | "pink" | "green" | "amber" | "gray";
 export type DataSort = { key: string; dir: "asc" | "desc" } | null;
 
 type OwnProps = {
-  /** Visual style: "standard" (the default) or "clean" */
+  /** @deprecated Ignored: Trenchcoat has one design */
   look?: Look;
   title: string;
   /** Icon in front of the title */
@@ -163,10 +163,10 @@ function useRowHistory(rows: DataRow[], setRows: (next: (prev: DataRow[]) => Dat
  * The rows to render: all of them up to VIRTUAL_FROM, beyond that the ones near the viewport (the page scrolls the
  * table, so the window follows any scroll, read once a frame) plus the active row's neighbourhood
  */
-function useRowWindow(count: number, gridRef: { current: HTMLElement | null }, look: Look) {
+function useRowWindow(count: number, gridRef: { current: HTMLElement | null }) {
   const virtual = count > VIRTUAL_FROM;
   const [win, setWin] = useState({ start: 0, end: 3 * OVERSCAN });
-  const rowH = useRef(look === "clean" ? 40 : 44);
+  const rowH = useRef(40);
   const place = (first: number, last: number) => {
     const start = Math.max(0, Math.floor(first / OVERSCAN) * OVERSCAN - OVERSCAN);
     const end = Math.min(count, Math.ceil(last / OVERSCAN) * OVERSCAN + OVERSCAN);
@@ -217,7 +217,6 @@ type RowProps = {
   row: DataRow;
   r: number;
   columns: DataColumn[];
-  look: Look;
   titleKey: string;
   checked: boolean;
   /** Column of the active cell in this row, or -1 */
@@ -247,11 +246,11 @@ type RowApi = {
 /** The id of a cell, for the grid's aria-activedescendant */
 const cellId = (base: string, r: number, c: number) => `${base}-${r}-${c}`;
 
-const TableRow = memo(function TableRow({ row, r, columns, look, titleKey, checked, activeC, c1, c2, editC, editValue, editOptions, editableCols, tones, idBase, api }: RowProps) {
+const TableRow = memo(function TableRow({ row, r, columns, titleKey, checked, activeC, c1, c2, editC, editValue, editOptions, editableCols, tones, idBase, api }: RowProps) {
   return (
     <tr role="row" aria-rowindex={r + 2} data-selected={checked || undefined}>
       <td className="ui-dt__select" role="gridcell">
-        <Checkbox look={look} checked={checked} label={`Select ${text(row[titleKey]) || "row"}`} onChange={() => api.toggle(row.id)} />
+        <Checkbox checked={checked} label={`Select ${text(row[titleKey]) || "row"}`} onChange={() => api.toggle(row.id)} />
       </td>
       {columns.map((col, c) => {
         const isActive = activeC === c;
@@ -275,7 +274,6 @@ const TableRow = memo(function TableRow({ row, r, columns, look, titleKey, check
           >
             {isEditing ? (
               <Editor
-                look={look}
                 column={col}
                 value={editValue ?? ""}
                 options={editOptions}
@@ -293,7 +291,7 @@ const TableRow = memo(function TableRow({ row, r, columns, look, titleKey, check
   );
 });
 
-function TableToolbar({ title, icon, editable, look, mod, canUndo, canRedo, onUndo, onRedo }: { title: string; icon?: ReactNode; editable: boolean; look: Look; mod: string; canUndo: boolean; canRedo: boolean; onUndo: () => void; onRedo: () => void }) {
+function TableToolbar({ title, icon, editable, mod, canUndo, canRedo, onUndo, onRedo }: { title: string; icon?: ReactNode; editable: boolean; mod: string; canUndo: boolean; canRedo: boolean; onUndo: () => void; onRedo: () => void }) {
   return (
     <header className="ui-dt__head">
       {icon && <span className="ui-dt__title-icon">{icon}</span>}
@@ -301,10 +299,10 @@ function TableToolbar({ title, icon, editable, look, mod, canUndo, canRedo, onUn
       {editable && (
         <div className="ui-dt__tools">
           <button type="button" className="ui-dt__tool" aria-label={`Undo (${mod} Z)`} title={`Undo · ${mod} Z`} disabled={!canUndo} onClick={onUndo}>
-            <UndoIcon look={look} />
+            <UndoIcon />
           </button>
           <button type="button" className="ui-dt__tool" aria-label={`Redo (${mod} Shift Z)`} title={`Redo · ${mod} ⇧ Z`} disabled={!canRedo} onClick={onRedo}>
-            <RedoIcon look={look} />
+            <RedoIcon />
           </button>
         </div>
       )}
@@ -312,9 +310,9 @@ function TableToolbar({ title, icon, editable, look, mod, canUndo, canRedo, onUn
   );
 }
 
-type FooterProps = { look: Look; editable: boolean; checkedCount: number; summary: string | null; announce: string; onDelete: () => void; onClear: () => void; onAdd: () => void };
+type FooterProps = { editable: boolean; checkedCount: number; summary: string | null; announce: string; onDelete: () => void; onClear: () => void; onAdd: () => void };
 
-function TableFooter({ look, editable, checkedCount, summary, announce, onDelete, onClear, onAdd }: FooterProps) {
+function TableFooter({ editable, checkedCount, summary, announce, onDelete, onClear, onAdd }: FooterProps) {
   return (
     <footer className="ui-dt__foot">
       {/* Mounted from the start, so changes are announced: the checked count and multi-cell range sums only */}
@@ -326,7 +324,7 @@ function TableFooter({ look, editable, checkedCount, summary, announce, onDelete
           <span>{checkedCount} selected</span>
           {editable && (
             <button type="button" className="ui-dt__add ui-dt__add--danger" onClick={onDelete}>
-              <TrashIcon look={look} />
+              <TrashIcon />
               Delete
             </button>
           )}
@@ -336,7 +334,7 @@ function TableFooter({ look, editable, checkedCount, summary, announce, onDelete
         </div>
       ) : editable ? (
         <button type="button" className="ui-dt__add" onClick={onAdd}>
-          <PlusIcon look={look} />
+          <PlusIcon />
           Add row
         </button>
       ) : (
@@ -515,14 +513,14 @@ function clipboard({ editing, range, active, view, columns, writeBlock }: { edit
   return { onCopy, onCut, onPaste };
 }
 
-type HeadProps = { look: Look; columns: DataColumn[]; sort: DataSort; range: Range | null; all: boolean; some: boolean; onToggleAll: () => void; onSort: (key: string) => void };
+type HeadProps = { columns: DataColumn[]; sort: DataSort; range: Range | null; all: boolean; some: boolean; onToggleAll: () => void; onSort: (key: string) => void };
 
-function TableHead({ look, columns, sort, range, all, some, onToggleAll, onSort }: HeadProps) {
+function TableHead({ columns, sort, range, all, some, onToggleAll, onSort }: HeadProps) {
   return (
     <thead>
       <tr role="row" aria-rowindex={1}>
         <th className="ui-dt__select" role="columnheader">
-          <Checkbox look={look} checked={all} mixed={some} label="Select all rows" onChange={onToggleAll} />
+          <Checkbox checked={all} mixed={some} label="Select all rows" onChange={onToggleAll} />
         </th>
         {columns.map((col, c) => {
           const dir = sort?.key === col.key ? sort.dir : null;
@@ -538,7 +536,7 @@ function TableHead({ look, columns, sort, range, all, some, onToggleAll, onSort 
                 {col.icon && <span className="ui-dt__col-icon">{col.icon}</span>}
                 <span className="ui-dt__th-label">{col.label}</span>
                 <span className="ui-dt__sort" data-dir={dir ?? undefined} aria-hidden="true">
-                  <SortIcon look={look} />
+                  <SortIcon />
                 </span>
               </button>
             </th>
@@ -550,7 +548,7 @@ function TableHead({ look, columns, sort, range, all, some, onToggleAll, onSort 
 }
 
 export function DataTable({
-  look,
+  look: _look,
   title,
   icon,
   columns,
@@ -588,7 +586,6 @@ export function DataTable({
   // Delete / Clear remove the bulk bar, Undo / Redo disable themselves: focus goes to the grid, never to <body>
   useFocusRescue(rootRef, { fallback: () => gridRef.current });
   const added = useRef(0);
-  const resolvedLook = look ?? DEFAULT_LOOK;
 
   // Rows as shown: sorted copy of the data, positions refer to this order
   const view = useMemo(() => {
@@ -604,7 +601,7 @@ export function DataTable({
       return text(x).localeCompare(text(y), undefined, { numeric: true }) * dir;
     });
   }, [rows, sort, columns]);
-  const rowWindow = useRowWindow(view.length, gridRef, resolvedLook);
+  const rowWindow = useRowWindow(view.length, gridRef);
 
   const editableCols = useMemo(() => columns.map((col) => editable && col.editable !== false), [columns, editable]);
   const canEdit = (c: number) => !!editableCols[c];
@@ -780,11 +777,11 @@ export function DataTable({
       <style href="ui-data-table" precedence="default">
         {css}
       </style>
-      <section aria-label={title} {...rest} ref={setRoot} className={[ROOT_CLASS, className].filter(Boolean).join(" ")} data-look={resolvedLook}>
-        <TableToolbar title={title} icon={icon} editable={editable} look={resolvedLook} mod={mod} canUndo={!!historySize.past} canRedo={!!historySize.future} onUndo={undo} onRedo={redo} />
+      <section aria-label={title} {...rest} ref={setRoot} className={[ROOT_CLASS, className].filter(Boolean).join(" ")} data-look="clean">
+        <TableToolbar title={title} icon={icon} editable={editable} mod={mod} canUndo={!!historySize.past} canRedo={!!historySize.future} onUndo={undo} onRedo={redo} />
 
-        {/* Standard: a white card on the tray · Clean: the body of the one card */}
-        <div className={resolvedLook === "clean" ? "ui-dt__body" : "ui-dt__card"}>
+        {/* The body of the one card */}
+        <div className="ui-dt__body">
           <div className="ui-dt__morph" ref={morphRef}>
             <div
               ref={gridRef}
@@ -803,13 +800,12 @@ export function DataTable({
             >
               <table className="ui-dt__table" role="presentation">
                 <colgroup>
-                  <col style={{ width: resolvedLook === "clean" ? 40 : 44 }} />
+                  <col style={{ width: 40 }} />
                   {columns.map((c) => (
                     <col key={c.key} style={c.width ? { width: c.width } : undefined} />
                   ))}
                 </colgroup>
                 <TableHead
-                  look={resolvedLook}
                   columns={columns}
                   sort={sort}
                   range={range}
@@ -831,7 +827,6 @@ export function DataTable({
                         row={row}
                         r={r}
                         columns={columns}
-                        look={resolvedLook}
                         titleKey={titleKey}
                         checked={checked.has(row.id)}
                         activeC={active?.r === r ? active.c : -1}
@@ -856,7 +851,6 @@ export function DataTable({
         </div>
 
         <TableFooter
-          look={resolvedLook}
           editable={editable}
           checkedCount={checkedCount}
           summary={summary}
@@ -909,7 +903,6 @@ function Value({ column, row, tone }: { column: DataColumn; row: DataRow; tone: 
 
 /** In-place editor: a text field, or a list of choices for tag columns */
 function Editor({
-  look,
   column,
   value,
   options,
@@ -917,7 +910,6 @@ function Editor({
   onChange,
   onDone,
 }: {
-  look: Look;
   column: DataColumn;
   value: string;
   options?: string[];
@@ -934,7 +926,7 @@ function Editor({
     el.setSelectionRange(end, end);
   }, []);
 
-  if (options) return <TagPicker look={look} label={column.label} value={value} options={options} tones={tones} onChange={onChange} onDone={onDone} />;
+  if (options) return <TagPicker label={column.label} value={value} options={options} tones={tones} onChange={onChange} onDone={onDone} />;
 
   return (
     <input
@@ -964,11 +956,10 @@ function Editor({
 
 /**
  * Tag choices for a cell. Drawn in a fixed layer lined up with the cell, so neither the scrolling table nor the
- * rounded card can cut it off – it may overlap the gray footer (Clean: the last row of the card) or anything below. Opens upwards when there's
- * no room below, follows the cell on scroll and resize.
+ * rounded card can cut it off – it may overlap the footer (the last row of the card) or anything below. Opens upwards when there's no
+ * room below, follows the cell on scroll and resize.
  */
 function TagPicker({
-  look,
   label,
   value,
   options,
@@ -976,7 +967,6 @@ function TagPicker({
   onChange,
   onDone,
 }: {
-  look: Look;
   label: string;
   value: string;
   options: string[];
@@ -988,7 +978,6 @@ function TagPicker({
   const menuRef = useRef<HTMLDivElement>(null);
   const originRef = useRef<HTMLSpanElement>(null);
   const [pos, setPos] = useState<{ left: number; top: number; width: number } | null>(null);
-  const clean = look === "clean";
 
   useLayoutEffect(() => {
     const place = () => {
@@ -1000,7 +989,6 @@ function TagPicker({
       const below = window.innerHeight - box.top - 4;
       const top = below >= height + 8 ? box.top + 4 : Math.max(8, box.bottom - 4 - height);
       // A transformed or filtered ancestor moves where "fixed" starts – measure that origin and subtract it
-      // (Clean only; Standard renders no origin marker and measures from the viewport)
       const origin = originRef.current?.getBoundingClientRect() ?? { left: 0, top: 0 };
       setPos({ left: box.left + 6 - origin.left, top: top - origin.top, width: Math.max(box.width - 12, 160) });
     };
@@ -1024,7 +1012,7 @@ function TagPicker({
 
   return (
     <span ref={anchorRef} className="ui-dt__picker-anchor">
-      {clean && <span ref={originRef} className="ui-dt__picker-origin" aria-hidden="true" />}
+      <span ref={originRef} className="ui-dt__picker-origin" aria-hidden="true" />
       <div
         ref={menuRef}
         className="ui-dt__picker"
@@ -1062,13 +1050,9 @@ function TagPicker({
             }}
           >
             {/* The chosen one carries a check, not only a color */}
-            {clean ? (
-              <span className="ui-dt__tag" data-tone={tones[o] ?? "blue"}>
-                {o}
-              </span>
-            ) : (
-              <span className="ui-dt__option-label">{o}</span>
-            )}
+            <span className="ui-dt__tag" data-tone={tones[o] ?? "blue"}>
+              {o}
+            </span>
             <svg viewBox="0 0 16 16" className="ui-dt__option-check" aria-hidden="true">
               <path d="m4 8.25 2.6 2.6L12 5.25" />
             </svg>
@@ -1080,13 +1064,11 @@ function TagPicker({
 }
 
 function Checkbox({
-  look,
   checked,
   mixed,
   label,
   onChange,
 }: {
-  look: Look;
   checked: boolean;
   mixed?: boolean;
   label: string;
@@ -1103,22 +1085,14 @@ function Checkbox({
       onClick={onChange}
     >
       <svg viewBox="0 0 16 16" aria-hidden="true">
-        {look === "clean" ? (
-          mixed ? <path d="M5 8h6" /> : <path d="m4.5 8.25 2.25 2.25L11.5 5.75" />
-        ) : mixed ? (
-          <path d="M4.5 8h7" />
-        ) : (
-          <path d="m4.25 8.25 2.5 2.5 5-5.5" />
-        )}
+        {mixed ? <path d="M5 8h6" /> : <path d="m4.5 8.25 2.25 2.25L11.5 5.75" />}
       </svg>
     </button>
   );
 }
 
 /* ---------- Icons ---------- */
-// Standard: 11–15px with 1.3–1.5px lines · Clean: 16px (column icons 14px, sort 12px), thin 1.1px lines with round caps
-
-type IconProps = { look: Look };
+// 16px (column icons 14px, sort 12px), thin 1.1px lines with round caps
 
 const line = (d: string, size = 16) => (
   <svg viewBox="0 0 16 16" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -1126,85 +1100,29 @@ const line = (d: string, size = 16) => (
   </svg>
 );
 
-const PlusIcon = ({ look }: IconProps) =>
-  look === "clean" ? (
-    line("M8 3.5v9M3.5 8h9")
-  ) : (
-    <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
-      <path d="M8 3v10M3 8h10" />
-    </svg>
-  );
-const TrashIcon = ({ look }: IconProps) =>
-  look === "clean" ? (
-    line("M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5")
-  ) : (
-    <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5" />
-    </svg>
-  );
-const UndoIcon = ({ look }: IconProps) =>
-  look === "clean" ? (
-    line("M5.5 3.5 2.5 6.5l3 3M2.5 6.5h7a3.5 3.5 0 0 1 0 7H7")
-  ) : (
-    <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M5.5 3.5 2.5 6.5l3 3M2.5 6.5h7a4 4 0 0 1 0 8H7" />
-    </svg>
-  );
-const RedoIcon = ({ look }: IconProps) =>
-  look === "clean" ? (
-    line("m10.5 3.5 3 3-3 3M13.5 6.5h-7a3.5 3.5 0 0 0 0 7H9")
-  ) : (
-    <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="m10.5 3.5 3 3-3 3M13.5 6.5h-7a4 4 0 0 0 0 8H9" />
-    </svg>
-  );
-const SortIcon = ({ look }: IconProps) =>
-  look === "clean" ? (
-    line("M8 3.5v9M5 9.5l3 3 3-3", 12)
-  ) : (
-    <svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M6 2.5v7M3.5 7l2.5 2.5L8.5 7" />
-    </svg>
-  );
+const PlusIcon = () => line("M8 3.5v9M3.5 8h9");
+const TrashIcon = () => line("M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5");
+const UndoIcon = () => line("M5.5 3.5 2.5 6.5l3 3M2.5 6.5h7a3.5 3.5 0 0 1 0 7H7");
+const RedoIcon = () => line("m10.5 3.5 3 3-3 3M13.5 6.5h-7a3.5 3.5 0 0 0 0 7H9");
+const SortIcon = () => line("M8 3.5v9M5 9.5l3 3 3-3", 12);
 
-const col = (look: Look, d: string) =>
-  look === "clean" ? (
-    line(d, 14)
-  ) : (
-    <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d={d} />
-    </svg>
-  );
-/** Column icons for your column definitions. `look` defaults to the file's look */
-type ColumnIconProps = { look?: Look };
-export const TextColumnIcon = ({ look = DEFAULT_LOOK }: ColumnIconProps) => col(look, "M3 4h10M3 7h10M3 10h10M3 13h6");
-export const TagColumnIcon = ({ look = DEFAULT_LOOK }: ColumnIconProps) => col(look, "M3 3h4v4H3zM9 3h4v4H9zM3 9h4v4H3zM9 9h4v4H9z");
-export const LinkColumnIcon = ({ look = DEFAULT_LOOK }: ColumnIconProps) => col(look, "M6.5 9.5l3-3M7.25 4.75l1-1a2.5 2.5 0 0 1 3.5 3.5l-1 1M8.75 11.25l-1 1a2.5 2.5 0 0 1-3.5-3.5l1-1");
-export const NumberColumnIcon = ({ look = DEFAULT_LOOK }: ColumnIconProps) => col(look, "M6 2.5 4.5 13.5M11.5 2.5 10 13.5M2.5 6h11M2 10.5h11");
-export const DateColumnIcon = ({ look = DEFAULT_LOOK }: ColumnIconProps) => col(look, "M3 4.5h10v9H3zM3 7.5h10M6 2.5v3M10 2.5v3");
+const col = (d: string) => line(d, 14);
+/** Column icons for your column definitions */
+type ColumnIconProps = {
+  /** @deprecated Ignored: Trenchcoat has one design */
+  look?: Look;
+};
+export const TextColumnIcon = (_props: ColumnIconProps) => col("M3 4h10M3 7h10M3 10h10M3 13h6");
+export const TagColumnIcon = (_props: ColumnIconProps) => col("M3 3h4v4H3zM9 3h4v4H9zM3 9h4v4H3zM9 9h4v4H9z");
+export const LinkColumnIcon = (_props: ColumnIconProps) => col("M6.5 9.5l3-3M7.25 4.75l1-1a2.5 2.5 0 0 1 3.5 3.5l-1 1M8.75 11.25l-1 1a2.5 2.5 0 0 1-3.5-3.5l1-1");
+export const NumberColumnIcon = (_props: ColumnIconProps) => col("M6 2.5 4.5 13.5M11.5 2.5 10 13.5M2.5 6h11M2 10.5h11");
+export const DateColumnIcon = (_props: ColumnIconProps) => col("M3 4.5h10v9H3zM3 7.5h10M6 2.5v3M10 2.5v3");
 
 /* ---------- Styles ---------- */
 
 const css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *).ui-dt {
-  /* The header of the column holding the active cell: a barely-there blue */
-  --tc-data-table-header-bg-active: light-dark(#fafbff, rgba(47, 107, 255, 0.08));
-  /* The active cell's frame while the table doesn't have focus */
-  --tc-data-table-cell-border-inactive: light-dark(#a9c1ff, rgba(107, 149, 255, 0.55));
-  box-sizing: border-box;
-  width: 100%;
-  min-width: 0;
-  /* Like the Chat Composer: a gray tray with the title, the white table card sits on top of it */
-  background: var(--tc-surface-sunken);
-  /* The gray tray frames the white card on every side – the tray recipe */
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  color: var(--tc-text-primary);
-  -webkit-font-smoothing: antialiased;
-}
 /* Colors and motion as variables – override them on .ui-dt */
-:where([data-look="clean"], [data-look="clean"] *).ui-dt {
+.ui-dt {
   /* The active cell's frame while the table doesn't have focus */
   --tc-data-table-cell-border-inactive: light-dark(rgba(0, 96, 226, 0.35), rgba(77, 141, 255, 0.5));
   /* Strokes are shadows: a 0.5px hairline plus a soft lift */
@@ -1224,35 +1142,19 @@ const css = /* css */ `
   -webkit-font-smoothing: antialiased;
 }
 .ui-dt *, .ui-dt *::before, .ui-dt *::after { box-sizing: border-box; }
-:where([data-look="standard"], [data-look="standard"] *).ui-dt button { margin: 0; font: inherit; color: inherit; cursor: pointer; }
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__head {
-  display: flex;
-  align-items: center;
-  gap: var(--tc-space-2-5);
-  padding: var(--tc-space-2) var(--tc-space-2-5) var(--tc-space-2) var(--tc-space-4-5);
-  min-height: 46px;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__title {
-  margin: 0;
-  font-size: var(--tc-font-size-lg-plus);
-  font-weight: var(--tc-font-weight-medium);
-  line-height: var(--tc-line-height-relaxed);
-  letter-spacing: -0.01em;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__title-icon { display: grid; }
-:where(.ui-dt[data-look="clean"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
-:where(.ui-dt[data-look="clean"]) svg { display: block; flex: none; }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt button:focus-visible,
-:where([data-look="clean"], [data-look="clean"] *).ui-dt a:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
+:where(.ui-dt) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+:where(.ui-dt) svg { display: block; flex: none; }
+.ui-dt button:focus-visible,
+.ui-dt a:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 /* Title row: icon, name, undo and redo */
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__head {
+.ui-dt__head {
   display: flex;
   align-items: center;
   gap: var(--tc-space-2);
   min-height: 52px;
   padding: var(--tc-space-3) var(--tc-space-3) var(--tc-space-3) var(--tc-space-4);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__title {
+.ui-dt__title {
   margin: 0;
   overflow: hidden;
   font-size: var(--tc-font-size-lg-plus);
@@ -1262,36 +1164,14 @@ const css = /* css */ `
   text-overflow: ellipsis;
   color: var(--tc-text-strong);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__title-icon { display: grid; flex: none; }
+.ui-dt__title-icon { display: grid; flex: none; }
 .ui-dt__title-icon svg { width: 18px; height: 18px; }
 .ui-dt__tools {
   display: flex;
   gap: var(--tc-space-0-5);
   margin-left: auto;
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__tool {
-  display: grid;
-  place-items: center;
-  width: var(--tc-control-h-sm);
-  height: var(--tc-control-h-sm);
-  padding: 0;
-  border: 0;
-  border-radius: var(--tc-control-radius-sm);
-  background: transparent;
-  color: var(--tc-action-ghost-fg) !important;
-  transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), opacity var(--tc-duration-fast) var(--tc-ease-standard);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__tool:hover:not(:disabled) { background: var(--tc-action-ghost-bg-hover); }
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__tool:disabled { opacity: 0.35; cursor: default; }
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__tool:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__card {
-  overflow: hidden;
-  background: var(--tc-surface-raised);
-  border: var(--tc-hairline) solid var(--tc-border-default);
-  border-radius: var(--tc-card-radius);
-  box-shadow: var(--tc-shadow-control);
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__tool {
+.ui-dt__tool {
   display: grid;
   place-items: center;
   width: var(--tc-control-h-md);
@@ -1300,8 +1180,8 @@ const css = /* css */ `
   color: var(--tc-icon-muted);
   transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard), opacity var(--tc-duration-fast) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__tool:hover:not(:disabled) { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__tool:disabled { opacity: 0.4; cursor: default; }
+.ui-dt__tool:hover:not(:disabled) { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary); }
+.ui-dt__tool:disabled { opacity: 0.4; cursor: default; }
 .ui-dt__scroll {
   overflow-x: auto;
   scrollbar-width: thin;
@@ -1311,57 +1191,7 @@ const css = /* css */ `
 .ui-dt__scroll:focus-visible:not(:has(td[data-active])) { outline: var(--tc-focus-outline); outline-offset: calc(var(--tc-focus-ring-width) * -1); }
 .ui-dt__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ui-dt__scroll[data-dragging] { cursor: cell; user-select: none; }
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__table {
-  width: 100%;
-  min-width: 640px;
-  border-collapse: collapse;
-  table-layout: fixed;
-  font-size: var(--tc-font-size-lg);
-  line-height: var(--tc-line-height-normal);
-}
-/* Every row is 44px high and the selection column 44px wide, so its cells are squares */
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__table th,
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__table td {
-  position: relative;
-  height: 44px;
-  padding: 0 var(--tc-space-3-5);
-  border-top: 1px solid var(--tc-border-subtle);
-  border-left: 1px solid var(--tc-border-subtle);
-  text-align: left;
-  vertical-align: middle;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__table th:first-child,
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__table td:first-child { border-left: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__table th {
-  padding: 0 var(--tc-space-1-5);
-  font-weight: var(--tc-font-weight-medium);
-  color: var(--tc-text-muted);
-  border-top: 0;
-  transition: background-color var(--tc-duration-fast) var(--tc-ease-standard);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__table th[data-col-active] { background: var(--tc-data-table-header-bg-active); }
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__th {
-  display: flex;
-  align-items: center;
-  gap: var(--tc-space-2);
-  width: 100%;
-  height: 32px;
-  padding: 0 var(--tc-space-2);
-  border: 0;
-  border-radius: var(--tc-radius-md);
-  background: transparent;
-  color: inherit !important;
-  text-align: left;
-  transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__th:hover { background: var(--tc-fill-hover); color: var(--tc-text-secondary) !important; }
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__th:focus-visible { outline: var(--tc-focus-outline); outline-offset: -2px; }
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__th-label { overflow: hidden; text-overflow: ellipsis; }
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__col-icon { display: grid; color: var(--tc-text-disabled); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__table {
+.ui-dt__table {
   width: 100%;
   min-width: 600px;
   border-collapse: collapse;
@@ -1370,8 +1200,8 @@ const css = /* css */ `
   line-height: var(--tc-line-height-normal);
 }
 /* Rows are 40px high, divided by hairlines only – no vertical grid lines */
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__table th,
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__table td {
+.ui-dt__table th,
+.ui-dt__table td {
   position: relative;
   height: 40px;
   padding: 0 var(--tc-space-3);
@@ -1383,7 +1213,7 @@ const css = /* css */ `
   text-overflow: ellipsis;
 }
 /* Header row: 12px gray labels under a hairline */
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__table th {
+.ui-dt__table th {
   height: 36px;
   padding: 0 var(--tc-space-1-5);
   font-size: var(--tc-font-size-sm);
@@ -1392,8 +1222,8 @@ const css = /* css */ `
   color: var(--tc-text-secondary);
   transition: color var(--tc-duration-fast) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__table th[data-col-active] { color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__th {
+.ui-dt__table th[data-col-active] { color: var(--tc-text-primary); }
+.ui-dt__th {
   display: flex;
   align-items: center;
   gap: var(--tc-space-1-5);
@@ -1404,10 +1234,10 @@ const css = /* css */ `
   text-align: left;
   transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__th:hover { background: var(--tc-fill-subtle); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__th:focus-visible { outline-offset: -2px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__th-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__col-icon { display: grid; color: var(--tc-icon-muted); }
+.ui-dt__th:hover { background: var(--tc-fill-subtle); color: var(--tc-text-primary); }
+.ui-dt__th:focus-visible { outline-offset: -2px; }
+.ui-dt__th-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-dt__col-icon { display: grid; color: var(--tc-icon-muted); }
 .ui-dt__sort {
   display: grid;
   margin-left: auto;
@@ -1421,39 +1251,13 @@ const css = /* css */ `
 /* Selection column: one checkbox per row, centered */
 .ui-dt__table .ui-dt__select { padding: 0; text-align: center; }
 .ui-dt__select .ui-dt__check { margin: 0 auto; }
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__table tbody tr { transition: background-color var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__table tbody tr { transition: background-color var(--tc-duration-quick) var(--tc-ease-standard); }
+.ui-dt__table tbody tr { transition: background-color var(--tc-duration-quick) var(--tc-ease-standard); }
 .ui-dt__table tbody tr:hover { background: var(--tc-fill-hover); }
 .ui-dt__table tbody tr[data-selected] { background: var(--tc-fill-selected); }
 /* Cell selection: a blue frame on the active cell, a soft tint on the rest of the range */
 .ui-dt__table td[data-cell] { cursor: cell; }
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__table td[data-in-range] { background: var(--tc-accent-subtle); }
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__table td[data-active]::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border: 2px solid var(--tc-accent);
-  border-radius: var(--tc-radius-xs);
-  pointer-events: none;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__scroll:not(:focus-within) td[data-active]::after { border-color: var(--tc-data-table-cell-border-inactive); }
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__table td[data-editing] {
-  padding: 0;
-  overflow: visible;
-  background: var(--tc-surface-overlay);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__input {
-  width: 100%;
-  height: 100%;
-  padding: 0 var(--tc-space-3-5);
-  border: 0;
-  outline: none;
-  background: transparent;
-  font: inherit;
-  color: var(--tc-text-primary);
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__table td[data-in-range] { background: var(--tc-fill-selected); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__table td[data-active]::after {
+.ui-dt__table td[data-in-range] { background: var(--tc-fill-selected); }
+.ui-dt__table td[data-active]::after {
   content: "";
   position: absolute;
   inset: 1px;
@@ -1461,9 +1265,9 @@ const css = /* css */ `
   box-shadow: inset 0 0 0 1.5px var(--tc-accent-text);
   pointer-events: none;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__scroll:not(:focus-within) td[data-active]::after { box-shadow: inset 0 0 0 1px var(--tc-data-table-cell-border-inactive); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__table td[data-editing] { padding: 0; overflow: visible; background: var(--tc-surface-raised); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__input {
+.ui-dt__scroll:not(:focus-within) td[data-active]::after { box-shadow: inset 0 0 0 1px var(--tc-data-table-cell-border-inactive); }
+.ui-dt__table td[data-editing] { padding: 0; overflow: visible; background: var(--tc-surface-raised); }
+.ui-dt__input {
   width: 100%;
   height: 100%;
   padding: 0 var(--tc-space-3);
@@ -1477,53 +1281,12 @@ const css = /* css */ `
 .ui-dt__table td[data-type="number"] .ui-dt__input { font-variant-numeric: tabular-nums; }
 /* Tag picker: a fixed layer lined up with the cell, above the card and the gray footer */
 .ui-dt__picker-anchor { display: block; }
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__picker {
-  position: fixed;
-  z-index: var(--tc-z-dropdown);
-  display: grid;
-  gap: var(--tc-space-0-5);
-  padding: var(--tc-menu-padding);
-  border-radius: var(--tc-menu-radius);
-  background: var(--tc-menu-bg);
-  box-shadow: var(--tc-menu-shadow);
-  animation: ui-dt-drop var(--tc-duration-base) var(--tc-ease-move);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__option {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--tc-space-3);
-  height: var(--tc-menu-item-h);
-  padding: 0 var(--tc-menu-item-px);
-  border: 0;
-  border-radius: var(--tc-menu-item-radius);
-  background: transparent;
-  font-size: var(--tc-menu-item-font-size) !important;
-  text-align: left;
-  color: var(--tc-text-secondary) !important;
-}
 .ui-dt__option:hover { background: var(--tc-menu-item-hover); }
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__option[aria-selected="true"] { color: var(--tc-menu-item-selected-fg) !important; font-weight: var(--tc-font-weight-medium); }
 /* The focused choice gets a real ring (a hover fill alone was 1.09:1) */
 .ui-dt__option:focus-visible { outline: var(--tc-focus-outline); outline-offset: calc(var(--tc-focus-ring-width) * -1); }
 .ui-dt__option-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__name {
-  display: flex;
-  align-items: center;
-  gap: var(--tc-space-2-5);
-  min-width: 0;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__name-text { overflow: hidden; text-overflow: ellipsis; color: var(--tc-text-primary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__name-text[data-empty] { color: var(--tc-text-muted); }
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__logo {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 18px;
-  height: 18px;
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__picker-origin { position: fixed; left: 0; top: 0; width: 0; height: 0; pointer-events: none; }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__picker {
+.ui-dt__picker-origin { position: fixed; left: 0; top: 0; width: 0; height: 0; pointer-events: none; }
+.ui-dt__picker {
   position: fixed;
   z-index: var(--tc-z-dropdown);
   display: grid;
@@ -1534,7 +1297,7 @@ const css = /* css */ `
   box-shadow: var(--tc-menu-shadow);
   animation: ui-dt-drop var(--tc-duration-base) var(--tc-ease-move);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__option {
+.ui-dt__option {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1557,45 +1320,16 @@ const css = /* css */ `
 }
 .ui-dt__option[aria-selected="true"] .ui-dt__option-check { opacity: 1; }
 /* Title cell: logo and name */
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__name { display: flex; align-items: center; gap: var(--tc-space-2); min-width: 0; }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__name-text { overflow: hidden; text-overflow: ellipsis; font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__name-text[data-empty] { font-weight: var(--tc-font-weight-regular); color: var(--tc-text-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__logo { display: grid; place-items: center; flex: none; width: 16px; height: 16px; }
+.ui-dt__name { display: flex; align-items: center; gap: var(--tc-space-2); min-width: 0; }
+.ui-dt__name-text { overflow: hidden; text-overflow: ellipsis; font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); }
+.ui-dt__name-text[data-empty] { font-weight: var(--tc-font-weight-regular); color: var(--tc-text-muted); }
+.ui-dt__logo { display: grid; place-items: center; flex: none; width: 16px; height: 16px; }
 .ui-dt__logo svg { width: 100%; height: 100%; }
 .ui-dt__logo--empty { border-radius: var(--tc-radius-xs); background: var(--tc-fill-default); }
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__check {
-  display: grid;
-  place-items: center;
-  flex: none;
-  position: relative;
-  width: 16px;
-  height: 16px;
-  padding: 0;
-  border: 1px solid var(--tc-border-control);
-  border-radius: var(--tc-radius-xs);
-  background: var(--tc-surface-raised);
-  transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), border-color var(--tc-duration-fast) var(--tc-ease-standard);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__check:hover { border-color: var(--tc-border-control-hover); }
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__check:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 /* A 24px hit area around the small box (2.5.8) */
 .ui-dt__check::after { content: ""; position: absolute; inset: -5px; }
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__check svg {
-  width: 12px;
-  height: 12px;
-  fill: none;
-  stroke: var(--tc-text-on-inverse);
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  opacity: 0;
-  transform: scale(0.6);
-  transition: opacity var(--tc-duration-fast) var(--tc-ease-standard), transform var(--tc-duration-base) var(--tc-ease-spring);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__check[aria-checked="true"],
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__check[aria-checked="mixed"] { background: var(--tc-surface-inverse); border-color: var(--tc-surface-inverse); }
 /* Checkboxes: 14px with a hairline, a dark chip when checked */
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__check {
+.ui-dt__check {
   display: grid;
   place-items: center;
   flex: none;
@@ -1608,9 +1342,9 @@ const css = /* css */ `
   box-shadow: inset 0 0 0 1px var(--tc-border-control);
   transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__check:hover { box-shadow: inset 0 0 0 1px var(--tc-border-control-hover); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__check:focus-visible { outline-offset: var(--tc-focus-ring-offset); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__check svg {
+.ui-dt__check:hover { box-shadow: inset 0 0 0 1px var(--tc-border-control-hover); }
+.ui-dt__check:focus-visible { outline-offset: var(--tc-focus-ring-offset); }
+.ui-dt__check svg {
   width: 12px;
   height: 12px;
   fill: none;
@@ -1622,8 +1356,8 @@ const css = /* css */ `
   transform: scale(0.6);
   transition: opacity var(--tc-duration-fast) var(--tc-ease-standard), transform var(--tc-duration-base) var(--tc-ease-spring);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__check[aria-checked="true"],
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__check[aria-checked="mixed"] { background: var(--tc-surface-inverse); box-shadow: none; }
+.ui-dt__check[aria-checked="true"],
+.ui-dt__check[aria-checked="mixed"] { background: var(--tc-surface-inverse); box-shadow: none; }
 .ui-dt__check[aria-checked="true"] svg,
 .ui-dt__check[aria-checked="mixed"] svg { opacity: 1; transform: none; }
 /* Tags: soft fill with a hairline in the same hue */
@@ -1650,14 +1384,7 @@ const css = /* css */ `
 .ui-dt__tag[data-tone="green"] { --tc-data-table-tag-bg: var(--tc-status-success-bg); --tc-data-table-tag-fg: var(--tc-status-success-fg); }
 .ui-dt__tag[data-tone="amber"] { --tc-data-table-tag-bg: var(--tc-tone-amber-bg); --tc-data-table-tag-fg: var(--tc-tone-amber-fg); }
 .ui-dt__tag[data-tone="gray"] { --tc-data-table-tag-bg: var(--tc-fill-default); --tc-data-table-tag-fg: var(--tc-text-secondary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__link {
-  color: var(--tc-text-secondary);
-  text-decoration: underline;
-  text-decoration-color: var(--tc-border-strong);
-  text-underline-offset: 3px;
-  transition: text-decoration-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard);
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__link {
+.ui-dt__link {
   color: var(--tc-text-secondary);
   text-decoration: underline;
   text-decoration-color: var(--tc-border-strong);
@@ -1667,60 +1394,9 @@ const css = /* css */ `
 }
 .ui-dt__link:hover { color: var(--tc-text-primary); text-decoration-color: currentColor; }
 .ui-dt__text { color: var(--tc-text-secondary); font-variant-numeric: tabular-nums; }
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__empty {
-  margin: 0;
-  padding: var(--tc-space-6);
-  font-size: var(--tc-font-size-lg);
-  text-align: center;
-  color: var(--tc-text-muted);
-}
-/* Gray extension under the card: add row or bulk actions on the left, the selection summary on the right */
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--tc-space-3);
-  min-height: 44px;
-  padding: var(--tc-space-1-5) var(--tc-space-4) var(--tc-space-2) var(--tc-space-2);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__bulk {
-  display: flex;
-  align-items: center;
-  gap: var(--tc-space-1);
-  padding-left: var(--tc-space-2-5);
-  font-size: var(--tc-font-size-lg);
-  font-weight: var(--tc-font-weight-medium);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__bulk > span { margin-right: var(--tc-space-1-5); }
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__add {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--tc-space-2);
-  height: var(--tc-control-h-md);
-  padding: 0 var(--tc-control-px-md);
-  border: 0;
-  border-radius: var(--tc-control-radius-md);
-  background: none;
-  font-size: var(--tc-control-font-size);
-  font-weight: var(--tc-control-font-weight);
-  color: var(--tc-action-ghost-fg) !important;
-  transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__add:hover { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary) !important; }
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__add--danger { color: var(--tc-status-danger-fg) !important; }
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__add--danger:hover { background: var(--tc-status-danger-bg); color: var(--tc-status-danger-fg) !important; }
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__add:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__summary {
-  overflow: hidden;
-  font-size: var(--tc-font-size-md);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  color: var(--tc-text-muted);
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__empty { margin: 0; padding: var(--tc-space-6); border-top: var(--tc-hairline) solid var(--tc-divider); text-align: center; color: var(--tc-text-muted); }
+.ui-dt__empty { margin: 0; padding: var(--tc-space-6); border-top: var(--tc-hairline) solid var(--tc-divider); text-align: center; color: var(--tc-text-muted); }
 /* The last row inside the card: add row or bulk actions on the left, the selection summary on the right */
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__foot {
+.ui-dt__foot {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1729,9 +1405,9 @@ const css = /* css */ `
   padding: var(--tc-space-2) var(--tc-space-4) var(--tc-space-2) var(--tc-space-2);
   border-top: var(--tc-hairline) solid var(--tc-divider);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__bulk { display: flex; align-items: center; gap: var(--tc-space-0-5); min-width: 0; padding-left: var(--tc-space-2); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__bulk > span { margin-right: var(--tc-space-2); font-weight: var(--tc-font-weight-medium); white-space: nowrap; color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__add {
+.ui-dt__bulk { display: flex; align-items: center; gap: var(--tc-space-0-5); min-width: 0; padding-left: var(--tc-space-2); }
+.ui-dt__bulk > span { margin-right: var(--tc-space-2); font-weight: var(--tc-font-weight-medium); white-space: nowrap; color: var(--tc-text-primary); }
+.ui-dt__add {
   display: inline-flex;
   align-items: center;
   gap: var(--tc-space-1-5);
@@ -1744,15 +1420,15 @@ const css = /* css */ `
   color: var(--tc-action-ghost-fg);
   transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__add svg { color: var(--tc-icon-muted); transition: color var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__add:not(:has(svg)) { padding: 0 var(--tc-control-px-md); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__add:hover { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__add:hover svg { color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__add--danger,
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__add--danger svg,
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__add--danger:hover svg { color: var(--tc-status-danger-fg); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__add--danger:hover { background: var(--tc-status-danger-bg); color: var(--tc-status-danger-fg); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__summary {
+.ui-dt__add svg { color: var(--tc-icon-muted); transition: color var(--tc-duration-fast) var(--tc-ease-standard); }
+.ui-dt__add:not(:has(svg)) { padding: 0 var(--tc-control-px-md); }
+.ui-dt__add:hover { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary); }
+.ui-dt__add:hover svg { color: var(--tc-text-primary); }
+.ui-dt__add--danger,
+.ui-dt__add--danger svg,
+.ui-dt__add--danger:hover svg { color: var(--tc-status-danger-fg); }
+.ui-dt__add--danger:hover { background: var(--tc-status-danger-bg); color: var(--tc-status-danger-fg); }
+.ui-dt__summary {
   min-width: 0;
   overflow: hidden;
   font-size: var(--tc-font-size-sm);
@@ -1765,37 +1441,27 @@ const css = /* css */ `
 @keyframes ui-dt-drop {
   from { opacity: 0; transform: translateY(-4px) scale(0.98); }
 }
-@media (prefers-reduced-motion: reduce) {
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__table tbody tr,
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__check,
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__check svg,
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__sort { transition: none; }
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__picker { animation: none; }
-}
 /* Height changes glide instead of jumping */
 .ui-dt__morph { overflow: hidden; }
 .ui-dt__morph[data-smooth] { transition: height var(--tc-duration-slower) var(--tc-ease-move); }
-@media (prefers-reduced-motion: reduce) {
-:where([data-look="standard"], [data-look="standard"] *).ui-dt__morph[data-smooth] { transition: none; }
-}
 /* Narrow screens: tighter sides, the hint in the last row gives way first */
 @media (max-width: 480px) {
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__head { padding-left: var(--tc-space-3-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__foot { padding-right: var(--tc-space-3-5); }
+.ui-dt__head { padding-left: var(--tc-space-3-5); }
+.ui-dt__foot { padding-right: var(--tc-space-3-5); }
 }
 /* Touch screens: bigger tap targets */
 @media (hover: none) and (pointer: coarse) {
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__tool { width: 36px; height: 36px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__add { height: 36px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__table td { height: 44px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__option { height: 40px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__check { position: relative; }
-:where([data-look="clean"], [data-look="clean"] *).ui-dt__check::after { content: ""; position: absolute; inset: -12px; }
+.ui-dt__tool { width: 36px; height: 36px; }
+.ui-dt__add { height: 36px; }
+.ui-dt__table td { height: 44px; }
+.ui-dt__option { height: 40px; }
+.ui-dt__check { position: relative; }
+.ui-dt__check::after { content: ""; position: absolute; inset: -12px; }
 }
 @media (prefers-reduced-motion: reduce) {
-:where([data-look="clean"], [data-look="clean"] *).ui-dt *,
-:where([data-look="clean"], [data-look="clean"] *).ui-dt *::before,
-:where([data-look="clean"], [data-look="clean"] *).ui-dt *::after { animation: none !important; transition: none !important; }
+.ui-dt *,
+.ui-dt *::before,
+.ui-dt *::after { animation: none !important; transition: none !important; }
 }
 /* Text fields: no focus box while typing – also against global :focus-visible rules of the host page */
 .ui-dt input:not([type="checkbox"]):not([type="radio"]):focus-visible,

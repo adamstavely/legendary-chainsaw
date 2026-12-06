@@ -68,14 +68,6 @@
      "default": null,
      "description": "The connected ids in effect",
      "readonly": true
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -98,52 +90,31 @@
    "cssProperties": [
     {
      "name": "--tc-adir-space-1px",
-     "value": "1px",
-     "looks": [
-      "both"
-     ]
+     "value": "1px"
     },
     {
      "name": "--tc-adir-space-11px",
-     "value": "11px",
-     "looks": [
-      "both"
-     ]
+     "value": "11px"
     },
     {
      "name": "--tc-adir-space-44px",
-     "value": "44px",
-     "looks": [
-      "both"
-     ]
+     "value": "44px"
     },
     {
      "name": "--tc-adir-space-5px",
-     "value": "5px",
-     "looks": [
-      "both"
-     ]
+     "value": "5px"
     },
     {
      "name": "--tc-adir-space-7px",
-     "value": "7px",
-     "looks": [
-      "both"
-     ]
+     "value": "7px"
     },
     {
      "name": "--tc-app-directory-tile-filled-ring",
-     "value": "light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.1))",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.1))"
     },
     {
      "name": "--tc-app-directory-discover-bg",
-     "value": "light-dark(#fcfcfc, #1c1c1f)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#fcfcfc, #1c1c1f)"
     }
    ],
    "tokens": [
@@ -668,7 +639,7 @@
   "windowed": false
  },
  "size": {
-  "min": 79763,
-  "gzip": 26187
+  "min": 77876,
+  "gzip": 25704
  }
 }

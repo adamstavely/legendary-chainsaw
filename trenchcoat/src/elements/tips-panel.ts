@@ -4,12 +4,11 @@ import { styleMap } from "lit/directives/style-map.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { FocusRescueController } from "./internal/controllers";
-import type { Look } from "./internal/look";
 
 /*
  * <tc-tips-panel> – the Lit port of src/components/tips-panel.tsx: a panel of short tips, each with one action, in a
- * gray tray with a white card. Taking an action marks the tip as done; the list scrolls inside the white card.
- * Clean drops the gray tray: one white card with a hairline shadow, quieter tip tiles and a green done check.
+ * white card with a hairline shadow. Taking an action marks the tip as done; the list scrolls inside the card. Quieter
+ * tip tiles and a green done check.
  *
  *   <tc-tips-panel heading="Tips" .tips=${[{ id: "a", title: "Daily digest", description: "…", action: "Turn on" }]}>
  *   </tc-tips-panel>
@@ -35,10 +34,8 @@ export type TipsPanelDoneChange = { done: string[]; tip: TipsPanelTip };
 
 /* After Lucide: lightbulb – the header's icon */
 const headIcon = svg`<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path><path d="M9 18h6M10 22h4"></path>`;
-const checkIcon = (look: Look) =>
-  html`<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">${look === "clean"
-    ? svg`<circle cx="8" cy="8" r="6.5" fill="currentColor"></circle><path d="m5.6 8.1 1.7 1.7 3.2-3.4" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path>`
-    : svg`<circle cx="8" cy="8" r="7" fill="currentColor"></circle><path d="m5 8.2 2 2 4-4.2" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>`}</svg>`;
+const checkIcon = () =>
+  html`<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">${svg`<circle cx="8" cy="8" r="6.5" fill="currentColor"></circle><path d="m5.6 8.1 1.7 1.7 3.2-3.4" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path>`}</svg>`;
 
 /**
  * A panel of short tips, each with one action that marks it done.
@@ -92,11 +89,10 @@ export class TcTipsPanel extends TcElement {
   }
 
   protected override render() {
-    const look = this.resolvedLook;
     const done = new Set(this.done);
     const doneCount = this.tips.filter((t) => done.has(t.id)).length;
     return html`
-      ${/* The header (.tc-head): on the tray in Standard, the card's first row in Clean; the done count at the right */ cardHead({
+      ${/* The header (.tc-head): the card's first row; the done count at the right */ cardHead({
         icon: headIcon,
         title: this.heading,
         aside: html`<span class="ui-tp__count">${doneCount}/${this.tips.length} done</span>`,
@@ -109,7 +105,7 @@ export class TcTipsPanel extends TcElement {
               <p class="ui-tp__tip-title">${tip.title}</p>
               <p class="ui-tp__tip-text">${typeof tip.description === "string" ? tip.description : tip.description.cloneNode(true)}</p>
               ${isDone
-                ? html`<span class="ui-tp__done" tabindex="-1" data-focus-key=${`tip-${tip.id}`}>${checkIcon(look)}${tip.doneLabel ?? "Done"}</span>`
+                ? html`<span class="ui-tp__done" tabindex="-1" data-focus-key=${`tip-${tip.id}`}>${checkIcon()}${tip.doneLabel ?? "Done"}</span>`
                 : html`<button type="button" class=${tip.primary ? "ui-tp__btn ui-tp__btn--primary" : "ui-tp__btn"} data-focus-key=${`tip-${tip.id}`} @click=${() => this.take(tip, doneCount)}>${tip.action}</button>`}
             </li>`;
           })}
@@ -123,23 +119,8 @@ export class TcTipsPanel extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="tp"] {
-  /* Height of the tip list before it scrolls */
-  --tc-tips-panel-max-height: 420px;
-  box-sizing: border-box;
-  width: 100%;
-  max-width: 760px;
-  /* Like the Chat Composer: a gray tray with heading and footer, the white card sits on top of it */
-  background: var(--tc-surface-tray);
-  /* The gray tray frames the white card on every side */
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  font-family: var(--tc-font-sans);
-  color: var(--tc-text-primary);
-  -webkit-font-smoothing: antialiased;
-}
 /* Colors and motion as variables – override them on [data-ui="tp"] */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="tp"] {
+[data-ui="tp"] {
   /* Strokes are shadows: a 0.5px hairline plus a soft lift */
   /* Height of the tip list before it scrolls */
   --tc-tips-panel-max-height: 420px;
@@ -161,50 +142,27 @@ export class TcTipsPanel extends TcElement {
   -webkit-font-smoothing: antialiased;
 }
 [data-ui="tp"] *, [data-ui="tp"] *::before, [data-ui="tp"] *::after { box-sizing: border-box; }
-:where([data-look="standard"], [data-look="standard"] *):where([data-ui="tp"]) button { margin: 0; font: inherit; cursor: pointer; }
-:where([data-look="standard"], [data-look="standard"] *).ui-tp__count {
-  font-size: var(--tc-font-size-md);
-  font-variant-numeric: tabular-nums;
-  color: var(--tc-text-muted);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-tp__card {
-  container-type: inline-size;
-  max-height: var(--tc-tips-panel-max-height);
-  overflow-y: auto;
-  scrollbar-width: thin;
-  background: var(--tc-surface-on-tray);
-  border-radius: var(--tc-card-radius);
-  box-shadow: var(--tc-card-shadow);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-tp__grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--tc-space-3);
-  margin: 0;
-  padding: var(--tc-space-3-5);
-  list-style: none;
-}
-:where([data-look="clean"], [data-look="clean"] *):where([data-ui="tp"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+:where([data-ui="tp"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 [data-ui="tp"] button:focus-visible,
 .ui-tp__done:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
-:where([data-look="clean"], [data-look="clean"] *):where([data-ui="tp"]) svg { display: block; flex: none; }
+:where([data-ui="tp"]) svg { display: block; flex: none; }
 /* ----- The done count, at the header's right ----- */
-:where([data-look="clean"], [data-look="clean"] *).ui-tp__count {
+.ui-tp__count {
   font-size: var(--tc-font-size-sm);
   line-height: var(--tc-line-height-tight);
   font-variant-numeric: tabular-nums;
   color: var(--tc-text-muted);
   white-space: nowrap;
 }
-/* ----- The tip list: the only part that scrolls (Clean: no card of its own) ----- */
-:where([data-look="clean"], [data-look="clean"] *).ui-tp__card {
+/* ----- The tip list: the only part that scrolls (no card of its own) ----- */
+.ui-tp__card {
   container-type: inline-size;
   max-height: var(--tc-tips-panel-max-height);
   overflow-y: auto;
   scrollbar-width: thin;
   border-top: var(--tc-hairline) solid var(--tc-divider);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-tp__grid {
+.ui-tp__grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--tc-space-2);
@@ -214,32 +172,8 @@ export class TcTipsPanel extends TcElement {
 }
 @container (max-width: 560px) { .ui-tp__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @container (max-width: 380px) { .ui-tp__grid { grid-template-columns: minmax(0, 1fr); } }
-:where([data-look="standard"], [data-look="standard"] *).ui-tp__tip {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: var(--tc-space-4) var(--tc-space-4) var(--tc-space-3-5);
-  border: 1px solid var(--tc-border-default);
-  border-radius: var(--tc-radius-xl);
-  animation: ui-tp-in var(--tc-duration-slower) var(--tc-ease-move) both;
-  transition: background-color var(--tc-duration-moderate) var(--tc-ease-standard), border-color var(--tc-duration-moderate) var(--tc-ease-standard);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-tp__tip[data-done] { background: var(--tc-fill-subtle); }
-:where([data-look="standard"], [data-look="standard"] *).ui-tp__tip-title {
-  margin: 0;
-  font-size: var(--tc-font-size-lg);
-  font-weight: var(--tc-font-weight-medium);
-  line-height: var(--tc-line-height-normal);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-tp__tip-text {
-  flex: 1;
-  margin: var(--tc-space-1-5) 0 var(--tc-space-3-5);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-}
 /* Each tip is a quiet tile: a hairline drawn as an inset shadow */
-:where([data-look="clean"], [data-look="clean"] *).ui-tp__tip {
+.ui-tp__tip {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -249,15 +183,15 @@ export class TcTipsPanel extends TcElement {
   animation: ui-tp-in var(--tc-duration-slower) var(--tc-ease-move) both;
   transition: background-color var(--tc-duration-moderate) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-tp__tip[data-done] { background: var(--tc-fill-subtle); }
-:where([data-look="clean"], [data-look="clean"] *).ui-tp__tip-title {
+.ui-tp__tip[data-done] { background: var(--tc-fill-subtle); }
+.ui-tp__tip-title {
   margin: 0;
   font-size: var(--tc-font-size-md);
   font-weight: var(--tc-font-weight-medium);
   line-height: var(--tc-line-height-normal);
   color: var(--tc-text-strong);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-tp__tip-text {
+.ui-tp__tip-text {
   flex: 1;
   margin: var(--tc-space-0-5) 0 var(--tc-space-3);
   font-size: var(--tc-font-size-md);
@@ -309,20 +243,8 @@ export class TcTipsPanel extends TcElement {
 .ui-tp__btn--primary:active { background: var(--tc-action-primary-bg-active); }
 .ui-tp__btn:active { transform: scale(0.98); }
 .ui-tp__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-:where([data-look="standard"], [data-look="standard"] *).ui-tp__done {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--tc-space-1-5);
-  height: var(--tc-control-h-md);
-  font-size: var(--tc-font-size-md);
-  font-weight: var(--tc-font-weight-medium);
-  color: var(--tc-accent-text);
-  animation: ui-tp-pop var(--tc-duration-slow) var(--tc-ease-move);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-tp__foot { padding: var(--tc-space-2) var(--tc-space-2-5) var(--tc-space-2-5); }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="tp"]:not(:has(.ui-tp__foot)) { padding-bottom: var(--tc-space-2); }
 /* Primary: the dark chip */
-:where([data-look="clean"], [data-look="clean"] *).ui-tp__done {
+.ui-tp__done {
   display: inline-flex;
   align-items: center;
   gap: var(--tc-space-1-5);
@@ -334,7 +256,7 @@ export class TcTipsPanel extends TcElement {
   animation: ui-tp-pop var(--tc-duration-slow) var(--tc-ease-move);
 }
 /* ----- The last row inside the card ----- */
-:where([data-look="clean"], [data-look="clean"] *).ui-tp__foot {
+.ui-tp__foot {
   display: flex;
   justify-content: flex-end;
   padding: var(--tc-space-2);
@@ -346,19 +268,15 @@ export class TcTipsPanel extends TcElement {
 @keyframes ui-tp-pop {
   from { opacity: 0; transform: scale(0.94); }
 }
-@media (prefers-reduced-motion: reduce) {
-:where([data-look="standard"], [data-look="standard"] *).ui-tp__tip,
-:where([data-look="standard"], [data-look="standard"] *).ui-tp__done { animation: none; }
-}
 @media (pointer: coarse) {
-:where([data-look="clean"], [data-look="clean"] *).ui-tp__btn,
-:where([data-look="clean"], [data-look="clean"] *).ui-tp__done { height: 34px; }
+.ui-tp__btn,
+.ui-tp__done { height: 34px; }
 }
 @media (prefers-reduced-motion: reduce) {
-:where([data-look="clean"], [data-look="clean"] *).ui-tp__tip,
-:where([data-look="clean"], [data-look="clean"] *).ui-tp__done { animation: none; }
-:where([data-look="clean"], [data-look="clean"] *).ui-tp__tip,
-:where([data-look="clean"], [data-look="clean"] *).ui-tp__btn { transition: none; }
+.ui-tp__tip,
+.ui-tp__done { animation: none; }
+.ui-tp__tip,
+.ui-tp__btn { transition: none; }
 }
 `;
 }

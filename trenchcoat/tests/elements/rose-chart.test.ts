@@ -30,9 +30,9 @@ const SPLIT = MONTHS.flatMap((m) => [
   { label: m.label, series: "Industry", value: m.value / 2 },
 ]);
 
-const make = (o: { look?: "standard" | "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
+const make = (o: { look?: "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
   fixture<TcRoseChart>(
-    html`<div style="width: 600px"><tc-rose-chart look=${o.look ?? "standard"} ?bare=${o.bare} ?still=${o.still} heading="Grant applications" .data=${o.data ?? MONTHS}></tc-rose-chart></div>`,
+    html`<div style="width: 600px"><tc-rose-chart look=${o.look ?? "clean"} ?bare=${o.bare} ?still=${o.still} heading="Grant applications" .data=${o.data ?? MONTHS}></tc-rose-chart></div>`,
   ).then((w) => w.querySelector("tc-rose-chart")!);
 const wedges = (el: Element) => [...el.querySelectorAll<SVGPathElement>(".ui-rse__wedge")];
 /** A wedge path's outer radius: the first arc's rx */

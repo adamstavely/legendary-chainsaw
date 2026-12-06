@@ -27,9 +27,9 @@ Several people signing off in order. It says who's next and who's overdue, in wo
 5. **Reason** `.ui-apc__note` – required to decline
 6. **Summary** `.ui-apc__summary` – who's next, or how it ended
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row. A page can set `--tc-apc-mark`.
+One white card with the header as its first row. A page can set `--tc-apc-mark`.
 
 ## Keyboard
 

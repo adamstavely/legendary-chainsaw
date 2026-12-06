@@ -70,7 +70,6 @@ export class EvaluationDatasetEditor {
   @Input() set runChecks(v: TcEvaluationDatasetEditor["runChecks"]) {
     this.#el.runChecks = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcEvaluationDatasetEditor["look"]) {
     this.#el.look = v;
   }

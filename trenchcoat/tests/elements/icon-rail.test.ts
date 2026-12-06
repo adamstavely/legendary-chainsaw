@@ -1,6 +1,6 @@
 /*
  * <tc-icon-rail> in real browsers: the toolbar, one tab stop, choosing, keys, tooltips, the More menu, narrow width, the
- * React wrapper and axe in both looks and both themes.
+ * React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -26,23 +26,21 @@ const MORE = [
   { id: "x", label: "Export" },
   { id: "y", label: "Settings" },
 ];
-const rail = (look = "standard", selected: string | null = null) =>
+const rail = (look = "clean", selected: string | null = null) =>
   fixture<TcIconRail>(html`<tc-icon-rail look=${look} label="Views" .items=${ITEMS} .moreItems=${MORE} .selected=${selected}></tc-icon-rail>`);
 const btn = (el: Element, name: string) => el.querySelector<HTMLButtonElement>(`.ui-irl__button[aria-label="${name}"]`)!;
 const key = (el: Element, k: string) => el.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, composed: true, cancelable: true }));
 
 describe("tc-icon-rail", () => {
-  for (const look of ["standard", "clean"]) {
-    test(`${look}: a named toolbar with one tab stop, on the chosen button`, async () => {
-      const el = await rail(look, "b");
-      expect(el.dataset.ui).toBe("irl");
-      expect(el.querySelector('[role="toolbar"]')!.getAttribute("aria-label")).toBe("Views");
-      expect([...el.querySelectorAll('[tabindex="0"]')].map((b) => b.getAttribute("aria-label"))).toEqual(["Beta"]);
-      expect(btn(el, "Beta").getAttribute("aria-pressed")).toBe("true");
-      expect(btn(el, "Alpha").getAttribute("aria-pressed")).toBe("false");
-      expect(btn(el, "Beta").querySelectorAll("path").length).toBe(2);
-    });
-  }
+  test(`a named toolbar with one tab stop, on the chosen button`, async () => {
+    const el = await rail("clean", "b");
+    expect(el.dataset.ui).toBe("irl");
+    expect(el.querySelector('[role="toolbar"]')!.getAttribute("aria-label")).toBe("Views");
+    expect([...el.querySelectorAll('[tabindex="0"]')].map((b) => b.getAttribute("aria-label"))).toEqual(["Beta"]);
+    expect(btn(el, "Beta").getAttribute("aria-pressed")).toBe("true");
+    expect(btn(el, "Alpha").getAttribute("aria-pressed")).toBe("false");
+    expect(btn(el, "Beta").querySelectorAll("path").length).toBe(2);
+  });
 
   test("choosing toggles, with the item in the event, and preventing keeps it", async () => {
     const el = await rail();
@@ -231,18 +229,16 @@ describe("tc-icon-rail", () => {
     await act(async () => root.unmount());
   });
 
-  for (const look of ["standard", "clean"]) {
-    for (const scheme of ["light", "dark"]) {
-      test(`axe: ${look}, ${scheme}, with the menu open`, async () => {
-        document.documentElement.style.colorScheme = scheme;
-        const el = await rail(look, "a");
-        btn(el, "More").click();
-        await settle();
-        await finish(el);
-        const { violations } = await axe.run(el);
-        document.documentElement.style.colorScheme = "";
-        expect(violations.map((v) => v.id)).toEqual([]);
-      });
-    }
+  for (const scheme of ["light", "dark"]) {
+    test(`axe: clean, ${scheme}, with the menu open`, async () => {
+      document.documentElement.style.colorScheme = scheme;
+      const el = await rail("clean", "a");
+      btn(el, "More").click();
+      await settle();
+      await finish(el);
+      const { violations } = await axe.run(el);
+      document.documentElement.style.colorScheme = "";
+      expect(violations.map((v) => v.id)).toEqual([]);
+    });
   }
 });

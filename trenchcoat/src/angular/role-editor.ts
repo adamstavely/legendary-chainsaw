@@ -43,7 +43,6 @@ export class RoleEditor {
   @Input() set changesLimit(v: TcRoleEditor["changesLimit"] | `${number}`) {
     this.#el.changesLimit = typeof v === "string" ? Number(v) : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcRoleEditor["look"]) {
     this.#el.look = v;
   }

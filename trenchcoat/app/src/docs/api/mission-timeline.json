@@ -60,14 +60,6 @@
      "default": "false",
      "description": "A task's details show Open, which fires tc-open",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -374,7 +366,6 @@
     "via": [
      "agent-lanes",
      "internal/base",
-     "internal/mission",
      "tokens.css"
     ]
    },
@@ -486,7 +477,7 @@
   "windowed": false
  },
  "size": {
-  "min": 111245,
-  "gzip": 28218
+  "min": 91993,
+  "gzip": 25926
  }
 }

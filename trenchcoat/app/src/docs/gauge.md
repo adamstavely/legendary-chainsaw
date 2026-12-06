@@ -42,14 +42,13 @@ drag or move with the arrow keys – on every shape, the ticks ring included.
 9. **Change** `.ui-gau__change` – the change since `previous`
 10. **Target text** `.ui-gau__target-text` – the target's name and value
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray; Clean is one white card. The dial is the same in both. The fill takes the
-current band's solid status colour (`--tc-gau-ink` without bands, from `tone`), and `size` sets the dial to 112, 168 or
-216 px through `--tc-gau-dial`, which a page can also set directly. On the ticks ring the lit marks take the same
-colour and the unlit ones the meter's track; `ticks` sets how many marks there are (2–120), and by default the count
-fits `size` – about one per 8 px of ring, 25 at `sm`, 38 at `md` and 48 at `lg`. With reduced motion the marks change
-at once.
+One white card. The fill takes the current band's solid status colour (`--tc-gau-ink` without bands, from `tone`), and
+`size` sets the dial to 112, 168 or 216 px through `--tc-gau-dial`, which a page can also set directly. On the ticks
+ring the lit marks take the same colour and the unlit ones the meter's track; `ticks` sets how many marks there are
+(2–120), and by default the count fits `size` – about one per 8 px of ring, 25 at `sm`, 38 at `md` and 48 at `lg`.
+With reduced motion the marks change at once.
 
 ## Keyboard
 

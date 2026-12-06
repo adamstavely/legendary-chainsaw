@@ -76,14 +76,6 @@
      "default": null,
      "description": "The identifiers found in `text`, in order",
      "readonly": true
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -136,7 +128,6 @@
    "ui": "idd",
    "cssProperties": [],
    "tokens": [
-    "--tc-accent-highlight",
     "--tc-accent-subtle",
     "--tc-accent-text",
     "--tc-action-ghost-bg-hover",
@@ -588,7 +579,7 @@
   "windowed": false
  },
  "size": {
-  "min": 50294,
-  "gzip": 17094
+  "min": 48340,
+  "gzip": 16777
  }
 }

@@ -34,11 +34,9 @@ the big number to that part's value.
 5. **Parts** `.ui-cb__list` – each part's colour, label, value and share, largest first
 6. **Footer** `.ui-cb__foot` – the largest part, or your own line
 
-## Looks
+## Appearance
 
-Standard sets the card in white on a gray tray, with the header in the tray above it and the footer line below. Clean is a single white
-card with hairline shadows, the header as its first row and the footer as its last. The numbers, the bar and the ranking move the same way
-in both.
+A single white card with hairline shadows, the header as its first row and the footer as its last.
 
 ## Keyboard
 

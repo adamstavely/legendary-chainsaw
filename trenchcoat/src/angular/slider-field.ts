@@ -51,7 +51,6 @@ export class SliderField {
   @Input() set required(v: TcSliderField["required"] | "" | "true" | "false") {
     this.#el.required = typeof v === "string" ? v !== "false" : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcSliderField["look"]) {
     this.#el.look = v;
   }

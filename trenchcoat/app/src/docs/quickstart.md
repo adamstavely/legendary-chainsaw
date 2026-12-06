@@ -36,11 +36,10 @@ a warning. Run it hands the request to the page, which sends it and passes the r
 7. **Run it** `.ui-qks__run` – sends the request through the page
 8. **Response** `.ui-qks__response` – the response the page passed back, with its status
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it. Clean is one white card with the header
-as its first row. Code sits on the sunken surface in the mono font. The step numbers' size is the component token
-`--tc-qks-num`; below 400 px the numbers hide and the steps take the full width.
+One white card with the header as its first row. Code sits on the sunken surface in the mono font. The step numbers'
+size is the component token `--tc-qks-num`; below 400 px the numbers hide and the steps take the full width.
 
 ## Keyboard
 

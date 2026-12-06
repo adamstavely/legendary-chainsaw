@@ -9,7 +9,7 @@
 Grouped filters with removable chips, collapsible checkbox groups, Clear all and full keyboard control
 
 - **Element:** `<tc-filter-menu>`
-- **Size:** 12.5 KB gzip · 46.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.1 KB gzip · 34.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -54,11 +54,10 @@ remove one by one, or all at once with Clear all. Every part works from the keyb
 4. **Option** `.ui-fm__option` – a checkbox for one value of the facet
 5. **Keyboard hints** `.ui-fm__hints` – the keys that work here; `hints="false"` hides them
 
-## Looks
+## Appearance
 
-Standard sets the menu in a white card on a gray tray, with the header on the tray above it and the keyboard hints below, dark checkboxes and
-chips that wrap onto as many lines as they need. Clean is one white card with the header as its first row: chips stay on one line – as many as fit,
-then a “+N” button that shows the rest – checkboxes are smaller and blue, and the hints are the card's last row.
+One white card with the header as its first row: chips stay on one line – as many as fit, then a “+N” button that
+shows the rest – checkboxes are smaller and blue, and the hints are the card's last row.
 
 ## Usage
 
@@ -176,8 +175,7 @@ export class FilterMenuExample {
 | `name` | `name` | `string` | `""` | Name for native form submission: one hidden input per picked option, named `name[groupId]` |
 | `disabled` | `disabled` | `boolean` | `false` | Nothing can be picked, removed or cleared, and the hidden inputs are left out of the form |
 | `heading` | `heading` | `string` | `"Filters"` | The heading, next to Clear all |
-| `hints` | `hints` | `boolean` | `true` | Show the keyboard hints at the bottom (Clean: as the last row of the card); hints="false" hides them |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
+| `hints` | `hints` | `boolean` | `true` | Show the keyboard hints at the bottom (as the last row of the card); hints="false" hides them |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -187,9 +185,9 @@ export class FilterMenuExample {
 | `tc-value-change` | – | Yes | An option is picked or removed, or all are cleared; detail `{ value: FilterValue }`. Cancelable: prevent it to control `value` |
 | `tc-open-change` | – | Yes | A group opens or folds; detail `{ open: string[] }`. Cancelable: prevent it to control `open` |
 
-#### Design tokens it reads (69)
+#### Design tokens it reads (56)
 
-`--tc-accent`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-border-control`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-moderate`, `--tc-duration-slow`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-hover`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-icon-muted`, `--tc-kbd-bg`, `--tc-kbd-fg`, `--tc-kbd-font-size`, `--tc-kbd-font-weight`, `--tc-kbd-h`, `--tc-kbd-px`, `--tc-kbd-radius`, `--tc-kbd-shadow`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-radius-lg`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-8`, `--tc-surface-control`, `--tc-surface-inverse`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-on-accent`, `--tc-text-on-inverse`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-border-control`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-px-sm`, `--tc-control-radius-md`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-moderate`, `--tc-duration-slow`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-icon-muted`, `--tc-kbd-bg`, `--tc-kbd-fg`, `--tc-kbd-font-size`, `--tc-kbd-font-weight`, `--tc-kbd-h`, `--tc-kbd-px`, `--tc-kbd-radius`, `--tc-kbd-shadow`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-2`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-8`, `--tc-surface-control`, `--tc-surface-raised`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-on-accent`, `--tc-text-primary`, `--tc-text-secondary`
 
 ## Frameworks
 
@@ -423,13 +421,13 @@ When a chip is removed, focus moves to the chip that took its place, so people c
 
 Each group head is a button with `aria-expanded` and `aria-controls`; the options are a group named after the facet,
 each a `role="checkbox"` button with `aria-checked`, and folded groups are inert. Chip buttons are named “Remove
-Qualified” (with the `chipPrefix`: “Remove Score: 90–100”); Clean's “+N” is named “Show 2 more: …” with the hidden
+Qualified” (with the `chipPrefix`: “Remove Score: 90–100”); the “+N” is named “Show 2 more: …” with the hidden
 filters, and has `aria-expanded`. After each change a status region says how many filters are on – “3 filters
 active”, or “No filters”. `disabled` marks every option `aria-disabled`.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -499,7 +497,7 @@ active”, or “No filters”. `disabled` marks every option `aria-disabled`.
 
 Windowed: 10,000 items of groups render 302,549 nodes in 1393 ms – only the rows near the viewport are in the page.
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (clean), 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

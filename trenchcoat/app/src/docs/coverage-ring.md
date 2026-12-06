@@ -34,10 +34,6 @@ changes, the ring fills to it smoothly.
 5. **Bar** `.ui-covr__bar` – the segments from healthiest to needs attention, each sized by its count
 6. **Ends** `.ui-covr__ends` – the bar's end labels, or the segment under the pointer or focus
 
-## Looks
-
-Standard is a white card on a gray tray. Clean is one white card. The ring, bar and text are the same in both.
-
 ## Keyboard
 
 The segments are one tab stop.

@@ -1,6 +1,6 @@
 /*
  * <tc-ai-search> in real browsers: the combobox and its suggestions, submitting, AI mode's prompt and examples, the
- * contents switch, scope chips, Clear, the hotkey, controlled use, the React wrapper and axe in both looks and both
+ * contents switch, scope chips, Clear, the hotkey, controlled use, the React wrapper and axe and both
  * themes.
  */
 import { html } from "lit";
@@ -37,29 +37,27 @@ const type = (input: HTMLInputElement | HTMLTextAreaElement, text: string) => {
   input.dispatchEvent(new Event("input", { bubbles: true }));
 };
 const options = (el: Element) => [...el.querySelectorAll<HTMLElement>('[role="option"]')];
-const make = (look: "standard" | "clean" = "standard") =>
+const make = (look: "clean" = "clean") =>
   fixture<TcAiSearch>(html`<tc-ai-search look=${look} .suggestions=${SUGGESTIONS} .scopes=${SCOPES} .examples=${EXAMPLES}></tc-ai-search>`);
 
 describe("tc-ai-search", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: a combobox with scope chips, the AI mode switch, the contents checkbox and the hotkey hint`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("aisr");
-      expect(el.dataset.look).toBe(look);
-      const input = field(el);
-      expect(input.getAttribute("role")).toBe("combobox");
-      expect(input.getAttribute("aria-expanded")).toBe("false");
-      expect(input.getAttribute("aria-label")).toBe("Search");
-      expect([...el.querySelectorAll(".ui-aisr__scope")].map((s) => s.textContent!.trim())).toEqual(["Files", "Case 22-1187"]);
-      const sw = el.querySelector<HTMLElement>('[role="switch"]')!;
-      expect(sw.getAttribute("aria-checked")).toBe("false");
-      expect(sw.textContent!.trim()).toBe("AI mode");
-      expect(el.querySelector(".ui-aisr__check")!.textContent!.trim()).toBe("Search within file contents");
-      expect(el.querySelectorAll(".ui-aisr__keys kbd")).toHaveLength(2);
-      // An empty search field has no Send yet; it appears with the first character
-      expect(el.querySelector(".ui-aisr__send")).toBeNull();
-    });
-  }
+  test(`a combobox with scope chips, the AI mode switch, the contents checkbox and the hotkey hint`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("aisr");
+    expect(el.dataset.look).toBe("clean");
+    const input = field(el);
+    expect(input.getAttribute("role")).toBe("combobox");
+    expect(input.getAttribute("aria-expanded")).toBe("false");
+    expect(input.getAttribute("aria-label")).toBe("Search");
+    expect([...el.querySelectorAll(".ui-aisr__scope")].map((s) => s.textContent!.trim())).toEqual(["Files", "Case 22-1187"]);
+    const sw = el.querySelector<HTMLElement>('[role="switch"]')!;
+    expect(sw.getAttribute("aria-checked")).toBe("false");
+    expect(sw.textContent!.trim()).toBe("AI mode");
+    expect(el.querySelector(".ui-aisr__check")!.textContent!.trim()).toBe("Search within file contents");
+    expect(el.querySelectorAll(".ui-aisr__keys kbd")).toHaveLength(2);
+    // An empty search field has no Send yet; it appears with the first character
+    expect(el.querySelector(".ui-aisr__send")).toBeNull();
+  });
 
   test("the card: Standard's tray and Clean's divider, the drawn checkbox, the keys hint by mode, and the focus ring on the card", async () => {
     const std = await make();

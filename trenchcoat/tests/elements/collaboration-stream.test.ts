@@ -1,7 +1,7 @@
 /*
- * <tc-collaboration-stream> in real browsers – structure in both looks, who-to-whom in words, filter tabs with
+ * <tc-collaboration-stream> in real browsers – structure, who-to-whom in words, filter tabs with
  * counts, questions and their answers, files, details, the composer and its events, scroll pinning, the React
- * wrapper and axe in both looks and both themes.
+ * wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -41,26 +41,24 @@ const MESSAGES: CollabMessage[] = [
   },
   { id: "q1", from: "wri", to: "you", at: T0 + 300_000, kind: "question", text: "Which years?" },
 ];
-const tag = (msgs = MESSAGES, look = "standard") =>
+const tag = (msgs = MESSAGES, look = "clean") =>
   html`<tc-collaboration-stream look=${look} .participants=${PEOPLE} .messages=${msgs} locale="en-GB" time-zone="UTC"></tc-collaboration-stream>`;
 const row = (el: Element, id: string) => el.querySelector<HTMLElement>(`[data-msg="${id}"]`)!;
 const tabs = (el: Element) => [...el.querySelectorAll<HTMLButtonElement>(".ui-cls__tab")];
 
 describe("tc-collaboration-stream", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: host, who-to-whom in words, slim events, one tab stop`, async () => {
-      const el = await fixture<TcCollaborationStream>(tag(MESSAGES, look));
-      expect(el.dataset.ui).toBe("cls");
-      expect(el.dataset.look).toBe(look);
-      expect(row(el, "m2").querySelector(".ui-cls__head")!.textContent!.replace(/\s+/g, " ").trim()).toMatch(/^Researcher to Orchestrator 13:06/);
-      expect(row(el, "m1").querySelector(".ui-cls__from")!.textContent).toBe("You");
-      expect(row(el, "e1").classList.contains("ui-cls__event")).toBe(true);
-      expect(row(el, "e1").textContent).toMatch(/Orchestrator started Researcher/);
-      expect(el.querySelector('[role="tablist"]')).not.toBeNull();
-      expect(tabs(el).filter((t) => t.tabIndex === 0)).toHaveLength(1);
-      expect(el.querySelector('[role="tabpanel"]')!.getAttribute("aria-label")).toBe("Messages – Everyone");
-    });
-  }
+  test(`host, who-to-whom in words, slim events, one tab stop`, async () => {
+    const el = await fixture<TcCollaborationStream>(tag(MESSAGES, "clean"));
+    expect(el.dataset.ui).toBe("cls");
+    expect(el.dataset.look).toBe("clean");
+    expect(row(el, "m2").querySelector(".ui-cls__head")!.textContent!.replace(/\s+/g, " ").trim()).toMatch(/^Researcher to Orchestrator 13:06/);
+    expect(row(el, "m1").querySelector(".ui-cls__from")!.textContent).toBe("You");
+    expect(row(el, "e1").classList.contains("ui-cls__event")).toBe(true);
+    expect(row(el, "e1").textContent).toMatch(/Orchestrator started Researcher/);
+    expect(el.querySelector('[role="tablist"]')).not.toBeNull();
+    expect(tabs(el).filter((t) => t.tabIndex === 0)).toHaveLength(1);
+    expect(el.querySelector('[role="tabpanel"]')!.getAttribute("aria-label")).toBe("Messages – Everyone");
+  });
 
   test("tabs: Everyone, You and one per agent, with counts; arrows pick; prevented keeps the filter", async () => {
     const seen: string[] = [];

@@ -1,6 +1,6 @@
 /*
  * <tc-retrieval-settings> in real browsers: the pipeline, every control, filters and focus, controlled use, the form,
- * the React wrapper and axe in both looks and both themes.
+ * the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -40,7 +40,7 @@ const VALUE: RetrievalSettingsValue = {
   ],
 };
 
-const mount = (value: RetrievalSettingsValue = VALUE, look: "standard" | "clean" = "standard") =>
+const mount = (value: RetrievalSettingsValue = VALUE, look: "clean" = "clean") =>
   fixture<TcRetrievalSettings>(html`<tc-retrieval-settings look=${look} .value=${value} .filterFields=${FIELDS} .rerankModels=${MODELS}></tc-retrieval-settings>`);
 const changes = (el: Element) => {
   const seen: RetrievalSettingsValue[] = [];
@@ -71,20 +71,18 @@ describe("retrievalSettingsProblem", () => {
 });
 
 describe("tc-retrieval-settings", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the host is a group named by the heading, and the pipeline reads the settings`, async () => {
-      const el = await mount(VALUE, look);
-      expect(el.dataset.ui).toBe("rset");
-      expect(el.dataset.look).toBe(look);
-      expect(el.getAttribute("role")).toBe("group");
-      expect(el.getAttribute("aria-label")).toBe("Retrieval");
-      expect(!!el.querySelector(".ui-rset__card")).toBe(look === "standard");
-      expect(el.querySelector(".ui-rset__tabs")!.getAttribute("role")).toBe("tablist");
-      expect(el.querySelector(".ui-rset__tabs")!.getAttribute("aria-label")).toBe("Pipeline");
-      expect(stages(el)).toEqual(["Query, As asked", "Retrieve 40, 70% vector", "Filter, Score ≥ 0.35 · 2 rules", "Rerank, Small reranker", "8 into context, 8 chunks"]);
-      expect(el.querySelector(".ui-rset__estimate")).toBeNull();
-    });
-  }
+  test(`the host is a group named by the heading, and the pipeline reads the settings`, async () => {
+    const el = await mount(VALUE, "clean");
+    expect(el.dataset.ui).toBe("rset");
+    expect(el.dataset.look).toBe("clean");
+    expect(el.getAttribute("role")).toBe("group");
+    expect(el.getAttribute("aria-label")).toBe("Retrieval");
+    expect(!!el.querySelector(".ui-rset__card")).toBe(false);
+    expect(el.querySelector(".ui-rset__tabs")!.getAttribute("role")).toBe("tablist");
+    expect(el.querySelector(".ui-rset__tabs")!.getAttribute("aria-label")).toBe("Pipeline");
+    expect(stages(el)).toEqual(["Query, As asked", "Retrieve 40, 70% vector", "Filter, Score ≥ 0.35 · 2 rules", "Rerank, Small reranker", "8 into context, 8 chunks"]);
+    expect(el.querySelector(".ui-rset__estimate")).toBeNull();
+  });
 
   test("the pipeline follows the value: rerank off, keyword only, no rules; the estimate shows per stage and at the foot", async () => {
     const el = await mount({ ...VALUE, rerank: false, hybrid: 0, filters: [] });

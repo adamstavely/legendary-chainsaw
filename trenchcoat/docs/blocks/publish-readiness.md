@@ -9,7 +9,7 @@
 What must pass before something is released – a summary card that opens a dialog with the checks as a progress tracker, sign-offs to give, and each blocker linked (uses `@adamstavely/trenchcoat/react`: `dialog`, `progress-tracker`, `button`)
 
 - **Element:** `<tc-publish-readiness>`
-- **Size:** 21.8 KB gzip · 84.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 20.9 KB gzip · 78.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -23,7 +23,7 @@ What must pass before something is released – a summary card that opens a dial
 
 ## Example
 
-The live example is in the gallery at `#/blocks/publish-readiness`, in both looks; Replay restarts its animations.
+The live example is in the gallery at `#/blocks/publish-readiness`; Replay restarts its animations.
 
 ## Overview
 
@@ -57,10 +57,9 @@ later, a note on who approves, and the publish action follow; the action stays o
 7. **Later** `.ui-prd__later` – checks that run during approval
 8. **Note** `.ui-prd__note` – who approves and what happens next
 
-## Looks
+## Appearance
 
-Standard puts the summary's header on a gray tray above a white card. Clean is one white card with the header as its
-first row. The dialog, its tracker and its buttons follow the same look.
+One white card with the header as its first row. The dialog, its tracker and its buttons match.
 
 ## Usage
 
@@ -197,7 +196,6 @@ export class PublishReadinessExample {
 | `publishLabel` | `publish-label` | `string` | `"Submit for approval"` | The action's label |
 | `publishDisabled` | `publish-disabled` | `boolean` | `false` | Keep the publish action off even when ready – nothing to publish to yet |
 | `plainBlockers` | `plain-blockers` | `boolean` | `false` | Show blockers as plain text instead of links (nothing opens them) |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -413,7 +411,7 @@ off”). Blocker links read the blocker and where it is.
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

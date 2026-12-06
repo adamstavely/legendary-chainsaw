@@ -1,4 +1,4 @@
-// The foundations pages beside the component pages (remediation Part 4.4): getting started, looks, themes, tokens,
+// The foundations pages beside the component pages (remediation Part 4.4): getting started, themes, tokens,
 // accessibility, patterns and the changelog. Prose lives in ./foundations/*.md; the Tokens page reads tokens.css.
 import { marked } from "marked";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
@@ -12,7 +12,6 @@ const prose = import.meta.glob<string>("./foundations/*.md", { query: "?raw", im
 
 export const FOUNDATIONS: [string, string][] = [
   ["getting-started", "Getting started"],
-  ["looks", "Looks"],
   ["themes", "Themes"],
   ["tokens", "Tokens"],
   ["patterns", "Patterns"],
@@ -80,18 +79,15 @@ const kindOf = (t: Token) => (/shadow/.test(t.name) ? "shadow" : COLOR.test(t.va
 function Tokens() {
   const [q, setQ] = useState("");
   const layers: Layer[] = useMemo(() => {
-    const standard = block(tokensCss, ':where(:root, [data-tc-look="standard"]');
-    const clean = new Map(block(tokensCss, ':where([data-tc-look="clean"]').map((t) => [t.name, t.value]));
     return [
-      { title: "Primitives", about: "Raw values – look- and theme-independent. Components don't use the colour primitives directly.", tokens: block(tokensCss, ":where(:root) {"), single: true },
+      { title: "Primitives", about: "Raw values – theme-independent. Components don't use the colour primitives directly.", tokens: block(tokensCss, ":where(:root) {"), single: true },
       {
         title: "Semantic and pattern tokens",
-        about: "What components use: text, surfaces, borders, status, and one recipe per UI pattern (controls, menus, cards, trays…). Valued per look; every colour is a light / dark pair.",
-        tokens: standard.map((t) => ({ ...t, clean: clean.get(t.name) })) as Token[],
+        about: "What components use: text, surfaces, borders, status, and one recipe per UI pattern (controls, menus, cards, trays…). Every colour is a light / dark pair.",
+        tokens: block(tokensCss, ":where(:root, [data-look]) {"),
       },
     ];
   }, []);
-  const cleanOf = useMemo(() => new Map(block(tokensCss, ':where([data-tc-look="clean"]').map((t) => [t.name, t.value])), []);
   const match = (t: Token) => !q || `${t.name} ${t.group}`.toLowerCase().includes(q.toLowerCase());
   return (
     <>
@@ -99,7 +95,7 @@ function Tokens() {
         <div className="docs-eyebrow">Foundations</div>
         <h1>Tokens</h1>
         <p className="docs-lede">
-          Every value the components read. Colours are shown live in both looks and both themes – they're{" "}
+          Every value the components read. Colours are shown live in both themes – they're{" "}
           <code>light-dark()</code> pairs, so the browser resolves them where they're used. Override any of them with a plain rule:{" "}
           <code>{":root { --tc-accent: … }"}</code>.
         </p>
@@ -112,9 +108,8 @@ function Tokens() {
             <code>primitives.json</code> holds the primitives.
           </li>
           <li>
-            One file per look and theme holds the semantic and pattern tokens, as aliases where the CSS points at another token – a
-            shadow's or border's colour and width included: <code>standard-light.json</code>, <code>standard-dark.json</code>,{" "}
-            <code>clean-light.json</code> and <code>clean-dark.json</code>. Values built with <code>color-mix()</code> or{" "}
+            One file per theme holds the semantic and pattern tokens, as aliases where the CSS points at another token – a
+            shadow's or border's colour and width included: <code>light.json</code> and <code>dark.json</code>. Values built with <code>color-mix()</code> or{" "}
             <code>calc()</code> have no DTCG form, so they're exported resolved. Style Dictionary reads these files as they are.
           </li>
           <li>
@@ -128,7 +123,7 @@ function Tokens() {
             <code>none</code>). They're listed with their CSS under <code>$extensions</code> in each file.
           </li>
           <li>
-            CI checks every exported token against what a browser computes from <code>tokens.css</code>, in each look and theme.
+            CI checks every exported token against what a browser computes from <code>tokens.css</code>, in each theme.
           </li>
         </ul>
         <input className="search docs-token-search" type="search" placeholder="Filter tokens…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Filter tokens" />
@@ -153,10 +148,8 @@ function Tokens() {
                       ) : (
                       <tr>
                         <th scope="col">Token</th>
-                        <th scope="col">Standard · light</th>
-                        <th scope="col">Standard · dark</th>
-                        <th scope="col">Clean · light</th>
-                        <th scope="col">Clean · dark</th>
+                        <th scope="col">Light</th>
+                        <th scope="col">Dark</th>
                       </tr>
                       )}
                     </thead>
@@ -175,12 +168,12 @@ function Tokens() {
                                   <code className="docs-type docs-token-value">{t.value}</code>
                                 </span>
                               </td>
-                            ) : (["standard", "clean"] as const).flatMap((look) =>
+                            ) : (
                               (["light", "dark"] as const).map((theme) => (
-                                <td key={`${look}-${theme}`}>
-                                  <Swatch token={t} look={look} theme={theme} value={look === "clean" ? (cleanOf.get(t.name) ?? t.value) : t.value} />
+                                <td key={theme}>
+                                  <Swatch token={t} theme={theme} value={t.value} />
                                 </td>
-                              )),
+                              ))
                             )}
                           </tr>
                         ))}
@@ -196,11 +189,11 @@ function Tokens() {
   );
 }
 
-function Swatch({ token, look, theme, value }: { token: Token; look: "standard" | "clean"; theme: "light" | "dark"; value: string }) {
+function Swatch({ token, theme, value }: { token: Token; theme: "light" | "dark"; value: string }) {
   const kind = kindOf(token);
   if (kind === "value") return <code className="docs-type docs-token-value">{value}</code>;
   return (
-    <span className="docs-swatch-cell" data-tc-look={look} data-tc-theme={theme} title={value}>
+    <span className="docs-swatch-cell" data-tc-theme={theme} title={value}>
       {kind === "color" ? <span className="docs-swatch" style={{ background: `var(${token.name})` }} /> : <span className="docs-swatch docs-swatch-shadow" style={{ boxShadow: `var(${token.name})` }} />}
     </span>
   );

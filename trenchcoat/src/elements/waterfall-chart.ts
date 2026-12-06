@@ -16,7 +16,7 @@ import type { Accessor, Row, TooltipData } from "./internal/chart/types";
  * connectors carry each level to the next step, and each step's change is written above it (below, for a fall). The bars drop in one after another when the chart comes on screen and glide when the
  * data changes.
  *   · one tab stop: arrows move step to step, each read with its change
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-waterfall-chart heading="Grant budget" .data=${[{ label: "Awarded", value: 480 }, { label: "Equipment", value: -120 }]}></tc-waterfall-chart>
  */

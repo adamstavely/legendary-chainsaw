@@ -20,7 +20,7 @@ import { clamp } from "./internal/util";
  *   · the square, the hue and opacity are sliders: arrow keys move them, Shift for big steps, Home / End and Page keys
  *     too. Dragging works with mouse, pen and touch
  *   · CMYK is a plain device-independent conversion from sRGB – not a print profile
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-color-picker value="#3a6df0" alpha .swatches=${["#3a6df0", { value: "#f97316", name: "Accent" }]}></tc-color-picker>
  */
@@ -685,7 +685,6 @@ export class TcColorPicker extends TcElement {
         <div class="ui-clp__values">
           <tc-segmented-control
             class="ui-clp__formats"
-            look=${this.resolvedLook}
             size="sm"
             aria-label=${l.format}
             .options=${formats}
@@ -738,20 +737,8 @@ export class TcColorPicker extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="clp"] {
-  position: relative;
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  max-width: var(--tc-clp-max-w);
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  color: var(--tc-text-muted);
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="clp"] {
+/* One quiet white card */
+[data-ui="clp"] {
   position: relative;
   display: block;
   box-sizing: border-box;
@@ -782,8 +769,7 @@ export class TcColorPicker extends TcElement {
 :where([data-ui="clp"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 [data-ui="clp"] button:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 [data-ui="clp"] p { margin: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-clp__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-clp__card { border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-clp__card { border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-clp__card { display: grid; gap: var(--tc-space-4); padding: var(--tc-space-4); }
 /* ----- Sliders ----- */
 .ui-clp__slider { position: relative; touch-action: none; cursor: crosshair; outline: none; forced-color-adjust: none; }

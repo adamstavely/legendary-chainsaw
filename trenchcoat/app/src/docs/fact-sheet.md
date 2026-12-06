@@ -39,10 +39,9 @@ plainly.
 6. **Source tag** `.ui-fsh__tag` – the source and grade, tinted by band with a three-bar mark
 7. **Copy** `.ui-fsh__copy` – copies the value, when `copyable`
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it and medium-weight values. Clean is one
-white card with the header as its first row and regular-weight values. The tags, bands and scale are the same in both.
+One white card with the header as its first row and regular-weight values. The tags, bands and scale sit on it.
 
 ## Keyboard
 

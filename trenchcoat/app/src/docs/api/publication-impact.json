@@ -140,14 +140,6 @@
      "default": "undefined",
      "description": "The language for dates and numbers, e.g. \"en-GB\"; by default the browser's",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -164,10 +156,7 @@
    "cssProperties": [
     {
      "name": "--tc-pubi-ink",
-     "value": "var(--tc-chart-1)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-chart-1)"
     }
    ],
    "tokens": [
@@ -249,15 +238,11 @@
     "--tc-status-success-fg",
     "--tc-status-warning-bg",
     "--tc-status-warning-fg",
-    "--tc-surface-on-tray",
     "--tc-surface-raised",
-    "--tc-surface-tray",
     "--tc-text-muted",
     "--tc-text-primary",
     "--tc-text-secondary",
-    "--tc-tracking-tight",
-    "--tc-tray-inset",
-    "--tc-tray-radius"
+    "--tc-tracking-tight"
    ]
   }
  ],
@@ -487,7 +472,6 @@
     "why": "Every rule is keyed on :where() so the page can override it.",
     "via": [
      "itself",
-     "audience-mix",
      "internal/base",
      "tokens.css"
     ]
@@ -571,7 +555,7 @@
   "windowed": false
  },
  "size": {
-  "min": 46607,
-  "gzip": 12715
+  "min": 43835,
+  "gzip": 12227
  }
 }

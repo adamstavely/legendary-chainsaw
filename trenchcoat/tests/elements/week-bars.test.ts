@@ -1,7 +1,7 @@
 /*
- * <tc-week-bars> in real browsers: the looks and the plot's one tab stop, the total and average, goal colours and the
+ * <tc-week-bars> in real browsers: the plot's one tab stop, the total and average, goal colours and the
  * goal line, the keys and the announcements, the week switcher (and preventing it), the table view, empty and narrow,
- * the entrance and the glide, the React wrapper and axe in both looks and both themes.
+ * the entrance and the glide, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -21,9 +21,9 @@ const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const week = (label: string, values: number[]): WeekBarsWeek => ({ label, days: DAYS.map((d, i) => ({ label: d, value: values[i] })) });
 const WEEKS = [week("Mar 10–16", [300, 300, 300, 300, 300, 100, 50]), week("Mar 17–23", [450, 500, 350, 400, 0, 0, 0])];
 
-const make = (o: { look?: "standard" | "clean"; width?: number; weeks?: WeekBarsWeek[]; still?: boolean; goal?: number } = {}) =>
+const make = (o: { look?: "clean"; width?: number; weeks?: WeekBarsWeek[]; still?: boolean; goal?: number } = {}) =>
   fixture<HTMLElement>(
-    html`<div style=${`width: ${o.width ?? 520}px`}><tc-week-bars look=${o.look ?? "standard"} heading="Documents reviewed" .goal=${o.goal ?? 400} today="3" ?still=${o.still ?? true} .weeks=${o.weeks ?? WEEKS}></tc-week-bars></div>`,
+    html`<div style=${`width: ${o.width ?? 520}px`}><tc-week-bars look=${o.look ?? "clean"} heading="Documents reviewed" .goal=${o.goal ?? 400} today="3" ?still=${o.still ?? true} .weeks=${o.weeks ?? WEEKS}></tc-week-bars></div>`,
   ).then((w) => w.querySelector<TcWeekBars>("tc-week-bars")!);
 const plot = (el: Element) => el.querySelector<HTMLElement>(".ui-wkb__plot")!;
 const days = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-wkb__day")];
@@ -34,19 +34,17 @@ const status = (el: Element) => el.querySelector('[role="status"]')!.textContent
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
 
 describe("tc-week-bars", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the host, the plot group named by the heading, one tab stop`, async () => {
-      const el = await make({ look });
-      expect(el.dataset.ui).toBe("wkb");
-      expect(el.dataset.look).toBe(look);
-      const p = plot(el);
-      expect(p.getAttribute("role")).toBe("group");
-      expect(p.tabIndex).toBe(0);
-      expect(document.getElementById(p.getAttribute("aria-labelledby")!)!.textContent).toBe("Documents reviewed");
-      expect(el.querySelector(".ui-wkb__bars")!.getAttribute("aria-hidden")).toBe("true");
-      expect([...el.querySelectorAll(".ui-wkb__step")].map((b) => b.textContent!.trim())).toEqual(["Previous week", "Next week"]);
-    });
-  }
+  test(`the host, the plot group named by the heading, one tab stop`, async () => {
+    const el = await make({ look: "clean" });
+    expect(el.dataset.ui).toBe("wkb");
+    expect(el.dataset.look).toBe("clean");
+    const p = plot(el);
+    expect(p.getAttribute("role")).toBe("group");
+    expect(p.tabIndex).toBe(0);
+    expect(document.getElementById(p.getAttribute("aria-labelledby")!)!.textContent).toBe("Documents reviewed");
+    expect(el.querySelector(".ui-wkb__bars")!.getAttribute("aria-hidden")).toBe("true");
+    expect([...el.querySelectorAll(".ui-wkb__step")].map((b) => b.textContent!.trim())).toEqual(["Previous week", "Next week"]);
+  });
 
   test("the last week by default: total, average, goal colours, today, and the words", async () => {
     const el = await make();
@@ -201,21 +199,19 @@ describe("tc-week-bars", () => {
     host.remove();
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    for (const scheme of ["light", "dark"] as const) {
-      test(`axe: ${look}, ${scheme}`, async () => {
-        document.documentElement.style.colorScheme = scheme;
-        const wrap = await fixture<HTMLElement>(html`<div style="width: 520px; background: var(--tc-surface-raised)">
-          <tc-week-bars look=${look} heading="Documents reviewed" goal="400" today="3" .weeks=${WEEKS}></tc-week-bars>
-        </div>`);
-        await finish(wrap);
-        const el = wrap.querySelector<TcWeekBars>("tc-week-bars")!;
-        key(plot(el), "ArrowRight");
-        await settle();
-        const { violations } = await axe.run(wrap);
-        document.documentElement.style.colorScheme = "";
-        expect(violations.map((v) => v.id)).toEqual([]);
-      });
-    }
+  for (const scheme of ["light", "dark"] as const) {
+    test(`axe: clean, ${scheme}`, async () => {
+      document.documentElement.style.colorScheme = scheme;
+      const wrap = await fixture<HTMLElement>(html`<div style="width: 520px; background: var(--tc-surface-raised)">
+        <tc-week-bars look=clean heading="Documents reviewed" goal="400" today="3" .weeks=${WEEKS}></tc-week-bars>
+      </div>`);
+      await finish(wrap);
+      const el = wrap.querySelector<TcWeekBars>("tc-week-bars")!;
+      key(plot(el), "ArrowRight");
+      await settle();
+      const { violations } = await axe.run(wrap);
+      document.documentElement.style.colorScheme = "";
+      expect(violations.map((v) => v.id)).toEqual([]);
+    });
   }
 });

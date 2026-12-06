@@ -9,7 +9,7 @@
 Code that streams in with syntax colours from the theme – Copy, Apply, and a diff against the current file before you apply it
 
 - **Element:** `<tc-code-block>`
-- **Size:** 23.3 KB gzip · 86.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 21.2 KB gzip · 70.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -55,10 +55,9 @@ Long code can be capped to a height; the body then scrolls and follows the end u
 3. **Code** `.ui-cblk__scroll` – the coloured lines, with line numbers in a gutter
 4. **Line number** `.ui-cblk__no` – the gutter, two columns (old and new) in the diff
 
-## Looks
+## Appearance
 
-Standard sets the head on the gray tray and the code on a white card below it. Clean is one white card with a
-hairline head row above the code. `bare` drops the tray and card in both, for a code block inside another
+One white card with a hairline head row above the code. `bare` drops the card, for a code block inside another
 component's card – the diff counts then move into the head.
 
 ## Usage
@@ -190,7 +189,6 @@ export class CodeBlockExample {
 | `wrap` | `wrap` | `boolean` | `false` | Wrap long lines instead of scrolling sideways |
 | `maxHeight` | `max-height` | `number` | `0` | Cap the body's height in px (0: grow with the code); a capped body scrolls and follows the end while streaming |
 | `bare` | `bare` | `boolean` | `false` | No tray or card around it – for use inside another component's card |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -204,23 +202,23 @@ export class CodeBlockExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-code-block-keyword` | `var(--tc-syntax-keyword)` | both |
-| `--tc-code-block-string` | `var(--tc-syntax-string)` | both |
-| `--tc-code-block-number` | `var(--tc-syntax-number)` | both |
-| `--tc-code-block-comment` | `var(--tc-syntax-comment)` | both |
-| `--tc-code-block-function` | `var(--tc-syntax-function)` | both |
-| `--tc-code-block-type` | `var(--tc-syntax-type)` | both |
-| `--tc-code-block-property` | `var(--tc-syntax-property)` | both |
-| `--tc-code-block-tag` | `var(--tc-syntax-tag)` | both |
-| `--tc-code-block-punctuation` | `var(--tc-syntax-punctuation)` | both |
-| `--tc-code-block-text` | `var(--tc-syntax-text)` | both |
-| `--tc-code-block-digits` | `2` | not set – this fallback applies |
+| Custom property | Value |
+| --- | --- |
+| `--tc-code-block-keyword` | `var(--tc-syntax-keyword)` |
+| `--tc-code-block-string` | `var(--tc-syntax-string)` |
+| `--tc-code-block-number` | `var(--tc-syntax-number)` |
+| `--tc-code-block-comment` | `var(--tc-syntax-comment)` |
+| `--tc-code-block-function` | `var(--tc-syntax-function)` |
+| `--tc-code-block-type` | `var(--tc-syntax-type)` |
+| `--tc-code-block-property` | `var(--tc-syntax-property)` |
+| `--tc-code-block-tag` | `var(--tc-syntax-tag)` |
+| `--tc-code-block-punctuation` | `var(--tc-syntax-punctuation)` |
+| `--tc-code-block-text` | `var(--tc-syntax-text)` |
+| `--tc-code-block-digits` | `2` – not set; this fallback applies |
 
-#### Design tokens it reads (72)
+#### Design tokens it reads (68)
 
-`--tc-accent`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-primary-bg`, `--tc-action-primary-bg-active`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-border-default`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-shimmer`, `--tc-duration-slow`, `--tc-ease-in-out`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-radius-2xs`, `--tc-radius-lg`, `--tc-radius-sm`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-syntax-comment`, `--tc-syntax-function`, `--tc-syntax-keyword`, `--tc-syntax-number`, `--tc-syntax-property`, `--tc-syntax-punctuation`, `--tc-syntax-string`, `--tc-syntax-tag`, `--tc-syntax-text`, `--tc-syntax-type`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tracking-normal`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-primary-bg`, `--tc-action-primary-bg-active`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-border-default`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-shimmer`, `--tc-duration-slow`, `--tc-ease-in-out`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-radius-2xs`, `--tc-radius-lg`, `--tc-radius-sm`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-syntax-comment`, `--tc-syntax-function`, `--tc-syntax-keyword`, `--tc-syntax-number`, `--tc-syntax-property`, `--tc-syntax-punctuation`, `--tc-syntax-string`, `--tc-syntax-tag`, `--tc-syntax-text`, `--tc-syntax-type`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`
 
 #### Functions
 
@@ -432,7 +430,7 @@ status says “Copied”, or “Couldn't copy” if the clipboard refused.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -458,7 +456,7 @@ status says “Copied”, or “Couldn't copy” if the clipboard refused.
 | inert | 102 | 112 | 15.5 | 15.5 | inline-diff | Closed and leaving parts are out of the tab order and hidden from screen readers. |
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit, inline-diff | Focus rings for keyboard users. |
 | :has() | 105 | 121 | 15.4 | 15.4 | inline-diff | Layout and state that depend on what's inside a part (an icon present, a focused field). |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, inline-diff, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, inline-diff, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | Async Clipboard (writeText) | 66 (Edge 79) | 63 | 13.1 | 13.4 | itself | Copy buttons. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | inline-diff | – |
 | IntersectionObserver | 51 (Edge 15) | 55 | 12.1 | 12.2 | internal/controllers | – |

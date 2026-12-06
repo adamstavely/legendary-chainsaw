@@ -9,7 +9,7 @@
 One chart repeated in a grid, a panel per value of a field – any chart a spec can draw – on a shared scale, with one legend, linked pointing and columns that fit the width.
 
 - **Element:** `<tc-small-multiples>`
-- **Size:** 157.1 KB gzip · 491.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 156.7 KB gzip · 484.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -66,11 +66,11 @@ without their tooltips, so a month can be read across labs at a glance.
 3. **Panel** `.ui-sml__panel` – a list item: its facet value `.ui-sml__name` and its chart, drawn bare
 4. **Problem** `.ui-sml__problem` – what's wrong with the spec, in place of the grid
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above one white card holding the grid; Clean is one white card with the
-header as its first row. The panels are bare charts – no tray or card of their own – so the grid reads as one figure.
-The legend uses the charts' own swatches and inks; the facet names are in the strong text ink above each panel.
+One white card, with the header as its first row. The panels are bare charts – no card of their own – so the grid
+reads as one figure. The legend uses the charts' own swatches and inks; the facet names are in the strong text ink
+above each panel.
 
 ## Usage
 
@@ -197,7 +197,6 @@ export class SmallMultiplesExample {
 | `shared` | `shared` | `SmallMultiplesShared` | `"y"` | Which scales the panels share: the value axis ("y"), x too ("both"), or none |
 | `panelHeight` | `panel-height` | `number \| undefined` | `undefined` | Each panel's chart height, in px; by default the chart's own for its width |
 | `smallMultiplesLabels` | – | `Partial<SmallMultiplesLabels>` | `{}` | The grid's own words, merged over defaultSmallMultiplesLabels |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -212,13 +211,13 @@ export class SmallMultiplesExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-sml-cols` | `2` | not set – this fallback applies |
+| Custom property | Value |
+| --- | --- |
+| `--tc-sml-cols` | `2` – not set; this fallback applies |
 
-#### Design tokens it reads (23)
+#### Design tokens it reads (18)
 
-`--tc-border-strong`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-strong`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-4`, `--tc-space-5`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-border-strong`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-strong`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-4`, `--tc-space-5`, `--tc-surface-raised`, `--tc-text-primary`, `--tc-text-secondary`
 
 ## Frameworks
 
@@ -306,7 +305,7 @@ in any chart. Moving with the arrows lights the same x in the other panels too.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -331,7 +330,7 @@ in any chart. Moving with the arrows lights the same x in the other panels too.
 | Container size queries | 105 | 110 | 16 | 16 | internal/chart/element | Components adapt to the width they're given, not the window's. |
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | internal/kit, internal/chart/element | Focus rings for keyboard users. |
 | :has() | 105 | 121 | 15.4 | 15.4 | internal/chart/element | Layout and state that depend on what's inside a part (an icon present, a focused field). |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, internal/chart/element, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | itself | – |
 
 ### Progressive

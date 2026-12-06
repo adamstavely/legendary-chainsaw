@@ -37,13 +37,13 @@ The pills grow in when the card first comes on screen.
 6. **Tiles** `.ui-stgb__tiles` – a tile per stage with its name and count
 7. **Table** `.ui-stgb__table` – the table view: stage, count and share of first
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row. Pills take the chart colours in order (`--tc-chart-1` to `--tc-chart-6`) unless a stage gives its own `color`;
-`mono` draws them all in one ink, `--tc-stgb-mono`. The track is `--tc-stgb-track` and the pill height
-`--tc-stgb-pill-h`. When a stage is in front, the others' pills fade towards the track by colour, not by opacity, so
-their names and counts keep their contrast. `still` (or the system's reduced-motion setting) draws everything at once.
+One white card, with the header as its first row. Pills take the chart colours in order (`--tc-chart-1` to
+`--tc-chart-6`) unless a stage gives its own `color`; `mono` draws them all in one ink, `--tc-stgb-mono`. The track is
+`--tc-stgb-track` and the pill height `--tc-stgb-pill-h`. When a stage is in front, the others' pills fade towards the
+track by colour, not by opacity, so their names and counts keep their contrast. `still` (or the system's
+reduced-motion setting) draws everything at once.
 
 ## Keyboard
 

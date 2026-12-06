@@ -7,7 +7,6 @@ import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { shieldCheck } from "./internal/icons";
 import { RequestController, type RequestState } from "./internal/controllers";
-import type { Look } from "./internal/look";
 import { ModalController } from "./internal/modal";
 
 /*
@@ -27,8 +26,7 @@ import { ModalController } from "./internal/modal";
  *   · the app owns the text and the record: tc-accept (cancelable) carries `{ version, consents }`; the app records it
  *     through `recordAcceptance` (Accept shows Saving…, a failure shows the error and Try again) or drives `pending`
  *     and `error` itself. The element never stores or sends anything. Print and Download are events
- * Standard: the header and the consents on the gray tray, the text on a white card between them. Clean: one white
- * surface divided by hairlines, the jump list marked with a thin rule, quieter text and thinner icons.
+ * One white surface divided by hairlines, the jump list marked with a thin rule, quieter text and thinner icons.
  *
  *   <tc-terms-dialog open heading="Terms of Service" version="4.0" .sections=${sections} .consents=${consents}></tc-terms-dialog>
  */
@@ -80,8 +78,8 @@ const END_SLACK = 4;
 const READ_LINE = 40;
 let instances = 0;
 
-const icon = (look: Look, d: TemplateResult, size = 16) =>
-  html`<svg viewBox="0 0 16 16" width=${size} height=${size} class="ui-tdlg__icon" stroke-width=${look === "clean" ? 1.2 : 1.5} aria-hidden="true">${d}</svg>`;
+const icon = (d: TemplateResult, size = 16) =>
+  html`<svg viewBox="0 0 16 16" width=${size} height=${size} class="ui-tdlg__icon" stroke-width=${1.2} aria-hidden="true">${d}</svg>`;
 
 /** Plain text as paragraphs and lists: a blank line starts a paragraph, lines starting "- " or "• " are list items */
 function prose(text: string) {
@@ -489,25 +487,25 @@ export class TcTermsDialog extends TcElement {
 
   /* ---------- Rendering ---------- */
 
-  private tool(look: Look, cls: string, label: string, d: TemplateResult, run: () => void, disabled = false) {
-    return html`<button type="button" class="ui-tdlg__tool ${cls}" aria-label=${label} title=${label} aria-disabled=${ifDefined(disabled ? "true" : undefined)} @click=${() => !disabled && run()}>${icon(look, d)}</button>`;
+  private tool(cls: string, label: string, d: TemplateResult, run: () => void, disabled = false) {
+    return html`<button type="button" class="ui-tdlg__tool ${cls}" aria-label=${label} title=${label} aria-disabled=${ifDefined(disabled ? "true" : undefined)} @click=${() => !disabled && run()}>${icon(d)}</button>`;
   }
 
-  private head(look: Look) {
+  private head() {
     const meta = [this.version && `Version ${this.version}`, this.effectiveDate && `${this.dateLabel} ${this.effectiveDate}`].filter(Boolean).join(" · ");
     const tools = [
-      this.printable ? this.tool(look, "ui-tdlg__print", "Print", printIcon, () => this.emit<TermsFileDetail>("tc-print", { version: this.version })) : null,
-      this.downloadable ? this.tool(look, "ui-tdlg__download", "Download", downloadIcon, () => this.emit<TermsFileDetail>("tc-download", { version: this.version })) : null,
+      this.printable ? this.tool("ui-tdlg__print", "Print", printIcon, () => this.emit<TermsFileDetail>("tc-print", { version: this.version })) : null,
+      this.downloadable ? this.tool("ui-tdlg__download", "Download", downloadIcon, () => this.emit<TermsFileDetail>("tc-download", { version: this.version })) : null,
     ].filter(Boolean);
     const aside = html`${this.reaccept ? html`<span class="ui-tdlg__pill">Updated</span>` : nothing}${tools.length || !this.blocking
-      ? html`<span class="ui-tdlg__tools">${tools}${this.blocking ? nothing : this.tool(look, "ui-tdlg__close", this.closeLabel, closeIcon, () => this.dismiss(), this.busy)}</span>`
+      ? html`<span class="ui-tdlg__tools">${tools}${this.blocking ? nothing : this.tool("ui-tdlg__close", this.closeLabel, closeIcon, () => this.dismiss(), this.busy)}</span>`
       : nothing}`;
     const ack = this.acknowledger.trim();
     const subtitle = ack ? html`<span class="ui-tdlg__ack">I, <strong class="ui-tdlg__who">${ack}</strong>, ${this.acknowledgeLabel}</span>` : "";
-    return cardHead({ icon: shieldCheck, iconSize: "lg", title: this.heading, subtitle, id: `${this.uid}-title`, level: 2, aside, meta });
+    return cardHead({ icon: shieldCheck, title: this.heading, subtitle, id: `${this.uid}-title`, level: 2, aside, meta });
   }
 
-  private toc(look: Look) {
+  private toc() {
     const entries = this.entries;
     if (entries.length < 2) return nothing;
     const current = entries[Math.min(this.active, entries.length - 1)];
@@ -521,7 +519,7 @@ export class TcTermsDialog extends TcElement {
       >
         <span class="ui-tdlg__toc-key">${this.contentsLabel}</span>
         <span class="ui-tdlg__toc-now">${current.n ? html`<span class="ui-tdlg__num">${current.n}</span> ` : nothing}${current.text}</span>
-        ${icon(look, chevronIcon, 14)}
+        ${icon(chevronIcon, 14)}
       </button>
       <p class="ui-tdlg__toc-title" aria-hidden="true">${this.contentsLabel}</p>
       <ol class="ui-tdlg__toc-list" id=${`${this.uid}-toc`}>
@@ -544,7 +542,7 @@ export class TcTermsDialog extends TcElement {
     </nav>`;
   }
 
-  private changesBlock(look: Look) {
+  private changesBlock() {
     const list = this.changeList;
     if (!list.length) return nothing;
     const since = this.previousVersion
@@ -562,7 +560,7 @@ export class TcTermsDialog extends TcElement {
             <span class="ui-tdlg__change-text">${c.text}</span>
             ${s
               ? html`<a class="ui-tdlg__change-link" href=${`#${this.sectionId(s.id)}`} @click=${(e: Event) => this.jump(e, this.sectionId(s.id))}
-                  ><span class="ui-tdlg__sr">Read section </span>${n}. ${s.heading}${icon(look, arrowIcon, 12)}</a
+                  ><span class="ui-tdlg__sr">Read section </span>${n}. ${s.heading}${icon(arrowIcon, 12)}</a
                 >`
               : nothing}
           </li>`;
@@ -585,7 +583,7 @@ export class TcTermsDialog extends TcElement {
     );
   }
 
-  private consentRows(look: Look) {
+  private consentRows() {
     if (!this.consents.length) return nothing;
     return html`<fieldset class="ui-tdlg__consents">
       <legend class="ui-tdlg__sr">Your agreement</legend>
@@ -606,7 +604,7 @@ export class TcTermsDialog extends TcElement {
                 aria-describedby=${c.description ? `${id}-d` : nothing}
                 ?disabled=${this.busy}
                 @change=${(e: Event) => this.toggle(c, (e.target as HTMLInputElement).checked)}
-              />${icon(look, checkIcon, 16)}
+              />${icon(checkIcon, 16)}
             </span>
             <label class="ui-tdlg__consent-label" for=${id}>${c.label}${c.required ? html`<span class="ui-tdlg__req" aria-hidden="true">Required</span>` : nothing}</label>
             ${c.description ? html`<p class="ui-tdlg__consent-desc" id=${`${id}-d`}>${c.description}</p>` : nothing}
@@ -616,21 +614,21 @@ export class TcTermsDialog extends TcElement {
     </fieldset>`;
   }
 
-  private foot(look: Look) {
+  private foot() {
     const held = this.held;
     const busy = this.busy;
     const failure = this.failure;
     const why = held ? this.reason : "";
     return html`<div class="ui-tdlg__foot">
-      ${this.consentRows(look)}
+      ${this.consentRows()}
       ${failure
         ? html`<div class="ui-tdlg__error" role="alert">
-            ${icon(look, alertIcon, 14)}<span class="ui-tdlg__error-text">${failure}</span>
+            ${icon(alertIcon, 14)}<span class="ui-tdlg__error-text">${failure}</span>
             <button type="button" class="ui-tdlg__retry" @click=${() => this.accept()}>${this.retryLabel}</button>
           </div>`
         : nothing}
       <div class="ui-tdlg__bar">
-        <p class="ui-tdlg__why" id=${`${this.uid}-why`} ?data-nudged=${this.nudged && held} ?hidden=${!why}>${icon(look, lockIcon, 14)}<span>${why}</span></p>
+        <p class="ui-tdlg__why" id=${`${this.uid}-why`} ?data-nudged=${this.nudged && held} ?hidden=${!why}>${icon(lockIcon, 14)}<span>${why}</span></p>
         <div class="ui-tdlg__acts">
           ${this.canDecline
             ? html`<button type="button" class="ui-tdlg__btn ui-tdlg__decline" aria-disabled=${ifDefined(busy ? "true" : undefined)} @click=${() => this.decline()}>${this.declineLabel}</button>`
@@ -652,7 +650,6 @@ export class TcTermsDialog extends TcElement {
   }
 
   protected override render() {
-    const look = this.resolvedLook;
     const hasToc = this.entries.length >= 2;
     return html`<dialog
       class="ui-tdlg__dialog"
@@ -666,17 +663,17 @@ export class TcTermsDialog extends TcElement {
       @close=${this.onNativeClose}
     >
       <div class="ui-tdlg__panel">
-        ${this.head(look)}
+        ${this.head()}
         <div class="ui-tdlg__card">
           <div class="ui-tdlg__progress" aria-hidden="true"><span class="ui-tdlg__progress-fill"></span></div>
           <div class="ui-tdlg__body" ?data-toc=${hasToc}>
-            ${this.toc(look)}
+            ${this.toc()}
             <div class="ui-tdlg__doc" tabindex="0" role="region" aria-label=${`${this.heading} text`} @scroll=${this.onScroll}>
-              <div class="ui-tdlg__flow">${this.changesBlock(look)}${this.text()}</div>
+              <div class="ui-tdlg__flow">${this.changesBlock()}${this.text()}</div>
             </div>
           </div>
         </div>
-        ${this.foot(look)}
+        ${this.foot()}
       </div>
       <span class="ui-tdlg__sr" role="status">${this.said}</span>
     </dialog>`;
@@ -690,8 +687,7 @@ export class TcTermsDialog extends TcElement {
 .ui-tdlg__dialog::backdrop { background: var(--tc-scrim); }
 .ui-tdlg__dialog[open] { animation: ui-tdlg-pop var(--tc-duration-moderate) var(--tc-ease-move) both; }
 @keyframes ui-tdlg-pop { from { opacity: 0; transform: translateY(8px) scale(0.985); } }
-:where([data-look="standard"], [data-look="standard"] *) .ui-tdlg__dialog { padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); box-shadow: var(--tc-shadow-overlay); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-tdlg__dialog { border-radius: var(--tc-card-radius); background: var(--tc-surface-overlay); box-shadow: var(--tc-shadow-overlay); font-weight: var(--tc-font-weight-regular); }
+.ui-tdlg__dialog { border-radius: var(--tc-card-radius); background: var(--tc-surface-overlay); box-shadow: var(--tc-shadow-overlay); font-weight: var(--tc-font-weight-regular); }
 .ui-tdlg__dialog *, .ui-tdlg__dialog *::before, .ui-tdlg__dialog *::after { box-sizing: border-box; }
 :where(.ui-tdlg__dialog) :is(h2, h3, p, ul, ol, fieldset) { margin: 0; padding: 0; }
 :where(.ui-tdlg__dialog) fieldset { min-width: 0; border: 0; }
@@ -713,28 +709,25 @@ export class TcTermsDialog extends TcElement {
 .ui-tdlg__close { margin-left: var(--tc-space-1); }
 
 .ui-tdlg__card { position: relative; display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; overflow: hidden; }
-:where([data-look="standard"], [data-look="standard"] *) .ui-tdlg__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-tdlg__card { border-top: var(--tc-hairline) solid var(--tc-divider); border-bottom: var(--tc-hairline) solid var(--tc-divider); }
+.ui-tdlg__card { border-top: var(--tc-hairline) solid var(--tc-divider); border-bottom: var(--tc-hairline) solid var(--tc-divider); }
 /* How far through the text: a hairline that fills */
 .ui-tdlg__progress { position: absolute; top: 0; left: 0; right: 0; z-index: 2; height: 2px; overflow: hidden; pointer-events: none; }
 .ui-tdlg__progress-fill { display: block; width: 100%; height: 100%; background: var(--tc-accent); transform: scaleX(0); transform-origin: left; transition: transform var(--tc-duration-fast) linear; }
-:where([data-look="clean"], [data-look="clean"] *) .ui-tdlg__progress-fill { opacity: 0.7; }
+.ui-tdlg__progress-fill { opacity: 0.7; }
 
 .ui-tdlg__body { position: relative; display: grid; flex: 1 1 auto; min-height: 0; grid-template-rows: minmax(0, 1fr); }
 .ui-tdlg__body[data-toc] { grid-template-columns: 216px minmax(0, 1fr); }
 
 /* The jump list: a column beside the text; a Contents button above it when narrow */
 .ui-tdlg__toc { position: relative; min-height: 0; overflow-y: auto; padding: var(--tc-space-4) var(--tc-space-2) var(--tc-space-4) var(--tc-space-3); border-right: var(--tc-hairline) solid var(--tc-divider); scrollbar-width: thin; scrollbar-color: var(--tc-fill-strong) transparent; }
-:where([data-look="standard"], [data-look="standard"] *) .ui-tdlg__toc { background: var(--tc-surface-well); }
 .ui-tdlg__toc-toggle { display: none; }
 .ui-tdlg__toc-title { padding: 0 var(--tc-space-2) var(--tc-space-2); color: var(--tc-caption-color); font-size: var(--tc-caption-font-size); font-weight: var(--tc-caption-font-weight); line-height: var(--tc-caption-line-height); letter-spacing: var(--tc-caption-tracking); text-transform: var(--tc-caption-transform); }
 .ui-tdlg__toc-list { display: grid; gap: var(--tc-space-0-5); list-style: none; }
 .ui-tdlg__toc-link { position: relative; display: flex; align-items: baseline; gap: var(--tc-space-2); padding: var(--tc-space-1-5) var(--tc-space-2); border-radius: var(--tc-radius-md); color: var(--tc-text-secondary); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); text-decoration: none; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-tdlg__toc-link:hover { background: var(--tc-fill-subtle); color: var(--tc-text-primary); }
 .ui-tdlg__toc-link[aria-current] { color: var(--tc-text-primary); font-weight: var(--tc-font-weight-medium); }
-:where([data-look="standard"], [data-look="standard"] *) .ui-tdlg__toc-link[aria-current] { background: var(--tc-surface-on-tray); box-shadow: var(--tc-shadow-control); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-tdlg__toc-link { border-radius: 0 var(--tc-radius-sm) var(--tc-radius-sm) 0; }
-:where([data-look="clean"], [data-look="clean"] *) .ui-tdlg__toc-link[aria-current] { background: var(--tc-accent-subtle); box-shadow: inset 2px 0 0 var(--tc-accent); }
+.ui-tdlg__toc-link { border-radius: 0 var(--tc-radius-sm) var(--tc-radius-sm) 0; }
+.ui-tdlg__toc-link[aria-current] { background: var(--tc-accent-subtle); box-shadow: inset 2px 0 0 var(--tc-accent); }
 .ui-tdlg__num { flex: none; min-width: 1.4em; color: var(--tc-text-muted); font-family: var(--tc-font-mono); font-size: var(--tc-font-size-xs); font-variant-numeric: tabular-nums; }
 .ui-tdlg__toc-link[aria-current] .ui-tdlg__num { color: var(--tc-accent-text); }
 .ui-tdlg__toc-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
@@ -746,7 +739,7 @@ export class TcTermsDialog extends TcElement {
 .ui-tdlg__flow { display: grid; gap: var(--tc-space-6); max-width: 68ch; padding: var(--tc-space-5) var(--tc-space-6) var(--tc-space-8); }
 .ui-tdlg__section { display: grid; gap: var(--tc-space-2); }
 .ui-tdlg__section-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--tc-space-1) var(--tc-space-2); color: var(--tc-text-primary); font-size: var(--tc-font-size-lg); font-weight: var(--tc-font-weight-semibold); line-height: var(--tc-line-height-normal); letter-spacing: var(--tc-tracking-snug); scroll-margin-top: var(--tc-space-4); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-tdlg__section-title { font-weight: var(--tc-font-weight-medium); }
+.ui-tdlg__section-title { font-weight: var(--tc-font-weight-medium); }
 .ui-tdlg__section-title:focus { outline: none; }
 .ui-tdlg__section-title:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); border-radius: var(--tc-radius-xs); }
 .ui-tdlg__section-num { min-width: 1.25em; color: var(--tc-text-muted); font-weight: var(--tc-font-weight-medium); font-variant-numeric: tabular-nums; }
@@ -762,9 +755,9 @@ export class TcTermsDialog extends TcElement {
 
 /* What's changed: first, above the text, each change linked to its section */
 .ui-tdlg__changes { display: grid; gap: var(--tc-space-2); padding: var(--tc-space-4); border-radius: var(--tc-radius-lg); background: var(--tc-status-info-bg); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-tdlg__changes { padding: var(--tc-space-1) 0 var(--tc-space-1) var(--tc-space-4); border-radius: 0; background: none; box-shadow: inset 2px 0 0 var(--tc-status-info-solid); }
+.ui-tdlg__changes { padding: var(--tc-space-1) 0 var(--tc-space-1) var(--tc-space-4); border-radius: 0; background: none; box-shadow: inset 2px 0 0 var(--tc-status-info-solid); }
 .ui-tdlg__changes-title { color: var(--tc-text-primary); font-size: var(--tc-font-size-lg); font-weight: var(--tc-font-weight-semibold); line-height: var(--tc-line-height-normal); scroll-margin-top: var(--tc-space-4); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-tdlg__changes-title { font-weight: var(--tc-font-weight-medium); }
+.ui-tdlg__changes-title { font-weight: var(--tc-font-weight-medium); }
 .ui-tdlg__changes-title:focus { outline: none; }
 .ui-tdlg__since { margin-top: calc(-1 * var(--tc-space-1-5)); color: var(--tc-text-secondary); font-size: var(--tc-font-size-sm); }
 .ui-tdlg__change-list { display: grid; gap: var(--tc-space-2); margin-top: var(--tc-space-1); list-style: none; }
@@ -775,7 +768,7 @@ export class TcTermsDialog extends TcElement {
 
 /* The foot: the consents, then the reason Accept is held and the actions */
 .ui-tdlg__foot { display: grid; gap: var(--tc-space-3); padding: var(--tc-space-3) var(--tc-space-3) var(--tc-space-2-5); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-tdlg__foot { padding: var(--tc-space-4); }
+.ui-tdlg__foot { padding: var(--tc-space-4); }
 .ui-tdlg__consents { display: grid; gap: var(--tc-space-2-5); }
 .ui-tdlg__consent { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--tc-space-2-5); row-gap: var(--tc-space-0-5); align-items: start; }
 .ui-tdlg__box { position: relative; top: 1px; display: grid; width: 18px; height: 18px; }
@@ -787,7 +780,6 @@ export class TcTermsDialog extends TcElement {
 .ui-tdlg__box svg { position: absolute; inset: 1px; width: 16px; height: 16px; stroke: var(--tc-text-on-accent); stroke-width: 1.8; opacity: 0; transform: scale(0.6); transition: opacity var(--tc-duration-fast) var(--tc-ease-standard), transform var(--tc-duration-moderate) var(--tc-ease-move); pointer-events: none; }
 .ui-tdlg__box input:checked + svg { opacity: 1; transform: none; }
 .ui-tdlg__consent-label { min-width: 0; color: var(--tc-text-primary); font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-normal); cursor: pointer; overflow-wrap: anywhere; }
-:where([data-look="standard"], [data-look="standard"] *) .ui-tdlg__consent-label { font-weight: var(--tc-font-weight-medium); }
 .ui-tdlg__req { display: inline-block; margin-left: var(--tc-space-2); color: var(--tc-text-muted); font-size: var(--tc-font-size-xs); font-weight: var(--tc-font-weight-regular); }
 .ui-tdlg__consent-desc { grid-column: 2; color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); }
 
@@ -815,7 +807,6 @@ export class TcTermsDialog extends TcElement {
 @container (max-width: 639px) {
   .ui-tdlg__body[data-toc] { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
   .ui-tdlg__toc { overflow: visible; padding: 0; border-right: 0; border-bottom: var(--tc-hairline) solid var(--tc-divider); background: none; }
-  :where([data-look="standard"], [data-look="standard"] *) .ui-tdlg__toc { background: none; }
   .ui-tdlg__toc-title { display: none; }
   .ui-tdlg__toc-toggle { display: flex; align-items: center; gap: var(--tc-space-2); width: 100%; min-height: 44px; padding: var(--tc-space-2) var(--tc-space-4); color: var(--tc-text-primary); font-size: var(--tc-font-size-sm); }
   .ui-tdlg__toc-toggle > svg { margin-left: auto; color: var(--tc-text-muted); transition: transform var(--tc-duration-fast) var(--tc-ease-standard); }

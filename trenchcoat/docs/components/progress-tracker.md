@@ -9,7 +9,7 @@
 Onboarding checklist with an animated progress bar, ticks that draw themselves and auto play
 
 - **Element:** `<tc-progress-tracker>`
-- **Size:** 9.6 KB gzip · 33.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.8 KB gzip · 27.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -57,12 +57,11 @@ does itself: steps can be done, `failed` or `pending`, and say so in words.
 4. **Step** `.ui-progress__step` – a check (a cross when failed, a turning ring when pending), the label, the state
 5. **Pause / Play** `.ui-progress__play` – only with `auto-play`; stops and restarts it
 
-## Looks
+## Appearance
 
-Standard puts the header on a gray tray above a white card with a thick dark bar and dark checks, with roomier
-padding. Clean is a narrower white card with the header as its first row, hairline shadows and quieter gray type; the
-bar is thin and blue and the checks blue. Both lines through done steps unless `done-style="plain"`; both are up to
-360 px (Clean 340 px) wide, 560 px with `fit="wide"`, or as wide as their container with `fit="fill"`.
+A narrow white card with the header as its first row, hairline shadows and quieter gray type; the bar is thin and blue
+and the checks blue. It lines through done steps unless `done-style="plain"`; it is up to 340 px wide, 560 px with
+`fit="wide"`, or as wide as its container with `fit="fill"`.
 
 ## Usage
 
@@ -192,9 +191,8 @@ export class ProgressTrackerExample {
 | `autoPlay` | `auto-play` | `boolean` | `false` | Ticks the open steps one after another, then starts over |
 | `interval` | `interval` | `number` | `2200` | Pause between two automatic steps, in ms |
 | `readonly` | `readonly` | `boolean` | `false` | A status list: every step shows its state as text, nothing can be ticked and auto play stays off |
-| `doneStyle` | `done-style` | `ProgressDoneStyle` | `"strike"` | How done steps look: "strike" draws a line through them, "plain" only grays them |
-| `fit` | `fit` | `ProgressFit` | `"compact"` | The card's width: "compact" (up to 360 px), "wide" (up to 560 px) or "fill" (no maximum) |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
+| `doneStyle` | `done-style` | `ProgressDoneStyle` | `"strike"` | How done steps are drawn: "strike" draws a line through them, "plain" only grays them |
+| `fit` | `fit` | `ProgressFit` | `"compact"` | The card's width: "compact" (up to 340 px), "wide" (up to 560 px) or "fill" (no maximum) |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -207,13 +205,13 @@ export class ProgressTrackerExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-progress-tracker-shine` | `light-dark(rgba(255, 255, 255, 0.82), #ffffff)` | standard, clean |
+| Custom property | Value |
+| --- | --- |
+| `--tc-progress-tracker-shine` | `light-dark(rgba(255, 255, 255, 0.82), #ffffff)` |
 
-#### Design tokens it reads (63)
+#### Design tokens it reads (47)
 
-`--tc-accent`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-border-control`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-quick`, `--tc-duration-reveal`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-duration-slowest`, `--tc-ease-decelerate`, `--tc-ease-in`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-hover`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-lg-plus`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-relaxed`, `--tc-line-height-tight`, `--tc-meter-fill`, `--tc-meter-h`, `--tc-meter-h-hero`, `--tc-meter-radius`, `--tc-meter-track`, `--tc-radius-sm`, `--tc-radius-xl`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-surface-inverse`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-on-accent`, `--tc-text-on-inverse`, `--tc-text-primary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-border-control`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-quick`, `--tc-duration-reveal`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-duration-slowest`, `--tc-ease-decelerate`, `--tc-ease-in`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-hover`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-meter-fill`, `--tc-meter-h`, `--tc-meter-radius`, `--tc-meter-track`, `--tc-radius-sm`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-surface-raised`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-on-accent`, `--tc-text-primary`
 
 ## Frameworks
 
@@ -413,7 +411,7 @@ says the same.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -484,7 +482,7 @@ says the same.
 
 1,000 items of steps: 45 ms, 9,023 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 3 React commits (clean), 3 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

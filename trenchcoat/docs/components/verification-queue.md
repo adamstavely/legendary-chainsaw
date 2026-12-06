@@ -9,7 +9,7 @@
 Every claim worth checking from a session in one queue – verified, can't verify, incorrect or dismissed, with its source, before anything is exported
 
 - **Element:** `<tc-verification-queue>`
-- **Size:** 18.7 KB gzip · 65.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 18.0 KB gzip · 61.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -63,12 +63,10 @@ keep the four marks.
 6. **Marks** `.ui-vq__marks` – Verified, Can't verify, Incorrect and Dismiss with their keys – or the claim's own source type's verdicts
 7. **Export gate** `.ui-vq__foot` – why the export is blocked, or that it's ready, and Export
 
-## Looks
+## Appearance
 
-Standard puts the heading and progress on the gray tray, the list and the claim you're on in a white card – the
-claim on a light gray well – and the export gate on the tray below. Clean is one white card divided by hairlines,
-with the heading in the strong text colour and thinner icons. Both mark statuses with the same shapes: a dashed
-ring to review, a check, a question mark, a cross and a dash.
+One white card divided by hairlines, with the heading in the strong text colour and thin icons. Statuses are marked
+with distinct shapes: a dashed ring to review, a check, a question mark, a cross and a dash.
 
 ## Usage
 
@@ -217,7 +215,6 @@ export class VerificationQueueExample {
 | `filter` | `filter` | `VerificationFilter` | `"open"` | What the list shows: the claims still to review, the reviewed ones, or all |
 | `counts` | – | `VerificationCounts` | – | How many claims there are in each status |
 | `exportReady` | – | `` | – | The export is allowed: no more than `allowUnreviewed` claims are left to review |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -233,13 +230,13 @@ export class VerificationQueueExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-verification-queue-max` | `320px` | not set – this fallback applies |
+| Custom property | Value |
+| --- | --- |
+| `--tc-verification-queue-max` | `320px` – not set; this fallback applies |
 
-#### Design tokens it reads (93)
+#### Design tokens it reads (86)
 
-`--tc-accent`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-default`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-md`, `--tc-control-px-sm`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-slow`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-strong`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-relaxed`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-xs`, `--tc-shadow-raised`, `--tc-source-grounded-bg`, `--tc-source-grounded-fg`, `--tc-source-inferred-bg`, `--tc-source-inferred-fg`, `--tc-source-media-bg`, `--tc-source-media-fg`, `--tc-source-memory-bg`, `--tc-source-memory-fg`, `--tc-source-model-bg`, `--tc-source-model-fg`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-6`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-surface-well`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`, `--tc-verification-queue-bg`, `--tc-verification-queue-fg`, `--tc-verification-queue-src`, `--tc-verification-queue-src-bg`
+`--tc-accent`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-default`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-md`, `--tc-control-px-sm`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-slow`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-strong`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-relaxed`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-xs`, `--tc-shadow-raised`, `--tc-source-grounded-bg`, `--tc-source-grounded-fg`, `--tc-source-inferred-bg`, `--tc-source-inferred-fg`, `--tc-source-media-bg`, `--tc-source-media-fg`, `--tc-source-memory-bg`, `--tc-source-memory-fg`, `--tc-source-model-bg`, `--tc-source-model-fg`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-6`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-raised`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-verification-queue-bg`, `--tc-verification-queue-fg`, `--tc-verification-queue-src`, `--tc-verification-queue-src-bg`
 
 ## Frameworks
 
@@ -457,7 +454,7 @@ is described by the gate's message.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

@@ -2,7 +2,7 @@
  * <tc-red-team-finding> in real browsers: the findings listbox (one tab stop, ↑ ↓ Home End pick and the detail
  * follows), the open count, the detail's pills, invariants, scenario, evidence and response ledger; cancelable picks;
  * evidence and Run again as events when switched on; renamed labels; empty states; narrow layout; the React wrapper
- * (uncontrolled and controlled, undo with the finding); axe in both looks and both themes.
+ * (uncontrolled and controlled, undo with the finding); axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -36,33 +36,31 @@ const finding = (id: string, title: string, extra: Partial<Finding> = {}): Findi
   ...extra,
 });
 const FINDINGS = [finding("f-1", "First"), finding("f-2", "Second", { severity: "high", status: "investigating" }), finding("f-3", "Third", { status: "resolved", severity: "low" })];
-const make = (look: "standard" | "clean" = "standard") => fixture<TcRedTeamFinding>(html`<tc-red-team-finding look=${look} .now=${NOW} .findings=${FINDINGS}></tc-red-team-finding>`);
+const make = (look: "clean" = "clean") => fixture<TcRedTeamFinding>(html`<tc-red-team-finding look=${look} .now=${NOW} .findings=${FINDINGS}></tc-red-team-finding>`);
 const title = (el: Element) => el.querySelector(".ui-rtf__title")?.textContent;
 const options = (el: Element) => [...el.querySelectorAll<HTMLElement>('[role="option"]')];
 
 describe("tc-red-team-finding", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: a listbox with one tab stop and the open count; the first finding's detail`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("rtf");
-      expect(el.dataset.look).toBe(look);
-      const list = el.querySelector('[role="listbox"]')!;
-      expect(document.getElementById(list.getAttribute("aria-labelledby")!)!.textContent).toBe("Findings");
-      expect(options(el).filter((o) => o.tabIndex === 0)).toHaveLength(1);
-      expect(options(el)[0].getAttribute("aria-selected")).toBe("true");
-      expect(el.querySelector(".tc-head__aside .ui-rtf__pill")!.textContent).toBe("2 open");
-      expect(title(el)).toBe("First");
-      const detail = el.querySelector(".ui-rtf__detail")!;
-      expect(detail.querySelector(".ui-rtf__pill[data-tone='danger']")!.textContent).toBe("Critical");
-      expect(detail.querySelector(".ui-rtf__rule")!.textContent).toBe("f-1.must-hold");
-      expect(detail.textContent).toContain("1 failed");
-      expect(detail.querySelector('[aria-label="Affected"]')!.textContent).toContain("Policy engine");
-      expect(detail.querySelector(".ui-rtf__mono")!.textContent).toBe("scn-f-1");
-      expect(detail.querySelector("div.ui-rtf__ev")).not.toBeNull();
-      expect(detail.querySelector("button.ui-rtf__ev")).toBeNull();
-      expect(detail.querySelector("tc-agent-ledger")!.getAttribute("data-look")).toBe(look);
-    });
-  }
+  test(`a listbox with one tab stop and the open count; the first finding's detail`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("rtf");
+    expect(el.dataset.look).toBe("clean");
+    const list = el.querySelector('[role="listbox"]')!;
+    expect(document.getElementById(list.getAttribute("aria-labelledby")!)!.textContent).toBe("Findings");
+    expect(options(el).filter((o) => o.tabIndex === 0)).toHaveLength(1);
+    expect(options(el)[0].getAttribute("aria-selected")).toBe("true");
+    expect(el.querySelector(".tc-head__aside .ui-rtf__pill")!.textContent).toBe("2 open");
+    expect(title(el)).toBe("First");
+    const detail = el.querySelector(".ui-rtf__detail")!;
+    expect(detail.querySelector(".ui-rtf__pill[data-tone='danger']")!.textContent).toBe("Critical");
+    expect(detail.querySelector(".ui-rtf__rule")!.textContent).toBe("f-1.must-hold");
+    expect(detail.textContent).toContain("1 failed");
+    expect(detail.querySelector('[aria-label="Affected"]')!.textContent).toContain("Policy engine");
+    expect(detail.querySelector(".ui-rtf__mono")!.textContent).toBe("scn-f-1");
+    expect(detail.querySelector("div.ui-rtf__ev")).not.toBeNull();
+    expect(detail.querySelector("button.ui-rtf__ev")).toBeNull();
+    expect(detail.querySelector("tc-agent-ledger")!.getAttribute("data-look")).toBe("clean");
+  });
 
   test("↑ ↓ Home End pick and the detail follows, with focus on the pick", async () => {
     const el = await make();
@@ -177,9 +175,9 @@ describe("tc-red-team-finding", () => {
   for (const theme of ["light", "dark"] as const) {
     test(`axe (${theme}): no violations in either look`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="display: grid; gap: 24px; padding: 16px; background: var(--tc-surface-base)">
-        <tc-red-team-finding look="standard" .now=${NOW} .findings=${FINDINGS} open-evidence rerun></tc-red-team-finding>
         <tc-red-team-finding look="clean" .now=${NOW} .findings=${FINDINGS} open-evidence rerun></tc-red-team-finding>
-        <tc-red-team-finding look="standard" .now=${NOW} .findings=${FINDINGS} finding="f-2"></tc-red-team-finding>
+        <tc-red-team-finding look="clean" .now=${NOW} .findings=${FINDINGS} open-evidence rerun></tc-red-team-finding>
+        <tc-red-team-finding look="clean" .now=${NOW} .findings=${FINDINGS} finding="f-2"></tc-red-team-finding>
         <tc-red-team-finding look="clean" .now=${NOW} .findings=${FINDINGS} finding="f-2"></tc-red-team-finding>
       </div>`);
       await finish(wrap);

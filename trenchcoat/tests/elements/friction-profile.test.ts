@@ -1,8 +1,8 @@
 /*
- * <tc-friction-profile> in real browsers: the host and both looks, the mode switch (a radio group from the modes as
+ * <tc-friction-profile> in real browsers: the host, the mode switch (a radio group from the modes as
  * data, arrow keys preview), each safeguard's state under the shown mode, the preview's diff against the mode in force,
  * Keep and Escape, Apply and its cancelable tc-mode-change (and controlled use), deadline mode's reason and end time
- * (validation and focus), the helpers, the React wrapper and axe in both looks and themes.
+ * (validation and focus), the helpers, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -17,7 +17,7 @@ import { cleanup, fixture, settle } from "./helpers";
 
 afterEach(cleanup);
 
-const looks = ["standard", "clean"] as const;
+const looks = ["clean"] as const;
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const plain = (s: string | null | undefined) => (s ?? "").replace(/ /g, " ").replace(/\s+/g, " ").trim();
 const SAFEGUARDS: FrictionSafeguard[] = [
@@ -32,7 +32,7 @@ const SAFEGUARDS: FrictionSafeguard[] = [
   { id: "nudges", label: "Reflection prompts", modes: { deadline: { state: "off", change: "Paused until the deadline passes" } } },
 ];
 const profile = (o: { look?: string; mode?: string } = {}) =>
-  fixture<TcFrictionProfile>(html`<tc-friction-profile look=${o.look ?? "standard"} scope="This session" mode=${o.mode ?? "standard"} .safeguards=${SAFEGUARDS}></tc-friction-profile>`);
+  fixture<TcFrictionProfile>(html`<tc-friction-profile look=${o.look ?? "clean"} scope="This session" mode=${o.mode ?? "standard"} .safeguards=${SAFEGUARDS}></tc-friction-profile>`);
 const radios = (el: Element) => [...el.querySelectorAll<HTMLButtonElement>('[role="radio"]')];
 const pick = async (el: Element, label: string) => {
   radios(el)
@@ -52,7 +52,7 @@ describe("tc-friction-profile", () => {
       expect(el.getAttribute("role")).toBe("region");
       expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("Friction profile");
       expect(el.querySelector(".tc-head__sub")!.textContent).toBe("This session");
-      expect(!!el.querySelector(".ui-frp__card .tc-head")).toBe(look === "clean");
+      expect(!!el.querySelector(".ui-frp__card .tc-head")).toBe(true);
       expect(el.querySelector<HTMLElement>("tc-segmented-control")!.dataset.look).toBe(look);
       expect(el.querySelector(".ui-frp__pill")!.textContent).toBe("Standard");
       expect(plain(el.querySelector(".ui-frp__status")!.textContent)).toBe("In force: Standard");

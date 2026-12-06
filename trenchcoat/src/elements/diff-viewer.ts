@@ -14,7 +14,7 @@ import "./code-block";
  * a diff, so a large change stays quick. The rows are an accordion: ↑ ↓ Home End move, Enter or Space opens.
  * `steps` walks a run of edits one at a time instead: a scrubber with previous, next and play over the edits in order,
  * each showing its own files' diff and who made it when (← → move, the slider follows; `step` is controllable).
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-diff-viewer .files=${[{ path: "src/a.ts", before: "…", after: "…" }]}></tc-diff-viewer>
  */
@@ -404,17 +404,7 @@ export class TcDiffViewer extends TcElement {
   -webkit-font-smoothing: antialiased;
 }
 [data-ui="dfv"] *, [data-ui="dfv"] *::before, [data-ui="dfv"] *::after { box-sizing: border-box; }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="dfv"] {
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-}
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="dfv"] .ui-dfv__card {
-  border-radius: var(--tc-card-radius);
-  background: var(--tc-surface-on-tray);
-  box-shadow: var(--tc-card-shadow);
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="dfv"] {
+[data-ui="dfv"] {
   border-radius: var(--tc-card-radius);
   background: var(--tc-surface-raised);
   box-shadow: var(--tc-card-shadow);

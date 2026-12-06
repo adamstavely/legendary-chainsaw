@@ -36,10 +36,9 @@ quality, pattern, when and on what it was captured, and a note – opens below t
 6. **Legend** `.ui-fpc__legend` – each status other than captured that's in use, with how many fingers have it
 7. **Detail** `.ui-fpc__detail` – the open finger: its status, quality, pattern, capture date, device and note
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it and medium-weight finger names. Clean is
-one white card with the header as its first row. The tiles, prints and detail are the same in both.
+One white card with the header as its first row.
 
 ## Keyboard
 

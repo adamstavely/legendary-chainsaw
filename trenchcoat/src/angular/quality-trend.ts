@@ -71,7 +71,6 @@ export class QualityTrend {
   @Input() set timeZone(v: TcQualityTrend["timeZone"]) {
     this.#el.timeZone = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcQualityTrend["look"]) {
     this.#el.look = v;
   }

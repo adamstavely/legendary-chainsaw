@@ -9,7 +9,7 @@
 A model's answer drawn as real components – tables, charts, metrics, forms and callouts from a spec, checked as it arrives, with plain text for anything unknown
 
 - **Element:** `<tc-generated-ui>`
-- **Size:** 2939.0 KB gzip · 11809.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 2865.0 KB gzip · 10959.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -58,11 +58,10 @@ ever rendered as HTML, and every button and form comes back to the app as one ev
 5. **Callout** `.ui-gui__callout` – a tinted note with its tone's icon, nested blocks and action buttons
 6. **Form** `.ui-gui__form` – stepper-form's fields with a submit button
 
-## Looks
+## Appearance
 
-Standard sets metric tiles on the gray tray colour and the form on a gray tray around a white card, as stepper-form
-does. Clean draws tiles and the form as white cards with hairline shadows, uses medium rather than semibold
-headings and quieter body text. Tables and charts follow the look through their own elements.
+Metric tiles and the form are white cards with hairline shadows, with medium-weight headings and quieter body text.
+Tables and charts follow through their own elements.
 
 ## Usage
 
@@ -177,7 +176,6 @@ export class GeneratedUiExample {
 | `allowedOrigins` | – | `readonly string[] \| undefined` | `undefined` | Origins that images in placed components may load from ("https://cdn.example.com"); unset, any http(s) origin |
 | `headingLevel` | `heading-level` | `number` | `3` | The heading level of text headings, group and form titles (2–6); the tables' own titles stay h3 |
 | `issues` | – | `GeneratedUiIssue[]` | – | What fell back to text, and why, and the props of a component that were left out – by JSON Pointer path |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -282,7 +280,7 @@ changes are said in words as well as colour (“Good change: Up 38%”), and a c
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -302,7 +300,7 @@ changes are said in words as well as colour (“Good change: Up 38%”), and a c
 
 | Feature | Chrome / Edge | Firefox | Safari | iOS | Used in | Why |
 | --- | --- | --- | --- | --- | --- | --- |
-| light-dark() | 123 | 120 | 17.5 | 17.5 | data-table, stepper-form, tokens.css | Every colour token is a light / dark pair; without it no colour token resolves. |
+| light-dark() | 123 | 120 | 17.5 | 17.5 | data-table, tokens.css | Every colour token is a light / dark pair; without it no colour token resolves. |
 | Form association (ElementInternals) | 77 (Edge 79) | 98 | 16.4 | 16.4 | stepper-form | The element's value is submitted with its form, and it takes part in form validation and reset. |
 | color-mix() | 111 | 113 | 16.2 | 16.2 | structured-output, tokens.css | Tints and washes mixed from the tokens. |
 | Container size queries | 105 | 110 | 16 | 16 | itself, kpi-chart, stepper-form, structured-output | Components adapt to the width they're given, not the window's. |
@@ -311,7 +309,7 @@ changes are said in words as well as colour (“Good change: Up 38%”), and a c
 | :has() | 105 | 121 | 15.4 | 15.4 | data-table, stepper-form | Layout and state that depend on what's inside a part (an icon present, a focused field). |
 | Object.hasOwn() | 93 | 92 | 15.4 | 15.4 | itself, src/generative/validate | – |
 | inset | 87 | 66 | 14.1 | 14.1 | data-table, kpi-chart, stepper-form, structured-output | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, data-table, internal/base, kpi-chart, stepper-form, structured-output, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | data-table, internal/base, stepper-form, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | Async Clipboard (writeText) | 66 (Edge 79) | 63 | 13.1 | 13.4 | internal/util | Copy buttons. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | internal/controllers, stepper-form | – |
 | IntersectionObserver | 51 (Edge 15) | 55 | 12.1 | 12.2 | internal/controllers | – |
@@ -1359,7 +1357,7 @@ changes are said in words as well as colour (“Good change: Up 38%”), and a c
 - At rest with the demo's data: **nothing** on screen, **nothing** scrolled away, **nothing** under reduced motion (measured).
 - Animation frames: `requestAnimationFrame` (data-table), `requestAnimationFrame, cancelled` (internal/controllers – RowWindowController), `requestAnimationFrame, cancelled` (internal/controllers – SmoothHeightController).
 - Timers: `setTimeout` (stepper-form), `setTimeout` (structured-output).
-- 5 infinite CSS animations.
+- 4 infinite CSS animations.
 - Stops or pauses off screen and under reduced motion.
 - Observers: `MutationObserver` (internal/base – TcElement), `MutationObserver` (internal/controllers – AriaForwardController), `MutationObserver` (internal/controllers – FocusRescueController), `ResizeObserver` (internal/controllers – SmoothHeightController), `ResizeObserver` (stepper-form), `IntersectionObserver` (internal/controllers – OffScreenController).
 - Listens on the page: `window pointerup` (data-table), `window scroll` (internal/controllers – RowWindowController), `window resize` (internal/controllers – RowWindowController), `window keydown` (kpi-chart).

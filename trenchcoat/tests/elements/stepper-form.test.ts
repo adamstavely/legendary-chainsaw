@@ -79,53 +79,51 @@ describe("tc-stepper-form", () => {
     expect(el.querySelector(".ui-sf__compact-text")!.textContent).toBe("Step 1 of 2·Name");
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: controlled values – typing is reported, the parent passes them back`, async () => {
-      const seen: Values[] = [];
-      const el = await fixture<TcStepperForm>(html`<tc-stepper-form look=${look} .steps=${steps} .values=${start}></tc-stepper-form>`);
-      el.addEventListener("tc-values-change", (e) => {
-        e.preventDefault();
-        seen.push((e as CustomEvent<{ values: Values }>).detail.values);
-        el.values = (e as CustomEvent<{ values: Values }>).detail.values;
-      });
-      const input = current(el).querySelector("input")!;
-      typeInto(input, "Ada");
-      await settle();
-      expect(seen.at(-1)).toEqual({ ...start, name: "Ada" });
-      expect(current(el).querySelector("input")!.value).toBe("Ada");
-      // The building blocks follow the form's look
-      expect(el.querySelector<HTMLElement>("tc-stepper-field")!.dataset.look).toBe(look);
+  test(`controlled values – typing is reported, the parent passes them back`, async () => {
+    const seen: Values[] = [];
+    const el = await fixture<TcStepperForm>(html`<tc-stepper-form look=clean .steps=${steps} .values=${start}></tc-stepper-form>`);
+    el.addEventListener("tc-values-change", (e) => {
+      e.preventDefault();
+      seen.push((e as CustomEvent<{ values: Values }>).detail.values);
+      el.values = (e as CustomEvent<{ values: Values }>).detail.values;
     });
+    const input = current(el).querySelector("input")!;
+    typeInto(input, "Ada");
+    await settle();
+    expect(seen.at(-1)).toEqual({ ...start, name: "Ada" });
+    expect(current(el).querySelector("input")!.value).toBe("Ada");
+    // The building blocks follow the form's look
+    expect(el.querySelector<HTMLElement>("tc-stepper-field")!.dataset.look).toBe("clean");
+  });
 
-    test(`${look}: the input keeps its field wiring and the page's own description; autocomplete isn't forced`, async () => {
-      const el = await fixture<TcStepperForm>(html`<tc-stepper-form look=${look} .steps=${steps} .values=${start}></tc-stepper-form>`);
-      const input = current(el).querySelector("input")!;
-      expect(input.hasAttribute("autocomplete")).toBe(false);
-      expect(input.getAttribute("name")).toBe("name");
-      expect(el.querySelector<HTMLLabelElement>(".ui-sf__label")!.htmlFor).toBe(input.id);
-      expect(input.labels![0].textContent).toBe("Name");
-      const described = input.getAttribute("aria-describedby")!.split(" ");
-      expect(described).toContain("extra");
-      expect(document.getElementById(described[0])!.textContent).toBe("Shown to your team");
-    });
+  test(`the input keeps its field wiring and the page's own description; autocomplete isn't forced`, async () => {
+    const el = await fixture<TcStepperForm>(html`<tc-stepper-form look=clean .steps=${steps} .values=${start}></tc-stepper-form>`);
+    const input = current(el).querySelector("input")!;
+    expect(input.hasAttribute("autocomplete")).toBe(false);
+    expect(input.getAttribute("name")).toBe("name");
+    expect(el.querySelector<HTMLLabelElement>(".ui-sf__label")!.htmlFor).toBe(input.id);
+    expect(input.labels![0].textContent).toBe("Name");
+    const described = input.getAttribute("aria-describedby")!.split(" ");
+    expect(described).toContain("extra");
+    expect(document.getElementById(described[0])!.textContent).toBe("Shown to your team");
+  });
 
-    test(`${look}: a failed Continue shows the message, focuses the field and scrolls it into view; the status says it`, async () => {
-      const spy = vi.spyOn(Element.prototype, "scrollIntoView");
-      const el = await fixture<TcStepperForm>(html`<tc-stepper-form look=${look} .steps=${steps} .values=${start}></tc-stepper-form>`);
-      const status = el.querySelector('[role="status"]')!;
-      expect(status.textContent).toBe("");
-      await submit(el);
-      await vi.waitFor(() => expect(document.activeElement).toBe(current(el).querySelector("input")));
-      const input = current(el).querySelector("input")!;
-      expect(input.getAttribute("aria-invalid")).toBe("true");
-      expect(document.getElementById(input.getAttribute("aria-describedby")!.split(" ")[0])!.textContent).toBe("Add a name");
-      expect(el.querySelector("tc-stepper-input")!.hasAttribute("data-invalid")).toBe(true);
-      expect(spy).toHaveBeenCalledWith({ block: "nearest" });
-      expect(status.textContent).toBe("Add a name");
-      expect(currentStep(el)).toBe(0);
-      expect(el.querySelector(".ui-sf__btn-primary")!.getAttribute("aria-disabled")).toBe("true");
-    });
-  }
+  test(`a failed Continue shows the message, focuses the field and scrolls it into view; the status says it`, async () => {
+    const spy = vi.spyOn(Element.prototype, "scrollIntoView");
+    const el = await fixture<TcStepperForm>(html`<tc-stepper-form look=clean .steps=${steps} .values=${start}></tc-stepper-form>`);
+    const status = el.querySelector('[role="status"]')!;
+    expect(status.textContent).toBe("");
+    await submit(el);
+    await vi.waitFor(() => expect(document.activeElement).toBe(current(el).querySelector("input")));
+    const input = current(el).querySelector("input")!;
+    expect(input.getAttribute("aria-invalid")).toBe("true");
+    expect(document.getElementById(input.getAttribute("aria-describedby")!.split(" ")[0])!.textContent).toBe("Add a name");
+    expect(el.querySelector("tc-stepper-input")!.hasAttribute("data-invalid")).toBe(true);
+    expect(spy).toHaveBeenCalledWith({ block: "nearest" });
+    expect(status.textContent).toBe("Add a name");
+    expect(currentStep(el)).toBe(0);
+    expect(el.querySelector(".ui-sf__btn-primary")!.getAttribute("aria-disabled")).toBe("true");
+  });
 
   test("Continue moves on, focus follows, Back keeps everything, a done step can be jumped to", async () => {
     const el = await fixture<TcStepperForm>(html`<tc-stepper-form .steps=${steps} .values=${{ ...start, name: "Ada" }}></tc-stepper-form>`);
@@ -305,50 +303,48 @@ describe("tc-stepper-form", () => {
     });
   });
 
-  for (const look of ["standard", "clean"]) {
-    test(`${look}: choice cards wrap onto more rows instead of shrinking below their minimum`, async () => {
-      const options = ["Solo", "Team", "Business", "Enterprise", "Research", "Nonprofit"].map((t) => ({ value: t.toLowerCase(), title: t, description: "For a few people" }));
-      const wrap = await fixture<HTMLDivElement>(html`<div data-look=${look} style="width: 600px"><tc-stepper-choices label="Plan" .options=${options.slice(0, 3)}></tc-stepper-choices></div>`);
-      const el = wrap.querySelector<HTMLElement & { options: unknown[] }>("tc-stepper-choices")!;
-      await settle();
-      const cards = () => [...el.querySelectorAll<HTMLElement>(".ui-sf__choice")].map((c) => c.getBoundingClientRect());
-      // Three fit: one row
-      expect(new Set(cards().map((r) => Math.round(r.top))).size).toBe(1);
-      el.options = options;
-      await settle();
-      const rects = cards();
-      expect(rects).toHaveLength(6);
-      expect(new Set(rects.map((r) => Math.round(r.top))).size).toBeGreaterThan(1);
-      for (const r of rects) expect(r.width).toBeGreaterThanOrEqual(167);
-    });
+  test(`choice cards wrap onto more rows instead of shrinking below their minimum`, async () => {
+    const options = ["Solo", "Team", "Business", "Enterprise", "Research", "Nonprofit"].map((t) => ({ value: t.toLowerCase(), title: t, description: "For a few people" }));
+    const wrap = await fixture<HTMLDivElement>(html`<div data-look=clean style="width: 600px"><tc-stepper-choices label="Plan" .options=${options.slice(0, 3)}></tc-stepper-choices></div>`);
+    const el = wrap.querySelector<HTMLElement & { options: unknown[] }>("tc-stepper-choices")!;
+    await settle();
+    const cards = () => [...el.querySelectorAll<HTMLElement>(".ui-sf__choice")].map((c) => c.getBoundingClientRect());
+    // Three fit: one row
+    expect(new Set(cards().map((r) => Math.round(r.top))).size).toBe(1);
+    el.options = options;
+    await settle();
+    const rects = cards();
+    expect(rects).toHaveLength(6);
+    expect(new Set(rects.map((r) => Math.round(r.top))).size).toBeGreaterThan(1);
+    for (const r of rects) expect(r.width).toBeGreaterThanOrEqual(167);
+  });
 
-    test(`${look}: a textarea in tc-stepper-input gets the field's styles and wiring, starts at its rows and resizes vertically`, async () => {
-      const wrap = await fixture<HTMLDivElement>(html`<div data-look=${look} style="width: 400px">
-        <tc-stepper-input control-id="notes" control-invalid><textarea rows="5" placeholder="Notes"></textarea></tc-stepper-input>
-        <tc-stepper-input control-id="one"><input /></tc-stepper-input>
-      </div>`);
-      await settle();
-      const [boxed, plain] = [...wrap.querySelectorAll<HTMLElement>("tc-stepper-input")];
-      const ta = boxed.querySelector("textarea")!;
-      expect(ta.id).toBe("notes");
-      expect(ta.getAttribute("aria-invalid")).toBe("true");
-      const cs = getComputedStyle(ta);
-      expect(cs.resize).toBe("vertical");
-      expect(cs.borderTopWidth).toBe("0px");
-      expect(cs.backgroundColor).toBe("rgba(0, 0, 0, 0)");
-      // The wrapper draws the field, as for an input
-      expect(getComputedStyle(boxed).boxShadow).not.toBe("none");
-      expect(getComputedStyle(boxed).backgroundColor).toBe(getComputedStyle(plain).backgroundColor);
-      // Five rows are taller than the one-line field, and the wrapper grows with it
-      const fieldH = plain.getBoundingClientRect().height;
-      expect(ta.getBoundingClientRect().height).toBeGreaterThan(fieldH * 2);
-      expect(boxed.getBoundingClientRect().height).toBeGreaterThanOrEqual(ta.getBoundingClientRect().height);
-    });
-  }
+  test(`a textarea in tc-stepper-input gets the field's styles and wiring, starts at its rows and resizes vertically`, async () => {
+    const wrap = await fixture<HTMLDivElement>(html`<div data-look=clean style="width: 400px">
+      <tc-stepper-input control-id="notes" control-invalid><textarea rows="5" placeholder="Notes"></textarea></tc-stepper-input>
+      <tc-stepper-input control-id="one"><input /></tc-stepper-input>
+    </div>`);
+    await settle();
+    const [boxed, plain] = [...wrap.querySelectorAll<HTMLElement>("tc-stepper-input")];
+    const ta = boxed.querySelector("textarea")!;
+    expect(ta.id).toBe("notes");
+    expect(ta.getAttribute("aria-invalid")).toBe("true");
+    const cs = getComputedStyle(ta);
+    expect(cs.resize).toBe("vertical");
+    expect(cs.borderTopWidth).toBe("0px");
+    expect(cs.backgroundColor).toBe("rgba(0, 0, 0, 0)");
+    // The wrapper draws the field, as for an input
+    expect(getComputedStyle(boxed).boxShadow).not.toBe("none");
+    expect(getComputedStyle(boxed).backgroundColor).toBe(getComputedStyle(plain).backgroundColor);
+    // Five rows are taller than the one-line field, and the wrapper grows with it
+    const fieldH = plain.getBoundingClientRect().height;
+    expect(ta.getBoundingClientRect().height).toBeGreaterThan(fieldH * 2);
+    expect(boxed.getBoundingClientRect().height).toBeGreaterThanOrEqual(ta.getBoundingClientRect().height);
+  });
 
   test("review rows and success are elements too", async () => {
     const onEdit = vi.fn();
-    const wrap = await fixture(html`<div data-look="standard">
+    const wrap = await fixture(html`<div data-look="clean">
       <tc-stepper-review editable .rows=${[{ label: "Plan", value: "Team", step: "plan" }, { label: "Seats", value: "4" }]} @tc-edit=${(e: CustomEvent<{ step: string }>) => onEdit(e.detail.step)}></tc-stepper-review>
       <tc-stepper-success heading="Done" description="Saved."><button type="button">Again</button></tc-stepper-success>
     </div>`);

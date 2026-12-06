@@ -16,7 +16,7 @@ import { MotionController } from "./internal/chart/motion-controller";
  * screen (at once with `still` or reduced motion) and glide when the scores change.
  *   · the sub-score rows are one tab stop: arrows move, Home / End go to the ends, Enter or Space selects the
  *     sub-score (again clears it), Escape clears it
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row. When
+ * One white card, the header its first row. When
  * narrow, the rows sit under the ring.
  *
  *   <tc-score-ring heading="Data quality" .subscores=${[{ id: "complete", label: "Completeness", score: 91, weight: 3 }, …]}></tc-score-ring>
@@ -355,25 +355,8 @@ export class TcScoreRing extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="scrg"] {
-  position: relative;
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="scrg"] {
+/* One quiet white card */
+[data-ui="scrg"] {
   position: relative;
   display: block;
   box-sizing: border-box;
@@ -399,8 +382,7 @@ export class TcScoreRing extends TcElement {
 :where([data-ui="scrg"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .ui-scrg__sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .ui-scrg__card { display: grid; gap: var(--tc-space-4); padding: var(--tc-space-4); }
-:where([data-look="standard"], [data-look="standard"] *).ui-scrg__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-scrg__card { padding-top: var(--tc-space-1); }
+.ui-scrg__card { padding-top: var(--tc-space-1); }
 .ui-scrg__top { display: flex; align-items: center; gap: var(--tc-space-5); }
 /* ----- The ring ----- */
 .ui-scrg__ring { position: relative; flex: none; width: var(--tc-scrg-size); height: var(--tc-scrg-size); }

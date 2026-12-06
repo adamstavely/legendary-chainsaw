@@ -1,7 +1,7 @@
 /*
- * <tc-point-and-ask> in real browsers: structure in both looks, pins from a click and boxes from a drag, dragging a
+ * <tc-point-and-ask> in real browsers: structure, pins from a click and boxes from a drag, dragging a
  * mark, the keyboard (one tab stop, nudge, resize, delete, Enter to the question), the list, the cancelable change
- * events, Ask with its check and busy, answers, the layout beside and below, the React wrapper and axe in both looks
+ * events, Ask with its check and busy, answers, the layout beside and below, the React wrapper and axe
  * and both themes.
  */
 import { html } from "lit";
@@ -26,7 +26,7 @@ const MARKS: PointMark[] = [
 const surface = (el: Element) => el.querySelector<HTMLElement>(".ui-paq__surface")!;
 const marksOn = (el: Element) => [...el.querySelectorAll<HTMLButtonElement>(".ui-paq__mark")];
 const live = (el: Element) => el.querySelector('[role="status"]')!.textContent!.trim();
-const make = (look: "standard" | "clean" = "standard", width = 820, marks: PointMark[] = []) =>
+const make = (look: "clean" = "clean", width = 820, marks: PointMark[] = []) =>
   fixture<HTMLElement>(html`<div style=${`width: ${width}px`}>
     <tc-point-and-ask look=${look} heading="Ask about page 4" src=${SRC} alt="Report page with a chart" .marks=${marks}></tc-point-and-ask>
   </div>`).then(async (wrap) => {
@@ -49,25 +49,23 @@ async function press(el: Element, path: [number, number][], start: Element = sur
 const key = (target: Element, k: string, init: KeyboardEventInit = {}) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true, ...init }));
 
 describe("tc-point-and-ask", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: header, the image with its marks group, the empty list, the question and Ask`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("paq");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector("h3")!.textContent).toBe("Ask about page 4");
-      expect(el.querySelector(".ui-paq__img")!.getAttribute("alt")).toBe("Report page with a chart");
-      expect(el.querySelector(".ui-paq__marks")!.getAttribute("role")).toBe("group");
-      expect(el.querySelector(".ui-paq__marks")!.getAttribute("aria-label")).toBe("Marks on the image");
-      expect(el.querySelector(".ui-paq__empty")!.textContent).toBe("Click the image to drop a pin, or drag to draw a box.");
-      expect(el.querySelector(".ui-paq__list")).toBeNull();
-      expect(el.querySelector(".ui-paq__label")!.textContent).toBe("Your question");
-      expect(el.querySelector(".ui-paq__ask")!.textContent!.trim()).toBe("Ask");
-      await expect.poll(() => {
-        const r = el.querySelector(".ui-paq__stage")!.getBoundingClientRect();
-        return Math.round((r.width / r.height) * 100) / 100;
-      }).toBe(1.33);
-    });
-  }
+  test(`header, the image with its marks group, the empty list, the question and Ask`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("paq");
+    expect(el.dataset.look).toBe("clean");
+    expect(el.querySelector("h3")!.textContent).toBe("Ask about page 4");
+    expect(el.querySelector(".ui-paq__img")!.getAttribute("alt")).toBe("Report page with a chart");
+    expect(el.querySelector(".ui-paq__marks")!.getAttribute("role")).toBe("group");
+    expect(el.querySelector(".ui-paq__marks")!.getAttribute("aria-label")).toBe("Marks on the image");
+    expect(el.querySelector(".ui-paq__empty")!.textContent).toBe("Click the image to drop a pin, or drag to draw a box.");
+    expect(el.querySelector(".ui-paq__list")).toBeNull();
+    expect(el.querySelector(".ui-paq__label")!.textContent).toBe("Your question");
+    expect(el.querySelector(".ui-paq__ask")!.textContent!.trim()).toBe("Ask");
+    await expect.poll(() => {
+      const r = el.querySelector(".ui-paq__stage")!.getBoundingClientRect();
+      return Math.round((r.width / r.height) * 100) / 100;
+    }).toBe(1.33);
+  });
 
   test("a click drops a numbered pin, a drag draws a box; both in fractions of the image, announced and listed", async () => {
     const el = await make();
@@ -96,7 +94,7 @@ describe("tc-point-and-ask", () => {
   });
 
   test("dragging a mark moves it; a press on a mark without moving only selects it", async () => {
-    const el = await make("standard", 820, MARKS);
+    const el = await make("clean", 820, MARKS);
     const reasons: string[] = [];
     el.addEventListener("tc-marks-change", (e) => reasons.push((e as CustomEvent<PointMarksChange>).detail.reason));
     const box = marksOn(el)[1];
@@ -116,7 +114,7 @@ describe("tc-point-and-ask", () => {
   });
 
   test("keyboard: one tab stop; arrows nudge (Shift 10 px), Alt + arrows resize a box, Delete removes, Enter goes to the question", async () => {
-    const el = await make("standard", 820, MARKS);
+    const el = await make("clean", 820, MARKS);
     expect(marksOn(el).map((m) => m.tabIndex)).toEqual([0, -1]);
     expect(marksOn(el)[0].getAttribute("aria-describedby")).toBe(el.querySelector(".tc-sr-only[id$='-keys']")!.id);
     const w = surface(el).getBoundingClientRect().width;
@@ -167,7 +165,7 @@ describe("tc-point-and-ask", () => {
   });
 
   test("each mark's question, Remove in the list, and prevented changes keeping the marks", async () => {
-    const el = await make("standard", 820, MARKS);
+    const el = await make("clean", 820, MARKS);
     const q = el.querySelector<HTMLInputElement>(".ui-paq__item[data-id='b'] .ui-paq__q")!;
     expect(q.getAttribute("aria-label")).toBe("Ask about this: Box 2");
     q.value = "What changed here?";
@@ -236,12 +234,12 @@ describe("tc-point-and-ask", () => {
   });
 
   test("the list sits beside the image when wide and below it when narrow", async () => {
-    const wide = await make("standard", 820, MARKS);
+    const wide = await make("clean", 820, MARKS);
     const ws = wide.querySelector(".ui-paq__stage")!.getBoundingClientRect();
     const wl = wide.querySelector(".ui-paq__side")!.getBoundingClientRect();
     expect(wl.left).toBeGreaterThanOrEqual(ws.right);
     cleanup();
-    const narrow = await make("standard", 380, MARKS);
+    const narrow = await make("clean", 380, MARKS);
     const ns = narrow.querySelector(".ui-paq__stage")!.getBoundingClientRect();
     const nl = narrow.querySelector(".ui-paq__side")!.getBoundingClientRect();
     expect(nl.top).toBeGreaterThan(ns.bottom);

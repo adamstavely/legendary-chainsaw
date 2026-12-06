@@ -9,7 +9,7 @@
 One drop in a judge score on live chats – what fell and since when, a small chart round it, the likely cause with how sure in words and failing chats as quotes, the topics it clusters in, and Roll back (after saying what reverts), Investigate or Dismiss as expected
 
 - **Element:** `<tc-quality-drop>`
-- **Size:** 9.3 KB gzip · 31.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.9 KB gzip · 30.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -57,11 +57,11 @@ what that reverts), investigate, or dismiss the drop as expected.
 5. **Actions** `.ui-qdr__actions` – Roll back, Investigate, Dismiss as expected
 6. **Confirmation** `.ui-qdr__confirm` – what rolling back reverts, before it happens
 
-## Looks
+## Appearance
 
-Standard puts the header on a gray tray above a white card; Clean is one white card. The line and the share bars use
-`--tc-quality-drop-line` (the danger colour); the chart's height is `--tc-quality-drop-chart-h`. Rolled back or
-dismissed, the card folds to the headline and one line, with the state as a pill in the header.
+One white card. The line and the share bars use `--tc-quality-drop-line` (the danger colour); the chart's height is
+`--tc-quality-drop-chart-h`. Rolled back or dismissed, the card folds to the headline and one line, with the state as
+a pill in the header.
 
 ## Usage
 
@@ -199,7 +199,6 @@ export class QualityDropExample {
 | `status` | `status` | `QualityDropStatus` | `"open"` | "open", "rolled-back" or "dismissed" |
 | `locale` | `locale` | `string` | `"en-US"` | Formats dates and numbers |
 | `timeZone` | `time-zone` | `string` | `"UTC"` | The time zone dates are read in |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -215,10 +214,10 @@ export class QualityDropExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-quality-drop-chart-h` | `72px` | both |
-| `--tc-quality-drop-line` | `var(--tc-status-danger-solid)` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-quality-drop-chart-h` | `72px` |
+| `--tc-quality-drop-line` | `var(--tc-status-danger-solid)` |
 
 #### Design tokens it reads (81)
 
@@ -416,7 +415,7 @@ Rolling back, dismissing and reopening are said in a status region.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

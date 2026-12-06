@@ -2,7 +2,7 @@
  * <tc-pricing-plans> in real browsers: the heading, the billing switch (a radiogroup with arrow keys) and a card per
  * plan; prices follow the period and roll only after a switch, read once as text; the details toggle opens and closes
  * every card together and names what it controls; the call to action reports the plan and period; cancelable changes;
- * narrow width; the React wrapper with React-node icons; axe in both looks and both themes.
+ * narrow width; the React wrapper with React-node icons; axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -18,31 +18,29 @@ import { cleanup, finish, fixture, settle } from "./helpers";
 
 afterEach(cleanup);
 
-const make = (look: "standard" | "clean" = "standard") => fixture<TcPricingPlans>(html`<tc-pricing-plans look=${look}></tc-pricing-plans>`);
+const make = (look: "clean" = "clean") => fixture<TcPricingPlans>(html`<tc-pricing-plans look=${look}></tc-pricing-plans>`);
 const radio = (el: Element, name: string) => [...el.querySelectorAll<HTMLElement>('[role="radio"]')].find((r) => (r.querySelector(".ui-seg__text") ?? r.querySelector(".ui-seg__label"))?.textContent?.trim() === name)!;
 const prices = (el: Element) => [...el.querySelectorAll(".ui-pp__amount")].map((a) => (a.querySelector(".ui-pp__sr") ?? a).textContent);
 const buttons = (el: Element, name: string) => [...el.querySelectorAll<HTMLButtonElement>("button")].filter((b) => b.textContent?.trim() === name);
 
 describe("tc-pricing-plans", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: heading, billing radiogroup with one tab stop, three cards with limits, details and features`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("pp");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector("h2")!.textContent).toBe("Choose your plan");
-      const group = el.querySelector('[role="radiogroup"]')!;
-      expect(group.getAttribute("aria-label")).toBe("Billing period");
-      expect([...el.querySelectorAll<HTMLElement>('[role="radio"]')].filter((r) => r.tabIndex === 0)).toHaveLength(1);
-      expect(radio(el, "Yearly").getAttribute("aria-checked")).toBe("true");
-      expect(el.querySelectorAll(".ui-pp__card")).toHaveLength(3);
-      expect(el.querySelector(".ui-pp__card[data-featured] .ui-pp__badge")!.textContent).toBe("Popular");
-      expect(prices(el)).toEqual(["$24", "$79", "$199"]);
-      expect(el.querySelector(".ui-pp__limits")!.textContent).toContain("Monthly visitors");
-      const [list] = el.querySelectorAll('[aria-label="Integrations"]');
-      expect([...list.querySelectorAll("li")].map((li) => li.textContent?.trim())).toContain("Stripe");
-      expect(el.querySelector(".ui-pp__features li[data-included] .ui-pp__sr")!.textContent).toBe("(included)");
-    });
-  }
+  test(`heading, billing radiogroup with one tab stop, three cards with limits, details and features`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("pp");
+    expect(el.dataset.look).toBe("clean");
+    expect(el.querySelector("h2")!.textContent).toBe("Choose your plan");
+    const group = el.querySelector('[role="radiogroup"]')!;
+    expect(group.getAttribute("aria-label")).toBe("Billing period");
+    expect([...el.querySelectorAll<HTMLElement>('[role="radio"]')].filter((r) => r.tabIndex === 0)).toHaveLength(1);
+    expect(radio(el, "Yearly").getAttribute("aria-checked")).toBe("true");
+    expect(el.querySelectorAll(".ui-pp__card")).toHaveLength(3);
+    expect(el.querySelector(".ui-pp__card[data-featured] .ui-pp__badge")!.textContent).toBe("Popular");
+    expect(prices(el)).toEqual(["$24", "$79", "$199"]);
+    expect(el.querySelector(".ui-pp__limits")!.textContent).toContain("Monthly visitors");
+    const [list] = el.querySelectorAll('[aria-label="Integrations"]');
+    expect([...list.querySelectorAll("li")].map((li) => li.textContent?.trim())).toContain("Stripe");
+    expect(el.querySelector(".ui-pp__features li[data-included] .ui-pp__sr")!.textContent).toBe("(included)");
+  });
 
   test("arrow keys switch the period: prices follow and roll, read once as text", async () => {
     const el = await make();

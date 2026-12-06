@@ -35,7 +35,7 @@ export class ContextWindow {
   @Input() set modelIcon(v: TcContextWindow["modelIcon"]) {
     this.#el.modelIcon = v;
   }
-  /** Label of a button on the tray (Clean: in the card's last row), e.g. "New chat" – it fires tc-action */
+  /** Label of a button in the card's last row, e.g. "New chat" – it fires tc-action */
   @Input() set actionLabel(v: TcContextWindow["actionLabel"]) {
     this.#el.actionLabel = v;
   }
@@ -67,7 +67,6 @@ export class ContextWindow {
   @Input() set compaction(v: TcContextWindow["compaction"]) {
     this.#el.compaction = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcContextWindow["look"]) {
     this.#el.look = v;
   }

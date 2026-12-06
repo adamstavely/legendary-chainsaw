@@ -1,7 +1,7 @@
 /*
  * <tc-publish-readiness> in real browsers: the summary (pill, meter, counts, status), the dialog and its checklist,
  * sign-offs (tc-confirmed-change), blockers (tc-open-blocker), publishing (tc-publish), opening and closing
- * (tc-open-change) with preventDefault, narrow layout, the React wrapper and axe in both looks and both themes.
+ * (tc-open-change) with preventDefault, narrow layout, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -35,7 +35,7 @@ const CHECKS: ReadinessCheck[] = [
 ];
 const READY: ReadinessCheck[] = CHECKS.map((c) => (c.state === "failed" ? { ...c, state: "passed" as const, blockers: [] } : c));
 
-const make = (look: "standard" | "clean" = "standard", checks = CHECKS) =>
+const make = (look: "clean" = "clean", checks = CHECKS) =>
   fixture<TcPublishReadiness>(html`<tc-publish-readiness look=${look} subject="Weekly digest" version="v1.3" description="Summarises the week" note="The owner approves." .checks=${checks}></tc-publish-readiness>`);
 const text = (el: Element | null) => el?.textContent!.replace(/\s+/g, " ").trim();
 const tracker = (el: Element) => el.querySelector<TcProgressTracker>("tc-progress-tracker")!;
@@ -47,26 +47,24 @@ const tick = (el: Element, done: string[]) =>
   tracker(el).dispatchEvent(new CustomEvent("tc-done-change", { detail: { done, steps: [] }, bubbles: true, composed: true, cancelable: true }));
 
 describe("tc-publish-readiness", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the summary – title with version, pill, one tick per check, counts and status`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("prd");
-      expect(el.dataset.look).toBe(look);
-      expect(text(el.querySelector(".tc-head__title"))).toBe("Weekly digest v1.3");
-      expect(text(el.querySelector(".tc-head__sub"))).toBe("Summarises the week");
-      expect(text(el.querySelector(".ui-prd__pill"))).toBe("Blocked");
-      expect(el.querySelector<HTMLElement>(".ui-prd__pill")!.dataset.tone).toBe("danger");
-      const meter = el.querySelector<HTMLElement>(".ui-prd__meter")!;
-      expect(meter.getAttribute("role")).toBe("meter");
-      expect(meter.getAttribute("aria-valuetext")).toBe("1 of 4 checks passed");
-      expect([...meter.children].map((t) => (t as HTMLElement).dataset.state)).toEqual(["passed", "failed", "manual", "pending"]);
-      expect(text(el.querySelector(".ui-prd__count"))).toBe("1 of 4 checks passed");
-      expect(text(el.querySelector(".ui-prd__status"))).toBe("2 blockers · 1 sign-off to give");
-      expect(reviewButton(el).getAttribute("label")).toBe("Review checks");
-      expect(dialog(el).dataset.look).toBe(look);
-      expect(dialog(el).open).toBe(false);
-    });
-  }
+  test(`the summary – title with version, pill, one tick per check, counts and status`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("prd");
+    expect(el.dataset.look).toBe("clean");
+    expect(text(el.querySelector(".tc-head__title"))).toBe("Weekly digest v1.3");
+    expect(text(el.querySelector(".tc-head__sub"))).toBe("Summarises the week");
+    expect(text(el.querySelector(".ui-prd__pill"))).toBe("Blocked");
+    expect(el.querySelector<HTMLElement>(".ui-prd__pill")!.dataset.tone).toBe("danger");
+    const meter = el.querySelector<HTMLElement>(".ui-prd__meter")!;
+    expect(meter.getAttribute("role")).toBe("meter");
+    expect(meter.getAttribute("aria-valuetext")).toBe("1 of 4 checks passed");
+    expect([...meter.children].map((t) => (t as HTMLElement).dataset.state)).toEqual(["passed", "failed", "manual", "pending"]);
+    expect(text(el.querySelector(".ui-prd__count"))).toBe("1 of 4 checks passed");
+    expect(text(el.querySelector(".ui-prd__status"))).toBe("2 blockers · 1 sign-off to give");
+    expect(reviewButton(el).getAttribute("label")).toBe("Review checks");
+    expect(dialog(el).dataset.look).toBe("clean");
+    expect(dialog(el).open).toBe(false);
+  });
 
   test("the dialog: opens from the button (tc-open-change), with the checklist, checks that run later, blockers, the note and the reason it waits", async () => {
     const el = await make();
@@ -116,7 +114,7 @@ describe("tc-publish-readiness", () => {
   });
 
   test("signing off: tc-confirmed-change, the meter and status follow and it's announced; automated checks can't be ticked; preventDefault keeps it", async () => {
-    const el = await make("standard", READY);
+    const el = await make("clean", READY);
     el.open = true;
     await settle();
     const seen: string[][] = [];
@@ -175,7 +173,7 @@ describe("tc-publish-readiness", () => {
   });
 
   test("publishing: tc-publish only when ready, and not with publish-disabled", async () => {
-    const el = await make("standard", READY);
+    const el = await make("clean", READY);
     el.confirmed = ["owner"];
     el.open = true;
     await settle();

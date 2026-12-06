@@ -1,7 +1,7 @@
 /*
  * <tc-org-chart> in real browsers: the tree and its default branches, folding, the tree pattern's keys, search,
  * picking with the strip, zoom, the outline layout, odd data (a forest, a missing manager, a loop), controlled use, the
- * React wrapper and axe in both looks and both themes.
+ * React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -26,7 +26,7 @@ const PEOPLE: OrgChartPerson[] = [
   { id: "o1", name: "Samuel Brooks", title: "Facilities lead", team: "Facilities", manager: "ops" },
 ];
 
-const make = (look = "standard", people = PEOPLE) => fixture<TcOrgChart>(html`<tc-org-chart look=${look} heading="Institute" .people=${people}></tc-org-chart>`);
+const make = (look = "clean", people = PEOPLE) => fixture<TcOrgChart>(html`<tc-org-chart look=${look} heading="Institute" .people=${people}></tc-org-chart>`);
 const items = (el: Element) => [...el.querySelectorAll<HTMLElement>('[role="treeitem"]')];
 const ids = (el: Element) => items(el).map((i) => i.dataset.id);
 const item = (el: Element, id: string) => el.querySelector<HTMLElement>(`[role="treeitem"][data-id="${id}"]`)!;
@@ -41,24 +41,22 @@ const search = async (el: Element, q: string) => {
 };
 
 describe("tc-org-chart", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: a tree named by the heading, the top and one level open, one tab stop, people counted`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("org");
-      expect(el.dataset.look).toBe(look);
-      const tree = el.querySelector('[role="tree"]')!;
-      expect(tree.getAttribute("aria-labelledby")).toBe(el.querySelector(".tc-head__title")!.id);
-      expect(ids(el)).toEqual(["dir", "res", "ops"]);
-      expect(item(el, "dir").getAttribute("aria-expanded")).toBe("true");
-      expect(item(el, "res").getAttribute("aria-expanded")).toBe("false");
-      expect(item(el, "res").getAttribute("aria-level")).toBe("2");
-      expect(item(el, "ops").getAttribute("aria-posinset")).toBe("2");
-      expect(item(el, "ops").getAttribute("aria-setsize")).toBe("2");
-      expect(items(el).filter((i) => i.tabIndex === 0)).toHaveLength(1);
-      expect(text(el.querySelector(".tc-head__sub"))).toBe("6 people · 1 open role");
-      expect(text(item(el, "res").querySelector(".ui-org__fold"))).toBe("1 report · 3 in all");
-    });
-  }
+  test(`a tree named by the heading, the top and one level open, one tab stop, people counted`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("org");
+    expect(el.dataset.look).toBe("clean");
+    const tree = el.querySelector('[role="tree"]')!;
+    expect(tree.getAttribute("aria-labelledby")).toBe(el.querySelector(".tc-head__title")!.id);
+    expect(ids(el)).toEqual(["dir", "res", "ops"]);
+    expect(item(el, "dir").getAttribute("aria-expanded")).toBe("true");
+    expect(item(el, "res").getAttribute("aria-expanded")).toBe("false");
+    expect(item(el, "res").getAttribute("aria-level")).toBe("2");
+    expect(item(el, "ops").getAttribute("aria-posinset")).toBe("2");
+    expect(item(el, "ops").getAttribute("aria-setsize")).toBe("2");
+    expect(items(el).filter((i) => i.tabIndex === 0)).toHaveLength(1);
+    expect(text(el.querySelector(".tc-head__sub"))).toBe("6 people · 1 open role");
+    expect(text(item(el, "res").querySelector(".ui-org__fold"))).toBe("1 report · 3 in all");
+  });
 
   test("fold and open: the reports button and a cancelable tc-expanded-change", async () => {
     const el = await make();
@@ -207,7 +205,7 @@ describe("tc-org-chart", () => {
   });
 
   test("odd data: several roots, a manager not in the list, someone managing themselves, a loop, nobody", async () => {
-    const el = await make("standard", [
+    const el = await make("clean", [
       { id: "a", name: "Ana" },
       { id: "b", name: "Ben", manager: "ghost" },
       { id: "c", name: "Cy", manager: "c" },
@@ -225,7 +223,7 @@ describe("tc-org-chart", () => {
     await settle();
     expect(input.value).toBe("");
     expect(ids(el)).toEqual(["a", "b", "c", "d"]);
-    const empty = await make("standard", []);
+    const empty = await make("clean", []);
     expect(text(empty.querySelector(".ui-org__empty"))).toBe("No one to show yet.");
   });
 
@@ -353,16 +351,14 @@ describe("tc-org-chart: agents and escalations", () => {
     expect(el.querySelector("[data-agent]")).toBeNull();
   });
 
-  test("axe: agents and escalations in both looks and themes", async () => {
-    for (const look of ["standard", "clean"]) {
-      for (const scheme of ["light", "dark"]) {
-        const wrap = await fixture<HTMLElement>(html`<div data-look=${look} style=${`color-scheme: ${scheme}; background: Canvas`}><tc-org-chart heading="Institute" layout="tree" .people=${MIXED} .escalations=${ESC} .expanded=${open} selected="ag"></tc-org-chart></div>`);
-        await expect.poll(() => wrap.querySelectorAll(".ui-org__wire").length).toBe(2);
-        await finish(wrap);
-        const { violations } = await axe.run(wrap);
-        expect(violations.map((v) => `${look} ${scheme} ${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
-        wrap.remove();
-      }
+  test("axe: agents and escalations in both themes", async () => {
+    for (const scheme of ["light", "dark"]) {
+      const wrap = await fixture<HTMLElement>(html`<div data-look=clean style=${`color-scheme: ${scheme}; background: Canvas`}><tc-org-chart heading="Institute" layout="tree" .people=${MIXED} .escalations=${ESC} .expanded=${open} selected="ag"></tc-org-chart></div>`);
+      await expect.poll(() => wrap.querySelectorAll(".ui-org__wire").length).toBe(2);
+      await finish(wrap);
+      const { violations } = await axe.run(wrap);
+      expect(violations.map((v) => `clean ${scheme} ${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
+      wrap.remove();
     }
   });
 });

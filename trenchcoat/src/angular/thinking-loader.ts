@@ -87,7 +87,6 @@ export class ThinkingLoader {
   @Input() set variant(v: TcThinkingLoader["variant"]) {
     this.#el.variant = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcThinkingLoader["look"]) {
     this.#el.look = v;
   }

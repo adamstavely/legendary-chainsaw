@@ -25,35 +25,33 @@ const style = (el: Element) => {
 };
 
 describe("tc-dialog", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: hosted content keeps its own styling: a tc-button and a progress tracker render as they do outside`, async () => {
-      const steps = [
-        { id: "a", label: "Spec is valid" },
-        { id: "b", label: "Reviewer assigned" },
-      ];
-      // The dialog sets the body text size; the outside copies get the same, so only leaks would differ
-      const wrap = await fixture(html`<tc-look-provider look=${look} style="display: block; font-size: var(--tc-font-size-md)">
-        <tc-button label="Outside"></tc-button>
-        <tc-progress-tracker title="Outside" .steps=${steps}></tc-progress-tracker>
-        <tc-dialog label="Hosted" open></tc-dialog>
-      </tc-look-provider>`);
-      const dialog = wrap.querySelector<TcDialog>("tc-dialog")!;
-      const content = document.createElement("div");
-      render(
-        html`<tc-button label="Outside"></tc-button><tc-progress-tracker title="Outside" .steps=${steps}></tc-progress-tracker>`,
-        content,
-      );
-      dialog.content = content;
-      await settle();
-      const [outButton, inButton] = [...wrap.querySelectorAll("tc-button")].map((b) => b.querySelector("button")!);
-      expect(inButton.closest("dialog")).not.toBe(null);
-      expect(style(inButton)).toEqual(style(outButton));
-      const rows = (i: number) => [...wrap.querySelectorAll("tc-progress-tracker")[i].querySelectorAll("li, [role='checkbox']")];
-      expect(rows(1).length).toBeGreaterThan(0);
-      const box = (el: Element) => ({ ...style(el), width: "", height: String(Math.round(el.getBoundingClientRect().height)) });
-      expect(rows(1).map(box)).toEqual(rows(0).map(box));
-    });
-  }
+  test(`hosted content keeps its own styling: a tc-button and a progress tracker render as they do outside`, async () => {
+    const steps = [
+      { id: "a", label: "Spec is valid" },
+      { id: "b", label: "Reviewer assigned" },
+    ];
+    // The dialog sets the body text size; the outside copies get the same, so only leaks would differ
+    const wrap = await fixture(html`<tc-look-provider look=clean style="display: block; font-size: var(--tc-font-size-md)">
+      <tc-button label="Outside"></tc-button>
+      <tc-progress-tracker title="Outside" .steps=${steps}></tc-progress-tracker>
+      <tc-dialog label="Hosted" open></tc-dialog>
+    </tc-look-provider>`);
+    const dialog = wrap.querySelector<TcDialog>("tc-dialog")!;
+    const content = document.createElement("div");
+    render(
+      html`<tc-button label="Outside"></tc-button><tc-progress-tracker title="Outside" .steps=${steps}></tc-progress-tracker>`,
+      content,
+    );
+    dialog.content = content;
+    await settle();
+    const [outButton, inButton] = [...wrap.querySelectorAll("tc-button")].map((b) => b.querySelector("button")!);
+    expect(inButton.closest("dialog")).not.toBe(null);
+    expect(style(inButton)).toEqual(style(outButton));
+    const rows = (i: number) => [...wrap.querySelectorAll("tc-progress-tracker")[i].querySelectorAll("li, [role='checkbox']")];
+    expect(rows(1).length).toBeGreaterThan(0);
+    const box = (el: Element) => ({ ...style(el), width: "", height: String(Math.round(el.getBoundingClientRect().height)) });
+    expect(rows(1).map(box)).toEqual(rows(0).map(box));
+  });
 
   test("a primitive placed in the dialog still gets its own styles", async () => {
     const wrap = await fixture(html`<div>
@@ -209,10 +207,9 @@ describe("tc-dialog", () => {
   });
 
   for (const scheme of ["light", "dark"] as const)
-    for (const look of ["standard", "clean"] as const)
-      test(`axe: description, actions and a secondary Close (${look}, ${scheme})`, async () => {
+    test(`axe: description, actions and a secondary Close (clean, ${scheme})`, async () => {
         const wrap = await fixture(html`<div style=${`color-scheme: ${scheme}`}>
-          <tc-dialog look=${look} label="Publish" description="Every check must pass." text="Ready to go." open
+          <tc-dialog look=clean label="Publish" description="Every check must pass." text="Ready to go." open
             .actions=${html`<tc-button variant="primary" label="Publish"></tc-button>`}></tc-dialog>
         </div>`);
         for (const a of document.getAnimations()) if (a.effect?.getTiming().iterations !== Infinity) a.finish();

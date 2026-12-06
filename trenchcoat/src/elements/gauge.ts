@@ -15,7 +15,7 @@ import { arcLine, polar } from "./internal/chart/geometry";
  *   · a `meter` named by its label, read as “72%, Warning”
  *   · `editable` makes it a slider: ← / → or ↑ / ↓ move by `step`, Page Up / Down by ten steps, Home / End to the
  *     ends; dragging along the dial, ring or bar sets it too
- * Standard: a white card on a gray tray. Clean: one white card.
+ * One white card.
  *
  *   <tc-gauge label="Freezer B" unit="°C" min="-90" max="-60" value="-78" .bands=${[…]}></tc-gauge>
  */
@@ -383,24 +383,8 @@ export class TcGauge extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="gau"] {
-  position: relative;
-  display: block;
-  box-sizing: border-box;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="gau"] {
+/* One quiet white card */
+[data-ui="gau"] {
   position: relative;
   display: block;
   box-sizing: border-box;
@@ -422,7 +406,6 @@ export class TcGauge extends TcElement {
 [data-ui="gau"] *, [data-ui="gau"] *::before, [data-ui="gau"] *::after { box-sizing: border-box; }
 [data-ui="gau"] p { margin: 0; }
 .ui-gau__card { display: grid; gap: var(--tc-space-3); padding: var(--tc-space-4); }
-:where([data-look="standard"], [data-look="standard"] *).ui-gau__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-gau__head { display: grid; gap: var(--tc-space-0-5); min-width: 0; }
 .ui-gau__label { font-size: var(--tc-font-size-lg); font-weight: var(--tc-font-weight-strong); line-height: var(--tc-line-height-snug); color: var(--tc-text-primary); }
 .ui-gau__desc { font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); color: var(--tc-text-muted); }
@@ -445,7 +428,6 @@ export class TcGauge extends TcElement {
 .ui-gau__mark[data-on] { stroke: var(--tc-gau-ink); }
 .ui-gau__band { fill: none; stroke: var(--tc-gau-band); stroke-width: 3; }
 .ui-gau__tick { stroke: var(--tc-surface-raised); stroke-width: 2; }
-:where([data-look="standard"], [data-look="standard"] *) .ui-gau__tick { stroke: var(--tc-surface-on-tray); }
 .ui-gau__target { stroke: var(--tc-text-primary); stroke-width: 2.5; stroke-linecap: round; }
 /* Tones: the fill takes the band's solid colour, the band's words its text colour */
 [data-ui="gau"] [data-tone="success"] { --tc-gau-ink: var(--tc-status-success-solid); --tc-gau-band: var(--tc-status-success-solid); --tc-gau-word: var(--tc-status-success-fg); }

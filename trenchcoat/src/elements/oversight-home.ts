@@ -19,7 +19,7 @@ import "./segmented-control";
  *   · the library's KPI Chart for each number the role watches – this week against the last
  *   · service posture: the library's Data Table, read only, with each service's state, availability and last event,
  *     and a filter by state – down and limited services sort to the top
- * A page section, not a card: the charts and the table carry the look (Standard trays, or Clean cards).
+ * A page section, not a card: the charts and the table are cards.
  *
  *   <tc-oversight-home .roleId=${"lead"} .roles=${[…]}></tc-oversight-home>
  */
@@ -85,7 +85,7 @@ export const defaultServiceStateLabels: Record<ServiceState, string> = { normal:
 const STATES: ServiceState[] = ["normal", "limited", "down", "unknown"];
 const TONES: Record<ServiceState, TagTone> = { normal: "green", limited: "amber", down: "pink", unknown: "gray" };
 const RANK: Record<ServiceState, number> = { down: 0, limited: 1, unknown: 2, normal: 3 };
-/** The look's chart tokens: this period in the first series colour, the one before in the neutral */
+/** The chart tokens: this period in the first series colour, the one before in the neutral */
 const LINES: [string, string] = ["var(--tc-chart-1)", "var(--tc-chart-neutral)"];
 /** The chart puts the sign in front; this adds the unit: "6%", "0.4%" */
 const percent = (n: number) => `${n}%`;
@@ -156,7 +156,6 @@ export class TcOversightHome extends TcElement {
     const series: KpiSeries[] = [{ label: this.currentLabel, color: k.colors?.[0] ?? LINES[0], values: k.values ?? [] }];
     if (k.previous) series.push({ label: this.previousLabel, color: k.colors?.[1] ?? LINES[1], values: k.previous });
     return html`<tc-kpi-chart
-      look=${this.resolvedLook}
       fill
       heading=${k.label}
       value=${k.value}
@@ -172,7 +171,6 @@ export class TcOversightHome extends TcElement {
   protected override render() {
     const role = this.current;
     if (!role) return nothing;
-    const look = this.resolvedLook;
     const labels = { ...defaultServiceStateLabels, ...this.stateLabels };
     const tagTones = Object.fromEntries(STATES.map((s) => [labels[s], TONES[s]]));
     const services = role.services ?? [];
@@ -199,7 +197,7 @@ export class TcOversightHome extends TcElement {
         </div>
         ${roleOptions.length > 1
           ? html`<tc-segmented-control
-              look=${look}
+              look="clean"
               aria-label="Role"
               .options=${roleOptions}
               .value=${role.id}
@@ -222,7 +220,7 @@ export class TcOversightHome extends TcElement {
             </div>
             ${this.hideFocusAction
               ? nothing
-              : html`<tc-button look=${look} variant="primary" label=${focus.action ?? "Open"} @click=${() => this.emit<OversightOpenFocus>("tc-open-focus", { role })}></tc-button>`}
+              : html`<tc-button look="clean" variant="primary" label=${focus.action ?? "Open"} @click=${() => this.emit<OversightOpenFocus>("tc-open-focus", { role })}></tc-button>`}
           </section>`
         : nothing}
       ${kpis.length
@@ -243,7 +241,7 @@ export class TcOversightHome extends TcElement {
           <span class="ui-ovh__posture-note">${troubled ? `${troubled} of ${services.length} need attention` : `All ${services.length} running normally`}</span>
           ${present.length > 1
             ? html`<tc-segmented-control
-                look=${look}
+                look="clean"
                 size="sm"
                 aria-label="Filter services by state"
                 .options=${filterOptions}
@@ -257,7 +255,7 @@ export class TcOversightHome extends TcElement {
             : nothing}
         </div>
         ${role.servicesNote ? html`<p class="ui-ovh__note">${role.servicesNote}</p>` : nothing}
-        <tc-data-table look=${look} heading="Services" readonly .columns=${COLUMNS} .rows=${rows} .tagTones=${tagTones}></tc-data-table>
+        <tc-data-table look="clean" heading="Services" readonly .columns=${COLUMNS} .rows=${rows} .tagTones=${tagTones}></tc-data-table>
       </section>`;
   }
 
@@ -282,7 +280,7 @@ export class TcOversightHome extends TcElement {
 .ui-ovh__eyebrow { margin: 0; color: var(--tc-eyebrow-color); font-size: var(--tc-eyebrow-font-size); font-weight: var(--tc-eyebrow-font-weight); line-height: var(--tc-eyebrow-line-height); letter-spacing: var(--tc-eyebrow-tracking); text-transform: var(--tc-eyebrow-transform); }
 /* Deliberately display-sized: the home's one sentence */
 .ui-ovh__headline { margin: 0; color: var(--tc-text-strong); font-size: var(--tc-font-size-4xl); font-weight: var(--tc-font-weight-semibold); line-height: var(--tc-line-height-display); letter-spacing: var(--tc-tracking-tight); text-wrap: balance; }
-[data-ui="ovh"][data-look="clean"] .ui-ovh__headline { font-weight: var(--tc-font-weight-medium); }
+[data-ui="ovh"][data-ui] .ui-ovh__headline { font-weight: var(--tc-font-weight-medium); }
 @container (max-width: 520px) { .ui-ovh__headline { font-size: var(--tc-font-size-3xl); line-height: var(--tc-line-height-display-sm); } }
 .ui-ovh__summary { margin: 0; max-width: 60ch; color: var(--tc-text-secondary); font-size: var(--tc-font-size-lg); line-height: var(--tc-line-height-relaxed); }
 
@@ -301,7 +299,7 @@ export class TcOversightHome extends TcElement {
 .ui-ovh__posture { display: grid; gap: var(--tc-space-3); min-width: 0; }
 .ui-ovh__section-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-2) var(--tc-space-3); }
 .ui-ovh__section-title { margin: 0; color: var(--tc-text-strong); font-size: var(--tc-font-size-xl); font-weight: var(--tc-font-weight-semibold); line-height: var(--tc-line-height-loose); letter-spacing: var(--tc-tracking-snug); }
-[data-ui="ovh"][data-look="clean"] .ui-ovh__section-title { font-weight: var(--tc-font-weight-medium); }
+[data-ui="ovh"][data-ui] .ui-ovh__section-title { font-weight: var(--tc-font-weight-medium); }
 .ui-ovh__posture-note { flex: 1 1 auto; color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); }
 .ui-ovh__note { margin: 0; color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); }
 

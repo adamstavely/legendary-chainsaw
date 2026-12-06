@@ -68,14 +68,6 @@
      "default": null,
      "description": "The times found in `text`, in order",
      "readonly": true
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -104,8 +96,6 @@
    "ui": "tmd",
    "cssProperties": [],
    "tokens": [
-    "--tc-accent-subtle",
-    "--tc-accent-text",
     "--tc-duration-fast",
     "--tc-ease-standard",
     "--tc-focus-outline",
@@ -438,7 +428,7 @@
   "windowed": false
  },
  "size": {
-  "min": 33355,
-  "gzip": 12182
+  "min": 31615,
+  "gzip": 11843
  }
 }

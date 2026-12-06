@@ -9,7 +9,7 @@
 Where a work is cited – a donut of citing sections (Intro, Methods, Results, Discussion, Other) shaded darkest first, a legend with letter chips and counts, and the section under the pointer or focus with its share
 
 - **Element:** `<tc-citation-sections>`
-- **Size:** 7.3 KB gzip · 21.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 6.9 KB gzip · 19.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -55,10 +55,10 @@ source name or logo on top, and a "See more details" link under the caption.
 5. **Legend** `.ui-cts__legend` – each section's chip, name and count
 6. **Details** `.ui-cts__more` – the optional link or button
 
-## Looks
+## Appearance
 
-Standard is a white card with a soft shadow. Clean is a hairline card. The shades mix `--tc-cts-ink` (by default
-`--tc-chart-1`) into `--tc-cts-track`; set either on the element to change them.
+A hairline card. The shades mix `--tc-cts-ink` (by default `--tc-chart-1`) into `--tc-cts-track`; set either on the
+element to change them.
 
 ## Usage
 
@@ -166,7 +166,6 @@ export class CitationSectionsExample {
 | `openable` | `openable` | `boolean` | `false` | Without `href`, adds a button that fires tc-open |
 | `detailsLabel` | `details-label` | `string` | `"See more details"` | The link's or button's text |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for numbers, e.g. "en-GB"; by default the browser's |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -178,14 +177,14 @@ export class CitationSectionsExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-cts-ink` | `var(--tc-chart-1)` | both |
-| `--tc-cts-track` | `var(--tc-surface-raised)` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-cts-ink` | `var(--tc-chart-1)` |
+| `--tc-cts-track` | `var(--tc-surface-raised)` |
 
-#### Design tokens it reads (39)
+#### Design tokens it reads (38)
 
-`--tc-accent-text`, `--tc-border-default`, `--tc-chart-1`, `--tc-cts-mix`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xl`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-semibold`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-radius-lg`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-shadow-control`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-6`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-on-accent`, `--tc-text-on-inverse`, `--tc-text-primary`, `--tc-tracking-tight`
+`--tc-accent-text`, `--tc-border-default`, `--tc-chart-1`, `--tc-cts-mix`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xl`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-semibold`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-radius-lg`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-6`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-on-accent`, `--tc-text-on-inverse`, `--tc-text-primary`, `--tc-tracking-tight`
 
 #### Functions
 
@@ -279,7 +278,7 @@ readers. The details link reads its text, “See more details”.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -304,7 +303,7 @@ readers. The details link reads its text, “See more details”.
 | Container size queries | 105 | 110 | 16 | 16 | itself | Components adapt to the width they're given, not the window's. |
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit | Focus rings for keyboard users. |
 | :has() | 105 | 121 | 15.4 | 15.4 | itself | Layout and state that depend on what's inside a part (an icon present, a focused field). |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 
 ### Progressive
 

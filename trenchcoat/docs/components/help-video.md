@@ -9,7 +9,7 @@
 Point-in-time help – a small film-frame icon to put beside a heading, a field label or a toolbar, with a tooltip naming the video and its length and a check once watched; a click opens one short tutorial in a modal player with captions, chapters and Watch again
 
 - **Element:** `<tc-help-video>`
-- **Size:** 11.1 KB gzip · 37.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.8 KB gzip · 36.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -52,9 +52,13 @@ The icon is a single film cell with sprocket holes along its top and bottom and 
 3. **Tooltip** `.ui-hvd__tip` – the title and length, on hover and keyboard focus, when there's no label
 4. **Player** `.ui-hvd__dialog` – `.ui-hvd__bar` with `.ui-hvd__kicker`, the title and `.ui-hvd__close`; `.ui-hvd__screen` with the video; `.ui-hvd__tools` with `.ui-hvd__show` (Transcript) and `.ui-hvd__download`, and `.ui-hvd__reader` with the `.ui-hvd__cue` lines when shown; `.ui-hvd__info` with the description and `.ui-hvd__chapter` buttons; `.ui-hvd__end` with Watch again and Done once it has played through
 
-## Looks
+## Appearance
 
-The icon is the same in Standard and Clean: the text colour, a shade quieter (`--tc-hvd-ink`), turning to the full text colour on hover (`--tc-hvd-ink-hover`). With `label` it becomes a small pill. `size` sets it against the text around it – `sm` 1em for labels and toolbars, `md` 1.25em for section headings, `lg` 1.5em for page titles – and `--tc-hvd-size` takes any length. `--tc-hvd-player` sets the player's widest, and `--tc-hvd-dot` the Updated dot's colour (the accent by default).
+The icon is the text colour, a shade quieter (`--tc-hvd-ink`), turning to the full text colour on hover
+(`--tc-hvd-ink-hover`). With `label` it becomes a small pill. `size` sets it against the text around it – `sm` 1em for
+labels and toolbars, `md` 1.25em for section headings, `lg` 1.5em for page titles – and `--tc-hvd-size` takes any
+length. `--tc-hvd-player` sets the player's widest, and `--tc-hvd-dot` the Updated dot's colour (the accent by
+default).
 
 ## Usage
 
@@ -215,7 +219,6 @@ export class HelpVideoExample {
 | `player` | – | `HTMLVideoElement \| null` | – | The &lt;video> in the open player, when it plays a file |
 | `transcriptCues` | – | `HelpVideoCue[] \| undefined` | – | The transcript's lines: the ones given, or the ones read from the captions file |
 | `showsUpdate` | – | `boolean` | – | Whether the Updated dot shows: a recent update this person hasn't opened yet |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -229,13 +232,13 @@ export class HelpVideoExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-hvd-size` | `1.25em` | both |
-| `--tc-hvd-ink` | `var(--tc-text-secondary)` | both |
-| `--tc-hvd-ink-hover` | `var(--tc-text-primary)` | both |
-| `--tc-hvd-player` | `calc(var(--tc-space-16) * 12)` | both |
-| `--tc-hvd-dot` | `var(--tc-accent)` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-hvd-size` | `1.25em` |
+| `--tc-hvd-ink` | `var(--tc-text-secondary)` |
+| `--tc-hvd-ink-hover` | `var(--tc-text-primary)` |
+| `--tc-hvd-player` | `calc(var(--tc-space-16) * 12)` |
+| `--tc-hvd-dot` | `var(--tc-accent)` |
 
 #### Design tokens it reads (56)
 
@@ -439,7 +442,7 @@ The icon is a button named "Watch video:" with the title, its length and whether
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

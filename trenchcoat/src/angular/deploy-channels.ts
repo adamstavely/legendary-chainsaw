@@ -35,7 +35,6 @@ export class DeployChannels {
   @Input() set locale(v: TcDeployChannels["locale"]) {
     this.#el.locale = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcDeployChannels["look"]) {
     this.#el.look = v;
   }

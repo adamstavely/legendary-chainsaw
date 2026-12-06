@@ -2,7 +2,7 @@
  * <tc-kpi-board> in real browsers: the cards and their numbers, changes and charts, numbers that roll through the DOM
  * (never a render per frame, and from the old numbers to the new ones on a new range), the pickers' keyboard pattern,
  * controlled range and segment, the day under the pointer, the buttons, bad data, narrow width, the React wrapper and
- * the block on it, and axe in both looks and both themes. Ported from the jsdom regressions of blocks/kpi-board.tsx.
+ * the block on it, and axe in both themes. Ported from the jsdom regressions of blocks/kpi-board.tsx.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -40,7 +40,7 @@ const SEGMENTS = [
   { id: "pro", label: "Pro" },
 ];
 
-const make = (extra: Partial<TcKpiBoard> = {}, look: "standard" | "clean" = "standard") =>
+const make = (extra: Partial<TcKpiBoard> = {}, look: "clean" = "clean") =>
   fixture<HTMLElement>(
     html`<div style="width: 1100px"><tc-kpi-board look=${look} heading="Overview" .data=${DATA} .ranges=${RANGES} .segments=${SEGMENTS} .range=${extra.range} .setup=${extra.setup} .action=${extra.action}></tc-kpi-board></div>`,
   ).then((w) => w.querySelector("tc-kpi-board")!);
@@ -51,18 +51,16 @@ const trigger = (el: Element, label: string) => el.querySelector<HTMLButtonEleme
 const rolled = (el: Element, text: string) => expect.poll(() => orders(el), { timeout: 3000 }).toBe(text);
 
 describe("<tc-kpi-board>", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`structure (${look}): the heading, a range picker, the stat cards, the overview and the focus card`, async () => {
-      const el = await make({}, look);
-      expect(el.dataset.ui).toBe("kb");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector(".ui-kb__heading")!.textContent).toBe("Overview");
-      expect(trigger(el, "Date range").textContent).toContain("Last 7 days");
-      expect([...el.querySelectorAll(".ui-kb__stat")].map((s) => s.getAttribute("aria-label"))).toEqual(["Orders", "Refunds"]);
-      expect(el.querySelector(".ui-kb__overview")!.getAttribute("aria-label")).toBe("Gross volume");
-      expect(el.querySelector(".ui-kb__focus")!.getAttribute("aria-label")).toBe("Pro plan");
-    });
-  }
+  test(`structure (clean): the heading, a range picker, the stat cards, the overview and the focus card`, async () => {
+    const el = await make({}, "clean");
+    expect(el.dataset.ui).toBe("kb");
+    expect(el.dataset.look).toBe("clean");
+    expect(el.querySelector(".ui-kb__heading")!.textContent).toBe("Overview");
+    expect(trigger(el, "Date range").textContent).toContain("Last 7 days");
+    expect([...el.querySelectorAll(".ui-kb__stat")].map((s) => s.getAttribute("aria-label"))).toEqual(["Orders", "Refunds"]);
+    expect(el.querySelector(".ui-kb__overview")!.getAttribute("aria-label")).toBe("Gross volume");
+    expect(el.querySelector(".ui-kb__focus")!.getAttribute("aria-label")).toBe("Pro plan");
+  });
 
   test("numbers roll up from zero on first view, then show their totals; changes are coloured by good news", async () => {
     const el = await make();

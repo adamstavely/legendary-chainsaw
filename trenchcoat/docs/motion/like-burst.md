@@ -9,7 +9,7 @@
 A like or save toggle whose icon fills with a spring and a small ring and particle burst when it's pressed on, with a count that rolls by one
 
 - **Element:** `<tc-like-burst>`
-- **Size:** 6.2 KB gzip · 18.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 5.8 KB gzip · 17.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -50,9 +50,10 @@ A toggle for liking, saving or starring. Pressing it on fills the icon with a sp
 4. **Burst** `.ui-lkb__burst` – the `.ui-lkb__ring` and eight `.ui-lkb__particle`s
 5. **Count** `.ui-lkb__count` – the number, rolling between `.ui-lkb__out` and `.ui-lkb__in`
 
-## Looks
+## Appearance
 
-No look of its own. A page can set `--tc-like-burst-color` (the filled icon and ring), `--tc-like-burst-idle` (the empty icon), `--tc-like-burst-size` and `--tc-like-burst-reach` (how far the particles fly).
+A page can set `--tc-like-burst-color` (the filled icon and ring), `--tc-like-burst-idle` (the empty icon),
+`--tc-like-burst-size` and `--tc-like-burst-reach` (how far the particles fly).
 
 ## Usage
 
@@ -168,12 +169,12 @@ export class LikeBurstExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-like-burst-color` | `var(--tc-status-danger-solid)` | both |
-| `--tc-like-burst-idle` | `var(--tc-text-secondary)` | both |
-| `--tc-like-burst-size` | `20px` | both |
-| `--tc-like-burst-reach` | `18px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-like-burst-color` | `var(--tc-status-danger-solid)` |
+| `--tc-like-burst-idle` | `var(--tc-text-secondary)` |
+| `--tc-like-burst-size` | `20px` |
+| `--tc-like-burst-reach` | `18px` |
 
 #### Design tokens it reads (25)
 
@@ -362,7 +363,7 @@ A toggle button: its name is `label` plus the count ("Save finding 3"), and scre
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

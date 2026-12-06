@@ -1,7 +1,7 @@
 /*
- * <tc-agent-fleet> in real browsers – structure in both looks, the fleet and each branch summed up in words, opening
+ * <tc-agent-fleet> in real browsers – structure, the fleet and each branch summed up in words, opening
  * a card's tree beside it (or under it when narrow), Answer, the roving keyboard, controlled use, the clock, the
- * React wrapper and axe in both looks and both themes.
+ * React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -55,21 +55,19 @@ const cards = (el: Element) => [...el.querySelectorAll<HTMLButtonElement>(".ui-f
 const card = (el: Element, id: string) => el.querySelector<HTMLElement>(`.ui-flt__card[data-id="${id}"]`)!;
 
 describe("tc-agent-fleet", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: host, the fleet in numbers, a card per agent, one tab stop`, async () => {
-      const el = await fixture<TcAgentFleet>(html`<tc-agent-fleet look=${look} style="width: 900px" .agents=${FLEET} now=${NOW}></tc-agent-fleet>`);
-      expect(el.dataset.ui).toBe("flt");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector(".ui-flt__sum")!.textContent!.replace(/\s+/g, " ").trim()).toBe("3 agents / 6 sub-agents 4 running 1 needs you $2.75");
-      expect(cards(el)).toHaveLength(3);
-      expect(cards(el).filter((c) => c.tabIndex === 0)).toHaveLength(1);
-      expect(card(el, "report").querySelector(".ui-flt__branch")!.textContent).toBe("1 needs you");
-      expect(card(el, "data").querySelector(".ui-flt__branch")!.textContent).toBe("1/2 running");
-      expect(card(el, "archive").querySelector(".ui-flt__branch")!.textContent).toBe("Done");
-      expect(card(el, "report").querySelector(".ui-flt__cost")!.textContent!.replace(/\s+/g, " ").trim()).toBe("$1.50 · 14m 00s");
-      expect(cards(el)[0].textContent!.replace(/\s+/g, " ").trim()).toBe("Report lead , Running, 1 needs you, 3 sub-agents");
-    });
-  }
+  test(`host, the fleet in numbers, a card per agent, one tab stop`, async () => {
+    const el = await fixture<TcAgentFleet>(html`<tc-agent-fleet look=clean style="width: 900px" .agents=${FLEET} now=${NOW}></tc-agent-fleet>`);
+    expect(el.dataset.ui).toBe("flt");
+    expect(el.dataset.look).toBe("clean");
+    expect(el.querySelector(".ui-flt__sum")!.textContent!.replace(/\s+/g, " ").trim()).toBe("3 agents / 6 sub-agents 4 running 1 needs you $2.75");
+    expect(cards(el)).toHaveLength(3);
+    expect(cards(el).filter((c) => c.tabIndex === 0)).toHaveLength(1);
+    expect(card(el, "report").querySelector(".ui-flt__branch")!.textContent).toBe("1 needs you");
+    expect(card(el, "data").querySelector(".ui-flt__branch")!.textContent).toBe("1/2 running");
+    expect(card(el, "archive").querySelector(".ui-flt__branch")!.textContent).toBe("Done");
+    expect(card(el, "report").querySelector(".ui-flt__cost")!.textContent!.replace(/\s+/g, " ").trim()).toBe("$1.50 · 14m 00s");
+    expect(cards(el)[0].textContent!.replace(/\s+/g, " ").trim()).toBe("Report lead , Running, 1 needs you, 3 sub-agents");
+  });
 
   test("branch summaries in words", () => {
     const leaf = (status: FleetAgent["status"], i: number): FleetAgent => ({ id: `x${i}`, name: "x", task: "t", status });

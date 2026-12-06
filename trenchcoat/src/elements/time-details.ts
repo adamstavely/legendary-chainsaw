@@ -26,7 +26,7 @@ import { marks } from "./internal/selection";
  * Keyboard. Each mark is in the tab order; focus opens its tooltip, Esc closes it. Each mark is described by the same
  * words the tooltip shows, so a screen reader hears the local time without opening anything.
  *
- * Standard underlines each mark with an accent dotted line and tints it on hover; Clean uses a muted dotted line only.
+ * Each mark gets a muted dotted line only.
  */
 
 /** Something found in text: where it is (UTF-16 offsets, `end` exclusive), as written, and the instant it means */
@@ -436,10 +436,8 @@ export class TcTimeDetails extends TcElement {
 /* ----- The marks ----- */
 .ui-tmd__mark { border-radius: var(--tc-radius-2xs); color: inherit; font-variant-numeric: tabular-nums; text-decoration: underline dotted; text-decoration-thickness: 1.5px; text-underline-offset: 3px; cursor: help; box-decoration-break: clone; -webkit-box-decoration-break: clone; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), text-decoration-color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-tmd__mark:focus-visible { outline: var(--tc-focus-outline); outline-offset: 1px; }
-:where([data-look="standard"], [data-look="standard"] *).ui-tmd__mark { text-decoration-color: var(--tc-accent-text); }
-:where([data-look="standard"], [data-look="standard"] *).ui-tmd__mark:is(:hover, [data-open]) { background: var(--tc-accent-subtle); }
-:where([data-look="clean"], [data-look="clean"] *).ui-tmd__mark { text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
-:where([data-look="clean"], [data-look="clean"] *).ui-tmd__mark:is(:hover, [data-open]) { text-decoration-color: currentColor; }
+.ui-tmd__mark { text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
+.ui-tmd__mark:is(:hover, [data-open]) { text-decoration-color: currentColor; }
 /* ----- The tooltip (internal/popover.ts places it) ----- */
 .tc-pop.ui-tmd__pop { display: grid; gap: var(--tc-space-0-5); max-width: 280px; padding: var(--tc-space-2) var(--tc-space-3); font-family: var(--tc-font-sans); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); text-align: left; -webkit-font-smoothing: antialiased; }
 .ui-tmd__label { color: var(--tc-text-muted); }

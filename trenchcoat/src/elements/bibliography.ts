@@ -18,7 +18,7 @@ import { copyText } from "./internal/util";
  *     the file downloads. Copy fires a cancelable tc-copy ({ text, ids })
  *   · also exported, for a page or a server: formatReference(ref, style, n?) (plain text),
  *     formatReferenceTemplate(ref, style, n?) (italics as <i>), toBibTeX(refs), toRIS(refs)
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-bibliography citation-style="apa" .references=${refs}></tc-bibliography>
  */
@@ -1127,7 +1127,7 @@ export class TcBibliography extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="clean"], [data-look="standard"] *, [data-look="clean"] *)[data-ui="bib"] {
+[data-ui="bib"] {
   --tc-bib-indent: var(--tc-space-6);
   position: relative;
   box-sizing: border-box;
@@ -1141,10 +1141,8 @@ export class TcBibliography extends TcElement {
   text-align: left;
   -webkit-font-smoothing: antialiased;
 }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="bib"] { padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); }
-:where([data-look="standard"], [data-look="standard"] *).ui-bib__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="bib"] { border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-bib__card { border-top: var(--tc-hairline) solid var(--tc-divider); }
+[data-ui="bib"] { border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+.ui-bib__card { border-top: var(--tc-hairline) solid var(--tc-divider); }
 [data-ui="bib"] *, [data-ui="bib"] *::before, [data-ui="bib"] *::after { box-sizing: border-box; }
 :where([data-ui="bib"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 [data-ui="bib"] :is(button, a, [tabindex], select, input):focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
@@ -1179,14 +1177,14 @@ export class TcBibliography extends TcElement {
 .ui-bib__box input { width: var(--tc-space-4); height: var(--tc-space-4); margin: 0; border-radius: var(--tc-radius-xs); background: var(--tc-surface-control); box-shadow: inset 0 0 0 1px var(--tc-border-control); appearance: none; cursor: pointer; }
 .ui-bib__box input:hover { box-shadow: inset 0 0 0 1px var(--tc-border-control-hover); }
 .ui-bib__box input:is(:checked, :indeterminate) { background: var(--tc-surface-inverse); box-shadow: inset 0 0 0 1px var(--tc-surface-inverse); }
-:where([data-look="clean"], [data-look="clean"] *).ui-bib__box input:is(:checked, :indeterminate) { background: var(--tc-accent); box-shadow: none; }
+.ui-bib__box input:is(:checked, :indeterminate) { background: var(--tc-accent); box-shadow: none; }
 .ui-bib__box input:disabled { cursor: not-allowed; opacity: 0.5; }
 .ui-bib__tick { place-self: center; width: var(--tc-space-3); height: var(--tc-space-3); fill: none; stroke: var(--tc-text-on-inverse); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; opacity: 0; pointer-events: none; }
-:where([data-look="clean"], [data-look="clean"] *).ui-bib__tick { stroke: var(--tc-text-on-accent); }
+.ui-bib__tick { stroke: var(--tc-text-on-accent); }
 .ui-bib__box input:checked + .ui-bib__tick { opacity: 1; }
 /* Some picked: a dash across the box */
 .ui-bib__dash { place-self: center; width: var(--tc-space-2); height: 2px; border-radius: var(--tc-radius-full); background: var(--tc-text-on-inverse); opacity: 0; pointer-events: none; }
-:where([data-look="clean"], [data-look="clean"] *).ui-bib__dash { background: var(--tc-text-on-accent); }
+.ui-bib__dash { background: var(--tc-text-on-accent); }
 .ui-bib__box input:indeterminate ~ .ui-bib__dash { opacity: 1; }
 /* ----- Entries: a hanging indent, IEEE's number in its own column ----- */
 .ui-bib__list { display: grid; padding: var(--tc-space-1) var(--tc-space-2) var(--tc-space-2); }

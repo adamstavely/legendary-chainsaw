@@ -37,12 +37,9 @@ been seen, so the rings stay right across devices and sessions.
 6. **Tile** `.ui-sty__tile` – one update with its heading; new ones first, marked New
 7. **Foot** `.ui-sty__nav` – Previous and Next with the neighbours' names, and where you are
 
-## Looks
+## Appearance
 
-Standard puts the header, the summary and the foot on the gray tray, and each new tile is a white card on it; a seen
-tile loses its card and keeps a hairline. Clean is one white surface: tiles are framed by a hairline (fainter once
-seen), a hairline sits over the foot, the type is lighter and the icons thinner. The row's ring is 3 px in Standard and
-thinner in Clean, with smaller, muted names.
+One white surface: tiles are framed by a hairline (fainter once seen), a hairline sits over the foot, the type is light and the icons thin. The row's ring is thin, with small, muted names.
 
 ## Keyboard
 

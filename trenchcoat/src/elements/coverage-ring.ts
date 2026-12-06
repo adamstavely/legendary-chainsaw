@@ -10,7 +10,7 @@ import { TcElement } from "./internal/base";
  * segment under the pointer or focus is read out below the bar; Enter or a click fires tc-select. The ring fills to
  * a new value smoothly (at once with reduced motion).
  *   · the segments are one tab stop: ← / → move between them, Home / End to the ends
- * Standard: a white card on a gray tray. Clean: one white card.
+ * One white card.
  *
  *   <tc-coverage-ring value="0.61" heading="Gap coverage" description="Share of open gaps with active work assigned."></tc-coverage-ring>
  */
@@ -157,25 +157,8 @@ export class TcCoverageRing extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="covr"] {
-  position: relative;
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="covr"] {
+/* One quiet white card */
+[data-ui="covr"] {
   position: relative;
   display: block;
   box-sizing: border-box;
@@ -199,7 +182,6 @@ export class TcCoverageRing extends TcElement {
 :where([data-ui="covr"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 [data-ui="covr"] button:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-covr__card { display: grid; gap: var(--tc-space-4); padding: var(--tc-space-4); }
-:where([data-look="standard"], [data-look="standard"] *).ui-covr__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-covr__top { display: flex; align-items: center; gap: var(--tc-space-4); }
 /* ----- The ring ----- */
 .ui-covr__ring { position: relative; flex: none; width: 112px; height: 112px; }

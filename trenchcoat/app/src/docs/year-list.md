@@ -28,10 +28,10 @@ that scrolls. Typing a year's digits jumps to it.
 2. **Year** `.ui-yl__year` – one year; the chosen one is filled
 3. **Count** `.ui-yl__count` – the year's count, when `counts` has one
 
-## Looks
+## Appearance
 
-Both looks are the bare list, with no card. In Standard the chosen year is a filled accent pill; in Clean it's a
-tinted row. A page can set `--tc-yl-width` (a column's width, 136 px), `--tc-yl-chosen-bg` and `--tc-yl-chosen-fg`.
+The bare list, with no card. The chosen year is a tinted row. A page can set `--tc-yl-width` (a column's width, 136
+px), `--tc-yl-chosen-bg` and `--tc-yl-chosen-fg`.
 
 ## Keyboard
 

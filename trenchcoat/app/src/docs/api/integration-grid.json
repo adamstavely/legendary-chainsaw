@@ -36,14 +36,6 @@
      "default": "undefined",
      "description": "Accessible description of the scene – defaults to \"Integrates with …\" and the logos' names",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [],
@@ -53,75 +45,45 @@
    "cssProperties": [
     {
      "name": "--tc-integration-grid-u",
-     "value": "calc(100cqw / var(--tc-integration-grid-w, 1520))",
-     "looks": [
-      "both"
-     ]
+     "value": "calc(100cqw / var(--tc-integration-grid-w, 1520))"
     },
     {
      "name": "--tc-integration-grid-tile",
-     "value": "light-dark(#ffffff, #232326)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#ffffff, #232326)"
     },
     {
      "name": "--tc-integration-grid-border",
-     "value": "light-dark(rgba(0, 0, 0, 0.15), rgba(255, 255, 255, 0.1))",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(rgba(0, 0, 0, 0.15), rgba(255, 255, 255, 0.1))"
     },
     {
      "name": "--tc-integration-grid-shadow",
-     "value": "light-dark(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.24))",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.24))"
     },
     {
      "name": "--tc-integration-grid-center",
-     "value": "light-dark(#ffffff, #2a2a2d)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#ffffff, #2a2a2d)"
     },
     {
      "name": "--tc-integration-grid-center-border",
-     "value": "light-dark(rgba(0, 0, 0, 0.14), rgba(255, 255, 255, 0.16))",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(rgba(0, 0, 0, 0.14), rgba(255, 255, 255, 0.16))"
     },
     {
      "name": "--tc-integration-grid-center-shadow",
-     "value": "0 calc(16 * var(--tc-integration-grid-u)) calc(18 * var(--tc-integration-grid-u)) calc(-12 * var(--tc-integration-grid-u)) light-dark(rgba(0, 0, 0, 0.14), rgba(0, 0, 0, 0.5))",
-     "looks": [
-      "both"
-     ]
+     "value": "0 calc(16 * var(--tc-integration-grid-u)) calc(18 * var(--tc-integration-grid-u)) calc(-12 * var(--tc-integration-grid-u)) light-dark(rgba(0, 0, 0, 0.14), rgba(0, 0, 0, 0.5))"
     },
     {
      "name": "--tc-integration-grid-w",
      "value": "1520",
-     "looks": [
-      "both"
-     ],
      "fallback": true
     },
     {
      "name": "--tc-integration-grid-c",
      "value": "var(--tc-text-primary, light-dark(#171717, #ededed))",
-     "looks": [
-      "both"
-     ],
      "fallback": true
     },
     {
      "name": "--tc-integration-grid-cd",
      "value": "var(--tc-integration-grid-c, var(--tc-text-primary, light-dark(#171717, #ededed)))",
-     "looks": [
-      "both"
-     ],
      "fallback": true
     }
    ],
@@ -394,7 +356,7 @@
   "windowed": false
  },
  "size": {
-  "min": 35269,
-  "gzip": 14093
+  "min": 33892,
+  "gzip": 13775
  }
 }

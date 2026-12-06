@@ -31,9 +31,9 @@ const cell = (el: TcDataTable, r: number, c: number) => el.querySelector<HTMLEle
 
 describe("tc-data-table", () => {
   test("the header: the heading in cardHead, with the table icon, or a copy of the app's own icon", async () => {
-    const el = await fixture<TcDataTable>(html`<tc-data-table look="standard" heading="Accounts" .columns=${columns()} .rows=${rows()}></tc-data-table>`);
+    const el = await fixture<TcDataTable>(html`<tc-data-table heading="Accounts" .columns=${columns()} .rows=${rows()}></tc-data-table>`);
     expect(el.querySelector(".tc-head__title")!.textContent).toBe("Accounts");
-    expect(el.querySelector(".tc-head + .ui-dt__card")).toBeTruthy();
+    expect(el.querySelector(".tc-head + .ui-dt__body")).toBeTruthy();
     expect(el.querySelector(".tc-head__icon rect")).toBeTruthy();
     const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     icon.setAttribute("viewBox", "0 0 16 16");
@@ -220,23 +220,21 @@ describe("tc-data-table", () => {
     expect(mount).toBeLessThan(400);
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`axe (${look})`, async () => {
-      const el = await fixture<TcDataTable>(html`<tc-data-table look=${look} heading="Accounts" .columns=${columns()} .rows=${rows()} .selection=${["b"]}></tc-data-table>`);
-      grid(el).focus();
-      key(grid(el), "ArrowDown");
-      await settle();
-      await new Promise((r) => setTimeout(r, 300));
-      await finish(el);
-      const result = await axe.run(el, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
-      expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
-    });
-    test(`axe, read only (${look})`, async () => {
-      const el = await fixture<TcDataTable>(html`<tc-data-table look=${look} readonly heading="Accounts" .columns=${columns()} .rows=${rows()}></tc-data-table>`);
-      await new Promise((r) => setTimeout(r, 300));
-      await finish(el);
-      const result = await axe.run(el, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
-      expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
-    });
-  }
+  test(`axe (clean)`, async () => {
+    const el = await fixture<TcDataTable>(html`<tc-data-table look=clean heading="Accounts" .columns=${columns()} .rows=${rows()} .selection=${["b"]}></tc-data-table>`);
+    grid(el).focus();
+    key(grid(el), "ArrowDown");
+    await settle();
+    await new Promise((r) => setTimeout(r, 300));
+    await finish(el);
+    const result = await axe.run(el, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
+    expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+  });
+  test(`axe, read only (clean)`, async () => {
+    const el = await fixture<TcDataTable>(html`<tc-data-table look=clean readonly heading="Accounts" .columns=${columns()} .rows=${rows()}></tc-data-table>`);
+    await new Promise((r) => setTimeout(r, 300));
+    await finish(el);
+    const result = await axe.run(el, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
+    expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+  });
 });

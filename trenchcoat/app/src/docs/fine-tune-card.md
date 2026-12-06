@@ -37,11 +37,11 @@ person edits it. Revert agent changes puts back everything the agent changed.
 9. **Agent marker** `.ui-ftc__agent` – on each field the agent set
 10. **Revert** `.ui-ftc__revert` – puts back the agent's changes, with a count
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row.
-The fields sit on sunken wells two to a row, and one to a row when the card is narrow. The agent's changes flash an
-accent ring and carry an accent Agent pill with a spark – a word, not just a colour.
+One white card with the header as its first row. The fields sit on sunken wells two to a row, and one to a row when
+the card is narrow. The agent's changes flash an accent ring and carry an accent Agent pill with a spark – a word, not
+just a colour.
 
 ## Keyboard
 

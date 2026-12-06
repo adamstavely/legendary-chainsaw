@@ -35,10 +35,9 @@ note and attachments in place.
 6. **Flag** `.ui-etl__flag` – a short marker such as "Auto-flag"
 7. **Detail** `.ui-etl__more` – the opened event's note and attachments
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it and medium-weight titles. Clean is one
-white card with the header as its first row and quieter titles. The rail, tags and detail are the same in both.
+One white card with the header as its first row and quieter titles. The rail, tags and detail sit on it.
 
 ## Keyboard
 

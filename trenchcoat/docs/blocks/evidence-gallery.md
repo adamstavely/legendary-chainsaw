@@ -9,7 +9,7 @@
 The images behind a set of claims – filter by attestation, compare and download in the image grid, and each item's attestation and linked-claim count in a sortable table beside it (uses `@adamstavely/trenchcoat/react`: `segmented-control`, `image-grid`, `data-table`)
 
 - **Element:** `<tc-evidence-gallery>`
-- **Size:** 36.1 KB gzip · 147.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 32.5 KB gzip · 115.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -23,7 +23,7 @@ The images behind a set of claims – filter by attestation, compare and downloa
 
 ## Example
 
-The live example is in the gallery at `#/blocks/evidence-gallery`, in both looks; Replay restarts its animations.
+The live example is in the gallery at `#/blocks/evidence-gallery`; Replay restarts its animations.
 
 ## Overview
 
@@ -52,10 +52,9 @@ grid drops to one column when the gallery is narrow.
 2. **Summary** `.ui-evg__summary` – items shown, how many are attested, and their linked claims
 3. **Panes** `.ui-evg__panes` – the image grid and the attestation table, side by side or stacked
 
-## Looks
+## Appearance
 
-The gallery itself has no card; its pieces carry the look. Standard puts the grid and the table on gray trays with
-white cards; Clean draws them as single white cards. The filter follows the same look.
+The gallery itself has no card; its grid and table are single white cards, and the filter matches.
 
 ## Usage
 
@@ -172,7 +171,6 @@ export class EvidenceGalleryExample {
 | `attestationLabels` | – | `Partial<Record<Attestation, string>>` | `{}` | Words for the attestation states, merged over defaultAttestationLabels |
 | `heading` | `heading` | `string` | `"Evidence"` | The grid's heading |
 | `subtitle` | `subtitle` | `string \| undefined` | `undefined` | A line under the grid's heading, e.g. the case or report it belongs to |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -382,7 +380,7 @@ announce themselves as they do on their own; each tile's badge says its attestat
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

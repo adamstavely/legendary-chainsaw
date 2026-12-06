@@ -9,7 +9,7 @@
 A few measures on axes round a centre, joined into a shape – one series with its value on each axis, or up to three compared – as a cross of axes or a web of rings, with a table view
 
 - **Element:** `<tc-radar-chart>`
-- **Size:** 11.1 KB gzip · 32.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.7 KB gzip · 30.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -59,11 +59,11 @@ the drawing for the same numbers as a plain table.
 6. **Legend** `.ui-rdr__legend` – the series' names and colours, when there's more than one
 7. **Table** `.ui-rdr__table` – the same numbers, from the Table button
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row. The drawing is the same in both. A page can set `--tc-rdr-width` (the drawing's widest, 420 px; narrower, it shrinks to fit), `--tc-rdr-axis`
-(the axes' colour) and `--tc-rdr-ink-1` to `--tc-rdr-ink-3` (each series' colour, from the chart palette).
+One white card with the header as its first row. A page can set `--tc-rdr-width` (the drawing's widest, 420 px;
+narrower, it shrinks to fit), `--tc-rdr-axis` (the axes' colour) and `--tc-rdr-ink-1` to `--tc-rdr-ink-3` (each
+series' colour, from the chart palette).
 
 The motion is the same as the other charts': the entrance waits until a quarter of the chart is on screen, each series
 following the one before by a moment; a data change glides every shape from wherever it is, a new series growing from
@@ -195,7 +195,6 @@ export class RadarChartExample {
 | `axisHeader` | `axis-header` | `string` | `"Measure"` | The table's corner: what the axes are |
 | `view` | `view` | `RadarView` | `"chart"` | The chart or the same numbers as a table. Changed by the Table button unless a tc-view-change listener calls preventDefault() |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for numbers, e.g. "de"; by default the browser's |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -214,18 +213,18 @@ export class RadarChartExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-rdr-width` | `420px` | both |
-| `--tc-rdr-axis` | `var(--tc-border-strong)` | both |
-| `--tc-rdr-ink-1` | `var(--tc-chart-1)` | both |
-| `--tc-rdr-ink-2` | `var(--tc-chart-2)` | both |
-| `--tc-rdr-ink-3` | `var(--tc-chart-3)` | both |
-| `--tc-rdr-bg` | `var(--tc-surface-raised)` | standard, clean |
+| Custom property | Value |
+| --- | --- |
+| `--tc-rdr-width` | `420px` |
+| `--tc-rdr-axis` | `var(--tc-border-strong)` |
+| `--tc-rdr-ink-1` | `var(--tc-chart-1)` |
+| `--tc-rdr-ink-2` | `var(--tc-chart-2)` |
+| `--tc-rdr-ink-3` | `var(--tc-chart-3)` |
+| `--tc-rdr-bg` | `var(--tc-surface-raised)` |
 
-#### Design tokens it reads (35)
+#### Design tokens it reads (31)
 
-`--tc-border-strong`, `--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-chart-1`, `--tc-chart-2`, `--tc-chart-3`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-font-weight-strong`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-radius-xs`, `--tc-rdr-ink`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-4`, `--tc-space-6`, `--tc-surface-inverse`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-on-inverse`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-border-strong`, `--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-chart-1`, `--tc-chart-2`, `--tc-chart-3`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-font-weight-strong`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-radius-xs`, `--tc-rdr-ink`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-4`, `--tc-space-6`, `--tc-surface-inverse`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-on-inverse`, `--tc-text-primary`, `--tc-text-secondary`
 
 ## Frameworks
 
@@ -407,7 +406,7 @@ caption, the axes as row headers and the series as column headers.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -433,7 +432,7 @@ caption, the axes as row headers and the series as column headers.
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | internal/kit | Focus rings for keyboard users. |
 | aspect-ratio | 88 | 89 | 15 | 15 | itself | – |
 | inset | 87 | 66 | 14.1 | 14.1 | itself | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | IntersectionObserver | 51 (Edge 15) | 55 | 12.1 | 12.2 | itself | – |
 
 ### Progressive

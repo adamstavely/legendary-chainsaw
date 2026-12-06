@@ -1,6 +1,6 @@
 /*
  * <tc-top-spenders> in real browsers: ranking, shares, change in words, the kind chips, the long tail, opening a row,
- * the roving keyboard, the React wrapper and axe in both looks and both themes.
+ * the roving keyboard, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -26,30 +26,28 @@ const order = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-topsp__
 const row = (el: Element, id: string) => el.querySelector<HTMLElement>(`.ui-topsp__row[data-id="${id}"]`)!;
 const chip = (el: Element, kind: string) => el.querySelector<HTMLButtonElement>(`.ui-topsp__chip[data-kind="${kind}"]`)!;
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
-const make = (look: "standard" | "clean" = "standard", limit = 8) =>
+const make = (look: "clean" = "clean", limit = 8) =>
   fixture<TcTopSpenders>(html`<tc-top-spenders look=${look} locale="en-US" limit=${limit} .spenders=${SPENDERS}></tc-top-spenders>`);
 
 describe("tc-top-spenders", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: ranked by spend, one tab stop, shares and change in words`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("topsp");
-      expect(el.dataset.look).toBe(look);
-      const list = el.querySelector("ol")!;
-      expect(document.getElementById(list.getAttribute("aria-labelledby")!)!.textContent).toBe("Top spenders");
-      expect(order(el)).toEqual(["a", "p", "r", "m"]);
-      expect(el.querySelectorAll('.ui-topsp__row[tabindex="0"]')).toHaveLength(1);
-      expect(row(el, "a").querySelector(".ui-topsp__pct")!.textContent).toBe("50%");
-      expect(row(el, "a").querySelector<HTMLElement>(".ui-topsp__fill")!.style.inlineSize).toBe("50%");
-      expect(row(el, "a").querySelector(".ui-topsp__change")!.textContent).toContain("Up 42%");
-      expect(row(el, "p").querySelector<HTMLElement>(".ui-topsp__change")!.dataset.dir).toBe("down");
-      expect(row(el, "r").querySelector(".ui-topsp__change")!.textContent).toContain("No change");
-      expect(row(el, "m").querySelector(".ui-topsp__change")).toBeNull();
-      expect(row(el, "a").querySelector(".ui-topsp__sr")!.textContent).toBe("1. Audit, Team; $500, 50% of the spend; Up 42% on the previous period; mostly large-1");
-      expect(row(el, "a").querySelector("svg.ui-topsp__spark polyline")).toBeTruthy();
-      expect(el.querySelector(".ui-topsp__total")!.textContent).toContain("$1,000");
-    });
-  }
+  test(`ranked by spend, one tab stop, shares and change in words`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("topsp");
+    expect(el.dataset.look).toBe("clean");
+    const list = el.querySelector("ol")!;
+    expect(document.getElementById(list.getAttribute("aria-labelledby")!)!.textContent).toBe("Top spenders");
+    expect(order(el)).toEqual(["a", "p", "r", "m"]);
+    expect(el.querySelectorAll('.ui-topsp__row[tabindex="0"]')).toHaveLength(1);
+    expect(row(el, "a").querySelector(".ui-topsp__pct")!.textContent).toBe("50%");
+    expect(row(el, "a").querySelector<HTMLElement>(".ui-topsp__fill")!.style.inlineSize).toBe("50%");
+    expect(row(el, "a").querySelector(".ui-topsp__change")!.textContent).toContain("Up 42%");
+    expect(row(el, "p").querySelector<HTMLElement>(".ui-topsp__change")!.dataset.dir).toBe("down");
+    expect(row(el, "r").querySelector(".ui-topsp__change")!.textContent).toContain("No change");
+    expect(row(el, "m").querySelector(".ui-topsp__change")).toBeNull();
+    expect(row(el, "a").querySelector(".ui-topsp__sr")!.textContent).toBe("1. Audit, Team; $500, 50% of the spend; Up 42% on the previous period; mostly large-1");
+    expect(row(el, "a").querySelector("svg.ui-topsp__spark polyline")).toBeTruthy();
+    expect(el.querySelector(".ui-topsp__total")!.textContent).toContain("$1,000");
+  });
 
   test("spendChangeWords", () => {
     expect(spendChangeWords(0.42, "en-US")).toBe("Up 42%");
@@ -59,7 +57,7 @@ describe("tc-top-spenders", () => {
   });
 
   test("the long tail folds past the limit", async () => {
-    const el = await make("standard", 2);
+    const el = await make("clean", 2);
     expect(order(el)).toEqual(["a", "p"]);
     expect(el.querySelector(".ui-topsp__tail")!.textContent!.replace(/\s+/g, " ")).toBe("and 2 others – $250");
   });

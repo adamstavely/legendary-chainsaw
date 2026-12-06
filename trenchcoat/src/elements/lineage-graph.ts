@@ -606,7 +606,7 @@ export class TcLineageGraph extends TcElement {
     const first = view === "chain" ? this.chain[0]?.id : [...this.layout.nodes.values()].sort((a, b) => a.column - b.column || a.row - b.row)[0]?.id;
     const tabbable = this.cursor ?? this.selected ?? first;
     const titleId = `${this.uid}-title`;
-    // The header (.tc-head): on the tray above the card in Standard, the card's first row in Clean
+    // The header (.tc-head): the card's first row
     const head = cardHead({
       icon: lineageMark,
       title: this.heading,
@@ -632,11 +632,9 @@ export class TcLineageGraph extends TcElement {
             </div>`
           : nothing}`,
     });
-    const clean = this.resolvedLook === "clean";
     return html`
-      ${clean ? nothing : head}
       <div class="ui-lng__card">
-        ${clean ? head : nothing}
+        ${head}
         ${count
           ? html`<div
                 class="ui-lng__panel"
@@ -664,31 +662,7 @@ export class TcLineageGraph extends TcElement {
   }
 
   static override css = /* css */ `
-/* Colours and sizes as variables – override them on [data-ui="lng"] */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="lng"] {
-  /* Three layers: the gray tray, the white panel on it and the nodes on the panel */
-  --tc-lineage-graph-tray-bg: var(--tc-surface-tray);
-  --tc-lineage-graph-panel-bg: var(--tc-surface-on-tray);
-  --tc-lineage-graph-node-bg: var(--tc-surface-raised);
-  --tc-lineage-graph-edge: var(--tc-border-strong);
-  --tc-lineage-graph-edge-lit: var(--tc-accent-text);
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  min-width: 0;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-lineage-graph-tray-bg);
-  container: ui-lng / inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-lg);
-  font-weight: var(--tc-font-weight-regular);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="lng"] {
+[data-ui="lng"] {
   --tc-lineage-graph-panel-bg: var(--tc-surface-raised);
   --tc-lineage-graph-node-bg: var(--tc-surface-raised);
   --tc-lineage-graph-edge: var(--tc-border-strong);
@@ -714,8 +688,7 @@ export class TcLineageGraph extends TcElement {
 [data-ui="lng"] svg { display: block; flex: none; overflow: visible; }
 .ui-lng__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ui-lng__glyph { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="standard"], [data-look="standard"] *).ui-lng__glyph { stroke-width: 1.8; }
-:where([data-look="clean"], [data-look="clean"] *).ui-lng__glyph { stroke-width: 1.4; }
+.ui-lng__glyph { stroke-width: 1.4; }
 /* Tones: the mark of a node and the pill of its column */
 [data-ui="lng"] [data-tone] { --tc-lineage-graph-tone: var(--tc-text-muted); --tc-lineage-graph-tone-fg: var(--tc-text-secondary); --tc-lineage-graph-tone-bg: var(--tc-fill-default); }
 [data-ui="lng"] [data-tone="blue"] { --tc-lineage-graph-tone: var(--tc-status-info-solid); --tc-lineage-graph-tone-fg: var(--tc-status-info-fg); --tc-lineage-graph-tone-bg: var(--tc-status-info-bg); }
@@ -727,16 +700,14 @@ export class TcLineageGraph extends TcElement {
 [data-ui="lng"] [data-tone="rose"] { --tc-lineage-graph-tone: var(--tc-tone-rose-solid); --tc-lineage-graph-tone-fg: var(--tc-tone-rose-fg); --tc-lineage-graph-tone-bg: var(--tc-tone-rose-bg); }
 /* ----- In the header's aside: how many steps and weak links, the view ----- */
 .ui-lng__sum { display: flex; align-items: center; gap: var(--tc-space-3); color: var(--tc-text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
-:where([data-look="standard"], [data-look="standard"] *).ui-lng__sum { font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-snug); }
-:where([data-look="clean"], [data-look="clean"] *).ui-lng__sum { font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); }
+.ui-lng__sum { font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); }
 .ui-lng__sum b { color: var(--tc-text-primary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-lng__sum b { font-weight: var(--tc-font-weight-semibold); }
-:where([data-look="clean"], [data-look="clean"] *).ui-lng__sum b { font-weight: var(--tc-font-weight-medium); }
+.ui-lng__sum b { font-weight: var(--tc-font-weight-medium); }
 .ui-lng__sum-weak, .ui-lng__sum-weak b { color: var(--tc-status-warning-fg); }
 /* The view: run-compare's tabs */
 .ui-lng__tabs { display: flex; flex: none; margin-left: auto; padding: var(--tc-seg-pad); border-radius: var(--tc-seg-track-radius); background: var(--tc-seg-track-bg); }
 .ui-lng__tab { display: inline-flex; align-items: center; height: calc(var(--tc-control-h-md) - 2 * var(--tc-seg-pad)); padding: 0 var(--tc-space-2-5); border-radius: calc(var(--tc-seg-track-radius) - var(--tc-seg-pad)); font-size: var(--tc-control-font-size); font-weight: var(--tc-control-font-weight); color: var(--tc-text-secondary); white-space: nowrap; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="clean"], [data-look="clean"] *).ui-lng__tab { padding: 0 var(--tc-space-2); }
+.ui-lng__tab { padding: 0 var(--tc-space-2); }
 [data-ui="lng"] .ui-lng__tab:hover { color: var(--tc-text-primary); }
 [data-ui="lng"] .ui-lng__tab[aria-selected="true"] { background: var(--tc-seg-thumb-bg); box-shadow: var(--tc-seg-thumb-shadow); color: var(--tc-text-primary); }
 /* ----- The white card ----- */
@@ -744,8 +715,7 @@ export class TcLineageGraph extends TcElement {
 .ui-lng__empty { padding: var(--tc-space-8) var(--tc-space-4); color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); text-align: center; }
 /* ----- The graph: columns of nodes, curved links behind them; it scrolls sideways when it's wider than the card ----- */
 .ui-lng__scroll { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; }
-:where([data-look="standard"], [data-look="standard"] *).ui-lng__scroll { padding: var(--tc-space-3) var(--tc-space-4) var(--tc-space-4); }
-:where([data-look="clean"], [data-look="clean"] *).ui-lng__scroll { padding: var(--tc-space-3) var(--tc-space-4) var(--tc-space-3-5); }
+.ui-lng__scroll { padding: var(--tc-space-3) var(--tc-space-4) var(--tc-space-3-5); }
 .ui-lng__canvas { position: relative; flex: none; }
 .ui-lng__heads, .ui-lng__row { display: block; height: 0; }
 .ui-lng__head { position: absolute; top: 0; display: flex; align-items: baseline; gap: var(--tc-space-1-5); min-width: 0; padding: 0 var(--tc-space-0-5); font-size: var(--tc-caption-font-size); font-weight: var(--tc-caption-font-weight); line-height: var(--tc-caption-line-height); letter-spacing: var(--tc-caption-tracking); text-transform: var(--tc-caption-transform); color: var(--tc-caption-color); white-space: nowrap; }
@@ -753,7 +723,7 @@ export class TcLineageGraph extends TcElement {
 .ui-lng__head-count { color: var(--tc-text-disabled); font-variant-numeric: tabular-nums; }
 .ui-lng__edges { position: absolute; left: 0; pointer-events: none; }
 .ui-lng__edge { fill: none; stroke: var(--tc-lineage-graph-edge); stroke-width: 1.25; transition: stroke var(--tc-duration-base) var(--tc-ease-standard), opacity var(--tc-duration-base) var(--tc-ease-standard); }
-:where([data-look="clean"], [data-look="clean"] *).ui-lng__edge { stroke-width: 1; }
+.ui-lng__edge { stroke-width: 1; }
 .ui-lng__edge[data-weak] { stroke-dasharray: 4 3; }
 .ui-lng__edge[data-lit] { stroke: var(--tc-lineage-graph-edge-lit); stroke-width: 1.75; }
 .ui-lng__edge[data-dim] { opacity: 0.35; }
@@ -772,8 +742,7 @@ export class TcLineageGraph extends TcElement {
   cursor: pointer;
   transition: opacity var(--tc-duration-base) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard), background-color var(--tc-duration-fast) var(--tc-ease-standard);
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-lng__node { border-radius: var(--tc-radius-lg); }
-:where([data-look="clean"], [data-look="clean"] *).ui-lng__node { border-radius: var(--tc-radius-md); }
+.ui-lng__node { border-radius: var(--tc-radius-md); }
 .ui-lng__node:hover { box-shadow: var(--tc-shadow-raised-hover); }
 .ui-lng__node[data-dim] { opacity: 0.42; }
 .ui-lng__node[data-lit] { box-shadow: var(--tc-shadow-raised-hover); }
@@ -788,8 +757,7 @@ export class TcLineageGraph extends TcElement {
 }
 .ui-lng__dot { grid-row: 1 / -1; align-self: center; width: 8px; height: 8px; border-radius: 50%; background: var(--tc-lineage-graph-tone); }
 .ui-lng__node .ui-lng__label { overflow: hidden; color: var(--tc-text-primary); font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-snug); text-overflow: ellipsis; white-space: nowrap; }
-:where([data-look="standard"], [data-look="standard"] *).ui-lng__label { font-weight: var(--tc-font-weight-medium); }
-:where([data-look="clean"], [data-look="clean"] *).ui-lng__label { font-weight: var(--tc-font-weight-medium); }
+.ui-lng__label { font-weight: var(--tc-font-weight-medium); }
 .ui-lng__node .ui-lng__detail { overflow: hidden; color: var(--tc-text-muted); font-size: var(--tc-font-size-xs); line-height: var(--tc-line-height-tight); text-overflow: ellipsis; white-space: nowrap; }
 /* What the lines mean */
 .ui-lng__legend { display: flex; flex-wrap: wrap; gap: var(--tc-space-1) var(--tc-space-4); padding: 0 var(--tc-space-4) var(--tc-space-3); color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); }
@@ -811,8 +779,7 @@ export class TcLineageGraph extends TcElement {
   cursor: pointer;
   transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), opacity var(--tc-duration-base) var(--tc-ease-standard);
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-lng__event { border-radius: var(--tc-radius-lg); }
-:where([data-look="clean"], [data-look="clean"] *).ui-lng__event { border-radius: var(--tc-radius-sm); }
+.ui-lng__event { border-radius: var(--tc-radius-sm); }
 .ui-lng__event:hover { background: var(--tc-fill-subtle); }
 /* In the lineage of the focused step: its mark gets a ring – the text keeps its contrast */
 .ui-lng__event[data-lit] .ui-lng__dot { box-shadow: 0 0 0 2px var(--tc-lineage-graph-panel-bg), 0 0 0 3.5px var(--tc-lineage-graph-tone); }
@@ -840,8 +807,7 @@ export class TcLineageGraph extends TcElement {
 .ui-lng__close { display: grid; place-items: center; width: var(--tc-control-h-sm); height: var(--tc-control-h-sm); margin-left: auto; border-radius: var(--tc-control-radius-sm); color: var(--tc-icon-muted); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-lng__close:hover { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary); }
 .ui-lng__record-title { color: var(--tc-text-strong); font-size: var(--tc-font-size-lg-plus); line-height: var(--tc-line-height-relaxed); overflow-wrap: anywhere; }
-:where([data-look="standard"], [data-look="standard"] *).ui-lng__record-title { font-weight: var(--tc-font-weight-semibold); }
-:where([data-look="clean"], [data-look="clean"] *).ui-lng__record-title { font-weight: var(--tc-font-weight-medium); }
+.ui-lng__record-title { font-weight: var(--tc-font-weight-medium); }
 .ui-lng__record-detail { color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); }
 .ui-lng__quote { padding: var(--tc-space-2) var(--tc-space-3); border-left: 2px solid var(--tc-lineage-graph-tone, var(--tc-border-strong)); border-radius: var(--tc-radius-xs); background: var(--tc-surface-well); color: var(--tc-text-secondary); font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-normal); overflow-wrap: anywhere; }
 .ui-lng__fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--tc-space-2) var(--tc-space-4); }

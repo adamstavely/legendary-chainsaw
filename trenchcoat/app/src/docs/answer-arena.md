@@ -38,12 +38,11 @@ winning answer as `winnerId` – its `id`, or its model's name.
 5. **Reasons** `.ui-arena__reasons` – why, offered once there's a vote
 6. **Tabs** `.ui-arena__tabs` – three or four answers on a narrow screen: one tab per answer, with its name once revealed
 
-## Looks
+## Appearance
 
-Standard sets the prompt, then the two answers as white cards, then the vote, all on a gray tray. Clean is one white
-card split by hairlines: the prompt as the header row on top, the answers side by side, the vote as the
-last row. Both stack two answers in containers narrower than 560 px. Three or four answers stay columns while each
-has about 230 px, then show one at a time behind the tabs; with them the arena may grow to 1200 px wide.
+One white card split by hairlines: the prompt as the header row on top, the answers side by side, the vote as the last
+row. Two answers stack in containers narrower than 560 px. Three or four answers stay columns while each has about 230
+px, then show one at a time behind the tabs; with them the arena may grow to 1200 px wide.
 
 ## Keyboard
 

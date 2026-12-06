@@ -35,12 +35,11 @@ does itself: steps can be done, `failed` or `pending`, and say so in words.
    in words when it failed or is pending, and an optional icon
 5. **Pause / Play** `.ui-progress__play` – only with `auto-play`; stops and restarts it
 
-## Looks
+## Appearance
 
-Standard puts the header on a gray tray above a white card with a thick dark bar and dark checks, with roomier
-padding. Clean is a narrower white card with the header as its first row, hairline shadows and quieter gray type; the
-bar is thin and blue and the checks blue. Both lines through done steps unless `done-style="plain"`; both are up to
-360 px (Clean 340 px) wide, 560 px with `fit="wide"`, or as wide as their container with `fit="fill"`.
+A narrow white card with the header as its first row, hairline shadows and quieter gray type; the bar is thin and blue
+and the checks blue. It lines through done steps unless `done-style="plain"`; it is up to 340 px wide, 560 px with
+`fit="wide"`, or as wide as its container with `fit="fill"`.
 
 ## Keyboard
 

@@ -94,14 +94,6 @@
      "readonly": true
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -124,38 +116,23 @@
    "cssProperties": [
     {
      "name": "--tc-agreement-tracker-agreed-bg",
-     "value": "var(--tc-fill-strong)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-fill-strong)"
     },
     {
      "name": "--tc-agreement-tracker-agreed-fg",
-     "value": "var(--tc-text-secondary)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-text-secondary)"
     },
     {
      "name": "--tc-agreement-tracker-pushed-bg",
-     "value": "var(--tc-tone-teal-bg)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-tone-teal-bg)"
     },
     {
      "name": "--tc-agreement-tracker-pushed-fg",
-     "value": "var(--tc-tone-teal-fg)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-tone-teal-fg)"
     },
     {
      "name": "--tc-agreement-tracker-turn",
-     "value": "18px",
-     "looks": [
-      "both"
-     ]
+     "value": "18px"
     }
    ],
    "tokens": [
@@ -229,7 +206,6 @@
     "--tc-status-warning-solid",
     "--tc-surface-on-tray",
     "--tc-surface-raised",
-    "--tc-surface-tray",
     "--tc-surface-well",
     "--tc-text-disabled",
     "--tc-text-muted",
@@ -239,9 +215,7 @@
     "--tc-text-strong",
     "--tc-tone-teal-bg",
     "--tc-tone-teal-fg",
-    "--tc-tracking-tight",
-    "--tc-tray-inset",
-    "--tc-tray-radius"
+    "--tc-tracking-tight"
    ]
   }
  ],
@@ -567,7 +541,7 @@
   "windowed": false
  },
  "size": {
-  "min": 32231,
-  "gzip": 9472
+  "min": 29375,
+  "gzip": 8906
  }
 }

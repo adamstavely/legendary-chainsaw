@@ -9,7 +9,7 @@
 Label and redact spans in a conversation, rate turns, correct answers as a diff, and send the reviewed example to a dataset
 
 - **Element:** `<tc-conversation-annotation>`
-- **Size:** 25.6 KB gzip · 98.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 23.7 KB gzip · 83.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -59,14 +59,13 @@ blanked out; the component stores nothing and sends nothing itself.
 6. **Annotation list** `.ui-cva__list` – every span, with a jump to it and a remove button
 7. **Send** `.ui-cva__send` – hands the reviewed example to your app
 
-## Looks
+## Appearance
 
-Standard is a gray tray with the header on the tray and the transcript on a white card; user turns sit on a soft fill,
-and the legend keys are filled chips. Clean is one white card: hairline dividers separate the turns, role labels and
-the list heading use the caption style, the legend keys are outlined and the selection is a lighter accent tint. Both
-draw labels as highlighter fills in the label's tone with a solid edge under them. From 760 px wide the annotation list
-sits beside the transcript and stays in view as the page scrolls; narrower, it follows the transcript, and at its
-narrowest the rating wraps under the role.
+One white card: hairline dividers separate the turns, role labels and the list heading use the caption style, the
+legend keys are outlined and the selection is a lighter accent tint. Labels are drawn as highlighter fills in the
+label's tone with a solid edge under them. From 760 px wide the annotation list sits beside the transcript and stays
+in view as the page scrolls; narrower, it follows the transcript, and at its narrowest the rating wraps under the
+role.
 
 ## Usage
 
@@ -195,7 +194,6 @@ export class ConversationAnnotationExample {
 | `disabled` | `disabled` | `boolean` | `false` | Turns every control off and leaves the value out of the form; a disabled fieldset does the same |
 | `example` | – | `AnnotationExport` | – | The export copy tc-send carries: redacted text replaced by █ |
 | `staleRedaction` | – | `` | – | A redaction whose message no longer matches it: where it applies isn't known, so nothing is sent |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -482,7 +480,7 @@ changed makes the control invalid.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

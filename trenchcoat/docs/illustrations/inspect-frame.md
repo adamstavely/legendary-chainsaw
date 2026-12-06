@@ -9,7 +9,7 @@
 Any component seen like a selection in a design tool – tilted back, a cursor walks through its rows while a frame with handles, padding numbers on guide lines and a W Fill width chip draw round each; twice through, then it rests on the first row
 
 - **Element:** `<tc-inspect-frame>`
-- **Size:** 8.1 KB gzip · 24.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.8 KB gzip · 23.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -56,11 +56,10 @@ It wraps any Trenchcoat component, so the same illustration shows an agent card,
 5. **Width chip** `.ui-isp-chip` – width and sizing: Fill when the row spans its parent's content box, Hug otherwise
 6. **Cursor** `.ui-isp-cursor`
 
-## Looks
+## Appearance
 
-One look. The selection and chip use `--tc-inspect-frame-select` (blue by default), the guides
-`--tc-inspect-frame-guide` (red); both follow the page theme. The content keeps its own look – put a
-`<tc-look-provider>` round it to show it in Clean.
+The selection and chip use `--tc-inspect-frame-select` (blue by default), the guides `--tc-inspect-frame-guide` (red);
+both follow the page theme. The content keeps its own appearance.
 
 ## Usage
 
@@ -170,22 +169,22 @@ export class InspectFrameExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-inspect-frame-select` | `var(--tc-blue-600, #2456d6)` | both |
-| `--tc-inspect-frame-on-select` | `var(--tc-text-on-accent, #ffffff)` | both |
-| `--tc-inspect-frame-guide` | `var(--tc-action-danger-bg, var(--tc-red-600))` | both |
-| `--tc-inspect-frame-on-guide` | `var(--tc-action-danger-fg, #ffffff)` | both |
-| `--tc-inspect-frame-handle-fill` | `var(--tc-surface-raised, light-dark(#ffffff, var(--tc-zinc-875)))` | both |
-| `--tc-inspect-frame-cursor` | `var(--tc-text-primary, light-dark(rgba(0, 0, 0, 0.88), rgba(255, 255, 255, 0.9)))` | both |
-| `--tc-inspect-frame-cursor-edge` | `var(--tc-surface-raised, light-dark(#ffffff, var(--tc-zinc-875)))` | both |
-| `--tc-inspect-frame-tilt` | `rotateX(22deg) rotateY(-16deg) rotateZ(5deg)` | both |
-| `--tc-inspect-frame-tilt-mirror` | `rotateX(22deg) rotateY(16deg) rotateZ(-5deg)` | both |
-| `--tc-inspect-frame-perspective` | `1100px` | both |
-| `--tc-inspect-frame-width` | `300px` | both |
-| `--tc-inspect-frame-fade` | `linear-gradient(to right, #000 55%, transparent 98%)` | both |
-| `--tc-inspect-frame-fade-mirror` | `linear-gradient(to left, #000 55%, transparent 98%)` | both |
-| `--tc-inspect-frame-fade-y` | `linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent)` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-inspect-frame-select` | `var(--tc-blue-600, #2456d6)` |
+| `--tc-inspect-frame-on-select` | `var(--tc-text-on-accent, #ffffff)` |
+| `--tc-inspect-frame-guide` | `var(--tc-action-danger-bg, var(--tc-red-600))` |
+| `--tc-inspect-frame-on-guide` | `var(--tc-action-danger-fg, #ffffff)` |
+| `--tc-inspect-frame-handle-fill` | `var(--tc-surface-raised, light-dark(#ffffff, var(--tc-zinc-875)))` |
+| `--tc-inspect-frame-cursor` | `var(--tc-text-primary, light-dark(rgba(0, 0, 0, 0.88), rgba(255, 255, 255, 0.9)))` |
+| `--tc-inspect-frame-cursor-edge` | `var(--tc-surface-raised, light-dark(#ffffff, var(--tc-zinc-875)))` |
+| `--tc-inspect-frame-tilt` | `rotateX(22deg) rotateY(-16deg) rotateZ(5deg)` |
+| `--tc-inspect-frame-tilt-mirror` | `rotateX(22deg) rotateY(16deg) rotateZ(-5deg)` |
+| `--tc-inspect-frame-perspective` | `1100px` |
+| `--tc-inspect-frame-width` | `300px` |
+| `--tc-inspect-frame-fade` | `linear-gradient(to right, #000 55%, transparent 98%)` |
+| `--tc-inspect-frame-fade-mirror` | `linear-gradient(to left, #000 55%, transparent 98%)` |
+| `--tc-inspect-frame-fade-y` | `linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent)` |
 
 #### Design tokens it reads (23)
 
@@ -269,7 +268,7 @@ say what the picture shows, e.g. "An agent card with its header selected and its
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

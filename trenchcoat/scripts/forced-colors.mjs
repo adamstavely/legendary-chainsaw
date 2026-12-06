@@ -1,7 +1,7 @@
 // Forced colours (Windows High Contrast) on every gallery entry – remediation step 2.8, re-checking Part 1's rules
 // (tokens.css section 3b) now that the components are Lit elements in light DOM.
 //   node scripts/forced-colors.mjs [filter]
-// Chromium with forced colours emulated. For every control in each stage, in both looks:
+// Chromium with forced colours emulated. For every control in each stage:
 //   · buttons, switches, checkboxes, comboboxes and fields keep a visible border (the rules give them ButtonText)
 //   · a selected, pressed, checked or current item is painted Highlight
 //   · focusing a control shows a visible outline (or border)

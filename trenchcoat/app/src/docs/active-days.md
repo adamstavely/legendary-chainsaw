@@ -35,13 +35,12 @@ a day reports it to the page.
 5. **Day** `.ui-acd__cell` – the date in a ring filled towards the goal, a check when it's met
 6. **Readout** `.ui-acd__readout` – the day under the pointer or focus, its value and share of the goal
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it. Clean is one white card with the header
-as its first row. The calendar, facts and readout are the same in both. `--tc-acd-ink` fills a ring towards the goal
-(by default `--tc-chart-1`), `--tc-acd-met` fills a ring that met it (`--tc-status-success-fg`), `--tc-acd-track` is
-the empty ring, `--tc-acd-cell` the size of a day (40 px, 30 px when the card is narrower than 360 px) and
-`--tc-acd-height` how tall the calendar gets before it scrolls (360 px); set any of them on the element.
+One white card with the header as its first row. `--tc-acd-ink` fills a ring towards the goal (by default
+`--tc-chart-1`), `--tc-acd-met` fills a ring that met it (`--tc-status-success-fg`), `--tc-acd-track` is the empty
+ring, `--tc-acd-cell` the size of a day (40 px, 30 px when the card is narrower than 360 px) and `--tc-acd-height` how
+tall the calendar gets before it scrolls (360 px); set any of them on the element.
 
 ## Keyboard
 

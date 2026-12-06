@@ -27,7 +27,7 @@ const SKILLS: LibrarySkill[] = [
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const on = (el: Element, name: string, fn: (e: CustomEvent<any>) => void) => el.addEventListener(name, fn as EventListener);
-const mount = (look: "standard" | "clean" = "standard", skills = SKILLS) =>
+const mount = (look: "clean" = "clean", skills = SKILLS) =>
   fixture<TcSkillLibrary>(html`<tc-skill-library look=${look} .skills=${skills} .now=${NOW} locale="en-US"></tc-skill-library>`);
 const $ = <T extends Element = HTMLElement>(el: Element, sel: string) => el.querySelector<T>(sel)!;
 const $$ = <T extends Element = HTMLElement>(el: Element, sel: string) => [...el.querySelectorAll<T>(sel)];
@@ -45,11 +45,10 @@ const choose = (select: HTMLSelectElement, value: string) => {
 };
 
 describe("tc-skill-library", () => {
-  for (const look of ["standard", "clean"] as const)
-    test(`structure (${look}): data-ui, look, a group named by the heading, a list per source`, async () => {
-      const el = await mount(look);
+  test(`structure (clean): data-ui, look, a group named by the heading, a list per source`, async () => {
+      const el = await mount("clean");
       expect(el.dataset.ui).toBe("skl");
-      expect(el.dataset.look).toBe(look);
+      expect(el.dataset.look).toBe("clean");
       expect(el.getAttribute("role")).toBe("group");
       expect(el.getAttribute("aria-label")).toBe("Skills");
       expect($$(el, "ul.ui-skl__list")).toHaveLength(4);

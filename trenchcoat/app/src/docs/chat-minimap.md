@@ -29,11 +29,12 @@ message's element id (`target`, else `id`). With `manual` the page sets `current
 3. **Tick** `.ui-cmm__tick` – short, medium or long by the message's length; lit for the one in view
 4. **Message** `.ui-cmm__tip` – the message and “3 of 12”, beside the rail on hover or with the keys
 
-## Looks
+## Appearance
 
-Both looks are the bare rail, with no card. Ticks are muted; the one in view is longer and the accent colour. A page can set `--tc-cmm-pitch` (the space for each tick, 16 px), the three
-lengths `--tc-cmm-sm`, `--tc-cmm-md` and `--tc-cmm-lg`, `--tc-cmm-tick` and `--tc-cmm-here`, and
-`--tc-cmm-tip-width`. `tip-side="right"` shows the message on the rail's right, for a rail on the left of the chat.
+The bare rail, with no card. Ticks are muted; the one in view is longer and the accent colour. A page can set
+`--tc-cmm-pitch` (the space for each tick, 16 px), the three lengths `--tc-cmm-sm`, `--tc-cmm-md` and `--tc-cmm-lg`,
+`--tc-cmm-tick` and `--tc-cmm-here`, and `--tc-cmm-tip-width`. `tip-side="right"` shows the message on the rail's
+right, for a rail on the left of the chat.
 
 ## Keyboard
 

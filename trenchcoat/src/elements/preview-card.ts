@@ -9,7 +9,7 @@ import { OnScreenController } from "./internal/controllers";
  * by `fit`: "cover" fills the frame, "contain" shows it whole, "scale" lays it out at `preview-width` and shrinks it to
  * the card, like a thumbnail of a live page. Live previews are inert and hidden from screen readers; the title names
  * the card. The title is a link (`href`) or a button (tc-open) whose hit area covers the whole card.
- * Standard: the preview on a gray tray, the words on a white card. Clean: one white card, the preview on a well.
+ * One white card, the preview on a well.
  *
  *   <tc-preview-card heading="Agent Plan" description="An agent proposes a plan; a person adjusts it, then watches it run" src="plan.png" href="/agent-plan"></tc-preview-card>
  */
@@ -148,16 +148,15 @@ export class TcPreviewCard extends TcElement {
   transition: transform var(--tc-duration-base) var(--tc-ease-move), box-shadow var(--tc-duration-base) var(--tc-ease-standard);
 }
 [data-ui="pvc"][orientation="horizontal"] { grid-template-columns: var(--tc-pvc-side) minmax(0, 1fr); grid-template-areas: "preview body"; }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="pvc"] { padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="pvc"] { border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+[data-ui="pvc"] { border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
 [data-ui="pvc"]:hover { transform: translateY(var(--tc-pvc-lift)); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="pvc"]:hover { box-shadow: var(--tc-card-shadow-hover); }
+[data-ui="pvc"]:hover { box-shadow: var(--tc-card-shadow-hover); }
 [data-ui="pvc"]:has(.ui-pvc__link:focus-visible) { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 
 /* The preview: a background area, the frame on it, and the page's children laid over the frame */
 .ui-pvc__stage { grid-area: preview; }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="pvc"] .ui-pvc__stage { background: var(--tc-surface-sunken); border-block-end: var(--tc-hairline) solid var(--tc-divider); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="pvc"][orientation="horizontal"] .ui-pvc__stage { border-block-end: 0; border-inline-end: var(--tc-hairline) solid var(--tc-divider); }
+[data-ui="pvc"] .ui-pvc__stage { background: var(--tc-surface-sunken); border-block-end: var(--tc-hairline) solid var(--tc-divider); }
+[data-ui="pvc"][orientation="horizontal"] .ui-pvc__stage { border-block-end: 0; border-inline-end: var(--tc-hairline) solid var(--tc-divider); }
 .ui-pvc__frame,
 [data-ui="pvc"] > :not(.ui-pvc__part) {
   grid-area: preview;
@@ -165,9 +164,7 @@ export class TcPreviewCard extends TcElement {
   margin: var(--tc-pvc-pad) var(--tc-pvc-pad) 0;
   border-radius: var(--tc-radius-md);
 }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="pvc"] :is(.ui-pvc__frame, [data-ui="pvc"] > :not(.ui-pvc__part)) { margin: 0 0 var(--tc-tray-inset); }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="pvc"][orientation="horizontal"] :is(.ui-pvc__frame, [data-ui="pvc"] > :not(.ui-pvc__part)) { margin: 0 var(--tc-tray-inset) 0 0; }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="pvc"][orientation="horizontal"] :is(.ui-pvc__frame, [data-ui="pvc"] > :not(.ui-pvc__part)) { margin: var(--tc-pvc-pad); }
+[data-ui="pvc"][orientation="horizontal"] :is(.ui-pvc__frame, [data-ui="pvc"] > :not(.ui-pvc__part)) { margin: var(--tc-pvc-pad); }
 .ui-pvc__frame {
   position: relative;
   aspect-ratio: var(--tc-pvc-ratio);
@@ -206,12 +203,10 @@ export class TcPreviewCard extends TcElement {
   font-weight: var(--tc-pill-font-weight);
   white-space: nowrap;
 }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="pvc"] .ui-pvc__badge { margin: var(--tc-space-2); }
 
 /* The words */
 .ui-pvc__body { grid-area: body; display: grid; align-content: start; gap: var(--tc-space-1); min-width: 0; padding: var(--tc-pvc-pad); }
 [data-ui="pvc"][orientation="horizontal"] .ui-pvc__body { align-content: center; }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="pvc"] .ui-pvc__body { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-pvc__title { margin: 0; min-width: 0; font-size: var(--tc-font-size-md); font-weight: var(--tc-font-weight-semibold); line-height: var(--tc-line-height-normal); }
 .ui-pvc__link {
   display: block;

@@ -22,7 +22,7 @@ const make = (o: { look?: string; state?: RunControlsState; width?: number; queu
   fixture<TcRunControls>(
     html`<tc-run-controls
       style=${`width: ${o.width ?? 620}px`}
-      look=${o.look ?? "standard"}
+      look=${o.look ?? "clean"}
       state=${o.state ?? "idle"}
       partial="1240"
       .context=${o.context ?? 0.62}
@@ -40,24 +40,22 @@ const record = (el: Element, names: string[]) => {
 };
 
 describe("tc-run-controls", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: idle – the field, Send, Chat or Act, permissions and the context`, async () => {
-      const el = await make({ look });
-      expect(el.dataset.ui).toBe("runc");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector(".ui-runc__status")).toBeNull();
-      expect(field(el).placeholder).toBe("Ask anything");
-      expect(plain(round(el).textContent)).toBe("Send");
-      expect(round(el).disabled).toBe(true);
-      expect([...el.querySelectorAll('[role="radio"]')].map((r) => [plain(r.textContent), r.getAttribute("aria-checked")])).toEqual([
-        ["Chat", "true"],
-        ["Act", "false"],
-      ]);
-      expect([...el.querySelectorAll("option")].map((o) => plain(o.textContent))).toEqual(["Ask before acting", "Auto-edit", "Full access"]);
-      const meter = el.querySelector(".ui-runc__context")!;
-      expect([meter.getAttribute("aria-label"), meter.getAttribute("aria-valuenow"), plain(meter.textContent)]).toEqual(["62% of context", "62", "62% of context"]);
-    });
-  }
+  test(`idle – the field, Send, Chat or Act, permissions and the context`, async () => {
+    const el = await make({ look: "clean" });
+    expect(el.dataset.ui).toBe("runc");
+    expect(el.dataset.look).toBe("clean");
+    expect(el.querySelector(".ui-runc__status")).toBeNull();
+    expect(field(el).placeholder).toBe("Ask anything");
+    expect(plain(round(el).textContent)).toBe("Send");
+    expect(round(el).disabled).toBe(true);
+    expect([...el.querySelectorAll('[role="radio"]')].map((r) => [plain(r.textContent), r.getAttribute("aria-checked")])).toEqual([
+      ["Chat", "true"],
+      ["Act", "false"],
+    ]);
+    expect([...el.querySelectorAll("option")].map((o) => plain(o.textContent))).toEqual(["Ask before acting", "Auto-edit", "Full access"]);
+    const meter = el.querySelector(".ui-runc__context")!;
+    expect([meter.getAttribute("aria-label"), meter.getAttribute("aria-valuenow"), plain(meter.textContent)]).toEqual(["62% of context", "62", "62% of context"]);
+  });
 
   test("Enter sends: tc-send then tc-state-change to streaming; Shift+Enter is a new line; a prevented send keeps the text", async () => {
     const el = await make();

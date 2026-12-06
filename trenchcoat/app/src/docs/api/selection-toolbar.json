@@ -92,14 +92,6 @@
      "default": "[ { label: \"Shorter\", instruction: \"Make it shorter\" }, { label: \"Clearer\", instruction: \"Make it clearer\" }, { label: \"More formal\", instruction: \"Make it more formal\" }, { label: \"Fix grammar\", instruction: \"Fix spelling and grammar\" }, ]",
      "description": "The chips under the rewrite field",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -153,31 +145,19 @@
    "cssProperties": [
     {
      "name": "--tc-stb-size",
-     "value": "var(--tc-control-h-sm)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-control-h-sm)"
     },
     {
      "name": "--tc-stb-glyph",
-     "value": "var(--tc-space-4)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-space-4)"
     },
     {
      "name": "--tc-stb-swatch",
-     "value": "var(--tc-space-3-5)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-space-3-5)"
     },
     {
      "name": "--tc-stb-menu",
-     "value": "calc(var(--tc-space-16) * 2.5)",
-     "looks": [
-      "both"
-     ]
+     "value": "calc(var(--tc-space-16) * 2.5)"
     }
    ],
    "tokens": [
@@ -246,7 +226,6 @@
     "--tc-status-success-bg",
     "--tc-status-success-fg",
     "--tc-surface-inverse",
-    "--tc-surface-well",
     "--tc-text-disabled",
     "--tc-text-muted",
     "--tc-text-on-inverse",
@@ -689,7 +668,7 @@
   "windowed": false
  },
  "size": {
-  "min": 47772,
-  "gzip": 15087
+  "min": 45866,
+  "gzip": 14666
  }
 }

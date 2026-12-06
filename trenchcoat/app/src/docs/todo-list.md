@@ -35,11 +35,10 @@ list in your own store by handling it, or let the element keep it.
 4. **To-do** `.ui-todo__item` – its round check box, its words (click to edit) and Remove
 5. **Foot** `.ui-todo__foot` – how many are done, with a bar, and Clear done
 
-## Looks
+## Appearance
 
-Standard sets the header and tabs on a gray tray above a white card; Clean is one white card with the header as its
-first row. Done to-dos are struck through in a muted colour, with a green tick that draws itself. With a mouse,
-Remove appears when a to-do is hovered or focused; on touch screens it always shows.
+One white card, with the header as its first row. Done to-dos are struck through in a muted colour, with a green tick
+that draws itself. With a mouse, Remove appears when a to-do is hovered or focused; on touch screens it always shows.
 
 ## Keyboard
 

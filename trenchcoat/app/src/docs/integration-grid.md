@@ -30,11 +30,11 @@ grows its logo a little. It scales with its container and needs no motion to mak
 3. **Tile** `.ui-ig-tile` – a frosted tile, fainter the further it sits from the centre
 4. **Logo** `.ui-ig-logo` – one integration's logo, a single 24 × 24 path in its brand colour
 
-## Looks
+## Appearance
 
-One look. Colours follow the page theme through `light-dark()`: in dark the tiles turn charcoal, black logos turn
-light, and a logo with a `darkColor` switches to it. It works with a `.dark` class, `data-theme`, `data-tc-theme` or
-the system setting.
+Colours follow the page theme through `light-dark()`: in dark the tiles turn charcoal, black logos turn light, and a
+logo with a `darkColor` switches to it. It works with a `.dark` class, `data-theme`, `data-tc-theme` or the system
+setting.
 
 ## Keyboard
 

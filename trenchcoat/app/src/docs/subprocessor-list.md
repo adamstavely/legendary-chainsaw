@@ -39,10 +39,10 @@ takes an email address, checked in words before it's sent.
 7. **Subscribe** `.ui-sbp__subscribe` – an email field for change notices
 8. **Error** `.ui-sbp__error` – what's wrong with the email, in words
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it. Clean is one white card with the
-header as its first row. Under 560px wide, each subprocessor becomes a card, with the column names shown as labels.
+One white card, with the header as its first row. Under 560px wide, each subprocessor becomes a card, with the column
+names shown as labels.
 
 ## Keyboard
 

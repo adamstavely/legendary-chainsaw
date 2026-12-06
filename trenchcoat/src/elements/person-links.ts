@@ -14,7 +14,7 @@ import { safeMediaUrl } from "./internal/safe-media";
  * "View network" action; past `max` rows, a "Show all" button reveals the rest.
  *   · the rows are a single-select listbox: ↑ / ↓ / Home / End move, Enter, Space or a click selects (or clears) a
  *     row, Escape clears it; selecting fires a cancelable tc-selected-change, for the page to open the person
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-person-links .people=${[{ id: "p1", name: "Dana Whitfield", role: "Co-signer", strength: "strong" }]}></tc-person-links>
  */
@@ -214,25 +214,8 @@ export class TcPersonLinks extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="plk"] {
-  position: relative;
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="plk"] {
+/* One quiet white card */
+[data-ui="plk"] {
   position: relative;
   display: block;
   box-sizing: border-box;
@@ -256,14 +239,13 @@ export class TcPersonLinks extends TcElement {
 [data-ui="plk"] ul { margin: 0; padding: 0; list-style: none; }
 [data-ui="plk"] p { margin: 0; }
 .ui-plk__sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-plk__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 /* ----- The header's count and action ----- */
 .ui-plk__count { font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ui-plk__network { display: inline-flex; align-items: center; height: var(--tc-control-h-sm); padding: 0 var(--tc-control-px-sm); border-radius: var(--tc-control-radius-sm); color: var(--tc-action-ghost-fg); font-size: var(--tc-control-font-size); font-weight: var(--tc-control-font-weight); white-space: nowrap; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-plk__network:hover { background: var(--tc-action-ghost-bg-hover); }
 /* ----- Rows ----- */
 .ui-plk__list { padding: var(--tc-space-1-5) !important; }
-:where([data-look="clean"], [data-look="clean"] *).ui-plk__list { padding-top: 0 !important; }
+.ui-plk__list { padding-top: 0 !important; }
 .ui-plk__row { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--tc-space-3); padding: var(--tc-space-2) var(--tc-space-2-5); border-radius: var(--tc-radius-md); cursor: pointer; outline: none; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-plk__row + .ui-plk__row::before { content: ""; position: absolute; top: 0; left: calc(var(--tc-space-2-5) + 32px + var(--tc-space-3)); right: var(--tc-space-2-5); border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-plk__row:hover { background: var(--tc-fill-subtle); }

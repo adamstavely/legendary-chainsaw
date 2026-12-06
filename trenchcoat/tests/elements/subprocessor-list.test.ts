@@ -1,7 +1,7 @@
 /*
  * <tc-subprocessor-list> in real browsers: the table and its statuses in words, search and filters with their events,
  * Export CSV, Subscribe with its checks, the narrow card layout, controlled use, the React wrapper and axe in both
- * looks and both themes.
+ * themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -33,27 +33,25 @@ const type = (input: HTMLInputElement, value: string) => {
   input.value = value;
   input.dispatchEvent(new Event("input", { bubbles: true }));
 };
-const make = (look: "standard" | "clean" = "standard") => fixture<TcSubprocessorList>(html`<tc-subprocessor-list look=${look} description="Quanta Workspace." .subprocessors=${SUBS}></tc-subprocessor-list>`);
+const make = (look: "clean" = "clean") => fixture<TcSubprocessorList>(html`<tc-subprocessor-list look=${look} description="Quanta Workspace." .subprocessors=${SUBS}></tc-subprocessor-list>`);
 
 describe("tc-subprocessor-list", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: a table named by the heading, a row per subprocessor, column headers and statuses in words`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("sbp");
-      expect(el.dataset.look).toBe(look);
-      const table = el.querySelector("table")!;
-      expect(document.getElementById(table.getAttribute("aria-labelledby")!)!.textContent).toBe("Subprocessors");
-      expect([...table.querySelectorAll("thead th")].map((th) => th.textContent)).toEqual(["Subprocessor", "Purpose", "Data", "Location", "Transfer", "Added", "Status"]);
-      expect(ids(el)).toEqual(["nh", "qm", "am", "pb"]);
-      expect(row(el, "nh").querySelector("th")!.textContent).toBe("Northwind Hosting");
-      expect([...row(el, "nh").querySelectorAll(".ui-sbp__chip")].map((c) => c.textContent)).toEqual(["Account data", "Customer content"]);
-      expect(row(el, "nh").querySelector(".ui-sbp__pill")!.textContent!.trim()).toBe("Active");
-      expect(row(el, "am").querySelector(".ui-sbp__pill")!.textContent!.trim()).toMatch(/^New from /);
-      expect(row(el, "pb").querySelector(".ui-sbp__pill")!.textContent!.trim()).toMatch(/^Removed on /);
-      expect(row(el, "qm").querySelector(".ui-sbp__added")!.textContent).toContain("–");
-      expect(el.querySelector(".ui-sbp__count")!.textContent!.replace(/\s+/g, " ").trim()).toBe("4 subprocessors · 1 new");
-    });
-  }
+  test(`a table named by the heading, a row per subprocessor, column headers and statuses in words`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("sbp");
+    expect(el.dataset.look).toBe("clean");
+    const table = el.querySelector("table")!;
+    expect(document.getElementById(table.getAttribute("aria-labelledby")!)!.textContent).toBe("Subprocessors");
+    expect([...table.querySelectorAll("thead th")].map((th) => th.textContent)).toEqual(["Subprocessor", "Purpose", "Data", "Location", "Transfer", "Added", "Status"]);
+    expect(ids(el)).toEqual(["nh", "qm", "am", "pb"]);
+    expect(row(el, "nh").querySelector("th")!.textContent).toBe("Northwind Hosting");
+    expect([...row(el, "nh").querySelectorAll(".ui-sbp__chip")].map((c) => c.textContent)).toEqual(["Account data", "Customer content"]);
+    expect(row(el, "nh").querySelector(".ui-sbp__pill")!.textContent!.trim()).toBe("Active");
+    expect(row(el, "am").querySelector(".ui-sbp__pill")!.textContent!.trim()).toMatch(/^New from /);
+    expect(row(el, "pb").querySelector(".ui-sbp__pill")!.textContent!.trim()).toMatch(/^Removed on /);
+    expect(row(el, "qm").querySelector(".ui-sbp__added")!.textContent).toContain("–");
+    expect(el.querySelector(".ui-sbp__count")!.textContent!.replace(/\s+/g, " ").trim()).toBe("4 subprocessors · 1 new");
+  });
 
   test("search matches names, purposes, locations and categories, and announces the count", async () => {
     const el = await make();

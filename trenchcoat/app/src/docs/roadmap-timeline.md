@@ -39,11 +39,11 @@ waits for and what waits for it.
 8. **Details** `.ui-rdm__detail` – the selected piece of work's dates, length, progress and links
 9. **Legend** `.ui-rdm__legend` – the statuses in use, with their marks
 
-## Looks
+## Appearance
 
-Standard sets the header and scale on a gray tray above a white card; Clean is one white card with the header as its
-first row. Statuses use the status tones: Active is info, Done is success, At risk is warning and Blocked is danger,
-while Planned is neutral. Each bar also carries its status mark, and narrow bars keep the mark when the name won't fit.
+One white card with the header and scale as its first row. Statuses use the status tones: Active is info, Done is
+success, At risk is warning and Blocked is danger, while Planned is neutral. Each bar also carries its status mark,
+and narrow bars keep the mark when the name won't fit.
 
 A page can set `--tc-rdm-lane-w` (the lane column, 168px), `--tc-rdm-row` (a lane's height) and `--tc-rdm-bar-h`.
 

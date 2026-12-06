@@ -60,14 +60,6 @@
      "default": "\"Billing period\"",
      "description": "The billing switch's accessible name",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -96,52 +88,31 @@
    "cssProperties": [
     {
      "name": "--tc-pp-featured-border",
-     "value": "light-dark(rgba(47, 107, 255, 0.28), rgba(107, 149, 255, 0.42))",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(rgba(47, 107, 255, 0.28), rgba(107, 149, 255, 0.42))"
     },
     {
      "name": "--tc-pp-featured-glow",
-     "value": "light-dark(rgba(47, 107, 255, 0.06), rgba(47, 107, 255, 0.14))",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(rgba(47, 107, 255, 0.06), rgba(47, 107, 255, 0.14))"
     },
     {
      "name": "--tc-pp-tile-filled-ring",
-     "value": "light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.1))",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.1))"
     },
     {
      "name": "--tc-pp-pad-top",
-     "value": "48px",
-     "looks": [
-      "both"
-     ]
+     "value": "48px"
     },
     {
      "name": "--tc-pp-pad-bottom",
-     "value": "56px",
-     "looks": [
-      "both"
-     ]
+     "value": "56px"
     },
     {
      "name": "--tc-pp-max",
-     "value": "1152px",
-     "looks": [
-      "both"
-     ]
+     "value": "1152px"
     },
     {
      "name": "--tc-pp-tile",
-     "value": "28px",
-     "looks": [
-      "both"
-     ]
+     "value": "28px"
     }
    ],
    "tokens": [
@@ -790,7 +761,7 @@
   "windowed": false
  },
  "size": {
-  "min": 82033,
-  "gzip": 21991
+  "min": 69269,
+  "gzip": 20584
  }
 }

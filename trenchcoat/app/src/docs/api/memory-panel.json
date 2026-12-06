@@ -50,7 +50,7 @@
      "attribute": "undo-for",
      "type": "number",
      "default": "5000",
-     "description": "How long Undo stays on the tray (Clean: in the card's last row), in ms. It waits while the pointer or focus is on\nthe tray and starts over after; `Infinity` keeps it until the next forget (WCAG 2.2.1)",
+     "description": "How long Undo stays in the card's last row, in ms. It waits while the pointer or focus is on\nthe tray and starts over after; `Infinity` keeps it until the next forget (WCAG 2.2.1)",
      "readonly": false
     },
     {
@@ -158,14 +158,6 @@
      "readonly": false
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -215,15 +207,7 @@
    "slots": [],
    "methods": [],
    "ui": "mp",
-   "cssProperties": [
-    {
-     "name": "--tc-memory-panel-well",
-     "value": "light-dark(#f4f4f5, #222225)",
-     "looks": [
-      "standard"
-     ]
-    }
-   ],
+   "cssProperties": [],
    "tokens": [
     "--tc-accent",
     "--tc-action-ghost-bg-hover",
@@ -245,16 +229,11 @@
     "--tc-caption-line-height",
     "--tc-caption-tracking",
     "--tc-caption-transform",
-    "--tc-card-radius",
-    "--tc-card-shadow",
     "--tc-control-font-size",
     "--tc-control-font-weight",
     "--tc-control-h-md",
-    "--tc-control-h-sm",
     "--tc-control-px-md",
-    "--tc-control-px-sm",
     "--tc-control-radius-md",
-    "--tc-control-radius-sm",
     "--tc-divider",
     "--tc-duration-base",
     "--tc-duration-fast",
@@ -276,7 +255,6 @@
     "--tc-field-shadow-focus",
     "--tc-field-shadow-hover",
     "--tc-fill-default",
-    "--tc-fill-hover",
     "--tc-fill-selected",
     "--tc-fill-strong",
     "--tc-fill-subtle",
@@ -299,7 +277,6 @@
     "--tc-radius-lg",
     "--tc-radius-md",
     "--tc-radius-sm",
-    "--tc-radius-xs",
     "--tc-shadow-control",
     "--tc-shadow-raised",
     "--tc-space-0-5",
@@ -310,15 +287,12 @@
     "--tc-space-3",
     "--tc-space-3-5",
     "--tc-space-4",
-    "--tc-space-4-5",
     "--tc-space-5",
     "--tc-status-danger-bg",
     "--tc-status-danger-fg",
     "--tc-status-warning-bg",
     "--tc-status-warning-fg",
-    "--tc-surface-on-tray",
     "--tc-surface-raised",
-    "--tc-surface-tray",
     "--tc-switch-h",
     "--tc-switch-knob",
     "--tc-switch-knob-bg",
@@ -331,9 +305,7 @@
     "--tc-text-placeholder",
     "--tc-text-primary",
     "--tc-text-secondary",
-    "--tc-text-strong",
-    "--tc-tray-inset",
-    "--tc-tray-radius"
+    "--tc-text-strong"
    ]
   }
  ],
@@ -604,7 +576,6 @@
     "progressive": false,
     "why": "Every colour token is a light / dark pair; without it no colour token resolves.",
     "via": [
-     "itself",
      "tokens.css"
     ]
    },
@@ -885,7 +856,7 @@
   "windowed": false
  },
  "size": {
-  "min": 88713,
-  "gzip": 20392
+  "min": 66749,
+  "gzip": 18371
  }
 }

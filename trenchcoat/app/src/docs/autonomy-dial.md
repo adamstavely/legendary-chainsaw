@@ -33,12 +33,10 @@ before they live with it.
 4. **Action** `.ui-ad__row` – an icon, the label, a risk tag and what it touches
 5. **Lock** `.ui-ad__pin` – keeps the action in “Asks you first”, whatever the level
 
-## Looks
+## Appearance
 
-Standard puts the header on a gray tray above a white card with the levels, with a pill that glides under the chosen
-level, and lays the two groups on the tray below. Clean is one white card, the header its first row and the groups inside it; the levels are
-three equal buttons and the chosen one is raised with a border. Actions glide between the groups the same way in
-both.
+One white card, the header its first row and the groups inside it; the levels are three equal buttons and the chosen
+one is raised with a border. Actions glide between the groups.
 
 ## Keyboard
 

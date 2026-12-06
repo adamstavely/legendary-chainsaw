@@ -43,11 +43,11 @@ export class ExperimentCard {
   @Input() set note(v: TcExperimentCard["note"]) {
     this.#el.note = v;
   }
-  /** The button that appears on the tray once a winner is picked */
+  /** The button that appears in the card's last row once a winner is picked */
   @Input() set action(v: TcExperimentCard["action"]) {
     this.#el.action = v;
   }
-  /** Replaces the line on the tray while nothing is hovered or picked: text, or an element (cloned) */
+  /** Replaces the line in the card's last row while nothing is hovered or picked: text, or an element (cloned) */
   @Input() set hint(v: TcExperimentCard["hint"]) {
     this.#el.hint = v;
   }
@@ -55,11 +55,10 @@ export class ExperimentCard {
   @Input() set trigger(v: TcExperimentCard["trigger"]) {
     this.#el.trigger = v;
   }
-  /** Whether the card is unfolded, showing the metric switch, the variants and the tray */
+  /** Whether the card is unfolded, showing the metric switch, the variants and the last row */
   @Input() set open(v: TcExperimentCard["open"] | "" | "true" | "false") {
     this.#el.open = typeof v === "string" ? v !== "false" : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcExperimentCard["look"]) {
     this.#el.look = v;
   }

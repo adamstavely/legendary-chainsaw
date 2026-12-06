@@ -1,7 +1,7 @@
 /*
  * <tc-uncertainty-mix> in real browsers: the shares, the bar and the reading, the chart's records and hidden kinds,
  * tc-hidden-change (and preventDefault), colours from data, empty states, narrow layout, the React wrapper and axe in
- * both looks and both themes.
+ * both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -27,7 +27,7 @@ const SOURCES: UncertaintySource[] = [
   { part: "Forecast", kind: "unknown-kind", amount: 99 },
 ];
 
-const make = (look: "standard" | "clean" = "standard", width = 1000) =>
+const make = (look: "clean" = "clean", width = 1000) =>
   fixture<TcUncertaintyMix>(html`<tc-uncertainty-mix look=${look} style=${`width: ${width}px`} subtitle="Will it lift conversion?" .sources=${SOURCES}></tc-uncertainty-mix>`);
 const chart = (el: Element) => el.querySelector<TcBreakdownChart>("tc-breakdown-chart")!;
 const text = (el: Element | null) => el?.textContent!.replace(/\s+/g, " ").trim();
@@ -37,24 +37,22 @@ const hideInChart = (el: Element, labels: string[]) =>
   chart(el).dispatchEvent(new CustomEvent("tc-hidden-change", { detail: { hidden: labels }, bubbles: true, composed: true, cancelable: true }));
 
 describe("tc-uncertainty-mix", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the card's heading, the bar named by its mix, the kinds' shares and the reading`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("umix");
-      expect(el.dataset.look).toBe(look);
-      expect(chart(el).dataset.look).toBe(look);
-      expect(text(el.querySelector(".ui-umix__card h3"))).toBe("Uncertainty mix");
-      expect(el.querySelector(".ui-umix__card")!.getAttribute("aria-labelledby")).toBe(el.querySelector(".ui-umix__card h3")!.id);
-      expect(text(el.querySelector(".tc-head__sub"))).toBe("Will it lift conversion?");
-      expect(el.querySelector(".ui-umix__bar")!.getAttribute("aria-label")).toBe("Missing information 50%, Inherent uncertainty 30%, Model limits 20%");
-      expect(el.querySelectorAll(".ui-umix__seg")).toHaveLength(3);
-      expect(shares(el)).toEqual(["50% Missing information", "30% Inherent uncertainty", "20% Model limits"]);
-      const reading = text(el.querySelector(".ui-umix__reading"));
-      expect(reading).toContain("Most of the uncertainty – 50% – is missing information.");
-      expect(reading).toContain("Find or request what's missing before relying on it.");
-      expect(reading).toContain("Forecast carries the most (65%) – start there.");
-    });
-  }
+  test(`the card's heading, the bar named by its mix, the kinds' shares and the reading`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("umix");
+    expect(el.dataset.look).toBe("clean");
+    expect(chart(el).dataset.look).toBe("clean");
+    expect(text(el.querySelector(".ui-umix__card h3"))).toBe("Uncertainty mix");
+    expect(el.querySelector(".ui-umix__card")!.getAttribute("aria-labelledby")).toBe(el.querySelector(".ui-umix__card h3")!.id);
+    expect(text(el.querySelector(".tc-head__sub"))).toBe("Will it lift conversion?");
+    expect(el.querySelector(".ui-umix__bar")!.getAttribute("aria-label")).toBe("Missing information 50%, Inherent uncertainty 30%, Model limits 20%");
+    expect(el.querySelectorAll(".ui-umix__seg")).toHaveLength(3);
+    expect(shares(el)).toEqual(["50% Missing information", "30% Inherent uncertainty", "20% Model limits"]);
+    const reading = text(el.querySelector(".ui-umix__reading"));
+    expect(reading).toContain("Most of the uncertainty – 50% – is missing information.");
+    expect(reading).toContain("Find or request what's missing before relying on it.");
+    expect(reading).toContain("Forecast carries the most (65%) – start there.");
+  });
 
   test("the chart gets the records in labels, the parts and kinds as dimensions, its title, and the kinds' colours", async () => {
     const el = await make();
@@ -140,7 +138,7 @@ describe("tc-uncertainty-mix", () => {
   });
 
   test("narrow: the chart goes under the card", async () => {
-    const el = await make("standard", 360);
+    const el = await make("clean", 360);
     const card = el.querySelector(".ui-umix__card")!.getBoundingClientRect();
     const c = chart(el).getBoundingClientRect();
     expect(c.top).toBeGreaterThanOrEqual(card.bottom - 1);

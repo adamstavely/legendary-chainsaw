@@ -264,7 +264,7 @@ describe("tc-validity-badge – React", () => {
 for (const theme of ["light", "dark"] as const) {
   test(`axe: no violations in either look (${theme})`, async () => {
     const wrap = await fixture(html`<div data-tc-theme=${theme} style="background: ${theme === "dark" ? "#0e0e10" : "#fff"}; padding: 8px">
-      ${(["standard", "clean"] as const).map(
+      ${(["clean"] as const).map(
         (look) => html`<div>
           <tc-validity-badge look=${look} .now=${NOW} .observed=${ago(3)}></tc-validity-badge>
           <tc-validity-badge look=${look} .now=${NOW} .observed=${ago(60)} contested></tc-validity-badge>
@@ -357,9 +357,9 @@ describe("tc-validity-badge – changed since used", () => {
   });
 
   for (const theme of ["light", "dark"] as const)
-    test(`axe: changed passes in both looks (${theme})`, async () => {
+    test(`axe: changed passes (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="background: ${theme === "dark" ? "#0e0e10" : "#fff"}; padding: 8px">
-        ${(["standard", "clean"] as const).map(
+        ${(["clean"] as const).map(
           (look) => html`<div>
             <tc-validity-badge look=${look} .now=${NOW} .observed=${ago(12)} changed></tc-validity-badge>
             <tc-validity-badge look=${look} .now=${NOW} .observed=${ago(200)} contested changed></tc-validity-badge>

@@ -47,7 +47,6 @@ export class IdentifierDetails {
   @Input() set errorText(v: TcIdentifierDetails["errorText"]) {
     this.#el.errorText = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcIdentifierDetails["look"]) {
     this.#el.look = v;
   }

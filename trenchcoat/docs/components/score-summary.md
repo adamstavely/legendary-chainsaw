@@ -9,7 +9,7 @@
 NPS or CSAT results – the score in big type, the change since last time with a sparkline, the target, the bands with shares and counts, and a bar per score you can pick to filter comments
 
 - **Element:** `<tc-score-summary>`
-- **Size:** 13.8 KB gzip · 50.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.5 KB gzip · 48.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -63,12 +63,11 @@ be 1 away from the difference of the rounded bands.
 6. **Distribution** `.ui-ssm__dist` – a bar per score, each one a button
 7. **Picked** `.ui-ssm__picked` – the picked score's count, share and band
 
-## Looks
+## Appearance
 
-Standard puts the heading and the response count on a gray tray and the results on a white card. Clean is one white
-card with the heading as its first row. Narrow (under 480 px), the meter goes under the score and the counts over the
-bars hide. The band colours are component tokens: `--tc-ssm-detractor`, `--tc-ssm-passive`, `--tc-ssm-promoter` and
-`--tc-ssm-csat-1` to `--tc-ssm-csat-5`; `--tc-ssm-dist-h` sets the bars' height.
+One white card with the heading as its first row. Narrow (under 480 px), the meter goes under the score and the counts
+over the bars hide. The band colours are component tokens: `--tc-ssm-detractor`, `--tc-ssm-passive`,
+`--tc-ssm-promoter` and `--tc-ssm-csat-1` to `--tc-ssm-csat-5`; `--tc-ssm-dist-h` sets the bars' height.
 
 ## Usage
 
@@ -183,7 +182,6 @@ export class ScoreSummaryExample {
 | `labels` | – | `Partial<ScoreSummaryLabels>` | `{}` | Words the page can rename, merged over `defaultScoreSummaryLabels` |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale for numbers |
 | `summary` | – | `ScoreSummaryResult` | – | The numbers shown: the total, NPS or CSAT, the bands and the counts |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -196,17 +194,17 @@ export class ScoreSummaryExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-ssm-detractor` | `var(--tc-status-danger-solid)` | both |
-| `--tc-ssm-passive` | `var(--tc-chart-neutral)` | both |
-| `--tc-ssm-promoter` | `var(--tc-status-success-solid)` | both |
-| `--tc-ssm-csat-1` | `var(--tc-status-danger-solid)` | both |
-| `--tc-ssm-csat-2` | `var(--tc-status-warning-solid)` | both |
-| `--tc-ssm-csat-3` | `var(--tc-chart-neutral)` | both |
-| `--tc-ssm-csat-4` | `color-mix(in oklab, var(--tc-status-success-solid) 55%, var(--tc-surface-raised))` | both |
-| `--tc-ssm-csat-5` | `var(--tc-status-success-solid)` | both |
-| `--tc-ssm-dist-h` | `88px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-ssm-detractor` | `var(--tc-status-danger-solid)` |
+| `--tc-ssm-passive` | `var(--tc-chart-neutral)` |
+| `--tc-ssm-promoter` | `var(--tc-status-success-solid)` |
+| `--tc-ssm-csat-1` | `var(--tc-status-danger-solid)` |
+| `--tc-ssm-csat-2` | `var(--tc-status-warning-solid)` |
+| `--tc-ssm-csat-3` | `var(--tc-chart-neutral)` |
+| `--tc-ssm-csat-4` | `color-mix(in oklab, var(--tc-status-success-solid) 55%, var(--tc-surface-raised))` |
+| `--tc-ssm-csat-5` | `var(--tc-status-success-solid)` |
+| `--tc-ssm-dist-h` | `88px` |
 
 #### Design tokens it reads (61)
 
@@ -406,7 +404,7 @@ share and its count. The distribution is a `toolbar` named “Answers by score�
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

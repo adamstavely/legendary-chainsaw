@@ -1,7 +1,7 @@
 /*
  * <tc-results-list> in real browsers: groups with counts, marked query words, links and buttons with tc-open, sort,
  * "Did you mean", Show more, the arrow keys, loading and empty states, the helpers, the React wrapper and axe in both
- * looks and both themes.
+ * themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -26,7 +26,7 @@ const RESULTS: SearchResult[] = [
 const text = (el: Element | null | undefined) => (el?.textContent ?? "").replace(/\s+/g, " ").trim();
 const titles = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-rsl__title")];
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
-const make = (look = "standard", results = RESULTS) => fixture<TcResultsList>(html`<tc-results-list look=${look} query="coral bleaching" .results=${results}></tc-results-list>`);
+const make = (look = "clean", results = RESULTS) => fixture<TcResultsList>(html`<tc-results-list look=${look} query="coral bleaching" .results=${results}></tc-results-list>`);
 
 describe("tc-results-list", () => {
   test("helpers: plural kinds and the query's words", () => {
@@ -47,25 +47,23 @@ describe("tc-results-list", () => {
     expect(text(el.querySelector(".ui-rsl__group-name"))).toBe("NRELs 1");
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: grouped by kind with counts, the query marked, one quiet line, one tab stop`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("rsl");
-      expect(el.dataset.look).toBe(look);
-      expect(text(el.querySelector(".tc-head__sub"))).toBe("4 results for “coral bleaching”");
-      expect([...el.querySelectorAll(".ui-rsl__group-name")].map(text)).toEqual(["Documents 2", "People 1", "Emails 1"]);
-      expect([...el.querySelectorAll(".ui-rsl__mark")].map((m) => m.textContent)).toEqual(["Coral", "bleaching", "Bleaching", "coral", "coral"]);
-      const meta = [...el.querySelectorAll('[data-id="c"] .ui-rsl__meta > *')];
-      expect(text(meta[0])).toBe("Aquaria");
-      expect(meta[1].tagName).toBe("TIME");
-      expect(text(meta[1])).toMatch(/2026$/);
-      expect(titles(el).filter((t) => t.tabIndex === 0)).toHaveLength(1);
-      // A safe href is a link; an unsafe one never becomes an href
-      expect(el.querySelector('[data-id="a"] a')!.getAttribute("href")).toBe("https://example.org/a");
-      expect(el.querySelector('[data-id="d"] a')).toBeNull();
-      expect(el.querySelector('[data-id="d"] button.ui-rsl__title')).not.toBeNull();
-    });
-  }
+  test(`grouped by kind with counts, the query marked, one quiet line, one tab stop`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("rsl");
+    expect(el.dataset.look).toBe("clean");
+    expect(text(el.querySelector(".tc-head__sub"))).toBe("4 results for “coral bleaching”");
+    expect([...el.querySelectorAll(".ui-rsl__group-name")].map(text)).toEqual(["Documents 2", "People 1", "Emails 1"]);
+    expect([...el.querySelectorAll(".ui-rsl__mark")].map((m) => m.textContent)).toEqual(["Coral", "bleaching", "Bleaching", "coral", "coral"]);
+    const meta = [...el.querySelectorAll('[data-id="c"] .ui-rsl__meta > *')];
+    expect(text(meta[0])).toBe("Aquaria");
+    expect(meta[1].tagName).toBe("TIME");
+    expect(text(meta[1])).toMatch(/2026$/);
+    expect(titles(el).filter((t) => t.tabIndex === 0)).toHaveLength(1);
+    // A safe href is a link; an unsafe one never becomes an href
+    expect(el.querySelector('[data-id="a"] a')!.getAttribute("href")).toBe("https://example.org/a");
+    expect(el.querySelector('[data-id="d"] a')).toBeNull();
+    expect(el.querySelector('[data-id="d"] button.ui-rsl__title')).not.toBeNull();
+  });
 
   test("open: tc-open for buttons and links; prevented, a link doesn't follow", async () => {
     const el = await make();
@@ -119,7 +117,7 @@ describe("tc-results-list", () => {
 
   test("Show more adds a page and moves focus to the first new result; prevented, the page adds them", async () => {
     const many = Array.from({ length: 12 }, (_, i) => ({ id: `r${i}`, title: `Report ${i + 1}`, kind: "Document" }));
-    const el = await make("standard", many);
+    const el = await make("clean", many);
     el.pageSize = 5;
     await settle();
     expect(el.querySelectorAll(".ui-rsl__item")).toHaveLength(5);
@@ -133,7 +131,7 @@ describe("tc-results-list", () => {
 
   test("Show more prevented: the page appends the next results and they show; focus goes to the first new one", async () => {
     const page = (from: number, n: number) => Array.from({ length: n }, (_, i) => ({ id: `r${from + i}`, title: `Report ${from + i + 1}`, kind: "Document" }));
-    const el = await make("standard", page(0, 5));
+    const el = await make("clean", page(0, 5));
     el.pageSize = 5;
     el.hasMore = true;
     await settle();
@@ -155,7 +153,7 @@ describe("tc-results-list", () => {
       { id: "a2", kind: "A", title: "A two" },
       { id: "b2", kind: "B", title: "B two" },
     ];
-    const el = await make("standard", mixed);
+    const el = await make("clean", mixed);
     el.pageSize = 2;
     await settle();
     el.querySelector<HTMLButtonElement>(".ui-rsl__more")!.click();
@@ -166,7 +164,7 @@ describe("tc-results-list", () => {
 
   test("a new set of results starts again at the first page; more of the same list keeps the pages open", async () => {
     const page = (p: string, n: number) => Array.from({ length: n }, (_, i) => ({ id: `${p}${i}`, title: `${p} ${i}`, kind: "Document" }));
-    const el = await make("standard", page("x", 30));
+    const el = await make("clean", page("x", 30));
     el.pageSize = 10;
     await settle();
     el.querySelector<HTMLButtonElement>(".ui-rsl__more")!.click();

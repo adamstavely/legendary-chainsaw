@@ -41,10 +41,9 @@ in the MCP server – except those four, which are drawn in pages only. `suggest
 1. **Chart** – the chart the spec names, drawn inside the element
 2. **Problem** `.ui-cht__problem` – what's wrong with the spec, in place of the chart
 
-## Looks
+## Appearance
 
-It has no look of its own: the chart inside takes the look from the page, or from `look` on this element. The problem
-box is a dashed card in the text inks.
+The chart inside draws itself. The problem box is a dashed card in the text inks.
 
 ## Keyboard
 

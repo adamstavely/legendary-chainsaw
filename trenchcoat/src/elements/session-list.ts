@@ -17,7 +17,7 @@ import { lucide } from "./internal/icons";
  *   · Pin and Archive are events: the page changes `sessions`, and the list follows
  *   · the filter matches the title, project, branch and detail
  *   · times are relative to `now`, or to the element's own clock, refreshed every minute
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-session-list .sessions=${[{ id: "a", title: "Booking calendar", status: "running", project: "sample-tracker" }]}>
  *   </tc-session-list>
@@ -382,24 +382,8 @@ export class TcSessionList extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="sesl"] {
-  position: relative;
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="sesl"] {
+/* One quiet white card */
+[data-ui="sesl"] {
   position: relative;
   display: block;
   box-sizing: border-box;
@@ -422,7 +406,6 @@ export class TcSessionList extends TcElement {
 [data-ui="sesl"] button:focus-visible { outline: var(--tc-focus-outline); outline-offset: calc(var(--tc-focus-ring-width) * -1); }
 [data-ui="sesl"] ul { margin: 0; padding: 0; list-style: none; }
 [data-ui="sesl"] svg { display: block; flex: none; }
-:where([data-look="standard"], [data-look="standard"] *).ui-sesl__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 [data-ui="sesl"][bare] .ui-sesl__card { border-radius: 0; background: none; box-shadow: none; }
 .ui-sesl__actions { display: flex; align-items: center; gap: var(--tc-space-1); }
 .ui-sesl__bar { display: flex; justify-content: flex-end; padding: var(--tc-space-2) var(--tc-space-3) 0; }

@@ -1,7 +1,7 @@
 /*
  * <tc-cost-anomaly> in real browsers: the headline in words and numbers, the chart and its band, the caption and table,
  * causes with their shares, evidence, the actions and their events, marking as expected with Undo and focus, the React
- * wrapper and axe in both looks and both themes.
+ * wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -26,25 +26,23 @@ const CAUSES: AnomalyCause[] = [
 ];
 const EVIDENCE: AnomalyEvidence[] = [{ id: "r1", label: "Run 8f2c", detail: "6 retries", cost: 38, at: START + 5 * DAY + 9 * 3_600_000 }];
 const text = (el: Element | null) => el!.textContent!.replace(/\s+/g, " ").trim();
-const make = (look: "standard" | "clean" = "standard") =>
+const make = (look: "clean" = "clean") =>
   fixture<TcCostAnomaly>(html`<tc-cost-anomaly look=${look} locale="en-US" .days=${DAYS} .causes=${CAUSES} .evidence=${EVIDENCE}></tc-cost-anomaly>`);
 
 describe("tc-cost-anomaly", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the headline, the status, the chart and its caption`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("coa");
-      expect(el.dataset.look).toBe(look);
-      expect(text(el.querySelector(".ui-coa__headline"))).toBe("$1,240 over expected on Nov 14");
-      expect(text(el.querySelector(".ui-coa__subline"))).toBe("Spent $1,640 against an expected $400 – 310% above");
-      expect(text(el.querySelector(".ui-coa__status"))).toBe("Open");
-      expect(el.querySelector("svg.ui-coa__chart")!.getAttribute("aria-hidden")).toBe("true");
-      expect(el.querySelectorAll(".ui-coa__bar")).toHaveLength(6);
-      expect(el.querySelectorAll(".ui-coa__bar[data-spike]")).toHaveLength(1);
-      expect(el.querySelector(".ui-coa__band")).toBeTruthy();
-      expect(text(el.querySelector(".ui-coa__summary"))).toBe("Daily spend from Nov 9 to Nov 14. Usually $340–$460 a day; on Nov 14 it was $1,640.");
-    });
-  }
+  test(`the headline, the status, the chart and its caption`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("coa");
+    expect(el.dataset.look).toBe("clean");
+    expect(text(el.querySelector(".ui-coa__headline"))).toBe("$1,240 over expected on Nov 14");
+    expect(text(el.querySelector(".ui-coa__subline"))).toBe("Spent $1,640 against an expected $400 – 310% above");
+    expect(text(el.querySelector(".ui-coa__status"))).toBe("Open");
+    expect(el.querySelector("svg.ui-coa__chart")!.getAttribute("aria-hidden")).toBe("true");
+    expect(el.querySelectorAll(".ui-coa__bar")).toHaveLength(6);
+    expect(el.querySelectorAll(".ui-coa__bar[data-spike]")).toHaveLength(1);
+    expect(el.querySelector(".ui-coa__band")).toBeTruthy();
+    expect(text(el.querySelector(".ui-coa__summary"))).toBe("Daily spend from Nov 9 to Nov 14. Usually $340–$460 a day; on Nov 14 it was $1,640.");
+  });
 
   test("anomalySpike: the given day, else the furthest above expected", () => {
     expect(anomalySpike(DAYS)!.spend).toBe(1640);

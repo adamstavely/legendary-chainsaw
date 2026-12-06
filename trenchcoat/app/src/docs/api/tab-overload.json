@@ -12,14 +12,6 @@
      "default": "undefined",
      "description": "Describes the scene to assistive tech (role=\"img\"); without it the illustration is decorative and hidden",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [],
@@ -29,59 +21,35 @@
    "cssProperties": [
     {
      "name": "--tc-tab-overload-frame",
-     "value": "light-dark(#f4f5f7, #1b1b1d)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#f4f5f7, #1b1b1d)"
     },
     {
      "name": "--tc-tab-overload-frame-edge",
-     "value": "light-dark(#e4e7ec, rgba(255, 255, 255, 0.1))",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#e4e7ec, rgba(255, 255, 255, 0.1))"
     },
     {
      "name": "--tc-tab-overload-dot",
-     "value": "light-dark(#cccccc, #3a3a3f)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#cccccc, #3a3a3f)"
     },
     {
      "name": "--tc-tab-overload-page",
-     "value": "light-dark(#ffffff, #232326)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#ffffff, #232326)"
     },
     {
      "name": "--tc-tab-overload-page-edge",
-     "value": "light-dark(#e4e7ec, rgba(255, 255, 255, 0.08))",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#e4e7ec, rgba(255, 255, 255, 0.08))"
     },
     {
      "name": "--tc-tab-overload-bar",
-     "value": "light-dark(#eff1f4, #2e2e32)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#eff1f4, #2e2e32)"
     },
     {
      "name": "--tc-tab-overload-bar-peak",
-     "value": "light-dark(#dde1e5, #3a3a3f)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#dde1e5, #3a3a3f)"
     },
     {
      "name": "--tc-tab-overload-shimmer",
-     "value": "2.4s",
-     "looks": [
-      "both"
-     ]
+     "value": "2.4s"
     }
    ],
    "tokens": [
@@ -368,7 +336,7 @@
   "windowed": false
  },
  "size": {
-  "min": 18668,
-  "gzip": 6279
+  "min": 17293,
+  "gzip": 5897
  }
 }

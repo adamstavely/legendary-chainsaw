@@ -9,7 +9,7 @@
 AI model names on a turning drum – the rows bend away at the edges and each model lands on a soft gray fill; turns once round the drum and rests (`turns`)
 
 - **Element:** `<tc-model-wheel>`
-- **Size:** 11.3 KB gzip · 26.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.1 KB gzip · 25.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -149,9 +149,9 @@ export class ModelWheelExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-model-wheel-fill-w` | `140px` | not set – this fallback applies |
+| Custom property | Value |
+| --- | --- |
+| `--tc-model-wheel-fill-w` | `140px` – not set; this fallback applies |
 
 #### Design tokens it reads (11)
 
@@ -229,7 +229,7 @@ Decorative by default: the host is `aria-hidden="true"` and screen readers skip 
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -300,7 +300,7 @@ Decorative by default: the host is `aria-hidden="true"` and screen readers skip 
 
 1,000 items of models: 28 ms, 4,002 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

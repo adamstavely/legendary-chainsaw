@@ -1,6 +1,6 @@
 /*
  * <tc-sla-status> in real browsers: the on-time headline, the legend's counts and shares, bars sized by their counts,
- * the readout, the grid keyboard, the trend, the period chooser (cancelable), the React wrapper and axe in both looks
+ * the readout, the grid keyboard, the trend, the period chooser (cancelable), the React wrapper and axe
  * and both themes.
  */
 import { html } from "lit";
@@ -33,27 +33,25 @@ const periodButton = (root: Element, label: string) =>
     return t === label || t === label + label;
   })!;
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
-const make = (look: "standard" | "clean" = "standard") =>
+const make = (look: "clean" = "clean") =>
   fixture<TcSlaStatus>(html`<tc-sla-status look=${look} locale="en-US" .split=${SPLIT} .rows=${ROWS} .trend=${[0.88, 0.9, 0.94]}></tc-sla-status>`);
 
 describe("tc-sla-status", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the on-time share, the legend with counts and shares, and a bar per row`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("sla");
-      expect(el.dataset.look).toBe(look);
-      expect(text(el.querySelector(".ui-sla__headline"))).toBe("94% on time");
-      expect([...el.querySelectorAll(".ui-sla__key")].map(text)).toEqual(["Met 9494%", "At risk 44%", "Breached 22%"]);
-      const grid = el.querySelector('[role="grid"]')!;
-      expect([...grid.querySelectorAll('[role="rowheader"]')].map(text)).toEqual(["All94%", "Review100%", "Approval83%", "Language–", "Clearance100%"]);
-      expect(grid.querySelectorAll('[tabindex="0"]')).toHaveLength(1);
-      expect(seg(el, "0:met").getAttribute("aria-label")).toBe("Met: 94 requests, 94%");
-      // Empty segments are left out; a row with nothing gets one placeholder cell
-      expect(seg(el, "1:atRisk")).toBeNull();
-      expect(grid.querySelector('[data-bar="none"] [data-tone="none"]')).toBeTruthy();
-      expect(el.querySelector(".ui-sla__trend")!.getAttribute("aria-label")).toBe("On time over 3 weeks, from 88% to 94%");
-    });
-  }
+  test(`the on-time share, the legend with counts and shares, and a bar per row`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("sla");
+    expect(el.dataset.look).toBe("clean");
+    expect(text(el.querySelector(".ui-sla__headline"))).toBe("94% on time");
+    expect([...el.querySelectorAll(".ui-sla__key")].map(text)).toEqual(["Met 9494%", "At risk 44%", "Breached 22%"]);
+    const grid = el.querySelector('[role="grid"]')!;
+    expect([...grid.querySelectorAll('[role="rowheader"]')].map(text)).toEqual(["All94%", "Review100%", "Approval83%", "Language–", "Clearance100%"]);
+    expect(grid.querySelectorAll('[tabindex="0"]')).toHaveLength(1);
+    expect(seg(el, "0:met").getAttribute("aria-label")).toBe("Met: 94 requests, 94%");
+    // Empty segments are left out; a row with nothing gets one placeholder cell
+    expect(seg(el, "1:atRisk")).toBeNull();
+    expect(grid.querySelector('[data-bar="none"] [data-tone="none"]')).toBeTruthy();
+    expect(el.querySelector(".ui-sla__trend")!.getAttribute("aria-label")).toBe("On time over 3 weeks, from 88% to 94%");
+  });
 
   test("segments are sized by their counts; the readout names the one under the pointer or focus", async () => {
     const el = await make();

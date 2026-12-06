@@ -846,7 +846,7 @@ export class TcTraceWaterfall extends TcElement {
     const popSpan = m.openSpan ?? this.closing ?? undefined;
 
     return html`
-      ${/* The header (.tc-head): on the tray in Standard, the card's first row in Clean. What ran under the title, whether it
+      ${/* The header (.tc-head): the card's first row. What ran under the title, whether it
            still runs at the right */ cardHead({
         icon: headIcon,
         title: this.heading,
@@ -897,51 +897,7 @@ export class TcTraceWaterfall extends TcElement {
 
   static override css = /* css */ `
 /* Colors, sizes and motion as variables – override them on [data-ui="tw"] */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="tw"] {
-  /* Tree guides and the now line */
-  --tc-trace-waterfall-guide: light-dark(#e6e6e6, #34343a);
-  --tc-trace-waterfall-now: light-dark(rgba(47, 107, 255, 0.55), rgba(91, 154, 255, 0.6));
-  --tc-trace-waterfall-tick-zero: var(--tc-border-default);
-  /* Bars by kind: a tint, its edge, the ink on it and the small mark a folded parent shows */
-  --tc-trace-waterfall-agent-bg: light-dark(#eef0f3, #2c2f35);
-  --tc-trace-waterfall-agent-edge: light-dark(#d3d8e0, #41464f);
-  --tc-trace-waterfall-agent-ink: light-dark(#4b5363, #b8c0cc);
-  --tc-trace-waterfall-agent-mark: light-dark(#9aa3b2, #7a8291);
-  --tc-trace-waterfall-llm-bg: light-dark(#efecff, #2a2545);
-  --tc-trace-waterfall-llm-edge: light-dark(#cbc2fb, #4c3fa0);
-  --tc-trace-waterfall-llm-ink: light-dark(#5a45d4, #b6a9ff);
-  --tc-trace-waterfall-llm-mark: #8d7cf0;
-  --tc-trace-waterfall-tool-bg: light-dark(#e4f5f1, #16302b);
-  --tc-trace-waterfall-tool-edge: light-dark(#a9ddd1, #285f54);
-  --tc-trace-waterfall-tool-ink: light-dark(#0e7a67, #62d5bb);
-  --tc-trace-waterfall-tool-mark: #3db39a;
-  --tc-trace-waterfall-row: 32px;
-  --tc-trace-waterfall-bar: 16px;
-  --tc-trace-waterfall-bar-radius: var(--tc-radius-sm);
-  --tc-trace-waterfall-axis: 30px;
-  --tc-trace-waterfall-name: 236px;
-  --tc-trace-waterfall-pad: 10px;
-  --tc-trace-waterfall-gap: 14px;
-  --tc-trace-waterfall-end: 16px;
-  --tc-trace-waterfall-indent: 14px;
-  --tc-trace-waterfall-range: 10000;
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-sunken);
-  container: ui-tw / inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-lg);
-  font-weight: var(--tc-font-weight-regular);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Colors, sizes and motion as variables – override them on [data-ui="tw"] */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="tw"] {
+[data-ui="tw"] {
   /* Tree guides and the now line */
   --tc-trace-waterfall-guide: light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.1));
   --tc-trace-waterfall-now: light-dark(rgba(0, 96, 226, 0.45), rgba(91, 154, 255, 0.55));
@@ -992,35 +948,26 @@ export class TcTraceWaterfall extends TcElement {
 .ui-tw__task { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 /* Status pills: the live/done pill in the header is the large pill, the one in the details the regular one */
 .ui-tw__pill { display: inline-flex; flex: none; align-items: center; gap: var(--tc-space-1-5); height: var(--tc-pill-h-lg); padding: 0 var(--tc-pill-px-lg); border-radius: var(--tc-pill-radius); background: var(--tc-fill-default); font-size: var(--tc-pill-font-size-lg); font-weight: var(--tc-pill-font-weight); line-height: var(--tc-line-height-tight); white-space: nowrap; }
-:where([data-look="standard"], [data-look="standard"] *).ui-tw__pill { color: var(--tc-text-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-tw__pill { color: var(--tc-text-secondary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-tw__pill--run { background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); }
+.ui-tw__pill { color: var(--tc-text-secondary); }
 .ui-tw__pill[data-status="running"] { color: var(--tc-accent-text); }
 .ui-tw__pill[data-status="done"] { color: var(--tc-status-success-fg); }
 .ui-tw__pill[data-status="failed"] { color: var(--tc-status-danger-fg); }
-:where([data-look="standard"], [data-look="standard"] *).ui-tw__pop .ui-tw__pill[data-status="running"],
-:where([data-look="clean"], [data-look="clean"] *).ui-tw__pill[data-status="running"] { background: var(--tc-accent-subtle); }
-:where([data-look="standard"], [data-look="standard"] *).ui-tw__pop .ui-tw__pill[data-status="done"],
-:where([data-look="clean"], [data-look="clean"] *).ui-tw__pill[data-status="done"] { background: var(--tc-status-success-bg); }
-:where([data-look="standard"], [data-look="standard"] *).ui-tw__pop .ui-tw__pill[data-status="failed"],
-:where([data-look="clean"], [data-look="clean"] *).ui-tw__pill[data-status="failed"] { background: var(--tc-status-danger-bg); }
+.ui-tw__pill[data-status="running"] { background: var(--tc-accent-subtle); }
+.ui-tw__pill[data-status="done"] { background: var(--tc-status-success-bg); }
+.ui-tw__pill[data-status="failed"] { background: var(--tc-status-danger-bg); }
 /* The live dot breathes a few times, then rests – the pill still says "Live" */
 .ui-tw__pulse { width: 6px; height: 6px; border-radius: 50%; background: currentColor; animation: ui-tw-pulse var(--tc-duration-shimmer) var(--tc-ease-in-out) 3; }
-/* ----- The white card: the run in numbers, then the waterfall ----- */
-:where([data-look="standard"], [data-look="standard"] *).ui-tw__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
 .ui-tw__stats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); padding: var(--tc-space-3-5) 0; border-bottom: var(--tc-hairline) solid var(--tc-divider); }
-:where([data-look="clean"], [data-look="clean"] *).ui-tw__stats { padding: var(--tc-space-3) 0; border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-tw__stats { padding: var(--tc-space-3) 0; border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-tw__stat { display: grid; gap: var(--tc-space-0-5); min-width: 0; padding: 0 var(--tc-space-4); }
 /* The first value a little further from the edge, the last one a little closer – so the row looks even */
 .ui-tw__stat:first-child { padding-left: 22px; }
 .ui-tw__stat:last-child { padding-right: var(--tc-space-2-5); }
 .ui-tw__stat + .ui-tw__stat { border-left: var(--tc-hairline) solid var(--tc-divider); }
 .ui-tw__stat dt { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-:where([data-look="standard"], [data-look="standard"] *).ui-tw__stat dt { font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); }
-:where([data-look="standard"], [data-look="standard"] *).ui-tw__stat dd { overflow: hidden; font-size: var(--tc-font-size-xl); font-weight: var(--tc-font-weight-semibold); line-height: var(--tc-line-height-relaxed); letter-spacing: var(--tc-tracking-snug); color: var(--tc-text-primary); white-space: nowrap; font-variant-numeric: tabular-nums; }
-/* Clean captions: the shared uppercase caption style */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="tw"] :is(.ui-tw__stat dt, .ui-tw__axis, .ui-tw__pop-stats dt, .ui-tw__pop-io > span) { font-size: var(--tc-caption-font-size); font-weight: var(--tc-caption-font-weight); line-height: var(--tc-caption-line-height); letter-spacing: var(--tc-caption-tracking); text-transform: var(--tc-caption-transform); color: var(--tc-caption-color); }
-:where([data-look="clean"], [data-look="clean"] *).ui-tw__stat dd { overflow: hidden; font-size: var(--tc-font-size-lg-plus); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-loose); color: var(--tc-text-primary); white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* Captions: the shared uppercase caption style */
+[data-ui="tw"] :is(.ui-tw__stat dt, .ui-tw__axis, .ui-tw__pop-stats dt, .ui-tw__pop-io > span) { font-size: var(--tc-caption-font-size); font-weight: var(--tc-caption-font-weight); line-height: var(--tc-caption-line-height); letter-spacing: var(--tc-caption-tracking); text-transform: var(--tc-caption-transform); color: var(--tc-caption-color); }
+.ui-tw__stat dd { overflow: hidden; font-size: var(--tc-font-size-lg-plus); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-loose); color: var(--tc-text-primary); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .ui-tw__stat[data-kind="failed"] dd { color: var(--tc-status-danger-fg); }
 .ui-tw__body { position: relative; padding-bottom: var(--tc-space-4-5); }
 /* The axis and its grid lines run behind the rows; the range glides, so everything is placed in calc() */
@@ -1029,13 +976,10 @@ export class TcTraceWaterfall extends TcElement {
 .ui-tw__tick[data-zero] { background: var(--tc-trace-waterfall-tick-zero); }
 .ui-tw__tick[data-leaving] { opacity: 0; }
 .ui-tw__tick > span { position: absolute; left: var(--tc-space-1-5); color: var(--tc-text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
-:where([data-look="standard"], [data-look="standard"] *).ui-tw__tick > span { top: 7px; font-size: var(--tc-font-size-xs); line-height: var(--tc-line-height-tight); }
-:where([data-look="clean"], [data-look="clean"] *).ui-tw__tick > span { top: 7px; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); }
+.ui-tw__tick > span { top: 7px; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); }
 .ui-tw__now { position: absolute; top: 0; bottom: 0; left: calc(var(--tc-trace-waterfall-at) * 100% / var(--tc-trace-waterfall-range)); width: 1px; background: var(--tc-trace-waterfall-now); }
-:where([data-look="standard"], [data-look="standard"] *).ui-tw__now::before { content: ""; position: absolute; top: calc(var(--tc-trace-waterfall-axis) - 3px); left: -2.5px; width: 6px; height: 6px; border-radius: 50%; background: var(--tc-accent-text); box-shadow: 0 0 0 3px var(--tc-surface-raised); }
-:where([data-look="clean"], [data-look="clean"] *).ui-tw__now::before { content: ""; position: absolute; top: calc(var(--tc-trace-waterfall-axis) - 2.5px); left: -2px; width: 5px; height: 5px; border-radius: 50%; background: var(--tc-accent-text); box-shadow: 0 0 0 3px var(--tc-surface-raised); }
+.ui-tw__now::before { content: ""; position: absolute; top: calc(var(--tc-trace-waterfall-axis) - 2.5px); left: -2px; width: 5px; height: 5px; border-radius: 50%; background: var(--tc-accent-text); box-shadow: 0 0 0 3px var(--tc-surface-raised); }
 .ui-tw__axis { display: flex; align-items: center; height: var(--tc-trace-waterfall-axis); padding-left: calc(var(--tc-trace-waterfall-pad) + var(--tc-space-1-5)); border-bottom: var(--tc-hairline) solid var(--tc-divider); color: var(--tc-text-muted); }
-:where([data-look="standard"], [data-look="standard"] *).ui-tw__axis { font-size: var(--tc-font-size-xs); line-height: var(--tc-line-height-tight); }
 .ui-tw__rows { position: relative; padding-top: var(--tc-space-1); }
 /* ----- One row: its name on the left, its bar on the right ----- */
 .ui-tw__row {
@@ -1065,9 +1009,7 @@ export class TcTraceWaterfall extends TcElement {
 /* Long traces render a window of rows: rows coming into it while scrolling don't slide in */
 .ui-tw__rows[data-virtual] :is(.ui-tw__row, .ui-tw__bar, .ui-tw__more, .ui-tw__slow) { animation: none; }
 .ui-tw__name { display: flex; align-items: center; min-width: 0; height: var(--tc-trace-waterfall-row); }
-/* One faint line per level, under the chevron of each parent */
-:where([data-look="standard"], [data-look="standard"] *).ui-tw__guides { flex: none; align-self: stretch; background: repeating-linear-gradient(90deg, transparent 0 7.5px, var(--tc-trace-waterfall-guide) 7.5px 8.5px, transparent 8.5px var(--tc-trace-waterfall-indent)); }
-:where([data-look="clean"], [data-look="clean"] *).ui-tw__guides { flex: none; align-self: stretch; background: repeating-linear-gradient(90deg, transparent 0 7.75px, var(--tc-trace-waterfall-guide) 7.75px 8.25px, transparent 8.25px var(--tc-trace-waterfall-indent)); }
+.ui-tw__guides { flex: none; align-self: stretch; background: repeating-linear-gradient(90deg, transparent 0 7.75px, var(--tc-trace-waterfall-guide) 7.75px 8.25px, transparent 8.25px var(--tc-trace-waterfall-indent)); }
 .ui-tw__chev { display: grid; flex: none; place-items: center; width: 16px; height: 20px; margin-right: var(--tc-space-1); border-radius: var(--tc-radius-xs); color: var(--tc-text-muted); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-tw__chev:not([data-leaf]):hover { background: var(--tc-fill-default); color: var(--tc-text-primary); }
 .ui-tw__chev > svg { transition: transform var(--tc-duration-moderate) var(--tc-ease-move); }
@@ -1080,21 +1022,17 @@ export class TcTraceWaterfall extends TcElement {
 [data-ui="tw"] [data-kind="tool"] .ui-tw__swatch, .ui-tw__pop[data-kind="tool"] .ui-tw__swatch { width: 7px; height: 7px; border-radius: var(--tc-radius-2xs); transform: rotate(45deg); }
 .ui-tw__label { display: flex; align-items: baseline; gap: var(--tc-space-1-5); flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; }
 .ui-tw__title { flex: none; max-width: 100%; overflow: hidden; color: var(--tc-text-primary); text-overflow: ellipsis; }
-:where([data-look="standard"], [data-look="standard"] *).ui-tw__title { font-size: var(--tc-font-size-md); }
 .ui-tw__row[data-parent] .ui-tw__title { font-weight: var(--tc-font-weight-medium); }
-:where([data-look="clean"], [data-look="clean"] *).ui-tw__row[data-parent] .ui-tw__title { color: var(--tc-text-strong); }
+.ui-tw__row[data-parent] .ui-tw__title { color: var(--tc-text-strong); }
 .ui-tw__detail { min-width: 0; overflow: hidden; font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); text-overflow: ellipsis; }
 /* How many spans a folded row holds – a count badge */
 .ui-tw__more { display: inline-flex; flex: none; align-items: center; height: var(--tc-pill-h); margin-left: var(--tc-space-1-5); padding: 0 var(--tc-pill-px); border-radius: var(--tc-pill-radius); background: var(--tc-fill-default); font-size: var(--tc-pill-font-size); font-weight: var(--tc-pill-font-weight); line-height: var(--tc-line-height-tight); color: var(--tc-text-secondary); font-variant-numeric: tabular-nums; animation: ui-tw-pop var(--tc-duration-base) var(--tc-ease-move) both; }
-:where([data-look="standard"], [data-look="standard"] *).ui-tw__more { color: var(--tc-text-muted); }
 .ui-tw__state { display: grid; flex: none; place-items: center; width: 16px; margin-left: var(--tc-space-1); }
 .ui-tw__state[data-status="running"] { color: var(--tc-accent-text); }
 .ui-tw__state[data-status="failed"] { color: var(--tc-status-danger-fg); }
 .ui-tw__spin { animation: ui-tw-spin var(--tc-duration-reveal-slow) linear infinite; }
 .ui-tw__meta { display: none; }
-/* ----- The bar ----- */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="tw"] [data-kind] { --tc-trace-waterfall-span-bg: var(--tc-trace-waterfall-agent-bg); --tc-trace-waterfall-span-edge: var(--tc-trace-waterfall-agent-edge); --tc-trace-waterfall-span-ink: var(--tc-trace-waterfall-agent-ink); --tc-trace-waterfall-span-mark: var(--tc-trace-waterfall-agent-mark); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="tw"] [data-kind] { --tc-trace-waterfall-span-bg: var(--tc-fill-default); --tc-trace-waterfall-span-edge: var(--tc-border-strong); --tc-trace-waterfall-span-ink: var(--tc-text-secondary); --tc-trace-waterfall-span-mark: var(--tc-trace-waterfall-agent-mark); }
+[data-ui="tw"] [data-kind] { --tc-trace-waterfall-span-bg: var(--tc-fill-default); --tc-trace-waterfall-span-edge: var(--tc-border-strong); --tc-trace-waterfall-span-ink: var(--tc-text-secondary); --tc-trace-waterfall-span-mark: var(--tc-trace-waterfall-agent-mark); }
 [data-ui="tw"] [data-kind="llm"] { --tc-trace-waterfall-span-bg: var(--tc-trace-waterfall-llm-bg); --tc-trace-waterfall-span-edge: var(--tc-trace-waterfall-llm-edge); --tc-trace-waterfall-span-ink: var(--tc-trace-waterfall-llm-ink); --tc-trace-waterfall-span-mark: var(--tc-trace-waterfall-llm-mark); }
 [data-ui="tw"] [data-kind="tool"] { --tc-trace-waterfall-span-bg: var(--tc-trace-waterfall-tool-bg); --tc-trace-waterfall-span-edge: var(--tc-trace-waterfall-tool-edge); --tc-trace-waterfall-span-ink: var(--tc-trace-waterfall-tool-ink); --tc-trace-waterfall-span-mark: var(--tc-trace-waterfall-tool-mark); }
 [data-ui="tw"] [data-kind][data-status="failed"] { --tc-trace-waterfall-span-bg: var(--tc-status-danger-bg); --tc-trace-waterfall-span-edge: var(--tc-status-danger-border); --tc-trace-waterfall-span-ink: var(--tc-status-danger-fg); --tc-trace-waterfall-span-mark: var(--tc-status-danger-solid); }
@@ -1116,10 +1054,8 @@ export class TcTraceWaterfall extends TcElement {
 /* Folded: the parent bar steps back, its children show on it as small marks */
 .ui-tw__row[data-folded] .ui-tw__bar { opacity: 0.75; }
 .ui-tw__mark { position: absolute; left: calc(var(--s) * 100% / var(--tc-trace-waterfall-range)); width: max(2px, calc(var(--d) * 100% / var(--tc-trace-waterfall-range))); border-radius: var(--tc-radius-2xs); background: var(--tc-trace-waterfall-span-mark); pointer-events: none; animation: ui-tw-mark var(--tc-duration-base) var(--tc-ease-move) var(--tc-duration-fast) backwards; }
-:where([data-look="standard"], [data-look="standard"] *).ui-tw__mark { top: calc(50% - 3px); height: 6px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-tw__mark { top: calc(50% - 2.5px); height: 5px; }
-:where([data-look="standard"], [data-look="standard"] *).ui-tw__mark { opacity: 0.85; }
-:where([data-look="clean"], [data-look="clean"] *).ui-tw__mark { opacity: 0.9; }
+.ui-tw__mark { top: calc(50% - 2.5px); height: 5px; }
+.ui-tw__mark { opacity: 0.9; }
 /* Still running: the leading edge is lit; on the first few running bars a sheen passes a few times, then rests.
    The sheen moves with transform (composited) and pauses off-screen */
 .ui-tw__bar[data-status="running"]::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: min(28px, 100%); background: linear-gradient(90deg, transparent, var(--tc-trace-waterfall-span-edge)); }
@@ -1129,8 +1065,7 @@ export class TcTraceWaterfall extends TcElement {
 /* How long it took, after the bar – or inside its end, or before it, when there is no room */
 /* It sits on the card's color, so grid lines and the "now" line pass behind it */
 .ui-tw__tag { position: absolute; top: 50%; display: flex; align-items: center; gap: var(--tc-space-1-5); min-height: 18px; padding: 0 var(--tc-space-1); border-radius: var(--tc-radius-xs); background: var(--tc-surface-raised); line-height: var(--tc-line-height-tight); white-space: nowrap; font-variant-numeric: tabular-nums; pointer-events: none; transform: translateY(-50%); }
-:where([data-look="standard"], [data-look="standard"] *).ui-tw__tag { font-size: var(--tc-font-size-xs); color: var(--tc-text-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-tw__tag { font-size: var(--tc-font-size-sm); color: var(--tc-text-secondary); }
+.ui-tw__tag { font-size: var(--tc-font-size-sm); color: var(--tc-text-secondary); }
 .ui-tw__tag[data-side="after"] { left: calc((var(--s) + var(--d)) * 100% / var(--tc-trace-waterfall-range) + var(--tc-space-0-5)); }
 .ui-tw__tag[data-side="inside"] { right: calc(100% - (var(--s) + var(--d)) * 100% / var(--tc-trace-waterfall-range) + var(--tc-space-0-5)); flex-direction: row-reverse; background: none; color: var(--tc-trace-waterfall-span-ink); }
 .ui-tw__tag[data-side="before"] { right: calc(100% - var(--s) * 100% / var(--tc-trace-waterfall-range) + var(--tc-space-0-5)); flex-direction: row-reverse; }
@@ -1162,71 +1097,53 @@ export class TcTraceWaterfall extends TcElement {
 .ui-tw__cost-share { color: var(--tc-text-muted); }
 /* ----- The details window ----- */
 .ui-tw__pop { position: absolute; top: 0; left: 0; z-index: 5; display: grid; gap: var(--tc-space-2-5); padding: var(--tc-space-3); background: var(--tc-surface-overlay); box-shadow: var(--tc-shadow-overlay); cursor: auto; transform-origin: 24px top; animation: ui-tw-open var(--tc-duration-base) var(--tc-ease-move) both; }
-:where([data-look="standard"], [data-look="standard"] *).ui-tw__pop { width: min(330px, calc(100% - 16px)); border-radius: var(--tc-radius-2xl); }
-:where([data-look="clean"], [data-look="clean"] *).ui-tw__pop { width: min(320px, calc(100% - 16px)); border-radius: var(--tc-radius-lg); }
+.ui-tw__pop { width: min(320px, calc(100% - 16px)); border-radius: var(--tc-radius-lg); }
 .ui-tw__pop:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-tw__pop[data-side="above"] { transform-origin: 24px bottom; }
 .ui-tw__pop[data-closing] { animation: ui-tw-close var(--tc-duration-fast) var(--tc-ease-standard) forwards; pointer-events: none; }
 .ui-tw__pop-head { display: flex; align-items: center; gap: 0; min-width: 0; }
 .ui-tw__pop-head .ui-tw__icon { width: 28px; height: 28px; margin-right: var(--tc-space-2-5); }
-:where([data-look="standard"], [data-look="standard"] *).ui-tw__pop-head .ui-tw__icon { border-radius: var(--tc-radius-md); }
-:where([data-look="clean"], [data-look="clean"] *).ui-tw__pop-head .ui-tw__icon { border-radius: var(--tc-radius-sm); }
+.ui-tw__pop-head .ui-tw__icon { border-radius: var(--tc-radius-sm); }
 .ui-tw__pop-head .ui-tw__icon > svg { width: 15px; height: 15px; }
 .ui-tw__pop-head .ui-tw__swatch { width: 10px; height: 10px; }
 .ui-tw__pop-who { display: grid; flex: 1; min-width: 0; }
 .ui-tw__pop-name { overflow: hidden; font-weight: var(--tc-font-weight-strong); line-height: var(--tc-line-height-snug); color: var(--tc-text-strong); white-space: nowrap; text-overflow: ellipsis; }
-:where([data-look="standard"], [data-look="standard"] *).ui-tw__pop-name { font-size: var(--tc-font-size-md); }
 .ui-tw__pop-kind { overflow: hidden; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); white-space: nowrap; text-overflow: ellipsis; }
 .ui-tw__pop-head .ui-tw__pill { height: var(--tc-pill-h); margin-left: var(--tc-space-2); padding: 0 var(--tc-pill-px); font-size: var(--tc-pill-font-size); }
 .ui-tw__close { display: grid; flex: none; place-items: center; width: 28px; height: 28px; margin: -2px -4px 0 var(--tc-space-1); color: var(--tc-text-muted); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="standard"], [data-look="standard"] *).ui-tw__close { border-radius: var(--tc-radius-md); }
-:where([data-look="clean"], [data-look="clean"] *).ui-tw__close { border-radius: var(--tc-radius-sm); }
+.ui-tw__close { border-radius: var(--tc-radius-sm); }
 .ui-tw__close:hover { background: var(--tc-fill-default); color: var(--tc-text-primary); }
 .ui-tw__pop-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--tc-space-2); background: var(--tc-fill-subtle); }
-:where([data-look="standard"], [data-look="standard"] *).ui-tw__pop-stats { padding: var(--tc-space-2-5) var(--tc-space-3); border-radius: var(--tc-radius-lg); }
-:where([data-look="standard"], [data-look="standard"] *).ui-tw__pop-stats dt { font-size: var(--tc-font-size-xs); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); }
-:where([data-look="standard"], [data-look="standard"] *).ui-tw__pop-stats dd { font-size: var(--tc-font-size-md); font-weight: var(--tc-font-weight-semibold); line-height: var(--tc-line-height-snug); color: var(--tc-text-primary); font-variant-numeric: tabular-nums; }
-:where([data-look="clean"], [data-look="clean"] *).ui-tw__pop-stats { padding: var(--tc-space-2) var(--tc-space-2-5); border-radius: var(--tc-radius-md); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
-:where([data-look="clean"], [data-look="clean"] *).ui-tw__pop-stats dd { font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-normal); color: var(--tc-text-primary); font-variant-numeric: tabular-nums; }
+.ui-tw__pop-stats { padding: var(--tc-space-2) var(--tc-space-2-5); border-radius: var(--tc-radius-md); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
+.ui-tw__pop-stats dd { font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-normal); color: var(--tc-text-primary); font-variant-numeric: tabular-nums; }
 .ui-tw__pop-error { display: flex; gap: var(--tc-space-2); padding: var(--tc-space-2) var(--tc-space-2-5); background: var(--tc-status-danger-bg); color: var(--tc-status-danger-fg); }
-:where([data-look="standard"], [data-look="standard"] *).ui-tw__pop-error { border-radius: var(--tc-radius-lg); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); }
-:where([data-look="clean"], [data-look="clean"] *).ui-tw__pop-error { border-radius: var(--tc-radius-md); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); }
+.ui-tw__pop-error { border-radius: var(--tc-radius-md); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); }
 .ui-tw__pop-error > svg { margin-top: 2.5px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-tw__pop-error > svg { margin-top: var(--tc-space-0-5); }
+.ui-tw__pop-error > svg { margin-top: var(--tc-space-0-5); }
 .ui-tw__pop-io { display: grid; gap: var(--tc-space-0-5); }
 .ui-tw__pop-io > p { display: -webkit-box; overflow: hidden; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
-:where([data-look="standard"], [data-look="standard"] *).ui-tw__pop-io > span { font-size: var(--tc-font-size-xs); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); }
-:where([data-look="standard"], [data-look="standard"] *).ui-tw__pop-io > p { font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); color: var(--tc-text-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-tw__pop-io > p { font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-secondary); }
+.ui-tw__pop-io > p { font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-secondary); }
 /* ----- Narrow: the name on its own line, its bar under it across the whole width ----- */
 @container ui-tw (max-width: 560px) {
   .ui-tw__stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  :where([data-look="standard"], [data-look="standard"] *).ui-tw__stats { row-gap: var(--tc-space-3); padding: var(--tc-space-3) 0; }
-  :where([data-look="clean"], [data-look="clean"] *).ui-tw__stats { row-gap: var(--tc-space-2-5); padding: var(--tc-space-2-5) 0; }
+  .ui-tw__stats { row-gap: var(--tc-space-2-5); padding: var(--tc-space-2-5) 0; }
   .ui-tw__stat { padding: 0 var(--tc-space-3); }
   .ui-tw__stat:is(:first-child, :nth-child(4)) { padding-left: var(--tc-space-4); }
   .ui-tw__stat:is(:nth-child(3), :last-child) { padding-right: var(--tc-space-2); }
   .ui-tw__stat:nth-child(4) { border-left: 0; }
-  :where([data-look="standard"], [data-look="standard"] *).ui-tw__stat dd { font-size: var(--tc-font-size-lg-plus); }
-  /* A container query can't restyle its own container – the sizes change on the card (Clean: the body) */
-  :where([data-look="standard"], [data-look="standard"] *).ui-tw__card { --tc-trace-waterfall-row: 48px; --tc-trace-waterfall-bar: 10px; --tc-trace-waterfall-end: 12px; --tc-trace-waterfall-bar-radius: var(--tc-radius-xs); }
-  :where([data-look="clean"], [data-look="clean"] *).ui-tw__body { --tc-trace-waterfall-row: 46px; --tc-trace-waterfall-bar: 10px; --tc-trace-waterfall-end: 12px; }
+  .ui-tw__body { --tc-trace-waterfall-row: 46px; --tc-trace-waterfall-bar: 10px; --tc-trace-waterfall-end: 12px; }
   .ui-tw__layer { left: var(--tc-trace-waterfall-pad); right: var(--tc-trace-waterfall-end); }
   /* The grid lines would cross the names – here they only mark the axis, and "now" is a dot on it */
   .ui-tw__tick { bottom: auto; height: var(--tc-trace-waterfall-axis); }
-  :where([data-look="standard"], [data-look="standard"] *).ui-tw__tick[data-zero] { background: var(--tc-border-subtle); }
   .ui-tw__now { bottom: auto; height: var(--tc-trace-waterfall-axis); }
   .ui-tw__axis > span { display: none; }
-  :where([data-look="standard"], [data-look="standard"] *).ui-tw__row { grid-template-columns: minmax(0, 1fr); grid-template-rows: 30px 12px; column-gap: 0; }
-  :where([data-look="standard"], [data-look="standard"] *).ui-tw__name { height: 30px; }
-  :where([data-look="clean"], [data-look="clean"] *).ui-tw__row { grid-template-columns: minmax(0, 1fr); grid-template-rows: 28px 12px; column-gap: 0; }
-  :where([data-look="clean"], [data-look="clean"] *).ui-tw__name { height: 28px; }
+  .ui-tw__row { grid-template-columns: minmax(0, 1fr); grid-template-rows: 28px 12px; column-gap: 0; }
+  .ui-tw__name { height: 28px; }
   .ui-tw__track { height: 12px; }
   .ui-tw__mark { top: calc(50% - 2px); height: 4px; }
   .ui-tw__tag { display: none; }
   .ui-tw__meta { display: flex; flex: none; align-items: center; gap: var(--tc-space-1-5); margin-left: var(--tc-space-2); line-height: var(--tc-line-height-tight); white-space: nowrap; font-variant-numeric: tabular-nums; }
-  :where([data-look="standard"], [data-look="standard"] *).ui-tw__meta { font-size: var(--tc-font-size-xs); color: var(--tc-text-muted); }
-  :where([data-look="clean"], [data-look="clean"] *).ui-tw__meta { font-size: var(--tc-font-size-sm); color: var(--tc-text-secondary); }
+  .ui-tw__meta { font-size: var(--tc-font-size-sm); color: var(--tc-text-secondary); }
   .ui-tw__row[data-status="failed"] .ui-tw__meta { color: var(--tc-status-danger-fg); }
   .ui-tw__pop-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ui-tw__tools { padding-inline: var(--tc-space-3); }
@@ -1240,9 +1157,9 @@ export class TcTraceWaterfall extends TcElement {
 /* Phones: the name gets the room – only the duration beside it, "Slowest" becomes a small dot (its name stays for
    screen readers and in the title) */
 @container ui-tw (max-width: 400px) {
-  :where([data-look="clean"], [data-look="clean"] *).ui-tw__stat { padding-inline: var(--tc-space-2-5); }
-  :where([data-look="clean"], [data-look="clean"] *).ui-tw__stat:is(:first-child, :nth-child(4)) { padding-left: var(--tc-space-3-5); }
-  :where([data-look="clean"], [data-look="clean"] *).ui-tw__stat dt { letter-spacing: var(--tc-tracking-normal); }
+  .ui-tw__stat { padding-inline: var(--tc-space-2-5); }
+  .ui-tw__stat:is(:first-child, :nth-child(4)) { padding-left: var(--tc-space-3-5); }
+  .ui-tw__stat dt { letter-spacing: var(--tc-tracking-normal); }
   .ui-tw__meta-cost { display: none; }
   .ui-tw__meta .ui-tw__slow { width: 6px; height: 6px; padding: 0; border-radius: 50%; background: var(--tc-status-warning-fg); }
   .ui-tw__meta .ui-tw__slow-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

@@ -44,14 +44,6 @@
      "default": "undefined",
      "description": "A line under the grid's heading, e.g. the case or report it belongs to",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -592,7 +584,7 @@
   "windowed": false
  },
  "size": {
-  "min": 150853,
-  "gzip": 36932
+  "min": 118076,
+  "gzip": 33248
  }
 }

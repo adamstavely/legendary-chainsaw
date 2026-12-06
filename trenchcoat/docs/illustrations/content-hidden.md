@@ -9,7 +9,7 @@
 A picture pixelated into an obscured grid with a warning sign on it, with the words Sensitive content, to sit on an overlay covering obscene, sexual or graphic content
 
 - **Element:** `<tc-content-hidden>`
-- **Size:** 5.7 KB gzip · 15.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 5.3 KB gzip · 14.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -48,10 +48,10 @@ A picture pixelated into an obscured grid of squares – no shape in it at all �
 2. **Mark** `.ui-chd-mark` – the warning sign
 3. **Words** `.ui-chd-caption` – what's happened; the default is Sensitive content
 
-## Looks
+## Appearance
 
-One look. Colours follow the page theme through `light-dark()`, with a `.dark` class, `data-theme`, `data-tc-theme` or
-the system setting. It has no background of its own, so it takes on whatever it sits on.
+Colours follow the page theme through `light-dark()`, with a `.dark` class, `data-theme`, `data-tc-theme` or the
+system setting. It has no background of its own, so it takes on whatever it sits on.
 
 ## Usage
 
@@ -139,19 +139,19 @@ export class ContentHiddenExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-content-hidden-card` | `light-dark(#ffffff, #2a2a2e)` | both |
-| `--tc-content-hidden-edge` | `light-dark(#e4e7ec, rgba(255, 255, 255, 0.1))` | both |
-| `--tc-content-hidden-tile-1` | `light-dark(#eef1f5, #34363c)` | both |
-| `--tc-content-hidden-tile-2` | `light-dark(#d9dfe8, #43464d)` | both |
-| `--tc-content-hidden-tile-3` | `light-dark(#b8c1ce, #5a5e67)` | both |
-| `--tc-content-hidden-badge` | `light-dark(#fbe7cf, #5a4426)` | both |
-| `--tc-content-hidden-badge-edge` | `light-dark(#e9b872, #c79a57)` | both |
-| `--tc-content-hidden-ink` | `light-dark(#8a5a17, #f3d6a6)` | both |
-| `--tc-content-hidden-glow` | `light-dark(rgba(250, 176, 130, 0.22), rgba(250, 176, 130, 0.1))` | both |
-| `--tc-content-hidden-soft` | `12px` | both |
-| `--tc-content-hidden-beat` | `3.2s` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-content-hidden-card` | `light-dark(#ffffff, #2a2a2e)` |
+| `--tc-content-hidden-edge` | `light-dark(#e4e7ec, rgba(255, 255, 255, 0.1))` |
+| `--tc-content-hidden-tile-1` | `light-dark(#eef1f5, #34363c)` |
+| `--tc-content-hidden-tile-2` | `light-dark(#d9dfe8, #43464d)` |
+| `--tc-content-hidden-tile-3` | `light-dark(#b8c1ce, #5a5e67)` |
+| `--tc-content-hidden-badge` | `light-dark(#fbe7cf, #5a4426)` |
+| `--tc-content-hidden-badge-edge` | `light-dark(#e9b872, #c79a57)` |
+| `--tc-content-hidden-ink` | `light-dark(#8a5a17, #f3d6a6)` |
+| `--tc-content-hidden-glow` | `light-dark(rgba(250, 176, 130, 0.22), rgba(250, 176, 130, 0.1))` |
+| `--tc-content-hidden-soft` | `12px` |
+| `--tc-content-hidden-beat` | `3.2s` |
 
 #### Design tokens it reads (6)
 
@@ -216,7 +216,7 @@ The host is `role="img"`, named by `label` or else by `caption`, so the message 
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

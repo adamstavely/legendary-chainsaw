@@ -1,7 +1,7 @@
 /*
  * <tc-judge-sampling> in real browsers: the estimate maths, the stepped sliders and their words, the rules' switches,
  * the model and budget, the over-budget warning and its announcement, prevented changes, the React wrapper and axe in
- * both looks and both themes.
+ * both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -38,7 +38,7 @@ const slide = (input: HTMLInputElement, stop: number) => {
   input.value = String(stop);
   input.dispatchEvent(new Event("input", { bubbles: true }));
 };
-const make = (look: "standard" | "clean" = "standard", value = VALUE) =>
+const make = (look: "clean" = "clean", value = VALUE) =>
   fixture<TcJudgeSampling>(
     html`<tc-judge-sampling look=${look} locale="en-US" currency="USD" .segments=${SEGMENTS} .includeRules=${RULES} .models=${MODELS} .value=${value}></tc-judge-sampling>`,
   );
@@ -61,27 +61,25 @@ describe("tc-judge-sampling", () => {
     expect(JUDGE_RATES[JUDGE_RATES.length - 1]).toBe(1);
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: segments, rules, model and budget, with the estimates in words`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("jsm");
-      expect(el.dataset.look).toBe(look);
-      const r = range(el, "intranet");
-      expect(r.labels![0].textContent).toBe("Intranet widget");
-      expect(r.value).toBe("5");
-      expect(r.getAttribute("aria-valuetext")).toBe("5%, about 400 chats a day");
-      expect(document.getElementById(r.getAttribute("aria-describedby")!)!.textContent).toBe("8,000 chats a day · about 400 judged");
-      const sw = el.querySelector<HTMLInputElement>('input[role="switch"]')!;
-      expect(sw.checked).toBe(true);
-      expect(sw.labels![0].textContent).toBe("Thumbs-down");
-      expect([...el.querySelectorAll("select option")].map((o) => o.textContent)).toEqual(["Small judge · $0.002 a chat", "Large judge · $0.02 a chat"]);
-      expect(stat(el, "per-day")).toBe("694");
-      expect(stat(el, "cost")).toBe("$41.64");
-      expect(stat(el, "confidence")).toBe("Enough to see a 0.2 drop within a day.");
-      expect(el.querySelector(".ui-jsm__aside")!.textContent).toBe("$41.64 a month");
-      expect(el.querySelector("[data-warning]")).toBeNull();
-    });
-  }
+  test(`segments, rules, model and budget, with the estimates in words`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("jsm");
+    expect(el.dataset.look).toBe("clean");
+    const r = range(el, "intranet");
+    expect(r.labels![0].textContent).toBe("Intranet widget");
+    expect(r.value).toBe("5");
+    expect(r.getAttribute("aria-valuetext")).toBe("5%, about 400 chats a day");
+    expect(document.getElementById(r.getAttribute("aria-describedby")!)!.textContent).toBe("8,000 chats a day · about 400 judged");
+    const sw = el.querySelector<HTMLInputElement>('input[role="switch"]')!;
+    expect(sw.checked).toBe(true);
+    expect(sw.labels![0].textContent).toBe("Thumbs-down");
+    expect([...el.querySelectorAll("select option")].map((o) => o.textContent)).toEqual(["Small judge · $0.002 a chat", "Large judge · $0.02 a chat"]);
+    expect(stat(el, "per-day")).toBe("694");
+    expect(stat(el, "cost")).toBe("$41.64");
+    expect(stat(el, "confidence")).toBe("Enough to see a 0.2 drop within a day.");
+    expect(el.querySelector(".ui-jsm__aside")!.textContent).toBe("$41.64 a month");
+    expect(el.querySelector("[data-warning]")).toBeNull();
+  });
 
   test("a slider steps through the rates and fires tc-value-change; prevented, it stays", async () => {
     const el = await make();
@@ -139,7 +137,7 @@ describe("tc-judge-sampling", () => {
   });
 
   test("nothing judged, or too few to see a drop, is said plainly", async () => {
-    const el = await make("standard", { rates: {}, include: {}, model: "small" });
+    const el = await make("clean", { rates: {}, include: {}, model: "small" });
     expect(stat(el, "confidence")).toBe("Nothing is judged, so drops won't be seen.");
     el.scoreSd = 20;
     el.value = { rates: { intranet: 0.001 }, include: {}, model: "small" };

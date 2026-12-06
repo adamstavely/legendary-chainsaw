@@ -16,13 +16,13 @@ export class Button {
     return this.#el;
   }
   /**
-   * primary: dark and filled · secondary: white with an outline (Clean: a hairline shadow) · ghost: text only ·
+   * primary: dark and filled · secondary: white with a hairline shadow · ghost: text only ·
    * destructive: red, for deleting
    */
   @Input() set variant(v: TcButton["variant"]) {
     this.#el.variant = v;
   }
-  /** Height and padding: sm, md or lg (Standard 28 · 32 · 40 px, Clean 24 · 28 · 32 px) */
+  /** Height and padding: sm, md or lg (24 · 28 · 32 px) */
   @Input() set size(v: TcButton["size"]) {
     this.#el.size = v;
   }
@@ -54,7 +54,6 @@ export class Button {
   @Input() set value(v: TcButton["value"]) {
     this.#el.value = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcButton["look"]) {
     this.#el.look = v;
   }

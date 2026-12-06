@@ -44,11 +44,9 @@ two of their own calendars, both events are marked as a conflict, which no singl
 8. **Chip** `.ui-mcal__chip` – a one-line event: all-day events, Month and Agenda
 9. **Popover** `.ui-mcal__pop` – an event's details with Edit and Delete, or the editor
 
-## Looks
+## Appearance
 
-**Both looks.** The toolbar, sidebar and views are the same in Standard and Clean:
-- **Standard:** a white card on a gray tray, with the header on the tray above it.
-- **Clean:** one white card, with the header as its first row.
+**Layout.** One white card, with the header as its first row.
 
 **Calendar colours.** Calendars take the library's six chart colours in turn. A calendar's `color` (1–6) picks one.
 

@@ -52,14 +52,6 @@
      "default": null,
      "description": "The state showing – `state` when one of the icons has it, else the first icon's",
      "readonly": true
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -76,24 +68,15 @@
    "cssProperties": [
     {
      "name": "--tc-iswp-turn",
-     "value": "90deg",
-     "looks": [
-      "both"
-     ]
+     "value": "90deg"
     },
     {
      "name": "--tc-iswp-shrink",
-     "value": "0.5",
-     "looks": [
-      "both"
-     ]
+     "value": "0.5"
     },
     {
      "name": "--tc-iswp-blur",
-     "value": "4px",
-     "looks": [
-      "both"
-     ]
+     "value": "4px"
     }
    ],
    "tokens": [
@@ -333,7 +316,7 @@
   "windowed": false
  },
  "size": {
-  "min": 15180,
-  "gzip": 5496
+  "min": 13804,
+  "gzip": 5103
  }
 }

@@ -86,14 +86,6 @@
      "readonly": false
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -134,10 +126,7 @@
    "cssProperties": [
     {
      "name": "--tc-hal-swatch",
-     "value": "64px",
-     "looks": [
-      "both"
-     ]
+     "value": "64px"
     }
    ],
    "tokens": [
@@ -162,14 +151,10 @@
     "--tc-space-8",
     "--tc-status-danger-fg",
     "--tc-status-success-fg",
-    "--tc-surface-on-tray",
     "--tc-surface-raised",
-    "--tc-surface-tray",
     "--tc-text-muted",
     "--tc-text-primary",
-    "--tc-text-secondary",
-    "--tc-tray-inset",
-    "--tc-tray-radius"
+    "--tc-text-secondary"
    ]
   }
  ],
@@ -438,7 +423,6 @@
     "progressive": false,
     "why": "Every rule is keyed on :where() so the page can override it.",
     "via": [
-     "itself",
      "combobox",
      "internal/base",
      "internal/settings",
@@ -563,7 +547,7 @@
   "windowed": false
  },
  "size": {
-  "min": 94041,
-  "gzip": 26082
+  "min": 85931,
+  "gzip": 24924
  }
 }

@@ -37,8 +37,8 @@ const VERSIONS = [
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const on = (el: Element, name: string, fn: (e: CustomEvent<Record<string, any>>) => void) => el.addEventListener(name, fn as EventListener);
-const mount = (extra: { look?: "standard" | "clean"; selected?: string | null } = {}) =>
-  fixture<TcPlaybookCanvas>(html`<tc-playbook-canvas look=${extra.look ?? "standard"} heading="Refunds" .value=${PB} .selected=${extra.selected ?? null} .versions=${VERSIONS} current-version="v2"></tc-playbook-canvas>`);
+const mount = (extra: { look?: "clean"; selected?: string | null } = {}) =>
+  fixture<TcPlaybookCanvas>(html`<tc-playbook-canvas look=${extra.look ?? "clean"} heading="Refunds" .value=${PB} .selected=${extra.selected ?? null} .versions=${VERSIONS} current-version="v2"></tc-playbook-canvas>`);
 const step = (el: Element, id: string) => el.querySelector<HTMLElement>(`.ui-pb__step[data-id="${id}"]`)!;
 const order = (el: TcPlaybookCanvas) => el.value.steps.map((s) => `${s.phase}:${s.id}`);
 const key = async (target: Element, k: string, opts: KeyboardEventInit = {}) => {
@@ -48,13 +48,15 @@ const key = async (target: Element, k: string, opts: KeyboardEventInit = {}) => 
 const status = (el: Element) => el.querySelector('.ui-pb__sr[role="status"]')!.textContent!.trim();
 
 describe("tc-playbook-canvas", () => {
-  test("the host is a region named by the heading; phases, steps and counts, in either look", async () => {
+  test("the host is a region named by the heading; phases, steps and counts", async () => {
     const el = await mount();
     expect(el.dataset.ui).toBe("pb");
     expect(el.getAttribute("role")).toBe("region");
     expect(el.getAttribute("aria-label")).toBe("Refunds");
-    // Standard: the header on the tray, above the card; Versions and Dry run at its right
-    expect(el.querySelector(":scope > .tc-head + .ui-pb__card")).toBeTruthy();
+    expect(el.dataset.look).toBe("clean");
+    // The host is the card, the header its first row; Versions and Dry run at its right
+    expect(el.querySelector(".ui-pb__card")).toBeNull();
+    expect(el.querySelector(":scope > .ui-pb__sr + .tc-head")).toBeTruthy();
     expect(el.querySelector(".tc-head__aside .ui-pb__btn--primary")).toBeTruthy();
     expect([...el.querySelectorAll(".ui-pb__phase-title")].map((h) => h.textContent)).toEqual(["Trigger", "Intake", "Context", "Analysis", "Review"]);
     expect(el.querySelector(".ui-pb__meta")!.textContent!.replace(/\s+/g, " ").trim()).toBe("v2 · 6 steps · 1 review gate");
@@ -67,11 +69,6 @@ describe("tc-playbook-canvas", () => {
     expect(step(el, "g").querySelector(".ui-pb__pause")!.textContent).toBe("Pauses for review");
     // One tab stop for all the steps
     expect([...el.querySelectorAll('.ui-pb__step[tabindex="0"]')].map((s) => (s as HTMLElement).dataset.id)).toEqual(["t"]);
-    el.look = "clean";
-    await settle();
-    expect(el.dataset.look).toBe("clean");
-    expect(el.querySelector(".ui-pb__card")).toBeNull();
-    expect(el.querySelector(":scope > .ui-pb__sr + .tc-head")).toBeTruthy();
     // An empty phase says so
     el.value = { steps: STEPS.filter((s) => s.phase !== "context") };
     await settle();
@@ -401,7 +398,7 @@ describe("tc-playbook-canvas", () => {
   });
 
   for (const theme of ["light", "dark"] as const)
-    test(`axe: no violations in either look (${theme}) – with a dry run, versions open and a review step picked`, async () => {
+    test(`axe: no violations (${theme}) – with a dry run, versions open and a review step picked`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme}>
         <tc-playbook-canvas heading="Standard" .value=${PB} selected="g" .versions=${VERSIONS} current-version="v2"
           .dryRun=${{ steps: [{ id: "t", outcome: "run" }, { id: "a", outcome: "skip", note: "Nothing new" }, { id: "g", outcome: "pause" }] }}></tc-playbook-canvas>

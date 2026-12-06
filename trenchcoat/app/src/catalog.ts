@@ -51,7 +51,7 @@ export const LIBRARY_META: LibraryMeta[] = [
       ["Workspace & sessions", ["before-after", "branch-switcher", "change-list", "check-status", "code-block", "collection-card", "comment-thread", "comments-panel", "console-panel", "diff-viewer", "element-inspector", "environment-list", "file-tree", "fine-tune-card", "icon-rail", "json-viewer", "meter-row", "network-log", "panel-card", "panel-dock", "pr-link", "preview-card", "preview-frame", "problem-list", "process-list", "pull-request", "request-log", "role-editor", "route-map", "search-results", "session-list", "session-tabs", "terminal", "test-run-result", "thread-header", "web-vitals"]],
       ["Charts", ["area-chart", "bar-chart", "beeswarm-chart", "box-plot", "bubble-chart", "bullet-chart", "bump-chart", "calendar-heatmap", "candlestick-chart", "chart", "chord-chart", "combo-chart", "donut-chart", "dumbbell-chart", "funnel-chart", "hexbin-chart", "histogram", "line-chart", "lollipop-chart", "marimekko-chart", "network-graph", "parallel-chart", "pareto-chart", "pie-chart", "radial-bar-chart", "ridgeline-chart", "rose-chart", "sankey-chart", "segmented-bar", "slope-chart", "small-multiples", "stage-bars", "stream-graph", "sunburst-chart", "treemap", "venn-diagram", "waffle-chart", "waterfall-chart", "week-bars"]],
       ["Trust & calibration", ["access-request", "agreement-tracker", "ai-disclosure", "approval-chain", "attestation-check", "capability-notice", "claim-answer", "confidence-brief", "content-shield", "correction-propagation", "coverage-matrix", "disagreement-banner", "engagement-quality", "evidence-coverage", "friction-profile", "gate-config", "handoff-brief", "kill-switch", "knowledge-promotion", "legal-hold-manager", "lineage-graph", "moderation-queue", "playbook-canvas", "policy-simulator", "provenance-summary", "reasoning-flags", "redaction-review", "reflection-gate", "reliance-gauge", "review-conflict", "run-manifest", "scan-status", "session-context-bar", "share-link-manager", "subprocessor-list", "synthesis-notes", "transcript-review", "trust-center", "validity-badge", "verification-queue", "version-history"]],
-      ["Utilities", ["api-reference-nav", "breakpoint-overlay", "copy-page-menu", "endpoint-bar", "look-provider", "loupe", "response-examples", "schema-fields", "speed-reader"]],
+      ["Utilities", ["api-reference-nav", "breakpoint-overlay", "copy-page-menu", "endpoint-bar", "loupe", "response-examples", "schema-fields", "speed-reader"]],
     ],
   },
   {
@@ -98,8 +98,8 @@ export function readmeLines(readme: string): ReadmeLine[] {
   });
 }
 
-/** A piece's display name, without the look note a README label can carry */
-export const nameOf = (label: string) => label.replace(/ \((?:Clean|Clean only)\)$/, "");
+/** A piece's display name, from its README label */
+export const nameOf = (label: string) => label;
 /** The category a slug sits in: its component category, or the library's own label */
 export function categoryOf(lib: LibraryMeta, slug: string) {
   return lib.categories?.find(([, slugs]) => slugs.includes(slug))?.[0] ?? (lib.categories ? "Other" : lib.label);

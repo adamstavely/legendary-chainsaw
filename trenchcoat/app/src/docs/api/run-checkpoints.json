@@ -94,14 +94,6 @@
      "readonly": false
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -136,59 +128,31 @@
    "cssProperties": [
     {
      "name": "--tc-run-checkpoints-accent",
-     "value": "var(--tc-accent-solid)",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "var(--tc-accent-solid)"
     },
     {
      "name": "--tc-run-checkpoints-on-accent",
-     "value": "var(--tc-text-on-accent)",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "var(--tc-text-on-accent)"
     },
     {
      "name": "--tc-run-checkpoints-drop",
-     "value": "light-dark(rgba(196, 50, 50, 0.26), rgba(255, 110, 110, 0.3))",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "light-dark(rgba(196, 50, 50, 0.26), rgba(255, 110, 110, 0.3))"
     },
     {
      "name": "--tc-run-checkpoints-inset",
-     "value": "var(--tc-space-2-5)",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "var(--tc-space-2-5)"
     },
     {
      "name": "--tc-run-checkpoints-marker",
-     "value": "20px",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "20px"
     },
     {
      "name": "--tc-run-checkpoints-lane",
-     "value": "36px",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "36px"
     },
     {
      "name": "--tc-run-checkpoints-earlier",
-     "value": "var(--tc-border-strong)",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "var(--tc-border-strong)"
     }
    ],
    "tokens": [
@@ -246,7 +210,6 @@
     "--tc-focus-ring-width",
     "--tc-font-mono",
     "--tc-font-sans",
-    "--tc-font-size-lg",
     "--tc-font-size-md",
     "--tc-font-size-sm",
     "--tc-font-size-xs",
@@ -268,7 +231,6 @@
     "--tc-pill-radius",
     "--tc-radius-badge",
     "--tc-radius-full",
-    "--tc-radius-lg",
     "--tc-radius-md",
     "--tc-radius-sm",
     "--tc-run-checkpoints-cut",
@@ -289,15 +251,12 @@
     "--tc-status-success-bg",
     "--tc-status-success-fg",
     "--tc-surface-raised",
-    "--tc-surface-sunken",
     "--tc-text-disabled",
     "--tc-text-muted",
     "--tc-text-on-accent",
     "--tc-text-placeholder",
     "--tc-text-primary",
-    "--tc-text-secondary",
-    "--tc-tray-inset",
-    "--tc-tray-radius"
+    "--tc-text-secondary"
    ]
   }
  ],
@@ -691,7 +650,7 @@
   "windowed": false
  },
  "size": {
-  "min": 56979,
-  "gzip": 15374
+  "min": 51814,
+  "gzip": 14574
  }
 }

@@ -31,11 +31,10 @@ made, and says so if it fails.
 4. **Alternatives** `.ui-sr__alt` – a menu of every option, the recommendation first
 5. **Accept** `.ui-sr__btn--primary` – accepts the option on show; Undo takes its place
 
-## Looks
+## Appearance
 
-Standard sets the head and reason in a white card on a gray tray, with the signal and the buttons on the tray below.
-Clean is one white card with hairline shadows: a solid blue sparkle as the mark, the signal and the buttons as the
-card's last row under a hairline, and thin icons on Alternatives and Undo.
+One white card with hairline shadows: a solid blue sparkle as the mark, the signal and the buttons as the card's last
+row under a hairline, and thin icons on Alternatives and Undo.
 
 ## Keyboard
 

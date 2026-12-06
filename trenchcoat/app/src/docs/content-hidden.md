@@ -25,10 +25,10 @@ A picture pixelated into an obscured grid of squares – no shape in it at all �
 2. **Mark** `.ui-chd-mark` – the warning sign
 3. **Words** `.ui-chd-caption` – what's happened; the default is Sensitive content
 
-## Looks
+## Appearance
 
-One look. Colours follow the page theme through `light-dark()`, with a `.dark` class, `data-theme`, `data-tc-theme` or
-the system setting. It has no background of its own, so it takes on whatever it sits on.
+Colours follow the page theme through `light-dark()`, with a `.dark` class, `data-theme`, `data-tc-theme` or the
+system setting. It has no background of its own, so it takes on whatever it sits on.
 
 ## Keyboard
 

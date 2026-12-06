@@ -16,7 +16,7 @@ import { lucide } from "./internal/icons";
  * `value` is the element's own unless a tc-value-change listener calls preventDefault() – the page saves the change.
  * The list floats in the top layer under the chip (flipped above when there's no room), so a scrolling card or a table
  * cell never clips it; Escape or a press outside closes it and focus goes back to the chip.
- * The chip is the same in Standard and Clean; the list opens on the menu surface in both.
+ * The list opens on the menu surface.
  *
  *   <tc-assignee-picker me="noor" .people=${[{ id: "noor", name: "Noor Haddad", team: "Fraud review", open: 7, capacity: 12 }]}></tc-assignee-picker>
  */
@@ -391,10 +391,8 @@ export class TcAssigneePicker extends TcElement {
 [data-ui="asg"] *, [data-ui="asg"] *::before, [data-ui="asg"] *::after { box-sizing: border-box; }
 [data-ui="asg"] svg { display: block; flex: none; }
 .ui-asg__trigger { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); max-width: 100%; min-height: var(--tc-control-h-sm); margin: 0; padding: 0 var(--tc-space-2) 0 var(--tc-space-1); border: 0; border-radius: var(--tc-radius-full); font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="standard"], [data-look="standard"] *) .ui-asg__trigger { background: var(--tc-surface-tray); }
-:where([data-look="standard"], [data-look="standard"] *) .ui-asg__trigger:hover:not(:disabled) { background: var(--tc-fill-hover); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-asg__trigger { background: var(--tc-surface-raised); box-shadow: var(--tc-field-shadow); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-asg__trigger:hover:not(:disabled) { box-shadow: var(--tc-field-shadow-hover); }
+.ui-asg__trigger { background: var(--tc-surface-raised); box-shadow: var(--tc-field-shadow); }
+.ui-asg__trigger:hover:not(:disabled) { box-shadow: var(--tc-field-shadow-hover); }
 .ui-asg__trigger:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-asg__trigger:disabled { cursor: default; color: var(--tc-text-secondary); }
 .ui-asg__trigger[data-empty] .ui-asg__current { color: var(--tc-text-secondary); }

@@ -1,6 +1,6 @@
 /*
  * <tc-query-builder> in real browsers: conditions and a nested group, operators by type, the read-back in words and
- * as a query string, AND / OR, adding and removing, controlled use, Run, the React wrapper and axe in both looks and
+ * as a query string, AND / OR, adding and removing, controlled use, Run, the React wrapper and axe and
  * both themes.
  */
 import { html } from "lit";
@@ -42,7 +42,7 @@ const QUERY: QueryGroup = {
 
 const dateWords = (y: number, m: number, d: number) => new Intl.DateTimeFormat(undefined, { day: "numeric", month: "short", year: "numeric" }).format(new Date(y, m - 1, d));
 const cond = (el: Element, id: string) => el.querySelector<HTMLElement>(`[data-node="${id}"]`)!;
-const make = (look: "standard" | "clean" = "standard", value: QueryGroup = QUERY) =>
+const make = (look: "clean" = "clean", value: QueryGroup = QUERY) =>
   fixture<TcQueryBuilder>(html`<tc-query-builder look=${look} description="Find files." .fields=${FIELDS} .value=${value}></tc-query-builder>`);
 const change = (el: HTMLInputElement | HTMLSelectElement, value: string) => {
   el.value = value;
@@ -50,20 +50,18 @@ const change = (el: HTMLInputElement | HTMLSelectElement, value: string) => {
 };
 
 describe("tc-query-builder", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the host, the conditions with labelled controls, the nested group and the read-back`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("qb");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelectorAll(".ui-qb__cond")).toHaveLength(3);
-      expect(el.querySelectorAll(".ui-qb__group[data-nested]")).toHaveLength(1);
-      expect(cond(el, "c1").querySelector("select")!.getAttribute("aria-label")).toBe("Field, condition 1");
-      expect(cond(el, "c3").querySelector("input")!.getAttribute("aria-label")).toBe("Value, condition 3");
-      expect(el.summary).toBe(`Type is Document AND (Owner is “K. Osei” OR Updated after ${dateWords(2026, 6, 1)})`);
-      expect(el.query).toBe('type:document AND (owner:"K. Osei" OR updated:>2026-06-01)');
-      expect(el.querySelector(".ui-qb__query")!.textContent).toBe(el.query);
-    });
-  }
+  test(`the host, the conditions with labelled controls, the nested group and the read-back`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("qb");
+    expect(el.dataset.look).toBe("clean");
+    expect(el.querySelectorAll(".ui-qb__cond")).toHaveLength(3);
+    expect(el.querySelectorAll(".ui-qb__group[data-nested]")).toHaveLength(1);
+    expect(cond(el, "c1").querySelector("select")!.getAttribute("aria-label")).toBe("Field, condition 1");
+    expect(cond(el, "c3").querySelector("input")!.getAttribute("aria-label")).toBe("Value, condition 3");
+    expect(el.summary).toBe(`Type is Document AND (Owner is “K. Osei” OR Updated after ${dateWords(2026, 6, 1)})`);
+    expect(el.query).toBe('type:document AND (owner:"K. Osei" OR updated:>2026-06-01)');
+    expect(el.querySelector(".ui-qb__query")!.textContent).toBe(el.query);
+  });
 
   test("rows read as a sentence – Where, then the group's join – and the selects are drawn as fields with a chevron", async () => {
     const wrap = await fixture<HTMLDivElement>(html`<div style="width: 760px"><tc-query-builder .fields=${FIELDS} .value=${QUERY}></tc-query-builder></div>`);
@@ -117,7 +115,7 @@ describe("tc-query-builder", () => {
   });
 
   test("between takes two values; text operators quote and wildcard; is-not negates", async () => {
-    const el = await make("standard", {
+    const el = await make("clean", {
       kind: "group",
       id: "root",
       join: "or",
@@ -135,7 +133,7 @@ describe("tc-query-builder", () => {
 
   test("values that would break the query string are quoted, with backslashes and quotes escaped", async () => {
     const q = (value: string) =>
-      make("standard", { kind: "group", id: "root", join: "and", children: [{ kind: "condition", id: "a", field: "owner", operator: "is", value }] }).then((el) => el.query);
+      make("clean", { kind: "group", id: "root", join: "and", children: [{ kind: "condition", id: "a", field: "owner", operator: "is", value }] }).then((el) => el.query);
     expect(await q("C:\\a b\\")).toBe('owner:"C:\\\\a b\\\\"');
     expect(await q('say "hi"')).toBe('owner:"say \\"hi\\""');
     expect(await q("-draft")).toBe('owner:"-draft"');

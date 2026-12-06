@@ -9,7 +9,7 @@ import type { Row } from "./internal/chart/types";
  * quiet), with its share written beside it outside the circle. The slices sweep round from twelve o'clock when the
  * chart comes on screen; the pointed-at one lifts out.
  *   · one tab stop: arrows move slice to slice, each read with its value and share
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-pie-chart heading="Where reviews come from" .data=${[{ label: "Audit", value: 42 }, …]}></tc-pie-chart>
  */

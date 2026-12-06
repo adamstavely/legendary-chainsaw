@@ -1,7 +1,7 @@
 /*
  * <tc-failure-clusters> in real browsers: biggest first with known ones last, shares and trends in words, opening a
  * cluster, the actions and their events, the criterion filter, bubbles, the keyboard, controlled state, the React
- * wrapper and axe in both looks and both themes.
+ * wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -36,7 +36,7 @@ const row = (el: Element, id: string) => el.querySelector<HTMLButtonElement>(`.u
 const names = (el: Element) => [...el.querySelectorAll(".ui-fcl__row .ui-fcl__name")].map((n) => n.textContent);
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
 const status = (el: Element) => el.querySelector('[role="status"]')!.textContent;
-const make = (look: "standard" | "clean" = "standard") =>
+const make = (look: "clean" = "clean") =>
   fixture<TcFailureClusters>(html`<tc-failure-clusters look=${look} description="Policy desk · last 7 days" locale="en-US" .clusters=${CLUSTERS} .known=${["data"]}></tc-failure-clusters>`);
 
 describe("tc-failure-clusters", () => {
@@ -48,23 +48,21 @@ describe("tc-failure-clusters", () => {
     expect(clusterTrendWords(undefined)).toBe("");
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: biggest first, known last, facts in words, one tab stop`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("fcl");
-      expect(el.dataset.look).toBe(look);
-      expect(names(el)).toEqual(["Expense limits abroad", "Carrying over leave", "Short replies", "Data retention"]);
-      expect(el.querySelector(".ui-fcl__total")!.textContent).toBe("300 failing chats in 4 topics");
-      const r = row(el, "abroad");
-      expect(r.getAttribute("aria-expanded")).toBe("false");
-      expect(document.getElementById(r.getAttribute("aria-describedby")!)!.textContent).toBe("142 chats, 47%, Up 18%, fails Correctness, fails Cites policy");
-      expect(r.querySelector(".ui-fcl__trend")!.textContent).toBe("Up 18%");
-      expect(row(el, "tone").querySelector(".ui-fcl__trend")!.textContent).toBe("Down 9%");
-      expect(document.getElementById(row(el, "data").getAttribute("aria-describedby")!)!.textContent).toContain("Known");
-      expect(el.querySelectorAll('.ui-fcl__row[tabindex="0"]')).toHaveLength(1);
-      expect(r.getAttribute("tabindex")).toBe("0");
-    });
-  }
+  test(`biggest first, known last, facts in words, one tab stop`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("fcl");
+    expect(el.dataset.look).toBe("clean");
+    expect(names(el)).toEqual(["Expense limits abroad", "Carrying over leave", "Short replies", "Data retention"]);
+    expect(el.querySelector(".ui-fcl__total")!.textContent).toBe("300 failing chats in 4 topics");
+    const r = row(el, "abroad");
+    expect(r.getAttribute("aria-expanded")).toBe("false");
+    expect(document.getElementById(r.getAttribute("aria-describedby")!)!.textContent).toBe("142 chats, 47%, Up 18%, fails Correctness, fails Cites policy");
+    expect(r.querySelector(".ui-fcl__trend")!.textContent).toBe("Up 18%");
+    expect(row(el, "tone").querySelector(".ui-fcl__trend")!.textContent).toBe("Down 9%");
+    expect(document.getElementById(row(el, "data").getAttribute("aria-describedby")!)!.textContent).toContain("Known");
+    expect(el.querySelectorAll('.ui-fcl__row[tabindex="0"]')).toHaveLength(1);
+    expect(r.getAttribute("tabindex")).toBe("0");
+  });
 
   test("total overrides the sum; shares follow it", async () => {
     const el = await make();

@@ -5,14 +5,13 @@ import { live } from "lit/directives/live.js";
 import { repeat } from "lit/directives/repeat.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
-import type { Look } from "./internal/look";
 import { FocusRescueController, rescueFocus } from "./internal/controllers";
 
 /*
  * <tc-integration-settings> – the Lit port of src/components/integration-settings.tsx: the settings card of one
  * connected service. Switch it on and off, generate and copy an API key, set the site address with validation and
  * pick a time zone. Changes collect in a save bar.
- * Clean is one white card: the header with the switch on top, the settings in hairline-separated sections below, and
+ * One white card: the header with the switch on top, the settings in hairline-separated sections below, and
  * the save bar as the card's last row; icons are finer, the time zone search carries a magnifier and "Generating…"
  * shimmers instead of showing a spinner.
  *
@@ -68,15 +67,13 @@ const DOMAIN = /^(?!-)[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/i;
 const tidy = (v: string) => v.trim().replace(/^https?:\/\//i, "").replace(/\/+$/, "");
 let uidCount = 0;
 
-const icon = (d: string, look: Look, size = 16) =>
-  html`<svg class="ui-is__glyph" viewBox="0 0 16 16" width=${size} height=${size} fill="none" stroke="currentColor" stroke-width=${look === "clean" ? "1.2" : "1.4"} stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${svg`<path d=${d}></path>`}</svg>`;
+const icon = (d: string, size = 16) =>
+  html`<svg class="ui-is__glyph" viewBox="0 0 16 16" width=${size} height=${size} fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${svg`<path d=${d}></path>`}</svg>`;
 const keyIcon = () =>
   html`<svg class="ui-is__glyph-solid" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">${svg`<path d="M10.5 1.5a4 4 0 0 0-3.86 5.05L1.8 11.4a1 1 0 0 0-.3.7v1.9a.5.5 0 0 0 .5.5h1.9a.5.5 0 0 0 .5-.5V13h1v-1h1v-1l.95-.95A4 4 0 1 0 10.5 1.5Zm1 4a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path>`}</svg>`;
-/** Standard: a filled clock face · Clean: a line clock */
-const clockIcon = (look: Look) =>
-  look === "clean"
-    ? icon("M8 14.5a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13ZM8 4.5V8l2.5 1.5", look)
-    : html`<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">${svg`<circle cx="8" cy="8" r="6.5" fill="var(--tc-text-muted)"></circle><path d="M8 4.5V8h3" fill="none" stroke="var(--tc-surface-raised)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>`}</svg>`;
+/** A line clock */
+const clockIcon = () =>
+  icon("M8 14.5a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13ZM8 4.5V8l2.5 1.5");
 
 /**
  * The settings card of one connected service: a switch, an API key, the site address and a time zone, with a save bar.
@@ -350,8 +347,7 @@ export class TcIntegrationSettings extends TcElement {
     } else if (e.key === "Tab") this.zoneOpen = false;
   }
 
-  private renderZones(look: Look, labelledBy: string) {
-    const clean = look === "clean";
+  private renderZones(labelledBy: string) {
     const value = this.draft.timeZone;
     const id = this.uid;
     const list = this.zoneList();
@@ -378,12 +374,12 @@ export class TcIntegrationSettings extends TcElement {
           }
         }}
       >
-        <span class="ui-is__zone-value">${value}</span>${clockIcon(look)}
+        <span class="ui-is__zone-value">${value}</span>${clockIcon()}
       </button>
       ${this.zoneOpen
         ? html`<div class="ui-is__menu">
             <div class="ui-is__menu-search">
-              ${clean ? icon("M7 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10ZM13.5 13.5 10.6 10.6", look) : nothing}<input
+              ${icon("M7 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10ZM13.5 13.5 10.6 10.6")}<input
                 role="combobox"
                 aria-expanded="true"
                 aria-controls=${`${id}-list`}
@@ -414,7 +410,7 @@ export class TcIntegrationSettings extends TcElement {
                   @pointermove=${() => (this.zoneActive = i)}
                   @click=${() => this.pickZone(z)}
                 >
-                  ${z}${z === value ? icon("m3.5 8.5 3 3 6-7", look, clean ? 16 : 14) : nothing}
+                  ${z}${z === value ? icon("m3.5 8.5 3 3 6-7", 16) : nothing}
                 </div>`,
               )}
             </div>
@@ -425,35 +421,32 @@ export class TcIntegrationSettings extends TcElement {
 
   /* ---------- Rendering ---------- */
 
-  private renderKey(look: Look) {
-    const clean = look === "clean";
+  private renderKey() {
     const { apiKey } = this.draft;
     const busy = this.keyBusy;
     const revealed = this.revealed;
     const masked = apiKey ? `${apiKey.slice(0, 8)}${"•".repeat(14)}${apiKey.slice(-4)}` : "";
-    const size = clean ? 16 : 15;
+    const size = 16;
     const onGenerate = () => !busy && this.generate();
     return html`<div class="ui-is__section">
-      ${clean ? html`<span class="ui-is__label">API key</span>` : nothing}
+      ${html`<span class="ui-is__label">API key</span>`}
       ${apiKey
         ? html`<div class="ui-is__key" data-new=${ifDefined(revealed ? "true" : undefined)}>
             <code>${revealed ? apiKey : masked}</code>
             <button type="button" class="ui-is__mini" aria-label=${revealed ? "Hide key" : "Show key"} @click=${() => (this.revealed = !this.revealed)}>
-              ${icon(revealed ? "M2 8s2.2-4.5 6-4.5S14 8 14 8s-2.2 4.5-6 4.5S2 8 2 8ZM2.5 2.5l11 11" : "M2 8s2.2-4.5 6-4.5S14 8 14 8s-2.2 4.5-6 4.5S2 8 2 8ZM8 9.8a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6Z", look, size)}
+              ${icon(revealed ? "M2 8s2.2-4.5 6-4.5S14 8 14 8s-2.2 4.5-6 4.5S2 8 2 8ZM2.5 2.5l11 11" : "M2 8s2.2-4.5 6-4.5S14 8 14 8s-2.2 4.5-6 4.5S2 8 2 8ZM8 9.8a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6Z", size)}
             </button>
             <button type="button" class="ui-is__mini" aria-label="Copy key" @click=${this.copy}>
-              ${icon(this.copied ? "m3.5 8.5 3 3 6-7" : "M5.5 5.5V3.5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2M3.5 5.5h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1Z", look, size)}
+              ${icon(this.copied ? "m3.5 8.5 3 3 6-7" : "M5.5 5.5V3.5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2M3.5 5.5h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1Z", size)}
             </button>
             <button type="button" class="ui-is__regen" data-focus-key="key" @click=${onGenerate} .ariaDisabled=${busy ? "true" : null}>
               ${busy ? html`<span class="ui-is__spinner" aria-hidden="true"></span><span class="ui-is__sr">Regenerating…</span>` : "Regenerate"}
             </button>
           </div>`
         : html`<button type="button" class="ui-is__generate" data-focus-key="key" @click=${onGenerate} .ariaDisabled=${busy ? "true" : null}>
-            ${clean
-              ? html`${busy
+            ${html`${busy
                   ? html`<span class="ui-is__shimmer">Generating…<span class="ui-is__shine" aria-hidden="true"><span>Generating…</span></span></span>`
-                  : html`<span>Generate a new API key</span>`}${keyIcon()}`
-              : html`<span>${busy ? "Generating…" : "Generate a new API key"}</span>${busy ? html`<span class="ui-is__spinner" aria-hidden="true"></span>` : keyIcon()}`}
+                  : html`<span>Generate a new API key</span>`}${keyIcon()}`}
           </button>`}
       ${this.keyError ? html`<p class="ui-is__note" data-error="" role="alert">${this.keyError}</p>` : nothing}
       ${apiKey && revealed && !this.keyError ? html`<p class="ui-is__note">${this.copied ? "Copied to the clipboard." : "Copy it now – it is shown in full only once."}</p>` : nothing}
@@ -461,8 +454,6 @@ export class TcIntegrationSettings extends TcElement {
   }
 
   protected override render() {
-    const look = this.resolvedLook;
-    const clean = look === "clean";
     const values = this.draft;
     const saved = this.saved;
     const url = tidy(values.siteUrl);
@@ -473,7 +464,7 @@ export class TcIntegrationSettings extends TcElement {
     const hintId = `${this.uid}-hint`;
 
     const sections = html`
-      ${this.renderKey(look)}
+      ${this.renderKey()}
       <div class="ui-is__section">
         <label class="ui-is__label" for=${urlId}>Site address</label>
         <div class="ui-is__field" data-invalid=${ifDefined(urlError ? "true" : undefined)}>
@@ -499,7 +490,7 @@ export class TcIntegrationSettings extends TcElement {
             aria-invalid=${urlError ? "true" : "false"}
             aria-describedby=${hintId}
           />
-          ${url && urlValid ? html`<span class="ui-is__ok" aria-hidden="true">${icon("m3.5 8.5 3 3 6-7", look, clean ? 16 : 14)}</span>` : nothing}
+          ${url && urlValid ? html`<span class="ui-is__ok" aria-hidden="true">${icon("m3.5 8.5 3 3 6-7", 16)}</span>` : nothing}
         </div>
         <p class="ui-is__hint" id=${hintId} data-error=${ifDefined(urlError ? "true" : undefined)} aria-live="polite">
           ${urlError ? "That doesn't look like a domain – try something like yourstore.com" : this.siteHint}
@@ -507,17 +498,15 @@ export class TcIntegrationSettings extends TcElement {
       </div>
       <div class="ui-is__section">
         <span class="ui-is__label" id=${`${urlId}-tz`}>Time zone</span>
-        ${this.renderZones(look, `${urlId}-tz`)}
+        ${this.renderZones(`${urlId}-tz`)}
       </div>
     `;
 
     const saveBar = html`<div class="ui-is__save" data-open=${ifDefined(dirty ? "true" : undefined)} .inert=${!dirty}>
       <div class="ui-is__save-inner">
         ${this.saveError
-          ? html`<span class=${clean ? "ui-is__save-text" : "ui-is__save-error"} data-error=${ifDefined(clean ? "" : undefined)} role="alert">${this.saveError}</span>`
-          : clean
-            ? html`<span class="ui-is__save-text">Unsaved changes</span>`
-            : html`<span>Unsaved changes</span>`}
+          ? html`<span class="ui-is__save-text" data-error=${ifDefined("")} role="alert">${this.saveError}</span>`
+          : html`<span class="ui-is__save-text">Unsaved changes</span>`}
         <div class="ui-is__save-actions">
           <button type="button" class="ui-is__btn" @click=${this.discard}>Discard</button>
           <button type="button" class="ui-is__btn ui-is__btn--primary" @click=${this.saveChanges} ?disabled=${!urlValid || this.saving}>${this.saving ? "Saving…" : "Save"}</button>
@@ -525,7 +514,7 @@ export class TcIntegrationSettings extends TcElement {
       </div>
     </div>`;
 
-    // The header (.tc-head): on the tray above the card in Standard, the card's first row in Clean
+    // The header (.tc-head): the card's first row
     return html`
       ${cardHead({
         icon: this.logo
@@ -553,30 +542,15 @@ export class TcIntegrationSettings extends TcElement {
           </button>`,
       })}
       <div class="ui-is__fold" data-open=${ifDefined(values.enabled ? "true" : undefined)} .inert=${!values.enabled}>
-        <div class="ui-is__fold-inner">${clean ? sections : html`<div class="ui-is__card">${sections}</div>`}${saveBar}</div>
+        <div class="ui-is__fold-inner">${sections}${saveBar}</div>
       </div>
       <span class="ui-is__sr" role="status">${this.announce}</span>
     `;
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="is"] {
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  max-width: 560px;
-  /* The tray pattern: the header lives on the tray, the settings in the card on top of it */
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-primary);
-  -webkit-font-smoothing: antialiased;
-}
 /* Colors and motion as variables – override them on [data-ui="is"] */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="is"] {
+[data-ui="is"] {
   /* Strokes are shadows: a 0.5px hairline plus a soft lift */
   box-sizing: border-box;
   container-type: inline-size;
@@ -594,10 +568,9 @@ export class TcIntegrationSettings extends TcElement {
   -webkit-font-smoothing: antialiased;
 }
 [data-ui="is"] *, [data-ui="is"] *::before, [data-ui="is"] *::after { box-sizing: border-box; }
-:where([data-look="standard"], [data-look="standard"] *):where([data-ui="is"]) button { margin: 0; font: inherit; color: inherit; cursor: pointer; }
 [data-ui="is"] button:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
-:where([data-look="clean"], [data-look="clean"] *):where([data-ui="is"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
-:where([data-look="clean"], [data-look="clean"] *):where([data-ui="is"]) svg { display: block; flex: none; }
+:where([data-ui="is"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+:where([data-ui="is"]) svg { display: block; flex: none; }
 /* Count: the pill pattern, in the header's aside */
 .ui-is__count {
   display: inline-flex;
@@ -641,44 +614,17 @@ export class TcIntegrationSettings extends TcElement {
 .ui-is__switch[aria-checked="true"] span { transform: translateX(calc(var(--tc-switch-w) - var(--tc-switch-h))); }
 /* A hit area of at least 24 × 24 around the small switch */
 .ui-is__switch::after { content: ""; position: absolute; inset: -8px -6px; }
-/* Switching off folds the settings away */
-:where([data-look="standard"], [data-look="standard"] *).ui-is__fold { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--tc-duration-slower) var(--tc-ease-move), opacity var(--tc-duration-moderate) var(--tc-ease-standard); opacity: 0; }
 /* A small switch: 28×16, white knob with the card shadow */
 /* Switching off folds the settings away – only this part animates, the header stays */
-:where([data-look="clean"], [data-look="clean"] *).ui-is__fold { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows var(--tc-duration-slower) var(--tc-ease-move), opacity var(--tc-duration-moderate) var(--tc-ease-standard); }
+.ui-is__fold { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows var(--tc-duration-slower) var(--tc-ease-move), opacity var(--tc-duration-moderate) var(--tc-ease-standard); }
 .ui-is__fold[data-open] { grid-template-rows: 1fr; opacity: 1; }
-:where([data-look="standard"], [data-look="standard"] *).ui-is__fold-inner { min-height: 0; overflow: hidden; }
-:where([data-look="clean"], [data-look="clean"] *).ui-is__fold-inner { min-width: 0; min-height: 0; overflow: hidden; }
+.ui-is__fold-inner { min-width: 0; min-height: 0; overflow: hidden; }
 .ui-is__fold[data-open] .ui-is__fold-inner { overflow: visible; }
-:where([data-look="standard"], [data-look="standard"] *).ui-is__card {
-  border-radius: var(--tc-card-radius);
-  background: var(--tc-surface-on-tray);
-  box-shadow: var(--tc-card-shadow);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-is__section { padding: var(--tc-space-4) var(--tc-space-4-5) var(--tc-space-4-5); }
-:where([data-look="standard"], [data-look="standard"] *).ui-is__section + .ui-is__section { border-top: var(--tc-hairline) solid var(--tc-divider); }
-:where([data-look="standard"], [data-look="standard"] *).ui-is__label { display: block; margin-bottom: var(--tc-space-2); font-size: var(--tc-font-size-lg); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-normal); }
-:where([data-look="standard"], [data-look="standard"] *).ui-is__generate {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  height: var(--tc-field-h);
-  padding: 0 var(--tc-field-px);
-  border: 0;
-  border-radius: var(--tc-field-radius);
-  background: var(--tc-fill-default);
-  font-size: var(--tc-font-size-lg) !important;
-  color: var(--tc-text-muted) !important;
-  text-align: left;
-  transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-is__generate:hover:not([aria-disabled="true"]) { background: var(--tc-fill-strong); color: var(--tc-text-primary) !important; }
 /* Sections sit right in the card, split by hairlines */
-:where([data-look="clean"], [data-look="clean"] *).ui-is__section { padding: var(--tc-space-3-5) var(--tc-space-4) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); }
-:where([data-look="clean"], [data-look="clean"] *).ui-is__label { display: block; margin: 0 0 var(--tc-space-1-5); font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-normal); font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); }
+.ui-is__section { padding: var(--tc-space-3-5) var(--tc-space-4) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-is__label { display: block; margin: 0 0 var(--tc-space-1-5); font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-normal); font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); }
 /* No key yet: a quiet full-width slot */
-:where([data-look="clean"], [data-look="clean"] *).ui-is__generate {
+.ui-is__generate {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -693,45 +639,10 @@ export class TcIntegrationSettings extends TcElement {
   text-align: left;
   transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-is__generate svg { color: var(--tc-icon-muted); transition: color var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="clean"], [data-look="clean"] *).ui-is__generate:hover:not([aria-disabled="true"]) { background: var(--tc-fill-default) !important; color: var(--tc-text-primary) !important; }
-:where([data-look="clean"], [data-look="clean"] *).ui-is__generate:hover:not([aria-disabled="true"]) svg { color: var(--tc-text-primary); }
+.ui-is__generate svg { color: var(--tc-icon-muted); transition: color var(--tc-duration-fast) var(--tc-ease-standard); }
+.ui-is__generate:hover:not([aria-disabled="true"]) { background: var(--tc-fill-default) !important; color: var(--tc-text-primary) !important; }
+.ui-is__generate:hover:not([aria-disabled="true"]) svg { color: var(--tc-text-primary); }
 .ui-is__generate[aria-disabled="true"] { cursor: progress; }
-:where([data-look="standard"], [data-look="standard"] *).ui-is__key {
-  display: flex;
-  align-items: center;
-  gap: var(--tc-space-1);
-  height: var(--tc-field-h);
-  padding: 0 6px 0 var(--tc-field-px);
-  border-radius: var(--tc-field-radius);
-  background: var(--tc-fill-default);
-  animation: ui-is-in var(--tc-duration-slow) var(--tc-ease-move);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-is__key[data-new] { background: var(--tc-status-success-bg); box-shadow: inset 0 0 0 1px var(--tc-status-success-border); }
-:where([data-look="standard"], [data-look="standard"] *).ui-is__key code {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  font-family: var(--tc-font-mono);
-  font-size: var(--tc-font-size-sm);
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  color: var(--tc-text-secondary);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-is__mini {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 30px;
-  height: 30px;
-  padding: 0;
-  border: 0;
-  border-radius: var(--tc-radius-md);
-  background: transparent;
-  color: var(--tc-text-muted) !important;
-  transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-is__mini:hover { background: var(--tc-fill-hover); color: var(--tc-text-primary) !important; }
 /* Regenerate: looks exactly like a small Button secondary */
 .ui-is__regen {
   display: inline-flex;
@@ -753,11 +664,8 @@ export class TcIntegrationSettings extends TcElement {
 }
 .ui-is__regen:hover:not([aria-disabled="true"]) { box-shadow: var(--tc-action-secondary-shadow-hover); }
 .ui-is__regen[aria-disabled="true"] { cursor: progress; }
-:where([data-look="standard"], [data-look="standard"] *).ui-is__note { margin: var(--tc-space-2) 0 0; font-size: var(--tc-font-size-sm); color: var(--tc-status-success-fg); }
-:where([data-look="standard"], [data-look="standard"] *).ui-is__note[data-error] { color: var(--tc-status-danger-fg); }
-:where([data-look="standard"], [data-look="standard"] *).ui-is__save-error { color: var(--tc-status-danger-fg); }
 /* The key: a field-like row with ghost buttons; a fresh key gets a light green fill */
-:where([data-look="clean"], [data-look="clean"] *).ui-is__key {
+.ui-is__key {
   display: flex;
   align-items: center;
   gap: var(--tc-space-0-5);
@@ -769,8 +677,8 @@ export class TcIntegrationSettings extends TcElement {
   transition: background-color var(--tc-duration-moderate) var(--tc-ease-standard);
   animation: ui-is-in var(--tc-duration-slow) var(--tc-ease-move);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-is__key[data-new] { background: var(--tc-status-success-bg); box-shadow: none; }
-:where([data-look="clean"], [data-look="clean"] *).ui-is__key code {
+.ui-is__key[data-new] { background: var(--tc-status-success-bg); box-shadow: none; }
+.ui-is__key code {
   flex: 1;
   min-width: 0;
   overflow: hidden;
@@ -781,7 +689,7 @@ export class TcIntegrationSettings extends TcElement {
   text-overflow: ellipsis;
   color: var(--tc-text-primary);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-is__mini {
+.ui-is__mini {
   display: grid;
   place-items: center;
   flex: none;
@@ -791,11 +699,11 @@ export class TcIntegrationSettings extends TcElement {
   color: var(--tc-icon-muted) !important;
   transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-is__mini:hover { background: var(--tc-fill-subtle) !important; color: var(--tc-text-primary) !important; }
-:where([data-look="clean"], [data-look="clean"] *).ui-is__key[data-new] .ui-is__mini:hover { background: var(--tc-fill-default) !important; }
-:where([data-look="clean"], [data-look="clean"] *).ui-is__note { margin: var(--tc-space-1-5) 0 0; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-status-success-fg); animation: ui-is-in var(--tc-duration-moderate) var(--tc-ease-move); }
-:where([data-look="clean"], [data-look="clean"] *).ui-is__note[data-error] { color: var(--tc-status-danger-fg); }
-:where([data-look="clean"], [data-look="clean"] *).ui-is__save-text[data-error] { color: var(--tc-status-danger-fg); }
+.ui-is__mini:hover { background: var(--tc-fill-subtle) !important; color: var(--tc-text-primary) !important; }
+.ui-is__key[data-new] .ui-is__mini:hover { background: var(--tc-fill-default) !important; }
+.ui-is__note { margin: var(--tc-space-1-5) 0 0; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-status-success-fg); animation: ui-is-in var(--tc-duration-moderate) var(--tc-ease-move); }
+.ui-is__note[data-error] { color: var(--tc-status-danger-fg); }
+.ui-is__save-text[data-error] { color: var(--tc-status-danger-fg); }
 .ui-is__spinner {
   width: 14px;
   height: 14px;
@@ -825,19 +733,9 @@ export class TcIntegrationSettings extends TcElement {
 .ui-is__field.ui-is__zone-btn:focus-visible { outline: none; }
 .ui-is__field[data-invalid] { box-shadow: var(--tc-field-shadow-invalid); }
 .ui-is__field[data-invalid]:focus-within { box-shadow: var(--tc-field-shadow-invalid), 0 0 0 var(--tc-focus-halo-width) color-mix(in srgb, var(--tc-status-danger-solid) 24%, transparent); }
-:where([data-look="standard"], [data-look="standard"] *).ui-is__prefix { color: var(--tc-text-muted); }
-:where([data-look="standard"], [data-look="standard"] *).ui-is__field input {
-  flex: 1;
-  min-width: 0;
-  height: 100%;
-  border: 0;
-  background: transparent;
-  font: inherit;
-  color: var(--tc-text-primary);
-}
 /* Fields: white with the hairline shadow; invalid gets a light red fill */
-:where([data-look="clean"], [data-look="clean"] *).ui-is__prefix { flex: none; color: var(--tc-text-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-is__field input {
+.ui-is__prefix { flex: none; color: var(--tc-text-muted); }
+.ui-is__field input {
   flex: 1;
   min-width: 0;
   height: 100%;
@@ -853,12 +751,9 @@ export class TcIntegrationSettings extends TcElement {
 /* The wrapper shows the focus ring (field pattern) */
 .ui-is__field input:focus,
 .ui-is__menu-search input:focus { outline: none; }
-:where([data-look="standard"], [data-look="standard"] *).ui-is__ok { display: grid; color: var(--tc-status-success-fg); animation: ui-is-in var(--tc-duration-moderate) var(--tc-ease-move); }
-:where([data-look="standard"], [data-look="standard"] *).ui-is__hint { margin: var(--tc-space-2) 0 0; font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-snug); color: var(--tc-text-muted); }
-:where([data-look="standard"], [data-look="standard"] *).ui-is__hint[data-error] { color: var(--tc-status-danger-fg); }
-:where([data-look="clean"], [data-look="clean"] *).ui-is__ok { display: grid; flex: none; color: var(--tc-status-success-fg); animation: ui-is-in var(--tc-duration-moderate) var(--tc-ease-move); }
-:where([data-look="clean"], [data-look="clean"] *).ui-is__hint { margin: var(--tc-space-1-5) 0 0; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-is__hint[data-error] { color: var(--tc-status-danger-fg); }
+.ui-is__ok { display: grid; flex: none; color: var(--tc-status-success-fg); animation: ui-is-in var(--tc-duration-moderate) var(--tc-ease-move); }
+.ui-is__hint { margin: var(--tc-space-1-5) 0 0; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); }
+.ui-is__hint[data-error] { color: var(--tc-status-danger-fg); }
 .ui-is__zone { position: relative; }
 .ui-is__zone-btn { justify-content: space-between; gap: var(--tc-space-2); text-align: left; }
 /* Zone menu: the menu pattern */
@@ -919,29 +814,13 @@ export class TcIntegrationSettings extends TcElement {
 .ui-is__option[data-active] { background: var(--tc-menu-item-hover); }
 .ui-is__menu:has(.ui-is__menu-search:focus-within) .ui-is__option[data-active] { box-shadow: inset 0 0 0 var(--tc-focus-ring-width) var(--tc-focus-ring); }
 .ui-is__option[aria-selected="true"] { color: var(--tc-menu-item-selected-fg); }
-:where([data-look="standard"], [data-look="standard"] *).ui-is__menu-empty { margin: 0; padding: var(--tc-space-3) var(--tc-space-2-5); font-size: var(--tc-font-size-md); color: var(--tc-text-muted); }
-/* Save bar in the gray extension, slides open when something changed */
-:where([data-look="standard"], [data-look="standard"] *).ui-is__save { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--tc-duration-slow) var(--tc-ease-move); }
 .ui-is__zone-value { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-:where([data-look="clean"], [data-look="clean"] *).ui-is__zone-btn svg { color: var(--tc-icon-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-is__option svg { animation: ui-is-pop var(--tc-duration-moderate) var(--tc-ease-move); }
-:where([data-look="clean"], [data-look="clean"] *).ui-is__menu-empty { margin: 0; padding: var(--tc-space-2-5) var(--tc-space-2); text-align: center; color: var(--tc-text-muted); }
+.ui-is__zone-btn svg { color: var(--tc-icon-muted); }
+.ui-is__option svg { animation: ui-is-pop var(--tc-duration-moderate) var(--tc-ease-move); }
+.ui-is__menu-empty { margin: 0; padding: var(--tc-space-2-5) var(--tc-space-2); text-align: center; color: var(--tc-text-muted); }
 /* Save bar: the card's last row under a hairline, slides open when something changed */
-:where([data-look="clean"], [data-look="clean"] *).ui-is__save { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 0fr; transition: grid-template-rows var(--tc-duration-slow) var(--tc-ease-move); }
+.ui-is__save { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 0fr; transition: grid-template-rows var(--tc-duration-slow) var(--tc-ease-move); }
 .ui-is__save[data-open] { grid-template-rows: 1fr; }
-:where([data-look="standard"], [data-look="standard"] *).ui-is__save-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--tc-space-3);
-  min-height: 0;
-  overflow: hidden;
-  padding: 0 var(--tc-space-2) 0 var(--tc-space-4-5);
-  font-size: var(--tc-font-size-md);
-  color: var(--tc-text-secondary);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-is__save[data-open] .ui-is__save-inner { padding-top: var(--tc-space-2); padding-bottom: var(--tc-space-2); }
-:where([data-look="standard"], [data-look="standard"] *).ui-is__save-actions { display: flex; gap: var(--tc-space-1-5); }
 /* Discard and Save look exactly like Button secondary / primary */
 .ui-is__btn {
   display: inline-flex;
@@ -965,7 +844,7 @@ export class TcIntegrationSettings extends TcElement {
 .ui-is__btn--primary:hover:not(:disabled) { background: var(--tc-action-primary-bg-hover) !important; box-shadow: var(--tc-action-primary-shadow); }
 .ui-is__btn--primary:active:not(:disabled) { background: var(--tc-action-primary-bg-active) !important; }
 .ui-is__btn--primary:disabled { opacity: 0.4; cursor: default; }
-:where([data-look="clean"], [data-look="clean"] *).ui-is__save-inner {
+.ui-is__save-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -976,13 +855,13 @@ export class TcIntegrationSettings extends TcElement {
   border-top: var(--tc-hairline) solid var(--tc-divider);
   color: var(--tc-text-secondary);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-is__save[data-open] .ui-is__save-inner { padding-top: var(--tc-space-2-5); padding-bottom: var(--tc-space-2-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-is__save-text { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-:where([data-look="clean"], [data-look="clean"] *).ui-is__save-actions { display: flex; flex: none; gap: var(--tc-space-1-5); }
+.ui-is__save[data-open] .ui-is__save-inner { padding-top: var(--tc-space-2-5); padding-bottom: var(--tc-space-2-5); }
+.ui-is__save-text { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ui-is__save-actions { display: flex; flex: none; gap: var(--tc-space-1-5); }
 /* Shimmer over the working label: a window and the full-colour copy inside it move in opposite directions, so the
    copy stays on the label – transform only, three passes and done */
-:where([data-look="clean"], [data-look="clean"] *).ui-is__shimmer { position: relative; display: inline-block; }
-:where([data-look="clean"], [data-look="clean"] *).ui-is__shine {
+.ui-is__shimmer { position: relative; display: inline-block; }
+.ui-is__shine {
   position: absolute;
   inset: 0 auto 0 0;
   width: 40%;
@@ -990,46 +869,36 @@ export class TcIntegrationSettings extends TcElement {
   pointer-events: none;
   animation: ui-is-window var(--tc-duration-shimmer) linear 3 both;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-is__shine > span { display: block; white-space: nowrap; color: var(--tc-text-primary); animation: ui-is-window-copy var(--tc-duration-shimmer) linear 3 both; }
+.ui-is__shine > span { display: block; white-space: nowrap; color: var(--tc-text-primary); animation: ui-is-window-copy var(--tc-duration-shimmer) linear 3 both; }
 @keyframes ui-is-in { from { opacity: 0; transform: translateY(2px); } }
 @keyframes ui-is-drop { from { opacity: 0; transform: translateY(-4px) scale(0.98); } }
 @keyframes ui-is-pop { from { opacity: 0; transform: scale(0.5); } }
 @keyframes ui-is-spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) {
-:where([data-look="standard"], [data-look="standard"] *).ui-is__fold,
-:where([data-look="standard"], [data-look="standard"] *).ui-is__save,
-:where([data-look="standard"], [data-look="standard"] *).ui-is__switch,
-:where([data-look="standard"], [data-look="standard"] *).ui-is__switch span,
-:where([data-look="standard"], [data-look="standard"] *).ui-is__generate { transition: none; }
-:where([data-look="standard"], [data-look="standard"] *).ui-is__key,
-:where([data-look="standard"], [data-look="standard"] *).ui-is__menu,
-:where([data-look="standard"], [data-look="standard"] *).ui-is__ok { animation: none; }
-}
 @keyframes ui-is-window { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
 @keyframes ui-is-window-copy { from { transform: translateX(40%); } to { transform: translateX(-100%); } }
 /* Narrow (phones): tighter padding, the key row keeps its buttons */
 @container (max-width: 400px) {
-:where([data-look="clean"], [data-look="clean"] *).ui-is__section { padding: var(--tc-space-3) var(--tc-space-3) var(--tc-space-3-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-is__regen { min-width: 0; }
-:where([data-look="clean"], [data-look="clean"] *).ui-is__save-inner { padding: 0 var(--tc-space-2-5) 0 var(--tc-space-3); }
+.ui-is__section { padding: var(--tc-space-3) var(--tc-space-3) var(--tc-space-3-5); }
+.ui-is__regen { min-width: 0; }
+.ui-is__save-inner { padding: 0 var(--tc-space-2-5) 0 var(--tc-space-3); }
 }
 /* Touch screens: bigger targets; 16px text in fields so iOS doesn't zoom in */
 @media (hover: none) and (pointer: coarse) {
-:where([data-look="clean"], [data-look="clean"] *).ui-is__field,
-:where([data-look="clean"], [data-look="clean"] *).ui-is__generate { height: 40px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-is__field input,
-:where([data-look="clean"], [data-look="clean"] *).ui-is__menu-search input { font-size: var(--tc-font-size-xl); }
-:where([data-look="clean"], [data-look="clean"] *).ui-is__key { height: 44px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-is__mini { width: 36px; height: 36px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-is__regen,
-:where([data-look="clean"], [data-look="clean"] *).ui-is__btn { height: 36px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-is__menu-search { height: 40px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-is__option { min-height: 44px; }
+.ui-is__field,
+.ui-is__generate { height: 40px; }
+.ui-is__field input,
+.ui-is__menu-search input { font-size: var(--tc-font-size-xl); }
+.ui-is__key { height: 44px; }
+.ui-is__mini { width: 36px; height: 36px; }
+.ui-is__regen,
+.ui-is__btn { height: 36px; }
+.ui-is__menu-search { height: 40px; }
+.ui-is__option { min-height: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="is"] *,
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="is"] *::before,
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="is"] *::after { animation: none !important; transition: none !important; }
+[data-ui="is"] *,
+[data-ui="is"] *::before,
+[data-ui="is"] *::after { animation: none !important; transition: none !important; }
 }
 /* Announcements for screen readers only */
 .ui-is__sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

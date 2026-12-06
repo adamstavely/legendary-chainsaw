@@ -32,11 +32,10 @@ fans it out into a list, and people can swipe a toast away or press Esc. Timers 
 4. **Action** `.ui-ts__action` – one button, such as Undo
 5. **Close** `.ui-ts__close` – the × that shows on hover and focus (always on touch screens)
 
-## Looks
+## Appearance
 
-Standard draws 18 px status icons, a muted description and a smaller action button. Clean uses 16 px icons, an info
-icon in the accent colour, a darker description and a full-height action button. Both stack, fan out, swipe and
-time out the same way.
+Toasts use 16 px icons, an info icon in the accent colour, a dark description and a full-height action button. They
+stack, fan out, swipe and time out.
 
 ## Keyboard
 

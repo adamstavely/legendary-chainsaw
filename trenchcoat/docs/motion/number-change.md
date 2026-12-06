@@ -9,7 +9,7 @@
 A number that briefly highlights when it changes, tinted by direction with an arrow and a word for screen readers, and never on first render
 
 - **Element:** `<tc-number-change>`
-- **Size:** 5.1 KB gzip · 13.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 4.7 KB gzip · 12.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -46,9 +46,9 @@ A number that briefly highlights when it changes, tinted by direction, with an a
 1. **Number** `.ui-nch-value` – the formatted number
 2. **Arrow** `.ui-nch-arrow` – which way it moved, while highlighted
 
-## Looks
+## Appearance
 
-No look of its own. A page can set `--tc-number-change-up` and `--tc-number-change-down`.
+A page can set `--tc-number-change-up` and `--tc-number-change-down`.
 
 ## Usage
 
@@ -145,10 +145,10 @@ export class NumberChangeExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-number-change-up` | `var(--tc-status-success-bg)` | both |
-| `--tc-number-change-down` | `var(--tc-status-danger-bg)` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-number-change-up` | `var(--tc-status-success-bg)` |
+| `--tc-number-change-down` | `var(--tc-status-danger-bg)` |
 
 #### Design tokens it reads (8)
 
@@ -217,7 +217,7 @@ The number is plain text. While highlighted, a hidden word says up or down, and 
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

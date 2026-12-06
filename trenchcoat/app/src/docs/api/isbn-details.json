@@ -52,14 +52,6 @@
      "default": null,
      "description": "The valid ISBNs in `text`, in order",
      "readonly": true
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -106,7 +98,6 @@
    "ui": "isbn",
    "cssProperties": [],
    "tokens": [
-    "--tc-accent-highlight",
     "--tc-accent-subtle",
     "--tc-accent-text",
     "--tc-action-ghost-bg-hover",
@@ -141,7 +132,6 @@
     "--tc-line-height-snug",
     "--tc-radius-2xs",
     "--tc-radius-xs",
-    "--tc-shadow-raised",
     "--tc-space-0-5",
     "--tc-space-1",
     "--tc-space-1-5",
@@ -521,7 +511,7 @@
   "windowed": false
  },
  "size": {
-  "min": 41670,
-  "gzip": 14010
+  "min": 39584,
+  "gzip": 13582
  }
 }

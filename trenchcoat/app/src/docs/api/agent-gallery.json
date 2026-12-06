@@ -44,14 +44,6 @@
      "default": null,
      "description": "The open agent's index",
      "readonly": true
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -68,171 +60,99 @@
    "cssProperties": [
     {
      "name": "--tc-ag-space-36px",
-     "value": "36px",
-     "looks": [
-      "both"
-     ]
+     "value": "36px"
     },
     {
      "name": "--tc-ag-space-22px",
-     "value": "22px",
-     "looks": [
-      "both"
-     ]
+     "value": "22px"
     },
     {
      "name": "--tc-ag-space-7px",
-     "value": "7px",
-     "looks": [
-      "both"
-     ]
+     "value": "7px"
     },
     {
      "name": "--tc-ag-space-5px",
-     "value": "5px",
-     "looks": [
-      "both"
-     ]
+     "value": "5px"
     },
     {
      "name": "--tc-ag-space-560px",
-     "value": "560px",
-     "looks": [
-      "both"
-     ]
+     "value": "560px"
     },
     {
      "name": "--tc-ag-space-400px",
-     "value": "400px",
-     "looks": [
-      "both"
-     ]
+     "value": "400px"
     },
     {
      "name": "--tc-ag-space-1px",
-     "value": "1px",
-     "looks": [
-      "both"
-     ]
+     "value": "1px"
     },
     {
      "name": "--tc-ag-space-3px",
-     "value": "3px",
-     "looks": [
-      "both"
-     ]
+     "value": "3px"
     },
     {
      "name": "--tc-ag-space-9px",
-     "value": "9px",
-     "looks": [
-      "both"
-     ]
+     "value": "9px"
     },
     {
      "name": "--tc-ag-space-26px",
-     "value": "26px",
-     "looks": [
-      "both"
-     ]
+     "value": "26px"
     },
     {
      "name": "--tc-ag-fs-7_5px",
-     "value": "7.5px",
-     "looks": [
-      "both"
-     ]
+     "value": "7.5px"
     },
     {
      "name": "--tc-ag-fs-9px",
-     "value": "9px",
-     "looks": [
-      "both"
-     ]
+     "value": "9px"
     },
     {
      "name": "--tc-ag-fs-10_5px",
-     "value": "10.5px",
-     "looks": [
-      "both"
-     ]
+     "value": "10.5px"
     },
     {
      "name": "--tc-ag-fs-8_5px",
-     "value": "8.5px",
-     "looks": [
-      "both"
-     ]
+     "value": "8.5px"
     },
     {
      "name": "--tc-ag-track--0_025em",
-     "value": "-0.025em",
-     "looks": [
-      "both"
-     ]
+     "value": "-0.025em"
     },
     {
      "name": "--tc-agent-gallery-base-top",
-     "value": "light-dark(#f4f4f6, #232326)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#f4f4f6, #232326)"
     },
     {
      "name": "--tc-agent-gallery-base-bottom",
-     "value": "light-dark(#e9e9ee, #1a1a1c)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#e9e9ee, #1a1a1c)"
     },
     {
      "name": "--tc-agent-gallery-shine",
-     "value": "light-dark(rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.08))",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.08))"
     },
     {
      "name": "--tc-agent-gallery-screen-shadow",
-     "value": "0 0 0 1px light-dark(#ececec, #2a2a2e), 0 20px 50px -20px light-dark(rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.5))",
-     "looks": [
-      "both"
-     ]
+     "value": "0 0 0 1px light-dark(#ececec, #2a2a2e), 0 20px 50px -20px light-dark(rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.5))"
     },
     {
      "name": "--tc-agent-gallery-move",
-     "value": "620ms",
-     "looks": [
-      "both"
-     ]
+     "value": "620ms"
     },
     {
      "name": "--tc-agent-gallery-height",
-     "value": "400px",
-     "looks": [
-      "both"
-     ]
+     "value": "400px"
     },
     {
      "name": "--tc-agent-gallery-side",
-     "value": "56px",
-     "looks": [
-      "both"
-     ]
+     "value": "56px"
     },
     {
      "name": "--tc-agent-gallery-gap",
-     "value": "10px",
-     "looks": [
-      "both"
-     ]
+     "value": "10px"
     },
     {
      "name": "--tc-agent-gallery-open",
-     "value": "calc(100cqw - 2 * (var(--tc-agent-gallery-side) + var(--tc-agent-gallery-gap)) - 24px)",
-     "looks": [
-      "both"
-     ]
+     "value": "calc(100cqw - 2 * (var(--tc-agent-gallery-side) + var(--tc-agent-gallery-gap)) - 24px)"
     }
    ],
    "tokens": [
@@ -688,7 +608,7 @@
   "windowed": false
  },
  "size": {
-  "min": 54445,
-  "gzip": 15999
+  "min": 52558,
+  "gzip": 15582
  }
 }

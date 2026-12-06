@@ -28,14 +28,6 @@
      "default": "undefined",
      "description": "Change this while invalid to shake again",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [],
@@ -52,31 +44,19 @@
    "cssProperties": [
     {
      "name": "--tc-error-shake-color",
-     "value": "var(--tc-status-danger-solid)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-status-danger-solid)"
     },
     {
      "name": "--tc-error-shake-text",
-     "value": "var(--tc-status-danger-fg)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-status-danger-fg)"
     },
     {
      "name": "--tc-error-shake-distance",
-     "value": "6px",
-     "looks": [
-      "both"
-     ]
+     "value": "6px"
     },
     {
      "name": "--tc-error-shake-ring",
-     "value": "3px",
-     "looks": [
-      "both"
-     ]
+     "value": "3px"
     }
    ],
    "tokens": [
@@ -303,7 +283,7 @@
   "windowed": false
  },
  "size": {
-  "min": 15051,
-  "gzip": 5396
+  "min": 13676,
+  "gzip": 5000
  }
 }

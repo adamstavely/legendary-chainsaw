@@ -37,11 +37,10 @@ more" card that opens all apps.
 6. **Connect** `.ui-adir__connect` – Connect, Connecting… or Connected; `.ui-adir__error` shows a failed attempt
 7. **Discover more** `.ui-adir__discover` – the last card in Essentials, with View all
 
-## Looks
+## Appearance
 
-One look in both Standard and Clean, as the block it came from: a gray tray with a slim title bar holding a white
-card. Clean's tokens still apply – its radii, shadows and colours. A logo tile takes the app's `tile` colour, or
-stays white with a thin edge.
+A gray tray with a slim title bar holding a white card, with the radii, shadows and colours of the shared tokens. A
+logo tile takes the app's `tile` colour, or stays white with a thin edge.
 
 ## Keyboard
 

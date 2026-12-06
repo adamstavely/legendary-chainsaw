@@ -31,11 +31,11 @@ that explains how the product is built.
 4. **Gear** `.ui-acp-gear` – in the cognitive head; it turns a few times and rests
 5. **Words** `.ui-acp-caption` – optional words under the drawing, from `caption`
 
-## Looks
+## Appearance
 
-One look. Colours follow the page theme through `light-dark()`, with a `.dark` class, `data-theme`, `data-tc-theme` or
-the system setting. It has no background of its own, so it takes on whatever it sits on. Its frame is 4 : 3, taller
-than the 3 : 2 state illustrations, so the words fit.
+Colours follow the page theme through `light-dark()`, with a `.dark` class, `data-theme`, `data-tc-theme` or the
+system setting. It has no background of its own, so it takes on whatever it sits on. Its frame is 4 : 3, taller than
+the 3 : 2 state illustrations, so the words fit.
 
 ## Keyboard
 

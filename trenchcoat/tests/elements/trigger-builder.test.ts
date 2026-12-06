@@ -46,16 +46,14 @@ const EVENT: TriggerValue = { kind: "event", event: "deal.stage", conditions: [{
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const on = (el: Element, name: string, fn: (e: CustomEvent<Record<string, any>>) => void) => el.addEventListener(name, fn as EventListener);
-const mount = (value: TriggerValue = WEEKLY, extra: { look?: "standard" | "clean"; now?: number } = {}) =>
-  fixture<TcTriggerBuilder>(html`<tc-trigger-builder look=${extra.look ?? "standard"} .events=${EVENTS} .scheduleFields=${SCHEDULE_FIELDS} .value=${value} .now=${extra.now ?? NOW}></tc-trigger-builder>`);
+const mount = (value: TriggerValue = WEEKLY, extra: { look?: "clean"; now?: number } = {}) =>
+  fixture<TcTriggerBuilder>(html`<tc-trigger-builder look=${extra.look ?? "clean"} .events=${EVENTS} .scheduleFields=${SCHEDULE_FIELDS} .value=${value} .now=${extra.now ?? NOW}></tc-trigger-builder>`);
 const sentence = (el: Element) => el.querySelector(".ui-tgb__sentence")!.textContent;
 const runs = (el: Element) => [...el.querySelectorAll(".ui-tgb__run")].map((r) => [...r.children].map((c) => c.textContent).join(" | "));
 /** The option of the n-th segmented control with this label */
 const segOption = (el: Element, label: string) =>
   [...el.querySelectorAll<HTMLButtonElement>("tc-segmented-control .ui-seg__opt")].find((b) => {
-    // Standard draws the label twice (regular and an aria-hidden bold copy that keeps the width)
-    const text = b.querySelector(".ui-seg__label")!.textContent!.trim();
-    return text === label || text === label + label;
+    return b.querySelector(".ui-seg__label")!.textContent!.trim() === label;
   })!;
 const change = async (input: HTMLInputElement | HTMLSelectElement, value: string) => {
   input.value = value;
@@ -103,19 +101,17 @@ describe("schedule maths", () => {
 });
 
 describe("tc-trigger-builder", () => {
-  test("the host is the root and a group named by the heading, in either look", async () => {
+  test("the host is the root and a group named by the heading", async () => {
     const el = await mount();
     expect(el.dataset.ui).toBe("tgb");
-    expect(el.dataset.look).toBe("standard");
+    expect(el.dataset.look).toBe("clean");
     expect(el.dataset.kind).toBe("schedule");
     expect(el.getAttribute("role")).toBe("group");
     expect(el.getAttribute("aria-label")).toBe("Trigger");
-    expect(el.querySelector(".ui-tgb__card")).toBeTruthy();
-    el.look = "clean";
+    // One card: no inner card
+    expect(el.querySelector(".ui-tgb__card")).toBeNull();
     el.heading = "Run this automation";
     await settle();
-    expect(el.dataset.look).toBe("clean");
-    expect(el.querySelector(".ui-tgb__card")).toBeNull();
     expect(el.getAttribute("aria-label")).toBe("Run this automation");
     // Inner controls follow the look
     expect(el.querySelector<HTMLElement>("tc-segmented-control")!.dataset.look).toBe("clean");
@@ -373,12 +369,12 @@ describe("tc-trigger-builder", () => {
   });
 
   for (const theme of ["light", "dark"] as const)
-    test(`axe: no violations in either look (${theme}) – a schedule with dates, and an event with conditions`, async () => {
+    test(`axe: no violations (${theme}) – a schedule with dates, and an event with conditions`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme}>
         <tc-trigger-builder .events=${EVENTS} .scheduleFields=${SCHEDULE_FIELDS} .now=${NOW} .value=${{ ...WEEKLY, active: { start: "2026-11-01", end: "2026-12-15" }, conditions: [{ field: "open", operator: "gt", value: "2" }] }}></tc-trigger-builder>
-        <tc-trigger-builder look="clean" heading="Clean" .events=${EVENTS} .now=${NOW} .value=${EVENT}></tc-trigger-builder>
-        <tc-trigger-builder look="clean" heading="Clean schedule" .now=${NOW} .value=${WEEKLY}></tc-trigger-builder>
-        <tc-trigger-builder heading="Standard event" .events=${EVENTS} .now=${NOW} .value=${EVENT}></tc-trigger-builder>
+        <tc-trigger-builder heading="Conditions" .events=${EVENTS} .now=${NOW} .value=${EVENT}></tc-trigger-builder>
+        <tc-trigger-builder heading="Schedule" .now=${NOW} .value=${WEEKLY}></tc-trigger-builder>
+        <tc-trigger-builder heading="Event" .events=${EVENTS} .now=${NOW} .value=${EVENT}></tc-trigger-builder>
       </div>`);
       await settle();
       for (const a of document.getAnimations()) if (a.effect?.getTiming().iterations !== Infinity) a.finish();
@@ -398,7 +394,7 @@ describe("webhook trigger", () => {
   const HOOK: TriggerValue = { kind: "webhook", webhook: { method: "POST", secretHeader: "X-Signature" }, conditions: [], match: "all" };
   const SAMPLE = '{ "invoice": "INV-20418" }';
   const FIELDS: TriggerField[] = [{ id: "amount", label: "Amount", type: "number" }];
-  const mountHook = (value: TriggerValue = HOOK, look: "standard" | "clean" = "standard") =>
+  const mountHook = (value: TriggerValue = HOOK, look: "clean" = "clean") =>
     fixture<TcTriggerBuilder>(html`<tc-trigger-builder look=${look} .events=${EVENTS} webhook-url=${URL_} .webhookSample=${SAMPLE} .webhookFields=${FIELDS} .value=${value} .now=${NOW}></tc-trigger-builder>`);
 
   test("the kind is offered only with an address; existing triggers don't change", async () => {
@@ -510,7 +506,7 @@ describe("webhook trigger", () => {
   });
 
   for (const theme of ["light", "dark"] as const)
-    test(`axe: a webhook trigger in both looks (${theme})`, async () => {
+    test(`axe: a webhook trigger (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme}>
         <tc-trigger-builder webhook-url=${URL_} .webhookSample=${SAMPLE} .webhookLast=${{ at: NOW - 60_000, status: 200, message: "Started run 418" }} .now=${NOW} .value=${HOOK}></tc-trigger-builder>
         <tc-trigger-builder look="clean" heading="Clean webhook" webhook-url=${URL_} .webhookSample=${SAMPLE} .webhookLast=${{ at: NOW - 60_000, status: 500 }} .now=${NOW} .value=${HOOK}></tc-trigger-builder>

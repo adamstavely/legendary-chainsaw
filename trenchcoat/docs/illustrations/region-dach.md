@@ -9,7 +9,7 @@
 DACH map with fading neighbours and a pastel band along the border, switchable to the US, China, India, Brazil or Japan
 
 - **Element:** `<tc-region-dach>`
-- **Size:** 29.5 KB gzip · 80.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 29.0 KB gzip · 79.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -167,18 +167,18 @@ export class RegionDachExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-region-dach-travel` | `14s` | both |
-| `--tc-region-dach-loops` | `2` | both |
-| `--tc-region-dach-chevron` | `light-dark(#737373, #8f8f8f)` | both |
-| `--tc-region-dach-menu-shadow` | `light-dark(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.4))` | both |
-| `--tc-region-dach-menu-shadow-near` | `light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.35))` | both |
-| `--tc-region-dach-drop` | `light-dark(rgba(31, 33, 40, 0.07), rgba(0, 0, 0, 0.45))` | both |
-| `--tc-region-dach-neighbors` | `light-dark(#a6abb3, #5c5c63)` | both |
-| `--tc-region-dach-land` | `light-dark(#f8f8f8, #2c2c30)` | both |
-| `--tc-region-dach-land-edge` | `light-dark(#d6d9de, #4a4a50)` | both |
-| `--tc-region-dach-s` | `1` | not set – this fallback applies |
+| Custom property | Value |
+| --- | --- |
+| `--tc-region-dach-travel` | `14s` |
+| `--tc-region-dach-loops` | `2` |
+| `--tc-region-dach-chevron` | `light-dark(#737373, #8f8f8f)` |
+| `--tc-region-dach-menu-shadow` | `light-dark(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.4))` |
+| `--tc-region-dach-menu-shadow-near` | `light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.35))` |
+| `--tc-region-dach-drop` | `light-dark(rgba(31, 33, 40, 0.07), rgba(0, 0, 0, 0.45))` |
+| `--tc-region-dach-neighbors` | `light-dark(#a6abb3, #5c5c63)` |
+| `--tc-region-dach-land` | `light-dark(#f8f8f8, #2c2c30)` |
+| `--tc-region-dach-land-edge` | `light-dark(#d6d9de, #4a4a50)` |
+| `--tc-region-dach-s` | `1` – not set; this fallback applies |
 
 #### Design tokens it reads (38)
 
@@ -365,7 +365,7 @@ and `aria-selected` on the one shown.
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -433,7 +433,7 @@ and `aria-selected` on the one shown.
 | Typical update | **0.2 ms** | re-render with the same data |
 | First on the page | 6.6 ms | default properties; includes adding its CSS to the document |
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

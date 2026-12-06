@@ -33,7 +33,7 @@ const props: HeaderNavProps = {
 };
 
 let root: Root | null = null;
-async function mount(extra: Partial<HeaderNavProps> = {}, look: "standard" | "clean" = "standard", theme: "light" | "dark" = "light") {
+async function mount(extra: Partial<HeaderNavProps> = {}, look: "clean" = "clean", theme: "light" | "dark" = "light") {
   const host = document.createElement("div");
   host.dataset.tcTheme = theme;
   host.style.cssText = `display: flex; justify-content: flex-end; padding: 12px; width: 100%; box-sizing: border-box; background: ${theme === "dark" ? "#0e0e10" : "#fff"}; color-scheme: ${theme}`;
@@ -76,18 +76,13 @@ describe("blocks/header-nav", () => {
     }
     const boxes = buttons.map((b) => b.getBoundingClientRect());
     expect(new Set(boxes.map((r) => `${r.width}x${r.height}`)).size).toBe(1);
-    expect(boxes[0].height).toBe(32);
+    // The shared control height
+    expect(boxes[0].height).toBe(28);
     expect(new Set(buttons.map((b) => getComputedStyle(b).borderRadius)).size).toBe(1);
     // Left to right, in one row
     expect(boxes[0].right).toBeLessThanOrEqual(boxes[1].left);
     expect(boxes[1].right).toBeLessThan(boxes[2].left);
     expect(new Set(boxes.map((r) => Math.round(r.top))).size).toBe(1);
-  });
-
-  test("Clean: the triggers share Clean's control height", async () => {
-    const host = await mount({}, "clean");
-    const sizes = [...host.querySelectorAll<HTMLButtonElement>(".ui-ntc__trigger, .ui-apk__trigger, .ui-hn__me")].map((b) => b.getBoundingClientRect().height);
-    expect(sizes).toEqual([28, 28, 28]);
   });
 
   test("only one popover is open at a time", async () => {
@@ -197,7 +192,7 @@ describe("blocks/header-nav", () => {
 
   for (const theme of ["light", "dark"] as const) {
     test(`axe: no violations, closed and with the account card open (${theme})`, async () => {
-      const host = await mount({}, "standard", theme);
+      const host = await mount({}, "clean", theme);
       const run = async () =>
         (await axe.run(document.body, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] })).violations.map(
           (v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`,

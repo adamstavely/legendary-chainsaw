@@ -11,7 +11,7 @@ import { cardHead } from "./internal/card-head";
  * passes its own. With `device` set, the header has a Mobile / Desktop switch – the page swaps the numbers.
  *   · read-only: the switch is the one control, a radio group (← / → move)
  *   · the tiles reflow to one column when it's narrow
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-web-vitals .metrics=${[{ id: "lcp", value: 2140 }, { id: "cls", value: 0.04 }]}></tc-web-vitals>
  */
@@ -224,9 +224,7 @@ export class TcWebVitals extends TcElement {
   --tc-wvit-track-h: var(--tc-space-1-5);
 }
 [data-ui="wvit"] *, [data-ui="wvit"] *::before, [data-ui="wvit"] *::after { box-sizing: border-box; }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="wvit"] { padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="wvit"] .ui-wvit__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="wvit"] { border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+[data-ui="wvit"] { border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
 .ui-wvit__card { overflow: hidden; }
 .ui-wvit__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ui-wvit__count { color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -238,7 +236,7 @@ export class TcWebVitals extends TcElement {
 
 .ui-wvit__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--tc-wvit-tile-min)), 1fr)); gap: var(--tc-hairline); margin: 0; padding: 0; list-style: none; background: var(--tc-divider); }
 .ui-wvit__tile { display: grid; align-content: start; gap: var(--tc-space-2); min-width: 0; padding: var(--tc-space-3) var(--tc-space-4); background: var(--tc-surface-on-tray); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="wvit"] .ui-wvit__tile { background: var(--tc-surface-raised); }
+[data-ui="wvit"] .ui-wvit__tile { background: var(--tc-surface-raised); }
 .ui-wvit__names { display: grid; min-width: 0; }
 .ui-wvit__short { color: var(--tc-text-primary); font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-semibold); }
 .ui-wvit__name { overflow: hidden; color: var(--tc-text-muted); font-size: var(--tc-font-size-xs); text-overflow: ellipsis; white-space: nowrap; }

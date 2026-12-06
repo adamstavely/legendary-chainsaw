@@ -1,8 +1,8 @@
 /// <reference types="vitest/config" />
-import { defineConfig, transformWithEsbuild, type Plugin } from "vite";
+import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import { playwright } from "@vitest/browser-playwright";
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -32,40 +32,6 @@ function uiAlias(): Plugin {
   };
 }
 
-/*
- * Clean twins, only while the React components are being ported to Lit (remediation plan, Part 2). Tests and the
- * gallery's Clean stage load "@components/<slug>-clean": the same source with Clean as its default look, made here
- * in memory – nothing is published or written to disk. "virtual:tc-clean" maps every slug to its loader.
- */
-const CLEAN = "\0tc-clean:";
-const SRC = here("src/components");
-function cleanTwins(): Plugin {
-  const slugs = () => readdirSync(SRC).filter((f) => f.endsWith(".tsx")).map((f) => f.slice(0, -4));
-  return {
-    name: "trenchcoat-clean-twins",
-    enforce: "pre",
-    resolveId(id) {
-      if (id === "virtual:tc-clean") return "\0virtual:tc-clean";
-      // "@components/<slug>-clean", before or after the @components alias has made it a path into src/components
-      const m = id.match(/^@components\/(.+)-clean$/) ?? (id.startsWith(`${SRC}/`) ? id.slice(SRC.length + 1).match(/^(.+)-clean$/) : null);
-      if (m && existsSync(join(SRC, `${m[1]}.tsx`))) return `${CLEAN}${m[1]}`;
-    },
-    async load(id) {
-      if (id === "\0virtual:tc-clean")
-        return `export default {\n${slugs()
-          .map((s) => `  ${JSON.stringify(s)}: () => import(${JSON.stringify(`@components/${s}-clean`)}),`)
-          .join("\n")}\n};`;
-      if (!id.startsWith(CLEAN)) return;
-      const slug = id.slice(CLEAN.length);
-      const source = readFileSync(join(SRC, `${slug}.tsx`), "utf8")
-        .replace(/const DEFAULT_LOOK: Look = "standard";/, 'const DEFAULT_LOOK: Look = "clean";')
-        .replace(/from "\.\.\/internal\//g, `from "${here("src/internal")}/`);
-      const { code } = await transformWithEsbuild(source, `${slug}-clean.tsx`, { loader: "tsx", jsx: "automatic", sourcemap: "inline" });
-      return code;
-    },
-  };
-}
-
 // A frozen page can't time its own test out: Linux WebKit on CI now and then stops mid-file (the update-budgets test,
 // a few times a week) and the shard sat silent until the job's 30-minute limit. A test that might freeze reports each
 // step here (`await commands.watchdog("mounting tc-x")`) and null when done; this side, which keeps running, ends the run
@@ -86,7 +52,7 @@ function watchdog(ctx: { sessionId: string; testPath?: string; project: { name: 
 
 export default defineConfig({
   root: here("app"),
-  plugins: [cleanTwins(), uiAlias(), react()],
+  plugins: [uiAlias(), react()],
   // The Lit elements use standard decorators, which no browser ships yet: esbuild lowers them
   esbuild: { target: "es2022" },
   // Blocks built on the elements import them as a consumer would, from "@adamstavely/trenchcoat/react" (decision O): here that is

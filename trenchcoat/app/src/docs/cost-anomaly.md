@@ -34,11 +34,11 @@ Mark as expected, with Undo.
 6. **Evidence** `.ui-coa__evidence` – runs or requests during the spike, as buttons
 7. **Actions** `.ui-coa__actions` – Set a limit, Investigate and Mark as expected, or Undo
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it. Clean is one white card with the header
-as its first row. The spike's bar and the cause bars use `--tc-status-danger-solid`; the other days are
-`--tc-chart-neutral` and the normal range `--tc-fill-subtle`. Once marked as expected, the status pill goes quiet.
+One white card with the header as its first row. The spike's bar and the cause bars use `--tc-status-danger-solid`;
+the other days are `--tc-chart-neutral` and the normal range `--tc-fill-subtle`. Once marked as expected, the status
+pill goes quiet.
 
 ## Keyboard
 

@@ -1,7 +1,7 @@
 /*
  * <tc-activity-clock> in real browsers: a clock per day with AM and PM rings, shading by level, no data vs nothing,
  * the middle's total and hour, selecting an hour, the grid keyboard, controlled use, the React wrapper and axe in
- * both looks and both themes.
+ * both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -30,37 +30,35 @@ const seg = (el: Element, d: number, h: number) => el.querySelector<SVGElement>(
 const key = (target: Element, k: string, init: KeyboardEventInit = {}) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true, ...init }));
 const click = (target: Element) => target.dispatchEvent(new MouseEvent("click", { bubbles: true }));
 const centre = (el: Element, d: number) => [...el.querySelectorAll(".ui-aclk__centre")[d].children].map((s) => s.textContent).join(" ");
-const make = (look: "standard" | "clean" = "standard", selected: ActivityHourRef | null = null) =>
+const make = (look: "clean" = "clean", selected: ActivityHourRef | null = null) =>
   fixture<TcActivityClock>(html`<tc-activity-clock look=${look} unit="runs" description="Every run." .days=${DAYS} .selected=${selected}></tc-activity-clock>`);
 
 describe("tc-activity-clock", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: a grid with a row per day, 24 hour cells on two rings and one tab stop`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("aclk");
-      expect(el.dataset.look).toBe(look);
-      const grid = el.querySelector('[role="grid"]')!;
-      expect(document.getElementById(grid.getAttribute("aria-labelledby")!)!.textContent).toBe("Activity");
-      const rows = grid.querySelectorAll('[role="row"]');
-      expect(rows).toHaveLength(2);
-      expect(rows[0].getAttribute("aria-label")).toBe(new Intl.DateTimeFormat(undefined, { weekday: "long", month: "long", day: "numeric" }).format(MON));
-      expect(rows[1].getAttribute("aria-label")).toBe("Today");
-      expect(rows[0].querySelectorAll('[role="gridcell"]')).toHaveLength(24);
-      expect(grid.querySelectorAll('[tabindex="0"]')).toHaveLength(1);
-      expect(seg(el, 0, 0).getAttribute("tabindex")).toBe("0");
-      expect([0, 11, 12, 23].map((h) => seg(el, 0, h).dataset.ring)).toEqual(["am", "am", "pm", "pm"]);
-      // Each ring is labelled: AM inside the inner ring, PM above the outer one
-      const labels = rows[0].querySelectorAll<HTMLElement>(".ui-aclk__ring-label");
-      expect([...labels].map((l) => [l.dataset.ring, l.textContent])).toEqual([["pm", "PM"], ["am", "AM"]]);
-      const face = rows[0].querySelector(".ui-aclk__face")!.getBoundingClientRect();
-      expect(labels[0].getBoundingClientRect().bottom).toBeLessThanOrEqual(face.top + 1);
-      const am = labels[1].getBoundingClientRect();
-      const noonInner = seg(el, 0, 0).getBoundingClientRect();
-      expect(am.top).toBeGreaterThanOrEqual(noonInner.top);
-      // The middle of each clock: the weekday and date, or the label and date
-      expect([centre(el, 0), centre(el, 1)]).toEqual([`${new Intl.DateTimeFormat(undefined, { weekday: "short" }).format(MON)} 26`, "Today 27"]);
-    });
-  }
+  test(`a grid with a row per day, 24 hour cells on two rings and one tab stop`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("aclk");
+    expect(el.dataset.look).toBe("clean");
+    const grid = el.querySelector('[role="grid"]')!;
+    expect(document.getElementById(grid.getAttribute("aria-labelledby")!)!.textContent).toBe("Activity");
+    const rows = grid.querySelectorAll('[role="row"]');
+    expect(rows).toHaveLength(2);
+    expect(rows[0].getAttribute("aria-label")).toBe(new Intl.DateTimeFormat(undefined, { weekday: "long", month: "long", day: "numeric" }).format(MON));
+    expect(rows[1].getAttribute("aria-label")).toBe("Today");
+    expect(rows[0].querySelectorAll('[role="gridcell"]')).toHaveLength(24);
+    expect(grid.querySelectorAll('[tabindex="0"]')).toHaveLength(1);
+    expect(seg(el, 0, 0).getAttribute("tabindex")).toBe("0");
+    expect([0, 11, 12, 23].map((h) => seg(el, 0, h).dataset.ring)).toEqual(["am", "am", "pm", "pm"]);
+    // Each ring is labelled: AM inside the inner ring, PM above the outer one
+    const labels = rows[0].querySelectorAll<HTMLElement>(".ui-aclk__ring-label");
+    expect([...labels].map((l) => [l.dataset.ring, l.textContent])).toEqual([["pm", "PM"], ["am", "AM"]]);
+    const face = rows[0].querySelector(".ui-aclk__face")!.getBoundingClientRect();
+    expect(labels[0].getBoundingClientRect().bottom).toBeLessThanOrEqual(face.top + 1);
+    const am = labels[1].getBoundingClientRect();
+    const noonInner = seg(el, 0, 0).getBoundingClientRect();
+    expect(am.top).toBeGreaterThanOrEqual(noonInner.top);
+    // The middle of each clock: the weekday and date, or the label and date
+    expect([centre(el, 0), centre(el, 1)]).toEqual([`${new Intl.DateTimeFormat(undefined, { weekday: "short" }).format(MON)} 26`, "Today 27"]);
+  });
 
   test("segments sit where their hour is on a clock face: 3 PM on the outer ring at 3 o'clock, 9 AM inner at 9", async () => {
     const el = await make();
@@ -200,7 +198,7 @@ describe("tc-activity-clock", () => {
   });
 
   test("controlled: preventDefault() keeps the selection; a selected day going away clears it", async () => {
-    const el = await make("standard", { date: TUE, hour: 12 });
+    const el = await make("clean", { date: TUE, hour: 12 });
     el.addEventListener("tc-selected-change", (e) => e.preventDefault());
     click(seg(el, 0, 3));
     await settle();

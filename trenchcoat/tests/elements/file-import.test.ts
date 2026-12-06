@@ -1,7 +1,7 @@
 /*
  * <tc-file-import> in real browsers: the CSV parser and delimiter sniffing, a file read into columns with their types
  * and problems in words, the header-row switch, drop and choose as a cancelable change, Excel through the page's
- * parser, Continue, the React wrapper and axe in both looks and both themes.
+ * parser, Continue, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -99,13 +99,13 @@ describe("tc-file-import", () => {
     expect(readGrid([["a", "b"]], true).problems[0].message).toBe("The file has a header row but no rows under it");
   });
 
-  test("the host is the root, in both looks; with no file, a drop area that opens the picker", async () => {
+  test("the host is the root,; with no file, a drop area that opens the picker", async () => {
     const el = await make();
     expect(el.dataset.ui).toBe("fim");
     expect(el.dataset.look).toBe("clean"); // Clean is the default look
-    el.look = "standard";
+    el.look = "clean";
     await settle();
-    expect(el.dataset.look).toBe("standard");
+    expect(el.dataset.look).toBe("clean");
     const area = el.querySelector<HTMLButtonElement>(".ui-fim__drop")!;
     expect(area.textContent).toContain("Drop a spreadsheet here or browse");
     expect(document.getElementById(area.getAttribute("aria-describedby")!)!.textContent).toBe("CSV, TSV or Excel");
@@ -256,20 +256,18 @@ describe("tc-file-import", () => {
     await act(async () => root.unmount());
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    for (const theme of ["light", "dark"] as const) {
-      test(`axe: no violations – ${look}, ${theme}`, async () => {
-        const wrap = await fixture(
-          html`<div data-tc-theme=${theme} style="padding: 16px; background: ${theme === "dark" ? "#0e0e10" : "#fff"}">
-            <tc-file-import look=${look} description="Rows become vendor records" .file=${csvFile()}></tc-file-import>
-            <div style="width: 340px"><tc-file-import look=${look}></tc-file-import></div>
-          </div>`,
-        );
-        await ready(wrap.querySelector("tc-file-import")!);
-        await finish(wrap);
-        const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
-        expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
-      });
-    }
+  for (const theme of ["light", "dark"] as const) {
+    test(`axe: no violations – clean, ${theme}`, async () => {
+      const wrap = await fixture(
+        html`<div data-tc-theme=${theme} style="padding: 16px; background: ${theme === "dark" ? "#0e0e10" : "#fff"}">
+          <tc-file-import look=clean description="Rows become vendor records" .file=${csvFile()}></tc-file-import>
+          <div style="width: 340px"><tc-file-import look=clean></tc-file-import></div>
+        </div>`,
+      );
+      await ready(wrap.querySelector("tc-file-import")!);
+      await finish(wrap);
+      const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
+      expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+    });
   }
 });

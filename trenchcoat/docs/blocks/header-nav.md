@@ -9,7 +9,7 @@
 The right end of an app header – notifications bell, app picker and the person's avatar, which opens their account card; one popover at a time, the three as one set of round buttons, and it fits a 320 px header (uses `@adamstavely/trenchcoat/react`: `notifications`, `app-picker`, `profile-menu`)
 
 - **Element:** `<tc-header-nav>`
-- **Size:** 15.8 KB gzip · 53.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.8 KB gzip · 46.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -23,7 +23,7 @@ The right end of an app header – notifications bell, app picker and the person
 
 ## Example
 
-The live example is in the gallery at `#/blocks/header-nav`, in both looks; Replay restarts its animations.
+The live example is in the gallery at `#/blocks/header-nav`; Replay restarts its animations.
 
 ## Overview
 
@@ -53,11 +53,10 @@ a popover under it. Only one of the three popovers is open at a time: opening on
 6. **Presence** `.ui-hn__dot` – online, away, busy or offline, on the avatar's bottom corner
 7. **Account card** `.ui-hn__pop` – the popover holding the `tc-profile-menu`
 
-## Looks
+## Appearance
 
-Standard and Clean differ only in the pieces: the triggers are 32 px round buttons in Standard and 28 px in Clean, the
-account card is Standard's gray tray card or Clean's white menu card, and Clean draws initials in a medium weight. Set
-`look` on the element and the bell and picker inside it follow.
+The triggers are 28 px round buttons, the account card is a white menu card, and initials are drawn in a medium
+weight.
 
 For a taller bar, size the pieces from the page on `tc-header-nav`, and the bell and the picker inside it follow:
 `--tc-hn-trigger-size` (the three round buttons; the control height by default), `--tc-hn-icon-size` (the bell and
@@ -206,7 +205,6 @@ export class HeaderNavExample {
 | `panel` | `panel` | `HeaderNavPanel \| null` | `null` | The open popover, or null for none |
 | `separator` | `separator` | `boolean` | `true` | The hairline before the avatar (default true; separator="false" hides it) |
 | `inverse` | `inverse` | `boolean` | `false` | On a dark bar: the triggers take the dark theme's colours whatever the page's theme; the popovers keep it. Set `--tc-hn-ring` to the bar's colour |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -226,14 +224,14 @@ export class HeaderNavExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-hn-ring` | `var(--tc-surface-raised)` | both |
-| `--tc-hn-dot` | `8px` | both |
-| `--tc-hn-trigger-size` | `var(--tc-control-h-md)` | not set – this fallback applies |
-| `--tc-hn-face-size` | `var(--tc-control-h-sm)` | not set – this fallback applies |
-| `--tc-hn-initials-size` | `var(--tc-font-size-xs)` | not set – this fallback applies |
-| `--tc-hn-from` | `translateY(-4px)` | not set – this fallback applies |
+| Custom property | Value |
+| --- | --- |
+| `--tc-hn-ring` | `var(--tc-surface-raised)` |
+| `--tc-hn-dot` | `8px` |
+| `--tc-hn-trigger-size` | `var(--tc-control-h-md)` – not set; this fallback applies |
+| `--tc-hn-face-size` | `var(--tc-control-h-sm)` – not set; this fallback applies |
+| `--tc-hn-initials-size` | `var(--tc-font-size-xs)` – not set; this fallback applies |
+| `--tc-hn-from` | `translateY(-4px)` – not set; this fallback applies |
 
 #### Design tokens it reads (54)
 
@@ -449,7 +447,7 @@ the person's name).
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

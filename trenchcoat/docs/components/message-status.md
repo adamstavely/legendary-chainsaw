@@ -9,7 +9,7 @@
 The quiet row under a sent message – a read receipt from sending to delivered to read (or Not sent with Retry), a relative time that keeps itself fresh, and Copy, Send again, Branch into a new chat and Edit
 
 - **Element:** `<tc-message-status>`
-- **Size:** 9.0 KB gzip · 27.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.6 KB gzip · 25.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -54,11 +54,10 @@ focused; the receipt and time always show, and a failed message keeps its Retry 
 4. **Dot** `.ui-mst__dot` – between the time and the controls
 5. **Controls** `.ui-mst__bar` – the toolbar of `.ui-mst__btn` icon buttons, each with a tooltip `.ui-mst__tip`
 
-## Looks
+## Appearance
 
-Standard draws the icons at a heavier stroke on small buttons with the dark tooltip. Clean uses a thinner stroke,
-bigger hit targets and the white popover tooltip. A page can set `--tc-mst-btn`, the buttons' size. Read uses
-`--tc-accent-text`, failed `--tc-status-danger-fg`.
+Icons are drawn with a thin stroke, with big hit targets and the white popover tooltip. A page can set `--tc-mst-btn`,
+the buttons' size. Read uses `--tc-accent-text`, failed `--tc-status-danger-fg`.
 
 ## Usage
 
@@ -180,7 +179,6 @@ export class MessageStatusExample {
 | `quiet` | `quiet` | `boolean` | `true` | Controls stay hidden until the message is hovered or focused (default true; quiet="false" shows them always). Put data-ui-message on the message wrapper |
 | `labels` | – | `Partial<MessageStatusLabels>` | `{}` | Every word the row shows or says, merged over the defaults |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale for dates older than yesterday |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -195,17 +193,17 @@ export class MessageStatusExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-mst-btn` | `36px` | standard, clean, both |
-| `--tc-mst-radius` | `var(--tc-control-radius-md)` | standard, clean |
-| `--tc-mst-hover` | `var(--tc-fill-subtle)` | standard, clean |
-| `--tc-mst-stroke` | `1.3` | standard, clean |
-| `--tc-mst-quiet-color` | `var(--tc-icon-muted)` | standard, clean |
+| Custom property | Value |
+| --- | --- |
+| `--tc-mst-btn` | `36px` |
+| `--tc-mst-radius` | `var(--tc-control-radius-md)` |
+| `--tc-mst-hover` | `var(--tc-fill-subtle)` |
+| `--tc-mst-stroke` | `1.3` |
+| `--tc-mst-quiet-color` | `var(--tc-icon-muted)` |
 
-#### Design tokens it reads (38)
+#### Design tokens it reads (32)
 
-`--tc-accent-text`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-reveal`, `--tc-duration-reveal-slow`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-ease-in-out`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-hover`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-icon-muted`, `--tc-line-height-tight`, `--tc-shadow-overlay`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-success-fg`, `--tc-surface-overlay`, `--tc-text-muted`, `--tc-text-primary`, `--tc-tooltip-bg`, `--tc-tooltip-fg`, `--tc-tooltip-radius`
+`--tc-accent-text`, `--tc-control-h-md`, `--tc-control-radius-md`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-reveal`, `--tc-duration-reveal-slow`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-ease-in-out`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-icon-muted`, `--tc-line-height-tight`, `--tc-shadow-overlay`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-success-fg`, `--tc-surface-overlay`, `--tc-text-muted`, `--tc-text-primary`, `--tc-tooltip-radius`
 
 #### Functions
 
@@ -310,7 +308,7 @@ visible word. Below 220px the time steps out of sight but is still read.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

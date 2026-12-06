@@ -9,7 +9,7 @@
 The face of a voice assistant – a sphere of dots that breathes, catches sound, collapses into a spinning ring while thinking and ripples when it speaks
 
 - **Element:** `<tc-voice-orb>`
-- **Size:** 10.2 KB gzip · 26.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.9 KB gzip · 25.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -190,10 +190,10 @@ export class VoiceOrbExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-voice-orb-accent` | `light-dark(#2f6bff, #6f9bff)` | both |
-| `--tc-voice-orb-blink` | `1.2s` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-voice-orb-accent` | `light-dark(#2f6bff, #6f9bff)` |
+| `--tc-voice-orb-blink` | `1.2s` |
 
 #### Design tokens it reads (16)
 
@@ -283,7 +283,7 @@ with each new state. The canvas is hidden from assistive tech.
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -349,7 +349,7 @@ with each new state. The canvas is hidden from assistive tech.
 | Typical update | **0.1 ms** | re-render with the same data |
 | First on the page | 7.7 ms | default properties; includes adding its CSS to the document |
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

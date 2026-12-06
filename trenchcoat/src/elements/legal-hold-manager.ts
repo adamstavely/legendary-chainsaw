@@ -12,7 +12,7 @@ import { formatDate } from "./internal/util";
  * with the items held, a way to add one, and Release, which needs a written reason and says how many items it frees.
  * This records decisions: the page's server is what actually stops anything being changed or deleted.
  * ↑ ↓ Home End move between holds, Enter or Space opens one.
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-legal-hold-manager .holds=${holds} .now=${now}></tc-legal-hold-manager>
  */
@@ -321,19 +321,13 @@ export class TcLegalHoldManager extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="lhm"] {
-  position: relative; display: block; box-sizing: border-box; width: 100%;
-  padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray);
-  container-type: inline-size; font-family: var(--tc-font-sans); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-normal); color: var(--tc-text-primary); text-align: left; -webkit-font-smoothing: antialiased;
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="lhm"] {
+[data-ui="lhm"] {
   position: relative; display: block; box-sizing: border-box; width: 100%;
   border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow);
   container-type: inline-size; font-family: var(--tc-font-sans); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-normal); color: var(--tc-text-primary); text-align: left; -webkit-font-smoothing: antialiased;
 }
 [data-ui="lhm"] *, [data-ui="lhm"] *::before, [data-ui="lhm"] *::after { box-sizing: border-box; }
 [data-ui="lhm"] :where(p, dl, dd, h4) { margin: 0; }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="lhm"] .ui-lhm__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-lhm__count { color: var(--tc-text-secondary); font-size: var(--tc-font-size-xs); white-space: nowrap; }
 .ui-lhm__list, .ui-lhm__items { display: grid; margin: 0; padding: 0; list-style: none; }
 .ui-lhm__row + .ui-lhm__row { box-shadow: inset 0 var(--tc-hairline) var(--tc-border-subtle); }

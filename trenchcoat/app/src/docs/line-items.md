@@ -38,10 +38,9 @@ the rows and totals back.
 9. **Match** `.ui-lni__match` – whether the total matches the document's
 10. **Add row** `.ui-lni__add` and **Confirm** `.ui-lni__confirm`
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card, with the totals and Confirm on the tray below it. Clean
-is one white card: the header its first row, the totals its last. Narrower than 520 px, each row becomes a stacked card
+One white card: the header its first row, the totals its last. Narrower than 520 px, each row becomes a stacked card
 with its cells labelled.
 
 ## Keyboard

@@ -44,11 +44,11 @@ Words follow the status unless `caption` sets its own. `nothing-found`, `somethi
 2. **Glow** `.ui-pgs-glow` – the soft light beneath
 3. **Words** `.ui-pgs-caption` – what's happened; the status's own unless `caption` is set
 
-## Looks
+## Appearance
 
-One look. Colours follow the page theme through `light-dark()`, with a `.dark` class, `data-theme`, `data-tc-theme` or
-the system setting, and each status has its own colour – slate, blue, amber or purple. It has no background of its own,
-so it takes on whatever it sits on.
+Colours follow the page theme through `light-dark()`, with a `.dark` class, `data-theme`, `data-tc-theme` or the
+system setting, and each status has its own colour – slate, blue, amber or purple. It has no background of its own, so
+it takes on whatever it sits on.
 
 ## Keyboard
 

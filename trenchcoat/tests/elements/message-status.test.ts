@@ -1,6 +1,6 @@
 /*
  * <tc-message-status> in real browsers: receipts and their words, relative times, Copy, Retry with a promise, Branch and
- * Edit events, roving focus, quiet controls, narrow width, the React wrapper and axe in both looks and both themes.
+ * Edit events, roving focus, quiet controls, narrow width, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -34,23 +34,21 @@ const buttons = (el: Element) => [...el.querySelectorAll<HTMLButtonElement>(".ui
 const named = (el: Element, name: string) => buttons(el).find((b) => (b.getAttribute("aria-label") ?? b.textContent!.trim()) === name);
 
 describe("tc-message-status", () => {
-  for (const look of ["standard", "clean"]) {
-    test(`${look}: a receipt, a time and a toolbar of controls with one tab stop`, async () => {
-      const el = await fixture<TcMessageStatus>(html`<tc-message-status look=${look} receipt="read" .time=${NOW - 20_000} .now=${NOW} text="Hi"></tc-message-status>`);
-      expect(el.dataset.ui).toBe("mst");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector(".ui-mst__receipt")!.getAttribute("data-receipt")).toBe("read");
-      expect(el.querySelector(".ui-mst__receipt")!.textContent!.trim()).toBe("Read");
-      const time = el.querySelector("time")!;
-      expect(time.textContent).toBe("Just now");
-      expect(time.getAttribute("datetime")).toBe(new Date(NOW - 20_000).toISOString());
-      expect(time.title).toMatch(/2026/);
-      const bar = el.querySelector('[role="toolbar"]')!;
-      expect(bar.getAttribute("aria-label")).toBe("Message controls");
-      expect(buttons(el).map((b) => b.getAttribute("aria-label"))).toEqual(["Copy", "Send again", "Branch into a new chat"]);
-      expect(buttons(el).map((b) => b.tabIndex)).toEqual([0, -1, -1]);
-    });
-  }
+  test(`a receipt, a time and a toolbar of controls with one tab stop`, async () => {
+    const el = await fixture<TcMessageStatus>(html`<tc-message-status look=clean receipt="read" .time=${NOW - 20_000} .now=${NOW} text="Hi"></tc-message-status>`);
+    expect(el.dataset.ui).toBe("mst");
+    expect(el.dataset.look).toBe("clean");
+    expect(el.querySelector(".ui-mst__receipt")!.getAttribute("data-receipt")).toBe("read");
+    expect(el.querySelector(".ui-mst__receipt")!.textContent!.trim()).toBe("Read");
+    const time = el.querySelector("time")!;
+    expect(time.textContent).toBe("Just now");
+    expect(time.getAttribute("datetime")).toBe(new Date(NOW - 20_000).toISOString());
+    expect(time.title).toMatch(/2026/);
+    const bar = el.querySelector('[role="toolbar"]')!;
+    expect(bar.getAttribute("aria-label")).toBe("Message controls");
+    expect(buttons(el).map((b) => b.getAttribute("aria-label"))).toEqual(["Copy", "Send again", "Branch into a new chat"]);
+    expect(buttons(el).map((b) => b.tabIndex)).toEqual([0, -1, -1]);
+  });
 
   test("each receipt has its mark and its word", async () => {
     const el = await fixture<TcMessageStatus>(html`<tc-message-status .time=${NOW} .now=${NOW}></tc-message-status>`);
@@ -274,16 +272,14 @@ describe("tc-message-status", () => {
     host.remove();
   });
 
-  test("axe: no violations, in both looks and both themes, with each receipt", async () => {
+  test("axe: no violations, in both themes, with each receipt", async () => {
     for (const scheme of ["light", "dark"]) {
-      for (const look of ["standard", "clean"]) {
-        const wrap = await fixture(html`<div style=${`background: Canvas; color: CanvasText; color-scheme: ${scheme}; padding: 8px`} data-ui-message>
-          ${["sending", "read", "failed"].map((r) => html`<tc-message-status look=${look} receipt=${r} quiet="false" .time=${NOW} .now=${NOW}></tc-message-status>`)}
-        </div>`);
-        await finish(wrap);
-        const { violations } = await axe.run(wrap);
-        expect(violations.map((v) => `${scheme}/${look}: ${v.id}`)).toEqual([]);
-      }
+      const wrap = await fixture(html`<div style=${`background: Canvas; color: CanvasText; color-scheme: ${scheme}; padding: 8px`} data-ui-message>
+        ${["sending", "read", "failed"].map((r) => html`<tc-message-status look=clean receipt=${r} quiet="false" .time=${NOW} .now=${NOW}></tc-message-status>`)}
+      </div>`);
+      await finish(wrap);
+      const { violations } = await axe.run(wrap);
+      expect(violations.map((v) => `${scheme}/clean: ${v.id}`)).toEqual([]);
     }
   });
 });

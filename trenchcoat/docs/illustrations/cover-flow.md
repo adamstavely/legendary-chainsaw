@@ -9,7 +9,7 @@
 Browse covers in 3D – drag, flick or scrub the row, it springs to the nearest cover; images drift in their frames over a soft reflection
 
 - **Element:** `<tc-cover-flow>`
-- **Size:** 10.6 KB gzip · 32.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.3 KB gzip · 31.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -180,18 +180,18 @@ export class CoverFlowExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-cover-flow-card` | `light-dark(#f1f1f1, #1d1d20)` | both |
-| `--tc-cover-flow-dim` | `light-dark(rgba(255, 255, 255, 0.24), rgba(0, 0, 0, 0.5))` | both |
-| `--tc-cover-flow-shadow` | `0 1px 2px light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.3)), 0 10px 20px -12px light-dark(rgba(0, 0, 0, 0.18), transparent), 0 12px 24px -14px light-dark(transparent, rgba(0, 0, 0, 0.6))` | both |
-| `--tc-cover-flow-reflect-mask` | `light-dark(rgba(0, 0, 0, var(--tc-cover-flow-reflect, 0.22)), rgba(0, 0, 0, var(--tc-cover-flow-reflect, 0.3)))` | both |
-| `--tc-cover-flow-ground` | `light-dark(rgba(0, 0, 0, 0.16), rgba(0, 0, 0, 0.45))` | both |
-| `--tc-cover-flow-edge` | `light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.1))` | both |
-| `--tc-cover-flow-tick` | `light-dark(rgba(0, 0, 0, 0.16), rgba(255, 255, 255, 0.2))` | both |
-| `--tc-cover-flow-reflect` | `0.22` | not set – this fallback applies |
-| `--tc-cover-flow-d` | `0` | not set – this fallback applies |
-| `--tc-cover-flow-t` | `0` | not set – this fallback applies |
+| Custom property | Value |
+| --- | --- |
+| `--tc-cover-flow-card` | `light-dark(#f1f1f1, #1d1d20)` |
+| `--tc-cover-flow-dim` | `light-dark(rgba(255, 255, 255, 0.24), rgba(0, 0, 0, 0.5))` |
+| `--tc-cover-flow-shadow` | `0 1px 2px light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.3)), 0 10px 20px -12px light-dark(rgba(0, 0, 0, 0.18), transparent), 0 12px 24px -14px light-dark(transparent, rgba(0, 0, 0, 0.6))` |
+| `--tc-cover-flow-reflect-mask` | `light-dark(rgba(0, 0, 0, var(--tc-cover-flow-reflect, 0.22)), rgba(0, 0, 0, var(--tc-cover-flow-reflect, 0.3)))` |
+| `--tc-cover-flow-ground` | `light-dark(rgba(0, 0, 0, 0.16), rgba(0, 0, 0, 0.45))` |
+| `--tc-cover-flow-edge` | `light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.1))` |
+| `--tc-cover-flow-tick` | `light-dark(rgba(0, 0, 0, 0.16), rgba(255, 255, 255, 0.2))` |
+| `--tc-cover-flow-reflect` | `0.22` – not set; this fallback applies |
+| `--tc-cover-flow-d` | `0` – not set; this fallback applies |
+| `--tc-cover-flow-t` | `0` – not set; this fallback applies |
 
 #### Design tokens it reads (30)
 
@@ -392,7 +392,7 @@ the pointer only. Reduced motion jumps straight to the chosen cover.
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -466,7 +466,7 @@ the pointer only. Reduced motion jumps straight to the chosen cover.
 
 1,000 items of items: 59 ms. It renders every item, so a first render passes 50 ms (a long task) at about 850 items – page or filter longer lists.
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

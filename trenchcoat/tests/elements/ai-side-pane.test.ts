@@ -26,9 +26,9 @@ const CHATS = [
   { id: "board", title: "Board deck", updatedAt: Date.parse("2026-10-26T10:00") },
 ];
 
-async function pane(attrs: { width?: number; messages?: SidePaneMessage[]; look?: "standard" | "clean"; open?: boolean } = {}) {
+async function pane(attrs: { width?: number; messages?: SidePaneMessage[]; look?: "clean"; open?: boolean } = {}) {
   const wrap = await fixture(html`<div style="width: ${attrs.width ?? 1000}px; height: 640px">
-    <tc-ai-side-pane look=${attrs.look ?? "standard"} .messages=${attrs.messages ?? MESSAGES} .conversations=${CHATS} .conversation=${"q3"} .pageContext=${PAGE} .open=${attrs.open ?? true}>
+    <tc-ai-side-pane look=${attrs.look ?? "clean"} .messages=${attrs.messages ?? MESSAGES} .conversations=${CHATS} .conversation=${"q3"} .pageContext=${PAGE} .open=${attrs.open ?? true}>
       <article class="page"><h1>Q3 review</h1><button class="page-btn">Page action</button></article>
     </tc-ai-side-pane>
   </div>`);
@@ -59,24 +59,22 @@ describe("tc-ai-side-pane", () => {
     expect(describeShortcut(parseShortcut("ctrl+shift+k"), false)).toEqual({ label: "Ctrl+Shift+K", aria: "Control+Shift+K" });
   });
 
-  test("docked: the page beside a complementary pane named by its title, in both looks", async () => {
-    for (const look of ["standard", "clean"] as const) {
-      const el = await pane({ look });
-      expect(el.dataset.ui).toBe("sp");
-      expect(el.dataset.look).toBe(look);
-      const p = el.querySelector<HTMLElement>(".ui-sp__pane")!;
-      expect(p.getAttribute("role")).toBe("complementary");
-      expect(document.getElementById(p.getAttribute("aria-labelledby")!)!.textContent).toBe("Assistant");
-      // The page is the element's own child, beside the pane
-      const page = el.querySelector<HTMLElement>(":scope > .page")!;
-      expect(page.getBoundingClientRect().right).toBeLessThanOrEqual(p.getBoundingClientRect().left + 1);
-      expect(Math.round(p.getBoundingClientRect().width)).toBe(400);
-      expect(el.querySelector(".tc-head__sub")!.textContent).toBe("Q3 revenue questions");
-      const handle = el.querySelector(".ui-sp__handle")!;
-      expect(handle.getAttribute("role")).toBe("separator");
-      expect(handle.getAttribute("aria-valuenow")).toBe("400");
-      cleanup();
-    }
+  test("docked: the page beside a complementary pane named by its title,", async () => {
+    const el = await pane({ look: "clean" });
+    expect(el.dataset.ui).toBe("sp");
+    expect(el.dataset.look).toBe("clean");
+    const p = el.querySelector<HTMLElement>(".ui-sp__pane")!;
+    expect(p.getAttribute("role")).toBe("complementary");
+    expect(document.getElementById(p.getAttribute("aria-labelledby")!)!.textContent).toBe("Assistant");
+    // The page is the element's own child, beside the pane
+    const page = el.querySelector<HTMLElement>(":scope > .page")!;
+    expect(page.getBoundingClientRect().right).toBeLessThanOrEqual(p.getBoundingClientRect().left + 1);
+    expect(Math.round(p.getBoundingClientRect().width)).toBe(400);
+    expect(el.querySelector(".tc-head__sub")!.textContent).toBe("Q3 revenue questions");
+    const handle = el.querySelector(".ui-sp__handle")!;
+    expect(handle.getAttribute("role")).toBe("separator");
+    expect(handle.getAttribute("aria-valuenow")).toBe("400");
+    cleanup();
   });
 
   test("messages: the user's with what was attached, the answer with its sources and one row of actions", async () => {
@@ -362,7 +360,7 @@ describe("tc-ai-side-pane", () => {
     act(() => root.unmount());
   });
 
-  test("axe: no violations in both looks and both themes, docked and as a sheet", async () => {
+  test("axe: no violations in both themes, docked and as a sheet", async () => {
     for (const theme of ["light", "dark"]) {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <div style="width: 1000px; height: 600px"><tc-ai-side-pane .messages=${MESSAGES} .conversations=${CHATS} .pageContext=${PAGE}><main><h1>Report</h1></main></tc-ai-side-pane></div>

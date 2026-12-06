@@ -36,10 +36,9 @@ with the hash recorded at each step – copyable – and a line saying whether t
 6. **Chain of custody** `.ui-evl__custody` – every step with when, who, what, where and the hash
 7. **Integrity** `.ui-evl__integrity` – whether the hashes agree
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it. Clean is one white card with the
-header as its first row. The rows, tags and custody trail are the same in both.
+One white card with the header as its first row.
 
 ## Keyboard
 

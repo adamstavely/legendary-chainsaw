@@ -65,7 +65,6 @@ export class RunCheckpoints {
   @Input() set restorer(v: TcRunCheckpoints["restorer"]) {
     this.#el.restorer = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcRunCheckpoints["look"]) {
     this.#el.look = v;
   }

@@ -29,9 +29,13 @@ The icon is a single film cell with sprocket holes along its top and bottom and 
 3. **Tooltip** `.ui-hvd__tip` – the title and length, on hover and keyboard focus, when there's no label
 4. **Player** `.ui-hvd__dialog` – `.ui-hvd__bar` with `.ui-hvd__kicker`, the title and `.ui-hvd__close`; `.ui-hvd__screen` with the video; `.ui-hvd__tools` with `.ui-hvd__show` (Transcript) and `.ui-hvd__download`, and `.ui-hvd__reader` with the `.ui-hvd__cue` lines when shown; `.ui-hvd__info` with the description and `.ui-hvd__chapter` buttons; `.ui-hvd__end` with Watch again and Done once it has played through
 
-## Looks
+## Appearance
 
-The icon is the same in Standard and Clean: the text colour, a shade quieter (`--tc-hvd-ink`), turning to the full text colour on hover (`--tc-hvd-ink-hover`). With `label` it becomes a small pill. `size` sets it against the text around it – `sm` 1em for labels and toolbars, `md` 1.25em for section headings, `lg` 1.5em for page titles – and `--tc-hvd-size` takes any length. `--tc-hvd-player` sets the player's widest, and `--tc-hvd-dot` the Updated dot's colour (the accent by default).
+The icon is the text colour, a shade quieter (`--tc-hvd-ink`), turning to the full text colour on hover
+(`--tc-hvd-ink-hover`). With `label` it becomes a small pill. `size` sets it against the text around it – `sm` 1em for
+labels and toolbars, `md` 1.25em for section headings, `lg` 1.5em for page titles – and `--tc-hvd-size` takes any
+length. `--tc-hvd-player` sets the player's widest, and `--tc-hvd-dot` the Updated dot's colour (the accent by
+default).
 
 ## Keyboard
 

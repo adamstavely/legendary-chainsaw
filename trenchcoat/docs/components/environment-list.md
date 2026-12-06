@@ -9,7 +9,7 @@
 Where a session runs, as rows of machine, folders, repository and branch, each with an optional small action or a switch.
 
 - **Element:** `<tc-environment-list>`
-- **Size:** 9.6 KB gzip · 35.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.1 KB gzip · 33.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -52,10 +52,9 @@ a small action, such as Save, or a switch. Long paths end in an ellipsis, with t
 5. **Action** `.ui-enl__action` – a small button
 6. **Switch** `.ui-enl__switch` – a `tc-switch`, named by the label
 
-## Looks
+## Appearance
 
-Standard puts the header, if any, on the gray tray above a white card; Clean is one white card. `bare` drops the tray and
-card, for a place that already has one.
+One white card, with the header, if any, as its first row. `bare` drops the card, for a place that already has one.
 
 ## Usage
 
@@ -169,7 +168,6 @@ export class EnvironmentListExample {
 | `items` | – | `EnvironmentItem[]` | `[]` | The rows, in order |
 | `toggles` | – | `Record<string, boolean>` | `{}` | The switches' values by row id. Changed by the user unless a tc-toggles-change listener calls preventDefault() |
 | `bare` | `bare` | `boolean` | `false` | Drops the tray and card |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -179,9 +177,9 @@ export class EnvironmentListExample {
 | `tc-action` | – | No | A row's action was pressed ({ id, itemId, item }: EnvironmentAction) |
 | `tc-toggles-change` | – | Yes | A row's switch was changed ({ toggles, id, value }: EnvironmentTogglesChange); cancelable – prevented, the switch stays as it was |
 
-#### Design tokens it reads (26)
+#### Design tokens it reads (22)
 
-`--tc-accent-text`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-fill-hover`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-radius-md`, `--tc-space-1`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent-text`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-fill-hover`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-radius-md`, `--tc-space-1`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`
 
 ## Frameworks
 
@@ -362,7 +360,7 @@ action is named with its row, such as "Save Lab workstation", and a switch is na
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

@@ -9,7 +9,7 @@
 A small trend chart that sits in text or a table cell – line, area, bars or win-loss, sized from the text – with markers, a reference line, a tone for which way it went and, when interactive, a tooltip per point
 
 - **Element:** `<tc-sparkline>`
-- **Size:** 8.3 KB gzip · 24.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.9 KB gzip · 23.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -61,13 +61,12 @@ as one phrase.
 6. **Tooltip** `.ui-spk__tip` – the point's label and value, in interactive mode
 7. **Value** `.ui-spk__value` – the last value after the chart, with `show-value`
 
-## Looks
+## Appearance
 
-There's no tray or card: it's inline, so Standard and Clean draw it the same. It takes the colour of its tone –
-`--tc-spk-ink`, by default `--tc-chart-1` – and its size from `--tc-spk-w` (5em) and `--tc-spk-h` (1.25em), or from
-`width` and `height` in px. `--tc-spk-stroke` sets the line's width. All of them can be set on the element. The value
-from `show-value` is set at the surrounding font size in `--tc-text-primary`, centred beside the chart, so the whole
-thing is still no taller than the line it sits in.
+There's no card: it's inline. It takes the colour of its tone – `--tc-spk-ink`, by default `--tc-chart-1` – and its
+size from `--tc-spk-w` (5em) and `--tc-spk-h` (1.25em), or from `width` and `height` in px. `--tc-spk-stroke` sets the
+line's width. All of them can be set on the element. The value from `show-value` is set at the surrounding font size
+in `--tc-text-primary`, centred beside the chart, so the whole thing is still no taller than the line it sits in.
 
 ## Usage
 
@@ -190,7 +189,6 @@ export class SparklineExample {
 | `unit` | `unit` | `string \| undefined` | `undefined` | What the values count, after the number: "148 samples" |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for numbers, e.g. "de"; by default the browser's |
 | `showValue` | `show-value` | `boolean` | `false` | Writes the last value after the line, in the text's ink, with `format` / `unit` |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -202,12 +200,12 @@ export class SparklineExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-spk-w` | `5em` | both |
-| `--tc-spk-h` | `1.25em` | both |
-| `--tc-spk-ink` | `var(--tc-chart-1)` | both |
-| `--tc-spk-stroke` | `1.5px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-spk-w` | `5em` |
+| `--tc-spk-h` | `1.25em` |
+| `--tc-spk-ink` | `var(--tc-chart-1)` |
+| `--tc-spk-stroke` | `1.5px` |
 
 #### Design tokens it reads (28)
 
@@ -300,7 +298,7 @@ screen readers – the summary already ends on it.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

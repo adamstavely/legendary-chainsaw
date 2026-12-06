@@ -1,15 +1,24 @@
 # Changelog
 
-## Unreleased – Clean by default, chart totals, a shield on the terms; Screens, Agent Recap and Agent Crew removed; a leaner Agents category; shared internals and a size budget; a React prop for every event; an unread divider
+## Unreleased – One design: Standard removed; larger header icons; chart totals, a shield on the terms; Screens, Agent Recap and Agent Crew removed; a leaner Agents category; shared internals and a size budget; a React prop for every event; an unread divider
 
-### Clean is the default look
-- **Every component:** with no `look` set and no `<tc-look-provider>` around it, a component now draws in **Clean**, not Standard. To keep Standard, set `look="standard"` on the component or wrap the app in `<tc-look-provider look="standard">`. The React, Angular, Vue and Svelte wrappers follow the elements, so they default to Clean too. The gallery opens on Clean.
+### One design: Standard removed
+- **Breaking – the Standard look is gone.** Every component, block, chart and token has one design: what was Clean. About 3,100 Standard-only CSS rules, the Standard token set and every branch on the look are removed; the light and dark themes are unchanged.
+- **`look` and `<tc-look-provider>` are deprecated and do nothing.** `look="standard"` no longer changes anything; both are kept for one release so pages and imports keep working, then go. `LookProvider`, `lookContext` and the `Look` type are deprecated with them. Remove them from your pages.
+- **Hosts still carry `data-look="clean"`.** The semantic tokens are declared on `:where(:root, [data-look])`, so a token you set on a wrapper reaches the tokens built on it inside each component, as before. `[data-tc-look]` on a page is no longer read.
+- **Tokens:** one value per token and theme. The DTCG export is now `tokens/dtcg/light.json` and `dark.json` (and the same two sets for Tokens Studio); `standard-light.json`, `standard-dark.json`, `clean-light.json` and `clean-dark.json` are removed. Blocks, illustrations and motion carry a single fallback per token. `node scripts/contrast.mjs` checks both themes.
+- **Charts as SVG:** `renderChartToSVG`'s `look` option, `trenchcoat chart render --look` and the MCP server's `look` argument are ignored; `tokenValues(css, theme)` takes the theme alone (the old `(css, look, theme)` call still works).
+- **Gallery:** one stage per component, no look switch; the Looks foundations page and the Look Provider page are removed, and each docs page's "Looks" section is now "Appearance".
+- **Fixed along the way:** a popover that opens with focus inside it (Multi Calendar's event editor, for one) could stay hidden for a frame in Safari when its anchor had only just rendered, so focus didn't reach it; it's placed again on the next frame and then focused. [Panel Card](#/panel-card) no longer renders the empty `.ui-pnc__card` surface Standard drew behind its content.
+
+### Larger header icons
+- **Every component's header icon** is now the size the Terms dialog used: a 40 px box with a 21 px glyph (was 28 px and 15 px) – `--tc-head-icon-size` and `--tc-head-glyph`. The card header's `iconSize: "lg"` option is removed, as every header is that size.
 
 ### An overall total on charts
 - **Charts whose values add up** – [Bar](#/bar-chart), [Lollipop](#/lollipop-chart), [Pie](#/pie-chart), [Donut](#/donut-chart), [Rose](#/rose-chart), [Segmented Bar](#/segmented-bar), [Waffle](#/waffle-chart), [Marimekko](#/marimekko-chart), [Treemap](#/treemap), [Sunburst](#/sunburst-chart), [Sankey](#/sankey-chart), [Histogram](#/histogram), [Pareto](#/pareto-chart), [Streamgraph](#/stream-graph), [Calendar Heatmap](#/calendar-heatmap) and a stacked [Area chart](#/area-chart) – show the overall total above the plot and as a **Total** row at the foot of the table view. Hierarchies and flows count each amount once: a Sunburst sums its inner ring, a Sankey what leaves its sources.
 - Charts where a sum means nothing – percentages, prices, scores, ranks, positions, funnels and box plots – leave it off. The new `overall-total` property (`"auto"`, `"on"` or `"off"`) overrides either way; `"auto"` also leaves it off when `format` is `"percent"` or the unit is `%`. Rename it through `labels.total`.
 - **[Week Bars](#/week-bars):** the table view ends with the week's total, as the headline already showed.
-- **Table views:** every chart's table – the charts above, plus [Heatmap](#/heatmap), [Radar](#/radar-chart), [Stage Bars](#/stage-bars), [Spend Breakdown](#/spend-breakdown) and [Quality Trend](#/quality-trend) – sets its column headings in bold, as the Total row is, in both looks; the rules under the headings and above the Total row are twice as thick as the lines between rows. The total above the plot is bold too, its word and its figure.
+- **Table views:** every chart's table – the charts above, plus [Heatmap](#/heatmap), [Radar](#/radar-chart), [Stage Bars](#/stage-bars), [Spend Breakdown](#/spend-breakdown) and [Quality Trend](#/quality-trend) – sets its column headings in bold, as the Total row is; the rules under the headings and above the Total row are twice as thick as the lines between rows. The total above the plot is bold too, its word and its figure.
 
 ### Priority List: momentum lines with gaps
 - **[Priority List](#/priority-list):** a trend with a missing value no longer loses its whole line (`undefined`) or drops to 0 there (`null` or `""`); the line breaks at the gap and carries on. A flat trend runs through the middle of the line's box rather than along its floor, and a trend with fewer than two known values shows no line. `trend` now accepts `null` for a missing value.
@@ -25,7 +34,7 @@
 ### Terms and Conditions: a shield, and the reader's acknowledgement
 - **[Header Nav](#/header-nav) and [Terms Dialog](#/terms-dialog):** the account card's Terms and Conditions item and the Terms dialog's header use Lucide's shield-check instead of the scroll.
 - **Terms Dialog: `acknowledger`.** Set it to the reader's name and the header reads "I, {name}, Acknowledge & Agree that:" under the title, with the version and date under the close button on the same line (they sit there without a name too). `acknowledgeLabel` changes the words. The Header Nav demo's Terms and Conditions passes the signed-in name.
-- **Internals, within the 30 KB element budget:** the card header gains `meta` (a quiet line under the aside, level with the subtitle) and `iconSize: "lg"`, which the Terms dialog now uses; Priority List's gap-aware momentum line moves to `internal/trend-line.ts`; shield-check joins a shared `internal/icons.ts`. Clean's see-through status fills in Co-occurrence, Conversation Annotation, Evaluation Dataset Editor and Evidence List now always sit on the card surface. Terms Dialog's version and date are `.tc-head__meta`, no longer `.ui-tdlg__meta`.
+- **Internals, within the 30 KB element budget:** the card header gains `meta` (a quiet line under the aside, level with the subtitle); Priority List's gap-aware momentum line moves to `internal/trend-line.ts`; shield-check joins a shared `internal/icons.ts`. The see-through status fills in Co-occurrence, Conversation Annotation, Evaluation Dataset Editor and Evidence List now always sit on the card surface. Terms Dialog's version and date are `.tc-head__meta`, no longer `.ui-tdlg__meta`.
 
 ### Screens removed; shared internals and a size budget
 

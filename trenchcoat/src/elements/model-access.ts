@@ -13,7 +13,7 @@ import { formatDate } from "./internal/util";
  * words – "Policy Q&A uses large-1 – blocking it will stop that agent" – and who changed the policy last is in the footer.
  *   · every control is native: a switch button, a checkbox and a select, each named by the model
  *   · every change fires a cancelable tc-access-change with the whole access value
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-model-access .models=${models} .access=${access}></tc-model-access>
  */
@@ -284,7 +284,6 @@ export class TcModelAccess extends TcElement {
   protected override render() {
     const w = this.words;
     const allowedCount = this.models.filter((m) => modelAllowed(m, this.access)).length;
-    const clean = this.resolvedLook === "clean";
     const head = cardHead({
       icon: headIcon,
       title: this.heading,
@@ -295,9 +294,8 @@ export class TcModelAccess extends TcElement {
     const by = this.changedBy;
     return html`
       <span class="ui-mac__sr" role="status">${this.announce}</span>
-      ${clean ? nothing : head}
       <div class="ui-mac__card">
-        ${clean ? head : nothing}
+        ${head}
         ${this.models.length
           ? html`${this.groups.map(
                 ([provider, list], i) => html`<section class="ui-mac__group" aria-labelledby=${`${this.uid}-g${i}`}>
@@ -315,22 +313,7 @@ export class TcModelAccess extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="mac"] {
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="mac"] {
+[data-ui="mac"] {
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -353,11 +336,10 @@ export class TcModelAccess extends TcElement {
 [data-ui="mac"] h4, [data-ui="mac"] p { margin: 0; }
 [data-ui="mac"] svg { display: block; flex: none; }
 .ui-mac__sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-mac__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-mac__count { font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 /* A provider: its name over its models */
 .ui-mac__group + .ui-mac__group { border-top: var(--tc-hairline) solid var(--tc-divider); }
-:where([data-look="clean"], [data-look="clean"] *).ui-mac__group:first-of-type { border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-mac__group:first-of-type { border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-mac__provider { padding: var(--tc-space-3) var(--tc-space-4) var(--tc-space-1); color: var(--tc-caption-color); font-size: var(--tc-caption-font-size); font-weight: var(--tc-caption-font-weight); line-height: var(--tc-caption-line-height); letter-spacing: var(--tc-caption-tracking); text-transform: var(--tc-caption-transform); }
 .ui-mac__model { display: flex; align-items: flex-start; gap: var(--tc-space-3); padding: var(--tc-space-2-5) var(--tc-space-4); }
 .ui-mac__model + .ui-mac__model { border-top: var(--tc-hairline) solid var(--tc-divider); }

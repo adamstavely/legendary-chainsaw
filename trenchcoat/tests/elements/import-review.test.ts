@@ -1,7 +1,7 @@
 /*
  * <tc-import-review> in real browsers: cell problems in words, duplicates by a key with Keep this and Merge, the tabs
  * with counts, editing a cell from the keyboard as a cancelable change, skip and restore, Import held with its reason
- * or with rows with problems skipped, the grid keyboard, the React wrapper and axe in both looks and both themes.
+ * or with rows with problems skipped, the grid keyboard, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -66,13 +66,13 @@ describe("tc-import-review", () => {
     expect(duplicateGroups([...ROWS.slice(0, 3), { ...ROWS[3], skip: true }], "email")).toEqual([]);
   });
 
-  test("the host is the root, in both looks; a grid named by the heading, tabs with counts, a summary", async () => {
+  test("the host is the root,; a grid named by the heading, tabs with counts, a summary", async () => {
     const el = await make();
     expect(el.dataset.ui).toBe("imr");
     expect(el.dataset.look).toBe("clean"); // Clean is the default look
-    el.look = "standard";
+    el.look = "clean";
     await settle();
-    expect(el.dataset.look).toBe("standard");
+    expect(el.dataset.look).toBe("clean");
     const grid = el.querySelector('[role="grid"]')!;
     expect(document.getElementById(grid.getAttribute("aria-labelledby")!)!.textContent).toBe("Review vendors");
     expect(el.querySelectorAll('[role="rowheader"]')).toHaveLength(6);
@@ -274,23 +274,21 @@ describe("tc-import-review", () => {
     await act(async () => root.unmount());
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    for (const theme of ["light", "dark"] as const) {
-      test(`axe: no violations – ${look}, ${theme}`, async () => {
-        const rows = [...ROWS.slice(0, 5), { ...ROWS[5], skip: true }];
-        const wrap = await fixture(
-          html`<div data-tc-theme=${theme} style="padding: 16px; background: ${theme === "dark" ? "#0e0e10" : "#fff"}">
-            <tc-import-review look=${look} description="vendors.csv" duplicate-key="email" .columns=${COLUMNS} .rows=${rows}></tc-import-review>
-            <div style="width: 360px"><tc-import-review look=${look} filter="problems" .columns=${COLUMNS} .rows=${ROWS}></tc-import-review></div>
-          </div>`,
-        );
-        const first = wrap.querySelector("tc-import-review")!;
-        cell(first, 0, 1).focus();
-        await key(cell(first, 0, 1), "Enter");
-        await finish(wrap);
-        const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
-        expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
-      });
-    }
+  for (const theme of ["light", "dark"] as const) {
+    test(`axe: no violations – clean, ${theme}`, async () => {
+      const rows = [...ROWS.slice(0, 5), { ...ROWS[5], skip: true }];
+      const wrap = await fixture(
+        html`<div data-tc-theme=${theme} style="padding: 16px; background: ${theme === "dark" ? "#0e0e10" : "#fff"}">
+          <tc-import-review look=clean description="vendors.csv" duplicate-key="email" .columns=${COLUMNS} .rows=${rows}></tc-import-review>
+          <div style="width: 360px"><tc-import-review look=clean filter="problems" .columns=${COLUMNS} .rows=${ROWS}></tc-import-review></div>
+        </div>`,
+      );
+      const first = wrap.querySelector("tc-import-review")!;
+      cell(first, 0, 1).focus();
+      await key(cell(first, 0, 1), "Enter");
+      await finish(wrap);
+      const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
+      expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+    });
   }
 });

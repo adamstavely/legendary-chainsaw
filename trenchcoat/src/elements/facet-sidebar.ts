@@ -16,7 +16,7 @@ import { cardHead } from "./internal/card-head";
  *   · the range's thumbs are sliders: arrow keys step, Shift for ten steps, Home / End to the ends, or drag
  *   · `search-label` adds a search box above the filters, for the results' own text: each keystroke fires
  *     tc-query-change ({ query }) and the page does the searching; Clear all empties it too
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-facet-sidebar .facets=${[{ id: "kind", label: "Kind", type: "checkbox", options: [{ value: "doc", label: "Documents", count: 12 }] }]}></tc-facet-sidebar>
  */
@@ -494,7 +494,7 @@ export class TcFacetSidebar extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="clean"], [data-look="standard"] *, [data-look="clean"] *)[data-ui="fct"] {
+[data-ui="fct"] {
   --tc-fct-thumb: var(--tc-space-4);
   position: relative;
   box-sizing: border-box;
@@ -507,11 +507,8 @@ export class TcFacetSidebar extends TcElement {
   text-align: left;
   -webkit-font-smoothing: antialiased;
 }
-/* Standard: a gray tray holding a white card. Clean: one white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="fct"] { padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); }
-:where([data-look="standard"], [data-look="standard"] *).ui-fct__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="fct"] { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-fct__card { border-top: var(--tc-hairline) solid var(--tc-divider); }
+[data-ui="fct"] { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+.ui-fct__card { border-top: var(--tc-hairline) solid var(--tc-divider); }
 [data-ui="fct"] *, [data-ui="fct"] *::before, [data-ui="fct"] *::after { box-sizing: border-box; }
 :where([data-ui="fct"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 [data-ui="fct"] :is(button, [tabindex]):focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
@@ -562,13 +559,13 @@ export class TcFacetSidebar extends TcElement {
 .ui-fct__box[data-type="radio"] input { border-radius: var(--tc-radius-full); }
 .ui-fct__box input:hover { box-shadow: inset 0 0 0 1px var(--tc-border-control-hover); }
 .ui-fct__box input:checked { background: var(--tc-surface-inverse); box-shadow: inset 0 0 0 1px var(--tc-surface-inverse); }
-:where([data-look="clean"], [data-look="clean"] *).ui-fct__box input:checked { background: var(--tc-accent); box-shadow: inset 0 0 0 1px var(--tc-accent); }
+.ui-fct__box input:checked { background: var(--tc-accent); box-shadow: inset 0 0 0 1px var(--tc-accent); }
 .ui-fct__box input:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-fct__tick { place-self: center; width: var(--tc-space-3); height: var(--tc-space-3); fill: none; stroke: var(--tc-text-on-inverse); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 24; stroke-dashoffset: 24; pointer-events: none; transition: stroke-dashoffset var(--tc-duration-moderate) var(--tc-ease-move); }
-:where([data-look="clean"], [data-look="clean"] *).ui-fct__tick { stroke: var(--tc-text-on-accent); }
+.ui-fct__tick { stroke: var(--tc-text-on-accent); }
 .ui-fct__box input:checked + .ui-fct__tick { stroke-dashoffset: 0; }
 .ui-fct__dot { place-self: center; width: var(--tc-space-1-5); height: var(--tc-space-1-5); border-radius: var(--tc-radius-full); background: var(--tc-text-on-inverse); transform: scale(0); pointer-events: none; transition: transform var(--tc-duration-fast) var(--tc-ease-move); }
-:where([data-look="clean"], [data-look="clean"] *).ui-fct__dot { background: var(--tc-text-on-accent); }
+.ui-fct__dot { background: var(--tc-text-on-accent); }
 .ui-fct__box input:checked + .ui-fct__dot { transform: scale(1); }
 .ui-fct__more { justify-self: start; margin-top: var(--tc-space-0-5); padding: var(--tc-space-0-5) var(--tc-space-1); font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-medium); color: var(--tc-accent-text); }
 .ui-fct__more:hover { text-decoration: underline; text-underline-offset: var(--tc-space-0-5); }

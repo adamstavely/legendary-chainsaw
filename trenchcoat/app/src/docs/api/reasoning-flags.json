@@ -68,14 +68,6 @@
      "default": "300",
      "description": "How long the pointer rests on a span or marker before its card opens, ms",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -149,11 +141,9 @@
     "--tc-space-3",
     "--tc-status-success-fg",
     "--tc-status-warning-bg",
-    "--tc-status-warning-border",
     "--tc-status-warning-fg",
     "--tc-status-warning-solid",
     "--tc-text-muted",
-    "--tc-text-on-accent",
     "--tc-text-primary",
     "--tc-text-secondary"
    ]
@@ -486,7 +476,7 @@
   "windowed": false
  },
  "size": {
-  "min": 36088,
-  "gzip": 11879
+  "min": 33679,
+  "gzip": 11421
  }
 }

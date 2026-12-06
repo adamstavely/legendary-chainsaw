@@ -92,14 +92,6 @@
      "default": "undefined",
      "description": "The language for numbers, e.g. \"de\"; by default the browser's",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -151,15 +143,11 @@
     "--tc-status-info-fg",
     "--tc-status-success-fg",
     "--tc-status-warning-fg",
-    "--tc-surface-on-tray",
     "--tc-surface-raised",
-    "--tc-surface-tray",
     "--tc-text-muted",
     "--tc-text-primary",
     "--tc-text-secondary",
-    "--tc-tracking-tight",
-    "--tc-tray-inset",
-    "--tc-tray-radius"
+    "--tc-tracking-tight"
    ]
   }
  ],
@@ -446,7 +434,7 @@
   "windowed": false
  },
  "size": {
-  "min": 21421,
-  "gzip": 7020
+  "min": 19238,
+  "gzip": 6543
  }
 }

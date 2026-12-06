@@ -472,7 +472,7 @@ describe("tc-trace-waterfall", () => {
   });
 
   for (const theme of ["light", "dark"] as const)
-    test(`axe: the critical path and the cost list in both looks (${theme})`, async () => {
+    test(`axe: the critical path and the cost list (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme}>
         <tc-trace-waterfall critical-path .root=${branchy} elapsed="10000" heading="Critical"></tc-trace-waterfall>
         <tc-trace-waterfall look="clean" critical-path .root=${branchy} elapsed="10000" heading="Critical clean"></tc-trace-waterfall>

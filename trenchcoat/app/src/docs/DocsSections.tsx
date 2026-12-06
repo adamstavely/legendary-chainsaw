@@ -21,7 +21,7 @@ import {
 } from "./usage";
 
 // ── Shared bits ──────────────────────────────────────────────────────────────────────────────────────────────────
-/** Tag names in JSDoc prose ("<tc-look-provider>") are text, not HTML – escaped outside code spans */
+/** Tag names in JSDoc prose ("<tc-dialog>") are text, not HTML – escaped outside code spans */
 export const escapeTags = (text: string) => text.split(/(`[^`]*`)/).map((part, i) => (i % 2 ? part : part.replace(/</g, "&lt;"))).join("");
 /** A description with its inline code and emphasis rendered */
 export const Inline = ({ text }: { text: string }) => <span dangerouslySetInnerHTML={{ __html: marked.parseInline(escapeTags(text), { async: false }) as string }} />;
@@ -241,7 +241,7 @@ export function FrameworksSection({ slug, api, reactTable }: { slug: string; api
                 {fw === "react" && " The wrapper does that for you when you pass the value."}
               </p>
               {controlled?.[fw] ? (
-                <CodeBlock key={`c-${fw}`} code={controlled[fw]!} language={FRAMEWORKS.find(([x]) => x === fw)![3]} look="clean" lineNumbers={false} wrap />
+                <CodeBlock key={`c-${fw}`} code={controlled[fw]!} language={FRAMEWORKS.find(([x]) => x === fw)![3]} lineNumbers={false} wrap />
               ) : (
                 <p className="docs-hint muted">The wrapper doesn't take this value with a callback of its own – see the props below, or use the element through a ref.</p>
               )}
@@ -261,7 +261,7 @@ export function FrameworksSection({ slug, api, reactTable }: { slug: string; api
                 {TWO_WAY_NOTE[fw]}
                 {f.form.formAssociated && fw !== "react" && " It takes part in its form: the value is submitted under its name, and reset with the form."}
               </p>
-              {twoWay(fw, f, react) && <CodeBlock key={`t-${fw}`} code={twoWay(fw, f, react)!} language={fw === "angular" ? "html" : FRAMEWORKS.find(([x]) => x === fw)![3]} look="clean" lineNumbers={false} wrap />}
+              {twoWay(fw, f, react) && <CodeBlock key={`t-${fw}`} code={twoWay(fw, f, react)!} language={fw === "angular" ? "html" : FRAMEWORKS.find(([x]) => x === fw)![3]} lineNumbers={false} wrap />}
             </>
           )}
 

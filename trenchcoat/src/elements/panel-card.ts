@@ -8,7 +8,7 @@ import { tokenMs } from "./internal/util";
  * which folds away. As a link it has no content: the whole row opens something else, such as a details view.
  * Children stay where the page put them, so they keep their state through every toggle; shut, they aren't drawn, so
  * they can't be reached. A child with slot="aside" sits beside the value.
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-panel-card heading="Outputs" value="51" expanded><ul>…</ul></tc-panel-card>
  *   <tc-panel-card heading="Connectors" value="14 to reconnect" mode="link"></tc-panel-card>
@@ -89,7 +89,6 @@ export class TcPanelCard extends TcElement {
           ? html`<button type="button" class="ui-pnc__button" aria-expanded=${this.expanded ? "true" : "false"} aria-controls=${this.id || this.uid} @click=${this.press}>${inner}</button>`
           : html`<button type="button" class="ui-pnc__button" @click=${this.press}>${inner}</button>`}
       </h3>
-      <div class="ui-pnc__card" aria-hidden="true"></div>
       <div class="ui-pnc__top" aria-hidden="true"></div>`;
   }
 
@@ -107,8 +106,7 @@ export class TcPanelCard extends TcElement {
   line-height: var(--tc-line-height-normal);
   color: var(--tc-text-primary);
 }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="pnc"] { padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="pnc"] { padding-bottom: var(--tc-space-0-5); border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+[data-ui="pnc"] { padding-bottom: var(--tc-space-0-5); border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
 [data-ui="pnc"][bare] { padding: 0; border-radius: 0; background: none; box-shadow: none; }
 
 .ui-pnc__head { grid-row: 1; grid-column: 1; min-width: 0; margin: 0; font: inherit; }
@@ -140,23 +138,10 @@ export class TcPanelCard extends TcElement {
 [data-ui="pnc"] > [slot="aside"] { grid-row: 1; grid-column: 2; margin-inline-end: var(--tc-pnc-pad); }
 
 /* The page's children */
-[data-ui="pnc"] > :not(.ui-pnc__head, .ui-pnc__card, .ui-pnc__top, [slot="aside"]) { position: relative; z-index: 1; grid-column: 1 / -1; width: auto; margin-inline: var(--tc-pnc-pad); min-width: 0; }
+[data-ui="pnc"] > :not(.ui-pnc__head, .ui-pnc__top, [slot="aside"]) { position: relative; z-index: 1; grid-column: 1 / -1; width: auto; margin-inline: var(--tc-pnc-pad); min-width: 0; }
 [data-ui="pnc"]::after { content: ""; grid-column: 1 / -1; height: var(--tc-pnc-pad); }
 .ui-pnc__top { order: -1; grid-column: 1 / -1; height: var(--tc-space-1); }
 /* Behind the children, from the second row to the tray's inset. The children stay the host's own, so no box can hold them */
-.ui-pnc__card { display: none; }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="pnc"]:not([bare]) .ui-pnc__card {
-  display: block;
-  position: absolute;
-  z-index: 0;
-  grid-column: 1 / -1;
-  grid-row: 2 / auto;
-  inset: 0 0 var(--tc-tray-inset);
-  border-radius: var(--tc-card-radius);
-  background: var(--tc-surface-on-tray);
-  box-shadow: var(--tc-card-shadow);
-}
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="pnc"]:not([bare]) .ui-pnc__top { height: var(--tc-pnc-pad); }
 
 /* Shut, or a link: only the header */
 [data-ui="pnc"]:not([expanded]) > :not(.ui-pnc__head, [slot="aside"]),

@@ -9,7 +9,7 @@
 Slim gradient panels with one open product screen in the middle – pick a panel and it glides open (uses `button`)
 
 - **Element:** `<tc-agent-gallery>`
-- **Size:** 15.6 KB gzip · 53.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 15.2 KB gzip · 51.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -23,7 +23,7 @@ Slim gradient panels with one open product screen in the middle – pick a panel
 
 ## Example
 
-The live example is in the gallery at `#/blocks/agent-gallery`, in both looks; Replay restarts its animations.
+The live example is in the gallery at `#/blocks/agent-gallery`; Replay restarts its animations.
 
 ## Overview
 
@@ -54,11 +54,11 @@ side, so the gallery goes round without an end.
 5. **Caption** `.ui-ag__caption` – the open agent's name and description
 6. **Arrows** `.ui-ag__arrows` – Previous and Next
 
-## Looks
+## Appearance
 
-One look in both Standard and Clean, as the block it came from. Each agent's `colors` – strong, then soft – paint its
-artwork and screen marks. `--tc-agent-gallery-height`, `--tc-agent-gallery-side`, `--tc-agent-gallery-gap` and
-`--tc-agent-gallery-open` size the track and panels; `--tc-agent-gallery-move` is the glide's length.
+Each agent's `colors` – strong, then soft – paint its artwork and screen marks. `--tc-agent-gallery-height`,
+`--tc-agent-gallery-side`, `--tc-agent-gallery-gap` and `--tc-agent-gallery-open` size the track and panels;
+`--tc-agent-gallery-move` is the glide's length.
 
 ## Usage
 
@@ -164,7 +164,6 @@ export class AgentGalleryExample {
 | `items` | – | `GalleryItem[]` | `[ { id: "triage", name: "Support triage", description: "Sorts new tickets by urgency and routes them to the right team.", colors: ["#8b5cf6", "#e9d5ff"], trigger: "Ticket created", steps: ["Read the ticket and detect the product area.", "Set priority from customer plan and sentiment.", "Assign the team and post a summary in the thread."], skills: ["Classify ticket", "Summarize thread"], guardrail: "Cannot close tickets", }, { id: "enrich", name: "Lead enrichment", description: "Fills in company data for every new lead before sales picks it up.", colors: ["#2f6bff", "#c7d7ff"], trigger: "Lead added", steps: ["Look up the company by email domain.", "Add size, industry and location to the record.", "Score the lead and notify the owner above 80."], skills: ["Find company", "Score lead"], guardrail: "Cannot change lead owner", }, { id: "recap", name: "Meeting recap", description: "Turns call transcripts into notes, decisions and next steps.", colors: ["#ec4899", "#fbcfe8"], trigger: "Call ended", steps: ["Pull the transcript from the recording.", "Write a short recap with decisions and owners.", "Create follow-up tasks and share the notes."], skills: ["Write recap", "Create tasks"], guardrail: "Cannot email external guests", }, { id: "churn", name: "Churn watch", description: "Spots accounts that go quiet and suggests a save play.", colors: ["#f97316", "#fed7aa"], trigger: "Usage drops 30%", steps: ["Compare weekly usage against the last quarter.", "Check open tickets and recent NPS answers.", "Draft a check-in for the account manager."], skills: ["Read usage", "Draft check-in"], guardrail: "Cannot offer discounts", }, { id: "onboard", name: "Onboarding coach", description: "Guides new customers through setup and nudges when they get stuck.", colors: ["#14b8a6", "#ccfbf1"], trigger: "Workspace created", steps: ["Send a welcome note with the first three steps.", "Watch for steps that stay open for two days.", "Offer a short call when setup stalls."], skills: ["Send nudge", "Book call"], guardrail: "Cannot change billing", }, { id: "review", name: "Content review", description: "Checks drafts for tone, claims and brand terms before they ship.", colors: ["#6366f1", "#e0e7ff"], trigger: "Draft submitted", steps: ["Check tone against the brand guide.", "Flag claims that need a source.", "Suggest fixes inline and tag the author."], skills: ["Check tone", "Flag claims"], guardrail: "Cannot publish", }, { id: "release", name: "Release notes", description: "Writes customer-facing notes from merged pull requests.", colors: ["#d946ef", "#f5d0fe"], trigger: "Release tagged", steps: ["Collect merged pull requests since the last tag.", "Group them into features, fixes and changes.", "Draft notes in plain language for review."], skills: ["Group changes", "Write notes"], guardrail: "Cannot post without review", }, ]` | The agents |
 | `index` | `index` | `number \| undefined` | `undefined` | The open agent's index – unset, the middle one. The gallery glides there the short way round |
 | `activeIndex` | – | `` | – | The open agent's index |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -176,32 +175,32 @@ export class AgentGalleryExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-ag-space-36px` | `36px` | both |
-| `--tc-ag-space-22px` | `22px` | both |
-| `--tc-ag-space-7px` | `7px` | both |
-| `--tc-ag-space-5px` | `5px` | both |
-| `--tc-ag-space-560px` | `560px` | both |
-| `--tc-ag-space-400px` | `400px` | both |
-| `--tc-ag-space-1px` | `1px` | both |
-| `--tc-ag-space-3px` | `3px` | both |
-| `--tc-ag-space-9px` | `9px` | both |
-| `--tc-ag-space-26px` | `26px` | both |
-| `--tc-ag-fs-7_5px` | `7.5px` | both |
-| `--tc-ag-fs-9px` | `9px` | both |
-| `--tc-ag-fs-10_5px` | `10.5px` | both |
-| `--tc-ag-fs-8_5px` | `8.5px` | both |
-| `--tc-ag-track--0_025em` | `-0.025em` | both |
-| `--tc-agent-gallery-base-top` | `light-dark(#f4f4f6, #232326)` | both |
-| `--tc-agent-gallery-base-bottom` | `light-dark(#e9e9ee, #1a1a1c)` | both |
-| `--tc-agent-gallery-shine` | `light-dark(rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.08))` | both |
-| `--tc-agent-gallery-screen-shadow` | `0 0 0 1px light-dark(#ececec, #2a2a2e), 0 20px 50px -20px light-dark(rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.5))` | both |
-| `--tc-agent-gallery-move` | `620ms` | both |
-| `--tc-agent-gallery-height` | `400px` | both |
-| `--tc-agent-gallery-side` | `56px` | both |
-| `--tc-agent-gallery-gap` | `10px` | both |
-| `--tc-agent-gallery-open` | `calc(100cqw - 2 * (var(--tc-agent-gallery-side) + var(--tc-agent-gallery-gap)) - 24px)` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-ag-space-36px` | `36px` |
+| `--tc-ag-space-22px` | `22px` |
+| `--tc-ag-space-7px` | `7px` |
+| `--tc-ag-space-5px` | `5px` |
+| `--tc-ag-space-560px` | `560px` |
+| `--tc-ag-space-400px` | `400px` |
+| `--tc-ag-space-1px` | `1px` |
+| `--tc-ag-space-3px` | `3px` |
+| `--tc-ag-space-9px` | `9px` |
+| `--tc-ag-space-26px` | `26px` |
+| `--tc-ag-fs-7_5px` | `7.5px` |
+| `--tc-ag-fs-9px` | `9px` |
+| `--tc-ag-fs-10_5px` | `10.5px` |
+| `--tc-ag-fs-8_5px` | `8.5px` |
+| `--tc-ag-track--0_025em` | `-0.025em` |
+| `--tc-agent-gallery-base-top` | `light-dark(#f4f4f6, #232326)` |
+| `--tc-agent-gallery-base-bottom` | `light-dark(#e9e9ee, #1a1a1c)` |
+| `--tc-agent-gallery-shine` | `light-dark(rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.08))` |
+| `--tc-agent-gallery-screen-shadow` | `0 0 0 1px light-dark(#ececec, #2a2a2e), 0 20px 50px -20px light-dark(rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.5))` |
+| `--tc-agent-gallery-move` | `620ms` |
+| `--tc-agent-gallery-height` | `400px` |
+| `--tc-agent-gallery-side` | `56px` |
+| `--tc-agent-gallery-gap` | `10px` |
+| `--tc-agent-gallery-open` | `calc(100cqw - 2 * (var(--tc-agent-gallery-side) + var(--tc-agent-gallery-gap)) - 24px)` |
 
 #### Design tokens it reads (56)
 
@@ -395,7 +394,7 @@ The arrows are named "Previous agent" and "Next agent".
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -468,7 +467,7 @@ The arrows are named "Previous agent" and "Next agent".
 | Typical update | **0.5 ms** | re-render with the same data |
 | First on the page | 20 ms | default properties; includes adding its CSS to the document |
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

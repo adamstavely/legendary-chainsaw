@@ -9,7 +9,7 @@
 Your own conclusions, assumptions and open questions, kept apart from the model's output and exported with where they came from
 
 - **Element:** `<tc-synthesis-notes>`
-- **Size:** 10.9 KB gzip · 36.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.5 KB gzip · 34.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -57,11 +57,10 @@ judgement travels with the work instead of being mixed into what the AI said.
 5. **Add** `.ui-syn__add` – opens a field for a new note in that list
 6. **Tray line** `.ui-syn__foot` – the session, the author and the count; Undo after a removal
 
-## Looks
+## Appearance
 
-Standard sets the header and the provenance line on a gray tray and the lists on a white card inside it. Clean is one
-white card with hairline dividers between the lists and the provenance line in its last row. Both show Edit and
-Remove only on hover or focus, and always on touch screens.
+One white card with hairline dividers between the lists and the provenance line in its last row. Edit and Remove show
+only on hover or focus, and always on touch screens.
 
 ## Usage
 
@@ -172,7 +171,6 @@ export class SynthesisNotesExample {
 | `author` | `author` | `string` | `""` | Who wrote the notes – shown on the tray and exported with them |
 | `undoFor` | `undo-for` | `number` | `5000` | How long Undo stays after a removal, in ms; it waits while the pointer or focus is on it. `Infinity` keeps it until the next removal |
 | `noExport` | `no-export` | `boolean` | `false` | Hides Export |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -393,7 +391,7 @@ to the next note in the list, the one before, or the list's Add button; Undo ret
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

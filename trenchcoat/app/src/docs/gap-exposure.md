@@ -39,11 +39,10 @@ priority or by severity, and can show only the uncovered gaps.
 9. **Owner** `.ui-gexp__owner` – the owner's initials
 10. **Invested** `.ui-gexp__money` – money and people put in so far
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it. Clean is one white card with the
-header as its first row. The rows, panel and controls are the same in both. As the element narrows, the investment
-column goes first, then each row stacks: severity and coverage on top, the gap below.
+One white card with the header as its first row. As the element narrows, the investment column goes first, then each
+row stacks: severity and coverage on top, the gap below.
 
 ## Keyboard
 

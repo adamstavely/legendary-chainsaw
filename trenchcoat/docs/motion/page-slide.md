@@ -9,7 +9,7 @@
 Views that slide side by side as you move between them – forward from the end, back from the start, with a touch of parallax, the height gliding along and focus landing on the new view's heading
 
 - **Element:** `<tc-page-slide>`
-- **Size:** 5.9 KB gzip · 15.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 5.5 KB gzip · 14.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -233,7 +233,7 @@ of your own if it matters.
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

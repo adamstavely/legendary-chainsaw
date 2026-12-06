@@ -9,7 +9,7 @@
 The assistant in a small scene – happy above an empty tray, thinking beside a stack of pages, or asleep beside a sign
 
 - **Element:** `<tc-agent-scene>`
-- **Size:** 10.8 KB gzip · 30.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.5 KB gzip · 28.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -49,9 +49,9 @@ it follows reduced motion and rests when nothing's happening.
 1. **Scene** `.ui-ags-art` – the tray, pages or sign
 2. **Face** `.ui-ags-face` – the assistant
 
-## Looks
+## Appearance
 
-One look. Colours follow the page theme through `light-dark()`. A page can set `size`, the face's size in pixels.
+Colours follow the page theme through `light-dark()`. A page can set `size`, the face's size in pixels.
 
 ## Usage
 
@@ -147,11 +147,11 @@ export class AgentSceneExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-agent-scene-line` | `light-dark(#c3cad4, #5c6068)` | both |
-| `--tc-agent-scene-page` | `light-dark(#ffffff, #2a2a2e)` | both |
-| `--tc-agent-scene-bar` | `light-dark(#e6e9ee, #44464d)` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-agent-scene-line` | `light-dark(#c3cad4, #5c6068)` |
+| `--tc-agent-scene-page` | `light-dark(#ffffff, #2a2a2e)` |
+| `--tc-agent-scene-bar` | `light-dark(#e6e9ee, #44464d)` |
 
 ## Frameworks
 
@@ -212,7 +212,7 @@ becomes `role="img"` named by the label.
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

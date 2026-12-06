@@ -9,7 +9,7 @@
 Content that glides open and shut to its real height, with nothing to measure, and can't be reached while shut
 
 - **Element:** `<tc-collapse>`
-- **Size:** 4.3 KB gzip · 11.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 3.9 KB gzip · 9.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -46,9 +46,9 @@ Content that glides open and shut. It animates to the content's real height with
 
 1. **Collapse** `[data-ui="cps"]` – holds one child, which is what opens and shuts
 
-## Looks
+## Appearance
 
-No look of its own. It follows `--tc-duration-slow` and `--tc-ease-move`.
+It follows `--tc-duration-slow` and `--tc-ease-move`.
 
 ## Usage
 
@@ -192,7 +192,7 @@ Shut content is `inert`, so it's skipped. Point your button at it with `aria-exp
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

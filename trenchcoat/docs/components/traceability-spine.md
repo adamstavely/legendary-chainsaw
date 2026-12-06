@@ -9,7 +9,7 @@
 The chain from open questions to outcomes – a column per stage from questions and gaps to work, papers and who cites them, linked cards joined by lines, and a card's whole path traced on click with the rest dimmed
 
 - **Element:** `<tc-traceability-spine>`
-- **Size:** 9.8 KB gzip · 31.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.4 KB gzip · 29.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -58,12 +58,11 @@ builds on it. The rest dims, so it's easy to see which question a paper resolved
 5. **Lines** `.ui-tsp__lines` – the links between cards, the traced path drawn darker
 6. **More** `.ui-tsp__more` – “+80 more citing works” under a stage with items not shown
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it. Clean is one white card with the
-header as its first row. The columns, cards and lines are the same in both. Each stage's colour comes from
-`--tc-tsp-question`, `--tc-tsp-gap`, `--tc-tsp-work`, `--tc-tsp-paper` and `--tc-tsp-cited`, and the column width from
-`--tc-tsp-col`; set any of them on the element.
+One white card, with the header as its first row. Each stage's colour comes from `--tc-tsp-question`, `--tc-tsp-gap`,
+`--tc-tsp-work`, `--tc-tsp-paper` and `--tc-tsp-cited`, and the column width from `--tc-tsp-col`; set any of them on
+the element.
 
 ## Usage
 
@@ -182,7 +181,6 @@ export class TraceabilitySpineExample {
 | `stages` | – | `SpineStage[]` | `[ { id: "question", label: "Questions", noun: ["question", "questions"] }, { id: "gap", label: "Gaps", noun: ["gap", "gaps"] }, { id: "work", label: "Work in flight", noun: ["work item", "work items"] }, { id: "paper", label: "Papers", noun: ["paper", "papers"] }, { id: "cited", label: "Cited by", noun: ["citing work", "citing works"] }, ]` | The stages, a column each, left to right |
 | `nodes` | – | `SpineNode[]` | `[]` | The items, each in a stage, with the ids it links to |
 | `selected` | – | `string \| null` | `null` | The card whose path is traced. Changed by the user unless a tc-selected-change listener calls preventDefault() |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -196,19 +194,19 @@ export class TraceabilitySpineExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-tsp-question` | `var(--tc-icon-muted)` | both |
-| `--tc-tsp-gap` | `var(--tc-chart-1)` | both |
-| `--tc-tsp-work` | `var(--tc-tone-violet-solid)` | both |
-| `--tc-tsp-paper` | `var(--tc-status-success-solid)` | both |
-| `--tc-tsp-cited` | `var(--tc-tone-amber-solid)` | both |
-| `--tc-tsp-col` | `176px` | both |
-| `--tc-tsp-bg` | `var(--tc-surface-raised)` | standard, clean |
+| Custom property | Value |
+| --- | --- |
+| `--tc-tsp-question` | `var(--tc-icon-muted)` |
+| `--tc-tsp-gap` | `var(--tc-chart-1)` |
+| `--tc-tsp-work` | `var(--tc-tone-violet-solid)` |
+| `--tc-tsp-paper` | `var(--tc-status-success-solid)` |
+| `--tc-tsp-cited` | `var(--tc-tone-amber-solid)` |
+| `--tc-tsp-col` | `176px` |
+| `--tc-tsp-bg` | `var(--tc-surface-raised)` |
 
-#### Design tokens it reads (81)
+#### Design tokens it reads (77)
 
-`--tc-action-ghost-bg-hover`, `--tc-avatar-font-weight`, `--tc-border-default`, `--tc-border-selected`, `--tc-border-strong`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-chart-1`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-meter-fill`, `--tc-meter-radius`, `--tc-meter-track`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-full`, `--tc-radius-md`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-6`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-info-bg`, `--tc-status-info-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-success-solid`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-sunken`, `--tc-surface-tray`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tone-amber-solid`, `--tc-tone-violet-solid`, `--tc-tracking-caps`, `--tc-tray-inset`, `--tc-tray-radius`, `--tc-tsp-cols`, `--tc-tsp-edge`
+`--tc-action-ghost-bg-hover`, `--tc-avatar-font-weight`, `--tc-border-default`, `--tc-border-selected`, `--tc-border-strong`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-chart-1`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-meter-fill`, `--tc-meter-radius`, `--tc-meter-track`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-full`, `--tc-radius-md`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-6`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-info-bg`, `--tc-status-info-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-success-solid`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-raised`, `--tc-surface-sunken`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tone-amber-solid`, `--tc-tone-violet-solid`, `--tc-tracking-caps`, `--tc-tsp-cols`, `--tc-tsp-edge`
 
 ## Frameworks
 
@@ -399,7 +397,7 @@ lines and the stage colours are hidden; the path is in the message.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

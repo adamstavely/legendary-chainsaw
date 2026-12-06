@@ -9,7 +9,7 @@
 Metric card with a multi-line chart and a tooltip that follows the pointer
 
 - **Element:** `<tc-kpi-chart>`
-- **Size:** 10.5 KB gzip · 36.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.6 KB gzip · 28.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -63,11 +63,9 @@ where the forecast starts; the tooltip reads forecast points as “Forecast · 1
 6. **Legend** `.ui-kpi__legend` – names each line by its colour and stroke pattern, and the forecast's dashes
 7. **Forecast** `.ui-kpi__forecast` – a line's dashed forecast part, over its range `.ui-kpi__band`, after the rule
 
-## Looks
+## Appearance
 
-Standard puts the header on a gray tray above the white card, with roomier padding, the change as coloured text after
-the value, and the footer as a muted line under the chart. Clean is one white card with the header as its first row,
-hairline shadows, the change as a tinted pill, and the footer as the
+One white card with the header as its first row, hairline shadows, the change as a tinted pill, and the footer as the
 card's last row under a divider.
 
 ## Usage
@@ -212,7 +210,6 @@ export class KpiChartExample {
 | `index` | `index` | `number \| null` | `null` | The highlighted point, or null for none (then `defaultIndex` shows) |
 | `fill` | `fill` | `boolean` | `false` | Fill the container: no max-width, the card stretches and the plot grows with its height |
 | `forecastLabel` | `forecast-label` | `string` | `"Forecast"` | The word for forecast points: the label at the rule where the forecast starts, in the legend and tooltip |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -221,9 +218,9 @@ export class KpiChartExample {
 | --- | --- | --- | --- |
 | `tc-index-change` | – | Yes | The highlighted point changes by pointer or keyboard; detail `{ index: number \| null }`. Cancelable: prevent it to control `index` |
 
-#### Design tokens it reads (64)
+#### Design tokens it reads (53)
 
-`--tc-border-strong`, `--tc-border-subtle`, `--tc-caption-tracking`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-quick`, `--tc-duration-reveal-slow`, `--tc-ease-decelerate`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-focus-outline`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-3xl`, `--tc-font-size-4xl`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-kpi-chart-shift`, `--tc-line-height-display`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-menu-bg`, `--tc-menu-radius`, `--tc-menu-shadow`, `--tc-pill-font-size-lg`, `--tc-pill-font-weight`, `--tc-pill-h-lg`, `--tc-pill-px-lg`, `--tc-pill-radius`, `--tc-radius-xs`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-4-5`, `--tc-space-5`, `--tc-space-6`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tracking-tight`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-border-strong`, `--tc-caption-tracking`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-quick`, `--tc-duration-reveal-slow`, `--tc-ease-decelerate`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-focus-outline`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-3xl`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-kpi-chart-shift`, `--tc-line-height-display`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-menu-bg`, `--tc-menu-radius`, `--tc-menu-shadow`, `--tc-pill-font-size-lg`, `--tc-pill-font-weight`, `--tc-pill-h-lg`, `--tc-pill-px-lg`, `--tc-pill-radius`, `--tc-radius-xs`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-5`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tracking-tight`
 
 #### Functions
 
@@ -419,7 +416,7 @@ where it starts (“…; the forecast starts at May”), and forecast points are
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -444,7 +441,7 @@ where it starts (“…; the forecast starts at May”), and forecast points are
 | Container size queries | 105 | 110 | 16 | 16 | itself | Components adapt to the width they're given, not the window's. |
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit | Focus rings for keyboard users. |
 | inset | 87 | 66 | 14.1 | 14.1 | itself | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 
 ### Progressive
 
@@ -510,7 +507,7 @@ What it renders doesn't grow with labels (tested to 1,000 items).
   `deltaFormat` (“+8.6%”), so it doesn't read as money (“+$9”).
 - For a metric where less is better – latency, cost, error rate – set `lower-is-better`: a drop then shows green and a
   rise red. The sign still says which way it moved.
-- Leave a series' `color` unset to take the look's chart palette (`--tc-chart-1` to `--tc-chart-6`, in order), or set
+- Leave a series' `color` unset to take the chart palette (`--tc-chart-1` to `--tc-chart-6`, in order), or set
   any CSS colour, including a token such as `var(--tc-chart-2)` or `var(--tc-status-danger-fg)`. Colours are applied
   as styles, so custom properties resolve in both themes.
 - Keep `labels` short for the axis (“Mar 4”) and put the longer form in `tooltipLabels` (“Tue, Mar 4”) – screen
@@ -525,7 +522,7 @@ What it renders doesn't grow with labels (tested to 1,000 items).
 - Give every series the same number of values as there are `labels`.
 - Set `default-index` to the latest point when the newest day matters most – its tooltip shows at rest.
 - Keep to four lines or fewer; after that the patterns repeat.
-- Prefer the chart tokens to literal colours, so the lines follow the look and the dark theme.
+- Prefer the chart tokens to literal colours, so the lines follow the dark theme.
 
 ### Don't
 

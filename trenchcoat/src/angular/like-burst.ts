@@ -39,7 +39,6 @@ export class LikeBurst {
   @Input() set locale(v: TcLikeBurst["locale"]) {
     this.#el.locale = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcLikeBurst["look"]) {
     this.#el.look = v;
   }

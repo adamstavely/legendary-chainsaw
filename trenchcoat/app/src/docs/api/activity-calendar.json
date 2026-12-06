@@ -102,14 +102,6 @@
      "readonly": false
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -132,39 +124,23 @@
    "cssProperties": [
     {
      "name": "--tc-acal-ink",
-     "value": "var(--tc-chart-1)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-chart-1)"
     },
     {
      "name": "--tc-acal-track",
-     "value": "var(--tc-fill-default)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-fill-default)"
     },
     {
      "name": "--tc-acal-cell",
-     "value": "14px",
-     "looks": [
-      "both"
-     ]
+     "value": "14px"
     },
     {
      "name": "--tc-acal-gap",
-     "value": "3px",
-     "looks": [
-      "both"
-     ]
+     "value": "3px"
     },
     {
      "name": "--tc-acal-bg",
-     "value": "var(--tc-surface-raised)",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "var(--tc-surface-raised)"
     }
    ],
    "tokens": [
@@ -195,14 +171,10 @@
     "--tc-space-3",
     "--tc-space-4",
     "--tc-space-6",
-    "--tc-surface-on-tray",
     "--tc-surface-raised",
-    "--tc-surface-tray",
     "--tc-text-muted",
     "--tc-text-primary",
-    "--tc-text-secondary",
-    "--tc-tray-inset",
-    "--tc-tray-radius"
+    "--tc-text-secondary"
    ]
   }
  ],
@@ -428,7 +400,6 @@
     "progressive": false,
     "why": "Every rule is keyed on :where() so the page can override it.",
     "via": [
-     "itself",
      "internal/base",
      "tokens.css"
     ]
@@ -510,7 +481,7 @@
   "windowed": false
  },
  "size": {
-  "min": 29455,
-  "gzip": 9757
+  "min": 27028,
+  "gzip": 9262
  }
 }

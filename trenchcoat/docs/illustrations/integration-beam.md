@@ -9,7 +9,7 @@
 Your product between the tools it connects – light pulses flow along curved beams, hover to focus a tool, click to pause it; a few sync cycles each time it comes into view
 
 - **Element:** `<tc-integration-beam>`
-- **Size:** 12.7 KB gzip · 36.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.4 KB gzip · 34.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -54,11 +54,11 @@ widths the tools stack above and below, and the beams bend into their new places
 3. **Product** `.ui-ib__center` – the dark tile with your mark in the middle
 4. **Status** `.ui-ib__chip` – “Syncing…”, “6 connected” or “All paused”, under your product
 
-## Looks
+## Appearance
 
-One look. Colours follow the page theme through `light-dark()`, so it works with a `.dark` class, `data-theme`,
-`data-tc-theme` or the system setting. A paused tool turns grey and its beam turns to a faint dashed line; the beam you
-point at or focus brightens while the others dim.
+Colours follow the page theme through `light-dark()`, so it works with a `.dark` class, `data-theme`, `data-tc-theme`
+or the system setting. A paused tool turns grey and its beam turns to a faint dashed line; the beam you point at or
+focus brightens while the others dim.
 
 ## Usage
 
@@ -258,7 +258,7 @@ says what a click did: “Slack paused. 5 of 6 connected.” The beams, pulses a
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -328,7 +328,7 @@ says what a click did: “Slack paused. 5 of 6 connected.” The beams, pulses a
 | Typical update | **0.5 ms** | re-render with the same data |
 | First on the page | 19 ms | default properties; includes adding its CSS to the document |
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 3 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

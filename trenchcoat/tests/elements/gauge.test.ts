@@ -2,7 +2,7 @@
  * <tc-gauge> in real browsers: the meter and what it's read as, the band the value falls in, the bands, ticks and
  * target, the change from `previous`, the shapes and sizes, the ticks ring (its count, what's lit, the lights changing
  * in turn, reduced motion), the editable slider by keyboard and pointer, controlled use, the React wrapper and axe in
- * both looks and both themes.
+ * both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -25,27 +25,25 @@ const BANDS: GaugeBand[] = [
 ];
 const meter = (el: Element) => el.querySelector<HTMLElement>(".ui-gau__meter")!;
 const key = (target: Element, k: string, init: KeyboardEventInit = {}) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true, ...init }));
-const make = (look: "standard" | "clean" = "standard") =>
+const make = (look: "clean" = "clean") =>
   fixture<TcGauge>(html`<tc-gauge look=${look} label="Storage used" unit="%" .value=${72} .bands=${BANDS} .target=${80} .previous=${68} good="down"></tc-gauge>`);
 
 describe("tc-gauge", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: a meter named by its label, read with its band`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("gau");
-      expect(el.dataset.look).toBe(look);
-      const m = meter(el);
-      expect(m.getAttribute("role")).toBe("meter");
-      expect(m.hasAttribute("tabindex")).toBe(false);
-      expect(document.getElementById(m.getAttribute("aria-labelledby")!)!.textContent).toBe("Storage used");
-      expect([m.getAttribute("aria-valuenow"), m.getAttribute("aria-valuemin"), m.getAttribute("aria-valuemax")]).toEqual(["72", "0", "100"]);
-      expect(m.getAttribute("aria-valuetext")).toBe("72%, Warning");
-      expect(el.querySelector(".ui-gau__value")!.textContent).toBe("72%");
-      const band = el.querySelector<HTMLElement>(".ui-gau__band-label")!;
-      expect(band.textContent!.trim()).toBe("Warning");
-      expect(band.dataset.tone).toBe("warning");
-    });
-  }
+  test(`a meter named by its label, read with its band`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("gau");
+    expect(el.dataset.look).toBe("clean");
+    const m = meter(el);
+    expect(m.getAttribute("role")).toBe("meter");
+    expect(m.hasAttribute("tabindex")).toBe(false);
+    expect(document.getElementById(m.getAttribute("aria-labelledby")!)!.textContent).toBe("Storage used");
+    expect([m.getAttribute("aria-valuenow"), m.getAttribute("aria-valuemin"), m.getAttribute("aria-valuemax")]).toEqual(["72", "0", "100"]);
+    expect(m.getAttribute("aria-valuetext")).toBe("72%, Warning");
+    expect(el.querySelector(".ui-gau__value")!.textContent).toBe("72%");
+    const band = el.querySelector<HTMLElement>(".ui-gau__band-label")!;
+    expect(band.textContent!.trim()).toBe("Warning");
+    expect(band.dataset.tone).toBe("warning");
+  });
 
   test("the band: up to and including each `to`, the last running to max; no bands, no band word", async () => {
     const el = await make();

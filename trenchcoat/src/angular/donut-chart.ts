@@ -134,7 +134,6 @@ export class DonutChart {
   @Input() set overallTotal(v: TcDonutChart["overallTotal"]) {
     this.#el.overallTotal = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcDonutChart["look"]) {
     this.#el.look = v;
   }

@@ -87,7 +87,6 @@ export class ConfidenceBrief {
   @Input() set noCopy(v: TcConfidenceBrief["noCopy"] | "" | "true" | "false") {
     this.#el.noCopy = typeof v === "string" ? v !== "false" : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcConfidenceBrief["look"]) {
     this.#el.look = v;
   }

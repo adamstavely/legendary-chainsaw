@@ -35,11 +35,10 @@ a popover under it. Only one of the three popovers is open at a time: opening on
 7. **Account card** `.ui-hn__pop` – the popover holding the `tc-profile-menu`
 8. **Tooltips** `.ui-hn__tip` (and the bell's `.ui-ntc__tip`, the picker's `.ui-apk__tip`) – each trigger's name under it
 
-## Looks
+## Appearance
 
-Standard and Clean differ only in the pieces: the triggers are 32 px round buttons in Standard and 28 px in Clean, the
-account card is Standard's gray tray card or Clean's white menu card, and Clean draws initials in a medium weight. Set
-`look` on the element and the bell and picker inside it follow.
+The triggers are 28 px round buttons, the account card is a white menu card, and initials are drawn in a medium
+weight.
 
 For a taller bar, size the pieces from the page on `tc-header-nav`, and the bell and the picker inside it follow:
 `--tc-hn-trigger-size` (the three round buttons; the control height by default), `--tc-hn-icon-size` (the bell and

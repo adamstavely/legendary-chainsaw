@@ -13,7 +13,7 @@ import { cardHead } from "./internal/card-head";
  * cap warns, in words and a mark, when the estimate goes over it.
  *   · `value` is controllable: every change fires a cancelable tc-value-change with the whole value and the field
  *   · the estimates are worked out by `judgeEstimate()`, exported for the page to reuse
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-judge-sampling .segments=${[{ id: "web", label: "Web chat", chatsPerDay: 12000 }]} .models=${[{ id: "small", label: "Small judge", costPerChat: 0.002 }]}
  *     .value=${{ rates: { web: 0.05 }, include: {}, model: "small", budget: 500 }}></tc-judge-sampling>
@@ -327,13 +327,8 @@ export class TcJudgeSampling extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="jsm"] {
-  position: relative; box-sizing: border-box; width: 100%; padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray);
-  container-type: inline-size; font-family: var(--tc-font-sans); font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-normal); color: var(--tc-text-muted); text-align: left; -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="jsm"] {
+/* One quiet white card */
+[data-ui="jsm"] {
   position: relative; box-sizing: border-box; width: 100%; overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow);
   container-type: inline-size; font-family: var(--tc-font-sans); font-size: var(--tc-font-size-md); font-weight: var(--tc-font-weight-regular); line-height: var(--tc-line-height-normal); color: var(--tc-text-secondary); text-align: left; -webkit-font-smoothing: antialiased;
 }
@@ -344,7 +339,6 @@ export class TcJudgeSampling extends TcElement {
 [data-ui="jsm"] svg { display: block; flex: none; }
 [data-ui="jsm"] :is(select, input):focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-jsm__sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-jsm__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-jsm__aside { font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ui-jsm__body { display: grid; gap: var(--tc-space-4); padding: var(--tc-space-4); }
 .ui-jsm__section { display: grid; gap: var(--tc-space-2); }

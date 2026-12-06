@@ -1,5 +1,5 @@
 /*
- * <tc-budget-guard> in real browsers: the host and both looks, ok → warn → stop, the pace, raising a cap (and
+ * <tc-budget-guard> in real browsers: the host, ok → warn → stop, the pace, raising a cap (and
  * controlled use), the stop event, focus after a raise, the React wrapper and axe.
  */
 import { html } from "lit";
@@ -15,13 +15,13 @@ import { cleanup, fixture, settle } from "./helpers";
 
 afterEach(cleanup);
 
-const looks = ["standard", "clean"] as const;
+const looks = ["clean"] as const;
 const spend = (used: number, extra: Partial<BudgetLimit> = {}): BudgetLimit => ({ id: "spend", label: "Spend", kind: "currency", used, cap: 5, rate: 0.5, ...extra });
 const TOKENS: BudgetLimit = { id: "tokens", label: "Tokens", kind: "tokens", used: 182_400, cap: 250_000 };
 const CALLS: BudgetLimit = { id: "calls", label: "Tool calls", unit: "calls", used: 12, cap: 40 };
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const plain = (s: string | null | undefined) => (s ?? "").replace(/ /g, " ").replace(/\s+/g, " ").trim();
-const guard = (limits: BudgetLimit[], look = "standard", status = "running") =>
+const guard = (limits: BudgetLimit[], look = "clean", status = "running") =>
   fixture<TcBudgetGuard>(html`<tc-budget-guard look=${look} task="Research agent" status=${status} .limits=${limits}></tc-budget-guard>`);
 
 describe("tc-budget-guard", () => {

@@ -20,7 +20,7 @@ export type ChartSpecCheck = { valid: boolean; errors: SpecIssue[]; warnings: Sp
 
 
 /** Properties a spec never sets, though the chart declares them: its own working state */
-const PRIVATE = new Set(["look", "contextLook", "measured", "active", "via", "onScreen", "zoomed", "brushTick"]);
+const PRIVATE = new Set(["look", "measured", "active", "via", "onScreen", "zoomed", "brushTick"]);
 
 /**
  * Any chart from a JSON spec – checked first, then drawn with the chart the spec names; what's wrong is shown instead

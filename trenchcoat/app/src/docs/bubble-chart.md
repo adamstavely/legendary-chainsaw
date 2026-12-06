@@ -53,17 +53,17 @@ format and a change in % with its sign.
 9. **Stat tile** `.ui-bbl__stat` – with `stats`, a name `.ui-bbl__stat-label` and value `.ui-bbl__stat-value`, and its
    change `.ui-bbl__stat-change`
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row; `bare` drops both, for a chart inside another component. Inks come from the chart tokens through overridable
-component tokens on the element: `--tc-plot-accent` and `--tc-plot-rest` for emphasis, `--tc-plot-grid` for grid
-lines, `--tc-plot-bg` for the line parting overlapping circles, and `--tc-bbl-trend` for the trend line and its band. The canvas reads the same tokens, so it follows the
-look and the theme. Groups take `--tc-plot-ink-1` to `--tc-plot-ink-6`; the points the legend isn't isolating take
+One white card with the header as its first row; `bare` drops the card and its header, for a chart inside another
+component. Inks come from the chart tokens through overridable component tokens on the element: `--tc-plot-accent` and
+`--tc-plot-rest` for emphasis, `--tc-plot-grid` for grid lines, `--tc-plot-bg` for the line parting overlapping
+circles, and `--tc-bbl-trend` for the trend line and its band. The canvas reads the same tokens, so it follows the
+theme. Groups take `--tc-plot-ink-1` to `--tc-plot-ink-6`; the points the legend isn't isolating take
 `--tc-bbl-muted`. A hidden group's swatch turns to an outline and its name is struck through, so it doesn't rest on
-colour. Stat tiles are white tiles on the Standard tray and wells in the Clean card, at least `--tc-bbl-stat-min` wide,
-wrapping on narrow cards. Names are written in the text inks beside the circles, never on them. `still` (or the system's
-reduced-motion setting) draws everything at once.
+colour. Stat tiles are wells in the card, at least `--tc-bbl-stat-min` wide, wrapping on narrow cards. Names are
+written in the text inks beside the circles, never on them. `still` (or the system's reduced-motion setting) draws
+everything at once.
 
 ## Keyboard
 

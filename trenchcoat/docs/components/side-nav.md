@@ -9,7 +9,7 @@
 An app's main navigation down the side – brand, places with icons and badges in sections, the current page, real links with a cancelable `tc-navigate` for routing, a footer of the page's own and a fold into an icon-only rail
 
 - **Element:** `<tc-side-nav>`
-- **Size:** 7.8 KB gzip · 24.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.4 KB gzip · 22.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -60,10 +60,9 @@ icon-only rail.
 7. **Icon** `.ui-snav__icon` – the item's icon, or its first letter
 8. **Badge** `.ui-snav__badge` – a count or a short word after the label
 
-## Looks
+## Appearance
 
-Standard is a gray bar, like the page behind a white panel, with the current item on a white pill. Clean is a white
-bar with a hairline edge and the current item tinted in the accent. `--tc-snav-width` and `--tc-snav-rail` on
+A white bar with a hairline edge and the current item tinted in the accent. `--tc-snav-width` and `--tc-snav-rail` on
 `tc-side-nav` set the width open and as a rail; `--tc-snav-icon` sets the icons' size.
 
 The brand takes its size and the space under it from the page too:
@@ -214,7 +213,6 @@ export class SideNavExample {
 | `collapsed` | `collapsed` | `boolean` | `false` | Folded into an icon-only rail |
 | `collapsible` | `collapsible` | `boolean` | `false` | Adds the button that folds the bar into a rail and back |
 | `labels` | – | `Partial<SideNavLabels>` | `{}` | The collapse button's words, merged over defaultSideNavLabels |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -227,24 +225,24 @@ export class SideNavExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-snav-width` | `248px` | both |
-| `--tc-snav-rail` | `60px` | both |
-| `--tc-snav-icon` | `18px` | both |
-| `--tc-snav-current` | `var(--tc-fill-default)` | standard, clean |
-| `--tc-snav-current-shadow` | `none` | standard, clean |
-| `--tc-snav-head-gap` | `var(--tc-space-2)` | not set – this fallback applies |
-| `--tc-snav-brand-weight` | `var(--tc-font-weight-semibold)` | not set – this fallback applies |
-| `--tc-snav-brand-size` | `1em` | not set – this fallback applies |
-| `--tc-snav-brand-line-height` | `1.2` | not set – this fallback applies |
-| `--tc-snav-logo-size` | `28px` | not set – this fallback applies |
-| `--tc-snav-item-gap` | `var(--tc-space-0-5)` | not set – this fallback applies |
-| `--tc-snav-item-height` | `var(--tc-control-h-md)` | not set – this fallback applies |
+| Custom property | Value |
+| --- | --- |
+| `--tc-snav-width` | `248px` |
+| `--tc-snav-rail` | `60px` |
+| `--tc-snav-icon` | `18px` |
+| `--tc-snav-current` | `var(--tc-fill-default)` |
+| `--tc-snav-current-shadow` | `none` |
+| `--tc-snav-head-gap` | `var(--tc-space-2)` – not set; this fallback applies |
+| `--tc-snav-brand-weight` | `var(--tc-font-weight-semibold)` – not set; this fallback applies |
+| `--tc-snav-brand-size` | `1em` – not set; this fallback applies |
+| `--tc-snav-brand-line-height` | `1.2` – not set; this fallback applies |
+| `--tc-snav-logo-size` | `28px` – not set; this fallback applies |
+| `--tc-snav-item-gap` | `var(--tc-space-0-5)` – not set; this fallback applies |
+| `--tc-snav-item-height` | `var(--tc-control-h-md)` – not set; this fallback applies |
 
-#### Design tokens it reads (44)
+#### Design tokens it reads (42)
 
-`--tc-accent-solid`, `--tc-accent-text`, `--tc-border-subtle`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-shadow`, `--tc-control-h-md`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-hover`, `--tc-focus-ring`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-semibold`, `--tc-icon-muted`, `--tc-line-height-none`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-full`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-2`, `--tc-space-3`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-disabled`, `--tc-text-primary`, `--tc-text-secondary`
+`--tc-accent-solid`, `--tc-accent-text`, `--tc-border-subtle`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-control-h-md`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-hover`, `--tc-focus-ring`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-semibold`, `--tc-icon-muted`, `--tc-line-height-none`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-full`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-2`, `--tc-space-3`, `--tc-surface-raised`, `--tc-text-disabled`, `--tc-text-primary`, `--tc-text-secondary`
 
 #### Functions
 
@@ -439,7 +437,7 @@ collapse button says whether the bar is open (`aria-expanded`), and folding anno
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

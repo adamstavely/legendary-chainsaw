@@ -1,6 +1,6 @@
 /*
  * <tc-facet-sidebar> in real browsers: checkboxes, radios, range sliders and fields, dates, chips with Clear all,
- * folding, Show more and a facet's search, zero counts, controlled use, the React wrapper and axe in both looks and
+ * folding, Show more and a facet's search, zero counts, controlled use, the React wrapper and axe and
  * both themes.
  */
 import { html } from "lit";
@@ -29,7 +29,7 @@ const facet = (el: Element, id: string) => el.querySelector<HTMLElement>(`[data-
 const option = (el: Element, id: string, label: string) => [...facet(el, id).querySelectorAll<HTMLLabelElement>(".ui-fct__option-label")].find((l) => text(l.querySelector(".ui-fct__option-text")) === label)!;
 const chips = (el: Element) => [...el.querySelectorAll(".ui-fct__chip > span")].map(text);
 const key = (target: Element, k: string, init: KeyboardEventInit = {}) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true, ...init }));
-const make = (look = "standard", value: FacetValues = {}) => fixture<TcFacetSidebar>(html`<tc-facet-sidebar look=${look} .facets=${FACETS} .value=${value}></tc-facet-sidebar>`);
+const make = (look = "clean", value: FacetValues = {}) => fixture<TcFacetSidebar>(html`<tc-facet-sidebar look=${look} .facets=${FACETS} .value=${value}></tc-facet-sidebar>`);
 
 describe("tc-facet-sidebar", () => {
   test("facetActive: what narrows", () => {
@@ -40,26 +40,24 @@ describe("tc-facet-sidebar", () => {
     expect(facetActive(FACETS[4], { to: "2026-01-01" })).toBe(true);
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: facets with counts, a group per facet, zero counts dimmed`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("fct");
-      expect(el.dataset.look).toBe(look);
-      expect([...el.querySelectorAll(".ui-fct__toggle")].map((b) => [text(b), b.getAttribute("aria-expanded")])).toEqual([
-        ["Kind", "true"],
-        ["Programme", "true"],
-        ["Access", "true"],
-        ["Length", "true"],
-        ["Updated", "true"],
-      ]);
-      expect(facet(el, "kind").querySelector('[role="group"]')!.getAttribute("aria-label")).toBe("Kind");
-      expect(facet(el, "access").querySelector('[role="radiogroup"]')).not.toBeNull();
-      const img = option(el, "kind", "Images");
-      expect(img.closest(".ui-fct__option")!.hasAttribute("data-empty")).toBe(true);
-      expect(img.querySelector("input")!.disabled).toBe(false);
-      expect(el.querySelector(".ui-fct__chips")).toBeNull();
-    });
-  }
+  test(`facets with counts, a group per facet, zero counts dimmed`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("fct");
+    expect(el.dataset.look).toBe("clean");
+    expect([...el.querySelectorAll(".ui-fct__toggle")].map((b) => [text(b), b.getAttribute("aria-expanded")])).toEqual([
+      ["Kind", "true"],
+      ["Programme", "true"],
+      ["Access", "true"],
+      ["Length", "true"],
+      ["Updated", "true"],
+    ]);
+    expect(facet(el, "kind").querySelector('[role="group"]')!.getAttribute("aria-label")).toBe("Kind");
+    expect(facet(el, "access").querySelector('[role="radiogroup"]')).not.toBeNull();
+    const img = option(el, "kind", "Images");
+    expect(img.closest(".ui-fct__option")!.hasAttribute("data-empty")).toBe(true);
+    expect(img.querySelector("input")!.disabled).toBe(false);
+    expect(el.querySelector(".ui-fct__chips")).toBeNull();
+  });
 
   test("checkbox and radio: chips appear, Clear all; a picked radio clicked again goes back to any", async () => {
     const el = await make();
@@ -125,7 +123,7 @@ describe("tc-facet-sidebar", () => {
   });
 
   test("a chip's × removes it and focus moves on; prevented, the value stays", async () => {
-    const el = await make("standard", { kind: ["doc", "note"] });
+    const el = await make("clean", { kind: ["doc", "note"] });
     el.querySelectorAll<HTMLButtonElement>(".ui-fct__chip-x")[0].click();
     await settle();
     expect(el.value).toEqual({ kind: ["note"] });
@@ -182,7 +180,7 @@ describe("tc-facet-sidebar", () => {
   });
 
   test("range fields: emptied goes back to its end; a value that changes nothing is put back; dates past each other swap", async () => {
-    const el = await make("standard", { pages: [20, 80] });
+    const el = await make("clean", { pages: [20, 80] });
     const fields = facet(el, "pages").querySelectorAll<HTMLInputElement>('input[type="number"]');
     const commit = async (f: HTMLInputElement, v: string) => {
       f.value = v;
@@ -212,7 +210,7 @@ describe("tc-facet-sidebar", () => {
   });
 
   test("controlled: after a chip's × or Clear all, focus moves on once the page applies the change", async () => {
-    const el = await make("standard", { kind: ["doc", "note"] });
+    const el = await make("clean", { kind: ["doc", "note"] });
     el.addEventListener("tc-value-change", (e) => {
       e.preventDefault();
       el.value = (e as CustomEvent<FacetValueChange>).detail.value;

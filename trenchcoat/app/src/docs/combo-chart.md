@@ -36,13 +36,13 @@ scrolls into view, then the lines draw in; both glide to new values when the dat
 5. **Legend** `.ui-cmb__stroke` – a short stroke for a line, the shared square for a bar, and `.ui-cmb__axis` naming its axis
 6. **Tooltip** `.tc-chart__tip` – the category and every series' value there
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row; `bare` drops both, for a chart inside another component. Inks come from the chart tokens: `--tc-plot-accent` and
-`--tc-plot-rest` for a bar–line pair, `--tc-plot-ink-1` … `-6` for more series, `--tc-plot-grid` for grid lines.
-`--tc-cmb-line-width` and `--tc-cmb-line-width-hi` set the lines' weight. Values are written in the text inks, never on
-a bar. `still` (or the system's reduced-motion setting) draws everything at once.
+One white card with the header as its first row; `bare` drops the card, for a chart inside another component. Inks
+come from the chart tokens: `--tc-plot-accent` and `--tc-plot-rest` for a bar–line pair, `--tc-plot-ink-1` … `-6` for
+more series, `--tc-plot-grid` for grid lines. `--tc-cmb-line-width` and `--tc-cmb-line-width-hi` set the lines'
+weight. Values are written in the text inks, never on a bar. `still` (or the system's reduced-motion setting) draws
+everything at once.
 
 ## Keyboard
 

@@ -9,7 +9,7 @@
 Stacked bar chart with measure, slice and segment pickers, a hover breakdown and a linked table
 
 - **Element:** `<tc-breakdown-chart>`
-- **Size:** 13.1 KB gzip · 49.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.8 KB gzip · 40.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -55,13 +55,12 @@ question.
 5. **Table** `.ui-bc__table` – the same numbers, one row per bar and one column per segment
 6. **Legend** `.ui-bc__foot` – a chip per segment value to hide or show it, wrapping onto more rows when narrow, and Show all
 
-## Looks
+## Appearance
 
-Standard sets the pickers, chart and table on a white card in the gray tray, with the legend on the tray below.
-Clean has no tray: one white card with the title and total on top, quiet white pickers, hairline gridlines and the
-legend as the card's last row. Each look has its own segment palette, every colour at least 3:1 against the
-surface in both themes. In both looks the legend wraps onto more rows when the chips don't fit, so none is cut off on
-a phone. Both stop at 560 px wide; set `fill` to let the chart take its container's whole width on a dashboard.
+One white card with the title and total on top, quiet white pickers, hairline gridlines and the legend as the card's
+last row. The segment palette keeps every colour at least 3:1 against the surface in both themes. The legend wraps
+onto more rows when the chips don't fit, so none is cut off on a phone. The chart stops at 560 px wide; set `fill` to
+let it take its container's whole width on a dashboard.
 
 ## Usage
 
@@ -189,7 +188,6 @@ export class BreakdownChartExample {
 | `slice` | `slice` | `string \| undefined` | `undefined` | Dimension key the bars are sliced by; unset is the first dimension |
 | `segment` | `segment` | `string \| undefined` | `undefined` | Dimension key the bars are segmented by, or "none" for single-color bars; unset is the second dimension |
 | `hiddenSegments` | – | `string[]` | `[]` | Segment values hidden from the bars and totals; picking another segment clears it (`hidden` is the HTML attribute) |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -201,9 +199,9 @@ export class BreakdownChartExample {
 | `tc-segment-change` | – | Yes | The segment dimension was picked ("none" for single-color bars); detail `{ segment: string }`. Cancelable |
 | `tc-hidden-change` | – | Yes | Segment values were hidden or shown; detail `{ hidden: string[] }`. Cancelable |
 
-#### Design tokens it reads (91)
+#### Design tokens it reads (80)
 
-`--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-border-default`, `--tc-border-strong`, `--tc-border-subtle`, `--tc-breakdown-chart-tip-gap`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-duration-slowest`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-font-size`, `--tc-field-h`, `--tc-field-px`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-hover`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-lg-plus`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-loose`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-menu-bg`, `--tc-menu-item-font-size`, `--tc-menu-item-h`, `--tc-menu-item-hover`, `--tc-menu-item-px`, `--tc-menu-item-radius`, `--tc-menu-item-selected-fg`, `--tc-menu-padding`, `--tc-menu-radius`, `--tc-menu-shadow`, `--tc-radius-2xs`, `--tc-radius-full`, `--tc-radius-sm`, `--tc-shadow-control`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-4-5`, `--tc-space-5`, `--tc-space-7`, `--tc-surface-on-tray`, `--tc-surface-overlay`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tray-inset`, `--tc-tray-radius`, `--tc-z-dropdown`
+`--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-border-strong`, `--tc-border-subtle`, `--tc-breakdown-chart-tip-gap`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-duration-slowest`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-font-size`, `--tc-field-h`, `--tc-field-px`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-hover`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-lg-plus`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-loose`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-menu-bg`, `--tc-menu-item-font-size`, `--tc-menu-item-h`, `--tc-menu-item-hover`, `--tc-menu-item-px`, `--tc-menu-item-radius`, `--tc-menu-item-selected-fg`, `--tc-menu-padding`, `--tc-menu-radius`, `--tc-menu-shadow`, `--tc-radius-2xs`, `--tc-radius-sm`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-4-5`, `--tc-space-5`, `--tc-space-7`, `--tc-surface-overlay`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-z-dropdown`
 
 #### Functions
 
@@ -211,7 +209,7 @@ export class BreakdownChartExample {
 
 | Function | Description |
 | --- | --- |
-| `breakdownStatusIcon({ kind, color = "currentColor", look }: { kind: BreakdownStatusKind; color?: string; look?: Look }): SVGSVGElement` | A small status icon element, for a dimension's `icons`. Without `look` it takes the chart's look |
+| `breakdownStatusIcon({ kind, color = "currentColor", look }: { kind: BreakdownStatusKind; color?: string; look?: Look }): SVGSVGElement` | A small status icon element, for a dimension's `icons`. Without `look` the chart draws it |
 
 ## Frameworks
 
@@ -413,7 +411,7 @@ The table has row and column headers, and when it is wider than the card it beco
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -484,7 +482,7 @@ The table has row and column headers, and when it is wider than the card it beco
 
 1,000 items of records: 1.8 ms, 206 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (clean), 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

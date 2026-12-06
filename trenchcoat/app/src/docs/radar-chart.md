@@ -37,11 +37,11 @@ the drawing for the same numbers as a plain table.
 6. **Legend** `.ui-rdr__legend` – the series' names and colours, when there's more than one
 7. **Table** `.ui-rdr__table` – the same numbers, from the Table button
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row. The drawing is the same in both. A page can set `--tc-rdr-width` (the drawing's widest, 420 px; narrower, it shrinks to fit), `--tc-rdr-axis`
-(the axes' colour) and `--tc-rdr-ink-1` to `--tc-rdr-ink-3` (each series' colour, from the chart palette).
+One white card with the header as its first row. A page can set `--tc-rdr-width` (the drawing's widest, 420 px;
+narrower, it shrinks to fit), `--tc-rdr-axis` (the axes' colour) and `--tc-rdr-ink-1` to `--tc-rdr-ink-3` (each
+series' colour, from the chart palette).
 
 The motion is the same as the other charts': the entrance waits until a quarter of the chart is on screen, each series
 following the one before by a moment; a data change glides every shape from wherever it is, a new series growing from

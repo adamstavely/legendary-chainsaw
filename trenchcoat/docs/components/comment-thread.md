@@ -9,7 +9,7 @@
 One comment with replies – an assistant reports what it did, folds open details and answers @mentions
 
 - **Element:** `<tc-comment-thread>`
-- **Size:** 12.6 KB gzip · 42.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.4 KB gzip · 36.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -55,12 +55,10 @@ fails, the thread says so and offers Try again. Times read as “12min ago” an
 3. **Status line** `.ui-ct__status-btn` – what the assistant did; folds open its details
 4. **Reply field** `.ui-ct__composer` – the input and the send button; left out with `readonly`
 
-## Looks
+## Appearance
 
-Standard is a gray tray: the header and the reply field sit on the tray and the messages in a white card between
-them, with 24 px avatars. Clean is one white panel with hairline rules, 20 px avatars, thinner icons and a
-shimmering “Thinking…”. Both fold details the same way and keep the card's height while the
-conversation scrolls.
+One white panel with hairline rules, 20 px avatars, thinner icons and a shimmering “Thinking…”. Details fold, and the
+card keeps its height while the conversation scrolls.
 
 ## Usage
 
@@ -198,7 +196,6 @@ export class CommentThreadExample {
 | `onReply` | – | `((text: string) => ThreadReplyResult) \| undefined` | `undefined` | Called with every new reply. Return a message (or a promise of one) to let the assistant answer; return nothing to just post the reply. |
 | `closable` | `closable` | `boolean` | `false` | Shows a close button, which fires tc-close |
 | `readonly` | `readonly` | `boolean` | `false` | Hides the reply field: for people who may read the thread but not reply |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -212,18 +209,18 @@ export class CommentThreadExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-comment-thread-avatar-ring` | `light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.1))` | both, clean |
-| `--tc-comment-avatar-ring` | `var(--tc-comment-thread-avatar-ring)` | both |
-| `--tc-comment-thread-step` | `60ms` | both |
-| `--tc-comment-thread-shimmer` | `light-dark(rgba(255, 255, 255, 0.82), #ffffff)` | clean |
-| `--tc-comment-thread-min-height` | `0px` | not set – this fallback applies |
-| `--tc-comment-thread-max-height` | `340px` | not set – this fallback applies |
+| Custom property | Value |
+| --- | --- |
+| `--tc-comment-thread-avatar-ring` | `light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.1))` |
+| `--tc-comment-avatar-ring` | `var(--tc-comment-thread-avatar-ring)` |
+| `--tc-comment-thread-step` | `60ms` |
+| `--tc-comment-thread-shimmer` | `light-dark(rgba(255, 255, 255, 0.82), #ffffff)` |
+| `--tc-comment-thread-min-height` | `0px` – not set; this fallback applies |
+| `--tc-comment-thread-max-height` | `340px` – not set; this fallback applies |
 
-#### Design tokens it reads (66)
+#### Design tokens it reads (62)
 
-`--tc-accent`, `--tc-action-ghost-bg-hover`, `--tc-action-primary-bg`, `--tc-action-primary-bg-active`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-border-strong`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-comment-thread-d`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-moderate`, `--tc-duration-reveal`, `--tc-duration-shimmer`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-focus-outline`, `--tc-focus-ring`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-radius-xs`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-4-5`, `--tc-space-7`, `--tc-status-danger-fg`, `--tc-status-success-solid`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent`, `--tc-action-ghost-bg-hover`, `--tc-action-primary-bg`, `--tc-action-primary-bg-active`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-border-strong`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-comment-thread-d`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-duration-moderate`, `--tc-duration-reveal`, `--tc-duration-shimmer`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-focus-outline`, `--tc-focus-ring`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-radius-xs`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-4-5`, `--tc-space-7`, `--tc-status-danger-fg`, `--tc-status-success-solid`, `--tc-surface-raised`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`
 
 ## Frameworks
 
@@ -422,7 +419,7 @@ discount… Edited 3 cells in Pricing”), and a failure as
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -449,7 +446,7 @@ discount… Edited 3 cells in Pricing”), and a failure as
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit | Focus rings for keyboard users. |
 | :has() | 105 | 121 | 15.4 | 15.4 | itself | Layout and state that depend on what's inside a part (an icon present, a focused field). |
 | inset | 87 | 66 | 14.1 | 14.1 | itself | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, internal/comment, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | internal/controllers | – |
 | CSS masks (with the -webkit- prefix) | Any (Edge 79) | 53 | 4 | 3.2 | itself | – |
 
@@ -499,7 +496,7 @@ discount… Edited 3 cells in Pricing”), and a failure as
 
 1,000 items of messages: 122 ms. It renders every item, so a first render passes 50 ms (a long task) at about 410 items – page or filter longer lists.
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (clean), 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

@@ -62,14 +62,6 @@
      "readonly": false
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -98,17 +90,11 @@
    "cssProperties": [
     {
      "name": "--tc-emc-label-w",
-     "value": "132px",
-     "looks": [
-      "both"
-     ]
+     "value": "132px"
     },
     {
      "name": "--tc-emc-swatch",
-     "value": "var(--tc-accent)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-accent)"
     }
    ],
    "tokens": [
@@ -121,8 +107,6 @@
     "--tc-caption-line-height",
     "--tc-caption-tracking",
     "--tc-caption-transform",
-    "--tc-card-radius",
-    "--tc-card-shadow",
     "--tc-control-h-sm",
     "--tc-control-px-sm",
     "--tc-control-radius-sm",
@@ -161,16 +145,12 @@
     "--tc-space-6",
     "--tc-status-success-fg",
     "--tc-status-warning-fg",
-    "--tc-surface-on-tray",
     "--tc-surface-raised",
     "--tc-surface-sunken",
-    "--tc-surface-tray",
     "--tc-text-disabled",
     "--tc-text-muted",
     "--tc-text-primary",
-    "--tc-text-secondary",
-    "--tc-tray-inset",
-    "--tc-tray-radius"
+    "--tc-text-secondary"
    ]
   }
  ],
@@ -500,7 +480,6 @@
     "why": "Every rule is keyed on :where() so the page can override it.",
     "via": [
      "itself",
-     "code-block",
      "internal/base",
      "inline-diff",
      "color-picker",
@@ -750,7 +729,7 @@
   "windowed": false
  },
  "size": {
-  "min": 209348,
-  "gzip": 53546
+  "min": 179913,
+  "gzip": 49745
  }
 }

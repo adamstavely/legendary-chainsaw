@@ -2,12 +2,10 @@
 import { Profiler, StrictMode, type ReactNode } from "react";
 import { act, render } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import * as standard from "@components/usage-meter";
-import * as clean from "@components/usage-meter-clean";
+import * as clean from "@components/usage-meter";
 import type { UsageMeterProps } from "@components/usage-meter";
 
 const styles = [
-  ["standard", standard],
   ["clean", clean],
 ] as const;
 
@@ -254,7 +252,7 @@ for (const [style, ui] of styles) {
       const sheet = css().replace(/\s+/g, " ");
       expect(sheet).toMatch(/\.ui-um\[data-layout="wide"\] \{ max-width: none; \}/);
       expect(sheet).toMatch(/@container \(min-width: 640px\) \{ \.ui-um\[data-layout="wide"\] \.ui-um__inner \{ display: grid; grid-template-columns: minmax\(0, 1fr\) minmax\(0, 1fr\)/);
-      // The pieces keep their pattern tokens: the limits still open with the divider, in both looks
+      // The pieces keep their pattern tokens: the limits still open with the divider,
       expect(sheet).toMatch(/\.ui-um\[data-layout="wide"\] \.ui-um__limits \{ grid-column: 2;/);
       expect(sheet).toMatch(/\.ui-um__limits \{[^}]*border-top: var\(--tc-hairline/);
     });

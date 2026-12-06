@@ -158,14 +158,6 @@
      "readonly": false
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -218,54 +210,32 @@
    "cssProperties": [
     {
      "name": "--tc-image-generation-blur",
-     "value": "26px",
-     "looks": [
-      "both"
-     ]
+     "value": "26px"
     },
     {
      "name": "--tc-image-generation-glyph",
-     "value": "16px",
-     "looks": [
-      "both"
-     ]
+     "value": "16px"
     },
     {
      "name": "--tc-image-generation-bar",
-     "value": "2px",
-     "looks": [
-      "both",
-      "clean"
-     ]
+     "value": "2px"
     },
     {
      "name": "--tc-image-generation-grain",
-     "value": "0.42",
-     "looks": [
-      "both"
-     ]
+     "value": "0.42"
     },
     {
      "name": "--tc-image-generation-cycle",
-     "value": "9s",
-     "looks": [
-      "both"
-     ]
+     "value": "9s"
     },
     {
      "name": "--tc-igen-ratio",
      "value": "1 / 1",
-     "looks": [
-      "both"
-     ],
      "fallback": true
     },
     {
      "name": "--tc-igen-left",
      "value": "1",
-     "looks": [
-      "both"
-     ],
      "fallback": true
     }
    ],
@@ -280,8 +250,6 @@
     "--tc-action-secondary-shadow-hover",
     "--tc-border-default",
     "--tc-border-subtle",
-    "--tc-card-radius",
-    "--tc-card-shadow",
     "--tc-chart-1",
     "--tc-chart-2",
     "--tc-chart-3",
@@ -329,16 +297,12 @@
     "--tc-space-4",
     "--tc-status-danger-fg",
     "--tc-status-success-fg",
-    "--tc-surface-on-tray",
     "--tc-surface-overlay",
     "--tc-surface-raised",
-    "--tc-surface-tray",
     "--tc-surface-well",
     "--tc-text-muted",
     "--tc-text-primary",
-    "--tc-text-secondary",
-    "--tc-tray-inset",
-    "--tc-tray-radius"
+    "--tc-text-secondary"
    ]
   }
  ],
@@ -870,7 +834,7 @@
   "windowed": false
  },
  "size": {
-  "min": 37571,
-  "gzip": 11886
+  "min": 34975,
+  "gzip": 11324
  }
 }

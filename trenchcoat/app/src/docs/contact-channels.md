@@ -43,10 +43,9 @@ for a reason or log it first.
 9. **Copy** `.ui-cch__copy` – copies a shown value
 10. **Actions** `.ui-cch__action` – the page's own actions
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it and medium-weight roles. Clean is one
-white card with the header as its first row. The masking, pills and buttons are the same in both.
+One white card with the header as its first row.
 
 ## Keyboard
 

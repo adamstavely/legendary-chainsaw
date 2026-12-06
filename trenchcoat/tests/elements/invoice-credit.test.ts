@@ -2,7 +2,7 @@
  * <tc-invoice-credit> in real browsers: the two stacked sheets and their totals, the tab switch, Credit invoice and
  * the related-invoice link handing focus to the sheet that comes forward, picking lines and editing amounts, issuing
  * (with a promise from onIssue, a rejection and a retry), controlled `view`, lines passed later, narrow width, the
- * React wrapper and the block on it, and axe in both looks and both themes. Ported from the jsdom regressions of
+ * React wrapper and the block on it, and axe in both themes. Ported from the jsdom regressions of
  * blocks/invoice-credit.tsx.
  */
 import { html } from "lit";
@@ -21,7 +21,7 @@ afterEach(cleanup);
 
 const line = (id: string, name: string, rate: number, extra: Partial<InvoiceLine> = {}): InvoiceLine => ({ id, name, qty: 1, rate, tax: 0.2, ...extra });
 
-const make = (extra: Partial<TcInvoiceCredit> = {}, look: "standard" | "clean" = "standard") =>
+const make = (extra: Partial<TcInvoiceCredit> = {}, look: "clean" = "clean") =>
   fixture<HTMLElement>(
     html`<div style="width: 760px"><tc-invoice-credit look=${look} .lines=${extra.lines ?? [line("a", "Plan", 100), line("b", "Seats", 50, { group: "Add-ons" })]} .view=${extra.view ?? "invoice"} .onIssue=${extra.onIssue}></tc-invoice-credit></div>`,
   ).then((w) => w.querySelector("tc-invoice-credit")!);
@@ -32,20 +32,18 @@ const amount = (el: Element, name: string) => el.querySelector<HTMLInputElement>
 const check = (el: Element, name: string) => el.querySelector<HTMLButtonElement>(`[role="checkbox"][aria-label="Credit ${name}"]`)!;
 
 describe("<tc-invoice-credit>", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`structure (${look}): the switch, two sheets with the invoice in front, its totals and grouped lines`, async () => {
-      const el = await make({}, look);
-      expect(el.dataset.ui).toBe("iv");
-      expect(el.dataset.look).toBe(look);
-      expect(el.dataset.view).toBe("invoice");
-      expect(sheet(el, "invoice").hasAttribute("data-behind")).toBe(false);
-      expect(sheet(el, "credit").getAttribute("aria-hidden")).toBe("true");
-      expect(sheet(el, "credit").inert).toBe(true);
-      expect(sheet(el, "invoice").querySelector(".ui-iv__big")!.textContent).toBe("$180.00");
-      expect(el.querySelector(".ui-iv__group")!.textContent).toBe("Add-ons");
-      expect(el.querySelector("tr[data-indent] td")!.textContent).toBe("Seats");
-    });
-  }
+  test(`structure (clean): the switch, two sheets with the invoice in front, its totals and grouped lines`, async () => {
+    const el = await make({}, "clean");
+    expect(el.dataset.ui).toBe("iv");
+    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.view).toBe("invoice");
+    expect(sheet(el, "invoice").hasAttribute("data-behind")).toBe(false);
+    expect(sheet(el, "credit").getAttribute("aria-hidden")).toBe("true");
+    expect(sheet(el, "credit").inert).toBe(true);
+    expect(sheet(el, "invoice").querySelector(".ui-iv__big")!.textContent).toBe("$180.00");
+    expect(el.querySelector(".ui-iv__group")!.textContent).toBe("Add-ons");
+    expect(el.querySelector("tr[data-indent] td")!.textContent).toBe("Seats");
+  });
 
   test("the switch is a tablist whose tabs control the sheets; arrows switch", async () => {
     const el = await make();

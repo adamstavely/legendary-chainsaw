@@ -1,6 +1,6 @@
 /*
  * <tc-contact-channels> in real browsers: groups by kind, masking by kind and revealing, verification states, Copy and
- * the page's actions, the roving keyboard, controlled use, the React wrapper and axe in both looks and both themes.
+ * the page's actions, the roving keyboard, controlled use, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -28,7 +28,7 @@ const CHANNELS: ContactChannel[] = [
 const rowOf = (el: Element, id: string) => el.querySelector<HTMLElement>(`[data-id="${id}"]`)!;
 const text = (n: Element | null) => n!.textContent!.replace(/\s+/g, " ").trim();
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
-const make = (look: "standard" | "clean" = "standard") =>
+const make = (look: "clean" = "clean") =>
   fixture<TcContactChannels>(html`<tc-contact-channels look=${look} locale="en-GB" .channels=${CHANNELS} .actions=${[{ id: "message", label: "Message" }]}></tc-contact-channels>`);
 
 describe("tc-contact-channels", () => {
@@ -39,24 +39,22 @@ describe("tc-contact-channels", () => {
     expect(maskContact("messaging", "@elena")).toBe("@••••");
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: grouped as Email, Phone, Messaging, Address in that order, each row masked with its role, date and state`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("cch");
-      expect(el.dataset.look).toBe(look);
-      expect([...el.querySelectorAll(".ui-cch__group-head")].map(text)).toEqual(["Email", "Phone", "Address"]);
-      expect(text(el.querySelector(".ui-cch__total"))).toBe("2 of 4 verified");
-      const p = rowOf(el, "p1");
-      expect(text(p.querySelector(".ui-cch__value"))).toBe("•••• •• 07ending 07, hidden");
-      expect(text(p.querySelector(".ui-cch__meta"))).toBe("Primary Last used 24 Oct 2026");
-      expect(text(p.querySelector(".ui-cch__pill"))).toBe("Verified");
-      expect(text(rowOf(el, "e2").querySelector(".ui-cch__pill"))).toBe("Bounced");
-      expect(text(rowOf(el, "e2").querySelector(".ui-cch__note"))).toBe("Bounced twice");
-      // Copy only appears once a value is shown
-      expect(el.querySelector(".ui-cch__copy")).toBeNull();
-      expect(el.querySelectorAll('button[tabindex="0"]')).toHaveLength(1);
-    });
-  }
+  test(`grouped as Email, Phone, Messaging, Address in that order, each row masked with its role, date and state`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("cch");
+    expect(el.dataset.look).toBe("clean");
+    expect([...el.querySelectorAll(".ui-cch__group-head")].map(text)).toEqual(["Email", "Phone", "Address"]);
+    expect(text(el.querySelector(".ui-cch__total"))).toBe("2 of 4 verified");
+    const p = rowOf(el, "p1");
+    expect(text(p.querySelector(".ui-cch__value"))).toBe("•••• •• 07ending 07, hidden");
+    expect(text(p.querySelector(".ui-cch__meta"))).toBe("Primary Last used 24 Oct 2026");
+    expect(text(p.querySelector(".ui-cch__pill"))).toBe("Verified");
+    expect(text(rowOf(el, "e2").querySelector(".ui-cch__pill"))).toBe("Bounced");
+    expect(text(rowOf(el, "e2").querySelector(".ui-cch__note"))).toBe("Bounced twice");
+    // Copy only appears once a value is shown
+    expect(el.querySelector(".ui-cch__copy")).toBeNull();
+    expect(el.querySelectorAll('button[tabindex="0"]')).toHaveLength(1);
+  });
 
   test("reveal is cancelable and announced; a shown value can be copied, and Copy is cancelable", async () => {
     const el = await make();

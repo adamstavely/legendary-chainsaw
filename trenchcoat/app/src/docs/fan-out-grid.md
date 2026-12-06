@@ -40,12 +40,10 @@ People see the shape of a large run at once and can still find the one task that
 8. **Findings** `.ui-fog__findings` – `.ui-fog__totals` by severity, and the `.ui-fog__feed` of `.ui-fog__finding`s,
    each with its `.ui-fog__severity` and, opened, its `.ui-fog__finding-detail`
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above the grid's white card, with the counts and Retry on the tray under it.
-Clean has no tray: one white card, the header as its first row, then the grid with the counts as a quiet line under
-it. The cells, states and keys are the same in both. The outcome and the findings sit in the card under the grid –
-in Standard each behind a hairline. Skipped tasks are faint cells with a dash.
+One white card, the header as its first row, then the grid with the counts as a quiet line under it. The outcome and
+the findings sit in the card under the grid. Skipped tasks are faint cells with a dash.
 
 ## Keyboard
 

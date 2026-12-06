@@ -55,7 +55,6 @@ export class AlertFeed {
   @Input() set empty(v: TcAlertFeed["empty"]) {
     this.#el.empty = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcAlertFeed["look"]) {
     this.#el.look = v;
   }

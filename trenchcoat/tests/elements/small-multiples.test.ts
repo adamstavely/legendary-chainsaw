@@ -23,9 +23,9 @@ const LABS: Record<string, number[]> = { Imaging: [96, 102, 88, 110], Genomics: 
 const ROWS = Object.entries(LABS).flatMap(([lab, v]) => MONTHS.map((month, k) => ({ lab, month, samples: v[k] })));
 const LINE: ChartSpec = { type: "line", title: "Samples by lab", data: ROWS, encoding: { x: "month", y: "samples" }, options: { still: true } };
 
-async function make(o: { spec?: ChartSpec | null; facet?: string; look?: "standard" | "clean"; width?: number } = {}) {
+async function make(o: { spec?: ChartSpec | null; facet?: string; look?: "clean"; width?: number } = {}) {
   const wrap = await fixture<HTMLElement>(
-    html`<div style=${`width: ${o.width ?? 760}px`}><tc-small-multiples look=${o.look ?? "standard"} facet=${o.facet ?? "lab"} .spec=${o.spec === undefined ? LINE : o.spec}></tc-small-multiples></div>`,
+    html`<div style=${`width: ${o.width ?? 760}px`}><tc-small-multiples look=${o.look ?? "clean"} facet=${o.facet ?? "lab"} .spec=${o.spec === undefined ? LINE : o.spec}></tc-small-multiples></div>`,
   );
   return wrap.querySelector<TcSmallMultiples>("tc-small-multiples")!;
 }
@@ -40,17 +40,16 @@ const yTicks = (chart: Element) => [...chart.querySelectorAll('.tc-chart__tick[t
 const cols = (el: Element) => getComputedStyle(el.querySelector(".ui-sml__grid")!).gridTemplateColumns.split(" ").length;
 
 describe("tc-small-multiples", () => {
-  for (const look of ["standard", "clean"] as const)
-    test(`${look}: one card with the heading, a list of panels, each a bare chart named by its facet value`, async () => {
-      const el = await make({ look });
+  test(`one card with the heading, a list of panels, each a bare chart named by its facet value`, async () => {
+      const el = await make({ look: "clean" });
       const charts = await panels(el);
       expect(el.dataset.ui).toBe("sml");
-      expect(el.dataset.look).toBe(look);
+      expect(el.dataset.look).toBe("clean");
       expect(el.querySelector(".tc-head__title")!.textContent).toBe("Samples by lab");
       const list = el.querySelector("ul.ui-sml__grid")!;
       expect(list.getAttribute("aria-label")).toBe("3 charts, one per lab");
       expect(list.querySelectorAll(":scope > li")).toHaveLength(3);
-      expect(charts.every((c) => c.bare && c.look === look)).toBe(true);
+      expect(charts.every((c) => c.bare && c.look === "clean")).toBe(true);
       expect(charts.map((c) => c.querySelector(".tc-chart__plot")!.getAttribute("aria-label"))).toEqual(["Imaging", "Genomics", "Climate"]);
       // Each panel's own rows only
       expect((charts[1].data as { lab: string }[]).every((r) => r.lab === "Genomics")).toBe(true);
@@ -191,15 +190,14 @@ describe("tc-small-multiples", () => {
     host.remove();
   });
 
-  test("axe: both looks, both themes", async () => {
-    for (const look of ["standard", "clean"] as const)
-      for (const scheme of ["light", "dark"]) {
-        const el = await make({ look });
+  test("axe: both themes", async () => {
+    for (const scheme of ["light", "dark"]) {
+        const el = await make({ look: "clean" });
         await panels(el);
         el.parentElement!.style.colorScheme = scheme;
         await finish(el.parentElement!);
         const r = await axe.run(el.parentElement!);
-        expect(r.violations.flatMap((v) => v.nodes.map((n) => `${look} ${scheme} ${v.id} ${n.html.slice(0, 80)}`))).toEqual([]);
+        expect(r.violations.flatMap((v) => v.nodes.map((n) => `clean ${scheme} ${v.id} ${n.html.slice(0, 80)}`))).toEqual([]);
         cleanup();
       }
   });

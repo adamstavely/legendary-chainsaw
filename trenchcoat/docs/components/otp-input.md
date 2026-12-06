@@ -9,7 +9,7 @@
 The verification code field done right – a gliding focus ring, paste and SMS autofill, a calm shake on errors and a morph into Verified
 
 - **Element:** `<tc-otp-input>`
-- **Size:** 12.9 KB gzip · 48.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.8 KB gzip · 37.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -54,12 +54,10 @@ below. It is a form control: it submits the code under `name`, checks `required`
 3. **Separator** `.ui-otp__sep` – the small dash between groups, with `separator`
 4. **Resend** `.ui-otp__resend` – the countdown, then “Resend code”, with `resendable`
 
-## Looks
+## Appearance
 
-Standard draws gray boxes that turn white as they fill, with a dark ink ring and a soft halo around the active box,
-and an underlined text link for “Resend code”. Clean draws white boxes with the field edge, a thin blue outline that
-glides between them, and a tab-style “Resend code” button. Both shake on an error and fold into the same success
-pill.
+White boxes with the field edge, a thin blue outline that glides between them, and a tab-style “Resend code” button.
+The boxes shake on an error and fold into a success pill.
 
 ## Usage
 
@@ -194,7 +192,6 @@ export class OtpInputExample {
 | `autoFocus` | `auto-focus` | `boolean` | `false` | Focus the input when the field first renders |
 | `label` | `label` | `string` | `"Verification code"` | Accessible name of the field (used when there's no `labelledBy` and no page &lt;label for>) |
 | `labelledBy` | `labelled-by` | `string` | `""` | Id of a visible label (a heading or &lt;label>) that names the field – preferred over `label` (WCAG 2.5.3, 3.3.2) |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -213,14 +210,14 @@ export class OtpInputExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-otp-input-box-size` | `40px` | standard, clean |
-| `--tc-otp-input-gap` | `8px` | standard, clean |
+| Custom property | Value |
+| --- | --- |
+| `--tc-otp-input-box-size` | `40px` |
+| `--tc-otp-input-gap` | `8px` |
 
-#### Design tokens it reads (55)
+#### Design tokens it reads (47)
 
-`--tc-accent`, `--tc-accent-text`, `--tc-border-default`, `--tc-border-strong`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-quick`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-duration-slowest`, `--tc-ease-in-out`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-shadow`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xl`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-line-height-loose`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-radius-2xs`, `--tc-radius-full`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-shadow-raised`, `--tc-shimmer`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-status-danger-bg`, `--tc-status-danger-border`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-success-bg`, `--tc-status-success-solid`, `--tc-surface-raised`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`
+`--tc-accent`, `--tc-border-default`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-quick`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-duration-slowest`, `--tc-ease-in-out`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-shadow`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xl`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-line-height-loose`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-radius-2xs`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-shadow-raised`, `--tc-shimmer`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-success-bg`, `--tc-status-success-solid`, `--tc-surface-raised`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`
 
 ## Frameworks
 
@@ -465,7 +462,7 @@ after a resend and “You can resend the code now” when the countdown ends.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -536,7 +533,7 @@ after a resend and “You can resend the code now” when the countdown ends.
 | Typical update | **0.5 ms** | re-render with the same data |
 | First on the page | 10 ms | default properties; includes adding its CSS to the document |
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (clean), 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

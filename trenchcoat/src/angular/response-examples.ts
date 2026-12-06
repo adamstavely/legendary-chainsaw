@@ -47,7 +47,6 @@ export class ResponseExamples {
   @Input() set labels(v: TcResponseExamples["labels"]) {
     this.#el.labels = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcResponseExamples["look"]) {
     this.#el.look = v;
   }

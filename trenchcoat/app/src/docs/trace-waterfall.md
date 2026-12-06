@@ -46,12 +46,10 @@ most expensive first, each with a bar against the priciest and its share of the 
 7. **Tools** `.ui-tw__tools` – the critical path in words, and Order by (Timeline or Cost) when spans have costs
 8. **Cost list** `.ui-tw__costs` – with Order by Cost: each call's rank, name, cost bar, cost and share of the run
 
-## Looks
+## Appearance
 
-Standard sets the header on the gray tray above a white card, and tints every bar by kind – agents, LLM calls and
-tool calls each in their own colour. Clean puts everything in one card, draws agent and sub-agent bars in neutral
-gray so the LLM and tool calls stand out, and uses slightly larger axis and duration labels. Both fold, rescale and
-open details the same way.
+Everything sits in one card. Agent and sub-agent bars are neutral gray so the LLM and tool calls stand out, and the
+axis and duration labels are slightly large. It folds, rescales and opens details.
 
 ## Keyboard
 

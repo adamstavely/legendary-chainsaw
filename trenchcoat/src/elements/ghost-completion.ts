@@ -10,8 +10,7 @@ import { cardHead } from "./internal/card-head";
  * aborted as soon as typing starts again, or a `suggestion` property it sets itself. Tab takes the whole suggestion,
  * Ctrl/⌘ + → the next word, Escape dismisses it; typing the same letters as the suggestion uses them up instead of
  * asking again. A suggestion only shows while the caret is at the end of the text.
- * Standard: the header on a gray tray above a white card holding the field. Clean: one white card, the header its
- * first row.
+ * One white card, the header its first row.
  *
  * The suggestion is drawn by a mirror behind the textarea: the same font, padding and wrapping, with the typed text
  * hidden and the suggestion after it in a muted colour. Screen readers hear a new suggestion in a polite status
@@ -320,24 +319,13 @@ export class TcGhostCompletion extends TcElement {
   -webkit-font-smoothing: antialiased;
 }
 [data-ui="ghc"] *, [data-ui="ghc"] *::before, [data-ui="ghc"] *::after { box-sizing: border-box; }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="ghc"] {
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-ghc__card {
-  padding: var(--tc-space-3) var(--tc-space-4) var(--tc-space-4);
-  border-radius: var(--tc-card-radius);
-  background: var(--tc-surface-on-tray);
-  box-shadow: var(--tc-card-shadow);
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="ghc"] {
+[data-ui="ghc"] {
   overflow: hidden;
   border-radius: var(--tc-card-radius);
   background: var(--tc-surface-raised);
   box-shadow: var(--tc-card-shadow);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-ghc__card {
+.ui-ghc__card {
   padding: var(--tc-space-3) var(--tc-space-4) var(--tc-space-4);
   border-top: var(--tc-hairline) solid var(--tc-divider);
 }

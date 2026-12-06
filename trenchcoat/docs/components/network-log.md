@@ -9,7 +9,7 @@
 The requests a web page made: status, method, name, size, time and a waterfall, with type chips and a detail of headers and response.
 
 - **Element:** `<tc-network-log>`
-- **Size:** 22.5 KB gzip · 80.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 21.9 KB gzip · 77.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -57,13 +57,13 @@ network: the page passes `requests`.
 6. **Details** `.ui-netl__detail` – the Headers and Response tabs `.ui-netl__tabs`, Close `.ui-netl__close`, header lists `.ui-netl__pairs`, and a text body `.ui-netl__text` or a JSON Viewer `.ui-netl__json`
 7. **Empty** `.ui-netl__empty` – "No requests", or "No requests match" when the chips hide everything
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row.
-Statuses are green for 2xx, gray for 3xx and red for 4xx, 5xx and failed requests, whose name and bar turn red too; the
-code or the word "failed" is always written. A page can set `--tc-netl-cols` and `--tc-netl-cols-narrow`, the column
-widths, and `--tc-netl-bar-h`, the waterfall's height. When the card is narrower than 480 px, the type, size and
-waterfall columns are left out, and in the details each header's name sits above its value.
+One white card with the header as its first row. Statuses are green for 2xx, gray for 3xx and red for 4xx, 5xx and
+failed requests, whose name and bar turn red too; the code or the word "failed" is always written. A page can set
+`--tc-netl-cols` and `--tc-netl-cols-narrow`, the column widths, and `--tc-netl-bar-h`, the waterfall's height. When
+the card is narrower than 480 px, the type, size and waterfall columns are left out, and in the details each header's
+name sits above its value.
 
 ## Usage
 
@@ -175,7 +175,6 @@ export class NetworkLogExample {
 | `maxHeight` | `max-height` | `number` | `320` | Height in px at which the list scrolls |
 | `locale` | `locale` | `string \| undefined` | `undefined` | Locale for sizes and times |
 | `labels` | – | `Partial<NetworkLogLabels>` | `{}` | Renames the words it uses |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -189,15 +188,15 @@ export class NetworkLogExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-netl-cols` | `3.5rem 4rem minmax(0, 1fr) 3.5rem 4.5rem 4.5rem 22%` | both |
-| `--tc-netl-cols-narrow` | `3.5rem 3.5rem minmax(0, 1fr) 4.5rem` | both |
-| `--tc-netl-bar-h` | `8px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-netl-cols` | `3.5rem 4rem minmax(0, 1fr) 3.5rem 4.5rem 4.5rem 22%` |
+| `--tc-netl-cols-narrow` | `3.5rem 3.5rem minmax(0, 1fr) 4.5rem` |
+| `--tc-netl-bar-h` | `8px` |
 
-#### Design tokens it reads (52)
+#### Design tokens it reads (48)
 
-`--tc-accent-solid`, `--tc-border-default`, `--tc-border-selected`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-selected`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-pill-radius`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-seg-pad`, `--tc-seg-thumb-bg`, `--tc-seg-thumb-shadow`, `--tc-seg-track-bg`, `--tc-seg-track-radius`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-6`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-success-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent-solid`, `--tc-border-default`, `--tc-border-selected`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-selected`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-pill-radius`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-seg-pad`, `--tc-seg-thumb-bg`, `--tc-seg-thumb-shadow`, `--tc-seg-track-bg`, `--tc-seg-track-radius`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-6`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-success-fg`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`
 
 #### Functions
 
@@ -398,7 +397,7 @@ are hidden from screen readers, since the time column says the same. A `role="st
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -424,7 +423,7 @@ are hidden from screen readers, since the time column says the same. A `role="st
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, json-viewer, internal/kit | Focus rings for keyboard users. |
 | :has() | 105 | 121 | 15.4 | 15.4 | json-viewer | Layout and state that depend on what's inside a part (an icon present, a focused field). |
 | &lt;dialog> and showModal() | 37 (Edge 79) | 98 | 15.4 | 15.4 | json-viewer, internal/modal | Modals trap focus, close on Escape and sit in the top layer. |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, json-viewer, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | json-viewer, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | Async Clipboard (writeText) | 66 (Edge 79) | 63 | 13.1 | 13.4 | internal/util | Copy buttons. |
 
 ### Progressive

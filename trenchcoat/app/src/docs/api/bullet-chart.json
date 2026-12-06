@@ -206,14 +206,6 @@
      "readonly": false
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -279,52 +271,31 @@
    "cssProperties": [
     {
      "name": "--tc-blt-ink",
-     "value": "var(--tc-text-primary)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-text-primary)"
     },
     {
      "name": "--tc-blt-range-1",
-     "value": "color-mix(in oklab, var(--tc-plot-rest) 45%, transparent)",
-     "looks": [
-      "both"
-     ]
+     "value": "color-mix(in oklab, var(--tc-plot-rest) 45%, transparent)"
     },
     {
      "name": "--tc-blt-range-2",
-     "value": "color-mix(in oklab, var(--tc-plot-rest) 75%, transparent)",
-     "looks": [
-      "both"
-     ]
+     "value": "color-mix(in oklab, var(--tc-plot-rest) 75%, transparent)"
     },
     {
      "name": "--tc-blt-range-3",
-     "value": "var(--tc-plot-rest)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-plot-rest)"
     },
     {
      "name": "--tc-blt-range-low",
-     "value": "var(--tc-status-danger-bg)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-status-danger-bg)"
     },
     {
      "name": "--tc-blt-range-mid",
-     "value": "var(--tc-status-warning-bg)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-status-warning-bg)"
     },
     {
      "name": "--tc-blt-range-high",
-     "value": "var(--tc-status-success-bg)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-status-success-bg)"
     }
    ],
    "tokens": [
@@ -707,7 +678,6 @@
     "why": "Every rule is keyed on :where() so the page can override it.",
     "via": [
      "internal/base",
-     "internal/chart/element",
      "tokens.css"
     ]
    },
@@ -857,7 +827,7 @@
   "windowed": false
  },
  "size": {
-  "min": 72929,
-  "gzip": 24905
+  "min": 70321,
+  "gzip": 24460
  }
 }

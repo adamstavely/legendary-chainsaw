@@ -1,6 +1,6 @@
 /*
  * <tc-quality-drop> in real browsers: what fell and the cause in words, the topics, Roll back with its confirmation
- * (focus, Escape, preventDefault), Dismiss and Undo, the one-off events, the wrapper, axe in both looks and themes.
+ * (focus, Escape, preventDefault), Dismiss and Undo, the one-off events, the wrapper, axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -38,7 +38,7 @@ const SEGMENTS: QualityDropSegment[] = [
   { id: "travel", label: "Travel", share: 0.46 },
 ];
 const text = (el: Element | null) => el!.textContent!.replace(/\s+/g, " ").trim();
-const drop = (look = "standard", extra: Partial<TcQualityDrop> = {}) =>
+const drop = (look = "clean", extra: Partial<TcQualityDrop> = {}) =>
   fixture<TcQualityDrop>(html`<tc-quality-drop
     look=${look}
     locale="en-GB"
@@ -57,29 +57,27 @@ const drop = (look = "standard", extra: Partial<TcQualityDrop> = {}) =>
 const btn = (el: Element, label: string) => [...el.querySelectorAll<HTMLButtonElement>("button")].find((b) => text(b) === label)!;
 
 describe("tc-quality-drop", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: what fell, the cause in words, the failing chats, the topics by share, three actions`, async () => {
-      const el = await drop(look);
-      expect(el.dataset.ui).toBe("qdr");
-      expect(el.dataset.look).toBe(look);
-      expect(el.getAttribute("status")).toBe("open");
-      expect(text(el.querySelector(".ui-qdr__headline"))).toBe("Correctness fell from 4.4 to 3.8");
-      expect(text(el.querySelector(".ui-qdr__when"))).toBe("since 3 Nov · 1,284 chats scored");
-      expect(text(el.querySelector(".ui-qdr__cause .ui-qdr__label"))).toBe("Likely cause");
-      expect(text(el.querySelector(".ui-qdr__pill"))).toBe("High confidence");
-      expect(text(el.querySelector(".ui-qdr__change"))).toBe("Prompt v13 → v14 went live 3 Nov High confidence");
-      expect(el.querySelectorAll(".ui-qdr__quote")).toHaveLength(2);
-      expect(text(el.querySelector(".ui-qdr__quote-btn"))).toBe("You can claim £60 a night. The limit is £120 , open chat");
-      // Topics, largest share first, each in words
-      expect([...el.querySelectorAll(".ui-qdr__chip")].map((c) => text(c))).toEqual(["Travel 46% of failing chats", "Leave 27% of failing chats"]);
-      expect(el.querySelector(".ui-qdr__cause")!.getAttribute("aria-labelledby")).toBe(el.querySelector(".ui-qdr__cause h4")!.id);
-      // The chart: drawn and hidden, with the dates and the change under it
-      expect(el.querySelector(".ui-qdr__plot")!.getAttribute("aria-hidden")).toBe("true");
-      expect(el.querySelectorAll(".ui-qdr__rule")).toHaveLength(2);
-      expect(text(el.querySelector(".ui-qdr__chart-key"))).toBe("29 Oct Prompt v13 → v14 · 3 Nov 7 Nov");
-      expect([...el.querySelectorAll(".ui-qdr__actions button")].map((b) => text(b))).toEqual(["Roll back to v13", "Investigate", "Dismiss as expected"]);
-    });
-  }
+  test(`what fell, the cause in words, the failing chats, the topics by share, three actions`, async () => {
+    const el = await drop("clean");
+    expect(el.dataset.ui).toBe("qdr");
+    expect(el.dataset.look).toBe("clean");
+    expect(el.getAttribute("status")).toBe("open");
+    expect(text(el.querySelector(".ui-qdr__headline"))).toBe("Correctness fell from 4.4 to 3.8");
+    expect(text(el.querySelector(".ui-qdr__when"))).toBe("since 3 Nov · 1,284 chats scored");
+    expect(text(el.querySelector(".ui-qdr__cause .ui-qdr__label"))).toBe("Likely cause");
+    expect(text(el.querySelector(".ui-qdr__pill"))).toBe("High confidence");
+    expect(text(el.querySelector(".ui-qdr__change"))).toBe("Prompt v13 → v14 went live 3 Nov High confidence");
+    expect(el.querySelectorAll(".ui-qdr__quote")).toHaveLength(2);
+    expect(text(el.querySelector(".ui-qdr__quote-btn"))).toBe("You can claim £60 a night. The limit is £120 , open chat");
+    // Topics, largest share first, each in words
+    expect([...el.querySelectorAll(".ui-qdr__chip")].map((c) => text(c))).toEqual(["Travel 46% of failing chats", "Leave 27% of failing chats"]);
+    expect(el.querySelector(".ui-qdr__cause")!.getAttribute("aria-labelledby")).toBe(el.querySelector(".ui-qdr__cause h4")!.id);
+    // The chart: drawn and hidden, with the dates and the change under it
+    expect(el.querySelector(".ui-qdr__plot")!.getAttribute("aria-hidden")).toBe("true");
+    expect(el.querySelectorAll(".ui-qdr__rule")).toHaveLength(2);
+    expect(text(el.querySelector(".ui-qdr__chart-key"))).toBe("29 Oct Prompt v13 → v14 · 3 Nov 7 Nov");
+    expect([...el.querySelectorAll(".ui-qdr__actions button")].map((b) => text(b))).toEqual(["Roll back to v13", "Investigate", "Dismiss as expected"]);
+  });
 
   test("Roll back asks first: the confirmation says what reverts, takes focus, Escape returns to Roll back", async () => {
     const el = await drop();

@@ -1,5 +1,5 @@
 /*
- * <tc-provenance-summary> in real browsers: the host and both looks, the totals and the legend, a stacked bar per
+ * <tc-provenance-summary> in real browsers: the host, the totals and the legend, a stacked bar per
  * section, the grid's keyboard (one tab stop, arrows, Home/End, Ctrl+Home/End, Escape), the highlight and readout,
  * tc-lineage-open, kind labels and units, empty and zero cases, the React wrapper and axe.
  */
@@ -16,7 +16,7 @@ import { cleanup, fixture, settle } from "./helpers";
 
 afterEach(cleanup);
 
-const looks = ["standard", "clean"] as const;
+const looks = ["clean"] as const;
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const plain = (s: string | null | undefined) => (s ?? "").replace(/ /g, " ").replace(/\s+/g, " ").trim();
 const SECTIONS: ProvenanceSection[] = [
@@ -24,7 +24,7 @@ const SECTIONS: ProvenanceSection[] = [
   { id: "market", title: "Market", sourced: 300, synthesis: 100, original: 0 },
   { id: "risks", title: "Risks", sourced: 0, synthesis: 0, original: 200 },
 ];
-const summary = (look = "standard", sections = SECTIONS) =>
+const summary = (look = "clean", sections = SECTIONS) =>
   fixture<TcProvenanceSummary>(html`<tc-provenance-summary look=${look} scope="Market brief" .sections=${sections}></tc-provenance-summary>`);
 const seg = (el: Element, row: number, kind: string) => el.querySelector<HTMLButtonElement>(`.ui-pvs__row[data-row="${row}"] .ui-pvs__seg[data-kind="${kind}"]`)!;
 const key = async (k: string, opts: KeyboardEventInit = {}) => {
@@ -159,7 +159,7 @@ describe("tc-provenance-summary", () => {
   });
 
   test("empty: nothing written yet; a removed section moves the tab stop to one that exists", async () => {
-    const el = await summary("standard", []);
+    const el = await summary("clean", []);
     expect(el.querySelector(".ui-pvs__empty")!.textContent).toBe("Nothing written yet");
     expect(el.querySelector(".ui-pvs__grid")).toBeNull();
     el.sections = SECTIONS;

@@ -36,12 +36,11 @@ its change sit in the header, in the page's currency.
 6. **Table** `.ui-spb__table` – every slice's cost, share and change, with a total
 7. **Filter line** `.ui-spb__filter` – the picked slice, with Clear
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray. Clean is one white card with the header as its
-first row. Slices take the chart palette (`--tc-chart-1` to `--tc-chart-5`, then `--tc-chart-neutral` for Other).
-`--tc-spb-chart-h` sets the daily chart's height. A rise in spend is shown in the warning colour and a fall in the
-success colour, always with the words.
+One white card, with the header as its first row. Slices take the chart palette (`--tc-chart-1` to `--tc-chart-5`,
+then `--tc-chart-neutral` for Other). `--tc-spb-chart-h` sets the daily chart's height. A rise in spend is shown in
+the warning colour and a fall in the success colour, always with the words.
 
 ## Keyboard
 

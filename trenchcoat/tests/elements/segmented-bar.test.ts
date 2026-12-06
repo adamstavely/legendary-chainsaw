@@ -22,9 +22,9 @@ const COMPUTE = [
   { label: "Climate", value: 250 },
   { label: "Neuro", value: 100 },
 ];
-const make = (o: { look?: "standard" | "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
+const make = (o: { look?: "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
   fixture<TcSegmentedBar>(
-    html`<div style="width: 600px"><tc-segmented-bar look=${o.look ?? "standard"} ?bare=${o.bare} ?still=${o.still} heading="Compute by lab" .data=${o.data ?? COMPUTE}></tc-segmented-bar></div>`,
+    html`<div style="width: 600px"><tc-segmented-bar look=${o.look ?? "clean"} ?bare=${o.bare} ?still=${o.still} heading="Compute by lab" .data=${o.data ?? COMPUTE}></tc-segmented-bar></div>`,
   ).then((w) => w.querySelector("tc-segmented-bar")!);
 const parts = (el: Element) => [...el.querySelectorAll<SVGPathElement>(".ui-sgb__part")];
 const widths = (el: Element) => parts(el).map((p) => Math.round(p.getBBox().width));

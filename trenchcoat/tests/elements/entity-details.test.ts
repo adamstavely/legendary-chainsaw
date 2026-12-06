@@ -96,7 +96,7 @@ const resolver = (calls: Calls, ms = 0): EntityResolver =>
   };
 
 const make = (o: { look?: string; resolve?: EntityResolver; text?: string; trigger?: string } = {}) =>
-  fixture<TcEntityDetails>(html`<tc-entity-details style="width: 520px" look=${o.look ?? "standard"} hover-delay="60" trigger=${o.trigger ?? "both"} .text=${o.text ?? TEXT} .resolve=${o.resolve}></tc-entity-details>`);
+  fixture<TcEntityDetails>(html`<tc-entity-details style="width: 520px" look=${o.look ?? "clean"} hover-delay="60" trigger=${o.trigger ?? "both"} .text=${o.text ?? TEXT} .resolve=${o.resolve}></tc-entity-details>`);
 const marksOf = (el: Element) => [...el.querySelectorAll<HTMLButtonElement>(".ui-ent__mark")];
 const card = (el: Element) => el.querySelector<HTMLElement>(".ui-ent__pop");
 const status = (el: Element) => plain(el.querySelector('[role="status"]')!.textContent);
@@ -113,27 +113,25 @@ const opened = async (el: TcEntityDetails, check: (c: HTMLElement) => boolean = 
 };
 
 describe("tc-entity-details", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: each kind becomes a mark; the text is unchanged`, async () => {
-      const el = await make({ look });
-      expect(el.dataset.ui).toBe("ent");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector(".ui-ent__text")!.textContent).toBe(TEXT);
-      expect(marksOf(el).map((m) => `${m.dataset.kind}:${m.textContent}`)).toEqual([
-        "email:priya.natarajan@example.org",
-        "phone:+44 20 7946 0958",
-        "url:http://legacy.example.org/soc",
-        "url:www.example.org/status",
-        "handle:@ops_lead",
-      ]);
-      const m = marksOf(el)[0];
-      expect(m.getAttribute("aria-haspopup")).toBe("dialog");
-      expect(m.getAttribute("aria-expanded")).toBe("false");
-      expect(plain(document.getElementById(m.getAttribute("aria-describedby")!)!.textContent)).toBe("Email address details. Tab moves into them");
-      expect(plain(document.getElementById(marksOf(el)[1].getAttribute("aria-describedby")!)!.textContent)).toBe("Phone number details. Tab moves into them");
-      expect(card(el)).toBeNull();
-    });
-  }
+  test(`each kind becomes a mark; the text is unchanged`, async () => {
+    const el = await make({ look: "clean" });
+    expect(el.dataset.ui).toBe("ent");
+    expect(el.dataset.look).toBe("clean");
+    expect(el.querySelector(".ui-ent__text")!.textContent).toBe(TEXT);
+    expect(marksOf(el).map((m) => `${m.dataset.kind}:${m.textContent}`)).toEqual([
+      "email:priya.natarajan@example.org",
+      "phone:+44 20 7946 0958",
+      "url:http://legacy.example.org/soc",
+      "url:www.example.org/status",
+      "handle:@ops_lead",
+    ]);
+    const m = marksOf(el)[0];
+    expect(m.getAttribute("aria-haspopup")).toBe("dialog");
+    expect(m.getAttribute("aria-expanded")).toBe("false");
+    expect(plain(document.getElementById(m.getAttribute("aria-describedby")!)!.textContent)).toBe("Email address details. Tab moves into them");
+    expect(plain(document.getElementById(marksOf(el)[1].getAttribute("aria-describedby")!)!.textContent)).toBe("Phone number details. Tab moves into them");
+    expect(card(el)).toBeNull();
+  });
 
   test("hover opens an email's card after the delay: facts, what the app knows, Copy and Write email", async () => {
     const calls: Calls = [];

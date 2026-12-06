@@ -11,7 +11,7 @@ import { cardHead } from "./internal/card-head";
  * nothing here reads a real page. Hovering or focusing an element fires tc-highlight, so the page can outline it in a
  * preview. One tab stop: arrows walk the tree, ← and → fold, Enter or Space chooses.
  *   · wide, the tree and the details sit side by side; narrow, the details go under the tree
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-element-inspector .nodes=${[{ id: "body", tag: "body", children: […] }]} selected="main"></tc-element-inspector>
  */
@@ -330,9 +330,7 @@ export class TcElementInspector extends TcElement {
   --tc-elin-indent: var(--tc-space-3-5);
 }
 [data-ui="elin"] *, [data-ui="elin"] *::before, [data-ui="elin"] *::after { box-sizing: border-box; }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="elin"] { padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="elin"] .ui-elin__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="elin"] { border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+[data-ui="elin"] { border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
 .ui-elin__card { overflow: hidden; }
 .ui-elin__sr { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ui-elin__body { display: grid; grid-template-columns: minmax(0, 1fr); }

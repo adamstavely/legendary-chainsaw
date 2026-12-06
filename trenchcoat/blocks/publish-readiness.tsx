@@ -10,7 +10,7 @@ import { PublishReadiness as TcPublishReadiness, type Look, type ReadinessBlocke
  * blocker a link the app opens, checks still to run and who approves – and the publish action, held back while
  * anything blocks.
  * The block is the <tc-publish-readiness> element through `@adamstavely/trenchcoat/react` – the same component Angular, Vue and
- * plain HTML get – kept here with its original props. The look follows the nearest <LookProvider>, or the `look` prop.
+ * plain HTML get – kept here with its original props.
  */
 
 export type { ReadinessBlocker, ReadinessCheck, ReadinessState } from "@adamstavely/trenchcoat/react";
@@ -43,7 +43,7 @@ type OwnProps = {
   note?: ReactNode;
   /** The action's label – "Submit for approval" by default */
   publishLabel?: string;
-  /** "standard" or "clean"; unset follows the nearest LookProvider */
+  /** @deprecated Ignored: Trenchcoat has one design */
   look?: Look;
   className?: string;
   /** The root element – the <tc-publish-readiness> element */
@@ -68,7 +68,7 @@ export function PublishReadiness({
   description,
   note,
   publishLabel = "Submit for approval",
-  look,
+  look: _look,
   className,
   ref,
   ...rest
@@ -79,7 +79,6 @@ export function PublishReadiness({
       {...(rest as object)}
       ref={ref as Ref<never>}
       className={["ui-prd", className].filter(Boolean).join(" ")}
-      look={look}
       subject={subject}
       version={version}
       checks={checks}

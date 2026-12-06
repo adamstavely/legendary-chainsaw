@@ -59,7 +59,6 @@ export class DiffViewer {
   @Input() set playMs(v: TcDiffViewer["playMs"] | `${number}`) {
     this.#el.playMs = typeof v === "string" ? Number(v) : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcDiffViewer["look"]) {
     this.#el.look = v;
   }

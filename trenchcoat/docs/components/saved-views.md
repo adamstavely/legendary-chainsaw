@@ -9,7 +9,7 @@
 Saved views as tabs above a list or table – counts, shared and default marks, rename in place, duplicate, share, set as default and delete with a confirmation, and Save changes, Save as new view and Reset when the view on screen has been edited
 
 - **Element:** `<tc-saved-views>`
-- **Size:** 13.7 KB gzip · 46.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.2 KB gzip · 44.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -57,9 +57,10 @@ When the tabs don't fit, they scroll sideways with soft edges, the open one kept
 4. **Edited bar** `.ui-svw__dirty` – `.ui-svw__dirty-note` and Reset, Save as new view and `.ui-svw__save`, or `.ui-svw__naming` while a name is given
 5. **Rename** `.ui-svw__rename` – the name field that takes a tab's place while it's renamed
 
-## Looks
+## Appearance
 
-Standard: the strip sits on the gray tray and the open view is a white card on it. Clean: one white bar, the open view filled with an accent underline. `--tc-svw-min` and `--tc-svw-max` bound a tab's width, `--tc-svw-menu-w` sets the menu's.
+One white bar, the open view filled with an accent underline. `--tc-svw-min` and `--tc-svw-max` bound a tab's width,
+`--tc-svw-menu-w` sets the menu's.
 
 ## Usage
 
@@ -189,7 +190,6 @@ export class SavedViewsExample {
 | `controls` | `controls` | `string \| undefined` | `undefined` | The id of the list or table the views filter, for aria-controls |
 | `hideCreate` | `hide-create` | `boolean` | `false` | Hides "+ New view" |
 | `labels` | – | `Partial<SavedViewsLabels>` | `{}` | Rename any of the words, over the defaults |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -209,17 +209,17 @@ export class SavedViewsExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-svw-min` | `88px` | both |
-| `--tc-svw-max` | `240px` | both |
-| `--tc-svw-fade` | `24px` | both |
-| `--tc-svw-dot` | `6px` | both |
-| `--tc-svw-menu-w` | `220px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-svw-min` | `88px` |
+| `--tc-svw-max` | `240px` |
+| `--tc-svw-fade` | `24px` |
+| `--tc-svw-dot` | `6px` |
+| `--tc-svw-menu-w` | `220px` |
 
-#### Design tokens it reads (54)
+#### Design tokens it reads (52)
 
-`--tc-accent`, `--tc-action-danger-bg`, `--tc-action-danger-bg-hover`, `--tc-action-danger-fg`, `--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-border-default`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-fill-hover`, `--tc-fill-selected`, `--tc-focus-outline`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-icon-muted`, `--tc-line-height-snug`, `--tc-menu-item-font-size`, `--tc-menu-item-h`, `--tc-menu-item-hover`, `--tc-menu-item-px`, `--tc-menu-item-radius`, `--tc-menu-item-selected-fg`, `--tc-radius-full`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-16`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-status-danger-fg`, `--tc-status-warning-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-radius`
+`--tc-accent`, `--tc-action-danger-bg`, `--tc-action-danger-bg-hover`, `--tc-action-danger-fg`, `--tc-action-primary-bg`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-border-default`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-fill-hover`, `--tc-fill-selected`, `--tc-focus-outline`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-icon-muted`, `--tc-line-height-snug`, `--tc-menu-item-font-size`, `--tc-menu-item-h`, `--tc-menu-item-hover`, `--tc-menu-item-px`, `--tc-menu-item-radius`, `--tc-menu-item-selected-fg`, `--tc-radius-full`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-16`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-status-danger-fg`, `--tc-status-warning-fg`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`
 
 ## Frameworks
 
@@ -416,7 +416,7 @@ The views are a tablist named "Saved views"; each tab is named by its view, then
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

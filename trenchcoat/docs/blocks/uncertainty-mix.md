@@ -9,7 +9,7 @@
 Where an answer's uncertainty comes from – the overall mix with what each kind means and a short reading of what to do, and the same mix per part in a breakdown chart (uses `@adamstavely/trenchcoat/react`: `breakdown-chart`)
 
 - **Element:** `<tc-uncertainty-mix>`
-- **Size:** 15.7 KB gzip · 58.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.3 KB gzip · 49.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -23,7 +23,7 @@ Where an answer's uncertainty comes from – the overall mix with what each kind
 
 ## Example
 
-The live example is in the gallery at `#/blocks/uncertainty-mix`, in both looks; Replay restarts its animations.
+The live example is in the gallery at `#/blocks/uncertainty-mix`; Replay restarts its animations.
 
 ## Overview
 
@@ -54,11 +54,9 @@ hides it from the reading too.
 4. **Reading** `.ui-umix__reading` – what to do, led by the largest kind and the heaviest part
 5. **Chart** `.ui-umix__chart` – the same mix per part of the answer, with its table and legend
 
-## Looks
+## Appearance
 
-Standard puts the card's header on a gray tray above a white card, beside the chart's own tray. Clean is one white card
-with the header as its first row, and lighter weights for the shares. The kinds' colours are tokens by default:
-violet for missing information, blue for inherent uncertainty and amber for model limits.
+One white card, with the header as its first row. The shares are set in light weights. The kinds' colours are tokens by default: violet for missing information, blue for inherent uncertainty and amber for model limits.
 
 ## Usage
 
@@ -179,7 +177,6 @@ export class UncertaintyMixExample {
 | `heading` | `heading` | `string` | `"Uncertainty mix"` | The reading card's heading |
 | `subtitle` | `subtitle` | `string \| undefined` | `undefined` | The line under the heading, e.g. the question the answer is to |
 | `chartTitle` | `chart-title` | `string` | `"By part of the answer"` | The chart's heading |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -287,7 +284,7 @@ a kind announces the new reading. The chart reads as it does on its own.
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

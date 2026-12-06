@@ -9,7 +9,7 @@
 A row of icon buttons for a panel – one chosen, a tooltip on each, one tab stop, and an optional More menu.
 
 - **Element:** `<tc-icon-rail>`
-- **Size:** 6.5 KB gzip · 19.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 6.1 KB gzip · 17.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -50,10 +50,10 @@ A row of icon buttons at the top of a panel. One can be chosen, each has a toolt
 4. **Tooltip** `.ui-irl__tip` – the label, on hover and focus
 5. **Menu** `.ui-irl__menu` – the More menu's list of `.ui-irl__item`
 
-## Looks
+## Appearance
 
-Standard is a white card on the gray tray; Clean is one white card. `bare` drops both. When narrow the row wraps, and the
-buttons keep their size. A page can set `--tc-irl-size`, a button's size, and `--tc-irl-glyph`, its icon's.
+One white card; `bare` drops it. When narrow the row wraps, and the buttons keep their size. A page can set
+`--tc-irl-size`, a button's size, and `--tc-irl-glyph`, its icon's.
 
 ## Usage
 
@@ -173,7 +173,6 @@ export class IconRailExample {
 | `moreItems` | – | `IconRailMoreItem[]` | `[]` | The items of a final More menu; without them there's no More button |
 | `moreLabel` | `more-label` | `string` | `"More"` | Names the More button |
 | `bare` | `bare` | `boolean` | `false` | Drops the tray and shadow, for a rail that sits in something else's surface |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -186,15 +185,15 @@ export class IconRailExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-irl-size` | `var(--tc-control-h-sm)` | both |
-| `--tc-irl-glyph` | `var(--tc-space-4)` | both |
-| `--tc-irl-menu` | `var(--tc-space-16)` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-irl-size` | `var(--tc-control-h-sm)` |
+| `--tc-irl-glyph` | `var(--tc-space-4)` |
+| `--tc-irl-menu` | `var(--tc-space-16)` |
 
-#### Design tokens it reads (33)
+#### Design tokens it reads (29)
 
-`--tc-action-ghost-bg-hover`, `--tc-border-default`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-focus-outline`, `--tc-focus-ring-width`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-line-height-normal`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-shadow-overlay`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-16`, `--tc-space-2`, `--tc-space-4`, `--tc-surface-inverse`, `--tc-surface-on-tray`, `--tc-surface-overlay`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-surface-well`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-on-inverse`, `--tc-text-primary`, `--tc-tray-inset`, `--tc-tray-radius`, `--tc-z-dropdown`
+`--tc-action-ghost-bg-hover`, `--tc-border-default`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-focus-outline`, `--tc-focus-ring-width`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-line-height-normal`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-shadow-overlay`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-16`, `--tc-space-2`, `--tc-space-4`, `--tc-surface-inverse`, `--tc-surface-overlay`, `--tc-surface-raised`, `--tc-surface-well`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-on-inverse`, `--tc-text-primary`, `--tc-z-dropdown`
 
 ## Frameworks
 
@@ -379,7 +378,7 @@ a `menu` and whether it's open. The tooltip repeats the name, so it's hidden fro
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -403,7 +402,7 @@ a `menu` and whether it's open. The tooltip repeats the name, so it's hidden fro
 | color-mix() | 111 | 113 | 16.2 | 16.2 | tokens.css | Tints and washes mixed from the tokens. |
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit | Focus rings for keyboard users. |
 | translate, scale and rotate properties | 104 | 72 | 14.1 | 14.1 | itself | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 
 ### Progressive
 

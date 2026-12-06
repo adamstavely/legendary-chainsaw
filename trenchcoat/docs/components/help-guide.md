@@ -9,7 +9,7 @@
 Point-in-time help from the help center – a small guide icon to put beside a heading, a field label or a toolbar, linking to one written tutorial, with a tooltip naming the guide and its reading time, a check once read and a dot when it's been updated
 
 - **Element:** `<tc-help-guide>`
-- **Size:** 6.5 KB gzip · 19.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 6.2 KB gzip · 17.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -53,9 +53,12 @@ Opening fires `tc-guide-open` first, with the guide's `href` and title. It's can
 2. **Label** `.ui-hgd__label` – words beside the icon, when `label` is set
 3. **Tooltip** `.ui-hgd__tip` – the title, reading time and Updated, on hover and keyboard focus, when there's no label
 
-## Looks
+## Appearance
 
-The icon is the same in Standard and Clean: the text colour, a shade quieter (`--tc-hgd-ink`), turning to the full text colour on hover (`--tc-hgd-ink-hover`). With `label` it becomes a small pill. `size` sets it against the text around it – `sm` 1em for labels and toolbars, `md` 1.25em for section headings, `lg` 1.5em for page titles – and `--tc-hgd-size` takes any length. `--tc-hgd-dot` sets the Updated dot's colour (the accent by default).
+The icon is the text colour, a shade quieter (`--tc-hgd-ink`), turning to the full text colour on hover
+(`--tc-hgd-ink-hover`). With `label` it becomes a small pill. `size` sets it against the text around it – `sm` 1em for
+labels and toolbars, `md` 1.25em for section headings, `lg` 1.5em for page titles – and `--tc-hgd-size` takes any
+length. `--tc-hgd-dot` sets the Updated dot's colour (the accent by default).
 
 ## Usage
 
@@ -195,7 +198,6 @@ export class HelpGuideExample {
 | `now` | `now` | `number \| undefined` | `undefined` | The time to measure `new-days` from, in milliseconds; unset, the clock's |
 | `labels` | – | `Partial<HelpGuideLabels>` | `{}` | Rename any of the words |
 | `showsUpdate` | – | `boolean` | – | Whether the Updated dot shows: a change in the last `new-days` days this person hasn't opened yet |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -209,12 +211,12 @@ export class HelpGuideExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-hgd-size` | `1.25em` | both |
-| `--tc-hgd-ink` | `var(--tc-text-secondary)` | both |
-| `--tc-hgd-ink-hover` | `var(--tc-text-primary)` | both |
-| `--tc-hgd-dot` | `var(--tc-accent)` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-hgd-size` | `1.25em` |
+| `--tc-hgd-ink` | `var(--tc-text-secondary)` |
+| `--tc-hgd-ink-hover` | `var(--tc-text-primary)` |
+| `--tc-hgd-dot` | `var(--tc-accent)` |
 
 #### Design tokens it reads (33)
 
@@ -399,7 +401,7 @@ The icon is a link named "Read guide:" with the title, its reading time, whether
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

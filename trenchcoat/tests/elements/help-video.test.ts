@@ -1,7 +1,7 @@
 /*
  * <tc-help-video> in real browsers: the icon, its name, size, label and tooltip, opening the player, files, embeds and
  * nothing to play, chapters, watching to the end, Watch again and Done, closing and focus, cancelable events, the
- * React wrapper and axe in both looks and both themes – with the player open too.
+ * React wrapper and axe in both themes – with the player open too.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -30,22 +30,20 @@ const trigger = (el: Element) => el.querySelector<HTMLButtonElement>(".ui-hvd__t
 const dialog = (el: Element) => el.querySelector<HTMLDialogElement>(".ui-hvd__dialog")!;
 
 describe("tc-help-video", () => {
-  for (const look of ["standard", "clean"]) {
-    test(`renders in ${look}: one button with the film cell, named after the video`, async () => {
-      const wrap = await fixture<HTMLElement>(html`<div><tc-help-video look=${look} heading="Triage the queue" duration="125" src=${SRC}></tc-help-video></div>`);
-      const el = wrap.querySelector<TcHelpVideo>("tc-help-video")!;
-      expect(el.dataset.ui).toBe("hvd");
-      expect(el.dataset.look).toBe(look);
-      const b = trigger(el);
-      expect(b.getAttribute("aria-haspopup")).toBe("dialog");
-      expect(text(b.querySelector(".tc-sr-only"))).toBe("Watch video: Triage the queue, 2:05");
-      expect(b.querySelectorAll(".ui-hvd__icon mask rect")).toHaveLength(9);
-      expect(text(b.querySelector(".ui-hvd__tip"))).toBe("Triage the queue · 2:05");
-      expect(b.querySelector(".ui-hvd__seen")).toBeNull();
-      expect(dialog(el).open).toBe(false);
-      expect(el.querySelectorAll("button")).toHaveLength(1);
-    });
-  }
+  test(`renders in: one button with the film cell, named after the video`, async () => {
+    const wrap = await fixture<HTMLElement>(html`<div><tc-help-video look=clean heading="Triage the queue" duration="125" src=${SRC}></tc-help-video></div>`);
+    const el = wrap.querySelector<TcHelpVideo>("tc-help-video")!;
+    expect(el.dataset.ui).toBe("hvd");
+    expect(el.dataset.look).toBe("clean");
+    const b = trigger(el);
+    expect(b.getAttribute("aria-haspopup")).toBe("dialog");
+    expect(text(b.querySelector(".tc-sr-only"))).toBe("Watch video: Triage the queue, 2:05");
+    expect(b.querySelectorAll(".ui-hvd__icon mask rect")).toHaveLength(9);
+    expect(text(b.querySelector(".ui-hvd__tip"))).toBe("Triage the queue · 2:05");
+    expect(b.querySelector(".ui-hvd__seen")).toBeNull();
+    expect(dialog(el).open).toBe(false);
+    expect(el.querySelectorAll("button")).toHaveLength(1);
+  });
 
   test("sizes follow the text, a label replaces the tooltip, and watched adds a check", async () => {
     const el = await fixture<HTMLElement>(html`<div style="font-size: 20px">
@@ -400,20 +398,18 @@ describe("React", () => {
 });
 
 describe("accessibility", () => {
-  for (const look of ["standard", "clean"]) {
-    for (const scheme of ["light", "dark"]) {
-      test(`no axe violations, ${look} ${scheme}`, async () => {
-        const wrap = await fixture<HTMLElement>(
-          html`<div data-look=${look} style=${`color-scheme: ${scheme}; background: Canvas; color: CanvasText`}>
-            <h2>Alert queue <tc-help-video look=${look} heading="Triage the queue" duration="125" updated-on="2026-11-17" .now=${Date.UTC(2026, 10, 20)}></tc-help-video></h2>
-            <p>Export <tc-help-video look=${look} heading="Export the trail" label="Watch how" size="sm" watched></tc-help-video></p>
-          </div>`,
-        );
-        await finish(wrap);
-        const { violations } = await axe.run(wrap);
-        expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
-      });
-    }
+  for (const scheme of ["light", "dark"]) {
+    test(`no axe violations, ${scheme}`, async () => {
+      const wrap = await fixture<HTMLElement>(
+        html`<div data-look=clean style=${`color-scheme: ${scheme}; background: Canvas; color: CanvasText`}>
+          <h2>Alert queue <tc-help-video look=clean heading="Triage the queue" duration="125" updated-on="2026-11-17" .now=${Date.UTC(2026, 10, 20)}></tc-help-video></h2>
+          <p>Export <tc-help-video look=clean heading="Export the trail" label="Watch how" size="sm" watched></tc-help-video></p>
+        </div>`,
+      );
+      await finish(wrap);
+      const { violations } = await axe.run(wrap);
+      expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
+    });
   }
 
   test("no axe violations with the player and its transcript open", async () => {

@@ -9,7 +9,7 @@
 Three plain soup cans with no labels, standing together at different heights with ridge rings, for items that are there but not yet labelled or sorted
 
 - **Element:** `<tc-soup-cans>`
-- **Size:** 5.8 KB gzip · 17.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 5.5 KB gzip · 15.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -50,10 +50,10 @@ or inventory, a pile to work through. The short can in front wobbles a couple of
 2. **Glow** `.ui-sop-glow` – the soft shadow beneath the heap
 3. **Words** `.ui-sop-caption` – optional; none by default
 
-## Looks
+## Appearance
 
-One look. Colours follow the page theme through `light-dark()`, with a `.dark` class, `data-theme`, `data-tc-theme` or
-the system setting. It has no background of its own, so it takes on whatever it sits on.
+Colours follow the page theme through `light-dark()`, with a `.dark` class, `data-theme`, `data-tc-theme` or the
+system setting. It has no background of its own, so it takes on whatever it sits on.
 
 ## Usage
 
@@ -141,17 +141,17 @@ export class SoupCansExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-soup-cans-tin` | `light-dark(#e3e9f2, #2f3846)` | both |
-| `--tc-soup-cans-shade` | `light-dark(#cdd7e5, #262d39)` | both |
-| `--tc-soup-cans-lid` | `light-dark(#f1f4f9, #46526a)` | both |
-| `--tc-soup-cans-well` | `light-dark(#dfe6f0, #36404f)` | both |
-| `--tc-soup-cans-edge` | `light-dark(#a7b6cc, #8293ad)` | both |
-| `--tc-soup-cans-ink` | `light-dark(#4a5d7a, #d6dfec)` | both |
-| `--tc-soup-cans-glow` | `light-dark(rgba(130, 150, 190, 0.26), rgba(130, 150, 190, 0.13))` | both |
-| `--tc-soup-cans-soft` | `12px` | both |
-| `--tc-soup-cans-beat` | `3.2s` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-soup-cans-tin` | `light-dark(#e3e9f2, #2f3846)` |
+| `--tc-soup-cans-shade` | `light-dark(#cdd7e5, #262d39)` |
+| `--tc-soup-cans-lid` | `light-dark(#f1f4f9, #46526a)` |
+| `--tc-soup-cans-well` | `light-dark(#dfe6f0, #36404f)` |
+| `--tc-soup-cans-edge` | `light-dark(#a7b6cc, #8293ad)` |
+| `--tc-soup-cans-ink` | `light-dark(#4a5d7a, #d6dfec)` |
+| `--tc-soup-cans-glow` | `light-dark(rgba(130, 150, 190, 0.26), rgba(130, 150, 190, 0.13))` |
+| `--tc-soup-cans-soft` | `12px` |
+| `--tc-soup-cans-beat` | `3.2s` |
 
 #### Design tokens it reads (7)
 
@@ -216,7 +216,7 @@ name it without showing anything; the host is then `role="img"`.
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

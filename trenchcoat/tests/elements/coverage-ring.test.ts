@@ -1,6 +1,6 @@
 /*
  * <tc-coverage-ring> in real browsers: the ring's fill and label, the clamp, the segment bar and its readout, the
- * keyboard, tc-select, the React wrapper and axe in both looks and both themes.
+ * keyboard, tc-select, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -26,23 +26,21 @@ const seg = (el: Element, id: string) => el.querySelector<HTMLButtonElement>(`[d
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
 const offset = (el: Element) => parseFloat(el.querySelector<SVGCircleElement>(".ui-covr__fill")!.style.strokeDashoffset);
 const C = 2 * Math.PI * 42;
-const make = (look: "standard" | "clean" = "standard") =>
+const make = (look: "clean" = "clean") =>
   fixture<TcCoverageRing>(html`<tc-coverage-ring look=${look} heading="Gap coverage" description="Share of open gaps with work." value="0.61" unit="topics" .segments=${SEGMENTS}></tc-coverage-ring>`);
 
 describe("tc-coverage-ring", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the ring names its share; the title, description and the middle's percentage and caption`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("covr");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector('[role="img"]')!.getAttribute("aria-label")).toBe("61% covered");
-      expect(el.querySelector(".ui-covr__num")!.textContent).toBe("61%");
-      expect(el.querySelector(".ui-covr__caption")!.textContent).toBe("covered");
-      expect(el.querySelector("h3")!.textContent).toBe("Gap coverage");
-      expect(el.querySelector(".ui-covr__desc")!.textContent).toBe("Share of open gaps with work.");
-      expect(offset(el)).toBeCloseTo(C * 0.39, 1);
-    });
-  }
+  test(`the ring names its share; the title, description and the middle's percentage and caption`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("covr");
+    expect(el.dataset.look).toBe("clean");
+    expect(el.querySelector('[role="img"]')!.getAttribute("aria-label")).toBe("61% covered");
+    expect(el.querySelector(".ui-covr__num")!.textContent).toBe("61%");
+    expect(el.querySelector(".ui-covr__caption")!.textContent).toBe("covered");
+    expect(el.querySelector("h3")!.textContent).toBe("Gap coverage");
+    expect(el.querySelector(".ui-covr__desc")!.textContent).toBe("Share of open gaps with work.");
+    expect(offset(el)).toBeCloseTo(C * 0.39, 1);
+  });
 
   test("the value is clamped to 0–1; the tone and caption can change", async () => {
     const el = await make();

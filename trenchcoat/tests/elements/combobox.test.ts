@@ -167,7 +167,7 @@ describe("tc-combobox", () => {
     expect(ms).toBeLessThan(150);
   });
 
-  test("Clean keeps one line: chips that don't fit go into +N, which names them", async () => {
+  test("one line: chips that don't fit go into +N, which names them", async () => {
     const many = Array.from({ length: 12 }, (_, i) => ({ value: `t${i}`, label: `Topic number ${i}` }));
     const el = await fixture<TcCombobox>(html`<tc-combobox look="clean" label="Topics" style="width:320px" .options=${many} .value=${many.map((o) => o.value)}></tc-combobox>`);
     await settle();
@@ -178,17 +178,15 @@ describe("tc-combobox", () => {
     expect(inner.scrollHeight).toBeLessThanOrEqual(inner.clientHeight + 1);
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`axe, list open (${look})`, async () => {
-      const el = await fixture<TcCombobox>(html`<tc-combobox look=${look} label="Assignees" .options=${OPTIONS} .value=${["ana"]}></tc-combobox>`);
-      const { input } = parts(el);
-      input.focus();
-      key(input, "ArrowDown");
-      await settle();
-      await new Promise((r) => setTimeout(r, 400));
-      await finish();
-      const result = await axe.run(el, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
-      expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
-    });
-  }
+  test(`axe, list open (clean)`, async () => {
+    const el = await fixture<TcCombobox>(html`<tc-combobox look=clean label="Assignees" .options=${OPTIONS} .value=${["ana"]}></tc-combobox>`);
+    const { input } = parts(el);
+    input.focus();
+    key(input, "ArrowDown");
+    await settle();
+    await new Promise((r) => setTimeout(r, 400));
+    await finish();
+    const result = await axe.run(el, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
+    expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+  });
 });

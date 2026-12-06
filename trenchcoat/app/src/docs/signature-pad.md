@@ -34,11 +34,10 @@ clears on a form reset. `toSVG()` and `toDataURL()` export what was signed.
 6. **Statement** `.ui-sigp__statement` – what signing means, from `statement`
 7. **Error** `.ui-sigp__error` – `error-message`, while `invalid`
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card that holds the pad, the toolbar and the signer line.
-Clean is one white card with the header as its first row. In both the pad is a sunken field with a dashed baseline and
-the ink is the strongest text colour, so it follows light and dark themes.
+One white card, with the header as its first row. The pad is a sunken field with a dashed baseline and the ink is the
+strongest text colour, so it follows light and dark themes.
 
 Component tokens a page can override on the element: `--tc-sigp-pad-h` (the pad's height, 160 px),
 `--tc-sigp-pad-min-h` (its height in narrow containers, 120 px), `--tc-sigp-line-inset` (how far the baseline sits

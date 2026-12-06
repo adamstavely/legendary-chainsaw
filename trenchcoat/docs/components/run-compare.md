@@ -9,7 +9,7 @@
 Two runs or two prompt versions side by side – outputs, steps, cost and time, with every difference highlighted
 
 - **Element:** `<tc-run-compare>`
-- **Size:** 20.4 KB gzip · 80.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 18.5 KB gzip · 66.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -56,11 +56,10 @@ new prompt or model. A candidate that is still running streams in, and the compa
 4. **Numbers** `.ui-rc__nums` – time, cost, tokens, steps and score, with the candidate's change
 5. **Comparison** `.ui-rc__panel` – the open tab: the two texts or the lined-up steps
 
-## Looks
+## Appearance
 
-Standard puts the header on a gray tray and the comparison on a white card inside it. Clean is one white card with
-hairline dividers, and its struck words are gray and its added words keep the text colour, over the same tints. Both stack the
-two sides – baseline above candidate – when the component is narrow.
+One white card with hairline dividers; struck words are gray and added words keep the text colour, over tints. It
+stacks the two sides – baseline above candidate – when the component is narrow.
 
 ## Usage
 
@@ -172,7 +171,6 @@ export class RunCompareExample {
 | `canPick` | `can-pick` | `boolean` | `false` | Shows "Use this" on each finished run (fires tc-pick) |
 | `formatCost` | – | `(amount: number) => string` | `dollars` | Formats every cost – defaults to dollars, e.g. "$0.03" |
 | `formatDuration` | – | `(ms: number) => string` | `took` | Formats every duration in ms – defaults to e.g. "4.2s" |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -186,12 +184,12 @@ export class RunCompareExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-run-compare-strike` | `light-dark(rgba(229, 72, 77, 0.6), rgba(255, 120, 120, 0.7))` | both, clean |
-| `--tc-run-compare-del-hot` | `light-dark(rgba(220, 60, 60, 0.2), rgba(240, 90, 90, 0.28))` | both |
-| `--tc-run-compare-ins-hot` | `light-dark(rgba(34, 160, 90, 0.22), rgba(60, 200, 120, 0.28))` | both |
-| `--tc-run-compare-blink` | `1100ms` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-run-compare-strike` | `light-dark(rgba(229, 72, 77, 0.6), rgba(255, 120, 120, 0.7))` |
+| `--tc-run-compare-del-hot` | `light-dark(rgba(220, 60, 60, 0.2), rgba(240, 90, 90, 0.28))` |
+| `--tc-run-compare-ins-hot` | `light-dark(rgba(34, 160, 90, 0.22), rgba(60, 200, 120, 0.28))` |
+| `--tc-run-compare-blink` | `1100ms` |
 
 #### Design tokens it reads (81)
 
@@ -393,7 +391,7 @@ with the run: “Use this: Prompt v4”.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

@@ -47,7 +47,6 @@ export class BiometricStatus {
   @Input() set qualityLabel(v: TcBiometricStatus["qualityLabel"]) {
     this.#el.qualityLabel = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcBiometricStatus["look"]) {
     this.#el.look = v;
   }

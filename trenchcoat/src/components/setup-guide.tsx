@@ -10,12 +10,11 @@ import { useRootRef } from "../internal/use-root-ref";
  * Tasks unlock one after another; finished tasks and groups are struck through.
  * The styles are injected below, so no extra files are needed.
  *
- * Two looks, picked with the `look` prop (Standard by default). Clean is one white card with hairline shadows, quiet gray type, a thin blue
- * progress line with a count next to it, flat group rows with a soft wash on the open one, blue checks and
- * thinner 16px icons.
+ * One white card with hairline shadows, quiet gray type, a thin blue progress line with a count next to it, flat
+ * group rows with a soft wash on the open one, blue checks and thin 16px icons.
  */
+/** @deprecated Trenchcoat has one design; the look is ignored */
 export type Look = "standard" | "clean";
-const DEFAULT_LOOK: Look = "standard";
 const ROOT_CLASS = "ui-sg";
 
 export type SetupTask = {
@@ -57,7 +56,7 @@ type SetupGuideOwnProps = {
   /** Shows a close button in the header */
   onClose?: () => void;
   className?: string;
-  /** Visual style: "standard" (the default) or "clean" */
+  /** @deprecated Ignored: Trenchcoat has one design */
   look?: Look;
   ref?: Ref<HTMLElement>;
 };
@@ -82,11 +81,10 @@ export function SetupGuide({
   onEdit,
   onClose,
   className,
-  look,
+  look: _look,
   ref,
   ...rest
 }: SetupGuideProps) {
-  const resolvedLook = look ?? DEFAULT_LOOK;
   const uid = useId();
   const tasks = groups.flatMap((g) => g.tasks);
 
@@ -161,7 +159,7 @@ export function SetupGuide({
         {...rest}
         ref={setRoot}
         className={[ROOT_CLASS, className].filter(Boolean).join(" ")}
-        data-look={resolvedLook}
+        data-look="clean"
       >
         <header className="ui-sg__head">
           <h3 className="ui-sg__title">{title}</h3>
@@ -179,27 +177,23 @@ export function SetupGuide({
               aria-controls={`${uid}-body`}
               onClick={() => setMinimized(!minimized)}
             >
-              {minimized ? <ExpandIcon look={resolvedLook} /> : <MinimizeIcon look={resolvedLook} />}
+              {minimized ? <ExpandIcon /> : <MinimizeIcon />}
             </button>
             {onClose && (
               <button type="button" className="ui-sg__icon-btn" aria-label="Close setup guide" onClick={onClose}>
-                <CloseIcon look={resolvedLook} />
+                <CloseIcon />
               </button>
             )}
           </div>
         </header>
 
-        {/* Clean: the count sits next to the progress line */}
-        {resolvedLook === "clean" ? (
-          <div className="ui-sg__progress">
-            {track}
-            <span className="ui-sg__count" aria-hidden="true">
-              {count}/{total}
-            </span>
-          </div>
-        ) : (
-          track
-        )}
+        {/* The count sits next to the progress line */}
+        <div className="ui-sg__progress">
+          {track}
+          <span className="ui-sg__count" aria-hidden="true">
+            {count}/{total}
+          </span>
+        </div>
 
         {/* Minimized: folded away and inert, so its tasks are neither focusable nor read (S6) */}
         <div className="ui-sg__body" id={`${uid}-body`} data-hidden={minimized || undefined} inert={minimized}>
@@ -226,7 +220,7 @@ export function SetupGuide({
                       {/* The strike-through, in words */}
                       {finished && <span className="ui-sg__sr">, done</span>}
                     </span>
-                    <ChevronIcon look={resolvedLook} />
+                    <ChevronIcon />
                   </button>
                   <div className="ui-sg__panel" id={panelId} inert={!isOpen}>
                     <ul className="ui-sg__tasks">
@@ -249,9 +243,9 @@ export function SetupGuide({
                             >
                               <span className="ui-sg__mark" aria-hidden="true">
                                 {state === "done" ? (
-                                  <CheckIcon look={resolvedLook} />
+                                  <CheckIcon />
                                 ) : state === "locked" ? (
-                                  <LockedIcon look={resolvedLook} />
+                                  <LockedIcon />
                                 ) : null}
                               </span>
                               <span className="ui-sg__task-label">{task.label}</span>
@@ -274,73 +268,48 @@ export function SetupGuide({
 
 /* ---------- Icons ---------- */
 
-const ChevronIcon = ({ look }: { look: Look }) => (
-  <svg className="ui-sg__chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={look === "clean" ? "1.3" : "1.6"} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+const ChevronIcon = () => (
+  <svg className="ui-sg__chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="m4.5 6.25 3.5 3.5 3.5-3.5" />
   </svg>
 );
 
-const MinimizeIcon = ({ look }: { look: Look }) => (
-  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={look === "clean" ? "1.2" : "1.5"} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+const MinimizeIcon = () => (
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M9.5 2.5v4h4M9.5 6.5l4.5-4.5M6.5 13.5v-4h-4M6.5 9.5 2 14" />
   </svg>
 );
 
-const ExpandIcon = ({ look }: { look: Look }) => (
-  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={look === "clean" ? "1.2" : "1.5"} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+const ExpandIcon = () => (
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M10 2h4v4M14 2 9.5 6.5M6 14H2v-4M2 14l4.5-4.5" />
   </svg>
 );
 
-const CloseIcon = ({ look }: { look: Look }) => (
-  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={look === "clean" ? "1.2" : "1.5"} strokeLinecap="round" aria-hidden="true">
-    <path d={look === "clean" ? "m4 4 8 8M12 4l-8 8" : "m3.5 3.5 9 9M12.5 3.5l-9 9"} />
+const CloseIcon = () => (
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" aria-hidden="true">
+    <path d="m4 4 8 8M12 4l-8 8" />
   </svg>
 );
 
-const CheckIcon = ({ look }: { look: Look }) => (
+const CheckIcon = () => (
   <svg viewBox="0 0 16 16" aria-hidden="true">
     <circle cx="8" cy="8" r="7" fill="currentColor" />
-    {look === "clean" ? (
-      <path d="m5.2 8.2 1.9 1.9 3.7-3.9" fill="none" stroke="var(--tc-text-on-accent)" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-    ) : (
-      <path d="m5 8.2 2 2 4-4.2" fill="none" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-    )}
+    <path d="m5.2 8.2 1.9 1.9 3.7-3.9" fill="none" stroke="var(--tc-text-on-accent)" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
 
-const LockedIcon = ({ look }: { look: Look }) => (
-  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={look === "clean" ? "1.1" : "1.5"} aria-hidden="true">
-    {look === "clean" ? (
-      <circle cx="8" cy="8" r="6.5" strokeDasharray="2 2" />
-    ) : (
-      <>
-        <circle cx="8" cy="8" r="6" />
-        <path d="m4 12 8-8" />
-      </>
-    )}
+const LockedIcon = () => (
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.1" aria-hidden="true">
+    <circle cx="8" cy="8" r="6.5" strokeDasharray="2 2" />
   </svg>
 );
 
 /* ---------- Styles ---------- */
 
 const css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *).ui-sg {
-  --tc-setup-guide-mark-bg-hover: light-dark(#d3d7de, #4a4a50);
-  box-sizing: border-box;
-  width: 100%;
-  max-width: 320px;
-  padding: var(--tc-space-4) var(--tc-space-2) var(--tc-space-2);
-  /* The card pattern – its ring is the shadow */
-  background: var(--tc-surface-raised);
-  border-radius: var(--tc-card-radius);
-  box-shadow: var(--tc-card-shadow);
-  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  color: var(--tc-text-primary);
-  -webkit-font-smoothing: antialiased;
-}
 /* Colors and motion as variables – override them on .ui-sg */
-:where([data-look="clean"], [data-look="clean"] *).ui-sg {
+.ui-sg {
   /* Strokes are shadows: a 0.5px hairline plus a soft lift */
   box-sizing: border-box;
   container-type: inline-size;
@@ -357,68 +326,18 @@ const css = /* css */ `
   -webkit-font-smoothing: antialiased;
 }
 .ui-sg *, .ui-sg *::before, .ui-sg *::after { box-sizing: border-box; }
-:where([data-look="standard"], [data-look="standard"] *).ui-sg button {
-  margin: 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  color: inherit;
-  cursor: pointer;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-sg button:focus-visible {
-  outline: var(--tc-focus-outline);
-  outline-offset: var(--tc-focus-ring-offset);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-sg__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--tc-space-3);
-  padding: 0 var(--tc-space-2);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-sg__title {
-  margin: 0;
-  font-size: var(--tc-font-size-lg-plus);
-  font-weight: var(--tc-font-weight-semibold);
-  line-height: var(--tc-line-height-relaxed);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-sg__actions {
-  display: flex;
-  align-items: center;
-  gap: var(--tc-space-1);
-  margin-right: -4px;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-sg__edit {
-  padding: var(--tc-space-0-5) var(--tc-space-1-5);
-  border-radius: var(--tc-radius-sm);
-  font-size: var(--tc-font-size-lg);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-accent-text) !important;
-  transition: opacity var(--tc-duration-fast) var(--tc-ease-standard);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-sg__edit:hover { opacity: 0.75; }
-:where([data-look="standard"], [data-look="standard"] *).ui-sg__icon-btn {
-  display: grid;
-  place-items: center;
-  width: var(--tc-control-h-sm);
-  height: var(--tc-control-h-sm);
-  border-radius: var(--tc-control-radius-sm);
-  color: var(--tc-action-ghost-fg) !important;
-  transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-sg__icon-btn:hover { background: var(--tc-action-ghost-bg-hover) !important; color: var(--tc-text-primary) !important; }
-:where([data-look="clean"], [data-look="clean"] *):where(.ui-sg) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
-:where([data-look="clean"], [data-look="clean"] *):where(.ui-sg) svg { display: block; flex: none; }
-:where([data-look="clean"], [data-look="clean"] *).ui-sg button:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
+:where(.ui-sg) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+:where(.ui-sg) svg { display: block; flex: none; }
+.ui-sg button:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 /* ---- Header: title, Edit and the two ghost icon buttons ---- */
-:where([data-look="clean"], [data-look="clean"] *).ui-sg__head {
+.ui-sg__head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--tc-space-3);
   padding: var(--tc-space-3) var(--tc-space-2-5) 0 var(--tc-space-4);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-sg__title {
+.ui-sg__title {
   overflow: hidden;
   min-width: 0;
   margin: 0;
@@ -429,8 +348,8 @@ const css = /* css */ `
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-sg__actions { display: flex; flex: none; align-items: center; gap: var(--tc-space-0-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-sg__edit {
+.ui-sg__actions { display: flex; flex: none; align-items: center; gap: var(--tc-space-0-5); }
+.ui-sg__edit {
   height: var(--tc-control-h-md);
   padding: 0 var(--tc-control-px-sm);
   border-radius: var(--tc-control-radius-md);
@@ -440,8 +359,8 @@ const css = /* css */ `
   color: var(--tc-action-ghost-fg);
   transition: background-color var(--tc-duration-instant) var(--tc-ease-standard), color var(--tc-duration-instant) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-sg__edit:hover { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-sg__icon-btn {
+.ui-sg__edit:hover { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary); }
+.ui-sg__icon-btn {
   display: grid;
   place-items: center;
   width: var(--tc-control-h-md);
@@ -450,25 +369,16 @@ const css = /* css */ `
   color: var(--tc-action-ghost-fg);
   transition: background-color var(--tc-duration-instant) var(--tc-ease-standard), color var(--tc-duration-instant) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-sg__icon-btn:hover { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary); }
+.ui-sg__icon-btn:hover { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary); }
 .ui-sg__icon-btn svg { width: 16px; height: 16px; }
-/* One continuous bar for all tasks */
-:where([data-look="standard"], [data-look="standard"] *).ui-sg__track {
-  display: block;
-  height: var(--tc-meter-h);
-  margin: var(--tc-space-2-5) var(--tc-space-2) var(--tc-space-2);
-  overflow: hidden;
-  border-radius: var(--tc-meter-radius);
-  background: var(--tc-meter-track);
-}
 /* ---- One thin blue line for all tasks, with the count next to it ---- */
-:where([data-look="clean"], [data-look="clean"] *).ui-sg__progress {
+.ui-sg__progress {
   display: flex;
   align-items: center;
   gap: var(--tc-space-2-5);
   padding: var(--tc-space-2) var(--tc-space-4) var(--tc-space-3);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-sg__track {
+.ui-sg__track {
   display: block;
   flex: 1;
   height: var(--tc-meter-h);
@@ -484,7 +394,7 @@ const css = /* css */ `
   transform-origin: left center;
   transition: transform var(--tc-duration-reveal) var(--tc-ease-move);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-sg__count {
+.ui-sg__count {
   flex: none;
   font-size: var(--tc-font-size-sm);
   line-height: var(--tc-line-height-tight);
@@ -498,44 +408,7 @@ const css = /* css */ `
   transition: grid-template-rows var(--tc-duration-slower) var(--tc-ease-move), opacity var(--tc-duration-moderate) var(--tc-ease-standard);
 }
 .ui-sg__body[data-hidden] { grid-template-rows: 0fr; opacity: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-sg__groups { min-height: 0; overflow: hidden; }
-:where([data-look="standard"], [data-look="standard"] *).ui-sg__group {
-  border-radius: var(--tc-radius-xl);
-  transition: background-color var(--tc-duration-moderate) var(--tc-ease-standard);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-sg__group[data-open] { background: var(--tc-fill-default); }
-:where([data-look="standard"], [data-look="standard"] *).ui-sg__group-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--tc-space-3);
-  width: 100%;
-  padding: var(--tc-space-3) var(--tc-space-3);
-  border-radius: var(--tc-radius-xl);
-  text-align: left;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-sg__group-title {
-  position: relative;
-  font-size: var(--tc-font-size-lg);
-  font-weight: var(--tc-font-weight-semibold);
-  line-height: var(--tc-line-height-normal);
-  transition: color var(--tc-duration-slow) var(--tc-ease-standard);
-}
-/* Finished: a line draws through the title */
-:where([data-look="standard"], [data-look="standard"] *).ui-sg__group-title::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 52%;
-  height: 1.5px;
-  border-radius: var(--tc-radius-2xs);
-  background: currentColor;
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform var(--tc-duration-slower) var(--tc-ease-move);
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-sg__groups {
+.ui-sg__groups {
   display: grid;
   gap: var(--tc-space-0-5);
   min-height: 0;
@@ -544,14 +417,14 @@ const css = /* css */ `
   border-top: var(--tc-hairline) solid var(--tc-divider);
 }
 /* Inner padding as a spacer, so focus rings aren't cut and the fold can still close to 0 */
-:where([data-look="clean"], [data-look="clean"] *).ui-sg__groups::before,
-:where([data-look="clean"], [data-look="clean"] *).ui-sg__groups::after { content: ""; display: block; height: 2px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-sg__group {
+.ui-sg__groups::before,
+.ui-sg__groups::after { content: ""; display: block; height: 2px; }
+.ui-sg__group {
   border-radius: var(--tc-radius-md);
   transition: background-color var(--tc-duration-base) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-sg__group[data-open] { background: var(--tc-fill-subtle); }
-:where([data-look="clean"], [data-look="clean"] *).ui-sg__group-head {
+.ui-sg__group[data-open] { background: var(--tc-fill-subtle); }
+.ui-sg__group-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -562,9 +435,9 @@ const css = /* css */ `
   text-align: left;
   transition: background-color var(--tc-duration-instant) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-sg__group-head:hover { background: var(--tc-fill-subtle); }
-:where([data-look="clean"], [data-look="clean"] *).ui-sg__group[data-open] .ui-sg__group-head:hover { background: none; }
-:where([data-look="clean"], [data-look="clean"] *).ui-sg__group-title {
+.ui-sg__group-head:hover { background: var(--tc-fill-subtle); }
+.ui-sg__group[data-open] .ui-sg__group-head:hover { background: none; }
+.ui-sg__group-title {
   position: relative;
   min-width: 0;
   font-size: var(--tc-font-size-md);
@@ -573,9 +446,9 @@ const css = /* css */ `
   color: var(--tc-text-strong);
   transition: color var(--tc-duration-slow) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-sg__group-title[data-done] { color: var(--tc-text-muted); }
+.ui-sg__group-title[data-done] { color: var(--tc-text-muted); }
 /* Finished: a hairline draws through the title */
-:where([data-look="clean"], [data-look="clean"] *).ui-sg__group-title::after {
+.ui-sg__group-title::after {
   content: "";
   position: absolute;
   left: 0;
@@ -588,14 +461,7 @@ const css = /* css */ `
   transition: transform var(--tc-duration-slower) var(--tc-ease-move);
 }
 .ui-sg__group-title[data-done]::after { transform: scaleX(1); }
-:where([data-look="standard"], [data-look="standard"] *).ui-sg__chevron {
-  flex: none;
-  width: 16px;
-  height: 16px;
-  color: var(--tc-icon-muted);
-  transition: transform var(--tc-duration-slow) var(--tc-ease-move);
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-sg__chevron {
+.ui-sg__chevron {
   width: 16px;
   height: 16px;
   color: var(--tc-icon-muted);
@@ -609,36 +475,15 @@ const css = /* css */ `
   transition: grid-template-rows var(--tc-duration-slower) var(--tc-ease-move);
 }
 .ui-sg__group[data-open] .ui-sg__panel { grid-template-rows: 1fr; }
-:where([data-look="standard"], [data-look="standard"] *).ui-sg__tasks {
-  min-height: 0;
-  overflow: hidden;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-sg__tasks li:last-child { padding-bottom: var(--tc-space-2); }
-:where([data-look="standard"], [data-look="standard"] *).ui-sg__task {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--tc-space-3);
-  width: 100%;
-  padding: var(--tc-space-2) var(--tc-space-3);
-  border-radius: var(--tc-radius-lg);
-  text-align: left;
-  opacity: 0;
-  transform: translateY(-4px);
-  transition: opacity var(--tc-duration-moderate) var(--tc-ease-standard), transform var(--tc-duration-slow) var(--tc-ease-move), color var(--tc-duration-moderate) var(--tc-ease-standard);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-sg__group[data-open] .ui-sg__task { opacity: 1; transform: none; transition-delay: var(--tc-duration-instant); }
-:where([data-look="clean"], [data-look="clean"] *).ui-sg__tasks {
+.ui-sg__tasks {
   min-height: 0;
   overflow: hidden;
   margin: 0;
   padding: 0 var(--tc-space-1);
   list-style: none;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-sg__tasks li:last-child { padding-bottom: var(--tc-space-1-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-sg__task {
+.ui-sg__tasks li:last-child { padding-bottom: var(--tc-space-1-5); }
+.ui-sg__task {
   display: flex;
   align-items: flex-start;
   gap: var(--tc-space-2-5);
@@ -650,26 +495,13 @@ const css = /* css */ `
   transform: translateY(-4px);
   transition: opacity var(--tc-duration-moderate) var(--tc-ease-standard), transform var(--tc-duration-slow) var(--tc-ease-move), color var(--tc-duration-moderate) var(--tc-ease-standard), background-color var(--tc-duration-instant) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-sg__group[data-open] .ui-sg__task { opacity: 1; transform: none; transition-delay: var(--tc-duration-instant), var(--tc-duration-instant), 0ms, 0ms; }
-:where([data-look="clean"], [data-look="clean"] *).ui-sg__task:not(:disabled):hover { background: var(--tc-fill-subtle); }
+.ui-sg__group[data-open] .ui-sg__task { opacity: 1; transform: none; transition-delay: var(--tc-duration-instant), var(--tc-duration-instant), 0ms, 0ms; }
+.ui-sg__task:not(:disabled):hover { background: var(--tc-fill-subtle); }
 .ui-sg__task[data-state="current"] { color: var(--tc-text-primary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-sg__task[data-state="current"]:hover .ui-sg__mark { background: var(--tc-setup-guide-mark-bg-hover); }
 .ui-sg__task[data-state="locked"] { color: var(--tc-text-muted); cursor: default; }
 .ui-sg__task[data-state="done"] { color: var(--tc-text-muted); }
-:where([data-look="standard"], [data-look="standard"] *).ui-sg__mark {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 16px;
-  height: 16px;
-  margin-top: var(--tc-space-0-5);
-  border-radius: 50%;
-  transition: background-color var(--tc-duration-base) var(--tc-ease-standard);
-}
-/* The current task's open box: its edge is its only cue, so border-control (≥ 3:1) */
-:where([data-look="standard"], [data-look="standard"] *).ui-sg__task[data-state="current"] .ui-sg__mark { box-shadow: inset 0 0 0 1.5px var(--tc-border-control); }
 /* The mark: an open ring for the current task, a dashed faint ring while locked, a blue check when done */
-:where([data-look="clean"], [data-look="clean"] *).ui-sg__mark {
+.ui-sg__mark {
   display: grid;
   place-items: center;
   flex: none;
@@ -679,21 +511,13 @@ const css = /* css */ `
   border-radius: 50%;
   transition: box-shadow var(--tc-duration-fast) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-sg__task[data-state="current"] .ui-sg__mark { box-shadow: inset 0 0 0 1px var(--tc-border-control); }
-:where([data-look="clean"], [data-look="clean"] *).ui-sg__task[data-state="current"]:hover .ui-sg__mark { box-shadow: inset 0 0 0 1px var(--tc-accent); }
+.ui-sg__task[data-state="current"] .ui-sg__mark { box-shadow: inset 0 0 0 1px var(--tc-border-control); }
+.ui-sg__task[data-state="current"]:hover .ui-sg__mark { box-shadow: inset 0 0 0 1px var(--tc-accent); }
 .ui-sg__task[data-state="locked"] .ui-sg__mark { color: var(--tc-text-disabled); }
 .ui-sg__task[data-state="done"] .ui-sg__mark { color: var(--tc-accent); }
 .ui-sg__mark svg { width: 16px; height: 16px; }
 .ui-sg__task[data-state="done"] .ui-sg__mark svg { animation: ui-sg-pop var(--tc-duration-slower) var(--tc-ease-move); }
-:where([data-look="standard"], [data-look="standard"] *).ui-sg__task-label {
-  font-size: var(--tc-font-size-lg);
-  line-height: var(--tc-line-height-normal);
-  text-decoration-line: line-through;
-  text-decoration-color: transparent;
-  text-decoration-thickness: 1.5px;
-  transition: text-decoration-color var(--tc-duration-moderate) var(--tc-ease-standard);
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-sg__task-label {
+.ui-sg__task-label {
   min-width: 0;
   font-size: var(--tc-font-size-md);
   line-height: var(--tc-line-height-normal);
@@ -707,36 +531,27 @@ const css = /* css */ `
 @keyframes ui-sg-pop {
   from { transform: scale(0.5); opacity: 0; }
 }
-@media (prefers-reduced-motion: reduce) {
-:where([data-look="standard"], [data-look="standard"] *).ui-sg__fill,
-:where([data-look="standard"], [data-look="standard"] *).ui-sg__body,
-:where([data-look="standard"], [data-look="standard"] *).ui-sg__panel,
-:where([data-look="standard"], [data-look="standard"] *).ui-sg__task,
-:where([data-look="standard"], [data-look="standard"] *).ui-sg__chevron,
-:where([data-look="standard"], [data-look="standard"] *).ui-sg__group-title::after { transition: none; }
-:where([data-look="standard"], [data-look="standard"] *).ui-sg__mark svg { animation: none !important; }
-}
 /* Narrow: a little less side padding */
 @container (max-width: 300px) {
-:where([data-look="clean"], [data-look="clean"] *).ui-sg__head { padding-left: var(--tc-space-3); }
-:where([data-look="clean"], [data-look="clean"] *).ui-sg__progress { padding-inline: var(--tc-space-3); }
-:where([data-look="clean"], [data-look="clean"] *).ui-sg__group-head { padding-left: var(--tc-space-2-5); }
+.ui-sg__head { padding-left: var(--tc-space-3); }
+.ui-sg__progress { padding-inline: var(--tc-space-3); }
+.ui-sg__group-head { padding-left: var(--tc-space-2-5); }
 }
 /* Touch: taller targets */
 @media (pointer: coarse) {
-:where([data-look="clean"], [data-look="clean"] *).ui-sg__icon-btn { width: 36px; height: 36px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-sg__edit { height: 36px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-sg__group-head { padding-block: var(--tc-space-3); }
-:where([data-look="clean"], [data-look="clean"] *).ui-sg__task { padding-block: var(--tc-space-2); }
+.ui-sg__icon-btn { width: 36px; height: 36px; }
+.ui-sg__edit { height: 36px; }
+.ui-sg__group-head { padding-block: var(--tc-space-3); }
+.ui-sg__task { padding-block: var(--tc-space-2); }
 }
 @media (prefers-reduced-motion: reduce) {
-:where([data-look="clean"], [data-look="clean"] *).ui-sg__fill,
-:where([data-look="clean"], [data-look="clean"] *).ui-sg__body,
-:where([data-look="clean"], [data-look="clean"] *).ui-sg__panel,
-:where([data-look="clean"], [data-look="clean"] *).ui-sg__task,
-:where([data-look="clean"], [data-look="clean"] *).ui-sg__chevron,
-:where([data-look="clean"], [data-look="clean"] *).ui-sg__group,
-:where([data-look="clean"], [data-look="clean"] *).ui-sg__group-title::after { transition: none; }
-:where([data-look="clean"], [data-look="clean"] *).ui-sg__mark svg { animation: none; }
+.ui-sg__fill,
+.ui-sg__body,
+.ui-sg__panel,
+.ui-sg__task,
+.ui-sg__chevron,
+.ui-sg__group,
+.ui-sg__group-title::after { transition: none; }
+.ui-sg__mark svg { animation: none; }
 }
 `;

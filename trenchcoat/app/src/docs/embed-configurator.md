@@ -39,12 +39,11 @@ it, whichever reads better) and whether the launcher stands out on a white page.
 7. **Preview** `.ui-emc__preview` – the open widget on a sunken stage `.ui-emc__stage`
 8. **Install snippet** `.ui-emc__snippet` – the script tag in a code block with Copy
 
-## Looks
+## Appearance
 
-Standard puts the header on a gray tray above one white card that holds the settings, the preview and the snippet;
-Clean is one white card with the header as its first row. The preview sits on a sunken surface in both, so the widget
-reads as something placed on a page. Below 760px the preview goes under the settings, and below 480px the labels go
-above their fields. `--tc-emc-label-w` sets the label column (132px).
+One white card with the header as its first row. The preview sits on a sunken surface, so the widget reads as
+something placed on a page. Below 760px the preview goes under the settings, and below 480px the labels go above their
+fields. `--tc-emc-label-w` sets the label column (132px).
 
 ## Keyboard
 

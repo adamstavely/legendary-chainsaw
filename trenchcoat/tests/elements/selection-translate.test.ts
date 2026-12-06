@@ -1,5 +1,5 @@
 /*
- * <tc-selection-translate> in real browsers: the host and both looks, the toolbar by pointer and by keyboard, the card
+ * <tc-selection-translate> in real browsers: the host, the toolbar by pointer and by keyboard, the card
  * (loading, done, error and retry), tc-translate answered with respondWith or left to `resolveTranslate`, the cache, the
  * target select, Copy, Replace in place, Show original, focus, the React wrapper and axe.
  */
@@ -24,7 +24,7 @@ afterEach(() => {
 const TEXT = "Le colis est arrivé ce matin. Il manquait le câble d'alimentation.\n\nPouvez-vous nous en envoyer un ?";
 const SENTENCE = "Il manquait le câble d'alimentation.";
 const at = (phrase: string, text = TEXT) => ({ start: text.indexOf(phrase), end: text.indexOf(phrase) + phrase.length });
-const looks = ["standard", "clean"] as const;
+const looks = ["clean"] as const;
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const frames = (n = 6) => new Promise<void>((r) => { const step = (k: number) => (k ? requestAnimationFrame(() => step(k - 1)) : r()); step(n); });
 const plain = (s: string | null | undefined) => (s ?? "").replace(/\s+/g, " ").trim();
@@ -49,7 +49,7 @@ const resolver = (calls: string[], fail = false, gate?: Promise<unknown>) => (te
 
 const make = (o: { look?: string; editable?: boolean; calls?: string[]; fail?: boolean; noResolver?: boolean; gate?: Promise<unknown> } = {}) =>
   fixture<TcSelectionTranslate>(
-    html`<tc-selection-translate style="width: 360px" lang="fr" look=${o.look ?? "standard"} ?editable=${!!o.editable} .text=${TEXT} .resolveTranslate=${o.noResolver ? undefined : resolver(o.calls ?? [], o.fail, o.gate)}></tc-selection-translate>`,
+    html`<tc-selection-translate style="width: 360px" lang="fr" look=${o.look ?? "clean"} ?editable=${!!o.editable} .text=${TEXT} .resolveTranslate=${o.noResolver ? undefined : resolver(o.calls ?? [], o.fail, o.gate)}></tc-selection-translate>`,
   );
 const root = (el: Element) => el.querySelector<HTMLElement>(".ui-strn__text")!;
 const pop = (el: Element) => el.querySelector<HTMLElement>(".ui-strn__pop");

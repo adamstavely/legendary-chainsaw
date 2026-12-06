@@ -1,6 +1,6 @@
 /*
  * <tc-case-review> in real browsers: the assistant only suggests, deciding needs an outcome and a reason, changing a
- * decision, composed evidence, the React wrapper and axe in both looks and both themes.
+ * decision, composed evidence, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -149,14 +149,12 @@ describe("React", () => {
 });
 
 describe("accessibility", () => {
-  for (const look of ["standard", "clean"]) {
-    for (const scheme of ["light", "dark"]) {
-      test(`no axe violations, ${look} ${scheme}`, async () => {
-        const wrap = await fixture<HTMLElement>(html`<div data-look=${look} style=${`color-scheme: ${scheme}; background: Canvas; color: CanvasText`}><tc-case-review heading="Case 1" severity="critical" .read=${READ} .facts=${FACTS}></tc-case-review></div>`);
-        await finish(wrap);
-        const { violations } = await axe.run(wrap);
-        expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
-      });
-    }
+  for (const scheme of ["light", "dark"]) {
+    test(`no axe violations, ${scheme}`, async () => {
+      const wrap = await fixture<HTMLElement>(html`<div data-look=clean style=${`color-scheme: ${scheme}; background: Canvas; color: CanvasText`}><tc-case-review heading="Case 1" severity="critical" .read=${READ} .facts=${FACTS}></tc-case-review></div>`);
+      await finish(wrap);
+      const { violations } = await axe.run(wrap);
+      expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
+    });
   }
 });

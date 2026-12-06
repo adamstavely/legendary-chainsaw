@@ -33,11 +33,10 @@ viewport render, so it stays quick with thousands of rows.
 5. **Tag** `.ui-dt__tag` – a value from a set list, picked from a menu when edited
 6. **Footer** `.ui-dt__foot` – Add row or the bulk actions, and the range's count and sum
 
-## Looks
+## Appearance
 
-Standard sets the title and the footer on a gray tray with the table on a white card between them; rows are 44px high
-with square checkbox cells, and tags are coloured pills. Clean has no tray: one white card with hairline shadows, 40px rows divided by hairlines
-only, 12px gray header labels, a soft blue fill for selected cells, and the footer as the card's last row.
+No tray: one white card with hairline shadows, 40px rows divided by hairlines only, 12px gray header labels, a soft
+blue fill for selected cells, and the footer as the card's last row.
 
 ## Keyboard
 

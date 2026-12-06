@@ -1,5 +1,5 @@
 /*
- * <tc-app-picker> in real browsers: the host and both looks, the button and its popover (focus, Escape and focus
+ * <tc-app-picker> in real browsers: the host, the button and its popover (focus, Escape and focus
  * return), sections, tiles as links, the grid's keyboard, search, tc-app-select and its cancelation, modified clicks,
  * pins, loading / error / empty, columns at narrow widths, the React wrapper and axe.
  */
@@ -36,14 +36,14 @@ const APPS: AppPickerApp[] = [
   { id: "forms", name: "Forms" },
 ];
 const MANY: AppPickerApp[] = [...APPS, { id: "sites", name: "Sites", href: "#sites" }, { id: "keep", name: "Keep notes", href: "#keep" }];
-const looks = ["standard", "clean"] as const;
+const looks = ["clean"] as const;
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const plain = (s: string | null | undefined) => (s ?? "").replace(/\s+/g, " ").trim();
 
 type Opts = { look?: string; apps?: AppPickerApp[]; layout?: string; pinned?: string[]; recent?: string[]; current?: string; search?: string; pinnable?: boolean; footer?: boolean; style?: string };
 const make = (o: Opts = {}) =>
   fixture<TcAppPicker>(html`<tc-app-picker
-    look=${o.look ?? "standard"}
+    look=${o.look ?? "clean"}
     layout=${o.layout ?? "trigger"}
     current=${o.current ?? ""}
     search=${o.search ?? "auto"}

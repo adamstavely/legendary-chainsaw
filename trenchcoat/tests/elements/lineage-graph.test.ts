@@ -1,5 +1,5 @@
 /*
- * <tc-lineage-graph> in real browsers: the host and both looks, the layout in columns, weak links, the lineage that
+ * <tc-lineage-graph> in real browsers: the host, the layout in columns, weak links, the lineage that
  * lights up, the record (click, Enter, Escape, links), the grid keyboard along columns and links, the event chain,
  * controlled use, focus, the React wrapper and axe.
  */
@@ -36,11 +36,11 @@ const EDGES: LineageEdge[] = [
   { from: "c2", to: "k1", weak: true, note: "4 of 11 rows fit" },
   { from: "k1", to: "a1" },
 ];
-const looks = ["standard", "clean"] as const;
+const looks = ["clean"] as const;
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const make = (attrs: { look?: string; selected?: string | null; view?: string } = {}) =>
   fixture<TcLineageGraph>(
-    html`<tc-lineage-graph look=${attrs.look ?? "standard"} heading="Memo lineage" view=${attrs.view ?? "graph"} .selected=${attrs.selected ?? null} .nodes=${NODES} .edges=${EDGES}></tc-lineage-graph>`,
+    html`<tc-lineage-graph look=${attrs.look ?? "clean"} heading="Memo lineage" view=${attrs.view ?? "graph"} .selected=${attrs.selected ?? null} .nodes=${NODES} .edges=${EDGES}></tc-lineage-graph>`,
   );
 const cell = (el: Element, id: string) => el.querySelector<HTMLElement>(`[data-lng-node][data-id="${id}"]`)!;
 const key = async (target: Element, k: string, init: KeyboardEventInit = {}) => {
@@ -58,8 +58,8 @@ describe("tc-lineage-graph", () => {
       expect(el.getAttribute("role")).toBe("region");
       expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("Memo lineage");
       expect(el.querySelector(".ui-lng__sum")!.textContent!.replace(/\s+/g, " ").trim()).toBe("8 steps 1 weak link");
-      // The header: on the tray above the card in Standard, the card's first row in Clean; counts and view at its right
-      expect(el.querySelector(look === "clean" ? ":scope > .ui-lng__card > .tc-head:first-child" : ":scope > .tc-head + .ui-lng__card")).toBeTruthy();
+      // The header: the card's first row; counts and view at its right
+      expect(el.querySelector(":scope > .ui-lng__card > .tc-head:first-child")).toBeTruthy();
       expect(el.querySelector(".tc-head__aside > .ui-lng__sum + .ui-lng__tabs")).toBeTruthy();
     });
   }

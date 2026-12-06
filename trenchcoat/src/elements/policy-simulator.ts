@@ -16,7 +16,7 @@ import { duration } from "./internal/format";
  *   · examples, when given, are a toolbar of chips that fill the form (arrows move between them)
  *   · the trace is a disclosure; the deciding rule is marked, rules after it read "not reached"
  *   · a result whose inputs have changed since is marked as out of date until it runs again
- * Standard: a white card on a gray tray, the result in a second card below it. Clean: one white card, the result
+ * One white card, the result
  * under a hairline.
  *
  *   <tc-policy-simulator .ruleClasses=${classes} .evaluate=${(input) => api.dryRun(input)}></tc-policy-simulator>
@@ -417,7 +417,7 @@ export class TcPolicySimulator extends TcElement {
   }
 
   protected override render() {
-    // The header (.tc-head): on the tray above the form card in Standard, the first row in Clean
+    // The header (.tc-head): the first row
     return html`
       <span class="ui-psim__sr" role="status">${this.announce}</span>
       ${cardHead({
@@ -435,24 +435,8 @@ export class TcPolicySimulator extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding the form card and the result card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="psim"] {
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card; the result is its last section */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="psim"] {
+/* One quiet white card; the result is its last section */
+[data-ui="psim"] {
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -475,24 +459,19 @@ export class TcPolicySimulator extends TcElement {
 [data-ui="psim"] h3, [data-ui="psim"] h4, [data-ui="psim"] p, [data-ui="psim"] dl, [data-ui="psim"] dd, [data-ui="psim"] ol { margin: 0; }
 [data-ui="psim"] ol { padding: 0; list-style: none; }
 [data-ui="psim"] svg { display: block; flex: none; }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="psim"] svg[stroke-width] { stroke-width: 1.5; }
+[data-ui="psim"] svg[stroke-width] { stroke-width: 1.5; }
 .ui-psim__sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-psim__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 /* ----- Examples ----- */
 .ui-psim__examples-row { display: flex; align-items: flex-start; gap: var(--tc-space-2); padding: var(--tc-space-3) var(--tc-space-4) 0; }
 .ui-psim__examples-label { flex: none; padding: var(--tc-space-1) 0; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); }
-:where([data-look="standard"], [data-look="standard"] *).ui-psim__examples-label { font-weight: var(--tc-font-weight-medium); }
 .ui-psim__examples { display: flex; flex-wrap: wrap; gap: var(--tc-space-1-5); min-width: 0; }
 .ui-psim__example { max-width: 100%; overflow: hidden; padding: var(--tc-space-1) var(--tc-space-2); border-radius: var(--tc-control-radius-sm); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); white-space: nowrap; text-overflow: ellipsis; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="standard"], [data-look="standard"] *).ui-psim__example { background: var(--tc-action-secondary-bg); box-shadow: var(--tc-action-secondary-shadow); font-weight: var(--tc-font-weight-medium); color: var(--tc-text-secondary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-psim__example:hover { box-shadow: var(--tc-action-secondary-shadow-hover); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-psim__example { background: var(--tc-fill-default); color: var(--tc-text-secondary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-psim__example:hover { background: var(--tc-fill-strong); color: var(--tc-text-primary); }
+.ui-psim__example { background: var(--tc-fill-default); color: var(--tc-text-secondary); }
+.ui-psim__example:hover { background: var(--tc-fill-strong); color: var(--tc-text-primary); }
 /* ----- The form ----- */
 .ui-psim__form { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--tc-space-3); padding: var(--tc-space-3-5) var(--tc-space-4) var(--tc-space-4); }
 .ui-psim__field { display: grid; gap: var(--tc-space-1-5); min-width: 0; align-content: start; }
 .ui-psim__label { font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-secondary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-psim__label { font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); }
 .ui-psim__optional { color: var(--tc-text-muted); font-weight: var(--tc-font-weight-regular); }
 /* Fields: the field recipe */
 .ui-psim__input { width: 100%; min-width: 0; height: var(--tc-field-h); margin: 0; padding: 0 var(--tc-field-px); border: 0; border-radius: var(--tc-field-radius); outline: 0; background: var(--tc-field-bg); box-shadow: var(--tc-field-shadow); color: var(--tc-text-primary); font: inherit; font-size: var(--tc-field-font-size); transition: box-shadow var(--tc-duration-fast) var(--tc-ease-standard); }
@@ -516,11 +495,8 @@ export class TcPolicySimulator extends TcElement {
 .ui-psim__btn--primary:active { background: var(--tc-action-primary-bg-active); transform: scale(0.98); }
 .ui-psim__btn[aria-disabled="true"] { cursor: progress; }
 .ui-psim__spinner { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-dasharray: 26 38; animation: ui-psim-spin var(--tc-duration-shimmer) linear infinite; }
-/* ----- The result ----- */
-:where([data-look="standard"], [data-look="standard"] *).ui-psim__result { margin-top: var(--tc-tray-inset); padding: var(--tc-space-4); border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-psim__result { padding: var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-psim__result { padding: var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-psim__result:not([data-empty]) { animation: ui-psim-in var(--tc-duration-moderate) var(--tc-ease-move) both; }
-:where([data-look="standard"], [data-look="standard"] *).ui-psim__result[data-empty] { padding: var(--tc-space-3) var(--tc-space-4); background: transparent; box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
 .ui-psim__empty { font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); color: var(--tc-text-muted); text-align: center; }
 .ui-psim__result[aria-busy="true"] > :not(.ui-psim__sr) { opacity: 0.55; transition: opacity var(--tc-duration-base) var(--tc-ease-standard); }
 .ui-psim__verdict { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: var(--tc-space-3); }
@@ -557,7 +533,6 @@ export class TcPolicySimulator extends TcElement {
 .ui-psim__step[data-outcome="matched"] .ui-psim__step-mark { background: var(--tc-status-info-bg); color: var(--tc-status-info-fg); }
 .ui-psim__step[data-outcome="skipped"] .ui-psim__step-mark { background: transparent; box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-strong); }
 .ui-psim__step[data-deciding] { background: var(--tc-fill-subtle); }
-:where([data-look="standard"], [data-look="standard"] *).ui-psim__step[data-deciding] { box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
 .ui-psim__step[data-deciding][data-decision="allow"] .ui-psim__step-mark { background: var(--tc-status-success-bg); color: var(--tc-status-success-fg); }
 .ui-psim__step[data-deciding][data-decision="require-approval"] .ui-psim__step-mark { background: var(--tc-status-warning-bg); color: var(--tc-status-warning-fg); }
 .ui-psim__step[data-deciding][data-decision="deny"] .ui-psim__step-mark { background: var(--tc-status-danger-bg); color: var(--tc-status-danger-fg); }

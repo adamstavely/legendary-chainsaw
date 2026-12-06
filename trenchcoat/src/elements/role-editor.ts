@@ -16,7 +16,7 @@ import { isMac } from "./internal/util";
  *   · a locked role (Owner) can't be changed; custom roles can be renamed and deleted, and New role adds one
  *   · each column says how many members have the role; a summary lists what changed since the last save, with Discard
  *     and Save
- * Standard: a white card on a gray tray, Discard and Save on the tray. Clean: one white card, the buttons in its last row.
+ * One white card, the buttons in its last row.
  *
  *   <tc-role-editor .roles=${roles}></tc-role-editor>
  */
@@ -522,7 +522,6 @@ export class TcRoleEditor extends TcElement {
     const changes = this.changesOf();
     const dirty = changes.length > 0;
     const empty = !this.roles.length || !this.rows.length;
-    const clean = this.resolvedLook === "clean";
     const head = cardHead({
       icon: headIcon,
       title: this.heading,
@@ -533,9 +532,8 @@ export class TcRoleEditor extends TcElement {
     return html`
       <span class="ui-rle__sr" role="status">${this.announce}</span>
       <span class="ui-rle__sr" id=${`${this.uid}-keys`}>Space turns it on or off</span>
-      ${clean ? nothing : head}
       <div class="ui-rle__card">
-        ${clean ? head : nothing}
+        ${head}
         ${empty ? html`<p class="ui-rle__empty">No roles yet.</p>` : this.renderGrid()}
         <p class="ui-rle__error" id=${`${this.uid}-name-error`} ?hidden=${!this.nameError}>${this.nameError}</p>
         ${this.note ? html`<p class="ui-rle__note">${this.note}</p>` : nothing}
@@ -552,22 +550,7 @@ export class TcRoleEditor extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="rle"] {
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="rle"] {
+[data-ui="rle"] {
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -591,7 +574,6 @@ export class TcRoleEditor extends TcElement {
 [data-ui="rle"] svg { display: block; flex: none; }
 [data-ui="rle"] [hidden] { display: none !important; }
 .ui-rle__sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-rle__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 /* New role, at the header's right */
 .ui-rle__add { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); height: var(--tc-control-h-sm); padding: 0 var(--tc-control-px-sm); border-radius: var(--tc-control-radius-sm); background: var(--tc-action-secondary-bg); box-shadow: var(--tc-action-secondary-shadow); font-size: var(--tc-font-size-sm); font-weight: var(--tc-control-font-weight); color: var(--tc-action-secondary-fg); white-space: nowrap; }
 .ui-rle__add:hover { box-shadow: var(--tc-action-secondary-shadow-hover); }
@@ -600,8 +582,7 @@ export class TcRoleEditor extends TcElement {
 .ui-rle__grid { width: 100%; border-collapse: collapse; border-spacing: 0; }
 .ui-rle__grid th, .ui-rle__grid td { padding: 0; font-weight: inherit; text-align: left; vertical-align: middle; }
 .ui-rle__grid th:first-child { position: sticky; left: 0; z-index: 1; }
-:where([data-look="standard"], [data-look="standard"] *).ui-rle__grid th:first-child { background: var(--tc-surface-on-tray); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rle__grid th:first-child { background: var(--tc-surface-raised); }
+.ui-rle__grid th:first-child { background: var(--tc-surface-raised); }
 .ui-rle__corner { min-width: 156px; padding: var(--tc-space-2) var(--tc-space-4) !important; vertical-align: bottom !important; }
 .ui-rle__corner-label { font-size: var(--tc-font-size-xs); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); }
 .ui-rle__role { min-width: 92px; padding: var(--tc-space-3) var(--tc-space-1) var(--tc-space-2) !important; vertical-align: bottom !important; }
@@ -632,8 +613,7 @@ export class TcRoleEditor extends TcElement {
 .ui-rle__cell:focus-visible .ui-rle__box { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-rle__cell[data-changed] .ui-rle__box::after { content: ""; position: absolute; top: -3px; right: -3px; width: 6px; height: 6px; border-radius: 50%; background: var(--tc-status-warning-solid); box-shadow: 0 0 0 1.5px var(--tc-surface-raised); }
 .ui-rle__row:hover > th, .ui-rle__row:hover > td { background-color: var(--tc-fill-subtle); }
-:where([data-look="standard"], [data-look="standard"] *).ui-rle__row:hover > th:first-child { background: linear-gradient(var(--tc-fill-subtle), var(--tc-fill-subtle)), var(--tc-surface-on-tray); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rle__row:hover > th:first-child { background: linear-gradient(var(--tc-fill-subtle), var(--tc-fill-subtle)), var(--tc-surface-raised); }
+.ui-rle__row:hover > th:first-child { background: linear-gradient(var(--tc-fill-subtle), var(--tc-fill-subtle)), var(--tc-surface-raised); }
 .ui-rle__empty { padding: var(--tc-space-6) var(--tc-space-4); text-align: center; color: var(--tc-text-muted); }
 .ui-rle__error { padding: var(--tc-space-2) var(--tc-space-4) 0; font-size: var(--tc-font-size-sm); color: var(--tc-status-danger-fg); }
 .ui-rle__note { margin: var(--tc-space-2) var(--tc-space-4) 0 !important; padding: var(--tc-space-2) var(--tc-space-3); border-radius: var(--tc-radius-md); background: var(--tc-status-info-bg); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); color: var(--tc-status-info-fg); }
@@ -655,8 +635,7 @@ export class TcRoleEditor extends TcElement {
 .ui-rle__more:hover { color: var(--tc-text-primary); }
 /* ----- Discard and Save ----- */
 .ui-rle__answer { display: flex; justify-content: flex-end; gap: var(--tc-space-2); }
-:where([data-look="standard"], [data-look="standard"] *).ui-rle__answer { padding: var(--tc-space-3) var(--tc-space-2) var(--tc-space-2); }
-:where([data-look="clean"], [data-look="clean"] *).ui-rle__answer { padding: var(--tc-space-3) var(--tc-space-4) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-rle__answer { padding: var(--tc-space-3) var(--tc-space-4) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-rle__btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--tc-space-2); height: var(--tc-control-h-md); padding: 0 var(--tc-control-px-md); border-radius: var(--tc-control-radius-md); background: var(--tc-action-secondary-bg); box-shadow: var(--tc-action-secondary-shadow); font-size: var(--tc-control-font-size); font-weight: var(--tc-control-font-weight); color: var(--tc-action-secondary-fg); white-space: nowrap; }
 .ui-rle__btn:hover { box-shadow: var(--tc-action-secondary-shadow-hover); }
 .ui-rle__btn--primary { background: var(--tc-action-primary-bg); box-shadow: var(--tc-action-primary-shadow); color: var(--tc-action-primary-fg); }

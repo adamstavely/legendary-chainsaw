@@ -16,7 +16,7 @@ export type ApiElement = {
   slots: { name: string; description: string }[];
   methods: { name: string; params: string; returns: string; description: string }[];
   /** fallback: read only through var(--tc-x, fallback), never declared – the value is the fallback */
-  cssProperties: { name: string; value: string; looks: string[]; fallback?: boolean }[];
+  cssProperties: { name: string; value: string; fallback?: boolean }[];
   tokens: string[];
 };
 export type ApiReact = {

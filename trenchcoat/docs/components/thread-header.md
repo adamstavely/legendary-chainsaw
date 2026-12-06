@@ -9,7 +9,7 @@
 The bar at the top of a chat thread – the title renamed in place, model and project chips, Share, side-panel toggles and a menu of actions, folding into the menu when narrow
 
 - **Element:** `<tc-thread-header>`
-- **Size:** 8.1 KB gzip · 25.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.7 KB gzip · 23.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -54,11 +54,9 @@ toggles fold into the menu.
 5. **More** `.ui-thd__more` – opens `.ui-thd__menu`
 6. **Menu item** `.ui-thd__menu-item` – an action; danger ones after a `.ui-thd__sep`
 
-## Looks
+## Appearance
 
-Standard is a bar on the gray tray; Clean is one white bar. Under about 32rem of its own width, the chips hide and Share
-and the toggles move into the menu, where the toggles are checkable items. Component tokens: `--tc-thd-chip-max` (a
-chip's widest) and `--tc-thd-menu-w`.
+One white bar. Under about 32rem of its own width, the chips hide and Share and the toggles move into the menu, where the toggles are checkable items. Component tokens: `--tc-thd-chip-max` (a chip's widest) and `--tc-thd-menu-w`.
 
 ## Usage
 
@@ -184,7 +182,6 @@ export class ThreadHeaderExample {
 | `hideShare` | `hide-share` | `boolean` | `false` | Hides Share |
 | `noRename` | `no-rename` | `boolean` | `false` | Turns renaming off: the title is plain text |
 | `labels` | – | `Partial<ThreadHeaderLabels>` | `{}` | Rename any of the words, over the defaults |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -199,14 +196,14 @@ export class ThreadHeaderExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-thd-chip-max` | `160px` | both |
-| `--tc-thd-menu-w` | `200px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-thd-chip-max` | `160px` |
+| `--tc-thd-menu-w` | `200px` |
 
-#### Design tokens it reads (48)
+#### Design tokens it reads (45)
 
-`--tc-accent-text`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-ease-move`, `--tc-field-bg`, `--tc-field-radius`, `--tc-field-shadow-focus`, `--tc-fill-hover`, `--tc-fill-selected`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-icon-muted`, `--tc-line-height-snug`, `--tc-menu-bg`, `--tc-menu-item-font-size`, `--tc-menu-item-h`, `--tc-menu-item-hover`, `--tc-menu-item-px`, `--tc-menu-item-radius`, `--tc-menu-item-selected-fg`, `--tc-menu-padding`, `--tc-menu-radius`, `--tc-menu-shadow`, `--tc-radius-full`, `--tc-radius-md`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-radius`, `--tc-z-dropdown`
+`--tc-accent-text`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-ease-move`, `--tc-field-bg`, `--tc-field-radius`, `--tc-field-shadow-focus`, `--tc-fill-hover`, `--tc-fill-selected`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-icon-muted`, `--tc-line-height-snug`, `--tc-menu-bg`, `--tc-menu-item-font-size`, `--tc-menu-item-h`, `--tc-menu-item-hover`, `--tc-menu-item-px`, `--tc-menu-item-radius`, `--tc-menu-item-selected-fg`, `--tc-menu-padding`, `--tc-menu-radius`, `--tc-menu-shadow`, `--tc-radius-full`, `--tc-radius-md`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-surface-raised`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-z-dropdown`
 
 #### Functions
 
@@ -407,7 +404,7 @@ button named by its label. More has `aria-haspopup="menu"` and `aria-expanded`; 
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

@@ -33,11 +33,10 @@ Show more adds the next lot, and placeholder rows stand in while a search runs.
 5. **Mark** `.ui-rsl__mark` – a word of the query in a title or snippet
 6. **Show more** `.ui-rsl__more` – the next `page-size` results
 
-## Looks
+## Appearance
 
-Standard puts the header and sort on a gray tray above a white card; Clean is one white card with the header as its
-first row. The query's words are marked with a soft amber wash. Snippets clamp to three lines, and to two in a narrow
-column, where the kind icons also step aside.
+One white card with the header and sort as its first row. The query's words are marked with a soft amber wash.
+Snippets clamp to three lines, and to two in a narrow column, where the kind icons also step aside.
 
 A page can set `--tc-rsl-snippet-lines`.
 

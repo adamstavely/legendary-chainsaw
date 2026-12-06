@@ -40,7 +40,7 @@ const open = async (el: TcProviderConnection) => {
   await settle();
   return el;
 };
-const mount = async (look: "standard" | "clean" = "standard", value = VALUE) => open(await fixture<TcProviderConnection>(html`<tc-provider-connection look=${look} .providers=${PROVIDERS} .credentials=${CREDENTIALS} .value=${value}></tc-provider-connection>`));
+const mount = async (look: "clean" = "clean", value = VALUE) => open(await fixture<TcProviderConnection>(html`<tc-provider-connection look=${look} .providers=${PROVIDERS} .credentials=${CREDENTIALS} .value=${value}></tc-provider-connection>`));
 const $ = <T extends Element = HTMLElement>(el: Element, sel: string) => el.querySelector<T>(sel)!;
 const testBtn = (el: Element) => $<HTMLButtonElement>(el, ".ui-prv__test");
 const pill = (el: Element) => $(el, ".ui-prv__pill").textContent!.trim();
@@ -61,11 +61,10 @@ const runTest = async (el: TcProviderConnection) => {
 };
 
 describe("tc-provider-connection", () => {
-  for (const look of ["standard", "clean"] as const)
-    test(`${look}: the host is a group named by the heading, with the fields and Not tested`, async () => {
-      const el = await mount(look);
+  test(`the host is a group named by the heading, with the fields and Not tested`, async () => {
+      const el = await mount("clean");
       expect(el.dataset.ui).toBe("prv");
-      expect(el.dataset.look).toBe(look);
+      expect(el.dataset.look).toBe("clean");
       expect(el.getAttribute("role")).toBe("group");
       expect(el.getAttribute("aria-label")).toBe("Model provider");
       expect(el.dataset.state).toBe("untested");

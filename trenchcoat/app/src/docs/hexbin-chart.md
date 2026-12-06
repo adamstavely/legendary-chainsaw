@@ -35,13 +35,12 @@ to right when the chart scrolls into view and change shade smoothly when the dat
 5. **Axis** `.tc-chart__grid` – the y grid lines and their values, the x values below, and the axes' names
 6. **Tooltip** `.tc-chart__tip` – the hexagon's x and y range, its count and aggregate
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row; `bare` drops both. Shades mix `--tc-hxb-ink` (the accent) into `--tc-hxb-track` (the grid ink), from 18% for the
-lowest value to full ink for the highest; hexagons are parted by a hairline of `--tc-plot-bg` and the densest is ringed
-in `--tc-hxb-peak`. No text sits on a hexagon. `still` (or the system's reduced-motion setting) draws everything at
-once.
+One white card with the header as its first row; `bare` drops it. Shades mix `--tc-hxb-ink` (the accent) into
+`--tc-hxb-track` (the grid ink), from 18% for the lowest value to full ink for the highest; hexagons are parted by a
+hairline of `--tc-plot-bg` and the densest is ringed in `--tc-hxb-peak`. No text sits on a hexagon. `still` (or the
+system's reduced-motion setting) draws everything at once.
 
 ## Keyboard
 

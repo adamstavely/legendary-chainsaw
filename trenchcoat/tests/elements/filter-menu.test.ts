@@ -19,7 +19,7 @@ const GROUPS: FilterGroup[] = [
   { id: "status", label: "Status", options: [{ id: "new", label: "New" }, { id: "won", label: "Won" }] },
   { id: "my region", label: "Region", options: [{ id: "eu", label: "Europe" }] },
 ];
-const looks = ["standard", "clean"] as const;
+const looks = ["clean"] as const;
 
 const checkbox = (root: Element, name: string) => [...root.querySelectorAll<HTMLElement>('[role="checkbox"]')].find((b) => b.textContent!.trim() === name)!;
 const head = (root: Element, name: string) => [...root.querySelectorAll<HTMLElement>(".ui-fm__group-head")].find((b) => b.querySelector(".ui-fm__group-label")!.textContent === name)!;
@@ -49,7 +49,7 @@ describe("tc-filter-menu", () => {
       expect(el.dataset.ui).toBe("fm");
       expect(el.dataset.look).toBe(look);
       expect(el.querySelector(".tc-head__title")!.textContent).toBe("Filter leads");
-      expect(!!el.querySelector(":scope > .ui-fm__card")).toBe(look === "standard");
+      expect(!!el.querySelector(":scope > .ui-fm__card")).toBe(false);
       expect(el.querySelector(".ui-fm__hints")).toBeTruthy();
       el.hints = false;
       await settle();

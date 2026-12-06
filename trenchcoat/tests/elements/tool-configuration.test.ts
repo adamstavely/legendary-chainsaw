@@ -33,7 +33,7 @@ const VALUE: ToolConfigurationValue = {
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const on = (el: Element, name: string, fn: (e: CustomEvent<any>) => void) => el.addEventListener(name, fn as EventListener);
-const mount = (look: "standard" | "clean" = "standard", value = VALUE) => fixture<TcToolConfiguration>(html`<tc-tool-configuration look=${look} .value=${value}></tc-tool-configuration>`);
+const mount = (look: "clean" = "clean", value = VALUE) => fixture<TcToolConfiguration>(html`<tc-tool-configuration look=${look} .value=${value}></tc-tool-configuration>`);
 const $ = <T extends Element = HTMLElement>(el: Element, sel: string) => el.querySelector<T>(sel)!;
 const field = <T extends HTMLElement = HTMLInputElement>(el: Element, f: string) => $<T>(el, `[data-field="${f}"]`);
 const type = (input: HTMLInputElement | HTMLTextAreaElement, value: string) => {
@@ -109,19 +109,18 @@ describe("toolInputSchema and validateTool", () => {
 });
 
 describe("tc-tool-configuration", () => {
-  for (const look of ["standard", "clean"] as const)
-    test(`${look}: the host, the name as the title, the lead block and the parameters as a doc table`, async () => {
-      const el = await mount(look);
+  test(`the host, the name as the title, the lead block and the parameters as a doc table`, async () => {
+      const el = await mount("clean");
       expect(el.dataset.ui).toBe("tdef");
-      expect(el.dataset.look).toBe(look);
+      expect(el.dataset.look).toBe("clean");
       expect(el.getAttribute("role")).toBe("group");
       const title = document.getElementById(el.getAttribute("aria-labelledby")!)!;
       expect(title.tagName).toBe("H3");
       expect(title.textContent).toBe("search_orders");
       expect($(el, ".tc-head__icon svg")).toBeTruthy();
-      expect(!!el.querySelector(".ui-tdef__card")).toBe(look === "standard");
-      // Standard: the head sits on the tray, outside the card
-      if (look === "standard") expect($(el, ".ui-tdef__card").contains($(el, ".tc-head"))).toBe(false);
+      expect(!!el.querySelector(".ui-tdef__card")).toBe(false);
+      // The head (no card here)
+      
       expect(el.signature).toBe('search_orders(query: string, status?: "open" | "shipped", limit?: 5 | 10)');
       expect($(el, ".ui-tdef__code .ui-tdef__sr").textContent).toBe(`Signature: ${el.signature}`);
       expect($(el, ".ui-tdef__sig-desc").textContent).toBe("Find a customer's orders.");
@@ -418,13 +417,13 @@ describe("tc-tool-configuration", () => {
     test(`axe: no violations in either look (${theme})`, async () => {
       const bad: ToolConfigurationValue = { ...VALUE, parameters: [...VALUE.parameters, { name: "query", type: "number", required: false, description: "", enum: ["x"] }] };
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
-        <tc-tool-configuration look="standard" .value=${VALUE} description="Orders"></tc-tool-configuration>
+        <tc-tool-configuration look="clean" .value=${VALUE} description="Orders"></tc-tool-configuration>
         <tc-tool-configuration look="clean" heading="Clean" .value=${bad}></tc-tool-configuration>
         <tc-tool-configuration look="clean" heading="Clean chips" .value=${VALUE}></tc-tool-configuration>
         <tc-tool-configuration heading="Blank"></tc-tool-configuration>
       </div>`);
       const [a, b, c] = wrap.querySelectorAll<TcToolConfiguration>("tc-tool-configuration");
-      // The row with allowed values is edited in both looks: its chips sit on the shaded edit row
+      // The row with allowed values is edited: its chips sit on the shaded edit row
       await editRow(a, 1);
       await editRow(b, 3);
       await editRow(c, 1);

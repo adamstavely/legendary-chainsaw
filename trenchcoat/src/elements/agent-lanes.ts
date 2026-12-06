@@ -15,7 +15,7 @@ import { FocusRescueController, rescueFocus } from "./internal/controllers";
  *   · a task that waits for a person pulses amber and ends in "Needs you" – click it to Approve or Reject in place
  *   · a failed task is red; a hand-off draws a thin curve from the end of one task to the next agent's task
  *   · click any other block for a small details popover; blocks slide out of the window and fade
- * Clean is one white card with the summary bar inside it.
+ * One white card with the summary bar inside it.
  *
  *   <tc-agent-lanes heading="Release crew" .agents=${agents} .tasks=${tasks} .now=${t0} rate="20"></tc-agent-lanes>
  *
@@ -538,15 +538,13 @@ export class TcAgentLanes extends TcElement {
     const popId = openTask ? `${this.uid}-${visible.indexOf(openTask)}` : undefined;
     const needs = list.filter((t) => t.status === "waiting").length;
     const running = list.filter((t) => t.status === "running").length;
-    const look = this.resolvedLook;
-    // The header: on the tray above the card (Standard) or inside the card, on top (Clean)
+    // The header: inside the card, on top
     const bar = this.bar(running, needs);
     const openLane = openTask ? row(openTask.agentId) : -1;
 
     return html`
-      ${look === "standard" ? bar : nothing}
       <div class="ui-al__card">
-        ${look === "clean" ? bar : nothing}
+        ${bar}
         <div
           class="ui-al__body"
           style=${styleMap({ "--rows": String(agents.length) })}
@@ -596,34 +594,7 @@ export class TcAgentLanes extends TcElement {
 
   static override css = /* css */ `
 /* Colors and motion as variables – override them on [data-ui="al"] */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="al"] {
-  /* The running block: a blue tint, its text and its leading edge */
-  --tc-agent-lanes-run-bg: light-dark(rgba(47, 107, 255, 0.1), #0077ff3a);
-  --tc-agent-lanes-run-fg: light-dark(#2f6bff, #70b8ff);
-  --tc-agent-lanes-run-edge: light-dark(rgba(47, 107, 255, 0.55), rgba(112, 184, 255, 0.6));
-  /* The curves that link a hand-off to the lane it starts */
-  --tc-agent-lanes-rail: light-dark(#c4c4c8, rgba(255, 255, 255, 0.2));
-  --tc-agent-lanes-row: ${ROW}px;
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  max-width: 760px;
-  /* The tray recipe: the summary on the tray, the lanes on the card */
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-sunken);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-lg);
-  font-weight: var(--tc-font-weight-regular);
-  line-height: var(--tc-line-height-normal);
-  letter-spacing: var(--tc-tracking-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Colors and motion as variables – override them on [data-ui="al"] */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="al"] {
+[data-ui="al"] {
   /* The running block: a blue tint, its text and its leading edge (after the Radix scales) */
   --tc-agent-lanes-run-bg: light-dark(#008ff519, #0077ff3a);
   --tc-agent-lanes-run-fg: light-dark(#006dcbf2, #70b8ff);
@@ -653,16 +624,15 @@ export class TcAgentLanes extends TcElement {
 .ui-al__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* The white card holds the lanes */
 .ui-al__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
-/* ----- Header: on the tray (Standard) or the card's first row (Clean); its aside says what is going on ----- */
-/* Clean: a hairline between the header and the lanes */
-:where([data-look="clean"], [data-look="clean"] *).ui-al__body { border-top: var(--tc-hairline) solid var(--tc-divider); }
+/* ----- Header: the card's first row; its aside says what is going on ----- */
+/* A hairline between the header and the lanes */
+.ui-al__body { border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-al__summary { display: flex; gap: var(--tc-space-3); min-width: 0; overflow: hidden; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); white-space: nowrap; }
 .ui-al__summary span { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); }
 .ui-al__summary span::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--tc-agent-lanes-run-fg); }
 .ui-al__summary [data-kind="needs"] { color: var(--tc-status-warning-fg); }
 .ui-al__summary [data-kind="needs"]::before { background: var(--tc-status-warning-fg); animation: ui-al-pulse var(--tc-duration-shimmer) var(--tc-ease-in-out) infinite; }
-:where([data-look="standard"], [data-look="standard"] *).ui-al__window { display: inline-flex; flex: none; align-items: center; height: var(--tc-pill-h-lg); padding: 0 var(--tc-pill-px-lg); border-radius: var(--tc-pill-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); font-size: var(--tc-pill-font-size-lg); font-weight: var(--tc-pill-font-weight); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-al__window { display: inline-flex; flex: none; align-items: center; height: var(--tc-pill-h-lg); padding: 0 var(--tc-pill-px-lg); border-radius: var(--tc-pill-radius); background: var(--tc-fill-default); font-size: var(--tc-pill-font-size-lg); font-weight: var(--tc-pill-font-weight); line-height: var(--tc-line-height-tight); color: var(--tc-text-secondary); }
+.ui-al__window { display: inline-flex; flex: none; align-items: center; height: var(--tc-pill-h-lg); padding: 0 var(--tc-pill-px-lg); border-radius: var(--tc-pill-radius); background: var(--tc-fill-default); font-size: var(--tc-pill-font-size-lg); font-weight: var(--tc-pill-font-weight); line-height: var(--tc-line-height-tight); color: var(--tc-text-secondary); }
 /* Pause: a square ghost icon button at the end of the bar */
 .ui-al__pause { display: grid; flex: none; place-items: center; width: var(--tc-control-h-sm); height: var(--tc-control-h-sm); margin: -2px 0; border-radius: var(--tc-control-radius-sm); color: var(--tc-action-ghost-fg); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-al__pause:hover { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary); }
@@ -671,8 +641,7 @@ export class TcAgentLanes extends TcElement {
 .ui-al__body { display: grid; grid-template-columns: 168px minmax(0, 1fr); padding: 26px var(--tc-space-4) var(--tc-space-3) 0; }
 .ui-al__agents { display: grid; grid-auto-rows: var(--tc-agent-lanes-row); }
 .ui-al__agent { display: flex; align-items: center; gap: var(--tc-space-2-5); min-width: 0; padding: 0 var(--tc-space-3) 0 var(--tc-space-4); }
-:where([data-look="standard"], [data-look="standard"] *).ui-al__avatar { color: var(--tc-text-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-al__avatar { color: var(--tc-text-secondary); }
+.ui-al__avatar { color: var(--tc-text-secondary); }
 /* Agents are rounded squares (people would be circles) – the avatar pattern */
 .ui-al__avatar { display: grid; flex: none; place-items: center; width: var(--tc-avatar-md); height: var(--tc-avatar-md); overflow: hidden; border-radius: var(--tc-avatar-radius-agent); background: var(--tc-fill-default); font-size: var(--tc-avatar-font-size); font-weight: var(--tc-avatar-font-weight); letter-spacing: var(--tc-tracking-normal); }
 /* A logo sits on a small white tile */
@@ -693,8 +662,7 @@ export class TcAgentLanes extends TcElement {
 /* The state tag: collapses to nothing while the agent works, fades in when it is free or waits */
 .ui-al__state { display: inline-grid; flex: none; grid-template-columns: 0fr; margin-left: 0; opacity: 0; transition: grid-template-columns var(--tc-duration-slow) var(--tc-ease-standard), margin-left var(--tc-duration-slow) var(--tc-ease-standard), opacity var(--tc-duration-base) var(--tc-ease-standard); }
 .ui-al__state[data-show] { grid-template-columns: 1fr; margin-left: var(--tc-space-1-5); opacity: 1; transition: grid-template-columns var(--tc-duration-slow) var(--tc-ease-standard), margin-left var(--tc-duration-slow) var(--tc-ease-standard), opacity var(--tc-duration-moderate) var(--tc-ease-standard) var(--tc-duration-instant); }
-:where([data-look="standard"], [data-look="standard"] *).ui-al__state > span { color: var(--tc-text-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-al__state > span { color: var(--tc-text-secondary); }
+.ui-al__state > span { color: var(--tc-text-secondary); }
 .ui-al__state > span { min-width: 0; overflow: hidden; padding: 0 var(--tc-space-1); border-radius: var(--tc-pill-radius); background: var(--tc-fill-default); font-size: var(--tc-pill-font-size); font-weight: var(--tc-pill-font-weight); line-height: var(--tc-line-height-tight); white-space: nowrap; }
 .ui-al__who[data-state="waiting"] .ui-al__state > span { background: var(--tc-status-warning-bg); color: var(--tc-status-warning-fg); }
 .ui-al__track { position: relative; height: calc(var(--rows) * var(--tc-agent-lanes-row)); }
@@ -713,8 +681,7 @@ export class TcAgentLanes extends TcElement {
 .ui-al__slot { position: absolute; top: 10px; bottom: 10px; min-width: 24px; }
 /* Running and waiting blocks grow out of "now" from nothing, so they never poke past it */
 .ui-al__slot:is([data-status="running"], [data-status="waiting"]), .ui-al__slot:is([data-status="running"], [data-status="waiting"]) .ui-al__block { min-width: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-al__block { display: flex; align-items: center; width: 100%; height: 100%; min-width: 24px; padding: 0 var(--tc-space-2-5); overflow: hidden; border-radius: var(--tc-radius-md); background: var(--tc-fill-default); font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); white-space: nowrap; transition: background-color var(--tc-duration-slow) var(--tc-ease-standard), color var(--tc-duration-slow) var(--tc-ease-standard); }
-:where([data-look="clean"], [data-look="clean"] *).ui-al__block { display: flex; align-items: center; width: 100%; height: 100%; min-width: 24px; padding: 0 var(--tc-space-2); overflow: hidden; border-radius: var(--tc-radius-sm); background: var(--tc-fill-default); font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-tight); color: var(--tc-text-secondary); white-space: nowrap; transition: background-color var(--tc-duration-slow) var(--tc-ease-standard), color var(--tc-duration-slow) var(--tc-ease-standard); }
+.ui-al__block { display: flex; align-items: center; width: 100%; height: 100%; min-width: 24px; padding: 0 var(--tc-space-2); overflow: hidden; border-radius: var(--tc-radius-sm); background: var(--tc-fill-default); font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-tight); color: var(--tc-text-secondary); white-space: nowrap; transition: background-color var(--tc-duration-slow) var(--tc-ease-standard), color var(--tc-duration-slow) var(--tc-ease-standard); }
 .ui-al__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .ui-al__mark { display: grid; flex: none; place-items: center; margin-right: var(--tc-space-1); }
 /* Tools: the plain logos side by side, before the title */
@@ -734,20 +701,16 @@ export class TcAgentLanes extends TcElement {
 .ui-al__pop { position: absolute; z-index: 5; animation: ui-al-in var(--tc-duration-base) var(--tc-ease-standard) both; }
 .ui-al__pop[data-up] { transform: translateY(-100%); animation-name: ui-al-in-up; }
 /* Decide in place */
-:where([data-look="standard"], [data-look="standard"] *).ui-al__ask { display: grid; gap: var(--tc-space-0-5); width: 290px; padding: var(--tc-space-3-5); border-radius: var(--tc-menu-radius); background: var(--tc-menu-bg); box-shadow: var(--tc-menu-shadow); }
-/* Decide in place */
-:where([data-look="clean"], [data-look="clean"] *).ui-al__ask { display: grid; gap: var(--tc-space-0-5); width: 280px; padding: var(--tc-space-3); border-radius: var(--tc-menu-radius); background: var(--tc-menu-bg); box-shadow: var(--tc-menu-shadow); }
+.ui-al__ask { display: grid; gap: var(--tc-space-0-5); width: 280px; padding: var(--tc-space-3); border-radius: var(--tc-menu-radius); background: var(--tc-menu-bg); box-shadow: var(--tc-menu-shadow); }
 /* What got done: the tooltip pattern – ink in light, light in dark, from the tokens */
 .ui-al__tip { --tc-agent-lanes-tip-soft: color-mix(in srgb, var(--tc-tooltip-fg) 68%, transparent); display: grid; gap: var(--tc-space-1); width: max-content; max-width: 230px; padding: calc(var(--tc-tooltip-py) * 2) calc(var(--tc-tooltip-px) + 2px); border-radius: var(--tc-tooltip-radius); background: var(--tc-tooltip-bg); box-shadow: var(--tc-shadow-overlay); font-size: var(--tc-tooltip-font-size); line-height: var(--tc-line-height-tight); color: var(--tc-tooltip-fg); translate: -50% 0; }
 .ui-al__tip-head { font-size: var(--tc-font-size-xs); color: var(--tc-agent-lanes-tip-soft); white-space: nowrap; }
 .ui-al__tip-title { color: var(--tc-tooltip-fg); }
 .ui-al__tip-list { display: grid; gap: var(--tc-space-0-5); }
 .ui-al__tip-list li { position: relative; padding-left: var(--tc-space-2-5); }
-:where([data-look="standard"], [data-look="standard"] *).ui-al__tip-list li::before { content: ""; position: absolute; top: 7px; left: 1px; width: 3px; height: 3px; border-radius: 50%; background: var(--tc-agent-lanes-tip-soft); }
 .ui-al__tip-open { justify-self: start; min-height: 24px; margin-top: var(--tc-space-0-5); font-size: var(--tc-tooltip-font-size); font-weight: var(--tc-font-weight-medium); color: var(--tc-tooltip-fg); text-decoration: underline; text-decoration-color: var(--tc-agent-lanes-tip-soft); text-underline-offset: 2px; }
 .ui-al__ask-title { font-weight: var(--tc-font-weight-medium); color: var(--tc-text-strong); }
-:where([data-look="standard"], [data-look="standard"] *).ui-al__ask-text { font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-al__ask-text { font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-secondary); }
+.ui-al__ask-text { font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-secondary); }
 .ui-al__ask-actions { display: flex; justify-content: flex-end; gap: var(--tc-space-1-5); margin-top: var(--tc-space-2); }
 .ui-al__ask-actions[aria-busy] .ui-al__btn { opacity: 0.6; cursor: progress; }
 .ui-al__error { display: block; margin-top: var(--tc-space-1-5); font-size: var(--tc-font-size-sm); color: var(--tc-status-danger-fg); }

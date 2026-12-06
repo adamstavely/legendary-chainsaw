@@ -70,14 +70,6 @@
      "readonly": false
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -105,50 +97,24 @@
    "ui": "lng",
    "cssProperties": [
     {
-     "name": "--tc-lineage-graph-tray-bg",
-     "value": "var(--tc-surface-tray)",
-     "looks": [
-      "standard"
-     ]
-    },
-    {
      "name": "--tc-lineage-graph-panel-bg",
-     "value": "var(--tc-surface-raised)",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "var(--tc-surface-raised)"
     },
     {
      "name": "--tc-lineage-graph-node-bg",
-     "value": "var(--tc-surface-raised)",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "var(--tc-surface-raised)"
     },
     {
      "name": "--tc-lineage-graph-edge",
-     "value": "var(--tc-border-strong)",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "var(--tc-border-strong)"
     },
     {
      "name": "--tc-lineage-graph-edge-lit",
-     "value": "var(--tc-accent-text)",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "var(--tc-accent-text)"
     },
     {
      "name": "--tc-lineage-graph-tone",
      "value": "var(--tc-border-strong)",
-     "looks": [
-      "both"
-     ],
      "fallback": true
     }
    ],
@@ -185,14 +151,12 @@
     "--tc-focus-ring-offset",
     "--tc-focus-ring-width",
     "--tc-font-sans",
-    "--tc-font-size-lg",
     "--tc-font-size-lg-plus",
     "--tc-font-size-md",
     "--tc-font-size-sm",
     "--tc-font-size-xs",
     "--tc-font-weight-medium",
     "--tc-font-weight-regular",
-    "--tc-font-weight-semibold",
     "--tc-hairline",
     "--tc-icon-muted",
     "--tc-line-height-normal",
@@ -206,7 +170,6 @@
     "--tc-pill-h",
     "--tc-pill-px",
     "--tc-pill-radius",
-    "--tc-radius-lg",
     "--tc-radius-md",
     "--tc-radius-sm",
     "--tc-radius-xs",
@@ -234,9 +197,7 @@
     "--tc-status-success-solid",
     "--tc-status-warning-bg",
     "--tc-status-warning-fg",
-    "--tc-surface-on-tray",
     "--tc-surface-raised",
-    "--tc-surface-tray",
     "--tc-surface-well",
     "--tc-text-disabled",
     "--tc-text-muted",
@@ -257,9 +218,7 @@
     "--tc-tone-teal-solid",
     "--tc-tone-violet-bg",
     "--tc-tone-violet-fg",
-    "--tc-tone-violet-solid",
-    "--tc-tray-inset",
-    "--tc-tray-radius"
+    "--tc-tone-violet-solid"
    ]
   }
  ],
@@ -651,7 +610,7 @@
   "windowed": false
  },
  "size": {
-  "min": 53025,
-  "gzip": 14484
+  "min": 49047,
+  "gzip": 13785
  }
 }

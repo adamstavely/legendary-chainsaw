@@ -1,6 +1,6 @@
 /*
  * <tc-scan-status> in real browsers: each state's mark and word, progress, card details and picture, actions,
- * announcements, the React wrapper and axe in both looks and both themes.
+ * announcements, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -105,18 +105,16 @@ describe("React", () => {
 });
 
 describe("accessibility", () => {
-  for (const look of ["standard", "clean"]) {
-    for (const scheme of ["light", "dark"]) {
-      test(`no axe violations, ${look} ${scheme}`, async () => {
-        const wrap = await fixture<HTMLElement>(html`<div data-look=${look} style=${`color-scheme: ${scheme}; background: Canvas`}>
-          <tc-scan-status file-name="a.zip" state="scanning" progress="0.5"></tc-scan-status>
-          <tc-scan-status file-name="b.zip" state="suspicious"></tc-scan-status>
-          <tc-scan-status layout="card" file-name="c.zip" state="quarantined" detail="Hides itself"></tc-scan-status>
-        </div>`);
-        await finish(wrap);
-        const { violations } = await axe.run(wrap);
-        expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
-      });
-    }
+  for (const scheme of ["light", "dark"]) {
+    test(`no axe violations, ${scheme}`, async () => {
+      const wrap = await fixture<HTMLElement>(html`<div data-look=clean style=${`color-scheme: ${scheme}; background: Canvas`}>
+        <tc-scan-status file-name="a.zip" state="scanning" progress="0.5"></tc-scan-status>
+        <tc-scan-status file-name="b.zip" state="suspicious"></tc-scan-status>
+        <tc-scan-status layout="card" file-name="c.zip" state="quarantined" detail="Hides itself"></tc-scan-status>
+      </div>`);
+      await finish(wrap);
+      const { violations } = await axe.run(wrap);
+      expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
+    });
   }
 });

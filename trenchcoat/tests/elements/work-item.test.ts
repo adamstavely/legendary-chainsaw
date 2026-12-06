@@ -1,7 +1,7 @@
 /*
  * <tc-work-item> in real browsers: the title as its button or link, status in words, progress, due and overdue,
  * people, outcome, money against budget, the source badge, opening (and cancelling it), the React wrapper and axe in
- * both looks and both themes.
+ * both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -19,7 +19,7 @@ afterEach(cleanup);
 const NOW = new Date(2026, 6, 20, 12).getTime();
 const at = (m: number, d: number, h = 12) => new Date(2026, m - 1, d, h).getTime();
 const text = (el: Element, sel: string) => el.querySelector(sel)?.textContent?.replace(/\s+/g, " ").trim();
-const make = (look: "standard" | "clean" = "standard") =>
+const make = (look: "clean" = "clean") =>
   fixture<TcWorkItem>(html`<tc-work-item
     look=${look}
     heading="NeuroBench-E harness"
@@ -37,30 +37,28 @@ const make = (look: "standard" | "clean" = "standard") =>
   ></tc-work-item>`);
 
 describe("tc-work-item", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the title is a button in a heading; status, progress, due, people, outcome, money, effort and source`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("wki");
-      expect(el.dataset.look).toBe(look);
-      const title = el.querySelector("h4 > button.ui-wki__title")!;
-      expect(title.textContent).toBe("NeuroBench-E harness");
-      expect(text(el, ".ui-wki__status")).toBe("Status: Active");
-      expect(el.querySelector(".ui-wki__status svg")!.getAttribute("aria-hidden")).toBe("true");
-      expect(text(el, ".ui-wki__note")).toBe("Energy-normalised benchmark.");
-      const bar = el.querySelector('[role="progressbar"]')!;
-      expect([bar.getAttribute("aria-label"), bar.getAttribute("aria-valuenow")]).toEqual(["Progress", "60"]);
-      expect(text(el, ".ui-wki__progress-n")).toBe("60%");
-      expect(text(el, ".ui-wki__due")).toBe(`Due ${new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" }).format(at(8, 15))}`);
-      expect(el.querySelector(".ui-wki__due")!.hasAttribute("data-overdue")).toBe(false);
-      expect(el.querySelector(".ui-wki__people")!.getAttribute("aria-label")).toBe("People: Jonah Tran, Elena Castellanos");
-      expect([...el.querySelectorAll(".ui-wki__avatar")].map((a) => a.textContent)).toEqual(["JT", "EC"]);
-      expect(text(el, ".ui-wki__outcome")).toBe("fills 1 gap");
-      expect(text(el, ".ui-wki__money-n")).toBe("$360K / $600K spent");
-      expect(el.querySelector<HTMLElement>(".ui-wki__money-bar > span")!.style.inlineSize).toBe("60%");
-      expect(text(el, ".ui-wki__effort")).toBe("1.5 FTE");
-      expect(text(el, ".ui-wki__source")).toBe("Synced · read-only");
-    });
-  }
+  test(`the title is a button in a heading; status, progress, due, people, outcome, money, effort and source`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("wki");
+    expect(el.dataset.look).toBe("clean");
+    const title = el.querySelector("h4 > button.ui-wki__title")!;
+    expect(title.textContent).toBe("NeuroBench-E harness");
+    expect(text(el, ".ui-wki__status")).toBe("Status: Active");
+    expect(el.querySelector(".ui-wki__status svg")!.getAttribute("aria-hidden")).toBe("true");
+    expect(text(el, ".ui-wki__note")).toBe("Energy-normalised benchmark.");
+    const bar = el.querySelector('[role="progressbar"]')!;
+    expect([bar.getAttribute("aria-label"), bar.getAttribute("aria-valuenow")]).toEqual(["Progress", "60"]);
+    expect(text(el, ".ui-wki__progress-n")).toBe("60%");
+    expect(text(el, ".ui-wki__due")).toBe(`Due ${new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" }).format(at(8, 15))}`);
+    expect(el.querySelector(".ui-wki__due")!.hasAttribute("data-overdue")).toBe(false);
+    expect(el.querySelector(".ui-wki__people")!.getAttribute("aria-label")).toBe("People: Jonah Tran, Elena Castellanos");
+    expect([...el.querySelectorAll(".ui-wki__avatar")].map((a) => a.textContent)).toEqual(["JT", "EC"]);
+    expect(text(el, ".ui-wki__outcome")).toBe("fills 1 gap");
+    expect(text(el, ".ui-wki__money-n")).toBe("$360K / $600K spent");
+    expect(el.querySelector<HTMLElement>(".ui-wki__money-bar > span")!.style.inlineSize).toBe("60%");
+    expect(text(el, ".ui-wki__effort")).toBe("1.5 FTE");
+    expect(text(el, ".ui-wki__source")).toBe("Synced · read-only");
+  });
 
   test("overdue once the due day has passed – not on the day itself, not when done; over budget says so", async () => {
     const el = await make();

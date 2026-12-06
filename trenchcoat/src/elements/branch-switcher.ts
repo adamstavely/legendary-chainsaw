@@ -17,7 +17,7 @@ import { lucide } from "./internal/icons";
  *   · `inline` draws the list in place, without the trigger, for a panel that has room
  *   · Sync is an event: the page pulls and pushes, then passes new counts
  *   · times are relative to `now`, or to the element's own clock, refreshed every minute
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-branch-switcher current="feature/booking-calendar" base="main"
  *     .branches=${[{ name: "main", kind: "local" }, { name: "feature/booking-calendar", kind: "local", ahead: 2 }]}></tc-branch-switcher>
@@ -447,24 +447,8 @@ export class TcBranchSwitcher extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="brsw"] {
-  position: relative;
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="brsw"] {
+/* One quiet white card */
+[data-ui="brsw"] {
   position: relative;
   display: block;
   box-sizing: border-box;
@@ -487,7 +471,6 @@ export class TcBranchSwitcher extends TcElement {
 [data-ui="brsw"] button:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 [data-ui="brsw"] ul { margin: 0; padding: 0; list-style: none; }
 [data-ui="brsw"] svg { display: block; flex: none; }
-:where([data-look="standard"], [data-look="standard"] *).ui-brsw__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 [data-ui="brsw"][bare] .ui-brsw__card { border-radius: 0; background: none; box-shadow: none; }
 .ui-brsw__bar { display: flex; align-items: center; gap: var(--tc-space-2); padding: var(--tc-space-2) var(--tc-space-3); }
 .ui-brsw__trigger { flex: 1 1 0; display: flex; align-items: center; gap: var(--tc-space-2); min-width: 0; min-height: var(--tc-control-h-sm); padding: 0 var(--tc-space-2); border-radius: var(--tc-control-radius-sm); text-align: left; }

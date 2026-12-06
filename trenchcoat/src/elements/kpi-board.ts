@@ -9,14 +9,14 @@ import "./button";
 /*
  * <tc-kpi-board> – the top of a dashboard: one date range for everything, three small trend cards, one large overview
  * chart that compares this period with the last, and a focus card for one product or plan. The Lit port of
- * blocks/kpi-board.tsx. All charts share one look: thin angular lines, a quiet fill, dates under the plot.
+ * blocks/kpi-board.tsx. All charts have the same style: thin angular lines, a quiet fill, dates under the plot.
  *   · hover a small card and the day under the pointer gets a dot, its value in a small tag and its date on the axis
  *   · hover the overview and a dark tooltip compares this period with the last at that day
  *   · switch the range and every number rolls while the lines draw themselves in again; the segment filter inside the
  *     overview does the same for that one card only
  *   · on first view the cards rise in and the lines are drawn from the left (not with reduced motion)
  * Numbers roll by writing the rendered text node each frame – never a render per frame.
- * One look for both looks, as the block had: cards on the page, no tray. The pickers follow the select-only combobox
+ * Cards on the page, no tray. The pickers follow the select-only combobox
  * pattern (arrows open and move, Enter or Space picks, Escape closes and keeps focus on the trigger).
  *
  *   <tc-kpi-board .data=${{ "30d": {…} }} .ranges=${[{ id: "30d", label: "Last 30 days" }]}></tc-kpi-board>
@@ -702,8 +702,8 @@ export class TcKpiBoard extends TcElement {
 .ui-kb__focus .ui-kb__label { font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); }
 .ui-kb__legend { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--tc-space-0-5) var(--tc-space-2); margin-top: var(--tc-space-3); font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .ui-kb__legend b { margin-right: var(--tc-space-1-5); font-weight: var(--tc-font-weight-medium); color: var(--tc-chart-1); }
-/* Clean's chart blue is translucent – numbers written in it use the accent text colour instead */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="kb"] :is(.ui-kb__legend b, .ui-kb__tag b) { color: var(--tc-accent-text); }
+/* The chart blue is translucent – numbers written in it use the accent text colour instead */
+[data-ui="kb"] :is(.ui-kb__legend b, .ui-kb__tag b) { color: var(--tc-accent-text); }
 /* The last period's line is pale, so its number is plain text with a pale swatch beside the label */
 .ui-kb__legend b[data-soft] { color: var(--tc-text-secondary); }
 .ui-kb__legend span::before { content: ""; display: inline-block; width: 10px; height: 0; margin: 0 var(--tc-space-1-5) var(--tc-kb-space-3px) 0; border-top: 2px solid var(--tc-chart-1); vertical-align: middle; }

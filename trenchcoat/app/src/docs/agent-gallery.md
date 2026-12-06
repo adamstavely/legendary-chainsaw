@@ -33,11 +33,11 @@ side, so the gallery goes round without an end.
 5. **Caption** `.ui-ag__caption` – the open agent's name and description
 6. **Arrows** `.ui-ag__arrows` – Previous and Next
 
-## Looks
+## Appearance
 
-One look in both Standard and Clean, as the block it came from. Each agent's `colors` – strong, then soft – paint its
-artwork and screen marks. `--tc-agent-gallery-height`, `--tc-agent-gallery-side`, `--tc-agent-gallery-gap` and
-`--tc-agent-gallery-open` size the track and panels; `--tc-agent-gallery-move` is the glide's length.
+Each agent's `colors` – strong, then soft – paint its artwork and screen marks. `--tc-agent-gallery-height`,
+`--tc-agent-gallery-side`, `--tc-agent-gallery-gap` and `--tc-agent-gallery-open` size the track and panels;
+`--tc-agent-gallery-move` is the glide's length.
 
 ## Keyboard
 

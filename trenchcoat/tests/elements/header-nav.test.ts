@@ -2,7 +2,7 @@
  * <tc-header-nav> in real browsers: the page's bell and picker, then the avatar, in that order (also when they're
  * added later); the account card opens as a dialog that takes focus and closes on Escape with focus back on the
  * avatar; one popover at a time; panel changes and account actions are cancelable; initials when the photo fails;
- * the React wrapper (uncontrolled and controlled); axe in both looks and both themes with the card open.
+ * the React wrapper (uncontrolled and controlled); axe in both themes with the card open.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -31,7 +31,7 @@ const APPS = [
 ];
 const USER = { name: "Ada Lovelace", email: "ada@example.com", presence: "online" as const };
 
-const make = (look: "standard" | "clean" = "standard") =>
+const make = (look: "clean" = "clean") =>
   fixture<TcHeaderNav>(html`<tc-header-nav look=${look} .user=${USER}>
     <tc-notifications .now=${NOW} .items=${ITEMS}></tc-notifications>
     <tc-app-picker current="mail" .apps=${APPS}></tc-app-picker>
@@ -42,24 +42,22 @@ const pop = (el: Element) => el.querySelector<HTMLElement>(".ui-hn__pop");
 const tabOrder = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-ntc__trigger, .ui-apk__trigger, .ui-hn__me")].map((b) => b.className.split(" ")[0]);
 
 describe("tc-header-nav", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the bell, the picker, a hairline and the avatar, named with presence as its description`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("hn");
-      expect(el.dataset.look).toBe(look);
-      expect(tabOrder(el)).toEqual(["ui-ntc__trigger", "ui-apk__trigger", "ui-hn__me"]);
-      expect(el.querySelector(".ui-hn__sep")).not.toBeNull();
-      const me = avatar(el);
-      expect(me.getAttribute("aria-label")).toBe("Account: Ada Lovelace");
-      expect(me.getAttribute("aria-haspopup")).toBe("dialog");
-      expect(me.getAttribute("aria-expanded")).toBe("false");
-      expect(document.getElementById(me.getAttribute("aria-describedby")!)!.textContent).toBe("Online");
-      expect(el.querySelector(".ui-hn__face")!.getAttribute("data-initials")).toBe("AL");
-      expect(el.querySelector(".ui-hn__dot")!.getAttribute("data-presence")).toBe("online");
-      // Children inherit an explicit look
-      expect(el.querySelector("tc-notifications")!.getAttribute("data-look")).toBe(look);
-    });
-  }
+  test(`the bell, the picker, a hairline and the avatar, named with presence as its description`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("hn");
+    expect(el.dataset.look).toBe("clean");
+    expect(tabOrder(el)).toEqual(["ui-ntc__trigger", "ui-apk__trigger", "ui-hn__me"]);
+    expect(el.querySelector(".ui-hn__sep")).not.toBeNull();
+    const me = avatar(el);
+    expect(me.getAttribute("aria-label")).toBe("Account: Ada Lovelace");
+    expect(me.getAttribute("aria-haspopup")).toBe("dialog");
+    expect(me.getAttribute("aria-expanded")).toBe("false");
+    expect(document.getElementById(me.getAttribute("aria-describedby")!)!.textContent).toBe("Online");
+    expect(el.querySelector(".ui-hn__face")!.getAttribute("data-initials")).toBe("AL");
+    expect(el.querySelector(".ui-hn__dot")!.getAttribute("data-presence")).toBe("online");
+    // Children inherit an explicit look
+    expect(el.querySelector("tc-notifications")!.getAttribute("data-look")).toBe("clean");
+  });
 
   test("initials and tone: one or two letters, the same tone every time", () => {
     expect(headerNavInitials("Ada Lovelace")).toBe("AL");
@@ -319,62 +317,60 @@ describe("tc-header-nav", () => {
     expect(getComputedStyle(el.querySelector(".ui-hn__pop tc-profile-menu .ui-hn__face")!).fontSize).not.toBe("17px");
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: inverse: on a light page the triggers take dark colours for a dark bar; the popovers keep the page's light theme`, async () => {
-      const wrap = await fixture(html`<div data-tc-theme="light" style="padding: 16px">
-        <div class="probe-light" data-look=${look}><span class="fg" style="color: var(--tc-action-ghost-fg)"></span><span class="bg" style="background: var(--tc-surface-raised)"></span><span class="sep" style="background: var(--tc-border-default)"></span></div>
-        <div class="probe-dark" data-look=${look} data-tc-theme="dark"><span class="fg" style="color: var(--tc-action-ghost-fg)"></span><span class="bg" style="background: var(--tc-surface-raised)"></span><span class="sep" style="background: var(--tc-border-default)"></span><span class="ring" style="outline: 2px solid var(--tc-focus-ring)"></span></div>
-        <div style="background: #081d35; padding: 8px">
-          <tc-header-nav look=${look} inverse .user=${USER}>
-            <tc-notifications .now=${NOW} .items=${ITEMS}></tc-notifications>
-            <tc-app-picker current="mail" .apps=${APPS}></tc-app-picker>
-          </tc-header-nav>
-        </div>
-      </div>`);
-      const el = wrap.querySelector<TcHeaderNav>("tc-header-nav")!;
-      await settle();
-      expect(el.hasAttribute("inverse")).toBe(true);
-      const style = (sel: string, root: Element = wrap) => getComputedStyle(root.querySelector(sel)!);
-      const light = { fg: style(".probe-light .fg").color, bg: style(".probe-light .bg").backgroundColor, sep: style(".probe-light .sep").backgroundColor };
-      const dark = { fg: style(".probe-dark .fg").color, bg: style(".probe-dark .bg").backgroundColor, sep: style(".probe-dark .sep").backgroundColor, ring: style(".probe-dark .ring").outlineColor };
-      expect(dark.fg).not.toBe(light.fg);
-      // Every trigger resolves the dark theme's colours, with the page still light
-      for (const sel of [".ui-ntc__trigger", ".ui-apk__trigger", ".ui-hn__me"]) expect(style(sel, el).color, sel).toBe(dark.fg);
-      expect(style(".ui-hn__sep", el).backgroundColor).toBe(dark.sep);
-      // The focus ring is the dark theme's, made for dark surfaces
-      const probe = document.createElement("span");
-      probe.style.outline = "2px solid var(--tc-focus-ring)";
-      el.querySelector(".ui-hn__me")!.append(probe);
-      expect(getComputedStyle(probe).outlineColor).toBe(dark.ring);
-      probe.remove();
-      // The unread badge is ringed in --tc-hn-ring, which the page can set to the bar's colour
-      el.style.setProperty("--tc-hn-ring", "#081d35");
-      expect(style(".ui-ntc__badge", el).boxShadow).toContain("rgb(8, 29, 53)");
+  test(`inverse: on a light page the triggers take dark colours for a dark bar; the popovers keep the page's light theme`, async () => {
+    const wrap = await fixture(html`<div data-tc-theme="light" style="padding: 16px">
+      <div class="probe-light" data-look=clean><span class="fg" style="color: var(--tc-action-ghost-fg)"></span><span class="bg" style="background: var(--tc-surface-raised)"></span><span class="sep" style="background: var(--tc-border-default)"></span></div>
+      <div class="probe-dark" data-look=clean data-tc-theme="dark"><span class="fg" style="color: var(--tc-action-ghost-fg)"></span><span class="bg" style="background: var(--tc-surface-raised)"></span><span class="sep" style="background: var(--tc-border-default)"></span><span class="ring" style="outline: 2px solid var(--tc-focus-ring)"></span></div>
+      <div style="background: #081d35; padding: 8px">
+        <tc-header-nav look=clean inverse .user=${USER}>
+          <tc-notifications .now=${NOW} .items=${ITEMS}></tc-notifications>
+          <tc-app-picker current="mail" .apps=${APPS}></tc-app-picker>
+        </tc-header-nav>
+      </div>
+    </div>`);
+    const el = wrap.querySelector<TcHeaderNav>("tc-header-nav")!;
+    await settle();
+    expect(el.hasAttribute("inverse")).toBe(true);
+    const style = (sel: string, root: Element = wrap) => getComputedStyle(root.querySelector(sel)!);
+    const light = { fg: style(".probe-light .fg").color, bg: style(".probe-light .bg").backgroundColor, sep: style(".probe-light .sep").backgroundColor };
+    const dark = { fg: style(".probe-dark .fg").color, bg: style(".probe-dark .bg").backgroundColor, sep: style(".probe-dark .sep").backgroundColor, ring: style(".probe-dark .ring").outlineColor };
+    expect(dark.fg).not.toBe(light.fg);
+    // Every trigger resolves the dark theme's colours, with the page still light
+    for (const sel of [".ui-ntc__trigger", ".ui-apk__trigger", ".ui-hn__me"]) expect(style(sel, el).color, sel).toBe(dark.fg);
+    expect(style(".ui-hn__sep", el).backgroundColor).toBe(dark.sep);
+    // The focus ring is the dark theme's, made for dark surfaces
+    const probe = document.createElement("span");
+    probe.style.outline = "2px solid var(--tc-focus-ring)";
+    el.querySelector(".ui-hn__me")!.append(probe);
+    expect(getComputedStyle(probe).outlineColor).toBe(dark.ring);
+    probe.remove();
+    // The unread badge is ringed in --tc-hn-ring, which the page can set to the bar's colour
+    el.style.setProperty("--tc-hn-ring", "#081d35");
+    expect(style(".ui-ntc__badge", el).boxShadow).toContain("rgb(8, 29, 53)");
 
-      // The popovers keep the page's light theme
-      el.panel = "account";
-      await settle();
-      await expect.poll(() => !!el.querySelector(".ui-hn__pop tc-profile-menu .ui-pm__card")).toBe(true);
-      expect(style(".ui-hn__pop .ui-pm__card", el).backgroundColor).not.toBe(dark.bg);
-      expect(getComputedStyle(el.querySelector(".ui-hn__pop")!).colorScheme).not.toBe("dark");
-      el.panel = "notifications";
-      await settle();
-      await expect.poll(() => !!el.querySelector(".ui-ntc__pop")).toBe(true);
-      expect(getComputedStyle(el.querySelector(".ui-ntc__pop")!).colorScheme).toBe("light");
-      expect(style(".ui-ntc__pop", el).backgroundColor).not.toBe(dark.bg);
-      el.panel = "apps";
-      await settle();
-      await expect.poll(() => !!el.querySelector(".ui-apk__pop")).toBe(true);
-      expect(getComputedStyle(el.querySelector(".ui-apk__pop")!).colorScheme).toBe("light");
+    // The popovers keep the page's light theme
+    el.panel = "account";
+    await settle();
+    await expect.poll(() => !!el.querySelector(".ui-hn__pop tc-profile-menu .ui-pm__card")).toBe(true);
+    expect(style(".ui-hn__pop .ui-pm__card", el).backgroundColor).not.toBe(dark.bg);
+    expect(getComputedStyle(el.querySelector(".ui-hn__pop")!).colorScheme).not.toBe("dark");
+    el.panel = "notifications";
+    await settle();
+    await expect.poll(() => !!el.querySelector(".ui-ntc__pop")).toBe(true);
+    expect(getComputedStyle(el.querySelector(".ui-ntc__pop")!).colorScheme).toBe("light");
+    expect(style(".ui-ntc__pop", el).backgroundColor).not.toBe(dark.bg);
+    el.panel = "apps";
+    await settle();
+    await expect.poll(() => !!el.querySelector(".ui-apk__pop")).toBe(true);
+    expect(getComputedStyle(el.querySelector(".ui-apk__pop")!).colorScheme).toBe("light");
 
-      // Without inverse the triggers are the page's own again
-      el.panel = null;
-      el.inverse = false;
-      await settle();
-      expect(el.hasAttribute("inverse")).toBe(false);
-      expect(style(".ui-hn__me", el).color).toBe(light.fg);
-    });
-  }
+    // Without inverse the triggers are the page's own again
+    el.panel = null;
+    el.inverse = false;
+    await settle();
+    expect(el.hasAttribute("inverse")).toBe(false);
+    expect(style(".ui-hn__me", el).color).toBe(light.fg);
+  });
 
   test("a photo, falling back to initials when it fails to load; an unsafe URL is never used", async () => {
     const PIXEL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=";

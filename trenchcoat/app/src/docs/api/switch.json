@@ -60,14 +60,6 @@
      "default": "false",
      "description": "Require a nonempty value.",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -97,10 +89,7 @@
    "cssProperties": [
     {
      "name": "--tc-switch-stretch",
-     "value": "var(--tc-space-1)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-space-1)"
     }
    ],
    "tokens": [
@@ -407,7 +396,7 @@
   "windowed": false
  },
  "size": {
-  "min": 28319,
-  "gzip": 7690
+  "min": 26901,
+  "gzip": 7308
  }
 }

@@ -60,16 +60,14 @@ describe("tc-artifact-panel", () => {
     expect(named.getAttribute("aria-label")).toBe("Files");
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the caption sits on the tray (Standard) or is the card's last row (Clean)`, async () => {
-      const el = await fixture<TcArtifactPanel>(html`<tc-artifact-panel look=${look} .artifacts=${artifacts()}></tc-artifact-panel>`);
-      expect(el.dataset.look).toBe(look);
-      const foot = el.querySelector(".ui-artp__foot")!;
-      expect(foot.parentElement === el).toBe(look === "standard");
-      expect(foot.textContent!.trim()).toBe("4 files · 8 versions");
-      expect(el.querySelector(".ui-artp__count")!.textContent).toBe("4");
-    });
-  }
+  test(`the caption is the card's last row`, async () => {
+    const el = await fixture<TcArtifactPanel>(html`<tc-artifact-panel look=clean .artifacts=${artifacts()}></tc-artifact-panel>`);
+    expect(el.dataset.look).toBe("clean");
+    const foot = el.querySelector(".ui-artp__foot")!;
+    expect(foot.parentElement === el).toBe(false);
+    expect(foot.textContent!.trim()).toBe("4 files · 8 versions");
+    expect(el.querySelector(".ui-artp__count")!.textContent).toBe("4");
+  });
 
   test("the list: a listbox, the first artifact picked; names, kinds, sizes and versions", async () => {
     const el = await fixture<TcArtifactPanel>(html`<tc-artifact-panel .artifacts=${artifacts()}></tc-artifact-panel>`);

@@ -39,7 +39,7 @@ export class ProjectCard {
   @Input() set members(v: TcProjectCard["members"]) {
     this.#el.members = v;
   }
-  /** A button on the tray of the open card (Clean: in its last row); it fires tc-action */
+  /** A button in the last row of the open card; it fires tc-action */
   @Input() set actionLabel(v: TcProjectCard["actionLabel"]) {
     this.#el.actionLabel = v;
   }
@@ -55,7 +55,6 @@ export class ProjectCard {
   @Input() set open(v: TcProjectCard["open"] | "" | "true" | "false") {
     this.#el.open = typeof v === "string" ? v !== "false" : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcProjectCard["look"]) {
     this.#el.look = v;
   }

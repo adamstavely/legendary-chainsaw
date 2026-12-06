@@ -10,7 +10,7 @@ import { prefersReducedMotion as reducedMotion } from "./internal/util";
 
 /*
  * <tc-progress-tracker> – the Lit port of src/components/progress-tracker.tsx: a checklist with a progress bar.
- * Standard puts the header on a gray tray above the white card with the bar and the steps. Clean is one white card
+ * One white card
  * with hairline shadows (the header is its first row), quiet gray type, a thin blue bar and blue checks.
  *
  *   <tc-progress-tracker heading="Getting started" .steps=${[{ id: "a", label: "Create your account", done: true }]}>
@@ -44,9 +44,9 @@ export type ProgressStep = {
   readonly?: boolean;
 };
 
-/** How done steps look: a line through them ("strike"), or grayed only ("plain") */
+/** How done steps are drawn: a line through them ("strike"), or grayed only ("plain") */
 export type ProgressDoneStyle = "strike" | "plain";
-/** The card's width: "compact" (up to 360 px), "wide" (up to 560 px) or "fill" (its container's width) */
+/** The card's width: "compact" (up to 340 px), "wide" (up to 560 px) or "fill" (its container's width) */
 export type ProgressFit = "compact" | "wide" | "fill";
 
 const STATUS_TEXT = { done: "Done", open: "Not done", failed: "Failed", pending: "In progress" } as const;
@@ -81,9 +81,9 @@ export class TcProgressTracker extends TcElement {
   @property({ type: Number }) accessor interval = 2200;
   /** A status list: every step shows its state as text, nothing can be ticked and auto play stays off */
   @property({ type: Boolean, reflect: true }) accessor readonly = false;
-  /** How done steps look: "strike" draws a line through them, "plain" only grays them */
+  /** How done steps are drawn: "strike" draws a line through them, "plain" only grays them */
   @property({ attribute: "done-style", reflect: true }) accessor doneStyle: ProgressDoneStyle = "strike";
-  /** The card's width: "compact" (up to 360 px), "wide" (up to 560 px) or "fill" (no maximum) */
+  /** The card's width: "compact" (up to 340 px), "wide" (up to 560 px) or "fill" (no maximum) */
   @property({ reflect: true }) accessor fit: ProgressFit = "compact";
 
   /** @internal Own ticks, with the steps' flags they were made on */
@@ -197,7 +197,7 @@ export class TcProgressTracker extends TcElement {
     const count = this.steps.filter((s) => !s.state && done.has(s.id)).length;
     const progress = total ? count / total : 0;
     const playing = this.playing;
-    // The header (.tc-head): on the tray above the card in Standard, the card's first row in Clean
+    // The header (.tc-head): the card's first row
     const head = cardHead({
       icon: svg`<path d="m3 7 2 2 4-4"/><path d="m3 17 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/>`,
       title: this.heading,
@@ -278,16 +278,7 @@ export class TcProgressTracker extends TcElement {
   -webkit-font-smoothing: antialiased;
   animation: ui-progress-in var(--tc-duration-slowest) var(--tc-ease-move) both;
 }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="progress"] {
-  /* The sweep of light over the dark (light, in the dark theme) bar */
-  --tc-progress-tracker-shine: light-dark(rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.7));
-  max-width: 360px;
-  /* A gray tray: the header on it, the white card below */
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="progress"] {
+[data-ui="progress"] {
   /* The light band over the blue bar is pure white in the dark theme */
   --tc-progress-tracker-shine: light-dark(rgba(255, 255, 255, 0.82), #ffffff);
   container-type: inline-size;
@@ -319,28 +310,20 @@ export class TcProgressTracker extends TcElement {
   color: inherit;
   cursor: pointer;
 }
-/* The body: the white card on the tray in Standard; in Clean the rows under the header */
-:where([data-look="standard"], [data-look="standard"] *).ui-progress__body {
-  padding: var(--tc-space-4) var(--tc-space-4) var(--tc-space-3-5);
-  border-radius: var(--tc-card-radius);
-  background: var(--tc-surface-on-tray);
-  box-shadow: var(--tc-card-shadow);
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-progress__body { padding: 0 var(--tc-space-1-5) var(--tc-space-1-5); }
+.ui-progress__body { padding: 0 var(--tc-space-1-5) var(--tc-space-1-5); }
 /* In the header's aside: a quiet counter and – with autoPlay – Pause / Play */
 .ui-progress__count {
   color: var(--tc-text-muted);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-progress__count { font-size: var(--tc-font-size-lg); }
-:where([data-look="clean"], [data-look="clean"] *).ui-progress__count { font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); }
+.ui-progress__count { font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); }
 /* The number rolls in from below whenever it changes */
 .ui-progress__digit {
   display: inline-block;
   animation: ui-progress-roll var(--tc-duration-slowest) var(--tc-ease-move);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-progress__digit { color: var(--tc-text-primary); }
+.ui-progress__digit { color: var(--tc-text-primary); }
 /* Pause / Play: a ghost icon button, like Button's */
 .ui-progress__play {
   flex: none;
@@ -357,15 +340,14 @@ export class TcProgressTracker extends TcElement {
 .ui-progress__play:hover { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary); }
 .ui-progress__play:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-progress__play svg { display: block; }
-/* The bar: the meter recipe – ink in Standard (like its checks), the accent in Clean */
+/* The bar: the meter recipe – the accent */
 .ui-progress__bar {
   position: relative;
   border-radius: var(--tc-meter-radius);
   background: var(--tc-meter-track);
   overflow: hidden;
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-progress__bar { height: var(--tc-meter-h-hero); margin: var(--tc-space-1) var(--tc-space-1-5) var(--tc-space-3); }
-:where([data-look="clean"], [data-look="clean"] *).ui-progress__bar { height: var(--tc-meter-h); margin: 0 var(--tc-space-2-5) var(--tc-space-2); }
+.ui-progress__bar { height: var(--tc-meter-h); margin: 0 var(--tc-space-2-5) var(--tc-space-2); }
 .ui-progress__fill {
   position: absolute;
   inset: 0;
@@ -374,8 +356,7 @@ export class TcProgressTracker extends TcElement {
   overflow: hidden;
   transition: transform calc(2 * var(--tc-duration-slowest)) var(--tc-ease-move);
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-progress__fill { background: var(--tc-surface-inverse); }
-:where([data-look="clean"], [data-look="clean"] *).ui-progress__fill { background: var(--tc-meter-fill); }
+.ui-progress__fill { background: var(--tc-meter-fill); }
 /* A shine runs once each time progress grows – it moves with transform (composited) */
 .ui-progress__shine {
   position: absolute;
@@ -390,7 +371,6 @@ export class TcProgressTracker extends TcElement {
   padding: 0;
   list-style: none;
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-progress__list { gap: var(--tc-space-0-5); }
 /* On mount the card settles in, then the rows fade up one after another */
 .ui-progress__list > li {
   position: relative;
@@ -403,15 +383,7 @@ export class TcProgressTracker extends TcElement {
   background: transparent;
   text-align: left;
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-progress__step {
-  gap: var(--tc-space-3);
-  padding: var(--tc-space-2) var(--tc-space-1-5);
-  border-radius: var(--tc-radius-xl);
-  font-size: var(--tc-font-size-lg-plus);
-  line-height: var(--tc-line-height-relaxed);
-  transition: background-color var(--tc-duration-fast) var(--tc-ease-standard);
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-progress__step {
+.ui-progress__step {
   gap: var(--tc-space-2-5);
   padding: var(--tc-space-1-5) var(--tc-space-2-5);
   border-radius: var(--tc-radius-sm);
@@ -441,15 +413,7 @@ div.ui-progress__step { cursor: default; }
   border-radius: 50%;
   background: transparent;
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-progress__check {
-  width: 20px;
-  height: 20px;
-  border: 1.5px solid var(--tc-border-control);
-  transition:
-    background-color var(--tc-duration-base) var(--tc-ease-move),
-    border-color var(--tc-duration-base) var(--tc-ease-move);
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-progress__check {
+.ui-progress__check {
   width: 16px;
   height: 16px;
   box-shadow: inset 0 0 0 1px var(--tc-border-control);
@@ -465,14 +429,8 @@ div.ui-progress__step { cursor: default; }
   stroke-dashoffset: 1;
   transition: stroke-dashoffset var(--tc-duration-quick) var(--tc-ease-in);
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-progress__check svg { width: 14px; height: 14px; stroke: var(--tc-text-on-inverse); stroke-width: 2.4; }
-:where([data-look="clean"], [data-look="clean"] *).ui-progress__check svg { width: 12px; height: 12px; stroke: var(--tc-text-on-accent); stroke-width: 2.2; }
-:where([data-look="standard"], [data-look="standard"] *).ui-progress__step[data-status="done"] .ui-progress__check {
-  background: var(--tc-surface-inverse);
-  border-color: var(--tc-surface-inverse);
-  animation: ui-progress-pop var(--tc-duration-slowest) var(--tc-ease-move);
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-progress__step[data-status="done"] .ui-progress__check {
+.ui-progress__check svg { width: 12px; height: 12px; stroke: var(--tc-text-on-accent); stroke-width: 2.2; }
+.ui-progress__step[data-status="done"] .ui-progress__check {
   background: var(--tc-accent);
   box-shadow: inset 0 0 0 1px transparent;
   animation: ui-progress-pop-clean var(--tc-duration-slowest) var(--tc-ease-move);
@@ -493,17 +451,14 @@ div.ui-progress__step { cursor: default; }
   box-decoration-break: clone;
   transition: background-size var(--tc-duration-slower) var(--tc-ease-move);
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-progress__label > span { background: linear-gradient(currentColor, currentColor) 0 58% / 0% 1.5px no-repeat; }
-:where([data-look="clean"], [data-look="clean"] *).ui-progress__label > span { background: linear-gradient(var(--tc-text-disabled), var(--tc-text-disabled)) 0 60% / 0% 1px no-repeat; }
+.ui-progress__label > span { background: linear-gradient(var(--tc-text-disabled), var(--tc-text-disabled)) 0 60% / 0% 1px no-repeat; }
 .ui-progress__step[data-status="done"] .ui-progress__label {
   color: var(--tc-text-muted);
 }
 .ui-progress__step[data-status="done"] .ui-progress__label > span { transition: background-size var(--tc-duration-slowest) var(--tc-ease-move) var(--tc-duration-base); }
-[data-ui="progress"]:not([done-style="plain"]) :where([data-look="standard"], [data-look="standard"] *).ui-progress__step[data-status="done"] .ui-progress__label > span:first-child { background-size: 100% 1.5px; }
-[data-ui="progress"]:not([done-style="plain"]) :where([data-look="clean"], [data-look="clean"] *).ui-progress__step[data-status="done"] .ui-progress__label > span:first-child { background-size: 100% 1px; }
+[data-ui="progress"]:not([done-style="plain"]) .ui-progress__step[data-status="done"] .ui-progress__label > span:first-child { background-size: 100% 1px; }
 /* Failed: a red ring with a cross; pending: a ring with a turning arc. Both say so in words after the label */
 .ui-progress__step[data-status="failed"] .ui-progress__check { border-color: var(--tc-status-danger-solid); box-shadow: inset 0 0 0 1px var(--tc-status-danger-solid); }
-:where([data-look="standard"], [data-look="standard"] *).ui-progress__step[data-status="failed"] .ui-progress__check { box-shadow: none; }
 .ui-progress__step[data-status="failed"] .ui-progress__check svg { stroke: var(--tc-status-danger-fg); stroke-dashoffset: 0; }
 .ui-progress__step[data-status="pending"] .ui-progress__check::after {
   content: "";
@@ -514,7 +469,7 @@ div.ui-progress__step { cursor: default; }
   border-radius: 50%;
   animation: ui-progress-spin var(--tc-duration-slowest) linear infinite;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-progress__step[data-status="pending"] .ui-progress__check::after { inset: 0; border-width: 1px; }
+.ui-progress__step[data-status="pending"] .ui-progress__check::after { inset: 0; border-width: 1px; }
 .ui-progress__state {
   margin-left: var(--tc-space-2);
   font-size: var(--tc-font-size-sm);
@@ -537,8 +492,7 @@ div.ui-progress__step { cursor: default; }
   place-items: center;
   transition: opacity var(--tc-duration-slow) var(--tc-ease-standard);
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-progress__icon { width: 18px; height: 18px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-progress__icon { width: 16px; height: 16px; color: var(--tc-icon-muted); }
+.ui-progress__icon { width: 16px; height: 16px; color: var(--tc-icon-muted); }
 .ui-progress__icon > svg {
   width: 100%;
   height: 100%;
@@ -553,15 +507,15 @@ div.ui-progress__step { cursor: default; }
 }
 /* Touch screens: taller rows */
 @media (pointer: coarse) {
-:where([data-look="clean"], [data-look="clean"] *).ui-progress__step {
+.ui-progress__step {
     padding-top: var(--tc-space-2-5);
     padding-bottom: var(--tc-space-2-5);
 }
 }
 /* Narrow cards: a little less inset */
 @container (max-width: 300px) {
-:where([data-look="clean"], [data-look="clean"] *).ui-progress__bar { margin-left: var(--tc-space-2); margin-right: var(--tc-space-2); }
-:where([data-look="clean"], [data-look="clean"] *).ui-progress__step { padding-left: var(--tc-space-2); padding-right: var(--tc-space-2); }
+.ui-progress__bar { margin-left: var(--tc-space-2); margin-right: var(--tc-space-2); }
+.ui-progress__step { padding-left: var(--tc-space-2); padding-right: var(--tc-space-2); }
 }
 @keyframes ui-progress-pop-clean {
   0% { transform: scale(0.9); }

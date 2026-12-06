@@ -32,12 +32,10 @@ is assigned to, how far a person has got, or how many are left.
 4. **Subtasks** `.ui-pc__tasks` – each one a row to tick off, with its assignee's avatar
 5. **Tray** `.ui-pc__foot` – what's under the pointer, and the action button
 
-## Looks
+## Appearance
 
-Standard sets the white card on a gray tray, with the line and the action as a text link on the tray below. Clean
-keeps everything in one white card – the line becomes its last row, the action a dark button – with blue ticks and
-colour dots instead of icons in the status picker. Both open on hover, tick from the rows or the ring and filter by
-person the same way.
+Everything is in one white card – the line is its last row, the action a dark button – with blue ticks and colour dots
+instead of icons in the status picker. It opens on hover, ticks from the rows or the ring and filters by person.
 
 ## Keyboard
 

@@ -122,7 +122,6 @@ export class WaterfallChart {
   @Input() set overallTotal(v: TcWaterfallChart["overallTotal"]) {
     this.#el.overallTotal = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcWaterfallChart["look"]) {
     this.#el.look = v;
   }

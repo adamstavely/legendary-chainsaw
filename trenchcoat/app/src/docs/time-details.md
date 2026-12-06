@@ -48,10 +48,10 @@ alone and version numbers stay plain text.
    `.ui-tmd__rel` "The day before" or "The next day"
 7. **Same zone** `.ui-tmd__same` – "Your time zone too", when the reader is in the zone it was written in
 
-## Looks
+## Appearance
 
-Standard underlines each time with an accent-coloured dotted line and tints it on hover. Clean uses a muted dotted
-line in the text's colour that darkens on hover. The tooltip is the shared floating surface in both.
+Each time has a muted dotted underline in the text's colour that darkens on hover. The tooltip is the shared floating
+surface.
 
 ## Keyboard
 

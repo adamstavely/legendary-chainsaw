@@ -9,7 +9,7 @@
 Streaming JSON as a typed tree, checked against its schema as it arrives – missing and invalid fields flagged, copy as JSON or code
 
 - **Element:** `<tc-structured-output>`
-- **Size:** 14.5 KB gzip · 45.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.9 KB gzip · 42.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -58,13 +58,12 @@ valid JSON” – and copies the value as JSON or as a TypeScript literal.
 4. **Field** `.ui-so__row` – one key and its value, coloured by type and indented by depth
 5. **Issue** `.ui-so__issue` – why a field breaks the schema, under its row
 
-## Looks
+## Appearance
 
-Standard sets the head on the gray tray and the tree on a white card below it. Clean is one white card with a
-hairline under the head, thinner icons and thinner tree guides. Both use the same syntax colours (`--tc-syntax-*`),
-so they match `code-block` in both themes. In both, objects and lists show their size in place of brackets
-(“{ 3 fields }”, “[ 2 items ]”), a folded one that hides problems says “2 issues inside”, and where there is room
-each row ends with its type – string, integer, object.
+One white card with a hairline under the head, thin icons and thin tree guides. It uses the same syntax colours
+(`--tc-syntax-*`) as `code-block`, so they match in both themes. Objects and lists show their size in place of
+brackets (“{ 3 fields }”, “[ 2 items ]”), a folded one that hides problems says “2 issues inside”, and where there is
+room each row ends with its type – string, integer, object.
 
 ## Usage
 
@@ -204,7 +203,6 @@ export class StructuredOutputExample {
 | `issues` | – | `StructuredOutputIssue[]` | – | Everything the schema check found so far, in document order |
 | `syntaxError` | – | `StructuredOutputSyntaxError \| null` | – | Where the text stopped being JSON, if it did |
 | `complete` | – | `boolean` | – | The value has arrived in full: its outermost bracket closed |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -219,20 +217,20 @@ export class StructuredOutputExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-structured-output-key` | `var(--tc-syntax-property)` | both |
-| `--tc-structured-output-string` | `var(--tc-syntax-string)` | both |
-| `--tc-structured-output-number` | `var(--tc-syntax-number)` | both |
-| `--tc-structured-output-literal` | `var(--tc-syntax-keyword)` | both |
-| `--tc-structured-output-punctuation` | `var(--tc-syntax-punctuation)` | both |
-| `--tc-structured-output-text` | `var(--tc-syntax-text)` | both |
-| `--tc-structured-output-indent` | `var(--tc-space-4)` | both |
-| `--tc-structured-output-guide` | `var(--tc-border-default)` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-structured-output-key` | `var(--tc-syntax-property)` |
+| `--tc-structured-output-string` | `var(--tc-syntax-string)` |
+| `--tc-structured-output-number` | `var(--tc-syntax-number)` |
+| `--tc-structured-output-literal` | `var(--tc-syntax-keyword)` |
+| `--tc-structured-output-punctuation` | `var(--tc-syntax-punctuation)` |
+| `--tc-structured-output-text` | `var(--tc-syntax-text)` |
+| `--tc-structured-output-indent` | `var(--tc-space-4)` |
+| `--tc-structured-output-guide` | `var(--tc-border-default)` |
 
-#### Design tokens it reads (75)
+#### Design tokens it reads (71)
 
-`--tc-accent`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-border-default`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-shimmer`, `--tc-duration-slow`, `--tc-ease-in-out`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-2xs`, `--tc-radius-lg`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-5`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-syntax-keyword`, `--tc-syntax-number`, `--tc-syntax-property`, `--tc-syntax-punctuation`, `--tc-syntax-string`, `--tc-syntax-text`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-title-color`, `--tc-title-font-size`, `--tc-title-font-weight`, `--tc-title-line-height`, `--tc-title-tracking`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-border-default`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-shimmer`, `--tc-duration-slow`, `--tc-ease-in-out`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-2xs`, `--tc-radius-lg`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-5`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-syntax-keyword`, `--tc-syntax-number`, `--tc-syntax-property`, `--tc-syntax-punctuation`, `--tc-syntax-string`, `--tc-syntax-text`, `--tc-text-muted`, `--tc-text-primary`, `--tc-title-color`, `--tc-title-font-size`, `--tc-title-font-weight`, `--tc-title-line-height`, `--tc-title-tracking`
 
 #### Functions
 
@@ -447,7 +445,7 @@ TypeScript” after a copy. The copy buttons are named “Copy as JSON” and �
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -473,7 +471,7 @@ TypeScript” after a copy. The copy buttons are named “Copy as JSON” and �
 | inert | 102 | 112 | 15.5 | 15.5 | internal/controllers | Closed and leaving parts are out of the tab order and hidden from screen readers. |
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit | Focus rings for keyboard users. |
 | inset | 87 | 66 | 14.1 | 14.1 | itself | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | Async Clipboard (writeText) | 66 (Edge 79) | 63 | 13.1 | 13.4 | internal/util | Copy buttons. |
 | IntersectionObserver | 51 (Edge 15) | 55 | 12.1 | 12.2 | internal/controllers | – |
 

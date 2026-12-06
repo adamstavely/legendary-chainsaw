@@ -21,7 +21,7 @@ import { formatDate, initials } from "./internal/util";
  *   · `compact` shows just the mark and #number – for a table, or a sentence that has named the repository already
  *   · touch: a tap opens the card (the link then follows on the second tap), a tap outside closes it
  *   · times are relative to `now`, or the element's own clock when the card opens
- * One look: the link takes the text's size and flows with it; the card is the shared popover surface.
+ * The link takes the text's size and flows with it; the card is the shared popover surface.
  */
 
 export type PrLinkState = "open" | "draft" | "merged" | "closed";

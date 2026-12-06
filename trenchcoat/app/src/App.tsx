@@ -1,18 +1,15 @@
 import { Component, createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { LookProvider } from "../../src/elements/react";
 import { DocsPage } from "./docs/DocsPage";
 import { FOUNDATIONS, Foundations } from "./docs/Foundations";
 import { GUIDANCE } from "./docs/guidance";
-import { CATEGORIES, ENTRIES, LIBRARY_INFO, type Entry, type LibraryInfo, type Variant } from "./registry";
+import { CATEGORIES, ENTRIES, LIBRARY_INFO, type Entry, type LibraryInfo } from "./registry";
 import { DOCUMENTED } from "./catalog";
-import { HAS_CLEAN_THUMBS, categorySlug, initials, thumbFor } from "./thumbs";
+import { categorySlug, initials, thumbFor } from "./thumbs";
 
-type Mode = Variant | "both";
 type Theme = "light" | "dark" | "system";
 
 const THEMES: Theme[] = ["light", "dark", "system"];
 const THEME_KEY = "trenchcoat-gallery-theme";
-const LOOK_KEY = "trenchcoat-gallery-look";
 /** The stages' theme – set as data-tc-theme, the mechanism tokens.css documents (chrome stays light) */
 const ThemeContext = createContext<Theme>("light");
 
@@ -35,29 +32,6 @@ function useStoredTheme() {
   return [theme, setTheme] as const;
 }
 
-/** The Standard / Clean / Both switch: ?look=clean in the URL wins on load, then the viewer's last choice */
-function useStoredMode() {
-  const modes: Mode[] = ["standard", "clean", "both"];
-  const [mode, setMode] = useState<Mode>(() => {
-    const fromUrl = new URLSearchParams(location.search).get("look") as Mode | null;
-    if (fromUrl && modes.includes(fromUrl)) return fromUrl;
-    try {
-      const saved = localStorage.getItem(LOOK_KEY) as Mode | null;
-      return saved && modes.includes(saved) ? saved : "clean";
-    } catch {
-      return "clean";
-    }
-  });
-  useEffect(() => {
-    try {
-      localStorage.setItem(LOOK_KEY, mode);
-    } catch {
-      // storage unavailable – the choice just isn't remembered
-    }
-  }, [mode]);
-  return [mode, setMode] as const;
-}
-
 function useHash() {
   const [hash, setHash] = useState(() => decodeURIComponent(location.hash.slice(2)));
   useEffect(() => {
@@ -68,8 +42,6 @@ function useHash() {
   return hash;
 }
 
-// Source files, not stages: a component's Clean stage is the same file with look="clean"
-const fileCount = (list: Entry[]) => list.reduce((n, e) => n + new Set(Object.values(e.files).map((f) => f.split(" ")[0])).size, 0);
 const entriesOf = (library: string) => ENTRIES.filter((e) => e.library === library);
 
 /** A component category page's route; other libraries have one section, the library page itself */
@@ -87,7 +59,6 @@ function grouped(list: Entry[]) {
 
 export function App() {
   const [query, setQuery] = useState("");
-  const [mode, setMode] = useStoredMode();
   const [theme, setTheme] = useStoredTheme();
   const route = useHash();
   // Opening a result (or any page) leaves search, or the results would keep covering the page
@@ -109,16 +80,6 @@ export function App() {
     return ENTRIES.filter((e) => `${e.name} ${e.slug} ${e.library} ${e.description} ${GUIDANCE[e.slug]?.text ?? ""}`.toLowerCase().includes(q));
   }, [query]);
 
-  // Standard/Clean exists for components and for the blocks built on the elements (they follow the stage's look
-  // provider), so the switch shows where those are on screen
-  const twoLooks = (e: Entry | undefined) => Boolean(e && e.load.standard && e.load.clean);
-  // The overview pages show thumbnails, which follow the switch only when Clean ones were captured
-  const showVariant =
-    (HAS_CLEAN_THUMBS &&
-      (Boolean(results) || library?.key === "components" || Boolean(category) || (library?.key === "blocks" && entriesOf("blocks").some(twoLooks)))) ||
-    focused?.library === "components" ||
-    (focused?.library === "blocks" && twoLooks(focused));
-
   return (
     <div className="shell">
       <header className="topbar">
@@ -129,19 +90,10 @@ export function App() {
           Trenchcoat
         </a>
         <span className="count">
-          {ENTRIES.length} items · {fileCount(ENTRIES)} files
+          {ENTRIES.length} items
         </span>
         <div className="spacer" />
         <input className="search" type="search" placeholder="Search everything…" value={query} onChange={(e) => setQuery(e.target.value)} />
-        {showVariant && (
-          <div className="seg" role="radiogroup" aria-label="Look">
-            {(["standard", "clean", "both"] as Mode[]).map((m) => (
-              <button key={m} role="radio" aria-checked={mode === m} className={mode === m ? "on" : ""} onClick={() => setMode(m)}>
-                {m === "both" ? "Both" : m[0].toUpperCase() + m.slice(1)}
-              </button>
-            ))}
-          </div>
-        )}
         <div className="seg" role="radiogroup" aria-label="Theme of the previews">
           {THEMES.map((t) => (
             <button key={t} role="radio" aria-checked={theme === t} className={theme === t ? "on" : ""} onClick={() => setTheme(t)}>
@@ -195,15 +147,15 @@ export function App() {
       <main className="main">
         <ThemeContext.Provider value={theme}>
         {results ? (
-          <Results list={results} query={query} mode={mode} onOpen={() => setQuery("")} />
+          <Results list={results} query={query} onOpen={() => setQuery("")} />
         ) : foundation ? (
           <Foundations key={foundation} page={foundation} />
         ) : focused ? (
-          <FocusView entry={focused} mode={mode} section={section} />
+          <FocusView entry={focused} section={section} />
         ) : category ? (
-          <CategoryPage category={category} mode={mode} />
+          <CategoryPage category={category} />
         ) : library ? (
-          <LibraryPage lib={library} mode={mode} />
+          <LibraryPage lib={library} />
         ) : (
           <Home />
         )}
@@ -214,7 +166,7 @@ export function App() {
 }
 
 /** Tiles grouped by category, each heading linking to its category page */
-function Sections({ list, mode }: { list: Entry[]; mode: Mode }) {
+function Sections({ list }: { list: Entry[] }) {
   const groups = grouped(list);
   return (
     <>
@@ -225,19 +177,19 @@ function Sections({ list, mode }: { list: Entry[]; mode: Mode }) {
               <a href={categoryHref(items[0].library, cat)}>{cat}</a> <span className="muted">{items.length}</span>
             </h2>
           )}
-          <TileGrid list={items} mode={mode} level={groups.length > 1 ? 3 : 2} />
+          <TileGrid list={items} level={groups.length > 1 ? 3 : 2} />
         </section>
       ))}
     </>
   );
 }
 
-function TileGrid({ list, mode, level }: { list: Entry[]; mode: Mode; level: 2 | 3 }) {
+function TileGrid({ list, level }: { list: Entry[]; level: 2 | 3 }) {
   return (
     <ul className="tiles" role="list">
       {list.map((e) => (
         <li key={e.id}>
-          <Tile entry={e} mode={mode} level={level} />
+          <Tile entry={e} level={level} />
         </li>
       ))}
     </ul>
@@ -245,11 +197,10 @@ function TileGrid({ list, mode, level }: { list: Entry[]; mode: Mode; level: 2 |
 }
 
 /** The demo's thumbnail in the previews' theme (System follows the OS), or the item's initials when none exists */
-function Thumb({ entry, mode, className = "" }: { entry: Entry; mode: Mode; className?: string }) {
+function Thumb({ entry, className = "" }: { entry: Entry; className?: string }) {
   const theme = useContext(ThemeContext);
-  const look: Variant = HAS_CLEAN_THUMBS && mode === "clean" ? "clean" : "standard";
-  const light = thumbFor(entry, "light", look);
-  const dark = thumbFor(entry, "dark", look);
+  const light = thumbFor(entry, "light");
+  const dark = thumbFor(entry, "dark");
   const img = (src: string) => <img src={src} alt="" width={320} height={200} loading="lazy" decoding="async" />;
   return (
     <div className={`thumb ${className}`} data-theme={theme}>
@@ -270,11 +221,11 @@ function Thumb({ entry, mode, className = "" }: { entry: Entry; mode: Mode; clas
 }
 
 /** An overview tile: the name is the link (stretched over the tile), so the image needs no alt text of its own */
-function Tile({ entry, mode, level }: { entry: Entry; mode: Mode; level: 2 | 3 }) {
+function Tile({ entry, level }: { entry: Entry; level: 2 | 3 }) {
   const Heading = level === 2 ? "h2" : "h3";
   return (
     <article className="tile">
-      <Thumb entry={entry} mode={mode} />
+      <Thumb entry={entry} />
       <div className="tile-text">
         <Heading className="tile-name">
           <a href={`#/${entry.id}`}>{entry.name}</a>
@@ -286,7 +237,7 @@ function Tile({ entry, mode, level }: { entry: Entry; mode: Mode; level: 2 | 3 }
 }
 
 /** `onOpen` runs when a result is clicked – also the page already showing, where the route doesn't change */
-function Results({ list, query, mode, onOpen }: { list: Entry[]; query: string; mode: Mode; onOpen: () => void }) {
+function Results({ list, query, onOpen }: { list: Entry[]; query: string; onOpen: () => void }) {
   if (!list.length) return <p className="empty">Nothing matches “{query}”.</p>;
   return (
     <>
@@ -297,13 +248,13 @@ function Results({ list, query, mode, onOpen }: { list: Entry[]; query: string; 
         </p>
       </header>
       <div onClick={(e) => (e.target as Element).closest("a[href^='#/']") && onOpen()}>
-        <Sections list={list} mode={mode} />
+        <Sections list={list} />
       </div>
     </>
   );
 }
 
-function LibraryPage({ lib, mode }: { lib: LibraryInfo; mode: Mode }) {
+function LibraryPage({ lib }: { lib: LibraryInfo }) {
   const list = entriesOf(lib.key);
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -318,17 +269,16 @@ function LibraryPage({ lib, mode }: { lib: LibraryInfo; mode: Mode }) {
         <p className="tagline">{lib.tagline}</p>
         <p className="about">{lib.about}</p>
         <p className="muted">
-          {list.length} items · {fileCount(list)} files
-          {lib.key === "components" && HAS_CLEAN_THUMBS && " · switch Standard, Clean or Both in the top bar"}
+          {list.length} items
         </p>
       </header>
-      <Sections list={list} mode={mode} />
+      <Sections list={list} />
     </>
   );
 }
 
 /** One component category's tiles: #/library/components/<category> */
-function CategoryPage({ category, mode }: { category: string; mode: Mode }) {
+function CategoryPage({ category }: { category: string }) {
   const list = entriesOf("components").filter((e) => e.category === category);
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -341,10 +291,10 @@ function CategoryPage({ category, mode }: { category: string; mode: Mode }) {
         </a>
         <h1>{category}</h1>
         <p className="muted">
-          {list.length} components · {fileCount(list)} files
+          {list.length} components
         </p>
       </header>
-      <TileGrid list={list} mode={mode} level={2} />
+      <TileGrid list={list} level={2} />
     </>
   );
 }
@@ -362,9 +312,8 @@ const teaser = (library: string) => {
   return [...picked, ...list.filter((e) => !picked.includes(e))].slice(0, 3);
 };
 
-/** The landing page: what Trenchcoat is, the four libraries, and the two component styles */
+/** The landing page: what Trenchcoat is and the four libraries */
 function Home() {
-  const compare = ["button", "change-summary", "segmented-control"].map((slug) => ENTRIES.find((e) => e.id === slug)!);
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
@@ -403,13 +352,13 @@ function Home() {
               <a key={lib.key} className="libcard" href={`#/library/${lib.key}`}>
                 <div className="libthumbs" aria-hidden>
                   {teaser(lib.key).map((e) => (
-                    <Thumb key={e.id} entry={e} mode="standard" />
+                    <Thumb key={e.id} entry={e} />
                   ))}
                 </div>
                 <div className="libcardhead">
                   <h3>{lib.label}</h3>
                   <span className="muted">
-                    {list.length} items · {fileCount(list)} files
+                    {list.length} items
                   </span>
                 </div>
                 <p className="tagline">{lib.tagline}</p>
@@ -425,71 +374,6 @@ function Home() {
               </a>
             );
           })}
-        </div>
-      </section>
-
-      <section>
-        <h2 className="cathead">Standard and Clean</h2>
-        <p className="intro">
-          Every component comes in two styles, picked with its <code>look</code> prop: <code>"standard"</code> or <code>"clean"</code> (the default).
-          They are two design languages, not two weights of one theme: pick one per product. Props and behaviour are the same.
-          Blocks built on the elements follow the nearest look provider, so they come in both; other Blocks,
-          Illustrations and Motion come in a single style.
-        </p>
-        <table className="compare">
-          <thead>
-            <tr>
-              <th />
-              <th>Standard</th>
-              <th>Clean</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th>Feel</th>
-              <td>Tactile and branded – solid outlines, gradient fills on dark buttons, a subtle shine</td>
-              <td>Flat and quiet, in the style of Linear or Vercel – hairline shadows instead of borders</td>
-            </tr>
-            <tr>
-              <th>Surfaces</th>
-              <td>Cards often sit in a gray tray</td>
-              <td>One white card, 0.5px dividers</td>
-            </tr>
-            <tr>
-              <th>Colour</th>
-              <td>Solid greys and solid accents (e.g. bright red for destructive)</td>
-              <td>Translucent greys and soft tints (e.g. an 8% red fill)</td>
-            </tr>
-            <tr>
-              <th>Icons</th>
-              <td>1.5–1.6px strokes</td>
-              <td>1.1–1.25px strokes</td>
-            </tr>
-            <tr>
-              <th>API</th>
-              <td colSpan={2}>
-                Same props and behaviour. A few clean files go further: Decision Tree adds follow-up questions, Combobox and Filter Menu fold
-                extra chips into “+N”.
-              </td>
-            </tr>
-            <tr>
-              <th>Theming</th>
-              <td colSpan={2}>
-                Both read the shared <code>--tc-</code> design tokens: override one (e.g. <code>--tc-accent</code>) to theme every component,
-                or a component token (e.g. <code>--tc-button-radius</code>) for one. Each style carries its own values as fallbacks.
-              </td>
-            </tr>
-            <tr>
-              <th>Mixing</th>
-              <td colSpan={2}>Each style has its own CSS class prefix, so both can appear on one page without clashing.</td>
-            </tr>
-          </tbody>
-        </table>
-        <p className="intro">See the difference live:</p>
-        <div className="grid">
-          {compare.map((e) => (
-            <Card key={e.id} entry={e} mode="both" />
-          ))}
         </div>
       </section>
 
@@ -521,7 +405,7 @@ function Home() {
 }
 
 
-function FocusView({ entry, mode, section }: { entry: Entry; mode: Mode; section: string }) {
+function FocusView({ entry, section }: { entry: Entry; section: string }) {
   const i = ENTRIES.indexOf(entry);
   const prev = ENTRIES[(i - 1 + ENTRIES.length) % ENTRIES.length];
   const next = ENTRIES[(i + 1) % ENTRIES.length];
@@ -538,7 +422,7 @@ function FocusView({ entry, mode, section }: { entry: Entry; mode: Mode; section
           <a href={`#/${prev.id}`}>‹ {prev.name}</a>
           <a href={`#/${next.id}`}>{next.name} ›</a>
         </div>
-        <DocsPage entry={entry} section={section} example={<Card key={entry.id} entry={entry} mode={mode} large stagesOnly />} />
+        <DocsPage entry={entry} section={section} example={<Card key={entry.id} entry={entry} large stagesOnly />} />
       </div>
     );
   }
@@ -550,21 +434,16 @@ function FocusView({ entry, mode, section }: { entry: Entry; mode: Mode; section
         <a href={`#/${prev.id}`}>‹ {prev.name}</a>
         <a href={`#/${next.id}`}>{next.name} ›</a>
       </div>
-      <Card key={entry.id} entry={entry} mode={mode} large />
+      <Card key={entry.id} entry={entry} large />
     </div>
   );
 }
 
-function Card({ entry, mode, large = false, stagesOnly = false }: { entry: Entry; mode: Mode; large?: boolean; stagesOnly?: boolean }) {
+function Card({ entry, large = false, stagesOnly = false }: { entry: Entry; large?: boolean; stagesOnly?: boolean }) {
   const [run, setRun] = useState(0);
-  const variants = (mode === "both" ? (["standard", "clean"] as Variant[]) : [mode]).map((v) =>
-    entry.load[v] ? v : (Object.keys(entry.load)[0] as Variant),
-  );
-  const shown = [...new Set(variants)];
-  const both = shown.length > 1;
 
   return (
-    <article className={`card layout-${entry.layout} ${large ? "large" : ""} ${both ? "wide" : ""} ${stagesOnly ? "stages-only" : ""}`} id={entry.id}>
+    <article className={`card layout-${entry.layout} ${large ? "large" : ""} ${stagesOnly ? "stages-only" : ""}`} id={entry.id}>
       {stagesOnly ? (
         <div className="cardhead slim">
           <div className="spacer" />
@@ -592,23 +471,20 @@ function Card({ entry, mode, large = false, stagesOnly = false }: { entry: Entry
         </div>
       </div>
       )}
-      <div className={both ? "stages two" : "stages"}>
-        {shown.map((v) => (
-          <div key={v} className="stagewrap">
-            <div className="stagelabel">
-              <code>{entry.files[v]}</code>
-              {!entry.load[mode === "both" ? v : mode] && mode !== "both" && <span className="note">only variant</span>}
-            </div>
-            <LazyStage key={`${entry.id}-${v}-${run}`} entry={entry} variant={v} eager={large} />
+      <div className="stages">
+        <div className="stagewrap">
+          <div className="stagelabel">
+            <code>{entry.file}</code>
           </div>
-        ))}
+          <LazyStage key={`${entry.id}-${run}`} entry={entry} eager={large} />
+        </div>
       </div>
     </article>
   );
 }
 
 /** Mounts the live component only while it is near the viewport, so 65 animated components don't all run at once. */
-function LazyStage({ entry, variant, eager }: { entry: Entry; variant: Variant; eager: boolean }) {
+function LazyStage({ entry, eager }: { entry: Entry; eager: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(eager);
   const [mod, setMod] = useState<unknown>(null);
@@ -623,8 +499,8 @@ function LazyStage({ entry, variant, eager }: { entry: Entry; variant: Variant; 
 
   useEffect(() => {
     if (!near || mod) return;
-    entry.load[variant]!().then(setMod, (e) => setError(String(e)));
-  }, [near, mod, entry, variant]);
+    entry.load().then(setMod, (e) => setError(String(e)));
+  }, [near, mod, entry]);
 
   const Demo = entry.Demo;
   const theme = useContext(ThemeContext);
@@ -636,10 +512,7 @@ function LazyStage({ entry, variant, eager }: { entry: Entry; variant: Variant; 
         <div className="placeholder">No demo written for this component yet.</div>
       ) : near && mod ? (
         <Boundary>
-          {/* Lit elements take the stage's look from this provider; React components still load their look's twin */}
-          <LookProvider look={variant}>
-            <Demo ui={mod} />
-          </LookProvider>
+          <Demo ui={mod} />
         </Boundary>
       ) : (
         <div className="placeholder">Loading…</div>

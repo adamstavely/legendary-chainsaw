@@ -1,7 +1,7 @@
 /*
  * <tc-person-hovercard> in real browsers: the trigger (a link inside, or its own over text), opening on focus, hover
  * and tap, the card's contents and safe links, Escape, the actions, looking people up (resolve, the event, caching,
- * Retry), the time-zone helpers, the React wrapper and axe in both looks and both themes.
+ * Retry), the time-zone helpers, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";

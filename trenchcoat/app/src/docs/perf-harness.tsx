@@ -114,7 +114,7 @@ async function measure(slug: string, opts: { runs: number; windowed: boolean }) 
   if (!api) throw new Error(`no api for ${slug}`);
   tag = api.elements[0].tag;
   const entry = ENTRIES.find((e) => e.slug === slug && ["components", "illustrations", "motion"].includes(e.library));
-  const ui = entry?.load.standard ? await entry.load.standard() : null;
+  const ui = entry ? await entry.load() : null;
   await customElements.whenDefined(tag);
 
   // The page's own timers and frames (Vite's client), subtracted from the idle counts

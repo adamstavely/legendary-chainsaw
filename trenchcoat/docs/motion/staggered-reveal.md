@@ -9,7 +9,7 @@
 Children arrive one after another, once, the first time they're seen, with capped waits and nothing hidden without motion
 
 - **Element:** `<tc-staggered-reveal>`
-- **Size:** 4.7 KB gzip · 12.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 4.3 KB gzip · 10.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -45,9 +45,9 @@ Children arrive one after another, once, the first time they're seen. The waits 
 
 1. **Host** `[data-ui="srv"]` – each direct child arrives in turn
 
-## Looks
+## Appearance
 
-No look of its own. It follows `--tc-duration-slow` and `--tc-ease-move`. Lay out its children by styling the element as you would the list.
+It has no surface of its own. It follows `--tc-duration-slow` and `--tc-ease-move`. Lay out its children by styling the element as you would the list.
 
 ## Usage
 
@@ -190,7 +190,7 @@ It adds no role, and children are in the page throughout, so they're read in ord
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

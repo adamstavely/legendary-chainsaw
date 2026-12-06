@@ -34,7 +34,7 @@ export class InlineDiff {
   @Input() set decisions(v: TcInlineDiff["decisions"]) {
     this.#el.decisions = v;
   }
-  /** Small line above the card (Clean: at the top of the card), e.g. "Suggested by AI · Make it shorter" */
+  /** Small line above the card (at the top of the card), e.g. "Suggested by AI · Make it shorter" */
   @Input() set label(v: TcInlineDiff["label"]) {
     this.#el.label = v;
   }
@@ -42,7 +42,6 @@ export class InlineDiff {
   @Input() set fill(v: TcInlineDiff["fill"] | "" | "true" | "false") {
     this.#el.fill = typeof v === "string" ? v !== "false" : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcInlineDiff["look"]) {
     this.#el.look = v;
   }

@@ -33,11 +33,11 @@ and with reduced motion it's a static grid of every quote.
 6. **Person** `.ui-twl__who` – the avatar `.ui-twl__avatar` (photo or initials), the name `.ui-twl__name` with a
    verified mark `.ui-twl__verified`, and the role and company `.ui-twl__meta`
 
-## Looks
+## Appearance
 
-One look: white cards on the page's background. Set the wall's height with `--tc-testimonial-wall-height` (600 px).
-Component tokens on the element: `--tc-twl-gap`, `--tc-twl-fade` (the edges' fade), `--tc-twl-dim` (how far the other
-cards step back while one is hovered) and the stars' `--tc-twl-star` / `--tc-twl-star-off`.
+White cards on the page's background. Set the wall's height with `--tc-testimonial-wall-height` (600 px). Component
+tokens on the element: `--tc-twl-gap`, `--tc-twl-fade` (the edges' fade), `--tc-twl-dim` (how far the other cards step
+back while one is hovered) and the stars' `--tc-twl-star` / `--tc-twl-star-off`.
 
 ## Keyboard
 

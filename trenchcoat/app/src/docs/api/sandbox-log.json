@@ -78,14 +78,6 @@
      "readonly": false
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -133,46 +125,27 @@
    "cssProperties": [
     {
      "name": "--tc-sandbox-log-code-bg",
-     "value": "light-dark(#fafafa, #212123)",
-     "looks": [
-      "both",
-      "clean"
-     ]
+     "value": "light-dark(#fafafa, #212123)"
     },
     {
      "name": "--tc-sandbox-log-spin",
-     "value": "800ms",
-     "looks": [
-      "both"
-     ]
+     "value": "800ms"
     },
     {
      "name": "--tc-sandbox-log-cyan",
-     "value": "var(--tc-tone-teal-fg)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-tone-teal-fg)"
     },
     {
      "name": "--tc-sandbox-log-cyan-bg",
-     "value": "var(--tc-tone-teal-bg)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-tone-teal-bg)"
     },
     {
      "name": "--tc-sandbox-log-hit",
-     "value": "light-dark(rgba(245, 165, 36, 0.28), rgba(245, 165, 36, 0.3))",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(rgba(245, 165, 36, 0.28), rgba(245, 165, 36, 0.3))"
     },
     {
      "name": "--tc-sandbox-log-hit-current",
-     "value": "light-dark(rgba(245, 165, 36, 0.62), rgba(245, 165, 36, 0.62))",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(rgba(245, 165, 36, 0.62), rgba(245, 165, 36, 0.62))"
     }
    ],
    "tokens": [
@@ -234,9 +207,7 @@
     "--tc-status-success-fg",
     "--tc-status-warning-bg",
     "--tc-status-warning-fg",
-    "--tc-surface-on-tray",
     "--tc-surface-raised",
-    "--tc-surface-tray",
     "--tc-text-muted",
     "--tc-text-on-accent",
     "--tc-text-placeholder",
@@ -246,9 +217,7 @@
     "--tc-tone-teal-bg",
     "--tc-tone-teal-fg",
     "--tc-tone-violet-bg",
-    "--tc-tone-violet-fg",
-    "--tc-tray-inset",
-    "--tc-tray-radius"
+    "--tc-tone-violet-fg"
    ]
   }
  ],
@@ -644,7 +613,7 @@
   "windowed": true
  },
  "size": {
-  "min": 50833,
-  "gzip": 15716
+  "min": 46628,
+  "gzip": 15003
  }
 }

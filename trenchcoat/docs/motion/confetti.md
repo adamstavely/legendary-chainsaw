@@ -9,7 +9,7 @@
 A celebration for a finished milestone – paper that bursts out of what it wraps or rains from the top of the viewport, flutters and falls in the theme's chart colours on one canvas that's gone when it settles, with words for screen readers and a brief tint instead under reduced motion
 
 - **Element:** `<tc-confetti>`
-- **Size:** 6.7 KB gzip · 17.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 6.3 KB gzip · 16.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -48,9 +48,11 @@ A celebration for a finished milestone. Wrap what it celebrates, such as a Close
 2. **Canvas** `.ui-cft__canvas` – over the whole viewport while pieces fall, in the top layer where the Popover API exists; never takes the pointer
 3. **Status** `.ui-cft__status` – a visually hidden polite live region for `announce`
 
-## Looks
+## Appearance
 
-No look of its own. The pieces use `--tc-chart-1` to `--tc-chart-6` and `--tc-status-success-fg`, or the `colors` you pass (any CSS colour, `var(--token)` included). A page can set `--tc-confetti-tint`, `--tc-confetti-ring` and `--tc-confetti-radius` for the reduced-motion tint.
+The pieces use `--tc-chart-1` to `--tc-chart-6` and `--tc-status-success-fg`, or the `colors` you pass (any CSS
+colour, `var(--token)` included). A page can set `--tc-confetti-tint`, `--tc-confetti-ring` and `--tc-confetti-radius`
+for the reduced-motion tint.
 
 ## Usage
 
@@ -178,11 +180,11 @@ export class ConfettiExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-confetti-tint` | `var(--tc-status-success-bg)` | both |
-| `--tc-confetti-ring` | `var(--tc-status-success-fg)` | both |
-| `--tc-confetti-radius` | `var(--tc-control-radius-md)` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-confetti-tint` | `var(--tc-status-success-bg)` |
+| `--tc-confetti-ring` | `var(--tc-status-success-fg)` |
+| `--tc-confetti-radius` | `var(--tc-control-radius-md)` |
 
 #### Design tokens it reads (5)
 
@@ -254,7 +256,7 @@ The canvas is hidden from assistive technology. Set `announce` to say what happe
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

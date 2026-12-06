@@ -34,12 +34,10 @@ retry ones that failed, without hunting for them in the tree.
 5. **Cost and time** `.ui-agt__cost` – the branch's cost and how long the agent took
 6. **Fold** `.ui-agt__fold` – how many sub-agents an agent started; folds the branch to “+3”
 
-## Looks
+## Appearance
 
-Standard sets each card's name, status and task on white, inside a gray tray that carries the cost, the time and
-the fold button. Clean is one white card per agent with a hairline shadow, the cost and fold in its last row. Both
-draw the same connectors and lay the first level side by side when the tree is at least 560 px wide, indenting every
-level when it's narrower.
+One white card per agent with a hairline shadow, the cost and fold in its last row. The connectors join the cards, and
+the first level sits side by side when the tree is at least 560 px wide, with every level indented when it's narrower.
 
 ## Keyboard
 

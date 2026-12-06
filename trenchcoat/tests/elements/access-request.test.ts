@@ -1,7 +1,7 @@
 /*
  * <tc-access-request> in real browsers: the resource and its classification, the level and duration radio groups,
  * validation in words, sending, each status, cancelling and asking again, controlled use, the React wrapper and axe
- * in both looks and both themes.
+ * in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -29,7 +29,7 @@ const RESOURCE: AccessResource = {
 };
 const WHY = "Comparing soil moisture with the 2023 drought survey.";
 
-const make = (look: "standard" | "clean" = "standard") =>
+const make = (look: "clean" = "clean") =>
   fixture<TcAccessRequest>(html`<tc-access-request look=${look} .resource=${RESOURCE} .approvers=${["Dr Ines Okafor", "Tom Reyes"]} .now=${NOW}></tc-access-request>`);
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
 const type = (field: HTMLInputElement | HTMLTextAreaElement, text: string) => {
@@ -44,36 +44,34 @@ const send = async (el: Element) => {
 const checked = (el: Element, group: string) => [...el.querySelectorAll<HTMLElement>(`[data-${group}]`)].find((b) => b.getAttribute("aria-checked") === "true")?.dataset[group];
 
 describe("tc-access-request", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the resource, the level and duration groups, and the form`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("dar");
-      expect(el.dataset.look).toBe(look);
-      const group = el.querySelector('.ui-dar__card[role="group"]')!;
-      expect(document.getElementById(group.getAttribute("aria-labelledby")!)!.textContent).toBe("Request access");
-      expect(el.querySelector(".ui-dar__name")!.textContent).toBe("Field station sensor readings 2024");
-      expect(el.querySelector(".ui-dar__type")!.textContent).toBe("Dataset");
-      expect(el.querySelector(".ui-dar__class")!.textContent).toBe("Classification: Internal");
-      expect(el.querySelector(".ui-dar__class")!.getAttribute("data-tone")).toBe("info");
-      expect(el.querySelector(".ui-dar__who")!.textContent).toBe("Owner: Field Data team · Steward: Dr Ines Okafor");
-      expect(el.querySelector(".ui-dar__current")!.textContent).toBe("You have: No access");
-      const levels = el.querySelectorAll('.ui-dar__levels [role="radio"]');
-      expect([...levels].map((l) => l.querySelector(".ui-dar__level-label")!.textContent)).toEqual(["View", "Download", "Edit"]);
-      expect(checked(el, "level")).toBe("view");
-      expect(el.querySelectorAll('.ui-dar__levels [tabindex="0"]')).toHaveLength(1);
-      expect([...el.querySelectorAll(".ui-dar__chip")].map((c) => c.textContent)).toEqual(["7 days", "30 days", "90 days", "End date"]);
-      expect(checked(el, "duration")).toBe("30d");
-      expect(why(el).required).toBe(true);
-      expect(el.querySelector(".ui-dar__count")!.textContent).toBe("0 of at least 20 characters");
-      expect(el.querySelector(".ui-dar__fields")).toBeNull();
-      expect(el.querySelector('label[for$="-ref"]')!.textContent).toBe("Ticket or reference (optional)");
-      el.allowPermanent = true;
-      el.referenceLabel = "";
-      await settle();
-      expect(el.querySelector('[data-duration="permanent"]')!.textContent).toBe("Permanent");
-      expect(el.querySelector('label[for$="-ref"]')).toBeNull();
-    });
-  }
+  test(`the resource, the level and duration groups, and the form`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("dar");
+    expect(el.dataset.look).toBe("clean");
+    const group = el.querySelector('.ui-dar__card[role="group"]')!;
+    expect(document.getElementById(group.getAttribute("aria-labelledby")!)!.textContent).toBe("Request access");
+    expect(el.querySelector(".ui-dar__name")!.textContent).toBe("Field station sensor readings 2024");
+    expect(el.querySelector(".ui-dar__type")!.textContent).toBe("Dataset");
+    expect(el.querySelector(".ui-dar__class")!.textContent).toBe("Classification: Internal");
+    expect(el.querySelector(".ui-dar__class")!.getAttribute("data-tone")).toBe("info");
+    expect(el.querySelector(".ui-dar__who")!.textContent).toBe("Owner: Field Data team · Steward: Dr Ines Okafor");
+    expect(el.querySelector(".ui-dar__current")!.textContent).toBe("You have: No access");
+    const levels = el.querySelectorAll('.ui-dar__levels [role="radio"]');
+    expect([...levels].map((l) => l.querySelector(".ui-dar__level-label")!.textContent)).toEqual(["View", "Download", "Edit"]);
+    expect(checked(el, "level")).toBe("view");
+    expect(el.querySelectorAll('.ui-dar__levels [tabindex="0"]')).toHaveLength(1);
+    expect([...el.querySelectorAll(".ui-dar__chip")].map((c) => c.textContent)).toEqual(["7 days", "30 days", "90 days", "End date"]);
+    expect(checked(el, "duration")).toBe("30d");
+    expect(why(el).required).toBe(true);
+    expect(el.querySelector(".ui-dar__count")!.textContent).toBe("0 of at least 20 characters");
+    expect(el.querySelector(".ui-dar__fields")).toBeNull();
+    expect(el.querySelector('label[for$="-ref"]')!.textContent).toBe("Ticket or reference (optional)");
+    el.allowPermanent = true;
+    el.referenceLabel = "";
+    await settle();
+    expect(el.querySelector('[data-duration="permanent"]')!.textContent).toBe("Permanent");
+    expect(el.querySelector('label[for$="-ref"]')).toBeNull();
+  });
 
   test("validation: errors in words, tied to their fields; focus goes to the first; nothing is sent", async () => {
     const el = await fixture<TcAccessRequest>(html`<tc-access-request .resource=${RESOURCE} .fields=${["timestamp", "air_temp_c"]} .now=${NOW}></tc-access-request>`);

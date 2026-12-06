@@ -9,7 +9,7 @@
 A piece of content grows into its detail view, with focus moving along and Escape to close, so people keep their place
 
 - **Element:** `<tc-shared-element>`
-- **Size:** 5.1 KB gzip · 13.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 4.7 KB gzip · 12.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -48,9 +48,9 @@ A piece of content grows into its detail view, so people keep their place. The d
 2. **Detail** `[data-shared="detail"]` – what it grows into
 3. **Toggle** `[data-shared-toggle]` – opens or closes it
 
-## Looks
+## Appearance
 
-No look of its own. It follows `--tc-duration-slow` and `--tc-ease-move`. Style the two parts yourself.
+It has no surface of its own. It follows `--tc-duration-slow` and `--tc-ease-move`. Style the two parts yourself.
 
 ## Usage
 
@@ -333,7 +333,7 @@ The part that isn't showing is `hidden`, so it's skipped. Toggles get `aria-expa
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

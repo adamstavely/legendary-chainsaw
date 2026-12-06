@@ -2,11 +2,9 @@
  * changes, and IME composition doesn't move the selection (Phase 3) */
 import { fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import * as standard from "@components/segmented-control";
-import * as clean from "@components/segmented-control-clean";
+import * as clean from "@components/segmented-control";
 
 const styles = [
-  ["standard", standard],
   ["clean", clean],
 ] as const;
 

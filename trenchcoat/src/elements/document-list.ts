@@ -15,7 +15,7 @@ import { formatDate, pick } from "./internal/util";
  *   · the rows' buttons are one tab stop: ↑ / ↓ move between rows, ← / → between a row's buttons (Show number, View),
  *     Home / End to the first and last row
  *   · statuses carry a word and a mark as well as a tint, so colour is never the only cue
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-document-list .documents=${[{ id: "d1", type: "Passport", country: "France", number: "19FR4471K",
  *     status: "verified" }]}></tc-document-list>
@@ -222,24 +222,8 @@ export class TcDocumentList extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="dlst"] {
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="dlst"] {
+/* One quiet white card */
+[data-ui="dlst"] {
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -262,9 +246,8 @@ export class TcDocumentList extends TcElement {
 [data-ui="dlst"] ul { margin: 0; padding: 0; list-style: none; }
 [data-ui="dlst"] p { margin: 0; }
 [data-ui="dlst"] svg { display: block; flex: none; }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="dlst"] svg[stroke-width] { stroke-width: 1.6; }
+[data-ui="dlst"] svg[stroke-width] { stroke-width: 1.6; }
 .ui-dlst__sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-dlst__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 /* ----- The header's counts by status ----- */
 .ui-dlst__counts { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--tc-space-1); max-width: 60%; }
 .ui-dlst__count { display: inline-flex; align-items: center; gap: var(--tc-space-1); height: var(--tc-pill-h); padding: 0 var(--tc-pill-px); border-radius: var(--tc-pill-radius); font-size: var(--tc-pill-font-size); font-weight: var(--tc-pill-font-weight); line-height: var(--tc-line-height-tight); background: var(--tc-fill-default); color: var(--tc-text-secondary); white-space: nowrap; }
@@ -275,7 +258,6 @@ export class TcDocumentList extends TcElement {
 .ui-dlst__icon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--tc-radius-md); background: var(--tc-fill-subtle); color: var(--tc-icon-muted); }
 .ui-dlst__main { display: grid; gap: var(--tc-space-0-5); min-width: 0; }
 .ui-dlst__title { overflow: hidden; color: var(--tc-text-primary); line-height: var(--tc-line-height-snug); text-overflow: ellipsis; white-space: nowrap; }
-:where([data-look="standard"], [data-look="standard"] *).ui-dlst__type { font-weight: var(--tc-font-weight-medium); }
 .ui-dlst__country { color: var(--tc-text-secondary); }
 .ui-dlst__meta { display: flex; flex-wrap: wrap; gap: var(--tc-space-0-5) var(--tc-space-3); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); color: var(--tc-text-muted); }
 .ui-dlst__number, .ui-dlst__ref { font-family: var(--tc-font-mono); font-size: var(--tc-font-size-xs); color: var(--tc-text-secondary); }

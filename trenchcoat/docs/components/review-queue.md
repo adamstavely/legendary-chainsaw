@@ -9,7 +9,7 @@
 Grade real outputs one at a time from the keyboard – the input, output and reference, pass or fail and 1–5 grades per criterion, a note and a suggested verdict, P / F / 1–5 / Enter / J / K / S / U shortcuts with a list on ?, progress with skipped ones counted, and Undo
 
 - **Element:** `<tc-review-queue>`
-- **Size:** 12.8 KB gzip · 43.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.4 KB gzip · 41.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -61,12 +61,11 @@ when everything is done a summary offers to go back to the skipped ones.
 7. **Done** `.ui-rvq__done` – the summary when every item is graded or skipped
 8. **Keys dialog** `.ui-rvq__dialog` – every shortcut, in a table
 
-## Looks
+## Appearance
 
-Standard puts the heading and progress on a gray tray with the queue on a white card. Clean is one white card with
-hairline dividers and uppercase captions. A picked Pass is green and a picked Fail red, each with a mark and the word.
-Below 560 px wide, the blocks stack and each criterion's grades go under its name. Long inputs and outputs scroll
-within `--tc-rvq-text-h` (180 px).
+One white card with hairline dividers and uppercase captions. A picked Pass is green and a picked Fail red, each with
+a mark and the word. Below 560 px wide, the blocks stack and each criterion's grades go under its name. Long inputs
+and outputs scroll within `--tc-rvq-text-h` (180 px).
 
 ## Usage
 
@@ -187,7 +186,6 @@ export class ReviewQueueExample {
 | `noShortcuts` | `no-shortcuts` | `boolean` | `false` | Turns the single-key shortcuts off (buttons still work) |
 | `current` | – | `ReviewQueueItem \| undefined` | – | The item showing |
 | `counts` | – | `` | – | How many are graded and skipped |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -204,9 +202,9 @@ export class ReviewQueueExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-rvq-text-h` | `180px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-rvq-text-h` | `180px` |
 
 #### Design tokens it reads (77)
 
@@ -434,7 +432,7 @@ moves between items. The keys open in a modal `dialog` named "Keyboard shortcuts
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

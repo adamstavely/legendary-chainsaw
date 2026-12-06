@@ -5,7 +5,6 @@ import { repeat } from "lit/directives/repeat.js";
 import { styleMap } from "lit/directives/style-map.js";
 import { TcElement } from "./internal/base";
 import { FocusRescueController, OffScreenController, ToolbarController } from "./internal/controllers";
-import type { Look } from "./internal/look";
 import { copyText } from "./internal/util";
 
 /*
@@ -21,8 +20,7 @@ import { copyText } from "./internal/util";
  * Colours come from the --tc-syntax-* tokens, like code-block. A schema here is the common subset of JSON Schema:
  * type (one or a list, "integer" included), properties, required, additionalProperties: false, items, enum,
  * minimum / maximum (and the exclusive ones), minLength / maxLength, pattern, minItems / maxItems – no $ref, no
- * combinators. Standard sits on the gray tray with the head on the tray and the tree on a white card; Clean is one
- * white card with a hairline under the head.
+ * combinators. One white card with a hairline under the head.
  */
 
 /* ---------- Types ---------- */
@@ -468,16 +466,14 @@ const missingIcon = glyph(
   "ui-so__mark",
   svg`<path d="M6.9 2.1a6 6 0 0 1 2.2 0M11.4 3.1a6 6 0 0 1 1.5 1.5M13.9 6.9a6 6 0 0 1 0 2.2M12.9 11.4a6 6 0 0 1-1.5 1.5M9.1 13.9a6 6 0 0 1-2.2 0M4.6 12.9a6 6 0 0 1-1.5-1.5M2.1 9.1a6 6 0 0 1 0-2.2M3.1 4.6a6 6 0 0 1 1.5-1.5"></path>`,
 );
-const copyIcon = (look: Look) =>
+const copyIcon = () =>
   glyph(
     "ui-so__copy-icon",
-    look === "clean"
-      ? svg`<rect x="5.5" y="5.5" width="8.5" height="8.5" rx="2"></rect><path d="M10.5 3.75v-.25A1.5 1.5 0 0 0 9 2H3.5A1.5 1.5 0 0 0 2 3.5V9a1.5 1.5 0 0 0 1.5 1.5h.25"></path>`
-      : svg`<rect x="5.25" y="5.25" width="8" height="8" rx="2"></rect><path d="M10.75 5.25v-1a1.5 1.5 0 0 0-1.5-1.5h-4.5a2 2 0 0 0-2 2v4.5a1.5 1.5 0 0 0 1.5 1.5h1"></path>`,
+    svg`<rect x="5.5" y="5.5" width="8.5" height="8.5" rx="2"></rect><path d="M10.5 3.75v-.25A1.5 1.5 0 0 0 9 2H3.5A1.5 1.5 0 0 0 2 3.5V9a1.5 1.5 0 0 0 1.5 1.5h.25"></path>`,
   );
 const checkIcon = glyph("ui-so__copy-done", svg`<path d="M3.5 8.4 6.6 11.3 12.5 4.9"></path>`);
-const treeIcon = (look: Look) =>
-  html`<svg class="ui-so__head-icon" viewBox="0 0 16 16" aria-hidden="true" stroke-width=${look === "clean" ? 1.1 : 1.4}>${svg`<path d="M5.5 2.5C4 2.5 4 3.5 4 5s-.5 3-1.75 3C3.5 8 4 9.5 4 11s0 2.5 1.5 2.5M10.5 2.5C12 2.5 12 3.5 12 5s.5 3 1.75 3C12.5 8 12 9.5 12 11s0 2.5-1.5 2.5"></path>`}</svg>`;
+const treeIcon = () =>
+  html`<svg class="ui-so__head-icon" viewBox="0 0 16 16" aria-hidden="true" stroke-width=${1.1}>${svg`<path d="M5.5 2.5C4 2.5 4 3.5 4 5s-.5 3-1.75 3C3.5 8 4 9.5 4 11s0 2.5 1.5 2.5M10.5 2.5C12 2.5 12 3.5 12 5s.5 3 1.75 3C12.5 8 12 9.5 12 11s0 2.5-1.5 2.5"></path>`}</svg>`;
 
 /* ---------- Rows ---------- */
 
@@ -816,7 +812,6 @@ export class TcStructuredOutput extends TcElement {
   }
 
   protected override render() {
-    const look = this.resolvedLook;
     const sum = this.summary();
     const has = this.value !== undefined;
     const err = this.parsed.error;
@@ -829,9 +824,9 @@ export class TcStructuredOutput extends TcElement {
       ?disabled=${!has}
       ?data-copied=${this.copied === format}
       title=${`Copy as ${label}`}
-    ><span class="ui-so__tool-icons">${copyIcon(look)}${checkIcon}</span><span class="ui-so__sr">Copy as ${label}</span><span aria-hidden="true">${format === "json" ? "JSON" : "TS"}</span></button>`;
+    ><span class="ui-so__tool-icons">${copyIcon()}${checkIcon}</span><span class="ui-so__sr">Copy as ${label}</span><span aria-hidden="true">${format === "json" ? "JSON" : "TS"}</span></button>`;
     const head = html`<div class="ui-so__head">
-      <span class="ui-so__title">${this.hideIcon ? nothing : treeIcon(look)}<span class="ui-so__heading" id=${`${this.uid}-h`}>${this.heading}</span></span>
+      <span class="ui-so__title">${this.hideIcon ? nothing : treeIcon()}<span class="ui-so__heading" id=${`${this.uid}-h`}>${this.heading}</span></span>
       <span class="ui-so__status" data-tone=${sum.tone}>${this.streaming ? html`<span class="ui-so__dot" aria-hidden="true"></span>` : nothing}${sum.lead ? html`<span class="ui-so__lead">${sum.lead}</span>` : nothing}${sum.text}</span>
       <div class="ui-so__tools" role="toolbar" aria-label="Copy" @keydown=${this.tools.onKeyDown} @focusin=${this.tools.onFocusIn} @click=${(e: Event) => {
         const b = (e.target as Element).closest<HTMLButtonElement>(".ui-so__tool");
@@ -854,8 +849,8 @@ export class TcStructuredOutput extends TcElement {
       !err && root && !root.closed && !this.streaming ? html`<p class="ui-so__note" data-tone="warning">${alertIcon}<span>The output ended before the JSON was complete.</span></p>` : nothing,
     ];
     const status = html`<span class="ui-so__sr" role="status">${this.message}</span>`;
-    const card = html`<div class="ui-so__card">${look === "clean" ? head : nothing}${empty}${tree}${notes}</div>`;
-    return look === "clean" ? html`${card}${status}` : html`${head}${card}${status}`;
+    const card = html`<div class="ui-so__card">${head}${empty}${tree}${notes}</div>`;
+    return html`${card}${status}`;
   }
 
   static override css = /* css */ `
@@ -878,16 +873,7 @@ export class TcStructuredOutput extends TcElement {
   -webkit-font-smoothing: antialiased;
 }
 [data-ui="so"] *, [data-ui="so"] *::before, [data-ui="so"] *::after { box-sizing: border-box; }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="so"] {
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  color: var(--tc-text-secondary);
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="so"] {
+[data-ui="so"] {
   color: var(--tc-text-primary);
   font-family: var(--tc-font-sans);
   font-size: var(--tc-font-size-md);
@@ -902,14 +888,13 @@ export class TcStructuredOutput extends TcElement {
   background: var(--tc-surface-on-tray);
   box-shadow: var(--tc-card-shadow);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-so__card { border-radius: var(--tc-radius-lg); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); }
+.ui-so__card { border-radius: var(--tc-radius-lg); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); }
 /* Head: the heading, the status, the copy toolbar */
 .ui-so__head { display: flex; align-items: center; gap: var(--tc-space-2); min-width: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-so__head { min-height: 40px; padding: var(--tc-space-1) var(--tc-space-1) var(--tc-space-1-5) var(--tc-space-2-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-so__head { min-height: 44px; padding: var(--tc-space-1-5) var(--tc-space-2) var(--tc-space-1-5) var(--tc-space-3-5); border-bottom: 0.5px solid var(--tc-border-default); }
+.ui-so__head { min-height: 44px; padding: var(--tc-space-1-5) var(--tc-space-2) var(--tc-space-1-5) var(--tc-space-3-5); border-bottom: 0.5px solid var(--tc-border-default); }
 .ui-so__title { display: flex; flex: 1; align-items: center; gap: var(--tc-space-2); min-width: 0; }
 .ui-so__head-icon { flex: none; width: 14px; height: 14px; fill: none; stroke: var(--tc-icon-muted); stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *).ui-so__head-icon { width: 16px; height: 16px; }
+.ui-so__head-icon { width: 16px; height: 16px; }
 .ui-so__heading { min-width: 0; overflow: hidden; color: var(--tc-title-color); font-size: var(--tc-title-font-size); font-weight: var(--tc-title-font-weight); line-height: var(--tc-title-line-height); letter-spacing: var(--tc-title-tracking); white-space: nowrap; text-overflow: ellipsis; }
 .ui-so__status {
   display: inline-flex;
@@ -957,10 +942,10 @@ export class TcStructuredOutput extends TcElement {
 .ui-so__tool:focus-visible, .ui-so__row:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-so__row:focus-visible { outline-offset: calc(var(--tc-focus-ring-width) * -1); }
 .ui-so__tool-icons { position: relative; display: inline-grid; place-items: center; width: 14px; height: 14px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-so__tool-icons { width: 16px; height: 16px; }
+.ui-so__tool-icons { width: 16px; height: 16px; }
 .ui-so__tool-icons svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; transition: opacity var(--tc-duration-base) var(--tc-ease-standard), transform var(--tc-duration-slow) var(--tc-ease-move); }
-:where([data-look="clean"], [data-look="clean"] *).ui-so__tool-icons svg { stroke-width: 1.1; }
-:where([data-look="clean"], [data-look="clean"] *).ui-so__tool .ui-so__copy-icon { color: var(--tc-icon-muted); }
+.ui-so__tool-icons svg { stroke-width: 1.1; }
+.ui-so__tool .ui-so__copy-icon { color: var(--tc-icon-muted); }
 .ui-so__copy-done { opacity: 0; transform: scale(0.6); }
 .ui-so__tool[data-copied] { color: var(--tc-status-success-fg); }
 .ui-so__tool[data-copied] .ui-so__copy-icon { opacity: 0; transform: scale(0.6); }
@@ -985,10 +970,10 @@ export class TcStructuredOutput extends TcElement {
   margin: calc(var(--tc-space-0-5) * -1) 0;
   background: repeating-linear-gradient(90deg, transparent 0 7.5px, var(--tc-structured-output-guide) 7.5px 8.5px, transparent 8.5px var(--tc-structured-output-indent));
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-so__guides { background: repeating-linear-gradient(90deg, transparent 0 7.75px, var(--tc-structured-output-guide) 7.75px 8.25px, transparent 8.25px var(--tc-structured-output-indent)); }
+.ui-so__guides { background: repeating-linear-gradient(90deg, transparent 0 7.75px, var(--tc-structured-output-guide) 7.75px 8.25px, transparent 8.25px var(--tc-structured-output-indent)); }
 .ui-so__chev { display: inline-grid; flex: none; place-items: center; width: var(--tc-structured-output-indent); height: calc(var(--tc-font-size-sm) * 1.5); color: var(--tc-icon-muted); }
 .ui-so__chev-icon { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--tc-duration-fast) var(--tc-ease-move); }
-:where([data-look="clean"], [data-look="clean"] *).ui-so__chev-icon { stroke-width: 1.2; }
+.ui-so__chev-icon { stroke-width: 1.2; }
 .ui-so__chev[data-open] .ui-so__chev-icon { transform: rotate(90deg); }
 .ui-so__key { flex: none; max-width: 40%; overflow: hidden; color: var(--tc-structured-output-key); white-space: nowrap; text-overflow: ellipsis; }
 .ui-so__key--index { color: var(--tc-structured-output-punctuation); }
@@ -1003,7 +988,7 @@ export class TcStructuredOutput extends TcElement {
 .ui-so__type { flex: none; margin-left: auto; padding-left: var(--tc-space-3); color: var(--tc-text-muted); font-size: var(--tc-font-size-xs); white-space: nowrap; }
 .ui-so__inside { display: inline-flex; flex: none; align-items: center; gap: var(--tc-space-1); color: var(--tc-status-danger-fg); font-family: var(--tc-font-sans); font-size: var(--tc-font-size-xs); white-space: nowrap; }
 .ui-so__mark { flex: none; width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *).ui-so__mark { stroke-width: 1.3; }
+.ui-so__mark { stroke-width: 1.3; }
 /* A flagged field: a tinted row and the reason under it – never colour alone */
 .ui-so__row[data-state="invalid"], .ui-so__row[data-state="missing"] { background: color-mix(in srgb, var(--tc-status-danger-bg) 60%, transparent); box-shadow: inset 2px 0 0 var(--tc-status-danger-solid); }
 .ui-so__issue {

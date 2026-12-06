@@ -35,9 +35,9 @@ const CLUSTERS = [
   ...Array.from({ length: 3 }, () => ({ x: 90, y: 50, value: 6 })),
 ];
 
-const make = (o: { look?: "standard" | "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
+const make = (o: { look?: "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
   fixture<TcHexbinChart>(
-    html`<div style="width: 600px"><tc-hexbin-chart look=${o.look ?? "standard"} ?bare=${o.bare} ?still=${o.still} heading="Calibration readings" x-label="Temperature" y-label="Drift" .data=${o.data ?? CLUSTERS}></tc-hexbin-chart></div>`,
+    html`<div style="width: 600px"><tc-hexbin-chart look=${o.look ?? "clean"} ?bare=${o.bare} ?still=${o.still} heading="Calibration readings" x-label="Temperature" y-label="Drift" .data=${o.data ?? CLUSTERS}></tc-hexbin-chart></div>`,
   ).then((w) => w.querySelector("tc-hexbin-chart")!);
 const hexes = (el: Element) => [...el.querySelectorAll<SVGPathElement>(".ui-hxb__hex")];
 const events = (el: TcHexbinChart) => (el as unknown as { model: { events: ChartEvent[] } }).model.events;

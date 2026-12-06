@@ -9,7 +9,7 @@
 A docs page's Copy page button, for handing the page to a model – copies it as Markdown, with a menu to view the Markdown in a dialog, copy the link, open the page in a chat assistant with a prompt filled in, or download it as a .md file
 
 - **Element:** `<tc-copy-page-menu>`
-- **Size:** 9.2 KB gzip · 27.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.9 KB gzip · 26.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -56,11 +56,10 @@ announced. Each action fires a cancelable event first, so a page can do it its o
 5. **Dialog** `.ui-cpm__dialog` – View as Markdown: the page's title, the text, Copy and Close
 6. **Text** `.ui-cpm__text` – the Markdown, scrollable and focusable
 
-## Looks
+## Appearance
 
-One look in both Standard and Clean: a split button like the library's small secondary button, and a menu on the
-menu tokens. `--tc-cpm-menu-w` sets the menu's width (264px), and `--tc-cpm-dialog-w` and `--tc-cpm-dialog-h` the
-dialog's size.
+A split button like the library's small secondary button, and a menu on the menu tokens. `--tc-cpm-menu-w` sets the
+menu's width (264px), and `--tc-cpm-dialog-w` and `--tc-cpm-dialog-h` the dialog's size.
 
 ## Usage
 
@@ -182,7 +181,6 @@ export class CopyPageMenuExample {
 | `hideDownload` | `hide-download` | `boolean` | `false` | Hide Download .md |
 | `open` | `open` | `boolean` | `false` | The menu is open. Changed by the arrow button unless a tc-open-change listener calls preventDefault() |
 | `labels` | – | `Partial<CopyPageLabels>` | `{}` | The words, merged over defaultCopyPageLabels |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -204,12 +202,12 @@ export class CopyPageMenuExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-cpm-menu-w` | `264px` | both |
-| `--tc-cpm-dialog-w` | `720px` | both |
-| `--tc-cpm-dialog-h` | `70vh` | both |
-| `--tc-cpm-icon` | `15px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-cpm-menu-w` | `264px` |
+| `--tc-cpm-dialog-w` | `720px` |
+| `--tc-cpm-dialog-h` | `70vh` |
+| `--tc-cpm-icon` | `15px` |
 
 #### Design tokens it reads (53)
 
@@ -421,7 +419,7 @@ dialog is modal, named by its title, and its text is a focusable region you can 
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

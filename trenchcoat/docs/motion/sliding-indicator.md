@@ -9,7 +9,7 @@
 A highlight that slides to the selected tab, option or nav link – an underline or a pill that follows the page's own selected state, with an optional hover ghost
 
 - **Element:** `<tc-sliding-indicator>`
-- **Size:** 5.9 KB gzip · 16.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 5.5 KB gzip · 15.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -173,15 +173,15 @@ export class SlidingIndicatorExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-sind-thickness` | `2px` | both |
-| `--tc-sind-underline` | `var(--tc-accent)` | both |
-| `--tc-sind-pill-bg` | `var(--tc-seg-thumb-bg)` | both |
-| `--tc-sind-pill-shadow` | `var(--tc-seg-thumb-shadow)` | both |
-| `--tc-sind-pill-radius` | `var(--tc-control-radius-sm)` | both |
-| `--tc-sind-ghost-bg` | `var(--tc-fill-subtle)` | both |
-| `--tc-sind-duration` | `var(--tc-duration-base)` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-sind-thickness` | `2px` |
+| `--tc-sind-underline` | `var(--tc-accent)` |
+| `--tc-sind-pill-bg` | `var(--tc-seg-thumb-bg)` |
+| `--tc-sind-pill-shadow` | `var(--tc-seg-thumb-shadow)` |
+| `--tc-sind-pill-radius` | `var(--tc-control-radius-sm)` |
+| `--tc-sind-ghost-bg` | `var(--tc-fill-subtle)` |
+| `--tc-sind-duration` | `var(--tc-duration-base)` |
 
 #### Design tokens it reads (9)
 
@@ -259,7 +259,7 @@ Nothing is read: the highlight and the ghost are `aria-hidden`. What's selected 
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

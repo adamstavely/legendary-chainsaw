@@ -9,7 +9,7 @@
 A native modal with interactive content and restored focus
 
 - **Element:** `<tc-dialog>`
-- **Size:** 9.0 KB gzip · 31.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.6 KB gzip · 30.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -54,11 +54,10 @@ The content and the actions are the app's: the dialog's own control styles stay 
 4. **Close** `.tc-dialog-footer > button` – the built-in button that closes the dialog
 5. **Actions** `.tc-dialog-actions` – the app's buttons, after Close
 
-## Looks
+## Appearance
 
-Standard and Clean share the same white card on a dimmed page, with a hairline above the footer. The look reaches
-the controls inside: a hosted `tc-button` follows its own look, and the built-in Close button uses the look's
-secondary or primary recipe.
+A white card on a dimmed page, with a hairline above the footer. The design reaches the controls inside: a hosted
+`tc-button` keeps its own styling, and the built-in Close button uses the secondary or primary button recipe.
 
 `size` sets how wide the panel may grow: `sm` (480px), `md` (640px, the default), `lg` (880px) or `xl` (1120px),
 never past 90% of the window. `sm` and `md` fit their content up to that width; `lg` and `xl` always take it, for
@@ -204,7 +203,6 @@ export class DialogExample {
 | `actions` | – | `unknown` | `undefined` | The app's actions for the footer (a template or DOM node, e.g. tc-buttons); they sit after the Close button. |
 | `closeButton` | `close-button` | `DialogCloseButton` | `"auto"` | The built-in Close button: "auto" (primary alone, secondary beside actions), "primary", "secondary" or "hidden". Escape still closes when hidden. |
 | `closeLabel` | `close-label` | `string` | `"Close"` | The built-in button's text, e.g. "Cancel" beside a primary action. |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -403,7 +401,7 @@ through `aria-describedby` when there is one. Close is a button named by `close-
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

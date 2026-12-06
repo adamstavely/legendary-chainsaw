@@ -9,7 +9,7 @@
 Animated scene of a client task branching into subtasks, notes and assigned roles; follows the page theme (light or dark scene); `theme` pins one
 
 - **Element:** `<tc-project-flow>`
-- **Size:** 26.9 KB gzip · 96.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 26.6 KB gzip · 94.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -135,31 +135,31 @@ export class ProjectFlowExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-project-flow-bg` | `transparent` | both |
-| `--tc-project-flow-fade` | `light-dark(#ffffff, #141414)` | both |
-| `--tc-project-flow-dot` | `light-dark(#f2f2f2, #272727)` | both |
-| `--tc-project-flow-card` | `light-dark(#ffffff, #1a1a1a)` | both |
-| `--tc-project-flow-card-edge` | `light-dark(#efeeee, #202020)` | both |
-| `--tc-project-flow-card-border` | `2px` | both |
-| `--tc-project-flow-title` | `light-dark(#1b1b1b, #ffffff)` | both |
-| `--tc-project-flow-sub` | `light-dark(#737373, rgba(255, 255, 255, 0.6))` | both |
-| `--tc-project-flow-pill` | `light-dark(#fdf7e8, #352d19)` | both |
-| `--tc-project-flow-pill-edge` | `light-dark(#ffebb9, #352d19)` | both |
-| `--tc-project-flow-pill-text` | `light-dark(#8a6510, #eeb629)` | both |
-| `--tc-project-flow-pill-weight` | `500` | both |
-| `--tc-project-flow-tile` | `light-dark(#ffffff, #292929)` | both |
-| `--tc-project-flow-tile-end` | `light-dark(#f8f8f8, #292929)` | both |
-| `--tc-project-flow-avatar-purple` | `light-dark(#f0e8fd, #2e2653)` | both |
-| `--tc-project-flow-avatar-yellow` | `light-dark(#fdf7e8, #352d19)` | both |
-| `--tc-project-flow-avatar-pink` | `light-dark(#fde8e8, #59274b)` | both |
-| `--tc-project-flow-client-backdrop` | `light-dark(rgba(189, 189, 189, 0.2), rgba(218, 218, 218, 0.2))` | both |
-| `--tc-project-flow-client-glow` | `light-dark(rgba(190, 190, 190, 0.6), rgba(0, 0, 0, 0.6))` | both |
-| `--tc-project-flow-line` | `light-dark(#e8e8e8, rgba(255, 255, 255, 0.8))` | both |
-| `--tc-project-flow-title-size` | `37.618px` | both |
-| `--tc-project-flow-sub-size` | `26.333px` | both |
-| `--tc-project-flow-pill-size` | `20.674px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-project-flow-bg` | `transparent` |
+| `--tc-project-flow-fade` | `light-dark(#ffffff, #141414)` |
+| `--tc-project-flow-dot` | `light-dark(#f2f2f2, #272727)` |
+| `--tc-project-flow-card` | `light-dark(#ffffff, #1a1a1a)` |
+| `--tc-project-flow-card-edge` | `light-dark(#efeeee, #202020)` |
+| `--tc-project-flow-card-border` | `2px` |
+| `--tc-project-flow-title` | `light-dark(#1b1b1b, #ffffff)` |
+| `--tc-project-flow-sub` | `light-dark(#737373, rgba(255, 255, 255, 0.6))` |
+| `--tc-project-flow-pill` | `light-dark(#fdf7e8, #352d19)` |
+| `--tc-project-flow-pill-edge` | `light-dark(#ffebb9, #352d19)` |
+| `--tc-project-flow-pill-text` | `light-dark(#8a6510, #eeb629)` |
+| `--tc-project-flow-pill-weight` | `500` |
+| `--tc-project-flow-tile` | `light-dark(#ffffff, #292929)` |
+| `--tc-project-flow-tile-end` | `light-dark(#f8f8f8, #292929)` |
+| `--tc-project-flow-avatar-purple` | `light-dark(#f0e8fd, #2e2653)` |
+| `--tc-project-flow-avatar-yellow` | `light-dark(#fdf7e8, #352d19)` |
+| `--tc-project-flow-avatar-pink` | `light-dark(#fde8e8, #59274b)` |
+| `--tc-project-flow-client-backdrop` | `light-dark(rgba(189, 189, 189, 0.2), rgba(218, 218, 218, 0.2))` |
+| `--tc-project-flow-client-glow` | `light-dark(rgba(190, 190, 190, 0.6), rgba(0, 0, 0, 0.6))` |
+| `--tc-project-flow-line` | `light-dark(#e8e8e8, rgba(255, 255, 255, 0.8))` |
+| `--tc-project-flow-title-size` | `37.618px` |
+| `--tc-project-flow-sub-size` | `26.333px` |
+| `--tc-project-flow-pill-size` | `20.674px` |
 
 #### Design tokens it reads (6)
 
@@ -228,7 +228,7 @@ scene is off screen or the tab is hidden.
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -297,7 +297,7 @@ scene is off screen or the tab is hidden.
 | Typical update | **0.2 ms** | re-render with the same data |
 | First on the page | 15 ms | default properties; includes adding its CSS to the document |
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

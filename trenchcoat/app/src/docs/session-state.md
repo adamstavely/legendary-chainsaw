@@ -34,11 +34,10 @@ knows in a glance whether it's on track and what's still open.
 4. **Meter** `.ui-sst__meter` – a share such as context pressure, warning at 75% and danger at 90%
 5. **Chips** `.ui-sst__chips` – short statuses, each in a tone; a chip with `action` is a button
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it and the tiles as sunken wells. Clean is
-one white card with the header as its first row and the tiles outlined with a hairline. The pill, meters and chips are
-the same in both. The tiles sit four across, two by two in a narrower container, then in one column.
+One white card with the header as its first row and the tiles outlined with a hairline. The tiles sit four across, two
+by two in a narrower container, then in one column.
 
 ## Keyboard
 

@@ -118,7 +118,6 @@ export class ParetoChart {
   @Input() set overallTotal(v: TcParetoChart["overallTotal"]) {
     this.#el.overallTotal = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcParetoChart["look"]) {
     this.#el.look = v;
   }

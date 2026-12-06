@@ -21,9 +21,9 @@ const GRANTS = [
   { label: "Shortlisted", value: 64 },
   { label: "Funded", value: 48 },
 ];
-const make = (o: { look?: "standard" | "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
+const make = (o: { look?: "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
   fixture<TcFunnelChart>(
-    html`<div style="width: 560px"><tc-funnel-chart look=${o.look ?? "standard"} ?bare=${o.bare} ?still=${o.still} heading="Grant pipeline" .data=${o.data ?? GRANTS}></tc-funnel-chart></div>`,
+    html`<div style="width: 560px"><tc-funnel-chart look=${o.look ?? "clean"} ?bare=${o.bare} ?still=${o.still} heading="Grant pipeline" .data=${o.data ?? GRANTS}></tc-funnel-chart></div>`,
   ).then((w) => w.querySelector("tc-funnel-chart")!);
 const bars = (el: Element) => [...el.querySelectorAll<SVGPathElement>(".ui-fnl__bar")];
 const values = (el: Element) => [...el.querySelectorAll(".tc-chart__value")].map((t) => t.textContent);

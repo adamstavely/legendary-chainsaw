@@ -2,7 +2,7 @@
 
 ## Contents
 1. The element
-2. Looks and CSS
+2. CSS
 3. Interaction and accessibility
 4. Events and controlled state
 5. The React wrapper
@@ -21,7 +21,6 @@ import { cardHead } from "./internal/card-head";
 /*
  * <tc-example> – what it shows, in a sentence or two of plain words. Then the behaviour worth knowing: how it
  * scales, what's interactive, the keyboard model.
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
  *
  *   <tc-example .items=${[…]}></tc-example>
  */
@@ -58,15 +57,14 @@ declare global {
   plus a `locale` for `Intl` formatting.
 - **Export the types** the page needs: data shapes, event details, defaults.
 
-## 2. Looks and CSS
+## 2. CSS
 
 `static override css = /* css */ \`…\`` holds the element's styles, scoped by `[data-ui="exm"]` and BEM-ish classes
 `ui-exm__part`.
 
-- **Standard:** `:where([data-look="standard"], [data-look="standard"] *)[data-ui="exm"]` is a gray tray
-  (`--tc-tray-inset`, `--tc-tray-radius`, `--tc-surface-tray`) holding a white card (`--tc-card-radius`,
-  `--tc-surface-on-tray`, `--tc-card-shadow`).
-- **Clean:** one white card (`--tc-surface-raised`, `--tc-card-shadow`), with the header as its first row.
+- **One design:** one white card (`--tc-surface-raised`, `--tc-card-shadow`), with the header as its first row.
+  Selectors are just `[data-ui="exm"] …`; the host carries a fixed `data-look="clean"` marker, and there are no
+  per-look rules.
 - **Tokens only.** Use `var(--tc-…)` for every colour, space, radius, duration, easing, weight and line height. A
   value the tokens lack becomes a component token defined once on the host (`--tc-exm-gap: 3px`), not a literal at
   each use. `CONTRIBUTING.md` has the table of which token to use for which pattern.
@@ -164,7 +162,7 @@ Then these sections, in order:
 1. **Overview:** what it shows, in plain words.
 2. **When to use / When not to use:** the "not" items point at the component to use instead.
 3. **Anatomy:** numbered **Part** `.ui-exm__part` – what it is. Each selector must be a class the element renders.
-4. **Looks:** Standard versus Clean, and any component tokens a page can override.
+4. **Appearance:** light and dark, and any component tokens a page can override.
 5. **Keyboard:** a table.
 6. **Screen readers:** roles, names, announcements.
 7. **Content:** writing guidance for the data.
@@ -180,13 +178,13 @@ The per-framework sections (Vue, Angular, Svelte) are generated; don't write the
 and `cleanup` from `./helpers`.
 
 Cover:
-1. **Per look:** the host's `data-ui` and `data-look`, roles and names, and one tab stop.
+1. **Per host:** the host's `data-ui` and `data-look`, roles and names, and one tab stop.
 2. **What it computes:** levels, counts, totals, formatting, defaults, renamed labels.
 3. **Interaction:** click and keyboard, events with their detail, and `preventDefault()` keeping the state.
 4. **Edge cases:** empty data, data that disappears while selected, narrow width.
 5. **React:** an uncontrolled selection survives parent re-renders, and a controlled one stays until the parent
    changes it.
-6. **Accessibility:** axe in both looks and both themes, after `await finish(wrap)`.
+6. **Accessibility:** axe in both themes, after `await finish(wrap)`.
 
 Wait on conditions with `expect.poll`, never fixed timeouts; WebKit runners are slow. For ⌘/Ctrl shortcuts, send
 both modifiers.

@@ -9,7 +9,7 @@
 The sub-agents a session started, grouped Active and Done with counts – each with its own drawn mark, what it's doing now, and a clock that ticks while it runs or how long ago it finished; waiting and failed in words, choose one to open it
 
 - **Element:** `<tc-subagent-list>`
-- **Size:** 8.5 KB gzip · 24.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.0 KB gzip · 22.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -62,10 +62,10 @@ for the page to show that agent's transcript or output.
 8. **Time** `.ui-sba__time` – the clock, or how long ago it ended
 9. **Empty** `.ui-sba__empty` – "No subagents yet"
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row. `bare` drops both. Done agents' marks are quieter than active ones; the chosen row is tinted.
+One white card, with the header as its first row. `bare` drops the card. Done agents' marks are quieter than active
+ones; the chosen row is tinted.
 
 ## Usage
 
@@ -175,7 +175,6 @@ export class SubagentListExample {
 | `now` | `now` | `number \| undefined` | `undefined` | The time now, epoch ms; by default the element's own clock, which ticks |
 | `bare` | `bare` | `boolean` | `false` | Drop the tray and card, for a place that already has one |
 | `labels` | – | `Partial<SubagentListLabels>` | `{}` | The words it uses, merged over the defaults |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -184,9 +183,9 @@ export class SubagentListExample {
 | --- | --- | --- | --- |
 | `tc-selected-change` | – | Yes | A row was chosen ({ selected, agent }: SubagentSelectedChange); cancelable – prevented, `selected` stays as it was |
 
-#### Design tokens it reads (46)
+#### Design tokens it reads (42)
 
-`--tc-accent-solid`, `--tc-accent-text`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-md`, `--tc-control-radius-sm`, `--tc-duration-fast`, `--tc-duration-shimmer`, `--tc-ease-standard`, `--tc-fill-hover`, `--tc-fill-selected`, `--tc-focus-outline`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-strong`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-sba-fill`, `--tc-sba-line`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-status-danger-fg`, `--tc-status-warning-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tone-amber-fg`, `--tc-tone-amber-solid`, `--tc-tone-pink-fg`, `--tc-tone-pink-solid`, `--tc-tone-rose-fg`, `--tc-tone-rose-solid`, `--tc-tone-teal-fg`, `--tc-tone-teal-solid`, `--tc-tone-violet-fg`, `--tc-tone-violet-solid`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent-solid`, `--tc-accent-text`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-md`, `--tc-control-radius-sm`, `--tc-duration-fast`, `--tc-duration-shimmer`, `--tc-ease-standard`, `--tc-fill-hover`, `--tc-fill-selected`, `--tc-focus-outline`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-strong`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-sba-fill`, `--tc-sba-line`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-status-danger-fg`, `--tc-status-warning-fg`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tone-amber-fg`, `--tc-tone-amber-solid`, `--tc-tone-pink-fg`, `--tc-tone-pink-solid`, `--tc-tone-rose-fg`, `--tc-tone-rose-solid`, `--tc-tone-teal-fg`, `--tc-tone-teal-solid`, `--tc-tone-violet-fg`, `--tc-tone-violet-solid`
 
 #### Functions
 
@@ -377,7 +376,7 @@ start waiting ("Review forms current: Finished").
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

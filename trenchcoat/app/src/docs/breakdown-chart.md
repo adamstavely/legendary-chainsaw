@@ -33,13 +33,12 @@ question.
 5. **Table** `.ui-bc__table` – the same numbers, one row per bar and one column per segment
 6. **Legend** `.ui-bc__foot` – a chip per segment value to hide or show it, wrapping onto more rows when narrow, and Show all
 
-## Looks
+## Appearance
 
-Standard sets the pickers, chart and table on a white card in the gray tray, with the legend on the tray below.
-Clean has no tray: one white card with the title and total on top, quiet white pickers, hairline gridlines and the
-legend as the card's last row. Each look has its own segment palette, every colour at least 3:1 against the
-surface in both themes. In both looks the legend wraps onto more rows when the chips don't fit, so none is cut off on
-a phone. Both stop at 560 px wide; set `fill` to let the chart take its container's whole width on a dashboard.
+One white card with the title and total on top, quiet white pickers, hairline gridlines and the legend as the card's
+last row. The segment palette keeps every colour at least 3:1 against the surface in both themes. The legend wraps
+onto more rows when the chips don't fit, so none is cut off on a phone. The chart stops at 560 px wide; set `fill` to
+let it take its container's whole width on a dashboard.
 
 ## Keyboard
 

@@ -32,11 +32,10 @@ reads a real page. Hovering or focusing an element fires `tc-highlight`, so the 
 6. **Box model** `.ui-elin__box` – margin, border, padding and content, nested, with a number per side
 7. **Styles** `.ui-elin__styles` – property, value and where it comes from
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row.
-The box model's layers use the amber, warning, teal and info tints. A page can set `--tc-elin-indent`, the step per
-level of the tree.
+One white card with the header as its first row. The box model's layers use the amber, warning, teal and info tints. A
+page can set `--tc-elin-indent`, the step per level of the tree.
 
 ## Keyboard
 

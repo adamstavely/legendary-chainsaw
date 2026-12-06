@@ -1,5 +1,5 @@
 /*
- * <tc-run-estimate> in real browsers: the host and both looks, the sums (estimateRun), the words, the breakdown, the
+ * <tc-run-estimate> in real browsers: the host, the sums (estimateRun), the words, the breakdown, the
  * budget states, the sample and the cap (and their controlled use), Start, the React wrapper and axe.
  */
 import { html } from "lit";
@@ -15,7 +15,7 @@ import { cleanup, finish, fixture, settle } from "./helpers";
 
 afterEach(cleanup);
 
-const looks = ["standard", "clean"] as const;
+const looks = ["clean"] as const;
 const MODEL: RunEstimateModel = { name: "Analyst model", inputPrice: 3, outputPrice: 15 };
 const COLUMNS: RunEstimateColumn[] = [
   { id: "tier", name: "Risk tier" },
@@ -26,7 +26,7 @@ const text = (el: Element, sel: string) => plain(el.querySelector(sel)?.textCont
 const estimate = (opts: { look?: string; budget?: number; rows?: number; sample?: boolean; cap?: number | null } = {}) =>
   fixture<TcRunEstimate>(
     html`<tc-run-estimate
-      look=${opts.look ?? "standard"}
+      look=${opts.look ?? "clean"}
       rows=${opts.rows ?? 100}
       lookup-price="0.005"
       .columns=${COLUMNS}

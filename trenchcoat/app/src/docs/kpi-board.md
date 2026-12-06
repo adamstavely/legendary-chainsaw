@@ -35,11 +35,11 @@ its new value while the lines draw in again.
 5. **Focus card** `.ui-kb__focus` – one product's total, change, line and legend (`.ui-kb__legend`)
 6. **Buttons** `.ui-kb__setup` and `.ui-kb__action` – the focus card's optional buttons
 
-## Looks
+## Appearance
 
-One look in both Standard and Clean, as the block it came from: cards straight on the page. In Clean, numbers that
-would be written in the translucent chart blue use the accent text colour instead. `--tc-kpi-board-stagger` sets
-the delay between cards rising in, and `--tc-kpi-board-well` the chart fill.
+Cards sit straight on the page, as in the block it came from. Numbers that would be written in the translucent chart
+blue use the accent text colour instead. `--tc-kpi-board-stagger` sets the delay between cards rising in, and
+`--tc-kpi-board-well` the chart fill.
 
 ## Keyboard
 

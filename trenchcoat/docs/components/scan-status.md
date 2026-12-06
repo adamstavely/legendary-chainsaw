@@ -9,7 +9,7 @@
 Where a file stands in malware scanning – queued, scanning, clean, suspicious, quarantined or failed, inline or as a card, with Rescan and Request review
 
 - **Element:** `<tc-scan-status>`
-- **Size:** 15.1 KB gzip · 52.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.6 KB gzip · 50.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -49,10 +49,10 @@ word. Inline for a row in a list, or a card with what scanned it and when.
 3. **Picture** `.ui-scn__picture` – Malware Blocked, in the card when quarantined
 5. **Action** `.ui-scn__action` – Rescan when failed, Request review when quarantined
 
-## Looks
+## Appearance
 
-Inline has no surface of its own. As a card, Standard puts the header on the gray tray above a white card, and Clean is one
-white card. A page can set `--tc-scn-picture` and `--tc-scn-track`.
+Inline has no surface of its own. As a card, it is one white card. A page can set `--tc-scn-picture` and
+`--tc-scn-track`.
 
 ## Usage
 
@@ -157,7 +157,6 @@ export class ScanStatusExample {
 | `layout` | `layout` | `ScanLayout` | `"inline"` | "inline", for a row, or "card" |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale for dates |
 | `labels` | – | `Partial<ScanStatusLabels>` | `{}` | Rename any of the words |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -170,15 +169,15 @@ export class ScanStatusExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-scn-picture` | `220px` | both |
-| `--tc-scn-track` | `72px` | both |
-| `--tc-icon-size-md` | `16px` | not set – this fallback applies |
+| Custom property | Value |
+| --- | --- |
+| `--tc-scn-picture` | `220px` |
+| `--tc-scn-track` | `72px` |
+| `--tc-icon-size-md` | `16px` – not set; this fallback applies |
 
-#### Design tokens it reads (24)
+#### Design tokens it reads (20)
 
-`--tc-card-radius`, `--tc-card-shadow`, `--tc-duration-reveal`, `--tc-fill-hover`, `--tc-font-sans`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-line-height-normal`, `--tc-radius-full`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-4`, `--tc-status-danger-fg`, `--tc-status-success-fg`, `--tc-status-warning-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-card-radius`, `--tc-card-shadow`, `--tc-duration-reveal`, `--tc-fill-hover`, `--tc-font-sans`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-line-height-normal`, `--tc-radius-full`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-4`, `--tc-status-danger-fg`, `--tc-status-success-fg`, `--tc-status-warning-fg`, `--tc-surface-raised`, `--tc-text-primary`, `--tc-text-secondary`
 
 ## Frameworks
 
@@ -250,7 +249,7 @@ file, and progress is a `progressbar`.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

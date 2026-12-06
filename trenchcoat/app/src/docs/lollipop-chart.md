@@ -36,14 +36,13 @@ Ported from ztd-charts (MIT).
 5. **Axis** `.tc-chart__grid` – the grid lines and their values; the item names beside or under the stems
 6. **Tooltip** `.tc-chart__tip` – the item and its value
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row; `bare` drops both, for a chart inside another component. Inks come from the chart tokens through overridable
-component tokens on the element: `--tc-plot-accent` for the emphasised item, `--tc-plot-rest` and
-`--tc-plot-line-rest` for the quiet stems and dots, `--tc-plot-grid` for grid lines. `--tc-lpp-stem` sets the stem's
-width. Values are written in the text inks beside the dots, never on them. `still` (or the system's reduced-motion
-setting) draws everything at once.
+One white card with the header as its first row; `bare` drops it, for a chart inside another component. Inks come from
+the chart tokens through overridable component tokens on the element: `--tc-plot-accent` for the emphasised item,
+`--tc-plot-rest` and `--tc-plot-line-rest` for the quiet stems and dots, `--tc-plot-grid` for grid lines.
+`--tc-lpp-stem` sets the stem's width. Values are written in the text inks beside the dots, never on them. `still` (or
+the system's reduced-motion setting) draws everything at once.
 
 ## Keyboard
 

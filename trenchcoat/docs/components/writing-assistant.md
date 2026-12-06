@@ -9,7 +9,7 @@
 AI chat card with a soft gradient glow, suggestions, streaming replies and live voice dictation
 
 - **Element:** `<tc-writing-assistant>`
-- **Size:** 101.2 KB gzip · 431.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 89.5 KB gzip · 335.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -60,12 +60,10 @@ attachments, apps, project or approval).
 4. **Messages** `.ui-wa__messages` – the conversation; the newest reply streams in
 5. **Composer** `tc-chat-composer` – the message box, its voice input and Send
 
-## Looks
+## Appearance
 
-Standard puts the header on a gray tray above a white panel: a large greeting over a strong pink-violet-blue glow, the
-suggestions on their own tray, the composer's card at the bottom, and three dots while a reply is on its way. Clean is
-a quieter white card with a hairline under the header; the greeting is smaller, the glow fainter, and a shimmering
-“Writing…” replaces the dots. The suggestions and the composer follow the card's look.
+A quiet white card with a hairline under the header; a small greeting over a faint glow, the suggestions, the
+composer's card at the bottom, and a shimmering “Writing…” while a reply is on its way.
 
 ## Usage
 
@@ -186,7 +184,6 @@ export class WritingAssistantExample {
 | `speech` | `speech` | `"auto" \| "simulate"` | `"auto"` | "auto" uses real speech recognition when the browser has it and shows an error otherwise (or plays the sample take with `demo`); "simulate" always plays a sample take |
 | `demo` | `demo` | `boolean` | `false` | Demo mode: the sample writer answers without a warning, and dictation plays the sample take where the browser has no speech recognition |
 | `dictation` | `dictation` | `string` | `"Write a friendly reminder that the report is due on Friday"` | Sample sentence for simulated dictation |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -200,15 +197,14 @@ export class WritingAssistantExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-writing-assistant-bubble-bg` | `light-dark(rgba(255, 255, 255, 0.85), rgba(42, 42, 45, 0.85))` | standard |
-| `--tc-writing-assistant-glow` | `0.14` | standard, clean |
-| `--tc-writing-assistant-shimmer` | `light-dark(rgba(255, 255, 255, 0.82), #ffffff)` | clean |
+| Custom property | Value |
+| --- | --- |
+| `--tc-writing-assistant-shimmer` | `light-dark(rgba(255, 255, 255, 0.82), #ffffff)` |
+| `--tc-writing-assistant-glow` | `0.14` |
 
-#### Design tokens it reads (51)
+#### Design tokens it reads (37)
 
-`--tc-accent`, `--tc-border-default`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-duration-slowest`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-hover`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-3xl`, `--tc-font-size-lg-plus`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-icon-muted`, `--tc-line-height-display-sm`, `--tc-line-height-loose`, `--tc-line-height-normal`, `--tc-radius-lg`, `--tc-radius-sm`, `--tc-shadow-raised`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-4-5`, `--tc-status-danger-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tone-pink-solid`, `--tc-tone-violet-solid`, `--tc-tracking-tight`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent`, `--tc-border-default`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-duration-slowest`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-lg-plus`, `--tc-font-size-md`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-icon-muted`, `--tc-line-height-loose`, `--tc-line-height-normal`, `--tc-radius-lg`, `--tc-radius-sm`, `--tc-shadow-raised`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-status-danger-fg`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-strong`, `--tc-tone-pink-solid`, `--tc-tone-violet-solid`
 
 ## Frameworks
 
@@ -408,7 +404,7 @@ recognition. New chat moves focus to the field. A message sent while a reply is 
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -451,7 +447,6 @@ recognition. New chat moves focus to the field. A message sent while a reply is 
 | Feature | Chrome / Edge | Firefox | Safari | iOS | Used in | Without it |
 | --- | --- | --- | --- | --- | --- | --- |
 | scrollbar-width | 121 | 64 | 18.2 | 18.2 | itself, chat-composer, mention-picker, segmented-control | Scrollbars keep the browser's default width. |
-| backdrop-filter | 76 (Edge 79) | 103 | 18 | 18 | itself | What's behind a translucent surface isn't blurred; the surface keeps its fill. |
 | Popover API | 114 | 125 | 17 | 18.3 | mention-picker, internal/popover | Lists open fixed to the window instead of in the top layer, so a clipping ancestor or a modal can cover them. |
 | @property | 85 | 128 | 16.4 | 16.4 | segmented-control | The registered custom properties don't interpolate, so the transitions and spins they drive jump to their end state. |
 | adoptedStyleSheets | 73 (Edge 79) | 101 | 16.4 | 16.4 | internal/styles | Each element type's CSS goes into one &lt;style> element in &lt;head> instead – it looks and works the same. |
@@ -507,14 +502,14 @@ recognition. New chat moves focus to the field. A message sent while a reply is 
 
 1,000 items of suggestions: 93 ms. It renders every item, so a first render passes 50 ms (a long task) at about 540 items – page or filter longer lists.
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (clean), 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 
 - At rest with the demo's data: **nothing** on screen, **nothing** scrolled away, **nothing** under reduced motion (measured).
 - Animation frames: `requestAnimationFrame, cancelled` (chat-composer), `requestAnimationFrame, cancelled` (internal/controllers – RollingController), `requestAnimationFrame, cancelled` (mention-picker), `requestAnimationFrame` (model-picker), `requestAnimationFrame, cancelled` (segmented-control), `requestAnimationFrame, cancelled` (prompt-library), `requestAnimationFrame, cancelled` (internal/popover – PopoverController).
 - Timers: `setTimeout`, `setInterval, cleared` (chat-composer), `setTimeout` (chat-composer), `setTimeout` (context-tray), `setTimeout` (model-picker), `setTimeout` (segmented-control), `setTimeout` (prompt-library), `setTimeout` (internal/popover – PopoverController), `setTimeout` (prompt-starters).
-- 3 infinite CSS animations.
+- 2 infinite CSS animations.
 - Stops or pauses off screen and under reduced motion.
 - Observers: `ResizeObserver`, `ResizeObserver` (chat-composer), `MutationObserver` (internal/base – TcElement), `MutationObserver` (internal/controllers – AriaForwardController), `MutationObserver` (internal/controllers – FocusRescueController), `ResizeObserver` (mention-picker), `ResizeObserver` (segmented-control), `ResizeObserver` (prompt-library), `ResizeObserver` (internal/popover – PopoverController), `IntersectionObserver` (internal/controllers – OffScreenController).
 - Listens on the page: `document pointerdown` (chat-composer), `document pointerdown` (model-picker), `window resize` (model-picker).

@@ -102,14 +102,6 @@
      "readonly": false
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -144,24 +136,15 @@
    "cssProperties": [
     {
      "name": "--tc-stp-w",
-     "value": "420px",
-     "looks": [
-      "both"
-     ]
+     "value": "420px"
     },
     {
      "name": "--tc-stp-h",
-     "value": "360px",
-     "looks": [
-      "both"
-     ]
+     "value": "360px"
     },
     {
      "name": "--tc-stp-kind",
      "value": "var(--tc-icon-muted)",
-     "looks": [
-      "both"
-     ],
      "fallback": true
     }
    ],
@@ -209,9 +192,7 @@
     "--tc-space-4",
     "--tc-space-6",
     "--tc-status-success-solid",
-    "--tc-surface-on-tray",
     "--tc-surface-raised",
-    "--tc-surface-tray",
     "--tc-text-muted",
     "--tc-text-placeholder",
     "--tc-text-primary",
@@ -219,9 +200,7 @@
     "--tc-tone-amber-solid",
     "--tc-tone-pink-solid",
     "--tc-tone-teal-solid",
-    "--tc-tone-violet-solid",
-    "--tc-tray-inset",
-    "--tc-tray-radius"
+    "--tc-tone-violet-solid"
    ]
   }
  ],
@@ -539,7 +518,6 @@
     "progressive": false,
     "why": "Every rule is keyed on :where() so the page can override it.",
     "via": [
-     "itself",
      "internal/base",
      "workflow-canvas",
      "tokens.css"
@@ -665,7 +643,7 @@
   "windowed": false
  },
  "size": {
-  "min": 77253,
-  "gzip": 22533
+  "min": 74214,
+  "gzip": 22096
  }
 }

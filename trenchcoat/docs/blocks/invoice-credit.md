@@ -9,7 +9,7 @@
 An invoice and its credit note stacked like paper – switch between them, pick lines to credit, adjust amounts and issue (uses `button`, `segmented-control`)
 
 - **Element:** `<tc-invoice-credit>`
-- **Size:** 20.4 KB gzip · 82.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 19.1 KB gzip · 70.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -23,7 +23,7 @@ An invoice and its credit note stacked like paper – switch between them, pick 
 
 ## Example
 
-The live example is in the gallery at `#/blocks/invoice-credit`, in both looks; Replay restarts its animations.
+The live example is in the gallery at `#/blocks/invoice-credit`; Replay restarts its animations.
 
 ## Overview
 
@@ -57,10 +57,10 @@ settles, and a rejection keeps the note editable with the error.
 7. **Totals** `.ui-iv__totals` – subtotal, tax and the total or adjustment
 8. **Issue** `.ui-iv__issue` – the Issue / Edit button and any error
 
-## Looks
+## Appearance
 
-One look in both Standard and Clean, as the block it came from: a gray tray whose cards are the two sheets, with the
-lines to credit in a tray and card of their own. `--tc-iv-figure-size` sets the display amount.
+A gray tray whose cards are the two sheets, with the lines to credit in a tray and card of their own.
+`--tc-iv-figure-size` sets the display amount.
 
 ## Usage
 
@@ -187,7 +187,6 @@ export class InvoiceCreditExample {
 | `payHref` | `pay-href` | `string` | `""` | Where "Pay online" goes; unset, the link only fires tc-pay |
 | `view` | `view` | `InvoiceView` | `"invoice"` | The sheet in front |
 | `onIssue` | – | `InvoiceIssueHandler \| undefined` | `undefined` | Issues the credit note, with the credited amount per line (before tax). Return a promise to show Issuing… until it settles; a rejection keeps the note editable and shows its message so it can be issued again |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -202,16 +201,16 @@ export class InvoiceCreditExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-iv-figure-size` | `2.5rem` | both |
-| `--tc-iv-figure-size-narrow` | `1.875rem` | both |
-| `--tc-iv-space-44px` | `44px` | both |
-| `--tc-iv-space-36px` | `36px` | both |
-| `--tc-iv-space-9px` | `9px` | both |
-| `--tc-iv-space-7px` | `7px` | both |
-| `--tc-iv-space-22px` | `22px` | both |
-| `--tc-iv-track--0_035em` | `-0.035em` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-iv-figure-size` | `2.5rem` |
+| `--tc-iv-figure-size-narrow` | `1.875rem` |
+| `--tc-iv-space-44px` | `44px` |
+| `--tc-iv-space-36px` | `36px` |
+| `--tc-iv-space-9px` | `9px` |
+| `--tc-iv-space-7px` | `7px` |
+| `--tc-iv-space-22px` | `22px` |
+| `--tc-iv-track--0_035em` | `-0.035em` |
 
 #### Design tokens it reads (64)
 
@@ -412,7 +411,7 @@ for <line>". A status region, there from the start, announces "Issued"; an error
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -491,7 +490,7 @@ for <line>". A status region, there from the start, announces "Issued"; an error
 | Typical update | **0.8 ms** | re-render with the same data |
 | First on the page | 31 ms | default properties; includes adding its CSS to the document |
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

@@ -39,10 +39,10 @@ A Bubbles view shows the clusters as circles sized by count, for a glance at whe
 8. **Actions** `.ui-fcl__actions` – Open chats, Add to dataset, Mark as known
 9. **Bubble** `.ui-fcl__bubble` – in Bubbles view, a cluster as a circle sized by count
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray. Clean is one white card with the header as its
-first row. A page can resize the bars with `--tc-fcl-bar-h` and the largest bubble with `--tc-fcl-bubble`.
+One white card with the header as its first row. A page can resize the bars with `--tc-fcl-bar-h` and the largest
+bubble with `--tc-fcl-bubble`.
 
 ## Keyboard
 

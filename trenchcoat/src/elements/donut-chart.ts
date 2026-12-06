@@ -9,7 +9,7 @@ import type { Row } from "./internal/chart/types";
  * paints one and leaves the rest quiet). The legend sits beside the donut when there's room and under it when narrow;
  * the total counts up as the slices sweep round when the chart comes on screen.
  *   · one tab stop: arrows move slice to slice, each read with its value and share
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-donut-chart heading="Open findings" center-label="Findings" .data=${[{ label: "High", value: 4 }, …]}></tc-donut-chart>
  */

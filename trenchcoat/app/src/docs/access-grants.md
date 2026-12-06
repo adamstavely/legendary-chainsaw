@@ -43,9 +43,9 @@ narrow the list to grants that changed since someone agreed to them, or that exp
 9. **Buttons** `.ui-acg__actions` – Review, Renew and Revoke, as they apply
 10. **Panel** `.ui-acg__panel` – under a grant: confirm a revoke, or review a change
 
-## Looks
+## Appearance
 
-Standard puts the header on a gray tray above a white card. Clean is one white card with the header as its first row.
+One white card with the header as its first row.
 Two component tokens can be overridden:
 - `--tc-acg-logo` sets the size of the source's icon;
 - `--tc-acg-indicator` sets the thickness of the selected tab's underline.

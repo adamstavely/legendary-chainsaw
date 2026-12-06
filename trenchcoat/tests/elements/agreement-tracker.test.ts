@@ -1,5 +1,5 @@
 /*
- * <tc-agreement-tracker> in real browsers: the host and both looks and layouts, the stats (rate, run, neutral turns
+ * <tc-agreement-tracker> in real browsers: the host and both layouts, the stats (rate, run, neutral turns
  * neither extending nor breaking a run), the record and its window, the threshold turning it amber, the warning text,
  * "Show the other side" as an event, the polite announcement, labels, the empty state, the React wrapper and axe.
  */
@@ -16,12 +16,12 @@ import { cleanup, fixture, settle } from "./helpers";
 
 afterEach(cleanup);
 
-const looks = ["standard", "clean"] as const;
+const looks = ["clean"] as const;
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const plain = (s: string | null | undefined) => (s ?? "").replace(/ /g, " ").replace(/\s+/g, " ").trim();
 const T = (id: string, stance: AgreementTurn["stance"], label?: string): AgreementTurn => ({ id, stance, label });
 const MIXED = [T("a", "agreed", "Drop-off"), T("b", "pushed-back", "Cutting the form"), T("c", "neutral"), T("d", "agreed")];
-const tracker = (turns: AgreementTurn[] = MIXED, look = "standard", layout = "card") =>
+const tracker = (turns: AgreementTurn[] = MIXED, look = "clean", layout = "card") =>
   fixture<TcAgreementTracker>(html`<tc-agreement-tracker look=${look} layout=${layout} .turns=${turns}></tc-agreement-tracker>`);
 
 describe("agreementStats", () => {
@@ -60,8 +60,8 @@ describe("tc-agreement-tracker", () => {
       expect(el.querySelector(".ui-agr__record")!.getAttribute("aria-label")).toBe("Turns, oldest first");
       expect(el.hasAttribute("data-warned")).toBe(false);
       expect(el.querySelector(".ui-agr__warn")).toBeNull();
-      // Standard: header and card on the tray; Clean: the header inside the card
-      expect(!!el.querySelector(".ui-agr__card > .tc-head")).toBe(look === "clean");
+      // The header sits inside the card
+      expect(!!el.querySelector(".ui-agr__card > .tc-head")).toBe(true);
     });
   }
 
@@ -75,8 +75,9 @@ describe("tc-agreement-tracker", () => {
     expect(plain(el.querySelector('.ui-agr__pill[data-tone="warning"]')!.textContent)).toBe("2 in a row");
     expect(el.querySelector(".ui-agr__warn-text")!.textContent).toBe("The last 2 answers agreed with you. The strongest case against may show what agreement hides.");
     expect(el.querySelector(".ui-agr__stat[data-warned]")).not.toBeNull();
-    // The warning sits on the tray in Standard
-    expect(el.querySelector(":scope > .ui-agr__warn")).not.toBeNull();
+    // The warning is the card's last row
+    expect(el.querySelector(":scope > .ui-agr__warn")).toBeNull();
+    expect(el.querySelector(".ui-agr__card > .ui-agr__warn:last-child")).not.toBeNull();
     // A push-back clears it
     el.turns = [...el.turns, T("g", "pushed-back")];
     await settle();
@@ -145,7 +146,7 @@ describe("tc-agreement-tracker", () => {
   });
 
   test("inline: one strip, a group named by the heading, the button only when warned", async () => {
-    const el = await tracker(MIXED, "standard", "inline");
+    const el = await tracker(MIXED, "clean", "inline");
     expect(el.getAttribute("role")).toBe("group");
     expect(el.getAttribute("aria-label")).toBe("Agreement");
     expect(el.hasAttribute("aria-labelledby")).toBe(false);

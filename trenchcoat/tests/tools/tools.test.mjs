@@ -203,7 +203,7 @@ describe("trenchcoat chart", () => {
     assert.equal(run("chart", "validate", "missing.json").status, 1);
   });
 
-  test("render writes a standalone SVG for the look and theme asked", () => {
+  test("render writes a standalone SVG for the theme asked (an old --look is ignored)", () => {
     write("pie.json", JSON.stringify({ type: "pie", title: "Funding", data: [{ label: "Federal", value: 48 }, { label: "Industry", value: 14 }] }));
     const out = run("chart", "render", "pie.json", "--out", "pie.svg", "--width", "400", "--theme", "dark", "--look", "clean");
     assert.equal(out.status, 0, out.stderr);

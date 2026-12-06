@@ -1,7 +1,7 @@
 /*
- * <tc-ai-workspace> in real browsers: structure in both looks, sending and the typed answer, a failed answer with Try
+ * <tc-ai-workspace> in real browsers: structure, sending and the typed answer, a failed answer with Try
  * again, menus and their keyboard, the sidebar, projects (search, sort, rename, pin, create), the dialog's focus,
- * events and preventDefault, narrow width, the React wrapper and axe in both looks and both themes. Ports the jsdom
+ * events and preventDefault, narrow width, the React wrapper and axe in both themes. Ports the jsdom
  * regressions of the React block (tests/regressions/blocks-ai-workspace.test.tsx).
  */
 import { html } from "lit";
@@ -17,7 +17,7 @@ import { cleanup, finish, fixture, settle } from "./helpers";
 
 afterEach(cleanup);
 
-const make = (look: "standard" | "clean" = "standard", respond?: (m: string) => Promise<string>, width = 960) =>
+const make = (look: "clean" = "clean", respond?: (m: string) => Promise<string>, width = 960) =>
   fixture<HTMLDivElement>(html`<div style=${`width: ${width}px`}><tc-ai-workspace look=${look} .respond=${respond}></tc-ai-workspace></div>`).then(
     (wrap) => wrap.querySelector<TcAiWorkspace>("tc-ai-workspace")!,
   );
@@ -28,30 +28,28 @@ const key = (target: Element, k: string, init: KeyboardEventInit = {}) => target
 const answerText = (el: Element) => el.querySelector(".ui-aw__msg--ai:last-of-type .ui-aw__ai-body p")?.textContent ?? "";
 
 describe("tc-ai-workspace", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: sidebar, bar and the welcome with composer and starters`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("aw");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector(".ui-aw__side")!.getAttribute("aria-label")).toBe("Workspace");
-      expect(el.querySelector(".ui-aw__ws")!.textContent).toBe("N");
-      expect(button(el, "New chat").getAttribute("aria-current")).toBe("true");
-      expect([...el.querySelectorAll(".ui-aw__recents .ui-aw__item")].map((b) => b.textContent!.trim())).toEqual([
-        "Summarize interview notes",
-        "Draft launch email",
-        "Rewrite onboarding copy",
-        "Plan sprint goals",
-      ]);
-      expect(el.querySelector(".ui-aw__hello")!.textContent).toBe("Hello Lena");
-      expect(el.querySelector(".ui-aw__welcome tc-chat-composer")).not.toBeNull();
-      expect(el.querySelectorAll(".ui-aw__starter")).toHaveLength(3);
-      expect(el.querySelector(".ui-aw__main > [role='status']")!.textContent).toBe("");
-    });
-  }
+  test(`sidebar, bar and the welcome with composer and starters`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("aw");
+    expect(el.dataset.look).toBe("clean");
+    expect(el.querySelector(".ui-aw__side")!.getAttribute("aria-label")).toBe("Workspace");
+    expect(el.querySelector(".ui-aw__ws")!.textContent).toBe("N");
+    expect(button(el, "New chat").getAttribute("aria-current")).toBe("true");
+    expect([...el.querySelectorAll(".ui-aw__recents .ui-aw__item")].map((b) => b.textContent!.trim())).toEqual([
+      "Summarize interview notes",
+      "Draft launch email",
+      "Rewrite onboarding copy",
+      "Plan sprint goals",
+    ]);
+    expect(el.querySelector(".ui-aw__hello")!.textContent).toBe("Hello Lena");
+    expect(el.querySelector(".ui-aw__welcome tc-chat-composer")).not.toBeNull();
+    expect(el.querySelectorAll(".ui-aw__starter")).toHaveLength(3);
+    expect(el.querySelector(".ui-aw__main > [role='status']")!.textContent).toBe("");
+  });
 
   test("a starter starts a chat: focus to the reply box, Thinking… then the answer types in and is announced once", async () => {
     let done!: (s: string) => void;
-    const el = await make("standard", () => new Promise((r) => (done = r)));
+    const el = await make("clean", () => new Promise((r) => (done = r)));
     const changes: AiWorkspaceConversation[][] = [];
     el.addEventListener("tc-conversations-change", (e) => changes.push((e as CustomEvent<AiWorkspaceConversationsChange>).detail.conversations));
     const starter = button(el, "Compare our pricing tiers");
@@ -76,7 +74,7 @@ describe("tc-ai-workspace", () => {
 
   test("a rejected answer shows an error with Try again, which recovers", async () => {
     let calls = 0;
-    const el = await make("standard", async () => {
+    const el = await make("clean", async () => {
       calls++;
       if (calls === 1) throw new Error("Model is busy");
       return "Keep three tiers.";
@@ -90,7 +88,7 @@ describe("tc-ai-workspace", () => {
   });
 
   test("a prevented tc-conversations-change keeps the list (controlled use)", async () => {
-    const el = await make("standard", async () => "Hi");
+    const el = await make("clean", async () => "Hi");
     el.addEventListener("tc-conversations-change", (e) => e.preventDefault());
     button(el, "Compare our pricing tiers").click();
     await settle(el);
@@ -236,7 +234,7 @@ describe("tc-ai-workspace", () => {
   });
 
   test("narrow: the sidebar starts closed, opens as an overlay", async () => {
-    const el = await make("standard", undefined, 375);
+    const el = await make("clean", undefined, 375);
     expect(el.hasAttribute("data-collapsed")).toBe(true);
     button(el, "Open sidebar").click();
     await settle(el);
@@ -298,7 +296,7 @@ describe("tc-ai-workspace – axe", () => {
   for (const theme of ["light", "dark"] as const) {
     test(`axe (${theme}): no violations in either look, welcome and projects`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="width: 960px; padding: 16px; background: var(--tc-surface-base)">
-        <tc-ai-workspace look="standard"></tc-ai-workspace>
+        <tc-ai-workspace look="clean"></tc-ai-workspace>
         <tc-ai-workspace look="clean"></tc-ai-workspace>
       </div>`);
       const [, clean] = wrap.querySelectorAll("tc-ai-workspace");

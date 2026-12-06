@@ -1,7 +1,7 @@
 /*
  * <tc-alert-feed> in real browsers: newest first, category, severity in words and marks, relative times, the header's
  * counts, actions and acknowledging, pausing with new alerts held, announcements, the keyboard, the element's own
- * clock, the React wrapper and axe in both looks and both themes.
+ * clock, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -30,7 +30,7 @@ const alert = (el: Element, id: string) => el.querySelector<HTMLElement>(`[data-
 const titles = (el: Element) => [...el.querySelectorAll(".ui-afd__title")].map((t) => t.textContent);
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
 const status = (el: Element) => el.querySelector('[role="status"]')!.textContent;
-const make = (look: "standard" | "clean" = "standard", items = ITEMS) =>
+const make = (look: "clean" = "clean", items = ITEMS) =>
   fixture<TcAlertFeed>(html`<tc-alert-feed look=${look} description="Accounts and payments." .items=${items} .now=${NOW}></tc-alert-feed>`);
 
 describe("tc-alert-feed", () => {
@@ -41,28 +41,26 @@ describe("tc-alert-feed", () => {
     expect(alertTime(NOW - 26 * 60 * MIN, NOW, "en-GB")).toMatch(/26 Oct/);
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: newest first, with category, severity in words and a mark, subject, source and time; one tab stop`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("afd");
-      expect(el.dataset.look).toBe(look);
-      expect(titles(el)).toEqual(["Card used in two countries", "Payout to a new bank account", "ID failed the liveness check", "Password reset"]);
-      const a = alert(el, "a");
-      expect(a.dataset.severity).toBe("critical");
-      expect(a.querySelector(".ui-afd__category")!.textContent).toBe("Payment");
-      expect(a.querySelector(".ui-afd__severity")!.textContent).toBe("Critical");
-      expect(a.querySelector(".ui-afd__mark svg")).toBeTruthy();
-      expect(a.querySelector(".ui-afd__subject-line")!.textContent).toBe("Dana Okafor · CUS-0098 · Geneva");
-      expect(a.querySelector(".ui-afd__time")!.textContent).toBe("just now");
-      expect(alert(el, "b").querySelector(".ui-afd__source")!.textContent).toBe("Case 23-0461");
-      expect(alert(el, "b").querySelector(".ui-afd__time")!.textContent).toBe("4m ago");
-      // Named by the title, described by severity, category, subject and state
-      expect(document.getElementById(a.getAttribute("aria-labelledby")!)!.textContent).toBe("Card used in two countries");
-      expect(document.getElementById(alert(el, "d").getAttribute("aria-describedby")!)!.textContent).toBe("Info · Sign-in · Acknowledged");
-      expect(el.querySelectorAll('.ui-afd__alert[tabindex="0"]')).toHaveLength(1);
-      expect(a.getAttribute("tabindex")).toBe("0");
-    });
-  }
+  test(`newest first, with category, severity in words and a mark, subject, source and time; one tab stop`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("afd");
+    expect(el.dataset.look).toBe("clean");
+    expect(titles(el)).toEqual(["Card used in two countries", "Payout to a new bank account", "ID failed the liveness check", "Password reset"]);
+    const a = alert(el, "a");
+    expect(a.dataset.severity).toBe("critical");
+    expect(a.querySelector(".ui-afd__category")!.textContent).toBe("Payment");
+    expect(a.querySelector(".ui-afd__severity")!.textContent).toBe("Critical");
+    expect(a.querySelector(".ui-afd__mark svg")).toBeTruthy();
+    expect(a.querySelector(".ui-afd__subject-line")!.textContent).toBe("Dana Okafor · CUS-0098 · Geneva");
+    expect(a.querySelector(".ui-afd__time")!.textContent).toBe("just now");
+    expect(alert(el, "b").querySelector(".ui-afd__source")!.textContent).toBe("Case 23-0461");
+    expect(alert(el, "b").querySelector(".ui-afd__time")!.textContent).toBe("4m ago");
+    // Named by the title, described by severity, category, subject and state
+    expect(document.getElementById(a.getAttribute("aria-labelledby")!)!.textContent).toBe("Card used in two countries");
+    expect(document.getElementById(alert(el, "d").getAttribute("aria-describedby")!)!.textContent).toBe("Info · Sign-in · Acknowledged");
+    expect(el.querySelectorAll('.ui-afd__alert[tabindex="0"]')).toHaveLength(1);
+    expect(a.getAttribute("tabindex")).toBe("0");
+  });
 
   test("the header: events today, critical still open, Pause feed; todayCount overrides the count", async () => {
     const el = await make();

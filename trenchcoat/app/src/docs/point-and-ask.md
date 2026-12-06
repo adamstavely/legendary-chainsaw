@@ -35,12 +35,11 @@ works without a pointer.
 7. **Ask** `.ui-paq__ask` – sends it; `.ui-paq__hint` says what's missing first
 8. **Answer** `.ui-paq__overall` – the answer to the overall question, from `answer`
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row. Pins are accent discs with their number; boxes are an accent outline with the number on their corner. The list
-sits beside the image from 640 px wide and below it when narrower (`--tc-paq-side-min` sets the list's narrowest
-width). `--tc-paq-pin` sets a pin's size.
+One white card with the header as its first row. Pins are accent discs with their number; boxes are an accent outline
+with the number on their corner. The list sits beside the image from 640 px wide and below it when narrower
+(`--tc-paq-side-min` sets the list's narrowest width). `--tc-paq-pin` sets a pin's size.
 
 ## Keyboard
 

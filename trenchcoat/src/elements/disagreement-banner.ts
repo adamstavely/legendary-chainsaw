@@ -11,7 +11,7 @@ import { plural } from "./internal/util";
  * green, and pointing at one lights up its counterpart.
  *   · long answers show only the changes, with a few words of context around each; "Show full answers" opens both
  *   · "Open earlier session" (with `can-open`) and Dismiss (with `dismissible`) are events
- * Standard is a gray tray with the comparison on a white card; Clean is one white card with hairline dividers.
+ * One white card with hairline dividers.
  * Narrow, the two answers stack: earlier above today's.
  *
  *   <tc-disagreement-banner question="Can we end the contract early?" .earlier=${a} .current=${b} dismissible></tc-disagreement-banner>
@@ -277,8 +277,8 @@ export class TcDisagreementBanner extends TcElement {
   container: ui-dsb / inline-size;
   animation: ui-dsb-in var(--tc-duration-slow) var(--tc-ease-move) both;
 }
-/* Clean: no tray – one white card with hairline dividers */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="dsb"] {
+/* No tray – one white card with hairline dividers */
+[data-ui="dsb"] {
   --tc-disagreement-banner-strike: light-dark(rgba(229, 72, 77, 0.6), rgba(255, 120, 120, 0.7));
   padding: 0;
   border-radius: var(--tc-card-radius);
@@ -297,10 +297,10 @@ export class TcDisagreementBanner extends TcElement {
 .ui-dsb__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* ----- The header: the mark, the heading, the question, the count and Dismiss ----- */
 .ui-dsb__bar { display: flex; align-items: flex-start; gap: var(--tc-space-2); min-width: 0; padding: var(--tc-space-2) var(--tc-space-1-5) var(--tc-space-2-5) var(--tc-space-3); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dsb__bar { padding: var(--tc-space-3) var(--tc-space-2-5) var(--tc-space-3) var(--tc-space-4); border-bottom: var(--tc-hairline) solid var(--tc-divider); }
+.ui-dsb__bar { padding: var(--tc-space-3) var(--tc-space-2-5) var(--tc-space-3) var(--tc-space-4); border-bottom: var(--tc-hairline) solid var(--tc-divider); }
 .ui-dsb__mark { display: grid; flex: none; place-items: center; width: 22px; height: 22px; border-radius: var(--tc-radius-sm); background: var(--tc-status-warning-bg); color: var(--tc-status-warning-fg); }
 .ui-dsb__mark-svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *).ui-dsb__mark-svg { stroke-width: 1.7; }
+.ui-dsb__mark-svg { stroke-width: 1.7; }
 .ui-dsb__head { display: grid; flex: 1; gap: var(--tc-space-0-5); min-width: 0; }
 .ui-dsb__title { font-size: var(--tc-title-font-size); font-weight: var(--tc-title-font-weight); line-height: var(--tc-title-line-height); letter-spacing: var(--tc-title-tracking); color: var(--tc-title-color); text-wrap: pretty; }
 .ui-dsb__question { min-width: 0; font-size: var(--tc-subtitle-font-size); line-height: var(--tc-subtitle-line-height); color: var(--tc-subtitle-color); overflow-wrap: anywhere; }
@@ -308,10 +308,10 @@ export class TcDisagreementBanner extends TcElement {
 .ui-dsb__icon { display: grid; flex: none; place-items: center; width: var(--tc-control-h-sm); height: var(--tc-control-h-sm); margin-top: calc(-1 * var(--tc-space-1)); border-radius: var(--tc-control-radius-sm); color: var(--tc-icon-muted); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }
 [data-ui="dsb"] .ui-dsb__icon:hover { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary); }
 .ui-dsb__glyph { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *).ui-dsb__glyph { stroke-width: 1.5; }
+.ui-dsb__glyph { stroke-width: 1.5; }
 /* ----- The card: the two answers side by side ----- */
 .ui-dsb__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dsb__card { border-radius: 0 0 var(--tc-card-radius) var(--tc-card-radius); background: none; box-shadow: none; }
+.ui-dsb__card { border-radius: 0 0 var(--tc-card-radius) var(--tc-card-radius); background: none; box-shadow: none; }
 .ui-dsb__pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .ui-dsb__cell { display: grid; align-content: start; gap: var(--tc-space-1-5); min-width: 0; padding: var(--tc-space-3) var(--tc-space-4) var(--tc-space-3-5); }
 .ui-dsb__cell + .ui-dsb__cell { border-left: var(--tc-hairline) solid var(--tc-divider); }
@@ -328,8 +328,8 @@ export class TcDisagreementBanner extends TcElement {
 .ui-dsb__del, .ui-dsb__ins { padding: 0 var(--tc-space-0-5); border-radius: var(--tc-radius-xs); -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-dsb__del { background: var(--tc-status-danger-bg); color: var(--tc-status-danger-fg); text-decoration: line-through; text-decoration-color: var(--tc-disagreement-banner-strike); text-decoration-thickness: 1px; }
 .ui-dsb__ins { background: var(--tc-status-success-bg); color: var(--tc-status-success-fg); text-decoration: underline; text-decoration-color: var(--tc-status-success-solid); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-dsb__del { color: var(--tc-text-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-dsb__ins { color: var(--tc-text-primary); }
+.ui-dsb__del { color: var(--tc-text-muted); }
+.ui-dsb__ins { color: var(--tc-text-primary); }
 .ui-dsb__del[data-hot] { background: var(--tc-disagreement-banner-del-hot); }
 .ui-dsb__ins[data-hot] { background: var(--tc-disagreement-banner-ins-hot); }
 /* Where the other answer has words this one lacks: a thin mark, so the place shows */

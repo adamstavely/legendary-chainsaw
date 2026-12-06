@@ -166,14 +166,6 @@
      "readonly": false
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -202,60 +194,35 @@
    "cssProperties": [
     {
      "name": "--tc-heat-ink",
-     "value": "var(--tc-chart-1)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-chart-1)"
     },
     {
      "name": "--tc-heat-ink-low",
-     "value": "var(--tc-chart-3)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-chart-3)"
     },
     {
      "name": "--tc-heat-track",
-     "value": "var(--tc-fill-default)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-fill-default)"
     },
     {
      "name": "--tc-heat-cell-w",
-     "value": "36px",
-     "looks": [
-      "both"
-     ]
+     "value": "36px"
     },
     {
      "name": "--tc-heat-cell-h",
-     "value": "32px",
-     "looks": [
-      "both"
-     ]
+     "value": "32px"
     },
     {
      "name": "--tc-heat-label",
-     "value": "56px",
-     "looks": [
-      "both"
-     ]
+     "value": "56px"
     },
     {
      "name": "--tc-heat-gap",
-     "value": "2px",
-     "looks": [
-      "both"
-     ]
+     "value": "2px"
     },
     {
      "name": "--tc-heat-bg",
-     "value": "var(--tc-surface-raised)",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "var(--tc-surface-raised)"
     }
    ],
    "tokens": [
@@ -294,9 +261,7 @@
     "--tc-space-4",
     "--tc-space-6",
     "--tc-surface-inverse",
-    "--tc-surface-on-tray",
     "--tc-surface-raised",
-    "--tc-surface-tray",
     "--tc-text-muted",
     "--tc-text-on-inverse",
     "--tc-text-primary",
@@ -306,9 +271,7 @@
     "--tc-tooltip-font-size",
     "--tc-tooltip-px",
     "--tc-tooltip-py",
-    "--tc-tooltip-radius",
-    "--tc-tray-inset",
-    "--tc-tray-radius"
+    "--tc-tooltip-radius"
    ]
   }
  ],
@@ -601,7 +564,6 @@
     "progressive": false,
     "why": "Every rule is keyed on :where() so the page can override it.",
     "via": [
-     "itself",
      "internal/base",
      "tokens.css"
     ]
@@ -700,7 +662,7 @@
   "windowed": false
  },
  "size": {
-  "min": 43376,
-  "gzip": 13071
+  "min": 40928,
+  "gzip": 12546
  }
 }

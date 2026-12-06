@@ -36,10 +36,9 @@ left to fix – or until “Skip rows with problems” is ticked.
 6. **Skip rows with problems** `.ui-imr__check` – lets Import go ahead, leaving those rows and extra duplicates out
 7. **Import** `.ui-imr__import` – with how many rows are ready; held, with the reason, while rows need fixing
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card and the summary and Import on the tray below. Clean is one
-white card with the summary as its last row. `--tc-import-review-height` sets how tall the grid grows before it
+One white card with the summary as its last row. `--tc-import-review-height` sets how tall the grid grows before it
 scrolls (420px), and `--tc-import-review-cell-w` the widest a column gets (170px).
 
 ## Keyboard

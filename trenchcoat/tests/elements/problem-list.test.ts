@@ -1,6 +1,6 @@
 /*
  * <tc-problem-list> in real browsers: grouping and order, counts, the severity and text filters, folding, choosing, fixes,
- * the keyboard, a flat list, empty states, the React wrapper and axe in both looks and both themes.
+ * the keyboard, a flat list, empty states, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -21,7 +21,7 @@ const PROBLEMS: ProblemItem[] = [
   { path: "src/lib/freezer.ts", line: 3, column: 50, severity: "error", message: "Cannot find name 'Reading'.", source: "ts", code: "TS2304", fix: "Import 'Reading'" },
   { path: "README.md", line: 1, severity: "info", message: "Heading is long.", id: "md-1" },
 ];
-const make = (look: "standard" | "clean" = "standard", problems: ProblemItem[] = PROBLEMS) => fixture<TcProblemList>(html`<tc-problem-list look=${look} .problems=${problems}></tc-problem-list>`);
+const make = (look: "clean" = "clean", problems: ProblemItem[] = PROBLEMS) => fixture<TcProblemList>(html`<tc-problem-list look=${look} .problems=${problems}></tc-problem-list>`);
 const rows = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-prob__row")];
 const file = (el: Element, path: string) => el.querySelector<HTMLElement>(`.ui-prob__file[title="${path}"]`)!;
 const problem = (el: Element, i: number) => el.querySelectorAll<HTMLElement>(".ui-prob__problem")[i];
@@ -33,23 +33,21 @@ const key = async (el: TcProblemList, k: string, target: Element = document.acti
 };
 
 describe("tc-problem-list", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: files worst first, problems by severity then line, counts, one tab stop`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("prob");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector('[role="tree"]')!.getAttribute("aria-label")).toBe("Problems");
-      expect([...el.querySelectorAll<HTMLElement>(".ui-prob__file")].map((f) => f.title)).toEqual(["src/lib/freezer.ts", "tests/a.test.ts", "README.md"]);
-      expect(messages(el)).toEqual(["Error: Cannot find name 'Reading'.", "Warning: Prefer const.", "Warning: Unused variable 'x'.", "Info: Heading is long."]);
-      expect(el.querySelectorAll('.ui-prob__row[tabindex="0"]')).toHaveLength(1);
-      expect([...el.querySelectorAll(".ui-prob__total")].map((t) => t.textContent!.trim())).toEqual(["1 Errors", "2 Warnings", "1 Info"]);
-      expect(file(el, "src/lib/freezer.ts").dataset.severity).toBe("error");
-      expect(file(el, "src/lib/freezer.ts").querySelector(".ui-prob__count")!.textContent).toBe("2 problems");
-      expect(problem(el, 0).querySelector(".ui-prob__where")!.textContent).toBe("Line 3:50");
-      expect(problem(el, 0).querySelector(".ui-prob__source")!.textContent).toBe("ts TS2304");
-      await expect.poll(() => el.querySelector('[role="status"]')!.textContent).toBe("4 problems");
-    });
-  }
+  test(`files worst first, problems by severity then line, counts, one tab stop`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("prob");
+    expect(el.dataset.look).toBe("clean");
+    expect(el.querySelector('[role="tree"]')!.getAttribute("aria-label")).toBe("Problems");
+    expect([...el.querySelectorAll<HTMLElement>(".ui-prob__file")].map((f) => f.title)).toEqual(["src/lib/freezer.ts", "tests/a.test.ts", "README.md"]);
+    expect(messages(el)).toEqual(["Error: Cannot find name 'Reading'.", "Warning: Prefer const.", "Warning: Unused variable 'x'.", "Info: Heading is long."]);
+    expect(el.querySelectorAll('.ui-prob__row[tabindex="0"]')).toHaveLength(1);
+    expect([...el.querySelectorAll(".ui-prob__total")].map((t) => t.textContent!.trim())).toEqual(["1 Errors", "2 Warnings", "1 Info"]);
+    expect(file(el, "src/lib/freezer.ts").dataset.severity).toBe("error");
+    expect(file(el, "src/lib/freezer.ts").querySelector(".ui-prob__count")!.textContent).toBe("2 problems");
+    expect(problem(el, 0).querySelector(".ui-prob__where")!.textContent).toBe("Line 3:50");
+    expect(problem(el, 0).querySelector(".ui-prob__source")!.textContent).toBe("ts TS2304");
+    await expect.poll(() => el.querySelector('[role="status"]')!.textContent).toBe("4 problems");
+  });
 
   test("the severity filter shows counts, narrows and moves with arrows; prevented stays", async () => {
     const el = await make();
@@ -128,7 +126,7 @@ describe("tc-problem-list", () => {
       { path: "src/a.ts", line: 3, column: 5, severity: "error", message: "Cannot find name 'x'.", source: "eslint" },
       { path: "src/a.ts", line: 9, column: 5, severity: "error", message: "Other." },
     ];
-    const el = await make("standard", twins);
+    const el = await make("clean", twins);
     const keys = rows(el).map((r) => r.dataset.key);
     expect(new Set(keys).size).toBe(keys.length);
     expect(problemKey(twins[0])).not.toBe(problemKey(twins[1]));
@@ -184,7 +182,7 @@ describe("tc-problem-list", () => {
   });
 
   test("no problems shows a check; running says so", async () => {
-    const el = await make("standard", []);
+    const el = await make("clean", []);
     expect(el.querySelector(".ui-prob__empty")!.textContent).toBe("No problems");
     expect(el.querySelector(".ui-prob__empty-mark")).not.toBeNull();
     el.status = "running";
@@ -221,12 +219,11 @@ describe("tc-problem-list", () => {
     await act(async () => root.unmount());
   });
 
-  for (const look of ["standard", "clean"] as const)
-    for (const theme of ["light", "dark"] as const)
-      test(`axe: ${look} ${theme}`, async () => {
+  for (const theme of ["light", "dark"] as const)
+      test(`axe: ${theme}`, async () => {
         document.documentElement.classList.toggle("dark", theme === "dark");
         document.documentElement.style.colorScheme = theme;
-        const el = await make(look);
+        const el = await make("clean");
         el.selected = problemKey(PROBLEMS[2]);
         el.actions = [{ id: "rerun", label: "Run again", icon: "M3 12h18" }];
         await finish(el.parentElement!);

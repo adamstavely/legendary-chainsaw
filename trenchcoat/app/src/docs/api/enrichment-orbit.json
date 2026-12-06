@@ -20,14 +20,6 @@
      "default": "false",
      "description": "Draw a plain spark instead of the Grok logo",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [],
@@ -37,17 +29,11 @@
    "cssProperties": [
     {
      "name": "--tc-enrichment-orbit-comet",
-     "value": "7s",
-     "looks": [
-      "both"
-     ]
+     "value": "7s"
     },
     {
      "name": "--tc-enrichment-orbit-node",
-     "value": "22s",
-     "looks": [
-      "both"
-     ]
+     "value": "22s"
     }
    ],
    "tokens": []
@@ -298,7 +284,7 @@
   "windowed": false
  },
  "size": {
-  "min": 19354,
-  "gzip": 7364
+  "min": 17979,
+  "gzip": 7039
  }
 }

@@ -1,7 +1,7 @@
 /*
  * <tc-gap-exposure> in real browsers: the stats, the exposure panel, rows with severity, coverage, owner and
  * investment, grouping by priority or severity, the uncovered-only switch, the keyboard, controlled use, the React
- * wrapper and axe in both looks and both themes.
+ * wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -28,26 +28,24 @@ const GAPS: ExposureGap[] = [
 const row = (el: Element, id: string) => el.querySelector<HTMLButtonElement>(`.ui-gexp__groups [data-row="${id}"]`)!;
 const ids = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-gexp__groups [data-row]")].map((r) => r.dataset.row);
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
-const make = (look: "standard" | "clean" = "standard", groupBy: GapGroupBy = "priority") =>
+const make = (look: "clean" = "clean", groupBy: GapGroupBy = "priority") =>
   fixture<TcGapExposure>(html`<tc-gap-exposure look=${look} description="Every open gap." .gaps=${GAPS} group-by=${groupBy}></tc-gap-exposure>`);
 
 describe("tc-gap-exposure", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: stats, the exposure panel and rows grouped by priority, one tab stop per list`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("gexp");
-      expect(el.dataset.look).toBe(look);
-      const stats = [...el.querySelectorAll(".ui-gexp__stat")].map((s) => `${s.querySelector("dt")!.textContent} ${s.querySelector("dd")!.textContent}`);
-      expect(stats).toEqual(["Open 5", "Uncovered 3", "Exposure 2"]);
-      // Exposure: severe and uncovered, by priority
-      expect([...el.querySelectorAll<HTMLElement>(".ui-gexp__exposure [data-row]")].map((r) => r.dataset.row)).toEqual(["g2", "g4"]);
-      // Grouped by priority, severity first within a group; no priority last
-      expect([...el.querySelectorAll(".ui-gexp__group-name")].map((n) => n.textContent)).toEqual(["Top priority", "High", "No priority"]);
-      expect(ids(el)).toEqual(["g1", "g2", "g3", "g4", "g5"]);
-      expect(el.querySelectorAll('.ui-gexp__groups [data-row][tabindex="0"]')).toHaveLength(1);
-      expect(el.querySelectorAll('.ui-gexp__exposure [data-row][tabindex="0"]')).toHaveLength(1);
-    });
-  }
+  test(`stats, the exposure panel and rows grouped by priority, one tab stop per list`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("gexp");
+    expect(el.dataset.look).toBe("clean");
+    const stats = [...el.querySelectorAll(".ui-gexp__stat")].map((s) => `${s.querySelector("dt")!.textContent} ${s.querySelector("dd")!.textContent}`);
+    expect(stats).toEqual(["Open 5", "Uncovered 3", "Exposure 2"]);
+    // Exposure: severe and uncovered, by priority
+    expect([...el.querySelectorAll<HTMLElement>(".ui-gexp__exposure [data-row]")].map((r) => r.dataset.row)).toEqual(["g2", "g4"]);
+    // Grouped by priority, severity first within a group; no priority last
+    expect([...el.querySelectorAll(".ui-gexp__group-name")].map((n) => n.textContent)).toEqual(["Top priority", "High", "No priority"]);
+    expect(ids(el)).toEqual(["g1", "g2", "g3", "g4", "g5"]);
+    expect(el.querySelectorAll('.ui-gexp__groups [data-row][tabindex="0"]')).toHaveLength(1);
+    expect(el.querySelectorAll('.ui-gexp__exposure [data-row][tabindex="0"]')).toHaveLength(1);
+  });
 
   test("rows: severity in words with a mark, coverage, owner initials and compact investment", async () => {
     const el = await make();
@@ -136,19 +134,17 @@ describe("tc-gap-exposure", () => {
     expect(el.querySelector(".ui-gexp__empty")!.textContent).toBe("No gaps to show.");
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: narrow: the investment goes and rows stack without scrolling sideways`, async () => {
-      const wrap = await fixture(html`<div style="width: 380px"><tc-gap-exposure look=${look} .gaps=${GAPS}></tc-gap-exposure></div>`);
-      const el = wrap.querySelector("tc-gap-exposure")!;
-      await settle();
-      expect(getComputedStyle(row(el, "g1").querySelector(".ui-gexp__c-money")!).display).toBe("none");
-      expect(el.scrollWidth).toBeLessThanOrEqual(el.clientWidth + 1);
-      // The row itself fits (a card that clips could otherwise hide it running over)
-      const r = row(el, "g1");
-      expect(r.scrollWidth).toBeLessThanOrEqual(r.clientWidth + 1);
-      expect(r.getBoundingClientRect().right).toBeLessThanOrEqual(el.getBoundingClientRect().right + 1);
-    });
-  }
+  test(`narrow: the investment goes and rows stack without scrolling sideways`, async () => {
+    const wrap = await fixture(html`<div style="width: 380px"><tc-gap-exposure look=clean .gaps=${GAPS}></tc-gap-exposure></div>`);
+    const el = wrap.querySelector("tc-gap-exposure")!;
+    await settle();
+    expect(getComputedStyle(row(el, "g1").querySelector(".ui-gexp__c-money")!).display).toBe("none");
+    expect(el.scrollWidth).toBeLessThanOrEqual(el.clientWidth + 1);
+    // The row itself fits (a card that clips could otherwise hide it running over)
+    const r = row(el, "g1");
+    expect(r.scrollWidth).toBeLessThanOrEqual(r.clientWidth + 1);
+    expect(r.getBoundingClientRect().right).toBeLessThanOrEqual(el.getBoundingClientRect().right + 1);
+  });
 
   test("React wrapper: uncontrolled grouping survives re-renders; controlled filter stays; onOpen gets the gap", async () => {
     (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;

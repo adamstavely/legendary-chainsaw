@@ -1,7 +1,7 @@
 /*
  * <tc-chat-minimap> in real browsers: the listbox and its options, tick lengths, following a scroller, jumping by click
  * and keys (and holding still while the jump scrolls), preventable jumps and changes, manual mode, the message shown
- * with the keys, the React wrapper and axe in both looks and both themes.
+ * with the keys, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -45,22 +45,20 @@ async function chat(extra: { manual?: boolean } = {}) {
 }
 
 describe("tc-chat-minimap", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: a listbox of the messages, one tab stop, each read with where it falls`, async () => {
-      const el = await fixture<TcChatMinimap>(html`<tc-chat-minimap look=${look} manual current="q2" .items=${ITEMS}></tc-chat-minimap>`);
-      expect(el.dataset.ui).toBe("cmm");
-      expect(el.dataset.look).toBe(look);
-      expect(rail(el).getAttribute("aria-label")).toBe("Your messages");
-      expect(rail(el).tabIndex).toBe(0);
-      expect(options(el)).toHaveLength(5);
-      expect(options(el).every((o) => !o.hasAttribute("tabindex"))).toBe(true);
-      expect(selected(el)).toEqual(["q2"]);
-      expect(rail(el).getAttribute("aria-activedescendant")).toBe(options(el)[1].id);
-      expect(options(el)[1].querySelector(".tc-sr-only")!.textContent).toBe("Which of those involve payments over €10,000, and which were reviewed last quarter?, 2 of 5, in view");
-      expect(options(el)[0].querySelector(".tc-sr-only")!.textContent).toBe("Summarise the open alerts., 1 of 5");
-      expect(options(el)[0].querySelector(".ui-cmm__tip")!.getAttribute("aria-hidden")).toBe("true");
-    });
-  }
+  test(`a listbox of the messages, one tab stop, each read with where it falls`, async () => {
+    const el = await fixture<TcChatMinimap>(html`<tc-chat-minimap look=clean manual current="q2" .items=${ITEMS}></tc-chat-minimap>`);
+    expect(el.dataset.ui).toBe("cmm");
+    expect(el.dataset.look).toBe("clean");
+    expect(rail(el).getAttribute("aria-label")).toBe("Your messages");
+    expect(rail(el).tabIndex).toBe(0);
+    expect(options(el)).toHaveLength(5);
+    expect(options(el).every((o) => !o.hasAttribute("tabindex"))).toBe(true);
+    expect(selected(el)).toEqual(["q2"]);
+    expect(rail(el).getAttribute("aria-activedescendant")).toBe(options(el)[1].id);
+    expect(options(el)[1].querySelector(".tc-sr-only")!.textContent).toBe("Which of those involve payments over €10,000, and which were reviewed last quarter?, 2 of 5, in view");
+    expect(options(el)[0].querySelector(".tc-sr-only")!.textContent).toBe("Summarise the open alerts., 1 of 5");
+    expect(options(el)[0].querySelector(".ui-cmm__tip")!.getAttribute("aria-hidden")).toBe("true");
+  });
 
   test("tick lengths follow the message's; a long message is clipped in the bubble", async () => {
     const el = await fixture<TcChatMinimap>(html`<tc-chat-minimap manual .items=${ITEMS}></tc-chat-minimap>`);

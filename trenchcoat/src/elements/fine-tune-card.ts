@@ -15,7 +15,7 @@ import { clamp } from "./internal/util";
  *   · in a number's box, ↑ / ↓ step (Shift ×10), Enter or leaving it commits, Escape restores
  *   · the swatches are a radio group: one tab stop, arrows move and choose
  *   · `values` can be controlled: every change asks first with tc-values-change, saying who made it
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-fine-tune-card heading="Findings summary" .sections=${[…]} .values=${{ w: 320 }}></tc-fine-tune-card>
  */
@@ -447,25 +447,8 @@ export class TcFineTuneCard extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="ftc"] {
-  position: relative;
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-secondary);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="ftc"] {
+/* One quiet white card */
+[data-ui="ftc"] {
   position: relative;
   display: block;
   box-sizing: border-box;
@@ -488,7 +471,6 @@ export class TcFineTuneCard extends TcElement {
 [data-ui="ftc"] svg { display: block; flex: none; }
 .ui-ftc__sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .ui-ftc__card { position: relative; }
-:where([data-look="standard"], [data-look="standard"] *).ui-ftc__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-ftc__adjust { display: inline-flex; align-items: center; gap: var(--tc-space-1); height: var(--tc-control-h-sm); padding: 0 var(--tc-control-px-sm); border-radius: var(--tc-control-radius-sm); background: var(--tc-action-secondary-bg); box-shadow: var(--tc-action-secondary-shadow); color: var(--tc-action-secondary-fg); font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-medium); white-space: nowrap; }
 .ui-ftc__adjust:hover { box-shadow: var(--tc-action-secondary-shadow-hover); }
 .ui-ftc__adjust svg { color: var(--tc-accent); }

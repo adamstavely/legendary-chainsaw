@@ -108,14 +108,6 @@
      "default": "undefined",
      "description": "The locale for numbers",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -132,31 +124,19 @@
    "cssProperties": [
     {
      "name": "--tc-clc-pad",
-     "value": "var(--tc-space-4)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-space-4)"
     },
     {
      "name": "--tc-clc-gap",
-     "value": "var(--tc-space-2)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-space-2)"
     },
     {
      "name": "--tc-clc-thumb-ratio",
-     "value": "16 / 10",
-     "looks": [
-      "both"
-     ]
+     "value": "16 / 10"
     },
     {
      "name": "--tc-clc-lift",
-     "value": "calc(var(--tc-space-0-5) * -1)",
-     "looks": [
-      "both"
-     ]
+     "value": "calc(var(--tc-space-0-5) * -1)"
     }
    ],
    "tokens": [
@@ -190,15 +170,11 @@
     "--tc-space-4",
     "--tc-space-5",
     "--tc-space-6",
-    "--tc-surface-on-tray",
     "--tc-surface-raised",
     "--tc-surface-sunken",
-    "--tc-surface-tray",
     "--tc-text-muted",
     "--tc-text-primary",
-    "--tc-text-secondary",
-    "--tc-tray-inset",
-    "--tc-tray-radius"
+    "--tc-text-secondary"
    ]
   }
  ],
@@ -448,7 +424,6 @@
     "progressive": false,
     "why": "Every rule is keyed on :where() so the page can override it.",
     "via": [
-     "itself",
      "internal/base",
      "tokens.css"
     ]
@@ -530,7 +505,7 @@
   "windowed": false
  },
  "size": {
-  "min": 20314,
-  "gzip": 7070
+  "min": 18622,
+  "gzip": 6659
  }
 }

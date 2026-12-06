@@ -35,10 +35,10 @@ The same parts carry from stage to stage, so a talk, a design-system guide or on
 5. **Pictures** `.ui-atd-sky`, `.ui-atd-hill` – the page's soft landscapes
 6. **Words** `.ui-atd-caption` – optional words under the drawing, from `caption`
 
-## Looks
+## Appearance
 
-One look. Colours follow the page theme through `light-dark()`, with a `.dark` class, `data-theme`, `data-tc-theme` or
-the system setting. It has no background of its own. Its frame is 4 : 3, like `accessibility-principles`, so the words
+Colours follow the page theme through `light-dark()`, with a `.dark` class, `data-theme`, `data-tc-theme` or the
+system setting. It has no background of its own. Its frame is 4 : 3, like `accessibility-principles`, so the words
 fit; each stage's parts rise in one after another when it appears.
 
 ## Keyboard

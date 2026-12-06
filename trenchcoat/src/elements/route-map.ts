@@ -12,7 +12,7 @@ import { cardHead } from "./internal/card-head";
  *   · the rows are one tab stop: ↑ / ↓ move, Home / End go to the ends, Enter or Space opens
  *   · "last visited" counts against `now`, or the element's own clock when `now` isn't given
  *   · narrow, the last-visited column hides
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-route-map .routes=${[{ id: "home", path: "/", status: "ok" }]}></tc-route-map>
  */
@@ -299,9 +299,7 @@ export class TcRouteMap extends TcElement {
   --tc-rmap-indent: var(--tc-space-4);
 }
 [data-ui="rmap"] *, [data-ui="rmap"] *::before, [data-ui="rmap"] *::after { box-sizing: border-box; }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="rmap"] { padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="rmap"] .ui-rmap__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="rmap"] { border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+[data-ui="rmap"] { border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
 .ui-rmap__card { overflow: hidden; }
 .ui-rmap__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 :where([data-ui="rmap"]) button { margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }

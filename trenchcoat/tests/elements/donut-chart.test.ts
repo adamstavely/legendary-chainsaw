@@ -21,9 +21,9 @@ const FINDINGS = [
   { label: "Medium", value: 17 },
   { label: "Low", value: 21 },
 ];
-const make = (o: { look?: "standard" | "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[]; width?: number } = {}) =>
+const make = (o: { look?: "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[]; width?: number } = {}) =>
   fixture<TcDonutChart>(
-    html`<div style=${`width: ${o.width ?? 520}px`}><tc-donut-chart look=${o.look ?? "standard"} ?bare=${o.bare} ?still=${o.still} heading="Open findings" center-label="Findings" .data=${o.data ?? FINDINGS}></tc-donut-chart></div>`,
+    html`<div style=${`width: ${o.width ?? 520}px`}><tc-donut-chart look=${o.look ?? "clean"} ?bare=${o.bare} ?still=${o.still} heading="Open findings" center-label="Findings" .data=${o.data ?? FINDINGS}></tc-donut-chart></div>`,
   ).then((w) => w.querySelector("tc-donut-chart")!);
 const total = (el: Element) => el.querySelector(".tc-pie__total")!.textContent;
 const swatches = (el: Element) => [...el.querySelectorAll<SVGRectElement>(".tc-pie__swatch")];

@@ -1,6 +1,6 @@
 /*
  * <tc-terminal> in real browsers: output and colours, commands, history, interrupt and clear, following the end,
- * windowing, the React wrapper and axe in both looks and both themes.
+ * windowing, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -16,7 +16,7 @@ import { cleanup, finish, fixture, settle } from "./helpers";
 
 afterEach(cleanup);
 
-const make = (output = "", look: "standard" | "clean" = "standard") => fixture<TcTerminal>(html`<tc-terminal look=${look} .output=${output}></tc-terminal>`);
+const make = (output = "", look: "clean" = "clean") => fixture<TcTerminal>(html`<tc-terminal look=${look} .output=${output}></tc-terminal>`);
 const input = (el: Element) => el.querySelector<HTMLInputElement>(".ui-trm__input")!;
 const press = (el: Element, key: string, init: KeyboardEventInit = {}) => input(el).dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true, ...init }));
 const frames = async (n: number) => {
@@ -29,17 +29,15 @@ async function type(el: TcTerminal, text: string) {
 }
 
 describe("tc-terminal", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: draws output with colours as text, never HTML`, async () => {
-      const el = await make("\x1b[31mred\x1b[0m plain\n<b>not bold</b>\n", look);
-      expect(el.dataset.ui).toBe("trm");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector(".ui-trm__fg-red")!.textContent).toBe("red");
-      expect(el.querySelector(".ui-trm__out b")).toBeNull();
-      expect(el.text).toBe("red plain\n<b>not bold</b>");
-      expect(el.querySelector('[role="log"]')).not.toBeNull();
-    });
-  }
+  test(`draws output with colours as text, never HTML`, async () => {
+    const el = await make("\x1b[31mred\x1b[0m plain\n<b>not bold</b>\n", "clean");
+    expect(el.dataset.ui).toBe("trm");
+    expect(el.dataset.look).toBe("clean");
+    expect(el.querySelector(".ui-trm__fg-red")!.textContent).toBe("red");
+    expect(el.querySelector(".ui-trm__out b")).toBeNull();
+    expect(el.text).toBe("red plain\n<b>not bold</b>");
+    expect(el.querySelector('[role="log"]')).not.toBeNull();
+  });
 
   test("colon sub-parameters are part of their code, and private CSI sequences are consumed", async () => {
     const el = await make("\x1b[1;4mA\x1b[4:0mB\x1b[0m\n\x1b[4:3mC\x1b[0m\n\x1b[38:2::255:0:0mR\x1b[0m\n\x1b[>4;2mkeys\n");
@@ -245,12 +243,11 @@ describe("tc-terminal", () => {
     await act(async () => root.unmount());
   });
 
-  for (const look of ["standard", "clean"] as const)
-    for (const theme of ["light", "dark"] as const)
-      test(`axe: ${look} ${theme}`, async () => {
+  for (const theme of ["light", "dark"] as const)
+      test(`axe: ${theme}`, async () => {
         document.documentElement.classList.toggle("dark", theme === "dark");
         document.documentElement.style.colorScheme = theme;
-        const el = await make("\x1b[32mok\x1b[0m \x1b[31mfailed\x1b[0m \x1b[2mdim\x1b[0m\n", look);
+        const el = await make("\x1b[32mok\x1b[0m \x1b[31mfailed\x1b[0m \x1b[2mdim\x1b[0m\n", "clean");
         el.running = true;
         await settle(el.parentElement!);
         await finish(el.parentElement!);

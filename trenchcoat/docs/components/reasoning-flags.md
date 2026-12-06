@@ -9,7 +9,7 @@
 Inline markers for weak reasoning in an answer – circular, hedged then certain, self-contradicting or overconfident – each with an explanation
 
 - **Element:** `<tc-reasoning-flags>`
-- **Size:** 11.6 KB gzip · 35.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.2 KB gzip · 32.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -55,12 +55,11 @@ detected automatically, and can offer "Ask the model to reconsider".
 3. **Marker** `.ui-rfl__marker` – the small flag after the passage; focus or hover it to explain
 4. **Card** `.ui-rfl__pop` – the pattern's name, the explanation, the advisory note and Reconsider
 
-## Looks
+## Appearance
 
-Both looks keep the flags quiet: a dotted amber underline that fills in only while its card is open. Standard
-gives each marker a small filled badge and the summary chip a tinted fill; Clean draws the marker as a thin
-outlined flag, the chip with a hairline, and the answer's text a step quieter. It's inline, so neither look adds a
-header or tray.
+The flags are quiet: a dotted amber underline that fills in only while its card is open. The marker is a thin outlined
+flag, the summary chip has a hairline, and the answer's text is a step quieter. It's inline, so it adds no header or
+card.
 
 ## Usage
 
@@ -173,7 +172,6 @@ export class ReasoningFlagsExample {
 | `noSummary` | `no-summary` | `boolean` | `false` | Hide the summary chip ("2 reasoning flags") |
 | `note` | `note` | `string` | `"Detected automatically – it may be wrong."` | The line at the foot of each card – that the flags are automatic and advisory |
 | `hoverDelay` | `hover-delay` | `number` | `300` | How long the pointer rests on a span or marker before its card opens, ms |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -189,9 +187,9 @@ export class ReasoningFlagsExample {
 | `openCard(index: unknown)` | `void` | Opens the card for the flag at `index` in reading order (sorted by start), pinned open; focus stays where it is |
 | `closeCard()` | `void` | Closes the open card, if any |
 
-#### Design tokens it reads (46)
+#### Design tokens it reads (44)
 
-`--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-border-default`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-fill-hover`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-line-height-relaxed`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-pill-font-size-lg`, `--tc-pill-font-weight`, `--tc-pill-h-lg`, `--tc-pill-px-lg`, `--tc-pill-radius`, `--tc-radius-2xs`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-border`, `--tc-status-warning-fg`, `--tc-status-warning-solid`, `--tc-text-muted`, `--tc-text-on-accent`, `--tc-text-primary`, `--tc-text-secondary`
+`--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-border-default`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-fill-hover`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-line-height-relaxed`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-pill-font-size-lg`, `--tc-pill-font-weight`, `--tc-pill-h-lg`, `--tc-pill-px-lg`, `--tc-pill-radius`, `--tc-radius-2xs`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-status-warning-solid`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`
 
 #### Functions
 
@@ -290,7 +288,7 @@ the model to reconsider: hedged, then certain" – and the button then reads "As
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

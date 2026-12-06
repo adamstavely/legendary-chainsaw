@@ -16,7 +16,7 @@ import type { Accessor, Row, TooltipData } from "./internal/chart/types";
  * others). Each side writes the item's name and value, nudged apart so none overlap. Lines draw themselves from left
  * to right when the chart comes on screen and glide when the data changes.
  *   · one tab stop: arrows move item to item, each read with both values
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-slope-chart heading="Grant success" start="2024" end="2025" .data=${[{ label: "Genomics", 2024: 31, 2025: 38 }]}></tc-slope-chart>
  */

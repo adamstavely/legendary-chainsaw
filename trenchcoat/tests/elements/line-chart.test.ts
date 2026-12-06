@@ -21,9 +21,9 @@ const QUEUE = MONTHS.flatMap((x, k) => [
   { x, y: [42, 48, 61, 55, 70][k], series: "GPU" },
   { x, y: [12, 14, 13, 16, 18][k], series: "CPU" },
 ]);
-const make = (o: { look?: "standard" | "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
+const make = (o: { look?: "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
   fixture<TcLineChart>(
-    html`<div style="width: 640px"><tc-line-chart look=${o.look ?? "standard"} ?bare=${o.bare} ?still=${o.still} heading="Median queue time" unit=" min" .series=${"series"} .data=${o.data ?? QUEUE}></tc-line-chart></div>`,
+    html`<div style="width: 640px"><tc-line-chart look=${o.look ?? "clean"} ?bare=${o.bare} ?still=${o.still} heading="Median queue time" unit=" min" .series=${"series"} .data=${o.data ?? QUEUE}></tc-line-chart></div>`,
   ).then((w) => w.querySelector("tc-line-chart")!);
 const lines = (el: Element) => [...el.querySelectorAll<SVGPathElement>(".tc-xy__line")];
 

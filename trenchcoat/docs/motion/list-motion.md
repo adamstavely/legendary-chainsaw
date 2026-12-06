@@ -9,7 +9,7 @@
 Rows that glide when reordered, added or removed, in any framework, instead of jumping
 
 - **Element:** `<tc-list-motion>`
-- **Size:** 5.1 KB gzip · 13.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 4.7 KB gzip · 11.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -46,9 +46,9 @@ Rows that glide. When a list's rows are reordered, added or removed, each one mo
 
 1. **List** `[data-ui="lsm"]` – holds the rows, which stay your own elements
 
-## Looks
+## Appearance
 
-No look of its own. A page can set `duration`; by default it follows `--tc-duration-slow`.
+A page can set `duration`; by default it follows `--tc-duration-slow`.
 
 ## Usage
 
@@ -190,7 +190,7 @@ It adds no role, so use `role="list"` when the rows are a list. A removed row's 
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

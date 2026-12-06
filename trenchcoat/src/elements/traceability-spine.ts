@@ -14,7 +14,7 @@ import { initials } from "./internal/util";
  *   · cards are one tab stop: ↑ / ↓ move within a column, ← / → to the nearest card in the next column, Home / End
  *     to a column's ends; Enter or Space traces the card (again clears), Escape clears
  *   · lines are an SVG layer measured from the cards, redrawn when the board resizes
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-traceability-spine .nodes=${[{ id: "q1", stage: "question", title: "…", links: ["g1"] }, …]}></tc-traceability-spine>
  */
@@ -286,7 +286,7 @@ export class TcTraceabilitySpine extends TcElement {
   }
   protected override updated(changed: PropertyValues) {
     super.updated(changed);
-    if (changed.has("nodes") || changed.has("stages") || changed.has("look")) {
+    if (changed.has("nodes") || changed.has("stages")) {
       const board = this.querySelector(".ui-tsp__board");
       if (board && this.observer) {
         this.observer.disconnect();
@@ -380,24 +380,8 @@ export class TcTraceabilitySpine extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="tsp"] {
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="tsp"] {
+/* One quiet white card */
+[data-ui="tsp"] {
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -416,8 +400,7 @@ export class TcTraceabilitySpine extends TcElement {
 }
 /* Each stage's colour, on its legend swatch and its cards' edge – override on the element */
 [data-ui="tsp"] { --tc-tsp-question: var(--tc-icon-muted); --tc-tsp-gap: var(--tc-chart-1); --tc-tsp-work: var(--tc-tone-violet-solid); --tc-tsp-paper: var(--tc-status-success-solid); --tc-tsp-cited: var(--tc-tone-amber-solid); --tc-tsp-col: 200px; }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="tsp"] { --tc-tsp-bg: var(--tc-surface-on-tray); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="tsp"] { --tc-tsp-bg: var(--tc-surface-raised); }
+[data-ui="tsp"] { --tc-tsp-bg: var(--tc-surface-raised); }
 [data-ui="tsp"] *, [data-ui="tsp"] *::before, [data-ui="tsp"] *::after { box-sizing: border-box; }
 :where([data-ui="tsp"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 [data-ui="tsp"] button:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
@@ -425,7 +408,6 @@ export class TcTraceabilitySpine extends TcElement {
 [data-ui="tsp"] h4, [data-ui="tsp"] p { margin: 0; }
 [data-ui="tsp"] svg { display: block; flex: none; }
 .ui-tsp__sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-tsp__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 /* ----- The legend of stages ----- */
 .ui-tsp__legend { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-1) var(--tc-space-2); padding: var(--tc-space-3) var(--tc-space-4) 0 !important; font-size: var(--tc-font-size-xs); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); }
 .ui-tsp__legend-item { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); }

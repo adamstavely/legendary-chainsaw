@@ -36,11 +36,10 @@ value under `name`, checks `required`, and resets with the form.
 6. **Tree item** `.ui-tsel__item` – one option: its twisty, its checkbox with `multiple`, its label and description
 7. **Footer** `.ui-tsel__foot` – with `multiple`, the count and Clear
 
-## Looks
+## Appearance
 
-Standard sets the field in the gray tray and the tree on a white card inside a tray. Clean is a white field and one
-white popover. Both indent each level by `--tc-tsel-indent`, which a page can override on `tc-tree-select`; below
-380px the indent tightens and descriptions hide.
+A white field and one white popover. Each level is indented by `--tc-tsel-indent`, which a page can override on
+`tc-tree-select`; below 380px the indent tightens and descriptions hide.
 
 ## Keyboard
 

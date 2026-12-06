@@ -9,7 +9,7 @@
 Lifts its child while it's dragged – it follows the pointer and leaves a gap, Escape cancels and it glides home, and where it lands is the page's call
 
 - **Element:** `<tc-drag-lift>`
-- **Size:** 5.3 KB gzip · 14.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 4.9 KB gzip · 13.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -47,9 +47,9 @@ Picks its child up while it's dragged: it lifts, follows the pointer and leaves 
 2. **Child** `[data-ui="dlf"] > :first-child` – what's lifted
 3. **Handle** `[data-drag-handle]` – optional; touch drags only from it
 
-## Looks
+## Appearance
 
-No look of its own. A page can set `--tc-drag-lift-scale`, `--tc-drag-lift-shadow`, `--tc-drag-lift-gap` and `--tc-drag-lift-radius`.
+A page can set `--tc-drag-lift-scale`, `--tc-drag-lift-shadow`, `--tc-drag-lift-gap` and `--tc-drag-lift-radius`.
 
 ## Usage
 
@@ -158,14 +158,14 @@ export class DragLiftExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-drag-lift-scale` | `1.02` | both |
-| `--tc-drag-lift-shadow` | `var(--tc-menu-shadow)` | both |
-| `--tc-drag-lift-gap` | `var(--tc-border-strong)` | both |
-| `--tc-drag-lift-radius` | `var(--tc-control-radius-md)` | both |
-| `--tc-dlf-x` | `0` | not set – this fallback applies |
-| `--tc-dlf-y` | `0` | not set – this fallback applies |
+| Custom property | Value |
+| --- | --- |
+| `--tc-drag-lift-scale` | `1.02` |
+| `--tc-drag-lift-shadow` | `var(--tc-menu-shadow)` |
+| `--tc-drag-lift-gap` | `var(--tc-border-strong)` |
+| `--tc-drag-lift-radius` | `var(--tc-control-radius-md)` |
+| `--tc-dlf-x` | `0` – not set; this fallback applies |
+| `--tc-dlf-y` | `0` – not set; this fallback applies |
 
 #### Design tokens it reads (4)
 
@@ -239,7 +239,7 @@ It adds no role and announces nothing. Announce what a drag did with a `role="st
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

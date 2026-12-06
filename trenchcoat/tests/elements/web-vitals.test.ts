@@ -1,6 +1,6 @@
 /*
  * <tc-web-vitals> in real browsers: tiles with names, values, ratings from the default and given limits, the track and
- * trend, the device switch and its keys, empty and narrow states, the React wrapper and axe in both looks and themes.
+ * trend, the device switch and its keys, empty and narrow states, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -23,25 +23,23 @@ const METRICS: WebVital[] = [
   { id: "ttfb", value: 690 },
   { id: "tbt", label: "TBT", name: "Total Blocking Time", value: 450, good: 200, poor: 600 },
 ];
-const make = (look: "standard" | "clean" = "standard", device: string | null = "mobile") =>
+const make = (look: "clean" = "clean", device: string | null = "mobile") =>
   fixture<TcWebVitals>(html`<tc-web-vitals look=${look} device=${device ?? ""} .metrics=${METRICS} locale="en-US"></tc-web-vitals>`);
 const tile = (el: Element, id: string) => el.querySelector<HTMLElement>(`.ui-wvit__tile[data-id="${id}"]`)!;
 const text = (el: Element | null) => el!.textContent!.replace(/\s+/g, " ").trim();
 
 describe("tc-web-vitals", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: a named list of tiles; the switch is one tab stop`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("wvit");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector("ul")!.getAttribute("aria-label")).toBe("Web vitals");
-      expect(el.querySelectorAll(".ui-wvit__tile")).toHaveLength(6);
-      const radios = [...el.querySelectorAll<HTMLElement>('[role="radio"]')];
-      expect(radios.map((r) => r.textContent)).toEqual(["Mobile", "Desktop"]);
-      expect(radios.filter((r) => r.tabIndex === 0).map((r) => r.dataset.device)).toEqual(["mobile"]);
-      expect(el.querySelector('[role="radiogroup"]')!.getAttribute("aria-label")).toBe("Device");
-    });
-  }
+  test(`a named list of tiles; the switch is one tab stop`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("wvit");
+    expect(el.dataset.look).toBe("clean");
+    expect(el.querySelector("ul")!.getAttribute("aria-label")).toBe("Web vitals");
+    expect(el.querySelectorAll(".ui-wvit__tile")).toHaveLength(6);
+    const radios = [...el.querySelectorAll<HTMLElement>('[role="radio"]')];
+    expect(radios.map((r) => r.textContent)).toEqual(["Mobile", "Desktop"]);
+    expect(radios.filter((r) => r.tabIndex === 0).map((r) => r.dataset.device)).toEqual(["mobile"]);
+    expect(el.querySelector('[role="radiogroup"]')!.getAttribute("aria-label")).toBe("Device");
+  });
 
   test("names, formatted values and rating words from the usual limits", async () => {
     const el = await make();
@@ -110,7 +108,7 @@ describe("tc-web-vitals", () => {
     mobile.click();
     await settle();
     expect(el.device).toBe("desktop");
-    const plain = await make("standard", null);
+    const plain = await make("clean", null);
     expect(plain.querySelector('[role="radiogroup"]')).toBeNull();
   });
 
@@ -151,7 +149,7 @@ describe("tc-web-vitals", () => {
     test(`axe (${theme}): no violations in either look`, async () => {
       const wrap = document.body.appendChild(document.createElement("div"));
       wrap.style.colorScheme = theme;
-      wrap.innerHTML = `<tc-web-vitals look="standard" heading="A" device="mobile"></tc-web-vitals><tc-web-vitals look="clean" heading="B"></tc-web-vitals><tc-web-vitals look="clean"></tc-web-vitals>`;
+      wrap.innerHTML = `<tc-web-vitals look="clean" heading="A" device="mobile"></tc-web-vitals><tc-web-vitals look="clean" heading="B"></tc-web-vitals><tc-web-vitals look="clean"></tc-web-vitals>`;
       wrap.querySelectorAll<TcWebVitals>("tc-web-vitals").forEach((el, i) => {
         if (i < 2) el.metrics = METRICS;
       });

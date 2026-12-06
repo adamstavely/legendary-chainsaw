@@ -39,11 +39,10 @@ sample" hands the criteria to the page once nothing is wrong.
 6. **Bar** `.ui-ece__bar` – Add criterion, the Judge prompt disclosure, and Try on sample
 7. **Prompt** `.ui-ece__prompt` – the assembled judge prompt with Copy
 
-## Looks
+## Appearance
 
-Standard puts the heading and the count on a gray tray with the criteria on a white card. Clean is one white card with
-hairline dividers and uppercase captions. A criterion with problems after Try gets a red edge, and its problems are
-said in words. Below 520 px the kind and the share bar leave the row, and the fields stack.
+One white card with hairline dividers and uppercase captions. A criterion with problems after Try gets a red edge, and
+its problems are said in words. Below 520 px the kind and the share bar leave the row, and the fields stack.
 
 ## Keyboard
 

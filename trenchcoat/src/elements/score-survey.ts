@@ -16,8 +16,7 @@ import { FocusRescueController } from "./internal/controllers";
  *     directly ("1" then "0" is 10)
  *   · after a pick, an optional follow-up question (`followUp`, or one per band or score in `followUps`) with Submit
  *     and Skip; then a thank-you with "Change answer"
- * Standard is a gray tray with the header on it and the question on a white card; Clean is one white card, the
- * header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-score-survey kind="nps" question="How likely are you to recommend Riverside Library?"></tc-score-survey>
  *
@@ -350,8 +349,8 @@ export class TcScoreSurvey extends TcElement {
   -webkit-font-smoothing: antialiased;
   container: ui-ssv / inline-size;
 }
-/* Clean: no tray – one white card, the header its first row */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="ssv"] {
+/* No tray – one white card, the header its first row */
+[data-ui="ssv"] {
   padding: 0;
   border-radius: var(--tc-card-radius);
   background: var(--tc-surface-raised);
@@ -364,13 +363,13 @@ export class TcScoreSurvey extends TcElement {
 [data-ui="ssv"] button:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-ssv__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ui-ssv__glyph { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *) .ui-ssv__glyph { stroke-width: 1.6; }
+.ui-ssv__glyph { stroke-width: 1.6; }
 /* ----- The header's dismiss button ----- */
 .ui-ssv__dismiss { display: grid; place-items: center; width: var(--tc-control-h-sm); height: var(--tc-control-h-sm); border-radius: var(--tc-control-radius-sm); color: var(--tc-icon-muted); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }
 [data-ui="ssv"] .ui-ssv__dismiss:hover { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary); }
 /* ----- The card ----- */
 .ui-ssv__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ssv__card { border-top: var(--tc-hairline) solid var(--tc-divider); border-radius: 0 0 var(--tc-card-radius) var(--tc-card-radius); background: none; box-shadow: none; }
+.ui-ssv__card { border-top: var(--tc-hairline) solid var(--tc-divider); border-radius: 0 0 var(--tc-card-radius) var(--tc-card-radius); background: none; box-shadow: none; }
 .ui-ssv__body { display: grid; gap: var(--tc-space-2); padding: var(--tc-space-4); }
 .ui-ssv__question { font-size: var(--tc-font-size-lg-plus); font-weight: var(--tc-font-weight-strong); line-height: var(--tc-line-height-relaxed); color: var(--tc-text-primary); text-wrap: pretty; }
 /* ----- The scale: eleven numbers, or five faces ----- */

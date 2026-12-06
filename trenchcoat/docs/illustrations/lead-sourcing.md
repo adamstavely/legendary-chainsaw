@@ -9,7 +9,7 @@
 ChatGPT tile linked to Gmail and Grok, with a shine running along the connection
 
 - **Element:** `<tc-lead-sourcing>`
-- **Size:** 9.2 KB gzip · 25.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.9 KB gzip · 24.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -136,14 +136,14 @@ export class LeadSourcingExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-lead-sourcing-tile` | `light-dark(#ffffff, #232326)` | both |
-| `--tc-lead-sourcing-tile-edge` | `light-dark(#e4e7ec, rgba(255, 255, 255, 0.08))` | both |
-| `--tc-lead-sourcing-drop` | `light-dark(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.4))` | both |
-| `--tc-lead-sourcing-sliver` | `light-dark(#eaecef, #1a1a1c)` | both |
-| `--tc-lead-sourcing-line` | `light-dark(#e4e7ec, #3a3a3f)` | both |
-| `--tc-lead-sourcing-mark` | `light-dark(#171717, #ededed)` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-lead-sourcing-tile` | `light-dark(#ffffff, #232326)` |
+| `--tc-lead-sourcing-tile-edge` | `light-dark(#e4e7ec, rgba(255, 255, 255, 0.08))` |
+| `--tc-lead-sourcing-drop` | `light-dark(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.4))` |
+| `--tc-lead-sourcing-sliver` | `light-dark(#eaecef, #1a1a1c)` |
+| `--tc-lead-sourcing-line` | `light-dark(#e4e7ec, #3a3a3f)` |
+| `--tc-lead-sourcing-mark` | `light-dark(#171717, #ededed)` |
 
 ## Frameworks
 
@@ -200,7 +200,7 @@ that label – do that when the scene says something the text around it doesn't.
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -266,7 +266,7 @@ that label – do that when the scene says something the text around it doesn't.
 | Typical update | **0.1 ms** | re-render with the same data |
 | First on the page | 7.9 ms | default properties; includes adding its CSS to the document |
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

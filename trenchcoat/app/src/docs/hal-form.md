@@ -33,11 +33,10 @@ a release of the app.
 6. **Foot** `.ui-hal__foot` – Submit and `.ui-hal__outcome`, how it went
 7. **Notice** `.ui-hal__message` – shown instead of the form while it loads or when it can't be drawn
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row.
-The controls are the same native inputs as Trenchcoat's other form fields, with `tc-combobox` for lists of choices. A
-page can set `--tc-hal-swatch`, the width of a colour field.
+One white card with the header as its first row. The controls are the same native inputs as Trenchcoat's other form
+fields, with `tc-combobox` for lists of choices. A page can set `--tc-hal-swatch`, the width of a colour field.
 
 ## Keyboard
 

@@ -29,7 +29,7 @@ const FIELDS: OutputSchemaField[] = [
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const on = (el: Element, name: string, fn: (e: CustomEvent<Record<string, any>>) => void) => el.addEventListener(name, fn as EventListener);
-const mount = (value: OutputSchemaField[] = FIELDS, look: "standard" | "clean" = "standard") =>
+const mount = (value: OutputSchemaField[] = FIELDS, look: "clean" = "clean") =>
   fixture<TcOutputSchemaBuilder>(html`<tc-output-schema-builder look=${look} heading="Triage" .value=${value}></tc-output-schema-builder>`);
 const rows = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-osb__row")];
 const keys = (el: Element) => rows(el).map((r) => r.querySelector(".ui-osb__key")!.textContent);
@@ -88,14 +88,15 @@ describe("helpers", () => {
 });
 
 describe("tc-output-schema-builder", () => {
-  test("host, looks, the head, the tree's rows with glyphs, types and marks; the preview", async () => {
+  test("host, the head, the tree's rows with glyphs, types and marks; the preview", async () => {
     const el = await mount();
     expect(el.dataset.ui).toBe("osb");
-    expect(el.dataset.look).toBe("standard");
+    expect(el.dataset.look).toBe("clean");
     expect(el.getAttribute("role")).toBe("group");
     expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("Triage");
-    expect(el.querySelectorAll(".ui-osb__card")).toHaveLength(1);
-    expect(el.querySelector(".ui-osb__card")!.contains(el.querySelector(".tc-head"))).toBe(false);
+    // The host is the card; the header sits straight inside it
+    expect(el.querySelector(".ui-osb__card")).toBeNull();
+    expect(el.querySelector(":scope > .tc-head")).toBeTruthy();
     expect(el.querySelector(".tc-head__title")!.tagName).toBe("H3");
     expect(el.querySelector(".tc-head__aside .ui-osb__pill")).toBeTruthy();
     expect(keys(el)).toEqual(["summary", "priority", "customer", "email", "seats", "tags"]);
@@ -134,11 +135,9 @@ describe("tc-output-schema-builder", () => {
     const code = el.querySelector("tc-code-block")!;
     expect(JSON.parse(code.code)).toEqual(sampleFromFields(FIELDS));
     expect(code.filename).toBe("sample.json");
-    el.look = "clean";
     el.flat = true;
     await settle();
-    expect(el.dataset.look).toBe("clean");
-    expect(el.querySelector(".ui-osb__card")).toBeNull();
+    expect(el.hasAttribute("flat")).toBe(true);
     expect(el.querySelector<HTMLElement>("tc-code-block")!.dataset.look).toBe("clean");
   });
 
@@ -159,7 +158,7 @@ describe("tc-output-schema-builder", () => {
     [...el.querySelectorAll<HTMLButtonElement>("tc-segmented-control .ui-seg__opt")].find((b) => b.textContent!.includes("JSON"))!.click();
     await settle();
     expect(el.preview).toBe("schema");
-    expect([...el.querySelectorAll("tc-segmented-control .ui-seg__opt")].map((b) => b.querySelector(".ui-seg__text")!.textContent)).toEqual(["Output", "JSON", "Schema"]);
+    expect([...el.querySelectorAll("tc-segmented-control .ui-seg__opt")].map((b) => b.querySelector(".ui-seg__label")!.textContent)).toEqual(["Output", "JSON", "Schema"]);
   });
 
   test("tree keyboard: arrows, Home / End, fold and step in and out", async () => {
@@ -416,7 +415,7 @@ describe("tc-output-schema-builder", () => {
   });
 
   for (const theme of ["light", "dark"] as const)
-    test(`axe: no violations in either look (${theme})`, async () => {
+    test(`axe: no violations (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme}>
         <tc-output-schema-builder .value=${FIELDS} description="What the model returns"></tc-output-schema-builder>
         <tc-output-schema-builder look="clean" heading="Clean" preview="schema" .value=${[...FIELDS, { name: "", type: "object", required: true, fields: [] }]}></tc-output-schema-builder>

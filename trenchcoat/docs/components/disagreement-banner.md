@@ -9,7 +9,7 @@
 When today's answer contradicts an earlier one on the same question – both side by side, the difference marked
 
 - **Element:** `<tc-disagreement-banner>`
-- **Size:** 17.7 KB gzip · 71.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 15.9 KB gzip · 56.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -56,11 +56,10 @@ press shows both in full. People can dismiss it, or open the earlier session to 
 4. **Changed words** `.ui-dsb__ins` – what only today's answer says, underlined; the earlier side's are struck through
 5. **Foot** `.ui-dsb__foot` – your summary, “Show full answers” and “Open earlier session”
 
-## Looks
+## Appearance
 
-Standard puts the heading on a gray tray and the two answers on a white card inside it. Clean is one white card with
-hairline dividers; its struck words are gray and its added words keep the text colour, over the same tints. Both
-stack the answers – earlier above today's – when the banner is narrow.
+One white card with hairline dividers; its struck words are gray and its added words keep the text colour, over the
+same tints. The answers stack – earlier above today's – when the banner is narrow.
 
 ## Usage
 
@@ -172,7 +171,6 @@ export class DisagreementBannerExample {
 | `dismissible` | `dismissible` | `boolean` | `false` | Shows Dismiss (fires tc-dismiss) |
 | `canOpen` | `can-open` | `boolean` | `false` | Shows "Open earlier session" (fires tc-open-session) |
 | `dismissed` | `dismissed` | `boolean` | `false` | Dismissed: the banner shows nothing |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -186,11 +184,11 @@ export class DisagreementBannerExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-disagreement-banner-strike` | `light-dark(rgba(229, 72, 77, 0.6), rgba(255, 120, 120, 0.7))` | both, clean |
-| `--tc-disagreement-banner-del-hot` | `light-dark(rgba(220, 60, 60, 0.2), rgba(240, 90, 90, 0.28))` | both |
-| `--tc-disagreement-banner-ins-hot` | `light-dark(rgba(34, 160, 90, 0.22), rgba(60, 200, 120, 0.28))` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-disagreement-banner-strike` | `light-dark(rgba(229, 72, 77, 0.6), rgba(255, 120, 120, 0.7))` |
+| `--tc-disagreement-banner-del-hot` | `light-dark(rgba(220, 60, 60, 0.2), rgba(240, 90, 90, 0.28))` |
+| `--tc-disagreement-banner-ins-hot` | `light-dark(rgba(34, 160, 90, 0.22), rgba(60, 200, 120, 0.28))` |
 
 #### Design tokens it reads (76)
 
@@ -390,7 +388,7 @@ to the page.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

@@ -14,7 +14,7 @@ import type { JsonValue } from "./json-viewer";
  * watches a real network: the page passes `requests`.
  *   · the list is one tab stop, a grid of rows: ↑ / ↓ / Home / End move, Enter or Space opens a request, Esc closes it
  *   · narrow, the type, size and waterfall columns are left out
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-network-log .requests=${[{ id: "1", method: "GET", url: "/api/grants", status: 200, type: "fetch", start: 120, duration: 84 }]}>
  *   </tc-network-log>
@@ -388,17 +388,7 @@ export class TcNetworkLog extends TcElement {
   --tc-netl-bar-h: 8px;
 }
 [data-ui="netl"] *, [data-ui="netl"] *::before, [data-ui="netl"] *::after { box-sizing: border-box; }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="netl"] {
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-}
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="netl"] .ui-netl__card {
-  border-radius: var(--tc-card-radius);
-  background: var(--tc-surface-on-tray);
-  box-shadow: var(--tc-card-shadow);
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="netl"] {
+[data-ui="netl"] {
   border-radius: var(--tc-card-radius);
   background: var(--tc-surface-raised);
   box-shadow: var(--tc-card-shadow);

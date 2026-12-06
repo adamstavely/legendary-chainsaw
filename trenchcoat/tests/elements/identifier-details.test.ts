@@ -117,7 +117,7 @@ const resolver = (calls: Calls, ms = 0): IdentifierResolver =>
   };
 
 const make = (o: { look?: string; resolve?: IdentifierResolver; text?: string; trigger?: string } = {}) =>
-  fixture<TcIdentifierDetails>(html`<tc-identifier-details style="width: 560px" look=${o.look ?? "standard"} hover-delay="60" trigger=${o.trigger ?? "both"} .text=${o.text ?? TEXT} .resolve=${o.resolve}></tc-identifier-details>`);
+  fixture<TcIdentifierDetails>(html`<tc-identifier-details style="width: 560px" look=${o.look ?? "clean"} hover-delay="60" trigger=${o.trigger ?? "both"} .text=${o.text ?? TEXT} .resolve=${o.resolve}></tc-identifier-details>`);
 const marksOf = (el: Element) => [...el.querySelectorAll<HTMLButtonElement>(".ui-idd__mark")];
 const card = (el: Element) => el.querySelector<HTMLElement>(".ui-idd__pop");
 const status = (el: Element) => plain(el.querySelector('[role="status"]')!.textContent);
@@ -135,19 +135,17 @@ const opened = async (el: TcIdentifierDetails, check: (c: HTMLElement) => boolea
 };
 
 describe("tc-identifier-details", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: each identifier becomes a mark; the text is unchanged`, async () => {
-      const el = await make({ look });
-      expect(el.dataset.ui).toBe("idd");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector(".ui-idd__text")!.textContent).toBe(TEXT);
-      expect(marksOf(el).map((m) => m.dataset.kind)).toEqual(["cve", "ip", "ip", "hash", "doi", "tracking"]);
-      const m = marksOf(el)[0];
-      expect(m.getAttribute("aria-haspopup")).toBe("dialog");
-      expect(plain(document.getElementById(m.getAttribute("aria-describedby")!)!.textContent)).toBe("CVE details. Tab moves into them");
-      expect(card(el)).toBeNull();
-    });
-  }
+  test(`each identifier becomes a mark; the text is unchanged`, async () => {
+    const el = await make({ look: "clean" });
+    expect(el.dataset.ui).toBe("idd");
+    expect(el.dataset.look).toBe("clean");
+    expect(el.querySelector(".ui-idd__text")!.textContent).toBe(TEXT);
+    expect(marksOf(el).map((m) => m.dataset.kind)).toEqual(["cve", "ip", "ip", "hash", "doi", "tracking"]);
+    const m = marksOf(el)[0];
+    expect(m.getAttribute("aria-haspopup")).toBe("dialog");
+    expect(plain(document.getElementById(m.getAttribute("aria-describedby")!)!.textContent)).toBe("CVE details. Tab moves into them");
+    expect(card(el)).toBeNull();
+  });
 
   test("hover opens a CVE's card: year, number, severity chip with its word and score, title, NVD and the app's safe links", async () => {
     const calls: Calls = [];

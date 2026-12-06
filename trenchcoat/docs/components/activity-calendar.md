@@ -9,7 +9,7 @@
 A year of activity at a glance – a square per day in a column per week, shaded by how much happened, with month and weekday names, the total, and any day's value on hover or focus
 
 - **Element:** `<tc-activity-calendar>`
-- **Size:** 9.5 KB gzip · 28.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.0 KB gzip · 26.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -58,12 +58,11 @@ the page.
 5. **Readout** `.ui-acal__readout` – the day under the pointer or focus, or the selected day, and its value
 6. **Legend** `.ui-acal__legend` – the shades from less to more, and no data when some days have none
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it. Clean is one white card with the header
-as its first row. The squares, readout and legend are the same in both. The shades mix `--tc-acal-ink` (by default
-`--tc-chart-1`) into `--tc-acal-track`, and `--tc-acal-cell` sets the size of a day (11 px, 14 px on touch screens);
-set any of them on the element.
+One white card with the header as its first row. The shades mix `--tc-acal-ink` (by default `--tc-chart-1`) into
+`--tc-acal-track`, and `--tc-acal-cell` sets the size of a day (11 px, 14 px on touch screens); set any of them on the
+element.
 
 ## Usage
 
@@ -189,7 +188,6 @@ export class ActivityCalendarExample {
 | `format` | – | `((value: number) => string) \| undefined` | `undefined` | Writes a value in full, e.g. (v) => `${v} reviews`; replaces the number and `unit` |
 | `selected` | – | `number \| null` | `null` | The selected day, as epoch ms of its local midnight. Changed by the user unless a tc-selected-change listener calls preventDefault() |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for month, weekday and number names, e.g. "en-GB"; by default the browser's |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -202,17 +200,17 @@ export class ActivityCalendarExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-acal-ink` | `var(--tc-chart-1)` | both |
-| `--tc-acal-track` | `var(--tc-fill-default)` | both |
-| `--tc-acal-cell` | `14px` | both |
-| `--tc-acal-gap` | `3px` | both |
-| `--tc-acal-bg` | `var(--tc-surface-raised)` | standard, clean |
+| Custom property | Value |
+| --- | --- |
+| `--tc-acal-ink` | `var(--tc-chart-1)` |
+| `--tc-acal-track` | `var(--tc-fill-default)` |
+| `--tc-acal-cell` | `14px` |
+| `--tc-acal-gap` | `3px` |
+| `--tc-acal-bg` | `var(--tc-surface-raised)` |
 
-#### Design tokens it reads (35)
+#### Design tokens it reads (31)
 
-`--tc-acal-mix`, `--tc-border-default`, `--tc-border-strong`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-chart-1`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-focus-outline`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-strong`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-radius-2xs`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-acal-mix`, `--tc-border-default`, `--tc-border-strong`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-chart-1`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-focus-outline`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-strong`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-radius-2xs`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`
 
 ## Frameworks
 
@@ -406,7 +404,7 @@ readers.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -430,7 +428,7 @@ readers.
 | color-mix() | 111 | 113 | 16.2 | 16.2 | itself, tokens.css | Tints and washes mixed from the tokens. |
 | Container size queries | 105 | 110 | 16 | 16 | itself | Components adapt to the width they're given, not the window's. |
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit | Focus rings for keyboard users. |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 
 ### Progressive
 

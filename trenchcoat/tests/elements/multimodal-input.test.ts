@@ -1,7 +1,7 @@
 /*
  * <tc-multimodal-input> in real browsers: adding files (picker path, drop, paste), the format and size checks, the
  * tiles in every state, the attachment toolbar's keyboard and focus on removal, the message and Send, budgets,
- * controlled use, the React wrapper and axe in both looks and both themes.
+ * controlled use, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -29,7 +29,7 @@ const READY: MultimodalAttachment[] = [
 ];
 const ACCEPT = ["image/png", "image/jpeg", "audio/*", "video/mp4", ".pdf"];
 
-const mount = (look: "standard" | "clean" = "standard", value: MultimodalAttachment[] = []) =>
+const mount = (look: "clean" = "clean", value: MultimodalAttachment[] = []) =>
   fixture<TcMultimodalInput>(html`<tc-multimodal-input look=${look} .value=${value} .accept=${ACCEPT}></tc-multimodal-input>`);
 const tiles = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-mmi__tile")];
 const tile = (el: Element, id: string) => el.querySelector<HTMLElement>(`.ui-mmi__tile[data-id="${id}"]`)!;
@@ -53,22 +53,20 @@ describe("multimodalKind", () => {
 });
 
 describe("tc-multimodal-input", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the host, the message, the tools and the hint`, async () => {
-      const el = await mount(look);
-      expect(el.dataset.ui).toBe("mmi");
-      expect(el.dataset.look).toBe(look);
-      expect(message(el).getAttribute("aria-label")).toBe("Message");
-      expect(message(el).placeholder).toBe("Write a message, or drop files here");
-      expect(el.querySelector(".ui-mmi__attach")!.getAttribute("aria-label")).toBe("Attach files");
-      expect(sendBtn(el).getAttribute("aria-label")).toBe("Send");
-      expect(sendBtn(el).disabled).toBe(true);
-      expect(text(el.querySelector(".ui-mmi__hint"))).toBe("Images, recordings, videos or documents · up to 20 MB each");
-      // Standard: the totals on the tray, outside the box; Clean: inside it
-      expect(!!el.querySelector(".ui-mmi__box .ui-mmi__totals")).toBe(look === "clean");
-      expect(el.querySelector(".ui-mmi__tiles")).toBeNull();
-    });
-  }
+  test(`the host, the message, the tools and the hint`, async () => {
+    const el = await mount("clean");
+    expect(el.dataset.ui).toBe("mmi");
+    expect(el.dataset.look).toBe("clean");
+    expect(message(el).getAttribute("aria-label")).toBe("Message");
+    expect(message(el).placeholder).toBe("Write a message, or drop files here");
+    expect(el.querySelector(".ui-mmi__attach")!.getAttribute("aria-label")).toBe("Attach files");
+    expect(sendBtn(el).getAttribute("aria-label")).toBe("Send");
+    expect(sendBtn(el).disabled).toBe(true);
+    expect(text(el.querySelector(".ui-mmi__hint"))).toBe("Images, recordings, videos or documents · up to 20 MB each");
+    // The totals sit inside the box
+    expect(!!el.querySelector(".ui-mmi__box .ui-mmi__totals")).toBe(true);
+    expect(el.querySelector(".ui-mmi__tiles")).toBeNull();
+  });
 
   test("adding files: accepted ones become queued tiles and fire add with their files; images get a local thumbnail", async () => {
     const el = await mount();
@@ -128,7 +126,7 @@ describe("tc-multimodal-input", () => {
   });
 
   test("tiles: uploading with progress, ready with length, pages and tokens, failed with the reason and Retry", async () => {
-    const el = await mount("standard", [
+    const el = await mount("clean", [
       { id: "u", name: "screen.mp4", kind: "video", size: 18 * MB, status: "uploading", progress: 0.42 },
       ...READY,
       { id: "f", name: "scan.pdf", kind: "document", size: 3 * MB, status: "failed", error: "the connection dropped" },
@@ -154,7 +152,7 @@ describe("tc-multimodal-input", () => {
   });
 
   test("the attachments are one toolbar: one tab stop, ← → Home End, Delete removes and focus moves on", async () => {
-    const el = await mount("standard", READY);
+    const el = await mount("clean", READY);
     const bar = el.querySelector<HTMLElement>(".ui-mmi__tiles")!;
     expect(bar.getAttribute("role")).toBe("toolbar");
     expect(bar.getAttribute("aria-label")).toBe("Attachments: 3");
@@ -188,7 +186,7 @@ describe("tc-multimodal-input", () => {
   });
 
   test("the message: tc-text-change; Enter sends and the box clears; Shift+Enter doesn't send", async () => {
-    const el = await mount("standard", READY);
+    const el = await mount("clean", READY);
     const sent: MultimodalSend[] = [];
     const changes: string[] = [];
     el.addEventListener("tc-send", (e) => sent.push((e as CustomEvent<MultimodalSend>).detail));
@@ -212,7 +210,7 @@ describe("tc-multimodal-input", () => {
   });
 
   test("Send waits for uploads, failed files and the budget", async () => {
-    const el = await mount("standard", READY);
+    const el = await mount("clean", READY);
     el.budget = 3000;
     await settle();
     expect(sendBtn(el).disabled).toBe(true);
@@ -230,7 +228,7 @@ describe("tc-multimodal-input", () => {
   });
 
   test("controlled: preventDefault() keeps the attachments, the message, and the box after a send", async () => {
-    const el = await mount("standard", READY);
+    const el = await mount("clean", READY);
     el.addEventListener("tc-value-change", (e) => e.preventDefault());
     el.addEventListener("tc-text-change", (e) => e.preventDefault());
     el.addFiles([file("a.png", "image/png")]);

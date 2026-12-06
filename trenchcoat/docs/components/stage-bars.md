@@ -9,7 +9,7 @@
 A funnel as a list – a rounded pill per stage sized to its share of the first, the count and share beside it, a headline that follows the pointer with the change chip, stat tiles, an optional period switch that re-grows the pills, and a table view
 
 - **Element:** `<tc-stage-bars>`
-- **Size:** 12.7 KB gzip · 40.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.1 KB gzip · 37.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -60,13 +60,13 @@ The pills grow in when the card first comes on screen.
 6. **Tiles** `.ui-stgb__tiles` – a tile per stage with its name and count
 7. **Table** `.ui-stgb__table` – the table view: stage, count and share of first
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row. Pills take the chart colours in order (`--tc-chart-1` to `--tc-chart-6`) unless a stage gives its own `color`;
-`mono` draws them all in one ink, `--tc-stgb-mono`. The track is `--tc-stgb-track` and the pill height
-`--tc-stgb-pill-h`. When a stage is in front, the others' pills fade towards the track by colour, not by opacity, so
-their names and counts keep their contrast. `still` (or the system's reduced-motion setting) draws everything at once.
+One white card, with the header as its first row. Pills take the chart colours in order (`--tc-chart-1` to
+`--tc-chart-6`) unless a stage gives its own `color`; `mono` draws them all in one ink, `--tc-stgb-mono`. The track is
+`--tc-stgb-track` and the pill height `--tc-stgb-pill-h`. When a stage is in front, the others' pills fade towards the
+track by colour, not by opacity, so their names and counts keep their contrast. `still` (or the system's
+reduced-motion setting) draws everything at once.
 
 ## Usage
 
@@ -193,7 +193,6 @@ export class StageBarsExample {
 | `still` | `still` | `boolean` | `false` | Draws everything where it ends, with no entrance |
 | `labels` | – | `Partial<StageBarsLabels>` | `{}` | Words the page can rename, merged over `defaultStageBarsLabels` |
 | `shownStages` | – | `StageBarsStage[]` | – | The stages shown: the chosen range's, else `stages` |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -214,16 +213,16 @@ export class StageBarsExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-stgb-mono` | `var(--tc-text-muted)` | both |
-| `--tc-stgb-track` | `var(--tc-fill-subtle)` | both |
-| `--tc-stgb-pill-h` | `14px` | both |
-| `--tc-stgb-surface` | `var(--tc-surface-raised)` | standard, clean |
+| Custom property | Value |
+| --- | --- |
+| `--tc-stgb-mono` | `var(--tc-text-muted)` |
+| `--tc-stgb-track` | `var(--tc-fill-subtle)` |
+| `--tc-stgb-pill-h` | `14px` |
+| `--tc-stgb-surface` | `var(--tc-surface-raised)` |
 
-#### Design tokens it reads (69)
+#### Design tokens it reads (58)
 
-`--tc-border-default`, `--tc-border-selected`, `--tc-border-strong`, `--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-3xl`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-semibold`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-line-height-display`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-pill-font-size-lg`, `--tc-pill-font-weight`, `--tc-pill-h-lg`, `--tc-pill-radius`, `--tc-radius-2xs`, `--tc-radius-full`, `--tc-radius-md`, `--tc-seg-pad`, `--tc-seg-thumb-bg`, `--tc-seg-thumb-shadow`, `--tc-seg-track-bg`, `--tc-seg-track-radius`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-stgb-ink`, `--tc-surface-inverse`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-on-inverse`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tracking-tight`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-border-default`, `--tc-border-selected`, `--tc-border-strong`, `--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-duration-fast`, `--tc-duration-instant`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-3xl`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-semibold`, `--tc-hairline`, `--tc-line-height-display`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-pill-font-size-lg`, `--tc-pill-font-weight`, `--tc-pill-h-lg`, `--tc-pill-radius`, `--tc-radius-2xs`, `--tc-radius-full`, `--tc-radius-md`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-stgb-ink`, `--tc-surface-inverse`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-on-inverse`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tracking-tight`
 
 ## Frameworks
 
@@ -419,7 +418,7 @@ Follows the WAI-ARIA [Listbox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

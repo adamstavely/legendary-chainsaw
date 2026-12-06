@@ -13,7 +13,7 @@ import { initials } from "./internal/util";
  * nothing in work, which also get a panel of their own at the top. The list groups by priority or by severity and can
  * show only the uncovered gaps.
  *   · each list is one tab stop: ↑ / ↓ move between rows, Home / End to the ends; Enter or a click fires tc-open
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-gap-exposure .gaps=${[{ id: "g1", text: "No benchmark suite.", severity: "high", item: "Neuromorphic Computing", priority: 1, work: 0 }]}></tc-gap-exposure>
  */
@@ -283,24 +283,8 @@ export class TcGapExposure extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="gexp"] {
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="gexp"] {
+/* One quiet white card */
+[data-ui="gexp"] {
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -326,7 +310,6 @@ export class TcGapExposure extends TcElement {
 :where([data-ui="gexp"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 [data-ui="gexp"] button:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-gexp__sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-gexp__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 /* ----- The stats ----- */
 .ui-gexp__stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: var(--tc-hairline) solid var(--tc-divider); }
 .ui-gexp__stat { display: grid; gap: var(--tc-space-0-5); padding: var(--tc-space-3) var(--tc-space-4); }
@@ -350,7 +333,6 @@ export class TcGapExposure extends TcElement {
 .ui-gexp__seg-label { padding: 0 var(--tc-space-2); font-size: var(--tc-font-size-xs); color: var(--tc-text-muted); }
 .ui-gexp__seg-btn { height: calc(var(--tc-control-h-sm) - var(--tc-space-1)); padding: 0 var(--tc-space-2-5) !important; border-radius: calc(var(--tc-seg-track-radius) - var(--tc-space-0-5)); font-size: var(--tc-font-size-sm); color: var(--tc-text-secondary); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-gexp__seg-btn[aria-pressed="true"] { background: var(--tc-seg-thumb-bg) !important; box-shadow: var(--tc-seg-thumb-shadow); color: var(--tc-text-primary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-gexp__seg-btn[aria-pressed="true"] { font-weight: var(--tc-font-weight-strong); }
 .ui-gexp__toggle { display: inline-flex; align-items: center; gap: var(--tc-space-2); font-size: var(--tc-font-size-sm); color: var(--tc-text-secondary); }
 .ui-gexp__switch { position: relative; width: var(--tc-switch-w); height: var(--tc-switch-h); border-radius: var(--tc-switch-radius); background: var(--tc-switch-off); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-gexp__switch::after { content: ""; position: absolute; top: calc((var(--tc-switch-h) - var(--tc-switch-knob)) / 2); left: calc((var(--tc-switch-h) - var(--tc-switch-knob)) / 2); width: var(--tc-switch-knob); height: var(--tc-switch-knob); border-radius: 50%; background: var(--tc-switch-knob-bg); box-shadow: var(--tc-shadow-control); transition: transform var(--tc-duration-fast) var(--tc-ease-move); }

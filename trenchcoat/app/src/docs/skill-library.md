@@ -35,11 +35,9 @@ and the page does the adding. Pressing a skill's name opens it, usually in `skil
 5. **Switch** `.ui-skl__switch` – on or off, with the word beside it
 6. **Add skill** `.ui-skl__add` – a menu of Upload, From a URL and Create
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; the update badge is a filled pill. Clean is one white card
-with the header as its first row, a hairline under the filters and an outlined badge. `--tc-skl-menu-w` sets the Add
-skill menu's minimum width.
+One white card, with the header as its first row. A hairline sits under the filters and the update badge is outlined. `--tc-skl-menu-w` sets the Add skill menu's minimum width.
 
 ## Keyboard
 

@@ -9,7 +9,7 @@
 Judge scores on live chats day by day – a line per criterion with a band from its sample size, the changes pinned on the time axis, a sentence saying what moved since the latest one, a 7 / 30 / 90-day switch, criterion toggles and a table view
 
 - **Element:** `<tc-quality-trend>`
-- **Size:** 11.1 KB gzip · 34.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.7 KB gzip · 33.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -58,11 +58,11 @@ before it is studied.
 5. **Chart** `.ui-qtr__plot` – a line and a band per criterion, the score scale and the dates
 6. **Change pins** `.ui-qtr__pins` – a mark per change on its date, with a tooltip
 
-## Looks
+## Appearance
 
-Standard puts the header on a gray tray above a white card; Clean is one white card with the header as its first row.
-Criteria take `--tc-chart-1…6` in order, or their own `color`, and each is drawn solid, dashed, dotted or dash-dot too.
-The band's strength is `--tc-quality-trend-band` (0.14); the pin's size `--tc-quality-trend-pin`.
+One white card with the header as its first row. Criteria take `--tc-chart-1…6` in order, or their own `color`, and
+each is drawn solid, dashed, dotted or dash-dot too. The band's strength is `--tc-quality-trend-band` (0.14); the
+pin's size `--tc-quality-trend-pin`.
 
 ## Usage
 
@@ -196,7 +196,6 @@ export class QualityTrendExample {
 | `threshold` | `threshold` | `number` | `0.1` | How far a mean must move for the summary to call it a change |
 | `locale` | `locale` | `string` | `"en-US"` | Formats dates and numbers |
 | `timeZone` | `time-zone` | `string` | `"UTC"` | The time zone dates are read in – UTC by default, so a day's midnight stays that day |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -212,11 +211,11 @@ export class QualityTrendExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-quality-trend-band` | `0.14` | both |
-| `--tc-quality-trend-tip-w` | `220px` | both |
-| `--tc-quality-trend-pin` | `22px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-quality-trend-band` | `0.14` |
+| `--tc-quality-trend-tip-w` | `220px` |
+| `--tc-quality-trend-pin` | `22px` |
 
 #### Design tokens it reads (63)
 
@@ -426,7 +425,7 @@ read as "Prompt v13 → v14, 3 Nov" with its detail. Changing the range or a tog
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

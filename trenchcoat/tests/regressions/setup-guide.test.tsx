@@ -2,11 +2,9 @@
  * state after unmount (Phase 3) */
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import * as standard from "@components/setup-guide";
-import * as clean from "@components/setup-guide-clean";
+import * as clean from "@components/setup-guide";
 
 const styles = [
-  ["standard", standard],
   ["clean", clean],
 ] as const;
 

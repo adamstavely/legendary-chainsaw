@@ -527,7 +527,7 @@ describe("tc-verification-queue – verdicts per source type", () => {
   });
 
   for (const theme of ["light", "dark"])
-    test(`axe: verdicts and the new source types pass in both looks (${theme})`, async () => {
+    test(`axe: verdicts and the new source types pass (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="background: ${theme === "dark" ? "#0e0e10" : "#fff"}; padding: 8px">
         <tc-verification-queue filter="all" .claims=${MEDIA} .verdicts=${VERDICTS}></tc-verification-queue>
         <tc-verification-queue look="clean" aria-label="Clean queue" filter="all" .claims=${[{ ...MEDIA[1], status: "incorrect", verdict: "misread" }, ...MEDIA.slice(2)]} .verdicts=${VERDICTS}></tc-verification-queue>

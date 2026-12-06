@@ -4,13 +4,12 @@ import { ifDefined } from "lit/directives/if-defined.js";
 import { repeat } from "lit/directives/repeat.js";
 import { TcElement } from "./internal/base";
 import { FocusRescueController, rescueFocus } from "./internal/controllers";
-import type { Look } from "./internal/look";
 import { safeUrl } from "./internal/safe-url";
 
 /*
  * <tc-notification-stack> – the Lit port of src/components/notification-stack.tsx: notices stacked behind each other.
  * Only the front card can be read; the others peek out below it. Dismissing the front card slides it away and the
- * next one moves up – one notice at a time. Clean draws one white card per notice with hairline shadows.
+ * next one moves up – one notice at a time. Each notice is one white card with hairline shadows.
  *
  *   <tc-notification-stack .notices=${[{ id: "a", title: "Maintenance", text: "Sunday 02:00 UTC" }]}></tc-notification-stack>
  *
@@ -45,11 +44,11 @@ const pattern = (kind: NoticePattern) => html`<svg class="ui-ns__pattern" viewBo
       : svg`${[0, 1, 2, 3, 4, 5, 6, 7].map((i) => svg`<path d=${`M210 6 L${210 - Math.cos((i * Math.PI) / 16) * 230} ${6 + Math.sin((i * Math.PI) / 16) * 230}`}></path>`)}<path d="M120 6a90 90 0 0 0 90 90"></path><circle cx="146" cy="70" r="3.5" class="ui-ns__dot"></circle>`}
 </svg>`;
 
-const closeIcon = (look: Look) =>
-  html`<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width=${look === "clean" ? "1.1" : "1.4"} stroke-linecap="round" aria-hidden="true">${svg`<path d="m4 4 8 8M12 4l-8 8"></path>`}</svg>`;
+const closeIcon = () =>
+  html`<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" aria-hidden="true">${svg`<path d="m4 4 8 8M12 4l-8 8"></path>`}</svg>`;
 
-const arrowIcon = (look: Look) =>
-  html`<svg viewBox="0 0 16 16" width=${look === "clean" ? 16 : 14} height=${look === "clean" ? 16 : 14} fill="none" stroke="currentColor" stroke-width=${look === "clean" ? "1.1" : "1.4"} stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${svg`<path d="M5 11 11 5M6 5h5v5"></path>`}</svg>`;
+const arrowIcon = () =>
+  html`<svg viewBox="0 0 16 16" width=${16} height=${16} fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${svg`<path d="M5 11 11 5M6 5h5v5"></path>`}</svg>`;
 
 /**
  * Notices stacked behind each other; dismissing the front one brings up the next.
@@ -168,7 +167,6 @@ export class TcNotificationStack extends TcElement {
   }
 
   protected override render() {
-    const look = this.resolvedLook;
     const visible = this.visible;
     // The leaving card was the front one, so it stays on top while it slides away
     const items = [...this.leaving, ...visible];
@@ -203,14 +201,14 @@ export class TcNotificationStack extends TcElement {
                     this.dismiss(notice);
                   }}
                 >
-                  ${closeIcon(look)}
+                  ${closeIcon()}
                 </button>
               </div>
               <h3 class="ui-ns__title">${notice.title}</h3>
               <p class="ui-ns__text">${notice.text}</p>
               ${a
                 ? safeUrl(a.href)
-                  ? html`<a class="ui-ns__btn" href=${ifDefined(safeUrl(a.href))} target=${ifDefined(a.external ? "_blank" : undefined)} rel=${ifDefined(a.external ? "noreferrer" : undefined)} @click=${() => a.onClick?.()}>${a.label}${a.external ? arrowIcon(look) : nothing}</a>`
+                  ? html`<a class="ui-ns__btn" href=${ifDefined(safeUrl(a.href))} target=${ifDefined(a.external ? "_blank" : undefined)} rel=${ifDefined(a.external ? "noreferrer" : undefined)} @click=${() => a.onClick?.()}>${a.label}${a.external ? arrowIcon() : nothing}</a>`
                   : html`<button type="button" class="ui-ns__btn" @click=${() => a.onClick?.()}>${a.label}</button>`
                 : nothing}
             </div>
@@ -220,22 +218,8 @@ export class TcNotificationStack extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="ns"] {
-  /* Illustration art: the corner pattern */
-  --tc-notification-stack-art-stroke: light-dark(#e3e3e3, rgba(255, 255, 255, 0.08));
-  --tc-notification-stack-art-dot: light-dark(#d4d4d4, rgba(255, 255, 255, 0.22));
-  --tc-notification-stack-art-fill: light-dark(#f5f5f5, rgba(255, 255, 255, 0.04));
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  max-width: 380px;
-  font-family: var(--tc-font-sans);
-  color: var(--tc-text-primary);
-  -webkit-font-smoothing: antialiased;
-  transition: height var(--tc-duration-slower) var(--tc-ease-move);
-}
 /* Colors and motion as variables – override them on [data-ui="ns"] */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="ns"] {
+[data-ui="ns"] {
   /* Illustration art: the corner pattern */
   --tc-notification-stack-art-stroke: light-dark(rgba(0, 0, 0, 0.07), rgba(255, 255, 255, 0.07));
   /* Strokes are shadows: a 0.5px hairline plus a soft lift */
@@ -254,7 +238,7 @@ export class TcNotificationStack extends TcElement {
   transition: height var(--tc-duration-slower) var(--tc-ease-move);
 }
 [data-ui="ns"] *, [data-ui="ns"] *::before, [data-ui="ns"] *::after { box-sizing: border-box; }
-/* Focus: the ring token in both looks */
+/* Focus: the ring token */
 [data-ui="ns"] button:focus-visible,
 [data-ui="ns"] a:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 /* The action looks exactly like a secondary Button */
@@ -284,25 +268,10 @@ export class TcNotificationStack extends TcElement {
 .ui-ns__btn svg { color: var(--tc-icon-muted); }
 .ui-ns__btn:has(svg) { padding-right: calc(var(--tc-control-px-md) - 2px); }
 .ui-ns__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-:where([data-look="standard"], [data-look="standard"] *).ui-ns__card {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  overflow: hidden;
-  background: var(--tc-surface-raised);
-  border-radius: var(--tc-card-radius);
-  box-shadow: var(--tc-card-shadow);
-  transform-origin: 50% 100%;
-  transition:
-    transform var(--tc-duration-slower) var(--tc-ease-move),
-    opacity var(--tc-duration-slow) var(--tc-ease-standard),
-    box-shadow var(--tc-duration-slow) var(--tc-ease-standard);
-}
-:where([data-look="clean"], [data-look="clean"] *):where([data-ui="ns"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-:where([data-look="clean"], [data-look="clean"] *):where([data-ui="ns"]) svg { flex: none; }
+:where([data-ui="ns"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+:where([data-ui="ns"]) svg { flex: none; }
 /* One white card per notice – the edge is a shadow, not a border */
-:where([data-look="clean"], [data-look="clean"] *).ui-ns__card {
+.ui-ns__card {
   position: absolute;
   top: 0;
   left: 0;
@@ -325,63 +294,6 @@ export class TcNotificationStack extends TcElement {
   transform: translateX(40px) scale(0.98) !important;
   transition: transform var(--tc-duration-slow) var(--tc-ease-move), opacity var(--tc-duration-moderate) var(--tc-ease-standard);
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-ns__pattern {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 220px;
-  height: 160px;
-  stroke: var(--tc-notification-stack-art-stroke);
-  stroke-width: 1;
-  pointer-events: none;
-  /* Only the top-right corner, fading out towards the text */
-  -webkit-mask-image: radial-gradient(120% 110% at 100% 0%, #000 20%, transparent 70%);
-  mask-image: radial-gradient(120% 110% at 100% 0%, #000 20%, transparent 70%);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-ns__dot { fill: var(--tc-notification-stack-art-dot); stroke: none; }
-:where([data-look="standard"], [data-look="standard"] *).ui-ns__fill { fill: var(--tc-notification-stack-art-fill); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ns__body {
-  position: relative;
-  padding: var(--tc-space-4-5) var(--tc-space-5) var(--tc-space-5);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-ns__btn { margin-top: var(--tc-space-4); }
-:where([data-look="standard"], [data-look="standard"] *).ui-ns__top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 26px;
-  margin-bottom: var(--tc-space-3-5);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-ns__badge {
-  display: inline-flex;
-  align-items: center;
-  height: var(--tc-pill-h);
-  padding: 0 var(--tc-pill-px);
-  border-radius: var(--tc-pill-radius);
-  background: var(--tc-surface-overlay);
-  box-shadow: inset 0 0 0 1px var(--tc-border-default);
-  font-size: var(--tc-pill-font-size);
-  font-weight: var(--tc-pill-font-weight);
-  line-height: var(--tc-line-height-none);
-  letter-spacing: var(--tc-eyebrow-tracking);
-  text-transform: uppercase;
-  color: var(--tc-text-secondary);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-ns__close {
-  display: grid;
-  place-items: center;
-  width: var(--tc-control-h-sm);
-  height: var(--tc-control-h-sm);
-  margin: -2px -6px 0 0;
-  padding: 0;
-  border: 0;
-  border-radius: var(--tc-control-radius-sm);
-  background: transparent;
-  color: var(--tc-text-muted);
-  cursor: pointer;
-  transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-ns__close:hover { background: var(--tc-fill-default); color: var(--tc-text-primary); }
 .ui-ns__title {
   margin: 0;
   font-size: var(--tc-title-font-size);
@@ -390,15 +302,8 @@ export class TcNotificationStack extends TcElement {
   letter-spacing: var(--tc-title-tracking);
   color: var(--tc-title-color);
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-ns__text {
-  margin: var(--tc-space-1-5) 0 0;
-  max-width: 34ch;
-  font-size: var(--tc-font-size-lg);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-}
 /* Quiet hairline art in the top-right corner, with one blue mark */
-:where([data-look="clean"], [data-look="clean"] *).ui-ns__pattern {
+.ui-ns__pattern {
   position: absolute;
   top: 0;
   right: 0;
@@ -410,13 +315,13 @@ export class TcNotificationStack extends TcElement {
   -webkit-mask-image: radial-gradient(120% 110% at 100% 0%, #000 20%, transparent 70%);
   mask-image: radial-gradient(120% 110% at 100% 0%, #000 20%, transparent 70%);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-ns__dot { fill: var(--tc-accent); stroke: none; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ns__fill { fill: var(--tc-accent-subtle); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ns__body {
+.ui-ns__dot { fill: var(--tc-accent); stroke: none; }
+.ui-ns__fill { fill: var(--tc-accent-subtle); }
+.ui-ns__body {
   position: relative;
   padding: var(--tc-space-3) var(--tc-space-3) var(--tc-space-4) var(--tc-space-4);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-ns__top {
+.ui-ns__top {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -424,7 +329,7 @@ export class TcNotificationStack extends TcElement {
   margin-bottom: var(--tc-space-2);
 }
 /* Tiny label: tinted fill, 10px uppercase */
-:where([data-look="clean"], [data-look="clean"] *).ui-ns__badge {
+.ui-ns__badge {
   display: inline-flex;
   align-items: center;
   height: var(--tc-pill-h);
@@ -439,7 +344,7 @@ export class TcNotificationStack extends TcElement {
   color: var(--tc-text-secondary);
 }
 /* Ghost icon button */
-:where([data-look="clean"], [data-look="clean"] *).ui-ns__close {
+.ui-ns__close {
   display: grid;
   place-items: center;
   width: var(--tc-control-h-md);
@@ -447,10 +352,10 @@ export class TcNotificationStack extends TcElement {
   border-radius: var(--tc-control-radius-md);
   transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard);
 }
-:where([data-ui="ns"]) :where([data-look="clean"], [data-look="clean"] *).ui-ns__close { color: var(--tc-icon-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ns__close:hover { background: var(--tc-fill-subtle); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ns__title { padding-right: var(--tc-space-1); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ns__text {
+:where([data-ui="ns"]) .ui-ns__close { color: var(--tc-icon-muted); }
+.ui-ns__close:hover { background: var(--tc-fill-subtle); color: var(--tc-text-primary); }
+.ui-ns__title { padding-right: var(--tc-space-1); }
+.ui-ns__text {
   margin: var(--tc-space-0-5) 0 0;
   padding-right: var(--tc-space-1);
   max-width: 38ch;
@@ -461,13 +366,13 @@ export class TcNotificationStack extends TcElement {
 /* Secondary button: white with the card's hairline shadow */
 /* Narrow stacks (phones) */
 @container (max-width: 340px) {
-:where([data-look="clean"], [data-look="clean"] *).ui-ns__body { padding: var(--tc-space-2-5) var(--tc-space-2-5) var(--tc-space-3-5) var(--tc-space-3-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ns__text { max-width: none; }
+.ui-ns__body { padding: var(--tc-space-2-5) var(--tc-space-2-5) var(--tc-space-3-5) var(--tc-space-3-5); }
+.ui-ns__text { max-width: none; }
 }
 /* Touch screens: bigger tap targets */
 @media (pointer: coarse) {
-:where([data-look="clean"], [data-look="clean"] *).ui-ns__close { width: 36px; height: 36px; margin: -4px -4px -4px 0; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ns__btn { height: 36px; padding: 0 var(--tc-space-3-5); }
+.ui-ns__close { width: 36px; height: 36px; margin: -4px -4px -4px 0; }
+.ui-ns__btn { height: 36px; padding: 0 var(--tc-space-3-5); }
 }
 @media (prefers-reduced-motion: reduce) {
   [data-ui="ns"], .ui-ns__card, .ui-ns__card > * { transition: none; }

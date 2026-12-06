@@ -1,7 +1,7 @@
 /*
  * <tc-evidence-list> in real browsers: the exhibits with type, source tag, status and holder; the header's count and
  * sync; opening a chain of custody with integrity and copyable hashes; the keyboard; controlled use; the React wrapper
- * and axe in both looks and themes.
+ * and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -50,25 +50,23 @@ const EXHIBITS: Exhibit[] = [
 
 const row = (el: Element, id: string) => el.querySelector<HTMLButtonElement>(`.ui-evl__row[data-id="${id}"]`)!;
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
-const make = (look: "standard" | "clean" = "standard") =>
+const make = (look: "clean" = "clean") =>
   fixture<TcEvidenceList>(html`<tc-evidence-list look=${look} note="Kept in the evidence system." .synced=${T + 24 * H} .exhibits=${EXHIBITS}></tc-evidence-list>`);
 
 describe("tc-evidence-list", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: each exhibit's reference, title, type, source tag, status and holder; the header's count and sync`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("evl");
-      expect(el.dataset.look).toBe(look);
-      expect([...el.querySelectorAll(".ui-evl__ref")].map((r) => r.textContent)).toEqual(["E-101", "E-114", "E-120"]);
-      expect(row(el, "a").querySelector(".ui-evl__tag")!.textContent!.replace(/\s+/g, " ").trim()).toBe("Client · A1");
-      expect([...el.querySelectorAll<HTMLElement>(".ui-evl__tag")].map((t) => t.dataset.band)).toEqual(["high", "low"]);
-      expect([...el.querySelectorAll(".ui-evl__status")].map((s) => s.textContent!.trim())).toEqual(["Sealed", "In analysis", "On-hold"]);
-      expect(row(el, "a").querySelector(".ui-evl__sr")!.textContent).toBe(`, Signed agreement, Document, source Client, grade A1, high confidence, ${new Intl.DateTimeFormat(undefined, { day: "numeric", month: "short", year: "numeric" }).format(T)}, Sealed, Room B`);
-      expect(el.querySelector(".ui-evl__count")!.textContent!.replace(/\s+/g, " ").trim()).toBe(`3 linked · synced ${new Intl.DateTimeFormat(undefined, { day: "numeric", month: "short" }).format(T + 24 * H)}`);
-      expect(el.querySelector(".ui-evl__note")!.textContent).toBe("Kept in the evidence system.");
-      expect(el.querySelectorAll('.ui-evl__list [tabindex="0"]')).toHaveLength(1);
-    });
-  }
+  test(`each exhibit's reference, title, type, source tag, status and holder; the header's count and sync`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("evl");
+    expect(el.dataset.look).toBe("clean");
+    expect([...el.querySelectorAll(".ui-evl__ref")].map((r) => r.textContent)).toEqual(["E-101", "E-114", "E-120"]);
+    expect(row(el, "a").querySelector(".ui-evl__tag")!.textContent!.replace(/\s+/g, " ").trim()).toBe("Client · A1");
+    expect([...el.querySelectorAll<HTMLElement>(".ui-evl__tag")].map((t) => t.dataset.band)).toEqual(["high", "low"]);
+    expect([...el.querySelectorAll(".ui-evl__status")].map((s) => s.textContent!.trim())).toEqual(["Sealed", "In analysis", "On-hold"]);
+    expect(row(el, "a").querySelector(".ui-evl__sr")!.textContent).toBe(`, Signed agreement, Document, source Client, grade A1, high confidence, ${new Intl.DateTimeFormat(undefined, { day: "numeric", month: "short", year: "numeric" }).format(T)}, Sealed, Room B`);
+    expect(el.querySelector(".ui-evl__count")!.textContent!.replace(/\s+/g, " ").trim()).toBe(`3 linked · synced ${new Intl.DateTimeFormat(undefined, { day: "numeric", month: "short" }).format(T + 24 * H)}`);
+    expect(el.querySelector(".ui-evl__note")!.textContent).toBe("Kept in the evidence system.");
+    expect(el.querySelectorAll('.ui-evl__list [tabindex="0"]')).toHaveLength(1);
+  });
 
   test("page statuses merge over the defaults; an empty list says so", async () => {
     const el = await make();
@@ -212,7 +210,7 @@ describe("tc-evidence-list", () => {
   for (const theme of ["light", "dark"] as const) {
     test(`axe (${theme}): no violations in either look`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
-        <tc-evidence-list look="standard" description="Matter 24-0187" note="Kept in the evidence system." .exhibits=${EXHIBITS} .selected=${"a"}></tc-evidence-list>
+        <tc-evidence-list look="clean" description="Matter 24-0187" note="Kept in the evidence system." .exhibits=${EXHIBITS} .selected=${"a"}></tc-evidence-list>
         <tc-evidence-list look="clean" description="Matter 24-0187" note="Kept in the evidence system." .exhibits=${EXHIBITS} .selected=${"a"}></tc-evidence-list>
         <tc-evidence-list look="clean" .exhibits=${EXHIBITS} .selected=${"b"}></tc-evidence-list>
       </div>`);

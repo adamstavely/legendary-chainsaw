@@ -9,7 +9,7 @@
 Points by two values with a third as the circle's area, or a scatter plot without it – the largest emphasised and named where names fit, points by group with a legend that isolates, hides and shows each group, stat tiles under it, and a canvas for thousands of points
 
 - **Element:** `<tc-bubble-chart>`
-- **Size:** 29.6 KB gzip · 85.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 29.1 KB gzip · 82.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -75,17 +75,17 @@ format and a change in % with its sign.
 8. **Legend** `.ui-bbl__legend` – with `group`, a toggle button `.ui-bbl__key` per group, its swatch `.ui-bbl__swatch`
 9. **Stat tile** `.ui-bbl__stat` – with `stats`, a name `.ui-bbl__stat-label` and value `.ui-bbl__stat-value`, and its
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row; `bare` drops both, for a chart inside another component. Inks come from the chart tokens through overridable
-component tokens on the element: `--tc-plot-accent` and `--tc-plot-rest` for emphasis, `--tc-plot-grid` for grid
-lines, `--tc-plot-bg` for the line parting overlapping circles, and `--tc-bbl-trend` for the trend line and its band. The canvas reads the same tokens, so it follows the
-look and the theme. Groups take `--tc-plot-ink-1` to `--tc-plot-ink-6`; the points the legend isn't isolating take
+One white card with the header as its first row; `bare` drops the card and its header, for a chart inside another
+component. Inks come from the chart tokens through overridable component tokens on the element: `--tc-plot-accent` and
+`--tc-plot-rest` for emphasis, `--tc-plot-grid` for grid lines, `--tc-plot-bg` for the line parting overlapping
+circles, and `--tc-bbl-trend` for the trend line and its band. The canvas reads the same tokens, so it follows the
+theme. Groups take `--tc-plot-ink-1` to `--tc-plot-ink-6`; the points the legend isn't isolating take
 `--tc-bbl-muted`. A hidden group's swatch turns to an outline and its name is struck through, so it doesn't rest on
-colour. Stat tiles are white tiles on the Standard tray and wells in the Clean card, at least `--tc-bbl-stat-min` wide,
-wrapping on narrow cards. Names are written in the text inks beside the circles, never on them. `still` (or the system's
-reduced-motion setting) draws everything at once.
+colour. Stat tiles are wells in the card, at least `--tc-bbl-stat-min` wide, wrapping on narrow cards. Names are
+written in the text inks beside the circles, never on them. `still` (or the system's reduced-motion setting) draws
+everything at once.
 
 ## Usage
 
@@ -269,7 +269,6 @@ export class BubbleChartExample {
 | `labels` | – | `Partial<ChartLabels>` | `{}` | The words it shows and says, merged over defaultChartLabels |
 | `sync` | `sync` | `string \| undefined` | `undefined` | A group name: charts with the same one follow each other's pointer – pointing at a day in one shows that day, with its tooltip, in the others (matched by x) |
 | `overallTotal` | `overall-total` | `ChartTotal` | `"auto"` | The overall total above the plot and as the table's last row: "auto" shows it where the values add up (amounts such as counts or spend, not percentages, prices or scores), "on" always, "off" never |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -295,15 +294,15 @@ export class BubbleChartExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-bbl-trend` | `var(--tc-text-primary)` | both |
-| `--tc-bbl-muted` | `var(--tc-border-default)` | both |
-| `--tc-bbl-stat-min` | `120px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-bbl-trend` | `var(--tc-text-primary)` |
+| `--tc-bbl-muted` | `var(--tc-border-default)` |
+| `--tc-bbl-stat-min` | `120px` |
 
-#### Design tokens it reads (27)
+#### Design tokens it reads (24)
 
-`--tc-bbl-key`, `--tc-border-default`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-size-lg`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-strong`, `--tc-line-height-tight`, `--tc-plot-bg`, `--tc-plot-focus`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-status-danger-fg`, `--tc-status-success-fg`, `--tc-surface-on-tray`, `--tc-surface-sunken`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`
+`--tc-bbl-key`, `--tc-border-default`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-size-lg`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-strong`, `--tc-line-height-tight`, `--tc-plot-bg`, `--tc-plot-focus`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-status-danger-fg`, `--tc-status-success-fg`, `--tc-surface-sunken`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`
 
 ## Frameworks
 
@@ -522,7 +521,7 @@ The legend, with `group`, is a toolbar with one tab stop of its own:
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -551,7 +550,7 @@ The legend, with `group`, is a toolbar with one tab stop of its own:
 | Array.prototype.at() | 92 | 90 | 15.4 | 15.4 | internal/chart/element | – |
 | Object.hasOwn() | 93 | 92 | 15.4 | 15.4 | internal/chart/accessor | – |
 | inset | 87 | 66 | 14.1 | 14.1 | internal/popover | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, internal/chart/element, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | internal/chart/element, internal/popover | – |
 | IntersectionObserver | 51 (Edge 15) | 55 | 12.1 | 12.2 | internal/chart/element | – |
 

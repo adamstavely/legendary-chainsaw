@@ -34,12 +34,11 @@ Live, Paused or “You're in control”, with Pause and Take over at hand at eve
 6. **Flag** `.ui-lv__flag` – the agent's name, what it types, the keys or the scroll
 7. **Caption** `.ui-lv__cap` – “Step 4 of 9” and what the step is
 
-## Looks
+## Appearance
 
-Standard sets the header and the caption on a gray tray with the screen on a white card between them; Pause and Take
-over are small secondary and primary buttons. Clean has no tray: one white card with the header inside it, the screen
-inset with smaller corners, and default-size buttons. In a container under 380px wide both hide the title and show
-the buttons as icons only, and the caption stacks under the step number.
+One white card with the header inside it, the screen inset with smaller corners, and default-size buttons. In a
+container under 380px wide it hides the title and shows the buttons as icons only, and the caption stacks under the
+step number.
 
 ## Keyboard
 

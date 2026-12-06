@@ -35,13 +35,13 @@ another when the chart scrolls into view and glide to their new sizes when the d
 4. **Group header** `.tc-chart__tick` – a group's name and share above its tiles
 5. **Tooltip** `.tc-chart__tip` – the group and item, the value and its share of the total
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row; `bare` drops both, for a chart inside another component. Inks come from the chart tokens through overridable
-component tokens on the element: `--tc-plot-accent` for the emphasised tile and `--tc-plot-rest` for the others. The
-chips are `--tc-plot-bg`, the card's own colour, so the names on them are text on the card – never text on a tile's
-ink. `still` (or the system's reduced-motion setting) draws everything at once.
+One white card, with the header as its first row. `bare` drops the card, for a chart inside another component. Inks
+come from the chart tokens through overridable component tokens on the element: `--tc-plot-accent` for the emphasised
+tile and `--tc-plot-rest` for the others. The chips are `--tc-plot-bg`, the card's own colour, so the names on them
+are text on the card – never text on a tile's ink. `still` (or the system's reduced-motion setting) draws everything
+at once.
 
 ## Keyboard
 

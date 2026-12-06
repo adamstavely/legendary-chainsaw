@@ -9,7 +9,7 @@
 The endless “Trusted by” strip – a seamless loop that eases to a stop on hover, scrubs with inertia and lifts the hovered logo to colour, with a Pause / Play button (uses `button`)
 
 - **Element:** `<tc-logo-marquee>`
-- **Size:** 12.3 KB gzip · 39.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.9 KB gzip · 37.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -23,7 +23,7 @@ The endless “Trusted by” strip – a seamless loop that eases to a stop on h
 
 ## Example
 
-The live example is in the gallery at `#/blocks/logo-marquee`, in both looks; Replay restarts its animations.
+The live example is in the gallery at `#/blocks/logo-marquee`; Replay restarts its animations.
 
 ## Overview
 
@@ -52,11 +52,11 @@ reduced motion it's a static, wrapping row.
 4. **Logo** `.ui-lm__link` – the mark `.ui-lm__mark` and, with `labels`, the name `.ui-lm__name`
 5. **Static row** `.ui-lm__wrap` – the wrapping row shown with reduced motion
 
-## Looks
+## Appearance
 
-One look: the strip takes the page's background. Component tokens on the element: `--tc-lm-h` (the marks' height,
-28 px, 22 px when narrow), `--tc-lm-row-gap`, `--tc-lm-fade` (the edges' fade) and `--tc-lm-dim` (how far the other
-logos step back while one is hovered in full colour).
+The strip takes the page's background. Component tokens on the element: `--tc-lm-h` (the marks' height, 28 px, 22 px
+when narrow), `--tc-lm-row-gap`, `--tc-lm-fade` (the edges' fade) and `--tc-lm-dim` (how far the other logos step back
+while one is hovered in full colour).
 
 ## Usage
 
@@ -180,7 +180,6 @@ export class LogoMarqueeExample {
 | `labels` | `labels` | `MarqueeLabels` | `"none"` | Show the brand name under each mark or beside it, like a wordmark |
 | `label` | `label` | `string` | `"Logos of companies using the product"` | Accessible name of the strip |
 | `buttonLabels` | – | `{ pause: string; play: string }` | `{ pause: "Pause logos", play: "Play logos" }` | The Pause button's name, and the Play button's |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -192,17 +191,17 @@ export class LogoMarqueeExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-lm-h` | `28px` | both |
-| `--tc-lm-g` | `var(--tc-lm-gap, 56px)` | both |
-| `--tc-lm-row-gap` | `20px` | both |
-| `--tc-lm-fade` | `min(14%, 120px)` | both |
-| `--tc-lm-dim` | `0.75` | both |
-| `--tc-lm-touch` | `40px` | both |
-| `--tc-lm-gap` | `56px` | not set – this fallback applies |
-| `--tc-lm-scale` | `1` | not set – this fallback applies |
-| `--tc-lm-brand` | `var(--tc-text-primary)` | not set – this fallback applies |
+| Custom property | Value |
+| --- | --- |
+| `--tc-lm-h` | `28px` |
+| `--tc-lm-g` | `var(--tc-lm-gap, 56px)` |
+| `--tc-lm-row-gap` | `20px` |
+| `--tc-lm-fade` | `min(14%, 120px)` |
+| `--tc-lm-dim` | `0.75` |
+| `--tc-lm-touch` | `40px` |
+| `--tc-lm-gap` | `56px` – not set; this fallback applies |
+| `--tc-lm-scale` | `1` – not set; this fallback applies |
+| `--tc-lm-brand` | `var(--tc-text-primary)` – not set; this fallback applies |
 
 #### Design tokens it reads (15)
 
@@ -404,7 +403,7 @@ The strip is a `region` named by `label`. Only the first set is read and reachab
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -478,7 +477,7 @@ The strip is a `region` named by `label`. Only the first set is read and reachab
 | Typical update | **0.3 ms** | re-render with the same data |
 | First on the page | 19 ms | default properties; includes adding its CSS to the document |
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

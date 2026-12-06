@@ -14,22 +14,19 @@ import { useRootRef } from "../internal/use-root-ref";
 /*
  * Button – a single self-contained file.
  * The styles are injected below, so no extra files are needed.
- * Two looks, picked with the `look` prop (Standard by default):
- *   · Standard: a flat ink chip, a white button with the card ring, 28 · 32 · 40 high
- *   · Clean: a flat ink chip, a white button with hairline shadows, a quiet ghost and a minimal red fill,
- *     24 · 28 · 32 high
- * Both are built from the control and action pattern tokens (--tc-control-*, --tc-action-*), which every
+ * A flat ink chip, a white button with hairline shadows, a quiet ghost and a minimal red fill, 24 · 28 · 32 high.
+ * Built from the control and action pattern tokens (--tc-control-*, --tc-action-*), which every
  * hand-rolled action in the library uses too.
  */
 
+/** @deprecated Trenchcoat has one design; the look is ignored */
 export type Look = "standard" | "clean";
-const DEFAULT_LOOK: Look = "standard";
 const ROOT_CLASS = "ui-button";
 
 export type ButtonProps = ComponentPropsWithRef<"button"> & {
-  /** Visual style: "standard" (the default) or "clean" */
+  /** @deprecated Ignored: Trenchcoat has one design */
   look?: Look;
-  /** primary: dark and filled · secondary: white with an outline (Clean: a hairline shadow) · ghost: text only ·
+  /** primary: dark and filled · secondary: white with a hairline shadow · ghost: text only ·
    *  destructive: red, for deleting */
   variant?: "primary" | "secondary" | "ghost" | "destructive";
   size?: "sm" | "md" | "lg";
@@ -42,7 +39,7 @@ export type ButtonProps = ComponentPropsWithRef<"button"> & {
 };
 
 export function Button({
-  look,
+  look: _look,
   variant = "primary",
   size = "md",
   loading = false,
@@ -79,7 +76,7 @@ export function Button({
       <button
         type={type}
         className={[ROOT_CLASS, className].filter(Boolean).join(" ")}
-        data-look={look ?? DEFAULT_LOOK}
+        data-look="clean"
         data-variant={variant}
         data-size={size}
         data-loading={loading || undefined}
@@ -252,10 +249,7 @@ const css = /* css */ `
     transform var(--tc-duration-fast) var(--tc-ease-move),
     opacity var(--tc-duration-fast) var(--tc-ease-standard);
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-button {
-  letter-spacing: -0.01em;
-}
-/* Sizes follow --tc-control-h-sm/md/lg: Standard 28 · 32 · 40, Clean 24 · 28 · 32 */
+/* Sizes follow --tc-control-h-sm/md/lg: 24 · 28 · 32 */
 .ui-button[data-size="sm"] {
   --tc-button-h: var(--tc-control-h-sm);
   --tc-button-px: var(--tc-control-px-sm);
@@ -268,12 +262,7 @@ const css = /* css */ `
   --tc-button-px: var(--tc-control-px-lg);
   --tc-button-radius: var(--tc-control-radius-lg);
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-button[data-size="lg"] {
-  --tc-button-fs: var(--tc-font-size-lg);
-  --tc-button-gap: 8px;
-  --tc-button-icon: 18px;
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-button[data-size="sm"] {
+.ui-button[data-size="sm"] {
   --tc-button-fs: var(--tc-font-size-sm);
   line-height: var(--tc-line-height-tight);
 }
@@ -318,11 +307,11 @@ const css = /* css */ `
   --tc-button-fg: var(--tc-text-primary);
   background: var(--tc-action-ghost-bg-hover);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-button:is([data-variant="secondary"], [data-variant="ghost"]) .ui-button__icon {
+.ui-button:is([data-variant="secondary"], [data-variant="ghost"]) .ui-button__icon {
   color: var(--tc-icon-muted);
   transition: color var(--tc-duration-fast) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-button[data-variant="ghost"]:hover:not(:disabled) .ui-button__icon {
+.ui-button[data-variant="ghost"]:hover:not(:disabled) .ui-button__icon {
   color: var(--tc-text-primary);
 }
 /* destructive: red label on a light red fill */

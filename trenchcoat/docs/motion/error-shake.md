@@ -9,7 +9,7 @@
 Wraps a field and shakes it once when it turns invalid, with an error outline that pulses and stays and a message that slides in and is announced, never on first load
 
 - **Element:** `<tc-error-shake>`
-- **Size:** 5.3 KB gzip · 14.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 4.9 KB gzip · 13.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -48,9 +48,10 @@ Wraps a field or a short form and shakes it once when it turns invalid. The cont
 2. **Message** `.ui-esk__message` – the error, with an icon, announced as an alert
 3. **Icon** `.ui-esk__icon` – a circle with an exclamation mark
 
-## Looks
+## Appearance
 
-No look of its own. A page can set `--tc-error-shake-color` (the outline), `--tc-error-shake-text` (the message), `--tc-error-shake-distance` (how far it moves) and `--tc-error-shake-ring` (the pulse's reach).
+A page can set `--tc-error-shake-color` (the outline), `--tc-error-shake-text` (the message),
+`--tc-error-shake-distance` (how far it moves) and `--tc-error-shake-ring` (the pulse's reach).
 
 ## Usage
 
@@ -157,12 +158,12 @@ export class ErrorShakeExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-error-shake-color` | `var(--tc-status-danger-solid)` | both |
-| `--tc-error-shake-text` | `var(--tc-status-danger-fg)` | both |
-| `--tc-error-shake-distance` | `6px` | both |
-| `--tc-error-shake-ring` | `3px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-error-shake-color` | `var(--tc-status-danger-solid)` |
+| `--tc-error-shake-text` | `var(--tc-status-danger-fg)` |
+| `--tc-error-shake-distance` | `6px` |
+| `--tc-error-shake-ring` | `3px` |
 
 #### Design tokens it reads (11)
 
@@ -226,7 +227,7 @@ The message is the only alert, so it's read once when it appears. While invalid,
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

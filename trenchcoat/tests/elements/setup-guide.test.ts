@@ -42,150 +42,148 @@ describe("tc-setup-guide", () => {
     expect(el.getAttribute("aria-label")).toBe("Onboarding");
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    describe(look, () => {
-      test("controlled done: a tick fires tc-done-change and, prevented, isn't applied", async () => {
-        const seen: string[][] = [];
-        const el = await fixture<TcSetupGuide>(html`<tc-setup-guide look=${look} .groups=${groups} .done=${["a"]} @tc-done-change=${(e: CustomEvent<{ done: string[] }>) => {
-          e.preventDefault();
-          seen.push(e.detail.done);
-        }}></tc-setup-guide>`);
-        checkbox(el, "Second").click();
-        await settle();
-        expect(seen).toEqual([["a", "b"]]);
-        expect(isChecked(el, "Second")).toBe(false);
-        el.done = ["a", "b"];
-        await settle();
-        expect(isChecked(el, "Second")).toBe(true);
-      });
-
-      test("uncontrolled: a tick applies; changed task flags and added groups are followed", async () => {
-        const el = await fixture<TcSetupGuide>(html`<tc-setup-guide look=${look} .groups=${groups}></tc-setup-guide>`);
-        expect(isChecked(el, "First")).toBe(true);
-        checkbox(el, "Second").click();
-        await settle();
-        expect(isChecked(el, "Second")).toBe(true);
-        el.groups = [{ ...groups[0], tasks: [{ id: "a", label: "First" }, groups[0].tasks[1]] }, groups[1], { id: "x", title: "Extra", tasks: [{ id: "d", label: "Fourth" }] }];
-        await settle();
-        expect(isChecked(el, "First")).toBe(false);
-        expect(isChecked(el, "Second")).toBe(false);
-        expect(groupHead(el, "Extra")).toBeTruthy();
-      });
-
-      test("open group and minimized: controlled through their change events", async () => {
-        const el = await fixture<TcSetupGuide>(html`<tc-setup-guide look=${look} .groups=${groups}></tc-setup-guide>`);
-        expect(openTitle(el)).toBe("Basics");
-        el.openGroup = "launch";
-        await settle();
-        expect(openTitle(el)).toBe("Launch");
-        el.addEventListener("tc-open-group-change", (e) => e.preventDefault(), { once: true });
-        groupHead(el, "Basics").click();
-        await settle();
-        expect(openTitle(el)).toBe("Launch");
-        groupHead(el, "Launch").click();
-        await settle();
-        expect(openTitle(el)).toBe(null);
-        const body = el.querySelector(".ui-sg__body")!;
-        el.addEventListener("tc-minimized-change", (e) => e.preventDefault(), { once: true });
-        el.querySelector<HTMLButtonElement>(".ui-sg__icon-btn")!.click();
-        await settle();
-        expect(body.hasAttribute("data-hidden")).toBe(false);
-        el.minimized = true;
-        await settle();
-        expect(body.hasAttribute("data-hidden")).toBe(true);
-      });
-
-      test("panel ids are the element's own, not built from group ids", async () => {
-        const el = await fixture<TcSetupGuide>(html`<tc-setup-guide look=${look} .groups=${groups}></tc-setup-guide>`);
-        const ids = [...el.querySelectorAll(".ui-sg__panel")].map((p) => p.id);
-        expect(ids.every((id) => id && !id.includes("basics") && !id.includes("launch"))).toBe(true);
-        expect(new Set(ids).size).toBe(2);
-        const head = groupHead(el, "Basics");
-        expect(el.querySelector(`[id="${head.getAttribute("aria-controls")}"]`)).toBeTruthy();
-      });
-
-      test("finishing a group folds it and fires the newly open group; removing the element cancels the timer", async () => {
-        vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
-        const seen: (string | null)[] = [];
-        const el = await fixture<TcSetupGuide>(html`<tc-setup-guide look=${look} .groups=${groups} @tc-open-group-change=${(e: CustomEvent<{ openGroup: string | null }>) => seen.push(e.detail.openGroup)}></tc-setup-guide>`);
-        checkbox(el, "Second").click();
-        await el.updateComplete;
-        vi.advanceTimersByTime(500);
-        await el.updateComplete;
-        expect(seen).toEqual(["launch"]);
-        expect(groupHead(el, "Launch").getAttribute("aria-expanded")).toBe("true");
-        checkbox(el, "Third").click();
-        await el.updateComplete;
-        expect(vi.getTimerCount()).toBe(1);
-        el.remove();
-        expect(vi.getTimerCount()).toBe(0);
-      });
-
-      test("edit and close show when asked for and fire tc-edit / tc-close", async () => {
-        const fired: string[] = [];
-        const plain = await fixture<TcSetupGuide>(html`<tc-setup-guide look=${look} .groups=${groups}></tc-setup-guide>`);
-        expect(plain.querySelector(".ui-sg__edit")).toBe(null);
-        expect(plain.querySelector('[aria-label="Close setup guide"]')).toBe(null);
-        const el = await fixture<TcSetupGuide>(html`<tc-setup-guide look=${look} editable closable .groups=${groups} @tc-edit=${() => fired.push("edit")} @tc-close=${() => fired.push("close")}></tc-setup-guide>`);
-        el.querySelector<HTMLButtonElement>(".ui-sg__edit")!.click();
-        el.querySelector<HTMLButtonElement>('[aria-label="Close setup guide"]')!.click();
-        expect(fired).toEqual(["edit", "close"]);
-      });
-
-      /* WCAG + design pass (f3) */
-      test("minimize makes the body inert (S6) and the toggle controls it", async () => {
-        const el = await fixture<TcSetupGuide>(html`<tc-setup-guide look=${look} .groups=${groups}></tc-setup-guide>`);
-        const body = el.querySelector(".ui-sg__body")!;
-        const toggle = el.querySelector<HTMLButtonElement>('[aria-label="Minimize setup guide"]')!;
-        expect(toggle.getAttribute("aria-controls")).toBe(body.id);
-        expect(toggle.getAttribute("aria-expanded")).toBe("true");
-        expect(body.hasAttribute("inert")).toBe(false);
-        toggle.click();
-        await settle();
-        expect(body.hasAttribute("inert")).toBe(true);
-        expect(el.querySelector('[aria-label="Expand setup guide"]')!.getAttribute("aria-expanded")).toBe("false");
-      });
-
-      test("ticking the last task of a group: focus moves to the group's header before it folds (2.4.3)", async () => {
-        vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
-        const el = await fixture<TcSetupGuide>(html`<tc-setup-guide look=${look} .groups=${groups}></tc-setup-guide>`);
-        const second = checkbox(el, "Second");
-        second.focus();
-        second.click();
-        await el.updateComplete;
-        vi.advanceTimersByTime(500);
-        await el.updateComplete;
-        const head = groupHead(el, "Basics");
-        expect(head.textContent!.trim()).toMatch(/^Basics.*done$/);
-        expect(document.activeElement).toBe(head);
-      });
-
-      test("a locked task names why and is disabled", async () => {
-        const el = await fixture<TcSetupGuide>(html`<tc-setup-guide look=${look} .groups=${[{ id: "g", title: "Basics", tasks: [{ id: "a", label: "First" }, { id: "b", label: "Second" }] }]}></tc-setup-guide>`);
-        const locked = checkbox(el, "Second");
-        expect(locked.textContent!.replace(/\s+/g, " ").trim()).toBe("Second – finish the task before it first");
-        expect(locked.disabled).toBe(true);
-        expect(locked.dataset.state).toBe("locked");
-      });
-
-      test("keyboard: a group header toggles with Enter and Space, tasks tick with Space", async () => {
-        const el = await fixture<TcSetupGuide>(html`<tc-setup-guide look=${look} .groups=${groups}></tc-setup-guide>`);
-        const { userEvent } = await import("vitest/browser");
-        groupHead(el, "Launch").focus();
-        await userEvent.keyboard("{Enter}");
-        await settle();
-        expect(openTitle(el)).toBe("Launch");
-        groupHead(el, "Basics").focus();
-        await userEvent.keyboard(" ");
-        await settle();
-        expect(openTitle(el)).toBe("Basics");
-        checkbox(el, "Second").focus();
-        await userEvent.keyboard(" ");
-        await settle();
-        expect(isChecked(el, "Second")).toBe(true);
-      });
+  describe("clean", () => {
+    test("controlled done: a tick fires tc-done-change and, prevented, isn't applied", async () => {
+      const seen: string[][] = [];
+      const el = await fixture<TcSetupGuide>(html`<tc-setup-guide look=clean .groups=${groups} .done=${["a"]} @tc-done-change=${(e: CustomEvent<{ done: string[] }>) => {
+        e.preventDefault();
+        seen.push(e.detail.done);
+      }}></tc-setup-guide>`);
+      checkbox(el, "Second").click();
+      await settle();
+      expect(seen).toEqual([["a", "b"]]);
+      expect(isChecked(el, "Second")).toBe(false);
+      el.done = ["a", "b"];
+      await settle();
+      expect(isChecked(el, "Second")).toBe(true);
     });
-  }
+
+    test("uncontrolled: a tick applies; changed task flags and added groups are followed", async () => {
+      const el = await fixture<TcSetupGuide>(html`<tc-setup-guide look=clean .groups=${groups}></tc-setup-guide>`);
+      expect(isChecked(el, "First")).toBe(true);
+      checkbox(el, "Second").click();
+      await settle();
+      expect(isChecked(el, "Second")).toBe(true);
+      el.groups = [{ ...groups[0], tasks: [{ id: "a", label: "First" }, groups[0].tasks[1]] }, groups[1], { id: "x", title: "Extra", tasks: [{ id: "d", label: "Fourth" }] }];
+      await settle();
+      expect(isChecked(el, "First")).toBe(false);
+      expect(isChecked(el, "Second")).toBe(false);
+      expect(groupHead(el, "Extra")).toBeTruthy();
+    });
+
+    test("open group and minimized: controlled through their change events", async () => {
+      const el = await fixture<TcSetupGuide>(html`<tc-setup-guide look=clean .groups=${groups}></tc-setup-guide>`);
+      expect(openTitle(el)).toBe("Basics");
+      el.openGroup = "launch";
+      await settle();
+      expect(openTitle(el)).toBe("Launch");
+      el.addEventListener("tc-open-group-change", (e) => e.preventDefault(), { once: true });
+      groupHead(el, "Basics").click();
+      await settle();
+      expect(openTitle(el)).toBe("Launch");
+      groupHead(el, "Launch").click();
+      await settle();
+      expect(openTitle(el)).toBe(null);
+      const body = el.querySelector(".ui-sg__body")!;
+      el.addEventListener("tc-minimized-change", (e) => e.preventDefault(), { once: true });
+      el.querySelector<HTMLButtonElement>(".ui-sg__icon-btn")!.click();
+      await settle();
+      expect(body.hasAttribute("data-hidden")).toBe(false);
+      el.minimized = true;
+      await settle();
+      expect(body.hasAttribute("data-hidden")).toBe(true);
+    });
+
+    test("panel ids are the element's own, not built from group ids", async () => {
+      const el = await fixture<TcSetupGuide>(html`<tc-setup-guide look=clean .groups=${groups}></tc-setup-guide>`);
+      const ids = [...el.querySelectorAll(".ui-sg__panel")].map((p) => p.id);
+      expect(ids.every((id) => id && !id.includes("basics") && !id.includes("launch"))).toBe(true);
+      expect(new Set(ids).size).toBe(2);
+      const head = groupHead(el, "Basics");
+      expect(el.querySelector(`[id="${head.getAttribute("aria-controls")}"]`)).toBeTruthy();
+    });
+
+    test("finishing a group folds it and fires the newly open group; removing the element cancels the timer", async () => {
+      vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+      const seen: (string | null)[] = [];
+      const el = await fixture<TcSetupGuide>(html`<tc-setup-guide look=clean .groups=${groups} @tc-open-group-change=${(e: CustomEvent<{ openGroup: string | null }>) => seen.push(e.detail.openGroup)}></tc-setup-guide>`);
+      checkbox(el, "Second").click();
+      await el.updateComplete;
+      vi.advanceTimersByTime(500);
+      await el.updateComplete;
+      expect(seen).toEqual(["launch"]);
+      expect(groupHead(el, "Launch").getAttribute("aria-expanded")).toBe("true");
+      checkbox(el, "Third").click();
+      await el.updateComplete;
+      expect(vi.getTimerCount()).toBe(1);
+      el.remove();
+      expect(vi.getTimerCount()).toBe(0);
+    });
+
+    test("edit and close show when asked for and fire tc-edit / tc-close", async () => {
+      const fired: string[] = [];
+      const plain = await fixture<TcSetupGuide>(html`<tc-setup-guide look=clean .groups=${groups}></tc-setup-guide>`);
+      expect(plain.querySelector(".ui-sg__edit")).toBe(null);
+      expect(plain.querySelector('[aria-label="Close setup guide"]')).toBe(null);
+      const el = await fixture<TcSetupGuide>(html`<tc-setup-guide look=clean editable closable .groups=${groups} @tc-edit=${() => fired.push("edit")} @tc-close=${() => fired.push("close")}></tc-setup-guide>`);
+      el.querySelector<HTMLButtonElement>(".ui-sg__edit")!.click();
+      el.querySelector<HTMLButtonElement>('[aria-label="Close setup guide"]')!.click();
+      expect(fired).toEqual(["edit", "close"]);
+    });
+
+    /* WCAG + design pass (f3) */
+    test("minimize makes the body inert (S6) and the toggle controls it", async () => {
+      const el = await fixture<TcSetupGuide>(html`<tc-setup-guide look=clean .groups=${groups}></tc-setup-guide>`);
+      const body = el.querySelector(".ui-sg__body")!;
+      const toggle = el.querySelector<HTMLButtonElement>('[aria-label="Minimize setup guide"]')!;
+      expect(toggle.getAttribute("aria-controls")).toBe(body.id);
+      expect(toggle.getAttribute("aria-expanded")).toBe("true");
+      expect(body.hasAttribute("inert")).toBe(false);
+      toggle.click();
+      await settle();
+      expect(body.hasAttribute("inert")).toBe(true);
+      expect(el.querySelector('[aria-label="Expand setup guide"]')!.getAttribute("aria-expanded")).toBe("false");
+    });
+
+    test("ticking the last task of a group: focus moves to the group's header before it folds (2.4.3)", async () => {
+      vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+      const el = await fixture<TcSetupGuide>(html`<tc-setup-guide look=clean .groups=${groups}></tc-setup-guide>`);
+      const second = checkbox(el, "Second");
+      second.focus();
+      second.click();
+      await el.updateComplete;
+      vi.advanceTimersByTime(500);
+      await el.updateComplete;
+      const head = groupHead(el, "Basics");
+      expect(head.textContent!.trim()).toMatch(/^Basics.*done$/);
+      expect(document.activeElement).toBe(head);
+    });
+
+    test("a locked task names why and is disabled", async () => {
+      const el = await fixture<TcSetupGuide>(html`<tc-setup-guide look=clean .groups=${[{ id: "g", title: "Basics", tasks: [{ id: "a", label: "First" }, { id: "b", label: "Second" }] }]}></tc-setup-guide>`);
+      const locked = checkbox(el, "Second");
+      expect(locked.textContent!.replace(/\s+/g, " ").trim()).toBe("Second – finish the task before it first");
+      expect(locked.disabled).toBe(true);
+      expect(locked.dataset.state).toBe("locked");
+    });
+
+    test("keyboard: a group header toggles with Enter and Space, tasks tick with Space", async () => {
+      const el = await fixture<TcSetupGuide>(html`<tc-setup-guide look=clean .groups=${groups}></tc-setup-guide>`);
+      const { userEvent } = await import("vitest/browser");
+      groupHead(el, "Launch").focus();
+      await userEvent.keyboard("{Enter}");
+      await settle();
+      expect(openTitle(el)).toBe("Launch");
+      groupHead(el, "Basics").focus();
+      await userEvent.keyboard(" ");
+      await settle();
+      expect(openTitle(el)).toBe("Basics");
+      checkbox(el, "Second").focus();
+      await userEvent.keyboard(" ");
+      await settle();
+      expect(isChecked(el, "Second")).toBe(true);
+    });
+  });
 
   test("axe: no violations in either look", async () => {
     const wrap = await fixture(html`<div>

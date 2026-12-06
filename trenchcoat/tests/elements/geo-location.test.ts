@@ -1,6 +1,6 @@
 /*
  * <tc-geo-location> in real browsers: decimal and DMS, Copy, the mapping links and their templates, the map behind
- * Show map, bad coordinates, several points, tc-open, the React wrapper and axe in both looks and both themes.
+ * Show map, bad coordinates, several points, tc-open, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -21,7 +21,7 @@ const SITES: GeoPoint[] = [
   { id: "buoy", label: "Lochside sensor buoy", latitude: 57.11853, longitude: -3.82406, zoom: 16 },
   { id: "bad", label: "Imported record", latitude: 157, longitude: 2 },
 ];
-const one = (look: "standard" | "clean" = "standard") =>
+const one = (look: "clean" = "clean") =>
   fixture<TcGeoLocation>(html`<tc-geo-location look=${look} label="North weather mast" latitude="57.04121" longitude="-3.61274" zoom="13"></tc-geo-location>`);
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
 const links = (el: Element) => [...el.querySelectorAll<HTMLAnchorElement>(".ui-geo__link")];
@@ -48,34 +48,32 @@ describe("tc-geo-location", () => {
     expect(decodeURIComponent(embed).split(",").map(Number)).toEqual([19.648, 9.824, 20.352, 10.176]);
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the label, coordinates, notation, Copy, four links and a waiting map`, async () => {
-      const el = await one(look);
-      expect(el.dataset.ui).toBe("geo");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector(".ui-geo__label")!.textContent).toBe("North weather mast");
-      expect(el.querySelector(".ui-geo__coords")!.textContent).toBe("Latitude, longitude: 57.04121, -3.61274");
-      const radios = el.querySelectorAll('[role="radiogroup"] [role="radio"]');
-      expect([...radios].map((r) => [r.textContent, r.getAttribute("aria-checked"), r.getAttribute("tabindex")])).toEqual([
-        ["Decimal", "true", "0"],
-        ["DMS", "false", "-1"],
-      ]);
-      const ls = links(el);
-      expect(ls.map((a) => a.dataset.provider)).toEqual(["google", "apple", "osm", "bing"]);
-      for (const a of ls) {
-        expect(a.target).toBe("_blank");
-        expect(a.rel).toBe("noopener noreferrer");
-        expect(a.textContent).toContain("(opens in a new tab)");
-      }
-      expect(ls[0].href).toBe("https://www.google.com/maps/search/?api=1&query=57.041210,-3.612740");
-      expect(ls[1].href).toBe("https://maps.apple.com/?ll=57.041210,-3.612740&q=North%20weather%20mast&z=13");
-      expect(ls[2].href).toBe("https://www.openstreetmap.org/?mlat=57.041210&mlon=-3.612740#map=13/57.041210/-3.612740");
-      expect(el.querySelector("iframe")).toBeNull();
-      expect(el.querySelector(".ui-geo__map-note")!.textContent).toBe("The map loads from openstreetmap.org");
-      expect(el.querySelector(".ui-geo__show")!.textContent).toBe("Show map of North weather mast");
-      expect(el.querySelector('[role="listbox"]')).toBeNull();
-    });
-  }
+  test(`the label, coordinates, notation, Copy, four links and a waiting map`, async () => {
+    const el = await one("clean");
+    expect(el.dataset.ui).toBe("geo");
+    expect(el.dataset.look).toBe("clean");
+    expect(el.querySelector(".ui-geo__label")!.textContent).toBe("North weather mast");
+    expect(el.querySelector(".ui-geo__coords")!.textContent).toBe("Latitude, longitude: 57.04121, -3.61274");
+    const radios = el.querySelectorAll('[role="radiogroup"] [role="radio"]');
+    expect([...radios].map((r) => [r.textContent, r.getAttribute("aria-checked"), r.getAttribute("tabindex")])).toEqual([
+      ["Decimal", "true", "0"],
+      ["DMS", "false", "-1"],
+    ]);
+    const ls = links(el);
+    expect(ls.map((a) => a.dataset.provider)).toEqual(["google", "apple", "osm", "bing"]);
+    for (const a of ls) {
+      expect(a.target).toBe("_blank");
+      expect(a.rel).toBe("noopener noreferrer");
+      expect(a.textContent).toContain("(opens in a new tab)");
+    }
+    expect(ls[0].href).toBe("https://www.google.com/maps/search/?api=1&query=57.041210,-3.612740");
+    expect(ls[1].href).toBe("https://maps.apple.com/?ll=57.041210,-3.612740&q=North%20weather%20mast&z=13");
+    expect(ls[2].href).toBe("https://www.openstreetmap.org/?mlat=57.041210&mlon=-3.612740#map=13/57.041210/-3.612740");
+    expect(el.querySelector("iframe")).toBeNull();
+    expect(el.querySelector(".ui-geo__map-note")!.textContent).toBe("The map loads from openstreetmap.org");
+    expect(el.querySelector(".ui-geo__show")!.textContent).toBe("Show map of North weather mast");
+    expect(el.querySelector('[role="listbox"]')).toBeNull();
+  });
 
   test("Show map loads the sandboxed embed; auto shows it at once; off has none; a custom embed-src is used", async () => {
     const el = await one();

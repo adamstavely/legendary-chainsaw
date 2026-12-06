@@ -60,14 +60,6 @@
      "default": "undefined",
      "description": "The locale for writing the number",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [],
@@ -77,45 +69,27 @@
    "cssProperties": [
     {
      "name": "--tc-badge-pop-bg",
-     "value": "var(--tc-status-danger-fg)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-status-danger-fg)"
     },
     {
      "name": "--tc-badge-pop-fg",
-     "value": "var(--tc-surface-raised)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-surface-raised)"
     },
     {
      "name": "--tc-badge-pop-ring",
-     "value": "var(--tc-surface-raised)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-surface-raised)"
     },
     {
      "name": "--tc-badge-pop-size",
-     "value": "18px",
-     "looks": [
-      "both"
-     ]
+     "value": "18px"
     },
     {
      "name": "--tc-badge-pop-dot",
-     "value": "10px",
-     "looks": [
-      "both"
-     ]
+     "value": "10px"
     },
     {
      "name": "--tc-badge-pop-offset",
-     "value": "calc(var(--tc-badge-pop-size) / -3)",
-     "looks": [
-      "both"
-     ]
+     "value": "calc(var(--tc-badge-pop-size) / -3)"
     }
    ],
    "tokens": [
@@ -364,7 +338,7 @@
   "windowed": false
  },
  "size": {
-  "min": 17977,
-  "gzip": 6086
+  "min": 16597,
+  "gzip": 5692
  }
 }

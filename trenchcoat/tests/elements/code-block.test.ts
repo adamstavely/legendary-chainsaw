@@ -133,30 +133,28 @@ describe("tc-code-block: tokenizer", () => {
 });
 
 describe("tc-code-block", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the host, the head and the coloured lines`, async () => {
-      const el = await fixture<TcCodeBlock>(html`<tc-code-block look=${look} filename="src/db.ts" language="ts" .code=${NEXT}></tc-code-block>`);
-      expect(el.dataset.ui).toBe("cblk");
-      expect(el.dataset.look).toBe(look);
-      // Standard: the head sits on the tray, above the card; Clean: it is the card's first row
-      const head = el.querySelector(".ui-cblk__head")!;
-      expect(head.parentElement === el).toBe(look === "standard");
-      expect(el.querySelector(".ui-cblk__name")!.textContent).toBe("src/db.ts");
-      expect(el.querySelector(".ui-cblk__lang")!.textContent).toBe("TypeScript");
-      // The final newline doesn't show as an empty last line
-      expect(rows(el)).toHaveLength(NEXT.split("\n").length - 1);
-      expect(rows(el)[0].querySelector(".ui-cblk__no")!.textContent).toBe("1");
-      expect(rows(el)[0].querySelector(".ui-cblk__t-k")!.textContent).toBe("import");
-      const region = el.querySelector(".ui-cblk__scroll")!;
-      expect(region.getAttribute("role")).toBe("region");
-      expect(region.getAttribute("tabindex")).toBe("0");
-      expect(region.getAttribute("aria-label")).toBe("src/db.ts");
-      // Every token colour is a token from the theme
-      const kw = getComputedStyle(rows(el)[0].querySelector(".ui-cblk__t-k")!).color;
-      const str = getComputedStyle(rows(el)[0].querySelector(".ui-cblk__t-s")!).color;
-      expect(kw).not.toBe(str);
-    });
-  }
+  test(`the host, the head and the coloured lines`, async () => {
+    const el = await fixture<TcCodeBlock>(html`<tc-code-block look=clean filename="src/db.ts" language="ts" .code=${NEXT}></tc-code-block>`);
+    expect(el.dataset.ui).toBe("cblk");
+    expect(el.dataset.look).toBe("clean");
+    // The head is the card's first row
+    const head = el.querySelector(".ui-cblk__head")!;
+    expect(head.parentElement === el).toBe(false);
+    expect(el.querySelector(".ui-cblk__name")!.textContent).toBe("src/db.ts");
+    expect(el.querySelector(".ui-cblk__lang")!.textContent).toBe("TypeScript");
+    // The final newline doesn't show as an empty last line
+    expect(rows(el)).toHaveLength(NEXT.split("\n").length - 1);
+    expect(rows(el)[0].querySelector(".ui-cblk__no")!.textContent).toBe("1");
+    expect(rows(el)[0].querySelector(".ui-cblk__t-k")!.textContent).toBe("import");
+    const region = el.querySelector(".ui-cblk__scroll")!;
+    expect(region.getAttribute("role")).toBe("region");
+    expect(region.getAttribute("tabindex")).toBe("0");
+    expect(region.getAttribute("aria-label")).toBe("src/db.ts");
+    // Every token colour is a token from the theme
+    const kw = getComputedStyle(rows(el)[0].querySelector(".ui-cblk__t-k")!).color;
+    const str = getComputedStyle(rows(el)[0].querySelector(".ui-cblk__t-s")!).color;
+    expect(kw).not.toBe(str);
+  });
 
   test("line numbers and wrapping are optional; without a file name the region says the language", async () => {
     const el = await fixture<TcCodeBlock>(html`<tc-code-block language="py" .code=${"print(1)"} .lineNumbers=${false} wrap></tc-code-block>`);

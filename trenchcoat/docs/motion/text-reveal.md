@@ -9,7 +9,7 @@
 Text that arrives word by word or letter by letter – each piece rises out of a soft blur as it scrolls into view
 
 - **Element:** `<tc-text-reveal>`
-- **Size:** 5.4 KB gzip · 15.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 5.1 KB gzip · 13.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -152,11 +152,11 @@ export class TextRevealExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-text-reveal-heading-weight` | `bold` | both |
-| `--tc-text-reveal-blur` | `8px` | both |
-| `--tc-text-reveal-rise` | `0.35em` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-text-reveal-heading-weight` | `bold` |
+| `--tc-text-reveal-blur` | `8px` |
+| `--tc-text-reveal-rise` | `0.35em` |
 
 #### Design tokens it reads (5)
 
@@ -237,7 +237,7 @@ shown at once, without the blur or the rise.
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -301,7 +301,7 @@ shown at once, without the blur or the rise.
 | Typical update | **0.4 ms** | re-render with the same data |
 | First on the page | 3.6 ms | default properties; includes adding its CSS to the document |
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

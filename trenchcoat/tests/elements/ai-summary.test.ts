@@ -2,7 +2,7 @@
  * <tc-ai-summary> in real browsers: the header's counts and AI-generated tag, idle → summarising (shimmer, then the
  * TL;DR and streamed text) → done, error with Retry, source chips with their tooltip and links, open questions, the
  * freshness banner, feedback, Short / Detailed, Sources, Copy and Regenerate, the own clock, polite announcements, the
- * React wrapper and axe in both looks and both themes.
+ * React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -34,7 +34,7 @@ const POINTS: AiSummaryPoint[] = [
 ];
 const SUMMARY = "The team agreed a date.\n\nOne bug blocks it.";
 
-const make = (look: "standard" | "clean" = "standard", status = "done", extra: Partial<TcAiSummary> = {}) =>
+const make = (look: "clean" = "clean", status = "done", extra: Partial<TcAiSummary> = {}) =>
   fixture<TcAiSummary>(html`<tc-ai-summary
     look=${look}
     status=${status}
@@ -74,28 +74,26 @@ describe("tc-ai-summary", () => {
     expect(aiSummaryAgo(NOW - 3 * 24 * 60 * MIN, NOW, "en-GB")).toBe("25 Oct");
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the header counts the sources by kind and marks the summary AI-generated; the TL;DR, summary, points and questions show when done`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("aism");
-      expect(el.dataset.look).toBe(look);
-      expect(text(el.querySelector(".tc-head__title"))).toBe("Summary");
-      expect(text(el.querySelector(".ui-aism__about"))).toBe("#launch · 2 messages · 1 document · 1 ticket");
-      expect(text(el.querySelector(".ui-aism__ai"))).toBe("AI-generatedClaude Sonnet · 12 min ago");
-      expect(text(el.querySelector(".ui-aism__tldr"))).toBe("TL;DR Launch is set for 12 November.");
-      expect([...el.querySelectorAll(".ui-aism__p")].map((p) => p.textContent)).toEqual(["The team agreed a date.", "One bug blocks it."]);
-      expect(el.querySelectorAll(".ui-aism__points")[0].querySelectorAll(".ui-aism__point")).toHaveLength(2);
-      // Chips are numbered by the source's place in `sources`; a source that isn't there gets no chip
-      expect([...el.querySelectorAll(".ui-aism__cite")].map((c) => c.querySelector('[aria-hidden="true"]')!.textContent)).toEqual(["1", "3", "4"]);
-      expect(text(el.querySelector(".ui-aism__cite .tc-sr-only"))).toBe("Source 1: Priya in #launch");
-      expect(text(el.querySelectorAll(".ui-aism__section")[1].querySelector(".ui-aism__caption"))).toBe("Open questions");
-      expect(text(el.querySelector(".ui-aism__question .ui-aism__point-text"))).toBe("Who signs off the fix?");
-      expect(el.querySelector(".ui-aism__stale")).toBeNull();
-    });
-  }
+  test(`the header counts the sources by kind and marks the summary AI-generated; the TL;DR, summary, points and questions show when done`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("aism");
+    expect(el.dataset.look).toBe("clean");
+    expect(text(el.querySelector(".tc-head__title"))).toBe("Summary");
+    expect(text(el.querySelector(".ui-aism__about"))).toBe("#launch · 2 messages · 1 document · 1 ticket");
+    expect(text(el.querySelector(".ui-aism__ai"))).toBe("AI-generatedClaude Sonnet · 12 min ago");
+    expect(text(el.querySelector(".ui-aism__tldr"))).toBe("TL;DR Launch is set for 12 November.");
+    expect([...el.querySelectorAll(".ui-aism__p")].map((p) => p.textContent)).toEqual(["The team agreed a date.", "One bug blocks it."]);
+    expect(el.querySelectorAll(".ui-aism__points")[0].querySelectorAll(".ui-aism__point")).toHaveLength(2);
+    // Chips are numbered by the source's place in `sources`; a source that isn't there gets no chip
+    expect([...el.querySelectorAll(".ui-aism__cite")].map((c) => c.querySelector('[aria-hidden="true"]')!.textContent)).toEqual(["1", "3", "4"]);
+    expect(text(el.querySelector(".ui-aism__cite .tc-sr-only"))).toBe("Source 1: Priya in #launch");
+    expect(text(el.querySelectorAll(".ui-aism__section")[1].querySelector(".ui-aism__caption"))).toBe("Open questions");
+    expect(text(el.querySelector(".ui-aism__question .ui-aism__point-text"))).toBe("Who signs off the fix?");
+    expect(el.querySelector(".ui-aism__stale")).toBeNull();
+  });
 
   test("idle offers Summarise; summarising shows a shimmer, then the TL;DR and streamed text with a caret; done and error are announced", async () => {
-    const el = await make("standard", "idle");
+    const el = await make("clean", "idle");
     const asked = vi.fn();
     el.addEventListener("tc-summarise", asked);
     expect(el.querySelector(".ui-aism__foot")).toBeNull();
@@ -248,78 +246,72 @@ describe("tc-ai-summary", () => {
     expect(retried).toEqual(["regenerate"]);
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: taller than its content, the ask box and footer sit at the bottom with no space under them`, async () => {
-      const el = await make(look, "done", { ask: "Ask a follow-up…" });
-      el.style.height = "900px";
-      await settle();
-      const card = el.querySelector<HTMLElement>(".ui-aism__card")!.getBoundingClientRect();
-      const ask = el.querySelector<HTMLElement>(".ui-aism__ask")!.getBoundingClientRect();
-      const foot = el.querySelector<HTMLElement>(".ui-aism__foot")!.getBoundingClientRect();
-      const host = el.getBoundingClientRect();
-      const inset = parseFloat(getComputedStyle(el).paddingBottom);
-      // The card fills the element, the footer ends the card, the ask box sits right on the footer
-      expect(Math.abs(card.bottom - (host.bottom - inset))).toBeLessThanOrEqual(1);
-      expect(Math.abs(foot.bottom - card.bottom)).toBeLessThanOrEqual(1);
-      expect(Math.abs(ask.bottom - foot.top)).toBeLessThanOrEqual(1);
-      // The room went between the summary and the ask box
-      const body = el.querySelector<HTMLElement>(".ui-aism__body")!;
-      const last = body.lastElementChild!.getBoundingClientRect();
-      expect(ask.top - last.bottom).toBeGreaterThan(200);
-      // At its natural height nothing moves apart
-      el.style.height = "";
-      await settle();
-      const natural = el.querySelector<HTMLElement>(".ui-aism__body")!.getBoundingClientRect();
-      expect(Math.abs(el.querySelector<HTMLElement>(".ui-aism__ask")!.getBoundingClientRect().top - natural.bottom)).toBeLessThanOrEqual(1);
-    });
-  }
+  test(`taller than its content, the ask box and footer sit at the bottom with no space under them`, async () => {
+    const el = await make("clean", "done", { ask: "Ask a follow-up…" });
+    el.style.height = "900px";
+    await settle();
+    const card = el.querySelector<HTMLElement>(".ui-aism__card")!.getBoundingClientRect();
+    const ask = el.querySelector<HTMLElement>(".ui-aism__ask")!.getBoundingClientRect();
+    const foot = el.querySelector<HTMLElement>(".ui-aism__foot")!.getBoundingClientRect();
+    const host = el.getBoundingClientRect();
+    const inset = parseFloat(getComputedStyle(el).paddingBottom);
+    // The card fills the element, the footer ends the card, the ask box sits right on the footer
+    expect(Math.abs(card.bottom - (host.bottom - inset))).toBeLessThanOrEqual(1);
+    expect(Math.abs(foot.bottom - card.bottom)).toBeLessThanOrEqual(1);
+    expect(Math.abs(ask.bottom - foot.top)).toBeLessThanOrEqual(1);
+    // The room went between the summary and the ask box
+    const body = el.querySelector<HTMLElement>(".ui-aism__body")!;
+    const last = body.lastElementChild!.getBoundingClientRect();
+    expect(ask.top - last.bottom).toBeGreaterThan(200);
+    // At its natural height nothing moves apart
+    el.style.height = "";
+    await settle();
+    const natural = el.querySelector<HTMLElement>(".ui-aism__body")!.getBoundingClientRect();
+    expect(Math.abs(el.querySelector<HTMLElement>(".ui-aism__ask")!.getBoundingClientRect().top - natural.bottom)).toBeLessThanOrEqual(1);
+  });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: shorter than its content, the summary scrolls between the header and the ask box, which stay put`, async () => {
-      const el = await make(look, "done", { ask: "Ask a follow-up…" });
-      el.style.height = "320px";
-      await settle();
-      const body = el.querySelector<HTMLElement>(".ui-aism__body")!;
-      const host = el.getBoundingClientRect();
-      const foot = el.querySelector<HTMLElement>(".ui-aism__foot")!.getBoundingClientRect();
-      const ask = el.querySelector<HTMLElement>(".ui-aism__ask")!.getBoundingClientRect();
-      expect(body.scrollHeight).toBeGreaterThan(body.clientHeight);
-      // Nothing spills out of the element: the footer ends inside it, the ask box sits on the footer, under the body
-      expect(foot.bottom).toBeLessThanOrEqual(host.bottom + 1);
-      expect(Math.abs(ask.bottom - foot.top)).toBeLessThanOrEqual(1);
-      expect(body.getBoundingClientRect().bottom).toBeLessThanOrEqual(ask.top + 1);
-      // Scrolling the body moves the summary, not the ask box
-      body.scrollTop = body.scrollHeight;
-      expect(el.querySelector<HTMLElement>(".ui-aism__ask")!.getBoundingClientRect().top).toBeCloseTo(ask.top, 0);
-    });
-  }
+  test(`shorter than its content, the summary scrolls between the header and the ask box, which stay put`, async () => {
+    const el = await make("clean", "done", { ask: "Ask a follow-up…" });
+    el.style.height = "320px";
+    await settle();
+    const body = el.querySelector<HTMLElement>(".ui-aism__body")!;
+    const host = el.getBoundingClientRect();
+    const foot = el.querySelector<HTMLElement>(".ui-aism__foot")!.getBoundingClientRect();
+    const ask = el.querySelector<HTMLElement>(".ui-aism__ask")!.getBoundingClientRect();
+    expect(body.scrollHeight).toBeGreaterThan(body.clientHeight);
+    // Nothing spills out of the element: the footer ends inside it, the ask box sits on the footer, under the body
+    expect(foot.bottom).toBeLessThanOrEqual(host.bottom + 1);
+    expect(Math.abs(ask.bottom - foot.top)).toBeLessThanOrEqual(1);
+    expect(body.getBoundingClientRect().bottom).toBeLessThanOrEqual(ask.top + 1);
+    // Scrolling the body moves the summary, not the ask box
+    body.scrollTop = body.scrollHeight;
+    expect(el.querySelector<HTMLElement>(".ui-aism__ask")!.getBoundingClientRect().top).toBeCloseTo(ask.top, 0);
+  });
 
   test("the ask box is a white field in either look; its send button takes --tc-aism-send-bg, else the primary action", async () => {
-    for (const look of ["standard", "clean"] as const) {
-      const el = await make(look, "done", { ask: "Ask a follow-up…" });
-      const field = getComputedStyle(el.querySelector(".ui-aism__ask-field")!).backgroundColor;
-      const probe = document.createElement("div");
-      probe.style.background = "var(--tc-field-bg)";
-      el.append(probe);
-      expect(field).toBe(getComputedStyle(probe).backgroundColor);
-      probe.style.background = "var(--tc-action-primary-bg)";
-      const send = el.querySelector<HTMLButtonElement>(".ui-aism__send")!;
-      send.style.transition = "none";
-      expect(getComputedStyle(send).backgroundColor).toBe(getComputedStyle(probe).backgroundColor);
-      probe.remove();
-      el.style.setProperty("--tc-aism-send-bg", "rgb(26, 74, 138)");
-      expect(getComputedStyle(send).backgroundColor).toBe("rgb(26, 74, 138)");
-      // Empty, it fades but keeps its colour
-      expect(send.disabled).toBe(true);
-      expect(Number(getComputedStyle(send).opacity)).toBeGreaterThanOrEqual(0.4);
-    }
+    const el = await make("clean", "done", { ask: "Ask a follow-up…" });
+    const field = getComputedStyle(el.querySelector(".ui-aism__ask-field")!).backgroundColor;
+    const probe = document.createElement("div");
+    probe.style.background = "var(--tc-field-bg)";
+    el.append(probe);
+    expect(field).toBe(getComputedStyle(probe).backgroundColor);
+    probe.style.background = "var(--tc-action-primary-bg)";
+    const send = el.querySelector<HTMLButtonElement>(".ui-aism__send")!;
+    send.style.transition = "none";
+    expect(getComputedStyle(send).backgroundColor).toBe(getComputedStyle(probe).backgroundColor);
+    probe.remove();
+    el.style.setProperty("--tc-aism-send-bg", "rgb(26, 74, 138)");
+    expect(getComputedStyle(send).backgroundColor).toBe("rgb(26, 74, 138)");
+    // Empty, it fades but keeps its colour
+    expect(send.disabled).toBe(true);
+    expect(Number(getComputedStyle(send).opacity)).toBeGreaterThanOrEqual(0.4);
   });
 
   test("disclaimer: one quiet line under the ask box, above the footer, describing the ask box; unset, none", async () => {
-    const plain = await make("standard", "done", { ask: "Ask a follow-up…" });
+    const plain = await make("clean", "done", { ask: "Ask a follow-up…" });
     expect(plain.querySelector(".ui-aism__disclaimer")).toBeNull();
     expect(plain.querySelector(".ui-aism__ask-input")!.hasAttribute("aria-describedby")).toBe(false);
-    const el = await make("standard", "done", { ask: "Ask a follow-up…", disclaimer: "AI can make mistakes. Check important info." });
+    const el = await make("clean", "done", { ask: "Ask a follow-up…", disclaimer: "AI can make mistakes. Check important info." });
     const line = el.querySelector<HTMLElement>(".ui-aism__disclaimer")!;
     expect(text(line)).toBe("AI can make mistakes. Check important info.");
     expect(line.previousElementSibling!.classList.contains("ui-aism__ask")).toBe(true);
@@ -332,7 +324,7 @@ describe("tc-ai-summary", () => {
   test("without `now` the element keeps its own clock; focus left on a vanishing button moves to Short / Detailed", async () => {
     const el = await fixture<TcAiSummary>(html`<tc-ai-summary status="done" .generatedAt=${Date.now() - 5 * MIN} .sources=${SOURCES} summary="Gist."></tc-ai-summary>`);
     expect(text(el.querySelector(".ui-aism__ai-by"))).toBe("5 min ago");
-    const idle = await make("standard", "idle");
+    const idle = await make("clean", "idle");
     button(idle, "Summarise").focus();
     idle.status = "summarising";
     await expect.poll(() => document.activeElement?.closest(".ui-aism__len")).toBeTruthy();
@@ -411,7 +403,7 @@ describe("tc-ai-summary", () => {
     const logo = document.createElement("img");
     logo.className = "persona-logo";
     logo.alt = "";
-    const el = await make("standard", "done", { icon: logo, messages: [{ id: "a1", role: "assistant", text: "Yes." }] });
+    const el = await make("clean", "done", { icon: logo, messages: [{ id: "a1", role: "assistant", text: "Yes." }] });
     expect(el.querySelector(".tc-head__icon .persona-logo")).toBeTruthy();
     expect(el.querySelector(".tc-head__icon .tc-head__glyph")).toBeNull();
     expect(el.querySelector(".ui-aism__msg-icon .persona-logo")).toBeTruthy();
@@ -423,52 +415,50 @@ describe("tc-ai-summary", () => {
     expect(text(el.querySelector(".ui-aism__ai-by"))).toBe("Claude Sonnet · 12 min ago");
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: ask shows a question box; Enter sends the trimmed question and clears it, Shift+Enter and blanks don't send, preventing keeps it`, async () => {
-      const el = await make(look);
-      expect(el.querySelector(".ui-aism__ask")).toBeNull();
-      el.ask = "Ask Donovan a follow-up…";
+  test(`ask shows a question box; Enter sends the trimmed question and clears it, Shift+Enter and blanks don't send, preventing keeps it`, async () => {
+    const el = await make("clean");
+    expect(el.querySelector(".ui-aism__ask")).toBeNull();
+    el.ask = "Ask Donovan a follow-up…";
+    await settle();
+    const field = el.querySelector<HTMLTextAreaElement>(".ui-aism__ask-input")!;
+    expect(field.placeholder).toBe("Ask Donovan a follow-up…");
+    expect(field.getAttribute("aria-label")).toBe("Ask Donovan a follow-up…");
+    // Under the summary, above the footer
+    expect(el.querySelector(".ui-aism__ask")!.compareDocumentPosition(el.querySelector(".ui-aism__foot")!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    const asked: string[] = [];
+    el.addEventListener("tc-ask", (e) => asked.push((e as CustomEvent<AiSummaryAsk>).detail.question));
+    const type = async (v: string) => {
+      field.value = v;
+      field.dispatchEvent(new Event("input", { bubbles: true }));
       await settle();
-      const field = el.querySelector<HTMLTextAreaElement>(".ui-aism__ask-input")!;
-      expect(field.placeholder).toBe("Ask Donovan a follow-up…");
-      expect(field.getAttribute("aria-label")).toBe("Ask Donovan a follow-up…");
-      // Under the summary, above the footer
-      expect(el.querySelector(".ui-aism__ask")!.compareDocumentPosition(el.querySelector(".ui-aism__foot")!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-      const asked: string[] = [];
-      el.addEventListener("tc-ask", (e) => asked.push((e as CustomEvent<AiSummaryAsk>).detail.question));
-      const type = async (v: string) => {
-        field.value = v;
-        field.dispatchEvent(new Event("input", { bubbles: true }));
-        await settle();
-      };
-      const enter = (shiftKey = false) => field.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", shiftKey, bubbles: true, cancelable: true }));
-      await type("   ");
-      enter();
-      expect((el.querySelector(".ui-aism__send") as HTMLButtonElement).disabled).toBe(true);
-      await type("  Who fixes it?  ");
-      enter(true);
-      await settle();
-      expect(asked).toEqual([]);
-      expect(field.value).toBe("  Who fixes it?  ");
-      enter();
-      await settle();
-      expect(asked).toEqual(["Who fixes it?"]);
-      expect(field.value).toBe("");
-      el.addEventListener("tc-ask", (e) => e.preventDefault());
-      await type("And when?");
-      el.querySelector<HTMLButtonElement>(".ui-aism__send")!.click();
-      await settle();
-      expect(asked).toEqual(["Who fixes it?", "And when?"]);
-      expect(field.value).toBe("And when?");
-    });
-  }
+    };
+    const enter = (shiftKey = false) => field.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", shiftKey, bubbles: true, cancelable: true }));
+    await type("   ");
+    enter();
+    expect((el.querySelector(".ui-aism__send") as HTMLButtonElement).disabled).toBe(true);
+    await type("  Who fixes it?  ");
+    enter(true);
+    await settle();
+    expect(asked).toEqual([]);
+    expect(field.value).toBe("  Who fixes it?  ");
+    enter();
+    await settle();
+    expect(asked).toEqual(["Who fixes it?"]);
+    expect(field.value).toBe("");
+    el.addEventListener("tc-ask", (e) => e.preventDefault());
+    await type("And when?");
+    el.querySelector<HTMLButtonElement>(".ui-aism__send")!.click();
+    await settle();
+    expect(asked).toEqual(["Who fixes it?", "And when?"]);
+    expect(field.value).toBe("And when?");
+  });
 
   test("messages show under Follow-up – questions as bubbles, answers with the icon; thinking disables the box; an answer's chip fires tc-cite-open", async () => {
     const thinking: AiSummaryMessage[] = [
       { id: "q1", role: "user", text: "Who fixes the bug?" },
       { id: "a1", role: "assistant", text: "", status: "thinking" },
     ];
-    const el = await make("standard", "done", { ask: "Ask a follow-up…", messages: thinking });
+    const el = await make("clean", "done", { ask: "Ask a follow-up…", messages: thinking });
     expect(text(el.querySelector(".ui-aism__chat-head"))).toBe("Follow-up");
     expect([...el.querySelectorAll<HTMLElement>(".ui-aism__msg")].map((m) => m.dataset.role)).toEqual(["user", "assistant"]);
     expect(text(el.querySelector(".ui-aism__bubble"))).toBe("You asked: Who fixes the bug?");

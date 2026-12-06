@@ -12,14 +12,6 @@
      "default": "\"\"",
      "description": "Describes the scene to assistive tech (role=\"img\"); without it the illustration is decorative and hidden from them",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [],
@@ -29,66 +21,39 @@
    "cssProperties": [
     {
      "name": "--tc-outreach-branches-line",
-     "value": "light-dark(#e4e7ec, rgba(255, 255, 255, 0.14))",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#e4e7ec, rgba(255, 255, 255, 0.14))"
     },
     {
      "name": "--tc-outreach-branches-tile",
-     "value": "light-dark(#ffffff, #232326)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#ffffff, #232326)"
     },
     {
      "name": "--tc-outreach-branches-tile-edge",
-     "value": "light-dark(#e4e7ec, rgba(255, 255, 255, 0.08))",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#e4e7ec, rgba(255, 255, 255, 0.08))"
     },
     {
      "name": "--tc-outreach-branches-drop",
-     "value": "light-dark(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.4))",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.4))"
     },
     {
      "name": "--tc-outreach-branches-sliver",
-     "value": "light-dark(#eaecef, #1a1a1c)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#eaecef, #1a1a1c)"
     },
     {
      "name": "--tc-outreach-branches-gray",
-     "value": "light-dark(#e4e7ec, #3a3a3f)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#e4e7ec, #3a3a3f)"
     },
     {
      "name": "--tc-outreach-branches-notion-page",
-     "value": "light-dark(#ffffff, #191919)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#ffffff, #191919)"
     },
     {
      "name": "--tc-outreach-branches-mark",
-     "value": "light-dark(#171717, #ededed)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#171717, #ededed)"
     },
     {
      "name": "--tc-outreach-branches-pulse",
-     "value": "4.2s",
-     "looks": [
-      "both"
-     ]
+     "value": "4.2s"
     }
    ],
    "tokens": []
@@ -335,7 +300,7 @@
   "windowed": false
  },
  "size": {
-  "min": 27437,
-  "gzip": 9450
+  "min": 26062,
+  "gzip": 9116
  }
 }

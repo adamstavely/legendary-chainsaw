@@ -40,7 +40,7 @@
     },
     "actionLabel": {
       "type": "string",
-      "description": "A button on the tray of the open card (Clean: in its last row); it fires tc-action"
+      "description": "A button in the last row of the open card; it fires tc-action"
     },
     "trigger": {
       "type": "string",

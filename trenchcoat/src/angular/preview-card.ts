@@ -59,7 +59,6 @@ export class PreviewCard {
   @Input() set loading(v: TcPreviewCard["loading"] | "" | "true" | "false") {
     this.#el.loading = typeof v === "string" ? v !== "false" : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcPreviewCard["look"]) {
     this.#el.look = v;
   }

@@ -1,7 +1,7 @@
 /*
  * <tc-step-picker> in real browsers: the combobox and its grouped listbox, Suggested and Recent leading when nothing
  * is typed, filtering and highlighting, the keyboard, picking, the popover layout opening by its anchor and closing
- * back to it, the React wrapper and axe in both looks and both themes.
+ * back to it, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -29,34 +29,32 @@ const type = async (el: Element, text: string) => {
 };
 const active = (el: Element) => document.getElementById(input(el).getAttribute("aria-activedescendant")!);
 const labels = (el: Element) => [...el.querySelectorAll(".ui-stp__group-label")].map((g) => g.textContent);
-const make = (look: "standard" | "clean" = "standard") =>
+const make = (look: "clean" = "clean") =>
   fixture<TcStepPicker>(html`<tc-step-picker look=${look} description="After Classify" .suggestions=${SUGGESTIONS} .recent=${RECENT}></tc-step-picker>`);
 
 describe("tc-step-picker", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: a combobox over a grouped listbox, Suggested and Recent first, each step with its icon, words and tool`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("stp");
-      expect(el.dataset.look).toBe(look);
-      const f = input(el);
-      expect(f.getAttribute("role")).toBe("combobox");
-      const list = el.querySelector('[role="listbox"]')!;
-      expect(f.getAttribute("aria-controls")).toBe(list.id);
-      expect(document.getElementById(list.getAttribute("aria-labelledby")!)!.textContent).toBe("Add a step");
-      expect(labels(el)).toEqual(["Suggested", "Recent", "Triggers", "AI", "Tools", "Logic", "People", "Output"]);
-      expect(el.querySelectorAll('[role="option"]')).toHaveLength(defaultStepItems.length + 4);
-      const first = el.querySelector('[role="option"]')!;
-      expect(first.querySelector(".ui-stp__label")!.textContent).toBe("Condition");
-      expect(first.querySelector(".ui-stp__desc")!.textContent).toBe("Usually comes after Classify");
-      // A suggestion with no reason shows what it does
-      expect(el.querySelectorAll('[role="option"]')[1].querySelector(".ui-stp__desc")!.textContent).toBe("Waits for a person to approve or reject");
-      expect(el.querySelector('[data-id="search-records"] .ui-stp__tool')!.textContent).toBe("Records");
-      // The first row is the active one, and every option id is unique
-      expect(active(el)).toBe(first);
-      const ids = [...el.querySelectorAll('[role="option"]')].map((o) => o.id);
-      expect(new Set(ids).size).toBe(ids.length);
-    });
-  }
+  test(`a combobox over a grouped listbox, Suggested and Recent first, each step with its icon, words and tool`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("stp");
+    expect(el.dataset.look).toBe("clean");
+    const f = input(el);
+    expect(f.getAttribute("role")).toBe("combobox");
+    const list = el.querySelector('[role="listbox"]')!;
+    expect(f.getAttribute("aria-controls")).toBe(list.id);
+    expect(document.getElementById(list.getAttribute("aria-labelledby")!)!.textContent).toBe("Add a step");
+    expect(labels(el)).toEqual(["Suggested", "Recent", "Triggers", "AI", "Tools", "Logic", "People", "Output"]);
+    expect(el.querySelectorAll('[role="option"]')).toHaveLength(defaultStepItems.length + 4);
+    const first = el.querySelector('[role="option"]')!;
+    expect(first.querySelector(".ui-stp__label")!.textContent).toBe("Condition");
+    expect(first.querySelector(".ui-stp__desc")!.textContent).toBe("Usually comes after Classify");
+    // A suggestion with no reason shows what it does
+    expect(el.querySelectorAll('[role="option"]')[1].querySelector(".ui-stp__desc")!.textContent).toBe("Waits for a person to approve or reject");
+    expect(el.querySelector('[data-id="search-records"] .ui-stp__tool')!.textContent).toBe("Records");
+    // The first row is the active one, and every option id is unique
+    expect(active(el)).toBe(first);
+    const ids = [...el.querySelectorAll('[role="option"]')].map((o) => o.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
 
   test("typing filters every group, highlights the match and says how many; nothing matching says so", async () => {
     const el = await make();

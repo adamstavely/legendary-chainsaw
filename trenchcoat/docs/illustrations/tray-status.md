@@ -9,7 +9,7 @@
 A tray scene for where things stand – all done, nothing here yet, no matches, drop files to upload, new items (with a count), importing, import complete, imported with errors, export ready, sync complete, paused, upload failed or storage full – each with its own badge, colour, finite motion and words, which follow the status unless `caption` sets its own
 
 - **Element:** `<tc-tray-status>`
-- **Size:** 8.1 KB gzip · 30.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.7 KB gzip · 29.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -76,9 +76,9 @@ The words follow the status – and for `new-items` the `count` – unless `capt
 2. **Mark** `.ui-trs-badge` – the round badge, with a check, a cross, a download or up arrow, a "!", a count (`.ui-trs-count`), a pause mark, turning arrows, a progress ring or a funnel in ink (`empty` has none)
 3. **Words** `.ui-trs-caption` – what's happened; the default follows the status
 
-## Looks
+## Appearance
 
-One look. Colours follow the page theme through `light-dark()`, with a `.dark` class, `data-theme`, `data-tc-theme` or the system setting, and each status has its own badge colour. It has no background of its own, so it takes on whatever it sits on.
+Colours follow the page theme through `light-dark()`, with a `.dark` class, `data-theme`, `data-tc-theme` or the system setting, and each status has its own badge colour. It has no background of its own, so it takes on whatever it sits on.
 
 ## Usage
 
@@ -236,7 +236,7 @@ The host is `role="img"`, named by `label` or else by its words, so what's happe
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

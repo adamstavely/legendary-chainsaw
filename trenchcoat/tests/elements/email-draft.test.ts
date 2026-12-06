@@ -17,7 +17,7 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-const looks = ["standard", "clean"] as const;
+const looks = ["clean"] as const;
 const people: DraftContact[] = [
   { name: "Jonas Weber", email: "jonas@northwind.io" },
   { name: "Lena Hart", email: "lena@northwind.io" },
@@ -49,7 +49,7 @@ const until = async (check: () => boolean) => {
   for (let i = 0; i < 50 && !check(); i++) await wait(10);
   expect(check()).toBe(true);
 };
-const draft = (look: string = "standard") => fixture<TcEmailDraft>(html`<tc-email-draft look=${look} demo></tc-email-draft>`);
+const draft = (look: string = "clean") => fixture<TcEmailDraft>(html`<tc-email-draft look=${look} demo></tc-email-draft>`);
 
 describe("tc-email-draft", () => {
   // Runs first: the warning is once per page, so a later test would find it already spent
@@ -80,9 +80,9 @@ describe("tc-email-draft", () => {
       expect(el.querySelector(".ui-ed__text")!.textContent).toBe(
         "Hi Jonas, a heads-up that your Growth plan renews on October 9 for $8,900 a year. If you'd like to add seats or switch to monthly billing, you can review the quote here: Review quote",
       );
-      expect(!!el.querySelector(".ui-ed__card")).toBe(look === "standard");
-      // The buttons: Standard in the card, Clean in the footer
-      expect(!!el.querySelector(".ui-ed__foot .ui-ed__buttons")).toBe(look === "clean");
+      expect(!!el.querySelector(".ui-ed__card")).toBe(false);
+      // The buttons sit in the footer
+      expect(!!el.querySelector(".ui-ed__foot .ui-ed__buttons")).toBe(true);
     });
 
     test(`${look}: Undo after Send fires tc-undo and brings the draft back`, async () => {

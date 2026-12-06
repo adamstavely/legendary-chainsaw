@@ -41,11 +41,10 @@ the last request went.
 6. **Next runs** `.ui-tgb__runs` – the upcoming run times, the first one marked
 7. **Foot** `.ui-tgb__foot` – the time zone, “Runs each time the event happens” or “Runs each time a request arrives”
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the time zone on the tray under the card. Clean is one white card with
-hairline shadows and the time zone in its last row under a hairline. Both use the same segmented controls, combobox
-and date-range picker in the matching look; in a narrow container the labels sit above their controls.
+One white card with hairline shadows and the time zone in its last row under a hairline. It uses segmented controls, a
+combobox and a date-range picker; in a narrow container the labels sit above their controls.
 
 ## Keyboard
 

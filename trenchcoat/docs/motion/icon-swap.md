@@ -9,7 +9,7 @@
 One icon turning into the next – copy into a check, play into pause – with a turn, a shrink and a blur, in place, and turning back on its own after a while if asked
 
 - **Element:** `<tc-icon-swap>`
-- **Size:** 5.4 KB gzip · 14.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 5.0 KB gzip · 13.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -47,9 +47,11 @@ One icon turning into the next – copy into a check, play into pause, menu into
 1. **Box** `[data-ui="iswp"]` – one cell holding every icon, sized to the largest
 2. **Icon** `[data-state]` – your own icons; the one showing has `data-active`, and while they swap the old one has `data-leaving` and the new one `data-enter`
 
-## Looks
+## Appearance
 
-No look of its own. The icons keep their colour and size. It follows `--tc-duration-moderate` and `--tc-ease-move`, and a page can override `--tc-iswp-turn` (90deg), `--tc-iswp-shrink` (0.5) and `--tc-iswp-blur` (4px). With reduced motion the icons simply crossfade.
+The icons keep their colour and size. It follows `--tc-duration-moderate` and `--tc-ease-move`, and a page can
+override `--tc-iswp-turn` (90deg), `--tc-iswp-shrink` (0.5) and `--tc-iswp-blur` (4px). With reduced motion the icons
+simply crossfade.
 
 ## Usage
 
@@ -175,11 +177,11 @@ export class IconSwapExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-iswp-turn` | `90deg` | both |
-| `--tc-iswp-shrink` | `0.5` | both |
-| `--tc-iswp-blur` | `4px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-iswp-turn` | `90deg` |
+| `--tc-iswp-shrink` | `0.5` |
+| `--tc-iswp-blur` | `4px` |
 
 #### Design tokens it reads (2)
 
@@ -350,7 +352,7 @@ The icons are hidden from screen readers – name the control around it in words
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

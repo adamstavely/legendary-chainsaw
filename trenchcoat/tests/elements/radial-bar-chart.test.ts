@@ -24,9 +24,9 @@ const LABS = [
   { label: "Proteomics", value: 91 },
   { label: "Neuro", value: 47 },
 ];
-const make = (o: { look?: "standard" | "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
+const make = (o: { look?: "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
   fixture<TcRadialBarChart>(
-    html`<div style="width: 600px"><tc-radial-bar-chart look=${o.look ?? "standard"} ?bare=${o.bare} ?still=${o.still} heading="Grant milestones" .data=${o.data ?? LABS}></tc-radial-bar-chart></div>`,
+    html`<div style="width: 600px"><tc-radial-bar-chart look=${o.look ?? "clean"} ?bare=${o.bare} ?still=${o.still} heading="Grant milestones" .data=${o.data ?? LABS}></tc-radial-bar-chart></div>`,
   ).then((w) => w.querySelector("tc-radial-bar-chart")!);
 const bars = (el: Element) => [...el.querySelectorAll<SVGPathElement>(".ui-rbr__bar")];
 const values = (el: Element) => [...el.querySelectorAll(".tc-chart__value")].map((t) => t.textContent);
@@ -118,9 +118,9 @@ const GOALS = [
   { label: "Interviews", value: 4, target: 3 },
   { label: "Hours logged", value: 5.5, target: 7 },
 ];
-const rings = (o: { look?: "standard" | "clean"; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
+const rings = (o: { look?: "clean"; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
   fixture<TcRadialBarChart>(
-    html`<div style="width: 480px"><tc-radial-bar-chart look=${o.look ?? "standard"} ?still=${o.still} heading="Today's goals" variant="rings" .target=${"target"} .data=${o.data ?? GOALS}></tc-radial-bar-chart></div>`,
+    html`<div style="width: 480px"><tc-radial-bar-chart look=${o.look ?? "clean"} ?still=${o.still} heading="Today's goals" variant="rings" .target=${"target"} .data=${o.data ?? GOALS}></tc-radial-bar-chart></div>`,
   ).then((w) => w.querySelector("tc-radial-bar-chart")!);
 const tiles = (el: Element) => [...el.querySelectorAll<HTMLButtonElement>(".ui-rbr__tile")];
 const status = (el: Element) => el.querySelector('[role="status"]')!.textContent;
@@ -238,10 +238,9 @@ describe("tc-radial-bar-chart: activity rings", () => {
     host.remove();
   });
 
-  for (const look of ["standard", "clean"] as const)
-    test(`axe: ${look}, light and dark, with a tile focused`, async () => {
+  test(`axe: clean, light and dark, with a tile focused`, async () => {
       for (const scheme of ["light", "dark"]) {
-        const el = await drawn(await rings({ look, still: true }));
+        const el = await drawn(await rings({ look: "clean", still: true }));
         const wrap = el.parentElement!;
         wrap.style.colorScheme = scheme;
         tiles(el)[1].focus();

@@ -39,13 +39,13 @@ under the drawing, fainter the more there are, so the density shows. Ported from
 5. **Tooltip** `.tc-chart__tip` – the row's name and every measure's value
 6. **Canvas** `.tc-chart__canvas` – where the lines are painted above `canvas-threshold`
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row; `bare` drops both, for a chart inside another component. The emphasised line is `--tc-pcc-hi` (by default
-`--tc-plot-accent`), the rest `--tc-pcc-rest` (by default `--tc-plot-line-rest`) and the active one `--tc-pcc-active`
-(by default `--tc-plot-focus`); axes take `--tc-plot-zero`. Set any of them on the element; the canvas reads the same
-tokens. `still` (or the system's reduced-motion setting) draws everything at once.
+One white card with the header as its first row; `bare` drops the card, for a chart inside another component. The
+emphasised line is `--tc-pcc-hi` (by default `--tc-plot-accent`), the rest `--tc-pcc-rest` (by default
+`--tc-plot-line-rest`) and the active one `--tc-pcc-active` (by default `--tc-plot-focus`); axes take
+`--tc-plot-zero`. Set any of them on the element; the canvas reads the same tokens. `still` (or the system's
+reduced-motion setting) draws everything at once.
 
 ## Keyboard
 

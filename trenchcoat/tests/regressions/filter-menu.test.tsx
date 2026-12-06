@@ -1,11 +1,9 @@
 /* filter-menu: Phase 3 contract – ids not built from user data, form integration, disabled, controllable groups */
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, test, vi } from "vitest";
-import * as standard from "@components/filter-menu";
-import * as clean from "@components/filter-menu-clean";
+import * as clean from "@components/filter-menu";
 
 const styles = [
-  ["standard", standard],
   ["clean", clean],
 ] as const;
 
@@ -109,8 +107,8 @@ for (const [style, ui] of styles) {
 
     test("removing a chip moves focus to the next chip's ×, then the previous, then the first group head", async () => {
       render(<ui.FilterMenu groups={GROUPS} defaultValue={{ status: ["new", "won"], "my region": ["eu"] }} />);
-      // Clean keeps chips on one line (jsdom measures 0 px, so all are behind "+N"): "+N" shows them all
-      if (style === "clean") fireEvent.click(screen.getByRole("button", { name: /^Show 3 more/ }));
+      // Chips stay on one line (jsdom measures 0 px, so all are behind "+N"): "+N" shows them all
+      fireEvent.click(screen.getByRole("button", { name: /^Show 3 more/ }));
       const first = screen.getByRole("button", { name: "Remove New" });
       first.focus();
       act(() => first.click());

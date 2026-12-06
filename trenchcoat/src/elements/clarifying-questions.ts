@@ -12,8 +12,8 @@ import { FocusRescueController } from "./internal/controllers";
  * choices or a short answer, each with "You decide" – answered in place and sent back as one reply. Enter moves to
  * the next question; on the last one it sends. "Skip, you decide" hands every question to the agent. Once sent the
  * card folds into the answers, as the reply reads in the thread.
- * Standard: a white card on the gray tray, the progress and Send on the tray below it. Clean: one quiet white card
- * whose last row holds them.
+ * One quiet white card
+ * whose last row holds the progress and Send.
  *
  *   <tc-clarifying-questions .questions=${questions} @tc-send=${(e) => reply(e.detail.value)}></tc-clarifying-questions>
  *
@@ -64,7 +64,7 @@ const DECIDE = "\u0000decide";
 
 const answered = (q: ClarifyingQuestion, a: ClarifyingAnswer | undefined) => !!a && (!!a.decide || (q.kind === "text" ? !!a.text?.trim() : !!a.values?.length));
 
-/* Icons: 24px line glyphs – thinner in Clean */
+/* Icons: 24px line glyphs */
 const glyph = (d: string, className = "") =>
   html`<svg viewBox="0 0 24 24" class=${["ui-clq__glyph", className].filter(Boolean).join(" ")} aria-hidden="true">${svg`<path d=${d}></path>`}</svg>`;
 const icons = {
@@ -367,10 +367,9 @@ export class TcClarifyingQuestions extends TcElement {
 
   private renderSent() {
     const head = cardHead({ icon: svg`<path d=${icons.sent}></path>`, title: "Answers sent", id: `${this.uid}-sent` });
-    const clean = this.resolvedLook === "clean";
-    // The card is the focus target once sent; in Standard the header sits on the tray above it
-    return html`${clean ? nothing : head}<div class="ui-clq__card" tabindex="-1" aria-labelledby=${`${this.uid}-sent`} role="group">
-      ${clean ? head : nothing}
+    // The card is the focus target once sent
+    return html`${nothing}<div class="ui-clq__card" tabindex="-1" aria-labelledby=${`${this.uid}-sent`} role="group">
+      ${head}
       <dl class="ui-clq__answers">
         ${this.questions.map((q) => {
           const a = this.answerOf(q);
@@ -395,37 +394,17 @@ export class TcClarifyingQuestions extends TcElement {
   protected override render() {
     const status = html`<span class="ui-clq__sr" role="status">${this.said}</span>`;
     if (this.sent) return html`${this.renderSent()}${status}`;
-    const clean = this.resolvedLook === "clean";
     const head = cardHead({ icon: svg`<path d=${icons.ask}></path>`, title: this.heading, subtitle: this.intro, id: `${this.uid}-title` });
     const list = html`<div class="ui-clq__list">${this.questions.map((q, i) => this.renderQuestion(q, i))}</div>`;
     return html`<div class="ui-clq__form" role="form" aria-labelledby=${`${this.uid}-title`}>
-        ${clean ? html`<div class="ui-clq__card">${head}${list}${this.renderFoot()}</div>` : html`${head}<div class="ui-clq__card">${list}</div>${this.renderFoot()}`}
+        ${html`<div class="ui-clq__card">${head}${list}${this.renderFoot()}</div>`}
       </div>
       ${status}`;
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card; the progress and Send sit on the tray below it */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="clq"] {
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  /* The question number's size (the answers line up after it) */
-  --tc-clarifying-questions-num: 20px;
-  max-width: 520px;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-secondary);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="clq"] {
+/* One quiet white card */
+[data-ui="clq"] {
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -445,17 +424,15 @@ export class TcClarifyingQuestions extends TcElement {
 [data-ui="clq"] button:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 [data-ui="clq"] p, [data-ui="clq"] dl, [data-ui="clq"] dd { margin: 0; }
 .ui-clq__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-:where([data-look="standard"], [data-look="standard"] *).ui-clq__glyph { display: block; flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *).ui-clq__glyph { display: block; flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.ui-clq__glyph { display: block; flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 /* ----- The card ----- */
 .ui-clq__card { min-width: 0; outline: none; animation: ui-clq-in var(--tc-duration-moderate) var(--tc-ease-move) both; }
-:where([data-look="standard"], [data-look="standard"] *).ui-clq__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-clq__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); }
+.ui-clq__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); }
 .ui-clq__card:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 /* ----- The questions ----- */
 .ui-clq__list { display: grid; padding: var(--tc-space-2) var(--tc-space-2) var(--tc-space-2); }
 .ui-clq__q { display: grid; gap: var(--tc-space-2); padding: var(--tc-space-3) var(--tc-space-2) var(--tc-space-3-5); border-radius: var(--tc-radius-lg); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="clean"], [data-look="clean"] *).ui-clq__q { border-radius: var(--tc-radius-md); }
+.ui-clq__q { border-radius: var(--tc-radius-md); }
 .ui-clq__q + .ui-clq__q { box-shadow: 0 calc(var(--tc-hairline) * -1) 0 var(--tc-divider); }
 .ui-clq__q[data-current] { background: var(--tc-fill-subtle); box-shadow: none; }
 .ui-clq__q[data-current] + .ui-clq__q { box-shadow: none; }
@@ -465,8 +442,7 @@ export class TcClarifyingQuestions extends TcElement {
 .ui-clq__num[data-done] { background: var(--tc-status-success-bg); color: var(--tc-status-success-fg); }
 .ui-clq__num .ui-clq__glyph { width: 12px; height: 12px; stroke-width: 2.4; }
 .ui-clq__prompt { flex: 1; min-width: 0; color: var(--tc-text-primary); text-wrap: pretty; }
-:where([data-look="standard"], [data-look="standard"] *).ui-clq__prompt { font-weight: var(--tc-font-weight-medium); }
-:where([data-look="clean"], [data-look="clean"] *).ui-clq__prompt { color: var(--tc-text-strong); }
+.ui-clq__prompt { color: var(--tc-text-strong); }
 .ui-clq__optional { flex: none; height: var(--tc-pill-h); padding: 0 var(--tc-pill-px); border-radius: var(--tc-pill-radius); background: var(--tc-fill-default); font-size: var(--tc-pill-font-size); font-weight: var(--tc-pill-font-weight); line-height: var(--tc-pill-h); color: var(--tc-text-muted); }
 .ui-clq__hint { margin-top: calc(var(--tc-space-1) * -1) !important; padding-left: calc(var(--tc-clarifying-questions-num) + var(--tc-space-2)); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); color: var(--tc-text-muted); }
 .ui-clq__choices, .ui-clq__text, .ui-clq__error { margin-left: calc(var(--tc-clarifying-questions-num) + var(--tc-space-2)); }
@@ -475,17 +451,15 @@ export class TcClarifyingQuestions extends TcElement {
 .ui-clq__choices { display: flex; flex-wrap: wrap; gap: var(--tc-space-1-5); }
 .ui-clq__choices[data-cards] { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
 .ui-clq__choice { display: inline-grid; align-content: center; gap: var(--tc-space-0-5); min-width: 0; font-size: var(--tc-control-font-size); font-weight: var(--tc-control-font-weight); color: var(--tc-text-secondary); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="standard"], [data-look="standard"] *).ui-clq__choice { min-height: var(--tc-control-h-md); padding: 0 var(--tc-control-px-md); border-radius: var(--tc-control-radius-md); background: var(--tc-action-secondary-bg); box-shadow: var(--tc-action-secondary-shadow); color: var(--tc-action-secondary-fg); }
-:where([data-look="standard"], [data-look="standard"] *).ui-clq__choice:hover { box-shadow: var(--tc-action-secondary-shadow-hover); }
-:where([data-look="clean"], [data-look="clean"] *).ui-clq__choice { min-height: var(--tc-control-h-sm); padding: 0 var(--tc-control-px-sm); border-radius: var(--tc-control-radius-sm); background: var(--tc-fill-default); font-weight: var(--tc-font-weight-regular); }
-:where([data-look="clean"], [data-look="clean"] *).ui-clq__choice:hover { background: var(--tc-fill-strong); color: var(--tc-text-primary); }
+.ui-clq__choice { min-height: var(--tc-control-h-sm); padding: 0 var(--tc-control-px-sm); border-radius: var(--tc-control-radius-sm); background: var(--tc-fill-default); font-weight: var(--tc-font-weight-regular); }
+.ui-clq__choice:hover { background: var(--tc-fill-strong); color: var(--tc-text-primary); }
 .ui-clq__choice[aria-checked="true"], .ui-clq__choice[aria-pressed="true"] { background: var(--tc-accent-subtle) !important; box-shadow: inset 0 0 0 1px var(--tc-border-selected) !important; color: var(--tc-accent-text) !important; }
 .ui-clq__choices[data-cards] .ui-clq__choice { align-content: start; padding-top: var(--tc-space-2); padding-bottom: var(--tc-space-2); }
 .ui-clq__choice-top { display: flex; align-items: center; gap: var(--tc-space-1-5); min-width: 0; }
 .ui-clq__choice-label { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .ui-clq__choices[data-cards] .ui-clq__choice-label { white-space: normal; }
 .ui-clq__choice-desc { font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-regular); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); text-wrap: pretty; }
-:where([data-look="clean"], [data-look="clean"] *).ui-clq__choice-desc { color: var(--tc-text-secondary); }
+.ui-clq__choice-desc { color: var(--tc-text-secondary); }
 /* The radio dot and the check box, as stepper-form draws them */
 .ui-clq__radio { position: relative; flex: none; width: 14px; height: 14px; border-radius: var(--tc-radius-full); box-shadow: inset 0 0 0 1.5px var(--tc-border-control); transition: box-shadow var(--tc-duration-base) var(--tc-ease-standard); }
 .ui-clq__radio::after { content: ""; position: absolute; inset: 3.5px; border-radius: var(--tc-radius-full); background: var(--tc-accent); transform: scale(0); transition: transform var(--tc-duration-moderate) var(--tc-ease-spring); }
@@ -495,7 +469,7 @@ export class TcClarifyingQuestions extends TcElement {
 .ui-clq__box .ui-clq__glyph { width: 10px; height: 10px; stroke-width: 3; opacity: 0; transform: scale(0.6); transition: opacity var(--tc-duration-fast) var(--tc-ease-standard), transform var(--tc-duration-base) var(--tc-ease-spring); }
 [aria-checked="true"] > .ui-clq__choice-top > .ui-clq__box { background: var(--tc-accent-solid); box-shadow: none; }
 [aria-checked="true"] > .ui-clq__choice-top > .ui-clq__box .ui-clq__glyph { opacity: 1; transform: none; }
-:where([data-look="clean"], [data-look="clean"] *) .ui-clq__radio, :where([data-look="clean"], [data-look="clean"] *) .ui-clq__box { box-shadow: inset 0 0 0 1px var(--tc-border-control); }
+.ui-clq__radio, .ui-clq__box { box-shadow: inset 0 0 0 1px var(--tc-border-control); }
 /* You decide: dashed, with a spark – it hands the question to the agent */
 .ui-clq__choice[data-decide] { background: none !important; box-shadow: none; outline: 1px dashed var(--tc-border-strong); outline-offset: -1px; color: var(--tc-text-muted); }
 .ui-clq__choice[data-decide]:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
@@ -505,16 +479,15 @@ export class TcClarifyingQuestions extends TcElement {
 /* A short answer: the field, with You decide beside it */
 .ui-clq__text { display: flex; gap: var(--tc-space-1-5); min-width: 0; }
 .ui-clq__input { flex: 1; min-width: 0; height: var(--tc-control-h-md); margin: 0; padding: 0 var(--tc-field-px); border: 0; border-radius: var(--tc-field-radius); background: var(--tc-field-bg); box-shadow: var(--tc-field-shadow); font: inherit; font-size: var(--tc-field-font-size); color: var(--tc-text-primary); caret-color: var(--tc-accent); outline: none; transition: box-shadow var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="clean"], [data-look="clean"] *).ui-clq__input { height: var(--tc-control-h-sm); }
+.ui-clq__input { height: var(--tc-control-h-sm); }
 .ui-clq__input:hover { box-shadow: var(--tc-field-shadow-hover); }
 .ui-clq__input:focus { box-shadow: var(--tc-field-shadow-focus); }
 .ui-clq__input[aria-invalid="true"] { box-shadow: var(--tc-field-shadow-invalid); }
 .ui-clq__input::placeholder { color: var(--tc-text-placeholder); }
 .ui-clq__decide-btn { flex: none; }
-/* ----- The tray below the card (Standard) / the card's last row (Clean) ----- */
+/* ----- The card's last row ----- */
 .ui-clq__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--tc-space-2); font-size: var(--tc-font-size-sm); font-variant-numeric: tabular-nums; color: var(--tc-text-muted); }
-:where([data-look="standard"], [data-look="standard"] *).ui-clq__foot { min-height: 48px; padding: var(--tc-space-1-5) var(--tc-space-1) var(--tc-space-1) var(--tc-space-3); }
-:where([data-look="clean"], [data-look="clean"] *).ui-clq__foot { padding: var(--tc-space-2-5) var(--tc-space-3) var(--tc-space-3) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); line-height: var(--tc-line-height-tight); }
+.ui-clq__foot { padding: var(--tc-space-2-5) var(--tc-space-3) var(--tc-space-3) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); line-height: var(--tc-line-height-tight); }
 .ui-clq__buttons { display: flex; flex: none; gap: var(--tc-space-1); margin-left: auto; }
 .ui-clq__btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--tc-space-2); height: var(--tc-control-h-md); padding: 0 var(--tc-control-px-md); border-radius: var(--tc-control-radius-md); font-size: var(--tc-control-font-size); font-weight: var(--tc-control-font-weight); white-space: nowrap; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard), transform var(--tc-duration-quick) var(--tc-ease-standard); }
 .ui-clq__btn:active { transform: scale(0.98); }

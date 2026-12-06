@@ -17,7 +17,7 @@ import type { Accessor, Row, TooltipData } from "./internal/chart/types";
  * line is read against. Bars grow from the baseline when the chart comes on screen, then the lines draw in; both glide
  * when the data changes.
  *   · one tab stop: arrows move along x, each step read with every series' value there
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-combo-chart heading="Samples and turnaround" .data=${rows} .bars=${["samples"]} .lines=${["hours"]}></tc-combo-chart>
  */

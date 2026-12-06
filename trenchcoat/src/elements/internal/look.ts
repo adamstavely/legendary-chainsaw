@@ -1,21 +1,20 @@
-import { createContext, provide } from "@lit/context";
+import { createContext } from "@lit/context";
 import { LitElement, html } from "lit";
 import { property } from "lit/decorators.js";
 
-/** The two looks every component ships in */
+/** @deprecated Trenchcoat has one design; the look is ignored */
 export type Look = "standard" | "clean";
 
-/** The app-wide default look, set with <tc-look-provider look="clean"> (decision L6); an element's own `look` wins */
+/** @deprecated Nothing reads it any more; kept so imports keep working until the next major release */
 export const lookContext = createContext<Look | undefined>(Symbol("tc-look"));
 
 /**
- * Sets the default look for every Trenchcoat element inside it. Renders nothing of its own (display: contents).
- *   <tc-look-provider look="clean"> … </tc-look-provider>
+ * @deprecated Trenchcoat has one design, so this sets nothing: it only renders its children (display: contents).
+ * Remove the wrapper; it goes in the next major release.
  * @tag tc-look-provider
  */
 export class TcLookProvider extends LitElement {
-  /** The look every Trenchcoat element inside takes unless it sets its own: "standard" or "clean" */
-  @provide({ context: lookContext })
+  /** @deprecated Ignored */
   @property({ reflect: true })
   accessor look: Look | undefined = undefined;
 

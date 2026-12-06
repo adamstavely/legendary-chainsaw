@@ -46,13 +46,12 @@ labels thin out to what fits, and `show-values` is off because the cells are too
 10. **Plot** `.ui-heat__plot` – canvas mode: the painted cells under the focused cell `.ui-heat__vcell` and the
     selection and pointer marks `.ui-heat__mark`; the labels are `.ui-heat__ylabel` and `.ui-heat__xlabel`
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it. Clean is one white card with the header
-as its first row. The cells mix `--tc-heat-ink` (by default `--tc-chart-1`) into `--tc-heat-track`; a diverging scale
-uses `--tc-heat-ink-low` (`--tc-chart-3`) below the midpoint. `--tc-heat-cell-w`, `--tc-heat-cell-h`,
-`--tc-heat-label` and `--tc-heat-gap` size the cells, the row labels and the gaps. All can be set on the element.
-The canvas reads the same inks, resolved to real colours when it paints.
+One white card with the header as its first row. The cells mix `--tc-heat-ink` (by default `--tc-chart-1`) into
+`--tc-heat-track`; a diverging scale uses `--tc-heat-ink-low` (`--tc-chart-3`) below the midpoint. `--tc-heat-cell-w`,
+`--tc-heat-cell-h`, `--tc-heat-label` and `--tc-heat-gap` size the cells, the row labels and the gaps. All can be set
+on the element. The canvas reads the same inks, resolved to real colours when it paints.
 
 ## Keyboard
 

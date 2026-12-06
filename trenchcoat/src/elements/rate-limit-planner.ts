@@ -14,7 +14,7 @@ import { cardHead } from "./internal/card-head";
  *     Home / End to the start or end of the day
  *   · a `fixed` run (a briefing that must go out at 06:00) is drawn but neither dragged nor spread
  *   · narrow, the time axis keeps its width and scrolls sideways, with the names held at the left
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-rate-limit-planner limit="400000" .day=${midnight} .runs=${[{ id: "r1", name: "Wire summaries", start, minutes: 90, tokensPerMinute: 180000 }]}></tc-rate-limit-planner>
  */
@@ -419,13 +419,7 @@ export class TcRateLimitPlanner extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="rlp"] {
-  position: relative; display: block; box-sizing: border-box; width: 100%;
-  padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray);
-  container-type: inline-size; font-family: var(--tc-font-sans); font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-secondary); text-align: left; -webkit-font-smoothing: antialiased;
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="rlp"] {
+[data-ui="rlp"] {
   position: relative; display: block; box-sizing: border-box; width: 100%; overflow: hidden;
   border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow);
   container-type: inline-size; font-family: var(--tc-font-sans); font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-normal);
@@ -433,12 +427,10 @@ export class TcRateLimitPlanner extends TcElement {
 }
 /* The name column, the chart's height, a bar's height and the axis's narrowest width – override on the element */
 [data-ui="rlp"] { --tc-rlp-names: 196px; --tc-rlp-chart-h: 140px; --tc-rlp-bar-h: 18px; --tc-rlp-min: 640px; }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="rlp"] { --tc-rlp-bg: var(--tc-surface-on-tray); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="rlp"] { --tc-rlp-bg: var(--tc-surface-raised); }
+[data-ui="rlp"] { --tc-rlp-bg: var(--tc-surface-raised); }
 [data-ui="rlp"] *, [data-ui="rlp"] *::before, [data-ui="rlp"] *::after { box-sizing: border-box; }
 [data-ui="rlp"] ul, [data-ui="rlp"] p { margin: 0; padding: 0; list-style: none; }
 [data-ui="rlp"] svg { display: block; }
-:where([data-look="standard"], [data-look="standard"] *).ui-rlp__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-rlp__aside { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--tc-space-2); }
 .ui-rlp__pill { display: inline-flex; align-items: center; height: var(--tc-pill-h); padding: 0 var(--tc-pill-px); border-radius: var(--tc-pill-radius); font-size: var(--tc-pill-font-size); font-weight: var(--tc-pill-font-weight); white-space: nowrap; }
 .ui-rlp__pill[data-tone="danger"] { background: var(--tc-status-danger-bg); color: var(--tc-status-danger-fg); }

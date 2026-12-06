@@ -26,7 +26,7 @@ export class AgentInbox {
   @Input() set heading(v: TcAgentInbox["heading"]) {
     this.#el.heading = v;
   }
-  /** A button in the bar, e.g. { label: "New task", onClick } – Standard look only; the Clean bar has no button */
+  /** A button in the bar, e.g. { label: "New task", onClick }; the bar does not show it */
   @Input() set action(v: TcAgentInbox["action"]) {
     this.#el.action = v;
   }
@@ -70,7 +70,6 @@ export class AgentInbox {
   @Input() set locale(v: TcAgentInbox["locale"]) {
     this.#el.locale = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcAgentInbox["look"]) {
     this.#el.look = v;
   }

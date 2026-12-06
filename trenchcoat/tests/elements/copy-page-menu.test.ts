@@ -3,7 +3,7 @@
  * once, a failure, a prevented copy), "Copied" on the button and announced, the menu's keys (↓/↑ to open, wrap,
  * Home/End, a letter, Escape and Tab), the items offered with and without a URL, assistants' links (the prompt
  * encoded, unsafe templates dropped, a prevented open), View as Markdown in a modal dialog, Download .md, a click
- * outside, the React wrapper and axe in both looks and both themes, menu open and closed, and with the dialog open.
+ * outside, the React wrapper and axe in both themes, menu open and closed, and with the dialog open.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -57,7 +57,7 @@ const key = (target: Element, k: string, init: KeyboardEventInit = {}) =>
   target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true, ...init }));
 const labels = (el: Element) => [...el.querySelectorAll(".ui-cpm__item .ui-cpm__label")].map(text);
 const active = () => text((document.activeElement as HTMLElement | null)?.querySelector(".ui-cpm__label"));
-const make = (look = "standard") =>
+const make = (look = "clean") =>
   fixture<TcCopyPageMenu>(html`<tc-copy-page-menu look=${look} url=${URL_} page-title="List records" .markdown=${MD} .assistants=${ASSISTANTS}></tc-copy-page-menu>`);
 
 describe("tc-copy-page-menu", () => {
@@ -68,22 +68,20 @@ describe("tc-copy-page-menu", () => {
     expect(markdownFilename("")).toBe("page.md");
   });
 
-  for (const look of ["standard", "clean"]) {
-    test(`${look}: a Copy page button and a menu button, the menu closed`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("cpm");
-      expect(el.dataset.look).toBe(look);
-      const main = el.querySelector<HTMLButtonElement>(".ui-cpm__main")!;
-      expect(text(main)).toBe("Copy page");
-      const more = el.querySelector<HTMLButtonElement>(".ui-cpm__more")!;
-      expect(more.getAttribute("aria-haspopup")).toBe("menu");
-      expect(more.getAttribute("aria-expanded")).toBe("false");
-      expect(text(more)).toBe("More ways to share this page");
-      const menu = el.querySelector<HTMLElement>(".ui-cpm__menu")!;
-      expect(more.getAttribute("aria-controls")).toBe(menu.id);
-      expect(menu.hidden).toBe(true);
-    });
-  }
+  test(`a Copy page button and a menu button, the menu closed`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("cpm");
+    expect(el.dataset.look).toBe("clean");
+    const main = el.querySelector<HTMLButtonElement>(".ui-cpm__main")!;
+    expect(text(main)).toBe("Copy page");
+    const more = el.querySelector<HTMLButtonElement>(".ui-cpm__more")!;
+    expect(more.getAttribute("aria-haspopup")).toBe("menu");
+    expect(more.getAttribute("aria-expanded")).toBe("false");
+    expect(text(more)).toBe("More ways to share this page");
+    const menu = el.querySelector<HTMLElement>(".ui-cpm__menu")!;
+    expect(more.getAttribute("aria-controls")).toBe(menu.id);
+    expect(menu.hidden).toBe(true);
+  });
 
   test("Copy page copies the Markdown, says Copied on the button and announces it", async () => {
     const el = await make();

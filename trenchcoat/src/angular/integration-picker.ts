@@ -51,7 +51,6 @@ export class IntegrationPicker {
   @Input() set back(v: TcIntegrationPicker["back"] | "" | "true" | "false") {
     this.#el.back = typeof v === "string" ? v !== "false" : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcIntegrationPicker["look"]) {
     this.#el.look = v;
   }

@@ -6,7 +6,6 @@ import { repeat } from "lit/directives/repeat.js";
 import { styleMap } from "lit/directives/style-map.js";
 import { TcElement } from "./internal/base";
 import { FocusRescueController, rescueFocus } from "./internal/controllers";
-import type { Look } from "./internal/look";
 import { adoptStyles } from "./internal/styles";
 import { copyText } from "./internal/util";
 
@@ -16,7 +15,7 @@ import { copyText } from "./internal/util";
  * timer, a check with the duration, or "Failed". Click it open to see the arguments and the result as highlighted
  * JSON, each with a copy button; long blocks are capped with a fade and "Show all". Errors show the message and a
  * Retry button (shown when `onRetry` is set). The group folds several cards into one line: "Used 3 tools · 2.4s".
- * Clean is one white card with hairline shadows, no tile and no tray.
+ * One white card with hairline shadows, no tile and no tray.
  *
  *   <tc-tool-call-card name="search_web" status="success" duration="2400" .args=${{ q: "CRM" }}></tc-tool-call-card>
  *
@@ -93,25 +92,19 @@ function highlight(text: string): Array<TemplateResult | string> {
 
 /* ---------- Icons ---------- */
 
-const spinner = (look: Look) => {
-  const clean = look === "clean";
-  return html`<svg class="ui-tc__spinner" viewBox="0 0 16 16" aria-hidden="true">${svg`<circle cx="8" cy="8" r=${clean ? 6 : 5.75}></circle><path d=${clean ? "M8 2a6 6 0 0 1 6 6" : "M8 2.25a5.75 5.75 0 0 1 5.75 5.75"}></path>`}</svg>`;
+const spinner = () => {
+  return html`<svg class="ui-tc__spinner" viewBox="0 0 16 16" aria-hidden="true">${svg`<circle cx="8" cy="8" r=${6}></circle><path d="M8 2a6 6 0 0 1 6 6"></path>`}</svg>`;
 };
-const errorIcon = (look: Look) => {
-  const clean = look === "clean";
-  return html`<svg class="ui-tc__err" viewBox="0 0 16 16" aria-hidden="true">${svg`<circle cx="8" cy="8" r=${clean ? 7 : 6}></circle><path d=${clean ? "M8 4.9v3.5M8 10.9v.1" : "M8 5v3.4M8 10.9v.1"}></path>`}</svg>`;
+const errorIcon = () => {
+  return html`<svg class="ui-tc__err" viewBox="0 0 16 16" aria-hidden="true">${svg`<circle cx="8" cy="8" r=${7}></circle><path d="M8 4.9v3.5M8 10.9v.1"></path>`}</svg>`;
 };
-const chevron = (look: Look) =>
-  look === "clean"
-    ? html`<svg class="ui-tc__chevron" viewBox="0 0 12 12" aria-hidden="true">${svg`<path d="M3.5 5.25 6 7.75l2.5-2.5"></path>`}</svg>`
-    : html`<svg class="ui-tc__chevron" viewBox="0 0 16 16" aria-hidden="true">${svg`<path d="M4.5 6.25 8 9.75l3.5-3.5"></path>`}</svg>`;
+const chevron = () =>
+  html`<svg class="ui-tc__chevron" viewBox="0 0 12 12" aria-hidden="true">${svg`<path d="M3.5 5.25 6 7.75l2.5-2.5"></path>`}</svg>`;
 const wrench = html`<svg viewBox="0 0 16 16">${svg`<path d="M10.2 2.4a3.5 3.5 0 0 0-4.3 4.6L2.6 10.3a1.4 1.4 0 0 0 2 2L7.9 9a3.5 3.5 0 0 0 4.6-4.3l-2 2-1.6-.4-.4-1.6 1.7-2.3Z"></path>`}</svg>`;
-const okIcon = (look: Look) =>
-  html`<svg class="ui-tc__ok" viewBox="0 0 16 16" aria-hidden="true">${look === "clean" ? svg`<circle cx="8" cy="8" r="7"></circle><path d="M5.1 8.2 7.1 10.1 10.9 6" pathLength="1"></path>` : svg`<path d="M3.5 8.4 6.6 11.3 12.5 4.9" pathLength="1"></path>`}</svg>`;
-const copyIcon = (look: Look) =>
-  html`<svg class="ui-tc__copy-icon" viewBox="0 0 16 16" aria-hidden="true">${look === "clean"
-    ? svg`<rect x="5.5" y="5.5" width="8.5" height="8.5" rx="2"></rect><path d="M10.5 3.75v-.25A1.5 1.5 0 0 0 9 2H3.5A1.5 1.5 0 0 0 2 3.5V9a1.5 1.5 0 0 0 1.5 1.5h.25"></path>`
-    : svg`<rect x="5.25" y="5.25" width="8" height="8" rx="2"></rect><path d="M10.75 5.25v-1a1.5 1.5 0 0 0-1.5-1.5h-4.5a2 2 0 0 0-2 2v4.5a1.5 1.5 0 0 0 1.5 1.5h1"></path>`}</svg>`;
+const okIcon = () =>
+  html`<svg class="ui-tc__ok" viewBox="0 0 16 16" aria-hidden="true">${svg`<circle cx="8" cy="8" r="7"></circle><path d="M5.1 8.2 7.1 10.1 10.9 6" pathLength="1"></path>`}</svg>`;
+const copyIcon = () =>
+  html`<svg class="ui-tc__copy-icon" viewBox="0 0 16 16" aria-hidden="true">${svg`<rect x="5.5" y="5.5" width="8.5" height="8.5" rx="2"></rect><path d="M10.5 3.75v-.25A1.5 1.5 0 0 0 9 2H3.5A1.5 1.5 0 0 0 2 3.5V9a1.5 1.5 0 0 0 1.5 1.5h.25"></path>`}</svg>`;
 const copyDone = html`<svg class="ui-tc__copy-done" viewBox="0 0 16 16" aria-hidden="true">${svg`<path d="M3.5 8.4 6.6 11.3 12.5 4.9" pathLength="1"></path>`}</svg>`;
 const retryIcon = html`<svg viewBox="0 0 16 16" aria-hidden="true">${svg`<path d="M2.75 8a5.25 5.25 0 1 0 1.6-3.77"></path><path d="M2.5 2.5v2.75h2.75"></path>`}</svg>`;
 
@@ -388,7 +381,7 @@ export class TcToolCallCard extends TcElement {
     });
   }
 
-  private section(label: string, value: unknown, look: Look) {
+  private section(label: string, value: unknown) {
     // Pretty-printing and highlighting are kept while the value stays the same
     let c = this.codeCache.get(label);
     if (!c || c.value !== value) {
@@ -406,7 +399,7 @@ export class TcToolCallCard extends TcElement {
       <div class="ui-tc__section-head">
         <span class="ui-tc__label">${label}</span>
         <span class="ui-tc-sr" role="status">${copied ? "Copied" : ""}</span>
-        <button type="button" class="ui-tc__copy" ?data-copied=${copied} aria-label=${`Copy ${lower}`} title=${copied ? "Copied" : `Copy ${lower}`} @click=${() => this.copy(label, c.text)}>${copyIcon(look)}${copyDone}</button>
+        <button type="button" class="ui-tc__copy" ?data-copied=${copied} aria-label=${`Copy ${lower}`} title=${copied ? "Copied" : `Copy ${lower}`} @click=${() => this.copy(label, c.text)}>${copyIcon()}${copyDone}</button>
       </div>
       <pre class="ui-tc__code" data-label=${label} ?data-capped=${capped && !full} style=${styleMap(capped ? { maxHeight: `${full ? height : cap}px` } : {})}><code>${c.code}</code></pre>
       ${capped ? html`<button type="button" class="ui-tc__more" aria-expanded=${full ? "true" : "false"} @click=${() => (this.full = { ...this.full, [label]: !full })}>${full ? "Show less" : "Show all"}</button>` : nothing}
@@ -414,7 +407,6 @@ export class TcToolCallCard extends TcElement {
   }
 
   protected override render() {
-    const look = this.resolvedLook;
     const status = this.status;
     const open = this.open;
     const name = this.name;
@@ -442,23 +434,23 @@ export class TcToolCallCard extends TcElement {
         <span class="ui-tc__main"><code class="ui-tc__name" title=${name}>${name}</code>${summary != null ? html`<span class="ui-tc__summary" title=${ifDefined(typeof summary === "string" ? summary : undefined)}>${typeof summary === "string" ? summary : summary.cloneNode(true)}</span>` : nothing}</span>
         ${keyed(
           status,
-          html`<span class="ui-tc__status">${status === "running" ? spinner(look) : nothing}${status === "success" ? okIcon(look) : nothing}${status === "error" ? errorIcon(look) : nothing}<span class="ui-tc__time" aria-hidden=${ifDefined(status === "running" ? "true" : undefined)}>${status === "error" ? "Failed" : ms != null ? formatMs(ms, status === "running") : nothing}</span>${status === "running" ? html`<span class="ui-tc-sr">running</span>` : nothing}</span>`,
+          html`<span class="ui-tc__status">${status === "running" ? spinner() : nothing}${status === "success" ? okIcon() : nothing}${status === "error" ? errorIcon() : nothing}<span class="ui-tc__time" aria-hidden=${ifDefined(status === "running" ? "true" : undefined)}>${status === "error" ? "Failed" : ms != null ? formatMs(ms, status === "running") : nothing}</span>${status === "running" ? html`<span class="ui-tc-sr">running</span>` : nothing}</span>`,
         )}
-        ${chevron(look)}
+        ${chevron()}
       </button>
       <div class="ui-tc__body" id=${bodyId} .inert=${!open}>
         <div class="ui-tc__clip">
           <div class="ui-tc__sections">
             ${status === "error"
               ? html`<div class="ui-tc__error">
-                  ${errorIcon(look)}
+                  ${errorIcon()}
                   <p class="ui-tc__error-text" role=${ifDefined(this.retryError ? "alert" : undefined)}>${this.retryError ? `Retry failed: ${this.retryError}` : (error ?? "The tool call failed.")}</p>
                   ${this.onRetry ? html`<button type="button" class="ui-tc__retry" @click=${this.retry} ?disabled=${this.retrying} aria-busy=${ifDefined(this.retrying ? "true" : undefined)}>${retryIcon}Retry</button>` : nothing}
                 </div>`
               : nothing}
-            ${this.args !== undefined ? this.section("Arguments", this.args, look) : nothing}
+            ${this.args !== undefined ? this.section("Arguments", this.args) : nothing}
             ${this.result !== undefined
-              ? this.section("Result", this.result, look)
+              ? this.section("Result", this.result)
               : status === "running"
                 ? html`<div class="ui-tc__section"><div class="ui-tc__section-head"><span class="ui-tc__label">Result</span></div><p class="ui-tc__pending">Waiting for result…</p></div>`
                 : nothing}
@@ -470,24 +462,9 @@ export class TcToolCallCard extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="tc"],
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="tc-group"] {
-  --tc-tool-call-card-code-bg: light-dark(#fafafa, #1d1d20);
-  --tc-tool-call-card-error-bg: light-dark(rgba(200, 55, 45, 0.06), rgba(255, 110, 100, 0.08));
-  --tc-tool-call-card-tc-tile: light-dark(#f5f5f5, #1d1d20);
-  --tc-tool-call-card-syntax-string: light-dark(#0f7b6c, #5fd4b8);
-  --tc-tool-call-card-syntax-number: light-dark(#b25b0c, #f2a65a);
-  box-sizing: border-box;
-  min-width: 0;
-  color: var(--tc-text-muted);
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  -webkit-font-smoothing: antialiased;
-}
 /* Colors and motion as variables – override them on [data-ui="tc"] / [data-ui="tc-group"] */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="tc"],
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="tc-group"] {
+[data-ui="tc"],
+[data-ui="tc-group"] {
   /* The code panel: a 2% black frame, kept opaque so the fade of capped blocks can end on it */
   --tc-tool-call-card-code-bg: light-dark(#fafafa, #212123);
   --tc-tool-call-card-error-bg: light-dark(rgba(217, 58, 43, 0.04), rgba(255, 110, 100, 0.07));
@@ -508,13 +485,7 @@ export class TcToolCallCard extends TcElement {
 }
 [data-ui="tc"] *,
 [data-ui="tc-group"] * { box-sizing: border-box; }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="tc"] {
-  position: relative;
-  border-radius: var(--tc-radius-xl);
-  background: var(--tc-surface-raised);
-  box-shadow: var(--tc-shadow-raised);
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="tc"] {
+[data-ui="tc"] {
   position: relative;
   border-radius: var(--tc-radius-lg);
   background: var(--tc-surface-raised);
@@ -528,21 +499,6 @@ export class TcToolCallCard extends TcElement {
   clip-path: inset(50%);
   white-space: nowrap;
 }
-/* Header: icon, name + summary, status, chevron – everything truncates before it overflows */
-:where([data-look="standard"], [data-look="standard"] *).ui-tc__head {
-  all: unset;
-  box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  gap: var(--tc-space-2-5);
-  width: 100%;
-  min-height: 44px;
-  padding: var(--tc-space-2) var(--tc-space-2-5) var(--tc-space-2) var(--tc-space-2);
-  border-radius: var(--tc-radius-xl);
-  cursor: pointer;
-  transition: background-color var(--tc-duration-fast) var(--tc-ease-standard);
-}
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="tc"][data-open] .ui-tc__head { border-radius: var(--tc-radius-xl) var(--tc-radius-xl) 0 0; }
 .ui-tc__head:focus-visible,
 .ui-tc-group__head:focus-visible,
 .ui-tc__copy:focus-visible,
@@ -551,28 +507,10 @@ export class TcToolCallCard extends TcElement {
   outline: var(--tc-focus-outline);
   outline-offset: var(--tc-focus-ring-offset);
 }
-@media (hover: hover) {
-:where([data-look="standard"], [data-look="standard"] *).ui-tc__head:hover { background: var(--tc-fill-hover); }
-:where([data-look="standard"], [data-look="standard"] *).ui-tc-group__head:hover { background: var(--tc-fill-hover); color: var(--tc-text-primary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-tc__copy:hover { background: var(--tc-fill-hover); color: var(--tc-text-primary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-tc__more:hover { color: var(--tc-text-primary); }
-}
 .ui-tc__retry:disabled { opacity: 0.6; cursor: progress; }
 .ui-tc__retry:not(:disabled):hover { box-shadow: var(--tc-action-secondary-shadow-hover); }
-:where([data-look="standard"], [data-look="standard"] *).ui-tc__icon {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 26px;
-  height: 26px;
-  border-radius: var(--tc-radius-sm);
-  background: var(--tc-tool-call-card-tc-tile);
-  box-shadow: inset 0 0 0 1px var(--tc-border-default);
-  color: var(--tc-text-primary);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-tc__icon > svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 /* Header row: icon, name + summary, status, chevron – everything truncates before it overflows */
-:where([data-look="clean"], [data-look="clean"] *).ui-tc__head {
+.ui-tc__head {
   all: unset;
   box-sizing: border-box;
   display: flex;
@@ -585,19 +523,19 @@ export class TcToolCallCard extends TcElement {
   cursor: pointer;
   transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), border-radius 0ms linear var(--tc-duration-slower);
 }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="tc"][data-open] .ui-tc__head {
+[data-ui="tc"][data-open] .ui-tc__head {
   border-radius: var(--tc-radius-lg) var(--tc-radius-lg) 0 0;
   transition: background-color var(--tc-duration-fast) var(--tc-ease-standard);
 }
 @media (hover: hover) {
-:where([data-look="clean"], [data-look="clean"] *).ui-tc__head:hover { background: var(--tc-fill-subtle); }
-:where([data-look="clean"], [data-look="clean"] *).ui-tc__head:hover .ui-tc__chevron { stroke: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-tc-group__head:hover { background: var(--tc-fill-subtle); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-tc__copy:hover { background: var(--tc-fill-subtle); color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-tc__more:hover { color: var(--tc-text-primary); }
+.ui-tc__head:hover { background: var(--tc-fill-subtle); }
+.ui-tc__head:hover .ui-tc__chevron { stroke: var(--tc-text-primary); }
+.ui-tc-group__head:hover { background: var(--tc-fill-subtle); color: var(--tc-text-primary); }
+.ui-tc__copy:hover { background: var(--tc-fill-subtle); color: var(--tc-text-primary); }
+.ui-tc__more:hover { color: var(--tc-text-primary); }
 }
 /* The tool's icon: a plain 16px glyph, no tile */
-:where([data-look="clean"], [data-look="clean"] *).ui-tc__icon {
+.ui-tc__icon {
   display: grid;
   place-items: center;
   flex: none;
@@ -605,7 +543,7 @@ export class TcToolCallCard extends TcElement {
   height: 16px;
   color: var(--tc-icon-muted);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-tc__icon > svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.ui-tc__icon > svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 .ui-tc__main {
   display: flex;
   align-items: baseline;
@@ -613,39 +551,7 @@ export class TcToolCallCard extends TcElement {
   flex: 1;
   min-width: 0;
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-tc__name {
-  flex: 0 1 auto;
-  max-width: 55%;
-  overflow: hidden;
-  color: var(--tc-text-primary);
-  font-family: var(--tc-font-mono);
-  font-size: var(--tc-font-size-sm);
-  font-weight: var(--tc-font-weight-medium);
-  letter-spacing: 0;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-tc__summary {
-  flex: 1 1 0;
-  min-width: 0;
-  overflow: hidden;
-  color: var(--tc-text-muted);
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-tc__status {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--tc-space-1-5);
-  flex: none;
-  color: var(--tc-text-muted);
-  font-size: var(--tc-font-size-sm);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-  animation: ui-tc-in var(--tc-duration-slow) var(--tc-ease-move) both;
-}
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="tc"][data-status="error"] .ui-tc__status { color: var(--tc-status-danger-fg); }
-:where([data-look="clean"], [data-look="clean"] *).ui-tc__name {
+.ui-tc__name {
   flex: 0 1 auto;
   max-width: 55%;
   overflow: hidden;
@@ -657,7 +563,7 @@ export class TcToolCallCard extends TcElement {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-tc__summary {
+.ui-tc__summary {
   flex: 1 1 0;
   min-width: 0;
   overflow: hidden;
@@ -665,7 +571,7 @@ export class TcToolCallCard extends TcElement {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-tc__status {
+.ui-tc__status {
   display: inline-flex;
   align-items: center;
   gap: var(--tc-space-1-5);
@@ -677,34 +583,18 @@ export class TcToolCallCard extends TcElement {
   white-space: nowrap;
   animation: ui-tc-in var(--tc-duration-slow) var(--tc-ease-move) both;
 }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="tc"][data-status="error"] .ui-tc__status { color: var(--tc-status-danger-fg); font-weight: var(--tc-font-weight-medium); }
+[data-ui="tc"][data-status="error"] .ui-tc__status { color: var(--tc-status-danger-fg); font-weight: var(--tc-font-weight-medium); }
 .ui-tc__status > svg { width: 14px; height: 14px; flex: none; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="standard"], [data-look="standard"] *).ui-tc__spinner circle { stroke: currentColor; stroke-width: 1.6; opacity: 0.22; }
-:where([data-look="standard"], [data-look="standard"] *).ui-tc__spinner path { stroke: var(--tc-text-primary); stroke-width: 1.6; }
-:where([data-look="clean"], [data-look="clean"] *).ui-tc__spinner circle { stroke: var(--tc-border-default); stroke-width: 1.6; }
-:where([data-look="clean"], [data-look="clean"] *).ui-tc__spinner path { stroke: var(--tc-accent-text); stroke-width: 1.6; }
+.ui-tc__spinner circle { stroke: var(--tc-border-default); stroke-width: 1.6; }
+.ui-tc__spinner path { stroke: var(--tc-accent-text); stroke-width: 1.6; }
 .ui-tc__spinner { animation: ui-tc-spin 800ms linear infinite; }
-:where([data-look="standard"], [data-look="standard"] *).ui-tc__ok { stroke: var(--tc-text-primary); stroke-width: 1.8; }
-:where([data-look="standard"], [data-look="standard"] *).ui-tc__ok path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: ui-tc-draw var(--tc-duration-slow) var(--tc-ease-move) 80ms forwards; }
-:where([data-look="standard"], [data-look="standard"] *).ui-tc__err { stroke: var(--tc-status-danger-fg); stroke-width: 1.5; }
-:where([data-look="standard"], [data-look="standard"] *).ui-tc__chevron {
-  flex: none;
-  width: 14px;
-  height: 14px;
-  fill: none;
-  stroke: var(--tc-text-muted);
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: transform var(--tc-duration-slow) var(--tc-ease-move);
-}
 /* Done: a solid blue dot whose white check draws itself */
-:where([data-look="clean"], [data-look="clean"] *).ui-tc__ok { animation: ui-tc-pop var(--tc-duration-slower) var(--tc-ease-spring) both; }
-:where([data-look="clean"], [data-look="clean"] *).ui-tc__ok circle { fill: var(--tc-accent-text); }
-:where([data-look="clean"], [data-look="clean"] *).ui-tc__ok path { stroke: #fff; stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 1; animation: ui-tc-draw var(--tc-duration-slow) var(--tc-ease-move) var(--tc-duration-fast) forwards; }
-:where([data-look="clean"], [data-look="clean"] *).ui-tc__err circle { fill: var(--tc-status-danger-fg); }
-:where([data-look="clean"], [data-look="clean"] *).ui-tc__err path { stroke: #fff; stroke-width: 1.6; stroke-linecap: round; }
-:where([data-look="clean"], [data-look="clean"] *).ui-tc__chevron {
+.ui-tc__ok { animation: ui-tc-pop var(--tc-duration-slower) var(--tc-ease-spring) both; }
+.ui-tc__ok circle { fill: var(--tc-accent-text); }
+.ui-tc__ok path { stroke: #fff; stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 1; animation: ui-tc-draw var(--tc-duration-slow) var(--tc-ease-move) var(--tc-duration-fast) forwards; }
+.ui-tc__err circle { fill: var(--tc-status-danger-fg); }
+.ui-tc__err path { stroke: #fff; stroke-width: 1.6; stroke-linecap: round; }
+.ui-tc__chevron {
   flex: none;
   width: 12px;
   height: 12px;
@@ -730,61 +620,24 @@ export class TcToolCallCard extends TcElement {
   opacity: 1;
 }
 .ui-tc__clip { min-height: 0; overflow: hidden; }
-:where([data-look="standard"], [data-look="standard"] *).ui-tc__sections {
-  display: grid;
-  gap: var(--tc-space-3);
-  padding: var(--tc-space-3);
-  border-top: 1px solid var(--tc-border-default);
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-tc__sections {
+.ui-tc__sections {
   display: grid;
   gap: var(--tc-space-3-5);
   padding: var(--tc-space-3) var(--tc-space-3-5) var(--tc-space-3-5);
   border-top: 0.5px solid var(--tc-border-default);
 }
 .ui-tc__section { display: grid; gap: var(--tc-space-1-5); min-width: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-tc__section-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--tc-space-2);
-  min-height: 24px;
-}
 .ui-tc__label { color: var(--tc-caption-color); font-size: var(--tc-caption-font-size); font-weight: var(--tc-caption-font-weight); line-height: var(--tc-caption-line-height); letter-spacing: var(--tc-caption-tracking); text-transform: var(--tc-caption-transform); }
-:where([data-look="standard"], [data-look="standard"] *).ui-tc__pending { margin: 0; color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); }
-:where([data-look="standard"], [data-look="standard"] *).ui-tc__copy {
-  all: unset;
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  border-radius: var(--tc-radius-sm);
-  color: var(--tc-text-muted);
-  cursor: pointer;
-  transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-tc__copy svg {
-  position: absolute;
-  width: 14px;
-  height: 14px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: opacity var(--tc-duration-base) var(--tc-ease-standard), transform var(--tc-duration-slow) var(--tc-ease-move), filter var(--tc-duration-base) var(--tc-ease-standard);
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-tc__section-head {
+.ui-tc__section-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--tc-space-2);
   min-height: 28px;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-tc__pending { margin: 0; color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); }
+.ui-tc__pending { margin: 0; color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); }
 /* Copy: a small white icon button with the card's hairline */
-:where([data-look="clean"], [data-look="clean"] *).ui-tc__copy {
+.ui-tc__copy {
   all: unset;
   position: relative;
   display: grid;
@@ -798,7 +651,7 @@ export class TcToolCallCard extends TcElement {
   cursor: pointer;
   transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-tc__copy svg {
+.ui-tc__copy svg {
   position: absolute;
   width: 16px;
   height: 16px;
@@ -809,32 +662,13 @@ export class TcToolCallCard extends TcElement {
   stroke-linejoin: round;
   transition: opacity var(--tc-duration-base) var(--tc-ease-standard), transform var(--tc-duration-slow) var(--tc-ease-move), filter var(--tc-duration-base) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-tc__copy-icon rect { fill: currentColor; stroke: none; }
+.ui-tc__copy-icon rect { fill: currentColor; stroke: none; }
 .ui-tc__copy-done { opacity: 0; transform: scale(0.6); filter: blur(2px); stroke-width: 1.7; }
-:where([data-look="standard"], [data-look="standard"] *).ui-tc__copy[data-copied] { color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-tc__copy[data-copied] { color: var(--tc-accent-text); }
+.ui-tc__copy[data-copied] { color: var(--tc-accent-text); }
 .ui-tc__copy[data-copied] .ui-tc__copy-icon { opacity: 0; transform: scale(0.6); filter: blur(2px); }
 .ui-tc__copy[data-copied] .ui-tc__copy-done { opacity: 1; transform: none; filter: none; }
-/* Code: wraps instead of scrolling sideways; capped blocks fade out at the bottom */
-:where([data-look="standard"], [data-look="standard"] *).ui-tc__code {
-  position: relative;
-  margin: 0;
-  padding: var(--tc-space-2-5) var(--tc-space-3);
-  overflow: hidden;
-  border-radius: var(--tc-radius-md);
-  background: var(--tc-tool-call-card-code-bg);
-  box-shadow: inset 0 0 0 1px var(--tc-border-default);
-  color: var(--tc-text-muted);
-  font-family: var(--tc-font-mono);
-  font-size: var(--tc-font-size-sm);
-  line-height: 1.6;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  tab-size: 2;
-  transition: max-height var(--tc-duration-slower) var(--tc-ease-move);
-}
 /* Code: a faint panel with a 0.5px frame; wraps instead of scrolling sideways, capped blocks fade out */
-:where([data-look="clean"], [data-look="clean"] *).ui-tc__code {
+.ui-tc__code {
   position: relative;
   margin: 0;
   padding: var(--tc-space-2-5) var(--tc-space-3);
@@ -852,20 +686,7 @@ export class TcToolCallCard extends TcElement {
   transition: max-height var(--tc-duration-slower) var(--tc-ease-move);
 }
 .ui-tc__code code { display: block; font: inherit; }
-:where([data-look="standard"], [data-look="standard"] *).ui-tc__code::after {
-  content: "";
-  position: absolute;
-  left: 1px;
-  right: 1px;
-  bottom: 1px;
-  height: 56px;
-  border-radius: 0 0 var(--tc-radius-sm) var(--tc-radius-sm);
-  background: linear-gradient(to bottom, transparent, var(--tc-tool-call-card-code-bg));
-  opacity: 0;
-  transition: opacity var(--tc-duration-moderate) var(--tc-ease-standard);
-  pointer-events: none;
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-tc__code::after {
+.ui-tc__code::after {
   content: "";
   position: absolute;
   left: 0.5px;
@@ -882,39 +703,6 @@ export class TcToolCallCard extends TcElement {
 .ui-tc__t-key { color: var(--tc-text-primary); }
 .ui-tc__t-str { color: var(--tc-tool-call-card-syntax-string); }
 .ui-tc__t-num { color: var(--tc-tool-call-card-syntax-number); }
-:where([data-look="standard"], [data-look="standard"] *).ui-tc__t-lit { color: var(--tc-tone-violet-fg); }
-:where([data-look="standard"], [data-look="standard"] *).ui-tc__more {
-  all: unset;
-  justify-self: start;
-  padding: var(--tc-space-0-5) var(--tc-space-1);
-  margin-left: -4px;
-  border-radius: var(--tc-radius-xs);
-  color: var(--tc-text-muted);
-  font-size: var(--tc-font-size-sm);
-  font-weight: var(--tc-font-weight-medium);
-  cursor: pointer;
-  transition: color var(--tc-duration-fast) var(--tc-ease-standard);
-}
-/* Error: the message and an optional retry */
-:where([data-look="standard"], [data-look="standard"] *).ui-tc__error {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--tc-space-2);
-  padding: var(--tc-space-2) var(--tc-space-2-5) var(--tc-space-2) var(--tc-space-3);
-  border-radius: var(--tc-radius-md);
-  background: var(--tc-tool-call-card-error-bg);
-  box-shadow: inset 0 0 0 1px var(--tc-status-danger-border);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-tc__error > .ui-tc__err { flex: none; width: 14px; height: 14px; margin-top: var(--tc-space-0-5); fill: none; stroke-linecap: round; }
-:where([data-look="standard"], [data-look="standard"] *).ui-tc__error-text {
-  flex: 1;
-  min-width: 0;
-  margin: 0;
-  color: var(--tc-status-danger-fg);
-  font-size: var(--tc-font-size-md);
-  line-height: 1.45;
-  overflow-wrap: anywhere;
-}
 .ui-tc__retry {
   all: unset;
   box-sizing: border-box;
@@ -934,10 +722,8 @@ export class TcToolCallCard extends TcElement {
   cursor: pointer;
   transition: box-shadow var(--tc-duration-fast) var(--tc-ease-standard);
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-tc__retry svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="standard"], [data-look="standard"] *).ui-tc__retry { margin: -4px 0; }
-:where([data-look="clean"], [data-look="clean"] *).ui-tc__t-lit { color: var(--tc-tool-call-card-syntax-literal); }
-:where([data-look="clean"], [data-look="clean"] *).ui-tc__more {
+.ui-tc__t-lit { color: var(--tc-tool-call-card-syntax-literal); }
+.ui-tc__more {
   all: unset;
   justify-self: start;
   padding: var(--tc-space-0-5) var(--tc-space-1);
@@ -951,7 +737,7 @@ export class TcToolCallCard extends TcElement {
   transition: color var(--tc-duration-fast) var(--tc-ease-standard);
 }
 /* Error: the message on a faint red panel and an optional white Retry button */
-:where([data-look="clean"], [data-look="clean"] *).ui-tc__error {
+.ui-tc__error {
   display: flex;
   align-items: center;
   gap: var(--tc-space-2);
@@ -961,8 +747,8 @@ export class TcToolCallCard extends TcElement {
   background: var(--tc-tool-call-card-error-bg);
   box-shadow: inset 0 0 0 0.5px var(--tc-status-danger-border);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-tc__error > .ui-tc__err { flex: none; align-self: flex-start; width: 16px; height: 16px; margin-top: var(--tc-space-1-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-tc__error-text {
+.ui-tc__error > .ui-tc__err { flex: none; align-self: flex-start; width: 16px; height: 16px; margin-top: var(--tc-space-1-5); }
+.ui-tc__error-text {
   flex: 1;
   min-width: 0;
   margin: 0;
@@ -971,44 +757,11 @@ export class TcToolCallCard extends TcElement {
   line-height: var(--tc-line-height-normal);
   overflow-wrap: anywhere;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-tc__retry svg { width: 16px; height: 16px; fill: none; stroke: var(--tc-icon-muted); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.ui-tc__retry svg { width: 16px; height: 16px; fill: none; stroke: var(--tc-icon-muted); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .ui-tc__retry:active svg { transform: rotate(-60deg); transition: transform var(--tc-duration-base) var(--tc-ease-move); }
 /* Group: one quiet line with the tool icons stacked, the cards below */
 [data-ui="tc-group"] { display: grid; }
-:where([data-look="standard"], [data-look="standard"] *).ui-tc-group__head {
-  all: unset;
-  box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  gap: var(--tc-space-2);
-  justify-self: start;
-  max-width: 100%;
-  min-height: 36px;
-  padding: var(--tc-space-1) var(--tc-space-2-5) var(--tc-space-1) var(--tc-space-1);
-  border-radius: var(--tc-radius-lg);
-  color: var(--tc-text-muted);
-  cursor: pointer;
-  transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard);
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-tc-group__stack { display: flex; flex: none; }
-:where([data-look="standard"], [data-look="standard"] *).ui-tc-group__stack .ui-tc__icon {
-  width: 24px;
-  height: 24px;
-  border-radius: var(--tc-radius-sm);
-  box-shadow: inset 0 0 0 1px var(--tc-border-default), 0 0 0 2px var(--tc-surface-raised);
-  animation: ui-tc-pop var(--tc-duration-slower) var(--tc-ease-move) both;
-}
-:where([data-look="standard"], [data-look="standard"] *).ui-tc-group__stack .ui-tc__icon + .ui-tc__icon { margin-left: -5px; }
-:where([data-look="standard"], [data-look="standard"] *).ui-tc-group__stack .ui-tc__icon > svg { width: 13px; height: 13px; }
-:where([data-look="standard"], [data-look="standard"] *).ui-tc-group__title {
-  display: flex;
-  align-items: baseline;
-  gap: var(--tc-space-1);
-  min-width: 0;
-  white-space: nowrap;
-  animation: ui-tc-in var(--tc-duration-slow) var(--tc-ease-move) both;
-}
-:where([data-look="clean"], [data-look="clean"] *).ui-tc-group__head {
+.ui-tc-group__head {
   all: unset;
   box-sizing: border-box;
   display: flex;
@@ -1024,8 +777,8 @@ export class TcToolCallCard extends TcElement {
   cursor: pointer;
   transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-tc-group__stack { display: flex; flex: none; padding: 0.5px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-tc-group__stack .ui-tc__icon {
+.ui-tc-group__stack { display: flex; flex: none; padding: 0.5px; }
+.ui-tc-group__stack .ui-tc__icon {
   width: 22px;
   height: 22px;
   border-radius: var(--tc-radius-sm);
@@ -1033,9 +786,9 @@ export class TcToolCallCard extends TcElement {
   box-shadow: var(--tc-shadow-raised);
   animation: ui-tc-pop var(--tc-duration-slower) var(--tc-ease-move) both;
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-tc-group__stack .ui-tc__icon + .ui-tc__icon { margin-left: -4px; }
-:where([data-look="clean"], [data-look="clean"] *).ui-tc-group__stack .ui-tc__icon > svg { width: 12px; height: 12px; stroke-width: 1.5; }
-:where([data-look="clean"], [data-look="clean"] *).ui-tc-group__title {
+.ui-tc-group__stack .ui-tc__icon + .ui-tc__icon { margin-left: -4px; }
+.ui-tc-group__stack .ui-tc__icon > svg { width: 12px; height: 12px; stroke-width: 1.5; }
+.ui-tc-group__title {
   display: flex;
   align-items: baseline;
   gap: var(--tc-space-1-5);
@@ -1051,11 +804,10 @@ export class TcToolCallCard extends TcElement {
   color: inherit;
   font-weight: var(--tc-font-weight-medium);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-tc-group__label.ui-tc__shine { color: var(--tc-text-muted); }
+.ui-tc-group__label.ui-tc__shine { color: var(--tc-text-muted); }
 .ui-tc-group__failed { flex: none; color: var(--tc-status-danger-fg); }
 .ui-tc-group__time { flex: none; color: var(--tc-text-muted); font-variant-numeric: tabular-nums; }
-:where([data-look="standard"], [data-look="standard"] *).ui-tc-group__list { display: grid; gap: var(--tc-space-2); padding-top: var(--tc-space-2); }
-:where([data-look="clean"], [data-look="clean"] *).ui-tc-group__list { display: grid; gap: var(--tc-space-2); padding: var(--tc-space-1-5) 0 var(--tc-space-0-5); }
+.ui-tc-group__list { display: grid; gap: var(--tc-space-2); padding: var(--tc-space-1-5) 0 var(--tc-space-0-5); }
 /* A soft light sweeping over "Using tools…" */
 .ui-tc__shine::after {
   content: attr(data-text);
@@ -1086,12 +838,12 @@ export class TcToolCallCard extends TcElement {
 }
 /* Narrow (phones): a little less padding, the summary gives way first */
 @container (max-width: 360px) {
-:where([data-look="clean"], [data-look="clean"] *).ui-tc__head { gap: var(--tc-space-2); padding: 0 var(--tc-space-3); }
-:where([data-look="clean"], [data-look="clean"] *).ui-tc__sections { padding: var(--tc-space-3) var(--tc-space-3) var(--tc-space-3); }
+.ui-tc__head { gap: var(--tc-space-2); padding: 0 var(--tc-space-3); }
+.ui-tc__sections { padding: var(--tc-space-3) var(--tc-space-3) var(--tc-space-3); }
 }
 /* Touch screens: bigger tap targets */
 @media (pointer: coarse) {
-:where([data-look="clean"], [data-look="clean"] *).ui-tc__head { min-height: 52px; }
+.ui-tc__head { min-height: 52px; }
 }
 @media (prefers-reduced-motion: reduce) {
   [data-ui="tc"] *,
@@ -1192,7 +944,6 @@ export class TcToolCallGroup extends TcElement {
   }
 
   protected override render() {
-    const look = this.resolvedLook;
     const calls = this.cards;
     const running = calls.some((c) => c.status === "running");
     const failed = calls.filter((c) => c.status === "error").length;
@@ -1217,7 +968,7 @@ export class TcToolCallGroup extends TcElement {
           running ? "busy" : "done",
           html`<span class="ui-tc-group__title"><span class=${running ? "ui-tc-group__label ui-tc__shine" : "ui-tc-group__label"} data-text=${title}>${title}</span>${!running && failed > 0 ? html`<span class="ui-tc-group__failed">· ${failed} failed</span>` : nothing}${ms != null ? html`<span class="ui-tc-group__time" aria-hidden=${ifDefined(running ? "true" : undefined)}>${liveGroup(ms, running)}</span>` : nothing}</span>`,
         )}
-        ${chevron(look)}
+        ${chevron()}
       </button>
     `;
   }

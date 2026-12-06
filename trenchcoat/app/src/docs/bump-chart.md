@@ -35,13 +35,12 @@ ztd-charts (MIT).
 5. **Names** `.tc-chart__tick` – each item's name by its first and last rank, and the steps under the plot
 6. **Tooltip** `.tc-chart__tip` – the step and the ranking there
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row; `bare` drops both, for a chart inside another component. Inks come from the chart tokens through overridable
-component tokens on the element: `--tc-plot-accent` for the emphasised line, `--tc-plot-line-rest` for the others and
-`--tc-plot-grid` for the column band. Names are written in the text inks beside the lines. `still` (or the system's
-reduced-motion setting) draws everything at once.
+One white card with the header as its first row; `bare` drops the card and its header, for a chart inside another
+component. Inks come from the chart tokens through overridable component tokens on the element: `--tc-plot-accent` for
+the emphasised line, `--tc-plot-line-rest` for the others and `--tc-plot-grid` for the column band. Names are written
+in the text inks beside the lines. `still` (or the system's reduced-motion setting) draws everything at once.
 
 ## Keyboard
 

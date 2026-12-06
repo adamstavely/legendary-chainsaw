@@ -34,10 +34,9 @@ Pin and Archive, and the header has New session.
 8. **Tools** `.ui-sesl__tools` – Pin and Archive, shown on hover, focus and the open row
 9. **Empty** `.ui-sesl__empty` – no sessions, or none that match
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row.
-`bare` drops the tray and card, for a sidebar that already has a surface. `max-height` makes the list scroll.
+One white card, with the header as its first row. `bare` drops the card, for a sidebar that already has a surface. `max-height` makes the list scroll.
 
 ## Keyboard
 

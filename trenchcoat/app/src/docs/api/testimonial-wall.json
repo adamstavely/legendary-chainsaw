@@ -68,14 +68,6 @@
      "default": "{ pause: \"Pause testimonials\", play: \"Play testimonials\" }",
      "description": "The Pause button's name, and the Play button's",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -92,95 +84,56 @@
    "cssProperties": [
     {
      "name": "--tc-twl-star",
-     "value": "light-dark(#a3a3a8, #7a7a82)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#a3a3a8, #7a7a82)"
     },
     {
      "name": "--tc-twl-star-off",
-     "value": "light-dark(#e2e2e5, #2f2f34)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#e2e2e5, #2f2f34)"
     },
     {
      "name": "--tc-twl-avatar-ring",
-     "value": "light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.06))",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.06))"
     },
     {
      "name": "--tc-twl-gap",
-     "value": "16px",
-     "looks": [
-      "both"
-     ]
+     "value": "16px"
     },
     {
      "name": "--tc-twl-fade",
-     "value": "96px",
-     "looks": [
-      "both"
-     ]
+     "value": "96px"
     },
     {
      "name": "--tc-twl-dim",
-     "value": "0.62",
-     "looks": [
-      "both"
-     ]
+     "value": "0.62"
     },
     {
      "name": "--tc-twl-avatar",
-     "value": "36px",
-     "looks": [
-      "both"
-     ]
+     "value": "36px"
     },
     {
      "name": "--tc-twl-card-pad",
-     "value": "18px 20px",
-     "looks": [
-      "both"
-     ]
+     "value": "18px 20px"
     },
     {
      "name": "--tc-twl-card-gap",
-     "value": "14px",
-     "looks": [
-      "both"
-     ]
+     "value": "14px"
     },
     {
      "name": "--tc-twl-name-gap",
-     "value": "5px",
-     "looks": [
-      "both"
-     ]
+     "value": "5px"
     },
     {
      "name": "--tc-twl-id-gap",
-     "value": "1px",
-     "looks": [
-      "both"
-     ]
+     "value": "1px"
     },
     {
      "name": "--tc-twl-cols",
      "value": "3",
-     "looks": [
-      "both"
-     ],
      "fallback": true
     },
     {
      "name": "--tc-testimonial-wall-height",
      "value": "600px",
-     "looks": [
-      "both"
-     ],
      "fallback": true
     }
    ],
@@ -657,7 +610,7 @@
   "windowed": false
  },
  "size": {
-  "min": 41654,
-  "gzip": 13251
+  "min": 39769,
+  "gzip": 12808
  }
 }

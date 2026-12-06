@@ -54,12 +54,11 @@ case, and digit runs with no carrier stay plain.
    error with Retry, or "Nothing more known."
 7. **Links** `.ui-idd__links` – doi.org, NVD and CVE.org, then the app's links, each opening in a new tab
 
-## Looks
+## Appearance
 
-Standard tints each mark with a soft accent fill and a solid underline, and gives the kind a tinted icon. Clean marks
-with a dotted underline only and frames the icon with a hairline. Severity chips use the status tones – danger for
-critical and high, warning for medium, info for low – and always carry the word. The card is the shared floating
-surface in both looks.
+Each mark has a dotted underline only, and the kind's icon is framed with a hairline. Severity chips use the status
+tones – danger for critical and high, warning for medium, info for low – and always carry the word. The card is the
+shared floating surface.
 
 ## Keyboard
 

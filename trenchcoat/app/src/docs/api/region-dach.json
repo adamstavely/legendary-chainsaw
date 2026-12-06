@@ -28,14 +28,6 @@
      "default": "undefined",
      "description": "Accessible description of the map; a function receives the current region",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -52,73 +44,43 @@
    "cssProperties": [
     {
      "name": "--tc-region-dach-travel",
-     "value": "14s",
-     "looks": [
-      "both"
-     ]
+     "value": "14s"
     },
     {
      "name": "--tc-region-dach-loops",
-     "value": "2",
-     "looks": [
-      "both"
-     ]
+     "value": "2"
     },
     {
      "name": "--tc-region-dach-chevron",
-     "value": "light-dark(#737373, #8f8f8f)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#737373, #8f8f8f)"
     },
     {
      "name": "--tc-region-dach-menu-shadow",
-     "value": "light-dark(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.4))",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.4))"
     },
     {
      "name": "--tc-region-dach-menu-shadow-near",
-     "value": "light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.35))",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.35))"
     },
     {
      "name": "--tc-region-dach-drop",
-     "value": "light-dark(rgba(31, 33, 40, 0.07), rgba(0, 0, 0, 0.45))",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(rgba(31, 33, 40, 0.07), rgba(0, 0, 0, 0.45))"
     },
     {
      "name": "--tc-region-dach-neighbors",
-     "value": "light-dark(#a6abb3, #5c5c63)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#a6abb3, #5c5c63)"
     },
     {
      "name": "--tc-region-dach-land",
-     "value": "light-dark(#f8f8f8, #2c2c30)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#f8f8f8, #2c2c30)"
     },
     {
      "name": "--tc-region-dach-land-edge",
-     "value": "light-dark(#d6d9de, #4a4a50)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#d6d9de, #4a4a50)"
     },
     {
      "name": "--tc-region-dach-s",
      "value": "1",
-     "looks": [
-      "both"
-     ],
      "fallback": true
     }
    ],
@@ -482,7 +444,7 @@
   "windowed": false
  },
  "size": {
-  "min": 82568,
-  "gzip": 30223
+  "min": 81187,
+  "gzip": 29692
  }
 }

@@ -24,8 +24,7 @@ import type { SegmentValueChange } from "./segmented-control";
  *   <tc-instruction-editor .value=${{ role: "system", text }} .variables=${vars} .versions=${versions} token-count="412"></tc-instruction-editor>
  *
  * Every edit fires a cancelable tc-value-change ({ value }) – call preventDefault() to control `value`. With `name` it's
- * a form control that submits the text. Standard is a white card on a gray tray, variables on violet chips and the diff
- * in filled colours. Clean is one white card with hairline dividers, accent-tinted variables and a quieter diff.
+ * a form control that submits the text. One white card with hairline dividers, accent-tinted variables and a quieter diff.
  */
 
 export type InstructionRole = { id: string; label: string };
@@ -446,8 +445,6 @@ export class TcInstructionEditor extends TcElement {
   }
 
   protected override render() {
-    const look = this.resolvedLook;
-    const clean = look === "clean";
     const id = this.uid;
     const v = this.value;
     const uses = this.variableUses;
@@ -456,7 +453,7 @@ export class TcInstructionEditor extends TcElement {
     const view = compared ? this.view : "edit";
     const stats = compared ? this.diff(compared) : null;
     const lines = v.text ? v.text.split("\n").length : 0;
-    // The header (.tc-head): on the tray above the card in Standard, the card's first row in Clean
+    // The header (.tc-head): the card's first row
     const head = cardHead({
       icon: docIcon,
       title: this.heading,
@@ -482,7 +479,7 @@ export class TcInstructionEditor extends TcElement {
                 ? html`<span class="ui-ied__sr" id=${`${id}-role`}>Instructions for</span>
                     <tc-segmented-control
                       class="ui-ied__roles"
-                      look=${look}
+                      look="clean"
                       size="sm"
                       aria-labelledby=${`${id}-role`}
                       .options=${this.roles.map((r) => ({ value: r.id, label: r.label }))}
@@ -529,7 +526,7 @@ export class TcInstructionEditor extends TcElement {
         ${this.renderRail()}
       </div>
     `;
-    return html`<span class="ui-ied__sr" role="status">${this.announcement}</span>${head}${clean ? body : html`<div class="ui-ied__card">${body}</div>`}`;
+    return html`<span class="ui-ied__sr" role="status">${this.announcement}</span>${head}${body}`;
   }
 
   static override css = /* css */ `
@@ -555,26 +552,23 @@ export class TcInstructionEditor extends TcElement {
 [data-ui="ied"] :is(button, .ui-ied__version, .ui-ied__diff):focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 [data-ui="ied"] button[aria-disabled="true"] { cursor: not-allowed; opacity: 0.55; }
 [data-ui="ied"] [hidden] { display: none !important; }
-/* Standard: a gray tray around a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="ied"] { padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); }
-.ui-ied__card { display: flow-root; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-/* Clean: one white card with hairline shadows */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="ied"] { border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+/* One white card with hairline shadows */
+[data-ui="ied"] { border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
 .ui-ied__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ui-ied__icon { flex: none; width: 14px; height: 14px; stroke-width: 1.75; }
-:where([data-look="clean"], [data-look="clean"] *) .ui-ied__icon { stroke-width: 1.5; }
+.ui-ied__icon { stroke-width: 1.5; }
 
 .ui-ied__section-label { color: var(--tc-caption-color); font-size: var(--tc-caption-font-size); font-weight: var(--tc-caption-font-weight); line-height: var(--tc-caption-line-height); letter-spacing: var(--tc-caption-tracking); text-transform: var(--tc-caption-transform); }
 
 /* ---------- Layout: the editor, the version rail beside it ---------- */
 .ui-ied__body { display: grid; grid-template-columns: minmax(0, 1fr) 13rem; gap: var(--tc-space-4); padding: var(--tc-space-4); }
-/* Clean: the header row above already leaves the gap */
-:where([data-look="clean"], [data-look="clean"] *).ui-ied__body { padding-top: var(--tc-space-1); }
+/* The header row above already leaves the gap */
+.ui-ied__body { padding-top: var(--tc-space-1); }
 .ui-ied__main { display: grid; align-content: start; gap: var(--tc-space-3); min-width: 0; }
 
 /* ---------- The editor frame: a tab bar, a code surface with a line gutter, a status bar ---------- */
 .ui-ied__frame { --ied-gutter: var(--tc-space-10); display: grid; overflow: hidden; border-radius: var(--tc-radius-lg); background: var(--tc-surface-well); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ied__frame { border-radius: var(--tc-radius-md); background: var(--tc-surface-raised); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-strong); }
+.ui-ied__frame { border-radius: var(--tc-radius-md); background: var(--tc-surface-raised); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-strong); }
 .ui-ied__frame:has(.ui-ied__input:focus-visible) { box-shadow: var(--tc-field-shadow-focus); }
 .ui-ied__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--tc-space-2); min-height: var(--tc-control-h-lg); padding: var(--tc-space-1) var(--tc-space-1-5) 0 var(--tc-space-1); border-bottom: var(--tc-hairline) solid var(--tc-divider); }
 .ui-ied__file { padding: 0 var(--tc-space-2); color: var(--tc-text-secondary); font-family: var(--tc-font-mono); font-size: var(--tc-font-size-xs); }
@@ -583,7 +577,7 @@ export class TcInstructionEditor extends TcElement {
 .ui-ied__tab:hover { color: var(--tc-text-primary); }
 .ui-ied__tab[aria-selected="true"] { color: var(--tc-text-primary); }
 .ui-ied__tab[aria-selected="true"]::after { content: ""; position: absolute; right: var(--tc-space-2); bottom: 0; left: var(--tc-space-2); height: 2px; border-radius: var(--tc-radius-full); background: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ied__tab[aria-selected="true"]::after { background: var(--tc-accent); }
+.ui-ied__tab[aria-selected="true"]::after { background: var(--tc-accent); }
 .ui-ied__stats { display: inline-flex; gap: var(--tc-space-1); font-family: var(--tc-font-mono); font-size: var(--tc-font-size-xs); font-variant-numeric: tabular-nums; }
 .ui-ied__plus { color: var(--tc-status-success-fg); }
 .ui-ied__minus { color: var(--tc-status-danger-fg); }
@@ -616,7 +610,7 @@ export class TcInstructionEditor extends TcElement {
 .ui-ied__input::placeholder { color: var(--tc-text-placeholder); font-family: var(--tc-font-sans); }
 /* A variable: a chip drawn without padding, so the text stays where the textarea has it */
 .ui-ied__chip { border-radius: var(--tc-radius-xs); background: var(--tc-tone-violet-bg); box-shadow: 0 0 0 2px var(--tc-tone-violet-bg); color: var(--tc-tone-violet-fg); font-weight: var(--tc-font-weight-medium); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-ied__chip { background: var(--tc-accent-subtle); box-shadow: 0 0 0 2px var(--tc-accent-subtle); color: var(--tc-accent-text); }
+.ui-ied__chip { background: var(--tc-accent-subtle); box-shadow: 0 0 0 2px var(--tc-accent-subtle); color: var(--tc-accent-text); }
 .ui-ied__chip[data-missing] { background: var(--tc-status-danger-bg) !important; box-shadow: 0 0 0 2px var(--tc-status-danger-bg) !important; color: var(--tc-status-danger-fg) !important; text-decoration: underline wavy var(--tc-status-danger-solid); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .ui-ied__brace { opacity: 0.6; font-weight: var(--tc-font-weight-regular); }
 /* The changes view: the same surface, the diff inline */
@@ -625,15 +619,15 @@ export class TcInstructionEditor extends TcElement {
 .ui-ied__del, .ui-ied__ins { padding: 0 var(--tc-space-0-5); border-radius: var(--tc-radius-xs); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .ui-ied__del { background: var(--tc-status-danger-bg); color: var(--tc-status-danger-fg); text-decoration: line-through; text-decoration-thickness: 1px; }
 .ui-ied__ins { background: var(--tc-status-success-bg); color: var(--tc-status-success-fg); text-decoration: none; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ied__del { background: none; color: var(--tc-text-muted); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ied__ins { color: var(--tc-text-primary); text-decoration: underline; text-decoration-color: var(--tc-status-success-solid); text-underline-offset: 3px; }
+.ui-ied__del { background: none; color: var(--tc-text-muted); }
+.ui-ied__ins { color: var(--tc-text-primary); text-decoration: underline; text-decoration-color: var(--tc-status-success-solid); text-underline-offset: 3px; }
 .ui-ied__changes-foot { display: flex; justify-content: flex-end; padding: 0 var(--tc-space-2) var(--tc-space-2); }
 .ui-ied__status { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--tc-space-1) var(--tc-space-3); min-height: var(--tc-control-h-sm); padding: var(--tc-space-1) var(--tc-space-3); border-top: var(--tc-hairline) solid var(--tc-divider); color: var(--tc-text-muted); font-size: var(--tc-font-size-xs); font-variant-numeric: tabular-nums; }
 .ui-ied__tokens { display: inline-flex; align-items: center; gap: var(--tc-space-2); white-space: nowrap; }
 .ui-ied__tokens[data-state="over"] { color: var(--tc-status-danger-fg); font-weight: var(--tc-font-weight-medium); }
 .ui-ied__meter { display: block; width: 48px; height: var(--tc-meter-h); overflow: hidden; border-radius: var(--tc-meter-radius); background: var(--tc-meter-track); }
 .ui-ied__meter-fill { display: block; height: 100%; border-radius: inherit; background: var(--tc-meter-fill); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ied__meter-fill { background: var(--tc-accent); }
+.ui-ied__meter-fill { background: var(--tc-accent); }
 .ui-ied__tokens[data-state="over"] .ui-ied__meter-fill { background: var(--tc-status-danger-solid); }
 
 /* ---------- Variables: chips that insert ---------- */
@@ -642,7 +636,7 @@ export class TcInstructionEditor extends TcElement {
 .ui-ied__var-btn { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); height: var(--tc-control-h-sm); padding: 0 var(--tc-space-2) 0 var(--tc-space-1); border-radius: var(--tc-control-radius-sm); background: var(--tc-action-secondary-bg); box-shadow: var(--tc-action-secondary-shadow); font-size: var(--tc-control-font-size); transition: box-shadow var(--tc-duration-fast) var(--tc-ease-standard); }
 button.ui-ied__var-btn:hover { box-shadow: var(--tc-action-secondary-shadow-hover); }
 .ui-ied__var-name { padding: 0 var(--tc-space-1); border-radius: var(--tc-radius-xs); background: var(--tc-tone-violet-bg); color: var(--tc-tone-violet-fg); font-family: var(--tc-font-mono); font-size: var(--tc-font-size-xs); white-space: nowrap; }
-:where([data-look="clean"], [data-look="clean"] *).ui-ied__var-name { background: var(--tc-accent-subtle); color: var(--tc-accent-text); }
+.ui-ied__var-name { background: var(--tc-accent-subtle); color: var(--tc-accent-text); }
 .ui-ied__var-status { color: var(--tc-text-muted); font-size: var(--tc-font-size-xs); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ui-ied__var[data-status="missing"] .ui-ied__var-btn { background: var(--tc-status-danger-bg); box-shadow: none; }
 .ui-ied__var[data-status="missing"] .ui-ied__var-name { background: none; color: var(--tc-status-danger-fg); }
@@ -671,7 +665,7 @@ button.ui-ied__var-btn:hover { box-shadow: var(--tc-action-secondary-shadow-hove
 .ui-ied__version { cursor: pointer; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-ied__version:hover { background: var(--tc-fill-hover); }
 .ui-ied__version[aria-checked="true"] { background: var(--tc-fill-selected); }
-:where([data-look="clean"], [data-look="clean"] *).ui-ied__version[aria-checked="true"] { background: var(--tc-accent-subtle); }
+.ui-ied__version[aria-checked="true"] { background: var(--tc-accent-subtle); }
 .ui-ied__version[aria-checked="true"] :is(.ui-ied__latest, .ui-ied__node-meta) { color: var(--tc-text-secondary); }
 .ui-ied__version[aria-checked="true"] .ui-ied__dot { box-shadow: inset 0 0 0 3px var(--tc-accent); }
 .ui-ied__note {

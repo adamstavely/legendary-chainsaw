@@ -22,14 +22,13 @@ const chip = (el: Element, id: string) => row(el).querySelector<HTMLButtonElemen
 const tip = (el: Element) => refineBtn(el).parentElement!.querySelector(".ui-ma__tip")!.textContent!.trim();
 const key = (t: Element, k: string) => t.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
 
-for (const look of ["standard", "clean"] as const)
-  describe(`tc-message-actions (${look}) – refine`, () => {
+describe(`tc-message-actions (clean) – refine`, () => {
     test("opt-in: not in the default actions; a wand named Refine that opens the rewrites with focus on the first", async () => {
-      const plain = await fixture<TcMessageActions>(html`<tc-message-actions look=${look} text="Hi"></tc-message-actions>`);
+      const plain = await fixture<TcMessageActions>(html`<tc-message-actions look=clean text="Hi"></tc-message-actions>`);
       expect(plain.querySelector(".ui-ma__btn--refine")).toBeNull();
       expect(plain.querySelector(".ui-ma__refine")).toBeNull();
 
-      const el = await fixture<TcMessageActions>(html`<tc-message-actions look=${look} text="Hi" .actions=${ACTIONS}></tc-message-actions>`);
+      const el = await fixture<TcMessageActions>(html`<tc-message-actions look=clean text="Hi" .actions=${ACTIONS}></tc-message-actions>`);
       const b = refineBtn(el);
       expect(b.getAttribute("aria-label")).toBe("Refine");
       expect(b.getAttribute("aria-expanded")).toBe("false");
@@ -53,7 +52,7 @@ for (const look of ["standard", "clean"] as const)
     test("a pick fires tc-refine and calls onRefine; prevented, nothing runs", async () => {
       const calls: string[] = [];
       const el = await fixture<TcMessageActions>(
-        html`<tc-message-actions look=${look} text="Hi" .actions=${ACTIONS} .onRefine=${(id: string) => void calls.push(id)}></tc-message-actions>`,
+        html`<tc-message-actions look=clean text="Hi" .actions=${ACTIONS} .onRefine=${(id: string) => void calls.push(id)}></tc-message-actions>`,
       );
       const seen: MessageRefineDetail[] = [];
       let block = true;
@@ -91,7 +90,7 @@ for (const look of ["standard", "clean"] as const)
           done = resolve;
         });
       };
-      const el = await fixture<TcMessageActions>(html`<tc-message-actions look=${look} text="Hi" .actions=${ACTIONS} .versions=${["Hi"]} .onRefine=${onRefine}></tc-message-actions>`);
+      const el = await fixture<TcMessageActions>(html`<tc-message-actions look=clean text="Hi" .actions=${ACTIONS} .versions=${["Hi"]} .onRefine=${onRefine}></tc-message-actions>`);
       refineBtn(el).click();
       await settle();
       chip(el, "simpler").click();
@@ -126,7 +125,7 @@ for (const look of ["standard", "clean"] as const)
 
     test("refining (controlled) keeps the wand busy; refinements replace the rewrites; one panel at a time", async () => {
       const el = await fixture<TcMessageActions>(
-        html`<tc-message-actions look=${look} text="Hi" refining .actions=${ACTIONS} .refinements=${[{ id: "plain", label: "Plain words" }, { id: "example", label: "Add an example" }]}></tc-message-actions>`,
+        html`<tc-message-actions look=clean text="Hi" refining .actions=${ACTIONS} .refinements=${[{ id: "plain", label: "Plain words" }, { id: "example", label: "Add an example" }]}></tc-message-actions>`,
       );
       expect(refineBtn(el).getAttribute("aria-busy")).toBe("true");
       expect(el.hasAttribute("data-active")).toBe(true);
@@ -179,7 +178,7 @@ test("React: onRefine runs and onRefinePick can cancel", async () => {
 });
 
 for (const theme of ["light", "dark"] as const)
-  test(`axe (${theme}): the rewrites open in both looks, and a busy wand`, async () => {
+  test(`axe (${theme}): the rewrites open, and a busy wand`, async () => {
     const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base); display: grid; gap: 16px">
       <tc-message-actions text="Hi" demo label="Actions for answer 1" .actions=${ACTIONS}></tc-message-actions>
       <tc-message-actions look="clean" text="Hi" demo label="Actions for answer 2" .actions=${ACTIONS}></tc-message-actions>

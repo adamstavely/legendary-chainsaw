@@ -9,7 +9,7 @@ import type { Row } from "./internal/chart/types";
  * (`color-mode="highlight"` paints one and leaves the rest quiet); one series takes the accent. Areas rise from the
  * floor when the chart comes on screen and glide when the data changes.
  *   · one tab stop: arrows move along x, each step read with every series' value there
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-area-chart heading="Storage by tier" .data=${rows} x="month" .y=${["hot", "warm", "cold"]}></tc-area-chart>
  */

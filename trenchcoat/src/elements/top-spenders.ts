@@ -10,7 +10,7 @@ import { cardHead } from "./internal/card-head";
  * model it used most and a sparkline of its daily spend. Chips filter by kind; past `limit` rows the long tail folds
  * into one line, "and 38 others – $1,204".
  *   · the rows are one tab stop: ↑ / ↓ / Home / End move between them, Enter or a click opens one (tc-spender-open)
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-top-spenders .spenders=${[{ id: "audit", name: "Audit", kind: "team", spend: 4210, change: 0.42 }]}></tc-top-spenders>
  */
@@ -254,25 +254,8 @@ export class TcTopSpenders extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="topsp"] {
-  position: relative;
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="topsp"] {
+/* One quiet white card */
+[data-ui="topsp"] {
   position: relative;
   display: block;
   box-sizing: border-box;
@@ -296,12 +279,11 @@ export class TcTopSpenders extends TcElement {
 [data-ui="topsp"] ol { margin: 0; padding: 0; list-style: none; }
 [data-ui="topsp"] p { margin: 0; }
 .ui-topsp__sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-topsp__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-topsp__total { font-size: var(--tc-font-size-lg); font-weight: var(--tc-font-weight-strong); color: var(--tc-text-primary); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ui-topsp__total-label { font-size: var(--tc-font-size-xs); font-weight: var(--tc-font-weight-regular); color: var(--tc-text-muted); }
 /* ----- Kind chips ----- */
 .ui-topsp__chips { display: flex; flex-wrap: wrap; gap: var(--tc-space-1-5); padding: var(--tc-space-3) var(--tc-space-4) var(--tc-space-1); }
-:where([data-look="clean"], [data-look="clean"] *).ui-topsp__chips { padding-top: var(--tc-space-1); }
+.ui-topsp__chips { padding-top: var(--tc-space-1); }
 .ui-topsp__chip { display: inline-flex; align-items: center; min-height: var(--tc-control-h-sm); padding: 0 var(--tc-space-3) !important; border-radius: var(--tc-radius-full); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); font-size: var(--tc-font-size-sm); color: var(--tc-text-secondary); white-space: nowrap; transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-topsp__chip:hover { background: var(--tc-fill-subtle); }
 .ui-topsp__chip[aria-pressed="true"] { background: var(--tc-surface-inverse); box-shadow: none; color: var(--tc-text-on-inverse); }

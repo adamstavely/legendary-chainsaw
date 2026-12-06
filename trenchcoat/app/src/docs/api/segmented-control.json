@@ -34,7 +34,7 @@
      "attribute": "variant",
      "type": "\"buttons\" | \"tray\" | \"underline\" | undefined",
      "default": "undefined",
-     "description": "\"tray\", \"underline\" or \"buttons\" (Clean only – Standard shows it as \"tray\"). Unset: \"tray\" in Standard, \"buttons\" in Clean",
+     "description": "\"tray\", \"underline\" or \"buttons\" (default \"buttons\")",
      "readonly": false
     },
     {
@@ -100,14 +100,6 @@
      "default": "0",
      "description": "With `multiple`: how many options must stay on – the last ones can't be turned off",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -130,72 +122,35 @@
    "cssProperties": [
     {
      "name": "--tc-segmented-control-h",
-     "value": "var(--tc-control-h-md)",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "var(--tc-control-h-md)"
     },
     {
      "name": "--tc-segmented-control-px",
-     "value": "var(--tc-control-px-md)",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "var(--tc-control-px-md)"
     },
     {
      "name": "--tc-segmented-control-fs",
-     "value": "var(--tc-font-size-md)",
-     "looks": [
-      "standard",
-      "clean"
-     ]
-    },
-    {
-     "name": "--tc-segmented-control-radius",
-     "value": "var(--tc-seg-track-radius)",
-     "looks": [
-      "standard"
-     ]
-    },
-    {
-     "name": "--tc-segmented-control-pad",
-     "value": "var(--tc-seg-pad)",
-     "looks": [
-      "standard",
-      "clean"
-     ]
-    },
-    {
-     "name": "--tc-segmented-control-icon",
-     "value": "16px",
-     "looks": [
-      "standard",
-      "clean"
-     ]
-    },
-    {
-     "name": "--tc-segmented-control-gap",
-     "value": "8px",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "var(--tc-font-size-md)"
     },
     {
      "name": "--tc-segmented-control-lh",
-     "value": "var(--tc-line-height-normal)",
-     "looks": [
-      "clean"
-     ]
+     "value": "var(--tc-line-height-normal)"
+    },
+    {
+     "name": "--tc-segmented-control-icon",
+     "value": "16px"
+    },
+    {
+     "name": "--tc-segmented-control-gap",
+     "value": "8px"
+    },
+    {
+     "name": "--tc-segmented-control-pad",
+     "value": "var(--tc-seg-pad)"
     },
     {
      "name": "--tc-segmented-control-ring",
-     "value": "3px",
-     "looks": [
-      "clean"
-     ]
+     "value": "3px"
     }
    ],
    "tokens": [
@@ -212,10 +167,7 @@
     "--tc-duration-base",
     "--tc-duration-fast",
     "--tc-duration-instant",
-    "--tc-duration-moderate",
     "--tc-duration-quick",
-    "--tc-duration-slow",
-    "--tc-duration-slower",
     "--tc-ease-move",
     "--tc-ease-standard",
     "--tc-fill-default",
@@ -225,22 +177,17 @@
     "--tc-focus-ring-offset",
     "--tc-font-sans",
     "--tc-font-size-2xs",
-    "--tc-font-size-lg",
     "--tc-font-size-md",
     "--tc-font-size-sm",
     "--tc-font-size-xs",
     "--tc-font-weight-medium",
-    "--tc-font-weight-strong",
     "--tc-hairline",
     "--tc-icon-muted",
-    "--tc-line-height-none",
     "--tc-line-height-normal",
     "--tc-line-height-tight",
     "--tc-pill-font-size",
-    "--tc-pill-font-weight",
     "--tc-pill-radius",
     "--tc-radius-2xs",
-    "--tc-radius-sm",
     "--tc-seg-pad",
     "--tc-seg-thumb-bg",
     "--tc-seg-thumb-shadow",
@@ -252,7 +199,6 @@
     "--tc-space-1",
     "--tc-space-1-5",
     "--tc-surface-raised",
-    "--tc-text-muted",
     "--tc-text-primary",
     "--tc-text-secondary"
    ]
@@ -663,7 +609,7 @@
   "windowed": false
  },
  "size": {
-  "min": 44714,
-  "gzip": 10948
+  "min": 32451,
+  "gzip": 9783
  }
 }

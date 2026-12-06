@@ -9,7 +9,7 @@
 An inspector where an agent tunes a design and the person takes over – numbers you drag or type, a percentage, a choice and swatches over a live preview, the agent's changes counted in and marked, and a revert
 
 - **Element:** `<tc-fine-tune-card>`
-- **Size:** 9.8 KB gzip · 30.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.3 KB gzip · 28.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -60,11 +60,11 @@ person edits it. Revert agent changes puts back everything the agent changed.
 9. **Agent marker** `.ui-ftc__agent` – on each field the agent set
 10. **Revert** `.ui-ftc__revert` – puts back the agent's changes, with a count
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row.
-The fields sit on sunken wells two to a row, and one to a row when the card is narrow. The agent's changes flash an
-accent ring and carry an accent Agent pill with a spark – a word, not just a colour.
+One white card with the header as its first row. The fields sit on sunken wells two to a row, and one to a row when
+the card is narrow. The agent's changes flash an accent ring and carry an accent Agent pill with a spark – a word, not
+just a colour.
 
 ## Usage
 
@@ -194,7 +194,6 @@ export class FineTuneCardExample {
 | `adjusting` | `adjusting` | `boolean` | `false` | The agent is working: Adjust says so and waits |
 | `preview` | – | `FineTunePreview` | `{ width: "w", height: "h", radius: "radius", opacity: "opacity", fill: "fill", type: "type" }` | Which fields the preview follows, by id; an empty object hides the preview |
 | `labels` | – | `Partial<FineTuneLabels>` | `{}` | Rename any of the words, over the defaults |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -216,13 +215,13 @@ export class FineTuneCardExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-ftc-fill` | `var(--tc-surface-raised)` | not set – this fallback applies |
+| Custom property | Value |
+| --- | --- |
+| `--tc-ftc-fill` | `var(--tc-surface-raised)` – not set; this fallback applies |
 
-#### Design tokens it reads (54)
+#### Design tokens it reads (50)
 
-`--tc-accent`, `--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-strong`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-moderate`, `--tc-duration-reveal`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-bg-sunken`, `--tc-field-shadow-focus`, `--tc-fill-hover`, `--tc-fill-strong`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-ftc-swatch`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-pill-h`, `--tc-pill-radius`, `--tc-radius-full`, `--tc-radius-md`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-6`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-sunken`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent`, `--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-strong`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-moderate`, `--tc-duration-reveal`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-bg-sunken`, `--tc-field-shadow-focus`, `--tc-fill-hover`, `--tc-fill-strong`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-ftc-swatch`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-pill-h`, `--tc-pill-radius`, `--tc-radius-full`, `--tc-radius-md`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-6`, `--tc-surface-raised`, `--tc-surface-sunken`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`
 
 #### Functions
 
@@ -429,7 +428,7 @@ The preview repeats what the fields say, so it's hidden. While `adjusting` is se
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

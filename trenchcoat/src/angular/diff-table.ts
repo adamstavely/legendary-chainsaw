@@ -47,7 +47,6 @@ export class DiffTable {
   @Input() set labels(v: TcDiffTable["labels"]) {
     this.#el.labels = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcDiffTable["look"]) {
     this.#el.look = v;
   }

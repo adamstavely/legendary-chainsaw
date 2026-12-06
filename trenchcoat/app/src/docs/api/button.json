@@ -10,7 +10,7 @@
      "attribute": "variant",
      "type": "\"primary\" | \"secondary\" | \"ghost\" | \"destructive\"",
      "default": "\"primary\"",
-     "description": "primary: dark and filled · secondary: white with an outline (Clean: a hairline shadow) · ghost: text only ·\ndestructive: red, for deleting",
+     "description": "primary: dark and filled · secondary: white with a hairline shadow · ghost: text only ·\ndestructive: red, for deleting",
      "readonly": false
     },
     {
@@ -18,7 +18,7 @@
      "attribute": "size",
      "type": "\"sm\" | \"md\" | \"lg\"",
      "default": "\"md\"",
-     "description": "Height and padding: sm, md or lg (Standard 28 · 32 · 40 px, Clean 24 · 28 · 32 px)",
+     "description": "Height and padding: sm, md or lg (24 · 28 · 32 px)",
      "readonly": false
     },
     {
@@ -76,14 +76,6 @@
      "default": "\"\"",
      "description": "Submitted as `name`'s value when this button submits its form",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [],
@@ -102,59 +94,35 @@
    "cssProperties": [
     {
      "name": "--tc-button-h",
-     "value": "var(--tc-control-h-md)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-control-h-md)"
     },
     {
      "name": "--tc-button-px",
-     "value": "var(--tc-control-px-md)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-control-px-md)"
     },
     {
      "name": "--tc-button-radius",
-     "value": "var(--tc-control-radius-md)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-control-radius-md)"
     },
     {
      "name": "--tc-button-fs",
-     "value": "var(--tc-control-font-size)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-control-font-size)"
     },
     {
      "name": "--tc-button-gap",
-     "value": "var(--tc-space-1-5)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-space-1-5)"
     },
     {
      "name": "--tc-button-icon",
-     "value": "16px",
-     "looks": [
-      "both"
-     ]
+     "value": "16px"
     },
     {
      "name": "--tc-button-load",
-     "value": "1040ms",
-     "looks": [
-      "both"
-     ]
+     "value": "1040ms"
     },
     {
      "name": "--tc-button-icon-inset",
      "value": "2px",
-     "looks": [
-      "both"
-     ],
      "fallback": true
     }
    ],
@@ -191,19 +159,16 @@
     "--tc-focus-outline",
     "--tc-focus-ring-offset",
     "--tc-font-sans",
-    "--tc-font-size-lg",
     "--tc-font-size-sm",
     "--tc-icon-muted",
     "--tc-line-height-normal",
     "--tc-line-height-tight",
     "--tc-space-1",
     "--tc-space-1-5",
-    "--tc-space-2",
     "--tc-status-danger-bg",
     "--tc-status-danger-fg",
     "--tc-status-danger-solid",
-    "--tc-text-primary",
-    "--tc-tracking-snug"
+    "--tc-text-primary"
    ]
   }
  ],
@@ -546,7 +511,7 @@
   "windowed": false
  },
  "size": {
-  "min": 25096,
-  "gzip": 7954
+  "min": 23212,
+  "gzip": 7480
  }
 }

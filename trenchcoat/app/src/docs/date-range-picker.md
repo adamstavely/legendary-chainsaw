@@ -33,12 +33,10 @@ changes until Apply, so people can explore freely; with `name` the range submits
 5. **Summary** `.ui-drp__summary` – the picked range, its length in days and the Compare control
 6. **Buttons** `.ui-drp__buttons` – Cancel and Apply
 
-## Looks
+## Appearance
 
-Standard shows the comparison on a second line of the trigger, sets the presets and calendars on a white card inside a
-gray tray, and puts the summary and buttons on the tray; a highlight glides between the presets and between the
-Compare options. Clean has no tray: a white one-line field, with the comparison beside the range, opens one white
-popover. In both, a narrow panel turns the presets into a row of chips and shows one month.
+A white one-line field, with the comparison beside the range, opens one white popover. A narrow panel turns the
+presets into a row of chips and shows one month.
 
 ## Keyboard
 

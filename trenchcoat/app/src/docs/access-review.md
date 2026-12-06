@@ -30,10 +30,9 @@ written reason.
 5. **Reason** `.ui-acr__note` – required when keeping someone flagged
 6. **Submit** `.ui-acr__submit` – waits until everything's decided
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row.
-A page can set `--tc-acr-avatar`.
+One white card with the header as its first row. A page can set `--tc-acr-avatar`.
 
 ## Keyboard
 

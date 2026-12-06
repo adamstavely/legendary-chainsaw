@@ -1,5 +1,5 @@
 /*
- * <tc-confidence-brief> in real browsers: the host and both looks, every section and when it shows, the confidence
+ * <tc-confidence-brief> in real browsers: the host, every section and when it shows, the confidence
  * level, the uncertainty labels, the track record (dots, or a bar past 40), the provenance reference as an event,
  * Copy as text (cancelable tc-copy, toText()), labels as properties, the React wrapper and axe.
  */
@@ -16,11 +16,11 @@ import { cleanup, fixture, settle } from "./helpers";
 
 afterEach(cleanup);
 
-const looks = ["standard", "clean"] as const;
+const looks = ["clean"] as const;
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const plain = (s: string | null | undefined) => (s ?? "").replace(/ /g, " ").replace(/\s+/g, " ").trim();
 
-const full = (look = "standard") =>
+const full = (look = "clean") =>
   fixture<TcConfidenceBrief>(html`<tc-confidence-brief
     look=${look}
     heading="Annual pricing and churn"
@@ -64,9 +64,9 @@ describe("tc-confidence-brief", () => {
       for (const sec of el.querySelectorAll("section")) expect(document.getElementById(sec.getAttribute("aria-labelledby")!)).not.toBeNull();
       expect([...el.querySelectorAll(".ui-cfb__kind")].map((k) => plain(k.textContent))).toEqual(["Data – the evidence is thin or incomplete", "Time – the situation is still changing"]);
       expect([...el.querySelectorAll('[data-sec="change"] li')].map((l) => l.textContent)).toEqual(["Renewal cancellations", "A cheaper competitor"]);
-      // Standard: header and reference on the tray; Clean: both inside the card
-      expect(!!el.querySelector(".ui-cfb__card > .tc-head")).toBe(look === "clean");
-      expect(!!el.querySelector(".ui-cfb__card > .ui-cfb__foot")).toBe(look === "clean");
+      // Header and reference both sit inside the card
+      expect(!!el.querySelector(".ui-cfb__card > .tc-head")).toBe(true);
+      expect(!!el.querySelector(".ui-cfb__card > .ui-cfb__foot")).toBe(true);
     });
   }
 

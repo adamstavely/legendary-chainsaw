@@ -47,7 +47,6 @@ export class PlaceList {
   @Input() set locale(v: TcPlaceList["locale"]) {
     this.#el.locale = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcPlaceList["look"]) {
     this.#el.look = v;
   }

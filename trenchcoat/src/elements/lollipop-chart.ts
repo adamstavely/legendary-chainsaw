@@ -17,7 +17,7 @@ import type { Accessor, Row, TooltipData } from "./internal/chart/types";
  * value is drawn at zero and written "–" so it never reads as 0. Stems grow from the baseline when the chart comes on
  * screen and glide when the data changes.
  *   · one tab stop: arrows move item to item, each read with its value
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-lollipop-chart heading="Grant hours" .data=${[{ label: "Genomics", value: 412 }]}></tc-lollipop-chart>
  */

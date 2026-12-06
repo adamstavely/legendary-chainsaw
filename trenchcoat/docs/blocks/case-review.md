@@ -9,7 +9,7 @@
 One case ready for a person to decide – evidence, a timeline, the assistant's labelled suggestion, and a decision that needs a written reason (uses `fact-sheet`, `entity-timeline`, `agent-face`)
 
 - **Element:** `<tc-case-review>`
-- **Size:** 21.6 KB gzip · 76.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 21.2 KB gzip · 73.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -23,7 +23,7 @@ One case ready for a person to decide – evidence, a timeline, the assistant's 
 
 ## Example
 
-The live example is in the gallery at `#/blocks/case-review`, in both looks; Replay restarts its animations.
+The live example is in the gallery at `#/blocks/case-review`; Replay restarts its animations.
 
 ## Overview
 
@@ -50,9 +50,9 @@ assistant only suggests. Its suggestion is labelled, nothing is chosen for you, 
 5. **Reason** `.ui-csr__note` – required
 6. **Record** `.ui-csr__record` – records the decision, or says what's missing
 
-## Looks
+## Appearance
 
-The composed components follow Standard or Clean. On a narrow page, the read and decision come before the evidence.
+On a narrow page, the read and decision come before the evidence.
 
 ## Usage
 
@@ -168,7 +168,6 @@ export class CaseReviewExample {
 | `decision` | – | `CaseDecision \| null` | `null` | The decision on record. Changed by the user unless a tc-decision-change listener calls preventDefault() |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale for dates |
 | `labels` | – | `Partial<CaseReviewLabels>` | `{}` | Rename any of the words |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -180,9 +179,9 @@ export class CaseReviewExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-icon-size-md` | `16px` | not set – this fallback applies |
+| Custom property | Value |
+| --- | --- |
+| `--tc-icon-size-md` | `16px` – not set; this fallback applies |
 
 #### Design tokens it reads (48)
 
@@ -388,7 +387,7 @@ its message. Severity and the suggestion are words. `role="status"` announces th
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

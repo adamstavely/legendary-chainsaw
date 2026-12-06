@@ -1,5 +1,5 @@
 /*
- * <tc-background-tasks> in real browsers: the host and both looks, the indicator (counts, ring, check and alert),
+ * <tc-background-tasks> in real browsers: the host, the indicator (counts, ring, check and alert),
  * the panel as a dialog (focus, Escape), the list's keyboard, the actions as cancelable events, announcements,
  * windowing, the React wrapper and axe. Notify when done: opt-in bells on running and queued tasks, the cancelable
  * tc-notify-change, tc-notify when a watched task finishes, channels, the wrapper and axe.
@@ -25,13 +25,13 @@ const TASKS: BackgroundTask[] = [
   { id: "inv", label: "Download invoices", kind: "download", status: "done", elapsed: 42000, result: { label: "invoices.zip", href: "#invoices" } },
   { id: "sum", label: "Summarise tickets", kind: "agent", status: "running", progress: 0.2 },
 ];
-const looks = ["standard", "clean"] as const;
+const looks = ["clean"] as const;
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const webkit = /AppleWebKit/.test(navigator.userAgent) && !/Chrome/.test(navigator.userAgent);
 const plain = (s: string | null | undefined) => (s ?? "").replace(/\s+/g, " ").trim();
 
 const make = (o: { look?: string; tasks?: BackgroundTask[]; layout?: string } = {}) =>
-  fixture<TcBackgroundTasks>(html`<tc-background-tasks look=${o.look ?? "standard"} layout=${o.layout ?? "indicator"} .tasks=${o.tasks ?? TASKS}></tc-background-tasks>`);
+  fixture<TcBackgroundTasks>(html`<tc-background-tasks look=${o.look ?? "clean"} layout=${o.layout ?? "indicator"} .tasks=${o.tasks ?? TASKS}></tc-background-tasks>`);
 const trigger = (el: Element) => el.querySelector<HTMLButtonElement>(".ui-bgt__trigger")!;
 const pop = (el: Element) => el.querySelector<HTMLElement>(".ui-bgt__pop");
 const rows = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-bgt__row")];

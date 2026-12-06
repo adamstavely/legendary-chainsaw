@@ -12,7 +12,7 @@ import { formatDate } from "./internal/util";
  * The day under the pointer or focus is read out below with its share of the goal; Enter or a click selects it.
  *   · the calendar is a WAI-ARIA grid: ← / → move a day, ↑ / ↓ a week, Home / End to the week's ends, Page Up /
  *     Down a month; Enter or Space selects the day (again clears it), Escape clears it; Tab leaves the grid
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row. When
+ * One white card, the header its first row. When
  * narrow, the rings shrink and the numbers stay the same size.
  *
  *   <tc-active-days goal="40" .days=${[{ date: "2026-10-27", value: 44 }, …]}></tc-active-days>
@@ -419,25 +419,8 @@ export class TcActiveDays extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="acd"] {
-  position: relative;
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="acd"] {
+/* One quiet white card */
+[data-ui="acd"] {
   position: relative;
   display: block;
   box-sizing: border-box;
@@ -457,19 +440,17 @@ export class TcActiveDays extends TcElement {
 }
 /* The ring's ink and track, the size of a day and the calendar's height – override any of them on the element */
 [data-ui="acd"] { --tc-acd-ink: var(--tc-chart-1); --tc-acd-met: var(--tc-status-success-fg); --tc-acd-track: var(--tc-meter-track); --tc-acd-cell: 40px; --tc-acd-height: 360px; }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="acd"] { --tc-acd-bg: var(--tc-surface-on-tray); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="acd"] { --tc-acd-bg: var(--tc-surface-raised); }
+[data-ui="acd"] { --tc-acd-bg: var(--tc-surface-raised); }
 [data-ui="acd"] *, [data-ui="acd"] *::before, [data-ui="acd"] *::after { box-sizing: border-box; }
 [data-ui="acd"] p, [data-ui="acd"] dl, [data-ui="acd"] dd { margin: 0; }
 [data-ui="acd"] svg { display: block; flex: none; }
 .ui-acd__sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-acd__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 /* ----- The header's count and the month's facts ----- */
 .ui-acd__total { display: grid; flex: none; justify-items: end; }
 .ui-acd__total-label { font-size: var(--tc-font-size-xs); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); }
 .ui-acd__total-value { font-size: var(--tc-font-size-md); font-weight: var(--tc-font-weight-strong); line-height: var(--tc-line-height-normal); color: var(--tc-text-primary); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .ui-acd__stats { display: flex; flex-wrap: wrap; gap: var(--tc-space-2) var(--tc-space-6); padding: var(--tc-space-3) var(--tc-space-4) var(--tc-space-2); }
-:where([data-look="clean"], [data-look="clean"] *).ui-acd__stats { padding-top: var(--tc-space-1); }
+.ui-acd__stats { padding-top: var(--tc-space-1); }
 .ui-acd__stat { display: grid; gap: var(--tc-space-0-5); }
 .ui-acd__stat dt { font-size: var(--tc-font-size-xs); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); }
 .ui-acd__stat dd { font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-snug); color: var(--tc-text-primary); font-variant-numeric: tabular-nums; }

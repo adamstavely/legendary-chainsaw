@@ -51,7 +51,6 @@ export class ContactChannels {
   @Input() set locale(v: TcContactChannels["locale"]) {
     this.#el.locale = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcContactChannels["look"]) {
     this.#el.look = v;
   }

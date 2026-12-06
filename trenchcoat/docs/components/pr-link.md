@@ -9,7 +9,7 @@
 A pull request named in running text – its state's mark and owner/repo#number · title as a link, with a card of its state, author, lines changed and files on hover or focus; compact for just #number
 
 - **Element:** `<tc-pr-link>`
-- **Size:** 10.8 KB gzip · 32.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.5 KB gzip · 30.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -53,11 +53,11 @@ act on, with its review, checks and merge button, use [Pull Request](pull-reques
 2. **Card** `.ui-prk__card` – the state pill `.ui-prk__pill`, repository, number and time, then the title
 3. **Foot** `.ui-prk__foot` – the author, lines added and removed, and files changed
 
-## Looks
+## Appearance
 
-One look. The link takes the size of the text around it; a long title is cut with an ellipsis at `--tc-prk-title-max`
-(32ch) and shown whole in the card. The card uses the shared popover surface, `--tc-prk-card-w` wide. The mark and
-pill are green for open, gray for a draft, violet for merged and red for closed.
+The link takes the size of the text around it; a long title is cut with an ellipsis at `--tc-prk-title-max` (32ch) and
+shown whole in the card. The card uses the shared popover surface, `--tc-prk-card-w` wide. The mark and pill are green
+for open, gray for a draft, violet for merged and red for closed.
 
 ## Usage
 
@@ -180,7 +180,6 @@ export class PrLinkExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for numbers and times, e.g. "en-GB"; by default the browser's |
 | `labels` | – | `Partial<PrLinkLabels>` | `{}` | The words it uses, to translate or reword |
 | `trigger` | – | `HTMLElement \| null` | – | The link (or the text, without `href`) the card belongs to |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -199,10 +198,10 @@ export class PrLinkExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-prk-title-max` | `32ch` | both |
-| `--tc-prk-card-w` | `340px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-prk-title-max` | `32ch` |
+| `--tc-prk-card-w` | `340px` |
 
 #### Design tokens it reads (29)
 
@@ -281,7 +280,7 @@ No slots: everything it shows comes from its properties.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

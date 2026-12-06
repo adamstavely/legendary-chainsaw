@@ -70,14 +70,6 @@
      "readonly": false
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -112,10 +104,7 @@
    "cssProperties": [
     {
      "name": "--tc-elin-indent",
-     "value": "var(--tc-space-3-5)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-space-3-5)"
     }
    ],
    "tokens": [
@@ -156,9 +145,7 @@
     "--tc-space-6",
     "--tc-status-info-bg",
     "--tc-status-warning-bg",
-    "--tc-surface-on-tray",
     "--tc-surface-raised",
-    "--tc-surface-tray",
     "--tc-syntax-property",
     "--tc-syntax-punctuation",
     "--tc-syntax-string",
@@ -168,9 +155,7 @@
     "--tc-text-primary",
     "--tc-text-secondary",
     "--tc-tone-amber-bg",
-    "--tc-tone-teal-bg",
-    "--tc-tray-inset",
-    "--tc-tray-radius"
+    "--tc-tone-teal-bg"
    ]
   }
  ],
@@ -407,7 +392,6 @@
     "progressive": false,
     "why": "Every rule is keyed on :where() so the page can override it.",
     "via": [
-     "itself",
      "internal/base",
      "tokens.css"
     ]
@@ -489,7 +473,7 @@
   "windowed": false
  },
  "size": {
-  "min": 26687,
-  "gzip": 8698
+  "min": 24840,
+  "gzip": 8259
  }
 }

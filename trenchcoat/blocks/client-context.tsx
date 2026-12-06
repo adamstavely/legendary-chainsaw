@@ -8,7 +8,7 @@ import { ClientContext as ClientContextElement, type ClientContextProps as Eleme
  * a metric, regenerate a report, and keep a timeline of notes and files the whole team writes into: search it, filter
  * it, mention reports with "@" and attach files.
  * Built on the Trenchcoat element <tc-client-context> through `@adamstavely/trenchcoat/react` (install `@adamstavely/trenchcoat` instead of
- * copying components); it follows the nearest <LookProvider>, or takes a `look` prop. This file keeps the block's
+ * copying components). This file keeps the block's
  * props and types, so code written against the React version keeps working.
  *
  * Keyboard: the client and filter popovers take focus, move with the arrow keys and give it back to their button on

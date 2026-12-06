@@ -55,7 +55,6 @@ export class AgentFace {
   @Input() set amplitude(v: TcAgentFace["amplitude"] | `${number}`) {
     this.#el.amplitude = typeof v === "string" ? Number(v) : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcAgentFace["look"]) {
     this.#el.look = v;
   }

@@ -17,7 +17,7 @@ import "./tool-call-card";
  * Escape closes it and focus goes back to the row. Each card shows its first `call-limit` calls and "Show N more".
  * The data is a Trace Waterfall span tree: agents and sub-agents are cards, their llm and tool children are calls.
  * For a live run, pass the spans as they grow and `elapsed`, and running calls reach it.
- * Standard: the numbers on a gray tray, the cards white on it. Clean: white cards on the page.
+ * White cards on the page.
  *
  *   <tc-run-inspector .root=${run} .elapsed=${msSinceStart} @tc-selected-change=${(e) => …}></tc-run-inspector>
  *
@@ -242,7 +242,6 @@ export class TcRunInspector extends TcElement {
       <div id=${detailId} class="ui-rins__detail" ?hidden=${!open} @keydown=${(e: KeyboardEvent) => this.onDetailKey(e, call.id)}>
         ${open
           ? html`<tc-tool-call-card
-              look=${this.resolvedLook}
               name=${call.name}
               .summary=${call.detail}
               status=${CALL_STATUS[call.status]}
@@ -343,13 +342,12 @@ export class TcRunInspector extends TcElement {
 [data-ui="rins"] *, [data-ui="rins"] *::before, [data-ui="rins"] *::after { box-sizing: border-box; }
 .ui-rins__root { display: grid; gap: var(--tc-space-4); min-width: 0; }
 
-/* The numbers: the header and a row of stats on the tray (Standard) or a card (Clean) */
+/* The numbers: the header and a row of stats in a card */
 .ui-rins__top { display: grid; gap: var(--tc-space-2); border-radius: var(--tc-tray-radius); }
-:where([data-look="standard"], [data-look="standard"] *) .ui-rins__top { padding: var(--tc-tray-inset); background: var(--tc-surface-tray); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-rins__top { border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); padding-bottom: var(--tc-space-3); }
+.ui-rins__top { border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); padding-bottom: var(--tc-space-3); }
 .ui-rins__numbers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr)); gap: var(--tc-space-2); margin: 0; padding: 0 var(--tc-space-3); }
 .ui-rins__stat { display: grid; gap: var(--tc-space-0-5); min-width: 0; padding: var(--tc-space-2-5) var(--tc-space-3); border-radius: var(--tc-radius-lg); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-rins__stat { background: var(--tc-surface-sunken); box-shadow: none; }
+.ui-rins__stat { background: var(--tc-surface-sunken); box-shadow: none; }
 .ui-rins__stat dt { color: var(--tc-text-muted); font-size: var(--tc-font-size-xs); }
 .ui-rins__stat dd { margin: 0; color: var(--tc-text-strong); font-size: var(--tc-font-size-lg); font-weight: var(--tc-font-weight-semibold); font-variant-numeric: tabular-nums; }
 .ui-rins__stat--bad dd { color: var(--tc-status-danger-fg); }
@@ -371,7 +369,7 @@ export class TcRunInspector extends TcElement {
 .ui-rins__card-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-1) var(--tc-space-3); }
 .ui-rins__card-title { flex: 1 1 12rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--tc-space-0-5) var(--tc-space-2); min-width: 0; }
 .ui-rins__name { margin: 0; color: var(--tc-title-color); font-size: var(--tc-font-size-md); font-weight: var(--tc-font-weight-semibold); }
-[data-ui="rins"][data-look="clean"] .ui-rins__name { font-weight: var(--tc-font-weight-medium); }
+[data-ui="rins"][data-ui] .ui-rins__name { font-weight: var(--tc-font-weight-medium); }
 .ui-rins__role, .ui-rins__card-meta, .ui-rins__task, .ui-rins__empty { color: var(--tc-text-muted); font-size: var(--tc-font-size-xs); }
 .ui-rins__card-meta { font-variant-numeric: tabular-nums; }
 .ui-rins__task, .ui-rins__empty { margin: 0; }

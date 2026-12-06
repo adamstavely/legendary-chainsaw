@@ -100,14 +100,6 @@
      "default": "\"mod+k\"",
      "description": "Focuses the field from anywhere (\"mod+k\" is ⌘K on Apple keyboards, Ctrl K elsewhere); false turns it off.\nThe newest element on a combination takes it; the others hide their hint",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -155,7 +147,6 @@
     "--tc-action-primary-shadow",
     "--tc-border-control",
     "--tc-border-control-hover",
-    "--tc-border-default",
     "--tc-caption-color",
     "--tc-caption-font-size",
     "--tc-caption-font-weight",
@@ -229,9 +220,7 @@
     "--tc-space-5",
     "--tc-surface-control",
     "--tc-surface-inverse",
-    "--tc-surface-on-tray",
     "--tc-surface-raised",
-    "--tc-surface-tray",
     "--tc-switch-h",
     "--tc-switch-knob",
     "--tc-switch-knob-bg",
@@ -246,8 +235,6 @@
     "--tc-text-primary",
     "--tc-text-secondary",
     "--tc-tone-violet-fg",
-    "--tc-tray-inset",
-    "--tc-tray-radius",
     "--tc-z-dropdown"
    ]
   }
@@ -665,7 +652,7 @@
   "windowed": false
  },
  "size": {
-  "min": 39475,
-  "gzip": 11071
+  "min": 35807,
+  "gzip": 10468
  }
 }

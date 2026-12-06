@@ -67,7 +67,6 @@ export class ToolCallCard {
   @Input() set maxCodeHeight(v: TcToolCallCard["maxCodeHeight"] | `${number}`) {
     this.#el.maxCodeHeight = typeof v === "string" ? Number(v) : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcToolCallCard["look"]) {
     this.#el.look = v;
   }
@@ -106,7 +105,6 @@ export class ToolCallGroup {
   @Input() set open(v: TcToolCallGroup["open"] | "" | "true" | "false") {
     this.#el.open = typeof v === "string" ? v !== "false" : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcToolCallGroup["look"]) {
     this.#el.look = v;
   }

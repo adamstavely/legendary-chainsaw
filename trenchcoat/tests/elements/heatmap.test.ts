@@ -2,7 +2,7 @@
  * <tc-heatmap> in real browsers: the grid of rows and columns, shading on a sequential or diverging scale in bins or
  * continuously, no-data cells, the legend and the highest and lowest cells, the tooltip, the grid keyboard, selecting
  * a cell, the crosshair, the table view, words at the legend's ends, the canvas for big matrices, data that changes under a selection, controlled use, the React wrapper and
- * axe in both looks and both themes.
+ * axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -31,28 +31,26 @@ const key = (target: Element, k: string, init: KeyboardEventInit = {}) => target
 /** A cell's name: the words read for it */
 const said = (c: Element) => c.querySelector(".tc-sr-only")!.textContent;
 const text = (el: Element | null | undefined) => (el?.textContent ?? "").replace(/\s+/g, " ").trim();
-const make = (look: "standard" | "clean" = "standard") =>
+const make = (look: "clean" = "clean") =>
   fixture<TcHeatmap>(html`<tc-heatmap look=${look} heading="Instrument use" unit="%" .rows=${ROWS} .columns=${COLUMNS} .values=${VALUES}></tc-heatmap>`);
 
 describe("tc-heatmap", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: a grid named by the heading, a row per label, one tab stop`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("heat");
-      expect(el.dataset.look).toBe(look);
-      const grid = el.querySelector('[role="grid"]')!;
-      expect(document.getElementById(grid.getAttribute("aria-labelledby")!)!.textContent).toBe("Instrument use");
-      expect([...grid.querySelectorAll('[role="rowheader"]')].map(text)).toEqual(ROWS);
-      expect([...grid.querySelectorAll('[role="columnheader"]')].map(text)).toEqual(COLUMNS);
-      expect(grid.querySelectorAll('[role="gridcell"]')).toHaveLength(12);
-      expect(grid.querySelectorAll('[tabindex="0"]')).toHaveLength(1);
-      expect(cell(el, 0, 0).tabIndex).toBe(0);
-      expect(said(cell(el, 2, 3))).toBe("Wed · 14:00: 100%");
-      expect(said(cell(el, 1, 2))).toBe("Tue · 12:00: No data");
-      const described = grid.getAttribute("aria-describedby")!.split(" ").map((id) => document.getElementById(id)!.textContent!.replace(/\s+/g, " ").trim());
-      expect(described).toEqual(["Arrow keys move between cells; Enter selects the cell", "Highest Wed · 14:00 100% Lowest Mon · 08:00 0%"]);
-    });
-  }
+  test(`a grid named by the heading, a row per label, one tab stop`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("heat");
+    expect(el.dataset.look).toBe("clean");
+    const grid = el.querySelector('[role="grid"]')!;
+    expect(document.getElementById(grid.getAttribute("aria-labelledby")!)!.textContent).toBe("Instrument use");
+    expect([...grid.querySelectorAll('[role="rowheader"]')].map(text)).toEqual(ROWS);
+    expect([...grid.querySelectorAll('[role="columnheader"]')].map(text)).toEqual(COLUMNS);
+    expect(grid.querySelectorAll('[role="gridcell"]')).toHaveLength(12);
+    expect(grid.querySelectorAll('[tabindex="0"]')).toHaveLength(1);
+    expect(cell(el, 0, 0).tabIndex).toBe(0);
+    expect(said(cell(el, 2, 3))).toBe("Wed · 14:00: 100%");
+    expect(said(cell(el, 1, 2))).toBe("Tue · 12:00: No data");
+    const described = grid.getAttribute("aria-describedby")!.split(" ").map((id) => document.getElementById(id)!.textContent!.replace(/\s+/g, " ").trim());
+    expect(described).toEqual(["Arrow keys move between cells; Enter selects the cell", "Highest Wed · 14:00 100% Lowest Mon · 08:00 0%"]);
+  });
 
   test("sequential, in five bins: the shade steps with the value; no data is hatched", async () => {
     const el = await make();

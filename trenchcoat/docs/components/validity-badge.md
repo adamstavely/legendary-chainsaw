@@ -9,7 +9,7 @@
 How fresh a piece of evidence is – a band from high to stale that ages over time, contested and superseded marks, and a margin strip for a document
 
 - **Element:** `<tc-validity-badge>`
-- **Size:** 9.4 KB gzip · 28.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.0 KB gzip · 26.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -59,12 +59,10 @@ document, one bar per paragraph, so people can see which parts rest on old evide
 5. **Strip** `.ui-vb__strip` – the margin strip, one bar per paragraph
 6. **Bar** `.ui-vb__seg` – one paragraph's band; dashed when aging, dotted when stale
 
-## Looks
+## Appearance
 
-Standard draws the mark as a 20px square with small rounded corners and the band in the primary text colour, like
-`change-summary`'s trend marks. Clean makes the mark a little smaller and rounder, draws thinner bars and sets the
-band in the secondary text colour, so a row of badges stays quiet. In the strip, Standard's bars are 4px wide and
-Clean's 3px; both widen on hover and focus.
+The mark is a small, round square with thin bars and the band in the secondary text colour, so a row of badges stays
+quiet. In the strip the bars are 3px wide and widen on hover and focus.
 
 ## Usage
 
@@ -218,7 +216,6 @@ export class ValidityBadgeExample {
 | `stripLabel` | `strip-label` | `string` | `"Evidence freshness"` | Strip: the name of the list of bars |
 | `paragraphLabel` | `paragraph-label` | `string` | `"Paragraph"` | Strip: what an item without a `label` is called, before its number |
 | `currentBand` | – | `ValidityBand` | – | The band as shown: `band`, else worked out from `observed`, the profile and `now` |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -226,9 +223,9 @@ export class ValidityBadgeExample {
 | --- | --- | --- | --- |
 | `tc-locate` | – | No | Strip: a segment was clicked, or Enter / Space was pressed on it; detail `{ index, item, target }` (ValidityLocateDetail) – the paragraph it stands for, when `for` names a document |
 
-#### Design tokens it reads (41)
+#### Design tokens it reads (39)
 
-`--tc-duration-fast`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-line-height-tight`, `--tc-radius-badge`, `--tc-radius-full`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-shadow-overlay`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-status-info-fg`, `--tc-status-info-solid`, `--tc-surface-raised`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tooltip-bg`, `--tc-tooltip-fg`, `--tc-tooltip-font-size`, `--tc-tooltip-px`, `--tc-tooltip-radius`, `--tc-validity-aging-bg`, `--tc-validity-aging-fg`, `--tc-validity-badge-bg`, `--tc-validity-badge-fg`, `--tc-validity-good-bg`, `--tc-validity-good-fg`, `--tc-validity-high-bg`, `--tc-validity-high-fg`, `--tc-validity-stale-bg`, `--tc-validity-stale-fg`, `--tc-z-popover`
+`--tc-duration-fast`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-line-height-tight`, `--tc-radius-badge`, `--tc-radius-full`, `--tc-radius-xs`, `--tc-shadow-overlay`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-status-info-fg`, `--tc-status-info-solid`, `--tc-surface-raised`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-secondary`, `--tc-tooltip-bg`, `--tc-tooltip-fg`, `--tc-tooltip-font-size`, `--tc-tooltip-px`, `--tc-tooltip-radius`, `--tc-validity-aging-bg`, `--tc-validity-aging-fg`, `--tc-validity-badge-bg`, `--tc-validity-badge-fg`, `--tc-validity-good-bg`, `--tc-validity-good-fg`, `--tc-validity-high-bg`, `--tc-validity-high-fg`, `--tc-validity-stale-bg`, `--tc-validity-stale-fg`, `--tc-z-popover`
 
 #### Functions
 
@@ -330,7 +327,7 @@ observed 5 months ago, contested”. The tooltip repeats this for sighted people
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

@@ -34,12 +34,11 @@ new values and the chart redraws when the period or metric changes.
 6. **Tooltip** `.ui-md__tip` – the highlighted point's date and value, and the previous period's
 7. **List** `.ui-md__list` – top products or channels, each row with a bar for its share
 
-## Looks
+## Appearance
 
-Standard puts the bar and the KPI cards on a gray tray, with the chart and lists on a white card below. Clean is one
-white card: the bar is its first row and the KPIs are a row of tabs split by hairlines, the chosen one with an accent
-line at its foot. `--tc-md-plot-h` sets the plot's height, `--tc-md-area` the fill under the line and `--tc-md-prev`
-the previous period's colour.
+One white card: the bar is its first row and the KPIs are a row of tabs split by hairlines, the chosen one with an
+accent line at its foot. `--tc-md-plot-h` sets the plot's height, `--tc-md-area` the fill under the line and
+`--tc-md-prev` the previous period's colour.
 
 ## Keyboard
 

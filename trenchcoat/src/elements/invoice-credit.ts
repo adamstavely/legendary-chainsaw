@@ -12,8 +12,8 @@ import "./segmented-control";
 /*
  * <tc-invoice-credit> – an invoice and its credit note stacked like sheets of paper: switch between them, or press
  * "Credit invoice" to bring the credit note forward. Pick which lines to credit, adjust the amounts, and the subtotal,
- * tax and adjustment update as you type; then issue it. The Lit port of blocks/invoice-credit.tsx – one look for both
- * looks, as the block had: a gray tray whose cards are the two sheets.
+ * tax and adjustment update as you type; then issue it. The Lit port of blocks/invoice-credit.tsx – a gray
+ * tray whose cards are the two sheets.
  * Keyboard: the switch is a tab list (arrows); when a sheet goes behind the other because of a control on it (Credit
  * invoice, the related invoice link), focus moves to the sheet that came forward. Enter in an amount commits it.
  *

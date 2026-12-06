@@ -9,7 +9,7 @@
 Pricing section with a monthly / yearly switch, three plan cards and collapsible details (uses `segmented-control` and `button`)
 
 - **Element:** `<tc-pricing-plans>`
-- **Size:** 21.5 KB gzip · 80.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 20.1 KB gzip · 67.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -23,7 +23,7 @@ Pricing section with a monthly / yearly switch, three plan cards and collapsible
 
 ## Example
 
-The live example is in the gallery at `#/blocks/pricing-plans`, in both looks; Replay restarts its animations.
+The live example is in the gallery at `#/blocks/pricing-plans`; Replay restarts its animations.
 
 ## Overview
 
@@ -55,11 +55,11 @@ together, so the rows stay aligned. Three cards sit side by side on wide contain
 8. **Details toggle** `.ui-pp__toggle` – Show / Hide details
 9. **Details** `.ui-pp__details` – the integrations `.ui-pp__apps` and the features `.ui-pp__features`
 
-## Looks
+## Appearance
 
-The section sits on the sunken surface with white cards in both looks; the switch and the buttons follow the look
-(Clean's are smaller and flatter). Component tokens on the element: `--tc-pp-max` (the plans' width, 1152 px),
-`--tc-pp-pad-top` / `--tc-pp-pad-bottom` and the featured card's `--tc-pp-featured-border` / `--tc-pp-featured-glow`.
+The section sits on the sunken surface with white cards; the switch and the buttons are small and flat. Component
+tokens on the element: `--tc-pp-max` (the plans' width, 1152 px), `--tc-pp-pad-top` / `--tc-pp-pad-bottom` and the
+featured card's `--tc-pp-featured-border` / `--tc-pp-featured-glow`.
 
 ## Usage
 
@@ -179,7 +179,6 @@ export class PricingPlansExample {
 | `details` | `details` | `boolean` | `true` | Whether every card's details are open |
 | `currency` | `currency` | `string` | `"$"` | Put before the amount – "$" by default |
 | `billingLabel` | `billing-label` | `string` | `"Billing period"` | The billing switch's accessible name |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -193,15 +192,15 @@ export class PricingPlansExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-pp-featured-border` | `light-dark(rgba(47, 107, 255, 0.28), rgba(107, 149, 255, 0.42))` | both |
-| `--tc-pp-featured-glow` | `light-dark(rgba(47, 107, 255, 0.06), rgba(47, 107, 255, 0.14))` | both |
-| `--tc-pp-tile-filled-ring` | `light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.1))` | both |
-| `--tc-pp-pad-top` | `48px` | both |
-| `--tc-pp-pad-bottom` | `56px` | both |
-| `--tc-pp-max` | `1152px` | both |
-| `--tc-pp-tile` | `28px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-pp-featured-border` | `light-dark(rgba(47, 107, 255, 0.28), rgba(107, 149, 255, 0.42))` |
+| `--tc-pp-featured-glow` | `light-dark(rgba(47, 107, 255, 0.06), rgba(47, 107, 255, 0.14))` |
+| `--tc-pp-tile-filled-ring` | `light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.1))` |
+| `--tc-pp-pad-top` | `48px` |
+| `--tc-pp-pad-bottom` | `56px` |
+| `--tc-pp-max` | `1152px` |
+| `--tc-pp-tile` | `28px` |
 
 #### Design tokens it reads (55)
 
@@ -411,7 +410,7 @@ integration tile has its name as text.
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -489,7 +488,7 @@ integration tile has its name as text.
 | Typical update | **0.4 ms** | re-render with the same data |
 | First on the page | 19 ms | default properties; includes adding its CSS to the document |
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

@@ -9,7 +9,7 @@
 A form-associated boolean choice
 
 - **Element:** `<tc-checkbox>`
-- **Size:** 8.1 KB gzip · 30.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.7 KB gzip · 29.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -61,11 +61,10 @@ The check draws itself when it's ticked.
 5. **Second line** `.ui-checkbox__description` – describes it.
 6. **Error** `.ui-checkbox__error` – what's wrong, under the row.
 
-## Looks
+## Appearance
 
-Standard fills a ticked box with the inverse surface; Clean fills it with the accent. Both draw the card row the same
-way: a hairline edge that turns into the selected border and an accent tint once checked. `--tc-checkbox-tick` sets the
-size of the check and the dash.
+A ticked box fills with the accent. The card row has a hairline edge that turns into the selected border and an accent
+tint once checked. `--tc-checkbox-tick` sets the size of the check and the dash.
 
 ## Usage
 
@@ -183,7 +182,6 @@ export class CheckboxExample {
 | `name` | `name` | `string` | `""` | Form field name; objects and arrays are serialized as JSON. |
 | `disabled` | `disabled` | `boolean` | `false` | Disable editing and omit the control from form submission. |
 | `required` | `required` | `boolean` | `false` | Require a nonempty value. |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -202,9 +200,9 @@ export class CheckboxExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-checkbox-tick` | `12px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-checkbox-tick` | `12px` |
 
 #### Design tokens it reads (28)
 
@@ -442,7 +440,7 @@ A native checkbox named by its label (`aria-labelledby`) and described by its se
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

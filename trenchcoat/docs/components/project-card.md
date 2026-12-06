@@ -9,7 +9,7 @@
 A two-line project summary that quietly unfolds on hover – a progress ring with one segment per subtask, a people filter and a status picker, all linked by hover
 
 - **Element:** `<tc-project-card>`
-- **Size:** 11.9 KB gzip · 45.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.9 KB gzip · 36.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -55,12 +55,10 @@ is assigned to, how far a person has got, or how many are left.
 4. **Subtasks** `.ui-pc__tasks` – each one a row to tick off, with its assignee's avatar
 5. **Tray** `.ui-pc__foot` – what's under the pointer, and the action button
 
-## Looks
+## Appearance
 
-Standard sets the white card on a gray tray, with the line and the action as a text link on the tray below. Clean
-keeps everything in one white card – the line becomes its last row, the action a dark button – with blue ticks and
-colour dots instead of icons in the status picker. Both open on hover, tick from the rows or the ring and filter by
-person the same way.
+Everything is in one white card – the line is its last row, the action a dark button – with blue ticks and colour dots
+instead of icons in the status picker. It opens on hover, ticks from the rows or the ring and filters by person.
 
 ## Usage
 
@@ -187,11 +185,10 @@ export class ProjectCardExample {
 | `status` | `status` | `string \| undefined` | `undefined` | The chosen status id – unset is the first option |
 | `due` | `due` | `string` | `""` | Ready-to-show due date, e.g. "Oct 24" |
 | `members` | – | `ProjectMember[]` | `[]` | The people on the project – avatars in the head that filter the subtasks to theirs |
-| `actionLabel` | `action-label` | `string` | `""` | A button on the tray of the open card (Clean: in its last row); it fires tc-action |
+| `actionLabel` | `action-label` | `string` | `""` | A button in the last row of the open card; it fires tc-action |
 | `hint` | – | `string \| Element \| undefined` | `undefined` | Replaces the line on the tray while nothing is hovered: text, or an element (cloned) |
 | `trigger` | `trigger` | `"hover" \| "click"` | `"hover"` | "hover" opens under the pointer (taps and the keyboard still toggle), "click" only on click |
 | `open` | `open` | `boolean` | `false` | Whether the card is unfolded, showing the subtasks, the people filter and the tray |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -206,14 +203,14 @@ export class ProjectCardExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-project-card-track` | `light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.1))` | clean |
-| `--tc-project-card-track-hover` | `light-dark(rgba(0, 0, 0, 0.2), rgba(255, 255, 255, 0.26))` | clean |
+| Custom property | Value |
+| --- | --- |
+| `--tc-project-card-track` | `light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.1))` |
+| `--tc-project-card-track-hover` | `light-dark(rgba(0, 0, 0, 0.2), rgba(255, 255, 255, 0.26))` |
 
-#### Design tokens it reads (100)
+#### Design tokens it reads (86)
 
-`--tc-accent`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-primary-bg`, `--tc-action-primary-bg-active`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-avatar-font-size`, `--tc-avatar-font-weight`, `--tc-avatar-sm`, `--tc-border-control`, `--tc-border-control-hover`, `--tc-border-default`, `--tc-border-selected`, `--tc-border-strong`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-md`, `--tc-control-px-sm`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-quick`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-ease-decelerate`, `--tc-ease-emphasized`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-hover`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-project-card-avatar-bg`, `--tc-project-card-avatar-fg`, `--tc-project-card-hue`, `--tc-project-card-tag-bg`, `--tc-project-card-tag-fg`, `--tc-radius-2xs`, `--tc-radius-badge`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-info-bg`, `--tc-status-info-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-subtitle-color`, `--tc-subtitle-font-size`, `--tc-surface-inverse`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-on-accent`, `--tc-text-on-inverse`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-title-color`, `--tc-title-font-size`, `--tc-title-font-weight`, `--tc-title-line-height`, `--tc-title-tracking`, `--tc-tone-amber-bg`, `--tc-tone-amber-fg`, `--tc-tone-violet-bg`, `--tc-tone-violet-fg`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent`, `--tc-action-primary-bg`, `--tc-action-primary-bg-active`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-avatar-font-size`, `--tc-avatar-font-weight`, `--tc-avatar-sm`, `--tc-border-control`, `--tc-border-control-hover`, `--tc-border-default`, `--tc-border-selected`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-px-md`, `--tc-control-radius-md`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-quick`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-ease-decelerate`, `--tc-ease-emphasized`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-project-card-avatar-bg`, `--tc-project-card-avatar-fg`, `--tc-project-card-hue`, `--tc-project-card-tag-bg`, `--tc-project-card-tag-fg`, `--tc-radius-2xs`, `--tc-radius-badge`, `--tc-radius-sm`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-info-bg`, `--tc-status-info-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-subtitle-color`, `--tc-subtitle-font-size`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-on-accent`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-title-color`, `--tc-title-font-size`, `--tc-title-font-weight`, `--tc-title-line-height`, `--tc-title-tracking`, `--tc-tone-amber-bg`, `--tc-tone-amber-fg`, `--tc-tone-violet-bg`, `--tc-tone-violet-fg`
 
 ## Frameworks
 
@@ -392,8 +389,8 @@ No slots: everything it shows comes from its properties.
 | `status` | `string` | The chosen status id (controlled) |
 | `defaultStatus` | `string` | Starting status id when `status` isn't controlled – defaults to the first option |
 | `onStatusChange` | `(id: string) => void` | Called with the id of the status picked |
-| `action` | `{ label: string; onClick: () => void }` | A button on the tray of the open card (Clean: in its last row), e.g. { label: "Open", onClick } |
-| `hint` | `React.ReactNode` | Replaces the line on the tray (Clean: in the last row) while nothing is hovered |
+| `action` | `{ label: string; onClick: () => void }` | A button in the open card's last row, e.g. { label: "Open", onClick } |
+| `hint` | `React.ReactNode` | Replaces the line in the card's last row while nothing is hovered |
 | `open` | `boolean` | Controlled open state |
 | `defaultOpen` | `boolean` | Whether the card starts unfolded when `open` isn't controlled |
 | `onOpenChange` | `(open: boolean) => void` | Called when the card opens or closes |
@@ -425,7 +422,7 @@ repeats what's on screen. While closed, everything but the head is inert.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -498,7 +495,7 @@ repeats what's on screen. While closed, everything but the head is inert.
 
 1,000 items of tasks: 64 ms. It renders every item, so a first render passes 50 ms (a long task) at about 780 items – page or filter longer lists.
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (clean), 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

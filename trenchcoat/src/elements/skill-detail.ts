@@ -19,7 +19,7 @@ import "./code-block";
  *     asks first and says which; Remove asks too, naming the agents that stop being able to use it
  *   · keyboard: the files are one tab stop (↑/↓, Home, End pick a file); the confirmations take focus, and Escape
  *     cancels them and returns focus to the switch or Remove
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-skill-detail heading="Contract reviewer" .tools=${tools} .files=${files} .runs=${runs}></tc-skill-detail>
  *
@@ -360,7 +360,7 @@ export class TcSkillDetail extends TcElement {
       </ul>
       <div class="ui-skd__viewer">
         ${shown.content !== undefined
-          ? html`<tc-code-block bare look=${this.resolvedLook} .code=${shown.content} filename=${shown.path} language=${shown.language ?? EXT[ext] ?? ""} wrap max-height="320"></tc-code-block>`
+          ? html`<tc-code-block bare .code=${shown.content} filename=${shown.path} language=${shown.language ?? EXT[ext] ?? ""} wrap max-height="320"></tc-code-block>`
           : html`<p class="ui-skd__none">${w.noPreview}</p>`}
       </div>
     </div>`;
@@ -462,11 +462,9 @@ export class TcSkillDetail extends TcElement {
 [data-ui="skd"] *, [data-ui="skd"] *::before, [data-ui="skd"] *::after { box-sizing: border-box; }
 :where([data-ui="skd"]) :is(p, ul, h4, dl, dd) { margin: 0; padding: 0; }
 :where([data-ui="skd"]) ul { list-style: none; }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="skd"] { padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); }
-:where([data-look="standard"], [data-look="standard"] *) .ui-skd__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="skd"] { border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-skd__card { border-top: var(--tc-hairline) solid var(--tc-divider); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="skd"] svg[stroke-width] { stroke-width: 1.5; }
+[data-ui="skd"] { border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+.ui-skd__card { border-top: var(--tc-hairline) solid var(--tc-divider); }
+[data-ui="skd"] svg[stroke-width] { stroke-width: 1.5; }
 .ui-skd__glyph { flex: none; width: var(--tc-space-4); height: var(--tc-space-4); }
 .ui-skd__mono { font-family: var(--tc-font-mono); font-size: var(--tc-font-size-xs); }
 
@@ -486,7 +484,7 @@ export class TcSkillDetail extends TcElement {
 .ui-skd__facts dt { color: var(--tc-text-muted); font-size: var(--tc-font-size-xs); }
 .ui-skd__facts dd { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-1-5); color: var(--tc-text-primary); }
 .ui-skd__badge { display: inline-flex; align-items: center; height: var(--tc-pill-h); padding: 0 var(--tc-pill-px); border-radius: var(--tc-pill-radius); background: var(--tc-status-info-bg); color: var(--tc-status-info-fg); font-size: var(--tc-pill-font-size); font-weight: var(--tc-pill-font-weight); line-height: var(--tc-line-height-tight); white-space: nowrap; }
-:where([data-look="clean"], [data-look="clean"] *) .ui-skd__badge { background: none; box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
+.ui-skd__badge { background: none; box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
 .ui-skd__section { display: grid; gap: var(--tc-space-2); padding: var(--tc-space-3) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-skd__label { color: var(--tc-text-secondary); font-size: var(--tc-font-size-xs); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-tight); }
 .ui-skd__none { color: var(--tc-text-muted); }
@@ -497,7 +495,7 @@ export class TcSkillDetail extends TcElement {
 /* Tools: a chip each, the permission as a mark and a word */
 .ui-skd__tools { display: flex; flex-wrap: wrap; gap: var(--tc-space-1-5); }
 .ui-skd__tool { display: inline-flex; align-items: center; gap: var(--tc-space-2); min-height: var(--tc-pill-h); padding: var(--tc-space-0-5) var(--tc-space-2); border-radius: var(--tc-radius-md); background: var(--tc-fill-default); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-skd__tool { background: none; box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
+.ui-skd__tool { background: none; box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
 .ui-skd__tool-name { font-family: var(--tc-font-mono); font-size: var(--tc-font-size-xs); color: var(--tc-text-primary); }
 .ui-skd__perm { display: inline-flex; align-items: center; gap: var(--tc-space-1); color: var(--tc-text-secondary); font-size: var(--tc-font-size-xs); }
 .ui-skd__perm-mark { width: var(--tc-skd-mark); height: var(--tc-skd-mark); border-radius: 50%; background: var(--tc-status-success-solid); }

@@ -9,7 +9,7 @@
 A one-minute digest of a pile of information, arranged around what the reader needs – what matters, what to do (ticked off as you go), what changed and what's safe to ignore, with a reading-time estimate and points that cite their sources
 
 - **Element:** `<tc-digest>`
-- **Size:** 8.0 KB gzip · 24.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.5 KB gzip · 21.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -55,11 +55,10 @@ to do can be ticked off, and any point can cite where it came from as a small ch
 4. **Source** `.ui-dig__source` – where a point came from, as a chip or a link
 5. **Skeleton** `.ui-dig__section--skeleton` – a shimmer in each panel while it summarises
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it and the panels as sunken wells. Clean is
-one white card with the header as its first row and the panels outlined with a hairline. Safe to ignore is quieter in
-both. The panels sit two across, then in one column in a narrow container.
+One white card with the header as its first row and the panels outlined with a hairline. Safe to ignore is quieter.
+The panels sit two across, then in one column in a narrow container.
 
 ## Usage
 
@@ -186,7 +185,6 @@ export class DigestExample {
 | `wpm` | `wpm` | `number` | `238` | Reading speed for the estimate, in words a minute |
 | `estimate` | `estimate` | `string \| undefined` | `undefined` | The estimate in words, in place of the computed one, e.g. "~2 min" |
 | `status` | `status` | `DigestStatus` | `"done"` | "summarising" shows a shimmer in place of the sections |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -196,9 +194,9 @@ export class DigestExample {
 | `tc-done-change` | – | Yes | An action was ticked or unticked ({ done, id, checked }: DigestDoneChange); cancelable – prevented, `done` stays as it was |
 | `tc-cite-open` | – | Yes | A source chip was pressed ({ id, section, source }: DigestCiteOpen); cancelable – prevented, a link doesn't open |
 
-#### Design tokens it reads (56)
+#### Design tokens it reads (52)
 
-`--tc-accent`, `--tc-border-default`, `--tc-border-strong`, `--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-duration-fast`, `--tc-duration-shimmer`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-strong`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-xs`, `--tc-font-weight-regular`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-size-lg`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-h-lg`, `--tc-pill-px`, `--tc-pill-px-lg`, `--tc-pill-radius`, `--tc-radius-2xs`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-shimmer`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-2`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-6`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-sunken`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tracking-tight`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent`, `--tc-border-default`, `--tc-border-strong`, `--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-duration-fast`, `--tc-duration-shimmer`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-strong`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-xs`, `--tc-font-weight-regular`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-pill-font-size`, `--tc-pill-font-size-lg`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-h-lg`, `--tc-pill-px`, `--tc-pill-px-lg`, `--tc-pill-radius`, `--tc-radius-2xs`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-shimmer`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-2`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-6`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-surface-raised`, `--tc-surface-sunken`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tracking-tight`
 
 ## Frameworks
 
@@ -386,7 +384,7 @@ label. The reading-time pill reads “~45 sec to read”, and the “1m” glyph
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

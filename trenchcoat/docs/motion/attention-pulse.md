@@ -9,7 +9,7 @@
 Draws the eye once – a soft ring passes around something new a single time, and never on page load
 
 - **Element:** `<tc-attention-pulse>`
-- **Size:** 4.5 KB gzip · 12.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 4.1 KB gzip · 10.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -46,9 +46,9 @@ Draws the eye once. Wrap what's new, such as a notice, and when `pulse-key` chan
 
 1. **Host** `[data-ui="atp"]` – wraps the content, and carries the ring
 
-## Looks
+## Appearance
 
-No look of its own. A page can set `--tc-attention-pulse-color`, `--tc-attention-pulse-radius` and `--tc-attention-pulse-reach`.
+A page can set `--tc-attention-pulse-color`, `--tc-attention-pulse-radius` and `--tc-attention-pulse-reach`.
 
 ## Usage
 
@@ -134,11 +134,11 @@ export class AttentionPulseExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-attention-pulse-color` | `var(--tc-focus-ring)` | both |
-| `--tc-attention-pulse-radius` | `var(--tc-control-radius-md)` | both |
-| `--tc-attention-pulse-reach` | `var(--tc-space-2)` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-attention-pulse-color` | `var(--tc-focus-ring)` |
+| `--tc-attention-pulse-radius` | `var(--tc-control-radius-md)` |
+| `--tc-attention-pulse-reach` | `var(--tc-space-2)` |
 
 #### Design tokens it reads (5)
 
@@ -202,7 +202,7 @@ It says nothing, because it's only a visual cue. Announce anything important in 
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

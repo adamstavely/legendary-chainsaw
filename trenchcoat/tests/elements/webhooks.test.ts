@@ -1,7 +1,7 @@
 /*
  * <tc-webhooks> in real browsers: endpoints with their events and switch, delivery health in words, the deliveries with
  * Retry, Add and Edit with their checks, Delete with its question, Send test event, the signing secret, narrow
- * widths, cancelable events, the React wrapper and axe in both looks and both themes.
+ * widths, cancelable events, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -67,22 +67,20 @@ const type = (input: HTMLInputElement, value: string) => {
 };
 
 describe("tc-webhooks", () => {
-  for (const look of ["standard", "clean"]) {
-    test(`renders in ${look}: the heading, Add endpoint and a list of endpoints`, async () => {
-      const wrap = await fixture<HTMLElement>(html`<div><tc-webhooks look=${look} .endpoints=${ENDPOINTS} .eventTypes=${TYPES} .now=${NOW}></tc-webhooks></div>`);
-      const el = wrap.querySelector<TcWebhooks>("tc-webhooks")!;
-      expect(el.dataset.ui).toBe("whe");
-      expect(el.dataset.look).toBe(look);
-      expect(text(el.querySelector(".tc-head__title"))).toBe("Webhooks");
-      expect(text(btn(el, ".ui-whe__add"))).toBe("Add endpoint");
-      expect(el.querySelectorAll(".ui-whe__list > .ui-whe__endpoint")).toHaveLength(4);
-      const sw = btn(ep(el, "a"), ".ui-whe__switch");
-      expect(sw.getAttribute("role")).toBe("switch");
-      expect(sw.getAttribute("aria-checked")).toBe("true");
-      expect(text(sw)).toBe("Sending, https://hooks.example.com/case-sync");
-      expect([...ep(el, "a").querySelectorAll(".ui-whe__chip")].map(text)).toEqual(["case.created", "case.closed"]);
-    });
-  }
+  test(`renders in: the heading, Add endpoint and a list of endpoints`, async () => {
+    const wrap = await fixture<HTMLElement>(html`<div><tc-webhooks look=clean .endpoints=${ENDPOINTS} .eventTypes=${TYPES} .now=${NOW}></tc-webhooks></div>`);
+    const el = wrap.querySelector<TcWebhooks>("tc-webhooks")!;
+    expect(el.dataset.ui).toBe("whe");
+    expect(el.dataset.look).toBe("clean");
+    expect(text(el.querySelector(".tc-head__title"))).toBe("Webhooks");
+    expect(text(btn(el, ".ui-whe__add"))).toBe("Add endpoint");
+    expect(el.querySelectorAll(".ui-whe__list > .ui-whe__endpoint")).toHaveLength(4);
+    const sw = btn(ep(el, "a"), ".ui-whe__switch");
+    expect(sw.getAttribute("role")).toBe("switch");
+    expect(sw.getAttribute("aria-checked")).toBe("true");
+    expect(text(sw)).toBe("Sending, https://hooks.example.com/case-sync");
+    expect([...ep(el, "a").querySelectorAll(".ui-whe__chip")].map(text)).toEqual(["case.created", "case.closed"]);
+  });
 
   test("health in words: failures in the last 24 hours, all delivered, quiet and none yet", async () => {
     const el = await hooks();
@@ -287,23 +285,21 @@ describe("React", () => {
 });
 
 describe("accessibility", () => {
-  for (const look of ["standard", "clean"]) {
-    for (const scheme of ["light", "dark"]) {
-      test(`no axe violations, ${look} ${scheme}, with deliveries and the form open`, async () => {
-        const wrap = await fixture<HTMLElement>(
-          html`<div data-look=${look} style=${`color-scheme: ${scheme}; background: Canvas; color: CanvasText`}>
-            <tc-webhooks look=${look} .endpoints=${ENDPOINTS} .eventTypes=${TYPES} .now=${NOW}></tc-webhooks>
-          </div>`,
-        );
-        const el = wrap.querySelector<TcWebhooks>("tc-webhooks")!;
-        btn(ep(el, "a"), ".ui-whe__toggle").click();
-        btn(el, ".ui-whe__add").click();
-        await settle();
-        btn(el, ".ui-whe__submit").click();
-        await finish(wrap);
-        const { violations } = await axe.run(wrap);
-        expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
-      });
-    }
+  for (const scheme of ["light", "dark"]) {
+    test(`no axe violations, ${scheme}, with deliveries and the form open`, async () => {
+      const wrap = await fixture<HTMLElement>(
+        html`<div data-look=clean style=${`color-scheme: ${scheme}; background: Canvas; color: CanvasText`}>
+          <tc-webhooks look=clean .endpoints=${ENDPOINTS} .eventTypes=${TYPES} .now=${NOW}></tc-webhooks>
+        </div>`,
+      );
+      const el = wrap.querySelector<TcWebhooks>("tc-webhooks")!;
+      btn(ep(el, "a"), ".ui-whe__toggle").click();
+      btn(el, ".ui-whe__add").click();
+      await settle();
+      btn(el, ".ui-whe__submit").click();
+      await finish(wrap);
+      const { violations } = await axe.run(wrap);
+      expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
+    });
   }
 });

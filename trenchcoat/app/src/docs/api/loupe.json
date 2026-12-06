@@ -110,14 +110,6 @@
      "readonly": false
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -152,31 +144,19 @@
    "cssProperties": [
     {
      "name": "--tc-lpe-w",
-     "value": "340px",
-     "looks": [
-      "clean"
-     ]
+     "value": "340px"
     },
     {
      "name": "--tc-lpe-outline",
-     "value": "var(--tc-status-info-solid)",
-     "looks": [
-      "clean"
-     ]
+     "value": "var(--tc-status-info-solid)"
     },
     {
      "name": "--tc-lpe-layout",
-     "value": "var(--tc-tone-pink-solid)",
-     "looks": [
-      "clean"
-     ]
+     "value": "var(--tc-tone-pink-solid)"
     },
     {
      "name": "--tc-lpe-ruler-h",
-     "value": "28px",
-     "looks": [
-      "clean"
-     ]
+     "value": "28px"
     }
    ],
    "tokens": [
@@ -250,10 +230,8 @@
     "--tc-space-5",
     "--tc-status-info-solid",
     "--tc-surface-inverse",
-    "--tc-surface-on-tray",
     "--tc-surface-overlay",
     "--tc-surface-raised",
-    "--tc-surface-tray",
     "--tc-switch-h",
     "--tc-switch-knob",
     "--tc-switch-knob-bg",
@@ -269,8 +247,6 @@
     "--tc-tone-pink-fg",
     "--tc-tone-pink-solid",
     "--tc-tone-violet-fg",
-    "--tc-tray-inset",
-    "--tc-tray-radius",
     "--tc-z-toast"
    ]
   }
@@ -680,7 +656,7 @@
   "windowed": false
  },
  "size": {
-  "min": 51106,
-  "gzip": 15027
+  "min": 49346,
+  "gzip": 14636
  }
 }

@@ -227,25 +227,8 @@ export class TcEndpointBar extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray around the bar */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="epb"] {
-  position: relative;
-  box-sizing: border-box;
-  display: block;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="epb"] {
+/* One quiet white card */
+[data-ui="epb"] {
   position: relative;
   box-sizing: border-box;
   display: block;
@@ -264,8 +247,7 @@ export class TcEndpointBar extends TcElement {
 }
 [data-ui="epb"] *, [data-ui="epb"] *::before, [data-ui="epb"] *::after { box-sizing: border-box; }
 [data-ui="epb"] svg { display: block; flex: none; }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="epb"] svg[stroke-width] { stroke-width: 1.6; }
-:where([data-look="standard"], [data-look="standard"] *).ui-epb__bar { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
+[data-ui="epb"] svg[stroke-width] { stroke-width: 1.6; }
 .ui-epb__bar { display: flex; align-items: center; gap: var(--tc-space-2) var(--tc-space-3); padding: var(--tc-space-2) var(--tc-space-2) var(--tc-space-2) var(--tc-space-3); }
 /* Tones */
 [data-ui="epb"] [data-tone="success"] { --tc-epb-tone: var(--tc-status-success-fg); --tc-epb-tone-bg: var(--tc-status-success-bg); }

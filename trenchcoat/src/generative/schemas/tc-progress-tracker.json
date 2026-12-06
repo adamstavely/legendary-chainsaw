@@ -48,7 +48,7 @@
         "plain",
         "strike"
       ],
-      "description": "How done steps look: \"strike\" draws a line through them, \"plain\" only grays them"
+      "description": "How done steps are drawn: \"strike\" draws a line through them, \"plain\" only grays them"
     },
     "fit": {
       "type": "string",
@@ -57,7 +57,7 @@
         "fill",
         "wide"
       ],
-      "description": "The card's width: \"compact\" (up to 360 px), \"wide\" (up to 560 px) or \"fill\" (no maximum)"
+      "description": "The card's width: \"compact\" (up to 340 px), \"wide\" (up to 560 px) or \"fill\" (no maximum)"
     },
     "hideIcon": {
       "type": "boolean",

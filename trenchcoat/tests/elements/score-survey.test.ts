@@ -1,7 +1,7 @@
 /*
  * <tc-score-survey> in real browsers: the NPS and CSAT scales as radio groups (APG) with number keys, the follow-up per
  * band, Submit and Skip, the thank-you and changing the answer, dismiss, controlled use, the wrapper, narrow wrapping,
- * axe in both looks and themes.
+ * axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -22,34 +22,32 @@ const radios = (el: Element) => [...el.querySelectorAll<HTMLButtonElement>('[rol
 const checked = (el: Element) => radios(el).find((r) => r.getAttribute("aria-checked") === "true")?.dataset.value;
 
 describe("tc-score-survey", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: NPS – the question names a radio group of 0–10, the ends in words, the bands; one tab stop`, async () => {
-      const el = await fixture<TcScoreSurvey>(html`<tc-score-survey look=${look}></tc-score-survey>`);
-      expect(el.dataset.ui).toBe("ssv");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector(".tc-head__title")!.textContent).toBe("Your feedback");
-      expect(el.querySelector(".ui-ssv__card")!.getAttribute("aria-labelledby")).toBe(el.querySelector(".tc-head__title")!.id);
-      const group = el.querySelector('[role="radiogroup"]')!;
-      expect(document.getElementById(group.getAttribute("aria-labelledby")!)!.textContent).toBe("How likely are you to recommend us to a friend or colleague?");
-      expect(text(document.getElementById(group.getAttribute("aria-describedby")!))).toMatch(/number keys/);
-      expect(radios(el).map((r) => text(r))).toEqual(["0, Not at all likely", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10, Extremely likely"]);
-      expect(radios(el).map((r) => r.tabIndex).filter((t) => t === 0)).toHaveLength(1);
-      expect(radios(el)[0].tabIndex).toBe(0);
-      expect([...el.querySelectorAll(".ui-ssv__ends span")].map((s) => s.textContent)).toEqual(["Not at all likely", "Extremely likely"]);
-      expect([...el.querySelectorAll(".ui-ssv__band")].map((b) => text(b))).toEqual(["0–6 Detractor", "7–8 Passive", "9–10 Promoter"]);
-      expect(el.querySelector(".ui-ssv__more")).toBeNull();
-    });
+  test(`NPS – the question names a radio group of 0–10, the ends in words, the bands; one tab stop`, async () => {
+    const el = await fixture<TcScoreSurvey>(html`<tc-score-survey look=clean></tc-score-survey>`);
+    expect(el.dataset.ui).toBe("ssv");
+    expect(el.dataset.look).toBe("clean");
+    expect(el.querySelector(".tc-head__title")!.textContent).toBe("Your feedback");
+    expect(el.querySelector(".ui-ssv__card")!.getAttribute("aria-labelledby")).toBe(el.querySelector(".tc-head__title")!.id);
+    const group = el.querySelector('[role="radiogroup"]')!;
+    expect(document.getElementById(group.getAttribute("aria-labelledby")!)!.textContent).toBe("How likely are you to recommend us to a friend or colleague?");
+    expect(text(document.getElementById(group.getAttribute("aria-describedby")!))).toMatch(/number keys/);
+    expect(radios(el).map((r) => text(r))).toEqual(["0, Not at all likely", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10, Extremely likely"]);
+    expect(radios(el).map((r) => r.tabIndex).filter((t) => t === 0)).toHaveLength(1);
+    expect(radios(el)[0].tabIndex).toBe(0);
+    expect([...el.querySelectorAll(".ui-ssv__ends span")].map((s) => s.textContent)).toEqual(["Not at all likely", "Extremely likely"]);
+    expect([...el.querySelectorAll(".ui-ssv__band")].map((b) => text(b))).toEqual(["0–6 Detractor", "7–8 Passive", "9–10 Promoter"]);
+    expect(el.querySelector(".ui-ssv__more")).toBeNull();
+  });
 
-    test(`${look}: CSAT – five faces, each named by its word`, async () => {
-      const el = await fixture<TcScoreSurvey>(html`<tc-score-survey look=${look} kind="csat"></tc-score-survey>`);
-      expect(document.getElementById(el.querySelector('[role="radiogroup"]')!.getAttribute("aria-labelledby")!)!.textContent).toBe("How satisfied are you with your experience?");
-      expect(radios(el).map((r) => text(r))).toEqual(["Very dissatisfied", "Dissatisfied", "Neutral", "Satisfied", "Very satisfied"]);
-      expect(radios(el).map((r) => r.dataset.value)).toEqual(["1", "2", "3", "4", "5"]);
-      expect(radios(el).every((r) => r.querySelector("svg.ui-ssv__face"))).toBe(true);
-      expect(el.querySelector(".ui-ssv__bands")).toBeNull();
-      expect(el.querySelector(".ui-ssv__ends")).toBeNull();
-    });
-  }
+  test(`CSAT – five faces, each named by its word`, async () => {
+    const el = await fixture<TcScoreSurvey>(html`<tc-score-survey look=clean kind="csat"></tc-score-survey>`);
+    expect(document.getElementById(el.querySelector('[role="radiogroup"]')!.getAttribute("aria-labelledby")!)!.textContent).toBe("How satisfied are you with your experience?");
+    expect(radios(el).map((r) => text(r))).toEqual(["Very dissatisfied", "Dissatisfied", "Neutral", "Satisfied", "Very satisfied"]);
+    expect(radios(el).map((r) => r.dataset.value)).toEqual(["1", "2", "3", "4", "5"]);
+    expect(radios(el).every((r) => r.querySelector("svg.ui-ssv__face"))).toBe(true);
+    expect(el.querySelector(".ui-ssv__bands")).toBeNull();
+    expect(el.querySelector(".ui-ssv__ends")).toBeNull();
+  });
 
   test("npsBand: 0–6 detractor, 7–8 passive, 9–10 promoter", () => {
     expect([0, 6, 7, 8, 9, 10].map(npsBand)).toEqual(["detractor", "detractor", "passive", "passive", "promoter", "promoter"]);

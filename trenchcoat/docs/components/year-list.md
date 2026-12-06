@@ -9,7 +9,7 @@
 Years to choose one from, newest first – a column, or a row that scrolls – with a count on each, keyboard moves that don't choose, and typing a year to jump to it
 
 - **Element:** `<tc-year-list>`
-- **Size:** 6.2 KB gzip · 17.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 5.8 KB gzip · 16.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -51,10 +51,10 @@ that scrolls. Typing a year's digits jumps to it.
 2. **Year** `.ui-yl__year` – one year; the chosen one is filled
 3. **Count** `.ui-yl__count` – the year's count, when `counts` has one
 
-## Looks
+## Appearance
 
-Both looks are the bare list, with no card. In Standard the chosen year is a filled accent pill; in Clean it's a
-tinted row. A page can set `--tc-yl-width` (a column's width, 136 px), `--tc-yl-chosen-bg` and `--tc-yl-chosen-fg`.
+The bare list, with no card. The chosen year is a tinted row. A page can set `--tc-yl-width` (a column's width, 136
+px), `--tc-yl-chosen-bg` and `--tc-yl-chosen-fg`.
 
 ## Usage
 
@@ -167,7 +167,6 @@ export class YearListExample {
 | `orientation` | `orientation` | `YearListOrientation` | `"vertical"` | A column ("vertical") or a row that scrolls ("horizontal") |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for counts, e.g. "de"; by default the browser's |
 | `list` | – | `number[]` | – | The years shown, in order (read-only): `years`, or `to` down to `from` |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -179,11 +178,11 @@ export class YearListExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-yl-width` | `136px` | both |
-| `--tc-yl-chosen-bg` | `var(--tc-fill-selected)` | both, clean |
-| `--tc-yl-chosen-fg` | `var(--tc-text-primary)` | both, clean |
+| Custom property | Value |
+| --- | --- |
+| `--tc-yl-width` | `136px` |
+| `--tc-yl-chosen-bg` | `var(--tc-fill-selected)` |
+| `--tc-yl-chosen-fg` | `var(--tc-text-primary)` |
 
 #### Design tokens it reads (22)
 
@@ -372,7 +371,7 @@ It's a `listbox` named by `label`, vertical or horizontal, with each year an `op
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -395,7 +394,7 @@ It's a `listbox` named by `label`, vertical or horizontal, with each year an `op
 | light-dark() | 123 | 120 | 17.5 | 17.5 | tokens.css | Every colour token is a light / dark pair; without it no colour token resolves. |
 | color-mix() | 111 | 113 | 16.2 | 16.2 | tokens.css | Tints and washes mixed from the tokens. |
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit | Focus rings for keyboard users. |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 
 ### Progressive
 

@@ -35,12 +35,11 @@ cancelable event, so a single-page app can route instead of loading a page.
 6. **Description** `.ui-apk__hint` – what the pointed-at or focused app does
 7. **Footer** `.ui-apk__foot` – Edit pins and the "All apps" or "Manage apps" link
 
-## Looks
+## Appearance
 
-Standard draws each icon on a tinted 40 px tile with the name in medium weight, and sets the inline panel's header on
-the gray tray above a white card. Clean uses smaller icons with a hairline ring, regular-weight names in a quieter
-colour and section labels in small capitals; the inline panel is one white card with the header as its first row.
-Opened from the button, both looks use the menu surface and carry no card header.
+Icons are small with a hairline ring, names are regular weight in a quieter colour and section labels are small
+capitals; the inline panel is one white card with the header as its first row. Opened from the button, it uses the
+menu surface and carries no card header.
 
 ## Keyboard
 

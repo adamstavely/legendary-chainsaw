@@ -11,7 +11,7 @@ import { formatDate } from "./internal/util";
  * and how often this week, any errors in words, and has a switch to turn it on or off and Edit. Add trigger opens a
  * menu of kinds; the page builds the trigger (with tc-trigger-builder, say). Relative times need `now`: the element
  * doesn't read the clock.
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-trigger-list .triggers=${triggers} .now=${now}></tc-trigger-list>
  */
@@ -294,12 +294,7 @@ export class TcTriggerList extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="trl"] {
-  position: relative; display: block; box-sizing: border-box; width: 100%;
-  padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray);
-  container-type: inline-size; font-family: var(--tc-font-sans); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-normal); color: var(--tc-text-primary); text-align: left; -webkit-font-smoothing: antialiased;
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="trl"] {
+[data-ui="trl"] {
   position: relative; display: block; box-sizing: border-box; width: 100%;
   border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow);
   container-type: inline-size; font-family: var(--tc-font-sans); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-normal); color: var(--tc-text-primary); text-align: left; -webkit-font-smoothing: antialiased;
@@ -307,7 +302,6 @@ export class TcTriggerList extends TcElement {
 [data-ui="trl"] { --tc-trl-switch-w: 32px; --tc-trl-switch-h: 18px; --tc-trl-knob: 14px; --tc-trl-kind-w: 96px; }
 [data-ui="trl"] *, [data-ui="trl"] *::before, [data-ui="trl"] *::after { box-sizing: border-box; }
 [data-ui="trl"] :where(p) { margin: 0; }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="trl"] .ui-trl__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-trl__aside { display: inline-flex; align-items: center; gap: var(--tc-space-2); }
 .ui-trl__count { color: var(--tc-text-secondary); font-size: var(--tc-font-size-xs); font-variant-numeric: tabular-nums; }
 .ui-trl__adder { position: relative; }
@@ -321,7 +315,7 @@ export class TcTriggerList extends TcElement {
 .ui-trl__row:not(:first-child) { box-shadow: inset 0 var(--tc-hairline) var(--tc-border-subtle); }
 .ui-trl__kind { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); min-height: var(--tc-control-h-sm); color: var(--tc-text-secondary); font-size: var(--tc-font-size-xs); font-weight: var(--tc-font-weight-medium); }
 .ui-trl__kind-icon { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *) .ui-trl__kind-icon { stroke-width: 1.5; }
+.ui-trl__kind-icon { stroke-width: 1.5; }
 .ui-trl__main { display: grid; gap: var(--tc-space-0-5); min-width: 0; padding-top: var(--tc-space-1); }
 .ui-trl__summary { font-weight: var(--tc-font-weight-medium); overflow-wrap: anywhere; }
 .ui-trl__row[data-off] .ui-trl__summary { color: var(--tc-text-secondary); }

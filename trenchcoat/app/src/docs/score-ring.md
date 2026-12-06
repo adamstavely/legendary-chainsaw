@@ -36,12 +36,11 @@ screen.
 5. **Row** `.ui-scrg__row` – a sub-score's swatch, name, share of the score and value
 6. **Metrics** `.ui-scrg__metrics` – the facts behind the score, each with its unit and change
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it. Clean is one white card with the header
-as its first row. The ring, rows and metrics are the same in both. Segments take the chart palette in turn unless a
-sub-score gives its own `color`. `--tc-scrg-track` sets the empty part of each segment and `--tc-scrg-size` the ring's
-size (152 px); set either on the element. When the card is narrower than 420 px the rows sit under the ring.
+One white card with the header as its first row. Segments take the chart palette in turn unless a sub-score gives its
+own `color`. `--tc-scrg-track` sets the empty part of each segment and `--tc-scrg-size` the ring's size (152 px); set
+either on the element. When the card is narrower than 420 px the rows sit under the ring.
 
 ## Keyboard
 

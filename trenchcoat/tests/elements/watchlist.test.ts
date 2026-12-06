@@ -1,7 +1,7 @@
 /*
  * <tc-watchlist> in real browsers: rows sorted by risk then name, avatars, references, groups and risk in words, the
  * count, filters with counts, limit, opening rows, View all, the keyboard, controlled filters, the React wrapper and
- * axe in both looks and both themes.
+ * axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -26,30 +26,28 @@ const ITEMS: WatchItem[] = [
 const names = (el: Element) => [...el.querySelectorAll(".ui-wls__name")].map((n) => n.textContent);
 const row = (el: Element, id: string) => el.querySelector<HTMLElement>(`[data-row="${id}"]`)!;
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
-const make = (look: "standard" | "clean" = "standard", filters = false) =>
+const make = (look: "clean" = "clean", filters = false) =>
   fixture<TcWatchlist>(html`<tc-watchlist look=${look} description="Accounts under review." .items=${ITEMS} ?filters=${filters}></tc-watchlist>`);
 
 describe("tc-watchlist", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: rows by risk then name, with avatar, reference, group and risk in words; the count; one tab stop`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("wls");
-      expect(el.dataset.look).toBe(look);
-      expect(names(el)).toEqual(["Dana Okafor", "Northwind Traders", "Ravi Menon", "Mia Lindqvist"]);
-      const list = el.querySelector("ul.ui-wls__list")!;
-      expect(document.getElementById(list.getAttribute("aria-labelledby")!)!.textContent!.replace(/\s+/g, " ").trim()).toBe("Watchlist, 4");
-      const first = row(el, "a");
-      expect(first.querySelector(".ui-wls__avatar")!.textContent!.trim()).toBe("NT");
-      expect(first.querySelector(".ui-wls__avatar")!.getAttribute("data-shape")).toBe("square");
-      expect(first.querySelector(".ui-wls__ref")!.textContent).toBe("MER-4471");
-      expect(first.querySelector(".ui-wls__group")!.textContent).toBe("Case 22-1187");
-      expect(first.querySelector(".ui-wls__risk")!.textContent).toBe("Risk: Critical");
-      expect(row(el, "d").querySelector("img")!.getAttribute("alt")).toBe("");
-      expect(row(el, "d").querySelector(".ui-wls__meta")).toBeNull();
-      expect(el.querySelectorAll('.ui-wls__row[tabindex="0"]')).toHaveLength(1);
-      expect(row(el, "b").getAttribute("tabindex")).toBe("0");
-    });
-  }
+  test(`rows by risk then name, with avatar, reference, group and risk in words; the count; one tab stop`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("wls");
+    expect(el.dataset.look).toBe("clean");
+    expect(names(el)).toEqual(["Dana Okafor", "Northwind Traders", "Ravi Menon", "Mia Lindqvist"]);
+    const list = el.querySelector("ul.ui-wls__list")!;
+    expect(document.getElementById(list.getAttribute("aria-labelledby")!)!.textContent!.replace(/\s+/g, " ").trim()).toBe("Watchlist, 4");
+    const first = row(el, "a");
+    expect(first.querySelector(".ui-wls__avatar")!.textContent!.trim()).toBe("NT");
+    expect(first.querySelector(".ui-wls__avatar")!.getAttribute("data-shape")).toBe("square");
+    expect(first.querySelector(".ui-wls__ref")!.textContent).toBe("MER-4471");
+    expect(first.querySelector(".ui-wls__group")!.textContent).toBe("Case 22-1187");
+    expect(first.querySelector(".ui-wls__risk")!.textContent).toBe("Risk: Critical");
+    expect(row(el, "d").querySelector("img")!.getAttribute("alt")).toBe("");
+    expect(row(el, "d").querySelector(".ui-wls__meta")).toBeNull();
+    expect(el.querySelectorAll('.ui-wls__row[tabindex="0"]')).toHaveLength(1);
+    expect(row(el, "b").getAttribute("tabindex")).toBe("0");
+  });
 
   test("sort by name or as given; limit; risk names can be renamed", async () => {
     const el = await make();
@@ -68,7 +66,7 @@ describe("tc-watchlist", () => {
   });
 
   test("filters: All and each risk with rows, with counts; choosing one fires tc-filter-change and narrows the list", async () => {
-    const el = await make("standard", true);
+    const el = await make("clean", true);
     const seen: WatchFilterChange[] = [];
     el.addEventListener("tc-filter-change", (e) => seen.push((e as CustomEvent<WatchFilterChange>).detail));
     const buttons = () => [...el.querySelectorAll<HTMLButtonElement>(".ui-wls__filter")];

@@ -34,11 +34,11 @@ what that reverts), investigate, or dismiss the drop as expected.
 5. **Actions** `.ui-qdr__actions` – Roll back, Investigate, Dismiss as expected
 6. **Confirmation** `.ui-qdr__confirm` – what rolling back reverts, before it happens
 
-## Looks
+## Appearance
 
-Standard puts the header on a gray tray above a white card; Clean is one white card. The line and the share bars use
-`--tc-quality-drop-line` (the danger colour); the chart's height is `--tc-quality-drop-chart-h`. Rolled back or
-dismissed, the card folds to the headline and one line, with the state as a pill in the header.
+One white card. The line and the share bars use `--tc-quality-drop-line` (the danger colour); the chart's height is
+`--tc-quality-drop-chart-h`. Rolled back or dismissed, the card folds to the headline and one line, with the state as
+a pill in the header.
 
 ## Keyboard
 

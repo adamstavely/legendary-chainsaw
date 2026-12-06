@@ -9,7 +9,7 @@
 Browse, search and connect integrations – categories, filters and app cards with a connect flow (uses `button`)
 
 - **Element:** `<tc-app-directory>`
-- **Size:** 25.6 KB gzip · 77.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 25.1 KB gzip · 76.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -23,7 +23,7 @@ Browse, search and connect integrations – categories, filters and app cards wi
 
 ## Example
 
-The live example is in the gallery at `#/blocks/app-directory`, in both looks; Replay restarts its animations.
+The live example is in the gallery at `#/blocks/app-directory`; Replay restarts its animations.
 
 ## Overview
 
@@ -58,11 +58,10 @@ more" card that opens all apps.
 6. **Connect** `.ui-adir__connect` – Connect, Connecting… or Connected; `.ui-adir__error` shows a failed attempt
 7. **Discover more** `.ui-adir__discover` – the last card in Essentials, with View all
 
-## Looks
+## Appearance
 
-One look in both Standard and Clean, as the block it came from: a gray tray with a slim title bar holding a white
-card. Clean's tokens still apply – its radii, shadows and colours. A logo tile takes the app's `tile` colour, or
-stays white with a thin edge.
+A gray tray with a slim title bar holding a white card, with the radii, shadows and colours of the shared tokens. A
+logo tile takes the app's `tile` colour, or stays white with a thin edge.
 
 ## Usage
 
@@ -182,7 +181,6 @@ export class AppDirectoryExample {
 | `connected` | – | `string[] \| undefined` | `undefined` | Ids of the connected apps; unset, it starts from each app's `connected` |
 | `onToggle` | – | `DirectoryToggle \| undefined` | `undefined` | Connects or disconnects an app. Return a promise for the real work: the card shows Connecting… until it settles, and a rejection leaves the app as it was with its message to retry from. Without a promise, connecting shows a short Connecting… state first |
 | `connectedIds` | – | `string[]` | – | The connected ids in effect |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -195,15 +193,15 @@ export class AppDirectoryExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-adir-space-1px` | `1px` | both |
-| `--tc-adir-space-11px` | `11px` | both |
-| `--tc-adir-space-44px` | `44px` | both |
-| `--tc-adir-space-5px` | `5px` | both |
-| `--tc-adir-space-7px` | `7px` | both |
-| `--tc-app-directory-tile-filled-ring` | `light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.1))` | both |
-| `--tc-app-directory-discover-bg` | `light-dark(#fcfcfc, #1c1c1f)` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-adir-space-1px` | `1px` |
+| `--tc-adir-space-11px` | `11px` |
+| `--tc-adir-space-44px` | `44px` |
+| `--tc-adir-space-5px` | `5px` |
+| `--tc-adir-space-7px` | `7px` |
+| `--tc-app-directory-tile-filled-ring` | `light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.1))` |
+| `--tc-app-directory-discover-bg` | `light-dark(#fcfcfc, #1c1c1f)` |
 
 #### Design tokens it reads (100)
 
@@ -410,7 +408,7 @@ alert. One status region, there from the start, announces each change: "Slack co
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -484,7 +482,7 @@ alert. One status region, there from the start, announces each change: "Slack co
 | Typical update | **0.4 ms** | re-render with the same data |
 | First on the page | 14 ms | default properties; includes adding its CSS to the document |
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

@@ -116,14 +116,6 @@
      "default": "false",
      "description": "Whether the distance detail is open",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -140,31 +132,19 @@
    "cssProperties": [
     {
      "name": "--tc-capability-notice-fg",
-     "value": "var(--tc-status-warning-fg)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-status-warning-fg)"
     },
     {
      "name": "--tc-capability-notice-bg",
-     "value": "var(--tc-status-warning-bg)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-status-warning-bg)"
     },
     {
      "name": "--tc-capability-notice-border",
-     "value": "var(--tc-status-warning-border)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-status-warning-border)"
     },
     {
      "name": "--tc-capability-notice-solid",
-     "value": "var(--tc-status-warning-solid)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-status-warning-solid)"
     }
    ],
    "tokens": [
@@ -586,7 +566,7 @@
   "windowed": false
  },
  "size": {
-  "min": 27290,
-  "gzip": 8272
+  "min": 24901,
+  "gzip": 7816
  }
 }

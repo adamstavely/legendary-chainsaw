@@ -126,14 +126,6 @@
      "readonly": true
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -227,19 +219,13 @@
     "--tc-space-7",
     "--tc-status-danger-fg",
     "--tc-status-success-fg",
-    "--tc-surface-inverse",
-    "--tc-surface-on-tray",
     "--tc-surface-raised",
-    "--tc-surface-tray",
     "--tc-text-muted",
     "--tc-text-on-accent",
-    "--tc-text-on-inverse",
     "--tc-text-placeholder",
     "--tc-text-primary",
     "--tc-text-secondary",
-    "--tc-text-strong",
-    "--tc-tray-inset",
-    "--tc-tray-radius"
+    "--tc-text-strong"
    ]
   }
  ],
@@ -785,7 +771,7 @@
   "windowed": false
  },
  "size": {
-  "min": 188465,
-  "gzip": 44626
+  "min": 146120,
+  "gzip": 39398
  }
 }

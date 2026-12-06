@@ -9,7 +9,7 @@
 Keeps content unloaded until someone chooses to see it – a picture, the reason and Show, with the content cloned in only on reveal and removed again on Hide
 
 - **Element:** `<tc-content-shield>`
-- **Size:** 7.1 KB gzip · 20.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 6.6 KB gzip · 18.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -53,10 +53,9 @@ content to people your server allows.
 5. **Content** `.ui-csh__content` – filled on reveal
 6. **Hide** `.ui-csh__hide` – removes the content
 
-## Looks
+## Appearance
 
-Standard puts a white card on the gray tray; Clean is one white card. A page can set `--tc-csh-picture`, the picture's
-width.
+One white card. A page can set `--tc-csh-picture`, the picture's width.
 
 ## Usage
 
@@ -164,7 +163,6 @@ export class ContentShieldExample {
 | `revealLabel` | `reveal-label` | `string` | `""` | The reveal button's words |
 | `hideLabel` | `hide-label` | `string` | `""` | The hide button's words |
 | `labels` | – | `Partial<ContentShieldLabels>` | `{}` | Rename any of the words |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -177,13 +175,13 @@ export class ContentShieldExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-csh-picture` | `240px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-csh-picture` | `240px` |
 
-#### Design tokens it reads (17)
+#### Design tokens it reads (13)
 
-`--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-font-sans`, `--tc-font-size-sm`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-font-sans`, `--tc-font-size-sm`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-surface-raised`, `--tc-text-primary`, `--tc-text-secondary`
 
 ## Frameworks
 
@@ -362,7 +360,7 @@ is shown or hidden. Give the content its own names and alt text.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

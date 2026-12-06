@@ -36,7 +36,7 @@ export class MemoryPanel {
     this.#el.maxHeight = typeof v === "string" ? Number(v) : v;
   }
   /**
-   * How long Undo stays on the tray (Clean: in the card's last row), in ms. It waits while the pointer or focus is on
+   * How long Undo stays in the card's last row, in ms. It waits while the pointer or focus is on
    * the tray and starts over after; `Infinity` keeps it until the next forget (WCAG 2.2.1)
    */
   @Input() set undoFor(v: TcMemoryPanel["undoFor"] | `${number}`) {
@@ -94,7 +94,6 @@ export class MemoryPanel {
   @Input() set hidePersonality(v: TcMemoryPanel["hidePersonality"] | "" | "true" | "false") {
     this.#el.hidePersonality = typeof v === "string" ? v !== "false" : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcMemoryPanel["look"]) {
     this.#el.look = v;
   }

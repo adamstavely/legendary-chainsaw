@@ -44,14 +44,6 @@
      "default": "0",
      "description": "Wait before the first count-in, in ms",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [],
@@ -61,10 +53,7 @@
    "cssProperties": [
     {
      "name": "--tc-number-ticker-lh",
-     "value": "1.15em",
-     "looks": [
-      "both"
-     ]
+     "value": "1.15em"
     }
    ],
    "tokens": [
@@ -412,7 +401,7 @@
   "windowed": false
  },
  "size": {
-  "min": 16680,
-  "gzip": 6277
+  "min": 15303,
+  "gzip": 5872
  }
 }

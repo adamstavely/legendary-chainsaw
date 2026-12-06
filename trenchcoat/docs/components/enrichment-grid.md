@@ -9,7 +9,7 @@
 A table a model fills in, cell by cell – source columns and sparkle-marked AI columns with their prompt on the header, each cell queued, filling, done with its confidence and source, failed with Retry, or to review; the run counted in words with the time left, Pause / Resume and Retry failed, and only the rows in view drawn
 
 - **Element:** `<tc-enrichment-grid>`
-- **Size:** 10.8 KB gzip · 33.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.3 KB gzip · 31.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -62,12 +62,11 @@ in view are drawn, so a table of thousands of rows scrolls smoothly.
 10. **Source** `.ui-eng__source` – where the value came from
 11. **Shimmer** `.ui-eng__shim` – a cell being filled
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card holding the bar and the grid. Clean is one white card with
-the header its first row. The grid scrolls inside the card, up to `--tc-eng-h` (420 px) tall; a page can change it, the
-row height (`--tc-eng-row-h`, 36 px) and the column widths (`--tc-eng-col-w`, `--tc-eng-ai-w`). Narrow, the bar wraps
-and the grid scrolls sideways.
+One white card with the header as its first row. The grid scrolls inside the card, up to `--tc-eng-h` (420 px) tall; a
+page can change it, the row height (`--tc-eng-row-h`, 36 px) and the column widths (`--tc-eng-col-w`,
+`--tc-eng-ai-w`). Narrow, the bar wraps and the grid scrolls sideways.
 
 ## Usage
 
@@ -202,7 +201,6 @@ export class EnrichmentGridExample {
 | `selected` | – | `EnrichmentSelection \| null` | `null` | The picked cell (null: none). Changed by picking a cell unless a tc-cell-select listener calls preventDefault() |
 | `threshold` | `threshold` | `number` | `0.6` | Confidence below this (0–1) is called low |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale for the counts and percentages |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -217,19 +215,19 @@ export class EnrichmentGridExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-eng-row-h` | `36px` | standard, clean |
-| `--tc-eng-h` | `420px` | standard, clean |
-| `--tc-eng-col-w` | `140px` | standard, clean |
-| `--tc-eng-ai-w` | `180px` | standard, clean |
-| `--tc-eng-meter-h` | `4px` | standard, clean |
-| `--tc-eng-tip-w` | `280px` | standard, clean |
-| `--tc-eng-pick-w` | `2px` | standard, clean |
+| Custom property | Value |
+| --- | --- |
+| `--tc-eng-row-h` | `36px` |
+| `--tc-eng-h` | `420px` |
+| `--tc-eng-col-w` | `140px` |
+| `--tc-eng-ai-w` | `180px` |
+| `--tc-eng-meter-h` | `4px` |
+| `--tc-eng-tip-w` | `280px` |
+| `--tc-eng-pick-w` | `2px` |
 
-#### Design tokens it reads (71)
+#### Design tokens it reads (66)
 
-`--tc-accent`, `--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-shimmer`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-eng-cols`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-full`, `--tc-radius-xs`, `--tc-shimmer`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-space-8`, `--tc-status-danger-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tooltip-bg`, `--tc-tooltip-fg`, `--tc-tooltip-font-size`, `--tc-tooltip-px`, `--tc-tooltip-py`, `--tc-tooltip-radius`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent`, `--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-shimmer`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-eng-cols`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-full`, `--tc-radius-xs`, `--tc-shimmer`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-space-8`, `--tc-status-danger-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-tooltip-bg`, `--tc-tooltip-fg`, `--tc-tooltip-font-size`, `--tc-tooltip-px`, `--tc-tooltip-py`, `--tc-tooltip-radius`
 
 #### Functions
 
@@ -447,7 +445,7 @@ confidence as a percentage; the cell's keys are in a hidden description. While c
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

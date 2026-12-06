@@ -2,11 +2,9 @@
 import { useState } from "react";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, test, vi } from "vitest";
-import * as standard from "@components/data-table";
-import * as clean from "@components/data-table-clean";
+import * as clean from "@components/data-table";
 
 const styles = [
-  ["standard", standard],
   ["clean", clean],
 ] as const;
 
@@ -86,7 +84,7 @@ for (const [style, ui] of styles) {
 
     test("rows kept in parent state: edits round-trip and undo still works", () => {
       function Parent() {
-        const [state, setState] = useState<standard.DataRow[]>(rows);
+        const [state, setState] = useState<clean.DataRow[]>(rows);
         return <ui.DataTable title="Accounts" columns={columns} rows={state} onRowsChange={setState} />;
       }
       const { container } = render(<Parent />);
@@ -97,9 +95,9 @@ for (const [style, ui] of styles) {
     });
 
     test("rows replaced from outside end the undo history", () => {
-      let replace: (next: standard.DataRow[]) => void = () => {};
+      let replace: (next: clean.DataRow[]) => void = () => {};
       function Parent() {
-        const [state, setState] = useState<standard.DataRow[]>(rows);
+        const [state, setState] = useState<clean.DataRow[]>(rows);
         replace = setState;
         return <ui.DataTable title="Accounts" columns={columns} rows={state} onRowsChange={setState} />;
       }
@@ -183,7 +181,7 @@ for (const [style, ui] of styles) {
     test("selecting a cell re-renders only the rows it touches", () => {
       // Row 10 counts how often its seats are read – i.e. how often it renders
       let reads = 0;
-      const watched = { id: "w", name: "Watched" } as standard.DataRow;
+      const watched = { id: "w", name: "Watched" } as clean.DataRow;
       Object.defineProperty(watched, "seats", { enumerable: true, get: () => (reads++, 7) });
       const list = many.slice(0, 50).map((r, i) => (i === 10 ? watched : r));
       const { container } = render(<ui.DataTable title="Accounts" columns={columns} rows={list} />);

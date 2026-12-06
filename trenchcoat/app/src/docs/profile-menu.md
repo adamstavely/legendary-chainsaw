@@ -37,11 +37,10 @@ it fires `tc-item-select` with `checked` as it should become; the card doesn't f
 5. **Setup** `.ui-pm__setup` – profile setup progress, with `setup`
 6. **Next step** `.ui-pm__next` – a shortcut to the next open setup step
 
-## Looks
+## Appearance
 
-Standard sets the white menu card on a gray tray, like the chat composer, and puts the setup progress in the tray
-below the card. Clean has no tray: one white menu card with a hairline shadow, smaller rows and thinner icons, and
-the setup progress as its last row under a hairline.
+One white menu card with a hairline shadow, smaller rows and thinner icons, and the setup progress as its last row
+under a hairline.
 
 ## Keyboard
 
@@ -72,7 +71,7 @@ adds something the name doesn't.
 ## Do
 
 - Put sign-out last, so it's easy to find and hard to hit by accident.
-- Pass your own `items` with the icons the module exports (`SettingsIcon`, `LogoutIcon` …) so they match the look.
+- Pass your own `items` with the icons the module exports (`SettingsIcon`, `LogoutIcon` …) so they match.
 - Hide `setup` once every step is done – the bar stays at 100 % otherwise.
 
 ## Don't

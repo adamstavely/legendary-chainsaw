@@ -1,6 +1,6 @@
 /*
  * <tc-account-list> in real browsers: rows, masked identifiers and revealing them, statuses, amounts and the stats
- * strip, View, the roving keyboard, controlled use, the React wrapper and axe in both looks and both themes.
+ * strip, View, the roving keyboard, controlled use, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -28,29 +28,27 @@ const STATS: AccountStat[] = [
 
 const rowOf = (el: Element, id: string) => el.querySelector<HTMLElement>(`[data-id="${id}"]`)!;
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
-const make = (look: "standard" | "clean" = "standard") => fixture<TcAccountList>(html`<tc-account-list look=${look} description="Review." .accounts=${ACCOUNTS} .stats=${STATS}></tc-account-list>`);
+const make = (look: "clean" = "clean") => fixture<TcAccountList>(html`<tc-account-list look=${look} description="Review." .accounts=${ACCOUNTS} .stats=${STATS}></tc-account-list>`);
 
 describe("tc-account-list", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: a row per account with institution, place, type, identifier, amount, status and View`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("acl");
-      expect(el.dataset.look).toBe(look);
-      const list = el.querySelector(".ui-acl__list")!;
-      expect(document.getElementById(list.getAttribute("aria-labelledby")!)!.textContent).toBe("Linked accounts");
-      expect(list.querySelectorAll(".ui-acl__row")).toHaveLength(4);
-      const op = rowOf(el, "op");
-      expect(op.querySelector(".ui-acl__title")!.textContent).toBe("Banque Rhône · Lyon, France");
-      expect(op.querySelector(".ui-acl__type")!.textContent).toBe("Business operating");
-      expect(op.querySelector(".ui-acl__amount-value")!.textContent).toBe(new Intl.NumberFormat(undefined, { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(298000));
-      expect(op.querySelector(".ui-acl__amount-label")!.textContent).toBe("Flagged · 90 days");
-      expect(op.querySelector(".ui-acl__note")!.textContent).toBe("New payee");
-      expect(el.querySelector(".ui-acl__count")!.textContent!.replace(/\s+/g, " ").trim()).toBe("4 accounts");
-      // One tab stop: the first row's View
-      expect(list.querySelectorAll('button[tabindex="0"]')).toHaveLength(1);
-      expect(op.querySelector(".ui-acl__view")!.getAttribute("tabindex")).toBe("0");
-    });
-  }
+  test(`a row per account with institution, place, type, identifier, amount, status and View`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("acl");
+    expect(el.dataset.look).toBe("clean");
+    const list = el.querySelector(".ui-acl__list")!;
+    expect(document.getElementById(list.getAttribute("aria-labelledby")!)!.textContent).toBe("Linked accounts");
+    expect(list.querySelectorAll(".ui-acl__row")).toHaveLength(4);
+    const op = rowOf(el, "op");
+    expect(op.querySelector(".ui-acl__title")!.textContent).toBe("Banque Rhône · Lyon, France");
+    expect(op.querySelector(".ui-acl__type")!.textContent).toBe("Business operating");
+    expect(op.querySelector(".ui-acl__amount-value")!.textContent).toBe(new Intl.NumberFormat(undefined, { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(298000));
+    expect(op.querySelector(".ui-acl__amount-label")!.textContent).toBe("Flagged · 90 days");
+    expect(op.querySelector(".ui-acl__note")!.textContent).toBe("New payee");
+    expect(el.querySelector(".ui-acl__count")!.textContent!.replace(/\s+/g, " ").trim()).toBe("4 accounts");
+    // One tab stop: the first row's View
+    expect(list.querySelectorAll('button[tabindex="0"]')).toHaveLength(1);
+    expect(op.querySelector(".ui-acl__view")!.getAttribute("tabindex")).toBe("0");
+  });
 
   test("the stats strip: each value with its label and detail, as a description list", async () => {
     const el = await make();

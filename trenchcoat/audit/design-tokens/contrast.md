@@ -7,303 +7,303 @@ any required pair drops below its minimum.
 
 ### Text on surfaces (4.5)
 
-| Pair | Std/light | Std/dark | Clean/light | Clean/dark |
-|---|---:|---:|---:|---:|
-| text-strong on base | 17.93 | 17.30 | 21.00 | 18.40 |
-| text-strong on raised | 17.93 | 16.10 | 21.00 | 17.01 |
-| text-strong on overlay | 17.93 | 14.38 | 21.00 | 15.30 |
-| text-strong on sunken | 15.73 | 17.30 | 19.60 | 18.07 |
-| text-strong on tray | 15.73 | 16.10 | 19.60 | 18.07 |
-| text-strong on on-tray | 17.93 | 14.38 | 21.00 | 17.01 |
-| text-strong on control | 17.93 | 14.38 | 21.00 | 15.30 |
-| text-primary on base | 17.93 | 16.11 | 16.56 | 14.95 |
-| text-primary on raised | 17.93 | 15.00 | 16.56 | 13.93 |
-| text-primary on overlay | 17.93 | 13.39 | 16.56 | 12.63 |
-| text-primary on sunken | 15.73 | 16.11 | 15.62 | 14.71 |
-| text-primary on tray | 15.73 | 15.00 | 15.62 | 14.71 |
-| text-primary on on-tray | 17.93 | 13.39 | 16.56 | 13.93 |
-| text-primary on control | 17.93 | 13.39 | 16.56 | 12.63 |
-| text-secondary on base | 10.37 | 11.31 | 7.86 | 8.40 |
-| text-secondary on raised | 10.37 | 10.52 | 7.86 | 8.01 |
-| text-secondary on overlay | 10.37 | 9.40 | 7.86 | 7.46 |
-| text-secondary on sunken | 9.10 | 11.31 | 7.64 | 8.32 |
-| text-secondary on tray | 9.10 | 10.52 | 7.64 | 8.32 |
-| text-secondary on on-tray | 10.37 | 9.40 | 7.86 | 8.01 |
-| text-secondary on control | 10.37 | 9.40 | 7.86 | 7.46 |
-| text-muted on base | 5.92 | 6.75 | 4.94 | 5.64 |
-| text-muted on raised | 5.92 | 6.28 | 4.94 | 5.48 |
-| text-muted on overlay | 5.92 | 5.61 | 4.94 | 5.20 |
-| text-muted on sunken | 5.19 | 6.75 | 4.85 | 5.60 |
-| text-muted on tray | 5.19 | 6.28 | 4.85 | 5.60 |
-| text-muted on on-tray | 5.92 | 5.61 | 4.94 | 5.48 |
-| text-muted on control | 5.92 | 5.61 | 4.94 | 5.20 |
-| text-placeholder on base | 5.92 | 5.80 | 4.94 | 5.30 |
-| text-placeholder on raised | 5.92 | 5.39 | 4.94 | 5.16 |
-| text-placeholder on overlay | 5.92 | 4.82 | 4.94 | 4.92 |
-| text-placeholder on sunken | 5.19 | 5.80 | 4.85 | 5.27 |
-| text-placeholder on tray | 5.19 | 5.39 | 4.85 | 5.27 |
-| text-placeholder on on-tray | 5.92 | 4.82 | 4.94 | 5.16 |
-| text-placeholder on control | 5.92 | 4.82 | 4.94 | 4.92 |
-| accent-text on base | 6.22 | 9.03 | 6.37 | 8.75 |
-| accent-text on raised | 6.22 | 8.40 | 6.37 | 8.09 |
-| accent-text on overlay | 6.22 | 7.50 | 6.37 | 7.28 |
-| accent-text on sunken | 5.46 | 9.03 | 5.95 | 8.60 |
-| accent-text on tray | 5.46 | 8.40 | 5.95 | 8.60 |
-| accent-text on on-tray | 6.22 | 7.50 | 6.37 | 8.09 |
-| accent-text on control | 6.22 | 7.50 | 6.37 | 7.28 |
+| Pair | Light | Dark |
+|---|---:|---:|
+| text-strong on base | 21.00 | 18.40 |
+| text-strong on raised | 21.00 | 17.01 |
+| text-strong on overlay | 21.00 | 15.30 |
+| text-strong on sunken | 19.60 | 18.07 |
+| text-strong on tray | 19.60 | 18.07 |
+| text-strong on on-tray | 21.00 | 17.01 |
+| text-strong on control | 21.00 | 15.30 |
+| text-primary on base | 16.56 | 14.95 |
+| text-primary on raised | 16.56 | 13.93 |
+| text-primary on overlay | 16.56 | 12.63 |
+| text-primary on sunken | 15.62 | 14.71 |
+| text-primary on tray | 15.62 | 14.71 |
+| text-primary on on-tray | 16.56 | 13.93 |
+| text-primary on control | 16.56 | 12.63 |
+| text-secondary on base | 7.86 | 8.40 |
+| text-secondary on raised | 7.86 | 8.01 |
+| text-secondary on overlay | 7.86 | 7.46 |
+| text-secondary on sunken | 7.64 | 8.32 |
+| text-secondary on tray | 7.64 | 8.32 |
+| text-secondary on on-tray | 7.86 | 8.01 |
+| text-secondary on control | 7.86 | 7.46 |
+| text-muted on base | 4.94 | 5.64 |
+| text-muted on raised | 4.94 | 5.48 |
+| text-muted on overlay | 4.94 | 5.20 |
+| text-muted on sunken | 4.85 | 5.60 |
+| text-muted on tray | 4.85 | 5.60 |
+| text-muted on on-tray | 4.94 | 5.48 |
+| text-muted on control | 4.94 | 5.20 |
+| text-placeholder on base | 4.94 | 5.30 |
+| text-placeholder on raised | 4.94 | 5.16 |
+| text-placeholder on overlay | 4.94 | 4.92 |
+| text-placeholder on sunken | 4.85 | 5.27 |
+| text-placeholder on tray | 4.85 | 5.27 |
+| text-placeholder on on-tray | 4.94 | 5.16 |
+| text-placeholder on control | 4.94 | 4.92 |
+| accent-text on base | 6.37 | 8.75 |
+| accent-text on raised | 6.37 | 8.09 |
+| accent-text on overlay | 6.37 | 7.28 |
+| accent-text on sunken | 5.95 | 8.60 |
+| accent-text on tray | 5.95 | 8.60 |
+| accent-text on on-tray | 6.37 | 8.09 |
+| accent-text on control | 6.37 | 7.28 |
 
 ### Text on fills over raised (4.5)
 
-| Pair | Std/light | Std/dark | Clean/light | Clean/dark |
-|---|---:|---:|---:|---:|
-| text-primary on raised + fill-hover | 16.42 | 13.15 | 15.66 | 12.62 |
-| text-primary on raised + fill-default | 16.05 | 12.39 | 14.79 | 11.25 |
-| text-primary on raised + fill-selected | 16.16 | 12.13 | 15.37 | 11.64 |
-| text-muted on raised + fill-hover | 5.42 | 5.51 | 4.86 | 5.20 |
-| text-muted on raised + fill-default | 5.30 | 5.19 | 4.77 | 4.85 |
-| text-muted on raised + fill-selected | 5.33 | 5.08 | 4.83 | 4.95 |
-| text-muted on sunken + fill-default (sunken search) | 4.65 | 5.70 | 4.68 | 5.07 |
-| text-placeholder on sunken + fill-default (sunken search) | 4.65 | 4.90 | 4.68 | 4.80 |
+| Pair | Light | Dark |
+|---|---:|---:|
+| text-primary on raised + fill-hover | 15.66 | 12.62 |
+| text-primary on raised + fill-default | 14.79 | 11.25 |
+| text-primary on raised + fill-selected | 15.37 | 11.64 |
+| text-muted on raised + fill-hover | 4.86 | 5.20 |
+| text-muted on raised + fill-default | 4.77 | 4.85 |
+| text-muted on raised + fill-selected | 4.83 | 4.95 |
+| text-muted on sunken + fill-default (sunken search) | 4.68 | 5.07 |
+| text-placeholder on sunken + fill-default (sunken search) | 4.68 | 4.80 |
 
 ### Chip text on its tint (4.5)
 
-| Pair | Std/light | Std/dark | Clean/light | Clean/dark |
-|---|---:|---:|---:|---:|
-| status-success-fg on raised + status-success-bg | 4.83 | 7.63 | 4.82 | 7.08 |
-| status-success-fg on overlay + status-success-bg | 4.83 | 7.63 | 4.82 | 6.31 |
-| status-success-fg on sunken + status-success-bg | 4.83 | 7.63 | 4.52 | 7.60 |
-| status-success-fg on tray + status-success-bg | 4.83 | 7.63 | 4.52 | 7.60 |
-| status-warning-fg on raised + status-warning-bg | 5.09 | 7.24 | 4.94 | 6.88 |
-| status-warning-fg on overlay + status-warning-bg | 5.09 | 7.24 | 4.94 | 6.17 |
-| status-warning-fg on sunken + status-warning-bg | 5.09 | 7.24 | 4.65 | 7.36 |
-| status-warning-fg on tray + status-warning-bg | 5.09 | 7.24 | 4.65 | 7.36 |
-| status-danger-fg on raised + status-danger-bg | 4.85 | 7.56 | 4.82 | 6.81 |
-| status-danger-fg on overlay + status-danger-bg | 4.85 | 7.56 | 4.82 | 6.16 |
-| status-danger-fg on sunken + status-danger-bg | 4.85 | 7.56 | 4.52 | 7.25 |
-| status-danger-fg on tray + status-danger-bg | 4.85 | 7.56 | 4.52 | 7.25 |
-| status-info-fg on raised + status-info-bg | 5.49 | 7.40 | 5.67 | 6.27 |
-| status-info-fg on overlay + status-info-bg | 5.49 | 7.40 | 5.67 | 5.69 |
-| status-info-fg on sunken + status-info-bg | 5.49 | 7.40 | 5.32 | 6.68 |
-| status-info-fg on tray + status-info-bg | 5.49 | 7.40 | 5.32 | 6.68 |
-| tone-violet-fg on raised + tone-violet-bg | 5.70 | 6.52 | 6.31 | 6.52 |
-| tone-violet-fg on overlay + tone-violet-bg | 5.70 | 5.79 | 6.31 | 5.85 |
-| tone-violet-fg on sunken + tone-violet-bg | 5.03 | 7.11 | 5.91 | 6.98 |
-| tone-violet-fg on tray + tone-violet-bg | 5.03 | 6.52 | 5.91 | 6.98 |
-| tone-pink-fg on raised + tone-pink-bg | 5.34 | 7.54 | 5.47 | 7.55 |
-| tone-pink-fg on overlay + tone-pink-bg | 5.34 | 6.68 | 5.47 | 6.76 |
-| tone-pink-fg on sunken + tone-pink-bg | 4.72 | 8.25 | 5.13 | 8.10 |
-| tone-pink-fg on tray + tone-pink-bg | 4.72 | 7.54 | 5.13 | 8.10 |
-| tone-amber-fg on raised + tone-amber-bg | 5.13 | 6.71 | 5.13 | 6.61 |
-| tone-amber-fg on overlay + tone-amber-bg | 5.13 | 5.92 | 5.13 | 5.89 |
-| tone-amber-fg on sunken + tone-amber-bg | 4.55 | 7.36 | 4.82 | 7.10 |
-| tone-amber-fg on tray + tone-amber-bg | 4.55 | 6.71 | 4.82 | 7.10 |
-| tone-rose-fg on raised + tone-rose-bg | 5.69 | 7.27 | 5.63 | 7.28 |
-| tone-rose-fg on overlay + tone-rose-bg | 5.69 | 6.44 | 5.63 | 6.51 |
-| tone-rose-fg on sunken + tone-rose-bg | 5.69 | 7.95 | 5.27 | 7.80 |
-| tone-rose-fg on tray + tone-rose-bg | 5.69 | 7.27 | 5.27 | 7.80 |
-| tone-teal-fg on raised + tone-teal-bg | 5.38 | 7.13 | 5.38 | 6.87 |
-| tone-teal-fg on overlay + tone-teal-bg | 5.38 | 6.28 | 5.38 | 6.12 |
-| tone-teal-fg on sunken + tone-teal-bg | 5.38 | 7.83 | 5.38 | 7.39 |
-| tone-teal-fg on tray + tone-teal-bg | 5.38 | 7.13 | 5.38 | 7.39 |
+| Pair | Light | Dark |
+|---|---:|---:|
+| status-success-fg on raised + status-success-bg | 4.82 | 7.08 |
+| status-success-fg on overlay + status-success-bg | 4.82 | 6.31 |
+| status-success-fg on sunken + status-success-bg | 4.52 | 7.60 |
+| status-success-fg on tray + status-success-bg | 4.52 | 7.60 |
+| status-warning-fg on raised + status-warning-bg | 4.94 | 6.88 |
+| status-warning-fg on overlay + status-warning-bg | 4.94 | 6.17 |
+| status-warning-fg on sunken + status-warning-bg | 4.65 | 7.36 |
+| status-warning-fg on tray + status-warning-bg | 4.65 | 7.36 |
+| status-danger-fg on raised + status-danger-bg | 4.82 | 6.81 |
+| status-danger-fg on overlay + status-danger-bg | 4.82 | 6.16 |
+| status-danger-fg on sunken + status-danger-bg | 4.52 | 7.25 |
+| status-danger-fg on tray + status-danger-bg | 4.52 | 7.25 |
+| status-info-fg on raised + status-info-bg | 5.67 | 6.27 |
+| status-info-fg on overlay + status-info-bg | 5.67 | 5.69 |
+| status-info-fg on sunken + status-info-bg | 5.32 | 6.68 |
+| status-info-fg on tray + status-info-bg | 5.32 | 6.68 |
+| tone-violet-fg on raised + tone-violet-bg | 6.31 | 6.52 |
+| tone-violet-fg on overlay + tone-violet-bg | 6.31 | 5.85 |
+| tone-violet-fg on sunken + tone-violet-bg | 5.91 | 6.98 |
+| tone-violet-fg on tray + tone-violet-bg | 5.91 | 6.98 |
+| tone-pink-fg on raised + tone-pink-bg | 5.47 | 7.55 |
+| tone-pink-fg on overlay + tone-pink-bg | 5.47 | 6.76 |
+| tone-pink-fg on sunken + tone-pink-bg | 5.13 | 8.10 |
+| tone-pink-fg on tray + tone-pink-bg | 5.13 | 8.10 |
+| tone-amber-fg on raised + tone-amber-bg | 5.13 | 6.61 |
+| tone-amber-fg on overlay + tone-amber-bg | 5.13 | 5.89 |
+| tone-amber-fg on sunken + tone-amber-bg | 4.82 | 7.10 |
+| tone-amber-fg on tray + tone-amber-bg | 4.82 | 7.10 |
+| tone-rose-fg on raised + tone-rose-bg | 5.63 | 7.28 |
+| tone-rose-fg on overlay + tone-rose-bg | 5.63 | 6.51 |
+| tone-rose-fg on sunken + tone-rose-bg | 5.27 | 7.80 |
+| tone-rose-fg on tray + tone-rose-bg | 5.27 | 7.80 |
+| tone-teal-fg on raised + tone-teal-bg | 5.38 | 6.87 |
+| tone-teal-fg on overlay + tone-teal-bg | 5.38 | 6.12 |
+| tone-teal-fg on sunken + tone-teal-bg | 5.38 | 7.39 |
+| tone-teal-fg on tray + tone-teal-bg | 5.38 | 7.39 |
 
 ### Status/tone text on surfaces (4.5)
 
-| Pair | Std/light | Std/dark | Clean/light | Clean/dark |
-|---|---:|---:|---:|---:|
-| status-success-fg on raised | 5.41 | 9.36 | 5.41 | 9.07 |
-| status-success-fg on sunken | 4.74 | 10.06 | 5.05 | 9.63 |
-| status-warning-fg on raised | 5.58 | 8.71 | 5.58 | 8.44 |
-| status-warning-fg on sunken | 4.90 | 9.36 | 5.21 | 8.97 |
-| status-danger-fg on raised | 5.55 | 8.34 | 5.55 | 8.08 |
-| status-danger-fg on sunken | 4.87 | 8.96 | 5.18 | 8.58 |
-| status-info-fg on raised | 6.22 | 8.40 | 6.37 | 8.09 |
-| status-info-fg on sunken | 5.46 | 9.03 | 5.95 | 8.60 |
-| tone-violet-fg on raised | 6.62 | 7.98 | 7.03 | 7.93 |
-| tone-violet-fg on sunken | 5.81 | 8.58 | 6.56 | 8.42 |
-| tone-pink-fg on raised | 6.04 | 9.68 | 6.04 | 9.38 |
-| tone-pink-fg on sunken | 5.30 | 10.40 | 5.64 | 9.96 |
-| tone-amber-fg on raised | 5.58 | 8.71 | 5.58 | 8.44 |
-| tone-amber-fg on sunken | 4.90 | 9.36 | 5.21 | 8.97 |
-| tone-rose-fg on raised | 6.29 | 9.28 | 6.29 | 9.00 |
-| tone-rose-fg on sunken | 5.52 | 9.97 | 5.87 | 9.56 |
-| tone-teal-fg on raised | 6.03 | 9.41 | 6.03 | 9.12 |
-| tone-teal-fg on sunken | 5.29 | 10.11 | 5.63 | 9.69 |
+| Pair | Light | Dark |
+|---|---:|---:|
+| status-success-fg on raised | 5.41 | 9.07 |
+| status-success-fg on sunken | 5.05 | 9.63 |
+| status-warning-fg on raised | 5.58 | 8.44 |
+| status-warning-fg on sunken | 5.21 | 8.97 |
+| status-danger-fg on raised | 5.55 | 8.08 |
+| status-danger-fg on sunken | 5.18 | 8.58 |
+| status-info-fg on raised | 6.37 | 8.09 |
+| status-info-fg on sunken | 5.95 | 8.60 |
+| tone-violet-fg on raised | 7.03 | 7.93 |
+| tone-violet-fg on sunken | 6.56 | 8.42 |
+| tone-pink-fg on raised | 6.04 | 9.38 |
+| tone-pink-fg on sunken | 5.64 | 9.96 |
+| tone-amber-fg on raised | 5.58 | 8.44 |
+| tone-amber-fg on sunken | 5.21 | 8.97 |
+| tone-rose-fg on raised | 6.29 | 9.00 |
+| tone-rose-fg on sunken | 5.87 | 9.56 |
+| tone-teal-fg on raised | 6.03 | 9.12 |
+| tone-teal-fg on sunken | 5.63 | 9.69 |
 
 ### Text on highlights (4.5)
 
-| Pair | Std/light | Std/dark | Clean/light | Clean/dark |
-|---|---:|---:|---:|---:|
-| highlight-yellow-fg on base + highlight-yellow-bg | 9.57 | 8.52 | 9.74 | 8.23 |
-| text-primary on base + highlight-yellow-bg | 15.38 | 9.06 | 14.76 | 8.66 |
-| highlight-yellow-fg on raised + highlight-yellow-bg | 9.57 | 7.76 | 9.74 | 7.49 |
-| text-primary on raised + highlight-yellow-bg | 15.38 | 8.26 | 14.76 | 7.93 |
-| highlight-yellow-fg on overlay + highlight-yellow-bg | 9.57 | 6.89 | 9.74 | 6.73 |
-| text-primary on overlay + highlight-yellow-bg | 15.38 | 7.33 | 14.76 | 7.17 |
-| highlight-yellow-fg on sunken + highlight-yellow-bg | 8.75 | 8.52 | 9.26 | 8.04 |
-| text-primary on sunken + highlight-yellow-bg | 14.05 | 9.06 | 14.14 | 8.47 |
-| highlight-yellow-fg on tray + highlight-yellow-bg | 8.75 | 7.76 | 9.26 | 8.04 |
-| text-primary on tray + highlight-yellow-bg | 14.05 | 8.26 | 14.14 | 8.47 |
-| highlight-yellow-fg on on-tray + highlight-yellow-bg | 9.57 | 6.89 | 9.74 | 7.49 |
-| text-primary on on-tray + highlight-yellow-bg | 15.38 | 7.33 | 14.76 | 7.93 |
-| highlight-green-fg on base + highlight-green-bg | 9.08 | 10.27 | 9.39 | 9.92 |
-| text-primary on base + highlight-green-bg | 14.74 | 10.63 | 14.42 | 10.06 |
-| highlight-green-fg on raised + highlight-green-bg | 9.08 | 9.34 | 9.39 | 9.01 |
-| text-primary on raised + highlight-green-bg | 14.74 | 9.67 | 14.42 | 9.20 |
-| highlight-green-fg on overlay + highlight-green-bg | 9.08 | 8.27 | 9.39 | 8.07 |
-| text-primary on overlay + highlight-green-bg | 14.74 | 8.56 | 14.42 | 8.29 |
-| highlight-green-fg on sunken + highlight-green-bg | 8.17 | 10.27 | 8.85 | 9.68 |
-| text-primary on sunken + highlight-green-bg | 13.25 | 10.63 | 13.72 | 9.84 |
-| highlight-green-fg on tray + highlight-green-bg | 8.17 | 9.34 | 8.85 | 9.68 |
-| text-primary on tray + highlight-green-bg | 13.25 | 9.67 | 13.72 | 9.84 |
-| highlight-green-fg on on-tray + highlight-green-bg | 9.08 | 8.27 | 9.39 | 9.01 |
-| text-primary on on-tray + highlight-green-bg | 14.74 | 8.56 | 14.42 | 9.20 |
-| highlight-blue-fg on base + highlight-blue-bg | 9.97 | 9.94 | 10.39 | 9.62 |
-| text-primary on base + highlight-blue-bg | 14.27 | 10.63 | 14.13 | 10.09 |
-| highlight-blue-fg on raised + highlight-blue-bg | 9.97 | 9.10 | 10.39 | 8.80 |
-| text-primary on raised + highlight-blue-bg | 14.27 | 9.73 | 14.13 | 9.28 |
-| highlight-blue-fg on overlay + highlight-blue-bg | 9.97 | 8.12 | 10.39 | 7.94 |
-| text-primary on overlay + highlight-blue-bg | 14.27 | 8.68 | 14.13 | 8.43 |
-| highlight-blue-fg on sunken + highlight-blue-bg | 8.86 | 9.94 | 9.75 | 9.41 |
-| text-primary on sunken + highlight-blue-bg | 12.69 | 10.63 | 13.38 | 9.88 |
-| highlight-blue-fg on tray + highlight-blue-bg | 8.86 | 9.10 | 9.75 | 9.41 |
-| text-primary on tray + highlight-blue-bg | 12.69 | 9.73 | 13.38 | 9.88 |
-| highlight-blue-fg on on-tray + highlight-blue-bg | 9.97 | 8.12 | 10.39 | 8.80 |
-| text-primary on on-tray + highlight-blue-bg | 14.27 | 8.68 | 14.13 | 9.28 |
-| highlight-pink-fg on base + highlight-pink-bg | 9.21 | 9.50 | 9.57 | 9.20 |
-| text-primary on base + highlight-pink-bg | 14.34 | 10.94 | 14.15 | 10.35 |
-| highlight-pink-fg on raised + highlight-pink-bg | 9.21 | 8.70 | 9.57 | 8.41 |
-| text-primary on raised + highlight-pink-bg | 14.34 | 10.01 | 14.15 | 9.52 |
-| highlight-pink-fg on overlay + highlight-pink-bg | 9.21 | 7.75 | 9.57 | 7.58 |
-| text-primary on overlay + highlight-pink-bg | 14.34 | 8.93 | 14.15 | 8.64 |
-| highlight-pink-fg on sunken + highlight-pink-bg | 8.20 | 9.50 | 8.99 | 9.00 |
-| text-primary on sunken + highlight-pink-bg | 12.77 | 10.94 | 13.41 | 10.14 |
-| highlight-pink-fg on tray + highlight-pink-bg | 8.20 | 8.70 | 8.99 | 9.00 |
-| text-primary on tray + highlight-pink-bg | 12.77 | 10.01 | 13.41 | 10.14 |
-| highlight-pink-fg on on-tray + highlight-pink-bg | 9.21 | 7.75 | 9.57 | 8.41 |
-| text-primary on on-tray + highlight-pink-bg | 14.34 | 8.93 | 14.15 | 9.52 |
-| highlight-purple-fg on base + highlight-purple-bg | 9.98 | 9.15 | 10.38 | 8.85 |
-| text-primary on base + highlight-purple-bg | 14.13 | 10.45 | 13.98 | 9.93 |
-| highlight-purple-fg on raised + highlight-purple-bg | 9.98 | 8.37 | 10.38 | 8.09 |
-| text-primary on raised + highlight-purple-bg | 14.13 | 9.57 | 13.98 | 9.13 |
-| highlight-purple-fg on overlay + highlight-purple-bg | 9.98 | 7.46 | 10.38 | 7.30 |
-| text-primary on overlay + highlight-purple-bg | 14.13 | 8.53 | 13.98 | 8.28 |
-| highlight-purple-fg on sunken + highlight-purple-bg | 8.89 | 9.15 | 9.75 | 8.66 |
-| text-primary on sunken + highlight-purple-bg | 12.59 | 10.45 | 13.25 | 9.73 |
-| highlight-purple-fg on tray + highlight-purple-bg | 8.89 | 8.37 | 9.75 | 8.66 |
-| text-primary on tray + highlight-purple-bg | 12.59 | 9.57 | 13.25 | 9.73 |
-| highlight-purple-fg on on-tray + highlight-purple-bg | 9.98 | 7.46 | 10.38 | 8.09 |
-| text-primary on on-tray + highlight-purple-bg | 14.13 | 8.53 | 13.98 | 9.13 |
+| Pair | Light | Dark |
+|---|---:|---:|
+| highlight-yellow-fg on base + highlight-yellow-bg | 9.74 | 8.23 |
+| text-primary on base + highlight-yellow-bg | 14.76 | 8.66 |
+| highlight-yellow-fg on raised + highlight-yellow-bg | 9.74 | 7.49 |
+| text-primary on raised + highlight-yellow-bg | 14.76 | 7.93 |
+| highlight-yellow-fg on overlay + highlight-yellow-bg | 9.74 | 6.73 |
+| text-primary on overlay + highlight-yellow-bg | 14.76 | 7.17 |
+| highlight-yellow-fg on sunken + highlight-yellow-bg | 9.26 | 8.04 |
+| text-primary on sunken + highlight-yellow-bg | 14.14 | 8.47 |
+| highlight-yellow-fg on tray + highlight-yellow-bg | 9.26 | 8.04 |
+| text-primary on tray + highlight-yellow-bg | 14.14 | 8.47 |
+| highlight-yellow-fg on on-tray + highlight-yellow-bg | 9.74 | 7.49 |
+| text-primary on on-tray + highlight-yellow-bg | 14.76 | 7.93 |
+| highlight-green-fg on base + highlight-green-bg | 9.39 | 9.92 |
+| text-primary on base + highlight-green-bg | 14.42 | 10.06 |
+| highlight-green-fg on raised + highlight-green-bg | 9.39 | 9.01 |
+| text-primary on raised + highlight-green-bg | 14.42 | 9.20 |
+| highlight-green-fg on overlay + highlight-green-bg | 9.39 | 8.07 |
+| text-primary on overlay + highlight-green-bg | 14.42 | 8.29 |
+| highlight-green-fg on sunken + highlight-green-bg | 8.85 | 9.68 |
+| text-primary on sunken + highlight-green-bg | 13.72 | 9.84 |
+| highlight-green-fg on tray + highlight-green-bg | 8.85 | 9.68 |
+| text-primary on tray + highlight-green-bg | 13.72 | 9.84 |
+| highlight-green-fg on on-tray + highlight-green-bg | 9.39 | 9.01 |
+| text-primary on on-tray + highlight-green-bg | 14.42 | 9.20 |
+| highlight-blue-fg on base + highlight-blue-bg | 10.39 | 9.62 |
+| text-primary on base + highlight-blue-bg | 14.13 | 10.09 |
+| highlight-blue-fg on raised + highlight-blue-bg | 10.39 | 8.80 |
+| text-primary on raised + highlight-blue-bg | 14.13 | 9.28 |
+| highlight-blue-fg on overlay + highlight-blue-bg | 10.39 | 7.94 |
+| text-primary on overlay + highlight-blue-bg | 14.13 | 8.43 |
+| highlight-blue-fg on sunken + highlight-blue-bg | 9.75 | 9.41 |
+| text-primary on sunken + highlight-blue-bg | 13.38 | 9.88 |
+| highlight-blue-fg on tray + highlight-blue-bg | 9.75 | 9.41 |
+| text-primary on tray + highlight-blue-bg | 13.38 | 9.88 |
+| highlight-blue-fg on on-tray + highlight-blue-bg | 10.39 | 8.80 |
+| text-primary on on-tray + highlight-blue-bg | 14.13 | 9.28 |
+| highlight-pink-fg on base + highlight-pink-bg | 9.57 | 9.20 |
+| text-primary on base + highlight-pink-bg | 14.15 | 10.35 |
+| highlight-pink-fg on raised + highlight-pink-bg | 9.57 | 8.41 |
+| text-primary on raised + highlight-pink-bg | 14.15 | 9.52 |
+| highlight-pink-fg on overlay + highlight-pink-bg | 9.57 | 7.58 |
+| text-primary on overlay + highlight-pink-bg | 14.15 | 8.64 |
+| highlight-pink-fg on sunken + highlight-pink-bg | 8.99 | 9.00 |
+| text-primary on sunken + highlight-pink-bg | 13.41 | 10.14 |
+| highlight-pink-fg on tray + highlight-pink-bg | 8.99 | 9.00 |
+| text-primary on tray + highlight-pink-bg | 13.41 | 10.14 |
+| highlight-pink-fg on on-tray + highlight-pink-bg | 9.57 | 8.41 |
+| text-primary on on-tray + highlight-pink-bg | 14.15 | 9.52 |
+| highlight-purple-fg on base + highlight-purple-bg | 10.38 | 8.85 |
+| text-primary on base + highlight-purple-bg | 13.98 | 9.93 |
+| highlight-purple-fg on raised + highlight-purple-bg | 10.38 | 8.09 |
+| text-primary on raised + highlight-purple-bg | 13.98 | 9.13 |
+| highlight-purple-fg on overlay + highlight-purple-bg | 10.38 | 7.30 |
+| text-primary on overlay + highlight-purple-bg | 13.98 | 8.28 |
+| highlight-purple-fg on sunken + highlight-purple-bg | 9.75 | 8.66 |
+| text-primary on sunken + highlight-purple-bg | 13.25 | 9.73 |
+| highlight-purple-fg on tray + highlight-purple-bg | 9.75 | 8.66 |
+| text-primary on tray + highlight-purple-bg | 13.25 | 9.73 |
+| highlight-purple-fg on on-tray + highlight-purple-bg | 10.38 | 8.09 |
+| text-primary on on-tray + highlight-purple-bg | 13.98 | 9.13 |
 
 ### Labels on solid fills (4.5)
 
-| Pair | Std/light | Std/dark | Clean/light | Clean/dark |
-|---|---:|---:|---:|---:|
-| text-on-accent on accent | 4.62 | 4.62 | 5.57 | 4.72 |
-| text-on-accent on accent-hover | 6.22 | 6.22 | 6.37 | 6.37 |
-| primary button label on action-primary-bg | 17.93 | 16.11 | 16.14 | 15.33 |
-| primary button label on action-primary-bg-hover | 15.13 | 18.86 | 12.32 | 12.28 |
-| primary button label on action-primary-bg-active | 19.80 | 11.31 | 18.64 | 10.14 |
-| tooltip text on tooltip-bg | 17.93 | 16.11 | 16.14 | 15.33 |
+| Pair | Light | Dark |
+|---|---:|---:|
+| text-on-accent on accent | 5.57 | 4.72 |
+| text-on-accent on accent-hover | 6.37 | 6.37 |
+| primary button label on action-primary-bg | 16.14 | 15.33 |
+| primary button label on action-primary-bg-hover | 12.32 | 12.28 |
+| primary button label on action-primary-bg-active | 18.64 | 10.14 |
+| tooltip text on tooltip-bg | 16.14 | 15.33 |
 
 ### Non-text: boundaries, indicators, icons (3.0)
 
-| Pair | Std/light | Std/dark | Clean/light | Clean/dark |
-|---|---:|---:|---:|---:|
-| border-control on base | 3.69 | 4.55 | 3.71 | 3.83 |
-| border-selected on base | 4.62 | 6.62 | 5.57 | 6.58 |
-| focus-ring on base | 4.62 | 6.62 | 5.57 | 6.58 |
-| icon-muted on base | 3.69 | 4.55 | 3.35 | 4.67 |
-| accent on base | 4.62 | 4.08 | 5.57 | 3.90 |
-| switch-off on base | 3.69 | 4.55 | 3.71 | 3.83 |
-| border-control on raised | 3.69 | 4.23 | 3.71 | 3.79 |
-| border-selected on raised | 4.62 | 6.16 | 5.57 | 6.09 |
-| focus-ring on raised | 4.62 | 6.16 | 5.57 | 6.09 |
-| icon-muted on raised | 3.69 | 4.23 | 3.35 | 4.58 |
-| accent on raised | 4.62 | 3.80 | 5.57 | 3.60 |
-| switch-off on raised | 3.69 | 4.23 | 3.71 | 3.79 |
-| border-control on overlay | 3.69 | 3.78 | 3.71 | 3.68 |
-| border-selected on overlay | 4.62 | 5.50 | 5.57 | 5.47 |
-| focus-ring on overlay | 4.62 | 5.50 | 5.57 | 5.47 |
-| icon-muted on overlay | 3.69 | 3.78 | 3.35 | 4.39 |
-| accent on overlay | 4.62 | 3.39 | 5.57 | 3.24 |
-| switch-off on overlay | 3.69 | 3.78 | 3.71 | 3.68 |
-| border-control on sunken | 3.24 | 4.55 | 3.66 | 3.83 |
-| border-selected on sunken | 4.05 | 6.62 | 5.20 | 6.46 |
-| focus-ring on sunken | 4.05 | 6.62 | 5.20 | 6.46 |
-| icon-muted on sunken | 3.24 | 4.55 | 3.32 | 4.66 |
-| accent on sunken | 4.05 | 4.08 | 5.20 | 3.83 |
-| switch-off on sunken | 3.24 | 4.55 | 3.66 | 3.83 |
-| border-control on tray | 3.24 | 4.23 | 3.66 | 3.83 |
-| border-selected on tray | 4.05 | 6.16 | 5.20 | 6.46 |
-| focus-ring on tray | 4.05 | 6.16 | 5.20 | 6.46 |
-| icon-muted on tray | 3.24 | 4.23 | 3.32 | 4.66 |
-| accent on tray | 4.05 | 3.80 | 5.20 | 3.83 |
-| switch-off on tray | 3.24 | 4.23 | 3.66 | 3.83 |
-| border-control on on-tray | 3.69 | 3.78 | 3.71 | 3.79 |
-| border-selected on on-tray | 4.62 | 5.50 | 5.57 | 6.09 |
-| focus-ring on on-tray | 4.62 | 5.50 | 5.57 | 6.09 |
-| icon-muted on on-tray | 3.69 | 3.78 | 3.35 | 4.58 |
-| accent on on-tray | 4.62 | 3.39 | 5.57 | 3.60 |
-| switch-off on on-tray | 3.69 | 3.78 | 3.71 | 3.79 |
-| border-control on control | 3.69 | 3.78 | 3.71 | 3.68 |
-| border-selected on control | 4.62 | 5.50 | 5.57 | 5.47 |
-| focus-ring on control | 4.62 | 5.50 | 5.57 | 5.47 |
-| icon-muted on control | 3.69 | 3.78 | 3.35 | 4.39 |
-| accent on control | 4.62 | 3.39 | 5.57 | 3.24 |
-| switch-off on control | 3.69 | 3.78 | 3.71 | 3.68 |
-| focus-ring on raised + fill-selected | 4.17 | 4.98 | 5.10 | 5.02 |
-| border-selected on raised + fill-selected | 4.17 | 4.98 | 5.10 | 5.02 |
-| switch knob on off track (info) | 3.69 | 4.15 | 3.71 | 4.49 |
+| Pair | Light | Dark |
+|---|---:|---:|
+| border-control on base | 3.71 | 3.83 |
+| border-selected on base | 5.57 | 6.58 |
+| focus-ring on base | 5.57 | 6.58 |
+| icon-muted on base | 3.35 | 4.67 |
+| accent on base | 5.57 | 3.90 |
+| switch-off on base | 3.71 | 3.83 |
+| border-control on raised | 3.71 | 3.79 |
+| border-selected on raised | 5.57 | 6.09 |
+| focus-ring on raised | 5.57 | 6.09 |
+| icon-muted on raised | 3.35 | 4.58 |
+| accent on raised | 5.57 | 3.60 |
+| switch-off on raised | 3.71 | 3.79 |
+| border-control on overlay | 3.71 | 3.68 |
+| border-selected on overlay | 5.57 | 5.47 |
+| focus-ring on overlay | 5.57 | 5.47 |
+| icon-muted on overlay | 3.35 | 4.39 |
+| accent on overlay | 5.57 | 3.24 |
+| switch-off on overlay | 3.71 | 3.68 |
+| border-control on sunken | 3.66 | 3.83 |
+| border-selected on sunken | 5.20 | 6.46 |
+| focus-ring on sunken | 5.20 | 6.46 |
+| icon-muted on sunken | 3.32 | 4.66 |
+| accent on sunken | 5.20 | 3.83 |
+| switch-off on sunken | 3.66 | 3.83 |
+| border-control on tray | 3.66 | 3.83 |
+| border-selected on tray | 5.20 | 6.46 |
+| focus-ring on tray | 5.20 | 6.46 |
+| icon-muted on tray | 3.32 | 4.66 |
+| accent on tray | 5.20 | 3.83 |
+| switch-off on tray | 3.66 | 3.83 |
+| border-control on on-tray | 3.71 | 3.79 |
+| border-selected on on-tray | 5.57 | 6.09 |
+| focus-ring on on-tray | 5.57 | 6.09 |
+| icon-muted on on-tray | 3.35 | 4.58 |
+| accent on on-tray | 5.57 | 3.60 |
+| switch-off on on-tray | 3.71 | 3.79 |
+| border-control on control | 3.71 | 3.68 |
+| border-selected on control | 5.57 | 5.47 |
+| focus-ring on control | 5.57 | 5.47 |
+| icon-muted on control | 3.35 | 4.39 |
+| accent on control | 5.57 | 3.24 |
+| switch-off on control | 3.71 | 3.68 |
+| focus-ring on raised + fill-selected | 5.10 | 5.02 |
+| border-selected on raised + fill-selected | 5.10 | 5.02 |
+| switch knob on off track (info) | 3.71 | 4.49 |
 
 ### Status solids on surfaces (3.0)
 
-| Pair | Std/light | Std/dark | Clean/light | Clean/dark |
-|---|---:|---:|---:|---:|
-| status-success-solid on base | 4.38 | 8.27 | 4.38 | 8.06 |
-| status-warning-solid on base | 3.71 | 9.24 | 3.71 | 9.02 |
-| status-danger-solid on base | 3.91 | 6.50 | 3.91 | 6.34 |
-| status-info-solid on base | 4.62 | 6.62 | 5.57 | 6.58 |
-| status-success-solid on raised | 4.38 | 7.69 | 4.38 | 7.46 |
-| status-warning-solid on raised | 3.71 | 8.60 | 3.71 | 8.34 |
-| status-danger-solid on raised | 3.91 | 6.05 | 3.91 | 5.87 |
-| status-info-solid on raised | 4.62 | 6.16 | 5.57 | 6.09 |
-| status-success-solid on overlay | 4.38 | 6.87 | 4.38 | 6.70 |
-| status-warning-solid on overlay | 3.71 | 7.68 | 3.71 | 7.50 |
-| status-danger-solid on overlay | 3.91 | 5.40 | 3.91 | 5.28 |
-| status-info-solid on overlay | 4.62 | 5.50 | 5.57 | 5.47 |
-| status-success-solid on sunken | 3.84 | 8.27 | 4.09 | 7.92 |
-| status-warning-solid on sunken | 3.26 | 9.24 | 3.46 | 8.85 |
-| status-danger-solid on sunken | 3.43 | 6.50 | 3.65 | 6.23 |
-| status-info-solid on sunken | 4.05 | 6.62 | 5.20 | 6.46 |
-| status-success-solid on tray | 3.84 | 7.69 | 4.09 | 7.92 |
-| status-warning-solid on tray | 3.26 | 8.60 | 3.46 | 8.85 |
-| status-danger-solid on tray | 3.43 | 6.05 | 3.65 | 6.23 |
-| status-info-solid on tray | 4.05 | 6.16 | 5.20 | 6.46 |
-| status-success-solid on on-tray | 4.38 | 6.87 | 4.38 | 7.46 |
-| status-warning-solid on on-tray | 3.71 | 7.68 | 3.71 | 8.34 |
-| status-danger-solid on on-tray | 3.91 | 5.40 | 3.91 | 5.87 |
-| status-info-solid on on-tray | 4.62 | 5.50 | 5.57 | 6.09 |
-| status-success-solid on control | 4.38 | 6.87 | 4.38 | 6.70 |
-| status-warning-solid on control | 3.71 | 7.68 | 3.71 | 7.50 |
-| status-danger-solid on control | 3.91 | 5.40 | 3.91 | 5.28 |
-| status-info-solid on control | 4.62 | 5.50 | 5.57 | 5.47 |
+| Pair | Light | Dark |
+|---|---:|---:|
+| status-success-solid on base | 4.38 | 8.06 |
+| status-warning-solid on base | 3.71 | 9.02 |
+| status-danger-solid on base | 3.91 | 6.34 |
+| status-info-solid on base | 5.57 | 6.58 |
+| status-success-solid on raised | 4.38 | 7.46 |
+| status-warning-solid on raised | 3.71 | 8.34 |
+| status-danger-solid on raised | 3.91 | 5.87 |
+| status-info-solid on raised | 5.57 | 6.09 |
+| status-success-solid on overlay | 4.38 | 6.70 |
+| status-warning-solid on overlay | 3.71 | 7.50 |
+| status-danger-solid on overlay | 3.91 | 5.28 |
+| status-info-solid on overlay | 5.57 | 5.47 |
+| status-success-solid on sunken | 4.09 | 7.92 |
+| status-warning-solid on sunken | 3.46 | 8.85 |
+| status-danger-solid on sunken | 3.65 | 6.23 |
+| status-info-solid on sunken | 5.20 | 6.46 |
+| status-success-solid on tray | 4.09 | 7.92 |
+| status-warning-solid on tray | 3.46 | 8.85 |
+| status-danger-solid on tray | 3.65 | 6.23 |
+| status-info-solid on tray | 5.20 | 6.46 |
+| status-success-solid on on-tray | 4.38 | 7.46 |
+| status-warning-solid on on-tray | 3.71 | 8.34 |
+| status-danger-solid on on-tray | 3.91 | 5.87 |
+| status-info-solid on on-tray | 5.57 | 6.09 |
+| status-success-solid on control | 4.38 | 6.70 |
+| status-warning-solid on control | 3.71 | 7.50 |
+| status-danger-solid on control | 3.91 | 5.28 |
+| status-info-solid on control | 5.57 | 5.47 |
 
 ### Focus ring on the gallery stage (3.0)
 
-| Pair | Std/light | Std/dark | Clean/light | Clean/dark |
-|---|---:|---:|---:|---:|
-| focus-ring on stage | 4.42 | 6.77 | 5.33 | 6.90 |
-| text-muted on stage | 5.67 | 6.90 | 4.88 | 5.69 |
+| Pair | Light | Dark |
+|---|---:|---:|
+| focus-ring on stage | 5.33 | 6.90 |
+| text-muted on stage | 4.88 | 5.69 |
 
 ### Decorative tokens (no minimum – never the only cue, never meaningful text)
 
-| Pair | Std/light | Std/dark | Clean/light | Clean/dark |
-|---|---:|---:|---:|---:|
-| text-disabled on raised | 2.52 | 2.65 | 1.94 | 2.71 |
-| text-disabled on sunken | 2.21 | 2.84 | 1.93 | 2.70 |
-| border-default on raised | 1.18 | 1.23 | 1.14 | 1.26 |
-| border-default on sunken | 1.04 | 1.32 | 1.14 | 1.24 |
-| border-strong on raised | 1.35 | 1.55 | 1.25 | 1.54 |
-| border-strong on sunken | 1.18 | 1.67 | 1.25 | 1.51 |
-| border-subtle on raised | 1.14 | 1.17 | 1.10 | 1.15 |
-| border-subtle on sunken | 1.00 | 1.15 | 1.10 | 1.13 |
+| Pair | Light | Dark |
+|---|---:|---:|
+| text-disabled on raised | 1.94 | 2.71 |
+| text-disabled on sunken | 1.93 | 2.70 |
+| border-default on raised | 1.14 | 1.26 |
+| border-default on sunken | 1.14 | 1.24 |
+| border-strong on raised | 1.25 | 1.54 |
+| border-strong on sunken | 1.25 | 1.51 |
+| border-subtle on raised | 1.10 | 1.15 |
+| border-subtle on sunken | 1.10 | 1.13 |

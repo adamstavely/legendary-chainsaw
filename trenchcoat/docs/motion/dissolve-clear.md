@@ -9,7 +9,7 @@
 A clear button for a text input – the field empties at once and keeps focus while the old text dissolves letter by letter, with Escape to clear too
 
 - **Element:** `<tc-dissolve-clear>`
-- **Size:** 5.8 KB gzip · 15.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 5.5 KB gzip · 14.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -48,9 +48,10 @@ Wraps a text input and adds a clear button that shows while the input has text. 
 2. **Clear button** `.ui-dclr__clear` – the ×, shown while there's text
 3. **Ghost** `.ui-dclr__ghost` – the copy of the text that dissolves, made of `.ui-dclr__letter`s
 
-## Looks
+## Appearance
 
-No look of its own: the input keeps the page's styles, with room at its end for the button. A page can set `--tc-dissolve-clear-button` (the button's size) and `--tc-dissolve-clear-room` (the input's end padding).
+The input keeps the page's styles, with room at its end for the button. A page can set `--tc-dissolve-clear-button`
+(the button's size) and `--tc-dissolve-clear-room` (the input's end padding).
 
 ## Usage
 
@@ -167,10 +168,10 @@ export class DissolveClearExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-dissolve-clear-button` | `22px` | both |
-| `--tc-dissolve-clear-room` | `calc(var(--tc-dissolve-clear-button) + var(--tc-space-2))` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-dissolve-clear-button` | `22px` |
+| `--tc-dissolve-clear-room` | `calc(var(--tc-dissolve-clear-button) + var(--tc-space-2))` |
 
 #### Design tokens it reads (11)
 
@@ -250,7 +251,7 @@ The button's name is `clear-label` ("Clear"). After clearing, a polite status sa
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

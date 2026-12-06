@@ -78,14 +78,6 @@
      "readonly": false
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -127,7 +119,6 @@
    "tokens": [
     "--tc-action-ghost-bg-hover",
     "--tc-action-ghost-fg",
-    "--tc-border-default",
     "--tc-border-strong",
     "--tc-border-subtle",
     "--tc-breakdown-chart-tip-gap",
@@ -159,13 +150,11 @@
     "--tc-field-radius",
     "--tc-field-shadow",
     "--tc-field-shadow-hover",
-    "--tc-fill-default",
     "--tc-fill-subtle",
     "--tc-focus-outline",
     "--tc-focus-ring-offset",
     "--tc-focus-ring-width",
     "--tc-font-sans",
-    "--tc-font-size-lg",
     "--tc-font-size-lg-plus",
     "--tc-font-size-md",
     "--tc-font-size-sm",
@@ -177,7 +166,6 @@
     "--tc-icon-muted",
     "--tc-line-height-loose",
     "--tc-line-height-normal",
-    "--tc-line-height-snug",
     "--tc-line-height-tight",
     "--tc-menu-bg",
     "--tc-menu-item-font-size",
@@ -190,9 +178,7 @@
     "--tc-menu-radius",
     "--tc-menu-shadow",
     "--tc-radius-2xs",
-    "--tc-radius-full",
     "--tc-radius-sm",
-    "--tc-shadow-control",
     "--tc-shadow-raised",
     "--tc-space-0-5",
     "--tc-space-1",
@@ -200,21 +186,16 @@
     "--tc-space-2",
     "--tc-space-2-5",
     "--tc-space-3",
-    "--tc-space-3-5",
     "--tc-space-4",
     "--tc-space-4-5",
     "--tc-space-5",
     "--tc-space-7",
-    "--tc-surface-on-tray",
     "--tc-surface-overlay",
     "--tc-surface-raised",
-    "--tc-surface-tray",
     "--tc-text-muted",
     "--tc-text-primary",
     "--tc-text-secondary",
     "--tc-text-strong",
-    "--tc-tray-inset",
-    "--tc-tray-radius",
     "--tc-z-dropdown"
    ]
   }
@@ -223,7 +204,7 @@
   {
    "name": "breakdownStatusIcon",
    "signature": "breakdownStatusIcon({ kind, color = \"currentColor\", look }: { kind: BreakdownStatusKind; color?: string; look?: Look }): SVGSVGElement",
-   "description": "A small status icon element, for a dimension's `icons`. Without `look` it takes the chart's look"
+   "description": "A small status icon element, for a dimension's `icons`. Without `look` the chart draws it"
   }
  ],
  "react": [
@@ -651,7 +632,7 @@
   "windowed": false
  },
  "size": {
-  "min": 50833,
-  "gzip": 13390
+  "min": 41150,
+  "gzip": 12114
  }
 }

@@ -20,11 +20,10 @@ const click = (el: Element, init: MouseEventInit = {}) => el.dispatchEvent(new M
 const text = (el: Element | null) => el?.textContent?.replace(/\s+/g, " ").trim();
 
 describe("tc-footnotes", () => {
-  for (const look of ["standard", "clean"] as const)
-    test(`${look}: a region named by the heading, the notes numbered in order, each link with its words`, async () => {
-      const el = await fixture<TcFootnotes>(html`<tc-footnotes look=${look} description="About the charts" .notes=${NOTES}></tc-footnotes>`);
+  test(`a region named by the heading, the notes numbered in order, each link with its words`, async () => {
+      const el = await fixture<TcFootnotes>(html`<tc-footnotes look=clean description="About the charts" .notes=${NOTES}></tc-footnotes>`);
       expect(el.dataset.ui).toBe("fnt");
-      expect(el.dataset.look).toBe(look);
+      expect(el.dataset.look).toBe("clean");
       expect(el.getAttribute("role")).toBe("region");
       expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("Notes");
       expect(text(el.querySelector(".tc-head__sub"))).toBe("About the charts");

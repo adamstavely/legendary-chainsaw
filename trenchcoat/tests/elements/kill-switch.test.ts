@@ -1,6 +1,6 @@
 /*
  * <tc-kill-switch> in real browsers: posture, what's running, the confirmation dialog (focus in, trapped, restored),
- * tc-stop and tc-resume, controlled use, the React wrapper and axe in both looks and both themes.
+ * tc-stop and tc-resume, controlled use, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -22,7 +22,7 @@ const running: KillRunning[] = [
 ];
 const BILLING: KillStop = { id: "s-1", target: "billing", label: "Billing agent", by: "Priya", at: "09:42", reason: "Refund policy" };
 
-const make = (look: "standard" | "clean" = "standard", stops: KillStop[] = []) =>
+const make = (look: "clean" = "clean", stops: KillStop[] = []) =>
   fixture<TcKillSwitch>(html`<tc-kill-switch look=${look} .running=${running} .stops=${stops}></tc-kill-switch>`);
 const stopAll = (el: Element) => el.querySelector<HTMLButtonElement>(".ui-ks__stop-all")!;
 const stopBtn = (el: Element, id: string) => el.querySelector<HTMLButtonElement>(`[data-focus-key="stop:${id}"]`);
@@ -34,27 +34,25 @@ const finish = async (root: Element) => {
 };
 
 describe("tc-kill-switch", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the host, the posture and what's running`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("ks");
-      expect(el.dataset.look).toBe(look);
-      expect(el.dataset.posture).toBe("normal");
-      // The header first (on the tray in Standard, the card's first row in Clean), the posture pill at its right
-      expect(el.querySelector(":scope > .ui-ks__sr + .tc-head + .ui-ks__card")).toBeTruthy();
-      expect(el.querySelector(".tc-head__aside > .ui-ks__posture")!.textContent).toBe("Posture: Normal");
-      expect(el.querySelector(".tc-head__sub")!.textContent).toBe("Everything is running normally.");
-      const section = el.querySelector<HTMLElement>(".ui-ks__section")!;
-      expect(document.getElementById(section.getAttribute("aria-labelledby")!)!.textContent).toBe("Running3");
-      expect([...el.querySelectorAll(".ui-ks__item-name")].map((n) => n.textContent)).toEqual(["Support agentAgent", "Billing agent", "Nightly syncSchedule"]);
-      expect(stopBtn(el, "support")!.getAttribute("aria-label")).toBe("Stop Support agent");
-      expect(stopBtn(el, "support")!.getAttribute("aria-haspopup")).toBe("dialog");
-      expect(el.querySelector(".ui-ks__stop-row")).toBeNull();
-    });
-  }
+  test(`the host, the posture and what's running`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("ks");
+    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.posture).toBe("normal");
+    // The header first (the card's first row), the posture pill at its right
+    expect(el.querySelector(":scope > .ui-ks__sr + .tc-head + .ui-ks__card")).toBeTruthy();
+    expect(el.querySelector(".tc-head__aside > .ui-ks__posture")!.textContent).toBe("Posture: Normal");
+    expect(el.querySelector(".tc-head__sub")!.textContent).toBe("Everything is running normally.");
+    const section = el.querySelector<HTMLElement>(".ui-ks__section")!;
+    expect(document.getElementById(section.getAttribute("aria-labelledby")!)!.textContent).toBe("Running3");
+    expect([...el.querySelectorAll(".ui-ks__item-name")].map((n) => n.textContent)).toEqual(["Support agentAgent", "Billing agent", "Nightly syncSchedule"]);
+    expect(stopBtn(el, "support")!.getAttribute("aria-label")).toBe("Stop Support agent");
+    expect(stopBtn(el, "support")!.getAttribute("aria-haspopup")).toBe("dialog");
+    expect(el.querySelector(".ui-ks__stop-row")).toBeNull();
+  });
 
   test("posture follows the stops unless set; a stopped item says so", async () => {
-    const el = await make("standard", [BILLING]);
+    const el = await make("clean", [BILLING]);
     expect(el.dataset.posture).toBe("elevated");
     expect(el.querySelector(".ui-ks__item[data-stopped] .ui-ks__stopped")!.textContent).toBe("Stopped");
     expect(stopBtn(el, "billing")).toBeNull();
@@ -81,7 +79,7 @@ describe("tc-kill-switch", () => {
   });
 
   test("Stop everything: a modal names what it halts, focus starts on Cancel and is trapped; Escape cancels and restores focus", async () => {
-    const el = await make("standard", [BILLING]);
+    const el = await make("clean", [BILLING]);
     stopAll(el).focus();
     stopAll(el).click();
     await settle();

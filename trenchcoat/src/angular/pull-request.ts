@@ -115,7 +115,6 @@ export class PullRequest {
   @Input() set bare(v: TcPullRequest["bare"] | "" | "true" | "false") {
     this.#el.bare = typeof v === "string" ? v !== "false" : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcPullRequest["look"]) {
     this.#el.look = v;
   }

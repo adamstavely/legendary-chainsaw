@@ -9,7 +9,7 @@
 Atomic design one stage at a time – the five stages from abstract to concrete, then atoms, a search-form molecule, a header organism, a wireframe template and the finished page (`stage`)
 
 - **Element:** `<tc-atomic-design>`
-- **Size:** 8.7 KB gzip · 26.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.4 KB gzip · 24.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -57,10 +57,10 @@ The same parts carry from stage to stage, so a talk, a design-system guide or on
 4. **Placeholders** `.ui-atd-dash` – the template's dashed frames, where content will go
 6. **Words** `.ui-atd-caption` – optional words under the drawing, from `caption`
 
-## Looks
+## Appearance
 
-One look. Colours follow the page theme through `light-dark()`, with a `.dark` class, `data-theme`, `data-tc-theme` or
-the system setting. It has no background of its own. Its frame is 4 : 3, like `accessibility-principles`, so the words
+Colours follow the page theme through `light-dark()`, with a `.dark` class, `data-theme`, `data-tc-theme` or the
+system setting. It has no background of its own. Its frame is 4 : 3, like `accessibility-principles`, so the words
 fit; each stage's parts rise in one after another when it appears.
 
 ## Usage
@@ -164,21 +164,21 @@ export class AtomicDesignExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-atomic-design-tile` | `light-dark(#ffffff, #2a2a2e)` | both |
-| `--tc-atomic-design-edge` | `light-dark(#e4e7ec, rgba(255, 255, 255, 0.1))` | both |
-| `--tc-atomic-design-line` | `light-dark(#e6e9ee, #44464d)` | both |
-| `--tc-atomic-design-faint` | `light-dark(#c9ced6, #5f636c)` | both |
-| `--tc-atomic-design-mark` | `light-dark(#fbe7cf, #5a4426)` | both |
-| `--tc-atomic-design-mark-edge` | `light-dark(#e9b872, #c79a57)` | both |
-| `--tc-atomic-design-ink` | `light-dark(#8a5a17, #f3d6a6)` | both |
-| `--tc-atomic-design-sky` | `light-dark(#dce8fb, #263a5c)` | both |
-| `--tc-atomic-design-hill` | `light-dark(#a6dcdc, #3f7f80)` | both |
-| `--tc-atomic-design-hill-far` | `light-dark(#d9f2f2, #1d3c3d)` | both |
-| `--tc-atomic-design-glow` | `light-dark(rgba(250, 176, 130, 0.22), rgba(250, 176, 130, 0.1))` | both |
-| `--tc-atomic-design-soft` | `12px` | both |
-| `--tc-atomic-design-beat` | `3s` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-atomic-design-tile` | `light-dark(#ffffff, #2a2a2e)` |
+| `--tc-atomic-design-edge` | `light-dark(#e4e7ec, rgba(255, 255, 255, 0.1))` |
+| `--tc-atomic-design-line` | `light-dark(#e6e9ee, #44464d)` |
+| `--tc-atomic-design-faint` | `light-dark(#c9ced6, #5f636c)` |
+| `--tc-atomic-design-mark` | `light-dark(#fbe7cf, #5a4426)` |
+| `--tc-atomic-design-mark-edge` | `light-dark(#e9b872, #c79a57)` |
+| `--tc-atomic-design-ink` | `light-dark(#8a5a17, #f3d6a6)` |
+| `--tc-atomic-design-sky` | `light-dark(#dce8fb, #263a5c)` |
+| `--tc-atomic-design-hill` | `light-dark(#a6dcdc, #3f7f80)` |
+| `--tc-atomic-design-hill-far` | `light-dark(#d9f2f2, #1d3c3d)` |
+| `--tc-atomic-design-glow` | `light-dark(rgba(250, 176, 130, 0.22), rgba(250, 176, 130, 0.1))` |
+| `--tc-atomic-design-soft` | `12px` |
+| `--tc-atomic-design-beat` | `3s` |
 
 #### Design tokens it reads (12)
 
@@ -248,7 +248,7 @@ The host is `role="img"`, named by a sentence for the stage – "Atoms: a label,
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

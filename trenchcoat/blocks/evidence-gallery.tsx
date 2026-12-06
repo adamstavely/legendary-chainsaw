@@ -8,7 +8,7 @@ import { EvidenceGallery as TcEvidenceGallery, type Attestation, type EvidenceFi
  * it: a filter by attestation with a count on each, the library's Image Grid (alt text, Compare and Download) and
  * the library's Data Table, read only and sortable, in the same order.
  * The block is the <tc-evidence-gallery> element through `@adamstavely/trenchcoat/react` – the same component Angular, Vue and
- * plain HTML get – kept here with its original props. The look follows the nearest <LookProvider>, or the `look` prop.
+ * plain HTML get – kept here with its original props.
  */
 
 export type { Attestation, EvidenceFilter, EvidenceItem } from "@adamstavely/trenchcoat/react";
@@ -29,7 +29,7 @@ type OwnProps = {
   title?: string;
   /** A line under the grid's heading, e.g. the case or report it belongs to */
   subtitle?: string;
-  /** "standard" or "clean"; unset follows the nearest LookProvider */
+  /** @deprecated Ignored: Trenchcoat has one design */
   look?: Look;
   className?: string;
   /** The root element – the <tc-evidence-gallery> element */
@@ -38,14 +38,13 @@ type OwnProps = {
 
 export type EvidenceGalleryProps = Omit<ComponentPropsWithoutRef<"div">, keyof OwnProps> & OwnProps;
 
-export function EvidenceGallery({ items, filter, defaultFilter, onFilterChange, onAltChange, attestationLabels, title, subtitle, look, className, ref, ...rest }: EvidenceGalleryProps) {
+export function EvidenceGallery({ items, filter, defaultFilter, onFilterChange, onAltChange, attestationLabels, title, subtitle, look: _look, className, ref, ...rest }: EvidenceGalleryProps) {
   return (
     <TcEvidenceGallery
       // The block's DOM props land on the element, its root
       {...(rest as object)}
       ref={ref as Ref<never>}
       className={["ui-evg", className].filter(Boolean).join(" ")}
-      look={look}
       items={items}
       filter={filter}
       defaultFilter={defaultFilter}

@@ -9,7 +9,7 @@
 Any of the library's charts from a JSON spec – checked first, then drawn with the chart the spec names; what's wrong shown instead of a chart; the same specs draw as SVG on a server
 
 - **Element:** `<tc-chart>`
-- **Size:** 153.7 KB gzip · 481.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 153.5 KB gzip · 474.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -63,10 +63,9 @@ in the MCP server – except those four, which are drawn in pages only. `suggest
 
 2. **Problem** `.ui-cht__problem` – what's wrong with the spec, in place of the chart
 
-## Looks
+## Appearance
 
-It has no look of its own: the chart inside takes the look from the page, or from `look` on this element. The problem
-box is a dashed card in the text inks.
+The chart inside draws itself. The problem box is a dashed card in the text inks.
 
 ## Usage
 
@@ -171,7 +170,6 @@ export class ChartExample {
 | Property | Attribute | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `spec` | – | `ChartSpec \| null` | `null` | The chart as JSON: { type, data, encoding?, options?, title?, description? } |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -256,7 +254,7 @@ The chart inside has its own keyboard model: Tab reaches its plot, arrows move t
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

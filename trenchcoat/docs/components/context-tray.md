@@ -9,7 +9,7 @@
 What the model can see, as chips – files, @-mentions and sources, each with its token weight; pin or remove them and watch the total against the window
 
 - **Element:** `<tc-context-tray>`
-- **Size:** 11.7 KB gzip · 38.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.0 KB gzip · 34.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -56,12 +56,10 @@ what's no longer needed – and undo a removal from the tray or with ⌘Z. The t
 5. **Remove** `.ui-ctt__remove` – × takes the chip out of context
 6. **Caption** `.ui-ctt__foot` – what's free or over, the last removal, and Undo
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header in the tray above the card and the caption and Undo below
-it. Clean is one white card with a hairline shadow, the header as its first row, quieter chips and thinner icons, and
-the caption as its last row. In both, hovering a
-chip lights its segment in the meter, and a removed chip folds away.
+One white card with a hairline shadow, the header as its first row, quieter chips and thinner icons, and the caption
+as its last row. Hovering a chip lights its segment in the meter, and a removed chip folds away.
 
 ## Usage
 
@@ -177,7 +175,6 @@ export class ContextTrayExample {
 | `undoTimeout` | `undo-timeout` | `number` | `6000` | How long Undo stays after a removal, in ms (0: no undo) |
 | `emptyText` | `empty-text` | `string` | `"Nothing in context yet – type @ to add files, people or sources"` | What the tray says with no items |
 | `used` | – | `` | – | Tokens in the window: the reserved part plus every item |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -196,17 +193,17 @@ export class ContextTrayExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-context-tray-file` | `var(--tc-chart-1)` | standard, clean |
-| `--tc-context-tray-source` | `var(--tc-chart-3)` | standard, clean |
-| `--tc-context-tray-mention` | `var(--tc-chart-2)` | standard, clean |
-| `--tc-context-tray-other` | `var(--tc-chart-4)` | standard, clean |
-| `--tc-context-tray-reserved` | `var(--tc-chart-neutral)` | standard, clean |
+| Custom property | Value |
+| --- | --- |
+| `--tc-context-tray-file` | `var(--tc-chart-1)` |
+| `--tc-context-tray-source` | `var(--tc-chart-3)` |
+| `--tc-context-tray-mention` | `var(--tc-chart-2)` |
+| `--tc-context-tray-other` | `var(--tc-chart-4)` |
+| `--tc-context-tray-reserved` | `var(--tc-chart-neutral)` |
 
-#### Design tokens it reads (75)
+#### Design tokens it reads (64)
 
-`--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-default`, `--tc-border-selected`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-chart-1`, `--tc-chart-2`, `--tc-chart-3`, `--tc-chart-4`, `--tc-chart-5`, `--tc-chart-neutral`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-slow`, `--tc-ease-move`, `--tc-ease-spring`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-strong`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-meter-radius`, `--tc-meter-track`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-radius`, `--tc-radius-lg`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-warning-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-chart-1`, `--tc-chart-2`, `--tc-chart-3`, `--tc-chart-4`, `--tc-chart-neutral`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-slow`, `--tc-ease-move`, `--tc-ease-spring`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-strong`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-meter-radius`, `--tc-meter-track`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-radius`, `--tc-radius-lg`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-warning-fg`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`
 
 ## Frameworks
 
@@ -394,7 +391,7 @@ over the window” when the level changes. The meter itself is hidden; Undo carr
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

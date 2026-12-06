@@ -9,7 +9,7 @@
 ISBN numbers in text, validated and marked – hover or focus one for the book's cover, title, authors, publisher, year and pages
 
 - **Element:** `<tc-isbn-details>`
-- **Size:** 13.7 KB gzip · 40.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.3 KB gzip · 38.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -56,11 +56,10 @@ component asks for them, caches them by ISBN and shows loading, an error with Re
 4. **Cover** `.ui-isbn__cover` – the cover image, or a book icon when there's none
 5. **Both forms** `.ui-isbn__ids` – the ISBN-13 and ISBN-10, each with Copy
 
-## Looks
+## Appearance
 
-Standard tints each ISBN with a soft accent fill and a solid underline, and gives the cover a raised shadow. Clean
-marks the number with a dotted underline only and frames the cover with a hairline. The card is the shared floating
-surface in both looks, with the menu radius and shadow of each.
+Each ISBN is marked with a dotted underline only, and the cover is framed with a hairline. The card is the shared
+floating surface, with the menu radius and shadow.
 
 ## Usage
 
@@ -174,7 +173,6 @@ export class IsbnDetailsExample {
 | `notFoundText` | `not-found-text` | `string` | `"No details for this ISBN"` | What the card says when there are no details for an ISBN |
 | `errorText` | `error-text` | `string` | `"Couldn't load the details."` | What the card says when the lookup failed |
 | `isbns` | – | `IsbnMatch[]` | – | The valid ISBNs in `text`, in order |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -192,9 +190,9 @@ export class IsbnDetailsExample {
 | `openCard(index: unknown)` | `void` | Opens the card for the ISBN at `index` in `isbns`, pinned open; focus stays where it is |
 | `closeCard()` | `void` | Closes the open card, if any |
 
-#### Design tokens it reads (46)
+#### Design tokens it reads (44)
 
-`--tc-accent-highlight`, `--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-border-default`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-shimmer`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-regular`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-relaxed`, `--tc-line-height-snug`, `--tc-radius-2xs`, `--tc-radius-xs`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-status-danger-fg`, `--tc-status-success-fg`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`
+`--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-border-default`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-shimmer`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-regular`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-relaxed`, `--tc-line-height-snug`, `--tc-radius-2xs`, `--tc-radius-xs`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-status-danger-fg`, `--tc-status-success-fg`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`
 
 #### Functions
 
@@ -298,7 +296,7 @@ loading. The Copy buttons are "Copy ISBN-13" and "Copy ISBN-10". A polite status
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

@@ -31,9 +31,9 @@ export type ProjectCardProps = Omit<
   defaultStatus?: string;
   /** Called with the id of the status picked */
   onStatusChange?: (id: string) => void;
-  /** A button on the tray of the open card (Clean: in its last row), e.g. { label: "Open", onClick } */
+  /** A button in the open card's last row, e.g. { label: "Open", onClick } */
   action?: { label: string; onClick: () => void };
-  /** Replaces the line on the tray (Clean: in the last row) while nothing is hovered */
+  /** Replaces the line in the card's last row while nothing is hovered */
   hint?: React.ReactNode;
   /** Controlled open state */
   open?: boolean;

@@ -11,7 +11,7 @@ import { duration } from "./internal/format";
  * and Resume change `status` unless prevented, Edit and Run test are the page's.
  *   · the chart is a picture of the table it can switch to: "Show as table" shows the same days as rows
  *   · status is a mark and a word; failed runs are a second colour and a word in the table
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-agent-summary name="Invoice matcher" status="live" model="Model M" .days=${days}></tc-agent-summary>
  */
@@ -294,12 +294,7 @@ export class TcAgentSummary extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="agsm"] {
-  position: relative; display: block; box-sizing: border-box; width: 100%;
-  padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray);
-  container-type: inline-size; font-family: var(--tc-font-sans); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-normal); color: var(--tc-text-primary); text-align: left; -webkit-font-smoothing: antialiased;
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="agsm"] {
+[data-ui="agsm"] {
   position: relative; display: block; box-sizing: border-box; width: 100%;
   border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow);
   container-type: inline-size; font-family: var(--tc-font-sans); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-normal); color: var(--tc-text-primary); text-align: left; -webkit-font-smoothing: antialiased;
@@ -309,7 +304,6 @@ export class TcAgentSummary extends TcElement {
 [data-ui="agsm"] *, [data-ui="agsm"] *::before, [data-ui="agsm"] *::after { box-sizing: border-box; }
 [data-ui="agsm"] :where(p, h4, ul, dl, dd, figure) { margin: 0; }
 [data-ui="agsm"] :where(ul) { padding: 0; list-style: none; }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="agsm"] .ui-agsm__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-agsm__card { display: grid; gap: var(--tc-space-4); padding: var(--tc-space-4); }
 .ui-agsm__status { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); color: var(--tc-text-secondary); font-size: var(--tc-font-size-xs); font-weight: var(--tc-font-weight-medium); white-space: nowrap; }
 .ui-agsm__mark { width: var(--tc-agsm-mark); height: var(--tc-agsm-mark); border-radius: var(--tc-radius-full); background: var(--tc-text-muted); }

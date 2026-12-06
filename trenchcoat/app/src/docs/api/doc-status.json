@@ -12,14 +12,6 @@
      "default": "\"in-progress\"",
      "description": "Where the document stands; picks the drawing, its colours and its words",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [],
@@ -285,7 +277,7 @@
   "windowed": false
  },
  "size": {
-  "min": 44178,
-  "gzip": 12312
+  "min": 42798,
+  "gzip": 11947
  }
 }

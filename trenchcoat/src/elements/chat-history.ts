@@ -6,14 +6,13 @@ import { styleMap } from "lit/directives/style-map.js";
 import { TcElement } from "./internal/base";
 import { cardHead } from "./internal/card-head";
 import { FocusRescueController, RowWindowController } from "./internal/controllers";
-import type { Look } from "./internal/look";
 
 /*
  * <tc-chat-history> – your conversations, grouped by date: Pinned, then your folders, then Today, Yesterday,
  * Previous 7 days, Previous 30 days and one group per month – relative to `now` (default: when the element was
  * connected; nothing reads the clock while rendering).
  *   · search filters by title and marks the match; the groups stay, with their counts
- *   · pin, rename in place, move to a folder, delete – Undo stays on the tray (Clean: the card's last row) for a while
+ *   · pin, rename in place, move to a folder, delete – Undo stays in the card's last row for a while
  *   · a tree (WAI-ARIA tree pattern): the groups are the parents, the chats their children, rows in a flat list with
  *     aria-level / -posinset / -setsize so it can be windowed. ↑ ↓ Home End move, → ← open and fold, Enter opens a
  *     chat, F2 renames, Delete / Backspace deletes, Shift+F10 or the context-menu key opens the actions menu, and
@@ -22,7 +21,7 @@ import type { Look } from "./internal/look";
  *
  *   <tc-chat-history .conversations=${chats} .folders=${[{ id: "work", label: "Work" }]} value="c-12"></tc-chat-history>
  *
- * Standard: heading and keyboard hints on the gray tray, search and list on the white card. Clean: one white card.
+ * One white card.
  * The open chat is `value` (cancelable `tc-value-change`); every list change fires a cancelable
  * `tc-conversations-change` with the whole list, and a granular action event (tc-rename, tc-pin, tc-move, tc-delete,
  * tc-restore) for apps that call an API per action.
@@ -80,34 +79,20 @@ const readClock = (): number => Date.now();
 const msOf = (v: number | string | Date) => (typeof v === "number" ? v : v instanceof Date ? v.getTime() : Date.parse(v));
 const typeahead = /^\S$/u;
 
-/* ---------- Icons: Standard 24-unit outlines at 16px, Clean thin 16px glyphs ---------- */
+/* ---------- Icons: thin 16px glyphs ---------- */
 
 type IconName = "search" | "close" | "compose" | "pin" | "more" | "chevron" | "folder" | "undo" | "context";
-const outline = (d: string) => html`<svg viewBox="0 0 24 24" class="ui-chh__glyph" aria-hidden="true">${svg`<path d=${d}></path>`}</svg>`;
 const thin = (d: string, solid = false) => html`<svg viewBox="0 0 16 16" class="ui-chh__glyph" ?data-solid=${solid} aria-hidden="true">${svg`<path d=${d}></path>`}</svg>`;
-const ICONS: Record<Look, Record<IconName, TemplateResult>> = {
-  standard: {
-    search: outline("M10.8 17.6a6.8 6.8 0 1 0 0-13.6 6.8 6.8 0 0 0 0 13.6ZM15.8 15.8 20 20"),
-    close: outline("m7.5 7.5 9 9m0-9-9 9"),
-    compose: outline("M11 4.5H6.5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V13M17.6 4.4a1.9 1.9 0 0 1 2.7 2.7L12.5 15l-3.5.8.8-3.5 7.8-7.9Z"),
-    pin: outline("M9.5 4.5h5M10.5 4.5v5.2L7.5 13v1.5h9V13l-3-3.3V4.5M12 14.5v5"),
-    more: outline("M6 12h.01M12 12h.01M18 12h.01"),
-    chevron: outline("M6.5 9.5 12 15l5.5-5.5"),
-    folder: outline("M4 7.5A1.5 1.5 0 0 1 5.5 6h3.8l2 2h7.2A1.5 1.5 0 0 1 20 9.5v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5v-10Z"),
-    undo: outline("M8 6 4.5 9.5 8 13M5 9.5h9a4.5 4.5 0 0 1 0 9h-3"),
-    context: outline("M12 4 4 8l8 4 8-4-8-4ZM4 12l8 4 8-4M4 16l8 4 8-4"),
-  },
-  clean: {
-    search: thin("M7.2 11.9a4.7 4.7 0 1 0 0-9.4 4.7 4.7 0 0 0 0 9.4ZM10.6 10.6l2.9 2.9"),
-    close: thin("m4.5 4.5 7 7m0-7-7 7"),
-    compose: thin("M7.5 2.5h-4a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-4M11.8 2.2a1.3 1.3 0 0 1 1.9 1.9L8.2 9.6l-2.4.6.6-2.4 5.4-5.6Z"),
-    pin: thin("M6 2.5h4M6.8 2.5v3.6L4.8 8.5v1h6.4v-1l-2-2.4V2.5M8 9.5v4"),
-    more: thin("M3.5 9.25a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5Zm4.5 0a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5Zm4.5 0a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5Z", true),
-    chevron: thin("M4.5 6.25 8 9.75l3.5-3.5"),
-    folder: thin("M2 4.5a1 1 0 0 1 1-1h3l1.5 1.5H13a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-7.5Z"),
-    undo: thin("M5.5 3.5 3 6l2.5 2.5M3.2 6h6.3a3.5 3.5 0 0 1 0 7H7"),
-    context: thin("M8 2.5 2.5 5.25 8 8l5.5-2.75L8 2.5ZM2.5 8 8 10.75 13.5 8M2.5 10.75 8 13.5l5.5-2.75"),
-  },
+const ICONS: Record<IconName, TemplateResult> = {
+  search: thin("M7.2 11.9a4.7 4.7 0 1 0 0-9.4 4.7 4.7 0 0 0 0 9.4ZM10.6 10.6l2.9 2.9"),
+  close: thin("m4.5 4.5 7 7m0-7-7 7"),
+  compose: thin("M7.5 2.5h-4a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-4M11.8 2.2a1.3 1.3 0 0 1 1.9 1.9L8.2 9.6l-2.4.6.6-2.4 5.4-5.6Z"),
+  pin: thin("M6 2.5h4M6.8 2.5v3.6L4.8 8.5v1h6.4v-1l-2-2.4V2.5M8 9.5v4"),
+  more: thin("M3.5 9.25a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5Zm4.5 0a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5Zm4.5 0a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5Z", true),
+  chevron: thin("M4.5 6.25 8 9.75l3.5-3.5"),
+  folder: thin("M2 4.5a1 1 0 0 1 1-1h3l1.5 1.5H13a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-7.5Z"),
+  undo: thin("M5.5 3.5 3 6l2.5 2.5M3.2 6h6.3a3.5 3.5 0 0 1 0 7H7"),
+  context: thin("M8 2.5 2.5 5.25 8 8l5.5-2.75L8 2.5ZM2.5 8 8 10.75 13.5 8M2.5 10.75 8 13.5l5.5-2.75"),
 };
 
 /** The title with every match of `query` marked */
@@ -198,8 +183,8 @@ export class TcChatHistory extends TcElement {
   private typedTimer = 0;
   private deletes = 0;
   private readonly win: RowWindowController;
-  /** The look the window's row height was last set for */
-  private rowLook: string | null = null;
+  /** Whether the window's row height has been set */
+  private rowHeightSet = false;
 
   constructor() {
     super();
@@ -623,11 +608,10 @@ export class TcChatHistory extends TcElement {
     }
     if (this.renaming && !this.find(this.renaming)) this.renaming = null;
     if (this.menu && !this.find(this.menu.id)) this.closeMenu();
-    // Each look has its own row height (CSS below): the spacers start from it until a row has been measured
-    const look = this.resolvedLook;
-    if (look !== this.rowLook) {
-      this.rowLook = look;
-      this.win.rowHeight = look === "clean" ? 32 : 34;
+    // The spacers start from the row height (CSS below) until a row has been measured
+    if (!this.rowHeightSet) {
+      this.rowHeightSet = true;
+      this.win.rowHeight = 32;
     }
     this.win.compute();
   }
@@ -866,7 +850,7 @@ export class TcChatHistory extends TcElement {
     </section>`;
   }
 
-  private foot(icons: Record<IconName, TemplateResult>, clean: boolean) {
+  private foot(icons: Record<IconName, TemplateResult>) {
     const d = this.deleted;
     const setHold = (h: { hover?: boolean; focus?: boolean }) => (this.holdUndo = { ...this.holdUndo, ...h });
     if (!d && !this.hints) return nothing;
@@ -884,17 +868,15 @@ export class TcChatHistory extends TcElement {
               <button type="button" class="ui-chh__undo" @click=${() => this.undo()}>${icons.undo}Undo</button>`,
           )
         : html`<span class="ui-chh__hints" aria-hidden="true">
-            <span class="ui-chh__hint"><kbd>↑</kbd><kbd>↓</kbd>${clean ? "to move" : "Move"}</span>
-            <span class="ui-chh__hint"><kbd>F2</kbd>${clean ? "to rename" : "Rename"}</span>
-            <span class="ui-chh__hint ui-chh__hint--more"><kbd>⇧F10</kbd>${clean ? "for more" : "More"}</span>
+            <span class="ui-chh__hint"><kbd>↑</kbd><kbd>↓</kbd>to move</span>
+            <span class="ui-chh__hint"><kbd>F2</kbd>to rename</span>
+            <span class="ui-chh__hint ui-chh__hint--more"><kbd>⇧F10</kbd>for more</span>
           </span>`}
     </div>`;
   }
 
   protected override render() {
-    const look = this.resolvedLook;
-    const clean = look === "clean";
-    const icons = ICONS[look];
+    const icons = ICONS;
     this.build();
     const q = this.query.trim();
     const total = this.conversations.length;
@@ -942,30 +924,14 @@ export class TcChatHistory extends TcElement {
       ${this.contextPart(icons)}
     `;
     return html`
-      ${clean ? html`${head}${body}${this.foot(icons, clean)}` : html`${head}<div class="ui-chh__card">${body}</div>${this.foot(icons, clean)}`}
+      ${html`${head}${body}${this.foot(icons)}`}
       ${this.menuPart()}
       <span class="ui-chh__sr" role="status">${this.status}</span>
     `;
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="chh"] {
-  box-sizing: border-box;
-  width: 100%;
-  max-width: 340px;
-  min-width: 0;
-  container-type: inline-size;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-primary);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="chh"] {
+[data-ui="chh"] {
   /* One white card – the edge is a shadow, not a border */
   box-sizing: border-box;
   width: 100%;
@@ -989,28 +955,23 @@ export class TcChatHistory extends TcElement {
 [data-ui="chh"] button:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 [data-ui="chh"] svg { display: block; flex: none; }
 .ui-chh__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-:where([data-look="standard"], [data-look="standard"] *).ui-chh__glyph { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *).ui-chh__glyph { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *).ui-chh__glyph[data-solid] { fill: currentColor; stroke: none; }
-:where([data-look="standard"], [data-look="standard"] *).ui-chh__count { flex: none; min-width: 20px; height: 20px; padding: 0 var(--tc-space-1-5); border-radius: var(--tc-radius-xs); background: var(--tc-fill-default); font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-normal); text-align: center; color: var(--tc-text-muted); font-variant-numeric: tabular-nums; }
-:where([data-look="clean"], [data-look="clean"] *).ui-chh__count { flex: none; min-width: 20px; height: 18px; padding: 0 var(--tc-space-1-5); border-radius: var(--tc-radius-badge); background: var(--tc-fill-default); font-size: var(--tc-font-size-xs); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-snug); text-align: center; color: var(--tc-text-secondary); font-variant-numeric: tabular-nums; }
+.ui-chh__glyph { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
+.ui-chh__glyph[data-solid] { fill: currentColor; stroke: none; }
+.ui-chh__count { flex: none; min-width: 20px; height: 18px; padding: 0 var(--tc-space-1-5); border-radius: var(--tc-radius-badge); background: var(--tc-fill-default); font-size: var(--tc-font-size-xs); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-snug); text-align: center; color: var(--tc-text-secondary); font-variant-numeric: tabular-nums; }
 /* Ghost icon buttons */
 .ui-chh__icon { display: grid; flex: none; place-items: center; width: var(--tc-control-h-md); height: var(--tc-control-h-md); border-radius: var(--tc-control-radius-md); color: var(--tc-action-ghost-fg); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-chh__icon:hover { background: var(--tc-action-ghost-bg-hover); color: var(--tc-text-primary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-chh__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 /* ----- Search: the field pattern ----- */
 .ui-chh__search { display: flex; align-items: center; gap: var(--tc-space-1-5); height: var(--tc-field-h); padding: 0 var(--tc-space-0-5) 0 var(--tc-field-px); border-radius: var(--tc-field-radius); background: var(--tc-field-bg-sunken); box-shadow: var(--tc-field-shadow); color: var(--tc-icon-muted); transition: box-shadow var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-chh__search:hover { box-shadow: var(--tc-field-shadow-hover); }
 .ui-chh__search:focus-within { box-shadow: var(--tc-field-shadow-focus); }
-:where([data-look="standard"], [data-look="standard"] *).ui-chh__search { margin: var(--tc-space-2-5) var(--tc-space-2-5) var(--tc-space-1); }
-:where([data-look="clean"], [data-look="clean"] *).ui-chh__search { margin: var(--tc-space-2) var(--tc-space-3) var(--tc-space-1); }
+.ui-chh__search { margin: var(--tc-space-2) var(--tc-space-3) var(--tc-space-1); }
 .ui-chh__input { flex: 1; min-width: 0; height: 100%; margin: 0; padding: 0; border: 0; background: none; font: inherit; font-size: var(--tc-field-font-size); color: var(--tc-text-primary); caret-color: var(--tc-accent); outline: none; }
 .ui-chh__input::placeholder { color: var(--tc-text-placeholder); opacity: 1; }
 .ui-chh__search .ui-chh__clear { width: 26px; height: 26px; }
 /* ----- The list: a scroller with the tree inside ----- */
 .ui-chh__list { position: relative; max-height: var(--tc-chat-history-max, 420px); overflow-y: auto; overflow-anchor: none; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--tc-fill-strong) transparent; }
-:where([data-look="standard"], [data-look="standard"] *).ui-chh__list { padding: 0 var(--tc-space-1-5) var(--tc-space-1-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-chh__list { padding: 0 var(--tc-space-1-5) var(--tc-space-1-5); }
+.ui-chh__list { padding: 0 var(--tc-space-1-5) var(--tc-space-1-5); }
 .ui-chh__rows { position: relative; display: grid; }
 /* A row kept rendered outside the window, placed where it would be */
 .ui-chh__row[data-float] { position: absolute; left: 0; right: 0; }
@@ -1018,14 +979,12 @@ export class TcChatHistory extends TcElement {
 /* Every row is the same height, so the window can place rows it hasn't rendered */
 .ui-chh__row { position: relative; display: flex; align-items: center; gap: var(--tc-space-2); min-width: 0; cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
 .ui-chh__row:focus-visible { outline: var(--tc-focus-outline); outline-offset: calc(-1 * var(--tc-focus-ring-width)); }
-:where([data-look="standard"], [data-look="standard"] *).ui-chh__row { height: 34px; padding: 0 var(--tc-space-1) 0 var(--tc-space-2-5); border-radius: var(--tc-radius-lg); }
-:where([data-look="clean"], [data-look="clean"] *).ui-chh__row { height: 32px; padding: 0 var(--tc-space-1) 0 var(--tc-space-2-5); border-radius: var(--tc-radius-sm); }
+.ui-chh__row { height: 32px; padding: 0 var(--tc-space-1) 0 var(--tc-space-2-5); border-radius: var(--tc-radius-sm); }
 /* Group rows: the label sits low, so it reads as the head of what follows */
 .ui-chh__head-row { align-items: flex-end; padding-bottom: var(--tc-space-1-5) !important; color: var(--tc-text-muted); }
-:where([data-look="standard"], [data-look="standard"] *).ui-chh__group-label { min-width: 0; overflow: hidden; font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-tight); white-space: nowrap; text-overflow: ellipsis; }
-:where([data-look="clean"], [data-look="clean"] *).ui-chh__group-label { min-width: 0; overflow: hidden; font-size: var(--tc-font-size-2xs); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-tight); letter-spacing: var(--tc-tracking-caps); text-transform: uppercase; white-space: nowrap; text-overflow: ellipsis; }
+.ui-chh__group-label { min-width: 0; overflow: hidden; font-size: var(--tc-font-size-2xs); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-tight); letter-spacing: var(--tc-tracking-caps); text-transform: uppercase; white-space: nowrap; text-overflow: ellipsis; }
 .ui-chh__head-row[data-kind="folder"] .ui-chh__group-label { color: var(--tc-text-secondary); text-transform: none; letter-spacing: 0; }
-:where([data-look="clean"], [data-look="clean"] *).ui-chh__head-row[data-kind="folder"] .ui-chh__group-label { font-size: var(--tc-font-size-sm); }
+.ui-chh__head-row[data-kind="folder"] .ui-chh__group-label { font-size: var(--tc-font-size-sm); }
 .ui-chh__group-count { margin-left: auto; padding-right: var(--tc-space-1-5); font-size: var(--tc-font-size-xs); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); font-variant-numeric: tabular-nums; opacity: 0; transition: opacity var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-chh__head-row:is(:hover, :focus-visible) .ui-chh__group-count, .ui-chh__head-row[data-kind="folder"] .ui-chh__group-count, .ui-chh__head-row[aria-expanded="false"] .ui-chh__group-count { opacity: 1; }
 .ui-chh__chevron { display: grid; place-items: center; width: 12px; height: 16px; margin-left: calc(-1 * var(--tc-space-1)); color: var(--tc-icon-muted); transition: transform var(--tc-duration-moderate) var(--tc-ease-move); }
@@ -1033,15 +992,10 @@ export class TcChatHistory extends TcElement {
 .ui-chh__head-row[aria-expanded="false"] .ui-chh__chevron { transform: rotate(-90deg); }
 .ui-chh__folder { display: grid; place-items: center; color: var(--tc-icon-muted); }
 .ui-chh__folder .ui-chh__glyph { width: 14px; height: 14px; }
-/* Chat rows */
-:where([data-look="standard"], [data-look="standard"] *).ui-chh__item { font-size: var(--tc-font-size-md); color: var(--tc-text-secondary); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="standard"], [data-look="standard"] *).ui-chh__item:hover,
-:where([data-look="standard"], [data-look="standard"] *).ui-chh__item[data-menu] { background: var(--tc-fill-hover); color: var(--tc-text-primary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-chh__item[aria-selected="true"] { background: var(--tc-fill-default); color: var(--tc-text-primary); font-weight: var(--tc-font-weight-medium); }
-:where([data-look="clean"], [data-look="clean"] *).ui-chh__item { font-size: var(--tc-font-size-md); color: var(--tc-text-primary); transition: background-color var(--tc-duration-instant) var(--tc-ease-decelerate); }
-:where([data-look="clean"], [data-look="clean"] *).ui-chh__item:hover,
-:where([data-look="clean"], [data-look="clean"] *).ui-chh__item[data-menu] { background: var(--tc-fill-subtle); }
-:where([data-look="clean"], [data-look="clean"] *).ui-chh__item[aria-selected="true"] { background: var(--tc-fill-default); color: var(--tc-text-strong); font-weight: var(--tc-font-weight-medium); }
+.ui-chh__item { font-size: var(--tc-font-size-md); color: var(--tc-text-primary); transition: background-color var(--tc-duration-instant) var(--tc-ease-decelerate); }
+.ui-chh__item:hover,
+.ui-chh__item[data-menu] { background: var(--tc-fill-subtle); }
+.ui-chh__item[aria-selected="true"] { background: var(--tc-fill-default); color: var(--tc-text-strong); font-weight: var(--tc-font-weight-medium); }
 .ui-chh__title { flex: 1 1 auto; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .ui-chh__mark { border-radius: var(--tc-radius-2xs); background: var(--tc-accent-subtle); color: var(--tc-accent-text); }
 .ui-chh__pin-mark { display: grid; place-items: center; color: var(--tc-icon-muted); }
@@ -1057,23 +1011,21 @@ export class TcChatHistory extends TcElement {
 .ui-chh__empty { padding: var(--tc-space-6) var(--tc-space-2) var(--tc-space-5); font-size: var(--tc-font-size-md); text-align: center; color: var(--tc-text-muted); overflow-wrap: anywhere; }
 /* ----- Foot: the keyboard hints, or Undo after a delete ----- */
 .ui-chh__foot { display: flex; align-items: center; gap: var(--tc-space-2); min-width: 0; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); }
-:where([data-look="standard"], [data-look="standard"] *).ui-chh__foot { min-height: 38px; padding: var(--tc-space-1) var(--tc-space-1) 0 var(--tc-space-3); }
-:where([data-look="clean"], [data-look="clean"] *).ui-chh__foot { min-height: 40px; padding: 0 var(--tc-space-2) 0 var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-chh__foot { min-height: 40px; padding: 0 var(--tc-space-2) 0 var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-chh__hints { display: flex; flex: 1; align-items: center; gap: var(--tc-space-3); min-width: 0; overflow: hidden; white-space: nowrap; }
 .ui-chh__hint { display: inline-flex; align-items: center; gap: var(--tc-space-1); }
 .ui-chh__hint kbd, .ui-chh__kbd { display: inline-grid; place-items: center; min-width: var(--tc-kbd-h); height: var(--tc-kbd-h); padding: 0 var(--tc-kbd-px); border-radius: var(--tc-kbd-radius); background: var(--tc-kbd-bg); box-shadow: var(--tc-kbd-shadow); font-family: inherit; font-size: var(--tc-kbd-font-size); line-height: var(--tc-kbd-h); font-weight: var(--tc-kbd-font-weight); color: var(--tc-kbd-fg); }
 .ui-chh__hint kbd + kbd { margin-left: calc(-1 * var(--tc-space-0-5)); }
 .ui-chh__deleted { display: flex; flex: 1; min-width: 0; animation: ui-chh-in var(--tc-duration-slow) var(--tc-ease-standard) both; }
 .ui-chh__deleted-text { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-/* Undo: Button's secondary (small in Standard, the default size in Clean) */
+/* Undo: Button's secondary, the default size */
 .ui-chh__undo { display: inline-flex; flex: none; align-items: center; gap: var(--tc-space-1); height: var(--tc-control-h-sm); padding: 0 var(--tc-control-px-sm) 0 var(--tc-space-2); border-radius: var(--tc-control-radius-sm); background: var(--tc-action-secondary-bg); box-shadow: var(--tc-action-secondary-shadow); font-size: var(--tc-control-font-size); font-weight: var(--tc-control-font-weight); line-height: var(--tc-line-height-normal); color: var(--tc-action-secondary-fg); white-space: nowrap; animation: ui-chh-in var(--tc-duration-slow) var(--tc-ease-standard) both; }
-:where([data-look="clean"], [data-look="clean"] *).ui-chh__undo { gap: var(--tc-space-1-5); height: var(--tc-control-h-md); padding: 0 var(--tc-control-px-md) 0 var(--tc-space-2); border-radius: var(--tc-control-radius-md); }
+.ui-chh__undo { gap: var(--tc-space-1-5); height: var(--tc-control-h-md); padding: 0 var(--tc-control-px-md) 0 var(--tc-space-2); border-radius: var(--tc-control-radius-md); }
 .ui-chh__undo:hover { box-shadow: var(--tc-action-secondary-shadow-hover); }
 .ui-chh__undo .ui-chh__glyph { width: 14px; height: 14px; }
 /* ----- In context: what's loaded from earlier chats, each with Remove ----- */
 .ui-chh__ctx { display: grid; border-top: var(--tc-hairline) solid var(--tc-divider); }
-:where([data-look="standard"], [data-look="standard"] *).ui-chh__ctx { padding: var(--tc-space-2) var(--tc-space-2-5) var(--tc-space-2-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-chh__ctx { padding: var(--tc-space-2) var(--tc-space-3) var(--tc-space-2-5); }
+.ui-chh__ctx { padding: var(--tc-space-2) var(--tc-space-3) var(--tc-space-2-5); }
 .ui-chh__ctx-head { display: flex; align-items: center; gap: var(--tc-space-1-5); margin: 0 0 var(--tc-space-1-5); font-size: var(--tc-caption-font-size); font-weight: var(--tc-caption-font-weight); line-height: var(--tc-caption-line-height); letter-spacing: var(--tc-caption-tracking); text-transform: var(--tc-caption-transform); color: var(--tc-caption-color); }
 .ui-chh__ctx-head .ui-chh__glyph { width: 14px; height: 14px; color: var(--tc-accent-text); }
 .ui-chh__ctx-count { min-width: 18px; height: 18px; padding: 0 var(--tc-space-1); border-radius: var(--tc-radius-badge); background: var(--tc-accent-subtle); color: var(--tc-accent-text); font-size: var(--tc-font-size-xs); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-none); letter-spacing: normal; text-align: center; display: inline-grid; place-items: center; text-transform: none; font-variant-numeric: tabular-nums; }

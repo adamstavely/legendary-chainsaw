@@ -9,7 +9,7 @@
 When a request falls where the AI is only partly proven or not proven – a capped confidence, who was notified, and how far the request is from the usual
 
 - **Element:** `<tc-capability-notice>`
-- **Size:** 8.1 KB gzip · 26.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.6 KB gzip · 24.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -57,11 +57,10 @@ and who was told; the notice says so.
 4. **Facts** `.ui-cpn__facts` – the confidence cap and who was notified
 5. **Distance from usual** `.ui-cpn__fold` – the score, and on opening the scale with the usual range and threshold
 
-## Looks
+## Appearance
 
-Standard is a band in the level's tone – amber or red tint with a hairline border – with the icon and the chips on
-white. Clean is a white card with the tone as a thin rule down its left edge, a tinted icon, lighter type and thinner
-icons. It's a notice, not a card, so neither look has a card header.
+A white card with the tone as a thin rule down its left edge, a tinted icon, lighter type and thin icons. It's a
+notice, not a card, so it has no card header.
 
 ## Usage
 
@@ -181,7 +180,6 @@ export class CapabilityNoticeExample {
 | `distanceLabel` | `distance-label` | `string` | `"Distance from usual"` | The name of the score – the toggle's label and the scale's name |
 | `distanceNote` | `distance-note` | `string` | `"How far this request is from the ones the AI usually handles. Higher means less familiar."` | A sentence under the scale saying what the score means |
 | `open` | `open` | `boolean` | `false` | Whether the distance detail is open |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -193,12 +191,12 @@ export class CapabilityNoticeExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-capability-notice-fg` | `var(--tc-status-warning-fg)` | both |
-| `--tc-capability-notice-bg` | `var(--tc-status-warning-bg)` | both |
-| `--tc-capability-notice-border` | `var(--tc-status-warning-border)` | both |
-| `--tc-capability-notice-solid` | `var(--tc-status-warning-solid)` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-capability-notice-fg` | `var(--tc-status-warning-fg)` |
+| `--tc-capability-notice-bg` | `var(--tc-status-warning-bg)` |
+| `--tc-capability-notice-border` | `var(--tc-status-warning-border)` |
+| `--tc-capability-notice-solid` | `var(--tc-status-warning-solid)` |
 
 #### Design tokens it reads (66)
 
@@ -389,7 +387,7 @@ the usual range, up to 0.45”.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

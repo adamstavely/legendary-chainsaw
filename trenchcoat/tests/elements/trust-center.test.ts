@@ -1,7 +1,7 @@
 /*
  * <tc-trust-center> in real browsers: certifications with their status in words, documents to view or request (NDA
  * noted), the DPA, questions as disclosures, the roving keyboard, controlled use, the React wrapper and axe in both
- * looks and both themes.
+ * themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -35,30 +35,28 @@ const FAQS: TrustFaq[] = [
 const doc = (el: Element, id: string) => el.querySelector<HTMLElement>(`.ui-tcn__doc[data-id="${id}"]`)!;
 const faqBtn = (el: Element, id: string) => el.querySelector<HTMLButtonElement>(`[data-faq="${id}"]`)!;
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
-const make = (look: "standard" | "clean" = "standard") =>
+const make = (look: "clean" = "clean") =>
   fixture<TcTrustCenter>(
     html`<tc-trust-center look=${look} description="Quanta Workspace." .certifications=${CERTS} .documents=${DOCS} .dpa=${{ status: "not-signed", version: "v3.1" }} .faqs=${FAQS} last-updated=${Date.UTC(2026, 10, 3, 12)}></tc-trust-center>`,
   );
 
 describe("tc-trust-center", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: four named sections; certifications with status in words; one tab stop for documents and one for questions`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("tcn");
-      expect(el.dataset.look).toBe(look);
-      const sections = [...el.querySelectorAll("section")].map((s) => document.getElementById(s.getAttribute("aria-labelledby")!)!.textContent);
-      expect(sections).toEqual(["Certifications and frameworks", "Security documents", "Data Processing Agreement", "Common questions"]);
-      expect([...el.querySelectorAll(".ui-tcn__cert")].map((c) => [c.querySelector(".ui-tcn__cert-name")!.textContent, c.querySelector(".ui-tcn__pill")!.textContent!.trim()])).toEqual([
-        ["ISO 27001", "Certified"],
-        ["ISO 42001", "In progress"],
-        ["CSA STAR", "Planned"],
-      ]);
-      expect(el.querySelector(".ui-tcn__cert")!.querySelector(".ui-tcn__cert-meta")!.textContent).toBe("2026–2029 · Auditor Halden Assurance");
-      expect(el.querySelector(".ui-tcn__updated")!.textContent).toMatch(/^Updated /);
-      expect(el.querySelectorAll('.ui-tcn__docs [tabindex="0"]')).toHaveLength(1);
-      expect(el.querySelectorAll('.ui-tcn__faqs [tabindex="0"]')).toHaveLength(1);
-    });
-  }
+  test(`four named sections; certifications with status in words; one tab stop for documents and one for questions`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("tcn");
+    expect(el.dataset.look).toBe("clean");
+    const sections = [...el.querySelectorAll("section")].map((s) => document.getElementById(s.getAttribute("aria-labelledby")!)!.textContent);
+    expect(sections).toEqual(["Certifications and frameworks", "Security documents", "Data Processing Agreement", "Common questions"]);
+    expect([...el.querySelectorAll(".ui-tcn__cert")].map((c) => [c.querySelector(".ui-tcn__cert-name")!.textContent, c.querySelector(".ui-tcn__pill")!.textContent!.trim()])).toEqual([
+      ["ISO 27001", "Certified"],
+      ["ISO 42001", "In progress"],
+      ["CSA STAR", "Planned"],
+    ]);
+    expect(el.querySelector(".ui-tcn__cert")!.querySelector(".ui-tcn__cert-meta")!.textContent).toBe("2026–2029 · Auditor Halden Assurance");
+    expect(el.querySelector(".ui-tcn__updated")!.textContent).toMatch(/^Updated /);
+    expect(el.querySelectorAll('.ui-tcn__docs [tabindex="0"]')).toHaveLength(1);
+    expect(el.querySelectorAll('.ui-tcn__faqs [tabindex="0"]')).toHaveLength(1);
+  });
 
   test("documents: View for public and granted, Request access for the rest, Requested shown, NDA in words", async () => {
     const el = await make();

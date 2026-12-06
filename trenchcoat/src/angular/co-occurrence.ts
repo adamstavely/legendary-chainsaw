@@ -63,7 +63,6 @@ export class CoOccurrence {
   @Input() set locale(v: TcCoOccurrence["locale"]) {
     this.#el.locale = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcCoOccurrence["look"]) {
     this.#el.look = v;
   }

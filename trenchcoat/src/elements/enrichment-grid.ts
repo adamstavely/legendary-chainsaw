@@ -13,7 +13,7 @@ import { safeUrl } from "./internal/safe-url";
  * shimmer), done (the value, with how sure the model was and a link to its source), failed (with Retry) or "Review"
  * when a person should look. The header counts the run in words – "1,204 of 2,000 cells · 3 failed · ~4 min left" –
  * with Pause / Resume and Retry failed. Only the rows in view are drawn, so thousands of rows scroll smoothly.
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-enrichment-grid heading="Vendors" running .columns=${columns} .rows=${rows} .remaining=${240000}></tc-enrichment-grid>
  *
@@ -486,7 +486,6 @@ export class TcEnrichmentGrid extends TcElement {
   }
 
   protected override render() {
-    const clean = this.resolvedLook === "clean";
     const p = enrichmentProgress(this.columns, this.rows);
     const n = this.rows.length;
     const aside = html`<span class="ui-eng__progress">${this.progressText(p)}</span>`;
@@ -512,39 +511,14 @@ export class TcEnrichmentGrid extends TcElement {
         </div>`
       : html`<p class="ui-eng__none">No columns yet</p>`;
     const body = html`${this.renderBar(p)}${grid}`;
-    return html`${clean ? html`<div class="ui-eng__card">${head}${body}</div>` : html`${head}<div class="ui-eng__card">${body}</div>`}
+    return html`${html`<div class="ui-eng__card">${head}${body}</div>`}
       <span class="ui-eng__sr" id=${`${this.uid}-keys`}>Enter picks the cell, R retries a failed cell</span>
       <span class="ui-eng__sr" role="status">${this.said}</span>`;
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="eng"] {
-  --tc-eng-row-h: 36px;
-  --tc-eng-h: 420px;
-  --tc-eng-col-w: 140px;
-  --tc-eng-ai-w: 180px;
-  --tc-eng-meter-h: 4px;
-  --tc-eng-tip-w: 280px;
-  --tc-eng-pick-w: 2px;
-  box-sizing: border-box;
-  container-type: inline-size;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  width: 100%;
-  min-width: 0;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-secondary);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="eng"] {
+/* One white card */
+[data-ui="eng"] {
   --tc-eng-row-h: 36px;
   --tc-eng-h: 420px;
   --tc-eng-col-w: 140px;
@@ -570,9 +544,8 @@ export class TcEnrichmentGrid extends TcElement {
 [data-ui="eng"] button:focus-visible, .ui-eng__cell:focus-visible, .ui-eng__colhead:focus-visible { outline: var(--tc-focus-outline); outline-offset: calc(var(--tc-focus-ring-offset) * -1); }
 .ui-eng__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ui-eng__glyph { display: block; flex: none; width: 14px; height: 14px; }
-:where([data-look="standard"], [data-look="standard"] *).ui-eng__card { min-width: 0; overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-eng__card { min-width: 0; overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-eng__card > .tc-head + * { border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-eng__card { min-width: 0; overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+.ui-eng__card > .tc-head + * { border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-eng__progress { font-size: var(--tc-font-size-sm); font-variant-numeric: tabular-nums; color: var(--tc-text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 /* ----- The bar: a thin meter and the run's actions ----- */
 .ui-eng__bar { display: flex; align-items: center; gap: var(--tc-space-3); padding: var(--tc-space-2) var(--tc-space-3); border-bottom: var(--tc-hairline) solid var(--tc-divider); }
@@ -589,8 +562,7 @@ export class TcEnrichmentGrid extends TcElement {
 .ui-eng__row:not(.ui-eng__headrow) { position: absolute; left: 0; right: 0; border-bottom: var(--tc-hairline) solid var(--tc-divider); }
 .ui-eng__row:not(.ui-eng__headrow):hover { background: var(--tc-fill-subtle); }
 .ui-eng__headrow { position: sticky; top: 0; z-index: 2; background: inherit; border-bottom: var(--tc-hairline) solid var(--tc-divider); }
-:where([data-look="standard"], [data-look="standard"] *) .ui-eng__headrow { background: var(--tc-surface-on-tray); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-eng__headrow { background: var(--tc-surface-raised); }
+.ui-eng__headrow { background: var(--tc-surface-raised); }
 .ui-eng__colhead { position: relative; display: flex; align-items: center; gap: var(--tc-space-1); min-width: 0; padding: 0 var(--tc-space-3); font-size: var(--tc-caption-font-size); font-weight: var(--tc-caption-font-weight); line-height: var(--tc-caption-line-height); letter-spacing: var(--tc-caption-tracking); text-transform: var(--tc-caption-transform); color: var(--tc-caption-color); }
 .ui-eng__colname { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ui-eng__spark { display: inline-flex; color: var(--tc-accent-text); }

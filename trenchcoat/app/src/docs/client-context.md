@@ -46,11 +46,10 @@ the page's data wins.
 9. **Mention** `.ui-cx__mention` – a mentioned report; opens it
 10. **Report** `.ui-cx__report` – a report that opens to its summary and actions
 
-## Looks
+## Appearance
 
-Standard puts the header on a gray tray, with the KPI cards and the main card as white cards on it. Clean is one
-white card: the KPIs are quiet outlined tiles and the sections sit below a hairline. The buttons and the section tabs
-are `tc-button` and `tc-segmented-control` in the same look.
+One white card: the KPIs are quiet outlined tiles and the sections sit below a hairline. The buttons and the section
+tabs are `tc-button` and `tc-segmented-control`.
 
 ## Keyboard
 

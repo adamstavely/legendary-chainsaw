@@ -35,12 +35,11 @@ builds on it. The rest dims, so it's easy to see which question a paper resolved
 5. **Lines** `.ui-tsp__lines` – the links between cards, the traced path drawn darker
 6. **More** `.ui-tsp__more` – “+80 more citing works” under a stage with items not shown
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it. Clean is one white card with the
-header as its first row. The columns, cards and lines are the same in both. Each stage's colour comes from
-`--tc-tsp-question`, `--tc-tsp-gap`, `--tc-tsp-work`, `--tc-tsp-paper` and `--tc-tsp-cited`, and the column width from
-`--tc-tsp-col`; set any of them on the element.
+One white card, with the header as its first row. Each stage's colour comes from `--tc-tsp-question`, `--tc-tsp-gap`,
+`--tc-tsp-work`, `--tc-tsp-paper` and `--tc-tsp-cited`, and the column width from `--tc-tsp-col`; set any of them on
+the element.
 
 ## Keyboard
 

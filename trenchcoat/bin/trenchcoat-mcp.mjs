@@ -68,7 +68,7 @@ const TOOLS = [
   },
   {
     name: "render_chart",
-    description: "Draw a chart spec as a standalone SVG (the tokens resolved for a look and theme). Data must be inline: rows, { values } or { csv }. Use it to show a chart, or check one looks right before placing <tc-chart> in a page.",
+    description: "Draw a chart spec as a standalone SVG (the tokens resolved for a theme). Data must be inline: rows, { values } or { csv }. Use it to show a chart, or check one looks right before placing <tc-chart> in a page.",
     inputSchema: {
       type: "object",
       properties: {
@@ -76,7 +76,6 @@ const TOOLS = [
         width: { type: "number", description: "Width in px; by default 720" },
         height: { type: "number", description: "The plot's height in px; by default the chart's own" },
         theme: { type: "string", enum: ["light", "dark"] },
-        look: { type: "string", enum: ["standard", "clean"] },
       },
       required: ["spec"],
     },
@@ -112,7 +111,7 @@ async function chartTool(name, args) {
     if (!check.valid) return refused(`The spec isn't valid: ${check.errors.map((e) => `${e.path || "spec"} ${e.message}`).join("; ")}`);
     const width = Number.isFinite(args.width) ? Math.min(2400, Math.max(120, args.width)) : 720;
     const height = Number.isFinite(args.height) ? Math.min(2400, Math.max(60, args.height)) : undefined;
-    const svg = await c.renderChartToSVG(spec, { width, height, theme: args.theme === "dark" ? "dark" : "light", look: args.look === "clean" ? "clean" : "standard", tokensCss: tokensCss() });
+    const svg = await c.renderChartToSVG(spec, { width, height, theme: args.theme === "dark" ? "dark" : "light", tokensCss: tokensCss() });
     return text(svg);
   }
   if (name === "suggest_charts") {

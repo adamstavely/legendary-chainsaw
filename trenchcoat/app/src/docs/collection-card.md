@@ -32,11 +32,11 @@ The whole card opens the collection, but a click that ends a text selection does
 6. **Items** `.ui-clc__items` – the names inside `.ui-clc__item`, with "…" `.ui-clc__more` for the ones that don't fit
 7. **Link** `.ui-clc__action` – "Browse …" with an arrow `.ui-clc__arrow`
 
-## Looks
+## Appearance
 
-Standard sets the card on a gray tray; Clean is one white card. Both lift a little on hover and show the focus ring
-round the whole card. A page can set `--tc-clc-pad`, the card's padding, and `--tc-clc-thumb-ratio`, the previews'
-shape (16 / 10 by default). At 360px wide and under, the title shrinks and the counts wrap under it.
+One white card. It lifts a little on hover and shows the focus ring round the whole card. A page can set
+`--tc-clc-pad`, the card's padding, and `--tc-clc-thumb-ratio`, the previews' shape (16 / 10 by default). At 360px
+wide and under, the title shrinks and the counts wrap under it.
 
 ## Keyboard
 

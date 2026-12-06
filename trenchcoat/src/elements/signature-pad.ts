@@ -16,7 +16,7 @@ import { cardHead } from "./internal/card-head";
  *     export the signature
  *   · a form control (form-associated): the value is submitted as JSON under `name`, `required` blocks an empty
  *     submit, a form reset clears it, a disabled fieldset disables it
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-signature-pad name="signature" required signer="Noor Haddad" statement="By signing you accept…"></tc-signature-pad>
  */
@@ -470,25 +470,8 @@ export class TcSignaturePad extends TcElement {
   --tc-sigp-pad-min-h: 120px;
   --tc-sigp-line-inset: 28%;
 }
-/* Standard: the header on a gray tray, above a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="sigp"] {
-  position: relative;
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-secondary);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one white card, the header its first row */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="sigp"] {
+/* One white card, the header its first row */
+[data-ui="sigp"] {
   position: relative;
   display: block;
   box-sizing: border-box;
@@ -509,8 +492,7 @@ export class TcSignaturePad extends TcElement {
 [data-ui="sigp"] *, [data-ui="sigp"] *::before, [data-ui="sigp"] *::after { box-sizing: border-box; }
 [data-ui="sigp"] p { margin: 0; }
 .ui-sigp__card { display: grid; gap: var(--tc-space-3); padding: var(--tc-space-4); }
-:where([data-look="standard"], [data-look="standard"] *).ui-sigp__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-sigp__card { padding-top: 0; }
+.ui-sigp__card { padding-top: 0; }
 /* ----- The pad ----- */
 .ui-sigp__field { position: relative; display: grid; gap: var(--tc-space-2); }
 .ui-sigp__surface {

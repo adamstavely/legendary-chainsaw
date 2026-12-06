@@ -30,14 +30,12 @@ const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEve
 
 describe("tc-breakdown-chart", () => {
   test("the host is the root and the region, named by the heading", async () => {
-    const el = await fixture<TcBreakdownChart>(html`<tc-breakdown-chart look="standard" .records=${records} .dimensions=${dimensions} .measures=${measures}></tc-breakdown-chart>`);
+    const el = await fixture<TcBreakdownChart>(html`<tc-breakdown-chart .records=${records} .dimensions=${dimensions} .measures=${measures}></tc-breakdown-chart>`);
     expect(el.dataset.ui).toBe("bc");
-    expect(el.dataset.look).toBe("standard");
+    expect(el.dataset.look).toBe("clean");
     expect(el.getAttribute("role")).toBe("region");
     expect(el.getAttribute("aria-label")).toBe("Workload");
-    expect(el.querySelector(".ui-bc__card")).toBeTruthy();
     el.heading = "Points";
-    el.look = "clean";
     await settle();
     expect(el.getAttribute("aria-label")).toBe("Points");
     expect(el.querySelector(".ui-bc__card")).toBeNull();
@@ -203,7 +201,7 @@ describe("tc-breakdown-chart", () => {
   });
 
   test("value icons are cloned under the bars, in the table and the breakdown", async () => {
-    const icon = breakdownStatusIcon({ kind: "done", color: "#2f6bff", look: "standard" });
+    const icon = breakdownStatusIcon({ kind: "done", color: "#2f6bff", look: "clean" });
     icon.setAttribute("data-mine", "");
     const dims = [{ ...dimensions[0], icons: { "2025": icon } }, dimensions[1]];
     const el = await fixture<TcBreakdownChart>(html`<tc-breakdown-chart .records=${records} .dimensions=${dims} .measures=${measures}></tc-breakdown-chart>`);
@@ -219,28 +217,26 @@ describe("tc-breakdown-chart", () => {
     expect([svg.getAttribute("width"), svg.getAttribute("stroke-width"), svg.getAttribute("stroke")]).toEqual(["16", "1.1", "#737373"]);
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`the legend wraps at narrow widths instead of cutting chips off (${look})`, async () => {
-      const many: BreakdownDimension[] = [dimensions[0], { key: "team", label: "Team", values: ["Core platform", "Growth marketing", "Design systems", "Data science", "Infrastructure", "Support"] }];
-      const rows = many[1].values!.map((team, i) => ({ year: 2025 + (i % 2), team, points: i + 1 }));
-      const wrap = await fixture(html`<div style="width: 320px"><tc-breakdown-chart look=${look} .records=${rows} .dimensions=${many} .measures=${measures}></tc-breakdown-chart></div>`);
-      const el = wrap.querySelector<TcBreakdownChart>("tc-breakdown-chart")!;
-      await settle();
-      const legend = el.querySelector<HTMLElement>(".ui-bc__legend")!;
-      expect(getComputedStyle(legend).flexWrap).toBe("wrap");
-      const box = el.getBoundingClientRect();
-      const chips = [...el.querySelectorAll<HTMLElement>(".ui-bc__chip")];
-      expect(chips).toHaveLength(6);
-      for (const c of chips) {
-        const r = c.getBoundingClientRect();
-        expect(r.left).toBeGreaterThanOrEqual(box.left);
-        expect(r.right).toBeLessThanOrEqual(box.right + 0.5);
-      }
-      // More than one row of chips
-      expect(new Set(chips.map((c) => Math.round(c.getBoundingClientRect().top))).size).toBeGreaterThan(1);
-      expect(legend.scrollWidth).toBeLessThanOrEqual(legend.clientWidth + 1);
-    });
-  }
+  test(`the legend wraps at narrow widths instead of cutting chips off (clean)`, async () => {
+    const many: BreakdownDimension[] = [dimensions[0], { key: "team", label: "Team", values: ["Core platform", "Growth marketing", "Design systems", "Data science", "Infrastructure", "Support"] }];
+    const rows = many[1].values!.map((team, i) => ({ year: 2025 + (i % 2), team, points: i + 1 }));
+    const wrap = await fixture(html`<div style="width: 320px"><tc-breakdown-chart look=clean .records=${rows} .dimensions=${many} .measures=${measures}></tc-breakdown-chart></div>`);
+    const el = wrap.querySelector<TcBreakdownChart>("tc-breakdown-chart")!;
+    await settle();
+    const legend = el.querySelector<HTMLElement>(".ui-bc__legend")!;
+    expect(getComputedStyle(legend).flexWrap).toBe("wrap");
+    const box = el.getBoundingClientRect();
+    const chips = [...el.querySelectorAll<HTMLElement>(".ui-bc__chip")];
+    expect(chips).toHaveLength(6);
+    for (const c of chips) {
+      const r = c.getBoundingClientRect();
+      expect(r.left).toBeGreaterThanOrEqual(box.left);
+      expect(r.right).toBeLessThanOrEqual(box.right + 0.5);
+    }
+    // More than one row of chips
+    expect(new Set(chips.map((c) => Math.round(c.getBoundingClientRect().top))).size).toBeGreaterThan(1);
+    expect(legend.scrollWidth).toBeLessThanOrEqual(legend.clientWidth + 1);
+  });
 
   test("fill: grows past 560px to the container's width", async () => {
     const wrap = await fixture(html`<div style="width: 900px">

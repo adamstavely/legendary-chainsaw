@@ -34,11 +34,11 @@ together, so the rows stay aligned. Three cards sit side by side on wide contain
 8. **Details toggle** `.ui-pp__toggle` – Show / Hide details
 9. **Details** `.ui-pp__details` – the integrations `.ui-pp__apps` and the features `.ui-pp__features`
 
-## Looks
+## Appearance
 
-The section sits on the sunken surface with white cards in both looks; the switch and the buttons follow the look
-(Clean's are smaller and flatter). Component tokens on the element: `--tc-pp-max` (the plans' width, 1152 px),
-`--tc-pp-pad-top` / `--tc-pp-pad-bottom` and the featured card's `--tc-pp-featured-border` / `--tc-pp-featured-glow`.
+The section sits on the sunken surface with white cards; the switch and the buttons are small and flat. Component
+tokens on the element: `--tc-pp-max` (the plans' width, 1152 px), `--tc-pp-pad-top` / `--tc-pp-pad-bottom` and the
+featured card's `--tc-pp-featured-border` / `--tc-pp-featured-glow`.
 
 ## Keyboard
 

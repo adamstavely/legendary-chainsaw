@@ -16,7 +16,7 @@ import { formatDate, isMac } from "./internal/util";
  *   · the calendar is a WAI-ARIA grid, a row per weekday: ↑ / ↓ move a day, ← / → a week, Page Up / Down four weeks,
  *     Home / End to the row's first and last week, ⌘/Ctrl+Home / End to the first and last day; Enter or Space
  *     selects the day, Escape clears it; Tab leaves the grid
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-activity-calendar .days=${[{ date: Date.parse("2026-10-27T12:00"), value: 4 }, …]}></tc-activity-calendar>
  */
@@ -381,24 +381,8 @@ export class TcActivityCalendar extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="acal"] {
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="acal"] {
+/* One quiet white card */
+[data-ui="acal"] {
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -421,7 +405,6 @@ export class TcActivityCalendar extends TcElement {
 [data-ui="acal"] p { margin: 0; }
 [data-ui="acal"] svg { display: block; flex: none; }
 .ui-acal__sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-acal__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 /* ----- The header's total ----- */
 .ui-acal__total { display: grid; flex: none; justify-items: end; }
 .ui-acal__total-label { font-size: var(--tc-font-size-xs); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); }
@@ -429,7 +412,7 @@ export class TcActivityCalendar extends TcElement {
 /* ----- The calendar: weeks scroll sideways, the newest in view ----- */
 /* No padding on the left: the sticky weekday column holds the inset, so weeks never show beside it */
 .ui-acal__scroll { overflow-x: auto; padding: var(--tc-space-4) var(--tc-space-4) var(--tc-space-2) 0; scrollbar-width: thin; }
-:where([data-look="clean"], [data-look="clean"] *).ui-acal__scroll { padding-top: var(--tc-space-2); }
+.ui-acal__scroll { padding-top: var(--tc-space-2); }
 .ui-acal__grid { border-collapse: separate; border-spacing: var(--tc-acal-gap); margin: calc(-1 * var(--tc-acal-gap)) calc(-1 * var(--tc-acal-gap)) calc(-1 * var(--tc-acal-gap)) 0; }
 .ui-acal__grid th, .ui-acal__grid td { padding: 0; font-weight: inherit; }
 .ui-acal__month { position: relative; height: 15px; text-align: left; vertical-align: bottom; }
@@ -437,8 +420,7 @@ export class TcActivityCalendar extends TcElement {
 .ui-acal__weekday { padding-right: var(--tc-space-1-5) !important; font-size: var(--tc-font-size-2xs); line-height: var(--tc-line-height-none); color: var(--tc-text-muted); text-align: left; white-space: nowrap; }
 /* The weekday names stay put while the weeks scroll under them */
 .ui-acal__weekday, .ui-acal__corner { position: sticky; left: 0; z-index: 1; padding-left: var(--tc-space-4) !important; box-shadow: 0 0 0 var(--tc-acal-gap) var(--tc-acal-bg); background: var(--tc-acal-bg); }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="acal"] { --tc-acal-bg: var(--tc-surface-on-tray); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="acal"] { --tc-acal-bg: var(--tc-surface-raised); }
+[data-ui="acal"] { --tc-acal-bg: var(--tc-surface-raised); }
 .ui-acal__weekday > span[aria-hidden] { visibility: hidden; }
 .ui-acal__weekday > span[data-show] { visibility: visible; }
 /* A day: a small square, the track when nothing happened, the ink mixed in by level, outlined when there's no data */

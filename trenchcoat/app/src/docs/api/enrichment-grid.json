@@ -78,14 +78,6 @@
      "readonly": false
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -120,59 +112,31 @@
    "cssProperties": [
     {
      "name": "--tc-eng-row-h",
-     "value": "36px",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "36px"
     },
     {
      "name": "--tc-eng-h",
-     "value": "420px",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "420px"
     },
     {
      "name": "--tc-eng-col-w",
-     "value": "140px",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "140px"
     },
     {
      "name": "--tc-eng-ai-w",
-     "value": "180px",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "180px"
     },
     {
      "name": "--tc-eng-meter-h",
-     "value": "4px",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "4px"
     },
     {
      "name": "--tc-eng-tip-w",
-     "value": "280px",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "280px"
     },
     {
      "name": "--tc-eng-pick-w",
-     "value": "2px",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "2px"
     }
    ],
    "tokens": [
@@ -233,20 +197,15 @@
     "--tc-status-danger-fg",
     "--tc-status-warning-bg",
     "--tc-status-warning-fg",
-    "--tc-surface-on-tray",
     "--tc-surface-raised",
-    "--tc-surface-tray",
     "--tc-text-muted",
     "--tc-text-primary",
-    "--tc-text-secondary",
     "--tc-tooltip-bg",
     "--tc-tooltip-fg",
     "--tc-tooltip-font-size",
     "--tc-tooltip-px",
     "--tc-tooltip-py",
-    "--tc-tooltip-radius",
-    "--tc-tray-inset",
-    "--tc-tray-radius"
+    "--tc-tooltip-radius"
    ]
   }
  ],
@@ -704,7 +663,7 @@
   "windowed": false
  },
  "size": {
-  "min": 34539,
-  "gzip": 11060
+  "min": 31747,
+  "gzip": 10568
  }
 }

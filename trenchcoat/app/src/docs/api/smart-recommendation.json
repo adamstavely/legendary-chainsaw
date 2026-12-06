@@ -62,14 +62,6 @@
      "readonly": false
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -116,7 +108,6 @@
     "--tc-action-secondary-fg",
     "--tc-action-secondary-shadow",
     "--tc-action-secondary-shadow-hover",
-    "--tc-border-strong",
     "--tc-card-radius",
     "--tc-card-shadow",
     "--tc-control-font-size",
@@ -141,7 +132,6 @@
     "--tc-focus-ring-offset",
     "--tc-focus-ring-width",
     "--tc-font-sans",
-    "--tc-font-size-lg",
     "--tc-font-size-md",
     "--tc-font-size-sm",
     "--tc-font-weight-medium",
@@ -164,9 +154,7 @@
     "--tc-pill-font-size",
     "--tc-pill-font-size-lg",
     "--tc-pill-font-weight",
-    "--tc-pill-h",
     "--tc-pill-h-lg",
-    "--tc-pill-px",
     "--tc-pill-px-lg",
     "--tc-pill-radius",
     "--tc-radius-2xs",
@@ -184,17 +172,12 @@
     "--tc-status-success-fg",
     "--tc-status-success-solid",
     "--tc-status-warning-solid",
-    "--tc-surface-on-tray",
     "--tc-surface-raised",
-    "--tc-surface-sunken",
     "--tc-text-disabled",
-    "--tc-text-muted",
     "--tc-text-primary",
     "--tc-text-secondary",
     "--tc-tone-violet-bg",
     "--tc-tone-violet-fg",
-    "--tc-tray-inset",
-    "--tc-tray-radius",
     "--tc-z-dropdown"
    ]
   }
@@ -589,7 +572,7 @@
   "windowed": false
  },
  "size": {
-  "min": 42832,
-  "gzip": 10765
+  "min": 30951,
+  "gzip": 9539
  }
 }

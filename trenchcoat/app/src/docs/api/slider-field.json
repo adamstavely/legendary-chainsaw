@@ -76,14 +76,6 @@
      "default": "false",
      "description": "Require a nonempty value.",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -402,7 +394,7 @@
   "windowed": false
  },
  "size": {
-  "min": 27419,
-  "gzip": 7748
+  "min": 25998,
+  "gzip": 7364
  }
 }

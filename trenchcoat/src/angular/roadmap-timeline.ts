@@ -55,7 +55,6 @@ export class RoadmapTimeline {
   @Input() set statusLabels(v: TcRoadmapTimeline["statusLabels"]) {
     this.#el.statusLabels = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcRoadmapTimeline["look"]) {
     this.#el.look = v;
   }

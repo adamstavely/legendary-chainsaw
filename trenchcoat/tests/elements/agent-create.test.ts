@@ -1,6 +1,6 @@
 /*
  * <tc-agent-create> in real browsers: describing, examples, Generate and streaming, editing every section of the
- * draft, Create and its checks, Start over, the React wrapper and axe in both looks and both themes.
+ * draft, Create and its checks, Start over, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -225,16 +225,14 @@ describe("React", () => {
 });
 
 describe("accessibility", () => {
-  for (const look of ["standard", "clean"]) {
-    for (const scheme of ["light", "dark"]) {
-      test(`no axe violations, ${look} ${scheme}`, async () => {
-        const wrap = await fixture<HTMLElement>(
-          html`<div data-look=${look} style=${`color-scheme: ${scheme}; background: Canvas`}><tc-agent-create prompt="Check claims" .examples=${["Match invoices"]} .draft=${DRAFT} .models=${MODELS}></tc-agent-create></div>`,
-        );
-        await finish(wrap);
-        const { violations } = await axe.run(wrap);
-        expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
-      });
-    }
+  for (const scheme of ["light", "dark"]) {
+    test(`no axe violations, ${scheme}`, async () => {
+      const wrap = await fixture<HTMLElement>(
+        html`<div data-look=clean style=${`color-scheme: ${scheme}; background: Canvas`}><tc-agent-create prompt="Check claims" .examples=${["Match invoices"]} .draft=${DRAFT} .models=${MODELS}></tc-agent-create></div>`,
+      );
+      await finish(wrap);
+      const { violations } = await axe.run(wrap);
+      expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
+    });
   }
 });

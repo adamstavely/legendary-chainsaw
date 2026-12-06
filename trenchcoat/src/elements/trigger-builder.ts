@@ -7,7 +7,6 @@ import { TcElement } from "./internal/base";
 import { copyText, clamp } from "./internal/util";
 import { cardHead } from "./internal/card-head";
 import { FocusRescueController, rescueFocus } from "./internal/controllers";
-import type { Look } from "./internal/look";
 import "./combobox";
 import type { ComboboxOption, ComboboxValueChange } from "./combobox";
 import "./date-range-picker";
@@ -19,8 +18,7 @@ import type { SegmentOption } from "./segmented-control";
  * <tc-trigger-builder> – when an automation runs: "when a deal changes stage", or "every Monday at 9". Pick an event
  * (a searchable combobox) or a schedule (hourly, daily, on some weekdays, monthly; a time; optionally only between two
  * dates, with the date-range picker), add conditions ("only if Amount is more than 10,000", all or any), and read it
- * back as one plain sentence with the next five run times below. Standard has the gray tray around a white card and
- * the time zone under it; Clean is one white card.
+ * back as one plain sentence with the next five run times below. One white card.
  *
  *   <tc-trigger-builder name="trigger" .events=${events} .value=${{ kind: "schedule", schedule: { frequency: "weekly", days: [1], time: "09:00" }, conditions: [], match: "all" }}></tc-trigger-builder>
  *
@@ -248,10 +246,8 @@ const getKindIcons = () =>
     webhook: iconEl("M2.25 8h8M7.25 4.75 10.5 8l-3.25 3.25M13.75 3.25v9.5"),
   });
 
-const summaryIcon = (look: Look) =>
-  html`<svg class="ui-tgb__summary-icon" viewBox="0 0 16 16" aria-hidden="true">${look === "clean"
-    ? svg`<path d="M8 2 9.5 6.5 14 8l-4.5 1.5L8 14 6.5 9.5 2 8l4.5-1.5Z"></path>`
-    : svg`<path d="M8 2.5 9.3 6.7 13.5 8l-4.2 1.3L8 13.5 6.7 9.3 2.5 8l4.2-1.3Z"></path>`}</svg>`;
+const summaryIcon = () =>
+  html`<svg class="ui-tgb__summary-icon" viewBox="0 0 16 16" aria-hidden="true">${svg`<path d="M8 2 9.5 6.5 14 8l-4.5 1.5L8 14 6.5 9.5 2 8l4.5-1.5Z"></path>`}</svg>`;
 const plusIcon = html`<svg viewBox="0 0 16 16" aria-hidden="true">${svg`<path d="M8 3.5v9M3.5 8h9"></path>`}</svg>`;
 const removeIcon = html`<svg viewBox="0 0 16 16" aria-hidden="true">${svg`<path d="m4.75 4.75 6.5 6.5M11.25 4.75l-6.5 6.5"></path>`}</svg>`;
 const chevronDown = html`<svg class="ui-tgb__select-chevron" viewBox="0 0 16 16" aria-hidden="true">${svg`<path d="M4.5 6.25 8 9.75l3.5-3.5"></path>`}</svg>`;
@@ -493,13 +489,13 @@ export class TcTriggerBuilder extends TcElement {
     return html`<div class="ui-tgb__row"><span class="ui-tgb__label" id=${`${this.uid}-${id}`}>${label}</span><div class="ui-tgb__control">${control}</div></div>`;
   }
 
-  private scheduleRows(look: Look) {
+  private scheduleRows() {
     const s = this.schedule;
     const disabled = this.isDisabled;
     const [hh, mm] = parseTime(s.time);
     const days = new Set(s.days ?? []);
     const freq = html`<tc-segmented-control
-      look=${look}
+      look="clean"
       class="ui-tgb__seg"
       size="sm"
       aria-labelledby=${`${this.uid}-repeat`}
@@ -579,7 +575,7 @@ export class TcTriggerBuilder extends TcElement {
     const end = active ? fromIso(active.end) : null;
     const today = dayOf(this.nowMs);
     const activeSeg = html`<tc-segmented-control
-      look=${look}
+      look="clean"
       class="ui-tgb__seg"
       size="sm"
       aria-labelledby=${`${this.uid}-active`}
@@ -599,7 +595,7 @@ export class TcTriggerBuilder extends TcElement {
       start && end
         ? html`<tc-date-range-picker
             class="ui-tgb__dates"
-            look=${look}
+            look="clean"
             .value=${{ start, end }}
             .presets=${ACTIVE_PRESETS}
             .compare=${false}
@@ -632,7 +628,7 @@ export class TcTriggerBuilder extends TcElement {
     return `${r.status} · ${r.message ?? (ok ? "Accepted" : "Rejected")}`;
   }
 
-  private webhookRows(look: Look) {
+  private webhookRows() {
     const disabled = this.isDisabled;
     const last = this.webhookLast;
     const ok = last ? last.status >= 200 && last.status < 300 : false;
@@ -643,7 +639,7 @@ export class TcTriggerBuilder extends TcElement {
         </div>`
       : html`<span class="ui-tgb__unit">No address yet – it appears once the trigger is saved.</span>`;
     const method = html`<tc-segmented-control
-      look=${look}
+      look="clean"
       class="ui-tgb__seg ui-tgb__method"
       size="sm"
       aria-labelledby=${`${this.uid}-method`}
@@ -691,7 +687,7 @@ export class TcTriggerBuilder extends TcElement {
     `;
   }
 
-  private conditionRows(look: Look) {
+  private conditionRows() {
     const fields = this.fields;
     if (!fields.length) return nothing;
     const disabled = this.isDisabled;
@@ -750,7 +746,7 @@ export class TcTriggerBuilder extends TcElement {
       conds.length > 1
         ? html`<div class="ui-tgb__match">
             <tc-segmented-control
-      look=${look}
+      look="clean"
               class="ui-tgb__seg"
               size="sm"
               aria-label="Conditions that must hold"
@@ -781,13 +777,11 @@ export class TcTriggerBuilder extends TcElement {
   }
 
   protected override render() {
-    const look = this.resolvedLook;
-    const clean = look === "clean";
     const v = this.value;
     const disabled = this.isDisabled;
     const icons = getKindIcons();
     const kindSeg = html`<tc-segmented-control
-      look=${look}
+      look="clean"
       class="ui-tgb__seg ui-tgb__kind"
       size="sm"
       aria-labelledby=${`${this.uid}-when`}
@@ -809,7 +803,7 @@ export class TcTriggerBuilder extends TcElement {
     const eventOptions: ComboboxOption[] = this.events.map((e) => ({ value: e.id, label: e.label, hint: e.hint, group: e.group, icon: e.icon }));
     const eventPicker = html`<tc-combobox
       class="ui-tgb__event"
-      look=${look}
+      look="clean"
       single
       placeholder="Search events…"
       aria-labelledby=${`${this.uid}-event`}
@@ -835,15 +829,15 @@ export class TcTriggerBuilder extends TcElement {
     };
     const tz = this.timeZone || Intl.DateTimeFormat().resolvedOptions().timeZone || "your time zone";
 
-    // The header (.tc-head): on the tray in Standard, the card's first row in Clean
+    // The header (.tc-head): the card's first row
     const head = cardHead({ icon: headIcon, title: this.heading });
     const body = html`
       <div class="ui-tgb__rows">
         ${this.row("when", "When", kindSeg)}
-        ${v.kind === "event" ? this.row("event", "Event", eventPicker) : v.kind === "webhook" ? this.webhookRows(look) : this.scheduleRows(look)}
-        ${this.conditionRows(look)}
+        ${v.kind === "event" ? this.row("event", "Event", eventPicker) : v.kind === "webhook" ? this.webhookRows() : this.scheduleRows()}
+        ${this.conditionRows()}
       </div>
-      <div class="ui-tgb__summary">${summaryIcon(look)}<p class="ui-tgb__sentence">${this.summary}</p></div>
+      <div class="ui-tgb__summary">${summaryIcon()}<p class="ui-tgb__sentence">${this.summary}</p></div>
       ${v.kind === "schedule"
         ? html`<div class="ui-tgb__runs">
             <span class="ui-tgb__runs-title" id=${`${this.uid}-runs`}>Next runs</span>
@@ -865,7 +859,7 @@ export class TcTriggerBuilder extends TcElement {
 
     return html`
       <span class="ui-tgb__sr" role="status">${this.announcement}</span>
-      ${head}${clean ? body : html`<div class="ui-tgb__card">${body}</div>`}
+      ${head}${body}
       <div class="ui-tgb__foot">${v.kind === "schedule" ? `Times in ${tz}` : v.kind === "webhook" ? "Runs each time a request arrives" : "Runs each time the event happens"}</div>
     `;
   }
@@ -884,20 +878,9 @@ export class TcTriggerBuilder extends TcElement {
   font-weight: var(--tc-font-weight-regular);
   -webkit-font-smoothing: antialiased;
 }
-.ui-tgb__card, .ui-tgb__card *, [data-ui="tgb"] > *, :where([data-ui="tgb"]) [class^="ui-tgb__"] { box-sizing: border-box; }
-/* Standard: a gray tray around a white card, the time zone in the tray */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="tgb"] {
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-}
-.ui-tgb__card {
-  border-radius: var(--tc-card-radius);
-  background: var(--tc-surface-on-tray);
-  box-shadow: var(--tc-card-shadow);
-}
-/* Clean: one white card with hairline shadows (no overflow clip – the pickers' popovers leave the card) */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="tgb"] {
+[data-ui="tgb"] > *, :where([data-ui="tgb"]) [class^="ui-tgb__"] { box-sizing: border-box; }
+/* One white card with hairline shadows (no overflow clip – the pickers' popovers leave the card) */
+[data-ui="tgb"] {
   border-radius: var(--tc-card-radius);
   background: var(--tc-surface-raised);
   box-shadow: var(--tc-card-shadow);
@@ -916,10 +899,10 @@ export class TcTriggerBuilder extends TcElement {
 
 /* ---------- Rows: a label column and the controls ---------- */
 .ui-tgb__rows { display: grid; gap: var(--tc-space-3); padding: var(--tc-space-4); }
-:where([data-look="clean"], [data-look="clean"] *).ui-tgb__rows { padding-top: 0; }
+.ui-tgb__rows { padding-top: 0; }
 .ui-tgb__row { display: grid; grid-template-columns: 76px minmax(0, 1fr); align-items: start; gap: var(--tc-space-3); }
 .ui-tgb__label { display: flex; align-items: center; min-height: var(--tc-control-h-sm); color: var(--tc-text-secondary); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-normal); font-weight: var(--tc-font-weight-medium); }
-:where([data-look="clean"], [data-look="clean"] *).ui-tgb__label { color: var(--tc-text-muted); }
+.ui-tgb__label { color: var(--tc-text-muted); }
 .ui-tgb__control { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-2); min-width: 0; min-height: var(--tc-control-h-sm); }
 .ui-tgb__event { flex: 1; min-width: 0; }
 .ui-tgb__active { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-2); min-width: 0; }
@@ -967,8 +950,7 @@ export class TcTriggerBuilder extends TcElement {
   transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard), box-shadow var(--tc-duration-fast) var(--tc-ease-standard);
 }
 .ui-tgb__day:not(:disabled):hover { box-shadow: var(--tc-action-secondary-shadow-hover); color: var(--tc-text-primary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-tgb__day[aria-pressed="true"] { background: var(--tc-surface-inverse); box-shadow: none; color: var(--tc-text-on-inverse); }
-:where([data-look="clean"], [data-look="clean"] *).ui-tgb__day[aria-pressed="true"] { background: var(--tc-accent); box-shadow: none; color: var(--tc-text-on-accent); }
+.ui-tgb__day[aria-pressed="true"] { background: var(--tc-accent); box-shadow: none; color: var(--tc-text-on-accent); }
 
 /* ---------- Conditions (filter-menu's quiet rows) ---------- */
 .ui-tgb__conds { display: grid; gap: var(--tc-space-2); width: 100%; min-width: 0; }
@@ -1001,7 +983,7 @@ export class TcTriggerBuilder extends TcElement {
   transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard);
 }
 .ui-tgb__remove svg, .ui-tgb__add svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
-:where([data-look="clean"], [data-look="clean"] *).ui-tgb__remove svg, :where([data-look="clean"], [data-look="clean"] *).ui-tgb__add svg { stroke-width: 1.3; }
+.ui-tgb__remove svg, .ui-tgb__add svg { stroke-width: 1.3; }
 .ui-tgb__remove:not(:disabled):hover { background: var(--tc-fill-hover); color: var(--tc-text-primary); }
 /* Add: the ghost button recipe */
 .ui-tgb__add {
@@ -1078,9 +1060,9 @@ export class TcTriggerBuilder extends TcElement {
   border-radius: var(--tc-radius-lg);
   background: var(--tc-fill-subtle);
 }
-:where([data-look="clean"], [data-look="clean"] *).ui-tgb__summary { border-radius: var(--tc-radius-md); background: var(--tc-accent-subtle); }
+.ui-tgb__summary { border-radius: var(--tc-radius-md); background: var(--tc-accent-subtle); }
 .ui-tgb__summary-icon { flex: none; width: 16px; height: 16px; margin-top: var(--tc-space-0-5); fill: none; stroke: var(--tc-text-secondary); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *).ui-tgb__summary-icon { stroke: var(--tc-accent-text); stroke-width: 1.3; }
+.ui-tgb__summary-icon { stroke: var(--tc-accent-text); stroke-width: 1.3; }
 .ui-tgb__sentence { margin: 0; min-width: 0; color: var(--tc-text-primary); font-size: var(--tc-font-size-md); line-height: var(--tc-line-height-normal); overflow-wrap: anywhere; animation: ui-tgb-fade var(--tc-duration-moderate) var(--tc-ease-standard); }
 
 /* ---------- Next runs ---------- */
@@ -1105,10 +1087,9 @@ export class TcTriggerBuilder extends TcElement {
 .ui-tgb__no-runs { margin: 0; color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); }
 [data-ui="tgb"][data-kind="event"] .ui-tgb__summary { margin-bottom: var(--tc-space-4); }
 
-/* ---------- Foot: in the tray (Standard), the card's last row (Clean) ---------- */
+/* ---------- Foot: the card's last row ---------- */
 .ui-tgb__foot { color: var(--tc-text-secondary); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); }
-:where([data-look="standard"], [data-look="standard"] *).ui-tgb__foot { padding: var(--tc-space-2-5) var(--tc-space-2) var(--tc-space-1-5); }
-:where([data-look="clean"], [data-look="clean"] *).ui-tgb__foot { padding: var(--tc-space-2) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); color: var(--tc-text-muted); }
+.ui-tgb__foot { padding: var(--tc-space-2) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); color: var(--tc-text-muted); }
 
 @container (min-width: 540px) {
   .ui-tgb__cond { grid-template-columns: 28px minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.1fr) var(--tc-control-h-sm); grid-template-areas: "word field op value remove"; }

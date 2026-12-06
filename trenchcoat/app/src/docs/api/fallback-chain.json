@@ -62,14 +62,6 @@
      "readonly": false
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -92,25 +84,15 @@
    "cssProperties": [
     {
      "name": "--tc-fbc-bg",
-     "value": "var(--tc-surface-on-tray)",
-     "looks": [
-      "both",
-      "standard"
-     ]
+     "value": "var(--tc-surface-raised)"
     },
     {
      "name": "--tc-fbc-link",
-     "value": "var(--tc-space-4)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-space-4)"
     },
     {
      "name": "--tc-fbc-beat",
-     "value": "var(--tc-duration-reveal)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-duration-reveal)"
     }
    ],
    "tokens": [
@@ -142,14 +124,10 @@
     "--tc-status-danger-fg",
     "--tc-status-info-fg",
     "--tc-status-success-fg",
-    "--tc-surface-on-tray",
     "--tc-surface-raised",
-    "--tc-surface-tray",
     "--tc-text-muted",
     "--tc-text-primary",
-    "--tc-text-secondary",
-    "--tc-tray-inset",
-    "--tc-tray-radius"
+    "--tc-text-secondary"
    ]
   }
  ],
@@ -438,7 +416,7 @@
   "windowed": false
  },
  "size": {
-  "min": 24286,
-  "gzip": 7704
+  "min": 22026,
+  "gzip": 7224
  }
 }

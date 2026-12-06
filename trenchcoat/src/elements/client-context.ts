@@ -6,7 +6,6 @@ import { live } from "lit/directives/live.js";
 import { repeat } from "lit/directives/repeat.js";
 import { styleMap } from "lit/directives/style-map.js";
 import { TcElement } from "./internal/base";
-import type { Look } from "./internal/look";
 import { safeMediaUrl } from "./internal/safe-media";
 import "./button";
 import "./segmented-control";
@@ -16,7 +15,7 @@ import type { SegmentOption, SegmentValueChange } from "./segmented-control";
  * <tc-client-context> – the Lit port of blocks/client-context.tsx: one client's numbers, reports and shared context.
  * Switch or create clients, refresh the sync, open a metric, regenerate a report, and keep a timeline of notes and
  * files the whole team writes into: search it, filter it, mention reports with "@" and attach files.
- * Standard: the client's mark and name on a gray tray, the KPI cards and the main card on it. Clean: one white card,
+ * One white card,
  * the KPIs as quiet tiles and the sections below a hairline.
  *
  *   <tc-client-context .clients=${[…]} .me=${{ name: "Sofia Lind" }}></tc-client-context>
@@ -564,7 +563,6 @@ export class TcClientContext extends TcElement {
   protected override render() {
     const client = this.current;
     if (!client) return html`<div class="ui-cx__empty ui-cx__empty--flush"><p>No clients yet.</p></div>`;
-    const look = this.resolvedLook;
     const entries = this.entriesOf(client);
     const reportNames = client.reports.map((r) => r.name);
     const shown = entries.filter((e) => (this.filter === "all" || e.kind === this.filter) && clientContextMatches(e, this.query));
@@ -572,12 +570,12 @@ export class TcClientContext extends TcElement {
     const stripe = entries.find((e) => e.kind === "integration" && e.app === "Stripe") as Extract<ContextEntry, { kind: "integration" }> | undefined;
     const tab = this.tab;
     return html`
-      ${this.renderHeader(client, sync, look)}
+      ${this.renderHeader(client, sync)}
       ${keyed(client.id, this.renderKpis(client, tab === "financials" ? this.metric : null))}
       <div class="ui-cx__card">
         <div class="ui-cx__toolbar">
           <tc-segmented-control
-            look=${look}
+            look="clean"
             kind="tabs"
             class="ui-cx__seg"
             aria-label="Client sections"
@@ -590,15 +588,15 @@ export class TcClientContext extends TcElement {
               this.setTab(e.detail.value as ContextTab);
             }}
           ></tc-segmented-control>
-          ${tab === "context" ? this.renderTools(entries, look) : nothing}
+          ${tab === "context" ? this.renderTools(entries) : nothing}
         </div>
         ${keyed(
           `${tab}-${client.id}`,
           html`<div class="ui-cx__panel" id=${`${this.uid}-panel`} role="tabpanel" aria-label=${tabs.find((t) => t.id === tab)?.label ?? ""}>
-            ${tab === "context" ? html`${this.renderComposer(client, look)}${this.renderTimeline(entries, shown, reportNames)}` : nothing}
-            ${tab === "reports" ? this.renderReports(client, look) : nothing}
+            ${tab === "context" ? html`${this.renderComposer(client)}${this.renderTimeline(entries, shown, reportNames)}` : nothing}
+            ${tab === "reports" ? this.renderReports(client) : nothing}
             ${tab === "financials" ? this.renderFinancials(client) : nothing}
-            ${tab === "settings" ? this.renderSettings(client, stripe?.connected ?? false, look) : nothing}
+            ${tab === "settings" ? this.renderSettings(client, stripe?.connected ?? false) : nothing}
           </div>`,
         )}
       </div>
@@ -606,7 +604,7 @@ export class TcClientContext extends TcElement {
   }
 
   /** The client's mark and name, with Sync now and the client switcher */
-  private renderHeader(client: ContextClient, sync: string, look: Look) {
+  private renderHeader(client: ContextClient, sync: string) {
     const label = sync === "syncing" ? "Syncing…" : `Synced ${sync}`;
     return html`<header class="ui-cx__head">
       ${keyed(
@@ -622,7 +620,7 @@ export class TcClientContext extends TcElement {
       <div class="ui-cx__actions">
         <!-- Named by what it shows, plus what pressing does (label in name, 2.5.3) -->
         <tc-button
-          look=${look}
+          look="clean"
           variant="secondary"
           class="ui-cx__sync"
           label=${label}
@@ -633,18 +631,18 @@ export class TcClientContext extends TcElement {
           ><span slot="icon-right" class="ui-cx__spin" ?data-spinning=${sync === "syncing"}>${icon(I.refresh)}</span></tc-button
         >
         <span class="tc-sr-only" role="status">${this.syncNote}</span>
-        ${this.renderSwitcher(client, look)}
+        ${this.renderSwitcher(client)}
       </div>
     </header>`;
   }
 
   /** "Switch client" with its menu and the New client form – a disclosure with a list of buttons */
-  private renderSwitcher(current: ContextClient, look: Look) {
+  private renderSwitcher(current: ContextClient) {
     const open = this.menu === "client";
     const panelId = `${this.uid}-clients`;
     return html`<div class="ui-cx__pop" data-cx-menu>
       <tc-button
-        look=${look}
+        look="clean"
         variant="secondary"
         class="ui-cx__switch"
         label="Switch client"
@@ -684,7 +682,7 @@ export class TcClientContext extends TcElement {
                     aria-label="New client name"
                     maxlength="40"
                   />
-                  <tc-button look=${look} type="submit" size="sm" label="Add" class="ui-cx__add-client" data-aria-disabled=${this.newName.trim() ? "false" : "true"}></tc-button>
+                  <tc-button look="clean" type="submit" size="sm" label="Add" class="ui-cx__add-client" data-aria-disabled=${this.newName.trim() ? "false" : "true"}></tc-button>
                 </form>`
               : html`<button type="button" data-cx-item class="ui-cx__menu-item" @click=${() => (this.creating = true)}>
                   <span class="ui-cx__menu-plus">${icon(I.plus)}</span>
@@ -716,7 +714,7 @@ export class TcClientContext extends TcElement {
   }
 
   /** Search and the kind filter above the timeline */
-  private renderTools(entries: ContextEntry[], look: Look) {
+  private renderTools(entries: ContextEntry[]) {
     const open = this.menu === "filter";
     const panelId = `${this.uid}-filter`;
     const f = this.filter;
@@ -741,7 +739,7 @@ export class TcClientContext extends TcElement {
       </label>
       <div class="ui-cx__pop" data-cx-menu>
         <tc-button
-          look=${look}
+          look="clean"
           variant="secondary"
           class="ui-cx__filter-btn"
           label=${kindLabels[f]}
@@ -781,7 +779,7 @@ export class TcClientContext extends TcElement {
   }
 
   /** The note box: @-mentions of reports, attached files, ⌘ Enter to add */
-  private renderComposer(client: ContextClient, look: Look) {
+  private renderComposer(client: ContextClient) {
     const suggestions = this.suggestions(client.reports.map((r) => r.name));
     const full = this.files.length >= attachable.length;
     return html`<div class="ui-cx__compose">
@@ -839,7 +837,7 @@ export class TcClientContext extends TcElement {
           : nothing}
         <div class="ui-cx__composer-bar">
           <tc-button
-            look=${look}
+            look="clean"
             variant="ghost"
             size="sm"
             class="ui-cx__attach"
@@ -850,7 +848,7 @@ export class TcClientContext extends TcElement {
             >${icon(I.paperclip, "icon")}</tc-button
           >
           <span class="ui-cx__hint" aria-hidden="true"><kbd>⌘</kbd><kbd>Enter</kbd></span>
-          <tc-button look=${look} size="sm" class="ui-cx__add" label="Add context" ?disabled=${!this.draft.trim() && !this.files.length} @click=${() => this.add()}></tc-button>
+          <tc-button look="clean" size="sm" class="ui-cx__add" label="Add context" ?disabled=${!this.draft.trim() && !this.files.length} @click=${() => this.add()}></tc-button>
         </div>
       </div>
     </div>`;
@@ -948,7 +946,7 @@ export class TcClientContext extends TcElement {
     return text.split(new RegExp(`(${escapeRe(q)})`, "ig")).map((p) => (p.toLowerCase() === q.toLowerCase() ? html`<mark>${p}</mark>` : p));
   }
 
-  private renderReports(client: ContextClient, look: Look) {
+  private renderReports(client: ContextClient) {
     if (!client.reports.length)
       return html`<div class="ui-cx__empty ui-cx__empty--flush"><p>No reports yet. Connect the books under Settings to generate the first one.</p></div>`;
     return html`<ul class="ui-cx__list">
@@ -971,10 +969,10 @@ export class TcClientContext extends TcElement {
               <div>
                 <p>${r.summary}</p>
                 <div class="ui-cx__report-actions">
-                  <tc-button look=${look} variant="secondary" size="sm" label="Mention in context" @click=${() => this.mentionInContext(r.name)}>${icon(I.at, "icon")}</tc-button>
+                  <tc-button look="clean" variant="secondary" size="sm" label="Mention in context" @click=${() => this.mentionInContext(r.name)}>${icon(I.at, "icon")}</tc-button>
                   <!-- aria-disabled while it runs, so focus stays on it -->
                   <tc-button
-                    look=${look}
+                    look="clean"
                     variant="secondary"
                     size="sm"
                     class="ui-cx__regen"
@@ -1011,14 +1009,14 @@ export class TcClientContext extends TcElement {
     </ul>`;
   }
 
-  private renderSettings(client: ContextClient, stripeOn: boolean, look: Look) {
+  private renderSettings(client: ContextClient, stripeOn: boolean) {
     const setting = (key: string, fallback: boolean) => this.settings[client.id]?.[key] ?? fallback;
     return html`<ul class="ui-cx__list">
       <li class="ui-cx__row">
         <span class="ui-cx__app">${stripeMark()}</span>
         <span class="ui-cx__row-main"><strong>Stripe</strong><span>${stripeOn ? "Revenue and payouts sync every hour" : "Not connected"}</span></span>
         <tc-button
-          look=${look}
+          look="clean"
           variant="secondary"
           size="sm"
           label=${stripeOn ? "Disconnect" : "Connect"}
@@ -1079,14 +1077,8 @@ export class TcClientContext extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: the block is a tray – the header sits on it, the KPI cards and the main card are white cards on it */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="cx"] {
-  padding: 0 var(--tc-tray-inset) var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-}
-/* Clean: one white card – the KPIs are quiet tiles and the sections sit below a hairline */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="cx"] {
+/* One white card – the KPIs are quiet tiles and the sections sit below a hairline */
+[data-ui="cx"] {
   overflow: hidden;
   border-radius: var(--tc-card-radius);
   background: var(--tc-surface-raised);
@@ -1111,11 +1103,11 @@ export class TcClientContext extends TcElement {
 :where([data-ui="cx"]) :where(ol, ul) { padding: 0; list-style: none; }
 [data-ui="cx"] mark { border-radius: var(--tc-radius-2xs); background: var(--tc-accent-highlight); color: inherit; }
 .ui-cx__icon { width: 15px; height: 15px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *) .ui-cx__icon { stroke-width: 1.6; }
+.ui-cx__icon { stroke-width: 1.6; }
 
 /* ---------- Header ---------- */
 .ui-cx__head { display: flex; align-items: center; justify-content: space-between; gap: var(--tc-space-4); padding: var(--tc-space-4) var(--tc-space-2-5) var(--tc-space-3-5) var(--tc-space-3); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-cx__head { padding: var(--tc-space-4) var(--tc-space-4) var(--tc-space-3-5); }
+.ui-cx__head { padding: var(--tc-space-4) var(--tc-space-4) var(--tc-space-3-5); }
 .ui-cx__who { display: flex; align-items: center; gap: var(--tc-space-3); min-width: 0; animation: ui-cx-in var(--tc-duration-slow) var(--tc-ease-move); }
 .ui-cx__who-text { display: grid; gap: var(--tc-space-0-5); min-width: 0; }
 .ui-cx__name { font-size: var(--tc-title-font-size); font-weight: var(--tc-font-weight-semibold); line-height: var(--tc-line-height-relaxed); letter-spacing: var(--tc-tracking-snug); }
@@ -1157,9 +1149,9 @@ export class TcClientContext extends TcElement {
 
 /* ---------- KPI cards ---------- */
 .ui-cx__kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--tc-space-1-5); margin-bottom: var(--tc-space-1-5); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-cx__kpis { margin: 0 var(--tc-space-4) var(--tc-space-4); gap: var(--tc-space-2); }
+.ui-cx__kpis { margin: 0 var(--tc-space-4) var(--tc-space-4); gap: var(--tc-space-2); }
 [data-ui="cx"] .ui-cx__kpi { display: grid; gap: var(--tc-space-2-5); min-width: 0; padding: var(--tc-space-3-5) var(--tc-space-4); border: 0; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); text-align: left; cursor: pointer; transition: box-shadow var(--tc-duration-base) var(--tc-ease-standard), transform var(--tc-duration-fast) var(--tc-ease-move); animation: ui-cx-in var(--tc-duration-slow) var(--tc-ease-move) both; }
-:where([data-look="clean"], [data-look="clean"] *) .ui-cx__kpi { border-radius: var(--tc-radius-xl); background: var(--tc-surface-raised); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
+.ui-cx__kpi { border-radius: var(--tc-radius-xl); background: var(--tc-surface-raised); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
 .ui-cx__kpi:nth-child(2) { animation-delay: calc(var(--tc-duration-quick) / 2); }
 .ui-cx__kpi:nth-child(3) { animation-delay: var(--tc-duration-quick); }
 .ui-cx__kpi:nth-child(4) { animation-delay: calc(var(--tc-duration-quick) * 1.5); }
@@ -1177,9 +1169,7 @@ export class TcClientContext extends TcElement {
 @keyframes ui-cx-fade { to { opacity: 1; } }
 @keyframes ui-cx-in { from { opacity: 0; transform: translateY(6px); } }
 
-/* ---------- Main card ---------- */
-:where([data-look="standard"], [data-look="standard"] *) .ui-cx__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-cx__card { border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-cx__card { border-top: var(--tc-hairline) solid var(--tc-divider); }
 .ui-cx__toolbar { display: flex; align-items: center; justify-content: space-between; gap: var(--tc-space-3); padding: var(--tc-space-3) var(--tc-space-3-5); border-bottom: var(--tc-hairline) solid var(--tc-divider); }
 .ui-cx__seg { min-width: 0; }
 .ui-cx__tools { display: flex; align-items: center; gap: var(--tc-space-2); }
@@ -1223,10 +1213,8 @@ export class TcClientContext extends TcElement {
 .ui-cx__item[data-fresh] { animation: ui-cx-new var(--tc-duration-slowest) var(--tc-ease-move); }
 @keyframes ui-cx-new { from { opacity: 0; transform: translateY(-8px); } }
 .ui-cx__node { position: relative; z-index: 1; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--tc-surface-raised); box-shadow: 0 0 0 var(--tc-hairline) var(--tc-border-strong), 0 0 0 5px var(--tc-surface-raised); color: var(--tc-text-muted); }
-:where([data-look="standard"], [data-look="standard"] *) .ui-cx__node { background: var(--tc-surface-on-tray); box-shadow: 0 0 0 var(--tc-hairline) var(--tc-border-strong), 0 0 0 5px var(--tc-surface-on-tray); }
 .ui-cx__node .ui-cx__icon { width: 13px; height: 13px; }
 [data-ui="cx"] .ui-cx__node[data-kind="integration"] { background: transparent; box-shadow: 0 0 0 5px var(--tc-surface-raised); }
-:where([data-look="standard"], [data-look="standard"] *) .ui-cx__node[data-kind="integration"] { box-shadow: 0 0 0 5px var(--tc-surface-on-tray); }
 .ui-cx__stripe { display: block; width: 26px; height: 26px; }
 .ui-cx__body { min-width: 0; padding-top: var(--tc-space-1); }
 .ui-cx__line { display: flex; align-items: flex-start; gap: var(--tc-space-2); min-height: 20px; color: var(--tc-text-secondary); line-height: var(--tc-line-height-normal); }

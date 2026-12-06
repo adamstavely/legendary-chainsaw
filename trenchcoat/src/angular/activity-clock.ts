@@ -51,7 +51,6 @@ export class ActivityClock {
   @Input() set locale(v: TcActivityClock["locale"]) {
     this.#el.locale = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcActivityClock["look"]) {
     this.#el.look = v;
   }

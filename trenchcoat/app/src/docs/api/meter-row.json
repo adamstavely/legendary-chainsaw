@@ -84,14 +84,6 @@
      "default": "{}",
      "description": "Rename the words",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -108,24 +100,15 @@
    "cssProperties": [
     {
      "name": "--tc-mrw-bar",
-     "value": "var(--tc-space-10)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-space-10)"
     },
     {
      "name": "--tc-mrw-bar-h",
-     "value": "var(--tc-space-1)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-space-1)"
     },
     {
      "name": "--tc-mrw-glyph",
-     "value": "var(--tc-space-3-5)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-space-3-5)"
     }
    ],
    "tokens": [
@@ -153,13 +136,9 @@
     "--tc-status-danger-solid",
     "--tc-status-warning-fg",
     "--tc-status-warning-solid",
-    "--tc-surface-on-tray",
     "--tc-surface-raised",
-    "--tc-surface-tray",
     "--tc-text-muted",
-    "--tc-text-primary",
-    "--tc-tray-inset",
-    "--tc-tray-radius"
+    "--tc-text-primary"
    ]
   }
  ],
@@ -341,7 +320,6 @@
     "progressive": false,
     "why": "Every rule is keyed on :where() so the page can override it.",
     "via": [
-     "itself",
      "internal/base",
      "tokens.css"
     ]
@@ -406,7 +384,7 @@
   "windowed": false
  },
  "size": {
-  "min": 17907,
-  "gzip": 6248
+  "min": 16095,
+  "gzip": 5818
  }
 }

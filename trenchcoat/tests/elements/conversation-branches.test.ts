@@ -47,18 +47,16 @@ async function edit(el: TcConversationBranches, depth: number, text: string) {
 }
 
 describe("tc-conversation-branches", () => {
-  test("the host is the root: a named region, both looks", async () => {
-    const el = await fixture<TcConversationBranches>(html`<tc-conversation-branches look="standard" label="Release note chat" .messages=${MESSAGES}></tc-conversation-branches>`);
+  test("the host is the root: a named region", async () => {
+    const el = await fixture<TcConversationBranches>(html`<tc-conversation-branches label="Release note chat" .messages=${MESSAGES}></tc-conversation-branches>`);
     expect(el.dataset.ui).toBe("cvb");
-    expect(el.dataset.look).toBe("standard");
+    expect(el.dataset.look).toBe("clean");
     expect(el.getAttribute("role")).toBe("region");
     expect(el.getAttribute("aria-label")).toBe("Release note chat");
-    // Standard: the thread on a card in the tray, the caption on the tray
-    expect(el.querySelector(".ui-cvb__card .ui-cvb__thread")).toBeTruthy();
-    expect(el.querySelector(":scope > .ui-cvb__caption")).toBeTruthy();
-    el.look = "clean";
-    await settle();
+    // One card: the thread, then the caption under a hairline
     expect(el.querySelector(".ui-cvb__card")).toBeNull();
+    expect(el.querySelector(".ui-cvb__thread")).toBeTruthy();
+    expect(el.querySelector(":scope > .ui-cvb__caption")).toBeTruthy();
     expect(el.querySelector('.ui-cvb__glyph[viewBox="0 0 16 16"]')).toBeTruthy();
     expect(el.querySelector<HTMLElement>("tc-message-actions")!.dataset.look).toBe("clean");
   });

@@ -37,12 +37,11 @@ evidence.
 5. **Step** `.ui-stk__step` – the marker, "GATE 5", the name, the status in words and the date
 6. **Record** `.ui-stk__detail` – the open step: its status, date and owner, the summary and the evidence
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header and legend on the tray above it. Clean is one white card
-with the header as its first row. The markers, line and record are the same in both. Each tone's ring, wash and
-words come from the status tokens; `--tc-stk-marker` sets the marker's size and `--tc-stk-step` the narrowest a
-step may be before the line scrolls sideways.
+One white card, with the header as its first row. Each tone's ring, wash and words come from the status tokens;
+`--tc-stk-marker` sets the marker's size and `--tc-stk-step` the narrowest a step may be before the line scrolls
+sideways.
 
 ## Keyboard
 

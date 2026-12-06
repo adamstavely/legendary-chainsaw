@@ -14,7 +14,7 @@ import { cardHead } from "./internal/card-head";
  *   · the list is one tab stop, a tree: ↑ / ↓ move, → opens a stack or goes into it, ← closes it or goes back to its
  *     message, Enter or Space folds a stack
  *   · narrow, a row's source drops under its message
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-console-panel .entries=${[{ id: "1", level: "error", message: "Uncaught TypeError: x is undefined", source: "app.js:42" }]}>
  *   </tc-console-panel>
@@ -351,17 +351,7 @@ export class TcConsolePanel extends TcElement {
   --tc-dcon-mark-nudge: 3px;
 }
 [data-ui="dcon"] *, [data-ui="dcon"] *::before, [data-ui="dcon"] *::after { box-sizing: border-box; }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="dcon"] {
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-}
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="dcon"] .ui-dcon__card {
-  border-radius: var(--tc-card-radius);
-  background: var(--tc-surface-on-tray);
-  box-shadow: var(--tc-card-shadow);
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="dcon"] {
+[data-ui="dcon"] {
   border-radius: var(--tc-card-radius);
   background: var(--tc-surface-raised);
   box-shadow: var(--tc-card-shadow);

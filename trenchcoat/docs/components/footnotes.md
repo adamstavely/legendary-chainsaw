@@ -9,7 +9,7 @@
 A quiet card of caveats and notes under a page's charts – numbered or bulleted, each with an optional link an app's router can take, and nothing at all when there are none
 
 - **Element:** `<tc-footnotes>`
-- **Size:** 5.9 KB gzip · 16.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 5.4 KB gzip · 13.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -55,11 +55,10 @@ render it and let the notes decide.
 4. **Note** `.ui-fnt__note` – one note's text `.ui-fnt__text`
 5. **Link** `.ui-fnt__link` – the note's link, at its end
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray. Clean is one white card with the header as its
-first row. In both the icon is muted and the notes are small secondary text, so the card reads below the charts it
-explains.
+One white card with the header as its first row. The icon is muted and the notes are small secondary text, so the card
+reads below the charts it explains.
 
 ## Usage
 
@@ -183,7 +182,6 @@ export class FootnotesExample {
 | `description` | `description` | `string \| undefined` | `undefined` | A quiet line under the heading |
 | `notes` | – | `FootnoteNote[]` | `[]` | The notes, in order |
 | `numbered` | `numbered` | `boolean` | `true` | Numbers the notes (default true); numbered="false" gives a plain bulleted list |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -192,9 +190,9 @@ export class FootnotesExample {
 | --- | --- | --- | --- |
 | `tc-navigate` | – | Yes | A note's link was clicked ({ href, id }: FootnotesNavigate); cancelable – prevented, the link isn't followed |
 
-#### Design tokens it reads (23)
+#### Design tokens it reads (19)
 
-`--tc-accent-text`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-radius-2xs`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent-text`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-radius-2xs`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-secondary`
 
 ## Frameworks
 
@@ -276,7 +274,7 @@ notes there's no region to land on.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -299,7 +297,7 @@ notes there's no region to land on.
 | light-dark() | 123 | 120 | 17.5 | 17.5 | tokens.css | Every colour token is a light / dark pair; without it no colour token resolves. |
 | color-mix() | 111 | 113 | 16.2 | 16.2 | tokens.css | Tints and washes mixed from the tokens. |
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit | Focus rings for keyboard users. |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 
 ### Progressive
 

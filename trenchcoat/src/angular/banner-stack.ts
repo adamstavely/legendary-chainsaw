@@ -31,7 +31,6 @@ export class BannerStack {
   @Input() set quiet(v: TcBannerStack["quiet"] | "" | "true" | "false") {
     this.#el.quiet = typeof v === "string" ? v !== "false" : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcBannerStack["look"]) {
     this.#el.look = v;
   }

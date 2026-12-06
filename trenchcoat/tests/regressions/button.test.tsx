@@ -2,11 +2,9 @@
  * primary is flat ink on the action tokens and the geometry comes from the control tokens (design decision 1) */
 import { render, screen } from "@testing-library/react";
 import { describe, expect, test } from "vitest";
-import * as standard from "@components/button";
-import * as clean from "@components/button-clean";
+import * as clean from "@components/button";
 
 const styles = [
-  ["standard", standard],
   ["clean", clean],
 ] as const;
 

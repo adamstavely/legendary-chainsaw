@@ -9,7 +9,7 @@
 Rate an answer the useful way – rubric criteria, what kind of failure it was, and the answer it should have been, ready for training and evals
 
 - **Element:** `<tc-feedback-rubric>`
-- **Size:** 19.9 KB gzip · 79.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 18.0 KB gzip · 64.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -57,11 +57,10 @@ criterion has a score. The result is data a team can train and evaluate on – w
 5. **Correction** `.ui-fbr__fix` – the ideal answer: a button that starts it from the answer, then the editor
 6. **Foot** `.ui-fbr__foot` – “What gets sent” and Send; once sent, “Rating sent” and “Edit rating”
 
-## Looks
+## Appearance
 
-Standard puts the heading and the scored count on a gray tray and the rubric on a white card inside it; the failure
-types are gray chips. Clean is one white card with hairline dividers, uppercase section captions and outlined chips.
-Narrow (under 480 px), each scale goes under its criterion and fills the width.
+One white card with hairline dividers, uppercase section captions and outlined chips. Narrow (under 480 px), each
+scale goes under its criterion and fills the width.
 
 ## Usage
 
@@ -183,7 +182,6 @@ export class FeedbackRubricExample {
 | `sending` | `sending` | `boolean` | `false` | Shows Send as busy while the app saves the rating |
 | `submitLabel` | `submit-label` | `string` | `"Send rating"` | The label on the send button |
 | `payload` | – | `FeedbackRubricSubmit` | – | The payload Send fires with tc-submit – the rating, the answer and `meta` |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -198,9 +196,9 @@ export class FeedbackRubricExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-feedback-rubric-scale-w` | `196px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-feedback-rubric-scale-w` | `196px` |
 
 #### Design tokens it reads (80)
 
@@ -443,7 +441,7 @@ has `aria-busy` while the app saves, and the status region says “Rating sent�
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

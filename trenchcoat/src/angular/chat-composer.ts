@@ -181,7 +181,6 @@ export class ChatComposer {
   @Input() set showTemporary(v: TcChatComposer["showTemporary"] | "" | "true" | "false") {
     this.#el.showTemporary = typeof v === "string" ? v !== "false" : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcChatComposer["look"]) {
     this.#el.look = v;
   }

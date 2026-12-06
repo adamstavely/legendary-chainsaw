@@ -49,7 +49,6 @@ export class AttestationCheck {
   @Input() set placeholder(v: TcAttestationCheck["placeholder"]) {
     this.#el.placeholder = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcAttestationCheck["look"]) {
     this.#el.look = v;
   }

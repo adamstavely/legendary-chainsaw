@@ -1,7 +1,7 @@
 /*
  * <tc-mission-timeline> in real browsers: each agent's status read from its tasks, the lanes it composes, one filter
  * for the lanes, the events and the decisions (tc-filter-change and preventDefault), narrow layout, the React wrapper
- * and axe in both looks and both themes.
+ * and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -42,7 +42,7 @@ const EVENTS: MissionEvent[] = [
 ];
 const DECISIONS: MissionDecision[] = [{ id: "d1", agentId: "scheduler", title: "Publish the earlier run?", primary: "Publish", secondary: "Wait" }];
 
-const make = (look: "standard" | "clean" = "standard", width = 1100) =>
+const make = (look: "clean" = "clean", width = 1100) =>
   fixture<TcMissionTimeline>(
     html`<tc-mission-timeline look=${look} style=${`width: ${width}px`} .agents=${AGENTS} .tasks=${TASKS} .events=${EVENTS} .decisions=${DECISIONS} .now=${T}></tc-mission-timeline>`,
   );
@@ -65,19 +65,17 @@ describe("tc-mission-timeline", () => {
     await expect.poll(() => lanes(el).querySelector(".ui-al__window")?.textContent).toBe("Last 30m");
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: heading, filter counts, lanes and inbox`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("mtl");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector("h2")!.textContent).toBe("Mission timeline");
-      expect(seg(el).options.map((o) => o.count)).toEqual([undefined, 1, 1, 1]);
-      expect(lanes(el).agents.map((a) => a.id)).toEqual(["planner", "scheduler", "translator", "access"]);
-      expect(lanes(el).tasks.length).toBe(5);
-      expect(lanes(el).getAttribute("look")).toBe(look);
-      expect(el.querySelector<TcDecisionInbox>("tc-decision-inbox")!.decisions.length).toBe(1);
-    });
-  }
+  test(`heading, filter counts, lanes and inbox`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("mtl");
+    expect(el.dataset.look).toBe("clean");
+    expect(el.querySelector("h2")!.textContent).toBe("Mission timeline");
+    expect(seg(el).options.map((o) => o.count)).toEqual([undefined, 1, 1, 1]);
+    expect(lanes(el).agents.map((a) => a.id)).toEqual(["planner", "scheduler", "translator", "access"]);
+    expect(lanes(el).tasks.length).toBe(5);
+    expect(lanes(el).dataset.look).toBe("clean");
+    expect(el.querySelector<TcDecisionInbox>("tc-decision-inbox")!.decisions.length).toBe(1);
+  });
 
   test("the filter keeps the lanes, events and decisions of matching agents", async () => {
     const el = await make();
@@ -102,7 +100,7 @@ describe("tc-mission-timeline", () => {
   });
 
   test("narrow: what needs you comes first", async () => {
-    const el = await make("standard", 380);
+    const el = await make("clean", 380);
     const side = el.querySelector(".ui-mtl__side")!.getBoundingClientRect();
     const agents = el.querySelector(".ui-mtl__agents")!.getBoundingClientRect();
     expect(side.bottom).toBeLessThanOrEqual(agents.top + 1);
@@ -134,7 +132,7 @@ describe("tc-mission-timeline", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; width: 1100px; background: var(--tc-surface-base)">
         <tc-mission-timeline .agents=${AGENTS} .tasks=${TASKS} .events=${EVENTS} .decisions=${DECISIONS} .now=${T}></tc-mission-timeline>
         <tc-mission-timeline look="clean" .agents=${AGENTS} .tasks=${TASKS} .events=${EVENTS} .decisions=${DECISIONS} .now=${T}></tc-mission-timeline>

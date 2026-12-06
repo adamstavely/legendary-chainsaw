@@ -68,14 +68,6 @@
      "default": "undefined",
      "description": "Called when Export is pressed, with the current range and metric. Return a promise to show Exporting… until it settles",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -116,24 +108,15 @@
    "cssProperties": [
     {
      "name": "--tc-md-area",
-     "value": "color-mix(in srgb, var(--tc-chart-1) 18%, transparent)",
-     "looks": [
-      "both"
-     ]
+     "value": "color-mix(in srgb, var(--tc-chart-1) 18%, transparent)"
     },
     {
      "name": "--tc-md-prev",
-     "value": "var(--tc-icon-muted)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-icon-muted)"
     },
     {
      "name": "--tc-md-plot-h",
-     "value": "168px",
-     "looks": [
-      "both"
-     ]
+     "value": "168px"
     }
    ],
    "tokens": [
@@ -195,7 +178,6 @@
     "--tc-status-success-fg",
     "--tc-surface-on-tray",
     "--tc-surface-raised",
-    "--tc-surface-tray",
     "--tc-switch-h",
     "--tc-switch-knob",
     "--tc-switch-knob-bg",
@@ -213,9 +195,7 @@
     "--tc-tooltip-font-size",
     "--tc-tooltip-radius",
     "--tc-tracking-snug",
-    "--tc-tracking-tight",
-    "--tc-tray-inset",
-    "--tc-tray-radius"
+    "--tc-tracking-tight"
    ]
   }
  ],
@@ -762,7 +742,7 @@
   "windowed": false
  },
  "size": {
-  "min": 92323,
-  "gzip": 23607
+  "min": 78912,
+  "gzip": 21861
  }
 }

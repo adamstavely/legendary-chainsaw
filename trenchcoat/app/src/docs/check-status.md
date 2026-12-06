@@ -30,10 +30,9 @@ passed, 1 failed", and each check is a row with a mark and a word, the failing o
 5. **Re-run** `.ui-cks__retry` – on failing checks, with `retryable`
 6. **Compact** `.ui-cks__compact` – the mark and `.ui-cks__tally`, in place of the rest
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row.
-`bare` drops the tray and card, for a place that already has one.
+One white card with the header as its first row. `bare` drops the card, for a place that already has one.
 
 ## Keyboard
 

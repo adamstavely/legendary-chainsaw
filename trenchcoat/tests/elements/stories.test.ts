@@ -3,7 +3,7 @@
  * (a native modal named by the entry, the count line, the summary, a tile per kind with the New marker, the bento
  * packing at three columns and one at 320 px), moving between entries by key and button, closing by Escape, Close and
  * the browser's cancel with focus back on the avatar, seen and open as cancelable values (one seen batch per opening),
- * tc-action, reply, the React wrapper and axe in both looks and both themes.
+ * tc-action, reply, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -58,8 +58,8 @@ const entries: StoryEntry[] = [
 ];
 const SEEN = () => new Set(["m-setup", "l-launch", "l-shot"]);
 
-const make = (opts: { look?: "standard" | "clean"; seen?: StorySeen; addable?: boolean; replyable?: boolean; list?: StoryEntry[] } = {}) =>
-  fixture<TcStories>(html`<tc-stories look=${opts.look ?? "standard"} .entries=${opts.list ?? entries} .seen=${opts.seen ?? SEEN()} ?addable=${opts.addable} ?replyable=${opts.replyable}></tc-stories>`);
+const make = (opts: { look?: "clean"; seen?: StorySeen; addable?: boolean; replyable?: boolean; list?: StoryEntry[] } = {}) =>
+  fixture<TcStories>(html`<tc-stories look=${opts.look ?? "clean"} .entries=${opts.list ?? entries} .seen=${opts.seen ?? SEEN()} ?addable=${opts.addable} ?replyable=${opts.replyable}></tc-stories>`);
 const avatars = (el: Element) => [...el.querySelectorAll<HTMLButtonElement>(".ui-sty__row > .ui-sty__person")];
 const avatarOf = (el: Element, id: string) => el.querySelector<HTMLButtonElement>(`.ui-sty__person[data-entry="${id}"]`)!;
 const dialog = (el: Element) => el.querySelector<HTMLDialogElement>(".ui-sty__viewer")!;
@@ -84,38 +84,36 @@ const openOn = async (el: TcStories, id: string) => {
 };
 
 describe("tc-stories", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the host, the rings, people and accounts`, async () => {
-      const el = await make({ look });
-      expect(el.dataset.ui).toBe("sty");
-      expect(el.dataset.look).toBe(look);
-      const row = el.querySelector(".ui-sty__row")!;
-      expect(row.getAttribute("role")).toBe("toolbar");
-      expect(row.getAttribute("aria-label")).toBe("Updates");
-      // Entries with no updates are left out
-      expect(avatars(el).map(tileName)).toEqual(["Maya Chen, 4 new", "Northwind, 3 new", "Leo Park, seen"]);
-      expect(avatars(el).map((b) => b.dataset.state)).toEqual(["new", "new", "seen"]);
-      expect(avatars(el).map((b) => b.dataset.kind)).toEqual(["person", "account", "person"]);
-      expect(avatarOf(el, "maya").getAttribute("aria-haspopup")).toBe("dialog");
-      expect(avatarOf(el, "maya").querySelector("img.ui-sty__img")!.getAttribute("alt")).toBe("");
-      expect(avatarOf(el, "leo").querySelector(".ui-sty__initials")!.textContent).toBe("LP");
-      // A person is round, an account square
-      expect(getComputedStyle(avatarOf(el, "maya").querySelector(".ui-sty__ring")!).borderTopLeftRadius).toBe("50%");
-      expect(getComputedStyle(avatarOf(el, "northwind").querySelector(".ui-sty__ring")!).borderTopLeftRadius).toMatch(/px$/);
-      expect(el.querySelector(".ui-sty__row .tc-head")).toBeNull();
-      expect(dialog(el).open).toBe(false);
-    });
-  }
+  test(`the host, the rings, people and accounts`, async () => {
+    const el = await make({ look: "clean" });
+    expect(el.dataset.ui).toBe("sty");
+    expect(el.dataset.look).toBe("clean");
+    const row = el.querySelector(".ui-sty__row")!;
+    expect(row.getAttribute("role")).toBe("toolbar");
+    expect(row.getAttribute("aria-label")).toBe("Updates");
+    // Entries with no updates are left out
+    expect(avatars(el).map(tileName)).toEqual(["Maya Chen, 4 new", "Northwind, 3 new", "Leo Park, seen"]);
+    expect(avatars(el).map((b) => b.dataset.state)).toEqual(["new", "new", "seen"]);
+    expect(avatars(el).map((b) => b.dataset.kind)).toEqual(["person", "account", "person"]);
+    expect(avatarOf(el, "maya").getAttribute("aria-haspopup")).toBe("dialog");
+    expect(avatarOf(el, "maya").querySelector("img.ui-sty__img")!.getAttribute("alt")).toBe("");
+    expect(avatarOf(el, "leo").querySelector(".ui-sty__initials")!.textContent).toBe("LP");
+    // A person is round, an account square
+    expect(getComputedStyle(avatarOf(el, "maya").querySelector(".ui-sty__ring")!).borderTopLeftRadius).toBe("50%");
+    expect(getComputedStyle(avatarOf(el, "northwind").querySelector(".ui-sty__ring")!).borderTopLeftRadius).toMatch(/px$/);
+    expect(el.querySelector(".ui-sty__row .tc-head")).toBeNull();
+    expect(dialog(el).open).toBe(false);
+  });
 
-  test("the ring is the --tc-story-ring gradient, the seen ring is quiet, and the ring width differs per look", async () => {
+  test("the ring is the --tc-story-ring gradient and the seen ring is quiet", async () => {
     const el = await make();
     const ring = getComputedStyle(avatarOf(el, "maya").querySelector(".ui-sty__ring")!);
     expect(ring.backgroundImage).toContain("conic-gradient");
     expect(getComputedStyle(avatarOf(el, "leo").querySelector(".ui-sty__ring")!).backgroundImage).toBe("none");
     el.style.setProperty("--tc-story-ring", "linear-gradient(red, blue)");
     expect(getComputedStyle(avatarOf(el, "maya").querySelector(".ui-sty__ring")!).backgroundImage).toContain("linear-gradient");
-    const clean = await make({ look: "clean" });
-    expect(parseFloat(getComputedStyle(avatarOf(clean, "maya").querySelector(".ui-sty__ring")!).paddingTop)).toBeLessThan(parseFloat(ring.paddingTop));
+    // A thin ring: the gradient shows as a band around the avatar
+    expect(parseFloat(ring.paddingTop)).toBeGreaterThan(0);
   });
 
   test("seen can be a record; `people` is the same list; the add tile fires tc-add; the empty state", async () => {
@@ -528,26 +526,24 @@ describe("tc-stories", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    for (const look of ["standard", "clean"] as const) {
-      test(`axe (${look}, ${theme}): no violations in the row or the open brief`, async () => {
-        const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
-          <tc-stories look=${look} addable replyable .entries=${entries} .seen=${new Set(["m-setup"])}></tc-stories>
-        </div>`);
-        const el = wrap.querySelector<TcStories>("tc-stories")!;
-        await openOn(el, "maya");
-        await finish(wrap);
-        const run = () => axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
-        const report = (r: axe.AxeResults) => r.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`);
-        expect(report(await run())).toEqual([]);
-        // Northwind: a list, a neutral metric and a button; Leo: a status and an image, all seen
-        key(dialog(el), "ArrowRight");
-        await finish(wrap);
-        expect(report(await run())).toEqual([]);
-        key(dialog(el), "ArrowRight");
-        await finish(wrap);
-        expect(report(await run())).toEqual([]);
-        dialog(el).close();
-      });
-    }
+    test(`axe (clean, ${theme}): no violations in the row or the open brief`, async () => {
+      const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
+        <tc-stories look=clean addable replyable .entries=${entries} .seen=${new Set(["m-setup"])}></tc-stories>
+      </div>`);
+      const el = wrap.querySelector<TcStories>("tc-stories")!;
+      await openOn(el, "maya");
+      await finish(wrap);
+      const run = () => axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
+      const report = (r: axe.AxeResults) => r.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`);
+      expect(report(await run())).toEqual([]);
+      // Northwind: a list, a neutral metric and a button; Leo: a status and an image, all seen
+      key(dialog(el), "ArrowRight");
+      await finish(wrap);
+      expect(report(await run())).toEqual([]);
+      key(dialog(el), "ArrowRight");
+      await finish(wrap);
+      expect(report(await run())).toEqual([]);
+      dialog(el).close();
+    });
   }
 });

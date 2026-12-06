@@ -52,14 +52,6 @@
      "default": "{}",
      "description": "Rename any of the words, over the defaults",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -124,38 +116,23 @@
    "cssProperties": [
     {
      "name": "--tc-svw-min",
-     "value": "88px",
-     "looks": [
-      "both"
-     ]
+     "value": "88px"
     },
     {
      "name": "--tc-svw-max",
-     "value": "240px",
-     "looks": [
-      "both"
-     ]
+     "value": "240px"
     },
     {
      "name": "--tc-svw-fade",
-     "value": "24px",
-     "looks": [
-      "both"
-     ]
+     "value": "24px"
     },
     {
      "name": "--tc-svw-dot",
-     "value": "6px",
-     "looks": [
-      "both"
-     ]
+     "value": "6px"
     },
     {
      "name": "--tc-svw-menu-w",
-     "value": "220px",
-     "looks": [
-      "both"
-     ]
+     "value": "220px"
     }
    ],
    "tokens": [
@@ -206,13 +183,11 @@
     "--tc-space-5",
     "--tc-status-danger-fg",
     "--tc-status-warning-fg",
-    "--tc-surface-on-tray",
     "--tc-surface-raised",
     "--tc-surface-tray",
     "--tc-text-muted",
     "--tc-text-primary",
-    "--tc-text-secondary",
-    "--tc-tray-radius"
+    "--tc-text-secondary"
    ]
   }
  ],
@@ -664,7 +639,7 @@
   "windowed": false
  },
  "size": {
-  "min": 47362,
-  "gzip": 14066
+  "min": 45046,
+  "gzip": 13559
  }
 }

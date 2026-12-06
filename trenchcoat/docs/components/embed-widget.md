@@ -9,7 +9,7 @@
 The chat a visitor opens on a website – a corner launcher with an unread count, and a panel with the agent's name and reply time, a greeting, starter questions, the conversation with a person taking over, a message field and a privacy line, styled by the site's accent, radius and side
 
 - **Element:** `<tc-embed-widget>`
-- **Size:** 9.5 KB gzip · 30.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.0 KB gzip · 28.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -64,11 +64,10 @@ dark or light, whichever reads better.
 8. **Message field** `.ui-emw__compose` – the text field `.ui-emw__field` and Send `.ui-emw__send`
 9. **Privacy line** `.ui-emw__privacy` – a short note and a link
 
-## Looks
+## Appearance
 
-Standard puts the header on a gray tray and the conversation on a white card inside it; Clean is one white card with
-a hairline under the header. Both take the site's accent for the launcher, the visitor's bubbles, the picture and
-Send. The panel's size can be set with `--tc-emw-w` (360px) and `--tc-emw-h` (520px), and the theme sets
+One white card with a hairline under the header. The launcher, the visitor's bubbles, the picture and Send take the
+site's accent. The panel's size can be set with `--tc-emw-w` (360px) and `--tc-emw-h` (520px), and the theme sets
 `--tc-emw-accent`, `--tc-emw-on-accent` and `--tc-emw-radius`. `floating` pins it to the window's corner, as on a real
 site; without it the widget sits in the page's flow, which suits previews and docs.
 
@@ -217,7 +216,6 @@ export class EmbedWidgetExample {
 | `privacy` | `privacy` | `string` | `"AI answers can be wrong. Don't share passwords or payment details."` | The privacy line under the message field; empty hides it |
 | `privacyHref` | `privacy-href` | `string \| undefined` | `undefined` | Where the privacy line's link goes; none hides the link |
 | `labels` | – | `Partial<EmbedWidgetLabels>` | `{}` | The widget's words, merged over defaultEmbedWidgetLabels |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -230,17 +228,17 @@ export class EmbedWidgetExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-emw-accent` | `var(--tc-accent)` | both |
-| `--tc-emw-on-accent` | `var(--tc-text-on-accent)` | both |
-| `--tc-emw-radius` | `var(--tc-radius-xl)` | both |
-| `--tc-emw-w` | `360px` | both |
-| `--tc-emw-h` | `520px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-emw-accent` | `var(--tc-accent)` |
+| `--tc-emw-on-accent` | `var(--tc-text-on-accent)` |
+| `--tc-emw-radius` | `var(--tc-radius-xl)` |
+| `--tc-emw-w` | `360px` |
+| `--tc-emw-h` | `520px` |
 
-#### Design tokens it reads (65)
+#### Design tokens it reads (61)
 
-`--tc-accent`, `--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-avatar-font-size`, `--tc-avatar-font-weight`, `--tc-avatar-md`, `--tc-border-default`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-lg`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-lg`, `--tc-control-radius-md`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-quick`, `--tc-duration-shimmer`, `--tc-ease-in-out`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-fill-default`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-radius-full`, `--tc-radius-xl`, `--tc-shadow-overlay`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-info-bg`, `--tc-status-success-fg`, `--tc-surface-base`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-on-accent`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-z-popover`
+`--tc-accent`, `--tc-accent-text`, `--tc-action-ghost-bg-hover`, `--tc-avatar-font-size`, `--tc-avatar-font-weight`, `--tc-avatar-md`, `--tc-border-default`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-lg`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-lg`, `--tc-control-radius-md`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-quick`, `--tc-duration-shimmer`, `--tc-ease-in-out`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-fill-default`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-radius-full`, `--tc-radius-xl`, `--tc-shadow-overlay`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-info-bg`, `--tc-status-success-fg`, `--tc-surface-base`, `--tc-surface-raised`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-on-accent`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-z-popover`
 
 #### Functions
 
@@ -440,7 +438,7 @@ starters are a group of buttons, and Send is `aria-disabled` while the field is 
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

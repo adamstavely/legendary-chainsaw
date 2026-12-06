@@ -17,7 +17,7 @@ import {
  * what needs you in the library's Decision Inbox. One status filter – All, Running, Waiting, Failed – applies to all
  * three. Narrow, it stacks with what needs you first.
  * The block is the <tc-mission-control> element through `@adamstavely/trenchcoat/react` – the same component Angular, Vue and
- * plain HTML get. The look follows the nearest <LookProvider>, or the `look` prop.
+ * plain HTML get.
  */
 
 export type { MissionAgent, MissionDecision, MissionEvent, MissionFilter, MissionLabels } from "@adamstavely/trenchcoat/react";
@@ -47,7 +47,7 @@ type OwnProps = {
   title?: string;
   /** Rename any of the words */
   labels?: Partial<MissionLabels>;
-  /** "standard" or "clean"; unset follows the nearest LookProvider */
+  /** @deprecated Ignored: Trenchcoat has one design */
   look?: Look;
   className?: string;
   /** The root element – the <tc-mission-control> element */
@@ -56,14 +56,13 @@ type OwnProps = {
 
 export type MissionControlProps = Omit<ComponentPropsWithoutRef<"div">, keyof OwnProps> & OwnProps;
 
-export function MissionControl({ root, events = [], decisions = [], since, now, filter, defaultFilter, onFilterChange, onSelectAgent, onDecide, title, labels, look, className, ref, ...rest }: MissionControlProps) {
+export function MissionControl({ root, events = [], decisions = [], since, now, filter, defaultFilter, onFilterChange, onSelectAgent, onDecide, title, labels, look: _look, className, ref, ...rest }: MissionControlProps) {
   return (
     <TcMissionControl
       // The block's DOM props land on the element, its root
       {...(rest as object)}
       ref={ref as Ref<never>}
       className={["ui-mctl", className].filter(Boolean).join(" ")}
-      look={look}
       root={root}
       events={events}
       decisions={decisions}

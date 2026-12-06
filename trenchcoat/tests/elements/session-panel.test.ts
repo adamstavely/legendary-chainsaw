@@ -1,6 +1,6 @@
 /*
  * <tc-session-panel> in real browsers: sections left out when empty, folding, rows that open elsewhere, inner events and
- * state kept in step, the React wrapper and axe in both looks and both themes.
+ * state kept in step, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -27,25 +27,23 @@ const SUBAGENTS = [
   { id: "lint", name: "Lint sweep", status: "done" as const, endedAt: NOW - 20_000 },
 ];
 
-const full = (look = "standard") =>
+const full = (look = "clean") =>
   fixture<TcSessionPanel>(html`<tc-session-panel look=${look} .tools=${TOOLS} .environment=${WHERE} .context=${0.17} connectors="3 to reconnect" outputs="51" .subagents=${SUBAGENTS} .now=${NOW} .changes=${CHANGES} background="4 running"></tc-session-panel>`);
 const section = (el: Element, name: string) => el.querySelector<HTMLElement>(`[data-section="${name}"]`)!;
 const head = (el: Element, name: string) => section(el, name).querySelector<HTMLButtonElement>(".ui-pnc__button")!;
 
 describe("tc-session-panel", () => {
-  for (const look of ["standard", "clean"]) {
-    test(`draws every section in ${look}`, async () => {
-      const el = await full(look);
-      expect(el.getAttribute("data-ui")).toBe("ssp");
-      expect(el.getAttribute("data-look")).toBe(look);
-      expect(el.querySelector('[role="toolbar"]')).not.toBeNull();
-      for (const name of ["environment", "context", "connectors", "outputs", "subagents", "changes", "background"]) expect(section(el, name), name).not.toBeNull();
-      expect(section(el, "connectors").textContent).toContain("3 to reconnect");
-      expect(el.querySelector('[role="meter"]')?.getAttribute("aria-valuenow")).toBeTruthy();
-      expect(el.textContent).toContain("institute/sample-tracker");
-      expect(el.textContent).toContain("Alert on freezer gaps");
-    });
-  }
+  test(`draws every section in`, async () => {
+    const el = await full("clean");
+    expect(el.getAttribute("data-ui")).toBe("ssp");
+    expect(el.getAttribute("data-look")).toBe("clean");
+    expect(el.querySelector('[role="toolbar"]')).not.toBeNull();
+    for (const name of ["environment", "context", "connectors", "outputs", "subagents", "changes", "background"]) expect(section(el, name), name).not.toBeNull();
+    expect(section(el, "connectors").textContent).toContain("3 to reconnect");
+    expect(el.querySelector('[role="meter"]')?.getAttribute("aria-valuenow")).toBeTruthy();
+    expect(el.textContent).toContain("institute/sample-tracker");
+    expect(el.textContent).toContain("Alert on freezer gaps");
+  });
 
   test("leaves out a section with nothing to show", async () => {
     const el = await fixture<TcSessionPanel>(html`<tc-session-panel outputs="2"></tc-session-panel>`);
@@ -223,21 +221,19 @@ describe("tc-session-panel", () => {
     host.remove();
   });
 
-  for (const look of ["standard", "clean"]) {
-    for (const dark of [false, true]) {
-      test(`axe: ${look}, ${dark ? "dark" : "light"}`, async () => {
-        document.documentElement.classList.toggle("dark", dark);
-        document.documentElement.style.colorScheme = dark ? "dark" : "light";
-        try {
-          const el = await full(look);
-          await finish(el);
-          const result = await axe.run(el);
-          expect(result.violations.map((v) => v.id)).toEqual([]);
-        } finally {
-          document.documentElement.classList.remove("dark");
-          document.documentElement.style.colorScheme = "";
-        }
-      });
-    }
+  for (const dark of [false, true]) {
+    test(`axe: clean, ${dark ? "dark" : "light"}`, async () => {
+      document.documentElement.classList.toggle("dark", dark);
+      document.documentElement.style.colorScheme = dark ? "dark" : "light";
+      try {
+        const el = await full("clean");
+        await finish(el);
+        const result = await axe.run(el);
+        expect(result.violations.map((v) => v.id)).toEqual([]);
+      } finally {
+        document.documentElement.classList.remove("dark");
+        document.documentElement.style.colorScheme = "";
+      }
+    });
   }
 });

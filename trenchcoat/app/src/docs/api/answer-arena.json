@@ -78,14 +78,6 @@
      "readonly": false
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -116,7 +108,6 @@
     "--tc-action-secondary-shadow-hover",
     "--tc-avatar-font-weight",
     "--tc-avatar-radius-agent",
-    "--tc-border-default",
     "--tc-border-selected",
     "--tc-caption-color",
     "--tc-caption-font-size",
@@ -152,16 +143,13 @@
     "--tc-focus-ring-width",
     "--tc-font-sans",
     "--tc-font-size-2xs",
-    "--tc-font-size-lg",
     "--tc-font-size-md",
     "--tc-font-size-sm",
     "--tc-font-weight-medium",
     "--tc-font-weight-regular",
-    "--tc-font-weight-semibold",
     "--tc-hairline",
     "--tc-line-height-none",
     "--tc-line-height-normal",
-    "--tc-line-height-relaxed",
     "--tc-line-height-tight",
     "--tc-pill-font-size",
     "--tc-pill-font-weight",
@@ -169,7 +157,6 @@
     "--tc-pill-px",
     "--tc-pill-radius",
     "--tc-radius-2xs",
-    "--tc-radius-sm",
     "--tc-shadow-raised",
     "--tc-space-0-5",
     "--tc-space-1",
@@ -180,16 +167,11 @@
     "--tc-space-4",
     "--tc-space-5",
     "--tc-surface-control",
-    "--tc-surface-on-tray",
     "--tc-surface-raised",
-    "--tc-surface-tray",
     "--tc-text-disabled",
     "--tc-text-muted",
     "--tc-text-primary",
-    "--tc-text-secondary",
-    "--tc-text-strong",
-    "--tc-tray-inset",
-    "--tc-tray-radius"
+    "--tc-text-strong"
    ]
   }
  ],
@@ -494,7 +476,7 @@
  "runtime": {
   "timers": [],
   "frames": [],
-  "animations": 2,
+  "animations": 1,
   "observers": [
    "ResizeObserver",
    "MutationObserver (internal/base › TcElement)",
@@ -518,7 +500,7 @@
   "windowed": false
  },
  "size": {
-  "min": 41316,
-  "gzip": 11689
+  "min": 35437,
+  "gzip": 10813
  }
 }

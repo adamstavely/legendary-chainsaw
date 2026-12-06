@@ -1,7 +1,7 @@
 /*
  * <tc-generated-ui> in real browsers: each block drawn as the library's own element, the spec checked with text
  * fallbacks, never HTML, streaming text, forms (validation, values, submit), actions as one event, the wrapper, and
- * axe in both looks and both themes.
+ * axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -22,7 +22,7 @@ afterEach(() => {
 });
 
 const make = (spec: unknown, attrs: { streaming?: boolean; showIssues?: boolean; look?: string } = {}) =>
-  fixture<TcGeneratedUi>(html`<tc-generated-ui look=${attrs.look ?? "standard"} .spec=${spec as GeneratedUiSpec} ?streaming=${!!attrs.streaming} ?show-issues=${!!attrs.showIssues}></tc-generated-ui>`);
+  fixture<TcGeneratedUi>(html`<tc-generated-ui look=${attrs.look ?? "clean"} .spec=${spec as GeneratedUiSpec} ?streaming=${!!attrs.streaming} ?show-issues=${!!attrs.showIssues}></tc-generated-ui>`);
 const blocks = (el: Element) => [...el.querySelector(".ui-gui__blocks")!.children];
 const text = (el: Element | null) => el!.textContent!.replace(/\s+/g, " ").trim();
 
@@ -48,11 +48,9 @@ async function type(input: HTMLInputElement | HTMLTextAreaElement, value: string
 
 describe("tc-generated-ui", () => {
   test("the host is the root, in either look", async () => {
-    for (const look of ["standard", "clean"]) {
-      const el = await make({ type: "text", text: "Hi" }, { look });
-      expect(el.dataset.ui).toBe("gui");
-      expect(el.dataset.look).toBe(look);
-    }
+    const el = await make({ type: "text", text: "Hi" }, { look: "clean" });
+    expect(el.dataset.ui).toBe("gui");
+    expect(el.dataset.look).toBe("clean");
   });
 
   test("text: paragraphs, a heading with its level, muted text", async () => {
@@ -259,8 +257,7 @@ describe("tc-generated-ui", () => {
   });
 
   for (const theme of ["light", "dark"] as const)
-    for (const look of ["standard", "clean"] as const)
-      test(`axe: no violations (${look}, ${theme})`, async () => {
+    test(`axe: no violations (clean, ${theme})`, async () => {
         const spec = {
           blocks: [
             { type: "text", style: "heading", text: "Spring campaign" },
@@ -273,7 +270,7 @@ describe("tc-generated-ui", () => {
             FORM,
           ],
         };
-        const wrap = await fixture<HTMLElement>(html`<div data-tc-theme=${theme} style="background: var(--tc-surface-base); padding: 8px"><tc-generated-ui look=${look} show-issues .spec=${spec}></tc-generated-ui></div>`);
+        const wrap = await fixture<HTMLElement>(html`<div data-tc-theme=${theme} style="background: var(--tc-surface-base); padding: 8px"><tc-generated-ui look=clean show-issues .spec=${spec}></tc-generated-ui></div>`);
         wrap.querySelector<HTMLButtonElement>('button[type="submit"]')!.click();
         await settle();
         await settle();

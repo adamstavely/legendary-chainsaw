@@ -9,7 +9,7 @@
 a browser pane around a page the app supplies: address, back, forward and reload, phone, tablet and desktop widths zoomed to fit, a console count, tabs, and loading, error and empty states.
 
 - **Element:** `<tc-preview-frame>`
-- **Size:** 13.8 KB gzip · 45.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.3 KB gzip · 43.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -66,12 +66,11 @@ the console count and a list of problems under the page, with **Ask to fix** to 
 9. **Size** `.ui-pvf__size` – the width and zoom, at phone and tablet
 10. **Problems** `.ui-pvf__errors` – with `html`, what the page reported: each message `.ui-pvf__error` with its line,
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row.
-`bare` drops the tray and card. A page can set `--tc-pvf-inset`, the gap around a phone or tablet, and
-`--tc-pvf-backdrop`, the colour behind it, and `--tc-pvf-errors-h`, the tallest the problems list grows before it
-scrolls.
+One white card with the header as its first row. `bare` drops the card. A page can set `--tc-pvf-inset`, the gap
+around a phone or tablet, and `--tc-pvf-backdrop`, the colour behind it, and `--tc-pvf-errors-h`, the tallest the
+problems list grows before it scrolls.
 
 Below about 30rem, as in a side panel, the address takes its own line under the buttons.
 
@@ -208,7 +207,6 @@ export class PreviewFrameExample {
 | `allowNetwork` | `allow-network` | `boolean` | `false` | Lets the `html` reach the network; by default its policy blocks every request |
 | `address` | – | `` | – | The address shown |
 | `errors` | – | `PreviewError[]` | – | The errors the sandboxed `html` reported since it last loaded |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -232,17 +230,17 @@ export class PreviewFrameExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-pvf-inset` | `var(--tc-space-4)` | both |
-| `--tc-pvf-backdrop` | `var(--tc-surface-sunken)` | both |
-| `--tc-pvf-errors-h` | `8rem` | both |
-| `--tc-pvf-w` | `100%` | not set – this fallback applies |
-| `--tc-pvf-zoom` | `1` | not set – this fallback applies |
+| Custom property | Value |
+| --- | --- |
+| `--tc-pvf-inset` | `var(--tc-space-4)` |
+| `--tc-pvf-backdrop` | `var(--tc-surface-sunken)` |
+| `--tc-pvf-errors-h` | `8rem` |
+| `--tc-pvf-w` | `100%` – not set; this fallback applies |
+| `--tc-pvf-zoom` | `1` – not set; this fallback applies |
 
-#### Design tokens it reads (62)
+#### Design tokens it reads (58)
 
-`--tc-accent`, `--tc-accent-solid`, `--tc-accent-subtle`, `--tc-action-secondary-bg`, `--tc-action-secondary-shadow`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-reveal-slow`, `--tc-ease-in-out`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-hover`, `--tc-fill-selected`, `--tc-fill-strong`, `--tc-focus-outline`, `--tc-focus-ring`, `--tc-focus-ring-width`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-pvf-stage-h`, `--tc-radius-full`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-radius-xl`, `--tc-seg-track-bg`, `--tc-seg-track-radius`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-5`, `--tc-space-6`, `--tc-status-danger-fg`, `--tc-status-success-fg`, `--tc-status-warning-fg`, `--tc-surface-base`, `--tc-surface-control`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-sunken`, `--tc-surface-tray`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent`, `--tc-accent-solid`, `--tc-accent-subtle`, `--tc-action-secondary-bg`, `--tc-action-secondary-shadow`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-reveal-slow`, `--tc-ease-in-out`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-hover`, `--tc-fill-selected`, `--tc-fill-strong`, `--tc-focus-outline`, `--tc-focus-ring`, `--tc-focus-ring-width`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-pvf-stage-h`, `--tc-radius-full`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-radius-xl`, `--tc-seg-track-bg`, `--tc-seg-track-radius`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-5`, `--tc-space-6`, `--tc-status-danger-fg`, `--tc-status-success-fg`, `--tc-status-warning-fg`, `--tc-surface-base`, `--tc-surface-control`, `--tc-surface-raised`, `--tc-surface-sunken`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`
 
 #### Functions
 
@@ -466,7 +464,7 @@ are not, so a page that logs in a loop doesn't flood the announcements. "Sent to
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

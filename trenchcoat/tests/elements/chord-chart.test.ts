@@ -23,9 +23,9 @@ const HOURS = [
   { source: "Proteomics", target: "Genomics", value: 50 },
   { source: "Imaging", target: "Proteomics", value: 10 },
 ];
-const make = (o: { look?: "standard" | "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
+const make = (o: { look?: "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
   fixture<TcChordChart>(
-    html`<div style="width: 560px"><tc-chord-chart look=${o.look ?? "standard"} ?bare=${o.bare} ?still=${o.still} heading="Shared instrument time" .data=${o.data ?? HOURS}></tc-chord-chart></div>`,
+    html`<div style="width: 560px"><tc-chord-chart look=${o.look ?? "clean"} ?bare=${o.bare} ?still=${o.still} heading="Shared instrument time" .data=${o.data ?? HOURS}></tc-chord-chart></div>`,
   ).then((w) => w.querySelector("tc-chord-chart")!);
 const arcs = (el: Element) => [...el.querySelectorAll<SVGPathElement>(".ui-cdc__arc")];
 const ribbons = (el: Element) => [...el.querySelectorAll<SVGPathElement>(".ui-cdc__ribbon")];

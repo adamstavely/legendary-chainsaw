@@ -12,14 +12,6 @@
      "default": "undefined",
      "description": "Change this to pulse once",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [],
@@ -29,24 +21,15 @@
    "cssProperties": [
     {
      "name": "--tc-attention-pulse-color",
-     "value": "var(--tc-focus-ring)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-focus-ring)"
     },
     {
      "name": "--tc-attention-pulse-radius",
-     "value": "var(--tc-control-radius-md)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-control-radius-md)"
     },
     {
      "name": "--tc-attention-pulse-reach",
-     "value": "var(--tc-space-2)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-space-2)"
     }
    ],
    "tokens": [
@@ -244,7 +227,7 @@
   "windowed": false
  },
  "size": {
-  "min": 12403,
-  "gzip": 4562
+  "min": 11028,
+  "gzip": 4163
  }
 }

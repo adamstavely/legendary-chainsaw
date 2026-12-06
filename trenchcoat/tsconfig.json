@@ -27,9 +27,6 @@
     ],
     "baseUrl": ".",
     "paths": {
-      "@components/*-clean": [
-        "src/components/*"
-      ],
       "@components/*": [
         "src/components/*"
       ],

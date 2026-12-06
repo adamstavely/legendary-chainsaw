@@ -35,7 +35,6 @@ export class EvalCriteriaEditor {
   @Input() set trying(v: TcEvalCriteriaEditor["trying"] | "" | "true" | "false") {
     this.#el.trying = typeof v === "string" ? v !== "false" : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcEvalCriteriaEditor["look"]) {
     this.#el.look = v;
   }

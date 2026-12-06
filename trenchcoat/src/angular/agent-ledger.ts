@@ -47,7 +47,6 @@ export class AgentLedger {
   @Input() set onRedo(v: TcAgentLedger["onRedo"]) {
     this.#el.onRedo = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcAgentLedger["look"]) {
     this.#el.look = v;
   }

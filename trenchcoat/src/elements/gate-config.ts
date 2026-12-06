@@ -16,8 +16,8 @@ import type { SegmentOption, SegmentValueChange } from "./segmented-control";
  *   · They see – what the reviewer is shown: the output, with its evidence, or the full trace (a segmented control)
  *   · They may – the actions they can take: approve, edit and approve, send back, escalate, reject (checkboxes)
  *   · Why – a note on why the gate is there, which the reviewer reads above their decision
- * and reads it back as one plain sentence. Standard is a white card on a gray tray; Clean is one white card; `flat`
- * drops both, for a gate inside another card (playbook-canvas puts one in a review step).
+ * and reads it back as one plain sentence. One white card; `flat`
+ * drops it, for a gate inside another card (playbook-canvas puts one in a review step).
  *
  *   <tc-gate-config .value=${{ triggers: ["low-confidence"], reviewer: "lead", view: "evidence", actions: ["approve", "reject"], reason: "" }}></tc-gate-config>
  *
@@ -115,8 +115,7 @@ export function describeGate(
 
 /* ---------- Icons ---------- */
 
-const check = (clean: boolean) =>
-  clean ? html`<svg viewBox="0 0 16 16">${svg`<path d="m4.25 8.25 2.5 2.5 5-5.5"></path>`}</svg>` : html`<svg viewBox="0 0 24 24">${svg`<path d="m6 12.5 4 4 8-9"></path>`}</svg>`;
+const check = () => html`<svg viewBox="0 0 16 16">${svg`<path d="m4.25 8.25 2.5 2.5 5-5.5"></path>`}</svg>`;
 const chevronDown = html`<svg class="ui-gc__chevron" viewBox="0 0 16 16" aria-hidden="true">${svg`<path d="M4.5 6.25 8 9.75l3.5-3.5"></path>`}</svg>`;
 /* hand: a raised palm – a person steps in */
 /** A pause: the run stops here for a person */
@@ -287,12 +286,12 @@ export class TcGateConfig extends TcElement {
     </span>`;
   }
 
-  private renderView(look: "standard" | "clean") {
+  private renderView() {
     const v = this.value;
     const picked = this.views.find((x) => x.id === v.view);
     return html`<div class="ui-gc__view">
       <tc-segmented-control
-        look=${look}
+        look="clean"
         class="ui-gc__seg"
         size="sm"
         aria-labelledby=${`${this.uid}-sees`}
@@ -311,7 +310,7 @@ export class TcGateConfig extends TcElement {
     </div>`;
   }
 
-  private renderActions(clean: boolean) {
+  private renderActions() {
     const on = new Set(this.value.actions);
     const disabled = this.isDisabled;
     const none = !on.size;
@@ -330,7 +329,7 @@ export class TcGateConfig extends TcElement {
             ?disabled=${disabled}
             @click=${() => this.commit({ actions: this.flip(this.value.actions, a.id, this.actions) })}
           >
-            <span class="ui-gc__box" aria-hidden="true">${check(clean)}</span>
+            <span class="ui-gc__box" aria-hidden="true">${check()}</span>
             <span class="ui-gc__check-text">
               <span class="ui-gc__check-label">${a.label}</span>
               ${a.description ? html`<span class="ui-gc__check-desc">${a.description}</span>` : nothing}
@@ -347,8 +346,6 @@ export class TcGateConfig extends TcElement {
   }
 
   protected override render() {
-    const look = this.resolvedLook;
-    const clean = look === "clean";
     const v = this.value;
     const count = this.conditions.filter((c) => v.triggers.includes(c.id)).length;
     const head = this.flat
@@ -363,8 +360,8 @@ export class TcGateConfig extends TcElement {
       <div class="ui-gc__rows">
         ${this.row("when", "Pauses when", this.renderConditions())}
         ${this.row("who", "Reviewer", this.renderReviewer())}
-        ${this.views.length ? this.row("sees", "They see", this.renderView(look)) : nothing}
-        ${this.row("may", "They may", this.renderActions(clean))}
+        ${this.views.length ? this.row("sees", "They see", this.renderView()) : nothing}
+        ${this.row("may", "They may", this.renderActions())}
         ${this.row(
           "why",
           "Why",
@@ -383,7 +380,7 @@ export class TcGateConfig extends TcElement {
     `;
     return html`
       <span class="ui-gc__sr" role="status">${this.announcement}</span>
-      ${head}${clean || this.flat ? body : html`<div class="ui-gc__card">${body}</div>`}
+      ${head}${body}
     `;
   }
 
@@ -406,20 +403,8 @@ export class TcGateConfig extends TcElement {
 [data-ui="gcfg"] *, [data-ui="gcfg"] *::before, [data-ui="gcfg"] *::after { box-sizing: border-box; }
 :where([data-ui="gcfg"]) :is(p, ul) { margin: 0; padding: 0; }
 :where([data-ui="gcfg"]) ul { list-style: none; }
-/* Standard: a gray tray with the header on it, above a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="gcfg"]:not([flat]) {
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-}
-.ui-gc__card {
-  display: flow-root;
-  border-radius: var(--tc-card-radius);
-  background: var(--tc-surface-on-tray);
-  box-shadow: var(--tc-card-shadow);
-}
-/* Clean: one white card with hairline shadows; the header is its first row */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="gcfg"]:not([flat]) {
+/* One white card with hairline shadows; the header is its first row */
+[data-ui="gcfg"]:not([flat]) {
   border-radius: var(--tc-card-radius);
   background: var(--tc-surface-raised);
   box-shadow: var(--tc-card-shadow);
@@ -444,11 +429,11 @@ export class TcGateConfig extends TcElement {
 
 /* ---------- Rows: a label column and the controls ---------- */
 .ui-gc__rows { display: grid; gap: var(--tc-space-4); padding: var(--tc-space-4); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="gcfg"]:not([flat]) .ui-gc__rows { padding-top: var(--tc-space-1); }
+[data-ui="gcfg"]:not([flat]) .ui-gc__rows { padding-top: var(--tc-space-1); }
 [data-ui="gcfg"][flat] .ui-gc__rows { padding: 0 0 var(--tc-space-3); }
 .ui-gc__row { display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: start; gap: var(--tc-space-3); }
 .ui-gc__label { display: flex; align-items: center; min-height: var(--tc-control-h-sm); color: var(--tc-text-secondary); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-normal); font-weight: var(--tc-font-weight-medium); }
-:where([data-look="clean"], [data-look="clean"] *).ui-gc__label { color: var(--tc-text-muted); }
+.ui-gc__label { color: var(--tc-text-muted); }
 .ui-gc__control { display: grid; gap: var(--tc-space-2); min-width: 0; min-height: var(--tc-control-h-sm); }
 .ui-gc__hint { color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); }
 .ui-gc__error { color: var(--tc-status-danger-fg); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); }
@@ -461,7 +446,6 @@ export class TcGateConfig extends TcElement {
 .ui-gc__cond-text { display: grid; flex: 1; min-width: 0; cursor: pointer; }
 .ui-gc__cond-label { color: var(--tc-text-secondary); transition: color var(--tc-duration-fast) var(--tc-ease-standard); }
 .ui-gc__cond[data-on] .ui-gc__cond-label { color: var(--tc-text-primary); }
-:where([data-look="standard"], [data-look="standard"] *).ui-gc__cond[data-on] .ui-gc__cond-label { font-weight: var(--tc-font-weight-medium); }
 .ui-gc__cond-desc { color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); }
 /* The switch pattern; the off track is --tc-switch-off (≥ 3:1), on is the accent */
 .ui-gc__switch {
@@ -520,9 +504,8 @@ export class TcGateConfig extends TcElement {
 .ui-gc__actions { display: grid; gap: var(--tc-space-1-5); }
 .ui-gc__checks { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--tc-space-0-5) var(--tc-space-3); }
 .ui-gc__check { display: flex; align-items: flex-start; gap: var(--tc-space-2-5); min-width: 0; padding: var(--tc-space-1-5) var(--tc-space-2); border-radius: var(--tc-radius-md); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard); }
-:where([data-look="standard"], [data-look="standard"] *).ui-gc__check:hover:not(:disabled) { background: var(--tc-fill-hover); }
-:where([data-look="clean"], [data-look="clean"] *).ui-gc__check { border-radius: var(--tc-radius-sm); }
-:where([data-look="clean"], [data-look="clean"] *).ui-gc__check:hover:not(:disabled) { background: var(--tc-fill-subtle); }
+.ui-gc__check { border-radius: var(--tc-radius-sm); }
+.ui-gc__check:hover:not(:disabled) { background: var(--tc-fill-subtle); }
 .ui-gc__check-text { display: grid; min-width: 0; }
 .ui-gc__check-label { color: var(--tc-text-primary); }
 .ui-gc__check-desc { color: var(--tc-text-muted); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); }
@@ -536,13 +519,10 @@ export class TcGateConfig extends TcElement {
   box-shadow: inset 0 0 0 1px var(--tc-border-control);
   transition: background-color var(--tc-duration-base) var(--tc-ease-standard), box-shadow var(--tc-duration-base) var(--tc-ease-standard);
 }
-:where([data-look="standard"], [data-look="standard"] *).ui-gc__box { width: 18px; height: 18px; margin-top: var(--tc-space-0-5); border-radius: var(--tc-radius-sm); }
-:where([data-look="clean"], [data-look="clean"] *).ui-gc__box { width: 14px; height: 14px; margin-top: var(--tc-space-0-5); border-radius: var(--tc-radius-xs); }
+.ui-gc__box { width: 14px; height: 14px; margin-top: var(--tc-space-0-5); border-radius: var(--tc-radius-xs); }
 .ui-gc__box svg { fill: none; stroke-linecap: round; stroke-linejoin: round; transition: stroke-dashoffset var(--tc-duration-moderate) var(--tc-ease-move); }
-:where([data-look="standard"], [data-look="standard"] *).ui-gc__box svg { width: 13px; height: 13px; stroke: var(--tc-text-on-inverse); stroke-width: 2.2; stroke-dasharray: 20; stroke-dashoffset: 20; }
-:where([data-look="clean"], [data-look="clean"] *).ui-gc__box svg { width: 12px; height: 12px; stroke: var(--tc-text-on-accent); stroke-width: 1.6; stroke-dasharray: 12; stroke-dashoffset: 12; }
-:where([data-look="standard"], [data-look="standard"] *).ui-gc__check[aria-checked="true"] .ui-gc__box { background: var(--tc-surface-inverse); box-shadow: inset 0 0 0 1px var(--tc-surface-inverse); }
-:where([data-look="clean"], [data-look="clean"] *).ui-gc__check[aria-checked="true"] .ui-gc__box { background: var(--tc-accent); box-shadow: none; }
+.ui-gc__box svg { width: 12px; height: 12px; stroke: var(--tc-text-on-accent); stroke-width: 1.6; stroke-dasharray: 12; stroke-dashoffset: 12; }
+.ui-gc__check[aria-checked="true"] .ui-gc__box { background: var(--tc-accent); box-shadow: none; }
 .ui-gc__check[aria-checked="true"] .ui-gc__box svg { stroke-dashoffset: 0; }
 
 /* ---------- The sentence ---------- */
@@ -556,10 +536,10 @@ export class TcGateConfig extends TcElement {
   background: var(--tc-fill-subtle);
 }
 [data-ui="gcfg"][flat] .ui-gc__summary { margin: 0; }
-:where([data-look="clean"], [data-look="clean"] *).ui-gc__summary { border-radius: var(--tc-radius-md); background: var(--tc-accent-subtle); }
+.ui-gc__summary { border-radius: var(--tc-radius-md); background: var(--tc-accent-subtle); }
 .ui-gc__summary[data-state="off"] { background: var(--tc-fill-subtle); }
 .ui-gc__sentence-icon { flex: none; width: 16px; height: 16px; margin-top: var(--tc-space-0-5); fill: none; stroke: var(--tc-text-secondary); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *).ui-gc__sentence-icon { stroke: var(--tc-accent-text); stroke-width: 1.3; }
+.ui-gc__sentence-icon { stroke: var(--tc-accent-text); stroke-width: 1.3; }
 .ui-gc__summary[data-state="off"] .ui-gc__sentence-icon { stroke: var(--tc-icon-muted); }
 .ui-gc__sentence { min-width: 0; color: var(--tc-text-primary); overflow-wrap: anywhere; animation: ui-gc-fade var(--tc-duration-moderate) var(--tc-ease-standard); }
 .ui-gc__summary[data-state="off"] .ui-gc__sentence { color: var(--tc-text-secondary); }

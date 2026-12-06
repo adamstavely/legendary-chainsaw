@@ -9,7 +9,7 @@
 Export a list in one modal – CSV, Excel or PDF; the selected rows, the ones the filters show or all, each with its count; which columns, with required ones kept; "Email me when it's ready" for big exports – then progress, a download link with the file's size, the emailed note, or what failed with Retry
 
 - **Element:** `<tc-export-dialog>`
-- **Size:** 9.6 KB gzip · 32.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.3 KB gzip · 31.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -57,9 +57,10 @@ It's a native modal: the page behind is inert, Escape, Close or a click outside 
 7. **File** `.ui-exd__file` – when ready, above Download
 8. **Footer** `.ui-exd__footer` – Cancel and Export, or the status's buttons, the main one `.ui-exd__primary`
 
-## Looks
+## Appearance
 
-The panel is a card in both Standard and Clean, on a dimmed page. `--tc-exd-w` sets the panel's widest; it never goes past 94% of the window, and the formats and columns rewrap to fit.
+The panel is a card on a dimmed page. `--tc-exd-w` sets the panel's widest; it never goes past 94% of the window, and
+the formats and columns rewrap to fit.
 
 ## Usage
 
@@ -223,7 +224,6 @@ export class ExportDialogExample {
 | `labels` | – | `Partial<ExportDialogLabels>` | `{}` | Rename any of the words |
 | `exportColumns` | – | `string[]` | – | The columns that will be exported: the picked ones plus every required one, in the columns' order |
 | `emailing` | – | `boolean` | – | Whether "Email me" is ticked: as set, or by default when the rows exceed the threshold |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -241,10 +241,10 @@ export class ExportDialogExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-exd-w` | `calc(var(--tc-space-16) * 8)` | both |
-| `--tc-exd-progress` | `0%` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-exd-w` | `calc(var(--tc-space-16) * 8)` |
+| `--tc-exd-progress` | `0%` |
 
 #### Design tokens it reads (42)
 
@@ -458,7 +458,7 @@ The dialog is named by its heading and described by `description`. Format, Rows 
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

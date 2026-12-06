@@ -1,6 +1,6 @@
 /*
  * <tc-conflict-radar> in real browsers: status worked out, conflicts first, the grid's keys, the detail, the filter, Resolve,
- * controlled use, the sticky file column, the React wrapper and axe in both looks and both themes.
+ * controlled use, the sticky file column, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -304,27 +304,23 @@ describe("React", () => {
 });
 
 describe("accessibility", () => {
-  for (const look of ["standard", "clean"]) {
-    for (const scheme of ["light", "dark"]) {
-      test(`no axe violations, ${look} ${scheme}`, async () => {
-        const wrap = await fixture<HTMLElement>(html`<div data-look=${look} style=${`color-scheme: ${scheme}; background: Canvas`}><tc-conflict-radar .agents=${AGENTS} .files=${FILES} selected="conf.ts"></tc-conflict-radar></div>`);
-        await finish(wrap);
-        const { violations } = await axe.run(wrap);
-        expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
-      });
-    }
+  for (const scheme of ["light", "dark"]) {
+    test(`no axe violations, ${scheme}`, async () => {
+      const wrap = await fixture<HTMLElement>(html`<div data-look=clean style=${`color-scheme: ${scheme}; background: Canvas`}><tc-conflict-radar .agents=${AGENTS} .files=${FILES} selected="conf.ts"></tc-conflict-radar></div>`);
+      await finish(wrap);
+      const { violations } = await axe.run(wrap);
+      expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
+    });
   }
 });
 
 describe("accessibility of settling", () => {
-  for (const look of ["standard", "clean"]) {
-    for (const scheme of ["light", "dark"]) {
-      test(`no axe violations, ${look} ${scheme}`, async () => {
-        const wrap = await fixture<HTMLElement>(html`<div data-look=${look} style=${`color-scheme: ${scheme}; background: Canvas`}><tc-conflict-radar mergeable .agents=${AGENTS} .files=${[WAYS, OVER, { ...CONF, path: "kept.ts" }]} selected=${WAYS.path} .settled=${{ "kept.ts": "a" }}></tc-conflict-radar></div>`);
-        await finish(wrap);
-        const { violations } = await axe.run(wrap);
-        expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
-      });
-    }
+  for (const scheme of ["light", "dark"]) {
+    test(`no axe violations, ${scheme}`, async () => {
+      const wrap = await fixture<HTMLElement>(html`<div data-look=clean style=${`color-scheme: ${scheme}; background: Canvas`}><tc-conflict-radar mergeable .agents=${AGENTS} .files=${[WAYS, OVER, { ...CONF, path: "kept.ts" }]} selected=${WAYS.path} .settled=${{ "kept.ts": "a" }}></tc-conflict-radar></div>`);
+      await finish(wrap);
+      const { violations } = await axe.run(wrap);
+      expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
+    });
   }
 });

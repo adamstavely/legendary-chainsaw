@@ -55,7 +55,6 @@ export class PromptStarters {
   @Input() set emptyText(v: TcPromptStarters["emptyText"]) {
     this.#el.emptyText = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcPromptStarters["look"]) {
     this.#el.look = v;
   }

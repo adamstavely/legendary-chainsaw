@@ -11,7 +11,7 @@ import { cleanup, finish, fixture, settle } from "./helpers";
 
 /*
  * <tc-publication-impact> in real browsers: the header, reach figures and sparkline, mentions, the embedded audience
- * mix, feedback with its summary and the radio-group filter (cancelable), the React wrapper and axe in both looks and
+ * mix, feedback with its summary and the radio-group filter (cancelable), the React wrapper and axe and
  * both themes.
  */
 
@@ -24,7 +24,7 @@ const FEEDBACK: PublicationFeedback[] = [
 ];
 const filterOpts = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-pubi__filter-opt")];
 const quotes = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-pubi__quote")].map((q) => q.dataset.kind);
-const make = (look: "standard" | "clean" = "standard") =>
+const make = (look: "clean" = "clean") =>
   fixture<TcPublicationImpact>(html`<tc-publication-impact
     look=${look}
     heading="Self-Calibrating Coastal Sensors"
@@ -57,29 +57,27 @@ const react = async (node: React.ReactElement) => {
 };
 
 describe("tc-publication-impact", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: an article named by the title, with the header, reach, mentions, audience and feedback`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("pubi");
-      expect(el.dataset.look).toBe(look);
-      const card = el.querySelector("article")!;
-      expect(document.getElementById(card.getAttribute("aria-labelledby")!)!.textContent).toBe("Self-Calibrating Coastal Sensors");
-      expect(el.querySelector(".ui-pubi__venue")!.textContent).toBe("Journal of Applied Sensing");
-      expect(el.querySelector<HTMLAnchorElement>("a.ui-pubi__topic")!.getAttribute("href")).toBe("#topic");
-      expect(el.querySelector(".ui-pubi__grade-label")!.textContent).toBe("Assessment");
-      expect(el.querySelector(".ui-pubi__grade-value")!.textContent!.trim()).toBe("Outstanding");
-      expect(el.querySelector(".ui-pubi__names")!.textContent).toBe("Okafor, Lindqvist");
-      expect(el.querySelector(".ui-pubi__outcome")!.textContent).toBe("resolves gap");
-      expect([...el.querySelectorAll(".ui-pubi__stat-label")].map((d) => d.textContent!.trim())).toEqual(["Downloads", "Views", "Citations", "Attention score"]);
-      expect(el.querySelector(".ui-pubi__spark")!.getAttribute("aria-label")).toBe(`Cumulative reads, rising to ${new Intl.NumberFormat().format(18000)}`);
-      expect(el.querySelectorAll(".ui-pubi__mention")).toHaveLength(2);
-      const mix = el.querySelector("tc-audience-mix")!;
-      expect(mix.hasAttribute("embedded")).toBe(true);
-      expect(mix.dataset.look).toBe(look);
-      expect(el.querySelector(".ui-pubi__summary")!.textContent).toBe("2 positive · 1 mixed");
-      expect(quotes(el)).toEqual(["peer", "reader", "sponsor"]);
-    });
-  }
+  test(`an article named by the title, with the header, reach, mentions, audience and feedback`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("pubi");
+    expect(el.dataset.look).toBe("clean");
+    const card = el.querySelector("article")!;
+    expect(document.getElementById(card.getAttribute("aria-labelledby")!)!.textContent).toBe("Self-Calibrating Coastal Sensors");
+    expect(el.querySelector(".ui-pubi__venue")!.textContent).toBe("Journal of Applied Sensing");
+    expect(el.querySelector<HTMLAnchorElement>("a.ui-pubi__topic")!.getAttribute("href")).toBe("#topic");
+    expect(el.querySelector(".ui-pubi__grade-label")!.textContent).toBe("Assessment");
+    expect(el.querySelector(".ui-pubi__grade-value")!.textContent!.trim()).toBe("Outstanding");
+    expect(el.querySelector(".ui-pubi__names")!.textContent).toBe("Okafor, Lindqvist");
+    expect(el.querySelector(".ui-pubi__outcome")!.textContent).toBe("resolves gap");
+    expect([...el.querySelectorAll(".ui-pubi__stat-label")].map((d) => d.textContent!.trim())).toEqual(["Downloads", "Views", "Citations", "Attention score"]);
+    expect(el.querySelector(".ui-pubi__spark")!.getAttribute("aria-label")).toBe(`Cumulative reads, rising to ${new Intl.NumberFormat().format(18000)}`);
+    expect(el.querySelectorAll(".ui-pubi__mention")).toHaveLength(2);
+    const mix = el.querySelector("tc-audience-mix")!;
+    expect(mix.hasAttribute("embedded")).toBe(true);
+    expect(mix.dataset.look).toBe("clean");
+    expect(el.querySelector(".ui-pubi__summary")!.textContent).toBe("2 positive · 1 mixed");
+    expect(quotes(el)).toEqual(["peer", "reader", "sponsor"]);
+  });
 
   test("sections without data are left out", async () => {
     const el = await fixture<TcPublicationImpact>(html`<tc-publication-impact heading="A paper"></tc-publication-impact>`);

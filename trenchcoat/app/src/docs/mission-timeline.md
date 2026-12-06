@@ -33,11 +33,10 @@ that status, and the events and decisions whose `agentId` it kept. Narrow, it st
 4. **Agents** `tc-agent-lanes` – a lane per agent, filtered
 5. **Needs you** `[data-ui="mtl"] > div > aside` – the Decision Inbox, filtered
 
-## Looks
+## Appearance
 
-The block is a page section, not a card. “Since you looked” sits on the gray tray in Standard and on a white card in
-Clean; the lanes and the inbox carry the look the rest of the way. Clean sets the heading in a lighter weight. Lanes
-wider than the room scroll inside the block, never the page.
+The block is a page section, not a card. “Since you looked” sits on a white card, and the heading is set in a lighter
+weight; the lanes and the inbox follow. Lanes wider than the room scroll inside the block, never the page.
 
 ## Keyboard
 

@@ -9,7 +9,7 @@
 Grok tile inside two rings with comets and data nodes orbiting around it – a few rounds, then they rest
 
 - **Element:** `<tc-enrichment-orbit>`
-- **Size:** 7.2 KB gzip · 18.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 6.9 KB gzip · 17.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -148,10 +148,10 @@ export class EnrichmentOrbitExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-enrichment-orbit-comet` | `7s` | both |
-| `--tc-enrichment-orbit-node` | `22s` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-enrichment-orbit-comet` | `7s` |
+| `--tc-enrichment-orbit-node` | `22s` |
 
 ## Frameworks
 
@@ -209,7 +209,7 @@ and say what is happening, not what it looks like.
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -275,7 +275,7 @@ and say what is happening, not what it looks like.
 | Typical update | **0.2 ms** | re-render with the same data |
 | First on the page | 7.6 ms | default properties; includes adding its CSS to the document |
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

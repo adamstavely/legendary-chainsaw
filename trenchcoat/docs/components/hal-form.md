@@ -9,7 +9,7 @@
 A form the server describes – a HAL-FORMS document drawn as controls, every type and inline or linked options, checked by its rules and sent as its template asks, as JSON, form encoding or a query string
 
 - **Element:** `<tc-hal-form>`
-- **Size:** 25.5 KB gzip · 91.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 24.3 KB gzip · 83.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -56,11 +56,10 @@ a release of the app.
 6. **Foot** `.ui-hal__foot` – Submit and `.ui-hal__outcome`, how it went
 7. **Notice** `.ui-hal__message` – shown instead of the form while it loads or when it can't be drawn
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row.
-The controls are the same native inputs as Trenchcoat's other form fields, with `tc-combobox` for lists of choices. A
-page can set `--tc-hal-swatch`, the width of a colour field.
+One white card with the header as its first row. The controls are the same native inputs as Trenchcoat's other form
+fields, with `tc-combobox` for lists of choices. A page can set `--tc-hal-swatch`, the width of a colour field.
 
 ## Usage
 
@@ -187,7 +186,6 @@ export class HalFormExample {
 | `variables` | – | `Record<string, unknown>` | `{}` | Values for templated `value`s and `options.link.href`s |
 | `fetcher` | – | `HalFormFetcher \| undefined` | `undefined` | Replaces fetch for every request it makes, e.g. to add auth |
 | `labels` | – | `Partial<HalFormLabels>` | `{}` | Replaces any of the words: "Submit", the messages… |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -203,13 +201,13 @@ export class HalFormExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-hal-swatch` | `64px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-hal-swatch` | `64px` |
 
-#### Design tokens it reads (29)
+#### Design tokens it reads (25)
 
-`--tc-card-radius`, `--tc-card-shadow`, `--tc-divider`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-space-8`, `--tc-status-danger-fg`, `--tc-status-success-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-card-radius`, `--tc-card-shadow`, `--tc-divider`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-space-8`, `--tc-status-danger-fg`, `--tc-status-success-fg`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`
 
 #### Functions
 
@@ -411,7 +409,7 @@ with `aria-invalid` and `aria-describedby`. Radios and checkboxes are a `fieldse
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -436,7 +434,7 @@ with `aria-invalid` and `aria-describedby`. Radios and checkboxes are a `fieldse
 | color-mix() | 111 | 113 | 16.2 | 16.2 | internal/settings, tokens.css | Tints and washes mixed from the tokens. |
 | Container size queries | 105 | 110 | 16 | 16 | itself, combobox | Components adapt to the width they're given, not the window's. |
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | internal/kit, internal/settings | Focus rings for keyboard users. |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, combobox, internal/base, internal/settings, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | combobox, internal/base, internal/settings, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | combobox | – |
 
 ### Progressive

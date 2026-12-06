@@ -9,7 +9,7 @@
 Watch the agent's screen as it works – its clicks and typing drawn on top, a caption for each step, and Pause or Take over at any moment
 
 - **Element:** `<tc-live-view>`
-- **Size:** 12.2 KB gzip · 38.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.9 KB gzip · 37.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -57,12 +57,11 @@ Live, Paused or “You're in control”, with Pause and Take over at hand at eve
 6. **Flag** `.ui-lv__flag` – the agent's name, what it types, the keys or the scroll
 7. **Caption** `.ui-lv__cap` – “Step 4 of 9” and what the step is
 
-## Looks
+## Appearance
 
-Standard sets the header and the caption on a gray tray with the screen on a white card between them; Pause and Take
-over are small secondary and primary buttons. Clean has no tray: one white card with the header inside it, the screen
-inset with smaller corners, and default-size buttons. In a container under 380px wide both hide the title and show
-the buttons as icons only, and the caption stacks under the step number.
+One white card with the header inside it, the screen inset with smaller corners, and default-size buttons. In a
+container under 380px wide it hides the title and shows the buttons as icons only, and the caption stacks under the
+step number.
 
 ## Usage
 
@@ -200,7 +199,6 @@ export class LiveViewExample {
 | `paused` | `paused` | `boolean` | `false` | The agent is paused – the screen dims and says so |
 | `control` | `control` | `LiveViewControl` | `"agent"` | Who drives the screen; "user" after Take over |
 | `ended` | `ended` | `boolean` | `false` | The run is over: Finished, no pointer, no Pause or Take over |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -221,15 +219,15 @@ export class LiveViewExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-live-view-c` | `var(--tc-accent)` | both |
-| `--tc-live-view-outline` | `#ffffff` | both |
-| `--tc-live-view-glide` | `var(--tc-duration-slower)` | both |
-| `--tc-live-view-blink` | `1100ms` | both |
-| `--tc-live-view-wash` | `light-dark(rgba(255, 255, 255, 0.45), rgba(0, 0, 0, 0.45))` | both |
-| `--tc-live-view-inset` | `var(--tc-space-2)` | both, clean |
-| `--tc-live-view-screen-radius` | `var(--tc-radius-sm)` | both, clean |
+| Custom property | Value |
+| --- | --- |
+| `--tc-live-view-c` | `var(--tc-accent)` |
+| `--tc-live-view-outline` | `#ffffff` |
+| `--tc-live-view-glide` | `var(--tc-duration-slower)` |
+| `--tc-live-view-blink` | `1100ms` |
+| `--tc-live-view-wash` | `light-dark(rgba(255, 255, 255, 0.45), rgba(0, 0, 0, 0.45))` |
+| `--tc-live-view-inset` | `var(--tc-space-2)` |
+| `--tc-live-view-screen-radius` | `var(--tc-radius-sm)` |
 
 #### Design tokens it reads (85)
 
@@ -430,7 +428,7 @@ again.” and, at the end, “Finished.” followed by the last caption.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

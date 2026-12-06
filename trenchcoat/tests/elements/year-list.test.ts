@@ -1,7 +1,7 @@
 /*
  * <tc-year-list> in real browsers: the listbox and its options, years from `from` / `to` or `years`, one tab stop,
  * choosing by click and keys, moving without choosing, type-ahead, a row's arrow keys, counts, preventable changes,
- * a year that disappears, the React wrapper and axe in both looks and both themes.
+ * a year that disappears, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -19,23 +19,21 @@ afterEach(cleanup);
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
 const options = (el: Element) => [...el.querySelectorAll<HTMLElement>("[role=option]")];
 const stops = (el: Element) => options(el).filter((o) => o.tabIndex === 0).map((o) => o.dataset.year);
-const make = (look: "standard" | "clean" = "standard") =>
+const make = (look: "clean" = "clean") =>
   fixture<TcYearList>(html`<tc-year-list look=${look} label="Report year" .from=${2013} .to=${2026} .selected=${2024}></tc-year-list>`);
 
 describe("tc-year-list", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: a listbox named by its label, newest first, one tab stop on the chosen year`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("yl");
-      expect(el.dataset.look).toBe(look);
-      const box = el.querySelector("[role=listbox]")!;
-      expect(box.getAttribute("aria-label")).toBe("Report year");
-      expect(box.getAttribute("aria-orientation")).toBe("vertical");
-      expect(options(el).map((o) => o.textContent!.trim())).toEqual(Array.from({ length: 14 }, (_, i) => String(2026 - i)));
-      expect(options(el).filter((o) => o.getAttribute("aria-selected") === "true").map((o) => o.dataset.year)).toEqual(["2024"]);
-      expect(stops(el)).toEqual(["2024"]);
-    });
-  }
+  test(`a listbox named by its label, newest first, one tab stop on the chosen year`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("yl");
+    expect(el.dataset.look).toBe("clean");
+    const box = el.querySelector("[role=listbox]")!;
+    expect(box.getAttribute("aria-label")).toBe("Report year");
+    expect(box.getAttribute("aria-orientation")).toBe("vertical");
+    expect(options(el).map((o) => o.textContent!.trim())).toEqual(Array.from({ length: 14 }, (_, i) => String(2026 - i)));
+    expect(options(el).filter((o) => o.getAttribute("aria-selected") === "true").map((o) => o.dataset.year)).toEqual(["2024"]);
+    expect(stops(el)).toEqual(["2024"]);
+  });
 
   test("years: `years` in its own order; `from` and `to` either way round; none says so", async () => {
     const el = await fixture<TcYearList>(html`<tc-year-list .years=${[2019, 2023, 2021]}></tc-year-list>`);

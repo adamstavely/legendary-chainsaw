@@ -34,22 +34,18 @@ async function dashboard(attrs = html``) {
 }
 
 describe("tc-metrics-dashboard", () => {
-  test("the host is the root: a tray in Standard, one card in Clean", async () => {
-    for (const look of ["standard", "clean"] as const) {
-      const el = await fixture<TcMetricsDashboard>(html`<tc-metrics-dashboard look=${look} .now=${NOW} heading="Revenue desk" site="Acme"></tc-metrics-dashboard>`);
-      expect(el.dataset.ui).toBe("md");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector(":scope > .ui-md__bar .ui-md__title")!.textContent).toBe("Revenue desk");
-      expect(el.querySelector(".ui-md__site")!.textContent).toBe("Acme · Last 30 days");
-      expect(el.querySelector(":scope > .ui-md__kpis[role='tablist']")).not.toBeNull();
-      expect(el.querySelector(":scope > .ui-md__card > .ui-md__chart[role='tabpanel']")).not.toBeNull();
-      const bg = getComputedStyle(el).backgroundColor;
-      const card = getComputedStyle(el.querySelector(".ui-md__card")!).backgroundColor;
-      // Standard: a gray tray around a white card. Clean: the host is the white card
-      if (look === "standard") expect(bg).not.toBe(card);
-      else expect(card).toBe("rgba(0, 0, 0, 0)");
-      cleanup();
-    }
+  test("the host is the root: one card", async () => {
+    const el = await fixture<TcMetricsDashboard>(html`<tc-metrics-dashboard look=clean .now=${NOW} heading="Revenue desk" site="Acme"></tc-metrics-dashboard>`);
+    expect(el.dataset.ui).toBe("md");
+    expect(el.dataset.look).toBe("clean");
+    expect(el.querySelector(":scope > .ui-md__bar .ui-md__title")!.textContent).toBe("Revenue desk");
+    expect(el.querySelector(".ui-md__site")!.textContent).toBe("Acme · Last 30 days");
+    expect(el.querySelector(":scope > .ui-md__kpis[role='tablist']")).not.toBeNull();
+    expect(el.querySelector(":scope > .ui-md__card > .ui-md__chart[role='tabpanel']")).not.toBeNull();
+    const card = getComputedStyle(el.querySelector(".ui-md__card")!).backgroundColor;
+    // The host is the white card
+    expect(card).toBe("rgba(0, 0, 0, 0)");
+    cleanup();
   });
 
   test("the maths: aggregates, axis maximum and formats", () => {
@@ -299,7 +295,7 @@ describe("tc-metrics-dashboard", () => {
     act(() => root.unmount());
   });
 
-  test("axe: no violations in both looks and both themes", async () => {
+  test("axe: no violations in both themes", async () => {
     for (const theme of ["light", "dark"]) {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-metrics-dashboard .now=${NOW}></tc-metrics-dashboard>

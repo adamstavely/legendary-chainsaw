@@ -9,7 +9,7 @@
 What moved since last time – one metric per row with a colored trend
 
 - **Element:** `<tc-change-summary>`
-- **Size:** 6.5 KB gzip · 21.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 5.8 KB gzip · 15.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -54,13 +54,11 @@ chart. The direction of the arrow and the tone are separate, so a rise can be ba
 5. **Trend** `.ui-cs__trend` – green arrow, red outlined arrow or gray dash
 6. **Change** `.ui-cs__text` – what happened, in words
 
-## Looks
+## Appearance
 
-Standard puts the header on a gray tray and the rows on a white card inside it, with larger
-text and a little more height per row. Clean is one white card with hairline shadows: the header is its first
-row, the strokes are thinner and the trend marks are smaller tinted squares. In both, the rows fade
-in one after another, and below 400px wide each metric stacks above its change so the text wraps instead of being
-cut off.
+One white card with hairline shadows: the header is its first row, the strokes are thin and the trend marks are small
+tinted squares. The rows fade in one after another, and below 400px wide each metric stacks above its change so the
+text wraps instead of being cut off.
 
 ## Usage
 
@@ -166,12 +164,11 @@ export class ChangeSummaryExample {
 | `period` | `period` | `string` | `""` | Small text on the right of the heading, e.g. "This week" |
 | `icon` | – | `Element \| undefined` | `undefined` | An icon element in front of the heading (cloned); unset shows the default |
 | `changes` | – | `MetricChange[]` | `[]` | The metrics, one row each, in the order given |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
-#### Design tokens it reads (43)
+#### Design tokens it reads (31)
 
-`--tc-card-radius`, `--tc-card-shadow`, `--tc-divider`, `--tc-duration-fast`, `--tc-duration-slowest`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-default`, `--tc-fill-hover`, `--tc-fill-subtle`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-radius-badge`, `--tc-radius-lg`, `--tc-radius-sm`, `--tc-shadow-raised`, `--tc-space-1`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-5`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-divider`, `--tc-duration-fast`, `--tc-duration-slowest`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-subtle`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-radius-badge`, `--tc-radius-lg`, `--tc-shadow-raised`, `--tc-space-1`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3-5`, `--tc-space-4`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`
 
 ## Frameworks
 
@@ -253,7 +250,7 @@ in a `title`.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -321,7 +318,7 @@ in a `title`.
 
 1,000 items of changes: 40 ms, 7,811 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (clean), 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

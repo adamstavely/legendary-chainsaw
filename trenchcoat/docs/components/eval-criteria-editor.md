@@ -9,7 +9,7 @@
 What an LLM judge asks about each answer – criteria as questions answered pass or fail, on a scale with words at its ends, or with a label, weights shown as each one's share of the score, worked examples, problems in words beside the field, reorder from the keyboard, the assembled judge prompt to copy, and Try on sample
 
 - **Element:** `<tc-eval-criteria-editor>`
-- **Size:** 12.1 KB gzip · 41.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.7 KB gzip · 39.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -62,11 +62,10 @@ sample" hands the criteria to the page once nothing is wrong.
 6. **Bar** `.ui-ece__bar` – Add criterion, the Judge prompt disclosure, and Try on sample
 7. **Prompt** `.ui-ece__prompt` – the assembled judge prompt with Copy
 
-## Looks
+## Appearance
 
-Standard puts the heading and the count on a gray tray with the criteria on a white card. Clean is one white card with
-hairline dividers and uppercase captions. A criterion with problems after Try gets a red edge, and its problems are
-said in words. Below 520 px the kind and the share bar leave the row, and the fields stack.
+One white card with hairline dividers and uppercase captions. A criterion with problems after Try gets a red edge, and
+its problems are said in words. Below 520 px the kind and the share bar leave the row, and the fields stack.
 
 ## Usage
 
@@ -177,7 +176,6 @@ export class EvalCriteriaEditorExample {
 | `open` | – | `string[] \| undefined` | `undefined` | Ids of the criteria shown open; unset, the first is open |
 | `hideTry` | `hide-try` | `boolean` | `false` | Hides "Try on sample" |
 | `trying` | `trying` | `boolean` | `false` | Shows Try as busy while the page runs the judge |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -389,7 +387,7 @@ labelled block that scrolls.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

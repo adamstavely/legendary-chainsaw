@@ -9,7 +9,7 @@
 The side panel of a working session – tools, where it runs, how full its context is, its connectors, outputs, subagents and background tasks, and the changes it has made (uses `tc-panel-card`, `tc-subagent-list`).
 
 - **Element:** `<tc-session-panel>`
-- **Size:** 28.1 KB gzip · 110.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 27.3 KB gzip · 104.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -23,7 +23,7 @@ The side panel of a working session – tools, where it runs, how full its conte
 
 ## Example
 
-The live example is in the gallery at `#/blocks/session-panel`, in both looks; Replay restarts its animations.
+The live example is in the gallery at `#/blocks/session-panel`; Replay restarts its animations.
 
 ## Overview
 
@@ -49,10 +49,9 @@ Changes fold open here; the other sections are rows that tell the page to open t
 3. **Section** `.ui-ssp__section` – Environment, Subagents or Changes, which fold
 4. **Row** `.ui-ssp__row` – Context, Connectors, Outputs or Background tasks, which open elsewhere
 
-## Looks
+## Appearance
 
-Each section is a `tc-panel-card`, so Standard puts it on the gray tray and Clean makes it one white card. Its contents
-are drawn `bare`, so nothing looks doubled.
+Each section is a `tc-panel-card`, drawn as one white card. Its contents are drawn `bare`, so nothing looks doubled.
 
 ## Usage
 
@@ -180,7 +179,6 @@ export class SessionPanelExample {
 | `background` | `background` | `string \| undefined` | `undefined` | The Background tasks row's value, such as "4 running"; without it, the row is left out |
 | `sections` | – | `SessionPanelSection[]` | `["environment", "subagents", "changes"]` | The sections folded open. Changed by the user unless a tc-sections-change listener calls preventDefault() |
 | `labels` | – | `Partial<SessionPanelLabels>` | `{}` | Rename any of the words |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -401,7 +399,7 @@ announced.
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -429,9 +427,9 @@ announced.
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | change-list, check-status, internal/kit, environment-list, internal/settings, icon-rail, meter-row, panel-card, subagent-list | Focus rings for keyboard users. |
 | Object.hasOwn() | 93 | 92 | 15.4 | 15.4 | environment-list | – |
 | structuredClone() | 98 | 94 | 15.4 | 15.4 | internal/settings | – |
-| inset | 87 | 66 | 14.1 | 14.1 | internal/popover, meter-row, panel-card | – |
+| inset | 87 | 66 | 14.1 | 14.1 | internal/popover, meter-row | – |
 | translate, scale and rotate properties | 104 | 72 | 14.1 | 14.1 | icon-rail | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, change-list, check-status, internal/base, environment-list, internal/settings, icon-rail, meter-row, panel-card, subagent-list, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | change-list, check-status, internal/base, environment-list, internal/settings, subagent-list, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | internal/popover | – |
 
 ### Progressive

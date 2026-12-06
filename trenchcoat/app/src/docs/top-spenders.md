@@ -34,12 +34,11 @@ others – $1,204”. Opening a row fires `tc-spender-open`, for the page to sho
 6. **Sparkline** `.ui-topsp__spark` – daily spend through the period
 7. **Tail** `.ui-topsp__tail` – everyone past `limit`, folded into one line
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it. Clean is one white card with the header
-as its first row. Share bars use the meter tokens and the sparkline `--tc-chart-1`. A rise reads in
-`--tc-status-warning-fg` and a fall in `--tc-status-success-fg`, always with an arrow and the words. Narrow, the
-sparkline goes and the share bar moves under the name.
+One white card, with the header as its first row. Share bars use the meter tokens and the sparkline `--tc-chart-1`. A
+rise reads in `--tc-status-warning-fg` and a fall in `--tc-status-success-fg`, always with an arrow and the words.
+Narrow, the sparkline goes and the share bar moves under the name.
 
 ## Keyboard
 

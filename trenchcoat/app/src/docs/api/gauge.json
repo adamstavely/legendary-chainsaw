@@ -164,14 +164,6 @@
      "default": "undefined",
      "description": "The language for numbers, e.g. \"de\"; by default the browser's",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -188,38 +180,23 @@
    "cssProperties": [
     {
      "name": "--tc-gau-dial",
-     "value": "168px",
-     "looks": [
-      "both"
-     ]
+     "value": "168px"
     },
     {
      "name": "--tc-gau-ink",
-     "value": "var(--tc-status-info-solid)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-status-info-solid)"
     },
     {
      "name": "--tc-gau-band",
-     "value": "var(--tc-text-muted)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-text-muted)"
     },
     {
      "name": "--tc-gau-tick-w",
-     "value": "2",
-     "looks": [
-      "both"
-     ]
+     "value": "2"
     },
     {
      "name": "--tc-gau-delay",
-     "value": "0",
-     "looks": [
-      "both"
-     ]
+     "value": "0"
     }
    ],
    "tokens": [
@@ -267,15 +244,11 @@
     "--tc-status-success-solid",
     "--tc-status-warning-fg",
     "--tc-status-warning-solid",
-    "--tc-surface-on-tray",
     "--tc-surface-raised",
-    "--tc-surface-tray",
     "--tc-text-muted",
     "--tc-text-primary",
     "--tc-text-secondary",
-    "--tc-tracking-tight",
-    "--tc-tray-inset",
-    "--tc-tray-radius"
+    "--tc-tracking-tight"
    ]
   }
  ],
@@ -544,7 +517,6 @@
     "progressive": false,
     "why": "Every rule is keyed on :where() so the page can override it.",
     "via": [
-     "itself",
      "internal/base",
      "tokens.css"
     ]
@@ -609,7 +581,7 @@
   "windowed": false
  },
  "size": {
-  "min": 31302,
-  "gzip": 9692
+  "min": 29026,
+  "gzip": 9220
  }
 }

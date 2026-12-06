@@ -9,7 +9,7 @@
 One multi-agent run on one screen – its status, duration, cost, tokens, calls and errors on top, who started whom as agent cards with each agent's calls as small bars, and a call opened right under its row with its error first (uses `tool-call-card`)
 
 - **Element:** `<tc-run-inspector>`
-- **Size:** 18.4 KB gzip · 71.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 16.4 KB gzip · 56.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -23,7 +23,7 @@ One multi-agent run on one screen – its status, duration, cost, tokens, calls 
 
 ## Example
 
-The live example is in the gallery at `#/blocks/run-inspector`, in both looks; Replay restarts its animations.
+The live example is in the gallery at `#/blocks/run-inspector`; Replay restarts its animations.
 
 ## Overview
 
@@ -55,10 +55,9 @@ calls and “Show N more”. The data is a Trace Waterfall span tree: agents and
 4. **Detail** `.ui-rins__detail` – the open call, in a Tool Call Card
 5. **More** `.ui-rins__more` – “Show N more” or “Show fewer”
 
-## Looks
+## Appearance
 
-Standard sets the numbers on a gray tray, each one on a white tile, and the agent cards white on the page. Clean puts
-the numbers on one white card with sunken tiles. A failed agent's card has a red hairline in both. Sub-agents step in
+The numbers sit on one white card with sunken tiles. A failed agent's card has a red hairline. Sub-agents step in
 under a line; narrow, they step in less and each call's bar moves under its name.
 
 ## Usage
@@ -220,7 +219,6 @@ export class RunInspectorExample {
 | `callLimit` | `call-limit` | `number` | `6` | How many calls each card shows before "Show N more" |
 | `formatCost` | – | `(amount: number) => string` | `dollars` | Formats every cost – dollars by default, e.g. "$0.42" |
 | `labels` | – | `Partial<RunInspectorLabels>` | `{}` | Rename any of the words |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -233,13 +231,13 @@ export class RunInspectorExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-rins-indent` | `var(--tc-space-2)` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-rins-indent` | `var(--tc-space-2)` |
 
-#### Design tokens it reads (54)
+#### Design tokens it reads (52)
 
-`--tc-accent-text`, `--tc-border-default`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-chart-1`, `--tc-control-h-sm`, `--tc-fill-default`, `--tc-fill-hover`, `--tc-fill-selected`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-semibold`, `--tc-hairline`, `--tc-head-glyph-stroke`, `--tc-line-height-loose`, `--tc-line-height-normal`, `--tc-radius-badge`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-6`, `--tc-status-danger-border`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-info-fg`, `--tc-status-info-solid`, `--tc-status-success-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-sunken`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-title-color`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent-text`, `--tc-border-default`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-chart-1`, `--tc-control-h-sm`, `--tc-fill-default`, `--tc-fill-hover`, `--tc-fill-selected`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-semibold`, `--tc-hairline`, `--tc-head-glyph-stroke`, `--tc-line-height-loose`, `--tc-line-height-normal`, `--tc-radius-badge`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-6`, `--tc-status-danger-border`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-info-fg`, `--tc-status-info-solid`, `--tc-status-success-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-sunken`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-title-color`, `--tc-tray-radius`
 
 #### Functions
 
@@ -443,7 +441,7 @@ is a word, never only a colour.
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -469,7 +467,7 @@ is a word, never only a colour.
 | inert | 102 | 112 | 15.5 | 15.5 | tool-call-card, internal/controllers | Closed and leaving parts are out of the tab order and hidden from screen readers. |
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, tool-call-card, internal/kit | Focus rings for keyboard users. |
 | inset | 87 | 66 | 14.1 | 14.1 | tool-call-card | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, tool-call-card, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | Async Clipboard (writeText) | 66 (Edge 79) | 63 | 13.1 | 13.4 | internal/util | Copy buttons. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | tool-call-card | – |
 | IntersectionObserver | 51 (Edge 15) | 55 | 12.1 | 12.2 | tool-call-card | – |

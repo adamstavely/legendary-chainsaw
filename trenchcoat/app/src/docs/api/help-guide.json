@@ -108,14 +108,6 @@
      "default": null,
      "description": "Whether the Updated dot shows: a change in the last `new-days` days this person hasn't opened yet",
      "readonly": true
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -144,31 +136,19 @@
    "cssProperties": [
     {
      "name": "--tc-hgd-size",
-     "value": "1.25em",
-     "looks": [
-      "both"
-     ]
+     "value": "1.25em"
     },
     {
      "name": "--tc-hgd-ink",
-     "value": "var(--tc-text-secondary)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-text-secondary)"
     },
     {
      "name": "--tc-hgd-ink-hover",
-     "value": "var(--tc-text-primary)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-text-primary)"
     },
     {
      "name": "--tc-hgd-dot",
-     "value": "var(--tc-accent)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-accent)"
     }
    ],
    "tokens": [
@@ -518,7 +498,7 @@
   "windowed": false
  },
  "size": {
-  "min": 19556,
-  "gzip": 6704
+  "min": 18174,
+  "gzip": 6329
  }
 }

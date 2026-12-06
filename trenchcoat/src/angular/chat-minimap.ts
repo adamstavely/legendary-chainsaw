@@ -39,7 +39,6 @@ export class ChatMinimap {
   @Input() set tipSide(v: TcChatMinimap["tipSide"]) {
     this.#el.tipSide = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcChatMinimap["look"]) {
     this.#el.look = v;
   }

@@ -1,5 +1,5 @@
 /*
- * <tc-text-annotator> in real browsers: the host and both looks, marks from the value, selecting by pointer and by
+ * <tc-text-annotator> in real browsers: the host, marks from the value, selecting by pointer and by
  * keyboard, the toolbar (highlight, comment, copy), editing, resolving, removing with Undo, filters, controlled use,
  * the rail beside or under the text, read-only, the React wrapper and axe.
  */
@@ -28,7 +28,7 @@ const NOTES: TextAnnotation[] = [
   { id: "b", ...at("keep working"), color: "green", author: "Ravi Patel" },
   { id: "c", ...at("only retries the last part"), color: "blue", author: "Maya Chen", resolved: true, comment: "Checked with the API team." },
 ];
-const looks = ["standard", "clean"] as const;
+const looks = ["clean"] as const;
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 // Firefox queues selectionchange a few frames after the change
 const frames = (n = 6) => new Promise<void>((r) => { const step = (k: number) => (k ? requestAnimationFrame(() => step(k - 1)) : r()); step(n); });
@@ -41,7 +41,7 @@ const make = (o: { look?: string; value?: TextAnnotation[]; readonly?: boolean; 
   fixture<TcTextAnnotator>(
     html`<tc-text-annotator
       style=${`width: ${o.width ?? 900}px`}
-      look=${o.look ?? "standard"}
+      look=${o.look ?? "clean"}
       heading="Review"
       description="Draft 3"
       author="Jo Park"
@@ -82,8 +82,8 @@ describe("tc-text-annotator", () => {
       expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("Review");
       expect(el.querySelector(".tc-head__sub")!.textContent).toBe("Draft 3");
       expect(plain(el.querySelector(".ui-tan__count")!.textContent)).toBe("3 highlights · , 1 open comment");
-      // Standard: the header on the tray, outside the card; Clean: the card's first row
-      expect(!!el.querySelector(".ui-tan__card > .tc-head")).toBe(look === "clean");
+      // The header is the card's first row
+      expect(!!el.querySelector(".ui-tan__card > .tc-head")).toBe(true);
     });
   }
 

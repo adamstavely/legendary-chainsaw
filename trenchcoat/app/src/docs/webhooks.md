@@ -35,9 +35,9 @@ The element only shows and asks: the server sends, signs and retries.
 6. **Deliveries** `.ui-whe__deliveries` – each `.ui-whe__delivery` with `.ui-whe__d-result` and `.ui-whe__retry`
 7. **Form** `.ui-whe__form` – `.ui-whe__url-input`, the description, `.ui-whe__all-events` and the event checkboxes
 
-## Looks
+## Appearance
 
-Standard sets the header on a gray tray above a white card; Clean is one white card with the header as its first row. The switch uses the switch tokens; delivery results and health use the status colours with a dot and a word. Narrow, an endpoint's switch drops under its address and each delivery stacks into two lines.
+One white card, with the header as its first row. The switch uses the switch tokens; delivery results and health use the status colours with a dot and a word. Narrow, an endpoint's switch drops under its address and each delivery stacks into two lines.
 
 ## Keyboard
 

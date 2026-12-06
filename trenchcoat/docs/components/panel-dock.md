@@ -9,7 +9,7 @@
 One side panel beside a chat, with a tab per open item – an artifact, a file, a source or a preview – resized from its edge, folded to a rail of icons, closed with Escape, and a full-width sheet when space is narrow
 
 - **Element:** `<tc-panel-dock>`
-- **Size:** 9.2 KB gzip · 29.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.6 KB gzip · 26.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -55,12 +55,11 @@ close it. When the space it docks in is narrower than `breakpoint` (640 px), it 
 6. **Rail** `.ui-pdk__rail` – collapsed: `.ui-pdk__expand` and a `.ui-pdk__rail-item` per item
 7. **Empty** `.ui-pdk__empty` – no items open
 
-## Looks
+## Appearance
 
-Standard puts the tabs on the gray tray above a white card holding the content; Clean is one white panel with the tabs
-as its first row. `side="left"` docks it on the left, with the handle on its right edge. The element sizes itself from
-`width`; give it a height through its container. Component tokens: `--tc-pdk-rail` (the rail's width),
-`--tc-pdk-handle` (the splitter's hit area) and `--tc-pdk-tab-max`.
+One white panel with the tabs as its first row. `side="left"` docks it on the left, with the handle on its right edge.
+The element sizes itself from `width`; give it a height through its container. Component tokens: `--tc-pdk-rail` (the
+rail's width), `--tc-pdk-handle` (the splitter's hit area) and `--tc-pdk-tab-max`.
 
 ## Usage
 
@@ -185,7 +184,6 @@ export class PanelDockExample {
 | `breakpoint` | `breakpoint` | `number` | `640` | Below this width of its parent, px, the panel becomes a full-width sheet over the page; 0 never |
 | `side` | `side` | `PanelDockSide` | `"right"` | Which side of the chat the panel docks on – the splitter is on the other edge |
 | `labels` | – | `Partial<PanelDockLabels>` | `{}` | Rename any of the words, over the defaults |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -207,16 +205,16 @@ export class PanelDockExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-pdk-w` | `420px` | both |
-| `--tc-pdk-rail` | `48px` | both |
-| `--tc-pdk-handle` | `8px` | both |
-| `--tc-pdk-tab-max` | `200px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-pdk-w` | `420px` |
+| `--tc-pdk-rail` | `48px` |
+| `--tc-pdk-handle` | `8px` |
+| `--tc-pdk-tab-max` | `200px` |
 
-#### Design tokens it reads (34)
+#### Design tokens it reads (30)
 
-`--tc-accent`, `--tc-accent-text`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-fill-hover`, `--tc-fill-selected`, `--tc-focus-outline`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-radius-full`, `--tc-radius-md`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-4`, `--tc-space-6`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`, `--tc-z-drawer`
+`--tc-accent`, `--tc-accent-text`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-divider`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-fill-hover`, `--tc-fill-selected`, `--tc-focus-outline`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-radius-full`, `--tc-radius-md`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-4`, `--tc-space-6`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-z-drawer`
 
 #### Functions
 
@@ -438,7 +436,7 @@ closes the focused tab. Closing an item is announced.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

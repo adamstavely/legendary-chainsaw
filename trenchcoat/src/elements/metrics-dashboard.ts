@@ -15,7 +15,7 @@ import type { SegmentOption, SegmentValueChange } from "./segmented-control";
  * four KPI cards that pick the charted metric; one chart that switches between a dotted line and bars, with an
  * optional previous-period comparison and a hover / keyboard tooltip; top products and sales channels below. Figures
  * count to their new values and the chart redraws when the range or metric changes.
- * Standard: the bar and the KPI cards on a gray tray, the chart and lists on a white card. Clean: one white card – the
+ * One white card – the
  * bar is its first row, the KPIs a row of tabs under it.
  *
  *   <tc-metrics-dashboard heading="Sales" site="Northwind Store"></tc-metrics-dashboard>
@@ -519,7 +519,6 @@ export class TcMetricsDashboard extends TcElement {
         <div class="ui-md__chart-tools">
           <tc-segmented-control
             class="ui-md__kind"
-            look=${this.resolvedLook}
             aria-label="Chart type"
             size="sm"
             .options=${kinds}
@@ -659,7 +658,6 @@ export class TcMetricsDashboard extends TcElement {
     const shown = this.shown;
     const revenueTotal = aggregate(current, "revenue");
     const exportLabel = { idle: "Export", busy: "Exporting…", done: "Exported", failed: "Export failed" }[this.exported];
-    const look = this.resolvedLook;
 
     return html`
       <div class="ui-md__bar">
@@ -670,7 +668,7 @@ export class TcMetricsDashboard extends TcElement {
         <div class="ui-md__actions">
           <tc-segmented-control
             class="ui-md__range"
-            look=${look}
+            look="clean"
             aria-label="Period"
             size="sm"
             .options=${RANGES.map((r) => ({ value: r.key, label: r.label }))}
@@ -681,7 +679,7 @@ export class TcMetricsDashboard extends TcElement {
               this.pickRange(e.detail.value as RangeKey);
             }}
           ></tc-segmented-control>
-          <tc-button class="ui-md__export" look=${look} variant="secondary" label=${exportLabel} ?loading=${this.exported === "busy"} @click=${this.exportNow}>
+          <tc-button class="ui-md__export" look="clean" variant="secondary" label=${exportLabel} ?loading=${this.exported === "busy"} @click=${this.exportNow}>
             <svg slot="icon" viewBox="0 0 24 24" aria-hidden="true">
               ${this.exported === "done" ? svg`<path d="m5 12.5 4.5 4.5L19 7.5"></path>` : svg`<path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"></path>`}
             </svg>
@@ -729,14 +727,8 @@ export class TcMetricsDashboard extends TcElement {
   color: var(--tc-text-primary);
   -webkit-font-smoothing: antialiased;
 }
-/* Standard: a tray – the bar and the KPI cards sit on it, the chart card below */
-[data-ui="md"][data-look="standard"] {
-  padding: 0 var(--tc-tray-inset) var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-}
-/* Clean: one white card – the bar is its first row, the KPIs a row of tabs under it */
-[data-ui="md"][data-look="clean"] {
+/* One white card – the bar is its first row, the KPIs a row of tabs under it */
+[data-ui="md"][data-ui] {
   overflow: hidden;
   border-radius: var(--tc-card-radius);
   background: var(--tc-surface-raised);
@@ -749,20 +741,13 @@ export class TcMetricsDashboard extends TcElement {
 
 /* ---------- Bar ---------- */
 .ui-md__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--tc-space-3); padding: var(--tc-space-3) var(--tc-space-2) var(--tc-space-3) var(--tc-space-3-5); }
-[data-look="clean"] > .ui-md__bar { padding: var(--tc-space-3) var(--tc-space-3) var(--tc-space-3) var(--tc-space-4); border-bottom: var(--tc-hairline) solid var(--tc-divider); }
+[data-ui] > .ui-md__bar { padding: var(--tc-space-3) var(--tc-space-3) var(--tc-space-3) var(--tc-space-4); border-bottom: var(--tc-hairline) solid var(--tc-divider); }
 .ui-md__heading { display: flex; flex-direction: column; gap: var(--tc-space-0-5); min-width: 0; }
 .ui-md__title { font-size: var(--tc-font-size-lg-plus); font-weight: var(--tc-font-weight-semibold); line-height: var(--tc-line-height-relaxed); letter-spacing: var(--tc-tracking-snug); }
 .ui-md__site { overflow: hidden; font-size: var(--tc-font-size-sm); color: var(--tc-text-muted); white-space: nowrap; text-overflow: ellipsis; }
 .ui-md__actions { display: flex; align-items: center; gap: var(--tc-space-2); }
 .ui-md__export svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
-/* ---------- Card ---------- */
-[data-look="standard"] > .ui-md__card {
-  overflow: hidden;
-  border-radius: var(--tc-card-radius);
-  background: var(--tc-surface-on-tray);
-  box-shadow: var(--tc-card-shadow);
-}
 
 /* KPI cards: tabs for the chart; the chosen one has the selected ring and full-strength figures */
 .ui-md__kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--tc-space-1-5); margin-bottom: var(--tc-space-1-5); }
@@ -783,13 +768,13 @@ export class TcMetricsDashboard extends TcElement {
 .ui-md__kpi:hover { box-shadow: var(--tc-card-shadow-hover); }
 .ui-md__kpi[aria-selected="true"] { box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-selected), 0 0 0 var(--tc-hairline) var(--tc-border-selected), var(--tc-shadow-control); }
 .ui-md__kpi:active { transform: scale(0.98); }
-/* Clean: the KPIs are one row of the card, split by hairlines; the chosen one has an accent line at its foot */
-[data-look="clean"] > .ui-md__kpis { gap: 0; margin: 0; border-bottom: var(--tc-hairline) solid var(--tc-divider); }
-[data-look="clean"] .ui-md__kpi { border-radius: 0; background: transparent; box-shadow: none; }
-[data-look="clean"] .ui-md__kpi + .ui-md__kpi { box-shadow: inset var(--tc-hairline) 0 0 var(--tc-divider); }
-[data-look="clean"] .ui-md__kpi:hover { background: var(--tc-fill-hover); box-shadow: none; }
-[data-look="clean"] .ui-md__kpi[aria-selected="true"] { background: transparent; box-shadow: inset 0 calc(var(--tc-space-0-5) * -1) 0 var(--tc-border-selected); }
-[data-look="clean"] .ui-md__kpi:active { transform: none; }
+/* The KPIs are one row of the card, split by hairlines; the chosen one has an accent line at its foot */
+[data-ui] > .ui-md__kpis { gap: 0; margin: 0; border-bottom: var(--tc-hairline) solid var(--tc-divider); }
+[data-ui] .ui-md__kpi { border-radius: 0; background: transparent; box-shadow: none; }
+[data-ui] .ui-md__kpi + .ui-md__kpi { box-shadow: inset var(--tc-hairline) 0 0 var(--tc-divider); }
+[data-ui] .ui-md__kpi:hover { background: var(--tc-fill-hover); box-shadow: none; }
+[data-ui] .ui-md__kpi[aria-selected="true"] { background: transparent; box-shadow: inset 0 calc(var(--tc-space-0-5) * -1) 0 var(--tc-border-selected); }
+[data-ui] .ui-md__kpi:active { transform: none; }
 .ui-md__kpi-label { font-size: var(--tc-font-size-sm); color: var(--tc-text-secondary); }
 .ui-md__kpi-value {
   font-size: var(--tc-font-size-3xl);
@@ -972,8 +957,8 @@ export class TcMetricsDashboard extends TcElement {
 /* ---------- Follows its own width ---------- */
 @container (max-width: 640px) {
   .ui-md__kpis { grid-template-columns: 1fr 1fr; }
-  [data-look="clean"] .ui-md__kpi:nth-child(3) { box-shadow: inset 0 var(--tc-hairline) 0 var(--tc-divider); }
-  [data-look="clean"] .ui-md__kpi:nth-child(4) { box-shadow: inset var(--tc-hairline) var(--tc-hairline) 0 var(--tc-divider); }
+  [data-ui] .ui-md__kpi:nth-child(3) { box-shadow: inset 0 var(--tc-hairline) 0 var(--tc-divider); }
+  [data-ui] .ui-md__kpi:nth-child(4) { box-shadow: inset var(--tc-hairline) var(--tc-hairline) 0 var(--tc-divider); }
   .ui-md__lists { grid-template-columns: 1fr; }
   .ui-md__list + .ui-md__list { border-left: 0; border-top: var(--tc-hairline) solid var(--tc-divider); }
   .ui-md__compare-long { display: none; }

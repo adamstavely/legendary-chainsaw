@@ -60,14 +60,6 @@
      "default": "true",
      "description": "Reveal only the first time; false plays it again each time it enters the view (attribute: once=\"false\")",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [],
@@ -77,24 +69,15 @@
    "cssProperties": [
     {
      "name": "--tc-text-reveal-heading-weight",
-     "value": "bold",
-     "looks": [
-      "both"
-     ]
+     "value": "bold"
     },
     {
      "name": "--tc-text-reveal-blur",
-     "value": "8px",
-     "looks": [
-      "both"
-     ]
+     "value": "8px"
     },
     {
      "name": "--tc-text-reveal-rise",
-     "value": "0.35em",
-     "looks": [
-      "both"
-     ]
+     "value": "0.35em"
     }
    ],
    "tokens": [
@@ -458,7 +441,7 @@
   "windowed": false
  },
  "size": {
-  "min": 15534,
-  "gzip": 5575
+  "min": 14157,
+  "gzip": 5187
  }
 }

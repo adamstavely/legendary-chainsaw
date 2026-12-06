@@ -124,14 +124,6 @@
      "default": null,
      "description": "The segment in effect: `segment`, else the first (\"\" when there is no filter)",
      "readonly": true
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -166,108 +158,63 @@
    "cssProperties": [
     {
      "name": "--tc-kb-space-5px",
-     "value": "5px",
-     "looks": [
-      "both"
-     ]
+     "value": "5px"
     },
     {
      "name": "--tc-kb-space-0_5px",
-     "value": "0.5px",
-     "looks": [
-      "both"
-     ]
+     "value": "0.5px"
     },
     {
      "name": "--tc-kb-space-7px",
-     "value": "7px",
-     "looks": [
-      "both"
-     ]
+     "value": "7px"
     },
     {
      "name": "--tc-kb-space-9px",
-     "value": "9px",
-     "looks": [
-      "both"
-     ]
+     "value": "9px"
     },
     {
      "name": "--tc-kb-space-11px",
-     "value": "11px",
-     "looks": [
-      "both"
-     ]
+     "value": "11px"
     },
     {
      "name": "--tc-kb-space-3px",
-     "value": "3px",
-     "looks": [
-      "both"
-     ]
+     "value": "3px"
     },
     {
      "name": "--tc-kpi-board-well",
-     "value": "light-dark(#f6f6f8, #202024)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#f6f6f8, #202024)"
     },
     {
      "name": "--tc-kpi-board-stagger",
-     "value": "60ms",
-     "looks": [
-      "both"
-     ]
+     "value": "60ms"
     },
     {
      "name": "--tc-kpi-board-series-soft",
-     "value": "light-dark(#a9c4ff, #37508f)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#a9c4ff, #37508f)"
     },
     {
      "name": "--tc-kpi-board-tip-bg",
-     "value": "light-dark(#1c1c20, #2c2c32)",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(#1c1c20, #2c2c32)"
     },
     {
      "name": "--tc-kpi-board-tip-fg",
-     "value": "rgba(255, 255, 255, 0.72)",
-     "looks": [
-      "both"
-     ]
+     "value": "rgba(255, 255, 255, 0.72)"
     },
     {
      "name": "--tc-kpi-board-tip-strong",
-     "value": "#ffffff",
-     "looks": [
-      "both"
-     ]
+     "value": "#ffffff"
     },
     {
      "name": "--tc-kpi-board-tip-total",
-     "value": "#4ade9b",
-     "looks": [
-      "both"
-     ]
+     "value": "#4ade9b"
     },
     {
      "name": "--tc-kpi-board-tip-series",
-     "value": "#7ea2ff",
-     "looks": [
-      "both"
-     ]
+     "value": "#7ea2ff"
     },
     {
      "name": "--tc-kpi-board-tip-series-soft",
-     "value": "#8c9bc4",
-     "looks": [
-      "both"
-     ]
+     "value": "#8c9bc4"
     }
    ],
    "tokens": [
@@ -779,7 +726,7 @@
   "windowed": false
  },
  "size": {
-  "min": 57728,
-  "gzip": 16521
+  "min": 55787,
+  "gzip": 16071
  }
 }

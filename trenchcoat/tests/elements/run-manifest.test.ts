@@ -1,5 +1,5 @@
 /*
- * <tc-run-manifest> in real browsers: the host and both looks, every field, the shortened hash copied in full, copy
+ * <tc-run-manifest> in real browsers: the host, every field, the shortened hash copied in full, copy
  * (cancelable, the clipboard, "Copied" and its timer), export with the whole record, the footer toolbar's keyboard,
  * Show all sources, the verification summary, the React wrapper and axe.
  */
@@ -14,7 +14,7 @@ import type { RunManifestSource, RunVerification, TcRunManifest } from "../../sr
 import { RunManifest } from "../../src/elements/react/run-manifest";
 import { cleanup, fixture, settle } from "./helpers";
 
-const looks = ["standard", "clean"] as const;
+const looks = ["clean"] as const;
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const plain = (s: string | null | undefined) => (s ?? "").replace(/ /g, " ").replace(/\s+/g, " ").trim();
 const HASH = "sha256:3f9a2c71d0e4b6a85c19f2e7d4a0b3c6e81f5d9a7b2c4e60f1a3d8b5c7e9b81e";
@@ -25,7 +25,7 @@ const SOURCES: RunManifestSource[] = [
   { id: "d", label: "Trade press" },
 ];
 const VERIFY: RunVerification = { verified: 12, unverifiable: 2, incorrect: 1, pending: 5 };
-const manifest = (look = "standard", verification: RunVerification = VERIFY) =>
+const manifest = (look = "clean", verification: RunVerification = VERIFY) =>
   fixture<TcRunManifest>(html`<tc-run-manifest
     look=${look}
     run-id="run_8f2c41"

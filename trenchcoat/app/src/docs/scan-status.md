@@ -27,10 +27,10 @@ word. Inline for a row in a list, or a card with what scanned it and when.
 4. **Detail** `.ui-scn__detail` and `.ui-scn__facts` – what was found, what scanned it and when
 5. **Action** `.ui-scn__action` – Rescan when failed, Request review when quarantined
 
-## Looks
+## Appearance
 
-Inline has no surface of its own. As a card, Standard puts the header on the gray tray above a white card, and Clean is one
-white card. A page can set `--tc-scn-picture` and `--tc-scn-track`.
+Inline has no surface of its own. As a card, it is one white card. A page can set `--tc-scn-picture` and
+`--tc-scn-track`.
 
 ## Keyboard
 

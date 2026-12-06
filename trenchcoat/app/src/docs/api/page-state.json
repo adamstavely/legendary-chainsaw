@@ -36,14 +36,6 @@
      "default": null,
      "description": "The words shown and used as the name: `caption`, or the status's own",
      "readonly": true
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [],
@@ -318,7 +310,7 @@
   "windowed": false
  },
  "size": {
-  "min": 33556,
-  "gzip": 9379
+  "min": 32179,
+  "gzip": 9041
  }
 }

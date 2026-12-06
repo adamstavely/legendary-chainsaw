@@ -9,7 +9,7 @@
 Command output from the agent's sandbox – a block per step with the command, exit code and time, streaming text in colour, copy and search, fast with long logs
 
 - **Element:** `<tc-sandbox-log>`
-- **Size:** 15.3 KB gzip · 49.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.7 KB gzip · 45.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -57,11 +57,10 @@ view.
 6. **Output** `.ui-sbl__step[data-open] .ui-sbl__out` – the output in colour, with line numbers, scrolling past `max-height`
 7. **Summary** `.ui-sbl__summary` – the step that's running, or how many ran, failed and how long they took
 
-## Looks
+## Appearance
 
-Standard sets the log in a white card on a gray tray, with the summary on the tray below and a check mark for a
-step that passed. Clean is one white card with the summary as its last row under a hairline, and filled status
-icons. Both colour the output from the theme's tokens, so it follows light and dark.
+One white card with the summary as its last row under a hairline, and filled status icons. It colours the output from
+the theme's tokens, so it follows light and dark.
 
 ## Usage
 
@@ -178,7 +177,6 @@ export class SandboxLogExample {
 | `follow` | `follow` | `boolean` | `true` | Keeps a step's output scrolled to its end, as a terminal does, until the reader scrolls up |
 | `lineNumbers` | `line-numbers` | `boolean` | `true` | Shows a line-number gutter |
 | `hideSummary` | `hide-summary` | `boolean` | `false` | Hides the summary line under the log |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -200,18 +198,18 @@ export class SandboxLogExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-sandbox-log-code-bg` | `light-dark(#fafafa, #212123)` | both, clean |
-| `--tc-sandbox-log-spin` | `800ms` | both |
-| `--tc-sandbox-log-cyan` | `var(--tc-tone-teal-fg)` | both |
-| `--tc-sandbox-log-cyan-bg` | `var(--tc-tone-teal-bg)` | both |
-| `--tc-sandbox-log-hit` | `light-dark(rgba(245, 165, 36, 0.28), rgba(245, 165, 36, 0.3))` | both |
-| `--tc-sandbox-log-hit-current` | `light-dark(rgba(245, 165, 36, 0.62), rgba(245, 165, 36, 0.62))` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-sandbox-log-code-bg` | `light-dark(#fafafa, #212123)` |
+| `--tc-sandbox-log-spin` | `800ms` |
+| `--tc-sandbox-log-cyan` | `var(--tc-tone-teal-fg)` |
+| `--tc-sandbox-log-cyan-bg` | `var(--tc-tone-teal-bg)` |
+| `--tc-sandbox-log-hit` | `light-dark(rgba(245, 165, 36, 0.28), rgba(245, 165, 36, 0.3))` |
+| `--tc-sandbox-log-hit-current` | `light-dark(rgba(245, 165, 36, 0.62), rgba(245, 165, 36, 0.62))` |
 
-#### Design tokens it reads (73)
+#### Design tokens it reads (69)
 
-`--tc-accent-text`, `--tc-action-secondary-bg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-default`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-font-size`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-fill-default`, `--tc-fill-hover`, `--tc-fill-strong`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-radius-2xs`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-7`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-info-bg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-on-accent`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tone-teal-bg`, `--tc-tone-teal-fg`, `--tc-tone-violet-bg`, `--tc-tone-violet-fg`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent-text`, `--tc-action-secondary-bg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-border-default`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-font-size`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-fill-default`, `--tc-fill-hover`, `--tc-fill-strong`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-radius-2xs`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-space-7`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-info-bg`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-on-accent`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tone-teal-bg`, `--tc-tone-teal-fg`, `--tc-tone-violet-bg`, `--tc-tone-violet-fg`
 
 #### Functions
 
@@ -415,7 +413,7 @@ with exit code 1”), how many matches a search found (“12 matches”, “No m
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

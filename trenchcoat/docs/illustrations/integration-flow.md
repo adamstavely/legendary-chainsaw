@@ -9,7 +9,7 @@
 Integration pills rotating along a dashed arc, each beaming its data into a central analysis hub – once round the integrations, then it rests
 
 - **Element:** `<tc-integration-flow>`
-- **Size:** 20.0 KB gzip · 62.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 19.7 KB gzip · 61.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -161,29 +161,29 @@ export class IntegrationFlowExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-integration-flow-bg` | `light-dark(#ffffff, #1f1f21)` | both |
-| `--tc-integration-flow-fade` | `light-dark(#ffffff, #1f1f21)` | both |
-| `--tc-integration-flow-veil` | `light-dark(transparent, rgba(31, 31, 33, 0.2))` | both |
-| `--tc-integration-flow-haze` | `light-dark(#ffffff, transparent)` | both |
-| `--tc-integration-flow-glow` | `light-dark(#ffffff, rgba(255, 255, 255, 0.45))` | both |
-| `--tc-integration-flow-card-top` | `light-dark(rgba(255, 255, 255, 0.8), rgba(38, 38, 41, 0.86))` | both |
-| `--tc-integration-flow-card-bottom` | `light-dark(rgba(255, 255, 255, 0.4), rgba(38, 38, 41, 0.62))` | both |
-| `--tc-integration-flow-card-edge` | `light-dark(rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.08))` | both |
-| `--tc-integration-flow-card-shadow` | `light-dark(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.28))` | both |
-| `--tc-integration-flow-ghost-top` | `light-dark(rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.1))` | both |
-| `--tc-integration-flow-ghost-bottom` | `light-dark(rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.04))` | both |
-| `--tc-integration-flow-charge` | `light-dark(rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.14))` | both |
-| `--tc-integration-flow-ink-title` | `light-dark(rgba(0, 0, 0, 0.8), rgba(255, 255, 255, 0.92))` | both |
-| `--tc-integration-flow-ink-sub` | `light-dark(rgba(0, 0, 0, 0.4), rgba(255, 255, 255, 0.5))` | both |
-| `--tc-integration-flow-loops` | `2` | both |
-| `--tc-integration-flow-step` | `.9s` | both |
-| `--tc-integration-flow-sweep` | `1.1s` | both |
-| `--tc-integration-flow-step-ease` | `cubic-bezier(.65, .02, .25, 1)` | both |
-| `--tc-integration-flow-sweep-ease` | `cubic-bezier(.55, .06, .25, 1)` | both |
-| `--tc-integration-flow-title-size` | `37px` | both |
-| `--tc-integration-flow-sub-size` | `33.5px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-integration-flow-bg` | `light-dark(#ffffff, #1f1f21)` |
+| `--tc-integration-flow-fade` | `light-dark(#ffffff, #1f1f21)` |
+| `--tc-integration-flow-veil` | `light-dark(transparent, rgba(31, 31, 33, 0.2))` |
+| `--tc-integration-flow-haze` | `light-dark(#ffffff, transparent)` |
+| `--tc-integration-flow-glow` | `light-dark(#ffffff, rgba(255, 255, 255, 0.45))` |
+| `--tc-integration-flow-card-top` | `light-dark(rgba(255, 255, 255, 0.8), rgba(38, 38, 41, 0.86))` |
+| `--tc-integration-flow-card-bottom` | `light-dark(rgba(255, 255, 255, 0.4), rgba(38, 38, 41, 0.62))` |
+| `--tc-integration-flow-card-edge` | `light-dark(rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.08))` |
+| `--tc-integration-flow-card-shadow` | `light-dark(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.28))` |
+| `--tc-integration-flow-ghost-top` | `light-dark(rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.1))` |
+| `--tc-integration-flow-ghost-bottom` | `light-dark(rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.04))` |
+| `--tc-integration-flow-charge` | `light-dark(rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.14))` |
+| `--tc-integration-flow-ink-title` | `light-dark(rgba(0, 0, 0, 0.8), rgba(255, 255, 255, 0.92))` |
+| `--tc-integration-flow-ink-sub` | `light-dark(rgba(0, 0, 0, 0.4), rgba(255, 255, 255, 0.5))` |
+| `--tc-integration-flow-loops` | `2` |
+| `--tc-integration-flow-step` | `.9s` |
+| `--tc-integration-flow-sweep` | `1.1s` |
+| `--tc-integration-flow-step-ease` | `cubic-bezier(.65, .02, .25, 1)` |
+| `--tc-integration-flow-sweep-ease` | `cubic-bezier(.55, .06, .25, 1)` |
+| `--tc-integration-flow-title-size` | `37px` |
+| `--tc-integration-flow-sub-size` | `33.5px` |
 
 #### Design tokens it reads (18)
 
@@ -260,7 +260,7 @@ something more specific.
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -329,7 +329,7 @@ something more specific.
 | Typical update | **0.2 ms** | re-render with the same data |
 | First on the page | 24 ms | default properties; includes adding its CSS to the document |
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 3 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

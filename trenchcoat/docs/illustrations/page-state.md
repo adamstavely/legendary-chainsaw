@@ -9,7 +9,7 @@
 The full-page and empty states as one illustration – nothing found, first use, offline, something wrong, page not found, link expired, no access, access requested, session expired, limit reached, maintenance, coming soon, not available in your region and AI unavailable – each its own small scene with a colour, finite motion and words that follow the status unless `caption` sets its own
 
 - **Element:** `<tc-page-state>`
-- **Size:** 9.2 KB gzip · 32.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.8 KB gzip · 31.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -67,11 +67,11 @@ Words follow the status unless `caption` sets its own. `nothing-found`, `somethi
 2. **Glow** `.ui-pgs-glow` – the soft light beneath
 3. **Words** `.ui-pgs-caption` – what's happened; the status's own unless `caption` is set
 
-## Looks
+## Appearance
 
-One look. Colours follow the page theme through `light-dark()`, with a `.dark` class, `data-theme`, `data-tc-theme` or
-the system setting, and each status has its own colour – slate, blue, amber or purple. It has no background of its own,
-so it takes on whatever it sits on.
+Colours follow the page theme through `light-dark()`, with a `.dark` class, `data-theme`, `data-tc-theme` or the
+system setting, and each status has its own colour – slate, blue, amber or purple. It has no background of its own, so
+it takes on whatever it sits on.
 
 ## Usage
 
@@ -227,7 +227,7 @@ The host is `role="img"`, named by `label` or else by its words, so the state is
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

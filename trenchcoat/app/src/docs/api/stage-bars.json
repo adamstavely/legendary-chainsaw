@@ -118,14 +118,6 @@
      "readonly": true
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -167,32 +159,19 @@
    "cssProperties": [
     {
      "name": "--tc-stgb-mono",
-     "value": "var(--tc-text-muted)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-text-muted)"
     },
     {
      "name": "--tc-stgb-track",
-     "value": "var(--tc-fill-subtle)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-fill-subtle)"
     },
     {
      "name": "--tc-stgb-pill-h",
-     "value": "14px",
-     "looks": [
-      "both"
-     ]
+     "value": "14px"
     },
     {
      "name": "--tc-stgb-surface",
-     "value": "var(--tc-surface-raised)",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "var(--tc-surface-raised)"
     }
    ],
    "tokens": [
@@ -207,7 +186,6 @@
     "--tc-control-h-md",
     "--tc-control-h-sm",
     "--tc-control-radius-sm",
-    "--tc-duration-base",
     "--tc-duration-fast",
     "--tc-duration-instant",
     "--tc-ease-standard",
@@ -222,7 +200,6 @@
     "--tc-font-size-xs",
     "--tc-font-weight-medium",
     "--tc-font-weight-semibold",
-    "--tc-font-weight-strong",
     "--tc-hairline",
     "--tc-line-height-display",
     "--tc-line-height-normal",
@@ -235,11 +212,6 @@
     "--tc-radius-2xs",
     "--tc-radius-full",
     "--tc-radius-md",
-    "--tc-seg-pad",
-    "--tc-seg-thumb-bg",
-    "--tc-seg-thumb-shadow",
-    "--tc-seg-track-bg",
-    "--tc-seg-track-radius",
     "--tc-space-0-5",
     "--tc-space-1",
     "--tc-space-1-5",
@@ -254,17 +226,13 @@
     "--tc-status-success-fg",
     "--tc-stgb-ink",
     "--tc-surface-inverse",
-    "--tc-surface-on-tray",
     "--tc-surface-raised",
-    "--tc-surface-tray",
     "--tc-text-muted",
     "--tc-text-on-inverse",
     "--tc-text-primary",
     "--tc-text-secondary",
     "--tc-text-strong",
-    "--tc-tracking-tight",
-    "--tc-tray-inset",
-    "--tc-tray-radius"
+    "--tc-tracking-tight"
    ]
   }
  ],
@@ -669,7 +637,7 @@
   "windowed": false
  },
  "size": {
-  "min": 41594,
-  "gzip": 13015
+  "min": 37991,
+  "gzip": 12396
  }
 }

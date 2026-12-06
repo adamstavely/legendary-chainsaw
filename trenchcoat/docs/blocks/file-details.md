@@ -9,7 +9,7 @@
 One file in one place – what it is, the team's flag on it, what's in it, its versions, and who it's shared with after their entitlements are checked (uses `team-flag-picker`, `file-summary`, `version-history`, `share-panel`)
 
 - **Element:** `<tc-file-details>`
-- **Size:** 34.4 KB gzip · 126.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 33.5 KB gzip · 122.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -23,7 +23,7 @@ One file in one place – what it is, the team's flag on it, what's in it, its v
 
 ## Example
 
-The live example is in the gallery at `#/blocks/file-details`, in both looks; Replay restarts its animations.
+The live example is in the gallery at `#/blocks/file-details`; Replay restarts its animations.
 
 ## Overview
 
@@ -50,9 +50,9 @@ their entitlements are checked. It composes `tc-team-flag-picker`, `tc-file-summ
 4. **Main** `.ui-fld__main` – the summary and versions, each left out when there's nothing to show
 5. **Side** `.ui-fld__side` – sharing, beside the rest on a wide page and below it on a narrow one
 
-## Looks
+## Appearance
 
-The composed components follow Standard or Clean. A page can set `--tc-fld-preview`.
+A page can set `--tc-fld-preview`.
 
 ## Usage
 
@@ -180,7 +180,6 @@ export class FileDetailsExample {
 | `levels` | – | `ShareLevel[] \| undefined` | `undefined` | The levels of access, least first |
 | `checkEntitlement` | – | `ShareEntitlementCheck \| undefined` | `undefined` | Asks whether a recipient may see this file at a level. Without it nobody can be added |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale for sizes and dates |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -194,9 +193,9 @@ export class FileDetailsExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-fld-preview` | `88px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-fld-preview` | `88px` |
 
 #### Design tokens it reads (17)
 
@@ -384,7 +383,7 @@ itself, including who isn't authorized in the share panel.
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -413,7 +412,7 @@ itself, including who isn't authorized in the share panel.
 | &lt;dialog> and showModal() | 37 (Edge 79) | 98 | 15.4 | 15.4 | version-history | Modals trap focus, close on Escape and sit in the top layer. |
 | aspect-ratio | 88 | 89 | 15 | 15 | itself | – |
 | inset | 87 | 66 | 14.1 | 14.1 | file-summary, internal/popover | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, file-summary, internal/base, team-flag-picker, version-history, share-panel, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | file-summary, internal/base, version-history, share-panel, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | Async Clipboard (writeText) | 66 (Edge 79) | 63 | 13.1 | 13.4 | internal/util | Copy buttons. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | internal/popover | – |
 | IntersectionObserver | 51 (Edge 15) | 55 | 12.1 | 12.2 | internal/controllers | – |

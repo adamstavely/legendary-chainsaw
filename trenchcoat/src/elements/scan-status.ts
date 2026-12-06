@@ -145,21 +145,16 @@ export class TcScanStatus extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="scn"],
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="scn"] {
+[data-ui="scn"] {
   display: inline-block; max-width: 100%; min-width: 0; font-family: var(--tc-font-sans); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-normal); color: var(--tc-text-primary); text-align: left; vertical-align: middle; -webkit-font-smoothing: antialiased;
 }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="scn"][layout="card"] {
-  position: relative; display: block; box-sizing: border-box; width: 100%; padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray);
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="scn"][layout="card"] {
+[data-ui="scn"][layout="card"] {
   position: relative; display: block; box-sizing: border-box; width: 100%; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow);
 }
 /* The picture's width and the progress track's – override them on the element */
 [data-ui="scn"] { --tc-scn-picture: 220px; --tc-scn-track: 72px; }
 [data-ui="scn"] *, [data-ui="scn"] *::before, [data-ui="scn"] *::after { box-sizing: border-box; }
 [data-ui="scn"] :where(p) { margin: 0; }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="scn"] .ui-scn__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 .ui-scn__inline, .ui-scn__row { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--tc-space-1) var(--tc-space-2); }
 .ui-scn__badge { display: inline-flex; align-items: center; gap: var(--tc-space-1-5); color: var(--tc-text-secondary); font-weight: var(--tc-font-weight-medium); }
 .ui-scn__badge[data-state="clean"] { color: var(--tc-status-success-fg); }

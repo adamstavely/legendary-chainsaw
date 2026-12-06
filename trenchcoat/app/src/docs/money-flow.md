@@ -46,11 +46,10 @@ of every transfer.
 7. **Transfers** `.ui-mfl__transfers` – every transfer as a row under the drawing
 8. **Flag** `.ui-mfl__flag` – why a transfer stands out
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it and medium-weight entity names. Clean is
-one white card with the header as its first row. The bands, cards and list are the same in both. Bands use
-`--tc-mfl-band` (by default `--tc-chart-1`) and flagged bands `--tc-mfl-flagged`; set either on the element.
+One white card with the header as its first row. Bands use `--tc-mfl-band` (by default `--tc-chart-1`) and flagged
+bands `--tc-mfl-flagged`; set either on the element.
 
 ## Keyboard
 

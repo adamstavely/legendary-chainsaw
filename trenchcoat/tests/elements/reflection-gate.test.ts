@@ -1,7 +1,7 @@
 /*
  * <tc-reflection-gate> in real browsers: the four modes and their fields, the checks on Submit, the cancelable
  * value, submit, skip and phase events (controlled use), the hidden answer, the comparison, the radio keyboard,
- * focus after each move, the wrapper, axe in both looks and themes.
+ * focus after each move, the wrapper, axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -48,42 +48,40 @@ describe("tc-reflection-gate", () => {
     expect(missingTerms("Refund $89.00 within 5 days.", "They refund $89.00 within 5 days")).toEqual([]);
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the host is the root; intent asks for the task, the decision and the stakes`, async () => {
-      const el = await fixture<TcReflectionGate>(html`<tc-reflection-gate look=${look}></tc-reflection-gate>`);
-      expect(el.dataset.ui).toBe("rg");
-      expect(el.dataset.look).toBe(look);
-      expect(getComputedStyle(el).display).toBe("block");
-      expect(text(el.querySelector(".ui-rg__title"))).toBe("Before you ask");
-      expect([...el.querySelectorAll(".ui-rg__field")].map((f) => f.getAttribute("data-field"))).toEqual(["task", "decision", "stakes"]);
-      const form = el.querySelector("form")!;
-      expect(form.getAttribute("aria-labelledby")).toBe(el.querySelector(".ui-rg__title")!.id);
-      expect(el.querySelector<HTMLLabelElement>('label[for]')!.htmlFor).toBe(el.querySelector("input")!.id);
-      expect(radios(el, "stakes").map((r) => text(r))).toEqual(["Minor Easy to notice and undo", "Costly Takes real work to fix", "Serious Hard or impossible to undo"]);
-      expect(el.querySelector(".ui-rg__btn--ghost")).toBeNull();
-    });
+  test(`the host is the root; intent asks for the task, the decision and the stakes`, async () => {
+    const el = await fixture<TcReflectionGate>(html`<tc-reflection-gate look=clean></tc-reflection-gate>`);
+    expect(el.dataset.ui).toBe("rg");
+    expect(el.dataset.look).toBe("clean");
+    expect(getComputedStyle(el).display).toBe("block");
+    expect(text(el.querySelector(".ui-rg__title"))).toBe("Before you ask");
+    expect([...el.querySelectorAll(".ui-rg__field")].map((f) => f.getAttribute("data-field"))).toEqual(["task", "decision", "stakes"]);
+    const form = el.querySelector("form")!;
+    expect(form.getAttribute("aria-labelledby")).toBe(el.querySelector(".ui-rg__title")!.id);
+    expect(el.querySelector<HTMLLabelElement>('label[for]')!.htmlFor).toBe(el.querySelector("input")!.id);
+    expect(radios(el, "stakes").map((r) => text(r))).toEqual(["Minor Easy to notice and undo", "Costly Takes real work to fix", "Serious Hard or impossible to undo"]);
+    expect(el.querySelector(".ui-rg__btn--ghost")).toBeNull();
+  });
 
-    test(`${look}: Submit with gaps shows each field's message, focuses the first, and says it`, async () => {
-      const el = await fixture<TcReflectionGate>(html`<tc-reflection-gate look=${look}></tc-reflection-gate>`);
-      const submits: unknown[] = [];
-      el.addEventListener("tc-submit", (e) => submits.push(e));
-      await submit(el);
-      expect(submits).toEqual([]);
-      expect(el.phase).toBe("open");
-      const task = el.querySelector<HTMLInputElement>('[data-field="task"] input')!;
-      expect(task.getAttribute("aria-invalid")).toBe("true");
-      expect(document.activeElement).toBe(task);
-      expect(task.getAttribute("aria-describedby")).toBe(el.querySelector('[data-field="task"] .ui-rg__msg')!.id);
-      expect(field(el, "stakes").querySelector('[role="radiogroup"]')!.getAttribute("aria-invalid")).toBe("true");
-      expect(text(field(el, "stakes").querySelector(".ui-rg__msg"))).toBe("Pick one to continue");
-      expect(el.querySelector('[role="status"]')!.textContent).toBe("Fill this in to continue");
-      await type(el, '[data-field="task"] input', "Reply to a refund request");
-      await type(el, '[data-field="decision"] input', "Whether to refund in full");
-      await submit(el);
-      // Stakes still missing: focus lands on its first radio
-      expect(document.activeElement).toBe(radios(el, "stakes")[0]);
-    });
-  }
+  test(`Submit with gaps shows each field's message, focuses the first, and says it`, async () => {
+    const el = await fixture<TcReflectionGate>(html`<tc-reflection-gate look=clean></tc-reflection-gate>`);
+    const submits: unknown[] = [];
+    el.addEventListener("tc-submit", (e) => submits.push(e));
+    await submit(el);
+    expect(submits).toEqual([]);
+    expect(el.phase).toBe("open");
+    const task = el.querySelector<HTMLInputElement>('[data-field="task"] input')!;
+    expect(task.getAttribute("aria-invalid")).toBe("true");
+    expect(document.activeElement).toBe(task);
+    expect(task.getAttribute("aria-describedby")).toBe(el.querySelector('[data-field="task"] .ui-rg__msg')!.id);
+    expect(field(el, "stakes").querySelector('[role="radiogroup"]')!.getAttribute("aria-invalid")).toBe("true");
+    expect(text(field(el, "stakes").querySelector(".ui-rg__msg"))).toBe("Pick one to continue");
+    expect(el.querySelector('[role="status"]')!.textContent).toBe("Fill this in to continue");
+    await type(el, '[data-field="task"] input', "Reply to a refund request");
+    await type(el, '[data-field="decision"] input', "Whether to refund in full");
+    await submit(el);
+    // Stakes still missing: focus lands on its first radio
+    expect(document.activeElement).toBe(radios(el, "stakes")[0]);
+  });
 
   test("values: every edit fires a cancelable tc-value-change; controlled, nothing moves until passed back", async () => {
     const el = await fixture<TcReflectionGate>(html`<tc-reflection-gate></tc-reflection-gate>`);
@@ -332,34 +330,32 @@ describe("tc-reflection-gate", () => {
     await act(async () => root.unmount());
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: brief – one combined field per mode, said plainly to be the short version`, async () => {
-      const el = await fixture<TcReflectionGate>(html`<tc-reflection-gate look=${look} brief .answer=${ANSWER} .claims=${CLAIMS}></tc-reflection-gate>`);
-      const labels: Record<string, string> = {
-        intent: "What's this for, and what if it's wrong?",
-        prior: "What do you expect, and how sure are you?",
-        reformulate: "The answer in one line of your own",
-        checkpoint: "One thing you'll check, and how",
-      };
-      for (const mode of ["intent", "prior", "reformulate", "checkpoint"] as const) {
-        el.mode = mode;
-        await settle();
-        expect([...el.querySelectorAll(".ui-rg__field")].map((f) => f.getAttribute("data-field"))).toEqual(["brief"]);
-        const input = el.querySelector<HTMLInputElement>('[data-field="brief"] input')!;
-        expect(el.querySelector<HTMLLabelElement>(`label[for="${input.id}"]`)!.textContent).toBe(labels[mode]);
-        expect(input.getAttribute("aria-required")).toBe("true");
-        expect(text(el.querySelector(".ui-rg__tag"))).toBe("Short version");
-        expect(text(el.querySelector(".ui-rg__desc"))).toMatch(/^The short version, for when time is tight/);
-        expect(text(el.querySelector('[type="submit"]'))).toBe("Continue");
-      }
-      // Prior still hides the answer until the line is in
-      el.mode = "prior";
+  test(`brief – one combined field per mode, said plainly to be the short version`, async () => {
+    const el = await fixture<TcReflectionGate>(html`<tc-reflection-gate look=clean brief .answer=${ANSWER} .claims=${CLAIMS}></tc-reflection-gate>`);
+    const labels: Record<string, string> = {
+      intent: "What's this for, and what if it's wrong?",
+      prior: "What do you expect, and how sure are you?",
+      reformulate: "The answer in one line of your own",
+      checkpoint: "One thing you'll check, and how",
+    };
+    for (const mode of ["intent", "prior", "reformulate", "checkpoint"] as const) {
+      el.mode = mode;
       await settle();
-      expect(el.querySelector(".ui-rg__veil")).toBeTruthy();
-      expect(el.querySelector(".ui-rg__quote")).toBeNull();
-      expect(el.getAttribute("brief")).toBe("");
-    });
-  }
+      expect([...el.querySelectorAll(".ui-rg__field")].map((f) => f.getAttribute("data-field"))).toEqual(["brief"]);
+      const input = el.querySelector<HTMLInputElement>('[data-field="brief"] input')!;
+      expect(el.querySelector<HTMLLabelElement>(`label[for="${input.id}"]`)!.textContent).toBe(labels[mode]);
+      expect(input.getAttribute("aria-required")).toBe("true");
+      expect(text(el.querySelector(".ui-rg__tag"))).toBe("Short version");
+      expect(text(el.querySelector(".ui-rg__desc"))).toMatch(/^The short version, for when time is tight/);
+      expect(text(el.querySelector('[type="submit"]'))).toBe("Continue");
+    }
+    // Prior still hides the answer until the line is in
+    el.mode = "prior";
+    await settle();
+    expect(el.querySelector(".ui-rg__veil")).toBeTruthy();
+    expect(el.querySelector(".ui-rg__quote")).toBeNull();
+    expect(el.getAttribute("brief")).toBe("");
+  });
 
   test("brief: empty is refused; a line is submitted with brief: true and recorded as the short version", async () => {
     const el = await fixture<TcReflectionGate>(html`<tc-reflection-gate brief mode="reformulate" .answer=${ANSWER} .value=${{ restatement: "stray" }}></tc-reflection-gate>`);

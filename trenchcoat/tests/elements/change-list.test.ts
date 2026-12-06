@@ -1,6 +1,6 @@
 /*
  * <tc-change-list> in real browsers: rows and their words, opening, the More menu, Show more and controlled use, the
- * keyboard, narrow width, the React wrapper and axe in both looks and both themes.
+ * keyboard, narrow width, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -25,33 +25,31 @@ const ACTIONS = [
   { id: "copy", label: "Copy link" },
   { id: "hide", label: "Hide" },
 ];
-const make = (look: "standard" | "clean" = "standard", limit = 2) =>
+const make = (look: "clean" = "clean", limit = 2) =>
   fixture<TcChangeList>(html`<tc-change-list look=${look} locale="en-US" .items=${ITEMS} .rowActions=${ACTIONS} .limit=${limit}></tc-change-list>`);
 const rows = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-chl__row")];
 const key = (k: string) => document.activeElement!.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
 const at = () => (document.activeElement as HTMLElement).dataset.at;
 
 describe("tc-change-list", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: rows carry the state in words, the place, the numbers and the checks`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("chl");
-      expect(el.dataset.look).toBe(look);
-      expect(rows(el)).toHaveLength(2);
-      const a = rows(el)[0];
-      expect(a.dataset.state).toBe("open");
-      expect(a.querySelector(".ui-chl__sr")!.textContent).toContain("Open");
-      expect(a.querySelector(".ui-chl__title")!.getAttribute("title")).toBe("Add freezer locations");
-      expect(a.querySelector(".ui-chl__where")!.textContent).toBe("institute/sample-tracker #214");
-      expect(a.querySelector(".ui-chl__add")!.textContent).toContain("+6,793");
-      expect(a.querySelector(".ui-chl__add")!.textContent).toContain("6,793 lines added");
-      expect(a.querySelector(".ui-chl__del")!.textContent).toContain("9,201 lines removed");
-      expect(a.querySelector(".ui-cks__tally")!.textContent).toBe("5/11");
-      expect(rows(el)[1].querySelector(".ui-chl__where")!.textContent).toBe("institute/sample-tracker");
-      expect(rows(el)[1].querySelector(".ui-chl__side")).toBeNull();
-      expect(el.querySelectorAll('.ui-chl__list button[tabindex="0"]')).toHaveLength(1);
-    });
-  }
+  test(`rows carry the state in words, the place, the numbers and the checks`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("chl");
+    expect(el.dataset.look).toBe("clean");
+    expect(rows(el)).toHaveLength(2);
+    const a = rows(el)[0];
+    expect(a.dataset.state).toBe("open");
+    expect(a.querySelector(".ui-chl__sr")!.textContent).toContain("Open");
+    expect(a.querySelector(".ui-chl__title")!.getAttribute("title")).toBe("Add freezer locations");
+    expect(a.querySelector(".ui-chl__where")!.textContent).toBe("institute/sample-tracker #214");
+    expect(a.querySelector(".ui-chl__add")!.textContent).toContain("+6,793");
+    expect(a.querySelector(".ui-chl__add")!.textContent).toContain("6,793 lines added");
+    expect(a.querySelector(".ui-chl__del")!.textContent).toContain("9,201 lines removed");
+    expect(a.querySelector(".ui-cks__tally")!.textContent).toBe("5/11");
+    expect(rows(el)[1].querySelector(".ui-chl__where")!.textContent).toBe("institute/sample-tracker");
+    expect(rows(el)[1].querySelector(".ui-chl__side")).toBeNull();
+    expect(el.querySelectorAll('.ui-chl__list button[tabindex="0"]')).toHaveLength(1);
+  });
 
   test("a row opens; empty says so; no actions means no More", async () => {
     const el = await make();
@@ -119,7 +117,7 @@ describe("tc-change-list", () => {
   });
 
   test("no Show more when everything fits", async () => {
-    const el = await make("standard", 5);
+    const el = await make("clean", 5);
     expect(el.querySelector(".ui-chl__toggle")).toBeNull();
   });
 
@@ -162,7 +160,7 @@ describe("tc-change-list", () => {
   });
 
   test("keyboard: arrows, Home and End move the one tab stop", async () => {
-    const el = await make("standard", 4);
+    const el = await make("clean", 4);
     el.querySelector<HTMLElement>('[data-at="0:0"]')!.focus();
     key("ArrowDown");
     await expect.poll(at).toBe("1:0");
@@ -214,7 +212,7 @@ describe("tc-change-list", () => {
     test(`axe (${theme}): no violations in either look, with the menu open`, async () => {
       const wrap = document.body.appendChild(document.createElement("div"));
       wrap.style.colorScheme = theme;
-      wrap.innerHTML = `<tc-change-list look="standard"></tc-change-list><tc-change-list look="clean"></tc-change-list>`;
+      wrap.innerHTML = `<tc-change-list look="clean"></tc-change-list><tc-change-list look="clean"></tc-change-list>`;
       wrap.querySelectorAll<TcChangeList>("tc-change-list").forEach((el) => {
         el.items = ITEMS;
         el.rowActions = ACTIONS;

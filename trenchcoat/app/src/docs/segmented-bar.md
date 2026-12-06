@@ -34,14 +34,13 @@ Not to be confused with [Segmented Control](#/segmented-control), a set of butto
 4. **Value** `.tc-chart__value` – the part's value in the list, with its name and share beside it
 5. **Tooltip** `.tc-chart__tip` – the part's value and share
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row; `bare` drops both, for a chart inside another component. Inks come from the chart tokens through overridable
-component tokens on the element: `--tc-plot-accent` for the emphasised part, `--tc-plot-rest` and
-`--tc-plot-line-rest` for the shades of the rest, `--tc-plot-ink-1` … `-6` for categorical parts. Shares are written in
-the list, never on the parts, so they stay legible whatever the inks are. `still` (or the system's reduced-motion
-setting) draws everything at once.
+One white card with the header as its first row; `bare` drops the card, for a chart inside another component. Inks
+come from the chart tokens through overridable component tokens on the element: `--tc-plot-accent` for the emphasised
+part, `--tc-plot-rest` and `--tc-plot-line-rest` for the shades of the rest, `--tc-plot-ink-1` … `-6` for categorical
+parts. Shares are written in the list, never on the parts, so they stay legible whatever the inks are. `still` (or the
+system's reduced-motion setting) draws everything at once.
 
 ## Keyboard
 

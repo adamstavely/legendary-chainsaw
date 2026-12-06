@@ -47,19 +47,18 @@ const status = (el: Element) => el.querySelector('[role="status"]')!.textContent
 const mount = () => fixture<TcChatHistory>(html`<tc-chat-history .conversations=${CHATS} .folders=${FOLDERS} .now=${NOW} value="t1"></tc-chat-history>`);
 
 describe("tc-chat-history", () => {
-  test("the host is the root; Standard puts the card in the tray, Clean is one card; the list is a named tree", async () => {
-    const el = await fixture<TcChatHistory>(html`<tc-chat-history look="standard" .conversations=${CHATS} .folders=${FOLDERS} .now=${NOW} value="t1"></tc-chat-history>`);
+  test("the host is the root, one card; the list is a named tree", async () => {
+    const el = await fixture<TcChatHistory>(html`<tc-chat-history .conversations=${CHATS} .folders=${FOLDERS} .now=${NOW} value="t1"></tc-chat-history>`);
     expect(el.dataset.ui).toBe("chh");
-    expect(el.dataset.look).toBe("standard");
-    expect(el.querySelector(".ui-chh__card .ui-chh__rows")).toBeTruthy();
+    expect(el.dataset.look).toBe("clean");
+    expect(el.querySelector(".ui-chh__card")).toBeNull();
+    expect(el.querySelector(".ui-chh__rows")).toBeTruthy();
     expect(el.querySelector(":scope > .ui-chh__foot")).toBeTruthy();
     const tree = el.querySelector('[role="tree"]')!;
     expect(document.getElementById(tree.getAttribute("aria-labelledby")!)!.textContent).toBe("Chats");
     expect(el.querySelector(".ui-chh__count")!.textContent).toBe("11");
-    el.look = "clean";
     el.heading = "History";
     await settle();
-    expect(el.querySelector(".ui-chh__card")).toBeNull();
     expect(el.querySelector('.ui-chh__glyph[viewBox="0 0 16 16"]')).toBeTruthy();
     expect(el.querySelector(".tc-head__title")!.textContent).toBe("History");
   });
@@ -440,65 +439,63 @@ describe("tc-chat-history", () => {
     return [...el.querySelectorAll<HTMLElement>(".ui-chh__menu-item")];
   };
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: Load as context – from the menu of a chat with a summary; exactly what's active shows, with Remove`, async () => {
-      const el = await fixture<TcChatHistory>(html`<tc-chat-history look=${look} .conversations=${WITH_SUMMARY} .now=${NOW} value="t1"></tc-chat-history>`);
-      expect(el.querySelector(".ui-chh__ctx")).toBeNull();
-      // No summary, no item
-      expect((await ctxMenu(el, "t2")).map((i) => i.textContent!.trim())).not.toContain("Load as context");
-      key(el.querySelector('[role="menu"]')!, "Escape");
-      await settle();
-      const changes: ChatContextChange[] = [];
-      el.addEventListener("tc-context-change", (e) => changes.push((e as CustomEvent<ChatContextChange>).detail));
-      (await ctxMenu(el, "y1")).find((i) => i.textContent!.trim() === "Load as context")!.click();
-      await settle();
-      expect(changes[0]).toMatchObject({ action: "load", chat: "y1", items: [{ id: "s1", chat: "y1" }, { id: "s2", chat: "y1" }] });
-      expect(el.context.map((c) => `${c.chat}/${c.id}`)).toEqual(["y1/s1", "y1/s2"]);
-      expect(status(el)).toBe("Loaded 2 items from “Summarize the Acme call” as context");
-      const section = el.querySelector<HTMLElement>(".ui-chh__ctx")!;
-      expect(document.getElementById(section.getAttribute("aria-labelledby")!)!.textContent).toBe("In context2");
-      expect(section.querySelector(".ui-chh__ctx-name")!.textContent).toBe("Summarize the Acme call");
-      expect([...section.querySelectorAll(".ui-chh__ctx-item")].map((i) => i.querySelector(".ui-chh__ctx-text")!.textContent)).toEqual(["FindingAcme renews only with SSO", "Next stepSend the SSO timeline"]);
-      // The row says so, and its menu now offers Remove
-      expect(row(el, "c:y1").getAttribute("aria-label")).toBe("Summarize the Acme call, loaded as context");
-      expect(row(el, "c:y1").querySelector(".ui-chh__ctx-mark")).toBeTruthy();
-      expect((await ctxMenu(el, "y1")).map((i) => i.textContent!.trim())).toContain("Remove from context");
-      key(el.querySelector('[role="menu"]')!, "Escape");
-      await settle();
-      // A second chat adds to it
-      (await ctxMenu(el, "w1")).find((i) => i.textContent!.trim() === "Load as context")!.click();
-      await settle();
-      expect(el.context.map((c) => c.id)).toEqual(["s1", "s2", "o1"]);
-      expect(el.querySelectorAll(".ui-chh__ctx-src")).toHaveLength(2);
-      // Remove one item: focus moves to the next Remove
-      const removes = () => [...el.querySelectorAll<HTMLButtonElement>(".ui-chh__ctx-remove")];
-      expect(removes().map((b) => b.getAttribute("aria-label"))).toEqual([
-        "Remove “Summarize the Acme call” from context",
-        "Remove “Acme renews only with SSO” from context",
-        "Remove “Send the SSO timeline” from context",
-        "Remove “Plan the offsite” from context",
-        "Remove “Book the venue” from context",
-      ]);
-      removes()[1].focus();
-      removes()[1].click();
-      await settle();
-      expect(changes.at(-1)).toMatchObject({ action: "remove", chat: "y1", items: [{ id: "s1" }] });
-      expect(el.context.map((c) => c.id)).toEqual(["s2", "o1"]);
-      expect(status(el)).toBe("Removed “Acme renews only with SSO” from context");
-      expect(document.activeElement).toBe(removes()[1]);
-      // Remove a whole chat's items
-      removes()[2].click();
-      await settle();
-      expect(el.context.map((c) => c.id)).toEqual(["s2"]);
-      expect(status(el)).toBe("Removed “Plan the offsite” from context");
-      // The last one: focus goes back to the list
-      removes()[1].focus();
-      removes()[1].click();
-      await settle();
-      expect(el.querySelector(".ui-chh__ctx")).toBeNull();
-      expect(document.activeElement?.classList.contains("ui-chh__row")).toBe(true);
-    });
-  }
+  test(`Load as context – from the menu of a chat with a summary; exactly what's active shows, with Remove`, async () => {
+    const el = await fixture<TcChatHistory>(html`<tc-chat-history look=clean .conversations=${WITH_SUMMARY} .now=${NOW} value="t1"></tc-chat-history>`);
+    expect(el.querySelector(".ui-chh__ctx")).toBeNull();
+    // No summary, no item
+    expect((await ctxMenu(el, "t2")).map((i) => i.textContent!.trim())).not.toContain("Load as context");
+    key(el.querySelector('[role="menu"]')!, "Escape");
+    await settle();
+    const changes: ChatContextChange[] = [];
+    el.addEventListener("tc-context-change", (e) => changes.push((e as CustomEvent<ChatContextChange>).detail));
+    (await ctxMenu(el, "y1")).find((i) => i.textContent!.trim() === "Load as context")!.click();
+    await settle();
+    expect(changes[0]).toMatchObject({ action: "load", chat: "y1", items: [{ id: "s1", chat: "y1" }, { id: "s2", chat: "y1" }] });
+    expect(el.context.map((c) => `${c.chat}/${c.id}`)).toEqual(["y1/s1", "y1/s2"]);
+    expect(status(el)).toBe("Loaded 2 items from “Summarize the Acme call” as context");
+    const section = el.querySelector<HTMLElement>(".ui-chh__ctx")!;
+    expect(document.getElementById(section.getAttribute("aria-labelledby")!)!.textContent).toBe("In context2");
+    expect(section.querySelector(".ui-chh__ctx-name")!.textContent).toBe("Summarize the Acme call");
+    expect([...section.querySelectorAll(".ui-chh__ctx-item")].map((i) => i.querySelector(".ui-chh__ctx-text")!.textContent)).toEqual(["FindingAcme renews only with SSO", "Next stepSend the SSO timeline"]);
+    // The row says so, and its menu now offers Remove
+    expect(row(el, "c:y1").getAttribute("aria-label")).toBe("Summarize the Acme call, loaded as context");
+    expect(row(el, "c:y1").querySelector(".ui-chh__ctx-mark")).toBeTruthy();
+    expect((await ctxMenu(el, "y1")).map((i) => i.textContent!.trim())).toContain("Remove from context");
+    key(el.querySelector('[role="menu"]')!, "Escape");
+    await settle();
+    // A second chat adds to it
+    (await ctxMenu(el, "w1")).find((i) => i.textContent!.trim() === "Load as context")!.click();
+    await settle();
+    expect(el.context.map((c) => c.id)).toEqual(["s1", "s2", "o1"]);
+    expect(el.querySelectorAll(".ui-chh__ctx-src")).toHaveLength(2);
+    // Remove one item: focus moves to the next Remove
+    const removes = () => [...el.querySelectorAll<HTMLButtonElement>(".ui-chh__ctx-remove")];
+    expect(removes().map((b) => b.getAttribute("aria-label"))).toEqual([
+      "Remove “Summarize the Acme call” from context",
+      "Remove “Acme renews only with SSO” from context",
+      "Remove “Send the SSO timeline” from context",
+      "Remove “Plan the offsite” from context",
+      "Remove “Book the venue” from context",
+    ]);
+    removes()[1].focus();
+    removes()[1].click();
+    await settle();
+    expect(changes.at(-1)).toMatchObject({ action: "remove", chat: "y1", items: [{ id: "s1" }] });
+    expect(el.context.map((c) => c.id)).toEqual(["s2", "o1"]);
+    expect(status(el)).toBe("Removed “Acme renews only with SSO” from context");
+    expect(document.activeElement).toBe(removes()[1]);
+    // Remove a whole chat's items
+    removes()[2].click();
+    await settle();
+    expect(el.context.map((c) => c.id)).toEqual(["s2"]);
+    expect(status(el)).toBe("Removed “Plan the offsite” from context");
+    // The last one: focus goes back to the list
+    removes()[1].focus();
+    removes()[1].click();
+    await settle();
+    expect(el.querySelector(".ui-chh__ctx")).toBeNull();
+    expect(document.activeElement?.classList.contains("ui-chh__row")).toBe(true);
+  });
 
   test("Load as context is cancelable: controlled, nothing changes until the app passes `context` back", async () => {
     const el = await fixture<TcChatHistory>(html`<tc-chat-history .conversations=${WITH_SUMMARY} .now=${NOW}></tc-chat-history>`);

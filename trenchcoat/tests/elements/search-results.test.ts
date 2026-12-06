@@ -1,6 +1,6 @@
 /*
  * <tc-search-results> in real browsers: grouping, marks, cutting long lines, the field and its toggles, folding, choosing,
- * the keyboard, empty states, replace, the React wrapper and axe in both looks and both themes.
+ * the keyboard, empty states, replace, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -20,7 +20,7 @@ const RESULTS: SearchResultsFile[] = [
   { path: "src/lib/freezer.ts", matches: [{ line: 3, text: "export function freezerTemperature(freezer) {" }, { line: 9, text: LONG }] },
   { path: "README.md", matches: [{ line: 1, text: "# Freezer log" }] },
 ];
-const make = (look: "standard" | "clean" = "standard", results: SearchResultsFile[] = RESULTS, query = "freezer") =>
+const make = (look: "clean" = "clean", results: SearchResultsFile[] = RESULTS, query = "freezer") =>
   fixture<TcSearchResults>(html`<tc-search-results look=${look} query=${query} .results=${results}></tc-search-results>`);
 const rows = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-srh__row")];
 const file = (el: Element, path: string) => el.querySelector<HTMLElement>(`.ui-srh__file[title="${path}"]`)!;
@@ -33,22 +33,20 @@ const key = async (el: TcSearchResults, k: string, target: Element = document.ac
 };
 
 describe("tc-search-results", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: files with their matches, a summary, one tab stop`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("srh");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector('[role="tree"]')!.getAttribute("aria-label")).toBe("Search");
-      expect(rows(el)).toHaveLength(5);
-      expect(el.querySelectorAll('.ui-srh__row[tabindex="0"]')).toHaveLength(1);
-      expect(el.querySelector(".ui-srh__summary")!.textContent!.trim()).toBe("3 results in 2 files");
-      expect(file(el, "src/lib/freezer.ts").getAttribute("aria-expanded")).toBe("true");
-      expect(file(el, "src/lib/freezer.ts").querySelector(".ui-srh__folder")!.textContent).toBe("src/lib");
-      expect(file(el, "src/lib/freezer.ts").querySelector(".ui-srh__count")!.textContent).toBe("2 results");
-      expect(match(el, 0).getAttribute("aria-level")).toBe("2");
-      expect(match(el, 0).querySelector(".ui-srh__line")!.textContent).toBe("Line 3");
-    });
-  }
+  test(`files with their matches, a summary, one tab stop`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("srh");
+    expect(el.dataset.look).toBe("clean");
+    expect(el.querySelector('[role="tree"]')!.getAttribute("aria-label")).toBe("Search");
+    expect(rows(el)).toHaveLength(5);
+    expect(el.querySelectorAll('.ui-srh__row[tabindex="0"]')).toHaveLength(1);
+    expect(el.querySelector(".ui-srh__summary")!.textContent!.trim()).toBe("3 results in 2 files");
+    expect(file(el, "src/lib/freezer.ts").getAttribute("aria-expanded")).toBe("true");
+    expect(file(el, "src/lib/freezer.ts").querySelector(".ui-srh__folder")!.textContent).toBe("src/lib");
+    expect(file(el, "src/lib/freezer.ts").querySelector(".ui-srh__count")!.textContent).toBe("2 results");
+    expect(match(el, 0).getAttribute("aria-level")).toBe("2");
+    expect(match(el, 0).querySelector(".ui-srh__line")!.textContent).toBe("Line 3");
+  });
 
   test("marks the matches from the query, case-insensitively, or the ranges given", async () => {
     const el = await make();
@@ -150,7 +148,7 @@ describe("tc-search-results", () => {
   });
 
   test("two matches on one line can each be chosen, and only the chosen one is selected", async () => {
-    const el = await make("standard", [{ path: "a.ts", matches: [{ line: 4, column: 1, text: "x = x" }, { line: 4, column: 5, text: "x = x" }] }], "x");
+    const el = await make("clean", [{ path: "a.ts", matches: [{ line: 4, column: 1, text: "x = x" }, { line: 4, column: 5, text: "x = x" }] }], "x");
     const changes: unknown[] = [];
     el.addEventListener("tc-selected-change", (e) => changes.push((e as CustomEvent).detail.selected));
     match(el, 0).click();
@@ -171,7 +169,7 @@ describe("tc-search-results", () => {
   });
 
   test("a selection without a column is the first match on its line", async () => {
-    const el = await make("standard", [{ path: "a.ts", matches: [{ line: 4, column: 1, text: "x = x" }, { line: 4, column: 5, text: "x = x" }] }], "x");
+    const el = await make("clean", [{ path: "a.ts", matches: [{ line: 4, column: 1, text: "x = x" }, { line: 4, column: 5, text: "x = x" }] }], "x");
     el.selected = { path: "a.ts", line: 4 };
     await el.updateComplete;
     expect([match(el, 0), match(el, 1)].map((m) => m.getAttribute("aria-selected"))).toEqual(["true", "false"]);
@@ -186,7 +184,7 @@ describe("tc-search-results", () => {
   });
 
   test("$ in the query stays as typed in the messages", async () => {
-    const el = await make("standard", [], "a$&b$$");
+    const el = await make("clean", [], "a$&b$$");
     el.status = "done";
     await el.updateComplete;
     expect(el.querySelector(".ui-srh__empty")!.textContent).toBe("No results for “a$&b$$”");
@@ -194,7 +192,7 @@ describe("tc-search-results", () => {
 
   test("scrolled far from the active row, the tree still has one tab stop", async () => {
     const big: SearchResultsFile[] = Array.from({ length: 30 }, (_, i) => ({ path: `f${i}.ts`, matches: Array.from({ length: 20 }, (_, j) => ({ line: j + 1, text: `freezer ${j}` })) }));
-    const el = await make("standard", big);
+    const el = await make("clean", big);
     el.querySelector<HTMLElement>(".ui-srh__scroll")!.scrollTop = 10_000;
     await expect.poll(() => el.querySelector<HTMLElement>(".ui-srh__row")!.dataset.key).not.toBe("f\u001ff0.ts");
     expect(el.querySelectorAll('.ui-srh__row[tabindex="0"]')).toHaveLength(1);
@@ -247,9 +245,9 @@ describe("tc-search-results", () => {
   });
 
   test("empty states: before a search, no results, searching, an error; truncated says so", async () => {
-    const idle = await make("standard", [], "");
+    const idle = await make("clean", [], "");
     expect(idle.querySelector(".ui-srh__empty")!.textContent).toBe("Type and press Enter to search in files");
-    const none = await make("standard", [], "walrus");
+    const none = await make("clean", [], "walrus");
     expect(none.querySelector(".ui-srh__empty")!.textContent).toBe("No results for “walrus”");
     none.status = "searching";
     await none.updateComplete;
@@ -289,7 +287,7 @@ describe("tc-search-results", () => {
 
   test("many results draw only the rows near the view", async () => {
     const big: SearchResultsFile[] = Array.from({ length: 100 }, (_, i) => ({ path: `f${i}.ts`, matches: Array.from({ length: 30 }, (_, j) => ({ line: j + 1, text: `freezer ${j}` })) }));
-    const el = await make("standard", big);
+    const el = await make("clean", big);
     expect(el.querySelectorAll(".ui-srh__row").length).toBeLessThan(300);
     expect(el.querySelector(".ui-srh__summary")!.textContent!.trim()).toBe("3000 results in 100 files");
   });
@@ -338,12 +336,11 @@ describe("tc-search-results", () => {
     await act(async () => root.unmount());
   });
 
-  for (const look of ["standard", "clean"] as const)
-    for (const theme of ["light", "dark"] as const)
-      test(`axe: ${look} ${theme}`, async () => {
+  for (const theme of ["light", "dark"] as const)
+      test(`axe: ${theme}`, async () => {
         document.documentElement.classList.toggle("dark", theme === "dark");
         document.documentElement.style.colorScheme = theme;
-        const el = await make(look);
+        const el = await make("clean");
         el.replaceable = true;
         el.replacement = "fridge";
         el.selected = { path: "README.md", line: 1 };

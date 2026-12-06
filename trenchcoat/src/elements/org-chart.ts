@@ -24,7 +24,7 @@ import { lucideLight as lucide } from "./internal/icons";
  *   · agents sit in the same tree (kind: "agent"): a rounded-square agent mark, an "Agent" tag and who owns them
  *   · `escalations` draw dashed arrows from one card to another – where a case goes when it's beyond someone – apart
  *     from the reporting lines, with a legend, and listed in words (shown in the outline, where nothing is drawn)
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-org-chart .people=${[{ id: "ceo", name: "Ines Okafor", title: "Director" }, { id: "a", name: "Tomás Reyes", manager: "ceo" }]}></tc-org-chart>
  */
@@ -672,7 +672,7 @@ export class TcOrgChart extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="clean"], [data-look="standard"] *, [data-look="clean"] *)[data-ui="org"] {
+[data-ui="org"] {
   --tc-org-card-w: 196px;
   --tc-org-gap: var(--tc-space-6);
   --tc-org-line: var(--tc-border-strong);
@@ -689,10 +689,8 @@ export class TcOrgChart extends TcElement {
   text-align: left;
   -webkit-font-smoothing: antialiased;
 }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="org"] { padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); }
-:where([data-look="standard"], [data-look="standard"] *).ui-org__card-wrap { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="org"] { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-org__card-wrap { border-top: var(--tc-hairline) solid var(--tc-divider); }
+[data-ui="org"] { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow); }
+.ui-org__card-wrap { border-top: var(--tc-hairline) solid var(--tc-divider); }
 [data-ui="org"] *, [data-ui="org"] *::before, [data-ui="org"] *::after { box-sizing: border-box; }
 :where([data-ui="org"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 [data-ui="org"] :is(button, input):focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }

@@ -24,9 +24,9 @@ const SPEND = [
   { group: "Physical sciences", label: "Materials", value: 100 },
   { group: "Shared", label: "Training", value: 50 },
 ];
-const make = (o: { look?: "standard" | "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
+const make = (o: { look?: "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
   fixture<TcSunburstChart>(
-    html`<div style="width: 600px"><tc-sunburst-chart look=${o.look ?? "standard"} ?bare=${o.bare} ?still=${o.still} heading="Grant spend" .group=${"group"} .data=${o.data ?? SPEND}></tc-sunburst-chart></div>`,
+    html`<div style="width: 600px"><tc-sunburst-chart look=${o.look ?? "clean"} ?bare=${o.bare} ?still=${o.still} heading="Grant spend" .group=${"group"} .data=${o.data ?? SPEND}></tc-sunburst-chart></div>`,
   ).then((w) => w.querySelector("tc-sunburst-chart")!);
 const arcs = (el: Element) => [...el.querySelectorAll<SVGPathElement>(".ui-sbr__arc")];
 const rows = (el: Element) => [...el.querySelectorAll(".tc-sr-only tbody th")].map((t) => t.textContent!.split(" · ")[0]);
@@ -56,7 +56,7 @@ describe("tc-sunburst-chart", () => {
     expect(outer(el)).toEqual(["Genomics 35%", "Proteomics 18%", "Climate 29%", "Materials 12%", "Training 6%"]);
     // Cut to the room a level box has in the arc – at three o'clock that is the ring's thickness
     expect(chipNames(el)[0]).toMatch(/^Lif/);
-    expect(getComputedStyle(el.querySelector(".ui-sbr__chip")!).fill).toBe(getComputedStyle(el.querySelector(".tc-chart__card")!).backgroundColor);
+    expect(getComputedStyle(el.querySelector(".ui-sbr__chip")!).fill).toBe(getComputedStyle(el).backgroundColor);
     expect(document.getElementById(plot(el).getAttribute("aria-describedby")!)!.textContent).toBe("2 levels, total 850. Innermost ring: Life sciences 53%, Physical sciences 41%, Shared 6%");
   });
 

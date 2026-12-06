@@ -24,9 +24,9 @@ Picks its child up while it's dragged: it lifts, follows the pointer and leaves 
 2. **Child** `[data-ui="dlf"] > :first-child` – what's lifted
 3. **Handle** `[data-drag-handle]` – optional; touch drags only from it
 
-## Looks
+## Appearance
 
-No look of its own. A page can set `--tc-drag-lift-scale`, `--tc-drag-lift-shadow`, `--tc-drag-lift-gap` and `--tc-drag-lift-radius`.
+A page can set `--tc-drag-lift-scale`, `--tc-drag-lift-shadow`, `--tc-drag-lift-gap` and `--tc-drag-lift-radius`.
 
 ## Keyboard
 

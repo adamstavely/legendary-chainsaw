@@ -18,7 +18,7 @@ import { RollingController } from "./internal/controllers";
  *   · the rows are a listbox: one tab stop, arrows and Home/End move, Enter or Space picks a stage (`stage`)
  *   · a Table button swaps the list for a table of every stage's count and share
  *   · narrow, the shares column goes before the counts do, and the tiles drop to two a row, then one
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-stage-bars heading="Case pipeline" .stages=${[{ label: "Flagged", value: 1180 }, …]}></tc-stage-bars>
  */
@@ -416,25 +416,8 @@ export class TcStageBars extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="stgb"] {
-  position: relative;
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="stgb"] {
+/* One quiet white card */
+[data-ui="stgb"] {
   position: relative;
   display: block;
   box-sizing: border-box;
@@ -457,29 +440,24 @@ export class TcStageBars extends TcElement {
   --tc-stgb-track: var(--tc-fill-subtle);
   --tc-stgb-pill-h: 14px;
 }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="stgb"] { --tc-stgb-surface: var(--tc-surface-on-tray); }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="stgb"] { --tc-stgb-surface: var(--tc-surface-raised); }
+[data-ui="stgb"] { --tc-stgb-surface: var(--tc-surface-raised); }
 [data-ui="stgb"] *, [data-ui="stgb"] *::before, [data-ui="stgb"] *::after { box-sizing: border-box; }
 :where([data-ui="stgb"]) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 [data-ui="stgb"] button:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 :where([data-ui="stgb"]) :is(p, ul) { margin: 0; padding: 0; }
 :where([data-ui="stgb"]) ul { list-style: none; }
-:where([data-look="standard"], [data-look="standard"] *).ui-stgb__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); padding: var(--tc-space-4); }
-:where([data-look="clean"], [data-look="clean"] *).ui-stgb__card { padding: var(--tc-space-1) var(--tc-space-4) var(--tc-space-4); }
-/* The period switch: the segmented track in Standard, separate chips in Clean */
+.ui-stgb__card { padding: var(--tc-space-1) var(--tc-space-4) var(--tc-space-4); }
+/* The period switch: separate chips */
 .ui-stgb__range { display: inline-flex; flex: none; }
-:where([data-look="standard"], [data-look="standard"] *).ui-stgb__range { padding: var(--tc-seg-pad); border-radius: var(--tc-seg-track-radius); background: var(--tc-seg-track-bg); }
-:where([data-look="standard"], [data-look="standard"] *).ui-stgb__option { height: 24px; padding: 0 var(--tc-space-2); border-radius: calc(var(--tc-seg-track-radius) - var(--tc-seg-pad)); font-size: var(--tc-font-size-sm); font-weight: var(--tc-font-weight-medium); color: var(--tc-text-muted); white-space: nowrap; transition: color var(--tc-duration-base) var(--tc-ease-standard), background-color var(--tc-duration-base) var(--tc-ease-standard); }
-:where([data-look="standard"], [data-look="standard"] *).ui-stgb__option[aria-checked="true"] { background: var(--tc-seg-thumb-bg); box-shadow: var(--tc-seg-thumb-shadow); color: var(--tc-text-primary); font-weight: var(--tc-font-weight-strong); }
-:where([data-look="clean"], [data-look="clean"] *).ui-stgb__range { gap: var(--tc-space-1); }
-:where([data-look="clean"], [data-look="clean"] *).ui-stgb__option { height: var(--tc-control-h-sm); padding: 0 var(--tc-space-2); border-radius: var(--tc-control-radius-sm); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); font-size: var(--tc-control-font-size); font-weight: var(--tc-control-font-weight); color: var(--tc-text-secondary); white-space: nowrap; transition: background-color var(--tc-duration-instant) var(--tc-ease-standard); }
-:where([data-look="clean"], [data-look="clean"] *).ui-stgb__option[aria-checked="true"] { background: var(--tc-fill-default); color: var(--tc-text-primary); box-shadow: inset 0 0 0 1px var(--tc-border-selected); }
+.ui-stgb__range { gap: var(--tc-space-1); }
+.ui-stgb__option { height: var(--tc-control-h-sm); padding: 0 var(--tc-space-2); border-radius: var(--tc-control-radius-sm); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); font-size: var(--tc-control-font-size); font-weight: var(--tc-control-font-weight); color: var(--tc-text-secondary); white-space: nowrap; transition: background-color var(--tc-duration-instant) var(--tc-ease-standard); }
+.ui-stgb__option[aria-checked="true"] { background: var(--tc-fill-default); color: var(--tc-text-primary); box-shadow: inset 0 0 0 1px var(--tc-border-selected); }
 .ui-stgb__option[aria-checked="false"]:hover { color: var(--tc-text-primary); }
 .ui-stgb__toggle[aria-pressed="true"] { background: var(--tc-surface-inverse); color: var(--tc-text-on-inverse); box-shadow: none; }
 /* The headline: the count, the change, and whose count it is */
 .ui-stgb__figure { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--tc-space-2); margin-bottom: var(--tc-space-3); }
 .ui-stgb__big { font-size: var(--tc-font-size-3xl); font-weight: var(--tc-font-weight-semibold); line-height: var(--tc-line-height-display); letter-spacing: var(--tc-tracking-tight); color: var(--tc-text-primary); font-variant-numeric: tabular-nums; }
-:where([data-look="clean"], [data-look="clean"] *).ui-stgb__big { font-weight: var(--tc-font-weight-medium); color: var(--tc-text-strong); }
+.ui-stgb__big { font-weight: var(--tc-font-weight-medium); color: var(--tc-text-strong); }
 .ui-stgb__caption { flex-basis: 100%; min-height: 18px; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); color: var(--tc-text-muted); }
 .ui-stgb__delta { display: inline-flex; align-items: center; gap: var(--tc-space-0-5); height: var(--tc-pill-h-lg); padding: 0 var(--tc-space-1-5) 0 var(--tc-space-1); border-radius: var(--tc-pill-radius); background: var(--tc-status-danger-bg); color: var(--tc-status-danger-fg); font-size: var(--tc-pill-font-size-lg); font-weight: var(--tc-pill-font-weight); line-height: var(--tc-line-height-tight); font-variant-numeric: tabular-nums; }
 .ui-stgb__delta[data-up] { background: var(--tc-status-success-bg); color: var(--tc-status-success-fg); }

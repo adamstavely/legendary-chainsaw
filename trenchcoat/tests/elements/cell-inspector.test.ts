@@ -1,5 +1,5 @@
 /*
- * <tc-cell-inspector> in real browsers: the host and both looks, the value and confidence, the prompt with the row
+ * <tc-cell-inspector> in real browsers: the host, the value and confidence, the prompt with the row
  * filled in, reasoning, sources (and unsafe links), usage, history, Accept / Edit / Re-run / Mark as wrong with their
  * events and controlled use, Escape and Close, the React wrapper and axe.
  */
@@ -17,7 +17,7 @@ import { cleanup, finish, fixture, settle } from "./helpers";
 
 afterEach(cleanup);
 
-const looks = ["standard", "clean"] as const;
+const looks = ["clean"] as const;
 const NOW = Date.UTC(2026, 10, 12, 14, 30);
 const SOURCES: CellSource[] = [
   { id: "s1", title: "Security and compliance", url: "https://www.northwind.example/security", snippet: "A current SOC 2 Type II report." },
@@ -31,7 +31,7 @@ const HISTORY: CellHistoryEntry[] = [
 const plain = (s: string | null | undefined) => (s ?? "").replace(/[  ]/g, " ").replace(/\s+/g, " ").trim();
 const text = (el: Element, sel: string) => plain(el.querySelector(sel)?.textContent);
 const status = (el: Element) => el.querySelector('[role="status"]')!.textContent;
-const cell = (look = "standard", extra: { closable?: boolean; now?: number | null } = {}) =>
+const cell = (look = "clean", extra: { closable?: boolean; now?: number | null } = {}) =>
   fixture<TcCellInspector>(
     html`<tc-cell-inspector
       look=${look}
@@ -121,7 +121,7 @@ describe("tc-cell-inspector", () => {
     ]);
     expect(el.querySelectorAll(".ui-cin__entry")[1].getAttribute("data-kind")).toBe("person");
     // Without `now`, dates
-    const dated = await cell("standard", { now: null });
+    const dated = await cell("clean", { now: null });
     expect(text(dated, ".ui-cin__meta")).toMatch(/^Analyst model · Nov 12, 2026/);
   });
 

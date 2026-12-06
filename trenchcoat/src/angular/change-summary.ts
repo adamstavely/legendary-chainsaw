@@ -31,7 +31,6 @@ export class ChangeSummary {
   @Input() set changes(v: TcChangeSummary["changes"]) {
     this.#el.changes = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcChangeSummary["look"]) {
     this.#el.look = v;
   }

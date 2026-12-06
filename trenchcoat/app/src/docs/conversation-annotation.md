@@ -36,14 +36,13 @@ blanked out; the component stores nothing and sends nothing itself.
 6. **Annotation list** `.ui-cva__list` – every span, with a jump to it and a remove button
 7. **Send** `.ui-cva__send` – hands the reviewed example to your app
 
-## Looks
+## Appearance
 
-Standard is a gray tray with the header on the tray and the transcript on a white card; user turns sit on a soft fill,
-and the legend keys are filled chips. Clean is one white card: hairline dividers separate the turns, role labels and
-the list heading use the caption style, the legend keys are outlined and the selection is a lighter accent tint. Both
-draw labels as highlighter fills in the label's tone with a solid edge under them. From 760 px wide the annotation list
-sits beside the transcript and stays in view as the page scrolls; narrower, it follows the transcript, and at its
-narrowest the rating wraps under the role.
+One white card: hairline dividers separate the turns, role labels and the list heading use the caption style, the
+legend keys are outlined and the selection is a lighter accent tint. Labels are drawn as highlighter fills in the
+label's tone with a solid edge under them. From 760 px wide the annotation list sits beside the transcript and stays
+in view as the page scrolls; narrower, it follows the transcript, and at its narrowest the rating wraps under the
+role.
 
 ## Keyboard
 

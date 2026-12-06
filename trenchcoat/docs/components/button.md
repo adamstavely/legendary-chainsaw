@@ -9,7 +9,7 @@
 Primary, secondary, ghost and destructive buttons with icons, sizes and a shimmering loading state
 
 - **Element:** `<tc-button>`
-- **Size:** 7.8 KB gzip · 24.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.3 KB gzip · 22.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -56,12 +56,10 @@ own.
 2. **Icon** `[slot="icon"]` – optional, before the label; `icon-right` puts one after it
 3. **Label** `.ui-button__label` – the text, and the button's accessible name
 
-## Looks
+## Appearance
 
-Standard is the heavier of the two: a 28 · 32 · 40 px scale, a secondary button that's white with the card ring,
-and a large size with bigger text and icons. Clean is smaller (24 · 28 · 32 px) with hairline shadows on secondary,
-muted icons on secondary and ghost that darken on hover, and a quieter red fill for destructive. Primary is the
-same flat ink chip in both.
+A 24 · 28 · 32 px scale with hairline shadows on secondary, muted icons on secondary and ghost that darken on hover,
+and a quieter red fill for destructive. Primary is a flat ink chip.
 
 ## Usage
 
@@ -168,8 +166,8 @@ export class ButtonExample {
 
 | Property | Attribute | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `variant` | `variant` | `"primary" \| "secondary" \| "ghost" \| "destructive"` | `"primary"` | primary: dark and filled · secondary: white with an outline (Clean: a hairline shadow) · ghost: text only · destructive: red, for deleting |
-| `size` | `size` | `"sm" \| "md" \| "lg"` | `"md"` | Height and padding: sm, md or lg (Standard 28 · 32 · 40 px, Clean 24 · 28 · 32 px) |
+| `variant` | `variant` | `"primary" \| "secondary" \| "ghost" \| "destructive"` | `"primary"` | primary: dark and filled · secondary: white with a hairline shadow · ghost: text only · destructive: red, for deleting |
+| `size` | `size` | `"sm" \| "md" \| "lg"` | `"md"` | Height and padding: sm, md or lg (24 · 28 · 32 px) |
 | `label` | `label` | `string` | `""` | The button's text (and its accessible name) |
 | `hideLabel` | `hide-label` | `boolean` | `false` | Icon only: the label isn't shown, but stays the button's name |
 | `loading` | `loading` | `boolean` | `false` | Shows a shimmer over the label, blocks clicks and adds "loading" to the accessible name |
@@ -177,7 +175,6 @@ export class ButtonExample {
 | `type` | `type` | `"button" \| "submit" \| "reset"` | `"button"` | The inner native button's type: "button" does nothing in a form, "submit" submits it, "reset" resets it |
 | `name` | `name` | `string` | `""` | Submitted with the form when this is its submit button |
 | `value` | `value` | `string` | `""` | Submitted as `name`'s value when this button submits its form |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Slots
 
@@ -190,20 +187,20 @@ export class ButtonExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-button-h` | `var(--tc-control-h-md)` | both |
-| `--tc-button-px` | `var(--tc-control-px-md)` | both |
-| `--tc-button-radius` | `var(--tc-control-radius-md)` | both |
-| `--tc-button-fs` | `var(--tc-control-font-size)` | both |
-| `--tc-button-gap` | `var(--tc-space-1-5)` | both |
-| `--tc-button-icon` | `16px` | both |
-| `--tc-button-load` | `1040ms` | both |
-| `--tc-button-icon-inset` | `2px` | not set – this fallback applies |
+| Custom property | Value |
+| --- | --- |
+| `--tc-button-h` | `var(--tc-control-h-md)` |
+| `--tc-button-px` | `var(--tc-control-px-md)` |
+| `--tc-button-radius` | `var(--tc-control-radius-md)` |
+| `--tc-button-fs` | `var(--tc-control-font-size)` |
+| `--tc-button-gap` | `var(--tc-space-1-5)` |
+| `--tc-button-icon` | `16px` |
+| `--tc-button-load` | `1040ms` |
+| `--tc-button-icon-inset` | `2px` – not set; this fallback applies |
 
-#### Design tokens it reads (45)
+#### Design tokens it reads (42)
 
-`--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-primary-bg`, `--tc-action-primary-bg-active`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-button-fg`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-lg`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-lg`, `--tc-control-px-md`, `--tc-control-px-sm`, `--tc-control-radius-lg`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-duration-fast`, `--tc-duration-reveal-slow`, `--tc-duration-slower`, `--tc-duration-slowest`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-sm`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-text-primary`, `--tc-tracking-snug`
+`--tc-action-ghost-bg-hover`, `--tc-action-ghost-fg`, `--tc-action-primary-bg`, `--tc-action-primary-bg-active`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-action-secondary-bg`, `--tc-action-secondary-fg`, `--tc-action-secondary-shadow`, `--tc-action-secondary-shadow-hover`, `--tc-button-fg`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-lg`, `--tc-control-h-md`, `--tc-control-h-sm`, `--tc-control-px-lg`, `--tc-control-px-md`, `--tc-control-px-sm`, `--tc-control-radius-lg`, `--tc-control-radius-md`, `--tc-control-radius-sm`, `--tc-duration-fast`, `--tc-duration-reveal-slow`, `--tc-duration-slower`, `--tc-duration-slowest`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-sm`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-line-height-tight`, `--tc-space-1`, `--tc-space-1-5`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-text-primary`
 
 ## Frameworks
 
@@ -288,7 +285,7 @@ Icons in the React wrapper are `aria-hidden`.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -357,7 +354,7 @@ Icons in the React wrapper are `aria-hidden`.
 | Typical update | **0.0 ms** | re-render with the same data |
 | First on the page | 7.1 ms | default properties; includes adding its CSS to the document |
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (clean), 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

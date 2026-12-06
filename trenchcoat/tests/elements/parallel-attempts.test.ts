@@ -24,88 +24,86 @@ const picks = (el: Element) => {
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
 
 describe("tc-parallel-attempts", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the host is the root`, async () => {
-      const el = await fixture<TcParallelAttempts>(html`<tc-parallel-attempts look=${look} .attempts=${run("done")}></tc-parallel-attempts>`);
-      expect(el.dataset.ui).toBe("pa");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector(".tc-head__title")!.textContent).toBe("Best of 2");
-      // The header first, above the attempts' cards; the counts at its right
-      expect(el.querySelector(":scope > .tc-head:first-child .tc-head__aside > .ui-pa__sum")).toBeTruthy();
-      expect(getComputedStyle(el).display).toBe("block");
-    });
+  test(`the host is the root`, async () => {
+    const el = await fixture<TcParallelAttempts>(html`<tc-parallel-attempts look=clean .attempts=${run("done")}></tc-parallel-attempts>`);
+    expect(el.dataset.ui).toBe("pa");
+    expect(el.dataset.look).toBe("clean");
+    expect(el.querySelector(".tc-head__title")!.textContent).toBe("Best of 2");
+    // The header first, above the attempts' cards; the counts at its right
+    expect(el.querySelector(":scope > .tc-head:first-child .tc-head__aside > .ui-pa__sum")).toBeTruthy();
+    expect(getComputedStyle(el).display).toBe("block");
+  });
 
-    test(`${look}: the auto pick is reported once all are through; a pick by hand says so`, async () => {
-      const el = await fixture<TcParallelAttempts>(html`<tc-parallel-attempts look=${look} .attempts=${run("running")}></tc-parallel-attempts>`);
-      const onPick = picks(el);
-      el.attempts = run("running");
-      await settle();
-      expect(onPick).not.toHaveBeenCalled();
-      el.attempts = run("done");
-      await settle();
-      expect(onPick).toHaveBeenCalledTimes(1);
-      expect(onPick).toHaveBeenLastCalledWith(expect.objectContaining({ picked: "a", auto: true }));
-      expect(inUse(el)).toBe("Attempt A");
-      radio(el, /Use this one: Attempt B/).click();
-      await settle();
-      expect(onPick).toHaveBeenLastCalledWith(expect.objectContaining({ picked: "b", auto: false }));
-      expect(onPick).toHaveBeenCalledTimes(2);
-      expect(inUse(el)).toBe("Attempt B");
-    });
+  test(`the auto pick is reported once all are through; a pick by hand says so`, async () => {
+    const el = await fixture<TcParallelAttempts>(html`<tc-parallel-attempts look=clean .attempts=${run("running")}></tc-parallel-attempts>`);
+    const onPick = picks(el);
+    el.attempts = run("running");
+    await settle();
+    expect(onPick).not.toHaveBeenCalled();
+    el.attempts = run("done");
+    await settle();
+    expect(onPick).toHaveBeenCalledTimes(1);
+    expect(onPick).toHaveBeenLastCalledWith(expect.objectContaining({ picked: "a", auto: true }));
+    expect(inUse(el)).toBe("Attempt A");
+    radio(el, /Use this one: Attempt B/).click();
+    await settle();
+    expect(onPick).toHaveBeenLastCalledWith(expect.objectContaining({ picked: "b", auto: false }));
+    expect(onPick).toHaveBeenCalledTimes(2);
+    expect(inUse(el)).toBe("Attempt B");
+  });
 
-    test(`${look}: a pick from an earlier run doesn't stick to a new one`, async () => {
-      const el = await fixture<TcParallelAttempts>(html`<tc-parallel-attempts look=${look} .attempts=${run("done")}></tc-parallel-attempts>`);
-      radio(el, /Use this one: Attempt B/).click();
-      await settle();
-      expect(inUse(el)).toBe("Attempt B");
-      el.attempts = run("done", "r2-");
-      await settle();
-      expect(inUse(el)).toBe("Attempt A");
-    });
+  test(`a pick from an earlier run doesn't stick to a new one`, async () => {
+    const el = await fixture<TcParallelAttempts>(html`<tc-parallel-attempts look=clean .attempts=${run("done")}></tc-parallel-attempts>`);
+    radio(el, /Use this one: Attempt B/).click();
+    await settle();
+    expect(inUse(el)).toBe("Attempt B");
+    el.attempts = run("done", "r2-");
+    await settle();
+    expect(inUse(el)).toBe("Attempt A");
+  });
 
-    test(`${look}: controlled – a click reports, preventDefault keeps the pick`, async () => {
-      const el = await fixture<TcParallelAttempts>(html`<tc-parallel-attempts look=${look} .attempts=${run("done")} .picked=${"a"}></tc-parallel-attempts>`);
-      const onPick = picks(el);
-      el.addEventListener("tc-picked-change", (e) => e.preventDefault());
-      radio(el, /Use this one: Attempt B/).click();
-      await settle();
-      expect(onPick).toHaveBeenCalledWith(expect.objectContaining({ picked: "b", auto: false }));
-      expect(el.picked).toBe("a");
-      expect(inUse(el)).toBe("Attempt A");
-      // The app passes the value back
-      el.picked = "b";
-      await settle();
-      expect(inUse(el)).toBe("Attempt B");
-    });
+  test(`controlled – a click reports, preventDefault keeps the pick`, async () => {
+    const el = await fixture<TcParallelAttempts>(html`<tc-parallel-attempts look=clean .attempts=${run("done")} .picked=${"a"}></tc-parallel-attempts>`);
+    const onPick = picks(el);
+    el.addEventListener("tc-picked-change", (e) => e.preventDefault());
+    radio(el, /Use this one: Attempt B/).click();
+    await settle();
+    expect(onPick).toHaveBeenCalledWith(expect.objectContaining({ picked: "b", auto: false }));
+    expect(el.picked).toBe("a");
+    expect(inUse(el)).toBe("Attempt A");
+    // The app passes the value back
+    el.picked = "b";
+    await settle();
+    expect(inUse(el)).toBe("Attempt B");
+  });
 
-    test(`${look}: radio group – one tab stop on the one in use, arrow keys move and pick (APG)`, async () => {
-      const el = await fixture<TcParallelAttempts>(html`<tc-parallel-attempts look=${look} .attempts=${run("done")}></tc-parallel-attempts>`);
-      const onPick = picks(el);
-      const [a, b] = el.querySelectorAll<HTMLButtonElement>('[role="radio"]');
-      expect([a.tabIndex, b.tabIndex]).toEqual([0, -1]);
-      expect(el.querySelector('[role="radiogroup"]')!.getAttribute("aria-labelledby")).toBe(el.querySelector(".tc-head__title")!.id);
-      a.focus();
-      key(a, "ArrowDown");
-      await settle();
-      expect(document.activeElement).toBe(radio(el, /In use: Attempt B/));
-      expect(onPick).toHaveBeenLastCalledWith(expect.objectContaining({ picked: "b", auto: false }));
-      expect([...el.querySelectorAll<HTMLButtonElement>('[role="radio"]')].map((r) => r.tabIndex)).toEqual([-1, 0]);
-      expect(b.getAttribute("aria-checked")).toBe("true");
-      key(b, "ArrowUp");
-      await settle();
-      expect(document.activeElement).toBe(radio(el, /In use: Attempt A/));
-    });
+  test(`radio group – one tab stop on the one in use, arrow keys move and pick (APG)`, async () => {
+    const el = await fixture<TcParallelAttempts>(html`<tc-parallel-attempts look=clean .attempts=${run("done")}></tc-parallel-attempts>`);
+    const onPick = picks(el);
+    const [a, b] = el.querySelectorAll<HTMLButtonElement>('[role="radio"]');
+    expect([a.tabIndex, b.tabIndex]).toEqual([0, -1]);
+    expect(el.querySelector('[role="radiogroup"]')!.getAttribute("aria-labelledby")).toBe(el.querySelector(".tc-head__title")!.id);
+    a.focus();
+    key(a, "ArrowDown");
+    await settle();
+    expect(document.activeElement).toBe(radio(el, /In use: Attempt B/));
+    expect(onPick).toHaveBeenLastCalledWith(expect.objectContaining({ picked: "b", auto: false }));
+    expect([...el.querySelectorAll<HTMLButtonElement>('[role="radio"]')].map((r) => r.tabIndex)).toEqual([-1, 0]);
+    expect(b.getAttribute("aria-checked")).toBe("true");
+    key(b, "ArrowUp");
+    await settle();
+    expect(document.activeElement).toBe(radio(el, /In use: Attempt A/));
+  });
 
-    test(`${look}: a persistent status says the result and the pick, not the running progress (4.1.3)`, async () => {
-      const el = await fixture<TcParallelAttempts>(html`<tc-parallel-attempts look=${look} .attempts=${run("running")}></tc-parallel-attempts>`);
-      const status = el.querySelector('[role="status"]')!;
-      expect(status.textContent).toBe("");
-      el.attempts = run("done");
-      await settle();
-      expect(el.querySelector('[role="status"]')).toBe(status);
-      expect(status.textContent).toBe("2 of 2 done, best: Attempt A. Using Attempt A.");
-    });
-  }
+  test(`a persistent status says the result and the pick, not the running progress (4.1.3)`, async () => {
+    const el = await fixture<TcParallelAttempts>(html`<tc-parallel-attempts look=clean .attempts=${run("running")}></tc-parallel-attempts>`);
+    const status = el.querySelector('[role="status"]')!;
+    expect(status.textContent).toBe("");
+    el.attempts = run("done");
+    await settle();
+    expect(el.querySelector('[role="status"]')).toBe(status);
+    expect(status.textContent).toBe("2 of 2 done, best: Attempt A. Using Attempt A.");
+  });
 
   test("styles: quiet rows never fade their text; the running sweep stops and pauses off-screen", async () => {
     await fixture(html`<tc-parallel-attempts .attempts=${run("running")}></tc-parallel-attempts>`);

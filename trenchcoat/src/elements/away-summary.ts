@@ -11,7 +11,7 @@ import { safeUrl } from "./internal/safe-url";
  * One line says how long they were gone; then three short groups: Needs you, each with its action; Failed, each with
  * Retry; and Done, folded to a count that opens. Nothing new is one quiet line, and Mark all seen folds the card to
  * "You're all caught up". It stays compact – a few rows – so the thread isn't pushed far down.
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-away-summary .since=${leftAt} .items=${items} @tc-item-action=${(e) => act(e.detail)}></tc-away-summary>
  *
@@ -257,7 +257,6 @@ export class TcAwaySummary extends TcElement {
     const done = this.group("done");
     const away = this.awayText();
     const sub = away ? html`${away}${this.since !== undefined ? html`<span aria-hidden="true"> · </span><span class="ui-aws__sr">, </span>${l.since} ${timeOfDay(this.since, this.locale)}` : nothing}` : undefined;
-    const clean = this.resolvedLook === "clean";
     const head = cardHead({
       icon: ICON_AWAY,
       title: this.heading,
@@ -267,31 +266,14 @@ export class TcAwaySummary extends TcElement {
     });
     const body = html`<div class="ui-aws__body">${this.section("needs-you", l.needsYou, needs)}${this.section("failed", l.failed, failed)}${this.renderDone(done)}</div>`;
     return html`<section class="ui-aws__root" aria-labelledby=${`${this.uid}-title`}>
-        ${clean ? html`<div class="ui-aws__card">${head}${body}</div>` : html`${head}<div class="ui-aws__card">${body}</div>`}
+        ${html`<div class="ui-aws__card">${head}${body}</div>`}
       </section>
       ${status}`;
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="aws"] {
-  position: relative;
-  box-sizing: border-box;
-  display: block;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-secondary);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="aws"] {
+/* One white card */
+[data-ui="aws"] {
   position: relative;
   box-sizing: border-box;
   display: block;
@@ -312,13 +294,12 @@ export class TcAwaySummary extends TcElement {
 [data-ui="aws"] [hidden] { display: none !important; }
 .ui-aws__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ui-aws__glyph { display: block; flex: none; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-:where([data-look="clean"], [data-look="clean"] *) .ui-aws__glyph { stroke-width: 1.6; }
+.ui-aws__glyph { stroke-width: 1.6; }
 /* ----- The card ----- */
 .ui-aws__card { min-width: 0; animation: ui-aws-in var(--tc-duration-moderate) var(--tc-ease-move) both; }
-:where([data-look="standard"], [data-look="standard"] *).ui-aws__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *).ui-aws__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); }
+.ui-aws__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-shadow-raised); }
 .ui-aws__body { display: grid; gap: var(--tc-space-1); padding: var(--tc-space-2) var(--tc-space-2) var(--tc-space-2); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-aws__body { padding-top: 0; }
+.ui-aws__body { padding-top: 0; }
 /* ----- Groups ----- */
 .ui-aws__group { display: grid; gap: var(--tc-space-0-5); }
 .ui-aws__group + .ui-aws__group { padding-top: var(--tc-space-1); border-top: var(--tc-hairline) solid var(--tc-divider); }
@@ -347,11 +328,10 @@ export class TcAwaySummary extends TcElement {
 .ui-aws__btn--primary:hover { background: var(--tc-action-primary-bg-hover); }
 .ui-aws__btn--ghost { background: none; box-shadow: none; color: var(--tc-action-ghost-fg); }
 .ui-aws__btn--ghost:hover { background: var(--tc-action-ghost-bg-hover); box-shadow: none; color: var(--tc-text-primary); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-aws__btn:not(.ui-aws__btn--primary, .ui-aws__btn--ghost) { background: var(--tc-fill-default); box-shadow: none; }
+.ui-aws__btn:not(.ui-aws__btn--primary, .ui-aws__btn--ghost) { background: var(--tc-fill-default); box-shadow: none; }
 /* ----- One line: nothing new, or caught up ----- */
 .ui-aws__line { display: flex; align-items: center; gap: var(--tc-space-2-5); min-height: var(--tc-control-h-md); padding: var(--tc-space-1-5) var(--tc-space-3); border-radius: var(--tc-card-radius); font-size: var(--tc-font-size-sm); color: var(--tc-text-secondary); outline: none; }
-:where([data-look="standard"], [data-look="standard"] *) .ui-aws__line { background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-aws__line { background: var(--tc-fill-subtle); }
+.ui-aws__line { background: var(--tc-fill-subtle); }
 .ui-aws__line:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 .ui-aws__line-icon { color: var(--tc-text-muted); }
 .ui-aws__line-text { flex: 1; min-width: 0; }

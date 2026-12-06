@@ -1,6 +1,6 @@
 /*
  * <tc-image-generation> in real browsers: every state, the frame's shape, the field resolving with the progress, the
- * announcements, the actions as events, Show more, narrow width, the React wrapper and axe in both looks and themes.
+ * announcements, the actions as events, Show more, narrow width, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -51,23 +51,16 @@ describe("tc-image-generation", () => {
     expect(formatEta(0)).toBe("a moment left");
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: a group named by the heading; Clean puts the header and actions in the card`, async () => {
-      const el = await card(html``);
-      await set(el, { look });
-      expect(el.dataset.ui).toBe("igen");
-      expect(el.dataset.look).toBe(look);
-      const group = el.querySelector('[role="group"]')!;
-      expect(document.getElementById(group.getAttribute("aria-labelledby")!)!.textContent).toBe("Report cover");
-      if (look === "clean") {
-        expect(el.querySelector(".ui-igen__card > .tc-head:first-child")).not.toBeNull();
-        expect(el.querySelector(".ui-igen__card > .ui-igen__foot")).not.toBeNull();
-      } else {
-        expect(el.querySelector(".ui-igen__root > .tc-head:first-child + .ui-igen__card")).not.toBeNull();
-        expect(el.querySelector(".ui-igen__root > .ui-igen__foot")).not.toBeNull();
-      }
-    });
-  }
+  test(`a group named by the heading; the header and actions sit in the card`, async () => {
+    const el = await card(html``);
+    await set(el, { look: "clean" });
+    expect(el.dataset.ui).toBe("igen");
+    expect(el.dataset.look).toBe("clean");
+    const group = el.querySelector('[role="group"]')!;
+    expect(document.getElementById(group.getAttribute("aria-labelledby")!)!.textContent).toBe("Report cover");
+    expect(el.querySelector(".ui-igen__card > .tc-head:first-child")).not.toBeNull();
+      expect(el.querySelector(".ui-igen__card > .ui-igen__foot")).not.toBeNull();
+  });
 
   test("the frame has the image's shape from the start, and keeps it when the image arrives", async () => {
     const el = await card();
@@ -305,11 +298,11 @@ describe("tc-image-generation", () => {
   for (const theme of ["light", "dark"] as const) {
     test(`axe (${theme}): no violations in either look, in every state`, async () => {
       const wrap = await fixture<HTMLElement>(html`<div data-tc-page data-tc-theme=${theme} style="padding: 16px; display: grid; gap: 16px">${pageStyles}
-        <tc-image-generation look="standard" heading="Queued" status="queued" position="2" prompt="A cover"></tc-image-generation>
+        <tc-image-generation look="clean" heading="Queued" status="queued" position="2" prompt="A cover"></tc-image-generation>
         <tc-image-generation look="clean" heading="Working" status="generating" step="12" steps="30" eta="8" model="Studio model" size="1024 × 1536" .prompt=${LONG}></tc-image-generation>
-        <tc-image-generation look="standard" heading="Indeterminate" status="generating" .preview=${pic("#7fc8b8")} prompt="A cover"></tc-image-generation>
+        <tc-image-generation look="clean" heading="Indeterminate" status="generating" .preview=${pic("#7fc8b8")} prompt="A cover"></tc-image-generation>
         <tc-image-generation look="clean" heading="Done" status="done" .src=${pic("#0f3b44")} alt="A teal cover" prompt="A cover"></tc-image-generation>
-        <tc-image-generation look="standard" heading="Failed" status="failed" error="The model timed out" prompt="A cover"></tc-image-generation>
+        <tc-image-generation look="clean" heading="Failed" status="failed" error="The model timed out" prompt="A cover"></tc-image-generation>
         <tc-image-generation look="clean" heading="Cancelled" status="cancelled" prompt="A cover"></tc-image-generation>
       </div>`);
       await settle(wrap);

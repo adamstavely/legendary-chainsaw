@@ -9,7 +9,7 @@
 A week of daily totals as rounded bars against a dashed goal line – days that reach it in the accent, the week's total counting up with the average per day, a week switcher the bars glide between, today marked, and a table view
 
 - **Element:** `<tc-week-bars>`
-- **Size:** 12.3 KB gzip · 38.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.8 KB gzip · 35.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -61,13 +61,12 @@ taller really means more. `today` marks a day of the latest week. The bars grow 
 8. **Day name** `.ui-wkb__label` – under each bar; today's in the strong weight with a dot under it
 9. **Table** `.ui-wkb__table` – the table view: each day's total and whether it met the goal
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row. Inks are component tokens on the element: `--tc-wkb-met` for days at or over the goal (all days when there's no
-goal), `--tc-wkb-rest` for the others and `--tc-wkb-goal` for the line; `--tc-wkb-plot-h` sets the bars' height.
-While a day is in front, the other bars fade by colour, not opacity. `still` (or the system's reduced-motion setting)
-draws everything at once.
+One white card, with the header as its first row. Inks are component tokens on the element: `--tc-wkb-met` for days at
+or over the goal (all days when there's no goal), `--tc-wkb-rest` for the others and `--tc-wkb-goal` for the line;
+`--tc-wkb-plot-h` sets the bars' height. While a day is in front, the other bars fade by colour, not opacity. `still`
+(or the system's reduced-motion setting) draws everything at once.
 
 ## Usage
 
@@ -186,7 +185,6 @@ export class WeekBarsExample {
 | `still` | `still` | `boolean` | `false` | Draws everything where it ends, with no entrance or glide |
 | `labels` | – | `Partial<WeekBarsLabels>` | `{}` | Words the page can rename, merged over `defaultWeekBarsLabels` |
 | `shownWeek` | – | `number` | – | The shown week's index (the last when `week` is unset or out of range) |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -206,16 +204,16 @@ export class WeekBarsExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-wkb-met` | `var(--tc-chart-1)` | both |
-| `--tc-wkb-rest` | `var(--tc-chart-neutral)` | both |
-| `--tc-wkb-goal` | `var(--tc-text-muted)` | both |
-| `--tc-wkb-plot-h` | `168px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-wkb-met` | `var(--tc-chart-1)` |
+| `--tc-wkb-rest` | `var(--tc-chart-neutral)` |
+| `--tc-wkb-goal` | `var(--tc-text-muted)` |
+| `--tc-wkb-plot-h` | `168px` |
 
-#### Design tokens it reads (53)
+#### Design tokens it reads (49)
 
-`--tc-border-strong`, `--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-chart-1`, `--tc-chart-neutral`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-fill-hover`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-3xl`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-font-weight-strong`, `--tc-icon-muted`, `--tc-line-height-display`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-radius-full`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-4`, `--tc-space-6`, `--tc-surface-inverse`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-on-inverse`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tooltip-bg`, `--tc-tooltip-fg`, `--tc-tooltip-radius`, `--tc-tracking-tight`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-border-strong`, `--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-chart-1`, `--tc-chart-neutral`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-fill-hover`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-sans`, `--tc-font-size-3xl`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-font-weight-strong`, `--tc-icon-muted`, `--tc-line-height-display`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-radius-full`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-radius-xs`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-4`, `--tc-space-6`, `--tc-surface-inverse`, `--tc-surface-raised`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-on-inverse`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tooltip-bg`, `--tc-tooltip-fg`, `--tc-tooltip-radius`, `--tc-tracking-tight`
 
 ## Frameworks
 
@@ -403,7 +401,7 @@ No slots: everything it shows comes from its properties.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

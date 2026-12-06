@@ -1,5 +1,5 @@
 /*
- * <tc-notifications> in real browsers: the host and both looks, the bell and its badge, the panel as a dialog (focus,
+ * <tc-notifications> in real browsers: the host, the bell and its badge, the panel as a dialog (focus,
  * Escape, focus return), the tabs, the day groups and relative times, the list's keyboard, every event and its
  * cancelation, the loading, error, empty and load-more states, announcements, 320 px, the React wrapper and axe.
  */
@@ -35,7 +35,7 @@ const CATEGORIES = [
   { id: "mentions", label: "Mentions" },
   { id: "system", label: "System" },
 ];
-const looks = ["standard", "clean"] as const;
+const looks = ["clean"] as const;
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const webkit = /AppleWebKit/.test(navigator.userAgent) && !/Chrome/.test(navigator.userAgent);
 const plain = (s: string | null | undefined) => (s ?? "").replace(/\s+/g, " ").trim();
@@ -44,7 +44,7 @@ const names = (ids: string | null) => plain((ids ?? "").split(" ").map((id) => d
 type Opts = { look?: string; items?: NotificationItem[]; inline?: boolean; extra?: Partial<TcNotifications> };
 const make = async (o: Opts = {}) => {
   const el = await fixture<TcNotifications>(
-    html`<tc-notifications look=${o.look ?? "standard"} ?inline=${o.inline} locale="en-GB" .now=${NOW} .categories=${CATEGORIES} .items=${o.items ?? ITEMS}></tc-notifications>`,
+    html`<tc-notifications look=${o.look ?? "clean"} ?inline=${o.inline} locale="en-GB" .now=${NOW} .categories=${CATEGORIES} .items=${o.items ?? ITEMS}></tc-notifications>`,
   );
   if (o.extra) {
     Object.assign(el, o.extra);

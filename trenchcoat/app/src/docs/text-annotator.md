@@ -32,12 +32,10 @@ annotations: every change is a cancelable event.
 4. **Rail** `.ui-tan__rail` – the notes, each beside its highlight (under the text when narrow)
 5. **Note** `.ui-tan__note` – who and when, the comment, and Edit, Resolve and Remove
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray and the document on a white card; each note is a small raised card with a
-coloured edge. Clean is one white card with the header as its first row, notes as quiet rows that tint on hover, and
-thinner icons. Both use the highlight colour tokens (`--tc-highlight-*`); Clean's fills
-are a step lighter in the light theme.
+One white card, with the header as its first row. Notes are quiet rows that tint on hover, and the icons are thin. It
+uses the highlight colour tokens (`--tc-highlight-*`); the fills are a step lighter in the light theme.
 
 ## Keyboard
 

@@ -34,10 +34,9 @@ calls and “Show N more”. The data is a Trace Waterfall span tree: agents and
 4. **Detail** `.ui-rins__detail` – the open call, in a Tool Call Card
 5. **More** `.ui-rins__more` – “Show N more” or “Show fewer”
 
-## Looks
+## Appearance
 
-Standard sets the numbers on a gray tray, each one on a white tile, and the agent cards white on the page. Clean puts
-the numbers on one white card with sunken tiles. A failed agent's card has a red hairline in both. Sub-agents step in
+The numbers sit on one white card with sunken tiles. A failed agent's card has a red hairline. Sub-agents step in
 under a line; narrow, they step in less and each call's bar moves under its name.
 
 ## Keyboard

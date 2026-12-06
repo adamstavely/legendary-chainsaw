@@ -70,14 +70,6 @@
      "readonly": false
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -112,38 +104,23 @@
    "cssProperties": [
     {
      "name": "--tc-org-card-w",
-     "value": "196px",
-     "looks": [
-      "clean"
-     ]
+     "value": "196px"
     },
     {
      "name": "--tc-org-gap",
-     "value": "var(--tc-space-6)",
-     "looks": [
-      "clean"
-     ]
+     "value": "var(--tc-space-6)"
     },
     {
      "name": "--tc-org-line",
-     "value": "var(--tc-border-strong)",
-     "looks": [
-      "clean"
-     ]
+     "value": "var(--tc-border-strong)"
     },
     {
      "name": "--tc-org-view-h",
-     "value": "460px",
-     "looks": [
-      "clean"
-     ]
+     "value": "460px"
     },
     {
      "name": "--tc-org-escalation",
-     "value": "var(--tc-status-warning-solid)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-status-warning-solid)"
     }
    ],
    "tokens": [
@@ -210,10 +187,8 @@
     "--tc-status-info-bg",
     "--tc-status-info-fg",
     "--tc-status-warning-solid",
-    "--tc-surface-on-tray",
     "--tc-surface-raised",
     "--tc-surface-sunken",
-    "--tc-surface-tray",
     "--tc-text-disabled",
     "--tc-text-muted",
     "--tc-text-placeholder",
@@ -229,9 +204,7 @@
     "--tc-tone-teal-bg",
     "--tc-tone-teal-fg",
     "--tc-tone-violet-bg",
-    "--tc-tone-violet-fg",
-    "--tc-tray-inset",
-    "--tc-tray-radius"
+    "--tc-tone-violet-fg"
    ]
   }
  ],
@@ -630,7 +603,7 @@
   "windowed": false
  },
  "size": {
-  "min": 49026,
-  "gzip": 14093
+  "min": 47025,
+  "gzip": 13652
  }
 }

@@ -172,14 +172,6 @@
      "default": "\"auto\"",
      "description": "The overall total above the plot and as the table's last row: \"auto\" shows it where the values add up (amounts such as counts or spend, not percentages, prices or scores), \"on\" always, \"off\" never",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -614,7 +606,6 @@
     "progressive": false,
     "why": "Every rule is keyed on :where() so the page can override it.",
     "via": [
-     "internal/chart/element",
      "internal/base",
      "tokens.css"
     ]
@@ -765,7 +756,7 @@
   "windowed": false
  },
  "size": {
-  "min": 99909,
-  "gzip": 34859
+  "min": 97295,
+  "gzip": 34455
  }
 }

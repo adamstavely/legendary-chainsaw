@@ -1,7 +1,7 @@
 /*
  * <tc-score-ring> in real browsers: a segment per sub-score as long as its weight and filled to its score, the
  * weighted overall score and its band, isolating a segment from its row or the ring, selecting, the rows' keyboard,
- * metrics, the sweep ending where a still ring is drawn, controlled use, the React wrapper and axe in both looks and
+ * metrics, the sweep ending where a still ring is drawn, controlled use, the React wrapper and axe and
  * both themes.
  */
 import { html } from "lit";
@@ -29,7 +29,7 @@ const METRICS: ScoreRingMetric[] = [
   { label: "Median age", value: 19, unit: "days", change: "+3 days", trend: "bad" },
 ];
 
-const make = (look: "standard" | "clean" = "standard", still = true) =>
+const make = (look: "clean" = "clean", still = true) =>
   fixture<TcScoreRing>(html`<tc-score-ring look=${look} ?still=${still} heading="Data quality" .subscores=${SUBS} .metrics=${METRICS}></tc-score-ring>`);
 const row = (el: Element, id: string) => el.querySelector<HTMLButtonElement>(`[data-subscore="${id}"]`)!;
 const seg = (el: Element, id: string) => el.querySelector<SVGGElement>(`[data-seg="${id}"]`)!;
@@ -40,24 +40,22 @@ const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEve
 const len = (p: Element | null) => (p ? (p as SVGPathElement).getTotalLength() : 0);
 
 describe("tc-score-ring", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the ring as an image with a summary, a row per sub-score, one tab stop`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("scrg");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector('[role="img"]')!.getAttribute("aria-label")).toBe(
-        "Data quality: 80 out of 100, Good. Completeness 91, Accuracy 84, Freshness 62, Consistency 71",
-      );
-      const rows = el.querySelectorAll<HTMLButtonElement>(".ui-scrg__row");
-      expect(rows).toHaveLength(4);
-      expect(el.querySelector('[role="group"]')!.getAttribute("aria-label")).toBe("Data quality sub-scores");
-      expect(rows[0].textContent!.replace(/\s+/g, " ").trim()).toBe("Completeness 36% of the score 91");
-      expect([...rows].filter((r) => r.tabIndex === 0)).toHaveLength(1);
-      expect(rows[0].tabIndex).toBe(0);
-      expect(mid(el)).toBe("80 Good out of 100");
-      expect(el.querySelector(".ui-scrg__band")!.getAttribute("data-tone")).toBe("success");
-    });
-  }
+  test(`the ring as an image with a summary, a row per sub-score, one tab stop`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("scrg");
+    expect(el.dataset.look).toBe("clean");
+    expect(el.querySelector('[role="img"]')!.getAttribute("aria-label")).toBe(
+      "Data quality: 80 out of 100, Good. Completeness 91, Accuracy 84, Freshness 62, Consistency 71",
+    );
+    const rows = el.querySelectorAll<HTMLButtonElement>(".ui-scrg__row");
+    expect(rows).toHaveLength(4);
+    expect(el.querySelector('[role="group"]')!.getAttribute("aria-label")).toBe("Data quality sub-scores");
+    expect(rows[0].textContent!.replace(/\s+/g, " ").trim()).toBe("Completeness 36% of the score 91");
+    expect([...rows].filter((r) => r.tabIndex === 0)).toHaveLength(1);
+    expect(rows[0].tabIndex).toBe(0);
+    expect(mid(el)).toBe("80 Good out of 100");
+    expect(el.querySelector(".ui-scrg__band")!.getAttribute("data-tone")).toBe("success");
+  });
 
   test("segments: as long as their weight, filled to their score, in the palette unless given a colour", async () => {
     const el = await make();
@@ -175,10 +173,10 @@ describe("tc-score-ring", () => {
   });
 
   test("the sweep ends where the still ring is drawn", async () => {
-    const still = await make("standard", true);
+    const still = await make("clean", true);
     const want = [...still.querySelectorAll(".ui-scrg__fill")].map((p) => p.getAttribute("d"));
     cleanup();
-    const el = await make("standard", false);
+    const el = await make("clean", false);
     await expect.poll(() => [...el.querySelectorAll(".ui-scrg__fill")].map((p) => p.getAttribute("d")), { timeout: 8000 }).toEqual(want);
   });
 

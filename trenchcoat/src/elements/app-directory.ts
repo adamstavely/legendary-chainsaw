@@ -12,7 +12,7 @@ import "./button";
  * right, a search field and a filter menu (All apps / Connected / Not connected). Connecting shows a short
  * Connecting… state, or waits for the promise `onToggle` returns (an OAuth round trip) and leaves the app as it was,
  * with an error to retry from, when it rejects. The Lit port of blocks/app-directory.tsx.
- * One look for both looks, as the block had: a gray tray with a slim title bar holding a white card.
+ * A gray tray with a slim title bar holding a white card.
  * Keyboard: Tab through the controls; the filter menu follows the menu pattern (arrows, Home/End, Escape returns to
  * its trigger). When a card or the empty state goes away under focus (a filter, Clear search, View all), focus moves
  * to the next card's button or the control that replaced it – never to <body>.

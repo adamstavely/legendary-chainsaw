@@ -9,7 +9,7 @@
 Each measure against its target and poor–fair–good ranges, one row each – the one furthest behind in the accent, its own scale or one shared, quiet or status-tinted bands, values at the right
 
 - **Element:** `<tc-bullet-chart>`
-- **Size:** 24.3 KB gzip · 71.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 23.9 KB gzip · 68.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -59,13 +59,13 @@ changes. Ported from ztd-charts (MIT).
 5. **Value** `.tc-chart__value` – the actual value at the row's end
 6. **Tooltip** `.tc-chart__tip` – the actual value, the target and how much of it is reached
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row; `bare` drops both, for a chart inside another component. Inks are component tokens on the element:
-`--tc-blt-ink` for the bars and targets, `--tc-plot-accent` for the emphasised bar, `--tc-blt-range-1` … `-3` for the
-quiet bands and `--tc-blt-range-low`, `-mid` and `-high` for the status tints. Names and values are written in the
-text inks beside the bars. `still` (or the system's reduced-motion setting) draws everything at once.
+One white card with the header as its first row; `bare` drops the card and its header, for a chart inside another
+component. Inks are component tokens on the element: `--tc-blt-ink` for the bars and targets, `--tc-plot-accent` for
+the emphasised bar, `--tc-blt-range-1` … `-3` for the quiet bands and `--tc-blt-range-low`, `-mid` and `-high` for the
+status tints. Names and values are written in the text inks beside the bars. `still` (or the system's reduced-motion
+setting) draws everything at once.
 
 ## Usage
 
@@ -198,7 +198,6 @@ export class BulletChartExample {
 | `labels` | – | `Partial<ChartLabels>` | `{}` | The words it shows and says, merged over defaultChartLabels |
 | `sync` | `sync` | `string \| undefined` | `undefined` | A group name: charts with the same one follow each other's pointer – pointing at a day in one shows that day, with its tooltip, in the others (matched by x) |
 | `overallTotal` | `overall-total` | `ChartTotal` | `"auto"` | The overall total above the plot and as the table's last row: "auto" shows it where the values add up (amounts such as counts or spend, not percentages, prices or scores), "on" always, "off" never |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -223,15 +222,15 @@ export class BulletChartExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-blt-ink` | `var(--tc-text-primary)` | both |
-| `--tc-blt-range-1` | `color-mix(in oklab, var(--tc-plot-rest) 45%, transparent)` | both |
-| `--tc-blt-range-2` | `color-mix(in oklab, var(--tc-plot-rest) 75%, transparent)` | both |
-| `--tc-blt-range-3` | `var(--tc-plot-rest)` | both |
-| `--tc-blt-range-low` | `var(--tc-status-danger-bg)` | both |
-| `--tc-blt-range-mid` | `var(--tc-status-warning-bg)` | both |
-| `--tc-blt-range-high` | `var(--tc-status-success-bg)` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-blt-ink` | `var(--tc-text-primary)` |
+| `--tc-blt-range-1` | `color-mix(in oklab, var(--tc-plot-rest) 45%, transparent)` |
+| `--tc-blt-range-2` | `color-mix(in oklab, var(--tc-plot-rest) 75%, transparent)` |
+| `--tc-blt-range-3` | `var(--tc-plot-rest)` |
+| `--tc-blt-range-low` | `var(--tc-status-danger-bg)` |
+| `--tc-blt-range-mid` | `var(--tc-status-warning-bg)` |
+| `--tc-blt-range-high` | `var(--tc-status-success-bg)` |
 
 #### Design tokens it reads (6)
 
@@ -433,7 +432,7 @@ No slots: everything it shows comes from its properties.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -462,7 +461,7 @@ No slots: everything it shows comes from its properties.
 | Array.prototype.at() | 92 | 90 | 15.4 | 15.4 | internal/chart/element | – |
 | Object.hasOwn() | 93 | 92 | 15.4 | 15.4 | internal/chart/accessor | – |
 | inset | 87 | 66 | 14.1 | 14.1 | internal/popover | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, internal/chart/element, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | internal/chart/element, internal/popover | – |
 | IntersectionObserver | 51 (Edge 15) | 55 | 12.1 | 12.2 | internal/chart/element | – |
 

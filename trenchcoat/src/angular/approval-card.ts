@@ -142,7 +142,7 @@ export class ApprovalCard {
   @Input() set label(v: TcApprovalCard["label"]) {
     this.#el.label = v;
   }
-  /** Where the buttons sit: on the gray tray below the card or inside the white card. Default: "tray" in the Standard look, "card" in the Clean look */
+  /** Where the buttons sit: on the gray tray below the card or inside the white card. Default: "card" */
   @Input() set actions(v: TcApprovalCard["actions"]) {
     this.#el.actions = v;
   }
@@ -246,7 +246,6 @@ export class ApprovalCard {
   @Input() set locale(v: TcApprovalCard["locale"]) {
     this.#el.locale = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcApprovalCard["look"]) {
     this.#el.look = v;
   }

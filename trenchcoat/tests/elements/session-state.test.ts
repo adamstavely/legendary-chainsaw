@@ -1,7 +1,7 @@
 /*
  * <tc-session-state> in real browsers: the health pill, the default tiles from goal / loops / artifacts / pressure,
  * the meter's levels, the page's own tiles, chips, actionable tiles with a roving tab stop, the React wrapper and
- * axe in both looks and both themes.
+ * axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -25,7 +25,7 @@ const CHIPS: SessionChip[] = [
 const LOOPS = ["prototype", "naming", "integration"];
 const ARTIFACTS = ["demo", "TSX starter"];
 
-const make = (look: "standard" | "clean" = "standard", actionable = false) =>
+const make = (look: "clean" = "clean", actionable = false) =>
   fixture<TcSessionState>(
     html`<tc-session-state look=${look} description="Where we are." health="healthy" goal="Expand the kit" pressure="0.68" ?actionable=${actionable} .loops=${LOOPS} .artifacts=${ARTIFACTS} .chips=${CHIPS}></tc-session-state>`,
   );
@@ -34,31 +34,29 @@ const text = (n: Element) => n.textContent!.replace(/\s+/g, " ").trim();
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
 
 describe("tc-session-state", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the health pill, the four default tiles and the chips`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("sst");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector(".tc-head__title")!.textContent).toBe("Session state");
-      const pill = el.querySelector<HTMLElement>(".ui-sst__health")!;
-      expect(text(pill)).toBe("Healthy");
-      expect(pill.dataset.tone).toBe("success");
-      expect(pill.querySelector("svg")!.getAttribute("aria-hidden")).toBe("true");
-      expect(tiles(el).map((t) => t.dataset.id)).toEqual(["goal", "loops", "artifacts", "pressure"]);
-      expect(text(tiles(el)[0])).toBe("1 Primary goal Expand the kit");
-      expect(text(tiles(el)[1])).toBe("3 Open loops prototype · naming · integration");
-      expect(text(tiles(el)[2])).toBe("2 Pending artifacts demo + TSX starter");
-      expect(tiles(el)[3].querySelector(".ui-sst__value")!.textContent).toMatch(/^68\s?%$/);
-      expect([...el.querySelectorAll<HTMLElement>(".ui-sst__chip")].map((c) => [c.textContent, c.dataset.tone, c.tagName])).toEqual([
-        ["Intent stable", "violet", "SPAN"],
-        ["No approval blocked", "neutral", "SPAN"],
-        ["2 files in context", "teal", "BUTTON"],
-        ["1 inferred assumption", "warning", "SPAN"],
-      ]);
-      // Not actionable: the tiles aren't buttons
-      expect(el.querySelector("button.ui-sst__tile")).toBeNull();
-    });
-  }
+  test(`the health pill, the four default tiles and the chips`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("sst");
+    expect(el.dataset.look).toBe("clean");
+    expect(el.querySelector(".tc-head__title")!.textContent).toBe("Session state");
+    const pill = el.querySelector<HTMLElement>(".ui-sst__health")!;
+    expect(text(pill)).toBe("Healthy");
+    expect(pill.dataset.tone).toBe("success");
+    expect(pill.querySelector("svg")!.getAttribute("aria-hidden")).toBe("true");
+    expect(tiles(el).map((t) => t.dataset.id)).toEqual(["goal", "loops", "artifacts", "pressure"]);
+    expect(text(tiles(el)[0])).toBe("1 Primary goal Expand the kit");
+    expect(text(tiles(el)[1])).toBe("3 Open loops prototype · naming · integration");
+    expect(text(tiles(el)[2])).toBe("2 Pending artifacts demo + TSX starter");
+    expect(tiles(el)[3].querySelector(".ui-sst__value")!.textContent).toMatch(/^68\s?%$/);
+    expect([...el.querySelectorAll<HTMLElement>(".ui-sst__chip")].map((c) => [c.textContent, c.dataset.tone, c.tagName])).toEqual([
+      ["Intent stable", "violet", "SPAN"],
+      ["No approval blocked", "neutral", "SPAN"],
+      ["2 files in context", "teal", "BUTTON"],
+      ["1 inferred assumption", "warning", "SPAN"],
+    ]);
+    // Not actionable: the tiles aren't buttons
+    expect(el.querySelector("button.ui-sst__tile")).toBeNull();
+  });
 
   test("the meter: its fill, and its level in tone and words at warn-at and danger-at", async () => {
     const el = await make();
@@ -121,7 +119,7 @@ describe("tc-session-state", () => {
   });
 
   test("actionable: tiles are buttons with one tab stop; arrows, Home and End move; Enter and clicks fire tc-action", async () => {
-    const el = await make("standard", true);
+    const el = await make("clean", true);
     const seen: SessionAction[] = [];
     el.addEventListener("tc-action", (e) => seen.push((e as CustomEvent<SessionAction>).detail));
     const buttons = () => [...el.querySelectorAll<HTMLButtonElement>("button.ui-sst__tile")];

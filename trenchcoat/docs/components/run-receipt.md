@@ -9,7 +9,7 @@
 What one agent run cost, set out like a receipt – run id with Copy, when, duration and status in words, line-item tables for models (calls, input, output and cached tokens), tools, web lookups and retries, the subtotal, cache savings and total, the costliest step with its share, and Open trace and Download CSV
 
 - **Element:** `<tc-run-receipt>`
-- **Size:** 9.1 KB gzip · 28.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.7 KB gzip · 26.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -57,14 +57,14 @@ total. Open trace and Download CSV close the receipt; the CSV is built in the br
 5. **Actions** `.ui-rrc__actions` – Open trace `.ui-rrc__trace` and Download CSV `.ui-rrc__download`
 6. **Empty** `.ui-rrc__empty` – "Nothing was charged for this run" when there are no lines
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first
-row. Dashed rules divide the facts, the lines and the totals, like a printed receipt. The status has a mark and a word
-as well as its colour: a check for Succeeded, a cross for Failed, a slash for Cancelled and a dot for Still running.
-Cache savings are green and written as a negative amount. The header's right side repeats the total. A page can set
-`--tc-rrc-rule`, the dashed rule, and `--tc-rrc-icon`, the size of the small icons. When the card is narrower than
-420 px the cached-tokens column is left out and the two actions share the row.
+One white card with the header as its first row. Dashed rules divide the facts, the lines and the totals, like a
+printed receipt. The status has a mark and a word as well as its colour: a check for Succeeded, a cross for Failed, a
+slash for Cancelled and a dot for Still running. Cache savings are green and written as a negative amount. The
+header's right side repeats the total. A page can set `--tc-rrc-rule`, the dashed rule, and `--tc-rrc-icon`, the size
+of the small icons. When the card is narrower than 420 px the cached-tokens column is left out and the two actions
+share the row.
 
 ## Usage
 
@@ -188,7 +188,6 @@ export class RunReceiptExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | Locale for dates, numbers and amounts |
 | `hideTrace` | `hide-trace` | `boolean` | `false` | Hides Open trace |
 | `labels` | – | `Partial<RunReceiptLabels>` | `{}` | Renames the words it uses |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -203,14 +202,14 @@ export class RunReceiptExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-rrc-rule` | `var(--tc-hairline) dashed var(--tc-border-default)` | both |
-| `--tc-rrc-icon` | `14px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-rrc-rule` | `var(--tc-hairline) dashed var(--tc-border-default)` |
+| `--tc-rrc-icon` | `14px` |
 
-#### Design tokens it reads (40)
+#### Design tokens it reads (36)
 
-`--tc-border-default`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-fill-default`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-radius-md`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-status-danger-fg`, `--tc-status-info-fg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-border-default`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-divider`, `--tc-fill-default`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-semibold`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-normal`, `--tc-radius-md`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-status-danger-fg`, `--tc-status-info-fg`, `--tc-status-success-fg`, `--tc-status-warning-bg`, `--tc-status-warning-fg`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-text-strong`
 
 #### Functions
 
@@ -310,7 +309,7 @@ read. Copy's name is "Copy run ID", and a `role="status"` says "Run ID copied." 
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -334,7 +333,7 @@ read. Copy's name is "Copy run ID", and a `role="status"` says "Run ID copied." 
 | color-mix() | 111 | 113 | 16.2 | 16.2 | tokens.css | Tints and washes mixed from the tokens. |
 | Container size queries | 105 | 110 | 16 | 16 | itself | Components adapt to the width they're given, not the window's. |
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit | Focus rings for keyboard users. |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | Async Clipboard (writeText) | 66 (Edge 79) | 63 | 13.1 | 13.4 | internal/util | Copy buttons. |
 
 ### Progressive

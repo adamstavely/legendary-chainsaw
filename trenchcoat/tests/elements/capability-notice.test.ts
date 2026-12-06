@@ -1,5 +1,5 @@
 /*
- * <tc-capability-notice> in real browsers: the host and both looks, the two levels and their wording, the task area,
+ * <tc-capability-notice> in real browsers: the host, the two levels and their wording, the task area,
  * the cap and who was notified, the folded distance detail (disclosure, cancelable tc-open-change, the meter and its
  * scale), text as properties, the React wrapper (controlled and not) and axe.
  */
@@ -16,10 +16,10 @@ import { cleanup, fixture, settle } from "./helpers";
 
 afterEach(cleanup);
 
-const looks = ["standard", "clean"] as const;
+const looks = ["clean"] as const;
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const plain = (s: string | null | undefined) => (s ?? "").replace(/ /g, " ").replace(/\s+/g, " ").trim();
-const notice = (look = "standard", level = "partial") =>
+const notice = (look = "clean", level = "partial") =>
   fixture<TcCapabilityNotice>(html`<tc-capability-notice look=${look} level=${level} area="Tax rules outside the UK" cap="Medium" notified="Supervisor" distance="0.72" usual="0.45"></tc-capability-notice>`);
 
 describe("tc-capability-notice", () => {
@@ -40,7 +40,7 @@ describe("tc-capability-notice", () => {
   }
 
   test("unproven: red, its own wording", async () => {
-    const el = await notice("standard", "unproven");
+    const el = await notice("clean", "unproven");
     expect(el.getAttribute("level")).toBe("unproven");
     expect(el.querySelector(".ui-cpn__level")!.textContent).toBe("Not proven");
     expect(el.querySelector(".ui-cpn__title")!.textContent).toBe("Treat this answer as a starting point");

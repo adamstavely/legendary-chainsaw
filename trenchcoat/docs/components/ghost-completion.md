@@ -9,7 +9,7 @@
 Dimmed AI suggestions after the caret as you write – Tab takes them, Ctrl/⌘ + → takes a word, Escape dismisses, and typing the same letters uses them up; asked from the page after typing pauses, aborted when it resumes
 
 - **Element:** `<tc-ghost-completion>`
-- **Size:** 7.5 KB gzip · 21.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.0 KB gzip · 19.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -57,12 +57,11 @@ first one.
 5. **Suggestion** `.ui-ghc__ghost` – the dimmed text after what's typed
 6. **Hint** `.ui-ghc__hint` – "Tab to accept", shown until the first suggestion is taken or dismissed
 
-## Looks
+## Appearance
 
-Standard sets the header on a gray tray and the field in a white card below it. Clean is one white card with the
-header as its first row. In both the field uses the library's field tokens, and the suggestion is drawn in
-`--tc-ghc-ghost` (default `--tc-text-muted`, a colour that passes contrast, never opacity). Under reduced motion the
-suggestion appears without a fade; in forced colours it's drawn in `GrayText`.
+One white card with the header as its first row. The field uses the library's field tokens, and the suggestion is
+drawn in `--tc-ghc-ghost` (default `--tc-text-muted`, a colour that passes contrast, never opacity). Under reduced
+motion the suggestion appears without a fade; in forced colours it's drawn in `GrayText`.
 
 ## Usage
 
@@ -182,7 +181,6 @@ export class GhostCompletionExample {
 | `debounce` | `debounce` | `number` | `300` | How long typing must pause before `suggest` is asked, in ms |
 | `disabled` | `disabled` | `boolean` | `false` | No editing and no suggestions |
 | `labels` | – | `Partial<GhostCompletionLabels>` | `{}` | Words the page can rename, merged over defaultGhostCompletionLabels |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -205,13 +203,13 @@ export class GhostCompletionExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-ghc-ghost` | `var(--tc-text-muted)` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-ghc-ghost` | `var(--tc-text-muted)` |
 
-#### Design tokens it reads (40)
+#### Design tokens it reads (36)
 
-`--tc-accent`, `--tc-border-default`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-px`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-fill-default`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-ghc-rows`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-radius-badge`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent`, `--tc-border-default`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-px`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-fill-default`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-ghc-rows`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-radius-badge`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-4`, `--tc-surface-raised`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`
 
 #### Functions
 
@@ -464,7 +462,7 @@ when one is showing, so keyboard users can still leave the field with Tab otherw
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -488,7 +486,7 @@ when one is showing, so keyboard users can still leave the field with Tab otherw
 | color-mix() | 111 | 113 | 16.2 | 16.2 | tokens.css | Tints and washes mixed from the tokens. |
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit | Focus rings for keyboard users. |
 | :has() | 105 | 121 | 15.4 | 15.4 | itself | Layout and state that depend on what's inside a part (an icon present, a focused field). |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 
 ### Progressive
 

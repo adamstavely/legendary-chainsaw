@@ -44,14 +44,6 @@
      "default": "false",
      "description": "Drops the tray and shadow, for a card that sits in something else's surface",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -74,17 +66,11 @@
    "cssProperties": [
     {
      "name": "--tc-pnc-pad",
-     "value": "var(--tc-space-3)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-space-3)"
     },
     {
      "name": "--tc-pnc-glyph",
-     "value": "var(--tc-space-3-5)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-space-3-5)"
     }
    ],
    "tokens": [
@@ -105,13 +91,9 @@
     "--tc-space-2",
     "--tc-space-3",
     "--tc-space-3-5",
-    "--tc-surface-on-tray",
     "--tc-surface-raised",
-    "--tc-surface-tray",
     "--tc-text-muted",
-    "--tc-text-primary",
-    "--tc-tray-inset",
-    "--tc-tray-radius"
+    "--tc-text-primary"
    ]
   }
  ],
@@ -284,22 +266,6 @@
     ]
    },
    {
-    "id": "inset",
-    "name": "inset",
-    "bcd": "css.properties.inset",
-    "versions": {
-     "chrome": "87",
-     "edge": "87",
-     "firefox": "66",
-     "safari": "14.1",
-     "safari_ios": "14.1"
-    },
-    "progressive": false,
-    "via": [
-     "itself"
-    ]
-   },
-   {
     "id": "is-where",
     "name": ":is() and :where()",
     "bcd": "css.selectors.where",
@@ -313,7 +279,6 @@
     "progressive": false,
     "why": "Every rule is keyed on :where() so the page can override it.",
     "via": [
-     "itself",
      "internal/base",
      "tokens.css"
     ]
@@ -379,7 +344,7 @@
   "windowed": false
  },
  "size": {
-  "min": 17072,
-  "gzip": 5995
+  "min": 14876,
+  "gzip": 5472
  }
 }

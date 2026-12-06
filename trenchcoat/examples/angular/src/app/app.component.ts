@@ -1,13 +1,13 @@
 import { Component, signal } from "@angular/core";
 import { FormControl, FormsModule, ReactiveFormsModule } from "@angular/forms";
-import { Button, Combobox, DataTable, LookProvider, Switch } from "@adamstavely/trenchcoat/angular";
+import { Button, Combobox, DataTable, Switch } from "@adamstavely/trenchcoat/angular";
 import { ComboboxValueAccessor, SwitchValueAccessor } from "@adamstavely/trenchcoat/angular/forms";
 import type { ComboboxOption, DataColumn, DataRow } from "@adamstavely/trenchcoat";
 
 @Component({
   selector: "app-root",
   // The wrappers: no CUSTOM_ELEMENTS_SCHEMA, and every binding below is type-checked
-  imports: [Button, Combobox, DataTable, LookProvider, Switch, ComboboxValueAccessor, SwitchValueAccessor, FormsModule, ReactiveFormsModule],
+  imports: [Button, Combobox, DataTable, Switch, ComboboxValueAccessor, SwitchValueAccessor, FormsModule, ReactiveFormsModule],
   template: `
     <main>
       <tc-button id="save" label="Save" (click)="clicks.set(clicks() + 1)"></tc-button>
@@ -31,9 +31,6 @@ import type { ComboboxOption, DataColumn, DataRow } from "@adamstavely/trenchcoa
       <tc-switch id="locked" label="Locked" [formControl]="locked" (tc-value-change)="$event.preventDefault()"></tc-switch>
       <output id="locked-value">{{ locked.value }}</output>
       <tc-switch id="frozen" label="Frozen" [formControl]="frozen"></tc-switch>
-      <tc-look-provider look="clean">
-        <tc-button id="clean" variant="ghost" label="Clean"></tc-button>
-      </tc-look-provider>
     </main>
   `,
 })

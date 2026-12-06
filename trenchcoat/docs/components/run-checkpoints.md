@@ -9,7 +9,7 @@
 A run's restore points on a timeline – what each one captured, what going back discards, and “go back to step 4 and try again”, with earlier attempts kept as branches
 
 - **Element:** `<tc-run-checkpoints>`
-- **Size:** 15.0 KB gzip · 55.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.2 KB gzip · 50.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -63,13 +63,12 @@ earlier try did stays inspectable, and you can go back to one of its checkpoints
 6. **Foot** `.ui-rcp__foot` – where the run starts again and “Go back to step N”
 7. **Attempts** `.ui-rcp__attempts` – with `branches`: a lane per attempt, its name and “Current attempt” or “Earlier
 
-## Looks
+## Appearance
 
-Standard sets the timeline, steps and details in a white card on a gray tray, with the foot and the Go back button
-on the tray below. Clean is one white card: the foot is its last row under a hairline, and the details' captions
-are small capitals. Both mark the picked step with an accent bar and hatch what going back discards. Earlier attempts are drawn in a
-quieter colour with a dashed fork – colour, not transparency, so their names stay readable. The attempts drawing keeps
-its size in a narrow card and scrolls sideways.
+One white card: the foot is its last row under a hairline, and the details' captions are small capitals. It marks the
+picked step with an accent bar and hatches what going back discards. Earlier attempts are drawn in a quieter colour
+with a dashed fork – colour, not transparency, so their names stay readable. The attempts drawing keeps its size in a
+narrow card and scrolls sideways.
 
 ## Usage
 
@@ -202,7 +201,6 @@ export class RunCheckpointsExample {
 | `currency` | `currency` | `string` | `"USD"` | Currency of `cost`, an ISO 4217 code |
 | `locale` | `locale` | `string` | `"en-US"` | Locale for money |
 | `restorer` | – | `((checkpointId: string, instruction: string) => void \| Promise<unknown>) \| undefined` | `undefined` | Called on restore (as well as tc-restore). May return a promise: the button waits, and says so if it rejects |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -217,19 +215,19 @@ export class RunCheckpointsExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-run-checkpoints-accent` | `var(--tc-accent-solid)` | standard, clean |
-| `--tc-run-checkpoints-on-accent` | `var(--tc-text-on-accent)` | standard, clean |
-| `--tc-run-checkpoints-drop` | `light-dark(rgba(196, 50, 50, 0.26), rgba(255, 110, 110, 0.3))` | standard, clean |
-| `--tc-run-checkpoints-inset` | `var(--tc-space-2-5)` | standard, clean |
-| `--tc-run-checkpoints-marker` | `20px` | standard, clean |
-| `--tc-run-checkpoints-lane` | `36px` | standard, clean |
-| `--tc-run-checkpoints-earlier` | `var(--tc-border-strong)` | standard, clean |
+| Custom property | Value |
+| --- | --- |
+| `--tc-run-checkpoints-accent` | `var(--tc-accent-solid)` |
+| `--tc-run-checkpoints-on-accent` | `var(--tc-text-on-accent)` |
+| `--tc-run-checkpoints-drop` | `light-dark(rgba(196, 50, 50, 0.26), rgba(255, 110, 110, 0.3))` |
+| `--tc-run-checkpoints-inset` | `var(--tc-space-2-5)` |
+| `--tc-run-checkpoints-marker` | `20px` |
+| `--tc-run-checkpoints-lane` | `36px` |
+| `--tc-run-checkpoints-earlier` | `var(--tc-border-strong)` |
 
-#### Design tokens it reads (106)
+#### Design tokens it reads (101)
 
-`--tc-accent-solid`, `--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-primary-bg`, `--tc-action-primary-bg-active`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-border-default`, `--tc-border-selected`, `--tc-border-strong`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-lg`, `--tc-control-h-md`, `--tc-control-px-md`, `--tc-control-radius-md`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-reveal`, `--tc-duration-shimmer`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-ease-in-out`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-font-size`, `--tc-field-h`, `--tc-field-px`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-fill-default`, `--tc-fill-hover`, `--tc-fill-selected`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-relaxed`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-meter-fill`, `--tc-meter-track`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-badge`, `--tc-radius-full`, `--tc-radius-lg`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-run-checkpoints-cut`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-5`, `--tc-space-6`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-surface-raised`, `--tc-surface-sunken`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-on-accent`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent-solid`, `--tc-accent-subtle`, `--tc-accent-text`, `--tc-action-primary-bg`, `--tc-action-primary-bg-active`, `--tc-action-primary-bg-hover`, `--tc-action-primary-fg`, `--tc-action-primary-shadow`, `--tc-border-default`, `--tc-border-selected`, `--tc-border-strong`, `--tc-caption-color`, `--tc-caption-font-size`, `--tc-caption-font-weight`, `--tc-caption-line-height`, `--tc-caption-tracking`, `--tc-caption-transform`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-font-size`, `--tc-control-font-weight`, `--tc-control-h-lg`, `--tc-control-h-md`, `--tc-control-px-md`, `--tc-control-radius-md`, `--tc-divider`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-duration-moderate`, `--tc-duration-reveal`, `--tc-duration-shimmer`, `--tc-duration-slow`, `--tc-duration-slower`, `--tc-ease-in-out`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-field-bg`, `--tc-field-font-size`, `--tc-field-h`, `--tc-field-px`, `--tc-field-radius`, `--tc-field-shadow`, `--tc-field-shadow-focus`, `--tc-field-shadow-hover`, `--tc-fill-default`, `--tc-fill-hover`, `--tc-fill-selected`, `--tc-fill-subtle`, `--tc-focus-outline`, `--tc-focus-ring`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-mono`, `--tc-font-sans`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-relaxed`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-meter-fill`, `--tc-meter-track`, `--tc-pill-font-size`, `--tc-pill-font-weight`, `--tc-pill-h`, `--tc-pill-px`, `--tc-pill-radius`, `--tc-radius-badge`, `--tc-radius-full`, `--tc-radius-md`, `--tc-radius-sm`, `--tc-run-checkpoints-cut`, `--tc-shadow-raised`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-2-5`, `--tc-space-3`, `--tc-space-3-5`, `--tc-space-4`, `--tc-space-5`, `--tc-space-6`, `--tc-status-danger-bg`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-success-bg`, `--tc-status-success-fg`, `--tc-surface-raised`, `--tc-text-disabled`, `--tc-text-muted`, `--tc-text-on-accent`, `--tc-text-placeholder`, `--tc-text-primary`, `--tc-text-secondary`
 
 #### Functions
 
@@ -442,7 +440,7 @@ earlier attempt, First attempt: 6 steps.”
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

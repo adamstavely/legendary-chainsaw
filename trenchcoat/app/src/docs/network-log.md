@@ -34,13 +34,13 @@ network: the page passes `requests`.
 6. **Details** `.ui-netl__detail` – the Headers and Response tabs `.ui-netl__tabs`, Close `.ui-netl__close`, header lists `.ui-netl__pairs`, and a text body `.ui-netl__text` or a JSON Viewer `.ui-netl__json`
 7. **Empty** `.ui-netl__empty` – "No requests", or "No requests match" when the chips hide everything
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row.
-Statuses are green for 2xx, gray for 3xx and red for 4xx, 5xx and failed requests, whose name and bar turn red too; the
-code or the word "failed" is always written. A page can set `--tc-netl-cols` and `--tc-netl-cols-narrow`, the column
-widths, and `--tc-netl-bar-h`, the waterfall's height. When the card is narrower than 480 px, the type, size and
-waterfall columns are left out, and in the details each header's name sits above its value.
+One white card with the header as its first row. Statuses are green for 2xx, gray for 3xx and red for 4xx, 5xx and
+failed requests, whose name and bar turn red too; the code or the word "failed" is always written. A page can set
+`--tc-netl-cols` and `--tc-netl-cols-narrow`, the column widths, and `--tc-netl-bar-h`, the waterfall's height. When
+the card is narrower than 480 px, the type, size and waterfall columns are left out, and in the details each header's
+name sits above its value.
 
 ## Keyboard
 

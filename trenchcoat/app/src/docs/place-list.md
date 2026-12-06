@@ -33,10 +33,9 @@ words such as “Visits 2024 –”. Picking a place fires a cancelable change, 
 5. **Coordinates** `.ui-plc__coords` – latitude and longitude in mono
 6. **Period** `.ui-plc__span` – when the place applies
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it and medium-weight names. Clean is one
-white card with the header as its first row. The icons, pills and selection are the same in both.
+One white card with the header as its first row.
 
 ## Keyboard
 

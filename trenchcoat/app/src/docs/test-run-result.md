@@ -34,10 +34,9 @@ asks the page to run them again; while `running`, the counts tick up live.
 6. **File** `.ui-trr__file` – the file and line, a link
 7. **Fold** `.ui-trr__fold` – "212 passed", opening to `.ui-trr__names`
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row.
-Narrower than 480 px, the diff stacks expected above received and Re-run moves under the bar.
+One white card, with the header as its first row. Narrower than 480 px, the diff stacks expected above received and Re-run moves under the bar.
 
 ## Keyboard
 

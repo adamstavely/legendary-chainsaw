@@ -43,7 +43,6 @@ export class PrioritisationMatrix {
   @Input() set readonly(v: TcPrioritisationMatrix["readonly"] | "" | "true" | "false") {
     this.#el.readonly = typeof v === "string" ? v !== "false" : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcPrioritisationMatrix["look"]) {
     this.#el.look = v;
   }

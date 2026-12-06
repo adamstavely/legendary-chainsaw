@@ -206,14 +206,6 @@
      "readonly": false
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -242,11 +234,7 @@
    "cssProperties": [
     {
      "name": "--tc-reliance-gauge-card",
-     "value": "var(--tc-surface-raised)",
-     "looks": [
-      "standard",
-      "clean"
-     ]
+     "value": "var(--tc-surface-raised)"
     }
    ],
    "tokens": [
@@ -289,7 +277,6 @@
     "--tc-focus-ring-offset",
     "--tc-font-sans",
     "--tc-font-size-2xl",
-    "--tc-font-size-3xl",
     "--tc-font-size-md",
     "--tc-font-size-sm",
     "--tc-font-size-xl",
@@ -314,7 +301,6 @@
     "--tc-pill-px",
     "--tc-pill-px-lg",
     "--tc-pill-radius",
-    "--tc-radius-lg",
     "--tc-radius-md",
     "--tc-radius-xs",
     "--tc-space-0-5",
@@ -338,18 +324,13 @@
     "--tc-status-warning-border",
     "--tc-status-warning-fg",
     "--tc-status-warning-solid",
-    "--tc-surface-on-tray",
     "--tc-surface-raised",
-    "--tc-surface-tray",
     "--tc-surface-well",
     "--tc-text-muted",
     "--tc-text-primary",
     "--tc-text-secondary",
     "--tc-text-strong",
-    "--tc-tracking-snug",
-    "--tc-tracking-tight",
-    "--tc-tray-inset",
-    "--tc-tray-radius"
+    "--tc-tracking-snug"
    ]
   }
  ],
@@ -730,7 +711,7 @@
   "windowed": false
  },
  "size": {
-  "min": 56789,
-  "gzip": 14805
+  "min": 52069,
+  "gzip": 14100
  }
 }

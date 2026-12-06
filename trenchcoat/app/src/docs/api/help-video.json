@@ -204,14 +204,6 @@
      "default": null,
      "description": "Whether the Updated dot shows: a recent update this person hasn't opened yet",
      "readonly": true
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [
@@ -240,38 +232,23 @@
    "cssProperties": [
     {
      "name": "--tc-hvd-size",
-     "value": "1.25em",
-     "looks": [
-      "both"
-     ]
+     "value": "1.25em"
     },
     {
      "name": "--tc-hvd-ink",
-     "value": "var(--tc-text-secondary)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-text-secondary)"
     },
     {
      "name": "--tc-hvd-ink-hover",
-     "value": "var(--tc-text-primary)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-text-primary)"
     },
     {
      "name": "--tc-hvd-player",
-     "value": "calc(var(--tc-space-16) * 12)",
-     "looks": [
-      "both"
-     ]
+     "value": "calc(var(--tc-space-16) * 12)"
     },
     {
      "name": "--tc-hvd-dot",
-     "value": "var(--tc-accent)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-accent)"
     }
    ],
    "tokens": [
@@ -764,7 +741,7 @@
   "windowed": false
  },
  "size": {
-  "min": 38316,
-  "gzip": 11381
+  "min": 36934,
+  "gzip": 11031
  }
 }

@@ -39,11 +39,10 @@ export class FilterMenu {
   @Input() set heading(v: TcFilterMenu["heading"]) {
     this.#el.heading = v;
   }
-  /** Show the keyboard hints at the bottom (Clean: as the last row of the card); hints="false" hides them */
+  /** Show the keyboard hints at the bottom (as the last row of the card); hints="false" hides them */
   @Input() set hints(v: TcFilterMenu["hints"] | "" | "true" | "false") {
     this.#el.hints = typeof v === "string" ? v !== "false" : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcFilterMenu["look"]) {
     this.#el.look = v;
   }

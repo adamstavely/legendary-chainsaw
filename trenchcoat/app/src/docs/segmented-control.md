@@ -37,12 +37,10 @@ written to `values`, with `min` keeping that many on.
 5. **Toggle** `[multiple] .ui-seg__opt[aria-pressed="true"]` – with `multiple`, an option that's on, filled on its own
    (there's no sliding indicator)
 
-## Looks
+## Appearance
 
-Standard is a gray tray with a white raised pill that glides and stretches to the picked option, and the picked
-label turns bold without shifting the layout. Clean defaults to separate quiet chips with the picked one filled, and
-glides faster. Both offer the underline variant for tabs; `variant="buttons"` only exists in Clean – Standard shows
-it as the tray.
+By default it is separate quiet chips with the picked one filled, which glides to the picked option. It also offers
+the underline variant for tabs, and `variant="buttons"`.
 
 ## Keyboard
 

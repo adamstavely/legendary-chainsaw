@@ -9,7 +9,7 @@
 Every way an agent starts, one row each – schedule, webhook, event, email or manual in words, when it last fired and how often this week, errors in words, a switch to turn it off, Edit, and Add trigger by kind
 
 - **Element:** `<tc-trigger-list>`
-- **Size:** 8.5 KB gzip · 25.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.0 KB gzip · 23.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -53,9 +53,9 @@ Every way an agent starts, one row each: a schedule, a webhook, an event in anot
 7. **Edit** `.ui-trl__edit`
 8. **Add trigger** `.ui-trl__add` – opens `.ui-trl__menu` of `.ui-trl__item` kinds
 
-## Looks
+## Appearance
 
-Standard puts the header on the gray tray above a white card; Clean is one white card with the header as its first row. A trigger that's off has its summary in secondary text. In a narrow container the kind sits above the summary. `--tc-trl-switch-w`, `--tc-trl-switch-h`, `--tc-trl-knob` and `--tc-trl-kind-w` size the switch and the kind column.
+One white card, with the header as its first row. A trigger that's off has its summary in secondary text. In a narrow container the kind sits above the summary. `--tc-trl-switch-w`, `--tc-trl-switch-h`, `--tc-trl-knob` and `--tc-trl-kind-w` size the switch and the kind column.
 
 ## Usage
 
@@ -171,7 +171,6 @@ export class TriggerListExample {
 | `now` | `now` | `number \| undefined` | `undefined` | "Now" for "3 hours ago", epoch ms; without it, last-fired times are dates. The element doesn't read the clock |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale for dates and relative times |
 | `labels` | – | `Partial<Omit<TriggerListLabels, "kinds">> & { kinds?: Partial<Record<TriggerKind, string>> }` | `{}` | Rename any of the words |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -186,16 +185,16 @@ export class TriggerListExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-trl-switch-w` | `32px` | both |
-| `--tc-trl-switch-h` | `18px` | both |
-| `--tc-trl-knob` | `14px` | both |
-| `--tc-trl-kind-w` | `96px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-trl-switch-w` | `32px` |
+| `--tc-trl-switch-h` | `18px` |
+| `--tc-trl-knob` | `14px` |
+| `--tc-trl-kind-w` | `96px` |
 
-#### Design tokens it reads (41)
+#### Design tokens it reads (37)
 
-`--tc-accent`, `--tc-border-strong`, `--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-duration-fast`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-hover`, `--tc-focus-outline`, `--tc-focus-ring`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-radius-full`, `--tc-radius-md`, `--tc-shadow-control`, `--tc-shadow-overlay`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-status-danger-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`, `--tc-z-popover`
+`--tc-accent`, `--tc-border-strong`, `--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-control-radius-sm`, `--tc-duration-fast`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-fill-hover`, `--tc-focus-outline`, `--tc-focus-ring`, `--tc-focus-ring-offset`, `--tc-focus-ring-width`, `--tc-font-sans`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-hairline`, `--tc-line-height-normal`, `--tc-radius-full`, `--tc-radius-md`, `--tc-shadow-control`, `--tc-shadow-overlay`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-status-danger-fg`, `--tc-surface-raised`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-z-popover`
 
 #### Functions
 
@@ -398,7 +397,7 @@ The triggers are a list named by the heading. Each switch is a native checkbox w
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

@@ -32,12 +32,10 @@ act on right away and then forget about.
 4. **Primary action** `.ui-tp__btn--primary` – the dark button, for the one tip that matters most
 5. **Footer** `.ui-tp__foot` – the Close button, when the panel can be closed
 
-## Looks
+## Appearance
 
-Standard is a gray tray with the header and footer on it and the tips in a white card; tips are bordered tiles that
-turn gray when done. Clean drops the tray: one white card with a hairline shadow and a divider under the header,
-quieter tip tiles and a green check on done tips. Both lay the tips out in three columns, two below 560px and one
-below 380px, and scroll the tips inside the card.
+One white card with a hairline shadow and a divider under the header, quiet tip tiles and a green check on done tips.
+The tips are laid out in three columns, two below 560px and one below 380px, and scroll inside the card.
 
 ## Keyboard
 

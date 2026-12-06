@@ -35,12 +35,10 @@ an hour reports it to the page.
 5. **Middle** `.ui-aclk__centre` – the weekday and date, “Tue 27”, or the hour under the pointer or focus and its value
 6. **Legend** `.ui-aclk__legend` – the shades from less to more, no data, and which ring is which
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it and medium-weight weekdays. Clean is
-one white card with the header as its first row and quieter labels. The rings, shades and legend are the same in both.
-The shades mix `--tc-aclk-ink` (by default `--tc-chart-1`) into `--tc-aclk-track`; set either on the element to
-change them.
+One white card with the header as its first row. The labels are quiet. The shades mix `--tc-aclk-ink` (by default
+`--tc-chart-1`) into `--tc-aclk-track`; set either on the element to change them.
 
 ## Keyboard
 

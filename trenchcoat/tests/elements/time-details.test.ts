@@ -89,7 +89,7 @@ describe("findTimes", () => {
 const TEXT = "Rebuild at 06:00 UTC, done by 07:30.\nRead-only 05:30–09:00 UTC; fallback 2026-11-09 22:00 UTC; late call 02:00 UTC.";
 const make = (o: { look?: string; zone?: string; text?: string } = {}) =>
   fixture<TcTimeDetails>(
-    html`<tc-time-details style="width: 520px; margin-top: 120px" look=${o.look ?? "standard"} hover-delay="40" locale="en-US" time-zone=${o.zone ?? "America/New_York"} date=${DATE} .text=${o.text ?? TEXT}></tc-time-details>`,
+    html`<tc-time-details style="width: 520px; margin-top: 120px" look=${o.look ?? "clean"} hover-delay="40" locale="en-US" time-zone=${o.zone ?? "America/New_York"} date=${DATE} .text=${o.text ?? TEXT}></tc-time-details>`,
   );
 const marksOf = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-tmd__mark")];
 const tip = (el: Element) => el.querySelector<HTMLElement>(".ui-tmd__pop");
@@ -100,19 +100,17 @@ const shown = async (el: TcTimeDetails) => {
 };
 
 describe("tc-time-details", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: each time with a zone becomes a focusable <time>; the text is unchanged`, async () => {
-      const el = await make({ look });
-      expect(el.dataset.ui).toBe("tmd");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector(".ui-tmd__text")!.textContent).toBe(TEXT);
-      const ms = marksOf(el);
-      expect(ms.map((m) => m.textContent)).toEqual(["06:00 UTC", "05:30", "09:00 UTC", "2026-11-09 22:00 UTC", "02:00 UTC"]);
-      expect(ms.every((m) => m.tagName === "TIME" && m.tabIndex === 0)).toBe(true);
-      expect(ms[0].getAttribute("datetime")).toBe("2026-11-08T06:00:00.000Z");
-      expect(tip(el)).toBeNull();
-    });
-  }
+  test(`each time with a zone becomes a focusable <time>; the text is unchanged`, async () => {
+    const el = await make({ look: "clean" });
+    expect(el.dataset.ui).toBe("tmd");
+    expect(el.dataset.look).toBe("clean");
+    expect(el.querySelector(".ui-tmd__text")!.textContent).toBe(TEXT);
+    const ms = marksOf(el);
+    expect(ms.map((m) => m.textContent)).toEqual(["06:00 UTC", "05:30", "09:00 UTC", "2026-11-09 22:00 UTC", "02:00 UTC"]);
+    expect(ms.every((m) => m.tagName === "TIME" && m.tabIndex === 0)).toBe(true);
+    expect(ms[0].getAttribute("datetime")).toBe("2026-11-08T06:00:00.000Z");
+    expect(tip(el)).toBeNull();
+  });
 
   test("each mark is described by its local time, with the date when written or when the day changes", async () => {
     const el = await make();

@@ -1,7 +1,7 @@
 /*
  * <tc-sparkline> in real browsers: the summary it's read as, sizing from the text, gaps, the four types, markers, the
  * reference line, the tone from `good`, show-value writing the last value within the line, interactive stepping with a tooltip and tc-point-focus, the React wrapper and
- * axe in both looks and both themes.
+ * axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";

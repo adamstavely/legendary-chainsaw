@@ -1,7 +1,7 @@
 /*
  * <tc-extraction-review> in real browsers: fields with their boxes on the page, confidence, accept / correct / reject
  * as a cancelable change, the grid keyboard field by field, the page view following the active field, Confirm, the
- * React wrapper and axe in both looks and both themes.
+ * React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -55,13 +55,9 @@ const activeBox = (el: Element) => el.querySelector<HTMLElement>(".ui-xrev__box[
 const finishAnimations = () => document.getAnimations().forEach((a) => a.effect?.getComputedTiming().iterations !== Infinity && a.finish());
 
 describe("tc-extraction-review", () => {
-  test("the host is the root, in both looks; Clean puts the progress inside the card", async () => {
-    const el = await fixture<TcExtractionReview>(html`<tc-extraction-review look="standard" heading="Invoice INV-2041" source="inv-2041.pdf" .pages=${PAGES} .fields=${FIELDS}></tc-extraction-review>`);
+  test("the host is the root; the progress sits inside the card", async () => {
+    const el = await fixture<TcExtractionReview>(html`<tc-extraction-review look="clean" heading="Invoice INV-2041" source="inv-2041.pdf" .pages=${PAGES} .fields=${FIELDS}></tc-extraction-review>`);
     expect(el.dataset.ui).toBe("xrev");
-    expect(el.dataset.look).toBe("standard");
-    expect(el.querySelector(":scope > .ui-xrev__foot")).not.toBeNull();
-    el.look = "clean";
-    await settle();
     expect(el.dataset.look).toBe("clean");
     expect(el.querySelector(":scope > .ui-xrev__card > .ui-xrev__foot")).not.toBeNull();
     const provided = await fixture(html`<tc-look-provider look="clean"><tc-extraction-review .fields=${FIELDS}></tc-extraction-review></tc-look-provider>`);
@@ -345,28 +341,26 @@ describe("tc-extraction-review", () => {
     await act(async () => root.unmount());
   });
 
-  for (const look of ["standard", "clean"] as const) {
-    for (const theme of ["light", "dark"] as const) {
-      test(`axe: no violations – ${look}, ${theme}`, async () => {
-        const reviewed: ExtractionField[] = [
-          { ...FIELDS[0], status: "accepted" },
-          { ...FIELDS[1], status: "rejected" },
-          { ...FIELDS[2], status: "corrected", value: "1,240.00", original: "1,204.00" },
-          ...FIELDS.slice(3),
-        ];
-        const wrap = await fixture(
-          html`<div data-tc-theme=${theme} style="padding: 16px; background: ${theme === "dark" ? "#0e0e10" : "#fff"}">
-            <tc-extraction-review look=${look} heading="Invoice" source="inv.pdf" .pages=${PAGES} .fields=${reviewed}></tc-extraction-review>
-            <div style="width: 360px"><tc-extraction-review look=${look} .pages=${PAGES} .fields=${FIELDS}></tc-extraction-review></div>
-          </div>`,
-        );
-        const first = wrap.querySelector("tc-extraction-review")!;
-        cell(first, 3).focus();
-        await key(cell(first, 3), "F2");
-        finishAnimations();
-        const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
-        expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
-      });
-    }
+  for (const theme of ["light", "dark"] as const) {
+    test(`axe: no violations – clean, ${theme}`, async () => {
+      const reviewed: ExtractionField[] = [
+        { ...FIELDS[0], status: "accepted" },
+        { ...FIELDS[1], status: "rejected" },
+        { ...FIELDS[2], status: "corrected", value: "1,240.00", original: "1,204.00" },
+        ...FIELDS.slice(3),
+      ];
+      const wrap = await fixture(
+        html`<div data-tc-theme=${theme} style="padding: 16px; background: ${theme === "dark" ? "#0e0e10" : "#fff"}">
+          <tc-extraction-review look=clean heading="Invoice" source="inv.pdf" .pages=${PAGES} .fields=${reviewed}></tc-extraction-review>
+          <div style="width: 360px"><tc-extraction-review look=clean .pages=${PAGES} .fields=${FIELDS}></tc-extraction-review></div>
+        </div>`,
+      );
+      const first = wrap.querySelector("tc-extraction-review")!;
+      cell(first, 3).focus();
+      await key(cell(first, 3), "F2");
+      finishAnimations();
+      const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
+      expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+    });
   }
 });

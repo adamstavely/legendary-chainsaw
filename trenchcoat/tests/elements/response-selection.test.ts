@@ -1,5 +1,5 @@
 /*
- * <tc-response-selection> in real browsers: the host and both looks, the toolbar by pointer and by keyboard, Reply and
+ * <tc-response-selection> in real browsers: the host, the toolbar by pointer and by keyboard, Reply and
  * the quote chips, Ask why, the edit menu and its request (cancel, error, retry), the inline diff with Accept and
  * Reject, controlled use, the React wrapper and axe.
  */
@@ -23,7 +23,7 @@ afterEach(() => {
 
 const TEXT = "Yes – you can work from abroad for up to 30 days a year, as long as you tell your manager in advance.\n\nLonger stays need approval from HR, because they can change where you pay tax.";
 const at = (phrase: string, text = TEXT) => ({ start: text.indexOf(phrase), end: text.indexOf(phrase) + phrase.length });
-const looks = ["standard", "clean"] as const;
+const looks = ["clean"] as const;
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 // Firefox queues selectionchange a few frames after the change
 const frames = (n = 6) => new Promise<void>((r) => { const step = (k: number) => (k ? requestAnimationFrame(() => step(k - 1)) : r()); step(n); });
@@ -32,7 +32,7 @@ const mac = /mac/i.test(navigator.userAgent);
 const WORD = mac ? "Alt" : "Control";
 
 const make = (o: { look?: string; text?: string } = {}) =>
-  fixture<TcResponseSelection>(html`<tc-response-selection style="width: 640px" look=${o.look ?? "standard"} .text=${o.text ?? TEXT}></tc-response-selection>`);
+  fixture<TcResponseSelection>(html`<tc-response-selection style="width: 640px" look=${o.look ?? "clean"} .text=${o.text ?? TEXT}></tc-response-selection>`);
 const root = (el: Element) => el.querySelector<HTMLElement>(".ui-rsel__text")!;
 const pop = (el: Element) => el.querySelector<HTMLElement>(".ui-rsel__pop");
 const menu = (el: Element) => el.querySelector<HTMLElement>(".ui-rsel__menu");

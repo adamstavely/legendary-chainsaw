@@ -36,10 +36,9 @@ uses large-1 – blocking it will stop that agent". The footer says who changed 
 6. **Policy** `.ui-mac__policy` – the default model and the rule for new models
 7. **Footer** `.ui-mac__footer` – who changed the policy last, and when
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray with the header on the tray. Clean is one white card with the header as its first
-row. The policy sits on a quiet band at the bottom of the card in both.
+One white card with the header as its first row. The policy sits on a quiet band at the bottom of the card.
 
 ## Keyboard
 

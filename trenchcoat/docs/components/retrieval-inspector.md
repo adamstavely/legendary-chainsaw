@@ -9,7 +9,7 @@
 What the model was given to answer with – every retrieved chunk with its score, source, freshness, and whether the answer used it
 
 - **Element:** `<tc-retrieval-inspector>`
-- **Size:** 17.6 KB gzip · 62.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 17.1 KB gzip · 60.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -57,12 +57,11 @@ the best match – and it stays fast with 10,000 chunks.
 4. **Open chunk** `.ui-rti__detail` – the score against the cutoff, its use, its place and freshness, the text, Open source
 5. **Misses** `.ui-rti__misses` – what the app says should have been retrieved, and why
 
-## Looks
+## Appearance
 
-Standard puts the heading and the query on a gray tray and the inspector on a white card inside it. Clean is one
-white card with hairline dividers and uppercase captions on the numbers and the open chunk's facts. Wide (from
-860 px), the open chunk sits beside the list; narrow (520 px and under), it opens below, the numbers wrap in two
-columns and the place in the source gives way in the rows.
+One white card with hairline dividers and uppercase captions on the numbers and the open chunk's facts. Wide (from 860
+px), the open chunk sits beside the list; narrow (520 px and under), it opens below, the numbers wrap in two columns
+and the place in the source gives way in the rows.
 
 ## Usage
 
@@ -180,7 +179,6 @@ export class RetrievalInspectorExample {
 | `openHandled` | `open-handled` | `boolean` | `false` | Open source fires tc-open-source and the link doesn't navigate on its own; chunks without a url get the button |
 | `maxHeight` | `max-height` | `number` | `392` | The list's height before it scrolls, in px |
 | `formatScore` | – | `(score: number) => string` | `twoPlaces` | Formats a score – defaults to two decimals, e.g. "0.82" |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -195,13 +193,13 @@ export class RetrievalInspectorExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-retrieval-inspector-row` | `54px` | both, clean |
-| `--tc-retrieval-inspector-bar` | `56px` | both |
-| `--tc-retrieval-inspector-fill` | `var(--tc-accent)` | both |
-| `--tc-retrieval-inspector-cut` | `var(--tc-status-warning-solid)` | both |
-| `--tc-retrieval-inspector-side` | `380px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-retrieval-inspector-row` | `54px` |
+| `--tc-retrieval-inspector-bar` | `56px` |
+| `--tc-retrieval-inspector-fill` | `var(--tc-accent)` |
+| `--tc-retrieval-inspector-cut` | `var(--tc-status-warning-solid)` |
+| `--tc-retrieval-inspector-side` | `380px` |
 
 #### Design tokens it reads (89)
 
@@ -402,7 +400,7 @@ source; the query's words in its text are `<mark>` elements. The misses are a re
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

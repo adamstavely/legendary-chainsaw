@@ -19,7 +19,6 @@ export class NotificationStack {
   @Input() set notices(v: TcNotificationStack["notices"]) {
     this.#el.notices = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcNotificationStack["look"]) {
     this.#el.look = v;
   }

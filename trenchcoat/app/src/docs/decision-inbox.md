@@ -34,11 +34,9 @@ if it fails.
 4. **Answers** `.ui-di__actions` – the dark primary and the light secondary button
 5. **Folded decision** `.ui-di__title--folded` – a muted one-line title that opens when clicked
 
-## Looks
+## Appearance
 
-Standard sets the decisions in a white card inside a gray tray, with the header and its count above them in the tray.
-Clean is a single white card whose first row is the header, with a solid glyph for the tick. Both fold answered rows
-the same way.
+A single white card whose first row is the header, with a solid glyph for the tick. Answered rows fold.
 
 ## Keyboard
 

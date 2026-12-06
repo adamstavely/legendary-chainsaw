@@ -9,7 +9,7 @@
 A card that introduces a whole collection and links into it – up to three previews, the title with its counts, a bold line, a description, the names inside as many as fit in two lines, and Browse →; the whole card is one target and its words stay selectable
 
 - **Element:** `<tc-collection-card>`
-- **Size:** 6.9 KB gzip · 19.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 6.5 KB gzip · 18.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -55,11 +55,11 @@ The whole card opens the collection, but a click that ends a text selection does
 6. **Items** `.ui-clc__items` – the names inside `.ui-clc__item`, with "…" `.ui-clc__more` for the ones that don't fit
 7. **Link** `.ui-clc__action` – "Browse …" with an arrow `.ui-clc__arrow`
 
-## Looks
+## Appearance
 
-Standard sets the card on a gray tray; Clean is one white card. Both lift a little on hover and show the focus ring
-round the whole card. A page can set `--tc-clc-pad`, the card's padding, and `--tc-clc-thumb-ratio`, the previews'
-shape (16 / 10 by default). At 360px wide and under, the title shrinks and the counts wrap under it.
+One white card. It lifts a little on hover and shows the focus ring round the whole card. A page can set
+`--tc-clc-pad`, the card's padding, and `--tc-clc-thumb-ratio`, the previews' shape (16 / 10 by default). At 360px
+wide and under, the title shrinks and the counts wrap under it.
 
 ## Usage
 
@@ -186,7 +186,6 @@ export class CollectionCardExample {
 | `actionLabel` | `action-label` | `string` | `""` | The link's words; by default "Browse" and the heading |
 | `labels` | – | `Partial<CollectionCardLabels>` | `{}` | Words the page can change: counts, "and N more", the link |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale for numbers |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -198,16 +197,16 @@ export class CollectionCardExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-clc-pad` | `var(--tc-space-4)` | both |
-| `--tc-clc-gap` | `var(--tc-space-2)` | both |
-| `--tc-clc-thumb-ratio` | `16 / 10` | both |
-| `--tc-clc-lift` | `calc(var(--tc-space-0-5) * -1)` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-clc-pad` | `var(--tc-space-4)` |
+| `--tc-clc-gap` | `var(--tc-space-2)` |
+| `--tc-clc-thumb-ratio` | `16 / 10` |
+| `--tc-clc-lift` | `calc(var(--tc-space-0-5) * -1)` |
 
-#### Design tokens it reads (39)
+#### Design tokens it reads (35)
 
-`--tc-accent-text`, `--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-card-shadow-hover`, `--tc-control-h-sm`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xl`, `--tc-font-weight-semibold`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-display-sm`, `--tc-line-height-loose`, `--tc-line-height-normal`, `--tc-radius-md`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-space-6`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-sunken`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent-text`, `--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-card-shadow-hover`, `--tc-control-h-sm`, `--tc-duration-base`, `--tc-duration-fast`, `--tc-ease-move`, `--tc-ease-standard`, `--tc-focus-outline`, `--tc-focus-ring-offset`, `--tc-font-size-lg`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xl`, `--tc-font-weight-semibold`, `--tc-hairline`, `--tc-icon-muted`, `--tc-line-height-display-sm`, `--tc-line-height-loose`, `--tc-line-height-normal`, `--tc-radius-md`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-space-5`, `--tc-space-6`, `--tc-surface-raised`, `--tc-surface-sunken`, `--tc-text-muted`, `--tc-text-primary`, `--tc-text-secondary`
 
 ## Frameworks
 
@@ -290,7 +289,7 @@ use their `alt`; give `alt=""` when the words say the same. Live previews are in
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -317,7 +316,7 @@ use their `alt`; give `alt=""` when the words say the same. Live previews are in
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit | Focus rings for keyboard users. |
 | :has() | 105 | 121 | 15.4 | 15.4 | itself | Layout and state that depend on what's inside a part (an icon present, a focused field). |
 | aspect-ratio | 88 | 89 | 15 | 15 | itself | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | itself | – |
 
 ### Progressive

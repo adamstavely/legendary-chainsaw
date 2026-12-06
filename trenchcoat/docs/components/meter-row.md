@@ -9,7 +9,7 @@
 How full something is on one line – a label, a percentage and a tiny bar, with a mark and a word when it's getting full; can open the details or sit compact beside a value.
 
 - **Element:** `<tc-meter-row>`
-- **Size:** 6.1 KB gzip · 17.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 5.7 KB gzip · 15.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -54,10 +54,10 @@ and a word as well as the colour.
 6. **Bar** `.ui-mrw__bar` – the track, holding `.ui-mrw__fill`
 7. **Button** `.ui-mrw__open` – covers the row when `interactive`
 
-## Looks
+## Appearance
 
-Standard is a white card on the gray tray; Clean is one white card. `bare` and `compact` drop both. A page can set
-`--tc-mrw-bar`, the bar's width, and `--tc-mrw-bar-h`, its height.
+One white card. `bare` and `compact` drop it. A page can set `--tc-mrw-bar`, the bar's width, and `--tc-mrw-bar-h`,
+its height.
 
 ## Usage
 
@@ -167,7 +167,6 @@ export class MeterRowExample {
 | `compact` | `compact` | `boolean` | `false` | Hides the label from sight, leaving the percentage and bar |
 | `bare` | `bare` | `boolean` | `false` | Drops the tray and shadow, for a row that sits in something else's surface |
 | `labels` | – | `Partial<MeterRowLabels>` | `{}` | Rename the words |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -179,15 +178,15 @@ export class MeterRowExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-mrw-bar` | `var(--tc-space-10)` | both |
-| `--tc-mrw-bar-h` | `var(--tc-space-1)` | both |
-| `--tc-mrw-glyph` | `var(--tc-space-3-5)` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-mrw-bar` | `var(--tc-space-10)` |
+| `--tc-mrw-bar-h` | `var(--tc-space-1)` |
+| `--tc-mrw-glyph` | `var(--tc-space-3-5)` |
 
-#### Design tokens it reads (31)
+#### Design tokens it reads (27)
 
-`--tc-accent-solid`, `--tc-border-default`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-duration-base`, `--tc-ease-move`, `--tc-focus-outline`, `--tc-focus-ring-width`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-line-height-normal`, `--tc-mrw-fill`, `--tc-radius-full`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-10`, `--tc-space-2`, `--tc-space-3`, `--tc-space-3-5`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-warning-fg`, `--tc-status-warning-solid`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-primary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-accent-solid`, `--tc-border-default`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-control-h-sm`, `--tc-duration-base`, `--tc-ease-move`, `--tc-focus-outline`, `--tc-focus-ring-width`, `--tc-font-size-sm`, `--tc-font-weight-medium`, `--tc-line-height-normal`, `--tc-mrw-fill`, `--tc-radius-full`, `--tc-space-1`, `--tc-space-1-5`, `--tc-space-10`, `--tc-space-2`, `--tc-space-3`, `--tc-space-3-5`, `--tc-status-danger-fg`, `--tc-status-danger-solid`, `--tc-status-warning-fg`, `--tc-status-warning-solid`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-primary`
 
 ## Frameworks
 
@@ -259,7 +258,7 @@ of that text. When `interactive`, the button is named by the label, beside the m
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -283,7 +282,7 @@ of that text. When `interactive`, the button is named by the label, beside the m
 | color-mix() | 111 | 113 | 16.2 | 16.2 | tokens.css | Tints and washes mixed from the tokens. |
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit | Focus rings for keyboard users. |
 | inset | 87 | 66 | 14.1 | 14.1 | itself | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 
 ### Progressive
 

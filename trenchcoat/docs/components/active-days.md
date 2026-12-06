@@ -9,7 +9,7 @@
 A daily goal month by month – each day's date in a small ring filled towards the goal, a check when it's met, months running on down with their names sticking, the month's days at goal, best streak and busiest weekday, and any day's value and share of the goal on hover or focus
 
 - **Element:** `<tc-active-days>`
-- **Size:** 10.1 KB gzip · 30.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.6 KB gzip · 28.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -58,13 +58,12 @@ a day reports it to the page.
 5. **Day** `.ui-acd__cell` – the date in a ring filled towards the goal, a check when it's met
 6. **Readout** `.ui-acd__readout` – the day under the pointer or focus, its value and share of the goal
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it. Clean is one white card with the header
-as its first row. The calendar, facts and readout are the same in both. `--tc-acd-ink` fills a ring towards the goal
-(by default `--tc-chart-1`), `--tc-acd-met` fills a ring that met it (`--tc-status-success-fg`), `--tc-acd-track` is
-the empty ring, `--tc-acd-cell` the size of a day (40 px, 30 px when the card is narrower than 360 px) and
-`--tc-acd-height` how tall the calendar gets before it scrolls (360 px); set any of them on the element.
+One white card with the header as its first row. `--tc-acd-ink` fills a ring towards the goal (by default
+`--tc-chart-1`), `--tc-acd-met` fills a ring that met it (`--tc-status-success-fg`), `--tc-acd-track` is the empty
+ring, `--tc-acd-cell` the size of a day (40 px, 30 px when the card is narrower than 360 px) and `--tc-acd-height` how
+tall the calendar gets before it scrolls (360 px); set any of them on the element.
 
 ## Usage
 
@@ -186,7 +185,6 @@ export class ActiveDaysExample {
 | `unit` | `unit` | `string` | `"events"` | What the values count, after the number: "12 reviews" |
 | `date` | `date` | `string \| null` | `null` | The selected day, "YYYY-MM-DD". Changed by the user unless a tc-date-change listener calls preventDefault() |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for month, weekday and number names, e.g. "en-GB"; by default the browser's |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -199,18 +197,18 @@ export class ActiveDaysExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-acd-ink` | `var(--tc-chart-1)` | both |
-| `--tc-acd-met` | `var(--tc-status-success-fg)` | both |
-| `--tc-acd-track` | `var(--tc-meter-track)` | both |
-| `--tc-acd-cell` | `30px` | both |
-| `--tc-acd-height` | `360px` | both |
-| `--tc-acd-bg` | `var(--tc-surface-raised)` | standard, clean |
+| Custom property | Value |
+| --- | --- |
+| `--tc-acd-ink` | `var(--tc-chart-1)` |
+| `--tc-acd-met` | `var(--tc-status-success-fg)` |
+| `--tc-acd-track` | `var(--tc-meter-track)` |
+| `--tc-acd-cell` | `30px` |
+| `--tc-acd-height` | `360px` |
+| `--tc-acd-bg` | `var(--tc-surface-raised)` |
 
-#### Design tokens it reads (40)
+#### Design tokens it reads (36)
 
-`--tc-border-default`, `--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-chart-1`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-fill-hover`, `--tc-fill-selected`, `--tc-focus-outline`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-meter-track`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-status-success-fg`, `--tc-surface-on-tray`, `--tc-surface-raised`, `--tc-surface-tray`, `--tc-text-muted`, `--tc-text-on`, `--tc-text-primary`, `--tc-text-secondary`, `--tc-tray-inset`, `--tc-tray-radius`
+`--tc-border-default`, `--tc-border-subtle`, `--tc-card-radius`, `--tc-card-shadow`, `--tc-chart-1`, `--tc-duration-fast`, `--tc-ease-standard`, `--tc-fill-hover`, `--tc-fill-selected`, `--tc-focus-outline`, `--tc-font-sans`, `--tc-font-size-2xs`, `--tc-font-size-md`, `--tc-font-size-sm`, `--tc-font-size-xs`, `--tc-font-weight-medium`, `--tc-font-weight-regular`, `--tc-font-weight-strong`, `--tc-hairline`, `--tc-line-height-none`, `--tc-line-height-normal`, `--tc-line-height-snug`, `--tc-line-height-tight`, `--tc-meter-track`, `--tc-space-0-5`, `--tc-space-1`, `--tc-space-2`, `--tc-space-3`, `--tc-space-4`, `--tc-space-6`, `--tc-status-success-fg`, `--tc-surface-raised`, `--tc-text-muted`, `--tc-text-on`, `--tc-text-primary`, `--tc-text-secondary`
 
 ## Frameworks
 
@@ -401,7 +399,7 @@ repeats what the focused day says, so it's hidden from screen readers.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -426,7 +424,7 @@ repeats what the focused day says, so it's hidden from screen readers.
 | Container size queries | 105 | 110 | 16 | 16 | itself | Components adapt to the width they're given, not the window's. |
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/kit | Focus rings for keyboard users. |
 | inset | 87 | 66 | 14.1 | 14.1 | itself | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 
 ### Progressive
 

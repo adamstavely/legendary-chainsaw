@@ -35,10 +35,9 @@ scroll sideways.
 6. **Actions** `.ui-phd__actions` – the page's buttons, and the overflow button
 7. **Tabs** `.ui-phd__tabs` – the page's sections, with optional counts
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the selected tab underlined in ink. Clean is one white card, and the
-selected tab is underlined in the accent. The avatar, pills, chips and actions are the same in both.
+One white card, and the selected tab is underlined in the accent.
 
 ## Keyboard
 

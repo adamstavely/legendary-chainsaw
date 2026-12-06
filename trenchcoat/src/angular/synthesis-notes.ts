@@ -47,7 +47,6 @@ export class SynthesisNotes {
   @Input() set noExport(v: TcSynthesisNotes["noExport"] | "" | "true" | "false") {
     this.#el.noExport = typeof v === "string" ? v !== "false" : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcSynthesisNotes["look"]) {
     this.#el.look = v;
   }

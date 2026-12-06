@@ -26,9 +26,8 @@ import { safeMediaUrl } from "./internal/safe-media";
  *     through the tiles' links and actions (tiles themselves aren't tab stops) and the foot, ← → move between
  *     entries, Escape closes and focus returns to the avatar of the entry last viewed
  *   · the grid places tiles by their size hint (small, wide, tall) and fills gaps; it drops to two columns, then one
- * Standard: the header, the summary and the foot sit on the gray tray, each tile is a white card on it; seen tiles
- * lose their card and keep a hairline. Clean: one white surface with hairline-framed tiles, quieter text and
- * thinner icons. Both follow the light, dark and system themes through the tokens.
+ * One white surface with hairline-framed tiles, quieter text and thinner icons. It follows the light, dark and
+ * system themes through the tokens.
  *
  *   <tc-stories .entries=${entries} .seen=${seen} @tc-seen-change=${…}></tc-stories>
  */
@@ -783,36 +782,28 @@ export class TcStories extends TcElement {
 .ui-sty__step-name { overflow: hidden; color: var(--tc-text-primary); font-size: var(--tc-font-size-md); font-weight: var(--tc-font-weight-medium); line-height: var(--tc-line-height-normal); text-overflow: ellipsis; white-space: nowrap; }
 .ui-sty__sr { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 
-/* Standard: the header, summary and foot on the gray tray; each new tile a white card on it, a seen tile a hairline */
-:where([data-look="standard"], [data-look="standard"] *) .ui-sty__viewer { padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray); box-shadow: var(--tc-shadow-overlay); }
-:where([data-look="standard"], [data-look="standard"] *) .ui-sty__body { display: grid; gap: var(--tc-space-3); padding: 0 0 var(--tc-space-1); }
-:where([data-look="standard"], [data-look="standard"] *) .ui-sty__summary { padding: var(--tc-space-1) var(--tc-space-2-5) var(--tc-space-1); }
-:where([data-look="standard"], [data-look="standard"] *) .ui-sty__tile[data-new] { background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
-:where([data-look="standard"], [data-look="standard"] *) .ui-sty__tile:not([data-new]) { box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
-:where([data-look="standard"], [data-look="standard"] *) .ui-sty__foot { padding: var(--tc-space-2) var(--tc-space-0-5) var(--tc-space-0-5); }
-:where([data-look="standard"], [data-look="standard"] *) .ui-sty__value { font-weight: var(--tc-font-weight-semibold); }
 
-/* A seen tile is quieter in both looks: its value and note in secondary ink */
+/* A seen tile is quieter: its value and note in secondary ink */
 .ui-sty__tile:not([data-new]) :is(.ui-sty__value, .ui-sty__note) { color: var(--tc-text-secondary); }
 
-/* Clean: one white surface; hairline-framed tiles, a fainter frame once seen; a hairline over the foot */
-:where([data-look="clean"], [data-look="clean"] *) .ui-sty__viewer { border-radius: var(--tc-card-radius); background: var(--tc-surface-overlay); box-shadow: var(--tc-shadow-overlay); font-weight: var(--tc-font-weight-regular); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-sty__body { display: grid; gap: var(--tc-space-4); padding: var(--tc-space-1) var(--tc-space-4) var(--tc-space-4); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-sty__tile { border-radius: var(--tc-radius-lg); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-sty__tile:not([data-new]) { box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-subtle); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-sty__foot { padding: var(--tc-space-3) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-sty__tile-title { font-weight: var(--tc-font-weight-regular); }
-:where([data-look="clean"], [data-look="clean"] *) .ui-sty__value { font-size: var(--tc-font-size-2xl); }
+/* One white surface; hairline-framed tiles, a fainter frame once seen; a hairline over the foot */
+.ui-sty__viewer { border-radius: var(--tc-card-radius); background: var(--tc-surface-overlay); box-shadow: var(--tc-shadow-overlay); font-weight: var(--tc-font-weight-regular); }
+.ui-sty__body { display: grid; gap: var(--tc-space-4); padding: var(--tc-space-1) var(--tc-space-4) var(--tc-space-4); }
+.ui-sty__tile { border-radius: var(--tc-radius-lg); box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-default); }
+.ui-sty__tile:not([data-new]) { box-shadow: inset 0 0 0 var(--tc-hairline) var(--tc-border-subtle); }
+.ui-sty__foot { padding: var(--tc-space-3) var(--tc-space-4); border-top: var(--tc-hairline) solid var(--tc-divider); }
+.ui-sty__tile-title { font-weight: var(--tc-font-weight-regular); }
+.ui-sty__value { font-size: var(--tc-font-size-2xl); }
 
 /* A narrow brief: tighter tiles */
 @container (max-width: 400px) {
   .ui-sty__tile { padding: var(--tc-space-3) var(--tc-space-3-5) var(--tc-space-3-5); }
 }
 
-/* Clean: a thinner ring, quieter names and thinner icons */
-[data-ui="sty"][data-look="clean"] { --tc-story-ring-width: calc(var(--tc-space-0-5) + var(--tc-hairline) / 2); }
-[data-ui="sty"][data-look="clean"] .ui-sty__label { font-size: var(--tc-font-size-xs); color: var(--tc-text-muted); }
-[data-ui="sty"][data-look="clean"] .ui-sty__icon { stroke-width: 1.75; }
+/* A thinner ring, quieter names and thinner icons */
+[data-ui="sty"][data-ui] { --tc-story-ring-width: calc(var(--tc-space-0-5) + var(--tc-hairline) / 2); }
+[data-ui="sty"][data-ui] .ui-sty__label { font-size: var(--tc-font-size-xs); color: var(--tc-text-muted); }
+[data-ui="sty"][data-ui] .ui-sty__icon { stroke-width: 1.75; }
 
 @media (prefers-reduced-motion: reduce) {
   .ui-sty__viewer[open] { animation: none; }

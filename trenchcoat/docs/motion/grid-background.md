@@ -9,7 +9,7 @@
 A fine line grid that drifts slowly behind your content and fades out towards the edges
 
 - **Element:** `<tc-grid-background>`
-- **Size:** 6.0 KB gzip · 16.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 5.6 KB gzip · 15.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -151,11 +151,11 @@ export class GridBackgroundExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-grid-background-reveal` | `1.6s` | both |
-| `--tc-grid-background-line` | `var(--tc-fill-default, light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.07)))` | not set – this fallback applies |
-| `--tc-grid-background-passes` | `infinite` | not set – this fallback applies |
+| Custom property | Value |
+| --- | --- |
+| `--tc-grid-background-reveal` | `1.6s` |
+| `--tc-grid-background-line` | `var(--tc-fill-default, light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.07)))` – not set; this fallback applies |
+| `--tc-grid-background-passes` | `infinite` – not set; this fallback applies |
 
 #### Design tokens it reads (8)
 
@@ -239,7 +239,7 @@ The grid is `aria-hidden="true"`, so screen readers skip it and read only your c
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -306,7 +306,7 @@ The grid is `aria-hidden="true"`, so screen readers skip it and read only your c
 | Typical update | **0.1 ms** | re-render with the same data |
 | First on the page | 2.6 ms | default properties; includes adding its CSS to the document |
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

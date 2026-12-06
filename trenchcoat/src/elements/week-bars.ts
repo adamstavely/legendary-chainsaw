@@ -16,7 +16,7 @@ import { RollingController } from "./internal/controllers";
  *   · the plot is one tab stop: ← → move day to day, Home/End go to the ends, PageUp/PageDown step a week
  *   · a Table button swaps the bars for a table of the week's days
  *   · `today` marks a day of the last week; narrow, the day names shorten to their first letter
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-week-bars heading="Documents reviewed" goal="400" .weeks=${[{ label: "Mar 3–9", days: […] }]}></tc-week-bars>
  */
@@ -386,25 +386,8 @@ export class TcWeekBars extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="wkb"] {
-  position: relative;
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="wkb"] {
+/* One quiet white card */
+[data-ui="wkb"] {
   position: relative;
   display: block;
   box-sizing: border-box;
@@ -433,8 +416,7 @@ export class TcWeekBars extends TcElement {
 [data-ui="wkb"] button:focus-visible { outline: var(--tc-focus-outline); outline-offset: var(--tc-focus-ring-offset); }
 :where([data-ui="wkb"]) :is(p, ol) { margin: 0; padding: 0; }
 :where([data-ui="wkb"]) ol { list-style: none; }
-:where([data-look="standard"], [data-look="standard"] *).ui-wkb__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); padding: var(--tc-space-4); }
-:where([data-look="clean"], [data-look="clean"] *).ui-wkb__card { padding: var(--tc-space-1) var(--tc-space-4) var(--tc-space-4); }
+.ui-wkb__card { padding: var(--tc-space-1) var(--tc-space-4) var(--tc-space-4); }
 /* The week switcher: previous, the week, next */
 .ui-wkb__switch { display: inline-flex; flex: none; align-items: center; gap: var(--tc-space-1); }
 .ui-wkb__step { display: inline-grid; place-items: center; width: var(--tc-control-h-sm); height: var(--tc-control-h-sm); border-radius: var(--tc-control-radius-sm); color: var(--tc-icon-muted); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }
@@ -446,7 +428,7 @@ export class TcWeekBars extends TcElement {
 /* The headline */
 .ui-wkb__figure { display: grid; gap: var(--tc-space-0-5); margin-bottom: var(--tc-space-4); }
 .ui-wkb__big { font-size: var(--tc-font-size-3xl); font-weight: var(--tc-font-weight-semibold); line-height: var(--tc-line-height-display); letter-spacing: var(--tc-tracking-tight); color: var(--tc-text-primary); font-variant-numeric: tabular-nums; }
-:where([data-look="clean"], [data-look="clean"] *).ui-wkb__big { font-weight: var(--tc-font-weight-medium); color: var(--tc-text-strong); }
+.ui-wkb__big { font-weight: var(--tc-font-weight-medium); color: var(--tc-text-strong); }
 .ui-wkb__caption { display: flex; flex-wrap: wrap; gap: var(--tc-space-1-5); min-height: 18px; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); color: var(--tc-text-muted); font-variant-numeric: tabular-nums; }
 /* The plot: the bars over a goal line, each day's name under its bar */
 .ui-wkb__plot { position: relative; border-radius: var(--tc-radius-sm); }
@@ -470,7 +452,6 @@ export class TcWeekBars extends TcElement {
 /* The goal: a dashed rule across the bars' area (measured from its top, where the bars' columns start), named at its right end */
 .ui-wkb__goal { position: absolute; left: 0; right: 0; z-index: 1; height: 0; border-top: 1px dashed var(--tc-wkb-goal); pointer-events: none; }
 .ui-wkb__goal-label { position: absolute; right: 0; bottom: var(--tc-space-0-5); padding: 0 var(--tc-space-1); border-radius: var(--tc-radius-xs); background: var(--tc-surface-raised); color: var(--tc-text-secondary); font-size: var(--tc-font-size-xs); line-height: var(--tc-line-height-tight); font-variant-numeric: tabular-nums; white-space: nowrap; }
-:where([data-look="standard"], [data-look="standard"] *).ui-wkb__goal-label { background: var(--tc-surface-on-tray); }
 /* The table view */
 .ui-wkb__scroll { overflow-x: auto; scrollbar-width: thin; }
 .ui-wkb__table { width: 100%; border-collapse: collapse; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-tight); font-variant-numeric: tabular-nums; }

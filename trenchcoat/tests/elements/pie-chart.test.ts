@@ -21,9 +21,9 @@ const FUNDING = [
   { label: "Industry", value: 15 },
   { label: "Other", value: 10 },
 ];
-const make = (o: { look?: "standard" | "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
+const make = (o: { look?: "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
   fixture<TcPieChart>(
-    html`<div style="width: 520px"><tc-pie-chart look=${o.look ?? "standard"} ?bare=${o.bare} ?still=${o.still} heading="Funding by source" .data=${o.data ?? FUNDING}></tc-pie-chart></div>`,
+    html`<div style="width: 520px"><tc-pie-chart look=${o.look ?? "clean"} ?bare=${o.bare} ?still=${o.still} heading="Funding by source" .data=${o.data ?? FUNDING}></tc-pie-chart></div>`,
   ).then((w) => w.querySelector("tc-pie-chart")!);
 const slices = (el: Element) => [...el.querySelectorAll<SVGPathElement>(".tc-pie__slice")];
 const labels = (el: Element) => [...el.querySelectorAll(".tc-chart__value")].map((t) => t.textContent);

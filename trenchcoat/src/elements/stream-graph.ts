@@ -18,7 +18,7 @@ import type { Accessor, Row, TooltipData } from "./internal/chart/types";
  * sit in the middle, and each is named beside its right end. Long series are averaged into buckets about two pixels
  * apart. Layers swell out of the centre line when the chart comes on screen and glide when the data changes.
  *   · one tab stop: arrows move along x, each step read with every series' value there
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-stream-graph heading="Compute hours" .data=${rows} x="week" y="hours" series="lab"></tc-stream-graph>
  */

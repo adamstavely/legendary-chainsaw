@@ -36,10 +36,9 @@ each with its count. Opening a row tells the page which one.
 7. **Group** `.ui-wls__group` – the case, team or list it belongs to
 8. **Risk** `.ui-wls__risk` – the risk in words, in its status colours
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it. Clean is one white card with the
-header as its first row. The rows, badges and filters are the same in both.
+One white card, with the header as its first row.
 
 ## Keyboard
 

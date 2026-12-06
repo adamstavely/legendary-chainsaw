@@ -34,11 +34,10 @@ judgement travels with the work instead of being mixed into what the AI said.
 5. **Add** `.ui-syn__add` – opens a field for a new note in that list
 6. **Tray line** `.ui-syn__foot` – the session, the author and the count; Undo after a removal
 
-## Looks
+## Appearance
 
-Standard sets the header and the provenance line on a gray tray and the lists on a white card inside it. Clean is one
-white card with hairline dividers between the lists and the provenance line in its last row. Both show Edit and
-Remove only on hover or focus, and always on touch screens.
+One white card with hairline dividers between the lists and the provenance line in its last row. Edit and Remove show
+only on hover or focus, and always on touch screens.
 
 ## Keyboard
 

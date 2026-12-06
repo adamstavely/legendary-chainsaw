@@ -18,7 +18,7 @@ import { lucideLight as lucide } from "./internal/icons";
  *     column, Home / End to the first and last; the transfers are a second tab stop – a list under the flow, ↑ / ↓
  *   · "Show as table" swaps the drawing for a table of every transfer, the same facts in rows
  *   · the layout is recomputed when the element's width changes (ResizeObserver, batched to a frame)
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-money-flow .nodes=${[{ id: "a", label: "Meridian SARL", kind: "company" }, { id: "b", label: "Helios", kind: "shell" }]}
  *     .transfers=${[{ id: "t1", from: "a", to: "b", amount: 240000, flag: "Layering" }]}></tc-money-flow>
@@ -609,24 +609,8 @@ export class TcMoneyFlow extends TcElement {
   }
 
   static override css = /* css */ `
-/* Standard: a gray tray holding a white card */
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="mfl"] {
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
-  padding: var(--tc-tray-inset);
-  border-radius: var(--tc-tray-radius);
-  background: var(--tc-surface-tray);
-  container-type: inline-size;
-  font-family: var(--tc-font-sans);
-  font-size: var(--tc-font-size-md);
-  line-height: var(--tc-line-height-normal);
-  color: var(--tc-text-muted);
-  text-align: left;
-  -webkit-font-smoothing: antialiased;
-}
-/* Clean: one quiet white card */
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="mfl"] {
+/* One quiet white card */
+[data-ui="mfl"] {
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -651,16 +635,15 @@ export class TcMoneyFlow extends TcElement {
 [data-ui="mfl"] ul { margin: 0; padding: 0; list-style: none; }
 [data-ui="mfl"] p { margin: 0; }
 [data-ui="mfl"] svg { display: block; flex: none; }
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="mfl"] svg[stroke-width] { stroke-width: 1.6; }
+[data-ui="mfl"] svg[stroke-width] { stroke-width: 1.6; }
 .ui-mfl__sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-:where([data-look="standard"], [data-look="standard"] *).ui-mfl__card { overflow: hidden; border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); }
 /* ----- The header's total ----- */
 .ui-mfl__total { display: grid; flex: none; justify-items: end; }
 .ui-mfl__total-label { font-size: var(--tc-font-size-xs); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); }
 .ui-mfl__total-value { font-size: var(--tc-font-size-md); font-weight: var(--tc-font-weight-strong); line-height: var(--tc-line-height-normal); color: var(--tc-text-primary); font-variant-numeric: tabular-nums; white-space: nowrap; }
 /* ----- The readout and the table switch ----- */
 .ui-mfl__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--tc-space-3); padding: var(--tc-space-3) var(--tc-space-4) 0; }
-:where([data-look="clean"], [data-look="clean"] *).ui-mfl__bar { padding-top: var(--tc-space-1); }
+.ui-mfl__bar { padding-top: var(--tc-space-1); }
 .ui-mfl__readout { min-width: 0; overflow: hidden; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); color: var(--tc-text-primary); text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .ui-mfl__hint { color: var(--tc-text-muted); }
 .ui-mfl__toggle { flex: none; height: var(--tc-control-h-sm); padding: 0 var(--tc-control-px-sm) !important; border-radius: var(--tc-control-radius-sm); background: var(--tc-action-secondary-bg); box-shadow: var(--tc-action-secondary-shadow); font-size: var(--tc-font-size-sm); font-weight: var(--tc-control-font-weight); color: var(--tc-action-secondary-fg); }
@@ -687,7 +670,6 @@ export class TcMoneyFlow extends TcElement {
 .ui-mfl__node[aria-pressed="true"] { box-shadow: inset 0 0 0 1.5px var(--tc-text-primary), var(--tc-shadow-control); }
 .ui-mfl__node[data-dim] .ui-mfl__node-name, .ui-mfl__node[data-dim] .ui-mfl__node-kind { color: var(--tc-text-muted); }
 .ui-mfl__node-name { overflow: hidden; font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-snug); color: var(--tc-text-primary); text-overflow: ellipsis; white-space: nowrap; }
-:where([data-look="standard"], [data-look="standard"] *).ui-mfl__node-name { font-weight: var(--tc-font-weight-medium); }
 .ui-mfl__node-kind { display: inline-flex; align-items: center; gap: var(--tc-space-1); min-width: 0; overflow: hidden; font-size: var(--tc-font-size-xs); line-height: var(--tc-line-height-tight); color: var(--tc-text-muted); white-space: nowrap; }
 .ui-mfl__node-kind > span { overflow: hidden; text-overflow: ellipsis; }
 .ui-mfl__node[data-kind="shell"] .ui-mfl__node-kind { color: var(--tc-status-warning-fg); }

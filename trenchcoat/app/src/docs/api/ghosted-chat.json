@@ -12,14 +12,6 @@
      "default": "\"\"",
      "description": "Accessible description – when set, the scene is announced as an image; otherwise it is decorative",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [],
@@ -29,87 +21,51 @@
    "cssProperties": [
     {
      "name": "--tc-ghosted-chat-bubble-shadow",
-     "value": "0 2px 6px light-dark(rgba(28, 29, 31, 0.08), rgba(0, 0, 0, 0.35)), 0 1px 2px light-dark(rgba(28, 29, 31, 0.05), rgba(0, 0, 0, 0.4))",
-     "looks": [
-      "both"
-     ]
+     "value": "0 2px 6px light-dark(rgba(28, 29, 31, 0.08), rgba(0, 0, 0, 0.35)), 0 1px 2px light-dark(rgba(28, 29, 31, 0.05), rgba(0, 0, 0, 0.4))"
     },
     {
      "name": "--tc-ghosted-chat-reply-shadow",
-     "value": "0 4px 12px light-dark(rgba(21, 94, 239, 0.22), rgba(0, 0, 0, 0.4)), 0 1px 2px light-dark(rgba(21, 94, 239, 0.18), rgba(0, 0, 0, 0.4))",
-     "looks": [
-      "both"
-     ]
+     "value": "0 4px 12px light-dark(rgba(21, 94, 239, 0.22), rgba(0, 0, 0, 0.4)), 0 1px 2px light-dark(rgba(21, 94, 239, 0.18), rgba(0, 0, 0, 0.4))"
     },
     {
      "name": "--tc-ghosted-chat-glow-1",
-     "value": "light-dark(rgba(255, 160, 171, 0.6), rgba(255, 160, 171, 0.45))",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(rgba(255, 160, 171, 0.6), rgba(255, 160, 171, 0.45))"
     },
     {
      "name": "--tc-ghosted-chat-glow-2",
-     "value": "light-dark(rgba(255, 184, 158, 0.6), rgba(255, 184, 158, 0.45))",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(rgba(255, 184, 158, 0.6), rgba(255, 184, 158, 0.45))"
     },
     {
      "name": "--tc-ghosted-chat-glow-3",
-     "value": "light-dark(rgba(200, 168, 229, 0.6), rgba(200, 168, 229, 0.45))",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(rgba(200, 168, 229, 0.6), rgba(200, 168, 229, 0.45))"
     },
     {
      "name": "--tc-ghosted-chat-glow-4",
-     "value": "light-dark(rgba(168, 181, 255, 0.6), rgba(168, 181, 255, 0.45))",
-     "looks": [
-      "both"
-     ]
+     "value": "light-dark(rgba(168, 181, 255, 0.6), rgba(168, 181, 255, 0.45))"
     },
     {
      "name": "--tc-ghosted-chat-at-status",
-     "value": "100ms",
-     "looks": [
-      "both"
-     ]
+     "value": "100ms"
     },
     {
      "name": "--tc-ghosted-chat-at-1",
-     "value": "500ms",
-     "looks": [
-      "both"
-     ]
+     "value": "500ms"
     },
     {
      "name": "--tc-ghosted-chat-at-2",
-     "value": "1300ms",
-     "looks": [
-      "both"
-     ]
+     "value": "1300ms"
     },
     {
      "name": "--tc-ghosted-chat-at-3",
-     "value": "2300ms",
-     "looks": [
-      "both"
-     ]
+     "value": "2300ms"
     },
     {
      "name": "--tc-ghosted-chat-at-read",
-     "value": "3200ms",
-     "looks": [
-      "both"
-     ]
+     "value": "3200ms"
     },
     {
      "name": "--tc-ghosted-chat-shine",
-     "value": "4.5s",
-     "looks": [
-      "both"
-     ]
+     "value": "4.5s"
     }
    ],
    "tokens": [
@@ -419,7 +375,7 @@
   "windowed": false
  },
  "size": {
-  "min": 22754,
-  "gzip": 7480
+  "min": 21379,
+  "gzip": 7089
  }
 }

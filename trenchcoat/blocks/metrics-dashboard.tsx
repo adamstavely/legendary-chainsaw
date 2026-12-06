@@ -8,7 +8,7 @@ import { MetricsDashboard as MetricsDashboardElement, type MetricKey, type Metri
  * and sales channels below.
  * Built on the <tc-metrics-dashboard> element through `@adamstavely/trenchcoat/react` (install `@adamstavely/trenchcoat` and import its
  * tokens.css): the element holds the layout, styles, keyboard model and animation, so the same dashboard is available
- * to Angular, Vue and plain HTML. It follows the nearest <LookProvider>, or takes a `look` prop.
+ * to Angular, Vue and plain HTML.
  * The KPI cards are tabs (arrow keys, Home / End) for the chart panel; the chart is read point by point with the
  * arrow keys, and each point is announced.
  */

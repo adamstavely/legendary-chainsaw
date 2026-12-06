@@ -59,7 +59,6 @@ export class Digest {
   @Input() set status(v: TcDigest["status"]) {
     this.#el.status = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcDigest["look"]) {
     this.#el.look = v;
   }

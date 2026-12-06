@@ -49,12 +49,11 @@ dialog that `open` shows.
 7. **Side by side** `.ui-jsv__split` – with `layout="split"`, Document and Raw in two panes
 8. **Flags** `.ui-jsv__flags` – how many fields are flagged, each a button that goes to it
 
-## Looks
+## Appearance
 
-Standard sets the header and view tabs on a gray tray above a white card; Clean is one white card with the header as
-its first row. As a dialog the tray (Standard) or the card (Clean) is the dialog. Side by side, the raw pane sits on
-the sunken surface, and the lines of the field you're pointing at are marked with an accent edge. Flagged fields have
-an amber wash and their note under the value. Syntax colours come from the theme's `--tc-syntax-*` tokens.
+One white card with the header as its first row. As a dialog the card is the dialog. Side by side, the raw pane sits
+on the sunken surface, and the lines of the field you're pointing at are marked with an accent edge. Flagged fields
+have an amber wash and their note under the value. Syntax colours come from the theme's `--tc-syntax-*` tokens.
 
 A page can set `--tc-jsv-body-h` (how tall the body, or each pane, grows before it scrolls, 520px) and
 `--tc-jsv-key-w` (the key column in Document, 34%).

@@ -47,7 +47,6 @@ export class SearchHistory {
   @Input() set schedulable(v: TcSearchHistory["schedulable"] | "" | "true" | "false") {
     this.#el.schedulable = typeof v === "string" ? v !== "false" : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcSearchHistory["look"]) {
     this.#el.look = v;
   }

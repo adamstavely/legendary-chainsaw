@@ -94,14 +94,6 @@
      "readonly": false
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -136,10 +128,7 @@
    "cssProperties": [
     {
      "name": "--tc-gexp-cols",
-     "value": "92px minmax(0, 1fr) 84px 28px 168px 16px",
-     "looks": [
-      "both"
-     ]
+     "value": "92px minmax(0, 1fr) 84px 28px 168px 16px"
     }
    ],
    "tokens": [
@@ -209,9 +198,7 @@
     "--tc-status-info-fg",
     "--tc-status-warning-fg",
     "--tc-surface-inverse",
-    "--tc-surface-on-tray",
     "--tc-surface-raised",
-    "--tc-surface-tray",
     "--tc-switch-h",
     "--tc-switch-knob",
     "--tc-switch-knob-bg",
@@ -223,9 +210,7 @@
     "--tc-text-on-inverse",
     "--tc-text-primary",
     "--tc-text-secondary",
-    "--tc-tracking-caps",
-    "--tc-tray-inset",
-    "--tc-tray-radius"
+    "--tc-tracking-caps"
    ]
   }
  ],
@@ -558,7 +543,7 @@
   "windowed": false
  },
  "size": {
-  "min": 34005,
-  "gzip": 9845
+  "min": 31651,
+  "gzip": 9369
  }
 }

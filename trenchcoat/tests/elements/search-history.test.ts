@@ -1,6 +1,6 @@
 /*
  * <tc-search-history> in real browsers: Recent and Saved tabs with counts, grouping by day, relative times, the
- * filter, run again, saving, removing with Undo, the keyboard, controlled use, the React wrapper and axe in both looks
+ * filter, run again, saving, removing with Undo, the keyboard, controlled use, the React wrapper and axe
  * and both themes.
  */
 import { html } from "lit";
@@ -28,32 +28,30 @@ const SEARCHES: SearchHistoryEntry[] = [
 const rows = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-shis__row")];
 const queries = (el: Element) => rows(el).map((r) => r.querySelector(".ui-shis__query")!.textContent);
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
-const make = (look: "standard" | "clean" = "standard") =>
+const make = (look: "clean" = "clean") =>
   fixture<TcSearchHistory>(html`<tc-search-history look=${look} .now=${NOW} .searches=${SEARCHES}></tc-search-history>`);
 
 describe("tc-search-history", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: tabs with counts, newest first, grouped by day, with scopes, results and times`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("shis");
-      expect(el.dataset.look).toBe(look);
-      const tabs = [...el.querySelectorAll<HTMLElement>('[role="tab"]')];
-      expect(tabs.map((t) => t.textContent!.replace(/\s+/g, ""))).toEqual(["Recent4", "Saved2"]);
-      expect(tabs[0].getAttribute("aria-selected")).toBe("true");
-      expect(queries(el)).toEqual(["invoice 7741", "Who approved the Q3 budget?", "Helios Holdings", "type:document owner:K.Osei"]);
-      expect([...el.querySelectorAll(".ui-shis__day-name")].map((d) => d.textContent)).toEqual([
-        "Today",
-        "Yesterday",
-        new Intl.DateTimeFormat(undefined, { weekday: "long", month: "long", day: "numeric" }).format(SEARCHES[3].at),
-      ]);
-      const first = rows(el)[0];
-      expect([...first.querySelectorAll(".ui-shis__scope")].map((s) => s.textContent)).toEqual(["Files"]);
-      expect(first.querySelector(".ui-shis__results")!.textContent).toBe("12 results");
-      expect(first.querySelector(".ui-shis__time")!.textContent).toBe(new Intl.RelativeTimeFormat(undefined, { numeric: "auto", style: "short" }).format(-5, "minute"));
-      expect(rows(el)[1].querySelector(".ui-shis__results")!.textContent).toBe("1 result");
-      expect(el.querySelectorAll('.ui-shis__list [tabindex="0"]')).toHaveLength(1);
-    });
-  }
+  test(`tabs with counts, newest first, grouped by day, with scopes, results and times`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("shis");
+    expect(el.dataset.look).toBe("clean");
+    const tabs = [...el.querySelectorAll<HTMLElement>('[role="tab"]')];
+    expect(tabs.map((t) => t.textContent!.replace(/\s+/g, ""))).toEqual(["Recent4", "Saved2"]);
+    expect(tabs[0].getAttribute("aria-selected")).toBe("true");
+    expect(queries(el)).toEqual(["invoice 7741", "Who approved the Q3 budget?", "Helios Holdings", "type:document owner:K.Osei"]);
+    expect([...el.querySelectorAll(".ui-shis__day-name")].map((d) => d.textContent)).toEqual([
+      "Today",
+      "Yesterday",
+      new Intl.DateTimeFormat(undefined, { weekday: "long", month: "long", day: "numeric" }).format(SEARCHES[3].at),
+    ]);
+    const first = rows(el)[0];
+    expect([...first.querySelectorAll(".ui-shis__scope")].map((s) => s.textContent)).toEqual(["Files"]);
+    expect(first.querySelector(".ui-shis__results")!.textContent).toBe("12 results");
+    expect(first.querySelector(".ui-shis__time")!.textContent).toBe(new Intl.RelativeTimeFormat(undefined, { numeric: "auto", style: "short" }).format(-5, "minute"));
+    expect(rows(el)[1].querySelector(".ui-shis__results")!.textContent).toBe("1 result");
+    expect(el.querySelectorAll('.ui-shis__list [tabindex="0"]')).toHaveLength(1);
+  });
 
   test("the Saved tab, arrow keys between tabs, and the filter", async () => {
     const el = await make();

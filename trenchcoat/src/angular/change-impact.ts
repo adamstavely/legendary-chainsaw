@@ -67,7 +67,6 @@ export class ChangeImpact {
   @Input() set locale(v: TcChangeImpact["locale"]) {
     this.#el.locale = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcChangeImpact["look"]) {
     this.#el.look = v;
   }

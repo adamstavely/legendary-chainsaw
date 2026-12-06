@@ -1,7 +1,7 @@
 /*
  * <tc-fine-tune-card> in real browsers: fields and the preview, the person's edits by typing, keys, scrubbing and
  * swatches, the agent's changes with their markers and the revert, controlled use, Adjust, narrow width, the React
- * wrapper and axe in both looks and both themes.
+ * wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -36,7 +36,7 @@ const SECTIONS: FineTuneSection[] = [
 ];
 const START: FineTuneValues = { w: 320, h: 180, radius: 8, opacity: 100, type: "Body", fill: "#ffffff" };
 
-const make = (look: "standard" | "clean" = "standard") =>
+const make = (look: "clean" = "clean") =>
   fixture<TcFineTuneCard>(html`<tc-fine-tune-card look=${look} heading="Findings summary" .sections=${SECTIONS} .values=${{ ...START }}></tc-fine-tune-card>`);
 const field = (el: Element, id: string) => el.querySelector<HTMLElement>(`[data-field="${id}"]`)!;
 const input = (el: Element, id: string) => field(el, id).querySelector<HTMLInputElement>("input")!;
@@ -50,27 +50,25 @@ const changes = (el: Element) => {
 };
 
 describe("tc-fine-tune-card", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: sections of named fields, a preview that follows them, and Adjust`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("ftc");
-      expect(el.dataset.look).toBe(look);
-      expect([...el.querySelectorAll("legend")].map((l) => l.textContent)).toEqual(["Layout", "Type"]);
-      expect(input(el, "w").value).toBe("320");
-      expect(input(el, "w").getAttribute("aria-label")).toBe("Width (px)");
-      expect(scrub(el, "w").getAttribute("role")).toBe("slider");
-      expect(scrub(el, "w").getAttribute("aria-valuetext")).toBe("320 px");
-      expect(scrub(el, "opacity").getAttribute("aria-valuetext")).toBe("100%");
-      expect(scrub(el, "opacity").getAttribute("aria-valuemax")).toBe("100");
-      expect(field(el, "type").querySelector("select")!.value).toBe("Body");
-      expect(field(el, "fill").querySelector('[role="radiogroup"]')).not.toBeNull();
-      const shape = el.querySelector<HTMLElement>(".ui-ftc__shape")!;
-      expect(shape.style.width).toBe("171px"); // 320 × 180 drawn into 220 × 96
-      expect(shape.style.height).toBe("96px");
-      expect(el.querySelector(".ui-ftc__preview")!.getAttribute("aria-hidden")).toBe("true");
-      expect(el.querySelector(".ui-ftc__adjust")!.textContent!.trim()).toBe("Adjust");
-    });
-  }
+  test(`sections of named fields, a preview that follows them, and Adjust`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("ftc");
+    expect(el.dataset.look).toBe("clean");
+    expect([...el.querySelectorAll("legend")].map((l) => l.textContent)).toEqual(["Layout", "Type"]);
+    expect(input(el, "w").value).toBe("320");
+    expect(input(el, "w").getAttribute("aria-label")).toBe("Width (px)");
+    expect(scrub(el, "w").getAttribute("role")).toBe("slider");
+    expect(scrub(el, "w").getAttribute("aria-valuetext")).toBe("320 px");
+    expect(scrub(el, "opacity").getAttribute("aria-valuetext")).toBe("100%");
+    expect(scrub(el, "opacity").getAttribute("aria-valuemax")).toBe("100");
+    expect(field(el, "type").querySelector("select")!.value).toBe("Body");
+    expect(field(el, "fill").querySelector('[role="radiogroup"]')).not.toBeNull();
+    const shape = el.querySelector<HTMLElement>(".ui-ftc__shape")!;
+    expect(shape.style.width).toBe("171px"); // 320 × 180 drawn into 220 × 96
+    expect(shape.style.height).toBe("96px");
+    expect(el.querySelector(".ui-ftc__preview")!.getAttribute("aria-hidden")).toBe("true");
+    expect(el.querySelector(".ui-ftc__adjust")!.textContent!.trim()).toBe("Adjust");
+  });
 
   test("typing commits on Enter or leaving, clamped to the range; Escape puts it back", async () => {
     const el = await make();
@@ -265,7 +263,7 @@ describe("tc-fine-tune-card", () => {
     test(`axe (${theme}): no violations in either look, with agent markers and the revert`, async () => {
       const wrap = document.body.appendChild(document.createElement("div"));
       wrap.style.colorScheme = theme;
-      wrap.innerHTML = `<tc-fine-tune-card look="standard" heading="Findings summary"></tc-fine-tune-card><tc-fine-tune-card look="clean" heading="Findings summary" adjusting></tc-fine-tune-card>`;
+      wrap.innerHTML = `<tc-fine-tune-card look="clean" heading="Findings summary"></tc-fine-tune-card><tc-fine-tune-card look="clean" heading="Findings summary" adjusting></tc-fine-tune-card>`;
       const els = [...wrap.querySelectorAll<TcFineTuneCard>("tc-fine-tune-card")];
       els.forEach((el) => {
         el.sections = SECTIONS;

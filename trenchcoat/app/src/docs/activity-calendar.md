@@ -35,12 +35,11 @@ the page.
 5. **Readout** `.ui-acal__readout` – the day under the pointer or focus, or the selected day, and its value
 6. **Legend** `.ui-acal__legend` – the shades from less to more, and no data when some days have none
 
-## Looks
+## Appearance
 
-Standard is a white card on a gray tray, with the header on the tray above it. Clean is one white card with the header
-as its first row. The squares, readout and legend are the same in both. The shades mix `--tc-acal-ink` (by default
-`--tc-chart-1`) into `--tc-acal-track`, and `--tc-acal-cell` sets the size of a day (11 px, 14 px on touch screens);
-set any of them on the element.
+One white card with the header as its first row. The shades mix `--tc-acal-ink` (by default `--tc-chart-1`) into
+`--tc-acal-track`, and `--tc-acal-cell` sets the size of a day (11 px, 14 px on touch screens); set any of them on the
+element.
 
 ## Keyboard
 

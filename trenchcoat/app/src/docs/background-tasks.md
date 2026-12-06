@@ -42,12 +42,11 @@ usual announcement says it finished. `notify` holds the watched tasks. Give `not
 8. **Bell** `.ui-bgt__bell` – notify me when this task finishes (`notifiable`); highlighted while it's on
 9. **Channels** `.ui-bgt__channels` – how to be told, with `notifyChannels`
 
-## Looks
+## Appearance
 
-Standard sets the panel's header on the gray tray, the list on a white card and Clear finished on the tray below it;
-its progress ring and bars are ink. Clean is one white card with the header as its first row, section labels as
-small capitals, quieter task labels, accent-coloured bars and thinner icons. Opened from the indicator, both looks
-use the menu surface with a plain title row, since a popover carries no card header.
+One white card with the header as its first row, section labels as small capitals, quiet task labels, accent-coloured
+bars and thin icons. Opened from the indicator, it uses the menu surface with a plain title row, since a popover
+carries no card header.
 
 ## Keyboard
 

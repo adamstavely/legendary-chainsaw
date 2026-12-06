@@ -9,7 +9,7 @@
 One piece of work as a card – status in words, a note, progress, a due date marked when overdue, people, what it delivers, spent against budget, effort and a "Synced · read-only" source, the whole card opening it
 
 - **Element:** `<tc-work-item>`
-- **Size:** 8.0 KB gzip · 25.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.6 KB gzip · 23.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -67,10 +67,9 @@ button, and either way opening it fires tc-open.
 8. **Money** `.ui-wki__money` – spent against budget, with a slim bar
 9. **Source** `.ui-wki__source` – where a mirrored item comes from
 
-## Looks
+## Appearance
 
-Both looks are a white card. Standard lifts it with the card shadow and a medium-weight title. Clean uses the quieter
-Clean shadow and a lighter title. The content is the same in both.
+A white card lifted with a quiet shadow and a light title.
 
 ## Usage
 
@@ -205,7 +204,6 @@ export class WorkItemExample {
 | `source` | `source` | `string \| undefined` | `undefined` | Where the item comes from when it's mirrored, e.g. "Synced · read-only" |
 | `href` | `href` | `string \| undefined` | `undefined` | Makes the title a link |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for dates and money, e.g. "en-GB"; by default the browser's |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -309,7 +307,7 @@ is always in words.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

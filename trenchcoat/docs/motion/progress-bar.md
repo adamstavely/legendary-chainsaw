@@ -9,7 +9,7 @@
 A thin bar for a wait of known or unknown length – a value or a sweep, which fills and fades out when done
 
 - **Element:** `<tc-progress-bar>`
-- **Size:** 4.8 KB gzip · 13.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 4.5 KB gzip · 11.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -48,9 +48,9 @@ A thin bar for a page or panel. With `value` it shows how far along things are; 
 2. **Fill** `.ui-pgb-fill` – how far along
 3. **Word** `.ui-pgb-word` – shown beside a still bar with reduced motion
 
-## Looks
+## Appearance
 
-No look of its own. A page can set `--tc-progress-bar-height`, `--tc-progress-bar-track` and `--tc-progress-bar-fill`.
+A page can set `--tc-progress-bar-height`, `--tc-progress-bar-track` and `--tc-progress-bar-fill`.
 
 ## Usage
 
@@ -139,11 +139,11 @@ export class ProgressBarExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-progress-bar-height` | `3px` | both |
-| `--tc-progress-bar-track` | `var(--tc-meter-track)` | both |
-| `--tc-progress-bar-fill` | `var(--tc-meter-fill)` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-progress-bar-height` | `3px` |
+| `--tc-progress-bar-track` | `var(--tc-meter-track)` |
+| `--tc-progress-bar-fill` | `var(--tc-meter-fill)` |
 
 #### Design tokens it reads (11)
 
@@ -207,7 +207,7 @@ The track is a `progressbar` named by `label`, with `aria-valuenow` as a percent
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

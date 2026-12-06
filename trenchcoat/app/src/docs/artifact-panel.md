@@ -34,11 +34,10 @@ into its preview.
 5. **Preview** `.ui-artp__preview` – the document, code, image or table
 6. **Caption** `.ui-artp__foot` – how many files and versions, or what's being written
 
-## Looks
+## Appearance
 
-Standard sets a white card on the gray tray, with the list on a gray column and the picked file raised on it; the
-caption (“3 files · 6 versions”) sits on the tray below. Clean is one white card with hairline rows, the picked file
-on a light fill, and the caption as the card's last row. On a narrow card both put the list above the preview.
+One white card with hairline rows, the picked file on a light fill, and the caption (“3 files · 6 versions”) as the
+card's last row. On a narrow card the list sits above the preview.
 
 ## Keyboard
 

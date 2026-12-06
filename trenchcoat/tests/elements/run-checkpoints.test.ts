@@ -1,5 +1,5 @@
 /*
- * <tc-run-checkpoints> in real browsers: the host and both looks, picking a step (listbox keyboard, pointer, strip),
+ * <tc-run-checkpoints> in real browsers: the host, picking a step (listbox keyboard, pointer, strip),
  * what a pick shows, controlled use, restoring (sync, async, failing), focus, the React wrapper and axe.
  */
 import { html } from "lit";
@@ -22,12 +22,12 @@ const LIST: RunCheckpoint[] = [
   { id: "d", title: "No snapshot here", at: 50_000, restorable: false },
   { id: "e", title: "Open a pull request", at: 66_000, status: "active", tokens: 300 },
 ];
-const looks = ["standard", "clean"] as const;
+const looks = ["clean"] as const;
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const plain = (s: string | null | undefined) => (s ?? "").replace(/ /g, " ").trim();
 const make = (attrs: { look?: string; selected?: string | null; status?: string } = {}) =>
   fixture<TcRunCheckpoints>(
-    html`<tc-run-checkpoints look=${attrs.look ?? "standard"} heading="Move billing to Postgres" status=${attrs.status ?? "running"} .elapsed=${70_000} .selected=${attrs.selected ?? null} .checkpoints=${LIST}></tc-run-checkpoints>`,
+    html`<tc-run-checkpoints look=${attrs.look ?? "clean"} heading="Move billing to Postgres" status=${attrs.status ?? "running"} .elapsed=${70_000} .selected=${attrs.selected ?? null} .checkpoints=${LIST}></tc-run-checkpoints>`,
   );
 const rows = (el: Element) => [...el.querySelectorAll<HTMLElement>('[role="option"]')];
 const key = async (target: Element, k: string) => {
@@ -47,9 +47,9 @@ describe("tc-run-checkpoints", () => {
       expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("Move billing to Postgres");
       expect(el.querySelector(".ui-rcp__count")!.textContent).toBe("Checkpoints · 5");
       expect(plain(el.querySelector(".ui-rcp__pill")!.textContent)).toBe("Live run");
-      // Standard: the foot sits on the tray, below the card · Clean: the card's last row
+      // The foot is the card's last row
       const foot = el.querySelector(".ui-rcp__foot")!;
-      expect(foot.parentElement!.classList.contains("ui-rcp__card")).toBe(look === "clean");
+      expect(foot.parentElement!.classList.contains("ui-rcp__card")).toBe(true);
     });
   }
 
@@ -301,7 +301,7 @@ describe("tc-run-checkpoints", () => {
     };
     const branched = (attrs: { look?: string; branch?: string | null } = {}) =>
       fixture<TcRunCheckpoints>(
-        html`<tc-run-checkpoints look=${attrs.look ?? "standard"} heading="Move billing to Postgres" status="running" .elapsed=${100_000} .checkpoints=${LIST} .branches=${[RETRY]} .branch=${attrs.branch ?? null}></tc-run-checkpoints>`,
+        html`<tc-run-checkpoints look=${attrs.look ?? "clean"} heading="Move billing to Postgres" status="running" .elapsed=${100_000} .checkpoints=${LIST} .branches=${[RETRY]} .branch=${attrs.branch ?? null}></tc-run-checkpoints>`,
       );
     const lanes = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-rcp__attempt")];
     const shownIds = (el: Element) => rows(el).map((r) => r.dataset.id);
@@ -441,7 +441,7 @@ describe("tc-run-checkpoints", () => {
     });
 
     for (const theme of ["light", "dark"] as const) {
-      test(`axe: attempts in both looks (${theme})`, async () => {
+      test(`axe: attempts (${theme})`, async () => {
         const wrap = await fixture(html`<div data-tc-theme=${theme} style=${theme === "dark" ? "background: #0e0e10; color-scheme: dark" : ""}>
           <tc-run-checkpoints heading="Standard" status="running" .elapsed=${100_000} .checkpoints=${LIST} .branches=${[RETRY]}></tc-run-checkpoints>
           <tc-run-checkpoints look="clean" heading="Clean" status="done" .checkpoints=${LIST} .branches=${[RETRY]} branch="original"></tc-run-checkpoints>

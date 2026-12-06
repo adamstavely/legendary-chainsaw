@@ -9,7 +9,7 @@
 Sources a knowledge base answers from – ingestion state and progress, docs and chunks, sync schedule, stale and duplicate warnings, and a handoff to chunk review
 
 - **Element:** `<tc-knowledge-source-manager>`
-- **Size:** 18.2 KB gzip · 64.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 17.8 KB gzip · 62.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -72,12 +72,11 @@ the files, links, crawl depth and texts. Unless that's prevented, the new source
 5. **Open source** `.ui-ksm__detail` – facts, warnings, the schedule and the actions
 6. **Add sources** `.ui-ksm__adder` – with `add-inline`: the drop area `.ui-ksm__drop`, links `.ui-ksm__links` with
 
-## Looks
+## Appearance
 
-Standard is a gray tray holding the header and Add source, with the list on a white card; kinds sit on tinted tiles
-and states are tinted pills. Clean is one white card with hairline dividers: outlined kind tiles, states as a coloured
-icon and plain label, thinner icons. Wide, the open source sits beside the list; narrow, below it, and in a narrow
-container the state shows as its icon alone.
+One white card with hairline dividers: outlined kind tiles, states as a coloured icon and plain label, thin icons.
+Wide, the open source sits beside the list; narrow, below it, and in a narrow container the state shows as its icon
+alone.
 
 ## Usage
 
@@ -211,7 +210,6 @@ export class KnowledgeSourceManagerExample {
 | `addInline` | `add-inline` | `boolean` | `false` | Add source opens the Add sources panel – files, links and pasted text – instead of firing tc-add |
 | `accept` | `accept` | `string` | `""` | The files the panel's picker and drop area take, as an input's `accept`: ".pdf,.docx,text/*" |
 | `maxFileSize` | `max-file-size` | `number \| undefined` | `undefined` | The largest file the panel takes, in bytes; larger ones are turned away with a reason |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -231,10 +229,10 @@ export class KnowledgeSourceManagerExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-knowledge-source-manager-row` | `60px` | both |
-| `--tc-knowledge-source-manager-side` | `340px` | both |
+| Custom property | Value |
+| --- | --- |
+| `--tc-knowledge-source-manager-row` | `60px` |
+| `--tc-knowledge-source-manager-side` | `340px` |
 
 #### Design tokens it reads (107)
 
@@ -469,7 +467,7 @@ says what to do first.
 
 ### Every component
 
-- Passes axe (WCAG 2.2 A and AA) in both looks, light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).

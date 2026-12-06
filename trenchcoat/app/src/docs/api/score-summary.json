@@ -110,14 +110,6 @@
      "readonly": true
     },
     {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
-    },
-    {
      "name": "hideIcon",
      "attribute": "hide-icon",
      "type": "boolean",
@@ -140,66 +132,39 @@
    "cssProperties": [
     {
      "name": "--tc-ssm-detractor",
-     "value": "var(--tc-status-danger-solid)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-status-danger-solid)"
     },
     {
      "name": "--tc-ssm-passive",
-     "value": "var(--tc-chart-neutral)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-chart-neutral)"
     },
     {
      "name": "--tc-ssm-promoter",
-     "value": "var(--tc-status-success-solid)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-status-success-solid)"
     },
     {
      "name": "--tc-ssm-csat-1",
-     "value": "var(--tc-status-danger-solid)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-status-danger-solid)"
     },
     {
      "name": "--tc-ssm-csat-2",
-     "value": "var(--tc-status-warning-solid)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-status-warning-solid)"
     },
     {
      "name": "--tc-ssm-csat-3",
-     "value": "var(--tc-chart-neutral)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-chart-neutral)"
     },
     {
      "name": "--tc-ssm-csat-4",
-     "value": "color-mix(in oklab, var(--tc-status-success-solid) 55%, var(--tc-surface-raised))",
-     "looks": [
-      "both"
-     ]
+     "value": "color-mix(in oklab, var(--tc-status-success-solid) 55%, var(--tc-surface-raised))"
     },
     {
      "name": "--tc-ssm-csat-5",
-     "value": "var(--tc-status-success-solid)",
-     "looks": [
-      "both"
-     ]
+     "value": "var(--tc-status-success-solid)"
     },
     {
      "name": "--tc-ssm-dist-h",
-     "value": "88px",
-     "looks": [
-      "both"
-     ]
+     "value": "88px"
     }
    ],
    "tokens": [
@@ -640,7 +605,7 @@
   "windowed": false
  },
  "size": {
-  "min": 51758,
-  "gzip": 14180
+  "min": 50084,
+  "gzip": 13817
  }
 }

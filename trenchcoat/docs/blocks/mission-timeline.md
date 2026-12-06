@@ -9,7 +9,7 @@
 The home of an agent product on one clock – what happened since you looked, every agent on its own lane of a live timeline, and what needs you, under one status filter for all three (uses `agent-lanes`, `decision-inbox`, `segmented-control`)
 
 - **Element:** `<tc-mission-timeline>`
-- **Size:** 27.6 KB gzip · 108.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 25.3 KB gzip · 89.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -23,7 +23,7 @@ The home of an agent product on one clock – what happened since you looked, ev
 
 ## Example
 
-The live example is in the gallery at `#/blocks/mission-timeline`, in both looks; Replay restarts its animations.
+The live example is in the gallery at `#/blocks/mission-timeline`; Replay restarts its animations.
 
 ## Overview
 
@@ -54,11 +54,10 @@ that status, and the events and decisions whose `agentId` it kept. Narrow, it st
 4. **Agents** `tc-agent-lanes` – a lane per agent, filtered
 5. **Needs you** `[data-ui="mtl"] > div > aside` – the Decision Inbox, filtered
 
-## Looks
+## Appearance
 
-The block is a page section, not a card. “Since you looked” sits on the gray tray in Standard and on a white card in
-Clean; the lanes and the inbox carry the look the rest of the way. Clean sets the heading in a lighter weight. Lanes
-wider than the room scroll inside the block, never the page.
+The block is a page section, not a card. “Since you looked” sits on a white card, and the heading is set in a lighter
+weight; the lanes and the inbox follow. Lanes wider than the room scroll inside the block, never the page.
 
 ## Usage
 
@@ -215,7 +214,6 @@ export class MissionTimelineExample {
 | `onApprove` | – | `LaneTaskHandler \| undefined` | `undefined` | Approve on a waiting task; it may return a promise |
 | `onReject` | – | `LaneTaskHandler \| undefined` | `undefined` | Reject on a waiting task; it may return a promise |
 | `openable` | `openable` | `boolean` | `false` | A task's details show Open, which fires tc-open |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -327,7 +325,7 @@ The lanes and the inbox announce their own changes.
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -355,7 +353,7 @@ The lanes and the inbox announce their own changes.
 | :has() | 105 | 121 | 15.4 | 15.4 | agent-lanes | Layout and state that depend on what's inside a part (an icon present, a focused field). |
 | inset | 87 | 66 | 14.1 | 14.1 | agent-lanes | – |
 | translate, scale and rotate properties | 104 | 72 | 14.1 | 14.1 | agent-lanes | – |
-| :is() and :where() | 88 | 78 | 14 | 14 | agent-lanes, internal/base, internal/mission, tokens.css | Every rule is keyed on :where() so the page can override it. |
+| :is() and :where() | 88 | 78 | 14 | 14 | agent-lanes, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
 | IntersectionObserver | 51 (Edge 15) | 55 | 12.1 | 12.2 | agent-lanes | – |
 | CSS masks (with the -webkit- prefix) | Any (Edge 79) | 53 | 4 | 3.2 | agent-lanes | – |
 

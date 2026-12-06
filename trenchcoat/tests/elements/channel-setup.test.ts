@@ -1,7 +1,7 @@
 /*
  * <tc-channel-setup> in real browsers: the step list, each step's check and error in words, connect, search and pick,
  * reply modes and business hours, the test, going live, controlled step and value, narrow width, the React wrapper and
- * axe in both looks and both themes.
+ * axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -22,7 +22,7 @@ const TARGETS = [
   { id: "travel", label: "#travel-and-expenses" },
 ];
 const VALUE: ChannelSetupValue = { targets: [], replies: "mentions", hours: { from: "09:00", to: "17:00", timeZone: "Europe/London" } };
-const make = (look: "standard" | "clean" = "standard") =>
+const make = (look: "clean" = "clean") =>
   fixture<TcChannelSetup>(
     html`<tc-channel-setup look=${look} heading="Put Policy Q&amp;A in team chat" channel="Team chat" agent="Policy Q&amp;A" .targets=${TARGETS} .value=${VALUE}></tc-channel-setup>`,
   );
@@ -35,20 +35,18 @@ const steps = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-chs__st
 const error = (el: Element) => el.querySelector(".ui-chs__error")?.textContent?.trim() ?? "";
 
 describe("tc-channel-setup", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: a step list, the first step's heading and Next`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("chs");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector("nav")!.getAttribute("aria-label")).toBe("Setup steps");
-      expect([...el.querySelectorAll(".ui-chs__step-name")].map((s) => s.textContent)).toEqual(["Connect", "Where", "When it replies", "Test", "Go live"]);
-      expect(steps(el)).toEqual(["current", "upcoming", "upcoming", "upcoming", "upcoming"]);
-      expect(el.querySelector('[aria-current="step"]')!.getAttribute("data-step")).toBe("connect");
-      expect(el.querySelector(".ui-chs__heading")!.textContent).toBe("Connect an account");
-      expect(el.querySelector(".ui-chs__back")).toBeNull();
-      expect(next(el).textContent!.trim()).toBe("Next");
-    });
-  }
+  test(`a step list, the first step's heading and Next`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("chs");
+    expect(el.dataset.look).toBe("clean");
+    expect(el.querySelector("nav")!.getAttribute("aria-label")).toBe("Setup steps");
+    expect([...el.querySelectorAll(".ui-chs__step-name")].map((s) => s.textContent)).toEqual(["Connect", "Where", "When it replies", "Test", "Go live"]);
+    expect(steps(el)).toEqual(["current", "upcoming", "upcoming", "upcoming", "upcoming"]);
+    expect(el.querySelector('[aria-current="step"]')!.getAttribute("data-step")).toBe("connect");
+    expect(el.querySelector(".ui-chs__heading")!.textContent).toBe("Connect an account");
+    expect(el.querySelector(".ui-chs__back")).toBeNull();
+    expect(next(el).textContent!.trim()).toBe("Next");
+  });
 
   test("the checks, as a function", () => {
     const ctx = { account: "", value: VALUE, testResult: null };
@@ -272,7 +270,7 @@ describe("tc-channel-setup", () => {
       const wrap = document.body.appendChild(document.createElement("div"));
       wrap.style.colorScheme = theme;
       for (const step of ["connect", "where", "when", "test", "live"] as const) {
-        wrap.innerHTML = `<tc-channel-setup look="standard" heading="A"></tc-channel-setup><tc-channel-setup look="clean" heading="B"></tc-channel-setup>`;
+        wrap.innerHTML = `<tc-channel-setup look="clean" heading="A"></tc-channel-setup><tc-channel-setup look="clean" heading="B"></tc-channel-setup>`;
         const els = [...wrap.querySelectorAll<TcChannelSetup>("tc-channel-setup")];
         els.forEach((el) =>
           Object.assign(el, { targets: TARGETS, account: step === "connect" ? "" : "A", step, value: { ...VALUE, replies: "hours" }, testResult: step === "test" ? { ok: false, message: "Not in the room." } : null }),

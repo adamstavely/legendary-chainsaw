@@ -36,14 +36,6 @@
      "default": "undefined",
      "description": "Accessible description of the scene – defaults to the product and the tools it connects",
      "readonly": false
-    },
-    {
-     "name": "look",
-     "attribute": "look",
-     "type": "Look | undefined",
-     "default": "undefined",
-     "description": "Visual style: \"standard\" or \"clean\"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else \"clean\"",
-     "readonly": false
     }
    ],
    "events": [],
@@ -423,7 +415,7 @@
   "windowed": false
  },
  "size": {
-  "min": 36866,
-  "gzip": 12978
+  "min": 35481,
+  "gzip": 12717
  }
 }

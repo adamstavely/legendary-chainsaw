@@ -9,7 +9,7 @@
 Letters cut from a liquid, flowing gradient – the color sweeps across the word the first time it's seen
 
 - **Element:** `<tc-gradient-text>`
-- **Size:** 6.0 KB gzip · 16.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 5.6 KB gzip · 15.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -151,14 +151,14 @@ export class GradientTextExample {
 
 *Custom properties on the element – set them on the element or an ancestor to adjust it.*
 
-| Custom property | Value | Look |
-| --- | --- | --- |
-| `--tc-gradient-text-c1` | `light-dark(#dd0674, #f472b6)` | both |
-| `--tc-gradient-text-c2` | `light-dark(#5e3ee0, #a78bfa)` | both |
-| `--tc-gradient-text-c3` | `light-dark(#ec4899, #f9a8d4)` | both |
-| `--tc-gradient-text-c4` | `light-dark(#7c5cff, #c4b5fd)` | both |
-| `--tc-gradient-text-sweep` | `1100ms` | both |
-| `--tc-gradient-text-passes` | `infinite` | not set – this fallback applies |
+| Custom property | Value |
+| --- | --- |
+| `--tc-gradient-text-c1` | `light-dark(#dd0674, #f472b6)` |
+| `--tc-gradient-text-c2` | `light-dark(#5e3ee0, #a78bfa)` |
+| `--tc-gradient-text-c3` | `light-dark(#ec4899, #f9a8d4)` |
+| `--tc-gradient-text-c4` | `light-dark(#7c5cff, #c4b5fd)` |
+| `--tc-gradient-text-sweep` | `1100ms` |
+| `--tc-gradient-text-passes` | `infinite` – not set; this fallback applies |
 
 #### Design tokens it reads (5)
 
@@ -241,7 +241,7 @@ is a heading of that level. Reduced motion shows the finished gradient with no s
 
 ### Every piece
 
-- Passes axe (WCAG 2.2 A and AA) light and dark, in Chromium, Firefox and WebKit.
+- Passes axe (WCAG 2.2 A and AA) in light and dark, in Chromium, Firefox and WebKit.
 - Forced colours (Windows High Contrast): controls keep a system-colour border, selection is Highlight, focus shows an outline.
 - Reduced motion: animations stop or shorten under `prefers-reduced-motion`.
 - Not yet tested with a screen reader by a person (VoiceOver, NVDA).
@@ -306,7 +306,7 @@ is a heading of that level. Reduced motion shows the finished gradient with no s
 | Typical update | **0.6 ms** | re-render with the same data |
 | First on the page | 8.9 ms | default properties; includes adding its CSS to the document |
 
-*Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
+*Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 
 ### Runtime
 

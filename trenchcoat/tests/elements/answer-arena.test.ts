@@ -31,18 +31,14 @@ const finishAnimations = (root: Element) =>
     .forEach((a) => a.finish());
 
 describe("tc-answer-arena", () => {
-  test("the host is the root, in both looks; prompt and two labelled panes", async () => {
-    const el = await fixture<TcAnswerArena>(html`<tc-answer-arena look="standard" prompt="Explain RAG" .answers=${done}></tc-answer-arena>`);
+  test("the host is the root; prompt and two labelled panes, in one card", async () => {
+    const el = await fixture<TcAnswerArena>(html`<tc-answer-arena prompt="Explain RAG" .answers=${done}></tc-answer-arena>`);
     expect(el.dataset.ui).toBe("arena");
-    expect(el.dataset.look).toBe("standard");
+    expect(el.dataset.look).toBe("clean");
     expect(el.querySelector(".tc-head__title")!.textContent).toBe("Prompt: Explain RAG");
     const panes = [...el.querySelectorAll("section.ui-arena__pane")];
     expect(panes.map((p) => p.getAttribute("aria-label"))).toEqual(["Answer A", "Answer B"]);
     expect(names(el)).toEqual(["Atlas", "Nova"]);
-    expect(el.querySelector(".ui-arena__card")).toBeNull();
-    el.look = "clean";
-    await settle();
-    expect(el.dataset.look).toBe("clean");
     expect(el.querySelector(".ui-arena__card .ui-arena__panes")).toBeTruthy();
   });
 

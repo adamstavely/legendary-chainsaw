@@ -34,11 +34,10 @@ app supplies the amounts; the kinds' names are properties.
 4. **Segment** `.ui-pvs__cell` – one kind's share of a row; pressing it opens the lineage
 5. **Footer** `.ui-pvs__foot` – the section with the smallest share from sources
 
-## Looks
+## Appearance
 
-Standard sets a white card in the gray tray, with the footer on the tray below. Clean is one white card with a
-shadow, the footer as its last row under a hairline, and slightly smaller legend figures. Both use the source-type
-colours: green for sources, violet for AI synthesis, gray for original writing.
+One white card with a shadow, the footer as its last row under a hairline, and slightly smaller legend figures. It
+uses the source-type colours: green for sources, violet for AI synthesis, gray for original writing.
 
 ## Keyboard
 

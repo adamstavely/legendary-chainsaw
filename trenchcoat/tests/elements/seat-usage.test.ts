@@ -1,7 +1,7 @@
 /*
  * <tc-seat-usage> in real browsers: the totals and their words, the bar, the cost, the breakdown table, idle members with
  * last active, ticking and Select all, reclaiming through the confirmation (Escape, focus), the React wrapper and axe in
- * both looks and both themes.
+ * both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -31,22 +31,20 @@ const IDLE: IdleMember[] = [
 ];
 const member = (el: Element, id: string) => el.querySelector<HTMLElement>(`.ui-seat__member[data-id="${id}"]`)!;
 const box = (el: Element, id: string) => member(el, id).querySelector<HTMLInputElement>("input")!;
-const make = (look: "standard" | "clean" = "standard") =>
+const make = (look: "clean" = "clean") =>
   fixture<TcSeatUsage>(html`<tc-seat-usage look=${look} locale="en-US" seat-price="30" now=${NOW} .groups=${GROUPS} .idle=${IDLE}></tc-seat-usage>`);
 
 describe("tc-seat-usage", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: the headline, the bar, the legend and the cost`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("seat");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector(".ui-seat__headline")!.textContent!.replace(/\s+/g, " ").trim()).toBe("112 of 150 seats used · 34 idle · 4 unassigned");
-      const segs = [...el.querySelectorAll<HTMLElement>(".ui-seat__summary .ui-seat__seg")].map((s) => parseFloat(s.style.inlineSize).toFixed(1));
-      expect(segs).toEqual(["74.7", "22.7"]);
-      expect([...el.querySelectorAll(".ui-seat__legend li")].map((l) => l.textContent!.trim())).toEqual(["Active 112", "Idle 34", "Unassigned 4"]);
-      expect(el.querySelector(".ui-seat__cost")!.textContent!.replace(/\s+/g, " ").trim()).toBe("Idle and unassigned seats cost $1,140 a month.");
-    });
-  }
+  test(`the headline, the bar, the legend and the cost`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("seat");
+    expect(el.dataset.look).toBe("clean");
+    expect(el.querySelector(".ui-seat__headline")!.textContent!.replace(/\s+/g, " ").trim()).toBe("112 of 150 seats used · 34 idle · 4 unassigned");
+    const segs = [...el.querySelectorAll<HTMLElement>(".ui-seat__summary .ui-seat__seg")].map((s) => parseFloat(s.style.inlineSize).toFixed(1));
+    expect(segs).toEqual(["74.7", "22.7"]);
+    expect([...el.querySelectorAll(".ui-seat__legend li")].map((l) => l.textContent!.trim())).toEqual(["Active 112", "Idle 34", "Unassigned 4"]);
+    expect(el.querySelector(".ui-seat__cost")!.textContent!.replace(/\s+/g, " ").trim()).toBe("Idle and unassigned seats cost $1,140 a month.");
+  });
 
   test("seatTotals: from groups or given totals, clamped", () => {
     expect(seatTotals(GROUPS)).toEqual({ paid: 150, assigned: 146, active: 112, idle: 34, unassigned: 4 });

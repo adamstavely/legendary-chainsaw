@@ -18,7 +18,7 @@ import { hushTip, unhushTip } from "./internal/trigger-tip";
  *   · revoked and expired keys fold away under "Inactive keys (n)"
  *   · times are epoch ms; the element reads the clock when it updates unless `now` is given
  * It only shows and asks: the server makes, stores and checks keys. The full secret is never kept after Done.
- * Standard: the header on a gray tray above a white card. Clean: one white card, the header its first row.
+ * One white card, the header its first row.
  *
  *   <tc-api-keys .keys=${keys} .scopes=${scopes}></tc-api-keys>
  */
@@ -576,12 +576,7 @@ export class TcApiKeys extends TcElement {
   }
 
   static override css = /* css */ `
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="akm"] {
-  position: relative; display: block; box-sizing: border-box; width: 100%;
-  padding: var(--tc-tray-inset); border-radius: var(--tc-tray-radius); background: var(--tc-surface-tray);
-  container-type: inline-size; font-family: var(--tc-font-sans); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-normal); color: var(--tc-text-primary); text-align: left; -webkit-font-smoothing: antialiased;
-}
-:where([data-look="clean"], [data-look="clean"] *)[data-ui="akm"] {
+[data-ui="akm"] {
   position: relative; display: block; box-sizing: border-box; width: 100%;
   border-radius: var(--tc-card-radius); background: var(--tc-surface-raised); box-shadow: var(--tc-card-shadow);
   container-type: inline-size; font-family: var(--tc-font-sans); font-size: var(--tc-font-size-sm); line-height: var(--tc-line-height-normal); color: var(--tc-text-primary); text-align: left; -webkit-font-smoothing: antialiased;
@@ -589,7 +584,6 @@ export class TcApiKeys extends TcElement {
 [data-ui="akm"] *, [data-ui="akm"] *::before, [data-ui="akm"] *::after { box-sizing: border-box; }
 [data-ui="akm"] :where(p, ul, fieldset) { margin: 0; }
 [data-ui="akm"] :where(ul) { padding: 0; list-style: none; }
-:where([data-look="standard"], [data-look="standard"] *)[data-ui="akm"] .ui-akm__card { border-radius: var(--tc-card-radius); background: var(--tc-surface-on-tray); box-shadow: var(--tc-card-shadow); overflow: hidden; }
 .ui-akm__count { color: var(--tc-text-secondary); font-size: var(--tc-font-size-xs); font-variant-numeric: tabular-nums; }
 .ui-akm__list { display: grid; }
 .ui-akm__list[hidden] { display: none; }

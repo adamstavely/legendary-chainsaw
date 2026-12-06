@@ -21,12 +21,11 @@ const logo = () => {
 const click = (el: Element, init: MouseEventInit = {}) => el.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, button: 0, ...init }));
 
 describe("tc-header-brand", () => {
-  for (const look of ["standard", "clean"] as const)
-    test(`${look}: renders the name and a cloned logo inside a link`, async () => {
+  test(`renders the name and a cloned logo inside a link`, async () => {
       const icon = logo();
-      const el = await fixture<TcHeaderBrand>(html`<tc-header-brand look=${look} name="Intellect" href="/home" .icon=${icon}></tc-header-brand>`);
+      const el = await fixture<TcHeaderBrand>(html`<tc-header-brand look=clean name="Intellect" href="/home" .icon=${icon}></tc-header-brand>`);
       expect(el.dataset.ui).toBe("hb");
-      expect(el.dataset.look).toBe(look);
+      expect(el.dataset.look).toBe("clean");
       const link = el.querySelector("a.ui-hb__brand")!;
       expect(link.getAttribute("href")).toBe("/home");
       expect(link.textContent!.trim()).toBe("Intellect");
@@ -79,7 +78,7 @@ describe("tc-header-brand", () => {
     expect(getComputedStyle(el).colorScheme).toBe("dark");
   });
 
-  test("axe: no violations, linked and plain, both looks", async () => {
+  test("axe: no violations, linked and plain", async () => {
     const wrap = await fixture(html`<div>
       <tc-header-brand name="Intellect" href="/" .icon=${logo()}></tc-header-brand>
       <tc-header-brand look="clean" name="Intellect" .icon=${logo()}></tc-header-brand>

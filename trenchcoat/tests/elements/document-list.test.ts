@@ -1,6 +1,6 @@
 /*
  * <tc-document-list> in real browsers: rows, masked numbers and revealing them, statuses and counts, View, the
- * roving keyboard, controlled use, the React wrapper and axe in both looks and both themes.
+ * roving keyboard, controlled use, the React wrapper and axe in both themes.
  */
 import { html } from "lit";
 import axe from "axe-core";
@@ -25,28 +25,26 @@ const DOCS: DocumentRecord[] = [
 
 const rowOf = (el: Element, id: string) => el.querySelector<HTMLElement>(`[data-id="${id}"]`)!;
 const key = (target: Element, k: string, init: KeyboardEventInit = {}) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true, ...init }));
-const make = (look: "standard" | "clean" = "standard") => fixture<TcDocumentList>(html`<tc-document-list look=${look} description="Review." .documents=${DOCS}></tc-document-list>`);
+const make = (look: "clean" = "clean") => fixture<TcDocumentList>(html`<tc-document-list look=${look} description="Review." .documents=${DOCS}></tc-document-list>`);
 
 describe("tc-document-list", () => {
-  for (const look of ["standard", "clean"] as const) {
-    test(`${look}: a row per document with type, country, reference, expiry, status and View`, async () => {
-      const el = await make(look);
-      expect(el.dataset.ui).toBe("dlst");
-      expect(el.dataset.look).toBe(look);
-      const list = el.querySelector(".ui-dlst__list")!;
-      expect(document.getElementById(list.getAttribute("aria-labelledby")!)!.textContent).toBe("Documents");
-      expect(list.querySelectorAll(".ui-dlst__row")).toHaveLength(5);
-      const p = rowOf(el, "p");
-      expect(p.querySelector(".ui-dlst__title")!.textContent).toBe("Passport · Spain");
-      expect(p.querySelector(".ui-dlst__ref")!.textContent).toBe("Reference DOC-1");
-      expect(p.querySelector(".ui-dlst__expiry")!.textContent).toBe(`Expires ${new Intl.DateTimeFormat(undefined, { day: "numeric", month: "short", year: "numeric" }).format(Date.UTC(2031, 2, 14, 12))}`);
-      expect(rowOf(el, "r").querySelector(".ui-dlst__expiry")!.textContent).toMatch(/^Expired /);
-      expect(rowOf(el, "u").querySelector(".ui-dlst__note")!.textContent).toBe("Forged template");
-      // One tab stop: the first row's View
-      expect(list.querySelectorAll('button[tabindex="0"]')).toHaveLength(1);
-      expect(p.querySelector(".ui-dlst__view")!.getAttribute("tabindex")).toBe("0");
-    });
-  }
+  test(`a row per document with type, country, reference, expiry, status and View`, async () => {
+    const el = await make("clean");
+    expect(el.dataset.ui).toBe("dlst");
+    expect(el.dataset.look).toBe("clean");
+    const list = el.querySelector(".ui-dlst__list")!;
+    expect(document.getElementById(list.getAttribute("aria-labelledby")!)!.textContent).toBe("Documents");
+    expect(list.querySelectorAll(".ui-dlst__row")).toHaveLength(5);
+    const p = rowOf(el, "p");
+    expect(p.querySelector(".ui-dlst__title")!.textContent).toBe("Passport · Spain");
+    expect(p.querySelector(".ui-dlst__ref")!.textContent).toBe("Reference DOC-1");
+    expect(p.querySelector(".ui-dlst__expiry")!.textContent).toBe(`Expires ${new Intl.DateTimeFormat(undefined, { day: "numeric", month: "short", year: "numeric" }).format(Date.UTC(2031, 2, 14, 12))}`);
+    expect(rowOf(el, "r").querySelector(".ui-dlst__expiry")!.textContent).toMatch(/^Expired /);
+    expect(rowOf(el, "u").querySelector(".ui-dlst__note")!.textContent).toBe("Forged template");
+    // One tab stop: the first row's View
+    expect(list.querySelectorAll('button[tabindex="0"]')).toHaveLength(1);
+    expect(p.querySelector(".ui-dlst__view")!.getAttribute("tabindex")).toBe("0");
+  });
 
   test("statuses: default names and tones, a mark in each pill, unknown statuses as neutral; counts in the header", async () => {
     const el = await make();
