@@ -2,6 +2,15 @@
 
 # Changelog
 
+## Unreleased – Agent visualizations: Decision Table, Threat Model, State Machine; a flame graph on Trace Waterfall
+
+All new pieces are drawn in the Clean look only.
+
+- **New [Decision Table](../components/decision-table.md):** rule tables with hit policies, case testing and overlap/gap warnings.
+- **New [Threat Model](../components/threat-model.md):** a data-flow diagram with trust boundaries, personal-data and secret marks, and STRIDE threats.
+- **New [State Machine](../components/state-machine.md):** a lifecycle diagram with keyboard navigation and a text view.
+- **[Trace Waterfall](../components/trace-waterfall.md):** a flame graph. `view="flame"` (`tc-view-change`, a header switch when `views` has both), `metric` time/cost/tokens, `aggregate` to merge siblings by name, total vs self on hover and focus, click or Enter to zoom with a breadcrumb, Escape to zoom out.
+
 ## Unreleased – Clean by default, chart totals, a shield on the terms; Screens, Agent Recap and Agent Crew removed; a leaner Agents category; duplicates merged; shared internals and a size budget; a React prop for every event; an unread divider
 
 ### Clean is the default look

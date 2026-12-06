@@ -1,0 +1,127 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "@adamstavely/trenchcoat/generative/schemas/tc-state-machine.json",
+  "title": "tc-state-machine",
+  "description": "A state machine – states laid out from the initial one, transitions as labelled arrows (self-loops too), the current\nstate ringed, the path so far with visit counts, buttons that fire the events leaving the current state, unreachable\nstates flagged, and a table of every transition as its text alternative.",
+  "type": "object",
+  "properties": {
+    "heading": {
+      "type": "string",
+      "description": "The heading, and the drawing's name"
+    },
+    "description": {
+      "type": "string",
+      "description": "The line under the heading; by default how many states and transitions, and where it stands"
+    },
+    "states": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/StateMachineState"
+      },
+      "description": "The states; the first \"initial\" one is where the layout starts"
+    },
+    "transitions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/StateMachineTransition"
+      },
+      "description": "The transitions between them; `from` equal to `to` draws a self-loop"
+    },
+    "current": {
+      "type": "string",
+      "description": "The state it's in; by default the initial state. Changed by firing an event unless a tc-transition listener calls preventDefault()"
+    },
+    "history": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "The states it has been in, oldest first – the path shown and the visit counts. Grows as events fire"
+    },
+    "selected": {
+      "type": "string",
+      "description": "The state whose transitions are open. Changed by the user unless a tc-selected-change listener calls preventDefault()"
+    },
+    "view": {
+      "type": "string",
+      "enum": [
+        "diagram",
+        "table"
+      ],
+      "description": "\"diagram\" (the default) or \"table\" – the transitions as rows"
+    },
+    "readOnly": {
+      "type": "boolean",
+      "description": "Hides the buttons that fire events – a read-only picture of the machine"
+    },
+    "hideIcon": {
+      "type": "boolean",
+      "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "StateMachineState": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/definitions/StateKind",
+          "description": "initial: where things start (the layout's first column); final: a way out; error: a failure end. Default normal"
+        },
+        "description": {
+          "type": "string",
+          "description": "One line shown when the state is opened"
+        }
+      },
+      "required": [
+        "id",
+        "label"
+      ],
+      "additionalProperties": false
+    },
+    "StateKind": {
+      "type": "string",
+      "enum": [
+        "error",
+        "final",
+        "initial",
+        "normal"
+      ]
+    },
+    "StateMachineTransition": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "string"
+        },
+        "to": {
+          "type": "string"
+        },
+        "event": {
+          "type": "string",
+          "description": "The event's name, e.g. \"Submit\""
+        },
+        "guard": {
+          "type": "string",
+          "description": "The condition, shown in brackets after the event"
+        },
+        "blocked": {
+          "type": "string",
+          "description": "Why it can't fire now – its button is disabled and says so"
+        }
+      },
+      "required": [
+        "from",
+        "to",
+        "event"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

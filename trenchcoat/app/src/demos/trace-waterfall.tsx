@@ -104,12 +104,20 @@ export default function Demo({ ui }: { ui: typeof UI }) {
     return () => window.clearTimeout(timer);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps -- one schedule for the demo's lifetime, from its first start
   const [critical, setCritical] = useState(true);
+  const [metric, setMetric] = useState<"time" | "cost" | "tokens">("time");
+  const [merged, setMerged] = useState(false);
   return (
     <div style={{ width: "100%", maxWidth: 860, display: "grid", gap: 12 }}>
-      <TraceWaterfall key={round} root={at(RUN, clock)!} startedAt={startedAt} title="Trace" criticalPath={critical} />
+      <TraceWaterfall key={round} root={at(RUN, clock)!} startedAt={startedAt} title="Trace" criticalPath={critical} views={["waterfall", "flame"]} metric={metric} aggregate={merged} />
       <div style={{ ...caption, display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
-        <span>Order by Cost lists the calls by what they cost; the critical path is the chain the run's length waited on.</span>
+        <span>Order by Cost lists the calls by what they cost; the critical path is the chain the run's length waited on. Switch to Flame graph and click a span to zoom in.</span>
         <span style={{ flex: "1 1 auto" }} />
+        <button type="button" style={buttonSm} onClick={() => setMetric(metric === "time" ? "cost" : metric === "cost" ? "tokens" : "time")}>
+          Flame widths: {metric}
+        </button>
+        <button type="button" style={buttonSm} aria-pressed={merged} onClick={() => setMerged(!merged)}>
+          {merged ? "Keep siblings apart" : "Merge siblings by name"}
+        </button>
         <button type="button" style={buttonSm} aria-pressed={critical} onClick={() => setCritical(!critical)}>
           {critical ? "Hide the critical path" : "Show the critical path"}
         </button>

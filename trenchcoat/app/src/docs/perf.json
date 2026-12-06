@@ -14231,6 +14231,114 @@
     "errors": []
    }
   },
+  "decision-table": {
+   "measuredAt": "2026-12-06",
+   "hash": "952f670625077334",
+   "bundle": {
+    "own": {
+     "min": 22002,
+     "gzip": 7679
+    },
+    "shared": [
+     {
+      "name": "Lit",
+      "kind": "lit",
+      "min": 20818
+     },
+     {
+      "name": "internal/card-head",
+      "kind": "internal",
+      "min": 4627
+     },
+     {
+      "name": "internal/decision-kit",
+      "kind": "internal",
+      "min": 3430
+     },
+     {
+      "name": "internal/base",
+      "kind": "internal",
+      "min": 2128
+     },
+     {
+      "name": "internal/kit",
+      "kind": "internal",
+      "min": 1348
+     },
+     {
+      "name": "internal/look",
+      "kind": "internal",
+      "min": 444
+     },
+     {
+      "name": "internal/styles",
+      "kind": "internal",
+      "min": 436
+     },
+     {
+      "name": "internal/controllers",
+      "kind": "internal",
+      "min": 132
+     },
+     {
+      "name": "select",
+      "kind": "element",
+      "min": 17802
+     }
+    ],
+    "withoutLit": {
+     "min": 52839,
+     "gzip": 15892
+    },
+    "withLit": {
+     "min": 74527,
+     "gzip": 23020
+    }
+   },
+   "render": {
+    "tag": "tc-decision-table",
+    "source": "demo",
+    "runs": 7,
+    "cold": 8.7,
+    "first": 2.3,
+    "update": 0.8,
+    "updateKind": "one item of rules replaced",
+    "nodes": 291,
+    "scale": {
+     "property": "rules",
+     "demoItems": 5,
+     "points": [
+      {
+       "items": 100,
+       "first": 20.9,
+       "update": 8.6,
+       "nodes": 4965
+      },
+      {
+       "items": 1000,
+       "first": 303.8,
+       "update": 179.6,
+       "nodes": 49245
+      }
+     ]
+    },
+    "idle": {
+     "visible": {
+      "frames": 0,
+      "timers": 0
+     },
+     "away": {
+      "frames": 0,
+      "timers": 0
+     },
+     "reducedMotion": {
+      "frames": 0,
+      "timers": 0
+     }
+    },
+    "errors": []
+   }
+  },
   "deploy-channels": {
    "measuredAt": "2026-12-06",
    "hash": "0cf7f7d017d2df0a",
@@ -19614,11 +19722,11 @@
   },
   "generated-ui": {
    "measuredAt": "2026-12-06",
-   "hash": "f652579a7bd4e6f4",
+   "hash": "c828926f9c44c300",
    "bundle": {
     "own": {
      "min": 34126,
-     "gzip": 10973
+     "gzip": 10892
     },
     "shared": [
      {
@@ -19687,6 +19795,11 @@
       "min": 13223
      },
      {
+      "name": "internal/threat-model-css",
+      "kind": "internal",
+      "min": 12064
+     },
+     {
       "name": "internal/text-details/identifier",
       "kind": "internal",
       "min": 11417
@@ -19700,6 +19813,11 @@
       "name": "internal/agent-plan-trail",
       "kind": "internal",
       "min": 10243
+     },
+     {
+      "name": "internal/trace-flame",
+      "kind": "internal",
+      "min": 10186
      },
      {
       "name": "internal/chart/calendar-month",
@@ -19745,6 +19863,16 @@
       "name": "internal/breakdown/ranked",
       "kind": "internal",
       "min": 8643
+     },
+     {
+      "name": "internal/state-machine-css",
+      "kind": "internal",
+      "min": 8515
+     },
+     {
+      "name": "internal/diagram",
+      "kind": "internal",
+      "min": 7089
      },
      {
       "name": "internal/heatmap-layouts",
@@ -19822,6 +19950,11 @@
       "min": 3546
      },
      {
+      "name": "internal/decision-kit",
+      "kind": "internal",
+      "min": 3500
+     },
+     {
       "name": "internal/chart/parse",
       "kind": "internal",
       "min": 3397
@@ -19845,6 +19978,11 @@
       "name": "internal/chart/svg-export",
       "kind": "internal",
       "min": 3218
+     },
+     {
+      "name": "internal/trace-waterfall-css",
+      "kind": "internal",
+      "min": 3052
      },
      {
       "name": "internal/ansi",
@@ -19954,7 +20092,7 @@
      {
       "name": "internal/layered-graph",
       "kind": "internal",
-      "min": 1382
+      "min": 1381
      },
      {
       "name": "internal/kit",
@@ -20149,7 +20287,7 @@
      {
       "name": "trace-waterfall",
       "kind": "element",
-      "min": 65174
+      "min": 63505
      },
      {
       "name": "region-dach",
@@ -20624,7 +20762,7 @@
      {
       "name": "cell-inspector",
       "kind": "element",
-      "min": 27935
+      "min": 27999
      },
      {
       "name": "import-review",
@@ -21097,6 +21235,11 @@
       "min": 19846
      },
      {
+      "name": "decision-table",
+      "kind": "element",
+      "min": 19803
+     },
+     {
       "name": "process-list",
       "kind": "element",
       "min": 19756
@@ -21139,7 +21282,7 @@
      {
       "name": "lineage-graph",
       "kind": "element",
-      "min": 19285
+      "min": 19284
      },
      {
       "name": "prioritisation-matrix",
@@ -21522,6 +21665,11 @@
       "min": 14662
      },
      {
+      "name": "threat-model",
+      "kind": "element",
+      "min": 14456
+     },
+     {
       "name": "message-drafts",
       "kind": "element",
       "min": 14443
@@ -21559,7 +21707,7 @@
      {
       "name": "case-review",
       "kind": "element",
-      "min": 13852
+      "min": 13856
      },
      {
       "name": "subagent-list",
@@ -21575,6 +21723,11 @@
       "name": "terminal",
       "kind": "element",
       "min": 13746
+     },
+     {
+      "name": "state-machine",
+      "kind": "element",
+      "min": 13625
      },
      {
       "name": "endpoint-bar",
@@ -22164,7 +22317,7 @@
      {
       "name": "src/generative/registry.ts",
       "kind": "other",
-      "min": 70239
+      "min": 70778
      },
      {
       "name": "src/generative/schemas/tc-ai-side-pane.json",
@@ -22542,6 +22695,11 @@
       "min": 4417
      },
      {
+      "name": "src/generative/schemas/tc-trace-waterfall.json",
+      "kind": "other",
+      "min": 4409
+     },
+     {
       "name": "src/generative/schemas/tc-step-picker.json",
       "kind": "other",
       "min": 4360
@@ -22600,6 +22758,11 @@
       "name": "src/generative/schemas/tc-chat-history.json",
       "kind": "other",
       "min": 4129
+     },
+     {
+      "name": "src/generative/schemas/tc-decision-table.json",
+      "kind": "other",
+      "min": 4099
      },
      {
       "name": "src/generative/schemas/tc-trust-center.json",
@@ -22682,14 +22845,14 @@
       "min": 3733
      },
      {
+      "name": "src/generative/schemas/tc-threat-model.json",
+      "kind": "other",
+      "min": 3716
+     },
+     {
       "name": "src/generative/schemas/tc-webhooks.json",
       "kind": "other",
       "min": 3702
-     },
-     {
-      "name": "src/generative/schemas/tc-trace-waterfall.json",
-      "kind": "other",
-      "min": 3701
      },
      {
       "name": "src/generative/schemas/tc-text-details.json",
@@ -23143,6 +23306,11 @@
      },
      {
       "name": "src/generative/schemas/tc-share-link-manager.json",
+      "kind": "other",
+      "min": 2826
+     },
+     {
+      "name": "src/generative/schemas/tc-state-machine.json",
       "kind": "other",
       "min": 2826
      },
@@ -24268,12 +24436,12 @@
      }
     ],
     "withoutLit": {
-     "min": 11143498,
-     "gzip": 2817677
+     "min": 11247206,
+     "gzip": 2813798
     },
     "withLit": {
-     "min": 11068745,
-     "gzip": 2789305
+     "min": 11171320,
+     "gzip": 2787229
     }
    },
    "render": {
@@ -46786,6 +46954,119 @@
     "errors": []
    }
   },
+  "state-machine": {
+   "measuredAt": "2026-12-06",
+   "hash": "7c9306cabffc5afe",
+   "bundle": {
+    "own": {
+     "min": 16112,
+     "gzip": 6172
+    },
+    "shared": [
+     {
+      "name": "Lit",
+      "kind": "lit",
+      "min": 21111
+     },
+     {
+      "name": "internal/state-machine-css",
+      "kind": "internal",
+      "min": 8497
+     },
+     {
+      "name": "internal/diagram",
+      "kind": "internal",
+      "min": 7035
+     },
+     {
+      "name": "internal/card-head",
+      "kind": "internal",
+      "min": 4629
+     },
+     {
+      "name": "internal/base",
+      "kind": "internal",
+      "min": 2125
+     },
+     {
+      "name": "internal/layered-graph",
+      "kind": "internal",
+      "min": 1365
+     },
+     {
+      "name": "internal/kit",
+      "kind": "internal",
+      "min": 1348
+     },
+     {
+      "name": "internal/controllers",
+      "kind": "internal",
+      "min": 1166
+     },
+     {
+      "name": "internal/look",
+      "kind": "internal",
+      "min": 445
+     },
+     {
+      "name": "internal/styles",
+      "kind": "internal",
+      "min": 435
+     }
+    ],
+    "withoutLit": {
+     "min": 43181,
+     "gzip": 13077
+    },
+    "withLit": {
+     "min": 65329,
+     "gzip": 20382
+    }
+   },
+   "render": {
+    "tag": "tc-state-machine",
+    "source": "demo",
+    "runs": 7,
+    "cold": 8.4,
+    "first": 1.4,
+    "update": 0.3,
+    "updateKind": "one item of transitions replaced",
+    "nodes": 167,
+    "scale": {
+     "property": "transitions",
+     "demoItems": 10,
+     "points": [
+      {
+       "items": 100,
+       "first": 3.3,
+       "update": 0.7,
+       "nodes": 716
+      },
+      {
+       "items": 1000,
+       "first": 23.9,
+       "update": 7.6,
+       "nodes": 6206
+      }
+     ]
+    },
+    "idle": {
+     "visible": {
+      "frames": 0,
+      "timers": 0
+     },
+     "away": {
+      "frames": 0,
+      "timers": 0
+     },
+     "reducedMotion": {
+      "frames": 0,
+      "timers": 0
+     }
+    },
+    "errors": []
+   }
+  },
   "status-morph": {
    "measuredAt": "2026-12-06",
    "hash": "69965be8b20445d4",
@@ -49927,6 +50208,109 @@
     "errors": []
    }
   },
+  "threat-model": {
+   "measuredAt": "2026-12-06",
+   "hash": "788eddfb880225ba",
+   "bundle": {
+    "own": {
+     "min": 16499,
+     "gzip": 5970
+    },
+    "shared": [
+     {
+      "name": "Lit",
+      "kind": "lit",
+      "min": 21089
+     },
+     {
+      "name": "internal/threat-model-css",
+      "kind": "internal",
+      "min": 12046
+     },
+     {
+      "name": "internal/card-head",
+      "kind": "internal",
+      "min": 4632
+     },
+     {
+      "name": "internal/base",
+      "kind": "internal",
+      "min": 2128
+     },
+     {
+      "name": "internal/kit",
+      "kind": "internal",
+      "min": 1348
+     },
+     {
+      "name": "internal/look",
+      "kind": "internal",
+      "min": 444
+     },
+     {
+      "name": "internal/styles",
+      "kind": "internal",
+      "min": 436
+     },
+     {
+      "name": "internal/controllers",
+      "kind": "internal",
+      "min": 132
+     }
+    ],
+    "withoutLit": {
+     "min": 37989,
+     "gzip": 11108
+    },
+    "withLit": {
+     "min": 60257,
+     "gzip": 18501
+    }
+   },
+   "render": {
+    "tag": "tc-threat-model",
+    "source": "demo",
+    "runs": 7,
+    "cold": 31.7,
+    "first": 3.1,
+    "update": 0.5,
+    "updateKind": "one item of elements replaced",
+    "nodes": 218,
+    "scale": {
+     "property": "elements",
+     "demoItems": 8,
+     "points": [
+      {
+       "items": 100,
+       "first": 5.4,
+       "update": 0.8,
+       "nodes": 586
+      },
+      {
+       "items": 1000,
+       "first": 23.9,
+       "update": 3.8,
+       "nodes": 4186
+      }
+     ]
+    },
+    "idle": {
+     "visible": {
+      "frames": 0,
+      "timers": 0
+     },
+     "away": {
+      "frames": 0,
+      "timers": 0
+     },
+     "reducedMotion": {
+      "frames": 0,
+      "timers": 0
+     }
+    },
+    "errors": []
+   }
+  },
   "tilt-card": {
    "measuredAt": "2026-12-06",
    "hash": "96dde6f38bbab9b2",
@@ -50587,17 +50971,22 @@
   },
   "trace-waterfall": {
    "measuredAt": "2026-12-06",
-   "hash": "c57486ccd48948d4",
+   "hash": "dd9471a508e1b0af",
    "bundle": {
     "own": {
-     "min": 67194,
-     "gzip": 17142
+     "min": 65627,
+     "gzip": 17120
     },
     "shared": [
      {
       "name": "Lit",
       "kind": "lit",
       "min": 21961
+     },
+     {
+      "name": "internal/trace-flame",
+      "kind": "internal",
+      "min": 10137
      },
      {
       "name": "internal/card-head",
@@ -50608,6 +50997,11 @@
       "name": "internal/controllers",
       "kind": "internal",
       "min": 3667
+     },
+     {
+      "name": "internal/trace-waterfall-css",
+      "kind": "internal",
+      "min": 3034
      },
      {
       "name": "internal/base",
@@ -50641,24 +51035,35 @@
      }
     ],
     "withoutLit": {
-     "min": 80309,
-     "gzip": 21260
+     "min": 91959,
+     "gzip": 24272
     },
     "withLit": {
-     "min": 103348,
-     "gzip": 28655
+     "min": 114798,
+     "gzip": 31745
     }
    },
    "render": {
     "tag": "tc-trace-waterfall",
     "source": "demo",
     "runs": 7,
-    "cold": 10.7,
-    "first": 1.6,
-    "update": 0.9,
-    "updateKind": "re-render with the same data",
-    "nodes": 95,
-    "scale": null,
+    "cold": 25.1,
+    "first": 2.5,
+    "update": 1,
+    "updateKind": "one item of views replaced",
+    "nodes": 99,
+    "scale": {
+     "property": "views",
+     "demoItems": 2,
+     "points": [
+      {
+       "items": 10000,
+       "first": 2.4,
+       "update": 0.9,
+       "nodes": 99
+      }
+     ]
+    },
     "idle": {
      "visible": {
       "frames": 0,

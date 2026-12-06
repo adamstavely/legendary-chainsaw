@@ -69,13 +69,13 @@
     "decisionLabels": {
       "type": "object",
       "properties": {
+        "deny": {
+          "type": "string"
+        },
         "allow": {
           "type": "string"
         },
         "require-approval": {
-          "type": "string"
-        },
-        "deny": {
           "type": "string"
         },
         "hard-stop": {

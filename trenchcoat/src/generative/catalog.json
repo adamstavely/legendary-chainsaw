@@ -1140,6 +1140,15 @@
     ]
   },
   {
+    "tag": "tc-decision-table",
+    "name": "DecisionTable",
+    "description": "A policy as rules: condition columns, an outcome, a hit policy and hit counts; test a case, see what matches and why, and get warned about overlaps, dead rules and gaps.",
+    "events": [
+      "tc-test-case-change",
+      "tc-rules-change"
+    ]
+  },
+  {
     "tag": "tc-deploy-channels",
     "name": "DeployChannels",
     "description": "Where an agent can be reached – one row per channel with its status in words, the version it serves, last week's traffic and Set up, Configure, Pause or Resume.",
@@ -3431,6 +3440,16 @@
     "events": []
   },
   {
+    "tag": "tc-state-machine",
+    "name": "StateMachine",
+    "description": "A state machine – states laid out from the initial one, transitions as labelled arrows (self-loops too), the current",
+    "events": [
+      "tc-transition",
+      "tc-selected-change",
+      "tc-view-change"
+    ]
+  },
+  {
     "tag": "tc-status-morph",
     "name": "StatusMorph",
     "description": "One state's mark changing into the next, with its word.",
@@ -3679,6 +3698,15 @@
     ]
   },
   {
+    "tag": "tc-threat-model",
+    "name": "ThreatModel",
+    "description": "A data-flow diagram of an AI feature: elements inside trust boundaries, the flows between them and the STRIDE",
+    "events": [
+      "tc-selected-change",
+      "tc-status-filter-change"
+    ]
+  },
+  {
     "tag": "tc-todo-list",
     "name": "TodoList",
     "description": "A to-do list – add, tick off, edit, reorder and remove (with Undo), All / To do / Done tabs with counts, progress",
@@ -3727,7 +3755,8 @@
     "events": [
       "tc-collapsed-change",
       "tc-open-change",
-      "tc-sort-change"
+      "tc-sort-change",
+      "tc-view-change"
     ]
   },
   {

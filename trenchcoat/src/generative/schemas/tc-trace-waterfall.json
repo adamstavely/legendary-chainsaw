@@ -121,6 +121,34 @@
       ],
       "description": "\"time\" shows the timeline; \"cost\" lists the calls by cost, most expensive first. Changed by the user unless tc-sort-change is prevented"
     },
+    "view": {
+      "type": "string",
+      "enum": [
+        "flame",
+        "waterfall"
+      ],
+      "description": "\"waterfall\" shows the tree and timeline; \"flame\" the flame graph. Changed by the user unless tc-view-change is prevented"
+    },
+    "views": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/TraceView"
+      },
+      "description": "The views to switch between in the header – the switch shows when it has both, e.g. views=\"waterfall flame\""
+    },
+    "metric": {
+      "type": "string",
+      "enum": [
+        "cost",
+        "time",
+        "tokens"
+      ],
+      "description": "What the flame graph's widths show: \"time\", \"cost\" or \"tokens\" (each span with everything under it)"
+    },
+    "aggregate": {
+      "type": "boolean",
+      "description": "In the flame graph, merges siblings with the same name and kind into one box"
+    },
     "hideIcon": {
       "type": "boolean",
       "description": "Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it"
@@ -212,6 +240,13 @@
         "start"
       ],
       "additionalProperties": false
+    },
+    "TraceView": {
+      "type": "string",
+      "enum": [
+        "flame",
+        "waterfall"
+      ]
     }
   }
 }

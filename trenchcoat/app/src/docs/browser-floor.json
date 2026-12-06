@@ -11,13 +11,13 @@
    "features": [
     "light-dark"
    ],
-   "elements": 443
+   "elements": 446
   },
   "edge": {
    "features": [
     "light-dark"
    ],
-   "elements": 443
+   "elements": 446
   },
   "firefox": {
    "features": [
@@ -29,13 +29,13 @@
    "features": [
     "light-dark"
    ],
-   "elements": 443
+   "elements": 446
   },
   "safari_ios": {
    "features": [
     "light-dark"
    ],
-   "elements": 443
+   "elements": 446
   }
  },
  "features": [
@@ -52,7 +52,7 @@
    },
    "progressive": false,
    "why": "Every colour token is a light / dark pair; without it no colour token resolves.",
-   "elements": 443
+   "elements": 446
   },
   {
    "id": "color-mix",
@@ -67,7 +67,7 @@
    },
    "progressive": false,
    "why": "Tints and washes mixed from the tokens.",
-   "elements": 443
+   "elements": 446
   },
   {
    "id": "is-where",
@@ -82,7 +82,7 @@
    },
    "progressive": false,
    "why": "Every rule is keyed on :where() so the page can override it.",
-   "elements": 443
+   "elements": 446
   },
   {
    "id": "focus-visible",
@@ -97,7 +97,7 @@
    },
    "progressive": false,
    "why": "Focus rings for keyboard users.",
-   "elements": 442
+   "elements": 445
   },
   {
    "id": "container-size",
@@ -112,7 +112,7 @@
    },
    "progressive": false,
    "why": "Components adapt to the width they're given, not the window's.",
-   "elements": 328
+   "elements": 329
   },
   {
    "id": "inset",
@@ -126,7 +126,7 @@
     "safari_ios": "14.1"
    },
    "progressive": false,
-   "elements": 221
+   "elements": 223
   },
   {
    "id": "inert",
@@ -141,7 +141,7 @@
    },
    "progressive": false,
    "why": "Closed and leaving parts are out of the tab order and hidden from screen readers.",
-   "elements": 193
+   "elements": 195
   },
   {
    "id": "resize-observer",
@@ -198,7 +198,7 @@
     "safari_ios": "14.1"
    },
    "progressive": false,
-   "elements": 74
+   "elements": 75
   },
   {
    "id": "clipboard",
@@ -387,7 +387,7 @@
    },
    "progressive": true,
    "without": "In a forced-colours mode the browser's own adjustments apply, without the components' fixes.",
-   "elements": 443
+   "elements": 446
   },
   {
    "id": "adopted-stylesheets",
@@ -402,7 +402,7 @@
    },
    "progressive": true,
    "without": "Each element type's CSS goes into one <style> element in <head> instead – it looks and works the same.",
-   "elements": 442
+   "elements": 445
   },
   {
    "id": "scrollbar-width",
@@ -417,7 +417,7 @@
    },
    "progressive": true,
    "without": "Scrollbars keep the browser's default width.",
-   "elements": 115
+   "elements": 116
   },
   {
    "id": "overscroll-contain",
@@ -432,7 +432,7 @@
    },
    "progressive": true,
    "without": "Scrolling past the end of a list carries on scrolling the page.",
-   "elements": 87
+   "elements": 88
   },
   {
    "id": "popover",
@@ -552,7 +552,7 @@
    },
    "progressive": true,
    "without": "Parts appear without their entry transition.",
-   "elements": 5
+   "elements": 6
   },
   {
    "id": "scrollbar-gutter",
