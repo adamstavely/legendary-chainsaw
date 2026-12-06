@@ -2,7 +2,7 @@
 
 # Spot illustrations
 
-Small illustrations for page headers, cards, empty states and docs – 258 of them, in Trenchcoat's soft style: a tile,
+Small illustrations for page headers, cards, empty states and docs – 260 of them, in Trenchcoat's soft style: a tile,
 one pastel blue mark with a darker edge and ink, and a soft glow beneath. Each is a single self-contained SVG in
 `illustrations/spot/<folder>/<name>.svg`, with nothing to install and no stylesheet to load.
 
@@ -20,9 +20,9 @@ when it says something the words beside it don't. Keep the words beside the pict
 
 ## All of them
 
-258 illustrations
+260 illustrations
 
-### Foundations and components (41)
+### Foundations and components (43)
 
 - Accessibility – `foundations/accessibility.svg`
 - Capability Logos – `foundations/capability-logos.svg`
@@ -37,6 +37,8 @@ when it says something the words beside it don't. Keep the words beside the pict
 - Component Testing – `foundations/component-testing.svg`
 - Components – `foundations/components.svg`
 - Country Flags – `foundations/country-flags.svg`
+- Dashboard Design Process – `foundations/dashboard-process.svg`
+- Dashboard Design Tradeoffs – `foundations/dashboard-tradeoffs.svg`
 - Dashboard Patterns – `foundations/dashboard-patterns.svg`
 - Dashboard Types – `foundations/dashboard-types.svg`
 - Data Viz – `foundations/data-viz.svg`
