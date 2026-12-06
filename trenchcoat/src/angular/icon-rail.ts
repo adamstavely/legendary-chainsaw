@@ -39,9 +39,6 @@ export class IconRail {
   @Input() set bare(v: TcIconRail["bare"] | "" | "true" | "false") {
     this.#el.bare = typeof v === "string" ? v !== "false" : v;
   }
-  @Input() set look(v: TcIconRail["look"]) {
-    this.#el.look = v;
-  }
   /**
    * A button was chosen or let go ({ selected, item }: IconRailSelectedChange); cancelable – prevented, `selected` stays as it was
    * Types $event; the element dispatches the event itself.

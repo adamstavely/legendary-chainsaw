@@ -47,9 +47,6 @@ export class TestimonialWall {
   @Input() set buttonLabels(v: TcTestimonialWall["buttonLabels"]) {
     this.#el.buttonLabels = v;
   }
-  @Input() set look(v: TcTestimonialWall["look"]) {
-    this.#el.look = v;
-  }
   /**
    * The Pause / Play button was pressed ({ paused }: TestimonialPausedChange); cancelable – prevented, `paused` stays as it is (controlled use)
    * Types $event; the element dispatches the event itself.

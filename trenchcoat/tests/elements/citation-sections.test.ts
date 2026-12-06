@@ -20,7 +20,7 @@ afterEach(cleanup);
 const COUNTS = { intro: 107, methods: 13, results: 11, discussion: 114, other: 120 };
 const legend = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-cts__row")];
 const readout = (el: Element) => el.querySelector(".ui-cts__readout")!.textContent!.replace(/\s+/g, " ").trim();
-const make = (look: "clean" = "clean") => fixture<TcCitationSections>(html`<tc-citation-sections look=${look} .counts=${COUNTS}></tc-citation-sections>`);
+const make = () => fixture<TcCitationSections>(html`<tc-citation-sections .counts=${COUNTS}></tc-citation-sections>`);
 const runAxe = async (wrap: Element) => {
   await finish(wrap);
   const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
@@ -39,9 +39,9 @@ const react = async (node: React.ReactElement) => {
 
 describe("tc-citation-sections", () => {
   test(`five segments, a legend named by the caption, rows read with count and share`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("cts");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelectorAll(".ui-cts__seg")).toHaveLength(5);
     const list = el.querySelector(".ui-cts__legend")!;
     expect(document.getElementById(list.getAttribute("aria-labelledby")!)!.textContent).toBe("Sections");
@@ -129,10 +129,10 @@ describe("tc-citation-sections", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-citation-sections source="Larkfield Index" href="#c" .counts=${COUNTS}></tc-citation-sections>
-        <tc-citation-sections look="clean" .counts=${COUNTS}></tc-citation-sections>
+        <tc-citation-sections .counts=${COUNTS}></tc-citation-sections>
       </div>`);
       expect(await runAxe(wrap)).toEqual([]);
     });

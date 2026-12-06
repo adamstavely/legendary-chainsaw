@@ -9,7 +9,7 @@
 Account card with the signed-in user, menu actions and profile setup progress
 
 - **Element:** `<tc-profile-menu>`
-- **Size:** 7.7 KB gzip · 23.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.7 KB gzip · 23.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -351,16 +351,15 @@ adds something the name doesn't.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 22.0 KB | 6.3 KB |
-| Lit · the library every element is built on, the parts it uses | 21.4 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 16.1 KB | 5.7 KB |
+| Lit · the library every element is built on, the parts it uses | 18.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **30.3 KB** | **8.7 KB** |
-| With Lit – the first component on a page | 52.8 KB | 16.3 KB |
+| **Added to a page that already has Lit** | **23.0 KB** | **7.7 KB** |
+| With Lit – the first component on a page | 42.0 KB | 14.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -368,13 +367,13 @@ adds something the name doesn't.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.7 ms** | the gallery demo's data, 58 DOM nodes – to layout, median of 7 |
+| First render | **0.8 ms** | the gallery demo's data, 58 DOM nodes – to layout, median of 7 |
 | Typical update | **0.5 ms** | one item of items replaced |
-| First on the page | 9.4 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.7 ms | items: first render, 668 nodes; update 1.4 ms |
-| 1,000 items | 21 ms | items: first render, 6,518 nodes; update 16 ms |
+| First on the page | 8.0 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.0 ms | items: first render, 668 nodes; update 1.4 ms |
+| 1,000 items | 19 ms | items: first render, 6,518 nodes; update 12 ms |
 
-1,000 items of items: 21 ms, 6,518 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of items: 19 ms, 6,518 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

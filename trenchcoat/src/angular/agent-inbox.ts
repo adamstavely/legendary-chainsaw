@@ -70,9 +70,6 @@ export class AgentInbox {
   @Input() set locale(v: TcAgentInbox["locale"]) {
     this.#el.locale = v;
   }
-  @Input() set look(v: TcAgentInbox["look"]) {
-    this.#el.look = v;
-  }
   /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
   @Input() set hideIcon(v: TcAgentInbox["hideIcon"] | "" | "true" | "false") {
     this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;

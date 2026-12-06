@@ -44,14 +44,14 @@ const ENTITIES: CoEntity[] = [
 const row = (el: Element, id: string) => el.querySelector<HTMLButtonElement>(`.ui-coc__row[data-id="${id}"]`)!;
 const order = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-coc__row")].map((r) => r.dataset.id);
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
-const make = (look: "clean" = "clean") =>
-  fixture<TcCoOccurrence>(html`<tc-co-occurrence look=${look} window="120-day window" events="20" .sources=${SOURCES} .entities=${ENTITIES}></tc-co-occurrence>`);
+const make = () =>
+  fixture<TcCoOccurrence>(html`<tc-co-occurrence window="120-day window" events="20" .sources=${SOURCES} .entities=${ENTITIES}></tc-co-occurrence>`);
 
 describe("tc-co-occurrence", () => {
   test(`rows by score with strength, share, counts and score; the header's window and stats`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("coc");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(order(el)).toEqual(["ana", "ben", "cy"]);
     expect([...el.querySelectorAll<HTMLElement>(".ui-coc__strength")].map((s) => s.textContent!.trim())).toEqual(["Always together", "Frequent", "Occasional"]);
     expect(row(el, "ana").querySelector(".ui-coc__share-text")!.textContent).toBe("80% · 16 of 20 events");
@@ -194,11 +194,11 @@ describe("tc-co-occurrence", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
-        <tc-co-occurrence look="clean" description="Accounts in the same events." window="120-day window" events="20" .sources=${SOURCES} .entities=${ENTITIES} .selected=${"ana"}></tc-co-occurrence>
-        <tc-co-occurrence look="clean" description="Accounts in the same events." window="120-day window" events="20" .sources=${SOURCES} .entities=${ENTITIES} .selected=${"ana"}></tc-co-occurrence>
-        <tc-co-occurrence look="clean" events="20" .sources=${SOURCES} .entities=${ENTITIES} .selected=${"ben"}></tc-co-occurrence>
+        <tc-co-occurrence description="Accounts in the same events." window="120-day window" events="20" .sources=${SOURCES} .entities=${ENTITIES} .selected=${"ana"}></tc-co-occurrence>
+        <tc-co-occurrence description="Accounts in the same events." window="120-day window" events="20" .sources=${SOURCES} .entities=${ENTITIES} .selected=${"ana"}></tc-co-occurrence>
+        <tc-co-occurrence events="20" .sources=${SOURCES} .entities=${ENTITIES} .selected=${"ben"}></tc-co-occurrence>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

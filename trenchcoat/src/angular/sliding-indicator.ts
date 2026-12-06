@@ -35,7 +35,4 @@ export class SlidingIndicator {
   @Input() set place(v: TcSlidingIndicator["place"]) {
     this.#el.place = v;
   }
-  @Input() set look(v: TcSlidingIndicator["look"]) {
-    this.#el.look = v;
-  }
 }

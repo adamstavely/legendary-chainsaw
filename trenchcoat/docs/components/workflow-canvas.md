@@ -9,7 +9,7 @@
 An agent workflow as a node graph – step cards with their kind, status in a mark and a word, and curved labelled connectors; pan and zoom, drag steps and connect them from their ports or the keyboard (M moves, C connects, A adds), a flowing connector into the running step, and the same graph as a list
 
 - **Element:** `<tc-workflow-canvas>`
-- **Size:** 14.5 KB gzip · 48.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.5 KB gzip · 48.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -502,17 +502,16 @@ is a numbered list of the same steps.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 41.6 KB | 12.3 KB |
-| Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 40.7 KB | 12.2 KB |
+| Lit · the library every element is built on, the parts it uses | 17.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.0 KB | – |
-| **Added to a page that already has Lit** | **50.9 KB** | **15.1 KB** |
-| With Lit – the first component on a page | 72.6 KB | 22.4 KB |
+| **Added to a page that already has Lit** | **48.5 KB** | **14.5 KB** |
+| With Lit – the first component on a page | 66.7 KB | 20.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -520,10 +519,10 @@ is a numbered list of the same steps.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.7 ms** | the gallery demo's data, 184 DOM nodes – to layout, median of 7 |
+| First render | **1.6 ms** | the gallery demo's data, 184 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | one item of nodes replaced |
-| First on the page | 10 ms | default properties; includes adding its CSS to the document |
-| 100 items | 7.0 ms | nodes: first render, 1,421 nodes; update 0.8 ms |
+| First on the page | 9.4 ms | default properties; includes adding its CSS to the document |
+| 100 items | 7.0 ms | nodes: first render, 1,421 nodes; update 0.9 ms |
 | 1,000 items | 85 ms | nodes: first render, 13,379 nodes; update 19 ms |
 
 1,000 items of nodes: 85 ms. It renders every item, so a first render passes 50 ms (a long task) at about 590 items – page or filter longer lists.

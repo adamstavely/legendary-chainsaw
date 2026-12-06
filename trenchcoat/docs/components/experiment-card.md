@@ -9,7 +9,7 @@
 An A/B test in two lines that quietly unfolds on hover – variants linked to a tiny chart, a metric switch with rolling numbers, and a winner you pick with a click
 
 - **Element:** `<tc-experiment-card>`
-- **Size:** 11.1 KB gzip · 37.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.0 KB gzip · 37.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -468,18 +468,17 @@ try again” when the action's promise rejects; while it runs the action button 
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 41.3 KB | 9.7 KB |
-| Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 29.5 KB | 8.8 KB |
+| Lit · the library every element is built on, the parts it uses | 18.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
 | `src/internal/ease.ts` · Dependency | 0.0 KB | – |
-| **Added to a page that already has Lit** | **50.8 KB** | **12.5 KB** |
-| With Lit – the first component on a page | 73.4 KB | 19.9 KB |
+| **Added to a page that already has Lit** | **37.5 KB** | **11.0 KB** |
+| With Lit – the first component on a page | 56.7 KB | 17.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -487,13 +486,13 @@ try again” when the action's promise rejects; while it runs the action button 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.6 ms** | the gallery demo's data, 68 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of variants replaced |
-| First on the page | 18 ms | default properties; includes adding its CSS to the document |
-| 100 items | 21 ms | variants: first render, 1,263 nodes; update 2.3 ms |
-| 1,000 items | 123 ms | variants: first render, 12,363 nodes; update 21 ms |
+| First render | **1.1 ms** | the gallery demo's data, 68 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of variants replaced |
+| First on the page | 8.2 ms | default properties; includes adding its CSS to the document |
+| 100 items | 8.9 ms | variants: first render, 1,263 nodes; update 1.4 ms |
+| 1,000 items | 108 ms | variants: first render, 12,363 nodes; update 22 ms |
 
-1,000 items of variants: 123 ms. It renders every item, so a first render passes 50 ms (a long task) at about 410 items – page or filter longer lists.
+1,000 items of variants: 108 ms. It renders every item, so a first render passes 50 ms (a long task) at about 460 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

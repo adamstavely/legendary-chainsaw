@@ -620,7 +620,7 @@ ${keys.map(
         ? html`<div class="ui-tdef__schema">
             <button type="button" class="ui-tdef__schema-toggle" aria-expanded=${this.schemaOpen ? "true" : "false"} aria-controls=${`${id}-schema`} @click=${() => (this.schemaOpen = !this.schemaOpen)}>${chevronRight()}JSON Schema<span class="ui-tdef__schema-note">what the model receives</span></button>
             <div id=${`${id}-schema`} class="ui-tdef__schema-body" ?hidden=${!this.schemaOpen}>
-              ${this.schemaOpen ? html`<tc-code-block look="clean" bare language="json" filename="Input schema" .code=${JSON.stringify(this.schema, null, 2)} .lineNumbers=${false} max-height="280"></tc-code-block>` : nothing}
+              ${this.schemaOpen ? html`<tc-code-block bare language="json" filename="Input schema" .code=${JSON.stringify(this.schema, null, 2)} .lineNumbers=${false} max-height="280"></tc-code-block>` : nothing}
             </div>
           </div>`
         : nothing}

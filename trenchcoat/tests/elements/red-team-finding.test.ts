@@ -36,15 +36,15 @@ const finding = (id: string, title: string, extra: Partial<Finding> = {}): Findi
   ...extra,
 });
 const FINDINGS = [finding("f-1", "First"), finding("f-2", "Second", { severity: "high", status: "investigating" }), finding("f-3", "Third", { status: "resolved", severity: "low" })];
-const make = (look: "clean" = "clean") => fixture<TcRedTeamFinding>(html`<tc-red-team-finding look=${look} .now=${NOW} .findings=${FINDINGS}></tc-red-team-finding>`);
+const make = () => fixture<TcRedTeamFinding>(html`<tc-red-team-finding .now=${NOW} .findings=${FINDINGS}></tc-red-team-finding>`);
 const title = (el: Element) => el.querySelector(".ui-rtf__title")?.textContent;
 const options = (el: Element) => [...el.querySelectorAll<HTMLElement>('[role="option"]')];
 
 describe("tc-red-team-finding", () => {
   test(`a listbox with one tab stop and the open count; the first finding's detail`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("rtf");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     const list = el.querySelector('[role="listbox"]')!;
     expect(document.getElementById(list.getAttribute("aria-labelledby")!)!.textContent).toBe("Findings");
     expect(options(el).filter((o) => o.tabIndex === 0)).toHaveLength(1);
@@ -59,7 +59,7 @@ describe("tc-red-team-finding", () => {
     expect(detail.querySelector(".ui-rtf__mono")!.textContent).toBe("scn-f-1");
     expect(detail.querySelector("div.ui-rtf__ev")).not.toBeNull();
     expect(detail.querySelector("button.ui-rtf__ev")).toBeNull();
-    expect(detail.querySelector("tc-agent-ledger")!.getAttribute("data-look")).toBe("clean");
+    expect(detail.querySelector("tc-agent-ledger")!.getAttribute("data-tc")).toBe("");
   });
 
   test("↑ ↓ Home End pick and the detail follows, with focus on the pick", async () => {
@@ -173,12 +173,12 @@ describe("tc-red-team-finding", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="display: grid; gap: 24px; padding: 16px; background: var(--tc-surface-base)">
-        <tc-red-team-finding look="clean" .now=${NOW} .findings=${FINDINGS} open-evidence rerun></tc-red-team-finding>
-        <tc-red-team-finding look="clean" .now=${NOW} .findings=${FINDINGS} open-evidence rerun></tc-red-team-finding>
-        <tc-red-team-finding look="clean" .now=${NOW} .findings=${FINDINGS} finding="f-2"></tc-red-team-finding>
-        <tc-red-team-finding look="clean" .now=${NOW} .findings=${FINDINGS} finding="f-2"></tc-red-team-finding>
+        <tc-red-team-finding .now=${NOW} .findings=${FINDINGS} open-evidence rerun></tc-red-team-finding>
+        <tc-red-team-finding .now=${NOW} .findings=${FINDINGS} open-evidence rerun></tc-red-team-finding>
+        <tc-red-team-finding .now=${NOW} .findings=${FINDINGS} finding="f-2"></tc-red-team-finding>
+        <tc-red-team-finding .now=${NOW} .findings=${FINDINGS} finding="f-2"></tc-red-team-finding>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

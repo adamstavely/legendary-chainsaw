@@ -47,9 +47,6 @@ export class Confetti {
   @Input() set announce(v: TcConfetti["announce"]) {
     this.#el.announce = v;
   }
-  @Input() set look(v: TcConfetti["look"]) {
-    this.#el.look = v;
-  }
   /**
    * The last piece has settled and the canvas is gone ({ bursts }: ConfettiDone)
    * Types $event; the element dispatches the event itself.

@@ -17,7 +17,6 @@ import { cleanup, finish, fixture, settle } from "./helpers";
 
 afterEach(cleanup);
 
-const looks = ["clean"] as const;
 const NOW = Date.UTC(2026, 10, 12, 14, 30);
 const SOURCES: CellSource[] = [
   { id: "s1", title: "Security and compliance", url: "https://www.northwind.example/security", snippet: "A current SOC 2 Type II report." },
@@ -31,10 +30,9 @@ const HISTORY: CellHistoryEntry[] = [
 const plain = (s: string | null | undefined) => (s ?? "").replace(/[  ]/g, " ").replace(/\s+/g, " ").trim();
 const text = (el: Element, sel: string) => plain(el.querySelector(sel)?.textContent);
 const status = (el: Element) => el.querySelector('[role="status"]')!.textContent;
-const cell = (look = "clean", extra: { closable?: boolean; now?: number | null } = {}) =>
+const cell = (extra: { closable?: boolean; now?: number | null } = {}) =>
   fixture<TcCellInspector>(
     html`<tc-cell-inspector
-      look=${look}
       heading="Risk tier"
       description="Northwind Analytics · row 214"
       value="Medium"
@@ -56,24 +54,22 @@ const cell = (look = "clean", extra: { closable?: boolean; now?: number | null }
 const button = (el: Element, which: string) => el.querySelector<HTMLButtonElement>(`.ui-cin__act--${which}`)!;
 
 describe("tc-cell-inspector", () => {
-  for (const look of looks) {
-    test(`${look}: a region named by the column; the value, confidence, model and when; the status pill`, async () => {
-      const el = await cell(look);
-      expect(el.dataset.ui).toBe("cin");
-      expect(el.dataset.look).toBe(look);
-      expect(el.getAttribute("role")).toBe("region");
-      expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("Risk tier");
-      expect(text(el, ".tc-head__sub")).toBe("Northwind Analytics · row 214");
-      expect(text(el, ".ui-cin__value")).toBe("Medium");
-      expect(text(el, ".ui-cin__confidence")).toBe("Medium confidence · 72%");
-      expect(el.querySelector(".ui-cin__confidence")!.getAttribute("data-level")).toBe("medium");
-      expect(text(el, ".ui-cin__meta")).toBe("Analyst model · 42 min ago");
-      expect(text(el, ".ui-cin__pill")).toBe("Not reviewed");
-      expect(el.getAttribute("status")).toBe("new");
-      expect(el.querySelector(".ui-cin__actions")!.getAttribute("role")).toBe("group");
-      expect([...el.querySelectorAll(".ui-cin__act")].map((b) => plain(b.textContent))).toEqual(["Accept", "Edit value", "Re-run this cell", "Mark as wrong"]);
-    });
-  }
+  test(`a region named by the column; the value, confidence, model and when; the status pill`, async () => {
+    const el = await cell();
+    expect(el.dataset.ui).toBe("cin");
+    expect(el.dataset.tc).toBe("");
+    expect(el.getAttribute("role")).toBe("region");
+    expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("Risk tier");
+    expect(text(el, ".tc-head__sub")).toBe("Northwind Analytics · row 214");
+    expect(text(el, ".ui-cin__value")).toBe("Medium");
+    expect(text(el, ".ui-cin__confidence")).toBe("Medium confidence · 72%");
+    expect(el.querySelector(".ui-cin__confidence")!.getAttribute("data-level")).toBe("medium");
+    expect(text(el, ".ui-cin__meta")).toBe("Analyst model · 42 min ago");
+    expect(text(el, ".ui-cin__pill")).toBe("Not reviewed");
+    expect(el.getAttribute("status")).toBe("new");
+    expect(el.querySelector(".ui-cin__actions")!.getAttribute("role")).toBe("group");
+    expect([...el.querySelectorAll(".ui-cin__act")].map((b) => plain(b.textContent))).toEqual(["Accept", "Edit value", "Re-run this cell", "Mark as wrong"]);
+  });
 
   test("the prompt: the row's values marked, a missing one said", async () => {
     const el = await cell();
@@ -121,7 +117,7 @@ describe("tc-cell-inspector", () => {
     ]);
     expect(el.querySelectorAll(".ui-cin__entry")[1].getAttribute("data-kind")).toBe("person");
     // Without `now`, dates
-    const dated = await cell("clean", { now: null });
+    const dated = await cell({ now: null });
     expect(text(dated, ".ui-cin__meta")).toMatch(/^Analyst model · Nov 12, 2026/);
   });
 
@@ -235,7 +231,7 @@ describe("tc-cell-inspector", () => {
   });
 
   test("Escape with nothing open, or Close, fires tc-close; renamed status words", async () => {
-    const el = await cell("clean", { closable: true });
+    const el = await cell({ closable: true });
     let closes = 0;
     el.addEventListener("tc-close", () => closes++);
     button(el, "accept").focus();
@@ -294,11 +290,11 @@ describe("tc-cell-inspector", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe: no violations in either look (${theme})`, async () => {
+    test(`axe: no violations (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style=${theme === "dark" ? "background: #0e0e10" : ""}>
         <tc-cell-inspector heading="Risk tier" value="Medium" confidence="0.72" model="Analyst model" prompt="Rate {{vendor}} and {{missing}}" .variables=${{ vendor: "Northwind" }} .sources=${SOURCES} .history=${HISTORY} reasoning="Why." tokens-in="10" cost="0.01"></tc-cell-inspector>
-        <tc-cell-inspector look="clean" closable heading="Category" value="Software" status="accepted" confidence="0.95" .sources=${SOURCES}></tc-cell-inspector>
-        <tc-cell-inspector look="clean" heading="Website" value="" status="running" confidence="0.3"></tc-cell-inspector>
+        <tc-cell-inspector closable heading="Category" value="Software" status="accepted" confidence="0.95" .sources=${SOURCES}></tc-cell-inspector>
+        <tc-cell-inspector heading="Website" value="" status="running" confidence="0.3"></tc-cell-inspector>
         <tc-cell-inspector id="flagging" heading="HQ" value="Dublin" status="flagged" confidence="0.5"></tc-cell-inspector>
       </div>`);
       const flagging = wrap.querySelector<TcCellInspector>("#flagging")!;

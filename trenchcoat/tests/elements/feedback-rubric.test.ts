@@ -25,9 +25,9 @@ const chips = (el: Element) => [...el.querySelectorAll<HTMLButtonElement>(".ui-f
 
 describe("tc-feedback-rubric", () => {
   test(`the host is the root; the answer, a scale per criterion, the failure types, the correction button`, async () => {
-    const el = await fixture<TcFeedbackRubric>(html`<tc-feedback-rubric look=clean .answer=${ANSWER}></tc-feedback-rubric>`);
+    const el = await fixture<TcFeedbackRubric>(html`<tc-feedback-rubric .answer=${ANSWER}></tc-feedback-rubric>`);
     expect(el.dataset.ui).toBe("fbr");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(getComputedStyle(el).display).toBe("block");
     expect(el.querySelector(".tc-head__title")!.textContent).toBe("Rate this answer");
     expect(el.querySelector(".ui-fbr__card")!.getAttribute("role")).toBe("group");
@@ -46,7 +46,7 @@ describe("tc-feedback-rubric", () => {
   });
 
   test(`a scale is an APG radio group – one tab stop; arrows, Home and End move and pick, wrapping`, async () => {
-    const el = await fixture<TcFeedbackRubric>(html`<tc-feedback-rubric look=clean></tc-feedback-rubric>`);
+    const el = await fixture<TcFeedbackRubric>(html`<tc-feedback-rubric></tc-feedback-rubric>`);
     const values: FeedbackRating[] = [];
     el.addEventListener("tc-value-change", (e) => values.push((e as CustomEvent<FeedbackRubricValueChange>).detail.value));
     expect(radios(el, "tone").map((r) => r.tabIndex)).toEqual([0, -1, -1, -1, -1]);
@@ -295,12 +295,12 @@ describe("tc-feedback-rubric", () => {
     await act(async () => root.unmount());
   });
 
-  test("axe: no violations in either look or theme – editing with an error and the JSON open, and sent; wide and narrow", async () => {
+  test("axe: no violations or theme – editing with an error and the JSON open, and sent; wide and narrow", async () => {
     for (const theme of ["light", "dark"]) {
       const wrap = await fixture(html`<div data-tc-theme=${theme}>
         <div style="width: 560px"><tc-feedback-rubric .answer=${ANSWER} .value=${{ scores: { accuracy: 2 }, failures: ["hallucination"], correction: "Fixed it" }}></tc-feedback-rubric></div>
-        <div style="width: 560px"><tc-feedback-rubric look="clean" sent .answer=${ANSWER} .value=${{ scores: { accuracy: 2, completeness: 3, tone: 4 }, failures: ["incomplete"], correction: null }}></tc-feedback-rubric></div>
-        <div style="width: 320px"><tc-feedback-rubric look="clean" .answer=${ANSWER}></tc-feedback-rubric></div>
+        <div style="width: 560px"><tc-feedback-rubric sent .answer=${ANSWER} .value=${{ scores: { accuracy: 2, completeness: 3, tone: 4 }, failures: ["incomplete"], correction: null }}></tc-feedback-rubric></div>
+        <div style="width: 320px"><tc-feedback-rubric .answer=${ANSWER}></tc-feedback-rubric></div>
         <div style="width: 320px"><tc-feedback-rubric sent .value=${{ scores: { accuracy: 2 }, failures: [], correction: "Fixed" }}></tc-feedback-rubric></div>
       </div>`);
       const first = wrap.querySelector("tc-feedback-rubric")!;

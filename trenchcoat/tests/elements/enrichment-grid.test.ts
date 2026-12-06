@@ -36,8 +36,8 @@ const ROWS: EnrichmentRow[] = [
 ];
 const many = (n: number): EnrichmentRow[] => Array.from({ length: n }, (_, i) => ({ id: `r${i}`, cells: { vendor: `Vendor ${i}`, industry: { state: "done", value: `V${i}` } } }));
 
-const make = (look: "clean" = "clean", rows = ROWS) =>
-  fixture<TcEnrichmentGrid>(html`<tc-enrichment-grid look=${look} heading="Vendors" running locale="en-GB" .columns=${COLUMNS} .rows=${rows} .remaining=${240000}></tc-enrichment-grid>`);
+const make = (rows = ROWS) =>
+  fixture<TcEnrichmentGrid>(html`<tc-enrichment-grid heading="Vendors" running locale="en-GB" .columns=${COLUMNS} .rows=${rows} .remaining=${240000}></tc-enrichment-grid>`);
 const cell = (el: Element, row: number, col: number) => el.querySelector<HTMLElement>(`[data-row="${row}"][data-col="${col}"]`)!;
 const key = (k: string, init: KeyboardEventInit = {}) =>
   document.activeElement!.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true, ...init }));
@@ -49,9 +49,9 @@ const status = (el: Element) => el.querySelector('[role="status"]')!.textContent
 
 describe("tc-enrichment-grid", () => {
   test(`a grid named by its heading, headers with the AI columns marked, one tab stop`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("eng");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     const grid = el.querySelector('[role="grid"]')!;
     expect(grid.getAttribute("aria-labelledby")).toBe(el.querySelector(".tc-head__title")!.id);
     expect(grid.getAttribute("aria-rowcount")).toBe("4");
@@ -190,7 +190,7 @@ describe("tc-enrichment-grid", () => {
   });
 
   test("thousands of rows: only those in view are drawn, and the tab stop's row stays drawn", async () => {
-    const el = await make("clean", many(2000));
+    const el = await make(many(2000));
     const drawn = el.querySelectorAll(".ui-eng__row:not(.ui-eng__headrow)").length;
     expect(drawn).toBeGreaterThan(5);
     expect(drawn).toBeLessThan(60);
@@ -242,10 +242,10 @@ describe("tc-enrichment-grid", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = document.body.appendChild(document.createElement("div"));
       wrap.style.cssText = `color-scheme: ${theme}`;
-      wrap.innerHTML = `<tc-enrichment-grid look="clean" running></tc-enrichment-grid><tc-enrichment-grid look="clean"></tc-enrichment-grid>`;
+      wrap.innerHTML = `<tc-enrichment-grid running></tc-enrichment-grid><tc-enrichment-grid></tc-enrichment-grid>`;
       wrap.querySelectorAll<TcEnrichmentGrid>("tc-enrichment-grid").forEach((el) => {
         el.columns = COLUMNS;
         el.rows = ROWS;

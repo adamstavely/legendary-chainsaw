@@ -27,7 +27,4 @@ export class ProgressBar {
   @Input() set done(v: TcProgressBar["done"] | "" | "true" | "false") {
     this.#el.done = typeof v === "string" ? v !== "false" : v;
   }
-  @Input() set look(v: TcProgressBar["look"]) {
-    this.#el.look = v;
-  }
 }

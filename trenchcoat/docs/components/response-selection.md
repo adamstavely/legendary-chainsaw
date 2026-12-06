@@ -9,7 +9,7 @@
 Select part of a model's answer and act on it – reply quoting it, ask why, or request an edit that comes back as a diff to accept or reject
 
 - **Element:** `<tc-response-selection>`
-- **Size:** 25.8 KB gzip · 89.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 25.8 KB gzip · 88.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -479,22 +479,21 @@ named after its quote. A polite status region says what happened:
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 31.2 KB | 9.1 KB |
-| Lit · the library every element is built on, the parts it uses | 21.2 KB | – |
+| **This component alone** | 30.6 KB | 9.0 KB |
+| Lit · the library every element is built on, the parts it uses | 17.8 KB | – |
 | `internal/selection` · Shared Trenchcoat code | 10.2 KB | – |
-| `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| `internal/popover` · Shared Trenchcoat code | 9.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/selection-toolbar` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
 | `internal/text-diff` · Shared Trenchcoat code | 0.8 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.0 KB | – |
-| [inline-diff](inline-diff.md) · Element it renders | 41.6 KB | – |
-| **Added to a page that already has Lit** | **103.5 KB** | **27.8 KB** |
-| With Lit – the first component on a page | 125.6 KB | 34.9 KB |
+| [inline-diff](inline-diff.md) · Element it renders | 28.9 KB | – |
+| **Added to a page that already has Lit** | **88.8 KB** | **25.8 KB** |
+| With Lit – the first component on a page | 107.5 KB | 32.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -502,11 +501,11 @@ named after its quote. A polite status region says what happened:
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.4 ms** | the gallery demo's data, 5 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of actions replaced |
-| First on the page | 2.6 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.4 ms | actions: first render, 5 nodes; update 0.1 ms |
-| 1,000 items | 0.4 ms | actions: first render, 5 nodes; update 0.1 ms |
+| First render | **0.5 ms** | the gallery demo's data, 5 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of actions replaced |
+| First on the page | 2.5 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.5 ms | actions: first render, 5 nodes; update 0.0 ms |
+| 1,000 items | 0.4 ms | actions: first render, 5 nodes; update 0.0 ms |
 
 What it renders doesn't grow with actions (tested to 1,000 items).
 

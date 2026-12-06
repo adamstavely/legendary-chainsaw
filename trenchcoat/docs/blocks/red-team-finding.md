@@ -9,7 +9,7 @@
 What an adversarial test broke – a findings list, then the picked one's severity, failed invariants, scenario, evidence and a response timeline with undo (uses `@adamstavely/trenchcoat/react`: `agent-ledger`, `button`)
 
 - **Element:** `<tc-red-team-finding>`
-- **Size:** 17.6 KB gzip · 63.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 17.6 KB gzip · 63.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -472,19 +472,18 @@ not only colours; the failed-invariant marks are hidden, the rule ids are read.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This piece alone** | 20.7 KB | 6.4 KB |
-| Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| **This piece alone** | 20.4 KB | 6.3 KB |
+| Lit · the library every element is built on, the parts it uses | 18.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 2.9 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| [agent-ledger](../components/agent-ledger.md) · Element it renders | 29.4 KB | – |
-| [button](../components/button.md) · Element it renders | 12.7 KB | – |
+| [agent-ledger](../components/agent-ledger.md) · Element it renders | 19.9 KB | – |
+| [button](../components/button.md) · Element it renders | 12.2 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **75.4 KB** | **19.2 KB** |
-| With Lit – the first component on a page | 97.6 KB | 26.6 KB |
+| **Added to a page that already has Lit** | **63.5 KB** | **17.6 KB** |
+| With Lit – the first component on a page | 82.3 KB | 24.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -492,7 +491,7 @@ not only colours; the failed-invariant marks are hidden, the rule ids are read.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.3 ms** | default properties, 13 DOM nodes – to layout, median of 7 |
+| First render | **0.4 ms** | default properties, 13 DOM nodes – to layout, median of 7 |
 | Typical update | **0.1 ms** | re-render with the same data |
 | First on the page | 8.3 ms | default properties; includes adding its CSS to the document |
 

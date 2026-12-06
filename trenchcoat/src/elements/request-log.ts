@@ -449,7 +449,7 @@ export class TcRequestLog extends TcElement {
   private body(value: string | JsonValue | undefined, name: string) {
     if (value === undefined || value === "") return html`<p class="ui-rqlg__none">${this.words.noBody}</p>`;
     if (typeof value === "string") return html`<pre class="ui-rqlg__text" tabindex="0">${value}</pre>`;
-    return html`<tc-json-viewer class="ui-rqlg__json" look="clean" heading=${name} filename=${`${name.toLowerCase()}.json`} .value=${redact(value, this.redact)}></tc-json-viewer>`;
+    return html`<tc-json-viewer class="ui-rqlg__json" heading=${name} filename=${`${name.toLowerCase()}.json`} .value=${redact(value, this.redact)}></tc-json-viewer>`;
   }
 
   private headerList(title: string, headers: Record<string, string> | undefined) {

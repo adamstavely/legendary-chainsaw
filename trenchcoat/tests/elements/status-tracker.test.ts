@@ -34,16 +34,16 @@ const named = (b: Element) => {
   return c.textContent!.replace(/\s+/g, " ").replace(/ ,/g, ",").trim();
 };
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
-const make = (look: "clean" = "clean", selected: string | null = null) =>
-  fixture<TcStatusTracker>(html`<div style="width: 900px"><tc-status-tracker look=${look} heading="Pipeline" noun="Gate" hint="click a gate" .steps=${STEPS} .selected=${selected}></tc-status-tracker></div>`).then(
+const make = (selected: string | null = null) =>
+  fixture<TcStatusTracker>(html`<div style="width: 900px"><tc-status-tracker heading="Pipeline" noun="Gate" hint="click a gate" .steps=${STEPS} .selected=${selected}></tc-status-tracker></div>`).then(
     (w) => w.querySelector("tc-status-tracker")!,
   );
 
 describe("tc-status-tracker", () => {
   test(`an ordered list of steps with marks, words and dates; the count, the legend, one tab stop`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("stk");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     const list = el.querySelector("ol.ui-stk__list")!;
     expect(document.getElementById(list.getAttribute("aria-labelledby")!)!.textContent).toBe("Pipeline");
     expect(el.querySelector(".tc-head__sub")!.textContent).toBe("2 of 5 gates cleared · click a gate");
@@ -172,7 +172,7 @@ describe("tc-status-tracker", () => {
   });
 
   test("statuses can be renamed and added; the noun can change or go; controlled: preventDefault() keeps the record", async () => {
-    const el = await make("clean", "red");
+    const el = await make("red");
     el.statuses = { waived: { label: "Waived", tone: "info", mark: "check", done: true }, cleared: { label: "Passed", tone: "success", mark: "check", done: true } };
     el.steps = [...STEPS.slice(0, 4), { id: "pilot", label: "Pilot", status: "waived" }];
     await settle();
@@ -253,10 +253,10 @@ describe("tc-status-tracker", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="width: 900px; padding: 16px; background: var(--tc-surface-base)">
         <tc-status-tracker heading="Pipeline" noun="Gate" .steps=${STEPS} .selected=${"scope"}></tc-status-tracker>
-        <tc-status-tracker look="clean" heading="Pipeline (clean)" orientation="vertical" .steps=${STEPS} .selected=${"adv"}></tc-status-tracker>
+        <tc-status-tracker heading="Pipeline (clean)" orientation="vertical" .steps=${STEPS} .selected=${"adv"}></tc-status-tracker>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

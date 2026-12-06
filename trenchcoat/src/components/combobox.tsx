@@ -31,8 +31,6 @@ import { useRootRef } from "../internal/use-root-ref";
  * The row ↵ will pick always keeps its highlight; while the keyboard drives the list it also gets a focus ring.
  * Above WINDOW_FROM matching options only the rows in view (plus the active one) are rendered.
  */
-/** @deprecated Trenchcoat has one design; the look is ignored */
-export type Look = "standard" | "clean";
 const ROOT_CLASS = "ui-cbx";
 
 export type ComboboxOption = {
@@ -91,8 +89,6 @@ export type ComboboxOwnProps = {
   emptyText?: string;
   /** Shows the field as invalid (red edge, aria-invalid on the input) */
   invalid?: boolean;
-  /** @deprecated Ignored: Trenchcoat has one design */
-  look?: Look;
   className?: string;
   /** The root element */
   ref?: Ref<HTMLDivElement>;
@@ -788,7 +784,6 @@ export function Combobox({
   disabled = false,
   required = false,
   invalid = false,
-  look: _look,
   className,
   ref,
   onBlur: onBlurProp,
@@ -1018,7 +1013,7 @@ export function Combobox({
       {...rest}
       ref={rootRef}
       className={[ROOT_CLASS, className].filter(Boolean).join(" ")}
-      data-look="clean"
+      data-tc=""
       data-open={open || undefined}
       data-disabled={disabled || undefined}
       data-invalid={invalid || undefined}

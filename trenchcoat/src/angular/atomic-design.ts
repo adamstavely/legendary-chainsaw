@@ -39,7 +39,4 @@ export class AtomicDesign {
   @Input() set decorative(v: TcAtomicDesign["decorative"] | "" | "true" | "false") {
     this.#el.decorative = typeof v === "string" ? v !== "false" : v;
   }
-  @Input() set look(v: TcAtomicDesign["look"]) {
-    this.#el.look = v;
-  }
 }

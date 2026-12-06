@@ -38,9 +38,9 @@ const key = (t: Element, k: string, init: KeyboardEventInit = {}) => t.dispatchE
 
 describe(`tc-memory-panel (clean)`, () => {
   test("the host is the root and the group, named by the heading; page attributes stay on it", async () => {
-    const el = await fixture<TcMemoryPanel>(html`<tc-memory-panel look=clean class="mine" data-x="1" max-height="200" .memories=${[tea]}></tc-memory-panel>`);
+    const el = await fixture<TcMemoryPanel>(html`<tc-memory-panel class="mine" data-x="1" max-height="200" .memories=${[tea]}></tc-memory-panel>`);
     expect(el.dataset.ui).toBe("mp");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.classList.contains("mine")).toBe(true);
     expect(el.dataset.x).toBe("1");
     expect(el.getAttribute("role")).toBe("group");
@@ -52,7 +52,7 @@ describe(`tc-memory-panel (clean)`, () => {
   });
 
   test("memories and enabled follow their properties", async () => {
-    const el = await fixture<TcMemoryPanel>(html`<tc-memory-panel look=clean .memories=${[tea]}></tc-memory-panel>`);
+    const el = await fixture<TcMemoryPanel>(html`<tc-memory-panel .memories=${[tea]}></tc-memory-panel>`);
     expect(texts(el)).toEqual(["Likes tea"]);
     el.memories = [berlin, { ...tea, id: "c", text: "Uses metric units" }];
     el.enabled = false;
@@ -64,7 +64,7 @@ describe(`tc-memory-panel (clean)`, () => {
   });
 
   test("uncontrolled: a change applies and is reported", async () => {
-    const el = await fixture<TcMemoryPanel>(html`<tc-memory-panel look=clean .memories=${[tea, berlin]}></tc-memory-panel>`);
+    const el = await fixture<TcMemoryPanel>(html`<tc-memory-panel .memories=${[tea, berlin]}></tc-memory-panel>`);
     const changes = vi.fn();
     el.addEventListener("tc-memories-change", (e) => changes((e as CustomEvent).detail.memories));
     button(el, "Pause “Likes tea”")!.click();
@@ -74,7 +74,7 @@ describe(`tc-memory-panel (clean)`, () => {
   });
 
   test("controlled: a prevented change is reported, not applied", async () => {
-    const el = await fixture<TcMemoryPanel>(html`<tc-memory-panel look=clean .memories=${[tea]}></tc-memory-panel>`);
+    const el = await fixture<TcMemoryPanel>(html`<tc-memory-panel .memories=${[tea]}></tc-memory-panel>`);
     const changes = vi.fn();
     el.addEventListener("tc-memories-change", (e) => {
       e.preventDefault();
@@ -87,7 +87,7 @@ describe(`tc-memory-panel (clean)`, () => {
   });
 
   test("the switch fires tc-enabled-change and unfolds the note", async () => {
-    const el = await fixture<TcMemoryPanel>(html`<tc-memory-panel look=clean .memories=${[tea]}></tc-memory-panel>`);
+    const el = await fixture<TcMemoryPanel>(html`<tc-memory-panel .memories=${[tea]}></tc-memory-panel>`);
     const changes = vi.fn();
     el.addEventListener("tc-enabled-change", (e) => changes((e as CustomEvent).detail.enabled));
     el.querySelector<HTMLElement>('[role="switch"]')!.click();
@@ -100,7 +100,7 @@ describe(`tc-memory-panel (clean)`, () => {
   test("a rejected onPause rolls the change back and says so", async () => {
     let fail!: (e: Error) => void;
     const onPause = vi.fn(() => new Promise((_, reject) => (fail = reject)));
-    const el = await fixture<TcMemoryPanel>(html`<tc-memory-panel look=clean .memories=${[tea]} .onPause=${onPause}></tc-memory-panel>`);
+    const el = await fixture<TcMemoryPanel>(html`<tc-memory-panel .memories=${[tea]} .onPause=${onPause}></tc-memory-panel>`);
     button(el, "Pause “Likes tea”")!.click();
     await settle();
     expect(row(el, "a").hasAttribute("data-paused")).toBe(true);
@@ -115,7 +115,7 @@ describe(`tc-memory-panel (clean)`, () => {
   test("a rejected onForget brings the memory back", async () => {
     fakeTimers();
     const onForget = vi.fn(() => Promise.reject(new Error("offline")));
-    const el = await fixture<TcMemoryPanel>(html`<tc-memory-panel look=clean .memories=${[tea, berlin]} .onForget=${onForget}></tc-memory-panel>`);
+    const el = await fixture<TcMemoryPanel>(html`<tc-memory-panel .memories=${[tea, berlin]} .onForget=${onForget}></tc-memory-panel>`);
     button(el, "Forget “Likes tea”")!.click();
     await advance(400);
     await flush();
@@ -126,7 +126,7 @@ describe(`tc-memory-panel (clean)`, () => {
 
   test("Enter while composing (IME) doesn't save a new memory", async () => {
     const onAdd = vi.fn();
-    const el = await fixture<TcMemoryPanel>(html`<tc-memory-panel look=clean .memories=${[tea]} .onAdd=${onAdd}></tc-memory-panel>`);
+    const el = await fixture<TcMemoryPanel>(html`<tc-memory-panel .memories=${[tea]} .onAdd=${onAdd}></tc-memory-panel>`);
     button(el, "New memory")!.click();
     await settle();
     const box = el.querySelector<HTMLTextAreaElement>('textarea[aria-label="New memory"]')!;
@@ -144,7 +144,7 @@ describe(`tc-memory-panel (clean)`, () => {
 
   test("editing in place saves with Enter and is reported to onEdit", async () => {
     const onEdit = vi.fn();
-    const el = await fixture<TcMemoryPanel>(html`<tc-memory-panel look=clean .memories=${[tea]} .onEdit=${onEdit}></tc-memory-panel>`);
+    const el = await fixture<TcMemoryPanel>(html`<tc-memory-panel .memories=${[tea]} .onEdit=${onEdit}></tc-memory-panel>`);
     button(el, "Edit “Likes tea”")!.click();
     await settle();
     const box = el.querySelector<HTMLTextAreaElement>('textarea[aria-label="Edit memory"]')!;
@@ -158,7 +158,7 @@ describe(`tc-memory-panel (clean)`, () => {
   });
 
   test("category chips filter the list and move with the arrow keys", async () => {
-    const el = await fixture<TcMemoryPanel>(html`<tc-memory-panel look=clean .memories=${[tea, berlin]}></tc-memory-panel>`);
+    const el = await fixture<TcMemoryPanel>(html`<tc-memory-panel .memories=${[tea, berlin]}></tc-memory-panel>`);
     const radios = () => [...el.querySelectorAll<HTMLElement>('.ui-mp__chips [role="radio"]')];
     expect(radios().map((r) => r.textContent)).toEqual(["All2", "Preferences1", "Work1"]);
     radios()[0].focus();
@@ -171,7 +171,7 @@ describe(`tc-memory-panel (clean)`, () => {
   });
 
   test("rolling counts don't re-render every frame", async () => {
-    const el = await fixture<TcMemoryPanel>(html`<tc-memory-panel look=clean .memories=${[tea, berlin]}></tc-memory-panel>`);
+    const el = await fixture<TcMemoryPanel>(html`<tc-memory-panel .memories=${[tea, berlin]}></tc-memory-panel>`);
     const updates = vi.spyOn(TcMemoryPanel.prototype as unknown as { update: (c: unknown) => void }, "update");
     button(el, "Pause “Likes tea”")!.click();
     for (let i = 0; i < 40; i++) await new Promise((r) => requestAnimationFrame(r));
@@ -184,7 +184,7 @@ describe(`tc-memory-panel (clean)`, () => {
 describe(`tc-memory-panel (clean) – focus, timing, announcements`, () => {
   test("Forget moves focus to the next memory's Forget before the row folds", async () => {
     fakeTimers();
-    const el = await fixture<TcMemoryPanel>(html`<tc-memory-panel look=clean .memories=${[tea, berlin]}></tc-memory-panel>`);
+    const el = await fixture<TcMemoryPanel>(html`<tc-memory-panel .memories=${[tea, berlin]}></tc-memory-panel>`);
     const forget = button(el, "Forget “Likes tea”")!;
     forget.focus();
     forget.click();
@@ -195,7 +195,7 @@ describe(`tc-memory-panel (clean) – focus, timing, announcements`, () => {
 
   test("forgetting the last memory moves focus to New memory, not <body>", async () => {
     fakeTimers();
-    const el = await fixture<TcMemoryPanel>(html`<tc-memory-panel look=clean .memories=${[tea]}></tc-memory-panel>`);
+    const el = await fixture<TcMemoryPanel>(html`<tc-memory-panel .memories=${[tea]}></tc-memory-panel>`);
     const forget = button(el, "Forget “Likes tea”")!;
     forget.focus();
     forget.click();
@@ -205,7 +205,7 @@ describe(`tc-memory-panel (clean) – focus, timing, announcements`, () => {
 
   test("Undo waits while focus is on it and starts its full time over after; Undo brings the memory back", async () => {
     fakeTimers();
-    const el = await fixture<TcMemoryPanel>(html`<tc-memory-panel look=clean undo-for="1000" .memories=${[tea, berlin]}></tc-memory-panel>`);
+    const el = await fixture<TcMemoryPanel>(html`<tc-memory-panel undo-for="1000" .memories=${[tea, berlin]}></tc-memory-panel>`);
     button(el, "Forget “Likes tea”")!.click();
     await advance(400);
     const undo = button(el, "Undo")!;
@@ -230,7 +230,7 @@ describe(`tc-memory-panel (clean) – focus, timing, announcements`, () => {
 
   test("undo-for Infinity keeps Undo; the status region says what was forgotten", async () => {
     fakeTimers();
-    const el = await fixture<TcMemoryPanel>(html`<tc-memory-panel look=clean .undoFor=${Infinity} .memories=${[tea, berlin]}></tc-memory-panel>`);
+    const el = await fixture<TcMemoryPanel>(html`<tc-memory-panel .undoFor=${Infinity} .memories=${[tea, berlin]}></tc-memory-panel>`);
     const region = el.querySelector('[role="status"]')!;
     expect(region.textContent).toBe("");
     expect(el.querySelector("[aria-live]")).toBeNull();
@@ -241,7 +241,7 @@ describe(`tc-memory-panel (clean) – focus, timing, announcements`, () => {
   });
 
   test("search: opens with focus in the field, filters, Esc closes back to the button", async () => {
-    const el = await fixture<TcMemoryPanel>(html`<tc-memory-panel look=clean .memories=${[tea, berlin]}></tc-memory-panel>`);
+    const el = await fixture<TcMemoryPanel>(html`<tc-memory-panel .memories=${[tea, berlin]}></tc-memory-panel>`);
     const open = el.querySelector<HTMLElement>(".ui-mp__search-open")!;
     open.click();
     await settle();
@@ -258,10 +258,10 @@ describe(`tc-memory-panel (clean) – focus, timing, announcements`, () => {
   });
 });
 
-test("axe: no violations in either look", async () => {
+test("axe: no violations", async () => {
   const wrap = await fixture(html`<div>
     <tc-memory-panel action-label="Manage" .memories=${[tea, { ...berlin, paused: true }]}></tc-memory-panel>
-    <tc-memory-panel look="clean" heading="Clean" action-label="Manage" .memories=${[tea, { ...berlin, paused: true }]}></tc-memory-panel>
+    <tc-memory-panel heading="Clean" action-label="Manage" .memories=${[tea, { ...berlin, paused: true }]}></tc-memory-panel>
   </div>`);
   for (const a of document.getAnimations()) a.finish();
   const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
@@ -275,7 +275,7 @@ describe("waiting for your OK", () => {
   const act2 = (el: Element, id: string, which: "keep" | "drop") => waitingRow(el, id).querySelector<HTMLButtonElement>(`[data-act="${which}"]`)!;
 
   test(`waiting memories sit apart, uncounted; Keep moves one into its category, Don't keep drops it`, async () => {
-      const el = await fixture<TcMemoryPanel>(html`<tc-memory-panel look=clean .memories=${[tea, berlin, picked, picked2]}></tc-memory-panel>`);
+      const el = await fixture<TcMemoryPanel>(html`<tc-memory-panel .memories=${[tea, berlin, picked, picked2]}></tc-memory-panel>`);
       const section = el.querySelector<HTMLElement>(".ui-mp__waiting")!;
       expect(document.getElementById(section.getAttribute("aria-labelledby")!)!.textContent!.replace(/\s+/g, " ").trim()).toBe("Waiting for your OK 2");
       // Not in their categories, the chips or the count
@@ -346,7 +346,7 @@ describe("waiting for your OK", () => {
     test(`axe: the waiting group (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: ${theme === "dark" ? "#0e0e10" : "#fff"}">
         <tc-memory-panel .memories=${[tea, picked, picked2]}></tc-memory-panel>
-        <tc-memory-panel look="clean" heading="Clean" .memories=${[tea, picked, picked2]}></tc-memory-panel>
+        <tc-memory-panel heading="Clean" .memories=${[tea, picked, picked2]}></tc-memory-panel>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

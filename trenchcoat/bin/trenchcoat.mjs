@@ -26,7 +26,7 @@ Components, illustrations and motion are imported from the package, so there's n
 Blocks are also copyable as React files you can edit.`;
 
 const args = process.argv.slice(2);
-const VALUED = ["--type", "--dir", "--out", "--width", "--height", "--theme", "--look", "--limit"];
+const VALUED = ["--type", "--dir", "--out", "--width", "--height", "--theme", "--limit"];
 const flags = new Set(args.filter((a) => a.startsWith("--") && !VALUED.includes(a)));
 function option(name, fallback) {
   const i = args.indexOf(name);

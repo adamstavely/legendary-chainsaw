@@ -23,14 +23,14 @@ const ITEMS: EnvironmentItem[] = [
   { id: "br", kind: "branch", label: "freezer-locations" },
   { id: "own", kind: "custom", icon: "M4 12h16", label: "Remote access", toggle: true },
 ];
-const make = (look: "clean" = "clean") => fixture<TcEnvironmentList>(html`<tc-environment-list look=${look} heading="Environment" .items=${ITEMS}></tc-environment-list>`);
+const make = () => fixture<TcEnvironmentList>(html`<tc-environment-list heading="Environment" .items=${ITEMS}></tc-environment-list>`);
 const input = (el: Element) => el.querySelector<HTMLInputElement>('[data-id="own"] input[role="switch"]')!;
 
 describe("tc-environment-list", () => {
   test(`rows with an icon each, and a named list`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("enl");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector("ul")!.getAttribute("aria-label")).toBe("Environment");
     expect(el.querySelectorAll(".ui-enl__row")).toHaveLength(5);
     expect(el.querySelectorAll(".ui-enl__icon path, .ui-enl__icon rect").length).toBeGreaterThanOrEqual(5);
@@ -124,10 +124,10 @@ describe("tc-environment-list", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = document.body.appendChild(document.createElement("div"));
       wrap.style.colorScheme = theme;
-      wrap.innerHTML = `<tc-environment-list look="clean" heading="A"></tc-environment-list><tc-environment-list look="clean" heading="B"></tc-environment-list>`;
+      wrap.innerHTML = `<tc-environment-list heading="A"></tc-environment-list><tc-environment-list heading="B"></tc-environment-list>`;
       wrap.querySelectorAll<TcEnvironmentList>("tc-environment-list").forEach((el) => {
         el.items = ITEMS;
       });

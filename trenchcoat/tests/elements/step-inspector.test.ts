@@ -35,8 +35,8 @@ const RUN: StepRun = { status: "succeeded", duration: "1.4 s", input: { amount: 
 
 const field = (el: Element, id: string) => el.querySelector<HTMLFieldSetElement>(`[data-input="${id}"]`)!;
 const key = (target: Element, k: string, init: KeyboardEventInit = {}) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true, composed: true, ...init }));
-const make = (look: "clean" = "clean", run: StepRun | null = null) =>
-  fixture<TcStepInspector>(html`<tc-step-inspector look=${look} .step=${STEP} .upstream=${UPSTREAM} .lastRun=${run}></tc-step-inspector>`);
+const make = (run: StepRun | null = null) =>
+  fixture<TcStepInspector>(html`<tc-step-inspector .step=${STEP} .upstream=${UPSTREAM} .lastRun=${run}></tc-step-inspector>`);
 
 describe("tc-step-inspector", () => {
   test("resolveRef and stepInputMissing", () => {
@@ -51,9 +51,9 @@ describe("tc-step-inspector", () => {
   });
 
   test(`the title, a fieldset per input with its source, mappings as chips, and what's missing in words`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("sti");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector(".tc-head__title")!.textContent).toBe("Post to ledger");
     expect(el.querySelector(".tc-head__sub")!.textContent).toBe("Output · 4 inputs");
     expect(el.querySelector(".tc-head__aside")!.textContent!.trim()).toBe("1 missing");
@@ -143,7 +143,7 @@ describe("tc-step-inspector", () => {
   });
 
   test("Test with sample fires tc-test once nothing is missing; the last run shows Input and Output as tabs", async () => {
-    const el = await make("clean", RUN);
+    const el = await make(RUN);
     const tests: StepTest[] = [];
     el.addEventListener("tc-test", (e) => tests.push((e as CustomEvent<StepTest>).detail));
     const button = el.querySelector<HTMLButtonElement>(".ui-sti__test")!;
@@ -236,11 +236,11 @@ describe("tc-step-inspector", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, with the mapping list open`, async () => {
+    test(`axe (${theme}): no violations, with the mapping list open`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; width: 560px; background: var(--tc-surface-base); display: grid; gap: 16px">
         <tc-step-inspector .step=${STEP} .upstream=${UPSTREAM} .lastRun=${RUN}></tc-step-inspector>
-        <tc-step-inspector look="clean" .step=${STEP} .upstream=${UPSTREAM}></tc-step-inspector>
-        <tc-step-inspector look="clean"></tc-step-inspector>
+        <tc-step-inspector .step=${STEP} .upstream=${UPSTREAM}></tc-step-inspector>
+        <tc-step-inspector></tc-step-inspector>
       </div>`);
       wrap.querySelector<HTMLElement>(".ui-sti__chip")!.click();
       await settle();

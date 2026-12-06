@@ -38,9 +38,8 @@ const type = (input: HTMLInputElement, value: string) => {
   input.dispatchEvent(new InputEvent("input", { bubbles: true }));
 };
 const key = (target: Element, k: string, init: KeyboardEventInit = {}) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true, ...init }));
-const make = (look: "clean", props: Partial<TcIntegrationSettings> = {}) =>
+const make = (props: Partial<TcIntegrationSettings> = {}) =>
   fixture<TcIntegrationSettings>(html`<tc-integration-settings
-    look=${look}
     name="Shopify"
     ?demo=${props.demo ?? false}
     .values=${props.values ?? {}}
@@ -55,10 +54,9 @@ describe("tc-integration-settings", () => {
     logo.setAttribute("data-logo", "");
     const el = await fixture<TcIntegrationSettings>(html`<tc-integration-settings name="Shopify" .logo=${logo} count="1284" meta="Connected"></tc-integration-settings>`);
     expect(el.dataset.ui).toBe("is");
-    expect(el.dataset.look).toBe("clean"); // Clean is the default look
-    el.look = "clean";
+    expect(el.dataset.tc).toBe("");
     await settle();
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.getAttribute("role")).toBe("region");
     expect(el.getAttribute("aria-label")).toBe("Shopify settings");
     expect(el.querySelector(".tc-head__icon svg[data-logo]")).toBeTruthy();
@@ -72,7 +70,7 @@ describe("tc-integration-settings", () => {
     fakeTimeouts();
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     const warnings = () => warn.mock.calls.filter(([m]) => String(m).startsWith("IntegrationSettings:"));
-    const demo = await make("clean", { demo: true });
+    const demo = await make({ demo: true });
     button(demo, "Generate a new API key").click();
     await advance(800);
     expect(warnings()).toHaveLength(0);
@@ -85,7 +83,7 @@ describe("tc-integration-settings", () => {
   });
 
   test(`values follow the property; fields that weren't edited follow new values`, async () => {
-    const el = await make("clean", { values: { enabled: true, siteUrl: "a.example.com" } });
+    const el = await make({ values: { enabled: true, siteUrl: "a.example.com" } });
     const sw = el.querySelector('[role="switch"]')!;
     expect(sw.getAttribute("aria-checked")).toBe("true");
     expect(site(el).value).toBe("a.example.com");
@@ -107,7 +105,7 @@ describe("tc-integration-settings", () => {
   test(`a rejected generateKey shows an error and the button works again`, async () => {
     let calls = 0;
     const generateKey = () => (++calls === 1 ? Promise.reject(new Error("quota")) : Promise.resolve("sk_test_123456789abc"));
-    const el = await make("clean", { generateKey });
+    const el = await make({ generateKey });
     button(el, "Generate a new API key").click();
     await flush();
     expect(el.querySelector('[role="alert"]')!.textContent).toMatch(/couldn't be generated/);
@@ -119,7 +117,7 @@ describe("tc-integration-settings", () => {
 
   test(`a rejected save keeps the changes unsaved and shows an error`, async () => {
     let called = 0;
-    const el = await make("clean", { saveValues: () => (called++, Promise.reject(new Error("500"))) });
+    const el = await make({ saveValues: () => (called++, Promise.reject(new Error("500"))) });
     type(site(el), "shop.example.com");
     await settle();
     button(el, "Save").click();
@@ -131,7 +129,7 @@ describe("tc-integration-settings", () => {
 
   test(`a failed clipboard write never says the key was copied`, async () => {
     vi.spyOn(navigator.clipboard, "writeText").mockRejectedValue(new Error("denied"));
-    const el = await make("clean", { generateKey: () => "sk_test_123456789abc" });
+    const el = await make({ generateKey: () => "sk_test_123456789abc" });
     button(el, "Generate a new API key").click();
     await flush();
     button(el, "Copy key").click();
@@ -141,7 +139,7 @@ describe("tc-integration-settings", () => {
   });
 
   test(`controlled values – Save is reported, not applied`, async () => {
-    const el = await make("clean", { values: { siteUrl: "a.example.com" }, saveValues: () => {} });
+    const el = await make({ values: { siteUrl: "a.example.com" }, saveValues: () => {} });
     const seen: IntegrationValues[] = [];
     el.addEventListener("tc-values-change", (e) => {
       e.preventDefault();
@@ -157,7 +155,7 @@ describe("tc-integration-settings", () => {
 
   test(`an async switch shows pending, stays put on failure and says so`, async () => {
     let fail!: () => void;
-    const el = await make("clean", { toggleEnabled: () => new Promise<void>((_, reject) => (fail = () => reject(new Error("x")))) });
+    const el = await make({ toggleEnabled: () => new Promise<void>((_, reject) => (fail = () => reject(new Error("x")))) });
     const sw = el.querySelector<HTMLButtonElement>('[role="switch"]')!;
     sw.click();
     await settle();
@@ -170,7 +168,7 @@ describe("tc-integration-settings", () => {
   });
 
   test(`the switch saves at once and folds the settings away`, async () => {
-    const el = await make("clean");
+    const el = await make();
     const seen: IntegrationValues[] = [];
     el.addEventListener("tc-values-change", (e) => seen.push((e as CustomEvent<{ values: IntegrationValues }>).detail.values));
     el.querySelector<HTMLButtonElement>('[role="switch"]')!.click();
@@ -182,7 +180,7 @@ describe("tc-integration-settings", () => {
 
   test(`generateKey and saveValues get a signal that aborts on removal`, async () => {
     let signal!: AbortSignal;
-    const el = await make("clean", { generateKey: (o) => ((signal = o.signal), new Promise<string>(() => {})) });
+    const el = await make({ generateKey: (o) => ((signal = o.signal), new Promise<string>(() => {})) });
     button(el, "Generate a new API key").click();
     expect(signal.aborted).toBe(false);
     el.remove();
@@ -190,7 +188,7 @@ describe("tc-integration-settings", () => {
   });
 
   test(`time zone – the trigger's name includes the value; menu keyboard pattern and focus return`, async () => {
-    const el = await make("clean", { demo: true, values: { timeZone: "(GMT +00:00) London" } });
+    const el = await make({ demo: true, values: { timeZone: "(GMT +00:00) London" } });
     const trigger = el.querySelector<HTMLButtonElement>(".ui-is__zone-btn")!;
     const name = trigger
       .getAttribute("aria-labelledby")!
@@ -236,7 +234,7 @@ describe("tc-integration-settings", () => {
 
   test(`Generate keeps focus while working, then Regenerate has it; busy Regenerate keeps a name`, async () => {
     fakeTimeouts();
-    const el = await make("clean", { demo: true });
+    const el = await make({ demo: true });
     const gen = button(el, "Generate a new API key");
     gen.focus();
     gen.click();
@@ -254,7 +252,7 @@ describe("tc-integration-settings", () => {
   });
 
   test(`Discard and Save close the bar without dropping focus to <body>; results are announced`, async () => {
-    const el = await make("clean", { demo: true, saveValues: () => Promise.resolve() });
+    const el = await make({ demo: true, saveValues: () => Promise.resolve() });
     const status = el.querySelector('[role="status"]')!;
     expect(status.textContent).toBe("");
     const field = site(el);
@@ -277,7 +275,7 @@ describe("tc-integration-settings", () => {
   });
 
   test(`the address is validated on leaving the field, in a hint that is live from mount`, async () => {
-    const el = await make("clean", { demo: true });
+    const el = await make({ demo: true });
     const field = site(el);
     const hint = document.getElementById(field.getAttribute("aria-describedby")!)!;
     expect(hint.getAttribute("aria-live")).toBe("polite");
@@ -318,10 +316,10 @@ describe("tc-integration-settings", () => {
     await act(async () => root.unmount());
   });
 
-  test("axe: no violations in either look", async () => {
+  test("axe: no violations", async () => {
     const wrap = await fixture(html`<div>
       <tc-integration-settings name="Shopify" demo .values=${{ apiKey: "sk_test_123456789abc" }}></tc-integration-settings>
-      <tc-integration-settings look="clean" name="Stripe" demo></tc-integration-settings>
+      <tc-integration-settings name="Stripe" demo></tc-integration-settings>
     </div>`);
     // Contrast is measured on settled colours, not mid-transition (WebKit runners are slow)
     await finish(wrap);

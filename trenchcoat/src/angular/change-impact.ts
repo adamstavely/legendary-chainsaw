@@ -67,9 +67,6 @@ export class ChangeImpact {
   @Input() set locale(v: TcChangeImpact["locale"]) {
     this.#el.locale = v;
   }
-  @Input() set look(v: TcChangeImpact["look"]) {
-    this.#el.look = v;
-  }
   /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
   @Input() set hideIcon(v: TcChangeImpact["hideIcon"] | "" | "true" | "false") {
     this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;

@@ -16,9 +16,8 @@ import { cleanup, finish, fixture, settle } from "./helpers";
 afterEach(cleanup);
 
 const NOW = Date.UTC(2026, 10, 2, 15, 0);
-const make = (look: "clean" = "clean") =>
+const make = () =>
   fixture<TcPullRequest>(html`<tc-pull-request
-    look=${look}
     number="128"
     pr-title="Add the booking calendar"
     state="open"
@@ -39,9 +38,9 @@ const text = (el: Element, sel: string) => el.querySelector(sel)?.textContent?.r
 
 describe("tc-pull-request", () => {
   test(`the summary in words`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("prq");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(text(el, ".ui-prq__state")).toBe("Open");
     expect(text(el, ".ui-prq__title")).toBe("Add the booking calendar #128");
     expect(text(el, ".ui-prq__branches")).toBe("feature/booking-calendar→ into main");
@@ -222,10 +221,10 @@ describe("tc-pull-request", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = document.body.appendChild(document.createElement("div"));
       wrap.style.cssText = `color-scheme: ${theme}; width: 380px`;
-      wrap.innerHTML = `<tc-pull-request look="clean"></tc-pull-request><tc-pull-request look="clean"></tc-pull-request><tc-pull-request look="clean" state="draft"></tc-pull-request><tc-pull-request look="clean" heading="Empty"></tc-pull-request>`;
+      wrap.innerHTML = `<tc-pull-request></tc-pull-request><tc-pull-request></tc-pull-request><tc-pull-request state="draft"></tc-pull-request><tc-pull-request heading="Empty"></tc-pull-request>`;
       const els = [...wrap.querySelectorAll<TcPullRequest>("tc-pull-request")];
       els.slice(0, 3).forEach((el, i) => {
         Object.assign(el, { number: 128 + i, prTitle: "Add the booking calendar", head: "feature/booking-calendar", base: "main", url: "https://example.org/pr", author: "r.okafor", updatedAt: NOW, now: NOW, additions: 4, deletions: 2, files: 1, review: "changes", reviewers: [{ name: "m.lindqvist", state: "changes" }] });

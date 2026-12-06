@@ -9,7 +9,7 @@
 Switch between standard, elevated and deadline modes and see how each safeguard changes – shortened, deferred or tightened
 
 - **Element:** `<tc-friction-profile>`
-- **Size:** 15.0 KB gzip · 54.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 15.0 KB gzip · 54.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -439,23 +439,22 @@ message each (“Say why deadline mode is needed.”) and focus moves to the fir
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 25.0 KB | 7.5 KB |
-| Lit · the library every element is built on, the parts it uses | 20.8 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 23.9 KB | 7.3 KB |
+| Lit · the library every element is built on, the parts it uses | 17.4 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.9 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| [segmented-control](segmented-control.md) · Element it renders | 32.3 KB | – |
-| **Added to a page that already has Lit** | **67.6 KB** | **16.5 KB** |
-| With Lit – the first component on a page | 89.2 KB | 23.7 KB |
+| [segmented-control](segmented-control.md) · Element it renders | 21.7 KB | – |
+| **Added to a page that already has Lit** | **54.3 KB** | **15.0 KB** |
+| With Lit – the first component on a page | 72.5 KB | 21.3 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -463,13 +462,13 @@ message each (“Say why deadline mode is needed.”) and focus moves to the fir
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.3 ms** | the gallery demo's data, 59 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of safeguards replaced |
-| First on the page | 17 ms | default properties; includes adding its CSS to the document |
-| 100 items | 4.1 ms | safeguards: first render, 534 nodes; update 0.3 ms |
-| 1,000 items | 31 ms | safeguards: first render, 5,034 nodes; update 2.6 ms |
+| First render | **1.2 ms** | the gallery demo's data, 59 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of safeguards replaced |
+| First on the page | 11 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.8 ms | safeguards: first render, 534 nodes; update 0.3 ms |
+| 1,000 items | 29 ms | safeguards: first render, 5,034 nodes; update 3.5 ms |
 
-1,000 items of safeguards: 31 ms, 5,034 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of safeguards: 29 ms, 5,034 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

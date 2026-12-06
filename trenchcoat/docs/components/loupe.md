@@ -9,7 +9,7 @@
 A design-system inspector over the live page – components outlined with a card of their name, path and links, a breakpoint ruler, flex and grid containers listed – ⌘⇧L to turn it on
 
 - **Element:** `<tc-loupe>`
-- **Size:** 14.3 KB gzip · 48.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.2 KB gzip · 48.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -448,20 +448,19 @@ Follows the WAI-ARIA [Listbox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 38.0 KB | 10.8 KB |
-| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
-| `internal/controllers` · Shared Trenchcoat code | 1.8 KB | – |
+| **This component alone** | 37.4 KB | 10.7 KB |
+| Lit · the library every element is built on, the parts it uses | 15.4 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/controllers` · Shared Trenchcoat code | 1.7 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/breakpoints` · Shared Trenchcoat code | 0.7 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/icons` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **50.2 KB** | **14.9 KB** |
-| With Lit – the first component on a page | 69.9 KB | 21.2 KB |
+| **Added to a page that already has Lit** | **48.1 KB** | **14.2 KB** |
+| With Lit – the first component on a page | 64.3 KB | 19.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -469,11 +468,11 @@ Follows the WAI-ARIA [Listbox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.6 ms** | the gallery demo's data, 26 DOM nodes – to layout, median of 7 |
-| Typical update | **0.1 ms** | one item of breakpoints replaced |
-| First on the page | 1.8 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.4 ms | breakpoints: first render, 26 nodes; update 0.1 ms |
-| 1,000 items | 0.5 ms | breakpoints: first render, 26 nodes; update 0.0 ms |
+| First render | **1.3 ms** | the gallery demo's data, 26 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of breakpoints replaced |
+| First on the page | 4.6 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.0 ms | breakpoints: first render, 26 nodes; update 0.1 ms |
+| 1,000 items | 1.2 ms | breakpoints: first render, 26 nodes; update 0.1 ms |
 
 What it renders doesn't grow with breakpoints (tested to 1,000 items).
 

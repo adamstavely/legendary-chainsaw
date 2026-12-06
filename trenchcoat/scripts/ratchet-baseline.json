@@ -211,7 +211,7 @@
     "hand-rolled listbox or menu (use <tc-select>, <tc-combobox> or <tc-menu-morph>)": 1
   },
   "src/elements/claim-answer.ts": {
-    "KB over the 30 KB element budget": 15
+    "KB over the 30 KB element budget": 14
   },
   "src/elements/clarifying-questions.ts": {
     "KB over the 30 KB element budget": 1

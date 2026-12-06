@@ -9,7 +9,7 @@
 An organisational unit at a glance – code, name, lead, On track / Watch / At risk counts, the page's stats with a spent-of-budget bar, and teams that fold open onto their topics' priority, coverage, open gaps and momentum
 
 - **Element:** `<tc-org-unit-card>`
-- **Size:** 9.6 KB gzip · 34.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.6 KB gzip · 33.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -480,19 +480,18 @@ momentum, “Down 8%”. The marks, arrows and bars are hidden; their meaning is
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 26.4 KB | 7.3 KB |
-| Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 25.6 KB | 7.2 KB |
+| Lit · the library every element is built on, the parts it uses | 17.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **36.2 KB** | **10.1 KB** |
-| With Lit – the first component on a page | 57.9 KB | 17.3 KB |
+| **Added to a page that already has Lit** | **33.8 KB** | **9.6 KB** |
+| With Lit – the first component on a page | 52.1 KB | 15.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -500,13 +499,13 @@ momentum, “Down 8%”. The marks, arrows and bars are hidden; their meaning is
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.3 ms** | the gallery demo's data, 184 DOM nodes – to layout, median of 7 |
+| First render | **3.6 ms** | the gallery demo's data, 184 DOM nodes – to layout, median of 7 |
 | Typical update | **0.5 ms** | one item of stats replaced |
-| First on the page | 15 ms | default properties; includes adding its CSS to the document |
-| 100 items | 11 ms | stats: first render, 605 nodes; update 0.6 ms |
-| 1,000 items | 32 ms | stats: first render, 4,655 nodes; update 3.4 ms |
+| First on the page | 9.1 ms | default properties; includes adding its CSS to the document |
+| 100 items | 8.8 ms | stats: first render, 605 nodes; update 0.7 ms |
+| 1,000 items | 38 ms | stats: first render, 4,655 nodes; update 3.2 ms |
 
-1,000 items of stats: 32 ms, 4,655 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of stats: 38 ms, 4,655 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

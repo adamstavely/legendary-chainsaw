@@ -6,10 +6,10 @@
 
 ### One design: Standard removed
 - **Breaking – the Standard look is gone.** Every component, block, chart and token has one design: what was Clean. About 3,100 Standard-only CSS rules, the Standard token set and every branch on the look are removed; the light and dark themes are unchanged.
-- **`look` and `<tc-look-provider>` are deprecated and do nothing.** `look="standard"` no longer changes anything; both are kept for one release so pages and imports keep working, then go. `LookProvider`, `lookContext` and the `Look` type are deprecated with them. Remove them from your pages.
-- **Hosts still carry `data-look="clean"`.** The semantic tokens are declared on `:where(:root, [data-look])`, so a token you set on a wrapper reaches the tokens built on it inside each component, as before. `[data-tc-look]` on a page is no longer read.
+- **Breaking – `look` and `<tc-look-provider>` are removed.** No element, React wrapper, Angular directive or generative-UI schema has a `look` property any more, and `trenchcoat/look-provider` is no longer exported. `LookProvider`, `lookContext`, the `Look` type and the charts' `RenderLook` type are removed with them. Delete `look=…` attributes and the provider from your pages.
+- **Breaking – hosts carry `data-tc`, not `data-look="clean"`.** The semantic tokens are declared on `:where(:root, [data-tc])`, so a token you set on a wrapper reaches the tokens built on it inside each component, as before. CSS or tests that select `[data-look]` should select `[data-tc]`; React components render `data-tc` on their root too. `[data-tc-look]` on a page is no longer read.
 - **Tokens:** one value per token and theme. The DTCG export is now `tokens/dtcg/light.json` and `dark.json` (and the same two sets for Tokens Studio); `standard-light.json`, `standard-dark.json`, `clean-light.json` and `clean-dark.json` are removed. Blocks, illustrations and motion carry a single fallback per token. `node scripts/contrast.mjs` checks both themes.
-- **Charts as SVG:** `renderChartToSVG`'s `look` option, `trenchcoat chart render --look` and the MCP server's `look` argument are ignored; `tokenValues(css, theme)` takes the theme alone (the old `(css, look, theme)` call still works).
+- **Charts as SVG:** `renderChartToSVG`'s `look` option and `trenchcoat chart render --look` are removed; `tokenValues(css, theme)` takes the theme alone (the old `(css, look, theme)` call is gone). The SVG carries `data-tc`.
 - **Gallery:** one stage per component, no look switch; the Looks foundations page and the Look Provider page are removed, and each docs page's "Looks" section is now "Appearance".
 - **Fixed along the way:** a popover that opens with focus inside it (Multi Calendar's event editor, for one) could stay hidden for a frame in Safari when its anchor had only just rendered, so focus didn't reach it; it's placed again on the next frame and then focused. [Panel Card](../components/panel-card.md) no longer renders the empty `.ui-pnc__card` surface Standard drew behind its content.
 
@@ -252,7 +252,7 @@
   | Context Map | Context Window |
   |---|---|
   | `blocks: ContextBlock[]` (`id`, `label`, `kind`, `tokens`) | `parts: ContextPart[]` – one part per kind, each file or tool an `items` entry (`{ id, label, tokens }`) |
-  | `limit`, `model`, `modelIcon`, `status`, `look` | the same |
+  | `limit`, `model`, `modelIcon`, `status` | the same |
   | `heading` (default "Context") | `heading` (default "Context window"; `title` in React) |
   | `compaction: ContextCompaction` (`before` blocks, `summarized` / `dropped` ids, `summary` id) | `compaction: ContextCompactionSummary` (`before` tokens, `kept` / `summarized` / `dropped` items, `summary` tokens) |
   | `compaction={null}` ("Not compacted yet") | leave `compaction` unset |
@@ -298,7 +298,7 @@
   | a tool's `calls` – count and "Last call" | `usage[agent]["tool/scope"] = { calls, last }` |
   | "Not used yet" | no `usage` entry – the cell reads "Unused" |
   | `agents` / `agentId` tabs | every agent side by side as a column |
-  | `locale`, `heading`, `description`, `look` | the same |
+  | `locale`, `heading`, `description` | the same |
 
   Live-run state has no counterpart – running and failed tools, the list of calls with their arguments and results, Replay (`tc-replay`), `tc-selected-change`, the `calls` feed, and the ring with its links, pulse and `--tc-tam-*` properties: use [Trace Waterfall](../components/trace-waterfall.md) and [Tool Call Card](../components/tool-call-card.md) for a run.
 

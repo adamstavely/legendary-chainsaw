@@ -9,7 +9,7 @@
 An agent's step-by-step plan to review before it runs – rename, drag to reorder, remove or add steps, then watch each one run with live timers and retry from a failed step
 
 - **Element:** `<tc-agent-plan>`
-- **Size:** 17.3 KB gzip · 62.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 17.3 KB gzip · 62.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -506,19 +506,18 @@ steps done”, and Hide steps reports whether the trail is open (`aria-expanded`
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 60.8 KB | 12.9 KB |
-| Lit · the library every element is built on, the parts it uses | 20.8 KB | – |
-| `internal/agent-plan-trail` · Shared Trenchcoat code | 9.9 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/agent-plan-parts` · Shared Trenchcoat code | 2.7 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 41.6 KB | 11.6 KB |
+| Lit · the library every element is built on, the parts it uses | 17.4 KB | – |
+| `internal/agent-plan-trail` · Shared Trenchcoat code | 9.3 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/agent-plan-parts` · Shared Trenchcoat code | 2.6 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **84.2 KB** | **19.2 KB** |
-| With Lit – the first component on a page | 105.8 KB | 26.2 KB |
+| **Added to a page that already has Lit** | **62.7 KB** | **17.3 KB** |
+| With Lit – the first component on a page | 80.9 KB | 23.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -526,13 +525,13 @@ steps done”, and Hide steps reports whether the trail is open (`aria-expanded`
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.5 ms** | the gallery demo's data, 169 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of steps replaced |
+| First render | **1.4 ms** | the gallery demo's data, 169 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of steps replaced |
 | First on the page | 13 ms | default properties; includes adding its CSS to the document |
-| 100 items | 11 ms | steps: first render, 2,829 nodes; update 1.3 ms |
-| 1,000 items | 137 ms | steps: first render, 28,029 nodes; update 11 ms |
+| 100 items | 11 ms | steps: first render, 2,829 nodes; update 1.4 ms |
+| 1,000 items | 131 ms | steps: first render, 28,029 nodes; update 12 ms |
 
-1,000 items of steps: 137 ms. It renders every item, so a first render passes 50 ms (a long task) at about 370 items – page or filter longer lists.
+1,000 items of steps: 131 ms. It renders every item, so a first render passes 50 ms (a long task) at about 380 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

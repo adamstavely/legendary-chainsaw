@@ -27,7 +27,4 @@ export class StaggeredReveal {
   @Input() set playKey(v: TcStaggeredReveal["playKey"]) {
     this.#el.playKey = v;
   }
-  @Input() set look(v: TcStaggeredReveal["look"]) {
-    this.#el.look = v;
-  }
 }

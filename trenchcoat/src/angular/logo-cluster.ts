@@ -19,7 +19,4 @@ export class LogoCluster {
   @Input() set label(v: TcLogoCluster["label"]) {
     this.#el.label = v;
   }
-  @Input() set look(v: TcLogoCluster["look"]) {
-    this.#el.look = v;
-  }
 }

@@ -1861,10 +1861,9 @@ export class TcChatComposer extends TcElement {
     const label = panel === "settings" ? "Model settings" : panel === "prompts" ? "Prompts" : `Attached from ${pc?.title ?? "the page"}`;
     return html`<div class="tc-pop ui-chat-composer__pop" data-panel=${panel} role="dialog" aria-label=${label}>
       ${panel === "settings"
-        ? html`<tc-model-settings look="clean" .model=${this.settingsModel} .value=${this.settings ?? {}} @tc-value-change=${this.onSettingsChange}></tc-model-settings>`
+        ? html`<tc-model-settings .model=${this.settingsModel} .value=${this.settings ?? {}} @tc-value-change=${this.onSettingsChange}></tc-model-settings>`
         : panel === "prompts"
           ? html`<tc-prompt-library
-              look="clean"
               .templates=${this.prompts ?? []}
               .value=${this.promptChoice}
               .values=${this.promptValues}
@@ -1872,7 +1871,7 @@ export class TcChatComposer extends TcElement {
               @tc-value-change=${this.onPromptChoice}
               @tc-values-change=${this.onPromptValues}
             ></tc-prompt-library>`
-          : html`<tc-context-tray look="clean" heading=${pc?.title ?? "Page"} .items=${pc?.items ?? []} limit=${this.contextLimit} @tc-items-change=${this.onPageItems}></tc-context-tray>`}
+          : html`<tc-context-tray heading=${pc?.title ?? "Page"} .items=${pc?.items ?? []} limit=${this.contextLimit} @tc-items-change=${this.onPageItems}></tc-context-tray>`}
     </div>`;
   }
 

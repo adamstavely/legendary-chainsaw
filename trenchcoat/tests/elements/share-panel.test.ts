@@ -427,7 +427,7 @@ describe("React", () => {
 describe("accessibility", () => {
   for (const scheme of ["light", "dark"]) {
     test(`no axe violations, ${scheme}`, async () => {
-      const wrap = await fixture<HTMLElement>(html`<div data-look=clean style=${`color-scheme: ${scheme}`}>
+      const wrap = await fixture<HTMLElement>(html`<div data-tc style=${`color-scheme: ${scheme}`}>
         <tc-share-panel .directory=${DIRECTORY} .checkEntitlement=${check} .access=${[{ recipient: NOOR, level: "view" }, { recipient: INES, level: "view" }, { recipient: STATS, level: "view" }, { recipient: BROKEN, level: "view" }]}></tc-share-panel>
       </div>`);
       const el = wrap.querySelector<TcSharePanel>("tc-share-panel")!;

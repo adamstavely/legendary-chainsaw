@@ -9,7 +9,7 @@
 Work passing from one person to another – summary, open items and commitments, each acknowledged by the receiver, blocked when they lack access
 
 - **Element:** `<tc-handoff-brief>`
-- **Size:** 11.7 KB gzip · 41.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.6 KB gzip · 41.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -535,16 +535,15 @@ described by its hint (“Priya Shah will be asked to accept. The run pauses unt
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 32.9 KB | 9.0 KB |
-| Lit · the library every element is built on, the parts it uses | 21.2 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 32.5 KB | 8.9 KB |
+| Lit · the library every element is built on, the parts it uses | 17.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.6 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **43.6 KB** | **12.2 KB** |
-| With Lit – the first component on a page | 65.9 KB | 19.5 KB |
+| **Added to a page that already has Lit** | **41.7 KB** | **11.6 KB** |
+| With Lit – the first component on a page | 60.5 KB | 18.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -553,10 +552,10 @@ described by its hint (“Priya Shah will be asked to accept. The run pauses unt
 | Measure | Time | Details |
 | --- | --- | --- |
 | First render | **1.2 ms** | the gallery demo's data, 80 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of unresolved replaced |
-| First on the page | 9.3 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.2 ms | unresolved: first render, 501 nodes; update 0.3 ms |
-| 1,000 items | 23 ms | unresolved: first render, 4,401 nodes; update 2.1 ms |
+| Typical update | **0.2 ms** | one item of unresolved replaced |
+| First on the page | 9.2 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.4 ms | unresolved: first render, 501 nodes; update 0.2 ms |
+| 1,000 items | 23 ms | unresolved: first render, 4,401 nodes; update 1.8 ms |
 
 1,000 items of unresolved: 23 ms, 4,401 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 

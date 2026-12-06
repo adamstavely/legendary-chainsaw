@@ -31,8 +31,8 @@ const APPS = [
 ];
 const USER = { name: "Ada Lovelace", email: "ada@example.com", presence: "online" as const };
 
-const make = (look: "clean" = "clean") =>
-  fixture<TcHeaderNav>(html`<tc-header-nav look=${look} .user=${USER}>
+const make = () =>
+  fixture<TcHeaderNav>(html`<tc-header-nav .user=${USER}>
     <tc-notifications .now=${NOW} .items=${ITEMS}></tc-notifications>
     <tc-app-picker current="mail" .apps=${APPS}></tc-app-picker>
   </tc-header-nav>`);
@@ -43,9 +43,9 @@ const tabOrder = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-ntc_
 
 describe("tc-header-nav", () => {
   test(`the bell, the picker, a hairline and the avatar, named with presence as its description`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("hn");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(tabOrder(el)).toEqual(["ui-ntc__trigger", "ui-apk__trigger", "ui-hn__me"]);
     expect(el.querySelector(".ui-hn__sep")).not.toBeNull();
     const me = avatar(el);
@@ -55,8 +55,7 @@ describe("tc-header-nav", () => {
     expect(document.getElementById(me.getAttribute("aria-describedby")!)!.textContent).toBe("Online");
     expect(el.querySelector(".ui-hn__face")!.getAttribute("data-initials")).toBe("AL");
     expect(el.querySelector(".ui-hn__dot")!.getAttribute("data-presence")).toBe("online");
-    // Children inherit an explicit look
-    expect(el.querySelector("tc-notifications")!.getAttribute("data-look")).toBe("clean");
+       expect(el.querySelector("tc-notifications")!.getAttribute("data-tc")).toBe("");
   });
 
   test("initials and tone: one or two letters, the same tone every time", () => {
@@ -296,7 +295,7 @@ describe("tc-header-nav", () => {
   });
 
   test("sized from the page: the triggers, their icons, the face and its initials, reaching the bell and the picker", async () => {
-    const el = await make("clean");
+    const el = await make();
     const size = (sel: string) => {
       const r = el.querySelector(sel)!.getBoundingClientRect();
       return [Math.round(r.width), Math.round(r.height)];
@@ -319,10 +318,10 @@ describe("tc-header-nav", () => {
 
   test(`inverse: on a light page the triggers take dark colours for a dark bar; the popovers keep the page's light theme`, async () => {
     const wrap = await fixture(html`<div data-tc-theme="light" style="padding: 16px">
-      <div class="probe-light" data-look=clean><span class="fg" style="color: var(--tc-action-ghost-fg)"></span><span class="bg" style="background: var(--tc-surface-raised)"></span><span class="sep" style="background: var(--tc-border-default)"></span></div>
-      <div class="probe-dark" data-look=clean data-tc-theme="dark"><span class="fg" style="color: var(--tc-action-ghost-fg)"></span><span class="bg" style="background: var(--tc-surface-raised)"></span><span class="sep" style="background: var(--tc-border-default)"></span><span class="ring" style="outline: 2px solid var(--tc-focus-ring)"></span></div>
+      <div class="probe-light" data-tc><span class="fg" style="color: var(--tc-action-ghost-fg)"></span><span class="bg" style="background: var(--tc-surface-raised)"></span><span class="sep" style="background: var(--tc-border-default)"></span></div>
+      <div class="probe-dark" data-tc data-tc-theme="dark"><span class="fg" style="color: var(--tc-action-ghost-fg)"></span><span class="bg" style="background: var(--tc-surface-raised)"></span><span class="sep" style="background: var(--tc-border-default)"></span><span class="ring" style="outline: 2px solid var(--tc-focus-ring)"></span></div>
       <div style="background: #081d35; padding: 8px">
-        <tc-header-nav look=clean inverse .user=${USER}>
+        <tc-header-nav inverse .user=${USER}>
           <tc-notifications .now=${NOW} .items=${ITEMS}></tc-notifications>
           <tc-app-picker current="mail" .apps=${APPS}></tc-app-picker>
         </tc-header-nav>
@@ -431,10 +430,10 @@ describe("tc-header-nav", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, card open`, async () => {
+    test(`axe (${theme}): no violations, card open`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="display: flex; justify-content: flex-end; gap: 24px; padding: 16px; background: var(--tc-surface-base)">
         <tc-header-nav .user=${USER} panel="account"><tc-notifications .now=${NOW} .items=${ITEMS}></tc-notifications><tc-app-picker .apps=${APPS}></tc-app-picker></tc-header-nav>
-        <tc-header-nav look="clean" .user=${{ ...USER, presence: "busy" }}><tc-notifications .now=${NOW} .items=${ITEMS}></tc-notifications></tc-header-nav>
+        <tc-header-nav .user=${{ ...USER, presence: "busy" }}><tc-notifications .now=${NOW} .items=${ITEMS}></tc-notifications></tc-header-nav>
       </div>`);
       await settle();
       await finish(wrap);

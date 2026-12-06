@@ -39,15 +39,15 @@ const row = (el: Element, id: string) => el.querySelector<HTMLElement>(`.ui-so__
 const issueText = (r: Element) => [...r.querySelectorAll(".ui-so__issue")].map((i) => i.textContent!.trim());
 const press = (target: Element, key: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }));
 
-async function make(text: string, opts: { schema?: StructuredOutputSchema; streaming?: boolean; look?: string } = {}) {
-  return fixture<TcStructuredOutput>(html`<tc-structured-output look=${opts.look ?? "clean"} .text=${text} .schema=${opts.schema} ?streaming=${!!opts.streaming}></tc-structured-output>`);
+async function make(text: string, opts: { schema?: StructuredOutputSchema; streaming?: boolean } = {}) {
+  return fixture<TcStructuredOutput>(html`<tc-structured-output .text=${text} .schema=${opts.schema} ?streaming=${!!opts.streaming}></tc-structured-output>`);
 }
 
 describe("tc-structured-output", () => {
-  test("the host is the root, in either look; the tree is named by the heading", async () => {
-    const el = await make(`{"a":1}`, { look: "clean" });
+  test("the host is the root; the tree is named by the heading", async () => {
+    const el = await make(`{"a":1}`, {});
     expect(el.dataset.ui).toBe("so");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     const tree = el.querySelector('[role="tree"]')!;
     expect(document.getElementById(tree.getAttribute("aria-labelledby")!)!.textContent).toBe("Output");
     el.heading = "Ticket";
@@ -338,9 +338,9 @@ describe("tc-structured-output", () => {
   for (const theme of ["light", "dark"] as const)
     test(`axe: no violations (clean, ${theme})`, async () => {
         const wrap = await fixture<HTMLElement>(html`<div data-tc-theme=${theme}>
-          <tc-structured-output look=clean .schema=${SCHEMA} .text=${`{"name": "A", "age": 200, "tags": ["x"], "address": {}}`}></tc-structured-output>
-          <tc-structured-output look=clean heading="Streaming" streaming .text=${`{"name": "Ann", "tags": ["x`}></tc-structured-output>
-          <tc-structured-output look=clean heading="Broken" .text=${`{"a" 1}`}></tc-structured-output>
+          <tc-structured-output .schema=${SCHEMA} .text=${`{"name": "A", "age": 200, "tags": ["x"], "address": {}}`}></tc-structured-output>
+          <tc-structured-output heading="Streaming" streaming .text=${`{"name": "Ann", "tags": ["x`}></tc-structured-output>
+          <tc-structured-output heading="Broken" .text=${`{"a" 1}`}></tc-structured-output>
         </div>`);
         wrap.getAnimations({ subtree: true }).filter((a) => a.effect?.getTiming().iterations !== Infinity).forEach((a) => a.finish());
         const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

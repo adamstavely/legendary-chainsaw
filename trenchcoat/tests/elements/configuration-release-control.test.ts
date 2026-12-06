@@ -50,10 +50,9 @@ const CHANGES = [
   { id: "tools", label: "Tools", count: 1, detail: "Added order lookup" },
 ];
 
-type Opts = { look?: "clean"; evidence?: ReleaseEvidence; approvals?: ReleaseApproval[]; stages?: ReleaseStage[]; required?: number };
+type Opts = { evidence?: ReleaseEvidence; approvals?: ReleaseApproval[]; stages?: ReleaseStage[]; required?: number };
 const make = (o: Opts = {}) =>
   fixture<TcConfigurationReleaseControl>(html`<tc-configuration-release-control
-    look=${o.look ?? "clean"}
     candidate="v14"
     required-approvals=${o.required ?? 2}
     .stages=${o.stages ?? STAGES}
@@ -76,9 +75,9 @@ const finish = async (root: Element) => {
 
 describe("tc-configuration-release-control", () => {
   test(`the host, the pipeline and the candidate`, async () => {
-    const el = await make({ look: "clean" });
+    const el = await make({});
     expect(el.dataset.ui).toBe("rls");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector(".tc-head__title")!.textContent).toBe("Configuration release");
     expect(el.querySelector(".ui-rls__card")).toBeTruthy();
     // The header sits before the card: the host card's first row
@@ -271,7 +270,7 @@ describe("tc-configuration-release-control", () => {
   });
 
   test("controlled: preventDefault() on tc-promote leaves nothing marked Requested", async () => {
-    const el = await make({ look: "clean" });
+    const el = await make({});
     el.addEventListener("tc-promote", (e) => e.preventDefault());
     promote(el).click();
     await settle();
@@ -416,7 +415,7 @@ describe("tc-configuration-release-control", () => {
   const checkOf = (el: Element, id: string) => text(el.querySelector(`.ui-rls__check[data-id="${id}"]`));
 
   test(`without suites, findings or waivers the gate is unchanged`, async () => {
-    const el = await make({ look: "clean" });
+    const el = await make({});
     expect(el.querySelector(".ui-rls__blocks--gate")).toBeNull();
     expect([...el.querySelectorAll(".ui-rls__check")].map((c) => c.getAttribute("data-id"))).toEqual(["evidence", "approvals"]);
     // Unset from a framework (undefined) reads as none
@@ -428,7 +427,7 @@ describe("tc-configuration-release-control", () => {
   });
 
   test(`suites, findings and waivers sit in the gate; an expired waiver counts as unmet`, async () => {
-    const el = await make({ look: "clean" });
+    const el = await make({});
     el.suites = SUITES;
     el.findings = FINDINGS;
     el.waivers = WAIVERS;
@@ -509,10 +508,10 @@ describe("tc-configuration-release-control", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, with the dialog open`, async () => {
+    test(`axe (${theme}): no violations, with the dialog open`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-configuration-release-control candidate="v14" required-approvals="2" .stages=${STAGES} .versions=${VERSIONS} .changes=${CHANGES} .evidence=${PASSING} .approvals=${[APPROVED[0], { id: "x", name: "Sam Ortiz", state: "pending" }]} .rollback=${{ stage: "production", version: "v12" }} .suites=${[...SUITES, { id: "t", label: "Tools", status: "fail" }]} .findings=${FINDINGS} .waivers=${[WAIVERS[0], { ...WAIVERS[1], expired: true }]}></tc-configuration-release-control>
-        <tc-configuration-release-control look="clean" candidate="v14" .stages=${STAGES.map((s) => (s.id === "production" ? { ...s, rollout: { version: "v14", percent: 30 } } : s))} .versions=${VERSIONS} .changes=${CHANGES} .evidence=${{ passRate: 80, baseline: 90, threshold: 92 }} .approvals=${APPROVED} .rollback=${{ stage: "production", version: "v13" }} .suites=${SUITES} .findings=${FINDINGS} .waivers=${WAIVERS}></tc-configuration-release-control>
+        <tc-configuration-release-control candidate="v14" .stages=${STAGES.map((s) => (s.id === "production" ? { ...s, rollout: { version: "v14", percent: 30 } } : s))} .versions=${VERSIONS} .changes=${CHANGES} .evidence=${{ passRate: 80, baseline: 90, threshold: 92 }} .approvals=${APPROVED} .rollback=${{ stage: "production", version: "v13" }} .suites=${SUITES} .findings=${FINDINGS} .waivers=${WAIVERS}></tc-configuration-release-control>
       </div>`);
       const [, b] = wrap.querySelectorAll<TcConfigurationReleaseControl>("tc-configuration-release-control");
       rollbackBtn(b).click();

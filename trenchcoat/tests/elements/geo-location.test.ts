@@ -21,8 +21,8 @@ const SITES: GeoPoint[] = [
   { id: "buoy", label: "Lochside sensor buoy", latitude: 57.11853, longitude: -3.82406, zoom: 16 },
   { id: "bad", label: "Imported record", latitude: 157, longitude: 2 },
 ];
-const one = (look: "clean" = "clean") =>
-  fixture<TcGeoLocation>(html`<tc-geo-location look=${look} label="North weather mast" latitude="57.04121" longitude="-3.61274" zoom="13"></tc-geo-location>`);
+const one = () =>
+  fixture<TcGeoLocation>(html`<tc-geo-location label="North weather mast" latitude="57.04121" longitude="-3.61274" zoom="13"></tc-geo-location>`);
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
 const links = (el: Element) => [...el.querySelectorAll<HTMLAnchorElement>(".ui-geo__link")];
 /** Clicks a link without leaving the page: a listener on the host stops the navigation after the element has seen it */
@@ -49,9 +49,9 @@ describe("tc-geo-location", () => {
   });
 
   test(`the label, coordinates, notation, Copy, four links and a waiting map`, async () => {
-    const el = await one("clean");
+    const el = await one();
     expect(el.dataset.ui).toBe("geo");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector(".ui-geo__label")!.textContent).toBe("North weather mast");
     expect(el.querySelector(".ui-geo__coords")!.textContent).toBe("Latitude, longitude: 57.04121, -3.61274");
     const radios = el.querySelectorAll('[role="radiogroup"] [role="radio"]');
@@ -290,11 +290,11 @@ describe("tc-geo-location", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-geo-location description="Upland monitoring" .points=${SITES} selected="buoy"></tc-geo-location>
-        <tc-geo-location look="clean" label="North weather mast" latitude="57.04121" longitude="-3.61274" notation="dms"></tc-geo-location>
-        <tc-geo-location look="clean" latitude="91" longitude="0"></tc-geo-location>
+        <tc-geo-location label="North weather mast" latitude="57.04121" longitude="-3.61274" notation="dms"></tc-geo-location>
+        <tc-geo-location latitude="91" longitude="0"></tc-geo-location>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

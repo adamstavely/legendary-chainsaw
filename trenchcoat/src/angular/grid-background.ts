@@ -43,7 +43,4 @@ export class GridBackground {
   @Input() set fade(v: TcGridBackground["fade"] | `${number}`) {
     this.#el.fade = typeof v === "string" ? Number(v) : v;
   }
-  @Input() set look(v: TcGridBackground["look"]) {
-    this.#el.look = v;
-  }
 }

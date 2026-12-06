@@ -25,8 +25,8 @@ const items = (): ContextTrayItem[] => [
   { id: "stripe", label: "Stripe API reference", kind: "source", tokens: 34800 },
 ];
 
-const tray = (look: "clean", extra: Partial<TcContextTray> = {}) =>
-  fixture<TcContextTray>(html`<tc-context-tray look=${look} limit="200000" reserved="46000" .items=${extra.items ?? items()} .undoTimeout=${extra.undoTimeout ?? 6000}></tc-context-tray>`);
+const tray = (extra: Partial<TcContextTray> = {}) =>
+  fixture<TcContextTray>(html`<tc-context-tray limit="200000" reserved="46000" .items=${extra.items ?? items()} .undoTimeout=${extra.undoTimeout ?? 6000}></tc-context-tray>`);
 const chips = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-ctt__chip:not([data-leaving])")];
 const labels = (el: Element) => chips(el).map((c) => c.querySelector(".ui-ctt__label")!.textContent);
 const press = (target: Element, init: KeyboardEventInit) => {
@@ -38,186 +38,184 @@ const press = (target: Element, init: KeyboardEventInit) => {
 const folded = (el: Element, n: number) => expect.poll(() => el.querySelectorAll(".ui-ctt__chip").length, { timeout: 3000 }).toBe(n);
 
 describe("tc-context-tray", () => {
-  describe("clean", () => {
-    test("the host is a named group: chips with weights, the total against the window, the meter", async () => {
-      const el = await tray("clean");
-      expect(el.dataset.ui).toBe("ctt");
-      expect(el.dataset.look).toBe("clean");
-      expect(el.getAttribute("role")).toBe("group");
-      expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("In context");
-      expect(labels(el)).toEqual(["billing-spec.md", "@Priya Shah", "Stripe API reference"]);
-      expect(chips(el).map((c) => c.querySelector(".ui-ctt__weight")!.textContent)).toEqual(["18.6K", "1.2K", "34.8K"]);
-      expect(chips(el)[0].getAttribute("aria-label")).toBe("billing-spec.md, 18.6K tokens, pinned");
-      expect(chips(el)[0].title).toBe("docs/billing-spec.md");
-      expect(el.used).toBe(100600);
-      expect(el.querySelector(".ui-ctt__used")!.textContent).toBe("100.6K");
-      expect(el.querySelector(".ui-ctt__total .ui-ctt__sr")!.textContent).toContain("100.6K of 200K tokens used, 50 percent, 3 items");
-      expect(el.querySelector(".ui-ctt__caption")!.textContent!.trim()).toBe("99.4K free of 200K");
-      // Reserved first, then one segment per chip, sized against the window
-      const segs = [...el.querySelectorAll<HTMLElement>(".ui-ctt__seg")];
-      expect(segs.map((s) => s.dataset.kind)).toEqual(["reserved", "file", "mention", "source"]);
-      expect(segs[0].style.width).toBe("23%");
-      // The caption sits in the card's last row
-      expect(!!el.querySelector(".ui-ctt__card > .ui-ctt__foot")).toBe(true);
-    });
+  test("the host is a named group: chips with weights, the total against the window, the meter", async () => {
+    const el = await tray();
+    expect(el.dataset.ui).toBe("ctt");
+    expect(el.dataset.tc).toBe("");
+    expect(el.getAttribute("role")).toBe("group");
+    expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("In context");
+    expect(labels(el)).toEqual(["billing-spec.md", "@Priya Shah", "Stripe API reference"]);
+    expect(chips(el).map((c) => c.querySelector(".ui-ctt__weight")!.textContent)).toEqual(["18.6K", "1.2K", "34.8K"]);
+    expect(chips(el)[0].getAttribute("aria-label")).toBe("billing-spec.md, 18.6K tokens, pinned");
+    expect(chips(el)[0].title).toBe("docs/billing-spec.md");
+    expect(el.used).toBe(100600);
+    expect(el.querySelector(".ui-ctt__used")!.textContent).toBe("100.6K");
+    expect(el.querySelector(".ui-ctt__total .ui-ctt__sr")!.textContent).toContain("100.6K of 200K tokens used, 50 percent, 3 items");
+    expect(el.querySelector(".ui-ctt__caption")!.textContent!.trim()).toBe("99.4K free of 200K");
+    // Reserved first, then one segment per chip, sized against the window
+    const segs = [...el.querySelectorAll<HTMLElement>(".ui-ctt__seg")];
+    expect(segs.map((s) => s.dataset.kind)).toEqual(["reserved", "file", "mention", "source"]);
+    expect(segs[0].style.width).toBe("23%");
+    // The caption sits in the card's last row
+    expect(!!el.querySelector(".ui-ctt__card > .ui-ctt__foot")).toBe(true);
+  });
 
-    test("warns from warn-at, and says when it's over the window", async () => {
-      const el = await tray("clean");
-      el.reserved = 120000;
-      await settle();
-      expect(el.dataset.level).toBe("warn");
-      expect(el.querySelector('.ui-ctt__line[data-tone="warn"]')!.textContent).toContain("Only 25.4K left");
-      expect(el.querySelector('[role="status"]')!.textContent!.trim()).toBe("Context window is almost full");
-      el.reserved = 160000;
-      await settle();
-      expect(el.dataset.level).toBe("over");
-      expect(el.querySelector('.ui-ctt__line[data-tone="danger"]')!.textContent).toContain("14.6K over the window");
-      // Over the window the segments share the total instead
-      const widths = [...el.querySelectorAll<HTMLElement>(".ui-ctt__seg")].reduce((n, s) => n + parseFloat(s.style.width), 0);
-      expect(Math.round(widths)).toBe(100);
-    });
+  test("warns from warn-at, and says when it's over the window", async () => {
+    const el = await tray();
+    el.reserved = 120000;
+    await settle();
+    expect(el.dataset.level).toBe("warn");
+    expect(el.querySelector('.ui-ctt__line[data-tone="warn"]')!.textContent).toContain("Only 25.4K left");
+    expect(el.querySelector('[role="status"]')!.textContent!.trim()).toBe("Context window is almost full");
+    el.reserved = 160000;
+    await settle();
+    expect(el.dataset.level).toBe("over");
+    expect(el.querySelector('.ui-ctt__line[data-tone="danger"]')!.textContent).toContain("14.6K over the window");
+    // Over the window the segments share the total instead
+    const widths = [...el.querySelectorAll<HTMLElement>(".ui-ctt__seg")].reduce((n, s) => n + parseFloat(s.style.width), 0);
+    expect(Math.round(widths)).toBe(100);
+  });
 
-    test("× removes: a cancelable change, the chip folds, focus moves to the next chip's ×; Undo puts it back", async () => {
-      const el = await tray("clean");
-      const changes: ContextTrayItemsChange[] = [];
-      el.addEventListener("tc-items-change", (e) => changes.push((e as CustomEvent<ContextTrayItemsChange>).detail));
-      const x = chips(el)[1].querySelector<HTMLButtonElement>(".ui-ctt__remove")!;
-      x.focus();
-      x.click();
-      await settle();
-      expect(changes[0].change).toMatchObject({ type: "remove", item: { id: "priya" } });
-      expect(changes[0].items.map((i) => i.id)).toEqual(["spec", "stripe"]);
-      expect(document.activeElement).toBe(chips(el)[1].querySelector(".ui-ctt__remove"));
-      expect(chips(el)[1].dataset.id).toBe("stripe");
-      expect(el.querySelector('[role="status"]')!.textContent).toContain("Removed @Priya Shah");
-      expect(el.querySelector(".ui-ctt__caption")!.textContent).toContain("Removed @Priya Shah");
-      await folded(el, 2);
-      el.querySelector<HTMLButtonElement>(".ui-ctt__undo")!.click();
-      await settle();
-      expect(changes[1].change).toMatchObject({ type: "restore", item: { id: "priya" } });
-      expect(labels(el)).toEqual(["billing-spec.md", "@Priya Shah", "Stripe API reference"]);
-      expect(el.querySelector(".ui-ctt__undo")).toBeNull();
-    });
+  test("× removes: a cancelable change, the chip folds, focus moves to the next chip's ×; Undo puts it back", async () => {
+    const el = await tray();
+    const changes: ContextTrayItemsChange[] = [];
+    el.addEventListener("tc-items-change", (e) => changes.push((e as CustomEvent<ContextTrayItemsChange>).detail));
+    const x = chips(el)[1].querySelector<HTMLButtonElement>(".ui-ctt__remove")!;
+    x.focus();
+    x.click();
+    await settle();
+    expect(changes[0].change).toMatchObject({ type: "remove", item: { id: "priya" } });
+    expect(changes[0].items.map((i) => i.id)).toEqual(["spec", "stripe"]);
+    expect(document.activeElement).toBe(chips(el)[1].querySelector(".ui-ctt__remove"));
+    expect(chips(el)[1].dataset.id).toBe("stripe");
+    expect(el.querySelector('[role="status"]')!.textContent).toContain("Removed @Priya Shah");
+    expect(el.querySelector(".ui-ctt__caption")!.textContent).toContain("Removed @Priya Shah");
+    await folded(el, 2);
+    el.querySelector<HTMLButtonElement>(".ui-ctt__undo")!.click();
+    await settle();
+    expect(changes[1].change).toMatchObject({ type: "restore", item: { id: "priya" } });
+    expect(labels(el)).toEqual(["billing-spec.md", "@Priya Shah", "Stripe API reference"]);
+    expect(el.querySelector(".ui-ctt__undo")).toBeNull();
+  });
 
-    test("Delete in the toolbar removes; removing the last chip hands focus to Undo; ⌘Z / Ctrl Z undoes", async () => {
-      const el = await tray("clean", { items: [{ id: "only", label: "notes.md", tokens: 900 }] });
-      const pin = el.querySelector<HTMLButtonElement>(".ui-ctt__pin")!;
-      pin.focus();
-      expect(press(pin, { key: "Delete" }).defaultPrevented).toBe(true);
-      await settle();
-      expect(el.items).toEqual([]);
-      expect(document.activeElement).toBe(el.querySelector(".ui-ctt__undo"));
-      await folded(el, 0);
-      await settle();
-      expect(el.querySelector(".ui-ctt__empty")!.textContent).toContain("Nothing in context yet");
-      expect(press(document.activeElement!, { key: "z", ctrlKey: true }).defaultPrevented).toBe(true);
-      await settle();
-      expect(labels(el)).toEqual(["notes.md"]);
-      // Undo took the focus back to the chip that returned
-      expect(document.activeElement).toBe(el.querySelector(".ui-ctt__remove"));
-      expect(press(el.querySelector(".ui-ctt__remove")!, { key: "z", metaKey: true }).defaultPrevented).toBe(false);
-    });
+  test("Delete in the toolbar removes; removing the last chip hands focus to Undo; ⌘Z / Ctrl Z undoes", async () => {
+    const el = await tray({ items: [{ id: "only", label: "notes.md", tokens: 900 }] });
+    const pin = el.querySelector<HTMLButtonElement>(".ui-ctt__pin")!;
+    pin.focus();
+    expect(press(pin, { key: "Delete" }).defaultPrevented).toBe(true);
+    await settle();
+    expect(el.items).toEqual([]);
+    expect(document.activeElement).toBe(el.querySelector(".ui-ctt__undo"));
+    await folded(el, 0);
+    await settle();
+    expect(el.querySelector(".ui-ctt__empty")!.textContent).toContain("Nothing in context yet");
+    expect(press(document.activeElement!, { key: "z", ctrlKey: true }).defaultPrevented).toBe(true);
+    await settle();
+    expect(labels(el)).toEqual(["notes.md"]);
+    // Undo took the focus back to the chip that returned
+    expect(document.activeElement).toBe(el.querySelector(".ui-ctt__remove"));
+    expect(press(el.querySelector(".ui-ctt__remove")!, { key: "z", metaKey: true }).defaultPrevented).toBe(false);
+  });
 
-    test("controlled: preventDefault keeps the items; the app passes them back", async () => {
-      const el = await tray("clean");
-      el.addEventListener("tc-items-change", (e) => e.preventDefault());
-      chips(el)[2].querySelector<HTMLButtonElement>(".ui-ctt__remove")!.click();
-      chips(el)[1].querySelector<HTMLButtonElement>(".ui-ctt__pin")!.click();
-      await settle();
-      expect(labels(el)).toHaveLength(3);
-      expect(el.querySelector(".ui-ctt__undo")).toBeNull();
-      expect(chips(el)[1].hasAttribute("data-pinned")).toBe(false);
-      el.items = items().slice(0, 1);
-      await settle();
-      expect(labels(el)).toEqual(["billing-spec.md"]);
-      await folded(el, 1);
-    });
+  test("controlled: preventDefault keeps the items; the app passes them back", async () => {
+    const el = await tray();
+    el.addEventListener("tc-items-change", (e) => e.preventDefault());
+    chips(el)[2].querySelector<HTMLButtonElement>(".ui-ctt__remove")!.click();
+    chips(el)[1].querySelector<HTMLButtonElement>(".ui-ctt__pin")!.click();
+    await settle();
+    expect(labels(el)).toHaveLength(3);
+    expect(el.querySelector(".ui-ctt__undo")).toBeNull();
+    expect(chips(el)[1].hasAttribute("data-pinned")).toBe(false);
+    el.items = items().slice(0, 1);
+    await settle();
+    expect(labels(el)).toEqual(["billing-spec.md"]);
+    await folded(el, 1);
+  });
 
-    test("pin toggles with aria-pressed; it's announced and the chip is marked", async () => {
-      const el = await tray("clean");
-      const changes: ContextTrayItemsChange[] = [];
-      el.addEventListener("tc-items-change", (e) => changes.push((e as CustomEvent<ContextTrayItemsChange>).detail));
-      const pin = chips(el)[1].querySelector<HTMLButtonElement>(".ui-ctt__pin")!;
-      expect(pin.getAttribute("aria-pressed")).toBe("false");
-      expect(pin.getAttribute("aria-label")).toBe("Pin @Priya Shah");
-      pin.click();
-      await settle();
-      expect(changes[0].change).toMatchObject({ type: "pin", item: { id: "priya", pinned: true } });
-      expect(pin.getAttribute("aria-pressed")).toBe("true");
-      expect(chips(el)[1].hasAttribute("data-pinned")).toBe(true);
-      expect(el.querySelector('[role="status"]')!.textContent).toContain("Pinned @Priya Shah");
-      pin.click();
-      await settle();
-      expect(changes[1].change.type).toBe("unpin");
-      expect(el.items[1].pinned).toBe(false);
-    });
+  test("pin toggles with aria-pressed; it's announced and the chip is marked", async () => {
+    const el = await tray();
+    const changes: ContextTrayItemsChange[] = [];
+    el.addEventListener("tc-items-change", (e) => changes.push((e as CustomEvent<ContextTrayItemsChange>).detail));
+    const pin = chips(el)[1].querySelector<HTMLButtonElement>(".ui-ctt__pin")!;
+    expect(pin.getAttribute("aria-pressed")).toBe("false");
+    expect(pin.getAttribute("aria-label")).toBe("Pin @Priya Shah");
+    pin.click();
+    await settle();
+    expect(changes[0].change).toMatchObject({ type: "pin", item: { id: "priya", pinned: true } });
+    expect(pin.getAttribute("aria-pressed")).toBe("true");
+    expect(chips(el)[1].hasAttribute("data-pinned")).toBe(true);
+    expect(el.querySelector('[role="status"]')!.textContent).toContain("Pinned @Priya Shah");
+    pin.click();
+    await settle();
+    expect(changes[1].change.type).toBe("unpin");
+    expect(el.items[1].pinned).toBe(false);
+  });
 
-    test("the chips are one toolbar: one tab stop, ← → Home End move between buttons", async () => {
-      const el = await tray("clean");
-      const toolbar = el.querySelector('[role="toolbar"]')!;
-      expect(toolbar.getAttribute("aria-label")).toBe("In context: 3 items");
-      const buttons = [...toolbar.querySelectorAll<HTMLButtonElement>("button")];
-      expect(buttons.filter((b) => b.tabIndex === 0)).toEqual([buttons[0]]);
-      buttons[0].focus();
-      press(buttons[0], { key: "ArrowRight" });
-      expect(document.activeElement).toBe(buttons[1]);
-      press(buttons[1], { key: "ArrowRight" });
-      expect(document.activeElement).toBe(buttons[2]);
-      press(buttons[2], { key: "End" });
-      expect(document.activeElement).toBe(buttons[5]);
-      press(buttons[5], { key: "ArrowRight" });
-      expect(document.activeElement).toBe(buttons[5]);
-      press(buttons[5], { key: "Home" });
-      expect(document.activeElement).toBe(buttons[0]);
-      press(buttons[0], { key: "ArrowLeft" });
-      expect(document.activeElement).toBe(buttons[0]);
-      press(buttons[0], { key: "End" });
-      await settle();
-      // The tab stop follows
-      expect([...toolbar.querySelectorAll<HTMLButtonElement>("button")].filter((b) => b.tabIndex === 0)).toEqual([buttons[5]]);
-    });
+  test("the chips are one toolbar: one tab stop, ← → Home End move between buttons", async () => {
+    const el = await tray();
+    const toolbar = el.querySelector('[role="toolbar"]')!;
+    expect(toolbar.getAttribute("aria-label")).toBe("In context: 3 items");
+    const buttons = [...toolbar.querySelectorAll<HTMLButtonElement>("button")];
+    expect(buttons.filter((b) => b.tabIndex === 0)).toEqual([buttons[0]]);
+    buttons[0].focus();
+    press(buttons[0], { key: "ArrowRight" });
+    expect(document.activeElement).toBe(buttons[1]);
+    press(buttons[1], { key: "ArrowRight" });
+    expect(document.activeElement).toBe(buttons[2]);
+    press(buttons[2], { key: "End" });
+    expect(document.activeElement).toBe(buttons[5]);
+    press(buttons[5], { key: "ArrowRight" });
+    expect(document.activeElement).toBe(buttons[5]);
+    press(buttons[5], { key: "Home" });
+    expect(document.activeElement).toBe(buttons[0]);
+    press(buttons[0], { key: "ArrowLeft" });
+    expect(document.activeElement).toBe(buttons[0]);
+    press(buttons[0], { key: "End" });
+    await settle();
+    // The tab stop follows
+    expect([...toolbar.querySelectorAll<HTMLButtonElement>("button")].filter((b) => b.tabIndex === 0)).toEqual([buttons[5]]);
+  });
 
-    test("removing the first chip by its pin button's Backspace moves to the next chip's pin", async () => {
-      const el = await tray("clean");
-      const pin = chips(el)[0].querySelector<HTMLButtonElement>(".ui-ctt__pin")!;
-      pin.focus();
-      press(pin, { key: "Backspace" });
-      await settle();
-      expect(document.activeElement).toBe(chips(el)[0].querySelector(".ui-ctt__pin"));
-      expect(chips(el)[0].dataset.id).toBe("priya");
-    });
+  test("removing the first chip by its pin button's Backspace moves to the next chip's pin", async () => {
+    const el = await tray();
+    const pin = chips(el)[0].querySelector<HTMLButtonElement>(".ui-ctt__pin")!;
+    pin.focus();
+    press(pin, { key: "Backspace" });
+    await settle();
+    expect(document.activeElement).toBe(chips(el)[0].querySelector(".ui-ctt__pin"));
+    expect(chips(el)[0].dataset.id).toBe("priya");
+  });
 
-    test("Undo goes after undo-timeout; undo-timeout 0 means no Undo", async () => {
-      const el = await tray("clean", { undoTimeout: 120 });
-      chips(el)[0].querySelector<HTMLButtonElement>(".ui-ctt__remove")!.click();
-      await settle();
-      expect(el.querySelector(".ui-ctt__undo")).toBeTruthy();
-      await expect.poll(() => el.querySelector(".ui-ctt__undo"), { timeout: 3000 }).toBeNull();
-      expect(el.undo()).toBe(false);
-      el.undoTimeout = 0;
-      chips(el)[0].querySelector<HTMLButtonElement>(".ui-ctt__remove")!.click();
-      await settle();
-      expect(el.querySelector(".ui-ctt__undo")).toBeNull();
-      expect(el.querySelector('[role="status"]')!.textContent).toContain("Removed @Priya Shah");
-    });
+  test("Undo goes after undo-timeout; undo-timeout 0 means no Undo", async () => {
+    const el = await tray({ undoTimeout: 120 });
+    chips(el)[0].querySelector<HTMLButtonElement>(".ui-ctt__remove")!.click();
+    await settle();
+    expect(el.querySelector(".ui-ctt__undo")).toBeTruthy();
+    await expect.poll(() => el.querySelector(".ui-ctt__undo"), { timeout: 3000 }).toBeNull();
+    expect(el.undo()).toBe(false);
+    el.undoTimeout = 0;
+    chips(el)[0].querySelector<HTMLButtonElement>(".ui-ctt__remove")!.click();
+    await settle();
+    expect(el.querySelector(".ui-ctt__undo")).toBeNull();
+    expect(el.querySelector('[role="status"]')!.textContent).toContain("Removed @Priya Shah");
+  });
 
-    test("hovering a chip lights its meter segment; a custom icon is cloned", async () => {
-      const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-      icon.setAttribute("data-mine", "");
-      const el = await tray("clean", { items: [...items(), { id: "x", label: "x.csv", tokens: 400, kind: "table", icon }] });
-      expect(el.querySelector(".ui-ctt__kind svg[data-mine]")).toBeTruthy();
-      expect(icon.isConnected).toBe(false);
-      expect(chips(el)[3].dataset.kind).toBe("other");
-      chips(el)[2].dispatchEvent(new PointerEvent("pointerenter", { pointerType: "mouse" }));
-      await settle();
-      expect(el.querySelector(".ui-ctt__meter")!.hasAttribute("data-hot")).toBe(true);
-      expect(el.querySelector('.ui-ctt__seg[data-on]')!.getAttribute("data-kind")).toBe("source");
-    });
+  test("hovering a chip lights its meter segment; a custom icon is cloned", async () => {
+    const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    icon.setAttribute("data-mine", "");
+    const el = await tray({ items: [...items(), { id: "x", label: "x.csv", tokens: 400, kind: "table", icon }] });
+    expect(el.querySelector(".ui-ctt__kind svg[data-mine]")).toBeTruthy();
+    expect(icon.isConnected).toBe(false);
+    expect(chips(el)[3].dataset.kind).toBe("other");
+    chips(el)[2].dispatchEvent(new PointerEvent("pointerenter", { pointerType: "mouse" }));
+    await settle();
+    expect(el.querySelector(".ui-ctt__meter")!.hasAttribute("data-hot")).toBe(true);
+    expect(el.querySelector('.ui-ctt__seg[data-on]')!.getAttribute("data-kind")).toBe("source");
   });
 
   test("timers are cleared on disconnect", async () => {
     const clear = vi.spyOn(window, "clearTimeout");
-    const el = await tray("clean");
+    const el = await tray();
     chips(el)[0].querySelector<HTMLButtonElement>(".ui-ctt__remove")!.click();
     await settle();
     clear.mockClear();
@@ -278,7 +276,7 @@ describe("tc-context-tray", () => {
   for (const theme of ["light", "dark"] as const)
     test(`axe: no violations (clean, ${theme}), with Undo showing`, async () => {
         const wrap = await fixture<HTMLElement>(html`<div data-tc-theme=${theme}>
-          <tc-context-tray look=clean limit="200000" reserved="46000" .items=${items()}></tc-context-tray>
+          <tc-context-tray limit="200000" reserved="46000" .items=${items()}></tc-context-tray>
         </div>`);
         const el = wrap.querySelector<TcContextTray>("tc-context-tray")!;
         chips(el)[1].querySelector<HTMLButtonElement>(".ui-ctt__remove")!.click();

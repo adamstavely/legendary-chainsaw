@@ -39,9 +39,6 @@ export class SelectionTranslate {
   @Input() set textLabel(v: TcSelectionTranslate["textLabel"]) {
     this.#el.textLabel = v;
   }
-  @Input() set look(v: TcSelectionTranslate["look"]) {
-    this.#el.look = v;
-  }
   /**
    * A translation is needed ({ text, target, start, end, signal, respondWith }: SelectionTranslateRequest); answer with `detail.respondWith()`, or leave it to `resolveTranslate`; prevented without an answer, the card closes
    * Types $event; the element dispatches the event itself.

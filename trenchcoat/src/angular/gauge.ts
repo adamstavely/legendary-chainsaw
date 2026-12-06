@@ -111,9 +111,6 @@ export class Gauge {
   @Input() set caption(v: TcGauge["caption"]) {
     this.#el.caption = v;
   }
-  @Input() set look(v: TcGauge["look"]) {
-    this.#el.look = v;
-  }
   /**
    * The value was moved, when editable ({ value }: GaugeValueChange); cancelable – prevented, `value` stays as it was
    * Types $event; the element dispatches the event itself.

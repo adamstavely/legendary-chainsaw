@@ -55,9 +55,6 @@ export class MessageStatus {
   @Input() set locale(v: TcMessageStatus["locale"]) {
     this.#el.locale = v;
   }
-  @Input() set look(v: TcMessageStatus["look"]) {
-    this.#el.look = v;
-  }
   /**
    * `text` is on the clipboard (or Copy was pressed without `text`); detail `{ text?: string }`
    * Types $event; the element dispatches the event itself.

@@ -250,9 +250,9 @@ export class TcBreakdownChart extends TcElement {
     const icon = (v: string) => {
       const el = slice.icons?.[v];
       if (!el) return nothing;
-      // A status icon without a look of its own is drawn by the chart
+      // A status icon marked with its kind is drawn by the chart
       const kind = el.getAttribute(STATUS_KIND_ATTR) as BreakdownStatusKind | null;
-      return kind ? breakdownStatusIcon({ kind, color: el.getAttribute("stroke") ?? undefined, look: "clean" }) : el.cloneNode(true);
+      return kind ? breakdownStatusIcon({ kind, color: el.getAttribute("stroke") ?? undefined }) : el.cloneNode(true);
     };
 
     const table = slice.values.map((sv) => {

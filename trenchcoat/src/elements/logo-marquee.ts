@@ -71,7 +71,7 @@ export function marqueeRows(logos: MarqueeLogo[], rows: 1 | 2, direction: "left"
  */
 export class TcLogoMarquee extends TcElement {
   static override ui = "lm";
-  static override looks = false;
+  static override scoped = false;
 
   /** The logos */
   @property({ attribute: false }) accessor logos: MarqueeLogo[] = [];

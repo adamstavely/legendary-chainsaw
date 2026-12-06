@@ -9,7 +9,7 @@
 The endless “Trusted by” strip – a seamless loop that eases to a stop on hover, scrubs with inertia and lifts the hovered logo to colour, with a Pause / Play button (uses `button`)
 
 - **Element:** `<tc-logo-marquee>`
-- **Size:** 11.9 KB gzip · 37.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.9 KB gzip · 37.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -453,19 +453,18 @@ The strip is a `region` named by `label`. Only the first set is read and reachab
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This piece alone** | 16.8 KB | 6.4 KB |
-| Lit · the library every element is built on, the parts it uses | 19.9 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| Lit · the library every element is built on, the parts it uses | 16.5 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| [button](../components/button.md) · Element it renders | 12.7 KB | – |
+| [button](../components/button.md) · Element it renders | 12.2 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **39.6 KB** | **12.4 KB** |
-| With Lit – the first component on a page | 60.4 KB | 19.2 KB |
+| **Added to a page that already has Lit** | **37.7 KB** | **11.9 KB** |
+| With Lit – the first component on a page | 55.0 KB | 17.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -473,9 +472,9 @@ The strip is a `region` named by `label`. Only the first set is read and reachab
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.2 ms** | default properties, 10 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | re-render with the same data |
-| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| First render | **0.8 ms** | default properties, 10 DOM nodes – to layout, median of 7 |
+| Typical update | **0.1 ms** | re-render with the same data |
+| First on the page | 12 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

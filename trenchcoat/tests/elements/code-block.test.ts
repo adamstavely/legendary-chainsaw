@@ -134,9 +134,9 @@ describe("tc-code-block: tokenizer", () => {
 
 describe("tc-code-block", () => {
   test(`the host, the head and the coloured lines`, async () => {
-    const el = await fixture<TcCodeBlock>(html`<tc-code-block look=clean filename="src/db.ts" language="ts" .code=${NEXT}></tc-code-block>`);
+    const el = await fixture<TcCodeBlock>(html`<tc-code-block filename="src/db.ts" language="ts" .code=${NEXT}></tc-code-block>`);
     expect(el.dataset.ui).toBe("cblk");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     // The head is the card's first row
     const head = el.querySelector(".ui-cblk__head")!;
     expect(head.parentElement === el).toBe(false);
@@ -371,12 +371,12 @@ describe("tc-code-block", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, code and diff`, async () => {
+    test(`axe (${theme}): no violations, code and diff`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="width: 640px; background: var(--tc-surface-base)">
         <tc-code-block filename="src/db.ts" language="ts" applyable .current=${CURRENT} .code=${NEXT}></tc-code-block>
-        <tc-code-block look="clean" filename="src/db.ts" language="ts" applyable view="diff" .current=${CURRENT} .code=${NEXT}></tc-code-block>
+        <tc-code-block filename="src/db.ts" language="ts" applyable view="diff" .current=${CURRENT} .code=${NEXT}></tc-code-block>
         <tc-code-block view="diff" language="ts" .current=${CURRENT} .code=${NEXT}></tc-code-block>
-        <tc-code-block look="clean" language="bash" .code=${"$ npm test -- --filter session # once more"}></tc-code-block>
+        <tc-code-block language="bash" .code=${"$ npm test -- --filter session # once more"}></tc-code-block>
         <tc-code-block bare language="css" .code=${".card { padding: 12px; }"}></tc-code-block>
       </div>`);
       const result = await axeRun(wrap);

@@ -6,18 +6,18 @@ element, its wrapper, demo, docs and tests, then the gallery and generated surfa
 
 Each component has one source, `src/components/<slug>.tsx`, in one design, light or dark. There is no build step: the gallery and the tests load the source. Shared helpers
 live in `src/internal/`, and components read their values from `tokens/tokens.css`. Tests import
-`@components/<slug>`. The `look` prop and `<tc-look-provider>` are deprecated and ignored.
+`@components/<slug>`.
 
 ## The component contract
 
 Every component follows these rules. `tests/contract.test.tsx` checks the first four for every component, using the
 spec in `tests/contract/<slug>.contract.tsx` (one per source file, required).
 
-1. **Root marker.** `const ROOT_CLASS`; the root renders `data-look="clean"`, a fixed marker. Portalled elements get
-   `data-look="clean"` and `${ROOT_CLASS}__portal`.
+1. **Root marker.** `const ROOT_CLASS`; the root renders `data-tc`, the marker the tokens scope to. Portalled elements get
+   `data-tc` and `${ROOT_CLASS}__portal`.
 2. **DOM integration.** Props are typed `Omit<ComponentPropsWithoutRef<"div">, keyof OwnProps> & OwnProps` (or the
    right element). `className` is merged onto the root, other DOM props are spread onto it (before the component's
-   own class and `data-look`, so they can't replace them), and the React 19 `ref` prop is attached to the root –
+   own class and `data-tc`, so they can't replace them), and the React 19 `ref` prop is attached to the root –
    unless the component exposes a documented imperative handle.
 3. **Controlled or uncontrolled – one rule.** State a parent may own uses `useControllable(value, defaultValue,
    onChange, "name")`: controlled when the value prop is defined, otherwise kept from `defaultX`; changes are always

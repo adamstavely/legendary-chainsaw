@@ -1,5 +1,5 @@
 /*
- * <tc-select> in real browsers: structure per look, picking by click and keyboard, controlled value, Escape, disabled
+ * <tc-select> in real browsers: structure, picking by click and keyboard, controlled value, Escape, disabled
  * options, type-ahead and the placeholder. Kept light – one fixture per test, no React suite of its own.
  */
 import { html } from "lit";
@@ -29,9 +29,9 @@ const text = (el: Element) => el.textContent!.replace(/\s+/g, " ").trim();
 
 describe(`tc-select`, () => {
   test("the host is the root; trigger, listbox and options carry their roles; ids don't contain values", async () => {
-    const el = await fixture<TcSelect>(html`<tc-select look=clean label="Period" value="this-quarter" .options=${periods}></tc-select>`);
+    const el = await fixture<TcSelect>(html`<tc-select label="Period" value="this-quarter" .options=${periods}></tc-select>`);
     expect(el.dataset.ui).toBe("select");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(trigger(el).getAttribute("aria-haspopup")).toBe("listbox");
     expect(trigger(el).getAttribute("aria-expanded")).toBe("false");
     expect(document.getElementById(trigger(el).getAttribute("aria-controls")!)).toBe(list(el));
@@ -45,8 +45,8 @@ describe(`tc-select`, () => {
 
   test("axe: no violations, open, with and without a visible label", async () => {
     const wrap = await fixture(html`<div style="display: grid; gap: 300px; padding-bottom: 300px">
-      <div><tc-select look=clean open label="Period" value="this-quarter" .options=${periods}></tc-select></div>
-      <div><tc-select look=clean label="Team" label-visible .options=${periods}></tc-select></div>
+      <div><tc-select open label="Period" value="this-quarter" .options=${periods}></tc-select></div>
+      <div><tc-select label="Team" label-visible .options=${periods}></tc-select></div>
     </div>`);
     await finish(wrap);
     const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

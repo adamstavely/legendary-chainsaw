@@ -27,8 +27,8 @@ const SOURCES: UncertaintySource[] = [
   { part: "Forecast", kind: "unknown-kind", amount: 99 },
 ];
 
-const make = (look: "clean" = "clean", width = 1000) =>
-  fixture<TcUncertaintyMix>(html`<tc-uncertainty-mix look=${look} style=${`width: ${width}px`} subtitle="Will it lift conversion?" .sources=${SOURCES}></tc-uncertainty-mix>`);
+const make = (width = 1000) =>
+  fixture<TcUncertaintyMix>(html`<tc-uncertainty-mix style=${`width: ${width}px`} subtitle="Will it lift conversion?" .sources=${SOURCES}></tc-uncertainty-mix>`);
 const chart = (el: Element) => el.querySelector<TcBreakdownChart>("tc-breakdown-chart")!;
 const text = (el: Element | null) => el?.textContent!.replace(/\s+/g, " ").trim();
 const shares = (el: Element) => [...el.querySelectorAll(".ui-umix__kind")].map((k) => `${text(k.querySelector(".ui-umix__share"))} ${text(k.querySelector(".ui-umix__kind-label"))}`);
@@ -38,10 +38,10 @@ const hideInChart = (el: Element, labels: string[]) =>
 
 describe("tc-uncertainty-mix", () => {
   test(`the card's heading, the bar named by its mix, the kinds' shares and the reading`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("umix");
-    expect(el.dataset.look).toBe("clean");
-    expect(chart(el).dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
+    expect(chart(el).dataset.tc).toBe("");
     expect(text(el.querySelector(".ui-umix__card h3"))).toBe("Uncertainty mix");
     expect(el.querySelector(".ui-umix__card")!.getAttribute("aria-labelledby")).toBe(el.querySelector(".ui-umix__card h3")!.id);
     expect(text(el.querySelector(".tc-head__sub"))).toBe("Will it lift conversion?");
@@ -138,7 +138,7 @@ describe("tc-uncertainty-mix", () => {
   });
 
   test("narrow: the chart goes under the card", async () => {
-    const el = await make("clean", 360);
+    const el = await make(360);
     const card = el.querySelector(".ui-umix__card")!.getBoundingClientRect();
     const c = chart(el).getBoundingClientRect();
     expect(c.top).toBeGreaterThanOrEqual(card.bottom - 1);
@@ -175,10 +175,10 @@ describe("tc-uncertainty-mix", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; width: 1000px; background: var(--tc-surface-base)">
         <tc-uncertainty-mix subtitle="Standard" .sources=${SOURCES}></tc-uncertainty-mix>
-        <tc-uncertainty-mix look="clean" heading="Clean mix" .sources=${SOURCES}></tc-uncertainty-mix>
+        <tc-uncertainty-mix heading="Clean mix" .sources=${SOURCES}></tc-uncertainty-mix>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

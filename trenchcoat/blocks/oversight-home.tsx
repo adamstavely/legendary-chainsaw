@@ -1,7 +1,7 @@
 "use client";
 
 import type { ComponentPropsWithoutRef, Ref } from "react";
-import { OversightHome as TcOversightHome, type Look, type OversightRole, type ServiceState } from "@adamstavely/trenchcoat/react";
+import { OversightHome as TcOversightHome, type OversightRole, type ServiceState } from "@adamstavely/trenchcoat/react";
 
 /*
  * Oversight Home – the first screen for someone who oversees AI work. Each role gets its own home; switch roles at
@@ -29,8 +29,6 @@ type OwnProps = {
   /** Names of the two lines in each chart */
   currentLabel?: string;
   previousLabel?: string;
-  /** @deprecated Ignored: Trenchcoat has one design */
-  look?: Look;
   className?: string;
   /** The root element – the <tc-oversight-home> element */
   ref?: Ref<HTMLDivElement>;
@@ -47,7 +45,7 @@ export function OversightHome({
   stateLabels,
   currentLabel = "This week",
   previousLabel = "Last week",
-  look: _look,
+ 
   className,
   ref,
   ...rest

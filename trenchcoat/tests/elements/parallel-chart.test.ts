@@ -23,9 +23,9 @@ const INSTRUMENTS = [
   { label: "Confocal", uptime: 79, cost: 12, queue: 3 },
   { label: "NMR", uptime: 84, cost: 33, queue: 11 },
 ];
-const make = (o: { look?: "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
+const make = (o: { bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
   fixture<TcParallelChart>(
-    html`<div style="width: 600px"><tc-parallel-chart look=${o.look ?? "clean"} ?bare=${o.bare} ?still=${o.still} heading="Instruments" .data=${o.data ?? INSTRUMENTS}></tc-parallel-chart></div>`,
+    html`<div style="width: 600px"><tc-parallel-chart ?bare=${o.bare} ?still=${o.still} heading="Instruments" .data=${o.data ?? INSTRUMENTS}></tc-parallel-chart></div>`,
   ).then((w) => w.querySelector("tc-parallel-chart")!);
 const lines = (el: Element) => [...el.querySelectorAll<SVGPathElement>(".ui-pcc__line")];
 const ticks = (el: Element) => [...el.querySelectorAll(".tc-chart__tick")].map((t) => t.textContent);

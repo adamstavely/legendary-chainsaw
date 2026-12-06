@@ -37,7 +37,7 @@ describe("tc-experiment-card", () => {
   test("the host is the root; the toggle names the test, its status and the leader", async () => {
     const el = await fixture<TcExperimentCard>(html`<tc-experiment-card heading="Checkout" .variants=${variants} .metrics=${metrics} .status=${{ label: "Running", tone: "green" }} note="Day 9"></tc-experiment-card>`);
     expect(el.dataset.ui).toBe("xc");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(toggle(el).getAttribute("aria-label")).toBe("Checkout, Running, One-page is ahead by 16.1 percent");
     expect(toggle(el).getAttribute("aria-expanded")).toBe("false");
     expect(document.getElementById(toggle(el).getAttribute("aria-controls")!)!.hasAttribute("inert")).toBe(true);
@@ -48,7 +48,6 @@ describe("tc-experiment-card", () => {
   test(`controlled winner and open report changes without applying them`, async () => {
     const seen: unknown[] = [];
     const el = await fixture<TcExperimentCard>(html`<tc-experiment-card
-      look=clean
       heading="Checkout"
       open
       .variants=${variants}
@@ -68,7 +67,7 @@ describe("tc-experiment-card", () => {
   test(`an action returning a promise waits, and a rejection can be retried`, async () => {
     let reject: (e: Error) => void = () => {};
     const onClick = vi.fn(() => new Promise((_, r) => (reject = r)));
-    const el = await fixture<TcExperimentCard>(html`<tc-experiment-card look=clean heading="Checkout" open winner="b" .variants=${variants} .metrics=${metrics} .action=${{ label: "Ship", onClick }}></tc-experiment-card>`);
+    const el = await fixture<TcExperimentCard>(html`<tc-experiment-card heading="Checkout" open winner="b" .variants=${variants} .metrics=${metrics} .action=${{ label: "Ship", onClick }}></tc-experiment-card>`);
     const button = el.querySelector<HTMLButtonElement>(".ui-xc__action")!;
     expect(button.textContent!.trim()).toBe("Ship");
     button.click();
@@ -88,7 +87,7 @@ describe("tc-experiment-card", () => {
 
   test(`a press outside closes it`, async () => {
     const onOpen = vi.fn();
-    const el = await fixture<TcExperimentCard>(html`<tc-experiment-card look=clean heading="Checkout" open .variants=${variants} .metrics=${metrics} @tc-open-change=${(e: CustomEvent) => onOpen(e.detail.open)}></tc-experiment-card>`);
+    const el = await fixture<TcExperimentCard>(html`<tc-experiment-card heading="Checkout" open .variants=${variants} .metrics=${metrics} @tc-open-change=${(e: CustomEvent) => onOpen(e.detail.open)}></tc-experiment-card>`);
     document.body.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
     await settle();
     expect(onOpen).toHaveBeenCalledWith(false);
@@ -102,7 +101,7 @@ describe("tc-experiment-card", () => {
   });
 
   test(`winner rows are toggle buttons in a group; picking twice clears; a status announces the pick`, async () => {
-    const el = await fixture<TcExperimentCard>(html`<tc-experiment-card look=clean heading="Checkout" open .variants=${rich} .metrics=${metrics}></tc-experiment-card>`);
+    const el = await fixture<TcExperimentCard>(html`<tc-experiment-card heading="Checkout" open .variants=${rich} .metrics=${metrics}></tc-experiment-card>`);
     expect(el.querySelector('[role="radio"]')).toBeNull();
     expect(el.querySelector('[role="group"][aria-label="Winner"]')).toBeTruthy();
     const status = el.querySelector('[role="status"]')!;
@@ -118,7 +117,7 @@ describe("tc-experiment-card", () => {
   });
 
   test(`the row name carries better/worse, visitors and confidence; the caption isn't a live region`, async () => {
-    const el = await fixture<TcExperimentCard>(html`<tc-experiment-card look=clean heading="Checkout" open .variants=${rich} .metrics=${metrics}></tc-experiment-card>`);
+    const el = await fixture<TcExperimentCard>(html`<tc-experiment-card heading="Checkout" open .variants=${rich} .metrics=${metrics}></tc-experiment-card>`);
     const r = row(el, /^B One-page/);
     expect(r.getAttribute("aria-label")).toBe("B One-page 3.6 +16.1%, up 16.1 percent, better, 1,180 visitors, 94% confidence");
     expect(r.querySelector(".ui-xc__lift svg")).toBeTruthy();
@@ -215,11 +214,11 @@ describe("tc-experiment-card", () => {
     expect(el.querySelector(".ui-xc__caption")!.textContent).toBe("Pick a winner");
   });
 
-  test("axe: no violations in either look", async () => {
+  test("axe: no violations", async () => {
     const wrap = await fixture(html`<div>
-      <tc-experiment-card look="clean" heading="Checkout" open winner="b" .action=${{ label: "Ship", onClick: () => {} }} .status=${{ label: "Running", tone: "green" }} .variants=${rich} .metrics=${twoMetrics}></tc-experiment-card>
-      <tc-experiment-card look="clean" heading="Checkout" open winner="b" .action=${{ label: "Ship", onClick: () => {} }} .status=${{ label: "Running", tone: "green" }} .variants=${rich} .metrics=${twoMetrics}></tc-experiment-card>
-      <tc-experiment-card look="clean" heading="Checkout" open .status=${{ label: "Running", tone: "green" }} .variants=${rich} .metrics=${twoMetrics}></tc-experiment-card>
+      <tc-experiment-card heading="Checkout" open winner="b" .action=${{ label: "Ship", onClick: () => {} }} .status=${{ label: "Running", tone: "green" }} .variants=${rich} .metrics=${twoMetrics}></tc-experiment-card>
+      <tc-experiment-card heading="Checkout" open winner="b" .action=${{ label: "Ship", onClick: () => {} }} .status=${{ label: "Running", tone: "green" }} .variants=${rich} .metrics=${twoMetrics}></tc-experiment-card>
+      <tc-experiment-card heading="Checkout" open .status=${{ label: "Running", tone: "green" }} .variants=${rich} .metrics=${twoMetrics}></tc-experiment-card>
     </div>`);
     // The chips and the caption pop in: check the colours once they're settled
     await Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {})));

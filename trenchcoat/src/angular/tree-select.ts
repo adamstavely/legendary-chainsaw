@@ -71,9 +71,6 @@ export class TreeSelect {
   @Input() set invalid(v: TcTreeSelect["invalid"] | "" | "true" | "false") {
     this.#el.invalid = typeof v === "string" ? v !== "false" : v;
   }
-  @Input() set look(v: TcTreeSelect["look"]) {
-    this.#el.look = v;
-  }
   /**
    * An option was picked, checked or cleared ({ value, options }: TreeSelectValueChange); cancelable – prevented, `value` stays as it was
    * Types $event; the element dispatches the event itself.

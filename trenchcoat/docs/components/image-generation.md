@@ -9,7 +9,7 @@
 One image while it's generated – its place in the queue, then the picture taking shape in a frame of the image's own shape as a blurred preview or colour field clears, the step, percentage and time left, the image fading in when it's done or why it failed with Try again, the prompt with Show more, and Cancel, Download, Regenerate and Copy prompt
 
 - **Element:** `<tc-image-generation>`
-- **Size:** 11.1 KB gzip · 34.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.0 KB gzip · 34.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -509,19 +509,18 @@ Show more is a disclosure button (`aria-expanded`, `aria-controls` the prompt).
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 26.4 KB | 8.7 KB |
-| Lit · the library every element is built on, the parts it uses | 19.9 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 25.2 KB | 8.4 KB |
+| Lit · the library every element is built on, the parts it uses | 16.5 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.6 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **36.7 KB** | **11.7 KB** |
-| With Lit – the first component on a page | 57.7 KB | 18.6 KB |
+| **Added to a page that already has Lit** | **34.0 KB** | **11.0 KB** |
+| With Lit – the first component on a page | 51.5 KB | 17.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -531,7 +530,7 @@ Show more is a disclosure button (`aria-expanded`, `aria-controls` the prompt).
 | --- | --- | --- |
 | First render | **1.0 ms** | the gallery demo's data, 49 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | re-render with the same data |
-| First on the page | 11 ms | default properties; includes adding its CSS to the document |
+| First on the page | 10 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -22,16 +22,16 @@ const ACTIONS: DigestItem[] = [{ id: "deck", text: "Send the revised deck by Thu
 const CHANGES: DigestItem[] = ["1 new deadline", "1 corrected number"];
 const IGNORE: DigestItem[] = ["Repeated background section"];
 
-const make = (look: "clean" = "clean") =>
-  fixture<TcDigest>(html`<tc-digest look=${look} description="A week of updates." .matters=${MATTERS} .actions=${ACTIONS} .changes=${CHANGES} .ignore=${IGNORE}></tc-digest>`);
+const make = () =>
+  fixture<TcDigest>(html`<tc-digest description="A week of updates." .matters=${MATTERS} .actions=${ACTIONS} .changes=${CHANGES} .ignore=${IGNORE}></tc-digest>`);
 const text = (n: Element) => n.textContent!.replace(/\s+/g, " ").trim();
 const checks = (el: Element) => [...el.querySelectorAll<HTMLInputElement>(".ui-dig__check")];
 
 describe("tc-digest", () => {
   test(`four named sections, the actions as checkboxes, Safe to ignore quieter`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("dig");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector(".tc-head__title")!.textContent).toBe("One-minute digest");
     const sections = [...el.querySelectorAll<HTMLElement>(".ui-dig__section")];
     expect(sections.map((s) => document.getElementById(s.getAttribute("aria-labelledby")!)!.textContent)).toEqual(["What matters", "What you should do", "What changed", "Safe to ignore"]);
@@ -172,10 +172,10 @@ describe("tc-digest", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-digest description="A week of updates." .matters=${MATTERS} .actions=${ACTIONS} .changes=${CHANGES} .ignore=${IGNORE} .done=${["deck"]}></tc-digest>
-        <tc-digest look="clean" .matters=${MATTERS} .actions=${ACTIONS} .ignore=${IGNORE}></tc-digest>
+        <tc-digest .matters=${MATTERS} .actions=${ACTIONS} .ignore=${IGNORE}></tc-digest>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

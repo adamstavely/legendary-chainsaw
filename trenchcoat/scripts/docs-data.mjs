@@ -211,8 +211,8 @@ export function frameworkFacts(el, slug, source = "") {
     tag: el.tag,
     className: el.className,
     module: `@adamstavely/trenchcoat/${slug}`,
-    data: el.properties.filter((p) => !p.attribute && !p.readonly && p.name !== "look").map((p) => p.name),
-    attributes: el.properties.filter((p) => p.attribute && p.name !== "look").map((p) => ({ name: p.name, attribute: p.attribute })),
+    data: el.properties.filter((p) => !p.attribute && !p.readonly).map((p) => p.name),
+    attributes: el.properties.filter((p) => p.attribute).map((p) => ({ name: p.name, attribute: p.attribute })),
     events,
     controlled,
     // Form components: their value is two-way – pass it in, take it back from tc-value-change

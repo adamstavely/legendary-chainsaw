@@ -26,9 +26,9 @@ const MARKS: PointMark[] = [
 const surface = (el: Element) => el.querySelector<HTMLElement>(".ui-paq__surface")!;
 const marksOn = (el: Element) => [...el.querySelectorAll<HTMLButtonElement>(".ui-paq__mark")];
 const live = (el: Element) => el.querySelector('[role="status"]')!.textContent!.trim();
-const make = (look: "clean" = "clean", width = 820, marks: PointMark[] = []) =>
+const make = (width = 820, marks: PointMark[] = []) =>
   fixture<HTMLElement>(html`<div style=${`width: ${width}px`}>
-    <tc-point-and-ask look=${look} heading="Ask about page 4" src=${SRC} alt="Report page with a chart" .marks=${marks}></tc-point-and-ask>
+    <tc-point-and-ask heading="Ask about page 4" src=${SRC} alt="Report page with a chart" .marks=${marks}></tc-point-and-ask>
   </div>`).then(async (wrap) => {
     const el = wrap.querySelector("tc-point-and-ask")! as TcPointAndAsk;
     await expect.poll(() => el.querySelector<HTMLImageElement>(".ui-paq__img")!.complete).toBe(true);
@@ -50,9 +50,9 @@ const key = (target: Element, k: string, init: KeyboardEventInit = {}) => target
 
 describe("tc-point-and-ask", () => {
   test(`header, the image with its marks group, the empty list, the question and Ask`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("paq");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector("h3")!.textContent).toBe("Ask about page 4");
     expect(el.querySelector(".ui-paq__img")!.getAttribute("alt")).toBe("Report page with a chart");
     expect(el.querySelector(".ui-paq__marks")!.getAttribute("role")).toBe("group");
@@ -94,7 +94,7 @@ describe("tc-point-and-ask", () => {
   });
 
   test("dragging a mark moves it; a press on a mark without moving only selects it", async () => {
-    const el = await make("clean", 820, MARKS);
+    const el = await make(820, MARKS);
     const reasons: string[] = [];
     el.addEventListener("tc-marks-change", (e) => reasons.push((e as CustomEvent<PointMarksChange>).detail.reason));
     const box = marksOn(el)[1];
@@ -114,7 +114,7 @@ describe("tc-point-and-ask", () => {
   });
 
   test("keyboard: one tab stop; arrows nudge (Shift 10 px), Alt + arrows resize a box, Delete removes, Enter goes to the question", async () => {
-    const el = await make("clean", 820, MARKS);
+    const el = await make(820, MARKS);
     expect(marksOn(el).map((m) => m.tabIndex)).toEqual([0, -1]);
     expect(marksOn(el)[0].getAttribute("aria-describedby")).toBe(el.querySelector(".tc-sr-only[id$='-keys']")!.id);
     const w = surface(el).getBoundingClientRect().width;
@@ -165,7 +165,7 @@ describe("tc-point-and-ask", () => {
   });
 
   test("each mark's question, Remove in the list, and prevented changes keeping the marks", async () => {
-    const el = await make("clean", 820, MARKS);
+    const el = await make(820, MARKS);
     const q = el.querySelector<HTMLInputElement>(".ui-paq__item[data-id='b'] .ui-paq__q")!;
     expect(q.getAttribute("aria-label")).toBe("Ask about this: Box 2");
     q.value = "What changed here?";
@@ -234,12 +234,12 @@ describe("tc-point-and-ask", () => {
   });
 
   test("the list sits beside the image when wide and below it when narrow", async () => {
-    const wide = await make("clean", 820, MARKS);
+    const wide = await make(820, MARKS);
     const ws = wide.querySelector(".ui-paq__stage")!.getBoundingClientRect();
     const wl = wide.querySelector(".ui-paq__side")!.getBoundingClientRect();
     expect(wl.left).toBeGreaterThanOrEqual(ws.right);
     cleanup();
-    const narrow = await make("clean", 380, MARKS);
+    const narrow = await make(380, MARKS);
     const ns = narrow.querySelector(".ui-paq__stage")!.getBoundingClientRect();
     const nl = narrow.querySelector(".ui-paq__side")!.getBoundingClientRect();
     expect(nl.top).toBeGreaterThan(ns.bottom);
@@ -283,11 +283,11 @@ describe("tc-point-and-ask", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, with marks, answers and busy`, async () => {
+    test(`axe (${theme}): no violations, with marks, answers and busy`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base); width: 840px">
         <tc-point-and-ask heading="Ask about page 4" src=${SRC} alt="Report page" .marks=${MARKS} .answers=${{ a: "Year-end checks." }} answer="They agree." question="Do these agree?"></tc-point-and-ask>
-        <tc-point-and-ask look="clean" heading="Ask about page 5" src=${SRC} alt="Report page"></tc-point-and-ask>
-        <tc-point-and-ask look="clean" heading="Ask about page 6" src=${SRC} alt="Report page" .marks=${MARKS} busy></tc-point-and-ask>
+        <tc-point-and-ask heading="Ask about page 5" src=${SRC} alt="Report page"></tc-point-and-ask>
+        <tc-point-and-ask heading="Ask about page 6" src=${SRC} alt="Report page" .marks=${MARKS} busy></tc-point-and-ask>
       </div>`);
       await settle();
       wrap.querySelector(".ui-paq__ask")!.dispatchEvent(new MouseEvent("click", { bubbles: true }));

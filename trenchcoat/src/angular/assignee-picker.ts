@@ -43,9 +43,6 @@ export class AssigneePicker {
   @Input() set labels(v: TcAssigneePicker["labels"]) {
     this.#el.labels = v;
   }
-  @Input() set look(v: TcAssigneePicker["look"]) {
-    this.#el.look = v;
-  }
   /**
    * An assignee was picked, or Unassign ({ value }: AssigneePickerValueChange); cancelable – prevented, `value` stays as it was
    * Types $event; the element dispatches the event itself.

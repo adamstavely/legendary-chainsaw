@@ -28,9 +28,9 @@ const STORED: SignatureValue = {
 const pad = (el: Element) => el.querySelector<HTMLElement>(".ui-sigp__surface")!;
 const btn = (el: Element, cls: string) => el.querySelector<HTMLButtonElement>(`.ui-sigp__${cls}`)!;
 const strokes = (el: Element) => el.querySelectorAll(".ui-sigp__stroke").length;
-const make = (look: "clean" = "clean", extra = html``) =>
+const make = (extra = html``) =>
   fixture<TcSignaturePad>(html`<div style="width: 480px">
-    <tc-signature-pad look=${look} heading="Data-access agreement" signer="Noor Haddad" .date=${DATE} locale="en-GB" statement="By signing you accept section 4."></tc-signature-pad>${extra}
+    <tc-signature-pad heading="Data-access agreement" signer="Noor Haddad" .date=${DATE} locale="en-GB" statement="By signing you accept section 4."></tc-signature-pad>${extra}
   </div>`).then((wrap) => wrap.querySelector("tc-signature-pad")!);
 
 /** Draws one stroke across the pad with pointer events, through the given fractions of its box */
@@ -47,9 +47,9 @@ const LINE: [number, number][] = [[0.1, 0.5], [0.2, 0.45], [0.35, 0.55], [0.5, 0
 
 describe("tc-signature-pad", () => {
   test(`the pad is an image named by the heading and its state; signer, date and statement below`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("sigp");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(pad(el).getAttribute("role")).toBe("img");
     expect(pad(el).getAttribute("aria-label")).toBe("Data-access agreement: Not signed yet");
     expect(el.querySelector(".ui-sigp__placeholder")!.textContent).toBe("Sign here");
@@ -315,11 +315,11 @@ describe("tc-signature-pad", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base); width: 520px">
         <tc-signature-pad heading="Data-access agreement" signer="Noor Haddad" .date=${DATE} statement="By signing you accept section 4." .value=${STORED} allow-typed></tc-signature-pad>
-        <tc-signature-pad look="clean" heading="Witness" required invalid></tc-signature-pad>
-        <tc-signature-pad look="clean" heading="Supervisor" .value=${{ kind: "typed", text: "Tomás Ferreira" }}></tc-signature-pad>
+        <tc-signature-pad heading="Witness" required invalid></tc-signature-pad>
+        <tc-signature-pad heading="Supervisor" .value=${{ kind: "typed", text: "Tomás Ferreira" }}></tc-signature-pad>
         <tc-signature-pad heading="Data steward" readonly .value=${STORED}></tc-signature-pad>
       </div>`);
       await finish(wrap);

@@ -31,7 +31,7 @@ const SOURCES: AnswerSource[] = [
 ];
 
 type Props = Partial<
-  Pick<TcAiAnswer, "answer" | "sources" | "streaming" | "animated" | "feedback" | "onRegenerate" | "look" | "followUps" | "hideActions" | "interrupted" | "unavailable" | "now">
+  Pick<TcAiAnswer, "answer" | "sources" | "streaming" | "animated" | "feedback" | "onRegenerate" | "followUps" | "hideActions" | "interrupted" | "unavailable" | "now">
 >;
 
 /** Mounts without waiting on animation frames (they're faked here) */
@@ -60,10 +60,10 @@ const frames = async (el: TcAiAnswer, ms: number) => {
 const byName = (el: Element, name: string) => [...el.querySelectorAll<HTMLButtonElement>("button")].find((b) => (b.getAttribute("aria-label") ?? b.textContent!.trim()) === name);
 
 describe(`tc-ai-answer`, () => {
-  test("the host is the root, with the look and the phase", async () => {
-    const { el } = await mount({ look: "clean", answer: "Hi" });
+  test("the host is the root, with the phase", async () => {
+    const { el } = await mount({ answer: "Hi" });
     expect(el.dataset.ui).toBe("ans");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.dataset.phase).toBe("reading");
     await frames(el, 20);
     expect(el.dataset.phase).toBe("writing");
@@ -72,7 +72,7 @@ describe(`tc-ai-answer`, () => {
   });
 
   test("typing renders only when a paragraph begins, not on every frame", async () => {
-    const { el, text } = await mount({ look: "clean", answer: ANSWER });
+    const { el, text } = await mount({ answer: ANSWER });
     const renders = vi.spyOn(el as unknown as { render: () => unknown }, "render");
     await frames(el, 400);
     const partway = text();
@@ -85,7 +85,7 @@ describe(`tc-ai-answer`, () => {
   });
 
   test("an answer that starts out empty shows the text that comes later", async () => {
-    const { el, text } = await mount({ look: "clean", answer: "" });
+    const { el, text } = await mount({ answer: "" });
     await frames(el, 500);
     el.answer = "Hello brave new world";
     await frames(el, 1000);
@@ -101,7 +101,7 @@ describe(`tc-ai-answer`, () => {
 
   const copy = async (writeText: (() => Promise<void>) | undefined) => {
     Object.defineProperty(navigator, "clipboard", { configurable: true, value: writeText ? { writeText } : undefined });
-    const { el } = await mount({ look: "clean", answer: "Short answer" });
+    const { el } = await mount({ answer: "Short answer" });
     const onCopy = vi.fn();
     el.addEventListener("tc-copy", (e) => onCopy((e as CustomEvent).detail.text));
     await frames(el, 1000);
@@ -129,7 +129,7 @@ describe(`tc-ai-answer`, () => {
   });
 
   test("controlled feedback: a restored verdict survives mount; preventDefault reports without applying", async () => {
-    const { el } = await mount({ look: "clean", answer: "Short answer", feedback: { value: "up" } });
+    const { el } = await mount({ answer: "Short answer", feedback: { value: "up" } });
     const onChange = vi.fn();
     el.addEventListener("tc-feedback-change", (e) => {
       e.preventDefault();
@@ -150,7 +150,7 @@ describe(`tc-ai-answer`, () => {
   });
 
   test("uncontrolled feedback reports the reason once sent, and a regenerated answer clears it", async () => {
-    const { el } = await mount({ look: "clean", answer: "Short answer", onRegenerate: () => {} });
+    const { el } = await mount({ answer: "Short answer", onRegenerate: () => {} });
     const changes: (AnswerFeedback | null)[] = [];
     const verdicts: unknown[] = [];
     el.addEventListener("tc-feedback-change", (e) => changes.push((e as CustomEvent).detail.feedback));
@@ -173,20 +173,19 @@ describe(`tc-ai-answer`, () => {
   });
 
   test("the finished row is tc-message-actions: copy, regenerate and the thumbs, with feedbackReasons", async () => {
-    const { el } = await mount({ look: "clean", answer: "Short answer [1].", sources: SOURCES });
+    const { el } = await mount({ answer: "Short answer [1].", sources: SOURCES });
     el.feedbackReasons = ["Wrong", "Old"];
     await frames(el, 1000);
     const bar = el.querySelector("tc-message-actions")!;
     expect(bar.actions).toEqual(["copy", "regenerate", "feedback"]);
     expect(bar.reasons).toEqual(["Wrong", "Old"]);
-    expect(bar.look).toBe("clean");
     expect(bar.text).toBe("Short answer [1].\n\nSources:\n[1] Remote work policy – https://example.com/a\n[2] Re: Lisbon – https://example.com/b");
     expect(el.querySelectorAll(".ui-ma__btn")).toHaveLength(4);
   });
 
   test("a rejected onRegenerate is shown, and Regenerate can be tried again", async () => {
     const onRegenerate = vi.fn((): Promise<unknown> => Promise.reject(new Error("Model overloaded")));
-    const { el } = await mount({ look: "clean", answer: "Short answer", onRegenerate });
+    const { el } = await mount({ answer: "Short answer", onRegenerate });
     await frames(el, 1000);
     byName(el, "Regenerate response")!.click();
     await frames(el, 1000);
@@ -199,7 +198,7 @@ describe(`tc-ai-answer`, () => {
   });
 
   test("the status region is there from mount and announces the result once done (4.1.3)", async () => {
-    const { el } = await mount({ look: "clean", answer: "Short answer" });
+    const { el } = await mount({ answer: "Short answer" });
     const region = el.querySelector('[role="status"]')!;
     expect(region.textContent).toBe("");
     await frames(el, 1000);
@@ -208,7 +207,7 @@ describe(`tc-ai-answer`, () => {
   });
 
   test("a citation chip is named by what it shows, then the titles (2.5.3)", async () => {
-    const { el } = await mount({ look: "clean", sources: SOURCES, answer: "Yes, you can [1][2].", animated: false });
+    const { el } = await mount({ sources: SOURCES, answer: "Yes, you can [1][2].", animated: false });
     await frames(el, 100);
     const chip = el.querySelector<HTMLButtonElement>(".ui-ans__cite")!;
     expect(chip.hasAttribute("aria-label")).toBe(false);
@@ -217,7 +216,7 @@ describe(`tc-ai-answer`, () => {
   });
 
   test("hovering a chip previews its sources and lights their cards; Esc closes it without moving focus (1.4.13)", async () => {
-    const { el } = await mount({ look: "clean", sources: SOURCES, answer: "Yes [1].", animated: false });
+    const { el } = await mount({ sources: SOURCES, answer: "Yes [1].", animated: false });
     await frames(el, 100);
     const chip = el.querySelector<HTMLButtonElement>(".ui-ans__cite")!;
     chip.dispatchEvent(new MouseEvent("mouseenter"));
@@ -234,7 +233,7 @@ describe(`tc-ai-answer`, () => {
   });
 
   test("Stop gives way to the actions with focus on Copy, not <body> (2.4.3)", async () => {
-    const { el } = await mount({ look: "clean", answer: ANSWER });
+    const { el } = await mount({ answer: ANSWER });
     const onStop = vi.fn();
     el.addEventListener("tc-stop", onStop);
     await frames(el, 100);
@@ -247,7 +246,7 @@ describe(`tc-ai-answer`, () => {
   });
 
   test("caught up while streaming, the writing loop stops instead of spinning every frame (perf)", async () => {
-    const { el } = await mount({ look: "clean", answer: "Hello there", streaming: true });
+    const { el } = await mount({ answer: "Hello there", streaming: true });
     await frames(el, 1000);
     const raf = vi.spyOn(window, "requestAnimationFrame");
     await frames(el, 500);
@@ -260,7 +259,7 @@ describe(`tc-ai-answer`, () => {
   });
 
   test("hide-actions: Stop while writing, then no built-in actions, reasons or status row – the result is still announced", async () => {
-    const { el } = await mount({ look: "clean", answer: ANSWER, hideActions: true });
+    const { el } = await mount({ answer: ANSWER, hideActions: true });
     await frames(el, 100);
     const stop = byName(el, "Stop")!;
     expect(stop).toBeTruthy();
@@ -280,7 +279,7 @@ describe(`tc-ai-answer`, () => {
   });
 
   test("follow-ups show once done and fire tc-follow-up", async () => {
-    const { el } = await mount({ look: "clean", answer: "Short", followUps: ["What next?"] });
+    const { el } = await mount({ answer: "Short", followUps: ["What next?"] });
     const onFollow = vi.fn();
     el.addEventListener("tc-follow-up", (e) => onFollow((e as CustomEvent).detail.question));
     expect(el.querySelector(".ui-ans__follow")).toBeNull();
@@ -292,13 +291,13 @@ describe(`tc-ai-answer`, () => {
   test("an icon element is cloned", async () => {
     const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     icon.setAttribute("data-mine", "");
-    const { el } = await mount({ look: "clean", sources: [{ ...SOURCES[0], icon }], answer: "Hi" });
+    const { el } = await mount({ sources: [{ ...SOURCES[0], icon }], answer: "Hi" });
     expect(el.querySelector(".ui-ans__favicon svg[data-mine]")).toBeTruthy();
     expect(icon.isConnected).toBe(false);
   });
 
   test("interrupted: everything so far shows at once, why in words, Continue writes on", async () => {
-    const { el, text } = await mount({ look: "clean", sources: SOURCES, answer: ANSWER, interrupted: { reason: "network" } });
+    const { el, text } = await mount({ sources: SOURCES, answer: ANSWER, interrupted: { reason: "network" } });
     expect(el.dataset.phase).toBe("stopped");
     expect(text()).toBe(words(ANSWER));
     const notice = el.querySelector<HTMLElement>(".ui-ans__notice")!;
@@ -321,7 +320,7 @@ describe(`tc-ai-answer`, () => {
   });
 
   test("interrupted mid-stream: the words so far show; length and stopped have their own words; a prevented Continue keeps it", async () => {
-    const { el, text } = await mount({ look: "clean", answer: ANSWER });
+    const { el, text } = await mount({ answer: ANSWER });
     await frames(el, 200);
     expect(el.dataset.phase).toBe("writing");
     el.interrupted = { reason: "length" };
@@ -342,7 +341,7 @@ describe(`tc-ai-answer`, () => {
 
   test("interrupted: Retry fires tc-retry and starts over through onRegenerate", async () => {
     const regen = vi.fn();
-    const { el } = await mount({ look: "clean", sources: SOURCES, answer: ANSWER, interrupted: { reason: "network" }, onRegenerate: regen });
+    const { el } = await mount({ sources: SOURCES, answer: ANSWER, interrupted: { reason: "network" }, onRegenerate: regen });
     const seen: unknown[] = [];
     el.addEventListener("tc-retry", (e) => seen.push((e as CustomEvent).detail));
     byName(el, "Retry")!.click();
@@ -355,7 +354,7 @@ describe(`tc-ai-answer`, () => {
 
   test("unavailable: no answer, who and when, a live countdown, Try now and the fallback", async () => {
     const at = Date.now();
-    const { el } = await mount({ look: "clean", sources: SOURCES, answer: "", unavailable: { model: "Atlas", retryAt: at + 42_000, fallback: "Nova" } satisfies AnswerUnavailable });
+    const { el } = await mount({ sources: SOURCES, answer: "", unavailable: { model: "Atlas", retryAt: at + 42_000, fallback: "Nova" } satisfies AnswerUnavailable });
     expect(el.dataset.phase).toBe("unavailable");
     expect(el.querySelector(".ui-ans__sources")).toBeNull();
     expect(el.querySelector(".ui-ans__foot")).toBeNull();
@@ -381,7 +380,7 @@ describe(`tc-ai-answer`, () => {
   });
 
   test("unavailable: down, a page-given now, minutes and hours, a prevented Try now keeps it", async () => {
-    const { el } = await mount({ look: "clean", answer: "", now: 1_000_000, unavailable: { model: "Atlas", reason: "down", retryAt: 1_000_000 + 125_000 } });
+    const { el } = await mount({ answer: "", now: 1_000_000, unavailable: { model: "Atlas", reason: "down", retryAt: 1_000_000 + 125_000 } });
     expect(el.querySelector(".ui-ans__notice-text span")!.textContent).toBe("Atlas isn't responding right now.");
     expect(el.querySelector(".ui-ans__notice-when")!.textContent).toBe("Trying again in 2 min 5 s.");
     expect(vi.getTimerCount()).toBe(0);
@@ -401,7 +400,7 @@ describe(`tc-ai-answer`, () => {
   });
 
   test("no frames or timers left behind when removed", async () => {
-    const { el } = await mount({ look: "clean", sources: SOURCES, answer: ANSWER });
+    const { el } = await mount({ sources: SOURCES, answer: ANSWER });
     el.remove();
     expect(vi.getTimerCount()).toBe(0);
   });
@@ -448,12 +447,12 @@ test("wrapper: the page owns interrupted – Continue and Retry call back and th
   await act(async () => root.unmount());
 });
 
-test("axe: interrupted and unavailable, in either look", async () => {
+test("axe: interrupted and unavailable", async () => {
   vi.useRealTimers();
   const a = await mount({ sources: SOURCES, answer: "Yes, you can [1].", animated: false, interrupted: { reason: "network" } });
-  const b = await mount({ look: "clean", sources: SOURCES, answer: "Yes [1].", animated: false, interrupted: { reason: "length" } });
+  const b = await mount({ sources: SOURCES, answer: "Yes [1].", animated: false, interrupted: { reason: "length" } });
   const c = await mount({ answer: "", unavailable: { model: "Atlas", retryAt: Date.now() + 42_000, fallback: "Nova" } });
-  const d = await mount({ look: "clean", answer: "", unavailable: { model: "Atlas", reason: "down", fallback: "Nova" } });
+  const d = await mount({ answer: "", unavailable: { model: "Atlas", reason: "down", fallback: "Nova" } });
   await new Promise((r) => setTimeout(r, 100));
   for (const x of [a, b, c, d]) await x.el.updateComplete;
   for (const x of document.getAnimations()) if (x.effect?.getComputedTiming().iterations !== Infinity) x.finish();
@@ -469,10 +468,10 @@ test("axe: interrupted and unavailable, in either look", async () => {
   document.body.style.background = "";
 });
 
-test("axe: no violations in either look", async () => {
+test("axe: no violations", async () => {
   vi.useRealTimers();
   const a = await mount({ sources: SOURCES, answer: "Yes, you can [1][2].\n\n- One\n- Two", animated: false, followUps: ["More?"] });
-  const b = await mount({ look: "clean", sources: SOURCES, answer: "Yes [1].", animated: false });
+  const b = await mount({ sources: SOURCES, answer: "Yes [1].", animated: false });
   await new Promise((r) => setTimeout(r, 100));
   await a.el.updateComplete;
   await b.el.updateComplete;
@@ -513,7 +512,7 @@ describe(`tc-ai-answer – passages`, () => {
   beforeEach(() => vi.useRealTimers());
 
   test("segments become the answer with chips; pages read shows beside the source count", async () => {
-    const el = await passage(html`<tc-ai-answer look=clean .animated=${false} pages-read="14" .segments=${PSEGS} .sources=${PSOURCES}></tc-ai-answer>`);
+    const el = await passage(html`<tc-ai-answer .animated=${false} pages-read="14" .segments=${PSEGS} .sources=${PSOURCES}></tc-ai-answer>`);
     const text = words(el.querySelector(".ui-ans__answer")!.textContent!);
     expect(text).toMatch(/^Latency fell by half\. Notes\+1 – Latency notes; Cache design The rollout was quiet\. Rollout – Rollout log$/);
     expect(el.querySelector(".ui-ans__meta")!.textContent).toBe("3 sources · 14 pages read");
@@ -523,7 +522,7 @@ describe(`tc-ai-answer – passages`, () => {
   });
 
   test("pointing at a chip lights its sentence; at a source card, every sentence citing it lights and the rest step back", async () => {
-    const el = await passage(html`<tc-ai-answer look=clean .animated=${false} .segments=${PSEGS} .sources=${PSOURCES}></tc-ai-answer>`);
+    const el = await passage(html`<tc-ai-answer .animated=${false} .segments=${PSEGS} .sources=${PSOURCES}></tc-ai-answer>`);
     chip(el, "s3").dispatchEvent(new MouseEvent("mouseenter"));
     await settle();
     expect(word(el, "rollout").hasAttribute("data-hl")).toBe(true);
@@ -539,7 +538,7 @@ describe(`tc-ai-answer – passages`, () => {
   });
 
   test("in text form, a sentence ends at a full stop or a chip", async () => {
-    const el = await passage(html`<tc-ai-answer look=clean .animated=${false} .sources=${PSOURCES} answer="One two [1]. Three four. Five [3]."></tc-ai-answer>`);
+    const el = await passage(html`<tc-ai-answer .animated=${false} .sources=${PSOURCES} answer="One two [1]. Three four. Five [3]."></tc-ai-answer>`);
     chip(el, "s3").dispatchEvent(new MouseEvent("mouseenter"));
     await settle();
     expect(word(el, "Five").hasAttribute("data-hl")).toBe(true);
@@ -548,7 +547,7 @@ describe(`tc-ai-answer – passages`, () => {
   });
 
   test("controlled preview: a prevented click is reported, not applied; the property opens it", async () => {
-    const el = await passage(html`<tc-ai-answer look=clean .animated=${false} .segments=${PSEGS} .sources=${PSOURCES}></tc-ai-answer>`);
+    const el = await passage(html`<tc-ai-answer .animated=${false} .segments=${PSEGS} .sources=${PSOURCES}></tc-ai-answer>`);
     const changes = vi.fn();
     el.addEventListener("tc-preview-change", (e) => {
       e.preventDefault();
@@ -568,7 +567,7 @@ describe(`tc-ai-answer – passages`, () => {
   });
 
   test("uncontrolled: Close folds it and reports null; an unknown id shows nothing; a chip without a passage keeps the hover preview", async () => {
-    const el = await passage(html`<tc-ai-answer look=clean .animated=${false} .segments=${PSEGS} .sources=${PSOURCES} .preview=${"s1"}></tc-ai-answer>`);
+    const el = await passage(html`<tc-ai-answer .animated=${false} .segments=${PSEGS} .sources=${PSOURCES} .preview=${"s1"}></tc-ai-answer>`);
     const changes = vi.fn();
     el.addEventListener("tc-preview-change", (e) => changes((e as CustomEvent).detail.preview));
     expect(fold(el).hasAttribute("data-open")).toBe(true);
@@ -579,7 +578,7 @@ describe(`tc-ai-answer – passages`, () => {
     el.preview = "nope";
     await settle();
     expect(fold(el).hasAttribute("data-open")).toBe(false);
-    const plain = await passage(html`<tc-ai-answer look=clean .animated=${false} .sources=${SOURCES} answer="Yes [1]."></tc-ai-answer>`);
+    const plain = await passage(html`<tc-ai-answer .animated=${false} .sources=${SOURCES} answer="Yes [1]."></tc-ai-answer>`);
     expect(plain.querySelector(".ui-ans__pv-fold")).toBeNull();
     const c = plain.querySelector<HTMLButtonElement>(".ui-ans__cite")!;
     expect(c.hasAttribute("aria-expanded")).toBe(false);
@@ -591,7 +590,7 @@ describe(`tc-ai-answer – passages`, () => {
   test("Quote copied only after the clipboard write resolves; a refusal says so", async () => {
     let resolve!: () => void;
     stubClipboard(() => new Promise<void>((r) => (resolve = r)));
-    const el = await passage(html`<tc-ai-answer look=clean .animated=${false} .segments=${PSEGS} .sources=${PSOURCES} .preview=${"s1"}></tc-ai-answer>`);
+    const el = await passage(html`<tc-ai-answer .animated=${false} .segments=${PSEGS} .sources=${PSOURCES} .preview=${"s1"}></tc-ai-answer>`);
     byName(el, "Copy quote")!.click();
     await flush();
     expect(status(el).textContent).not.toBe("Quote copied");
@@ -600,7 +599,7 @@ describe(`tc-ai-answer – passages`, () => {
     expect(status(el).textContent).toBe("Quote copied");
     expect(byName(el, "Copied")).toBeTruthy();
     stubClipboard(() => Promise.reject(new Error("denied")));
-    const refused = await passage(html`<tc-ai-answer look=clean .animated=${false} .segments=${PSEGS} .sources=${PSOURCES} .preview=${"s1"}></tc-ai-answer>`);
+    const refused = await passage(html`<tc-ai-answer .animated=${false} .segments=${PSEGS} .sources=${PSOURCES} .preview=${"s1"}></tc-ai-answer>`);
     byName(refused, "Copy quote")!.click();
     await flush();
     expect(byName(refused, "Copied")).toBeUndefined();
@@ -609,7 +608,7 @@ describe(`tc-ai-answer – passages`, () => {
 
   test("Open source: a link by default; with open-handled it fires tc-open-source and doesn't navigate", async () => {
     const linked = [{ ...PSOURCES[0], href: "https://example.com/notes" }, ...PSOURCES.slice(1)];
-    const el = await passage(html`<tc-ai-answer look=clean .animated=${false} open-handled .segments=${PSEGS} .sources=${linked} .preview=${"s1"}></tc-ai-answer>`);
+    const el = await passage(html`<tc-ai-answer .animated=${false} open-handled .segments=${PSEGS} .sources=${linked} .preview=${"s1"}></tc-ai-answer>`);
     const opened = vi.fn();
     el.addEventListener("tc-open-source", (e) => opened((e as CustomEvent).detail.source.id));
     const link = el.querySelector<HTMLAnchorElement>("a.ui-ans__pv-btn")!;
@@ -619,12 +618,12 @@ describe(`tc-ai-answer – passages`, () => {
     expect(click.defaultPrevented).toBe(true);
     expect(opened).toHaveBeenCalledWith("s1");
     // No url and nobody to open it: no button
-    const plain = await passage(html`<tc-ai-answer look=clean .animated=${false} .segments=${PSEGS} .sources=${PSOURCES} .preview=${"s1"}></tc-ai-answer>`);
+    const plain = await passage(html`<tc-ai-answer .animated=${false} .segments=${PSEGS} .sources=${PSOURCES} .preview=${"s1"}></tc-ai-answer>`);
     expect([...plain.querySelectorAll(".ui-ans__pv a, .ui-ans__pv button")].some((b) => /Open source/.test(b.textContent!))).toBe(false);
   });
 
   test("action-label adds a button to the last row that fires tc-action", async () => {
-    const el = await passage(html`<tc-ai-answer look=clean .animated=${false} hide-actions action-label="Follow up" .segments=${PSEGS} .sources=${PSOURCES}></tc-ai-answer>`);
+    const el = await passage(html`<tc-ai-answer .animated=${false} hide-actions action-label="Follow up" .segments=${PSEGS} .sources=${PSOURCES}></tc-ai-answer>`);
     const action = vi.fn();
     el.addEventListener("tc-action", action);
     el.querySelector<HTMLButtonElement>(".ui-ans__cta")!.click();
@@ -633,7 +632,7 @@ describe(`tc-ai-answer – passages`, () => {
   });
 
   test("closing returns focus to the chip that opened the passage, with Esc or Close; closed from outside too", async () => {
-    const el = await passage(html`<tc-ai-answer look=clean .animated=${false} .segments=${PSEGS} .sources=${PSOURCES}></tc-ai-answer>`);
+    const el = await passage(html`<tc-ai-answer .animated=${false} .segments=${PSEGS} .sources=${PSOURCES}></tc-ai-answer>`);
     const marker = chip(el, "s3");
     marker.focus();
     marker.click();
@@ -685,7 +684,7 @@ describe(`tc-ai-answer – source viewer`, () => {
   beforeEach(() => vi.useRealTimers());
 
   test("View in document shows only when the document is available", async () => {
-    const el = await passage(html`<tc-ai-answer look=clean .animated=${false} .segments=${docSegments} .sources=${docSources} .preview=${"a"}></tc-ai-answer>`);
+    const el = await passage(html`<tc-ai-answer .animated=${false} .segments=${docSegments} .sources=${docSources} .preview=${"a"}></tc-ai-answer>`);
     expect(viewBtn(el)).toBeNull();
     el.documents = { report: REPORT };
     await settle();
@@ -699,7 +698,7 @@ describe(`tc-ai-answer – source viewer`, () => {
   });
 
   test("opens a modal at the cited passage, steps between passages, and Escape returns focus", async () => {
-    const el = await passage(html`<tc-ai-answer look=clean .animated=${false} .segments=${docSegments} .sources=${docSources} .documents=${{ report: REPORT }} .preview=${"a"}></tc-ai-answer>`);
+    const el = await passage(html`<tc-ai-answer .animated=${false} .segments=${docSegments} .sources=${docSources} .documents=${{ report: REPORT }} .preview=${"a"}></tc-ai-answer>`);
     const opened = vi.fn();
     el.addEventListener("tc-source-open", (e) => opened((e as CustomEvent).detail));
     const btn = viewBtn(el)!;
@@ -735,7 +734,7 @@ describe(`tc-ai-answer – source viewer`, () => {
   });
 
   test("a prevented tc-source-open keeps the viewer closed", async () => {
-    const el = await passage(html`<tc-ai-answer look=clean .animated=${false} .segments=${docSegments} .sources=${docSources} .documents=${{ report: REPORT }} .preview=${"a"}></tc-ai-answer>`);
+    const el = await passage(html`<tc-ai-answer .animated=${false} .segments=${docSegments} .sources=${docSources} .documents=${{ report: REPORT }} .preview=${"a"}></tc-ai-answer>`);
     el.addEventListener("tc-source-open", (e) => e.preventDefault());
     viewBtn(el)!.click();
     await flush();
@@ -750,7 +749,7 @@ describe(`tc-ai-answer – source viewer`, () => {
         release = () => (fail ? reject(new Error("offline")) : resolve(`Minutes for ${id}. The board agreed.`));
       });
     });
-    const el = await passage(html`<tc-ai-answer look=clean .animated=${false} .segments=${docSegments} .sources=${docSources} .loadDocument=${load} .preview=${"c"}></tc-ai-answer>`);
+    const el = await passage(html`<tc-ai-answer .animated=${false} .segments=${docSegments} .sources=${docSources} .loadDocument=${load} .preview=${"c"}></tc-ai-answer>`);
     viewBtn(el)!.click();
     await flush();
     const dlg = viewer(el)!;
@@ -775,7 +774,7 @@ describe(`tc-ai-answer – source viewer`, () => {
   });
 
   test("a source that disappears closes the viewer", async () => {
-    const el = await passage(html`<tc-ai-answer look=clean .animated=${false} .segments=${docSegments} .sources=${docSources} .documents=${{ report: REPORT }} .preview=${"a"}></tc-ai-answer>`);
+    const el = await passage(html`<tc-ai-answer .animated=${false} .segments=${docSegments} .sources=${docSources} .documents=${{ report: REPORT }} .preview=${"a"}></tc-ai-answer>`);
     viewBtn(el)!.click();
     await flush();
     expect(viewer(el)!.open).toBe(true);
@@ -785,11 +784,11 @@ describe(`tc-ai-answer – source viewer`, () => {
   });
 });
 
-test("axe: an unfolded passage, in either look", async () => {
+test("axe: an unfolded passage", async () => {
   vi.useRealTimers();
   const wrap = await fixture(html`<div>
     <tc-ai-answer .animated=${false} action-label="Follow up" pages-read="3" .segments=${PSEGS} .sources=${PSOURCES} .preview=${"s1"}></tc-ai-answer>
-    <tc-ai-answer look="clean" .animated=${false} action-label="Follow up" .segments=${PSEGS} .sources=${PSOURCES} .preview=${"s3"}></tc-ai-answer>
+    <tc-ai-answer .animated=${false} action-label="Follow up" .segments=${PSEGS} .sources=${PSOURCES} .preview=${"s3"}></tc-ai-answer>
   </div>`);
   await new Promise((r) => setTimeout(r, 100));
   await settle();
@@ -802,7 +801,7 @@ for (const theme of ["light", "dark"] as const) {
   test(`axe (${theme}, clean): the open source viewer has no violations`, async () => {
     vi.useRealTimers();
     const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
-      <tc-ai-answer look=clean .animated=${false} .segments=${docSegments} .sources=${docSources} .documents=${{ report: REPORT }} .preview=${"a"}></tc-ai-answer>
+      <tc-ai-answer .animated=${false} .segments=${docSegments} .sources=${docSources} .documents=${{ report: REPORT }} .preview=${"a"}></tc-ai-answer>
     </div>`);
     const el = wrap.querySelector("tc-ai-answer")!;
     viewBtn(el)!.click();

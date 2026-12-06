@@ -63,9 +63,6 @@ export class FileTree {
   @Input() set labels(v: TcFileTree["labels"]) {
     this.#el.labels = v;
   }
-  @Input() set look(v: TcFileTree["look"]) {
-    this.#el.look = v;
-  }
   /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
   @Input() set hideIcon(v: TcFileTree["hideIcon"] | "" | "true" | "false") {
     this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;

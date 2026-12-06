@@ -43,9 +43,6 @@ export class SmartRecommendation {
   @Input() set undoOption(v: TcSmartRecommendation["undoOption"]) {
     this.#el.undoOption = v;
   }
-  @Input() set look(v: TcSmartRecommendation["look"]) {
-    this.#el.look = v;
-  }
   /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
   @Input() set hideIcon(v: TcSmartRecommendation["hideIcon"] | "" | "true" | "false") {
     this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;

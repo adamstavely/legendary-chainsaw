@@ -159,7 +159,6 @@ export class TcEvidenceGallery extends TcElement {
 
     return html`<div class="ui-evg__bar">
         <tc-segmented-control
-          look="clean"
           aria-label="Show"
           .options=${options}
           .value=${this.filter}
@@ -176,7 +175,6 @@ export class TcEvidenceGallery extends TcElement {
       </div>
       <div class="ui-evg__panes">
         <tc-image-grid
-          look="clean"
           heading=${this.heading}
           .prompt=${this.subtitle}
           .tiles=${tiles}
@@ -186,7 +184,7 @@ export class TcEvidenceGallery extends TcElement {
           fill
           @tc-tiles-change=${this.onTiles}
         ></tc-image-grid>
-        <tc-data-table look="clean" heading="Attestation" readonly .columns=${COLUMNS} .rows=${rows} .tagTones=${tagTones}></tc-data-table>
+        <tc-data-table heading="Attestation" readonly .columns=${COLUMNS} .rows=${rows} .tagTones=${tagTones}></tc-data-table>
       </div>`;
   }
 

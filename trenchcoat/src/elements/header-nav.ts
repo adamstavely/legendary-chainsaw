@@ -155,7 +155,7 @@ export class TcHeaderNav extends TcElement {
   }
   /** The bell and the picker the page put in */
   private get panels() {
-    return [...this.children].filter((c): c is HTMLElement & { open: boolean; look?: string } => c.tagName in KINDS);
+    return [...this.children].filter((c): c is HTMLElement & { open: boolean } => c.tagName in KINDS);
   }
 
   /** Asks for `next` to be the open panel: true when nothing prevented it (then it's applied) */
@@ -255,11 +255,10 @@ export class TcHeaderNav extends TcElement {
 
   protected override updated(changed: PropertyValues<this>) {
     super.updated(changed);
-    // The bell and the picker follow `panel` and the look
+    // The bell and the picker follow `panel`
     for (const child of this.panels) {
       const open = this.panel === KINDS[child.tagName];
       if (child.open !== open) child.open = open;
-      if (this.look && child.look !== this.look) child.look = this.look;
     }
     if (changed.has("panel") && this.panel === "account") {
       // The card renders its buttons on its own update; focus the first one once it has

@@ -33,7 +33,7 @@ and a token that has `read:packages` (see Getting started in the gallery).
 
 ## How a component is built
 
-Edit `src/components/<name>.tsx`. There's no build step: the gallery and the tests load the source directly, and every host carries a fixed `data-look="clean"` marker. The `look` prop and `<tc-look-provider>` are deprecated and ignored. Components read their values from `tokens/tokens.css`. The components are being ported to Lit web components and packaged (`audit/remediation-plan.md`, Part 2; `audit/lit-port-plan.md`).
+Edit `src/components/<name>.tsx`. There's no build step: the gallery and the tests load the source directly, and every host carries a `data-tc` marker, the scope the tokens apply to. Components read their values from `tokens/tokens.css`. The components are being ported to Lit web components and packaged (`audit/remediation-plan.md`, Part 2; `audit/lit-port-plan.md`).
 
 ## Guard rails (Phase 0 of audit/code-quality-fix-plan.md)
 

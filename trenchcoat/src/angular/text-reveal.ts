@@ -43,7 +43,4 @@ export class TextReveal {
   @Input() set once(v: TcTextReveal["once"] | "" | "true" | "false") {
     this.#el.once = typeof v === "string" ? v !== "false" : v;
   }
-  @Input() set look(v: TcTextReveal["look"]) {
-    this.#el.look = v;
-  }
 }

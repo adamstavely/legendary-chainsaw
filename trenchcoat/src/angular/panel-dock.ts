@@ -55,9 +55,6 @@ export class PanelDock {
   @Input() set labels(v: TcPanelDock["labels"]) {
     this.#el.labels = v;
   }
-  @Input() set look(v: TcPanelDock["look"]) {
-    this.#el.look = v;
-  }
   /**
    * Another item was shown ({ active, item }: PanelDockActiveChange); cancelable – prevented, `active` stays as it was
    * Types $event; the element dispatches the event itself.

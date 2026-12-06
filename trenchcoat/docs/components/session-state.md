@@ -9,7 +9,7 @@
 Where a long LLM session stands – a health pill, tiles for the primary goal, open loops, pending artifacts and context pressure with a meter that warns as it fills, and status chips, the tiles optionally opening what they count
 
 - **Element:** `<tc-session-state>`
-- **Size:** 7.3 KB gzip · 21.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.2 KB gzip · 21.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -343,17 +343,16 @@ and its mark is hidden. The chips are a list labelled “Status”; a chip that'
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 14.8 KB | 5.1 KB |
-| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 13.9 KB | 5.0 KB |
+| Lit · the library every element is built on, the parts it uses | 15.4 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/meter` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **24.2 KB** | **7.8 KB** |
-| With Lit – the first component on a page | 43.9 KB | 14.2 KB |
+| **Added to a page that already has Lit** | **21.8 KB** | **7.2 KB** |
+| With Lit – the first component on a page | 38.0 KB | 12.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -363,11 +362,11 @@ and its mark is hidden. The chips are a list labelled “Status”; a chip that'
 | --- | --- | --- |
 | First render | **0.8 ms** | the gallery demo's data, 46 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | one item of chips replaced |
-| First on the page | 9.5 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.8 ms | chips: first render, 238 nodes; update 0.2 ms |
-| 1,000 items | 8.7 ms | chips: first render, 2,038 nodes; update 1.5 ms |
+| First on the page | 8.3 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.9 ms | chips: first render, 238 nodes; update 0.1 ms |
+| 1,000 items | 8.5 ms | chips: first render, 2,038 nodes; update 1.5 ms |
 
-1,000 items of chips: 8.7 ms, 2,038 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of chips: 8.5 ms, 2,038 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

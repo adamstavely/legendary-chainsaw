@@ -59,9 +59,6 @@ export class ReviewConflict {
   @Input() set confirmLabel(v: TcReviewConflict["confirmLabel"]) {
     this.#el.confirmLabel = v;
   }
-  @Input() set look(v: TcReviewConflict["look"]) {
-    this.#el.look = v;
-  }
   /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
   @Input() set hideIcon(v: TcReviewConflict["hideIcon"] | "" | "true" | "false") {
     this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;

@@ -66,9 +66,6 @@ export class AiSearch {
   @Input() set hotkey(v: TcAiSearch["hotkey"]) {
     this.#el.hotkey = v;
   }
-  @Input() set look(v: TcAiSearch["look"]) {
-    this.#el.look = v;
-  }
   /**
    * A search or a question was sent ({ query, mode, contents, scopes }: AiSearchSubmit)
    * Types $event; the element dispatches the event itself.

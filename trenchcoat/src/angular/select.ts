@@ -59,9 +59,6 @@ export class Select {
   @Input() set name(v: TcSelect["name"]) {
     this.#el.name = v;
   }
-  @Input() set look(v: TcSelect["look"]) {
-    this.#el.look = v;
-  }
   /**
    * An option was picked (`{ value: string }`: SelectValueChange); cancelable – prevent it to keep `value` (controlled use)
    * Types $event; the element dispatches the event itself.

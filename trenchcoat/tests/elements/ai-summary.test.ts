@@ -34,9 +34,8 @@ const POINTS: AiSummaryPoint[] = [
 ];
 const SUMMARY = "The team agreed a date.\n\nOne bug blocks it.";
 
-const make = (look: "clean" = "clean", status = "done", extra: Partial<TcAiSummary> = {}) =>
+const make = (status = "done", extra: Partial<TcAiSummary> = {}) =>
   fixture<TcAiSummary>(html`<tc-ai-summary
-    look=${look}
     status=${status}
     subject="#launch"
     model="Claude Sonnet"
@@ -58,7 +57,7 @@ const text = (el: Element | null) => el?.textContent?.replace(/\s+/g, " ").trim(
 
 describe("tc-ai-summary", () => {
   test("--tc-head-align: start puts the icon by the heading rather than the middle of the tall header", async () => {
-    const el = await make("clean");
+    const el = await make();
     const icon = () => el.querySelector(".tc-head__icon")!.getBoundingClientRect();
     const title = el.querySelector(".tc-head__title")!.getBoundingClientRect();
     // The subtitle runs to more than one line, so the middle sits below the heading
@@ -75,9 +74,9 @@ describe("tc-ai-summary", () => {
   });
 
   test(`the header counts the sources by kind and marks the summary AI-generated; the TL;DR, summary, points and questions show when done`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("aism");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(text(el.querySelector(".tc-head__title"))).toBe("Summary");
     expect(text(el.querySelector(".ui-aism__about"))).toBe("#launch · 2 messages · 1 document · 1 ticket");
     expect(text(el.querySelector(".ui-aism__ai"))).toBe("AI-generatedClaude Sonnet · 12 min ago");
@@ -93,7 +92,7 @@ describe("tc-ai-summary", () => {
   });
 
   test("idle offers Summarise; summarising shows a shimmer, then the TL;DR and streamed text with a caret; done and error are announced", async () => {
-    const el = await make("clean", "idle");
+    const el = await make("idle");
     const asked = vi.fn();
     el.addEventListener("tc-summarise", asked);
     expect(el.querySelector(".ui-aism__foot")).toBeNull();
@@ -247,7 +246,7 @@ describe("tc-ai-summary", () => {
   });
 
   test(`taller than its content, the ask box and footer sit at the bottom with no space under them`, async () => {
-    const el = await make("clean", "done", { ask: "Ask a follow-up…" });
+    const el = await make("done", { ask: "Ask a follow-up…" });
     el.style.height = "900px";
     await settle();
     const card = el.querySelector<HTMLElement>(".ui-aism__card")!.getBoundingClientRect();
@@ -271,7 +270,7 @@ describe("tc-ai-summary", () => {
   });
 
   test(`shorter than its content, the summary scrolls between the header and the ask box, which stay put`, async () => {
-    const el = await make("clean", "done", { ask: "Ask a follow-up…" });
+    const el = await make("done", { ask: "Ask a follow-up…" });
     el.style.height = "320px";
     await settle();
     const body = el.querySelector<HTMLElement>(".ui-aism__body")!;
@@ -288,8 +287,8 @@ describe("tc-ai-summary", () => {
     expect(el.querySelector<HTMLElement>(".ui-aism__ask")!.getBoundingClientRect().top).toBeCloseTo(ask.top, 0);
   });
 
-  test("the ask box is a white field in either look; its send button takes --tc-aism-send-bg, else the primary action", async () => {
-    const el = await make("clean", "done", { ask: "Ask a follow-up…" });
+  test("the ask box is a white field; its send button takes --tc-aism-send-bg, else the primary action", async () => {
+    const el = await make("done", { ask: "Ask a follow-up…" });
     const field = getComputedStyle(el.querySelector(".ui-aism__ask-field")!).backgroundColor;
     const probe = document.createElement("div");
     probe.style.background = "var(--tc-field-bg)";
@@ -308,10 +307,10 @@ describe("tc-ai-summary", () => {
   });
 
   test("disclaimer: one quiet line under the ask box, above the footer, describing the ask box; unset, none", async () => {
-    const plain = await make("clean", "done", { ask: "Ask a follow-up…" });
+    const plain = await make("done", { ask: "Ask a follow-up…" });
     expect(plain.querySelector(".ui-aism__disclaimer")).toBeNull();
     expect(plain.querySelector(".ui-aism__ask-input")!.hasAttribute("aria-describedby")).toBe(false);
-    const el = await make("clean", "done", { ask: "Ask a follow-up…", disclaimer: "AI can make mistakes. Check important info." });
+    const el = await make("done", { ask: "Ask a follow-up…", disclaimer: "AI can make mistakes. Check important info." });
     const line = el.querySelector<HTMLElement>(".ui-aism__disclaimer")!;
     expect(text(line)).toBe("AI can make mistakes. Check important info.");
     expect(line.previousElementSibling!.classList.contains("ui-aism__ask")).toBe(true);
@@ -324,7 +323,7 @@ describe("tc-ai-summary", () => {
   test("without `now` the element keeps its own clock; focus left on a vanishing button moves to Short / Detailed", async () => {
     const el = await fixture<TcAiSummary>(html`<tc-ai-summary status="done" .generatedAt=${Date.now() - 5 * MIN} .sources=${SOURCES} summary="Gist."></tc-ai-summary>`);
     expect(text(el.querySelector(".ui-aism__ai-by"))).toBe("5 min ago");
-    const idle = await make("clean", "idle");
+    const idle = await make("idle");
     button(idle, "Summarise").focus();
     idle.status = "summarising";
     await expect.poll(() => document.activeElement?.closest(".ui-aism__len")).toBeTruthy();
@@ -403,7 +402,7 @@ describe("tc-ai-summary", () => {
     const logo = document.createElement("img");
     logo.className = "persona-logo";
     logo.alt = "";
-    const el = await make("clean", "done", { icon: logo, messages: [{ id: "a1", role: "assistant", text: "Yes." }] });
+    const el = await make("done", { icon: logo, messages: [{ id: "a1", role: "assistant", text: "Yes." }] });
     expect(el.querySelector(".tc-head__icon .persona-logo")).toBeTruthy();
     expect(el.querySelector(".tc-head__icon .tc-head__glyph")).toBeNull();
     expect(el.querySelector(".ui-aism__msg-icon .persona-logo")).toBeTruthy();
@@ -416,7 +415,7 @@ describe("tc-ai-summary", () => {
   });
 
   test(`ask shows a question box; Enter sends the trimmed question and clears it, Shift+Enter and blanks don't send, preventing keeps it`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.querySelector(".ui-aism__ask")).toBeNull();
     el.ask = "Ask Donovan a follow-up…";
     await settle();
@@ -458,7 +457,7 @@ describe("tc-ai-summary", () => {
       { id: "q1", role: "user", text: "Who fixes the bug?" },
       { id: "a1", role: "assistant", text: "", status: "thinking" },
     ];
-    const el = await make("clean", "done", { ask: "Ask a follow-up…", messages: thinking });
+    const el = await make("done", { ask: "Ask a follow-up…", messages: thinking });
     expect(text(el.querySelector(".ui-aism__chat-head"))).toBe("Follow-up");
     expect([...el.querySelectorAll<HTMLElement>(".ui-aism__msg")].map((m) => m.dataset.role)).toEqual(["user", "assistant"]);
     expect(text(el.querySelector(".ui-aism__bubble"))).toBe("You asked: Who fixes the bug?");
@@ -503,15 +502,15 @@ describe("tc-ai-summary", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look – done with the sources open and stale, summarising, error and idle`, async () => {
+    test(`axe (${theme}): no violations – done with the sources open and stale, summarising, error and idle`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-ai-summary status="done" subject="#launch" model="Claude Sonnet" sources-open .now=${NOW} .generatedAt=${NOW - 12 * MIN} .stale=${3} .sources=${SOURCES} tldr="Launch is set." .summary=${SUMMARY} .points=${POINTS} .questions=${["Who signs off?"]} .feedback=${"up"}></tc-ai-summary>
-        <tc-ai-summary look="clean" status="done" .now=${NOW} .sources=${SOURCES} .summary=${SUMMARY} .points=${POINTS}></tc-ai-summary>
+        <tc-ai-summary status="done" .now=${NOW} .sources=${SOURCES} .summary=${SUMMARY} .points=${POINTS}></tc-ai-summary>
         <tc-ai-summary status="summarising" .sources=${SOURCES}></tc-ai-summary>
-        <tc-ai-summary look="clean" status="error" error="The model timed out." .sources=${SOURCES}></tc-ai-summary>
+        <tc-ai-summary status="error" error="The model timed out." .sources=${SOURCES}></tc-ai-summary>
         <tc-ai-summary status="idle" .sources=${SOURCES}></tc-ai-summary>
         <tc-ai-summary status="done" ask="Ask a follow-up…" .sources=${SOURCES} .summary=${SUMMARY} .messages=${[{ id: "q", role: "user", text: "Who?" }, { id: "a", role: "assistant", text: "Marco.", points: [{ id: "p", text: "Marco owns it.", sources: ["t1"] }] }, { id: "q2", role: "user", text: "When?" }, { id: "a2", role: "assistant", text: "", status: "thinking" }]}></tc-ai-summary>
-        <tc-ai-summary look="clean" status="done" ask="Ask a follow-up…" badge="Rule-based" .sources=${SOURCES} .summary=${SUMMARY} .messages=${[{ id: "q", role: "user", text: "Who?" }, { id: "a", role: "assistant", text: "Nobody knows.", status: "error" }]}></tc-ai-summary>
+        <tc-ai-summary status="done" ask="Ask a follow-up…" badge="Rule-based" .sources=${SOURCES} .summary=${SUMMARY} .messages=${[{ id: "q", role: "user", text: "Who?" }, { id: "a", role: "assistant", text: "Nobody knows.", status: "error" }]}></tc-ai-summary>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

@@ -41,12 +41,12 @@ describe("tc-guardrail-notice", () => {
   test("the host is the root, a group named by the heading; the buttons sit in the card", async () => {
     const el = await notice();
     expect(el.dataset.ui).toBe("grn");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.getAttribute("role")).toBe("group");
     expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("Redacted by policy");
     expect(el.querySelector(":scope > .ui-grn__card > .ui-grn__actions")).not.toBeNull();
-    const provided = await fixture(html`<tc-look-provider look="clean"><tc-guardrail-notice></tc-guardrail-notice></tc-look-provider>`);
-    expect(provided.querySelector("tc-guardrail-notice")!.dataset.look).toBe("clean");
+    const provided = await fixture(html`<div><tc-guardrail-notice></tc-guardrail-notice></div>`);
+    expect(provided.querySelector("tc-guardrail-notice")!.dataset.tc).toBe("");
   });
 
   test("the action sets the heading and tone; heading, labels and policy link are properties", async () => {
@@ -219,9 +219,9 @@ describe("tc-guardrail-notice", () => {
     test(`axe: no violations – clean, ${theme}`, async () => {
       const wrap = await fixture(
         html`<div data-tc-theme=${theme} style="padding: 16px; background: ${theme === "dark" ? "#0e0e10" : "#fff"}">
-          <tc-guardrail-notice look=clean layout="banner" action="blocked" policy="External sharing" policy-href="#p" reason="Addressed outside the organisation." .original=${"To: ████@████.io"} open dismissible></tc-guardrail-notice>
-          <tc-guardrail-notice look=clean action="redacted" policy="Personal data" reason="A card number." .original=${ORIGINAL} .revised=${REVISED} open></tc-guardrail-notice>
-          <tc-guardrail-notice look=clean action="rewritten" policy="Tone" .original=${"x"} .revised=${"y"} requested></tc-guardrail-notice>
+          <tc-guardrail-notice layout="banner" action="blocked" policy="External sharing" policy-href="#p" reason="Addressed outside the organisation." .original=${"To: ████@████.io"} open dismissible></tc-guardrail-notice>
+          <tc-guardrail-notice action="redacted" policy="Personal data" reason="A card number." .original=${ORIGINAL} .revised=${REVISED} open></tc-guardrail-notice>
+          <tc-guardrail-notice action="rewritten" policy="Tone" .original=${"x"} .revised=${"y"} requested></tc-guardrail-notice>
         </div>`,
       );
       finishAnimations();

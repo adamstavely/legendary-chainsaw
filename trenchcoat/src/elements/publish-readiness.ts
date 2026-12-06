@@ -260,17 +260,15 @@ export class TcPublishReadiness extends TcElement {
             <p class="ui-prd__count"><b>${s.passed}</b> of ${total} checks passed</p>
             <p class="ui-prd__status" ?data-ready=${s.ready}>${s.text}</p>
           </div>
-          <tc-button look="clean" variant=${s.ready ? "primary" : "secondary"} label=${s.ready ? "Publish…" : "Review checks"} @click=${() => this.setOpen(true)}></tc-button>
+          <tc-button variant=${s.ready ? "primary" : "secondary"} label=${s.ready ? "Publish…" : "Review checks"} @click=${() => this.setOpen(true)}></tc-button>
         </div>
       </section>
       <tc-dialog
-        look="clean"
         label=${this.heading}
         description="Releasing needs every check to pass – nothing goes live on its own."
         ?open=${this.open}
         .content=${this.renderDialogBody(s)}
         .actions=${html`<tc-button
-          look="clean"
           variant="primary"
           label=${this.publishLabel}
           ?disabled=${!s.ready || this.publishDisabled}

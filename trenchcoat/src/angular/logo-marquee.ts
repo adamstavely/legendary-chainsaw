@@ -63,9 +63,6 @@ export class LogoMarquee {
   @Input() set buttonLabels(v: TcLogoMarquee["buttonLabels"]) {
     this.#el.buttonLabels = v;
   }
-  @Input() set look(v: TcLogoMarquee["look"]) {
-    this.#el.look = v;
-  }
   /**
    * The Pause / Play button was pressed ({ paused }: MarqueePausedChange); cancelable – prevented, `paused` stays as it is (controlled use)
    * Types $event; the element dispatches the event itself.

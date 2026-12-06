@@ -95,9 +95,6 @@ export class PreviewFrame {
   @Input() set allowNetwork(v: TcPreviewFrame["allowNetwork"] | "" | "true" | "false") {
     this.#el.allowNetwork = typeof v === "string" ? v !== "false" : v;
   }
-  @Input() set look(v: TcPreviewFrame["look"]) {
-    this.#el.look = v;
-  }
   /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
   @Input() set hideIcon(v: TcPreviewFrame["hideIcon"] | "" | "true" | "false") {
     this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;

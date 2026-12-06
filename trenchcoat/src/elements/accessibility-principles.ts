@@ -141,7 +141,7 @@ const PILL_Y = 200;
  */
 export class TcAccessibilityPrinciples extends TcElement {
   static override ui = "acp";
-  static override looks = false;
+  static override scoped = false;
   static override css = css;
 
   /** The words drawn in: the four needs and the four principles */

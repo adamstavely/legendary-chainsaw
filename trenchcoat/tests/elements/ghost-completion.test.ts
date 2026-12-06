@@ -47,9 +47,9 @@ test("nextWord takes the next word with the space before it", () => {
 
 describe(`tc-ghost-completion (clean)`, () => {
   test("the field is named by its label and described by the keys; the header shows the heading", async () => {
-    const el = await fixture<TcGhostCompletion>(html`<tc-ghost-completion look=clean heading="Finding 4" label="Finding"></tc-ghost-completion>`);
+    const el = await fixture<TcGhostCompletion>(html`<tc-ghost-completion heading="Finding 4" label="Finding"></tc-ghost-completion>`);
     expect(el.dataset.ui).toBe("ghc");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector(".tc-head__title")!.textContent).toBe("Finding 4");
     const f = field(el);
     expect(document.querySelector(`label[for="${f.id}"]`)!.textContent).toBe("Finding");
@@ -59,7 +59,7 @@ describe(`tc-ghost-completion (clean)`, () => {
   });
 
   test("a suggestion shows after the text, with the hint, and is read once", async () => {
-    const el = await fixture<TcGhostCompletion>(html`<tc-ghost-completion look=clean value="Reviews were" suggestion=" last done in March."></tc-ghost-completion>`);
+    const el = await fixture<TcGhostCompletion>(html`<tc-ghost-completion value="Reviews were" suggestion=" last done in March."></tc-ghost-completion>`);
     expect(el.querySelector(".ui-ghc__typed")!.textContent).toBe("Reviews were");
     expect(ghost(el)).toBe(" last done in March.");
     expect(el.querySelector<HTMLElement>(".ui-ghc__hint")!.hidden).toBe(false);
@@ -68,7 +68,7 @@ describe(`tc-ghost-completion (clean)`, () => {
   });
 
   test("Tab takes the whole suggestion: the value changes and tc-accept says so", async () => {
-    const el = await fixture<TcGhostCompletion>(html`<tc-ghost-completion look=clean value="Reviews were" suggestion=" late."></tc-ghost-completion>`);
+    const el = await fixture<TcGhostCompletion>(html`<tc-ghost-completion value="Reviews were" suggestion=" late."></tc-ghost-completion>`);
     const values: string[] = [];
     const accepts: unknown[] = [];
     el.addEventListener("tc-value-change", (e) => values.push((e as CustomEvent).detail.value));
@@ -86,13 +86,13 @@ describe(`tc-ghost-completion (clean)`, () => {
   });
 
   test("Tab with no suggestion is left alone, so focus can move on", async () => {
-    const el = await fixture<TcGhostCompletion>(html`<tc-ghost-completion look=clean value="Text"></tc-ghost-completion>`);
+    const el = await fixture<TcGhostCompletion>(html`<tc-ghost-completion value="Text"></tc-ghost-completion>`);
     toEnd(el);
     expect(key(el, "Tab").defaultPrevented).toBe(false);
   });
 
   test("Ctrl/⌘ + → takes the next word; the rest stays", async () => {
-    const el = await fixture<TcGhostCompletion>(html`<tc-ghost-completion look=clean value="Reviews were" suggestion=" last done in March."></tc-ghost-completion>`);
+    const el = await fixture<TcGhostCompletion>(html`<tc-ghost-completion value="Reviews were" suggestion=" last done in March."></tc-ghost-completion>`);
     const accepts: unknown[] = [];
     el.addEventListener("tc-accept", (e) => accepts.push((e as CustomEvent).detail));
     toEnd(el);
@@ -104,7 +104,7 @@ describe(`tc-ghost-completion (clean)`, () => {
   });
 
   test("Escape dismisses the suggestion with tc-dismiss", async () => {
-    const el = await fixture<TcGhostCompletion>(html`<tc-ghost-completion look=clean value="Reviews were" suggestion=" late."></tc-ghost-completion>`);
+    const el = await fixture<TcGhostCompletion>(html`<tc-ghost-completion value="Reviews were" suggestion=" late."></tc-ghost-completion>`);
     const dismissed = vi.fn();
     el.addEventListener("tc-dismiss", (e) => dismissed((e as CustomEvent).detail));
     toEnd(el);
@@ -116,7 +116,7 @@ describe(`tc-ghost-completion (clean)`, () => {
   });
 
   test("typing the suggestion's letters uses them up; other letters drop it", async () => {
-    const el = await fixture<TcGhostCompletion>(html`<tc-ghost-completion look=clean value="Reviews were" suggestion=" late."></tc-ghost-completion>`);
+    const el = await fixture<TcGhostCompletion>(html`<tc-ghost-completion value="Reviews were" suggestion=" late."></tc-ghost-completion>`);
     toEnd(el);
     await type(el, " la");
     expect(el.value).toBe("Reviews were la");
@@ -126,7 +126,7 @@ describe(`tc-ghost-completion (clean)`, () => {
   });
 
   test("moving the caret off the end hides the suggestion", async () => {
-    const el = await fixture<TcGhostCompletion>(html`<tc-ghost-completion look=clean value="Reviews were" suggestion=" late."></tc-ghost-completion>`);
+    const el = await fixture<TcGhostCompletion>(html`<tc-ghost-completion value="Reviews were" suggestion=" late."></tc-ghost-completion>`);
     const f = field(el);
     f.focus();
     f.setSelectionRange(2, 2);
@@ -143,7 +143,7 @@ describe(`tc-ghost-completion (clean)`, () => {
       signals.push(signal);
       return new Promise<string>((resolve) => answers.push(resolve));
     });
-    const el = await fixture<TcGhostCompletion>(html`<tc-ghost-completion look=clean value="Reviews" debounce="10" .suggest=${suggest}></tc-ghost-completion>`);
+    const el = await fixture<TcGhostCompletion>(html`<tc-ghost-completion value="Reviews" debounce="10" .suggest=${suggest}></tc-ghost-completion>`);
     toEnd(el);
     await type(el, " w");
     await expect.poll(() => suggest.mock.calls.length).toBeGreaterThanOrEqual(1);
@@ -158,7 +158,7 @@ describe(`tc-ghost-completion (clean)`, () => {
   });
 
   test("controlled: a prevented change keeps the value and the field shows it", async () => {
-    const el = await fixture<TcGhostCompletion>(html`<tc-ghost-completion look=clean value="Kept" suggestion=" more"></tc-ghost-completion>`);
+    const el = await fixture<TcGhostCompletion>(html`<tc-ghost-completion value="Kept" suggestion=" more"></tc-ghost-completion>`);
     el.addEventListener("tc-value-change", (e) => e.preventDefault());
     toEnd(el);
     await type(el, "!");
@@ -171,13 +171,13 @@ describe(`tc-ghost-completion (clean)`, () => {
   });
 
   test("disabled: no suggestion and no editing", async () => {
-    const el = await fixture<TcGhostCompletion>(html`<tc-ghost-completion look=clean disabled value="Text" suggestion=" more"></tc-ghost-completion>`);
+    const el = await fixture<TcGhostCompletion>(html`<tc-ghost-completion disabled value="Text" suggestion=" more"></tc-ghost-completion>`);
     expect(field(el).disabled).toBe(true);
     expect(ghost(el)).toBe("");
   });
 
   test("narrow: the field stays inside the width", async () => {
-    const wrap = await fixture<HTMLElement>(html`<div style="width: 260px"><tc-ghost-completion look=clean value="A long finding about access reviews" suggestion=" that wraps onto more lines"></tc-ghost-completion></div>`);
+    const wrap = await fixture<HTMLElement>(html`<div style="width: 260px"><tc-ghost-completion value="A long finding about access reviews" suggestion=" that wraps onto more lines"></tc-ghost-completion></div>`);
     const el = wrap.querySelector("tc-ghost-completion")!;
     expect(el.getBoundingClientRect().width).toBeLessThanOrEqual(261);
     expect(field(el).getBoundingClientRect().right).toBeLessThanOrEqual(el.getBoundingClientRect().right + 1);
@@ -234,11 +234,11 @@ test("React: a controlled value stays until the parent changes it, and the sugge
 });
 
 for (const theme of ["light", "dark"] as const) {
-  test(`axe (${theme}): no violations in either look`, async () => {
+  test(`axe (${theme}): no violations`, async () => {
     const wrap = await fixture<HTMLElement>(html`<div data-tc-page data-tc-theme=${theme} style="padding: 16px; display: grid; gap: 16px">${pageStyles}
-      <tc-ghost-completion look="clean" heading="Finding" label="Finding" value="Reviews were" suggestion=" last done in March."></tc-ghost-completion>
-      <tc-ghost-completion look="clean" heading="Empty" label="Note" placeholder="Write a note…"></tc-ghost-completion>
-      <tc-ghost-completion look="clean" heading="Disabled" label="Locked" disabled value="Read only"></tc-ghost-completion>
+      <tc-ghost-completion heading="Finding" label="Finding" value="Reviews were" suggestion=" last done in March."></tc-ghost-completion>
+      <tc-ghost-completion heading="Empty" label="Note" placeholder="Write a note…"></tc-ghost-completion>
+      <tc-ghost-completion heading="Disabled" label="Locked" disabled value="Read only"></tc-ghost-completion>
     </div>`);
     await finish(wrap);
     const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

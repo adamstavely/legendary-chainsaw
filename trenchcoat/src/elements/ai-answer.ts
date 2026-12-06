@@ -820,7 +820,6 @@ export class TcAiAnswer extends TcElement {
         : actions
           ? html`<tc-message-actions
               class="ui-ans__actions"
-              .look=${"clean"}
               label="Answer actions"
               .quiet=${false}
               .text=${plain(this.text, this.sources)}

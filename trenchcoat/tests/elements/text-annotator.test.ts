@@ -28,7 +28,6 @@ const NOTES: TextAnnotation[] = [
   { id: "b", ...at("keep working"), color: "green", author: "Ravi Patel" },
   { id: "c", ...at("only retries the last part"), color: "blue", author: "Maya Chen", resolved: true, comment: "Checked with the API team." },
 ];
-const looks = ["clean"] as const;
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 // Firefox queues selectionchange a few frames after the change
 const frames = (n = 6) => new Promise<void>((r) => { const step = (k: number) => (k ? requestAnimationFrame(() => step(k - 1)) : r()); step(n); });
@@ -37,11 +36,10 @@ const mac = /mac/i.test(navigator.userAgent);
 const MOD = mac ? "Meta" : "Control";
 const WORD = mac ? "Alt" : "Control";
 
-const make = (o: { look?: string; value?: TextAnnotation[]; readonly?: boolean; width?: number } = {}) =>
+const make = (o: { value?: TextAnnotation[]; readonly?: boolean; width?: number } = {}) =>
   fixture<TcTextAnnotator>(
     html`<tc-text-annotator
       style=${`width: ${o.width ?? 900}px`}
-      look=${o.look ?? "clean"}
       heading="Review"
       description="Draft 3"
       author="Jo Park"
@@ -73,19 +71,17 @@ const pick = async (el: TcTextAnnotator, start: number, end: number) => {
 };
 
 describe("tc-text-annotator", () => {
-  for (const look of looks) {
-    test(`${look}: the host is a region named by its heading, with the card header and a count`, async () => {
-      const el = await make({ look });
-      expect(el.dataset.ui).toBe("tan");
-      expect(el.dataset.look).toBe(look);
-      expect(el.getAttribute("role")).toBe("region");
-      expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("Review");
-      expect(el.querySelector(".tc-head__sub")!.textContent).toBe("Draft 3");
-      expect(plain(el.querySelector(".ui-tan__count")!.textContent)).toBe("3 highlights · , 1 open comment");
-      // The header is the card's first row
-      expect(!!el.querySelector(".ui-tan__card > .tc-head")).toBe(true);
-    });
-  }
+  test(`the host is a region named by its heading, with the card header and a count`, async () => {
+    const el = await make();
+    expect(el.dataset.ui).toBe("tan");
+    expect(el.dataset.tc).toBe("");
+    expect(el.getAttribute("role")).toBe("region");
+    expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("Review");
+    expect(el.querySelector(".tc-head__sub")!.textContent).toBe("Draft 3");
+    expect(plain(el.querySelector(".ui-tan__count")!.textContent)).toBe("3 highlights · , 1 open comment");
+    // The header is the card's first row
+    expect(!!el.querySelector(".ui-tan__card > .tc-head")).toBe(true);
+  });
 
   test("marks render from the value; the text's offsets are untouched; marks say their colour and comments", async () => {
     const el = await make();
@@ -439,11 +435,11 @@ describe("tc-text-annotator", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe: no violations in either look, wide and narrow, with the toolbar and an editor open (${theme})`, async () => {
+    test(`axe: no violations, wide and narrow, with the toolbar and an editor open (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style=${theme === "dark" ? "background: #0e0e10; color-scheme: dark" : ""}>
         <tc-text-annotator style="width: 900px" heading="Standard" .text=${TEXT} .value=${NOTES}></tc-text-annotator>
-        <tc-text-annotator style="width: 900px" look="clean" heading="Clean" .text=${TEXT} .value=${NOTES}></tc-text-annotator>
-        <tc-text-annotator style="width: 360px" look="clean" heading="Narrow" .text=${TEXT} .value=${NOTES} readonly></tc-text-annotator>
+        <tc-text-annotator style="width: 900px" heading="Clean" .text=${TEXT} .value=${NOTES}></tc-text-annotator>
+        <tc-text-annotator style="width: 360px" heading="Narrow" .text=${TEXT} .value=${NOTES} readonly></tc-text-annotator>
         <tc-text-annotator style="width: 360px" heading="Empty" .text=${TEXT}></tc-text-annotator>
       </div>`);
       const [std, clean] = [...wrap.querySelectorAll<TcTextAnnotator>("tc-text-annotator")];

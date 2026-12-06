@@ -33,9 +33,9 @@ const active = (el: Element) => document.getElementById(list(el).getAttribute("a
 
 describe("tc-retrieval-inspector", () => {
   test(`the host is the root; the numbers; a row per chunk with its score, freshness and use`, async () => {
-    const el = await fixture<TcRetrievalInspector>(html`<tc-retrieval-inspector look=clean query="refund window" cutoff="0.5" .now=${NOW} .chunks=${CHUNKS} .misses=${MISSES}></tc-retrieval-inspector>`);
+    const el = await fixture<TcRetrievalInspector>(html`<tc-retrieval-inspector query="refund window" cutoff="0.5" .now=${NOW} .chunks=${CHUNKS} .misses=${MISSES}></tc-retrieval-inspector>`);
     expect(el.dataset.ui).toBe("rti");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(getComputedStyle(el).display).toBe("block");
     expect(text(el.querySelector(".tc-head__title"))).toBe("Retrieval");
     expect(text(el.querySelector(".ui-rti__query"))).toBe("“refund window”");
@@ -68,7 +68,7 @@ describe("tc-retrieval-inspector", () => {
   });
 
   test(`listbox keyboard – focus marks the first; arrows, Home, End and Page keys pick; Esc closes`, async () => {
-    const el = await fixture<TcRetrievalInspector>(html`<tc-retrieval-inspector look=clean .chunks=${CHUNKS}></tc-retrieval-inspector>`);
+    const el = await fixture<TcRetrievalInspector>(html`<tc-retrieval-inspector .chunks=${CHUNKS}></tc-retrieval-inspector>`);
     const picks: (string | null)[] = [];
     el.addEventListener("tc-selected-change", (e) => picks.push((e as CustomEvent<RetrievalSelectedChange>).detail.selected));
     const box = list(el);
@@ -236,12 +236,12 @@ describe("tc-retrieval-inspector", () => {
     await act(async () => root.unmount());
   });
 
-  test("axe: no violations in either look or theme, with a chunk open, wide and narrow", async () => {
+  test("axe: no violations or theme, with a chunk open, wide and narrow", async () => {
     for (const theme of ["light", "dark"]) {
       const wrap = await fixture(html`<div data-tc-theme=${theme}>
         <div style="width: 960px"><tc-retrieval-inspector query="returns" cutoff="0.5" .now=${NOW} .chunks=${CHUNKS} .misses=${MISSES} selected="a"></tc-retrieval-inspector></div>
-        <div style="width: 960px"><tc-retrieval-inspector look="clean" open-handled cutoff="0.5" .now=${NOW} .chunks=${CHUNKS} .misses=${MISSES} selected="b"></tc-retrieval-inspector></div>
-        <div style="width: 320px"><tc-retrieval-inspector look="clean" query="returns" .now=${NOW} .chunks=${CHUNKS} selected="a"></tc-retrieval-inspector></div>
+        <div style="width: 960px"><tc-retrieval-inspector open-handled cutoff="0.5" .now=${NOW} .chunks=${CHUNKS} .misses=${MISSES} selected="b"></tc-retrieval-inspector></div>
+        <div style="width: 320px"><tc-retrieval-inspector query="returns" .now=${NOW} .chunks=${CHUNKS} selected="a"></tc-retrieval-inspector></div>
         <div style="width: 320px"><tc-retrieval-inspector></tc-retrieval-inspector></div>
       </div>`);
       wrap.querySelector<HTMLElement>('[role="listbox"]')!.focus();

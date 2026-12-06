@@ -24,7 +24,7 @@ describe("tc-inline-diff", () => {
   test("the host is the root, with the label in the card, fill and done", async () => {
     const el = await fixture<TcInlineDiff>(html`<tc-inline-diff original="a b" suggested="a c" label="Label"></tc-inline-diff>`);
     expect(el.dataset.ui).toBe("df");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.hasAttribute("data-fill")).toBe(false);
     expect(el.querySelector(":scope > .ui-df__card .ui-df__body > .ui-df__label")!.textContent).toBe("Label");
     el.fill = true;
@@ -41,202 +41,200 @@ describe("tc-inline-diff", () => {
     expect(sheet).toMatch(/\[data-ui="df"\]\[data-fill\] > \.ui-df__card \{[^}]*flex: 1 0 auto/);
   });
 
-  describe("clean", () => {
-    const make = (original: string, suggested: string, decisions?: object) =>
-      fixture<TcInlineDiff>(html`<tc-inline-diff look=clean original=${original} suggested=${suggested} .decisions=${decisions ?? {}}></tc-inline-diff>`);
+  const make = (original: string, suggested: string, decisions?: object) =>
+    fixture<TcInlineDiff>(html`<tc-inline-diff original=${original} suggested=${suggested} .decisions=${decisions ?? {}}></tc-inline-diff>`);
 
-    test("controlled decisions: Accept all is reported, not applied, until the page passes it back", async () => {
-      const el = await make("a b c", "a x c");
-      const seen: unknown[] = [];
-      const texts: unknown[] = [];
-      on(el, "tc-decisions-change", (e) => {
-        e.preventDefault();
-        seen.push(e.detail.decisions);
-      });
-      on(el, "tc-text-change", (e) => texts.push(e.detail.text));
-      button(el, "Accept all").click();
-      await settle();
-      expect(seen.at(-1)).toEqual({ 0: "accepted" });
-      expect(texts.at(-1)).toBe("a x c");
-      expect(states(el)).toEqual(["pending"]);
-      el.decisions = { 0: "accepted" };
-      await settle();
-      expect(states(el)).toEqual(["accepted"]);
+  test("controlled decisions: Accept all is reported, not applied, until the page passes it back", async () => {
+    const el = await make("a b c", "a x c");
+    const seen: unknown[] = [];
+    const texts: unknown[] = [];
+    on(el, "tc-decisions-change", (e) => {
+      e.preventDefault();
+      seen.push(e.detail.decisions);
     });
+    on(el, "tc-text-change", (e) => texts.push(e.detail.text));
+    button(el, "Accept all").click();
+    await settle();
+    expect(seen.at(-1)).toEqual({ 0: "accepted" });
+    expect(texts.at(-1)).toBe("a x c");
+    expect(states(el)).toEqual(["pending"]);
+    el.decisions = { 0: "accepted" };
+    await settle();
+    expect(states(el)).toEqual(["accepted"]);
+  });
 
-    test("uncontrolled: starts at the given decisions, and new text starts over (reported)", async () => {
-      const el = await make("a b c", "a x c", { 0: "rejected" });
-      const seen: unknown[] = [];
-      on(el, "tc-decisions-change", (e) => seen.push(e.detail.decisions));
-      expect(states(el)).toEqual(["rejected"]);
-      button(el, "Undo").click();
-      await settle();
-      // Undo has nothing to undo (the starting value isn't a decision made here)
-      expect(states(el)).toEqual(["rejected"]);
-      el.original = "a b d";
-      el.suggested = "a y d";
-      await settle();
-      expect(states(el)).toEqual(["pending"]);
-      expect(seen.at(-1)).toEqual({});
-    });
+  test("uncontrolled: starts at the given decisions, and new text starts over (reported)", async () => {
+    const el = await make("a b c", "a x c", { 0: "rejected" });
+    const seen: unknown[] = [];
+    on(el, "tc-decisions-change", (e) => seen.push(e.detail.decisions));
+    expect(states(el)).toEqual(["rejected"]);
+    button(el, "Undo").click();
+    await settle();
+    // Undo has nothing to undo (the starting value isn't a decision made here)
+    expect(states(el)).toEqual(["rejected"]);
+    el.original = "a b d";
+    el.suggested = "a y d";
+    await settle();
+    expect(states(el)).toEqual(["pending"]);
+    expect(seen.at(-1)).toEqual({});
+  });
 
-    test("the element is its own imperative handle", async () => {
-      const el = await make("one two three", "one 2 three");
-      const done: unknown[] = [];
-      on(el, "tc-done", (e) => done.push(e.detail.text));
-      el.accept(0);
-      await settle();
-      expect(states(el)).toEqual(["accepted"]);
-      expect(done).toEqual(["one 2 three"]);
-      el.undo();
-      await settle();
-      expect(states(el)).toEqual(["pending"]);
-      el.rejectAll();
-      await settle();
-      expect(states(el)).toEqual(["rejected"]);
-      el.reset();
-      await settle();
-      expect(states(el)).toEqual(["pending"]);
-      el.highlight(0);
-      await settle();
-      expect(popOpen(el)).toBe(true);
-    });
+  test("the element is its own imperative handle", async () => {
+    const el = await make("one two three", "one 2 three");
+    const done: unknown[] = [];
+    on(el, "tc-done", (e) => done.push(e.detail.text));
+    el.accept(0);
+    await settle();
+    expect(states(el)).toEqual(["accepted"]);
+    expect(done).toEqual(["one 2 three"]);
+    el.undo();
+    await settle();
+    expect(states(el)).toEqual(["pending"]);
+    el.rejectAll();
+    await settle();
+    expect(states(el)).toEqual(["rejected"]);
+    el.reset();
+    await settle();
+    expect(states(el)).toEqual(["pending"]);
+    el.highlight(0);
+    await settle();
+    expect(popOpen(el)).toBe(true);
+  });
 
-    test("a long suggestion streaming in is diffed coarsely, then once in full", async () => {
-      vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
-      const words = Array.from({ length: 600 }, (_, i) => `w${i}`);
-      const original = words.join(" ");
-      const edited = (upTo: number) => words.slice(0, upTo).map((w, i) => (i % 10 === 5 ? `x${i}` : w)).join(" ");
-      const count = () => el.querySelectorAll(".ui-df__chg").length;
-      const el = await make(original, edited(500));
-      vi.advanceTimersByTime(50);
-      el.suggested = edited(550);
-      await el.updateComplete;
-      vi.advanceTimersByTime(50);
-      el.suggested = edited(600);
-      await el.updateComplete;
-      vi.advanceTimersByTime(10);
-      await el.updateComplete;
-      expect(count()).toBe(1);
-      vi.advanceTimersByTime(400);
-      await el.updateComplete;
-      const full = diffWords(original, edited(600)).filter((s) => s.type === "change").length;
-      expect(full).toBe(60);
-      expect(count()).toBe(full);
-    });
+  test("a long suggestion streaming in is diffed coarsely, then once in full", async () => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    const words = Array.from({ length: 600 }, (_, i) => `w${i}`);
+    const original = words.join(" ");
+    const edited = (upTo: number) => words.slice(0, upTo).map((w, i) => (i % 10 === 5 ? `x${i}` : w)).join(" ");
+    const count = () => el.querySelectorAll(".ui-df__chg").length;
+    const el = await make(original, edited(500));
+    vi.advanceTimersByTime(50);
+    el.suggested = edited(550);
+    await el.updateComplete;
+    vi.advanceTimersByTime(50);
+    el.suggested = edited(600);
+    await el.updateComplete;
+    vi.advanceTimersByTime(10);
+    await el.updateComplete;
+    expect(count()).toBe(1);
+    vi.advanceTimersByTime(400);
+    await el.updateComplete;
+    const full = diffWords(original, edited(600)).filter((s) => s.type === "change").length;
+    expect(full).toBe(60);
+    expect(count()).toBe(full);
+  });
 
-    test("text that changes once is diffed in full right away", async () => {
-      const words = Array.from({ length: 600 }, (_, i) => `w${i}`);
-      const edited = (upTo: number) => words.slice(0, upTo).map((w, i) => (i % 10 === 5 ? `x${i}` : w)).join(" ");
-      const el = await make(words.join(" "), edited(300));
-      el.suggested = edited(600);
-      await settle();
-      expect(el.querySelectorAll(".ui-df__chg")).toHaveLength(60);
-    });
+  test("text that changes once is diffed in full right away", async () => {
+    const words = Array.from({ length: 600 }, (_, i) => `w${i}`);
+    const edited = (upTo: number) => words.slice(0, upTo).map((w, i) => (i % 10 === 5 ? `x${i}` : w)).join(" ");
+    const el = await make(words.join(" "), edited(300));
+    el.suggested = edited(600);
+    await settle();
+    expect(el.querySelectorAll(".ui-df__chg")).toHaveLength(60);
+  });
 
-    /* WCAG + design pass: Esc keeps focus, Space accepts, names match content, undo mid-review */
-    const setup = () => make("one two three four", "one 2 three 4");
-    const pendingChanges = (el: Element) => [...el.querySelectorAll<HTMLElement>('.ui-df__chg[data-state="pending"]')];
+  /* WCAG + design pass: Esc keeps focus, Space accepts, names match content, undo mid-review */
+  const setup = () => make("one two three four", "one 2 three 4");
+  const pendingChanges = (el: Element) => [...el.querySelectorAll<HTMLElement>('.ui-df__chg[data-state="pending"]')];
 
-    test("Esc on a change hides the popover and keeps focus on the change (2.4.3, 1.4.13)", async () => {
-      const el = await setup();
-      const first = pendingChanges(el)[0];
-      first.focus();
-      await settle();
-      expect(popOpen(el)).toBe(true);
-      key(first, "Escape");
-      await settle();
-      expect(document.activeElement).toBe(first);
-      expect(popOpen(el)).toBe(false);
-    });
+  test("Esc on a change hides the popover and keeps focus on the change (2.4.3, 1.4.13)", async () => {
+    const el = await setup();
+    const first = pendingChanges(el)[0];
+    first.focus();
+    await settle();
+    expect(popOpen(el)).toBe(true);
+    key(first, "Escape");
+    await settle();
+    expect(document.activeElement).toBe(first);
+    expect(popOpen(el)).toBe(false);
+  });
 
-    test("Esc closes a hover-opened popover from anywhere without moving focus", async () => {
-      const el = await setup();
-      pendingChanges(el)[1].dispatchEvent(new MouseEvent("mouseenter"));
-      await settle();
-      expect(popOpen(el)).toBe(true);
-      key(document.body, "Escape");
-      await settle();
-      expect(popOpen(el)).toBe(false);
-      expect(document.activeElement).toBe(document.body);
-    });
+  test("Esc closes a hover-opened popover from anywhere without moving focus", async () => {
+    const el = await setup();
+    pendingChanges(el)[1].dispatchEvent(new MouseEvent("mouseenter"));
+    await settle();
+    expect(popOpen(el)).toBe(true);
+    key(document.body, "Escape");
+    await settle();
+    expect(popOpen(el)).toBe(false);
+    expect(document.activeElement).toBe(document.body);
+  });
 
-    test("Space accepts like Enter, and focus moves to the next change", async () => {
-      const el = await setup();
-      const [first, second] = pendingChanges(el);
-      first.focus();
-      key(first, " ");
-      await settle();
-      expect(first.dataset.state).toBe("accepted");
-      expect(document.activeElement).toBe(second);
-    });
+  test("Space accepts like Enter, and focus moves to the next change", async () => {
+    const el = await setup();
+    const [first, second] = pendingChanges(el);
+    first.focus();
+    key(first, " ");
+    await settle();
+    expect(first.dataset.state).toBe("accepted");
+    expect(document.activeElement).toBe(second);
+  });
 
-    test("deciding the last change moves focus to Undo, which restores it", async () => {
-      const el = await make("a b c", "a x c");
-      const only = pendingChanges(el)[0];
-      only.focus();
-      key(only, "n");
-      await settle();
-      const undo = button(el, "Undo");
-      expect(document.activeElement).toBe(undo);
-      expect(el.textContent).toMatch(/All changes reviewed/);
-      undo.click();
-      await settle();
-      expect(states(el)).toEqual(["pending"]);
-      expect(document.activeElement).toBe(el.querySelector(".ui-df__chg"));
-    });
+  test("deciding the last change moves focus to Undo, which restores it", async () => {
+    const el = await make("a b c", "a x c");
+    const only = pendingChanges(el)[0];
+    only.focus();
+    key(only, "n");
+    await settle();
+    const undo = button(el, "Undo");
+    expect(document.activeElement).toBe(undo);
+    expect(el.textContent).toMatch(/All changes reviewed/);
+    undo.click();
+    await settle();
+    expect(states(el)).toEqual(["pending"]);
+    expect(document.activeElement).toBe(el.querySelector(".ui-df__chg"));
+  });
 
-    test("changes are named by their words and described separately (2.5.3); popover buttons by their labels", async () => {
-      const el = await setup();
-      const first = pendingChanges(el)[0];
-      expect(first.hasAttribute("aria-label")).toBe(false);
-      expect(document.getElementById(first.getAttribute("aria-describedby")!)?.textContent).toMatch(/Suggestion 1 of 2: replace “two” with “2”/);
-      expect(el.querySelectorAll(".ui-df__pbtn[aria-label]")).toHaveLength(0);
-    });
+  test("changes are named by their words and described separately (2.5.3); popover buttons by their labels", async () => {
+    const el = await setup();
+    const first = pendingChanges(el)[0];
+    expect(first.hasAttribute("aria-label")).toBe(false);
+    expect(document.getElementById(first.getAttribute("aria-describedby")!)?.textContent).toMatch(/Suggestion 1 of 2: replace “two” with “2”/);
+    expect(el.querySelectorAll(".ui-df__pbtn[aria-label]")).toHaveLength(0);
+  });
 
-    test("Undo works mid-review and returns focus to the change", async () => {
-      const el = await setup();
-      const undoStep = () => button(el, "Undo last decision");
-      expect(undoStep().hidden).toBe(true);
-      const first = pendingChanges(el)[0];
-      first.focus();
-      key(first, "n");
-      await settle();
-      expect(undoStep().hidden).toBe(false);
-      undoStep().focus();
-      undoStep().click();
-      await settle();
-      const back = el.querySelectorAll<HTMLElement>(".ui-df__chg")[0];
-      expect(back.dataset.state).toBe("pending");
-      expect(document.activeElement).toBe(back);
-    });
+  test("Undo works mid-review and returns focus to the change", async () => {
+    const el = await setup();
+    const undoStep = () => button(el, "Undo last decision");
+    expect(undoStep().hidden).toBe(true);
+    const first = pendingChanges(el)[0];
+    first.focus();
+    key(first, "n");
+    await settle();
+    expect(undoStep().hidden).toBe(false);
+    undoStep().focus();
+    undoStep().click();
+    await settle();
+    const back = el.querySelectorAll<HTMLElement>(".ui-df__chg")[0];
+    expect(back.dataset.state).toBe("pending");
+    expect(document.activeElement).toBe(back);
+  });
 
-    test("the arrows highlight the next and previous pending change without taking focus", async () => {
-      const el = await setup();
-      button(el, "Next suggestion").click();
-      await settle();
-      expect(popOpen(el)).toBe(true);
-      expect(el.querySelectorAll(".ui-df__chg")[0].hasAttribute("data-active")).toBe(true);
-      button(el, "Next suggestion").click();
-      await settle();
-      expect(el.querySelectorAll(".ui-df__chg")[1].hasAttribute("data-active")).toBe(true);
-      button(el, "Previous suggestion").click();
-      await settle();
-      expect(el.querySelectorAll(".ui-df__chg")[0].hasAttribute("data-active")).toBe(true);
-      // A click outside lets the highlight go
-      document.body.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
-      await settle();
-      expect(popOpen(el)).toBe(false);
-    });
+  test("the arrows highlight the next and previous pending change without taking focus", async () => {
+    const el = await setup();
+    button(el, "Next suggestion").click();
+    await settle();
+    expect(popOpen(el)).toBe(true);
+    expect(el.querySelectorAll(".ui-df__chg")[0].hasAttribute("data-active")).toBe(true);
+    button(el, "Next suggestion").click();
+    await settle();
+    expect(el.querySelectorAll(".ui-df__chg")[1].hasAttribute("data-active")).toBe(true);
+    button(el, "Previous suggestion").click();
+    await settle();
+    expect(el.querySelectorAll(".ui-df__chg")[0].hasAttribute("data-active")).toBe(true);
+    // A click outside lets the highlight go
+    document.body.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
+    await settle();
+    expect(popOpen(el)).toBe(false);
+  });
 
-    test("the popover sits above its change, inside the card", async () => {
-      const el = await setup();
-      el.highlight(1);
-      await settle();
-      const pop = el.querySelector<HTMLElement>(".ui-df__pop")!;
-      expect(pop.style.left).toMatch(/px$/);
-      expect(pop.style.top).toMatch(/px$/);
-    });
+  test("the popover sits above its change, inside the card", async () => {
+    const el = await setup();
+    el.highlight(1);
+    await settle();
+    const pop = el.querySelector<HTMLElement>(".ui-df__pop")!;
+    expect(pop.style.left).toMatch(/px$/);
+    expect(pop.style.top).toMatch(/px$/);
   });
 
   test("inserted words get an underline, the arrows never disappear at narrow widths, focus uses tokens", () => {
@@ -267,7 +265,7 @@ describe("tc-inline-diff", () => {
   test("axe: no violations", async () => {
     const wrap = await fixture(html`<div>
       <tc-inline-diff label="Suggested by AI" original="one two three four" suggested="one 2 three 4"></tc-inline-diff>
-      <tc-inline-diff look="clean" label="Clean" original="one two three four" suggested="one 2 three 4"></tc-inline-diff>
+      <tc-inline-diff label="Clean" original="one two three four" suggested="one 2 three 4"></tc-inline-diff>
     </div>`);
     for (const a of document.getAnimations()) {
       try {

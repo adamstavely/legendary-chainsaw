@@ -1,6 +1,5 @@
 import * as React from "react";
 import { type DataColumn as ElementColumn, type DataRow as ElementRow, type DataSort } from "../data-table";
-import type { Look } from "../internal/look";
 import { h, isNode, useControlled, useStaged } from "./internal";
 import { RawDataTable } from "./raw/data-table";
 
@@ -83,7 +82,7 @@ export function DataTable({ title, icon, renderCell, columns, rows, defaultRows 
 /* ---------- Column icons as React components (14px) ---------- */
 
 const columnIcon = (d: string) =>
-  function ColumnIcon(_props: { /** @deprecated Ignored: Trenchcoat has one design */ look?: Look }) {
+  function ColumnIcon() {
     const size = 14;
     return h("svg", { viewBox: "0 0 16 16", width: size, height: size, fill: "none", stroke: "currentColor", strokeWidth: 1.1, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true" }, h("path", { d }));
   };

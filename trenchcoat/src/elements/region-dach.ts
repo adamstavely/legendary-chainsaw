@@ -43,7 +43,7 @@ let serial = 0;
  */
 export class TcRegionDach extends TcElement {
   static override ui = "rd";
-  static override looks = false;
+  static override scoped = false;
 
   /** Shown region */
   @property() accessor region: Region = "dach";

@@ -46,9 +46,6 @@ export class AgentTree {
   @Input() set selectable(v: TcAgentTree["selectable"] | "" | "true" | "false") {
     this.#el.selectable = typeof v === "string" ? v !== "false" : v;
   }
-  @Input() set look(v: TcAgentTree["look"]) {
-    this.#el.look = v;
-  }
   /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
   @Input() set hideIcon(v: TcAgentTree["hideIcon"] | "" | "true" | "false") {
     this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;

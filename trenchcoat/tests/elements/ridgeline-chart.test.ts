@@ -25,9 +25,9 @@ const RAW: Record<string, number[]> = {
 };
 const DATA = Object.entries(RAW).flatMap(([group, vs]) => vs.map((value) => ({ group, value })));
 
-const make = (o: { look?: "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
+const make = (o: { bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
   fixture<TcRidgelineChart>(
-    html`<div style="width: 600px"><tc-ridgeline-chart look=${o.look ?? "clean"} ?bare=${o.bare} ?still=${o.still} heading="Hold time" .data=${o.data ?? DATA}></tc-ridgeline-chart></div>`,
+    html`<div style="width: 600px"><tc-ridgeline-chart ?bare=${o.bare} ?still=${o.still} heading="Hold time" .data=${o.data ?? DATA}></tc-ridgeline-chart></div>`,
   ).then((w) => w.querySelector("tc-ridgeline-chart")!);
 const ridges = (el: Element) => [...el.querySelectorAll<SVGPathElement>(".ui-rdl__ridge")];
 const names = (el: Element) => [...el.querySelectorAll(".tc-sr-only tbody th")].map((t) => t.textContent);

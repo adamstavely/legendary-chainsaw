@@ -21,9 +21,9 @@ const byId = (id: string | null) => (id ? id.split(" ").map((i) => document.getE
 
 describe("tc-switch", () => {
   test(`a switch named by its label, described by its second line`, async () => {
-      const el = await fixture<TcSwitch>(html`<tc-switch look=clean label="Email digest" description="Once a day, at 8:00"></tc-switch>`);
+      const el = await fixture<TcSwitch>(html`<tc-switch label="Email digest" description="Once a day, at 8:00"></tc-switch>`);
       expect(el.dataset.ui).toBe("switch");
-      expect(el.dataset.look).toBe("clean");
+      expect(el.dataset.tc).toBe("");
       expect(input(el).getAttribute("role")).toBe("switch");
       expect(byId(input(el).getAttribute("aria-labelledby"))).toEqual(["Email digest"]);
       expect(byId(input(el).getAttribute("aria-describedby"))).toEqual(["Once a day, at 8:00"]);
@@ -79,9 +79,9 @@ describe("tc-switch", () => {
   for (const theme of ["light", "dark"] as const)
       test(`axe: start and end, on and off – clean, ${theme}`, async () => {
         const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; display: grid; gap: 8px; background: ${theme === "dark" ? "#0e0e10" : "#fff"}">
-          <tc-switch look=clean label="Streaming" .value=${true}></tc-switch>
-          <tc-switch look=clean label="Email digest" description="Once a day" placement="end"></tc-switch>
-          <tc-switch look=clean label="Locked" disabled></tc-switch>
+          <tc-switch label="Streaming" .value=${true}></tc-switch>
+          <tc-switch label="Email digest" description="Once a day" placement="end"></tc-switch>
+          <tc-switch label="Locked" disabled></tc-switch>
         </div>`);
         await finish(wrap);
         const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

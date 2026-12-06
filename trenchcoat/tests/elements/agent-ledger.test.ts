@@ -30,9 +30,9 @@ const click = async (el: Element, name: RegExp | string) => {
 
 describe(`tc-agent-ledger`, () => {
   test("the host is the root; the list is named by the heading; rows are newest first", async () => {
-    const el = await fixture<TcAgentLedger>(html`<tc-agent-ledger look=clean agent="Launch agent" .entries=${entries} .now=${5000}></tc-agent-ledger>`);
+    const el = await fixture<TcAgentLedger>(html`<tc-agent-ledger agent="Launch agent" .entries=${entries} .now=${5000}></tc-agent-ledger>`);
     expect(el.dataset.ui).toBe("alg");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     const ol = el.querySelector("ol")!;
     expect(document.getElementById(ol.getAttribute("aria-labelledby")!)!.textContent).toBe("Ledger");
     expect([...el.querySelectorAll(".ui-alg__action")].map((a) => a.textContent)).toEqual(["Added coupon", "Announced price", "Set price", "Created product"]);
@@ -42,7 +42,7 @@ describe(`tc-agent-ledger`, () => {
 
   test("redoing a change also redoes the undone changes it builds on, not their other dependents", async () => {
     const onRedo = vi.fn();
-    const el = await fixture<TcAgentLedger>(html`<tc-agent-ledger look=clean .entries=${entries} .now=${5000} .undone=${["a", "b", "c", "x"]} .onRedo=${onRedo}></tc-agent-ledger>`);
+    const el = await fixture<TcAgentLedger>(html`<tc-agent-ledger .entries=${entries} .now=${5000} .undone=${["a", "b", "c", "x"]} .onRedo=${onRedo}></tc-agent-ledger>`);
     await click(el, "Redo: Set price");
     expect(onRedo).toHaveBeenCalledTimes(1);
     expect([...onRedo.mock.calls[0][0]].sort()).toEqual(["a", "b", "c"]);
@@ -54,7 +54,7 @@ describe(`tc-agent-ledger`, () => {
   test("an undo reports the new undone list; tc-undo carries the ids", async () => {
     const changes: string[][] = [];
     const undos: string[][] = [];
-    const el = await fixture<TcAgentLedger>(html`<tc-agent-ledger look=clean .entries=${entries} .now=${5000}
+    const el = await fixture<TcAgentLedger>(html`<tc-agent-ledger .entries=${entries} .now=${5000}
       @tc-undone-change=${(e: CustomEvent<{ undone: string[] }>) => changes.push(e.detail.undone)}
       @tc-undo=${(e: CustomEvent<{ ids: string[] }>) => undos.push(e.detail.ids)}></tc-agent-ledger>`);
     await click(el, /^Undo: Announced price/);
@@ -66,7 +66,7 @@ describe(`tc-agent-ledger`, () => {
 
   test("controlled: a prevented change only reports; the value passed back applies", async () => {
     const changes: string[][] = [];
-    const el = await fixture<TcAgentLedger>(html`<tc-agent-ledger look=clean .entries=${entries} .now=${5000} .undone=${[]}
+    const el = await fixture<TcAgentLedger>(html`<tc-agent-ledger .entries=${entries} .now=${5000} .undone=${[]}
       @tc-undone-change=${(e: CustomEvent<{ undone: string[] }>) => {
         e.preventDefault();
         changes.push(e.detail.undone);
@@ -82,7 +82,7 @@ describe(`tc-agent-ledger`, () => {
   test("an undo that fails goes back and says so", async () => {
     let fail: (e: Error) => void = () => {};
     const onUndo = vi.fn(() => new Promise<void>((_, reject) => (fail = reject)));
-    const el = await fixture<TcAgentLedger>(html`<tc-agent-ledger look=clean .entries=${entries} .now=${5000} .onUndo=${onUndo}></tc-agent-ledger>`);
+    const el = await fixture<TcAgentLedger>(html`<tc-agent-ledger .entries=${entries} .now=${5000} .onUndo=${onUndo}></tc-agent-ledger>`);
     await click(el, /^Undo: Announced price/);
     expect(undoneRows(el)).toHaveLength(1);
     expect(el.querySelector("li[data-pending]")).toBeTruthy();
@@ -94,7 +94,7 @@ describe(`tc-agent-ledger`, () => {
   });
 
   test("a status line is there from mount and says what an undo or redo took with it (4.1.3)", async () => {
-    const el = await fixture<TcAgentLedger>(html`<tc-agent-ledger look=clean .entries=${entries} .now=${5000}></tc-agent-ledger>`);
+    const el = await fixture<TcAgentLedger>(html`<tc-agent-ledger .entries=${entries} .now=${5000}></tc-agent-ledger>`);
     const status = el.querySelector('[role="status"]')!;
     expect(status.textContent).toBe("");
     await click(el, /^Undo: Set price/);
@@ -109,7 +109,7 @@ describe(`tc-agent-ledger`, () => {
       { id: "a", action: "Set price", system: "Stripe", at: 1000 },
       { id: "m", action: "Sent email", system: "Mail", at: 2000, dependsOn: ["a"], reversible: false },
     ];
-    const el = await fixture<TcAgentLedger>(html`<tc-agent-ledger look=clean .entries=${chain} .now=${5000}></tc-agent-ledger>`);
+    const el = await fixture<TcAgentLedger>(html`<tc-agent-ledger .entries=${chain} .now=${5000}></tc-agent-ledger>`);
     expect(button(el, /^Undo: Sent email/)).toBeNull();
     await click(el, /^Undo: Set price/);
     expect(el.querySelector('[role="status"]')!.textContent).toBe("Undone: Set price. 1 can't be undone");
@@ -118,7 +118,7 @@ describe(`tc-agent-ledger`, () => {
   test("Undo becomes Redo on the same, still focused button; a pending one stays focusable (2.4.3)", async () => {
     let done: () => void = () => {};
     const onUndo = vi.fn(() => new Promise<void>((r) => (done = r)));
-    const el = await fixture<TcAgentLedger>(html`<tc-agent-ledger look=clean .entries=${entries} .now=${5000} .onUndo=${onUndo}></tc-agent-ledger>`);
+    const el = await fixture<TcAgentLedger>(html`<tc-agent-ledger .entries=${entries} .now=${5000} .onUndo=${onUndo}></tc-agent-ledger>`);
     const b = button(el, /^Undo: Announced price/)!;
     b.focus();
     b.click();
@@ -138,7 +138,7 @@ describe(`tc-agent-ledger`, () => {
 
   test("pointing at Undo lights up what builds on it", async () => {
     const chain: LedgerEntry[] = [...entries, { id: "m", action: "Sent email", system: "Mail", at: 4500, dependsOn: ["b"], reversible: false }];
-    const el = await fixture<TcAgentLedger>(html`<tc-agent-ledger look=clean .entries=${chain} .now=${5000}></tc-agent-ledger>`);
+    const el = await fixture<TcAgentLedger>(html`<tc-agent-ledger .entries=${chain} .now=${5000}></tc-agent-ledger>`);
     button(el, /^Undo: Set price/)!.dispatchEvent(new MouseEvent("mouseenter"));
     await settle();
     expect(el.querySelector("li[data-preview] .ui-alg__action")!.textContent).toBe("Set price");
@@ -156,7 +156,7 @@ describe(`tc-agent-ledger`, () => {
   });
 
   test("before → after reads 'to' as text, with no aria-label on the arrow span; clipped text has a title", async () => {
-    const el = await fixture<TcAgentLedger>(html`<tc-agent-ledger look=clean agent="Launch agent" .now=${5000}
+    const el = await fixture<TcAgentLedger>(html`<tc-agent-ledger agent="Launch agent" .now=${5000}
       .entries=${[{ id: "p", action: "Changed price", target: "Pro plan", system: "Stripe", at: 1000, change: ["$29", "$34"] }]}></tc-agent-ledger>`);
     expect(el.querySelector("span[aria-label]")).toBeNull();
     expect(el.querySelector(".ui-alg__change")!.textContent!.replace(/<!--.*?-->/g, "").replace(/\s+/g, " ").trim()).toBe("$29→ to $34");
@@ -165,7 +165,7 @@ describe(`tc-agent-ledger`, () => {
   });
 
   test("a removed entry hands focus on to another row's action, not <body>", async () => {
-    const el = await fixture<TcAgentLedger>(html`<tc-agent-ledger look=clean .entries=${entries} .now=${5000}></tc-agent-ledger>`);
+    const el = await fixture<TcAgentLedger>(html`<tc-agent-ledger .entries=${entries} .now=${5000}></tc-agent-ledger>`);
     button(el, /^Undo: Added coupon/)!.focus();
     el.entries = entries.filter((e) => e.id !== "x");
     await settle();
@@ -176,7 +176,7 @@ describe(`tc-agent-ledger`, () => {
   test("a logo element is cloned into the row; without one the system's initial shows", async () => {
     const logo = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     logo.setAttribute("data-mine", "");
-    const el = await fixture<TcAgentLedger>(html`<tc-agent-ledger look=clean .now=${5000}
+    const el = await fixture<TcAgentLedger>(html`<tc-agent-ledger .now=${5000}
       .entries=${[{ id: "a", action: "A", system: "Stripe", at: 1, icon: logo }, { id: "b", action: "B", system: "Mail", at: 2 }]}></tc-agent-ledger>`);
     const icons = [...el.querySelectorAll(".ui-alg__icon")];
     expect(icons[1].querySelector("svg[data-mine]")).toBeTruthy();
@@ -197,10 +197,10 @@ test("without a clock it reads the time itself, and stops when removed", async (
   clear.mockRestore();
 });
 
-test("axe: no violations in either look", async () => {
+test("axe: no violations", async () => {
   const wrap = await fixture(html`<div>
     <tc-agent-ledger agent="Launch agent" .entries=${entries} .now=${5000} .undone=${["c"]}></tc-agent-ledger>
-    <tc-agent-ledger look="clean" heading="Clean" .entries=${entries} .now=${5000}></tc-agent-ledger>
+    <tc-agent-ledger heading="Clean" .entries=${entries} .now=${5000}></tc-agent-ledger>
   </div>`);
   // The "1 undone" count fades in – check it as it ends up
   for (const a of document.getAnimations()) a.finish();

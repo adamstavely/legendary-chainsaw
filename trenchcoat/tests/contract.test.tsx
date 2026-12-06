@@ -4,10 +4,10 @@
  *   · className is merged onto the root, not replacing the component's own class
  *   · other DOM props (data-*, aria-*, id) are passed through to the root
  *   · a ref receives the root element (or the documented handle)
- *   · the root carries data-look="clean", the marker the tokens scope to
+ *   · the root carries data-tc, the marker the tokens scope to
  *   · controlled state follows its value prop after mount, and changes are reported, not applied
- * Single-look libraries (blocks, illustrations, motion) declare specs in tests/contract/<lib>/<slug>.contract.tsx
- * and get the same checks without the data-look one.
+ * The other libraries (blocks, illustrations, motion) declare specs in tests/contract/<lib>/<slug>.contract.tsx
+ * and get the same checks without the data-tc one.
  */
 import { createRef, type ComponentType } from "react";
 import { act, render } from "@testing-library/react";
@@ -16,8 +16,6 @@ import { describe, expect, test } from "vitest";
 export type ContractSpec = {
   /** Export name of the component in the published file */
   component: string;
-  /** A single-look component: the one look it has (no look prop, no other-look check) */
-  only?: "clean";
   /** Minimal props that render the component */
   props: Record<string, unknown>;
   /** Selector for the root element, when it isn't the first element the component renders */
@@ -54,13 +52,13 @@ describe("contract", () => {
   });
 
   for (const { slug, spec } of cases) {
-    describe(slug, () => checks(spec, `../src/components/${slug}.tsx`, spec.only ? undefined : "clean"));
+    describe(slug, () => checks(spec, `../src/components/${slug}.tsx`, true));
   }
   for (const { slug, spec } of libCases) describe(slug, () => checks(spec, `../${slug}.tsx`));
 });
 
-/** The checks for one published file – `look` is the data-look its root carries, absent for the libraries */
-function checks(spec: ContractSpec, file: string, look?: "clean") {
+/** The checks for one published file – `marked` when its root carries data-tc (not the libraries) */
+function checks(spec: ContractSpec, file: string, marked = false) {
   const load = async () => {
     const mod = await modules[file]!();
     return mod[spec.component] as ComponentType<Record<string, unknown>>;
@@ -68,7 +66,7 @@ function checks(spec: ContractSpec, file: string, look?: "clean") {
   const rootOf = (container: HTMLElement) =>
     (spec.root ? container.ownerDocument.querySelector(spec.root) : container.querySelector(":scope > :not(style)")) as HTMLElement;
 
-  test("className, DOM props and data-look reach the root", async () => {
+  test("className, DOM props and data-tc reach the root", async () => {
     const C = await load();
     const { container } = render(<C {...spec.props} className="consumer-class" data-consumer="yes" aria-describedby="consumer" />);
     const root = rootOf(container);
@@ -77,7 +75,7 @@ function checks(spec: ContractSpec, file: string, look?: "clean") {
     expect([...root.classList].some((c) => c.startsWith("ui-")) || root.hasAttribute("data-ui"), "component keeps its own class (a Lit root carries data-ui)").toBe(true);
     expect(root.getAttribute("data-consumer")).toBe("yes");
     expect(root.getAttribute("aria-describedby")).toBe("consumer");
-    if (look) expect(root.getAttribute("data-look"), "data-look marker").toBe(look);
+    if (marked) expect(root.getAttribute("data-tc"), "data-tc marker").toBe("");
   });
 
   if (spec.ref !== "none") {

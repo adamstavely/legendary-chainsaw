@@ -23,7 +23,6 @@ afterEach(() => {
 
 const TEXT = "Yes – you can work from abroad for up to 30 days a year, as long as you tell your manager in advance.\n\nLonger stays need approval from HR, because they can change where you pay tax.";
 const at = (phrase: string, text = TEXT) => ({ start: text.indexOf(phrase), end: text.indexOf(phrase) + phrase.length });
-const looks = ["clean"] as const;
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 // Firefox queues selectionchange a few frames after the change
 const frames = (n = 6) => new Promise<void>((r) => { const step = (k: number) => (k ? requestAnimationFrame(() => step(k - 1)) : r()); step(n); });
@@ -31,8 +30,8 @@ const plain = (s: string | null | undefined) => (s ?? "").replace(/\s+/g, " ").t
 const mac = /mac/i.test(navigator.userAgent);
 const WORD = mac ? "Alt" : "Control";
 
-const make = (o: { look?: string; text?: string } = {}) =>
-  fixture<TcResponseSelection>(html`<tc-response-selection style="width: 640px" look=${o.look ?? "clean"} .text=${o.text ?? TEXT}></tc-response-selection>`);
+const make = (o: { text?: string } = {}) =>
+  fixture<TcResponseSelection>(html`<tc-response-selection style="width: 640px" .text=${o.text ?? TEXT}></tc-response-selection>`);
 const root = (el: Element) => el.querySelector<HTMLElement>(".ui-rsel__text")!;
 const pop = (el: Element) => el.querySelector<HTMLElement>(".ui-rsel__pop");
 const menu = (el: Element) => el.querySelector<HTMLElement>(".ui-rsel__menu");
@@ -67,18 +66,16 @@ const askEdit = async (el: TcResponseSelection, phrase: string, preset = "shorte
 };
 
 describe("tc-response-selection", () => {
-  for (const look of looks) {
-    test(`${look}: the host is the text, with no card around it`, async () => {
-      const el = await make({ look });
-      expect(el.dataset.ui).toBe("rsel");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector(".tc-head")).toBeNull();
-      expect(textOf(root(el))).toBe(TEXT);
-      expect(root(el).getAttribute("role")).toBe("document");
-      expect(root(el).getAttribute("aria-label")).toBe("Answer");
-      expect(root(el).tabIndex).toBe(0);
-    });
-  }
+  test(`the host is the text, with no card around it`, async () => {
+    const el = await make();
+    expect(el.dataset.ui).toBe("rsel");
+    expect(el.dataset.tc).toBe("");
+    expect(el.querySelector(".tc-head")).toBeNull();
+    expect(textOf(root(el))).toBe(TEXT);
+    expect(root(el).getAttribute("role")).toBe("document");
+    expect(root(el).getAttribute("aria-label")).toBe("Answer");
+    expect(root(el).tabIndex).toBe(0);
+  });
 
   test("a pointer selection opens the toolbar: Reply, Ask why, Edit", async () => {
     const el = await make();
@@ -468,11 +465,11 @@ describe("tc-response-selection", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe: no violations in either look, with the toolbar, the menu, chips, a pending request and a diff open (${theme})`, async () => {
+    test(`axe: no violations, with the toolbar, the menu, chips, a pending request and a diff open (${theme})`, async () => {
       // The component has no surface of its own: each sits on the page's raised surface, inside the viewport
       const wrap = await fixture(html`<div data-tc-theme=${theme} style=${`display: grid; gap: 8px; ${theme === "dark" ? "color-scheme: dark" : ""}`}>
         <tc-response-selection style="width: 380px; background: var(--tc-surface-raised)" .text=${TEXT}></tc-response-selection>
-        <tc-response-selection style="width: 380px; background: var(--tc-surface-raised)" look="clean" .text=${TEXT}></tc-response-selection>
+        <tc-response-selection style="width: 380px; background: var(--tc-surface-raised)" .text=${TEXT}></tc-response-selection>
         <tc-response-selection style="width: 320px; background: var(--tc-surface-raised)" .text=${TEXT}></tc-response-selection>
       </div>`);
       const [std, clean, narrow] = [...wrap.querySelectorAll<TcResponseSelection>("tc-response-selection")];

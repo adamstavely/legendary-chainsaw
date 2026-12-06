@@ -35,16 +35,16 @@ const FAQS: TrustFaq[] = [
 const doc = (el: Element, id: string) => el.querySelector<HTMLElement>(`.ui-tcn__doc[data-id="${id}"]`)!;
 const faqBtn = (el: Element, id: string) => el.querySelector<HTMLButtonElement>(`[data-faq="${id}"]`)!;
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
-const make = (look: "clean" = "clean") =>
+const make = () =>
   fixture<TcTrustCenter>(
-    html`<tc-trust-center look=${look} description="Quanta Workspace." .certifications=${CERTS} .documents=${DOCS} .dpa=${{ status: "not-signed", version: "v3.1" }} .faqs=${FAQS} last-updated=${Date.UTC(2026, 10, 3, 12)}></tc-trust-center>`,
+    html`<tc-trust-center description="Quanta Workspace." .certifications=${CERTS} .documents=${DOCS} .dpa=${{ status: "not-signed", version: "v3.1" }} .faqs=${FAQS} last-updated=${Date.UTC(2026, 10, 3, 12)}></tc-trust-center>`,
   );
 
 describe("tc-trust-center", () => {
   test(`four named sections; certifications with status in words; one tab stop for documents and one for questions`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("tcn");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     const sections = [...el.querySelectorAll("section")].map((s) => document.getElementById(s.getAttribute("aria-labelledby")!)!.textContent);
     expect(sections).toEqual(["Certifications and frameworks", "Security documents", "Data Processing Agreement", "Common questions"]);
     expect([...el.querySelectorAll(".ui-tcn__cert")].map((c) => [c.querySelector(".ui-tcn__cert-name")!.textContent, c.querySelector(".ui-tcn__pill")!.textContent!.trim()])).toEqual([
@@ -237,10 +237,10 @@ describe("tc-trust-center", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-trust-center .certifications=${CERTS} .documents=${DOCS} .dpa=${{ status: "not-signed" }} .faqs=${FAQS} .open=${["train"]} last-updated=${Date.UTC(2026, 10, 3)}></tc-trust-center>
-        <tc-trust-center look="clean" .certifications=${CERTS} .documents=${DOCS} .dpa=${{ status: "signed", signedAt: Date.UTC(2026, 10, 1), href: "#dpa" }} .faqs=${FAQS}></tc-trust-center>
+        <tc-trust-center .certifications=${CERTS} .documents=${DOCS} .dpa=${{ status: "signed", signedAt: Date.UTC(2026, 10, 1), href: "#dpa" }} .faqs=${FAQS}></tc-trust-center>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

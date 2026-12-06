@@ -23,9 +23,9 @@ const FUNDING = [
   { label: "Industry", value: 15 },
   { label: "Other", value: 10 },
 ];
-const make = (o: { look?: "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
+const make = (o: { bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
   fixture<TcPieChart>(
-    html`<div style="width: 520px"><tc-pie-chart look=${o.look ?? "clean"} ?bare=${o.bare} ?still=${o.still} heading="Funding by source" .data=${o.data ?? FUNDING}></tc-pie-chart></div>`,
+    html`<div style="width: 520px"><tc-pie-chart ?bare=${o.bare} ?still=${o.still} heading="Funding by source" .data=${o.data ?? FUNDING}></tc-pie-chart></div>`,
   ).then((w) => w.querySelector("tc-pie-chart")!);
 const slices = (el: Element) => [...el.querySelectorAll<SVGPathElement>(".tc-pie__slice")];
 const labels = (el: Element) => [...el.querySelectorAll(".tc-chart__value")].map((t) => t.textContent);
@@ -83,9 +83,9 @@ const FINDINGS = [
   { label: "Medium", value: 17 },
   { label: "Low", value: 21 },
 ];
-const makeDonut = (o: { look?: "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[]; width?: number } = {}) =>
+const makeDonut = (o: { bare?: boolean; still?: boolean; data?: Record<string, unknown>[]; width?: number } = {}) =>
   fixture<TcPieChart>(
-    html`<div style=${`width: ${o.width ?? 520}px`}><tc-pie-chart look=${o.look ?? "clean"} ?bare=${o.bare} ?still=${o.still} heading="Open findings" inner-radius="0.62" center-label="Findings" .data=${o.data ?? FINDINGS}></tc-pie-chart></div>`,
+    html`<div style=${`width: ${o.width ?? 520}px`}><tc-pie-chart ?bare=${o.bare} ?still=${o.still} heading="Open findings" inner-radius="0.62" center-label="Findings" .data=${o.data ?? FINDINGS}></tc-pie-chart></div>`,
   ).then((w) => w.querySelector("tc-pie-chart")!);
 const total = (el: Element) => el.querySelector(".tc-pie__total")!.textContent;
 const swatches = (el: Element) => [...el.querySelectorAll<SVGRectElement>(".tc-pie__swatch")];

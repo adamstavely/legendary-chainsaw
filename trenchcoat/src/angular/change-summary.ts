@@ -31,9 +31,6 @@ export class ChangeSummary {
   @Input() set changes(v: TcChangeSummary["changes"]) {
     this.#el.changes = v;
   }
-  @Input() set look(v: TcChangeSummary["look"]) {
-    this.#el.look = v;
-  }
   /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
   @Input() set hideIcon(v: TcChangeSummary["hideIcon"] | "" | "true" | "false") {
     this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;

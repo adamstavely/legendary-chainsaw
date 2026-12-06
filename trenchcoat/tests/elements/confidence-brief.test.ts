@@ -16,13 +16,11 @@ import { cleanup, fixture, settle } from "./helpers";
 
 afterEach(cleanup);
 
-const looks = ["clean"] as const;
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const plain = (s: string | null | undefined) => (s ?? "").replace(/ /g, " ").replace(/\s+/g, " ").trim();
 
-const full = (look = "clean") =>
+const full = () =>
   fixture<TcConfidenceBrief>(html`<tc-confidence-brief
-    look=${look}
     heading="Annual pricing and churn"
     meta="27 Oct · for the leadership meeting"
     question="Will annual-only pricing reduce churn?"
@@ -39,36 +37,34 @@ const full = (look = "clean") =>
   ></tc-confidence-brief>`);
 
 describe("tc-confidence-brief", () => {
-  for (const look of looks) {
-    test(`${look}: an article named by its heading, with every section in order`, async () => {
-      const el = await full(look);
-      expect(el.dataset.ui).toBe("cfb");
-      expect(el.dataset.look).toBe(look);
-      expect(el.getAttribute("role")).toBe("article");
-      expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("Annual pricing and churn");
-      expect(el.querySelector(".tc-head__sub")!.textContent).toBe("27 Oct · for the leadership meeting");
-      expect(plain(el.querySelector(".ui-cfb__question")!.textContent)).toBe("Asked “Will annual-only pricing reduce churn?”");
-      expect(el.querySelector(".ui-cfb__conclusion")!.textContent).toBe("Probably, by 2–4 points over a year.");
-      expect(plain(el.querySelector(".ui-cfb__level")!.textContent)).toBe("Moderate confidence");
-      expect(el.querySelectorAll(".ui-cfb__bar[data-on]").length).toBe(2);
-      expect([...el.querySelectorAll(".ui-cfb__sec .ui-cfb__label, .ui-cfb__lead .ui-cfb__label")].map((h) => h.textContent)).toEqual([
-        "Conclusion",
-        "Kind of uncertainty",
-        "What it rests on",
-        "What would change it",
-        "Key assumptions",
-        "Signs to watch",
-        "Track record",
-      ]);
-      // Each section is named by its label
-      for (const sec of el.querySelectorAll("section")) expect(document.getElementById(sec.getAttribute("aria-labelledby")!)).not.toBeNull();
-      expect([...el.querySelectorAll(".ui-cfb__kind")].map((k) => plain(k.textContent))).toEqual(["Data – the evidence is thin or incomplete", "Time – the situation is still changing"]);
-      expect([...el.querySelectorAll('[data-sec="change"] li')].map((l) => l.textContent)).toEqual(["Renewal cancellations", "A cheaper competitor"]);
-      // Header and reference both sit inside the card
-      expect(!!el.querySelector(".ui-cfb__card > .tc-head")).toBe(true);
-      expect(!!el.querySelector(".ui-cfb__card > .ui-cfb__foot")).toBe(true);
-    });
-  }
+  test(`an article named by its heading, with every section in order`, async () => {
+    const el = await full();
+    expect(el.dataset.ui).toBe("cfb");
+    expect(el.dataset.tc).toBe("");
+    expect(el.getAttribute("role")).toBe("article");
+    expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("Annual pricing and churn");
+    expect(el.querySelector(".tc-head__sub")!.textContent).toBe("27 Oct · for the leadership meeting");
+    expect(plain(el.querySelector(".ui-cfb__question")!.textContent)).toBe("Asked “Will annual-only pricing reduce churn?”");
+    expect(el.querySelector(".ui-cfb__conclusion")!.textContent).toBe("Probably, by 2–4 points over a year.");
+    expect(plain(el.querySelector(".ui-cfb__level")!.textContent)).toBe("Moderate confidence");
+    expect(el.querySelectorAll(".ui-cfb__bar[data-on]").length).toBe(2);
+    expect([...el.querySelectorAll(".ui-cfb__sec .ui-cfb__label, .ui-cfb__lead .ui-cfb__label")].map((h) => h.textContent)).toEqual([
+      "Conclusion",
+      "Kind of uncertainty",
+      "What it rests on",
+      "What would change it",
+      "Key assumptions",
+      "Signs to watch",
+      "Track record",
+    ]);
+    // Each section is named by its label
+    for (const sec of el.querySelectorAll("section")) expect(document.getElementById(sec.getAttribute("aria-labelledby")!)).not.toBeNull();
+    expect([...el.querySelectorAll(".ui-cfb__kind")].map((k) => plain(k.textContent))).toEqual(["Data – the evidence is thin or incomplete", "Time – the situation is still changing"]);
+    expect([...el.querySelectorAll('[data-sec="change"] li')].map((l) => l.textContent)).toEqual(["Renewal cancellations", "A cheaper competitor"]);
+    // Header and reference both sit inside the card
+    expect(!!el.querySelector(".ui-cfb__card > .tc-head")).toBe(true);
+    expect(!!el.querySelector(".ui-cfb__card > .ui-cfb__foot")).toBe(true);
+  });
 
   test("the track record: the score and one dot per question; a bar past 40", async () => {
     const el = await full();
@@ -225,10 +221,10 @@ describe("tc-confidence-brief", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe: no violations in either look (${theme})`, async () => {
+    test(`axe: no violations (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style=${theme === "dark" ? "background: #0e0e10; color-scheme: dark" : ""}>
         <tc-confidence-brief heading="Standard" conclusion="Yes." confidence="low" .uncertainty=${["data", "model", "disagreement", "time"]} uncertainty-note="Thin data." .changers=${["A"]} .assumptions=${["B"]} .signals=${["C"]} .record=${{ right: 6, total: 11 }} provenance-id="PR-1"></tc-confidence-brief>
-        <tc-confidence-brief look="clean" heading="Clean" question="Why?" conclusion="Because." confidence="high" .record=${{ right: 90, total: 100 }} provenance-id="PR-2"></tc-confidence-brief>
+        <tc-confidence-brief heading="Clean" question="Why?" conclusion="Because." confidence="high" .record=${{ right: 90, total: 100 }} provenance-id="PR-2"></tc-confidence-brief>
         <tc-confidence-brief heading="Empty"></tc-confidence-brief>
       </div>`);
       await wait(300);

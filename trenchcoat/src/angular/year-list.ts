@@ -51,9 +51,6 @@ export class YearList {
   @Input() set locale(v: TcYearList["locale"]) {
     this.#el.locale = v;
   }
-  @Input() set look(v: TcYearList["look"]) {
-    this.#el.look = v;
-  }
   /**
    * A year was chosen ({ selected }: YearListSelectedChange); cancelable – prevented, `selected` stays as it was
    * Types $event; the element dispatches the event itself.

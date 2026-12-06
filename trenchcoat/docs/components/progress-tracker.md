@@ -9,7 +9,7 @@
 Onboarding checklist with an animated progress bar, ticks that draw themselves and auto play
 
 - **Element:** `<tc-progress-tracker>`
-- **Size:** 12.2 KB gzip · 40.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.2 KB gzip · 40.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -503,18 +503,17 @@ heading (“Minimize Setup guide”), and Minimize controls the body.
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This component alone** | 12.1 KB | 4.8 KB |
-| Lit · the library every element is built on, the parts it uses | 19.9 KB | – |
-| `internal/progress-css` · Shared Trenchcoat code | 13.8 KB | – |
+| Lit · the library every element is built on, the parts it uses | 16.5 KB | – |
+| `internal/progress-css` · Shared Trenchcoat code | 10.0 KB | – |
 | `internal/progress-steps` · Shared Trenchcoat code | 9.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **45.9 KB** | **13.1 KB** |
-| With Lit – the first component on a page | 66.7 KB | 19.9 KB |
+| **Added to a page that already has Lit** | **40.6 KB** | **12.2 KB** |
+| With Lit – the first component on a page | 57.9 KB | 18.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -522,13 +521,13 @@ heading (“Minimize Setup guide”), and Minimize controls the body.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.4 ms** | the gallery demo's data, 77 DOM nodes – to layout, median of 7 |
+| First render | **1.3 ms** | the gallery demo's data, 77 DOM nodes – to layout, median of 7 |
 | Typical update | **0.4 ms** | one item of steps replaced |
-| First on the page | 8.9 ms | default properties; includes adding its CSS to the document |
-| 100 items | 4.9 ms | steps: first render, 923 nodes; update 1.3 ms |
-| 1,000 items | 52 ms | steps: first render, 9,023 nodes; update 15 ms |
+| First on the page | 9.2 ms | default properties; includes adding its CSS to the document |
+| 100 items | 4.9 ms | steps: first render, 923 nodes; update 1.5 ms |
+| 1,000 items | 47 ms | steps: first render, 9,023 nodes; update 17 ms |
 
-1,000 items of steps: 52 ms. It renders every item, so a first render passes 50 ms (a long task) at about 960 items – page or filter longer lists.
+1,000 items of steps: 47 ms, 9,023 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

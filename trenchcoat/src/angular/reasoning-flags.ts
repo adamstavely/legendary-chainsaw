@@ -47,9 +47,6 @@ export class ReasoningFlags {
   @Input() set hoverDelay(v: TcReasoningFlags["hoverDelay"] | `${number}`) {
     this.#el.hoverDelay = typeof v === "string" ? Number(v) : v;
   }
-  @Input() set look(v: TcReasoningFlags["look"]) {
-    this.#el.look = v;
-  }
   /**
    * "Ask the model to reconsider" was pressed on a flag ({ flag, index }: ReasoningReconsiderDetail)
    * Types $event; the element dispatches the event itself.

@@ -41,16 +41,16 @@ const MESSAGES: CollabMessage[] = [
   },
   { id: "q1", from: "wri", to: "you", at: T0 + 300_000, kind: "question", text: "Which years?" },
 ];
-const tag = (msgs = MESSAGES, look = "clean") =>
-  html`<tc-collaboration-stream look=${look} .participants=${PEOPLE} .messages=${msgs} locale="en-GB" time-zone="UTC"></tc-collaboration-stream>`;
+const tag = (msgs = MESSAGES) =>
+  html`<tc-collaboration-stream .participants=${PEOPLE} .messages=${msgs} locale="en-GB" time-zone="UTC"></tc-collaboration-stream>`;
 const row = (el: Element, id: string) => el.querySelector<HTMLElement>(`[data-msg="${id}"]`)!;
 const tabs = (el: Element) => [...el.querySelectorAll<HTMLButtonElement>(".ui-cls__tab")];
 
 describe("tc-collaboration-stream", () => {
   test(`host, who-to-whom in words, slim events, one tab stop`, async () => {
-    const el = await fixture<TcCollaborationStream>(tag(MESSAGES, "clean"));
+    const el = await fixture<TcCollaborationStream>(tag(MESSAGES));
     expect(el.dataset.ui).toBe("cls");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(row(el, "m2").querySelector(".ui-cls__head")!.textContent!.replace(/\s+/g, " ").trim()).toMatch(/^Researcher to Orchestrator 13:06/);
     expect(row(el, "m1").querySelector(".ui-cls__from")!.textContent).toBe("You");
     expect(row(el, "e1").classList.contains("ui-cls__event")).toBe(true);
@@ -267,10 +267,10 @@ describe("tc-collaboration-stream", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-collaboration-stream description="Due Friday" .participants=${PEOPLE} .messages=${[...MESSAGES, { id: "s", from: "wri", to: "orch", at: T0, text: "Drafting", streaming: true }]}></tc-collaboration-stream>
-        <tc-collaboration-stream look="clean" .participants=${PEOPLE} .messages=${MESSAGES}></tc-collaboration-stream>
+        <tc-collaboration-stream .participants=${PEOPLE} .messages=${MESSAGES}></tc-collaboration-stream>
       </div>`);
       for (const el of wrap.querySelectorAll("tc-collaboration-stream")) {
         el.querySelector<HTMLButtonElement>('[data-msg="m2"] .ui-cls__more')!.click();

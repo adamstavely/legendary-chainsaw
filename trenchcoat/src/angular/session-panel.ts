@@ -83,9 +83,6 @@ export class SessionPanel {
   @Input() set labels(v: TcSessionPanel["labels"]) {
     this.#el.labels = v;
   }
-  @Input() set look(v: TcSessionPanel["look"]) {
-    this.#el.look = v;
-  }
   /**
    * A section folded open or shut ({ sections, section, expanded }: SessionPanelSectionsChange); cancelable – prevented, `sections` stays as it was
    * Types $event; the element dispatches the event itself.

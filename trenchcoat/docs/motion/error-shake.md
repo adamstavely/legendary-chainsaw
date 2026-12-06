@@ -9,7 +9,7 @@
 Wraps a field and shakes it once when it turns invalid, with an error outline that pulses and stays and a message that slides in and is announced, never on first load
 
 - **Element:** `<tc-error-shake>`
-- **Size:** 4.9 KB gzip · 13.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 4.8 KB gzip · 13.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -271,15 +271,14 @@ The message is the only alert, so it's read once when it appears. While invalid,
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This piece alone** | 6.3 KB | 2.7 KB |
-| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| Lit · the library every element is built on, the parts it uses | 15.3 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **14.7 KB** | **5.3 KB** |
-| With Lit – the first component on a page | 34.4 KB | 11.7 KB |
+| **Added to a page that already has Lit** | **13.2 KB** | **4.8 KB** |
+| With Lit – the first component on a page | 29.5 KB | 10.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 

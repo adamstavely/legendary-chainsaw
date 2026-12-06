@@ -79,9 +79,6 @@ export class FileDetails {
   @Input() set locale(v: TcFileDetails["locale"]) {
     this.#el.locale = v;
   }
-  @Input() set look(v: TcFileDetails["look"]) {
-    this.#el.look = v;
-  }
   /**
    * The file's flag was picked or cleared ({ flag, value }: FileDetailsFlagChange); cancelable – prevented, `flag` stays as it was
    * Types $event; the element dispatches the event itself.

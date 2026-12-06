@@ -27,16 +27,16 @@ const SUBAGENTS = [
   { id: "lint", name: "Lint sweep", status: "done" as const, endedAt: NOW - 20_000 },
 ];
 
-const full = (look = "clean") =>
-  fixture<TcSessionPanel>(html`<tc-session-panel look=${look} .tools=${TOOLS} .environment=${WHERE} .context=${0.17} connectors="3 to reconnect" outputs="51" .subagents=${SUBAGENTS} .now=${NOW} .changes=${CHANGES} background="4 running"></tc-session-panel>`);
+const full = () =>
+  fixture<TcSessionPanel>(html`<tc-session-panel .tools=${TOOLS} .environment=${WHERE} .context=${0.17} connectors="3 to reconnect" outputs="51" .subagents=${SUBAGENTS} .now=${NOW} .changes=${CHANGES} background="4 running"></tc-session-panel>`);
 const section = (el: Element, name: string) => el.querySelector<HTMLElement>(`[data-section="${name}"]`)!;
 const head = (el: Element, name: string) => section(el, name).querySelector<HTMLButtonElement>(".ui-pnc__button")!;
 
 describe("tc-session-panel", () => {
   test(`draws every section in`, async () => {
-    const el = await full("clean");
+    const el = await full();
     expect(el.getAttribute("data-ui")).toBe("ssp");
-    expect(el.getAttribute("data-look")).toBe("clean");
+    expect(el.getAttribute("data-tc")).toBe("");
     expect(el.querySelector('[role="toolbar"]')).not.toBeNull();
     for (const name of ["environment", "context", "connectors", "outputs", "subagents", "changes", "background"]) expect(section(el, name), name).not.toBeNull();
     expect(section(el, "connectors").textContent).toContain("3 to reconnect");
@@ -226,7 +226,7 @@ describe("tc-session-panel", () => {
       document.documentElement.classList.toggle("dark", dark);
       document.documentElement.style.colorScheme = dark ? "dark" : "light";
       try {
-        const el = await full("clean");
+        const el = await full();
         await finish(el);
         const result = await axe.run(el);
         expect(result.violations.map((v) => v.id)).toEqual([]);

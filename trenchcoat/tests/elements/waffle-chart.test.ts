@@ -22,9 +22,9 @@ const COMPUTE = [
   { label: "Imaging", value: 19 },
   { label: "Neuro", value: 12 },
 ];
-const make = (o: { look?: "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
+const make = (o: { bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
   fixture<TcWaffleChart>(
-    html`<div style="width: 560px"><tc-waffle-chart look=${o.look ?? "clean"} ?bare=${o.bare} ?still=${o.still} heading="Compute hours" .data=${o.data ?? COMPUTE}></tc-waffle-chart></div>`,
+    html`<div style="width: 560px"><tc-waffle-chart ?bare=${o.bare} ?still=${o.still} heading="Compute hours" .data=${o.data ?? COMPUTE}></tc-waffle-chart></div>`,
   ).then((w) => w.querySelector("tc-waffle-chart")!);
 const cells = (el: Element) => [...el.querySelectorAll<SVGRectElement>(".ui-wff__cell")];
 const owners = (el: Element) => cells(el).map((c) => Number(c.getAttribute("data-k")));

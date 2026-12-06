@@ -9,7 +9,7 @@
 System posture and the emergency stop – what's running, a confirmed Stop that says what it halts, and resume
 
 - **Element:** `<tc-kill-switch>`
-- **Size:** 10.0 KB gzip · 34.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.0 KB gzip · 34.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -351,16 +351,15 @@ Billing agent”.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 26.7 KB | 7.7 KB |
-| Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 25.5 KB | 7.5 KB |
+| Lit · the library every element is built on, the parts it uses | 17.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **36.9 KB** | **10.5 KB** |
-| With Lit – the first component on a page | 58.6 KB | 17.7 KB |
+| **Added to a page that already has Lit** | **34.3 KB** | **10.0 KB** |
+| With Lit – the first component on a page | 52.5 KB | 16.3 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -368,13 +367,13 @@ Billing agent”.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.0 ms** | the gallery demo's data, 71 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of running replaced |
-| First on the page | 14 ms | default properties; includes adding its CSS to the document |
-| 100 items | 12 ms | running: first render, 743 nodes; update 0.9 ms |
-| 1,000 items | 52 ms | running: first render, 7,043 nodes; update 4.8 ms |
+| First render | **2.6 ms** | the gallery demo's data, 71 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of running replaced |
+| First on the page | 20 ms | default properties; includes adding its CSS to the document |
+| 100 items | 11 ms | running: first render, 743 nodes; update 0.9 ms |
+| 1,000 items | 54 ms | running: first render, 7,043 nodes; update 5.0 ms |
 
-1,000 items of running: 52 ms. It renders every item, so a first render passes 50 ms (a long task) at about 970 items – page or filter longer lists.
+1,000 items of running: 54 ms. It renders every item, so a first render passes 50 ms (a long task) at about 930 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -46,8 +46,8 @@ const LABELLED: ConversationAnnotationValue = {
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const on = (el: Element, name: string, fn: (e: CustomEvent<any>) => void) => el.addEventListener(name, fn as EventListener);
 const key = (target: Element, k: string, o: KeyboardEventInit = {}) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true, ...o }));
-const mount = (value: ConversationAnnotationValue = EMPTY, look: "clean" = "clean") =>
-  fixture<TcConversationAnnotation>(html`<tc-conversation-annotation look=${look} .messages=${MESSAGES} .value=${value}></tc-conversation-annotation>`);
+const mount = (value: ConversationAnnotationValue = EMPTY) =>
+  fixture<TcConversationAnnotation>(html`<tc-conversation-annotation .messages=${MESSAGES} .value=${value}></tc-conversation-annotation>`);
 const turn = (el: Element, id: string) => el.querySelector<HTMLElement>(`.ui-cva__turn[data-id="${id}"]`)!;
 const hint = (el: Element) => el.querySelector(".ui-cva__hint")!.textContent!.replace(/\s+/g, " ").trim();
 // Lit puts comment markers beside bound text – the text node itself
@@ -71,9 +71,9 @@ describe("helpers", () => {
 
 describe("tc-conversation-annotation", () => {
   test(`the host is the root; the turns are a feed of articles with one tab stop`, async () => {
-      const el = await mount(EMPTY, "clean");
+      const el = await mount(EMPTY);
       expect(el.dataset.ui).toBe("cva");
-      expect(el.dataset.look).toBe("clean");
+      expect(el.dataset.tc).toBe("");
       expect(getComputedStyle(el).display).toBe("block");
       const feed = el.querySelector('[role="feed"]')!;
       expect(document.getElementById(feed.getAttribute("aria-labelledby")!)!.textContent).toBe("Conversation review");
@@ -538,12 +538,12 @@ describe("tc-conversation-annotation", () => {
   });
 
   for (const theme of ["light", "dark"] as const)
-    test(`axe: no violations in either look (${theme})`, async () => {
+    test(`axe: no violations (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme}>
-        <tc-conversation-annotation look="clean" description="Ticket 4411 · Billing" .messages=${MESSAGES} .value=${{ ...LABELLED, corrections: { a1: "Within 30 days of delivery." } }}></tc-conversation-annotation>
-        <tc-conversation-annotation look="clean" description="Ticket 4411 · Billing" .messages=${MESSAGES} .value=${{ ...LABELLED, corrections: { a1: "Within 30 days of delivery." } }}></tc-conversation-annotation>
-        <tc-conversation-annotation look="clean" heading="Clean" .messages=${MESSAGES} .value=${LABELLED}></tc-conversation-annotation>
-        <tc-conversation-annotation look="clean" heading="Empty" .messages=${[]}></tc-conversation-annotation>
+        <tc-conversation-annotation description="Ticket 4411 · Billing" .messages=${MESSAGES} .value=${{ ...LABELLED, corrections: { a1: "Within 30 days of delivery." } }}></tc-conversation-annotation>
+        <tc-conversation-annotation description="Ticket 4411 · Billing" .messages=${MESSAGES} .value=${{ ...LABELLED, corrections: { a1: "Within 30 days of delivery." } }}></tc-conversation-annotation>
+        <tc-conversation-annotation heading="Clean" .messages=${MESSAGES} .value=${LABELLED}></tc-conversation-annotation>
+        <tc-conversation-annotation heading="Empty" .messages=${[]}></tc-conversation-annotation>
       </div>`);
       // A selection and a caret on show
       const t = wrap.querySelector("tc-conversation-annotation")!.querySelector<HTMLElement>('.ui-cva__turn[data-id="a1"]')!;

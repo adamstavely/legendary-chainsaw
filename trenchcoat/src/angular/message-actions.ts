@@ -117,9 +117,6 @@ export class MessageActions {
   @Input() set reportLabels(v: TcMessageActions["reportLabels"]) {
     this.#el.reportLabels = v;
   }
-  @Input() set look(v: TcMessageActions["look"]) {
-    this.#el.look = v;
-  }
   /**
    * A version was picked in the switcher; detail `{ version: number }` (0-based). Cancelable: preventDefault() keeps the shown version (controlled use)
    * Types $event; the element dispatches the event itself.
@@ -176,8 +173,5 @@ export class MessageText {
   /** The message: text, or an element (cloned; changes inside it are followed) */
   @Input() set content(v: TcMessageText["content"]) {
     this.#el.content = v;
-  }
-  @Input() set look(v: TcMessageText["look"]) {
-    this.#el.look = v;
   }
 }

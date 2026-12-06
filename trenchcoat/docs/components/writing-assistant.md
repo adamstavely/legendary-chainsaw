@@ -9,7 +9,7 @@
 AI chat card with a soft gradient glow, suggestions, streaming replies and live voice dictation
 
 - **Element:** `<tc-writing-assistant>`
-- **Size:** 89.5 KB gzip · 335.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 89.5 KB gzip · 335.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -455,38 +455,37 @@ recognition. New chat moves focus to the field. A message sent while a reply is 
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 28.5 KB | 8.6 KB |
-| Lit · the library every element is built on, the parts it uses | 22.3 KB | – |
-| `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| **This component alone** | 19.5 KB | 7.6 KB |
+| Lit · the library every element is built on, the parts it uses | 18.9 KB | – |
+| `internal/popover` · Shared Trenchcoat code | 9.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 4.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 1.2 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/format` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/trigger-tip` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| [chat-composer](chat-composer.md) · Element it renders | 148.2 KB | – |
-| [prompt-library](prompt-library.md) · Element it renders | 47.7 KB | – |
-| [mention-picker](mention-picker.md) · Element it renders | 39.8 KB | – |
-| [model-picker](model-picker.md) · Element it renders | 36.3 KB | – |
-| [segmented-control](segmented-control.md) · Element it renders | 32.3 KB | – |
-| [model-settings](model-settings.md) · Element it renders | 30.7 KB | – |
-| [context-tray](context-tray.md) · Element it renders | 25.0 KB | – |
-| [prompt-starters](prompt-starters.md) · Element it renders | 15.5 KB | – |
+| [chat-composer](chat-composer.md) · Element it renders | 103.6 KB | – |
+| [mention-picker](mention-picker.md) · Element it renders | 37.6 KB | – |
+| [prompt-library](prompt-library.md) · Element it renders | 32.2 KB | – |
+| [model-settings](model-settings.md) · Element it renders | 29.4 KB | – |
+| [model-picker](model-picker.md) · Element it renders | 28.4 KB | – |
+| [context-tray](context-tray.md) · Element it renders | 22.0 KB | – |
+| [segmented-control](segmented-control.md) · Element it renders | 21.7 KB | – |
+| [prompt-starters](prompt-starters.md) · Element it renders | 14.7 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
 | `src/internal/ease.ts` · Dependency | 0.0 KB | – |
-| **Added to a page that already has Lit** | **431.1 KB** | **101.7 KB** |
-| With Lit – the first component on a page | 452.0 KB | 108.6 KB |
+| **Added to a page that already has Lit** | **335.0 KB** | **89.5 KB** |
+| With Lit – the first component on a page | 352.3 KB | 95.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -494,13 +493,13 @@ recognition. New chat moves focus to the field. A message sent while a reply is 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.8 ms** | the gallery demo's data, 116 DOM nodes – to layout, median of 7 |
+| First render | **1.6 ms** | the gallery demo's data, 116 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | one item of suggestions replaced |
-| First on the page | 13 ms | default properties; includes adding its CSS to the document |
-| 100 items | 8.2 ms | suggestions: first render, 1,280 nodes; update 0.9 ms |
-| 1,000 items | 93 ms | suggestions: first render, 12,080 nodes; update 6.4 ms |
+| First on the page | 14 ms | default properties; includes adding its CSS to the document |
+| 100 items | 7.7 ms | suggestions: first render, 1,280 nodes; update 0.8 ms |
+| 1,000 items | 81 ms | suggestions: first render, 12,080 nodes; update 6.1 ms |
 
-1,000 items of suggestions: 93 ms. It renders every item, so a first render passes 50 ms (a long task) at about 540 items – page or filter longer lists.
+1,000 items of suggestions: 81 ms. It renders every item, so a first render passes 50 ms (a long task) at about 620 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

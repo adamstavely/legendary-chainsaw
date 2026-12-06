@@ -84,7 +84,7 @@ function Tokens() {
       {
         title: "Semantic and pattern tokens",
         about: "What components use: text, surfaces, borders, status, and one recipe per UI pattern (controls, menus, cards, trays…). Every colour is a light / dark pair.",
-        tokens: block(tokensCss, ":where(:root, [data-look]) {"),
+        tokens: block(tokensCss, ":where(:root, [data-tc]) {"),
       },
     ];
   }, []);

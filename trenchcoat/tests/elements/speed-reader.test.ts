@@ -44,8 +44,8 @@ function manual() {
   };
 }
 
-const make = (look: "clean" = "clean", scheduler = manual().scheduler, position = 0) =>
-  fixture<TcSpeedReader>(html`<tc-speed-reader look=${look} heading="Lighthouses" description="Leaflet" .text=${TEXT} .scheduler=${scheduler} .position=${position}></tc-speed-reader>`);
+const make = (scheduler = manual().scheduler, position = 0) =>
+  fixture<TcSpeedReader>(html`<tc-speed-reader heading="Lighthouses" description="Leaflet" .text=${TEXT} .scheduler=${scheduler} .position=${position}></tc-speed-reader>`);
 const shown = (el: Element) => el.querySelector(".ui-spr__frame .ui-spr__sr")?.textContent ?? "";
 const pivot = (el: Element) => el.querySelector(".ui-spr__pivot")!.textContent;
 const tool = (el: Element, name: string) => [...el.querySelectorAll<HTMLButtonElement>(".ui-spr__bar button")].find((b) => b.textContent!.trim() === name)!;
@@ -88,9 +88,9 @@ describe("helpers", () => {
 
 describe("tc-speed-reader", () => {
   test(`header, the frame with the recognition point, context, controls and settings`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("spr");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector(".tc-head__title")!.textContent).toBe("Lighthouses");
     expect(el.querySelector(".ui-spr__pill")!.textContent).toBe("300 wpm");
     const frame = el.querySelector<HTMLElement>(".ui-spr__frame")!;
@@ -120,7 +120,7 @@ describe("tc-speed-reader", () => {
 
   test("a listener that keeps the place stops the reading – paused, not stuck on Pause", async () => {
     const clock = manual();
-    const el = await make("clean", clock.scheduler);
+    const el = await make(clock.scheduler);
     el.addEventListener("tc-position-change", (e) => e.preventDefault());
     tool(el, "Play").click();
     await settle();
@@ -131,7 +131,7 @@ describe("tc-speed-reader", () => {
 
   test("reads on word by word with the right pauses, then finishes", async () => {
     const m = manual();
-    const el = await make("clean", m.scheduler);
+    const el = await make(m.scheduler);
     const moves: SpeedReaderPositionChange[] = [];
     const done: SpeedReaderFinish[] = [];
     el.addEventListener("tc-position-change", (e) => moves.push((e as CustomEvent<SpeedReaderPositionChange>).detail));
@@ -171,7 +171,7 @@ describe("tc-speed-reader", () => {
 
   test("pause holds the word and shows its sentence; a new speed reschedules", async () => {
     const m = manual();
-    const el = await make("clean", m.scheduler);
+    const el = await make(m.scheduler);
     tool(el, "Play").click();
     await settle();
     await m.tick();
@@ -233,7 +233,7 @@ describe("tc-speed-reader", () => {
 
   test("chunks of words: the pivot on the middle word, steps and pauses by the chunk", async () => {
     const m = manual();
-    const el = await make("clean", m.scheduler);
+    const el = await make(m.scheduler);
     const select = el.querySelector<HTMLSelectElement>("select")!;
     select.value = "3";
     select.dispatchEvent(new Event("change", { bubbles: true }));
@@ -300,7 +300,7 @@ describe("tc-speed-reader", () => {
 
   test("leaving the page stops the clock", async () => {
     const m = manual();
-    const el = await make("clean", m.scheduler);
+    const el = await make(m.scheduler);
     el.play();
     await settle();
     expect(m.queue).toHaveLength(1);
@@ -361,11 +361,11 @@ describe("tc-speed-reader", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, paused and playing`, async () => {
+    test(`axe (${theme}): no violations, paused and playing`, async () => {
       const m = manual();
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base); display: grid; gap: 16px">
         <tc-speed-reader heading="Lighthouses" description="Leaflet" .text=${TEXT} .scheduler=${m.scheduler} .position=${3}></tc-speed-reader>
-        <tc-speed-reader look="clean" heading="Lighthouses" .text=${TEXT} .scheduler=${m.scheduler}></tc-speed-reader>
+        <tc-speed-reader heading="Lighthouses" .text=${TEXT} .scheduler=${m.scheduler}></tc-speed-reader>
       </div>`);
       wrap.querySelectorAll<TcSpeedReader>("tc-speed-reader")[1].play();
       await finish(wrap);

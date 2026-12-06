@@ -43,9 +43,6 @@ export class ContextTray {
   @Input() set emptyText(v: TcContextTray["emptyText"]) {
     this.#el.emptyText = v;
   }
-  @Input() set look(v: TcContextTray["look"]) {
-    this.#el.look = v;
-  }
   /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
   @Input() set hideIcon(v: TcContextTray["hideIcon"] | "" | "true" | "false") {
     this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;

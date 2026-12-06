@@ -20,10 +20,10 @@ const look = (el: Element) => ({
 });
 
 describe("tc-glass-folder", () => {
-  test("the host is the root (no data-look: one look); classes and attributes stay on it", async () => {
+  test("the host is the root; classes and attributes stay on it", async () => {
     const el = await fixture<TcGlassFolder>(html`<tc-glass-folder class="mine" data-x="1"></tc-glass-folder>`);
     expect(el.dataset.ui).toBe("fd");
-    expect(el.hasAttribute("data-look")).toBe(false);
+    expect(el.hasAttribute("data-tc")).toBe(false);
     expect(el.classList.contains("mine")).toBe(true);
     expect(el.dataset.x).toBe("1");
   });

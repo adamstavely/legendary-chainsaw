@@ -19,7 +19,4 @@ export class SideFolder {
   @Input() set label(v: TcSideFolder["label"]) {
     this.#el.label = v;
   }
-  @Input() set look(v: TcSideFolder["look"]) {
-    this.#el.look = v;
-  }
 }

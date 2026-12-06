@@ -28,10 +28,9 @@ const FLAGS: ReasoningFlag[] = [
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const plain = (s: string | null | undefined) => (s ?? "").replace(/\s+/g, " ").trim();
 
-const make = (o: { look?: string; flags?: ReasoningFlag[]; reconsider?: boolean; noSummary?: boolean } = {}) =>
+const make = (o: { flags?: ReasoningFlag[]; reconsider?: boolean; noSummary?: boolean } = {}) =>
   fixture<TcReasoningFlags>(html`<tc-reasoning-flags
     style="width: 560px"
-    look=${o.look ?? "clean"}
     hover-delay="60"
     .text=${TEXT}
     .flags=${o.flags ?? FLAGS}
@@ -51,9 +50,9 @@ const ready = async (el: Element, ms = 20) => {
 
 describe("tc-reasoning-flags", () => {
   test(`inline – no header; spans and markers from the flags; the text is unchanged`, async () => {
-    const el = await make({ look: "clean" });
+    const el = await make({});
     expect(el.dataset.ui).toBe("rfl");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector(".tc-head")).toBeNull();
     expect(el.querySelector(".ui-rfl__text")!.textContent!.length).toBeGreaterThan(0);
     // The markers are the only extra text-less nodes: the text itself reads as written
@@ -268,10 +267,10 @@ describe("tc-reasoning-flags", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe: no violations in either look, with a tooltip and a dialog card open (${theme})`, async () => {
+    test(`axe: no violations, with a tooltip and a dialog card open (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style=${theme === "dark" ? "background: #0e0e10; color-scheme: dark" : ""}>
         <tc-reasoning-flags .text=${TEXT} .flags=${FLAGS}></tc-reasoning-flags>
-        <tc-reasoning-flags look="clean" reconsider .text=${TEXT} .flags=${FLAGS}></tc-reasoning-flags>
+        <tc-reasoning-flags reconsider .text=${TEXT} .flags=${FLAGS}></tc-reasoning-flags>
       </div>`);
       const [std, clean] = [...wrap.querySelectorAll<TcReasoningFlags>("tc-reasoning-flags")];
       markers(std)[0].dispatchEvent(new MouseEvent("click", { bubbles: true, detail: 1 }));

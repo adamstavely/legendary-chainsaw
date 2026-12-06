@@ -9,7 +9,7 @@
 Style a site's chat widget beside a live preview – title, greeting, up to four starter prompts to add, move and remove, an accent with its contrast in words, the corner, the radius, the launcher's words and the domains it may load on, with the install snippet to copy
 
 - **Element:** `<tc-embed-configurator>`
-- **Size:** 48.6 KB gzip · 175.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 48.5 KB gzip · 175.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -506,32 +506,31 @@ reads its value in px. The preview is the widget, with its own dialog and log, u
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 22.8 KB | 7.5 KB |
-| Lit · the library every element is built on, the parts it uses | 22.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 22.2 KB | 7.4 KB |
+| Lit · the library every element is built on, the parts it uses | 19.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/text-diff` · Shared Trenchcoat code | 0.8 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.2 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| [inline-diff](inline-diff.md) · Element it renders | 41.6 KB | – |
-| [code-block](code-block.md) · Element it renders | 32.3 KB | – |
-| [segmented-control](segmented-control.md) · Element it renders | 32.3 KB | – |
-| [color-picker](color-picker.md) · Element it renders | 26.2 KB | – |
-| [embed-widget](embed-widget.md) · Element it renders | 18.9 KB | – |
-| [tag-input](tag-input.md) · Element it renders | 17.1 KB | – |
-| **Added to a page that already has Lit** | **204.4 KB** | **52.5 KB** |
-| With Lit – the first component on a page | 226.7 KB | 60.0 KB |
+| [code-block](code-block.md) · Element it renders | 30.4 KB | – |
+| [inline-diff](inline-diff.md) · Element it renders | 29.0 KB | – |
+| [color-picker](color-picker.md) · Element it renders | 25.6 KB | – |
+| [segmented-control](segmented-control.md) · Element it renders | 21.7 KB | – |
+| [embed-widget](embed-widget.md) · Element it renders | 18.3 KB | – |
+| [tag-input](tag-input.md) · Element it renders | 16.7 KB | – |
+| **Added to a page that already has Lit** | **175.6 KB** | **48.5 KB** |
+| With Lit – the first component on a page | 194.4 KB | 55.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -539,11 +538,11 @@ reads its value in px. The preview is the widget, with its own dialog and log, u
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **4.0 ms** | the gallery demo's data, 270 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of swatches replaced |
-| First on the page | 32 ms | default properties; includes adding its CSS to the document |
-| 100 items | 4.0 ms | swatches: first render, 270 nodes; update 0.3 ms |
-| 1,000 items | 3.4 ms | swatches: first render, 270 nodes; update 0.2 ms |
+| First render | **3.1 ms** | the gallery demo's data, 270 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of swatches replaced |
+| First on the page | 20 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.0 ms | swatches: first render, 270 nodes; update 0.2 ms |
+| 1,000 items | 3.0 ms | swatches: first render, 270 nodes; update 0.2 ms |
 
 What it renders doesn't grow with swatches (tested to 1,000 items).
 

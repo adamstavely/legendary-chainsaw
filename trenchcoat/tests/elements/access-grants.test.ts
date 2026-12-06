@@ -47,14 +47,12 @@ describe("tc-access-grants", () => {
   test("the host, the header and the card", async () => {
     const el = await grants();
     expect(el.dataset.ui).toBe("acg");
-    expect(el.dataset.look).toBe("clean");
-    el.look = "clean";
+    expect(el.dataset.tc).toBe("");
     await settle();
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector("h3.tc-head__title")!.textContent).toBe("Assistant access");
-    el.look = "clean";
     await settle();
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
   });
 
   test("grouped by source in order of first appearance; changed first, then soonest to expire", async () => {
@@ -278,7 +276,7 @@ describe("tc-access-grants", () => {
     test(`axe: no violations – clean, ${theme}`, async () => {
       const wrap = await fixture(
         html`<div data-tc-theme=${theme} style="padding: 16px; background: ${theme === "dark" ? "#0e0e10" : "#fff"}">
-          <tc-access-grants look=clean heading="Assistant access" description="Fraud review" .grants=${GRANTS} .now=${NOW}></tc-access-grants>
+          <tc-access-grants heading="Assistant access" description="Fraud review" .grants=${GRANTS} .now=${NOW}></tc-access-grants>
         </div>`,
       );
       const el = wrap.querySelector<TcAccessGrants>("tc-access-grants")!;

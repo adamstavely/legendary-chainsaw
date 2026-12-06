@@ -253,7 +253,7 @@ describe("React", () => {
 describe("accessibility", () => {
   for (const theme of ["light", "dark"] as const)
       test(`no axe violations, ${theme} – a value field and a question open`, async () => {
-        const wrap = await fixture<HTMLElement>(html`<div data-look=clean data-tc-theme=${theme}>
+        const wrap = await fixture<HTMLElement>(html`<div data-tc data-tc-theme=${theme}>
           <tc-secrets-manager creatable .secrets=${SECRETS} .now=${NOW}></tc-secrets-manager>
           <tc-secrets-manager heading="Second" .secrets=${SECRETS} .now=${NOW}></tc-secrets-manager>
           <tc-secrets-manager heading="Third" creatable .secrets=${SECRETS} .now=${NOW}></tc-secrets-manager>

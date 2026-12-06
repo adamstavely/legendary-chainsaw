@@ -27,14 +27,14 @@ const MODS: BiometricModality[] = [
 
 const row = (el: Element, i: number) => el.querySelector<HTMLElement>(`[data-row="${i}"]`)!;
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
-const make = (look: "clean" = "clean", selected: string | null = null) =>
-  fixture<TcBiometricStatus>(html`<tc-biometric-status look=${look} description="Visitor badge." .modalities=${MODS} .match=${{ label: "Photo ID match", value: 0.972 }} .selected=${selected}></tc-biometric-status>`);
+const make = (selected: string | null = null) =>
+  fixture<TcBiometricStatus>(html`<tc-biometric-status description="Visitor badge." .modalities=${MODS} .match=${{ label: "Photo ID match", value: 0.972 }} .selected=${selected}></tc-biometric-status>`);
 
 describe("tc-biometric-status", () => {
   test(`a listbox with a row per modality, its icon, status and quality, one tab stop`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("bios");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     const list = el.querySelector('[role="listbox"]')!;
     expect(document.getElementById(list.getAttribute("aria-labelledby")!)!.textContent).toBe("Biometrics");
     const options = list.querySelectorAll('[role="option"]');
@@ -117,7 +117,7 @@ describe("tc-biometric-status", () => {
   });
 
   test("controlled: preventDefault() keeps the selection; a selected row going away clears it; empty renders", async () => {
-    const el = await make("clean", "palm");
+    const el = await make("palm");
     el.addEventListener("tc-selected-change", (e) => e.preventDefault());
     row(el, 0).click();
     await settle();
@@ -178,10 +178,10 @@ describe("tc-biometric-status", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
-        <tc-biometric-status look="clean" description="Visitor badge." .modalities=${MODS} .match=${{ label: "Photo ID match", value: 0.972, detail: "Against the passport photo" }} selected="face"></tc-biometric-status>
-        <tc-biometric-status look="clean" description="Visitor badge." .modalities=${MODS} .match=${{ label: "Photo ID match", value: 0.972, detail: "Against the passport photo" }} selected="face"></tc-biometric-status>
+        <tc-biometric-status description="Visitor badge." .modalities=${MODS} .match=${{ label: "Photo ID match", value: 0.972, detail: "Against the passport photo" }} selected="face"></tc-biometric-status>
+        <tc-biometric-status description="Visitor badge." .modalities=${MODS} .match=${{ label: "Photo ID match", value: 0.972, detail: "Against the passport photo" }} selected="face"></tc-biometric-status>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

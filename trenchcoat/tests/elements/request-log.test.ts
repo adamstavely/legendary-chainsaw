@@ -25,7 +25,7 @@ const REQUESTS: ProviderRequest[] = [
   { id: "q4", at: T + 5_000, provider: "Provider", model: "large-1", endpoint: "/v1/messages", status: 503, latency: 4_000 },
   { id: "q5", at: T + 6_000, provider: "Provider", model: "embed-1", endpoint: "/v1/embeddings", method: "POST", status: 400, latency: 100 },
 ];
-const make = (look: "clean" = "clean", requests = REQUESTS) => fixture<TcRequestLog>(html`<tc-request-log look=${look} locale="en-US" base-url="https://api.provider.example" .requests=${requests}></tc-request-log>`);
+const make = (requests = REQUESTS) => fixture<TcRequestLog>(html`<tc-request-log locale="en-US" base-url="https://api.provider.example" .requests=${requests}></tc-request-log>`);
 const rows = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-rqlg__row")];
 const ids = (el: Element) => rows(el).map((r) => r.dataset.id);
 const text = (el: Element | null) => el?.textContent!.replace(/\s+/g, " ").trim();
@@ -38,9 +38,9 @@ const key = async (el: TcRequestLog, k: string, target: Element = document.activ
 
 describe("tc-request-log", () => {
   test(`a grid of requests, newest first, with status words and one tab stop`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("rqlg");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     const grid = el.querySelector('[role="grid"]')!;
     expect([...grid.querySelectorAll('[role="columnheader"]')].map(text)).toEqual(["Time", "Model", "Endpoint", "Status", "Latency", "Tokens in → out", "Cost", "Cache"]);
     expect(ids(el)).toEqual(["q5", "q4", "q3", "q2", "q1"]);
@@ -151,7 +151,7 @@ describe("tc-request-log", () => {
   });
 
   test("no requests, nothing matching, and narrow width", async () => {
-    const empty = await make("clean", []);
+    const empty = await make([]);
     expect(text(empty.querySelector(".ui-rqlg__empty"))).toBe("No requests yet");
     const el = await make();
     el.models = ["nothing"];
@@ -188,7 +188,7 @@ describe("tc-request-log", () => {
       test(`axe: ${theme}`, async () => {
         document.documentElement.classList.toggle("dark", theme === "dark");
         document.documentElement.style.colorScheme = theme;
-        const el = await make("clean");
+        const el = await make();
         el.selected = "q1";
         await finish(el.parentElement!);
         const r = await axe.run(el);

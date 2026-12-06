@@ -9,7 +9,7 @@
 Steer an agent while it works – queue a note for the next step and watch it glide into the plan when the agent picks it up, or interrupt right away
 
 - **Element:** `<tc-agent-steering>`
-- **Size:** 12.5 KB gzip · 41.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.4 KB gzip · 41.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -469,18 +469,17 @@ says what happened to each note: “Queued for the next step: …”, “Interru
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 39.1 KB | 10.3 KB |
-| Lit · the library every element is built on, the parts it uses | 21.2 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 30.7 KB | 9.4 KB |
+| Lit · the library every element is built on, the parts it uses | 17.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/queued-notes` · Shared Trenchcoat code | 1.0 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **51.2 KB** | **13.9 KB** |
-| With Lit – the first component on a page | 73.3 KB | 21.1 KB |
+| **Added to a page that already has Lit** | **41.3 KB** | **12.4 KB** |
+| With Lit – the first component on a page | 59.9 KB | 18.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -488,13 +487,13 @@ says what happened to each note: “Queued for the next step: …”, “Interru
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.3 ms** | the gallery demo's data, 91 DOM nodes – to layout, median of 7 |
+| First render | **1.5 ms** | the gallery demo's data, 91 DOM nodes – to layout, median of 7 |
 | Typical update | **0.4 ms** | one item of steps replaced |
-| First on the page | 16 ms | default properties; includes adding its CSS to the document |
-| 100 items | 4.9 ms | steps: first render, 927 nodes; update 0.6 ms |
-| 1,000 items | 50 ms | steps: first render, 8,847 nodes; update 18 ms |
+| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| 100 items | 5.5 ms | steps: first render, 927 nodes; update 0.8 ms |
+| 1,000 items | 53 ms | steps: first render, 8,847 nodes; update 20 ms |
 
-1,000 items of steps: 50 ms, 8,847 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of steps: 53 ms. It renders every item, so a first render passes 50 ms (a long task) at about 940 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

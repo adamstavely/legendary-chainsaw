@@ -9,7 +9,7 @@
 The side panel of a working session – tools, where it runs, how full its context is, its connectors, outputs, subagents and background tasks, and the changes it has made (uses `tc-panel-card`, `tc-subagent-list`).
 
 - **Element:** `<tc-session-panel>`
-- **Size:** 27.4 KB gzip · 104.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 27.3 KB gzip · 104.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -450,29 +450,28 @@ announced.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This piece alone** | 8.2 KB | 3.2 KB |
-| Lit · the library every element is built on, the parts it uses | 22.1 KB | – |
-| `internal/settings` · Shared Trenchcoat code | 14.5 KB | – |
-| `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This piece alone** | 8.1 KB | 3.1 KB |
+| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
+| `internal/settings` · Shared Trenchcoat code | 14.4 KB | – |
+| `internal/popover` · Shared Trenchcoat code | 9.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
 | `internal/meter` · Shared Trenchcoat code | 0.7 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/icons` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| [subagent-list](../components/subagent-list.md) · Element it renders | 13.1 KB | – |
-| [change-list](../components/change-list.md) · Element it renders | 12.3 KB | – |
-| [check-status](../components/check-status.md) · Element it renders | 10.2 KB | – |
-| [icon-rail](../components/icon-rail.md) · Element it renders | 8.8 KB | – |
-| [environment-list](../components/environment-list.md) · Element it renders | 6.4 KB | – |
-| [meter-row](../components/meter-row.md) · Element it renders | 6.1 KB | – |
-| [panel-card](../components/panel-card.md) · Element it renders | 6.1 KB | – |
+| [subagent-list](../components/subagent-list.md) · Element it renders | 12.4 KB | – |
+| [change-list](../components/change-list.md) · Element it renders | 11.5 KB | – |
+| [check-status](../components/check-status.md) · Element it renders | 9.4 KB | – |
+| [icon-rail](../components/icon-rail.md) · Element it renders | 8.3 KB | – |
+| [meter-row](../components/meter-row.md) · Element it renders | 5.7 KB | – |
+| [environment-list](../components/environment-list.md) · Element it renders | 5.6 KB | – |
+| [panel-card](../components/panel-card.md) · Element it renders | 5.3 KB | – |
 | [switch](../components/switch.md) · Element it renders | 2.8 KB | – |
-| **Added to a page that already has Lit** | **110.5 KB** | **28.3 KB** |
-| With Lit – the first component on a page | 132.4 KB | 35.7 KB |
+| **Added to a page that already has Lit** | **104.3 KB** | **27.3 KB** |
+| With Lit – the first component on a page | 122.7 KB | 33.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -482,7 +481,7 @@ announced.
 | --- | --- | --- |
 | First render | **0.2 ms** | default properties, 1 DOM nodes – to layout, median of 7 |
 | Typical update | **0.1 ms** | re-render with the same data |
-| First on the page | 1.6 ms | default properties; includes adding its CSS to the document |
+| First on the page | 1.5 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

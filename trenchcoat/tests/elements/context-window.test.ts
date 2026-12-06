@@ -44,9 +44,9 @@ const until = async (check: () => void, ms = 3000) => {
 
 describe(`tc-context-window`, () => {
   test("the host is the root and the group, named by the heading; it carries the level", async () => {
-    const el = await fixture<TcContextWindow>(html`<tc-context-window look=clean model="Opus" .parts=${parts} .limit=${128000}></tc-context-window>`);
+    const el = await fixture<TcContextWindow>(html`<tc-context-window model="Opus" .parts=${parts} .limit=${128000}></tc-context-window>`);
     expect(el.dataset.ui).toBe("cw");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.getAttribute("role")).toBe("group");
     expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("Context window");
     expect(el.dataset.level).toBe("ok");
@@ -60,7 +60,7 @@ describe(`tc-context-window`, () => {
   });
 
   test("parts stay the source of truth: new parts show as soon as they're passed", async () => {
-    const el = await fixture<TcContextWindow>(html`<tc-context-window look=clean .parts=${parts.slice(0, 1)} .limit=${128000}></tc-context-window>`);
+    const el = await fixture<TcContextWindow>(html`<tc-context-window .parts=${parts.slice(0, 1)} .limit=${128000}></tc-context-window>`);
     expect(el.querySelectorAll(".ui-cw__part")).toHaveLength(1);
     el.parts = parts;
     await settle();
@@ -69,7 +69,7 @@ describe(`tc-context-window`, () => {
 
   test("a rejected onCompact leaves the part uncompacted, says so, and can be retried", async () => {
     const onCompact = vi.fn().mockRejectedValueOnce(new Error("quota")).mockResolvedValue(undefined);
-    const el = await fixture<TcContextWindow>(html`<tc-context-window look=clean .parts=${parts} .limit=${128000} .onCompact=${onCompact}></tc-context-window>`);
+    const el = await fixture<TcContextWindow>(html`<tc-context-window .parts=${parts} .limit=${128000} .onCompact=${onCompact}></tc-context-window>`);
     button(el, "Compact Conversation")!.click();
     await until(() => expect(status(el).textContent).toMatch(/Couldn't compact Conversation/));
     expect(onCompact).toHaveBeenCalledWith("chat", expect.objectContaining({ signal: expect.any(AbortSignal) }));
@@ -84,7 +84,7 @@ describe(`tc-context-window`, () => {
   test("removing an item fires tc-remove-item; a listener alone doesn't freeze it; new items from the parent show again", async () => {
     const files = (ids: string[]): ContextPart[] => [{ id: "files", label: "Files", items: ids.map((id) => ({ id, label: id, tokens: 1000 })) }];
     const removed: unknown[] = [];
-    const el = await fixture<TcContextWindow>(html`<tc-context-window look=clean .parts=${files(["a.ts", "b.ts"])} .limit=${128000} @tc-remove-item=${(e: CustomEvent) => removed.push(e.detail)}></tc-context-window>`);
+    const el = await fixture<TcContextWindow>(html`<tc-context-window .parts=${files(["a.ts", "b.ts"])} .limit=${128000} @tc-remove-item=${(e: CustomEvent) => removed.push(e.detail)}></tc-context-window>`);
     button(el, "Remove a.ts")!.click();
     await until(() => expect(removed).toEqual([{ partId: "files", itemId: "a.ts" }]));
     await settle();
@@ -102,7 +102,7 @@ describe(`tc-context-window`, () => {
   test("a compaction shrinks the part until the parent passes its own size", async () => {
     const onCompact = vi.fn().mockResolvedValue(undefined);
     const chat = (tokens: number): ContextPart[] => [{ id: "chat", label: "Conversation", tokens, compact: 0.5 }];
-    const el = await fixture<TcContextWindow>(html`<tc-context-window look=clean .parts=${chat(40000)} .limit=${128000} .onCompact=${onCompact}></tc-context-window>`);
+    const el = await fixture<TcContextWindow>(html`<tc-context-window .parts=${chat(40000)} .limit=${128000} .onCompact=${onCompact}></tc-context-window>`);
     button(el, "Compact Conversation")!.click();
     await until(() => expect(el.querySelector(".ui-cw__sr")!.textContent).toMatch(/^20\.0K of/));
     el.parts = chat(12000);
@@ -116,7 +116,7 @@ describe(`tc-context-window`, () => {
       signal = o.signal;
       return new Promise<void>(() => {});
     };
-    const el = await fixture<TcContextWindow>(html`<tc-context-window look=clean .parts=${parts} .limit=${128000} .onCompact=${onCompact}></tc-context-window>`);
+    const el = await fixture<TcContextWindow>(html`<tc-context-window .parts=${parts} .limit=${128000} .onCompact=${onCompact}></tc-context-window>`);
     button(el, "Compact Conversation")!.click();
     await sleep(50);
     expect(signal?.aborted).toBe(false);
@@ -125,7 +125,7 @@ describe(`tc-context-window`, () => {
   });
 
   test("no button inside a button; the part's button is named by its label and opens its items", async () => {
-    const el = await fixture<TcContextWindow>(html`<tc-context-window look=clean .parts=${mixed} .limit=${128000}></tc-context-window>`);
+    const el = await fixture<TcContextWindow>(html`<tc-context-window .parts=${mixed} .limit=${128000}></tc-context-window>`);
     expect(el.querySelector("button button")).toBeNull();
     const toggle = button(el, "Files")!;
     expect(toggle.getAttribute("aria-expanded")).toBe("false");
@@ -139,7 +139,7 @@ describe(`tc-context-window`, () => {
   });
 
   test("a status region is there from mount; the hover caption is not live", async () => {
-    const el = await fixture<TcContextWindow>(html`<tc-context-window look=clean .parts=${mixed} .limit=${128000}></tc-context-window>`);
+    const el = await fixture<TcContextWindow>(html`<tc-context-window .parts=${mixed} .limit=${128000}></tc-context-window>`);
     expect(el.querySelector("[aria-live]")).toBeNull();
     expect(status(el).textContent).toBe("");
     el.querySelector(".ui-cw__part")!.dispatchEvent(new PointerEvent("pointerenter", { pointerType: "mouse" }));
@@ -156,7 +156,7 @@ describe(`tc-context-window`, () => {
   test("Compact keeps focus while it works; when it folds away focus moves on, not to <body>", async () => {
     const onCompact = vi.fn().mockResolvedValue(undefined);
     const actions: unknown[] = [];
-    const el = await fixture<TcContextWindow>(html`<tc-context-window look=clean .parts=${parts} .limit=${128000} .onCompact=${onCompact} action-label="New chat" @tc-action=${(e: CustomEvent) => actions.push(e.detail)}></tc-context-window>`);
+    const el = await fixture<TcContextWindow>(html`<tc-context-window .parts=${parts} .limit=${128000} .onCompact=${onCompact} action-label="New chat" @tc-action=${(e: CustomEvent) => actions.push(e.detail)}></tc-context-window>`);
     const b = button(el, "Compact Conversation")!;
     b.focus();
     b.click();
@@ -173,7 +173,7 @@ describe(`tc-context-window`, () => {
   });
 
   test("removing an item moves focus to the next item's ×, then to the part's button", async () => {
-    const el = await fixture<TcContextWindow>(html`<tc-context-window look=clean .parts=${mixed} .limit=${128000}></tc-context-window>`);
+    const el = await fixture<TcContextWindow>(html`<tc-context-window .parts=${mixed} .limit=${128000}></tc-context-window>`);
     button(el, "Files")!.click();
     await settle();
     const first = button(el, "Remove a.ts")!;
@@ -191,7 +191,7 @@ describe(`tc-context-window`, () => {
   });
 
   test("status: shown in the tray and announced through the region that's there from the start (from context-map)", async () => {
-    const el = await fixture<TcContextWindow>(html`<tc-context-window look=clean .parts=${parts} .limit=${128000}></tc-context-window>`);
+    const el = await fixture<TcContextWindow>(html`<tc-context-window .parts=${parts} .limit=${128000}></tc-context-window>`);
     const region = status(el);
     expect(region.textContent).toBe("");
     el.status = "Compacting";
@@ -205,7 +205,7 @@ describe(`tc-context-window`, () => {
   });
 
   test("compaction: the line under the parts adds it up, is named in words, and a new one is announced (from context-map)", async () => {
-    const el = await fixture<TcContextWindow>(html`<tc-context-window look=clean .parts=${parts} .limit=${128000}></tc-context-window>`);
+    const el = await fixture<TcContextWindow>(html`<tc-context-window .parts=${parts} .limit=${128000}></tc-context-window>`);
     expect(el.querySelector(".ui-cw__fates")).toBeNull();
     el.compaction = {
       before: 120000,
@@ -235,7 +235,7 @@ describe(`tc-context-window`, () => {
   test("a model icon element is cloned next to the model name", async () => {
     const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     icon.setAttribute("data-mine", "");
-    const el = await fixture<TcContextWindow>(html`<tc-context-window look=clean model="Opus" .modelIcon=${icon} .parts=${parts} .limit=${128000}></tc-context-window>`);
+    const el = await fixture<TcContextWindow>(html`<tc-context-window model="Opus" .modelIcon=${icon} .parts=${parts} .limit=${128000}></tc-context-window>`);
     expect(el.querySelector(".ui-cw__model-icon svg[data-mine]")).toBeTruthy();
     expect(el.querySelector(".ui-cw__model")!.textContent).toBe("Opus");
     expect(icon.isConnected).toBe(false);
@@ -259,12 +259,12 @@ test("removed, it leaves no timers or frames behind", async () => {
   clear.mockRestore();
 });
 
-test("axe: no violations in either look", async () => {
+test("axe: no violations", async () => {
   const wrap = await fixture(html`<div>
     <tc-context-window model="Opus" action-label="New chat" .parts=${mixed} .limit=${128000}></tc-context-window>
-    <tc-context-window look="clean" heading="Clean" action-label="New chat" .parts=${mixed} .limit=${50000}></tc-context-window>
+    <tc-context-window heading="Clean" action-label="New chat" .parts=${mixed} .limit=${50000}></tc-context-window>
     <tc-context-window heading="Compacted" status="Reading files" .compaction=${{ before: 90000, kept: mixed[0].items, dropped: [{ id: "x", label: "x", tokens: 9000 }] }} .parts=${mixed} .limit=${128000}></tc-context-window>
-    <tc-context-window look="clean" heading="Compacted clean" status="Reading files" .compaction=${{ before: 90000, summarized: mixed[0].items, summary: 400 }} .parts=${mixed} .limit=${128000}></tc-context-window>
+    <tc-context-window heading="Compacted clean" status="Reading files" .compaction=${{ before: 90000, summarized: mixed[0].items, summary: 400 }} .parts=${mixed} .limit=${128000}></tc-context-window>
   </div>`);
   for (const a of document.getAnimations()) a.finish();
   const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

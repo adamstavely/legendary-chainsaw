@@ -35,7 +35,4 @@ export class PageSlide {
   @Input() set duration(v: TcPageSlide["duration"] | `${number}`) {
     this.#el.duration = typeof v === "string" ? Number(v) : v;
   }
-  @Input() set look(v: TcPageSlide["look"]) {
-    this.#el.look = v;
-  }
 }

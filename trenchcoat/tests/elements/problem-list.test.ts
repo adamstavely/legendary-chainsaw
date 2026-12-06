@@ -21,7 +21,7 @@ const PROBLEMS: ProblemItem[] = [
   { path: "src/lib/freezer.ts", line: 3, column: 50, severity: "error", message: "Cannot find name 'Reading'.", source: "ts", code: "TS2304", fix: "Import 'Reading'" },
   { path: "README.md", line: 1, severity: "info", message: "Heading is long.", id: "md-1" },
 ];
-const make = (look: "clean" = "clean", problems: ProblemItem[] = PROBLEMS) => fixture<TcProblemList>(html`<tc-problem-list look=${look} .problems=${problems}></tc-problem-list>`);
+const make = (problems: ProblemItem[] = PROBLEMS) => fixture<TcProblemList>(html`<tc-problem-list .problems=${problems}></tc-problem-list>`);
 const rows = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-prob__row")];
 const file = (el: Element, path: string) => el.querySelector<HTMLElement>(`.ui-prob__file[title="${path}"]`)!;
 const problem = (el: Element, i: number) => el.querySelectorAll<HTMLElement>(".ui-prob__problem")[i];
@@ -34,9 +34,9 @@ const key = async (el: TcProblemList, k: string, target: Element = document.acti
 
 describe("tc-problem-list", () => {
   test(`files worst first, problems by severity then line, counts, one tab stop`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("prob");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector('[role="tree"]')!.getAttribute("aria-label")).toBe("Problems");
     expect([...el.querySelectorAll<HTMLElement>(".ui-prob__file")].map((f) => f.title)).toEqual(["src/lib/freezer.ts", "tests/a.test.ts", "README.md"]);
     expect(messages(el)).toEqual(["Error: Cannot find name 'Reading'.", "Warning: Prefer const.", "Warning: Unused variable 'x'.", "Info: Heading is long."]);
@@ -126,7 +126,7 @@ describe("tc-problem-list", () => {
       { path: "src/a.ts", line: 3, column: 5, severity: "error", message: "Cannot find name 'x'.", source: "eslint" },
       { path: "src/a.ts", line: 9, column: 5, severity: "error", message: "Other." },
     ];
-    const el = await make("clean", twins);
+    const el = await make(twins);
     const keys = rows(el).map((r) => r.dataset.key);
     expect(new Set(keys).size).toBe(keys.length);
     expect(problemKey(twins[0])).not.toBe(problemKey(twins[1]));
@@ -182,7 +182,7 @@ describe("tc-problem-list", () => {
   });
 
   test("no problems shows a check; running says so", async () => {
-    const el = await make("clean", []);
+    const el = await make([]);
     expect(el.querySelector(".ui-prob__empty")!.textContent).toBe("No problems");
     expect(el.querySelector(".ui-prob__empty-mark")).not.toBeNull();
     el.status = "running";
@@ -223,7 +223,7 @@ describe("tc-problem-list", () => {
       test(`axe: ${theme}`, async () => {
         document.documentElement.classList.toggle("dark", theme === "dark");
         document.documentElement.style.colorScheme = theme;
-        const el = await make("clean");
+        const el = await make();
         el.selected = problemKey(PROBLEMS[2]);
         el.actions = [{ id: "rerun", label: "Run again", icon: "M3 12h18" }];
         await finish(el.parentElement!);

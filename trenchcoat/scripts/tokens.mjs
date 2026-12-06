@@ -23,26 +23,26 @@ export const THEME_RULES = `:where(${SYSTEM}) { color-scheme: light dark; }
 /**
  * Forced colours (Windows High Contrast, forced-colors: active) drop box-shadows and replace author colours, so
  * edges drawn with box-shadow and states shown by a fill disappear. These rules give every control in a component
- * (any element inside a [data-look] root) a system-colour edge, show selected / pressed / checked / current states
+ * (any element inside a [data-tc] root) a system-colour edge, show selected / pressed / checked / current states
  * with Highlight, and draw switch knobs. They live in tokens.css (section 3b), which components rely on. :not(#tc-fc) matches everything but lifts the rules to id specificity, so
  * they win over a component's own (even !important) colour rules. Selected items opt out of forced colours
  * (forced-color-adjust: none) because the text backplate would otherwise paint Canvas behind HighlightText. tokens.mjs --check keeps tokens.css section 3b in
  * step.
  */
 export const FORCED_RULES = `@media (forced-colors: active) {
-  :where([data-look], [data-look] *):not(#tc-fc):is(button, [role="button"], [role="switch"], [role="combobox"], [role="checkbox"], [role="radio"], input:not([type="hidden"]), select, textarea):not([role="option"], [role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"], [role="tab"], [role="treeitem"], [role="gridcell"], [role="row"]) { border: 1px solid ButtonText !important; }
-  :where([data-look], [data-look] *):not(#tc-fc):is(input, select, textarea) { border-color: FieldText !important; }
-  :where([data-look], [data-look] *):not(#tc-fc):is([role="listbox"], [role="menu"], [role="dialog"], [role="tooltip"], [role="tablist"], [role="radiogroup"]) { outline: 1px solid CanvasText; }
-  :where([data-look], [data-look] *):not(#tc-fc):is([aria-selected="true"], [aria-pressed="true"], [aria-checked="true"], [aria-current]:not([aria-current="false"])) { forced-color-adjust: none; background: Highlight !important; color: HighlightText !important; }
-  :where([data-look], [data-look] *):not(#tc-fc):is([aria-selected="true"], [aria-pressed="true"], [aria-checked="true"], [aria-current]:not([aria-current="false"])) * { color: HighlightText !important; background: none !important; }
-  :where([data-look], [data-look] *):not(#tc-fc)[role="switch"] span:empty { background: ButtonText !important; }
-  :where([data-look], [data-look] *):not(#tc-fc)[role="switch"][aria-checked="true"] span:empty { background: HighlightText !important; }
-  :where([data-look], [data-look] *):not(#tc-fc):is(:disabled, [aria-disabled="true"]) { color: GrayText !important; border-color: GrayText !important; }
+  :where([data-tc], [data-tc] *):not(#tc-fc):is(button, [role="button"], [role="switch"], [role="combobox"], [role="checkbox"], [role="radio"], input:not([type="hidden"]), select, textarea):not([role="option"], [role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"], [role="tab"], [role="treeitem"], [role="gridcell"], [role="row"]) { border: 1px solid ButtonText !important; }
+  :where([data-tc], [data-tc] *):not(#tc-fc):is(input, select, textarea) { border-color: FieldText !important; }
+  :where([data-tc], [data-tc] *):not(#tc-fc):is([role="listbox"], [role="menu"], [role="dialog"], [role="tooltip"], [role="tablist"], [role="radiogroup"]) { outline: 1px solid CanvasText; }
+  :where([data-tc], [data-tc] *):not(#tc-fc):is([aria-selected="true"], [aria-pressed="true"], [aria-checked="true"], [aria-current]:not([aria-current="false"])) { forced-color-adjust: none; background: Highlight !important; color: HighlightText !important; }
+  :where([data-tc], [data-tc] *):not(#tc-fc):is([aria-selected="true"], [aria-pressed="true"], [aria-checked="true"], [aria-current]:not([aria-current="false"])) * { color: HighlightText !important; background: none !important; }
+  :where([data-tc], [data-tc] *):not(#tc-fc)[role="switch"] span:empty { background: ButtonText !important; }
+  :where([data-tc], [data-tc] *):not(#tc-fc)[role="switch"][aria-checked="true"] span:empty { background: HighlightText !important; }
+  :where([data-tc], [data-tc] *):not(#tc-fc):is(:disabled, [aria-disabled="true"]) { color: GrayText !important; border-color: GrayText !important; }
 }`;
 
 /** Where the semantic and pattern tokens are declared: the page root and every Trenchcoat host, so a token an app
  *  overrides on a wrapper reaches the tokens built from it inside each component */
-export const SCOPE = ":where(:root, [data-look])";
+export const SCOPE = ":where(:root, [data-tc])";
 
 /** Declarations of the first top-level block whose selector starts with `selectorStart` */
 function block(css, selectorStart) {
@@ -98,7 +98,7 @@ export function fallbackCss(dictionary = DICTIONARY) {
       })
       .filter(Boolean)
       .join("\n");
-  const themed = (sel) => `:where(${sel}),\n  :where(${sel}) :where([data-look])`;
+  const themed = (sel) => `:where(${sel}),\n  :where(${sel}) :where([data-tc])`;
   const os = `:root:not(${LIGHT}), ${SYSTEM}`;
   return `@supports not (color: light-dark(#000, #fff)) {
   ${SCOPE} {

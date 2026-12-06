@@ -46,7 +46,4 @@ export class GradientText {
   @Input() set as(v: TcGradientText["as"]) {
     this.#el.as = v;
   }
-  @Input() set look(v: TcGradientText["look"]) {
-    this.#el.look = v;
-  }
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import type { ComponentPropsWithoutRef, ReactNode, Ref } from "react";
-import { PublishReadiness as TcPublishReadiness, type Look, type ReadinessBlocker, type ReadinessCheck } from "@adamstavely/trenchcoat/react";
+import { PublishReadiness as TcPublishReadiness, type ReadinessBlocker, type ReadinessCheck } from "@adamstavely/trenchcoat/react";
 
 /*
  * Publish Readiness – what must pass before something is released. A summary card says how close the release is
@@ -43,8 +43,6 @@ type OwnProps = {
   note?: ReactNode;
   /** The action's label – "Submit for approval" by default */
   publishLabel?: string;
-  /** @deprecated Ignored: Trenchcoat has one design */
-  look?: Look;
   className?: string;
   /** The root element – the <tc-publish-readiness> element */
   ref?: Ref<HTMLDivElement>;
@@ -68,7 +66,7 @@ export function PublishReadiness({
   description,
   note,
   publishLabel = "Submit for approval",
-  look: _look,
+ 
   className,
   ref,
   ...rest

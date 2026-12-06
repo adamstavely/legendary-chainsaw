@@ -9,7 +9,7 @@
 Work with a team of agents while they work – their conversation with a composer in the middle, the team's plan ticking off beside it, the shared context under it; picking an agent points at its steps and its messages (uses `collaboration-stream`, `meter-row`, `segmented-control`)
 
 - **Element:** `<tc-live-session>`
-- **Size:** 34.2 KB gzip · 123.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 34.1 KB gzip · 123.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -477,25 +477,24 @@ words. Marks are hidden. The stream announces its own messages.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This piece alone** | 12.8 KB | 4.7 KB |
-| Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This piece alone** | 12.3 KB | 4.6 KB |
+| Lit · the library every element is built on, the parts it uses | 18.3 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 1.1 KB | – |
 | `internal/meter` · Shared Trenchcoat code | 0.7 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/format` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| [mention-picker](../components/mention-picker.md) · Element it renders | 39.8 KB | – |
-| [collaboration-stream](../components/collaboration-stream.md) · Element it renders | 34.1 KB | – |
-| [segmented-control](../components/segmented-control.md) · Element it renders | 32.3 KB | – |
-| [meter-row](../components/meter-row.md) · Element it renders | 6.1 KB | – |
-| **Added to a page that already has Lit** | **139.9 KB** | **36.3 KB** |
-| With Lit – the first component on a page | 161.7 KB | 43.5 KB |
+| [mention-picker](../components/mention-picker.md) · Element it renders | 37.6 KB | – |
+| [collaboration-stream](../components/collaboration-stream.md) · Element it renders | 33.0 KB | – |
+| [segmented-control](../components/segmented-control.md) · Element it renders | 21.7 KB | – |
+| [meter-row](../components/meter-row.md) · Element it renders | 5.7 KB | – |
+| **Added to a page that already has Lit** | **123.6 KB** | **34.1 KB** |
+| With Lit – the first component on a page | 141.9 KB | 40.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -503,9 +502,9 @@ words. Marks are hidden. The stream announces its own messages.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.7 ms** | default properties, 66 DOM nodes – to layout, median of 7 |
-| Typical update | **0.1 ms** | re-render with the same data |
-| First on the page | 28 ms | default properties; includes adding its CSS to the document |
+| First render | **1.8 ms** | default properties, 66 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | re-render with the same data |
+| First on the page | 25 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

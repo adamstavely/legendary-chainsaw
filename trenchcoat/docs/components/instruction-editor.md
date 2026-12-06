@@ -9,7 +9,7 @@
 System and developer instructions with variable chips, missing and unused warnings, an app-supplied token count, versions and a word diff
 
 - **Element:** `<tc-instruction-editor>`
-- **Size:** 25.2 KB gzip · 95.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 25.1 KB gzip · 95.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -527,20 +527,19 @@ button reads “Insert {{company}} 1×, Trading name”. A status region announc
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 35.6 KB | 9.9 KB |
-| Lit · the library every element is built on, the parts it uses | 22.2 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 34.6 KB | 9.7 KB |
+| Lit · the library every element is built on, the parts it uses | 18.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.9 KB | – |
 | `internal/text-diff` · Shared Trenchcoat code | 0.8 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| [inline-diff](inline-diff.md) · Element it renders | 41.6 KB | – |
-| [segmented-control](segmented-control.md) · Element it renders | 32.3 KB | – |
-| **Added to a page that already has Lit** | **120.8 KB** | **28.5 KB** |
-| With Lit – the first component on a page | 143.6 KB | 36.0 KB |
+| [inline-diff](inline-diff.md) · Element it renders | 28.9 KB | – |
+| [segmented-control](segmented-control.md) · Element it renders | 21.7 KB | – |
+| **Added to a page that already has Lit** | **95.0 KB** | **25.1 KB** |
+| With Lit – the first component on a page | 114.3 KB | 31.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -548,13 +547,13 @@ button reads “Insert {{company}} 1×, Trading name”. A status region announc
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.3 ms** | the gallery demo's data, 166 DOM nodes – to layout, median of 7 |
-| Typical update | **0.7 ms** | one item of variables replaced |
-| First on the page | 16 ms | default properties; includes adding its CSS to the document |
-| 100 items | 5.5 ms | variables: first render, 742 nodes; update 0.7 ms |
-| 1,000 items | 34 ms | variables: first render, 6,142 nodes; update 3.3 ms |
+| First render | **2.2 ms** | the gallery demo's data, 166 DOM nodes – to layout, median of 7 |
+| Typical update | **0.6 ms** | one item of variables replaced |
+| First on the page | 15 ms | default properties; includes adding its CSS to the document |
+| 100 items | 5.0 ms | variables: first render, 742 nodes; update 0.6 ms |
+| 1,000 items | 36 ms | variables: first render, 6,142 nodes; update 4.2 ms |
 
-1,000 items of variables: 34 ms, 6,142 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of variables: 36 ms, 6,142 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

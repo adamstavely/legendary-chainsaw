@@ -99,9 +99,6 @@ export class Heatmap {
   @Input() set layout(v: TcHeatmap["layout"]) {
     this.#el.layout = v;
   }
-  @Input() set look(v: TcHeatmap["look"]) {
-    this.#el.look = v;
-  }
   /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
   @Input() set hideIcon(v: TcHeatmap["hideIcon"] | "" | "true" | "false") {
     this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;

@@ -9,7 +9,7 @@
 What's in a file without opening it – an AI summary that streams in, key points citing their pages or times, the people, organisations, dates and amounts it mentions, and Copy, Regenerate and Open file
 
 - **Element:** `<tc-file-summary>`
-- **Size:** 11.4 KB gzip · 35.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.4 KB gzip · 35.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -479,19 +479,18 @@ headed “Key points”, “People & organisations” and “Dates & amounts”.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 24.6 KB | 7.8 KB |
-| Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| **This component alone** | 23.5 KB | 7.7 KB |
+| Lit · the library every element is built on, the parts it uses | 17.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
 | `internal/summary-shell` · Shared Trenchcoat code | 2.4 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.6 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.5 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
-| **Added to a page that already has Lit** | **38.3 KB** | **12.0 KB** |
-| With Lit – the first component on a page | 59.9 KB | 19.1 KB |
+| **Added to a page that already has Lit** | **35.7 KB** | **11.4 KB** |
+| With Lit – the first component on a page | 53.9 KB | 17.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -501,7 +500,7 @@ headed “Key points”, “People & organisations” and “Dates & amounts”.
 | --- | --- | --- |
 | First render | **0.6 ms** | the gallery demo's data, 24 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | re-render with the same data |
-| First on the page | 9.7 ms | default properties; includes adding its CSS to the document |
+| First on the page | 9.0 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

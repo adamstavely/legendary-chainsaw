@@ -66,10 +66,9 @@ const RISKS: Risk[] = [
     status: "open",
   },
 ];
-const make = (look = "clean", risks = RISKS) =>
+const make = (risks = RISKS) =>
   fixture<TcRiskRegister>(
     html`<tc-risk-register
-      look=${look}
       heading="Field risks"
       .risks=${risks}
     ></tc-risk-register>`,
@@ -105,7 +104,7 @@ describe("tc-risk-register", () => {
   });
 
   test(`a 5 × 5 grid with counts and bands named, a legend, and the register by score`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("rrg");
     const grid = el.querySelector('[role="grid"]')!;
     expect(grid.getAttribute("aria-labelledby")).toBe(
@@ -333,7 +332,7 @@ describe("tc-risk-register", () => {
     expect(cell(el, 1, 5).getAttribute("aria-label")).toContain(
       "impact 5 Huge",
     );
-    const empty = await make("clean", []);
+    const empty = await make([]);
     expect(text(empty.querySelector(".ui-rrg__empty"))).toBe(
       "No risks recorded yet.",
     );
@@ -387,7 +386,7 @@ describe("tc-risk-register", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, filtered and with a risk open`, async () => {
+    test(`axe (${theme}): no violations, filtered and with a risk open`, async () => {
       const wrap = await fixture(
         html`<div
           data-tc-theme=${theme}
@@ -400,7 +399,6 @@ describe("tc-risk-register", () => {
             .risks=${RISKS}
           ></tc-risk-register>
           <tc-risk-register
-            look="clean"
             heading="Filtered"
             .cell=${{ likelihood: 2, impact: 4 }}
             .risks=${RISKS}

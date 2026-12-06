@@ -232,8 +232,8 @@ describe("accessibility", () => {
   for (const scheme of ["light", "dark"]) {
     test(`no axe violations, ${scheme}, the form and the ready state`, async () => {
       const wrap = await fixture<HTMLElement>(
-        html`<div data-look=clean style=${`color-scheme: ${scheme}; background: Canvas; color: CanvasText`}>
-          <tc-export-dialog look=clean description="Fraud-review cases" .counts=${{ selected: 0, filtered: 340, all: 12480 }} .columns=${COLUMNS} email="noor@ledgerline.example"></tc-export-dialog>
+        html`<div data-tc style=${`color-scheme: ${scheme}; background: Canvas; color: CanvasText`}>
+          <tc-export-dialog description="Fraud-review cases" .counts=${{ selected: 0, filtered: 340, all: 12480 }} .columns=${COLUMNS} email="noor@ledgerline.example"></tc-export-dialog>
         </div>`,
       );
       const el = wrap.querySelector<TcExportDialog>("tc-export-dialog")!;

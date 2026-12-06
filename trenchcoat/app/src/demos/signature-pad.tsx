@@ -68,9 +68,9 @@ export default function Demo({ ui }: { ui: typeof UI }) {
         {svgSize ? ` ${svgSize}` : ""}
       </div>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))", gap: 12 }}>
-        <SignaturePad look="clean" title="Witness" signer="Witness" date={DATE} required invalid allowTyped />
-        <SignaturePad look="clean" title="Supervisor" signer="Tomás Ferreira" date={DATE} defaultValue={{ kind: "typed", text: "Tomás Ferreira" }} allowTyped />
-        <SignaturePad look="clean" title="Data steward" signer="Ines Okafor" date={DATE} defaultValue={STORED} readonly />
+        <SignaturePad title="Witness" signer="Witness" date={DATE} required invalid allowTyped />
+        <SignaturePad title="Supervisor" signer="Tomás Ferreira" date={DATE} defaultValue={{ kind: "typed", text: "Tomás Ferreira" }} allowTyped />
+        <SignaturePad title="Data steward" signer="Ines Okafor" date={DATE} defaultValue={STORED} readonly />
       </div>
     </div>
   );

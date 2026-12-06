@@ -46,9 +46,9 @@ async function chat(extra: { manual?: boolean } = {}) {
 
 describe("tc-chat-minimap", () => {
   test(`a listbox of the messages, one tab stop, each read with where it falls`, async () => {
-    const el = await fixture<TcChatMinimap>(html`<tc-chat-minimap look=clean manual current="q2" .items=${ITEMS}></tc-chat-minimap>`);
+    const el = await fixture<TcChatMinimap>(html`<tc-chat-minimap manual current="q2" .items=${ITEMS}></tc-chat-minimap>`);
     expect(el.dataset.ui).toBe("cmm");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(rail(el).getAttribute("aria-label")).toBe("Your messages");
     expect(rail(el).tabIndex).toBe(0);
     expect(options(el)).toHaveLength(5);
@@ -205,10 +205,10 @@ describe("tc-chat-minimap", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="display: flex; gap: 48px; padding: 16px 16px 16px 320px; background: var(--tc-surface-base)">
         <tc-chat-minimap manual current="q2" .items=${ITEMS}></tc-chat-minimap>
-        <tc-chat-minimap look="clean" manual current="q4" label="Your questions" .items=${ITEMS}></tc-chat-minimap>
+        <tc-chat-minimap manual current="q4" label="Your questions" .items=${ITEMS}></tc-chat-minimap>
       </div>`);
       const first = wrap.querySelector("tc-chat-minimap")!;
       rail(first).focus();

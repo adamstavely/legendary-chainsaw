@@ -9,7 +9,7 @@
 One comment with replies – an assistant reports what it did, folds open details and answers @mentions
 
 - **Element:** `<tc-comment-thread>`
-- **Size:** 11.4 KB gzip · 36.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.4 KB gzip · 36.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -468,19 +468,18 @@ discount… Edited 3 cells in Pricing”), and a failure as
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 26.7 KB | 8.2 KB |
-| Lit · the library every element is built on, the parts it uses | 19.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/comment` · Shared Trenchcoat code | 4.3 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 22.5 KB | 7.4 KB |
+| Lit · the library every element is built on, the parts it uses | 16.3 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/comment` · Shared Trenchcoat code | 3.9 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.7 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **42.2 KB** | **12.6 KB** |
-| With Lit – the first component on a page | 62.8 KB | 19.3 KB |
+| **Added to a page that already has Lit** | **36.2 KB** | **11.4 KB** |
+| With Lit – the first component on a page | 53.3 KB | 17.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -488,13 +487,13 @@ discount… Edited 3 cells in Pricing”), and a failure as
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.2 ms** | the gallery demo's data, 59 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of messages replaced |
-| First on the page | 11 ms | default properties; includes adding its CSS to the document |
-| 100 items | 10 ms | messages: first render, 1,281 nodes; update 1.8 ms |
-| 1,000 items | 115 ms | messages: first render, 12,681 nodes; update 18 ms |
+| First render | **1.3 ms** | the gallery demo's data, 59 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of messages replaced |
+| First on the page | 9.1 ms | default properties; includes adding its CSS to the document |
+| 100 items | 8.8 ms | messages: first render, 1,281 nodes; update 1.8 ms |
+| 1,000 items | 99 ms | messages: first render, 12,681 nodes; update 19 ms |
 
-1,000 items of messages: 115 ms. It renders every item, so a first render passes 50 ms (a long task) at about 440 items – page or filter longer lists.
+1,000 items of messages: 99 ms. It renders every item, so a first render passes 50 ms (a long task) at about 510 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -9,7 +9,7 @@
 Sources a knowledge base answers from – ingestion state and progress, docs and chunks, sync schedule, stale and duplicate warnings, and a handoff to chunk review
 
 - **Element:** `<tc-knowledge-source-manager>`
-- **Size:** 17.8 KB gzip · 62.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 17.7 KB gzip · 62.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -513,17 +513,16 @@ says what to do first.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 52.6 KB | 14.4 KB |
-| Lit · the library every element is built on, the parts it uses | 22.0 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| **This component alone** | 52.1 KB | 14.3 KB |
+| Lit · the library every element is built on, the parts it uses | 18.6 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 2.9 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/format` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **64.6 KB** | **18.3 KB** |
-| With Lit – the first component on a page | 87.6 KB | 25.8 KB |
+| **Added to a page that already has Lit** | **62.6 KB** | **17.7 KB** |
+| With Lit – the first component on a page | 82.2 KB | 24.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -533,10 +532,10 @@ says what to do first.
 | --- | --- | --- |
 | First render | **2.0 ms** | the gallery demo's data, 160 DOM nodes – to layout, median of 7 |
 | Typical update | **0.4 ms** | one item of sources replaced |
-| First on the page | 17 ms | default properties; includes adding its CSS to the document |
-| 10,000 items | 9.1 ms | sources: first render, 820 nodes; update 3.2 ms |
+| First on the page | 19 ms | default properties; includes adding its CSS to the document |
+| 10,000 items | 9.0 ms | sources: first render, 820 nodes; update 3.0 ms |
 
-Windowed: 10,000 items of sources render 820 nodes in 9.1 ms – only the rows near the viewport are in the page.
+Windowed: 10,000 items of sources render 820 nodes in 9.0 ms – only the rows near the viewport are in the page.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

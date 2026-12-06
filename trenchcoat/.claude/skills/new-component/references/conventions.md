@@ -63,8 +63,7 @@ declare global {
 `ui-exm__part`.
 
 - **One design:** one white card (`--tc-surface-raised`, `--tc-card-shadow`), with the header as its first row.
-  Selectors are just `[data-ui="exm"] …`; the host carries a fixed `data-look="clean"` marker, and there are no
-  per-look rules.
+  Selectors are just `[data-ui="exm"] …`; the host carries a `data-tc` marker, the scope the tokens apply to.
 - **Tokens only.** Use `var(--tc-…)` for every colour, space, radius, duration, easing, weight and line height. A
   value the tokens lack becomes a component token defined once on the host (`--tc-exm-gap: 3px`), not a literal at
   each use. `CONTRIBUTING.md` has the table of which token to use for which pattern.
@@ -178,7 +177,7 @@ The per-framework sections (Vue, Angular, Svelte) are generated; don't write the
 and `cleanup` from `./helpers`.
 
 Cover:
-1. **Per host:** the host's `data-ui` and `data-look`, roles and names, and one tab stop.
+1. **Per host:** the host's `data-ui` and `data-tc`, roles and names, and one tab stop.
 2. **What it computes:** levels, counts, totals, formatting, defaults, renamed labels.
 3. **Interaction:** click and keyboard, events with their detail, and `preventDefault()` keeping the state.
 4. **Edge cases:** empty data, data that disappears while selected, narrow width.

@@ -65,8 +65,7 @@
    "exported": true,
    "props": [],
    "hides": [
-    "children",
-    "look"
+    "children"
    ],
    "events": {}
   }
@@ -336,7 +335,7 @@
   "windowed": false
  },
  "size": {
-  "min": 17293,
-  "gzip": 5897
+  "min": 17172,
+  "gzip": 5856
  }
 }

@@ -31,9 +31,6 @@ export class HeaderBrand {
   @Input() set inverse(v: TcHeaderBrand["inverse"] | "" | "true" | "false") {
     this.#el.inverse = typeof v === "string" ? v !== "false" : v;
   }
-  @Input() set look(v: TcHeaderBrand["look"]) {
-    this.#el.look = v;
-  }
   /**
    * The linked brand was clicked ({ href }: HeaderBrandNavigate); cancelable – prevented, the link isn't followed
    * Types $event; the element dispatches the event itself.

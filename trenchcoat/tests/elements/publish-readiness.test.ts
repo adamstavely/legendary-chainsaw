@@ -35,8 +35,8 @@ const CHECKS: ReadinessCheck[] = [
 ];
 const READY: ReadinessCheck[] = CHECKS.map((c) => (c.state === "failed" ? { ...c, state: "passed" as const, blockers: [] } : c));
 
-const make = (look: "clean" = "clean", checks = CHECKS) =>
-  fixture<TcPublishReadiness>(html`<tc-publish-readiness look=${look} subject="Weekly digest" version="v1.3" description="Summarises the week" note="The owner approves." .checks=${checks}></tc-publish-readiness>`);
+const make = (checks = CHECKS) =>
+  fixture<TcPublishReadiness>(html`<tc-publish-readiness subject="Weekly digest" version="v1.3" description="Summarises the week" note="The owner approves." .checks=${checks}></tc-publish-readiness>`);
 const text = (el: Element | null) => el?.textContent!.replace(/\s+/g, " ").trim();
 const tracker = (el: Element) => el.querySelector<TcProgressTracker>("tc-progress-tracker")!;
 const dialog = (el: Element) => el.querySelector<TcDialog>("tc-dialog")!;
@@ -48,9 +48,9 @@ const tick = (el: Element, done: string[]) =>
 
 describe("tc-publish-readiness", () => {
   test(`the summary – title with version, pill, one tick per check, counts and status`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("prd");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(text(el.querySelector(".tc-head__title"))).toBe("Weekly digest v1.3");
     expect(text(el.querySelector(".tc-head__sub"))).toBe("Summarises the week");
     expect(text(el.querySelector(".ui-prd__pill"))).toBe("Blocked");
@@ -62,7 +62,7 @@ describe("tc-publish-readiness", () => {
     expect(text(el.querySelector(".ui-prd__count"))).toBe("1 of 4 checks passed");
     expect(text(el.querySelector(".ui-prd__status"))).toBe("2 blockers · 1 sign-off to give");
     expect(reviewButton(el).getAttribute("label")).toBe("Review checks");
-    expect(dialog(el).dataset.look).toBe("clean");
+    expect(dialog(el).dataset.tc).toBe("");
     expect(dialog(el).open).toBe(false);
   });
 
@@ -114,7 +114,7 @@ describe("tc-publish-readiness", () => {
   });
 
   test("signing off: tc-confirmed-change, the meter and status follow and it's announced; automated checks can't be ticked; preventDefault keeps it", async () => {
-    const el = await make("clean", READY);
+    const el = await make(READY);
     el.open = true;
     await settle();
     const seen: string[][] = [];
@@ -173,7 +173,7 @@ describe("tc-publish-readiness", () => {
   });
 
   test("publishing: tc-publish only when ready, and not with publish-disabled", async () => {
-    const el = await make("clean", READY);
+    const el = await make(READY);
     el.confirmed = ["owner"];
     el.open = true;
     await settle();
@@ -254,10 +254,10 @@ describe("tc-publish-readiness", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, with the dialog open`, async () => {
+    test(`axe (${theme}): no violations, with the dialog open`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-publish-readiness subject="Weekly digest" version="v1.3" .checks=${CHECKS}></tc-publish-readiness>
-        <tc-publish-readiness look="clean" subject="Daily brief" description="A summary" open .checks=${READY} note="The owner approves."></tc-publish-readiness>
+        <tc-publish-readiness subject="Daily brief" description="A summary" open .checks=${READY} note="The owner approves."></tc-publish-readiness>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

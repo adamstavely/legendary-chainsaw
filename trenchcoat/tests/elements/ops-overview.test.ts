@@ -27,16 +27,16 @@ const TILES: OpsTile[] = [
 const tile = (el: Element, id: string) => el.querySelector<HTMLElement>(`.ui-opo__tile[data-id="${id}"]`)!;
 const text = (n: Element | null) => n!.textContent!.replace(/\s+/g, " ").trim();
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
-const make = (look: "clean" = "clean", actionable = false) =>
+const make = (actionable = false) =>
   fixture<TcOpsOverview>(
-    html`<tc-ops-overview look=${look} locale="en-US" heading="Command overview" status="All operations active" health="nominal" change-label="since last week" ?actionable=${actionable} .tiles=${TILES}></tc-ops-overview>`,
+    html`<tc-ops-overview locale="en-US" heading="Command overview" status="All operations active" health="nominal" change-label="since last week" ?actionable=${actionable} .tiles=${TILES}></tc-ops-overview>`,
   );
 
 describe("tc-ops-overview", () => {
   test(`the status line, health pill and a tile each with its label, value and sub-line`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("opo");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector(".tc-head__title")!.textContent).toBe("Command overview");
     expect(text(el.querySelector(".ui-opo__health"))).toBe("Feeds nominal");
     expect(el.querySelectorAll(".ui-opo__tile")).toHaveLength(5);
@@ -82,7 +82,7 @@ describe("tc-ops-overview", () => {
   });
 
   test("actionable tiles are buttons with one tab stop; arrows, Home and End move; a press fires tc-action", async () => {
-    const el = await make("clean", true);
+    const el = await make(true);
     const seen: OpsAction[] = [];
     el.addEventListener("tc-action", (e) => seen.push((e as CustomEvent<OpsAction>).detail));
     const buttons = el.querySelectorAll<HTMLButtonElement>("button.ui-opo__tile");
@@ -125,10 +125,10 @@ describe("tc-ops-overview", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-ops-overview status="All operations active" health="degraded" actionable .tiles=${TILES}></tc-ops-overview>
-        <tc-ops-overview look="clean" health="nominal" .tiles=${TILES}></tc-ops-overview>
+        <tc-ops-overview health="nominal" .tiles=${TILES}></tc-ops-overview>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

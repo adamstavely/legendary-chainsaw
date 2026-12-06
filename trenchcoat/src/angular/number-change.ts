@@ -35,7 +35,4 @@ export class NumberChange {
   @Input() set labels(v: TcNumberChange["labels"]) {
     this.#el.labels = v;
   }
-  @Input() set look(v: TcNumberChange["look"]) {
-    this.#el.look = v;
-  }
 }

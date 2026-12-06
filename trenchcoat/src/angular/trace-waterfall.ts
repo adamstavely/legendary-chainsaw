@@ -67,9 +67,6 @@ export class TraceWaterfall {
   @Input() set sort(v: TcTraceWaterfall["sort"]) {
     this.#el.sort = v;
   }
-  @Input() set look(v: TcTraceWaterfall["look"]) {
-    this.#el.look = v;
-  }
   /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
   @Input() set hideIcon(v: TcTraceWaterfall["hideIcon"] | "" | "true" | "false") {
     this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;

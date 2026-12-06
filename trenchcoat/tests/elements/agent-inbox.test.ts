@@ -25,7 +25,7 @@ describe("tc-agent-inbox", () => {
   test("the host is the root; heading, lanes and counts", async () => {
     const el = await fixture<TcAgentInbox>(html`<tc-agent-inbox heading="Agent tasks" .tasks=${[waiting, done]}></tc-agent-inbox>`);
     expect(el.dataset.ui).toBe("ai");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.dataset.view).toBe("board");
     expect(el.querySelector(".ui-ai__heading")!.textContent).toContain("Agent tasks");
     expect([...el.querySelectorAll("section")].map((s) => s.getAttribute("aria-label"))).toEqual(["Needs you", "Running", "Done"]);
@@ -41,155 +41,153 @@ describe("tc-agent-inbox", () => {
     expect(el.querySelector(".ui-ai__action")).toBeNull();
   });
 
-  describe("clean", () => {
-    test("a decision shows at once, and a later task update still wins", async () => {
-      const onApprove = vi.fn();
-      const el = await fixture<TcAgentInbox>(html`<tc-agent-inbox look=clean .tasks=${[waiting]} .onApprove=${onApprove}></tc-agent-inbox>`);
-      button(el, "Approve").click();
-      await settle();
-      expect(onApprove).toHaveBeenCalledWith(expect.objectContaining({ id: "a" }));
-      expect(statusOf(el)).toBe("running");
-      // The server says it failed after all – the property is the source of truth
-      el.tasks = [{ ...waiting, status: "failed" }];
-      await settle();
-      expect(statusOf(el)).toBe("failed");
-      el.tasks = [{ ...waiting, status: "done", elapsed: 1000 }];
-      await settle();
-      expect(statusOf(el)).toBe("done");
-    });
+  test("a decision shows at once, and a later task update still wins", async () => {
+    const onApprove = vi.fn();
+    const el = await fixture<TcAgentInbox>(html`<tc-agent-inbox .tasks=${[waiting]} .onApprove=${onApprove}></tc-agent-inbox>`);
+    button(el, "Approve").click();
+    await settle();
+    expect(onApprove).toHaveBeenCalledWith(expect.objectContaining({ id: "a" }));
+    expect(statusOf(el)).toBe("running");
+    // The server says it failed after all – the property is the source of truth
+    el.tasks = [{ ...waiting, status: "failed" }];
+    await settle();
+    expect(statusOf(el)).toBe("failed");
+    el.tasks = [{ ...waiting, status: "done", elapsed: 1000 }];
+    await settle();
+    expect(statusOf(el)).toBe("done");
+  });
 
-    test("an async decision waits, and a rejection leaves the card as it was", async () => {
-      let fail: (e: Error) => void = () => {};
-      const onApprove = vi.fn(() => new Promise<void>((_, reject) => (fail = reject)));
-      const el = await fixture<TcAgentInbox>(html`<tc-agent-inbox look=clean .tasks=${[waiting]} .onApprove=${onApprove}></tc-agent-inbox>`);
-      const approve = button(el, "Approve");
-      approve.click();
-      await settle();
-      // aria-disabled (not disabled) while it waits, so it keeps focus
-      expect(approve.getAttribute("aria-disabled")).toBe("true");
-      approve.click();
-      expect(onApprove).toHaveBeenCalledTimes(1);
-      fail(new Error("offline"));
-      await wait(0);
-      await settle();
-      expect(statusOf(el)).toBe("waiting");
-      expect(el.querySelector('[role="alert"]')!.textContent).toMatch(/try again/);
-      expect(button(el, "Approve").getAttribute("aria-disabled")).toBeNull();
-    });
+  test("an async decision waits, and a rejection leaves the card as it was", async () => {
+    let fail: (e: Error) => void = () => {};
+    const onApprove = vi.fn(() => new Promise<void>((_, reject) => (fail = reject)));
+    const el = await fixture<TcAgentInbox>(html`<tc-agent-inbox .tasks=${[waiting]} .onApprove=${onApprove}></tc-agent-inbox>`);
+    const approve = button(el, "Approve");
+    approve.click();
+    await settle();
+    // aria-disabled (not disabled) while it waits, so it keeps focus
+    expect(approve.getAttribute("aria-disabled")).toBe("true");
+    approve.click();
+    expect(onApprove).toHaveBeenCalledTimes(1);
+    fail(new Error("offline"));
+    await wait(0);
+    await settle();
+    expect(statusOf(el)).toBe("waiting");
+    expect(el.querySelector('[role="alert"]')!.textContent).toMatch(/try again/);
+    expect(button(el, "Approve").getAttribute("aria-disabled")).toBeNull();
+  });
 
-    test("an async decision that succeeds shows its result", async () => {
-      let ok: () => void = () => {};
-      const onRetry = vi.fn(() => new Promise<void>((resolve) => (ok = resolve)));
-      const el = await fixture<TcAgentInbox>(html`<tc-agent-inbox look=clean .tasks=${[{ ...waiting, status: "failed" }]} .onRetry=${onRetry}></tc-agent-inbox>`);
-      button(el, "Retry").click();
-      await settle();
-      expect(statusOf(el)).toBe("failed");
-      ok();
-      await wait(0);
-      await settle();
-      expect(statusOf(el)).toBe("running");
-    });
+  test("an async decision that succeeds shows its result", async () => {
+    let ok: () => void = () => {};
+    const onRetry = vi.fn(() => new Promise<void>((resolve) => (ok = resolve)));
+    const el = await fixture<TcAgentInbox>(html`<tc-agent-inbox .tasks=${[{ ...waiting, status: "failed" }]} .onRetry=${onRetry}></tc-agent-inbox>`);
+    button(el, "Retry").click();
+    await settle();
+    expect(statusOf(el)).toBe("failed");
+    ok();
+    await wait(0);
+    await settle();
+    expect(statusOf(el)).toBe("running");
+  });
 
-    test("view and expanded change on their own and report; preventDefault keeps control", async () => {
-      const el = await fixture<TcAgentInbox>(html`<tc-agent-inbox look=clean .tasks=${[waiting]}></tc-agent-inbox>`);
-      const views: string[] = [];
-      const opened: (string | null)[] = [];
-      el.addEventListener("tc-view-change", (e) => views.push((e as CustomEvent<AgentInboxViewChange>).detail.view));
-      el.addEventListener("tc-expanded-change", (e) => opened.push((e as CustomEvent<AgentInboxExpandedChange>).detail.expanded));
-      radio(el, "List").click();
-      await settle();
-      expect(el.dataset.view).toBe("list");
-      expect(views).toEqual(["list"]);
-      el.querySelector<HTMLButtonElement>(".ui-ai__card-main")!.click();
-      await settle();
-      expect(opened).toEqual(["a"]);
-      expect(el.querySelector('[aria-expanded="true"]')?.closest("[data-id]")?.getAttribute("data-id")).toBe("a");
-      // Controlled: the app prevents and decides
-      el.addEventListener("tc-view-change", (e) => e.preventDefault());
-      el.addEventListener("tc-expanded-change", (e) => e.preventDefault());
-      radio(el, "Board").click();
-      el.querySelector<HTMLButtonElement>(".ui-ai__card-main")!.click();
-      await settle();
-      expect(el.dataset.view).toBe("list");
-      expect(el.expanded).toBe("a");
-      el.view = "board";
-      el.expanded = null;
-      await settle();
-      expect(el.dataset.view).toBe("board");
-      expect(el.querySelector('[aria-expanded="true"]')).toBeNull();
-    });
+  test("view and expanded change on their own and report; preventDefault keeps control", async () => {
+    const el = await fixture<TcAgentInbox>(html`<tc-agent-inbox .tasks=${[waiting]}></tc-agent-inbox>`);
+    const views: string[] = [];
+    const opened: (string | null)[] = [];
+    el.addEventListener("tc-view-change", (e) => views.push((e as CustomEvent<AgentInboxViewChange>).detail.view));
+    el.addEventListener("tc-expanded-change", (e) => opened.push((e as CustomEvent<AgentInboxExpandedChange>).detail.expanded));
+    radio(el, "List").click();
+    await settle();
+    expect(el.dataset.view).toBe("list");
+    expect(views).toEqual(["list"]);
+    el.querySelector<HTMLButtonElement>(".ui-ai__card-main")!.click();
+    await settle();
+    expect(opened).toEqual(["a"]);
+    expect(el.querySelector('[aria-expanded="true"]')?.closest("[data-id]")?.getAttribute("data-id")).toBe("a");
+    // Controlled: the app prevents and decides
+    el.addEventListener("tc-view-change", (e) => e.preventDefault());
+    el.addEventListener("tc-expanded-change", (e) => e.preventDefault());
+    radio(el, "Board").click();
+    el.querySelector<HTMLButtonElement>(".ui-ai__card-main")!.click();
+    await settle();
+    expect(el.dataset.view).toBe("list");
+    expect(el.expanded).toBe("a");
+    el.view = "board";
+    el.expanded = null;
+    await settle();
+    expect(el.dataset.view).toBe("board");
+    expect(el.querySelector('[aria-expanded="true"]')).toBeNull();
+  });
 
-    test("DOM ids never contain the task id", async () => {
-      const el = await fixture<TcAgentInbox>(html`<tc-agent-inbox look=clean .tasks=${[{ ...waiting, id: 'x" y' }]}></tc-agent-inbox>`);
-      const fold = el.querySelector(".ui-ai__fold")!;
-      expect(fold.id).not.toContain("x");
-      expect(el.querySelector(".ui-ai__card-main")?.getAttribute("aria-controls")).toBe(fold.id);
-    });
+  test("DOM ids never contain the task id", async () => {
+    const el = await fixture<TcAgentInbox>(html`<tc-agent-inbox .tasks=${[{ ...waiting, id: 'x" y' }]}></tc-agent-inbox>`);
+    const fold = el.querySelector(".ui-ai__fold")!;
+    expect(fold.id).not.toContain("x");
+    expect(el.querySelector(".ui-ai__card-main")?.getAttribute("aria-controls")).toBe(fold.id);
+  });
 
-    test("a running task's time moves on every second without re-rendering the inbox", async () => {
-      const el = await fixture<TcAgentInbox>(html`<tc-agent-inbox look=clean .tasks=${[{ id: "r", title: "Research", agent: "Opus", status: "running", startedAt: Date.now() - 5_000 }]}></tc-agent-inbox>`);
-      const time = () => el.querySelector(".ui-ai__time")?.textContent;
-      expect(time()).toBe("5s");
-      let updates = 0;
-      const update = el["update"].bind(el);
-      (el as unknown as { update: (c: unknown) => void }).update = (c) => {
-        updates++;
-        update(c as never);
-      };
-      // At least two ticks on (a slow runner may read it a tick or two later)
-      await expect.poll(() => parseInt(time() ?? "", 10), { timeout: 5000 }).toBeGreaterThanOrEqual(7);
-      expect(updates).toBe(0);
-    });
+  test("a running task's time moves on every second without re-rendering the inbox", async () => {
+    const el = await fixture<TcAgentInbox>(html`<tc-agent-inbox .tasks=${[{ id: "r", title: "Research", agent: "Opus", status: "running", startedAt: Date.now() - 5_000 }]}></tc-agent-inbox>`);
+    const time = () => el.querySelector(".ui-ai__time")?.textContent;
+    expect(time()).toBe("5s");
+    let updates = 0;
+    const update = el["update"].bind(el);
+    (el as unknown as { update: (c: unknown) => void }).update = (c) => {
+      updates++;
+      update(c as never);
+    };
+    // At least two ticks on (a slow runner may read it a tick or two later)
+    await expect.poll(() => parseInt(time() ?? "", 10), { timeout: 5000 }).toBeGreaterThanOrEqual(7);
+    expect(updates).toBe(0);
+  });
 
-    test("Approve: focus goes to the card, and stays on it after it moves to Running (2.4.3)", async () => {
-      const el = await fixture<TcAgentInbox>(html`<tc-agent-inbox look=clean .tasks=${[waiting]} expanded="a" .onApprove=${() => {}}></tc-agent-inbox>`);
-      el.expanded = "a";
-      await settle();
-      const approve = button(el, "Approve");
-      approve.focus();
-      approve.click();
-      expect(document.activeElement).toBe(el.querySelector('[data-id="a"] .ui-ai__card-main'));
-      await expect.poll(() => !!el.querySelector('[data-id="a"] .ui-ai__card-main')?.closest('[aria-label="Running"]'), { timeout: 3000 }).toBe(true);
-      await settle();
-      const main = el.querySelector('[data-id="a"] .ui-ai__card-main');
-      expect(document.activeElement).toBe(main);
-    });
+  test("Approve: focus goes to the card, and stays on it after it moves to Running (2.4.3)", async () => {
+    const el = await fixture<TcAgentInbox>(html`<tc-agent-inbox .tasks=${[waiting]} expanded="a" .onApprove=${() => {}}></tc-agent-inbox>`);
+    el.expanded = "a";
+    await settle();
+    const approve = button(el, "Approve");
+    approve.focus();
+    approve.click();
+    expect(document.activeElement).toBe(el.querySelector('[data-id="a"] .ui-ai__card-main'));
+    await expect.poll(() => !!el.querySelector('[data-id="a"] .ui-ai__card-main')?.closest('[aria-label="Running"]'), { timeout: 3000 }).toBe(true);
+    await settle();
+    const main = el.querySelector('[data-id="a"] .ui-ai__card-main');
+    expect(document.activeElement).toBe(main);
+  });
 
-    test("Board / List: one tab stop, arrow keys move and pick", async () => {
-      const el = await fixture<TcAgentInbox>(html`<tc-agent-inbox look=clean .tasks=${[waiting]}></tc-agent-inbox>`);
-      const board = radio(el, "Board");
-      const list = radio(el, "List");
-      expect(board.tabIndex).toBe(0);
-      expect(list.tabIndex).toBe(-1);
-      board.focus();
-      board.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
-      await settle();
-      expect(el.dataset.view).toBe("list");
-      expect(document.activeElement).toBe(list);
-      list.dispatchEvent(new KeyboardEvent("keydown", { key: "Home", bubbles: true }));
-      await settle();
-      expect(el.dataset.view).toBe("board");
-    });
+  test("Board / List: one tab stop, arrow keys move and pick", async () => {
+    const el = await fixture<TcAgentInbox>(html`<tc-agent-inbox .tasks=${[waiting]}></tc-agent-inbox>`);
+    const board = radio(el, "Board");
+    const list = radio(el, "List");
+    expect(board.tabIndex).toBe(0);
+    expect(list.tabIndex).toBe(-1);
+    board.focus();
+    board.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
+    await settle();
+    expect(el.dataset.view).toBe("list");
+    expect(document.activeElement).toBe(list);
+    list.dispatchEvent(new KeyboardEvent("keydown", { key: "Home", bubbles: true }));
+    await settle();
+    expect(el.dataset.view).toBe("board");
+  });
 
-    test("Escape folds the open card and returns focus to it", async () => {
-      const el = await fixture<TcAgentInbox>(html`<tc-agent-inbox look=clean .tasks=${[waiting]}></tc-agent-inbox>`);
-      el.expanded = "a";
-      await settle();
-      const reject = button(el, "Reject");
-      reject.focus();
-      reject.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
-      await settle();
-      expect(el.expanded).toBeNull();
-      expect(document.activeElement).toBe(el.querySelector(".ui-ai__card-main"));
-      expect(el.querySelector<HTMLElement>(".ui-ai__fold")!.inert).toBe(true);
-    });
+  test("Escape folds the open card and returns focus to it", async () => {
+    const el = await fixture<TcAgentInbox>(html`<tc-agent-inbox .tasks=${[waiting]}></tc-agent-inbox>`);
+    el.expanded = "a";
+    await settle();
+    const reject = button(el, "Reject");
+    reject.focus();
+    reject.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+    await settle();
+    expect(el.expanded).toBeNull();
+    expect(document.activeElement).toBe(el.querySelector(".ui-ai__card-main"));
+    expect(el.querySelector<HTMLElement>(".ui-ai__fold")!.inert).toBe(true);
+  });
 
-    test("tool and source counts are named in words, not only by title", async () => {
-      const el = await fixture<TcAgentInbox>(html`<tc-agent-inbox look=clean .tasks=${[{ ...waiting, tools: 3, sources: 5 }]}></tc-agent-inbox>`);
-      const main = el.querySelector(".ui-ai__card-main")!;
-      expect(main.textContent).toMatch(/5 sources read/);
-      expect(main.textContent).toMatch(/3 tool calls/);
-    });
+  test("tool and source counts are named in words, not only by title", async () => {
+    const el = await fixture<TcAgentInbox>(html`<tc-agent-inbox .tasks=${[{ ...waiting, tools: 3, sources: 5 }]}></tc-agent-inbox>`);
+    const main = el.querySelector(".ui-ai__card-main")!;
+    expect(main.textContent).toMatch(/5 sources read/);
+    expect(main.textContent).toMatch(/3 tool calls/);
   });
 
   test("Open shows when openable and fires tc-open with the task", async () => {
@@ -217,10 +215,10 @@ describe("tc-agent-inbox", () => {
     expect(el.dataset.view).toBe(before);
   });
 
-  test("axe: no violations in either look", async () => {
+  test("axe: no violations", async () => {
     const wrap = await fixture(html`<div>
       <tc-agent-inbox .tasks=${[waiting, done, { ...waiting, id: "c", status: "running", tools: 2, sources: 1 }]} .action=${{ label: "New task", onClick: () => {} }}></tc-agent-inbox>
-      <tc-agent-inbox look="clean" heading="Clean" .tasks=${[waiting, done]}></tc-agent-inbox>
+      <tc-agent-inbox heading="Clean" .tasks=${[waiting, done]}></tc-agent-inbox>
     </div>`);
     // The lanes fade in: measure contrast once they're there
     document.getAnimations().forEach((a) => a.finish());
@@ -241,14 +239,14 @@ describe("tc-agent-inbox", () => {
       { id: "tag", title: "Tag new datasets", agent: "Haiku", status: "done", finishedAt: SINCE + 2 * H },
       { id: "index", title: "Index the archive", agent: "Sonnet", status: "running", startedAt: SINCE + 13 * H },
     ];
-    const recap = (look = "clean") =>
-      fixture<TcAgentInbox>(html`<tc-agent-inbox look=${look} view="recap" .since=${SINCE} .now=${NOW} .tasks=${away}></tc-agent-inbox>`);
+    const recap = () =>
+      fixture<TcAgentInbox>(html`<tc-agent-inbox view="recap" .since=${SINCE} .now=${NOW} .tasks=${away}></tc-agent-inbox>`);
     const lane = (el: Element, name: string) => el.querySelector(`section[aria-label="${name}"]`)!;
     const ids = (el: Element, name: string) => [...lane(el, name).querySelectorAll<HTMLElement>(".ui-ai__card")].map((c) => c.dataset.id);
     const peaks = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-ai__peak")];
 
     test(`what changed since you left, grouped, with the period in words`, async () => {
-      const el = await recap("clean");
+      const el = await recap();
       expect(el.dataset.view).toBe("recap");
       expect(el.querySelector(".ui-ai__recap-title")!.textContent).toBe("While you were away");
       expect(el.querySelector(".ui-ai__recap-since")!.textContent!.replace(/\s+/g, " ")).toMatch(/^Since 6:40\s?PM · , 13h 30m$/);
@@ -393,7 +391,7 @@ describe("tc-agent-inbox", () => {
       test(`axe: the recap (${theme})`, async () => {
         const wrap = await fixture(html`<div data-tc-theme=${theme} style=${theme === "dark" ? "background: #0e0e10; color-scheme: dark" : ""}>
           <tc-agent-inbox view="recap" .since=${SINCE} .now=${NOW} .tasks=${away} openable></tc-agent-inbox>
-          <tc-agent-inbox look="clean" heading="Clean" view="recap" .since=${SINCE} .now=${NOW} .tasks=${away}></tc-agent-inbox>
+          <tc-agent-inbox heading="Clean" view="recap" .since=${SINCE} .now=${NOW} .tasks=${away}></tc-agent-inbox>
         </div>`);
         document.getAnimations().forEach((a) => a.finish());
         const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

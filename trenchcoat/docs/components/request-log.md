@@ -9,7 +9,7 @@
 Every request an app made to a model provider, one line each – time, provider and model, endpoint, status with errors in words ("429 Rate limited"), latency with a bar, tokens in and out, cost and cache hit; status-class and model chips, and a request that opens to its bodies and headers with secrets masked and Copy as cURL
 
 - **Element:** `<tc-request-log>`
-- **Size:** 23.8 KB gzip · 82.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 23.7 KB gzip · 82.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -461,26 +461,25 @@ groups. A `role="status"` says when the cURL command is copied.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 26.2 KB | 8.4 KB |
-| Lit · the library every element is built on, the parts it uses | 20.3 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 25.7 KB | 8.3 KB |
+| Lit · the library every element is built on, the parts it uses | 17.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/modal` · Shared Trenchcoat code | 1.5 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.5 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| [json-viewer](json-viewer.md) · Element it renders | 47.6 KB | – |
-| **Added to a page that already has Lit** | **85.6 KB** | **24.4 KB** |
-| With Lit – the first component on a page | 106.9 KB | 31.3 KB |
+| [json-viewer](json-viewer.md) · Element it renders | 46.5 KB | – |
+| **Added to a page that already has Lit** | **82.6 KB** | **23.7 KB** |
+| With Lit – the first component on a page | 100.4 KB | 29.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -488,11 +487,11 @@ groups. A `role="status"` says when the cURL command is copied.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.2 ms** | the gallery demo's data, 257 DOM nodes – to layout, median of 7 |
-| Typical update | **1.0 ms** | one item of redact replaced |
-| First on the page | 8.3 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.3 ms | redact: first render, 257 nodes; update 0.6 ms |
-| 1,000 items | 2.3 ms | redact: first render, 257 nodes; update 0.7 ms |
+| First render | **2.7 ms** | the gallery demo's data, 257 DOM nodes – to layout, median of 7 |
+| Typical update | **1.1 ms** | one item of redact replaced |
+| First on the page | 15 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.5 ms | redact: first render, 257 nodes; update 0.7 ms |
+| 1,000 items | 2.4 ms | redact: first render, 257 nodes; update 0.7 ms |
 
 What it renders doesn't grow with redact (tested to 1,000 items).
 

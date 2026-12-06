@@ -348,7 +348,7 @@ function elementApi(el: ApiElement, several: boolean) {
     "#### Properties and attributes",
     table(
       ["Property", "Attribute", "Type", "Default", "Description"],
-      el.properties.filter((x) => x.name !== "look").map((x) => [code(x.name), x.attribute ? code(x.attribute) : dash, code(x.type), x.default ? code(x.default) : dash, opt(x.description)]),
+      el.properties.map((x) => [code(x.name), x.attribute ? code(x.attribute) : dash, code(x.type), x.default ? code(x.default) : dash, opt(x.description)]),
     ),
     el.events.length > 0 && blocks("#### Events", table(["Event", "Detail", "Cancelable", "Description"], el.events.map((e) => [code(e.name), e.detail ? code(e.detail) : dash, e.cancelable ? "Yes" : "No", opt(e.description)]))),
     el.slots.length > 0 && blocks("#### Slots", table(["Slot", "Description"], el.slots.map((x) => [code(x.name), opt(x.description)]))),
@@ -395,7 +395,7 @@ const TWO_WAY_NOTE: Record<Framework, string> = {
 
 function typing(fw: Framework, f: FrameworkFacts, react?: ApiReact) {
   const el = code(`import type { ${f.className} } from "${f.module}";`);
-  const first = f.data[0] ?? f.attributes[0]?.name ?? "look";
+  const first = f.data[0] ?? f.attributes[0]?.name ?? "heading";
   switch (fw) {
     case "html":
       return `With TypeScript or \`// @ts-check\`, ${code(`document.querySelector("${f.tag}")`)} returns a ${code(f.className)} (the module adds the tag to \`HTMLElementTagNameMap\`). The class: ${el}`;
@@ -749,7 +749,7 @@ function tokenBlock(css: string, start: string): Token[] {
 
 function tokens() {
   const primitives = tokenBlock(tokensCss, ":where(:root) {");
-  const semantic = tokenBlock(tokensCss, ":where(:root, [data-look]) {");
+  const semantic = tokenBlock(tokensCss, ":where(:root, [data-tc]) {");
   const grouped = (ts: Token[], row: (t: Token) => string[], head: string[]) =>
     [...new Set(ts.map((t) => t.group))].map((g) => sub(g, table(head, ts.filter((t) => t.group === g).map(row))));
   return blocks(

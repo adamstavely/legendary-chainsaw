@@ -46,7 +46,7 @@ for (const id of ids) {
     const EXEMPT = '[role="option"], [role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"], [role="tab"], [role="treeitem"], [role="gridcell"], [role="row"]';
     for (const stage of document.querySelectorAll(".stage")) {
       for (const el of stage.querySelectorAll(CONTROL)) {
-        if (el.matches(EXEMPT) || !visible(el) || !el.closest("[data-look]")) continue;
+        if (el.matches(EXEMPT) || !visible(el) || !el.closest("[data-tc]")) continue;
         // A visually hidden native control (a 1px proxy, a checkbox under a custom box) isn't what people see
         const r = el.getBoundingClientRect();
         if (r.width <= 2 || r.height <= 2 || getComputedStyle(el).opacity === "0") continue;
@@ -56,7 +56,7 @@ for (const id of ids) {
         if (!border) out.issues.push(`no border: ${name(el)}`);
       }
       for (const el of stage.querySelectorAll('[aria-selected="true"], [aria-pressed="true"], [aria-checked="true"]')) {
-        if (!visible(el) || !el.closest("[data-look]")) continue;
+        if (!visible(el) || !el.closest("[data-tc]")) continue;
         const bg = getComputedStyle(el).backgroundColor;
         // Chromium resolves Highlight to a real colour; transparent means the rule didn't reach it
         if (bg === "rgba(0, 0, 0, 0)" || bg === "transparent") out.issues.push(`selected without Highlight: ${name(el)}`);
@@ -71,7 +71,7 @@ for (const id of ids) {
   const focusIssues = await page.evaluate(async () => {
     const issues = [];
     const focusables = [...document.querySelectorAll('.stage button, .stage [tabindex="0"], .stage input:not([type="hidden"]), .stage textarea, .stage a[href], .stage [role="combobox"]')]
-      .filter((el) => el.closest("[data-look]") && el.getBoundingClientRect().width > 2 && !el.closest("[hidden], [inert], [aria-hidden=true]") && !el.disabled)
+      .filter((el) => el.closest("[data-tc]") && el.getBoundingClientRect().width > 2 && !el.closest("[hidden], [inert], [aria-hidden=true]") && !el.disabled)
       .slice(0, 40);
     for (const el of focusables) {
       el.focus({ focusVisible: true });

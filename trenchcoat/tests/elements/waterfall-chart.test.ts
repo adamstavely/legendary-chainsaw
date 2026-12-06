@@ -21,9 +21,9 @@ const BUDGET = [
   { label: "Supplement", value: 60 },
   { label: "Equipment", value: -120 },
 ];
-const make = (o: { look?: "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
+const make = (o: { bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
   fixture<TcWaterfallChart>(
-    html`<div style="width: 600px"><tc-waterfall-chart look=${o.look ?? "clean"} ?bare=${o.bare} ?still=${o.still} heading="Grant budget" .data=${o.data ?? BUDGET}></tc-waterfall-chart></div>`,
+    html`<div style="width: 600px"><tc-waterfall-chart ?bare=${o.bare} ?still=${o.still} heading="Grant budget" .data=${o.data ?? BUDGET}></tc-waterfall-chart></div>`,
   ).then((w) => w.querySelector("tc-waterfall-chart")!);
 const bars = (el: Element) => [...el.querySelectorAll<SVGPathElement>(".ui-wfl__bar")];
 const values = (el: Element) => [...el.querySelectorAll(".tc-chart__value")].map((t) => t.textContent);

@@ -91,9 +91,6 @@ export class AiDisclosure {
   @Input() set labels(v: TcAiDisclosure["labels"]) {
     this.#el.labels = v;
   }
-  @Input() set look(v: TcAiDisclosure["look"]) {
-    this.#el.look = v;
-  }
   /**
    * The mark's card opened or closed ({ open }: AiDisclosureOpenChange)
    * Types $event; the element dispatches the event itself.

@@ -9,7 +9,7 @@
 Plan when agent runs happen under one API rate limit – the day's load as a stepped area against the limit with the overflow hatched, the peak and time over in words, a bar per run to drag or move with the arrow keys, fixed runs, and Spread out to lower the peak
 
 - **Element:** `<tc-rate-limit-planner>`
-- **Size:** 9.9 KB gzip · 29.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.8 KB gzip · 29.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -457,16 +457,15 @@ polite status message with the new peak.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 22.9 KB | 7.7 KB |
-| Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 22.0 KB | 7.6 KB |
+| Lit · the library every element is built on, the parts it uses | 17.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **32.2 KB** | **10.4 KB** |
-| With Lit – the first component on a page | 53.9 KB | 17.6 KB |
+| **Added to a page that already has Lit** | **29.8 KB** | **9.8 KB** |
+| With Lit – the first component on a page | 48.0 KB | 16.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -474,13 +473,13 @@ polite status message with the new peak.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.2 ms** | the gallery demo's data, 90 DOM nodes – to layout, median of 7 |
+| First render | **2.3 ms** | the gallery demo's data, 90 DOM nodes – to layout, median of 7 |
 | Typical update | **1.4 ms** | one item of runs replaced |
-| First on the page | 14 ms | default properties; includes adding its CSS to the document |
-| 100 items | 16 ms | runs: first render, 736 nodes; update 11 ms |
-| 1,000 items | 185 ms | runs: first render, 6,856 nodes; update 136 ms |
+| First on the page | 12 ms | default properties; includes adding its CSS to the document |
+| 100 items | 19 ms | runs: first render, 736 nodes; update 12 ms |
+| 1,000 items | 194 ms | runs: first render, 6,856 nodes; update 143 ms |
 
-1,000 items of runs: 185 ms. It renders every item, so a first render passes 50 ms (a long task) at about 270 items – page or filter longer lists.
+1,000 items of runs: 194 ms. It renders every item, so a first render passes 50 ms (a long task) at about 260 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

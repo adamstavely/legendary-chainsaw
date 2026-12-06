@@ -23,16 +23,16 @@ const SOURCES: CoverageSource[] = [
   { id: "b", label: "Filings", status: "stale", age: "14 months" },
   { id: "c", label: "Field reports", status: "none" },
 ];
-const make = (look = "clean", sources = SOURCES) =>
-  fixture<TcEvidenceCoverage>(html`<tc-evidence-coverage look=${look} scope="For this answer" .sources=${sources}></tc-evidence-coverage>`);
+const make = (sources = SOURCES) =>
+  fixture<TcEvidenceCoverage>(html`<tc-evidence-coverage scope="For this answer" .sources=${sources}></tc-evidence-coverage>`);
 const row = (el: Element, i: number) => el.querySelectorAll<HTMLElement>(".ui-evc__row")[i];
 const btn = (el: Element, i: number) => row(el, i).querySelector<HTMLButtonElement>("button");
 
 describe("tc-evidence-coverage", () => {
   test(`a region named by its heading, with the count in the header and the summary first`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("evc");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.getAttribute("role")).toBe("region");
     expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("Evidence coverage");
     expect(el.querySelector(".tc-head__sub")!.textContent).toBe("For this answer");
@@ -55,7 +55,7 @@ describe("tc-evidence-coverage", () => {
   });
 
   test("the summary covers every case, and can be replaced; labels are properties", async () => {
-    const el = await make("clean", [{ id: "a", label: "A", status: "current" }]);
+    const el = await make([{ id: "a", label: "A", status: "current" }]);
     expect(plain(el.querySelector(".ui-evc__summary")!.textContent)).toBe("Every source is current.");
     expect(el.dataset.tone).toBe("current");
     el.sources = [
@@ -191,10 +191,10 @@ describe("tc-evidence-coverage", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe: no violations in either look (${theme})`, async () => {
+    test(`axe: no violations (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style=${theme === "dark" ? "background: #0e0e10" : ""}>
         <tc-evidence-coverage .sources=${SOURCES}></tc-evidence-coverage>
-        <tc-evidence-coverage look="clean" heading="Clean" .sources=${SOURCES.map((s, i) => (i === 2 ? { ...s, request: "failed" as const } : s))}></tc-evidence-coverage>
+        <tc-evidence-coverage heading="Clean" .sources=${SOURCES.map((s, i) => (i === 2 ? { ...s, request: "failed" as const } : s))}></tc-evidence-coverage>
         <tc-evidence-coverage inline open .sources=${SOURCES.map((s, i) => (i === 1 ? { ...s, request: "requested" as const } : s))}></tc-evidence-coverage>
       </div>`);
       await wait(400);

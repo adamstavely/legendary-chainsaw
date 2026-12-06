@@ -26,9 +26,9 @@ const OPEN: HandoffBriefItem[] = [
 ];
 const PROMISED: HandoffBriefItem[] = [{ id: "c1", text: "Send the summary", meta: "Fri" }];
 const MISSING: HandoffBriefAccess[] = [{ id: "m1", label: "Supplier contract", where: "Unresolved item 2" }];
-const make = (look = "clean", missing: HandoffBriefAccess[] = []) =>
+const make = (missing: HandoffBriefAccess[] = []) =>
   fixture<TcHandoffBrief>(
-    html`<tc-handoff-brief look=${look} .from=${{ name: "Ana" }} .to=${{ name: "Sam" }} at="Today" summary="Two-thirds done." .unresolved=${OPEN} .commitments=${PROMISED} .missing=${missing}></tc-handoff-brief>`,
+    html`<tc-handoff-brief .from=${{ name: "Ana" }} .to=${{ name: "Sam" }} at="Today" summary="Two-thirds done." .unresolved=${OPEN} .commitments=${PROMISED} .missing=${missing}></tc-handoff-brief>`,
   );
 const acks = (el: Element) => [...el.querySelectorAll<HTMLButtonElement>(".ui-hob__ack")];
 const acceptBtn = (el: Element) => el.querySelector<HTMLButtonElement>(".ui-hob__btn--primary");
@@ -36,9 +36,9 @@ const status = (el: Element) => el.querySelector('[role="status"]')!.textContent
 
 describe("tc-handoff-brief", () => {
   test(`a group named by its heading; from, to and when; progress first; three sections`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("hob");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.dataset.state).toBe("open");
     expect(el.getAttribute("role")).toBe("group");
     expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("Handoff");
@@ -120,7 +120,7 @@ describe("tc-handoff-brief", () => {
   });
 
   test("missing access blocks the handoff, lists what's missing, and Request access marks it requested", async () => {
-    const el = await make("clean", MISSING);
+    const el = await make(MISSING);
     expect(el.dataset.state).toBe("blocked");
     expect(plain(el.querySelector(".tc-head__aside")!.textContent)).toBe("Blocked");
     expect(plain(el.querySelector(".ui-hob__state-text")!.textContent)).toMatch(/^Blocked\. You can't open 1 item this work refers to\./);
@@ -146,7 +146,7 @@ describe("tc-handoff-brief", () => {
   });
 
   test("with a resolver: Requesting…, a failure with Retry, then requested; prevented, the app owns it", async () => {
-    const el = await make("clean", MISSING);
+    const el = await make(MISSING);
     let fail = true;
     let release!: () => void;
     el.requestAccess = () => new Promise((res, rej) => (release = () => (fail ? rej(new Error("x")) : res(undefined))));
@@ -165,7 +165,7 @@ describe("tc-handoff-brief", () => {
     await wait(10);
     await settle();
     expect(el.accessRequest).toBe("requested");
-    const other = await make("clean", MISSING);
+    const other = await make(MISSING);
     other.addEventListener("tc-access-request", (e) => e.preventDefault());
     other.querySelector<HTMLButtonElement>(".ui-hob__access button")!.click();
     await settle();
@@ -232,9 +232,9 @@ describe("tc-handoff-brief", () => {
       { id: "sam", name: "Sam Patel", role: "Analyst" },
       { id: "priya", name: "Priya Shah" },
     ];
-    const makeRun = (look = "clean") =>
+    const makeRun = () =>
       fixture<TcHandoffBrief>(
-        html`<tc-handoff-brief look=${look} locale="en-GB" .from=${{ name: "Ana" }} summary="Two-thirds done." .unresolved=${OPEN} .run=${RUN} .people=${PEOPLE}></tc-handoff-brief>`,
+        html`<tc-handoff-brief locale="en-GB" .from=${{ name: "Ana" }} summary="Two-thirds done." .unresolved=${OPEN} .run=${RUN} .people=${PEOPLE}></tc-handoff-brief>`,
       );
     const select = (el: Element) => el.querySelector<HTMLSelectElement>(".ui-hob__select")!;
     const choose = async (el: Element, value: string) => {
@@ -245,7 +245,7 @@ describe("tc-handoff-brief", () => {
     const handOff = (el: Element) => el.querySelector<HTMLButtonElement>(".ui-hob__handoff")!;
 
     test(`the sender's view – the run first, what goes with it, the sections without Acknowledge`, async () => {
-      const el = await makeRun("clean");
+      const el = await makeRun();
       expect(el.dataset.state).toBe("sending");
       const run = el.querySelector(".ui-hob__run")!;
       expect(el.querySelector(".ui-hob__body")!.firstElementChild).toBe(run);
@@ -413,13 +413,13 @@ describe("tc-handoff-brief", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe: no violations in either look (${theme})`, async () => {
+    test(`axe: no violations (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style=${theme === "dark" ? "background: #0e0e10" : ""}>
         <tc-handoff-brief .from=${{ name: "Ana" }} summary="S" .unresolved=${OPEN} .commitments=${PROMISED} .acknowledged=${["summary"]}></tc-handoff-brief>
-        <tc-handoff-brief look="clean" heading="Blocked" summary="S" .missing=${MISSING} access-request="failed"></tc-handoff-brief>
-        <tc-handoff-brief look="clean" heading="Accepted" summary="S" accepted .acknowledged=${["summary"]}></tc-handoff-brief>
+        <tc-handoff-brief heading="Blocked" summary="S" .missing=${MISSING} access-request="failed"></tc-handoff-brief>
+        <tc-handoff-brief heading="Accepted" summary="S" accepted .acknowledged=${["summary"]}></tc-handoff-brief>
         <tc-handoff-brief heading="Run" summary="S" .run=${{ id: "r", title: "Reconcile", status: "running", step: "Matching", owner: "Ana" }} .people=${[{ id: "p", name: "Priya" }]} handoff-to="p"></tc-handoff-brief>
-        <tc-handoff-brief look="clean" heading="Run waiting" summary="S" .run=${{ id: "r", title: "Reconcile", status: "waiting" }} .people=${[{ id: "p", name: "Priya" }]} handoff-to="p" handoff-state="sent"></tc-handoff-brief>
+        <tc-handoff-brief heading="Run waiting" summary="S" .run=${{ id: "r", title: "Reconcile", status: "waiting" }} .people=${[{ id: "p", name: "Priya" }]} handoff-to="p" handoff-state="sent"></tc-handoff-brief>
       </div>`);
       await wait(400);
       document.getAnimations().forEach((a) => a.effect?.getTiming().iterations !== Infinity && a.finish());

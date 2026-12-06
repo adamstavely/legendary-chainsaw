@@ -9,7 +9,7 @@
 Calm toasts from anywhere – a stack that fans out on hover, promise toasts that morph from spinner to check, swipe to dismiss
 
 - **Element:** `<tc-toaster>`
-- **Size:** 13.0 KB gzip · 39.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.0 KB gzip · 39.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -337,16 +337,15 @@ Esc – focus goes to the next toast, to where it was before the hotkey, or to t
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 34.2 KB | 10.4 KB |
-| Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| **This component alone** | 30.1 KB | 10.1 KB |
+| Lit · the library every element is built on, the parts it uses | 18.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 2.9 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **45.3 KB** | **13.8 KB** |
-| With Lit – the first component on a page | 67.9 KB | 21.2 KB |
+| **Added to a page that already has Lit** | **39.7 KB** | **13.0 KB** |
+| With Lit – the first component on a page | 58.8 KB | 19.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -354,9 +353,9 @@ Esc – focus goes to the next toast, to where it was before the hotkey, or to t
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.5 ms** | the gallery demo's data, 33 DOM nodes – to layout, median of 7 |
-| Typical update | **0.1 ms** | re-render with the same data |
-| First on the page | 3.1 ms | default properties; includes adding its CSS to the document |
+| First render | **1.0 ms** | the gallery demo's data, 33 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | re-render with the same data |
+| First on the page | 2.5 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

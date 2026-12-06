@@ -23,7 +23,4 @@ export class ContentHidden {
   @Input() set label(v: TcContentHidden["label"]) {
     this.#el.label = v;
   }
-  @Input() set look(v: TcContentHidden["look"]) {
-    this.#el.look = v;
-  }
 }

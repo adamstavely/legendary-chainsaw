@@ -29,8 +29,6 @@ import { useRootRef } from "../internal/use-root-ref";
  *
  * One white card with hairline shadows; what's left and the button sit in its last row, under a hairline.
  */
-/** @deprecated Trenchcoat has one design; the look is ignored */
-export type Look = "standard" | "clean";
 const ROOT_CLASS = "ui-um";
 
 export type UsageItem = {
@@ -63,8 +61,6 @@ export type UsagePeriod = { id: string; label: string };
 export type UsageState = "ok" | "warn" | "limit";
 
 export type UsageMeterOwnProps = {
-  /** @deprecated Ignored: Trenchcoat has one design */
-  look?: Look;
   /**
    * How the card is laid out. "stacked" (default): one column at most 460px wide. "wide": the card takes its
    * container's full width and, once it is 640px or wider, splits into two columns so it stays low – the figure,
@@ -658,7 +654,6 @@ function CreditsBreakdown({ rows, total, sum, unit, active, tipLabel, highlight,
 /* ---------- Component ---------- */
 
 export function UsageMeter({
-  look: _look,
   layout = "stacked",
   total,
   used,
@@ -775,7 +770,7 @@ export function UsageMeter({
       {...rest}
       ref={rootRef}
       className={[ROOT_CLASS, className].filter(Boolean).join(" ")}
-      data-look="clean"
+      data-tc=""
       data-layout={layout === "wide" ? "wide" : undefined}
       data-state={state}
     >

@@ -43,9 +43,6 @@ export class StepperForm {
   @Input() set success(v: TcStepperForm["success"]) {
     this.#el.success = v;
   }
-  @Input() set look(v: TcStepperForm["look"]) {
-    this.#el.look = v;
-  }
   /**
    * A step changed the values; detail `{ values }`. Cancelable.
    * Types $event; the element dispatches the event itself.
@@ -91,9 +88,6 @@ export class StepperField {
   @Input() set optional(v: TcStepperField["optional"] | "" | "true" | "false") {
     this.#el.optional = typeof v === "string" ? v !== "false" : v;
   }
-  @Input() set look(v: TcStepperField["look"]) {
-    this.#el.look = v;
-  }
 }
 
 /**
@@ -123,9 +117,6 @@ export class StepperInput {
   /** Marks the input invalid on its own (the field's verdict wins) */
   @Input() set controlInvalid(v: TcStepperInput["controlInvalid"] | "" | "true" | "false") {
     this.#el.controlInvalid = typeof v === "string" ? v !== "false" : v;
-  }
-  @Input() set look(v: TcStepperInput["look"]) {
-    this.#el.look = v;
   }
 }
 
@@ -173,9 +164,6 @@ export class StepperTags {
   @Input() set autocomplete(v: TcStepperTags["autocomplete"]) {
     this.#el.autocomplete = v;
   }
-  @Input() set look(v: TcStepperTags["look"]) {
-    this.#el.look = v;
-  }
   /**
    * Entries were added or removed; detail `{ value: string[] }`. Cancelable.
    * Types $event; the element dispatches the event itself.
@@ -219,9 +207,6 @@ export class StepperChoices {
   @Input() set required(v: TcStepperChoices["required"] | "" | "true" | "false") {
     this.#el.required = typeof v === "string" ? v !== "false" : v;
   }
-  @Input() set look(v: TcStepperChoices["look"]) {
-    this.#el.look = v;
-  }
   /**
    * Another card was chosen; detail `{ value: string }`. Cancelable.
    * Types $event; the element dispatches the event itself.
@@ -249,9 +234,6 @@ export class StepperReview {
   @Input() set editable(v: TcStepperReview["editable"] | "" | "true" | "false") {
     this.#el.editable = typeof v === "string" ? v !== "false" : v;
   }
-  @Input() set look(v: TcStepperReview["look"]) {
-    this.#el.look = v;
-  }
   /**
    * An Edit link was pressed; detail `{ step: string }` – pass it to the step context's goTo.
    * Types $event; the element dispatches the event itself.
@@ -278,8 +260,5 @@ export class StepperSuccess {
   /** Text, or an element (cloned) */
   @Input() set description(v: TcStepperSuccess["description"]) {
     this.#el.description = v;
-  }
-  @Input() set look(v: TcStepperSuccess["look"]) {
-    this.#el.look = v;
   }
 }

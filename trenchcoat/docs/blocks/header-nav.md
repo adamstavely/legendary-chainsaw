@@ -9,7 +9,7 @@
 The right end of an app header – notifications bell, app picker and the person's avatar, which opens their account card; one popover at a time, the three as one set of round buttons, and it fits a 320 px header (uses `@adamstavely/trenchcoat/react`: `notifications`, `app-picker`, `profile-menu`)
 
 - **Element:** `<tc-header-nav>`
-- **Size:** 14.8 KB gzip · 46.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.7 KB gzip · 46.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -497,21 +497,20 @@ the person's name).
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This piece alone** | 16.2 KB | 6.0 KB |
-| Lit · the library every element is built on, the parts it uses | 21.4 KB | – |
-| `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This piece alone** | 16.1 KB | 5.9 KB |
+| Lit · the library every element is built on, the parts it uses | 18.1 KB | – |
+| `internal/popover` · Shared Trenchcoat code | 9.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/trigger-tip` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| [profile-menu](../components/profile-menu.md) · Element it renders | 19.7 KB | – |
-| **Added to a page that already has Lit** | **53.9 KB** | **15.9 KB** |
-| With Lit – the first component on a page | 76.3 KB | 23.3 KB |
+| [profile-menu](../components/profile-menu.md) · Element it renders | 13.8 KB | – |
+| **Added to a page that already has Lit** | **46.6 KB** | **14.7 KB** |
+| With Lit – the first component on a page | 65.5 KB | 21.3 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -519,9 +518,9 @@ the person's name).
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.3 ms** | default properties, 3 DOM nodes – to layout, median of 7 |
+| First render | **0.2 ms** | default properties, 3 DOM nodes – to layout, median of 7 |
 | Typical update | **0.1 ms** | re-render with the same data |
-| First on the page | 7.5 ms | default properties; includes adding its CSS to the document |
+| First on the page | 9.1 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

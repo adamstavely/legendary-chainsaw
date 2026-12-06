@@ -39,9 +39,6 @@ export class TeamFlagPicker {
   @Input() set labels(v: TcTeamFlagPicker["labels"]) {
     this.#el.labels = v;
   }
-  @Input() set look(v: TcTeamFlagPicker["look"]) {
-    this.#el.look = v;
-  }
   /**
    * A flag was picked or cleared ({ value, flag }: TeamFlagValueChange); cancelable – prevented, `value` stays as it was
    * Types $event; the element dispatches the event itself.

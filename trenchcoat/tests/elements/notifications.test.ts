@@ -35,16 +35,15 @@ const CATEGORIES = [
   { id: "mentions", label: "Mentions" },
   { id: "system", label: "System" },
 ];
-const looks = ["clean"] as const;
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const webkit = /AppleWebKit/.test(navigator.userAgent) && !/Chrome/.test(navigator.userAgent);
 const plain = (s: string | null | undefined) => (s ?? "").replace(/\s+/g, " ").trim();
 const names = (ids: string | null) => plain((ids ?? "").split(" ").map((id) => document.getElementById(id)?.textContent ?? "").join(" "));
 
-type Opts = { look?: string; items?: NotificationItem[]; inline?: boolean; extra?: Partial<TcNotifications> };
+type Opts = { items?: NotificationItem[]; inline?: boolean; extra?: Partial<TcNotifications> };
 const make = async (o: Opts = {}) => {
   const el = await fixture<TcNotifications>(
-    html`<tc-notifications look=${o.look ?? "clean"} ?inline=${o.inline} locale="en-GB" .now=${NOW} .categories=${CATEGORIES} .items=${o.items ?? ITEMS}></tc-notifications>`,
+    html`<tc-notifications ?inline=${o.inline} locale="en-GB" .now=${NOW} .categories=${CATEGORIES} .items=${o.items ?? ITEMS}></tc-notifications>`,
   );
   if (o.extra) {
     Object.assign(el, o.extra);
@@ -74,20 +73,18 @@ const openPanel = async (el: TcNotifications) => {
 };
 
 describe("tc-notifications", () => {
-  for (const look of looks) {
-    test(`${look}: inline is a region named by the card header, with the panel and no bell`, async () => {
-      const el = await make({ look, inline: true });
-      expect(el.dataset.ui).toBe("ntc");
-      expect(el.dataset.look).toBe(look);
-      expect(el.getAttribute("role")).toBe("region");
-      const title = el.querySelector(".tc-head__title")!;
-      expect(plain(title.textContent)).toBe("Notifications");
-      expect(el.getAttribute("aria-labelledby")).toBe(title.id);
-      expect(el.querySelector(".tc-head__aside .ui-ntc__mark")).not.toBeNull();
-      expect(bell(el)).toBeNull();
-      expect(rows(el)).toHaveLength(6);
-    });
-  }
+  test(`inline is a region named by the card header, with the panel and no bell`, async () => {
+    const el = await make({ inline: true });
+    expect(el.dataset.ui).toBe("ntc");
+    expect(el.dataset.tc).toBe("");
+    expect(el.getAttribute("role")).toBe("region");
+    const title = el.querySelector(".tc-head__title")!;
+    expect(plain(title.textContent)).toBe("Notifications");
+    expect(el.getAttribute("aria-labelledby")).toBe(title.id);
+    expect(el.querySelector(".tc-head__aside .ui-ntc__mark")).not.toBeNull();
+    expect(bell(el)).toBeNull();
+    expect(rows(el)).toHaveLength(6);
+  });
 
   test("notificationTime: now, minutes, hours, days, then the date", () => {
     expect(notificationTime(NOW - 20_000, NOW, "en-GB")).toBe("now");
@@ -627,14 +624,14 @@ describe("tc-notifications", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe: no violations in either look – the bell with its panel open, inline, empty, loading and error (${theme})`, async () => {
+    test(`axe: no violations – the bell with its panel open, inline, empty, loading and error (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style=${theme === "dark" ? "background: #0e0e10; color-scheme: dark" : ""}>
         <tc-notifications locale="en-GB" .now=${NOW} .categories=${CATEGORIES} .items=${ITEMS} settings-href="#s" has-more></tc-notifications>
-        <tc-notifications look="clean" dot locale="en-GB" .now=${NOW} .items=${ITEMS}></tc-notifications>
+        <tc-notifications dot locale="en-GB" .now=${NOW} .items=${ITEMS}></tc-notifications>
         <tc-notifications inline locale="en-GB" .now=${NOW} .categories=${CATEGORIES} .items=${ITEMS} dismissible has-more settings></tc-notifications>
-        <tc-notifications inline look="clean" locale="en-GB" .now=${NOW} .categories=${CATEGORIES} .items=${ITEMS} dismissible error="Network error"></tc-notifications>
+        <tc-notifications inline locale="en-GB" .now=${NOW} .categories=${CATEGORIES} .items=${ITEMS} dismissible error="Network error"></tc-notifications>
         <tc-notifications inline .items=${[]}></tc-notifications>
-        <tc-notifications inline look="clean" loading .items=${[]}></tc-notifications>
+        <tc-notifications inline loading .items=${[]}></tc-notifications>
       </div>`);
       const [std] = [...wrap.querySelectorAll<TcNotifications>("tc-notifications")];
       await openPanel(std);

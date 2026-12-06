@@ -9,7 +9,7 @@
 An API reference's side navigation – endpoints grouped by resource, each a link with its method as a badge in a colour and a word, its name or (with the Paths switch) its path, deprecated ones struck through; a filter by name, path or method, the current page in view, and tree keys with type-ahead
 
 - **Element:** `<tc-api-reference-nav>`
-- **Size:** 8.9 KB gzip · 27.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.9 KB gzip · 27.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -491,17 +491,16 @@ the path as their description – or the other way round with Paths on. The curr
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 19.9 KB | 6.6 KB |
-| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 19.4 KB | 6.5 KB |
+| Lit · the library every element is built on, the parts it uses | 15.4 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **29.5 KB** | **9.4 KB** |
-| With Lit – the first component on a page | 49.2 KB | 15.8 KB |
+| **Added to a page that already has Lit** | **27.5 KB** | **8.9 KB** |
+| With Lit – the first component on a page | 43.8 KB | 14.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -509,13 +508,13 @@ the path as their description – or the other way round with Paths on. The curr
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.1 ms** | the gallery demo's data, 96 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of groups replaced |
-| First on the page | 19 ms | default properties; includes adding its CSS to the document |
-| 100 items | 13 ms | groups: first render, 1,848 nodes; update 2.1 ms |
-| 1,000 items | 93 ms | groups: first render, 18,273 nodes; update 11 ms |
+| First render | **1.0 ms** | the gallery demo's data, 96 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of groups replaced |
+| First on the page | 8.9 ms | default properties; includes adding its CSS to the document |
+| 100 items | 8.3 ms | groups: first render, 1,848 nodes; update 1.5 ms |
+| 1,000 items | 90 ms | groups: first render, 18,273 nodes; update 11 ms |
 
-1,000 items of groups: 93 ms. It renders every item, so a first render passes 50 ms (a long task) at about 540 items – page or filter longer lists.
+1,000 items of groups: 90 ms. It renders every item, so a first render passes 50 ms (a long task) at about 560 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

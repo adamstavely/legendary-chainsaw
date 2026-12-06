@@ -27,7 +27,4 @@ export class FolderStatus {
   @Input() set label(v: TcFolderStatus["label"]) {
     this.#el.label = v;
   }
-  @Input() set look(v: TcFolderStatus["look"]) {
-    this.#el.look = v;
-  }
 }

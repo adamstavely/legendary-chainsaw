@@ -35,9 +35,6 @@ export class MenuMorph {
   @Input() set duration(v: TcMenuMorph["duration"] | `${number}`) {
     this.#el.duration = typeof v === "string" ? Number(v) : v;
   }
-  @Input() set look(v: TcMenuMorph["look"]) {
-    this.#el.look = v;
-  }
   /**
    * The menu is opening or closing ({ open }: MenuMorphOpenChange); cancelable – prevented, `open` stays as it was
    * Types $event; the element dispatches the event itself.

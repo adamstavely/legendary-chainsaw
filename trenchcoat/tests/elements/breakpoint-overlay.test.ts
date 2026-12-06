@@ -28,8 +28,8 @@ const RANGES = [
 ];
 
 /** A box of a given width and an overlay following it */
-async function make(width: number, opts: { floating?: boolean; look?: string } = {}) {
-  const wrap = await fixture<HTMLElement>(html`<div data-look=${opts.look ?? "clean"}>
+async function make(width: number, opts: { floating?: boolean } = {}) {
+  const wrap = await fixture<HTMLElement>(html`<div data-tc>
     <div id="box" style=${`width: ${width}px; height: 120px`}></div>
     <tc-breakpoint-overlay ?floating=${opts.floating ?? true} .hotkey=${false}></tc-breakpoint-overlay>
   </div>`);
@@ -214,7 +214,7 @@ describe("tc-breakpoint-overlay", () => {
 
   test("axe: no violations, open and as a card, in both themes", async () => {
     for (const scheme of ["light", "dark"]) {
-      const { wrap, el } = await make(600, { look: "clean" });
+      const { wrap, el } = await make(600, {});
       wrap.style.background = "Canvas";
       wrap.style.colorScheme = scheme;
       el.open = true;

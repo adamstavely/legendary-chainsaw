@@ -63,9 +63,6 @@ export class RequestLog {
   @Input() set labels(v: TcRequestLog["labels"]) {
     this.#el.labels = v;
   }
-  @Input() set look(v: TcRequestLog["look"]) {
-    this.#el.look = v;
-  }
   /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
   @Input() set hideIcon(v: TcRequestLog["hideIcon"] | "" | "true" | "false") {
     this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;

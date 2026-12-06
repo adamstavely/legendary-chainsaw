@@ -766,7 +766,6 @@ export class TcPlaybookCanvas extends TcElement {
               "If it fails",
               html`<div class="ui-pb__fail">
                 <tc-segmented-control
-                  look="clean"
                   size="sm"
                   aria-labelledby=${`${this.uid}-fail`}
                   aria-describedby=${`${this.uid}-fail-d`}
@@ -787,7 +786,6 @@ export class TcPlaybookCanvas extends TcElement {
         ? html`<tc-gate-config
             class="ui-pb__gate"
             flat
-            look="clean"
             heading=${`${step.title} – review gate`}
             .value=${step.gate ?? NEW_GATE}
             .conditions=${this.gateConditions ?? GATE_CONDITIONS}

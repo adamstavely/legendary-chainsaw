@@ -154,7 +154,7 @@ describe("React", () => {
 describe("accessibility", () => {
   for (const scheme of ["light", "dark"]) {
     test(`no axe violations, ${scheme}`, async () => {
-      const wrap = await fixture<HTMLElement>(html`<div data-look=clean style=${`color-scheme: ${scheme}`}>
+      const wrap = await fixture<HTMLElement>(html`<div data-tc style=${`color-scheme: ${scheme}`}>
         <tc-file-details .file=${FILE} .flags=${FLAGS} flag="review" summary-status="done" summary="What's in it." .directory=${[NOOR]} .checkEntitlement=${check} .access=${[{ recipient: NOOR, level: "view" }]}></tc-file-details>
       </div>`);
       await settle();

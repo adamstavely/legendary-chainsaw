@@ -25,9 +25,9 @@ const centre = (el: Element) => {
 
 describe("tc-preview-card", () => {
   test(`a heading holding the one stop, the description and the picture`, async () => {
-    const el = await fixture<TcPreviewCard>(html`<tc-preview-card look=clean heading="Agent Cursors" description="Agents in a document" src=${PIXEL} alt=""></tc-preview-card>`);
+    const el = await fixture<TcPreviewCard>(html`<tc-preview-card heading="Agent Cursors" description="Agents in a document" src=${PIXEL} alt=""></tc-preview-card>`);
     expect(el.dataset.ui).toBe("pvc");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     const title = el.querySelector(".ui-pvc__title")!;
     expect(title.getAttribute("role")).toBe("heading");
     expect(title.getAttribute("aria-level")).toBe("3");
@@ -134,9 +134,9 @@ describe("tc-preview-card", () => {
     test(`axe: clean, ${scheme}`, async () => {
       document.documentElement.style.colorScheme = scheme;
       const wrap = await fixture<HTMLElement>(html`<div style="display: grid; gap: 8px; width: 320px">
-        <tc-preview-card look=clean heading="Agent Cursors" description="Agents in a document" src=${PIXEL} alt="" badge="New" href="#a"></tc-preview-card>
-        <tc-preview-card look=clean heading="Meter" fit="scale"><div><button>Inside</button></div></tc-preview-card>
-        <tc-preview-card look=clean heading="Loading" loading></tc-preview-card>
+        <tc-preview-card heading="Agent Cursors" description="Agents in a document" src=${PIXEL} alt="" badge="New" href="#a"></tc-preview-card>
+        <tc-preview-card heading="Meter" fit="scale"><div><button>Inside</button></div></tc-preview-card>
+        <tc-preview-card heading="Loading" loading></tc-preview-card>
       </div>`);
       await finish(wrap);
       const { violations } = await axe.run(wrap);

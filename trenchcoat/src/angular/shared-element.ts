@@ -19,9 +19,6 @@ export class SharedElement {
   @Input() set open(v: TcSharedElement["open"] | "" | "true" | "false") {
     this.#el.open = typeof v === "string" ? v !== "false" : v;
   }
-  @Input() set look(v: TcSharedElement["look"]) {
-    this.#el.look = v;
-  }
   /**
    * The detail is opening or closing ({ open }: SharedElementOpenChange); cancelable – prevented, `open` stays as it was
    * Types $event; the element dispatches the event itself.

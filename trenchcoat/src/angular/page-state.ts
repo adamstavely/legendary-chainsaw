@@ -27,7 +27,4 @@ export class PageState {
   @Input() set label(v: TcPageState["label"]) {
     this.#el.label = v;
   }
-  @Input() set look(v: TcPageState["look"]) {
-    this.#el.look = v;
-  }
 }

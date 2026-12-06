@@ -59,9 +59,6 @@ export class VoiceMode {
   @Input() set labels(v: TcVoiceMode["labels"]) {
     this.#el.labels = v;
   }
-  @Input() set look(v: TcVoiceMode["look"]) {
-    this.#el.look = v;
-  }
   /**
    * Mute was switched (`{ muted: boolean }`); cancelable – prevent it to keep `muted` (controlled use)
    * Types $event; the element dispatches the event itself.

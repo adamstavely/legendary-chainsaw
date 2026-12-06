@@ -59,9 +59,6 @@ export class StatusTracker {
   @Input() set locale(v: TcStatusTracker["locale"]) {
     this.#el.locale = v;
   }
-  @Input() set look(v: TcStatusTracker["look"]) {
-    this.#el.look = v;
-  }
   /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
   @Input() set hideIcon(v: TcStatusTracker["hideIcon"] | "" | "true" | "false") {
     this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;

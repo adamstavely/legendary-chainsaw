@@ -177,7 +177,7 @@ describe("React", () => {
 describe("accessibility", () => {
   for (const scheme of ["light", "dark"]) {
     test(`no axe violations, ${scheme}`, async () => {
-      const wrap = await fixture<HTMLElement>(html`<div data-look=clean style=${`color-scheme: ${scheme}; background: Canvas`}><tc-sensitivity-label-picker value="internal" file-name="Q3.pdf"></tc-sensitivity-label-picker></div>`);
+      const wrap = await fixture<HTMLElement>(html`<div data-tc style=${`color-scheme: ${scheme}; background: Canvas`}><tc-sensitivity-label-picker value="internal" file-name="Q3.pdf"></tc-sensitivity-label-picker></div>`);
       const el = wrap.querySelector<TcSensitivityLabelPicker>("tc-sensitivity-label-picker")!;
       await open(el);
       await finish(wrap);

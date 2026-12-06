@@ -9,7 +9,7 @@
 One agent hands a big job to many workers – every task a cell on a live grid that fills in as they get through it, with retries, failures, cost and the time left, and the details of any task on hover
 
 - **Element:** `<tc-fan-out-grid>`
-- **Size:** 15.5 KB gzip · 50.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 15.4 KB gzip · 50.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -482,19 +482,18 @@ that arrive – one by its title and severity, several as a count – never the 
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 31.1 KB | 9.6 KB |
-| Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
-| `internal/fan-out-report` · Shared Trenchcoat code | 12.8 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 27.2 KB | 9.1 KB |
+| Lit · the library every element is built on, the parts it uses | 18.2 KB | – |
+| `internal/fan-out-report` · Shared Trenchcoat code | 11.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/list-motion` · Shared Trenchcoat code | 1.7 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/format` · Shared Trenchcoat code | 0.3 KB | – |
-| **Added to a page that already has Lit** | **56.5 KB** | **16.4 KB** |
-| With Lit – the first component on a page | 79.0 KB | 23.8 KB |
+| **Added to a page that already has Lit** | **50.1 KB** | **15.4 KB** |
+| With Lit – the first component on a page | 69.1 KB | 22.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -502,13 +501,13 @@ that arrive – one by its title and severity, several as a count – never the 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **5.0 ms** | the gallery demo's data, 180 DOM nodes – to layout, median of 7 |
+| First render | **4.8 ms** | the gallery demo's data, 180 DOM nodes – to layout, median of 7 |
 | Typical update | **0.9 ms** | one item of tasks replaced |
-| First on the page | 9.6 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.7 ms | tasks: first render, 140 nodes; update 0.4 ms |
-| 1,000 items | 32 ms | tasks: first render, 1,040 nodes; update 2.7 ms |
+| First on the page | 9.5 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.5 ms | tasks: first render, 140 nodes; update 0.2 ms |
+| 1,000 items | 30 ms | tasks: first render, 1,040 nodes; update 2.7 ms |
 
-1,000 items of tasks: 32 ms, 1,040 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of tasks: 30 ms, 1,040 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

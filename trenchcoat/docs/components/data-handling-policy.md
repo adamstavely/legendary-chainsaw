@@ -9,7 +9,7 @@
 Organization data handling as a lifecycle – retention, logs and redaction, memory, training, deletion – led by the effective policy, with locked stages and deletion requests
 
 - **Element:** `<tc-data-handling-policy>`
-- **Size:** 22.8 KB gzip · 89.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 22.8 KB gzip · 89.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -528,19 +528,18 @@ named “Request deletion?”. A polite status message confirms “Deletion of c
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 44.1 KB | 11.9 KB |
-| Lit · the library every element is built on, the parts it uses | 21.4 KB | – |
-| `internal/settings` · Shared Trenchcoat code | 14.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 41.1 KB | 11.5 KB |
+| Lit · the library every element is built on, the parts it uses | 18.0 KB | – |
+| `internal/settings` · Shared Trenchcoat code | 14.4 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.9 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| [segmented-control](segmented-control.md) · Element it renders | 32.3 KB | – |
+| [segmented-control](segmented-control.md) · Element it renders | 21.7 KB | – |
 | [switch](switch.md) · Element it renders | 2.8 KB | – |
-| **Added to a page that already has Lit** | **104.1 KB** | **24.6 KB** |
-| With Lit – the first component on a page | 126.1 KB | 31.9 KB |
+| **Added to a page that already has Lit** | **89.0 KB** | **22.8 KB** |
+| With Lit – the first component on a page | 107.5 KB | 29.3 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -548,11 +547,11 @@ named “Request deletion?”. A polite status message confirms “Deletion of c
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.3 ms** | the gallery demo's data, 104 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of retentionOptions replaced |
-| First on the page | 14 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.6 ms | retentionOptions: first render, 104 nodes; update 0.3 ms |
-| 1,000 items | 2.0 ms | retentionOptions: first render, 104 nodes; update 0.3 ms |
+| First render | **1.0 ms** | the gallery demo's data, 104 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of retentionOptions replaced |
+| First on the page | 10 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.7 ms | retentionOptions: first render, 104 nodes; update 0.2 ms |
+| 1,000 items | 0.6 ms | retentionOptions: first render, 104 nodes; update 0.0 ms |
 
 What it renders doesn't grow with retentionOptions (tested to 1,000 items).
 

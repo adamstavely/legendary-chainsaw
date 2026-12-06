@@ -469,7 +469,6 @@ export class TcArtifactPanel extends TcElement {
       case "code":
         return html`<div class="ui-artp__frame"><tc-code-block
           bare
-          .look=${"clean"}
           .code=${textOf(v.content)}
           .language=${a.language ?? ""}
           .current=${prev ? textOf(prev.content) : undefined}

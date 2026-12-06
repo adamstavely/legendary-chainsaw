@@ -23,9 +23,9 @@ const checked = (el: Element) => radios(el).find((r) => r.getAttribute("aria-che
 
 describe("tc-score-survey", () => {
   test(`NPS – the question names a radio group of 0–10, the ends in words, the bands; one tab stop`, async () => {
-    const el = await fixture<TcScoreSurvey>(html`<tc-score-survey look=clean></tc-score-survey>`);
+    const el = await fixture<TcScoreSurvey>(html`<tc-score-survey></tc-score-survey>`);
     expect(el.dataset.ui).toBe("ssv");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector(".tc-head__title")!.textContent).toBe("Your feedback");
     expect(el.querySelector(".ui-ssv__card")!.getAttribute("aria-labelledby")).toBe(el.querySelector(".tc-head__title")!.id);
     const group = el.querySelector('[role="radiogroup"]')!;
@@ -40,7 +40,7 @@ describe("tc-score-survey", () => {
   });
 
   test(`CSAT – five faces, each named by its word`, async () => {
-    const el = await fixture<TcScoreSurvey>(html`<tc-score-survey look=clean kind="csat"></tc-score-survey>`);
+    const el = await fixture<TcScoreSurvey>(html`<tc-score-survey kind="csat"></tc-score-survey>`);
     expect(document.getElementById(el.querySelector('[role="radiogroup"]')!.getAttribute("aria-labelledby")!)!.textContent).toBe("How satisfied are you with your experience?");
     expect(radios(el).map((r) => text(r))).toEqual(["Very dissatisfied", "Dissatisfied", "Neutral", "Satisfied", "Very satisfied"]);
     expect(radios(el).map((r) => r.dataset.value)).toEqual(["1", "2", "3", "4", "5"]);
@@ -264,12 +264,12 @@ describe("tc-score-survey", () => {
     await act(async () => root.unmount());
   });
 
-  test("axe: no violations in either look or theme – NPS with a follow-up, CSAT, the thank-you; wide and narrow", async () => {
+  test("axe: no violations or theme – NPS with a follow-up, CSAT, the thank-you; wide and narrow", async () => {
     for (const theme of ["light", "dark"]) {
       const wrap = await fixture(html`<div data-tc-theme=${theme}>
         <div style="width: 560px"><tc-score-survey dismissible .score=${8} follow-up="What could we do better?"></tc-score-survey></div>
-        <div style="width: 560px"><tc-score-survey look="clean" kind="csat" .score=${4}></tc-score-survey></div>
-        <div style="width: 320px"><tc-score-survey look="clean"></tc-score-survey></div>
+        <div style="width: 560px"><tc-score-survey kind="csat" .score=${4}></tc-score-survey></div>
+        <div style="width: 320px"><tc-score-survey></tc-score-survey></div>
         <div style="width: 320px"><tc-score-survey submitted .score=${9}></tc-score-survey></div>
       </div>`);
       await finish(wrap);

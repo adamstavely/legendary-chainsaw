@@ -163,7 +163,7 @@ describe("accessibility", () => {
   for (const scheme of ["light", "dark"]) {
     test(`no axe violations, ${scheme}`, async () => {
       const wrap = await fixture<HTMLElement>(
-        html`<div data-look=clean style=${`color-scheme: ${scheme}; background: Canvas`}><tc-agent-summary name="Invoice matcher" status="failing" model="Model M" owner="Finance" live-version="v12" draft-version="v13" .tools=${["Ledger search"]} .days=${DAYS} .medianDuration=${41_000} .cost=${12.8} .failures=${FAILURES}></tc-agent-summary></div>`,
+        html`<div data-tc style=${`color-scheme: ${scheme}; background: Canvas`}><tc-agent-summary name="Invoice matcher" status="failing" model="Model M" owner="Finance" live-version="v12" draft-version="v13" .tools=${["Ledger search"]} .days=${DAYS} .medianDuration=${41_000} .cost=${12.8} .failures=${FAILURES}></tc-agent-summary></div>`,
       );
       wrap.querySelector<HTMLElement>(".ui-agsm__toggle")!.click();
       await finish(wrap);

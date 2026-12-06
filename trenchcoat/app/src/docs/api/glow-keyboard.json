@@ -99,7 +99,6 @@
    ],
    "hides": [
     "children",
-    "look",
     "onSubmit"
    ],
    "events": {
@@ -424,7 +423,7 @@
   "windowed": false
  },
  "size": {
-  "min": 38151,
-  "gzip": 12862
+  "min": 38030,
+  "gzip": 12817
  }
 }

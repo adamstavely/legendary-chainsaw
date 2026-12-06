@@ -54,14 +54,14 @@ const typeNote = (el: Element, text: string) => {
   note(el).value = text;
   note(el).dispatchEvent(new Event("input", { bubbles: true }));
 };
-const make = (look: "clean" = "clean") =>
-  fixture<TcModerationQueue>(html`<tc-moderation-queue look=${look} description="Policy questions, this week" .items=${ITEMS} locale="en-GB"></tc-moderation-queue>`);
+const make = () =>
+  fixture<TcModerationQueue>(html`<tc-moderation-queue description="Policy questions, this week" .items=${ITEMS} locale="en-GB"></tc-moderation-queue>`);
 
 describe("tc-moderation-queue", () => {
   test(`the item – who reported it, the policy, the conversation with the reported reply marked – and progress`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("mdq");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector(".ui-mdq__waiting")!.textContent).toBe("3 waiting");
     expect(el.querySelector(".ui-mdq__where")!.textContent).toBe("Item 1 of 3 · 0 decided");
     const item = el.querySelector("article.ui-mdq__item")!;
@@ -259,10 +259,10 @@ describe("tc-moderation-queue", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-moderation-queue description="Policy questions, this week" .items=${ITEMS} locale="en-GB"></tc-moderation-queue>
-        <tc-moderation-queue look="clean" .items=${ITEMS} .index=${1}></tc-moderation-queue>
+        <tc-moderation-queue .items=${ITEMS} .index=${1}></tc-moderation-queue>
       </div>`);
       const [a, b] = wrap.querySelectorAll<TcModerationQueue>("tc-moderation-queue");
       // One asking for a note, one with a decision shown

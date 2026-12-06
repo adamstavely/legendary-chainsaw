@@ -27,7 +27,4 @@ export class AgentTeam {
   @Input() set label(v: TcAgentTeam["label"]) {
     this.#el.label = v;
   }
-  @Input() set look(v: TcAgentTeam["look"]) {
-    this.#el.look = v;
-  }
 }

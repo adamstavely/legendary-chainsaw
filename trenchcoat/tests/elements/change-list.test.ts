@@ -25,17 +25,17 @@ const ACTIONS = [
   { id: "copy", label: "Copy link" },
   { id: "hide", label: "Hide" },
 ];
-const make = (look: "clean" = "clean", limit = 2) =>
-  fixture<TcChangeList>(html`<tc-change-list look=${look} locale="en-US" .items=${ITEMS} .rowActions=${ACTIONS} .limit=${limit}></tc-change-list>`);
+const make = (limit = 2) =>
+  fixture<TcChangeList>(html`<tc-change-list locale="en-US" .items=${ITEMS} .rowActions=${ACTIONS} .limit=${limit}></tc-change-list>`);
 const rows = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-chl__row")];
 const key = (k: string) => document.activeElement!.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
 const at = () => (document.activeElement as HTMLElement).dataset.at;
 
 describe("tc-change-list", () => {
   test(`rows carry the state in words, the place, the numbers and the checks`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("chl");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(rows(el)).toHaveLength(2);
     const a = rows(el)[0];
     expect(a.dataset.state).toBe("open");
@@ -117,7 +117,7 @@ describe("tc-change-list", () => {
   });
 
   test("no Show more when everything fits", async () => {
-    const el = await make("clean", 5);
+    const el = await make(5);
     expect(el.querySelector(".ui-chl__toggle")).toBeNull();
   });
 
@@ -160,7 +160,7 @@ describe("tc-change-list", () => {
   });
 
   test("keyboard: arrows, Home and End move the one tab stop", async () => {
-    const el = await make("clean", 4);
+    const el = await make(4);
     el.querySelector<HTMLElement>('[data-at="0:0"]')!.focus();
     key("ArrowDown");
     await expect.poll(at).toBe("1:0");
@@ -209,10 +209,10 @@ describe("tc-change-list", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, with the menu open`, async () => {
+    test(`axe (${theme}): no violations, with the menu open`, async () => {
       const wrap = document.body.appendChild(document.createElement("div"));
       wrap.style.colorScheme = theme;
-      wrap.innerHTML = `<tc-change-list look="clean"></tc-change-list><tc-change-list look="clean"></tc-change-list>`;
+      wrap.innerHTML = `<tc-change-list></tc-change-list><tc-change-list></tc-change-list>`;
       wrap.querySelectorAll<TcChangeList>("tc-change-list").forEach((el) => {
         el.items = ITEMS;
         el.rowActions = ACTIONS;

@@ -103,9 +103,6 @@ export class HelpVideo {
   @Input() set labels(v: TcHelpVideo["labels"]) {
     this.#el.labels = v;
   }
-  @Input() set look(v: TcHelpVideo["look"]) {
-    this.#el.look = v;
-  }
   /**
    * The player was opened or closed ({ open }: HelpVideoOpenChange); cancelable – prevented, `open` stays as it was
    * Types $event; the element dispatches the event itself.

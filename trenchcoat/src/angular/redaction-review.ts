@@ -35,9 +35,6 @@ export class RedactionReview {
   @Input() set labels(v: TcRedactionReview["labels"]) {
     this.#el.labels = v;
   }
-  @Input() set look(v: TcRedactionReview["look"]) {
-    this.#el.look = v;
-  }
   /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
   @Input() set hideIcon(v: TcRedactionReview["hideIcon"] | "" | "true" | "false") {
     this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;

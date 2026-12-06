@@ -24,9 +24,9 @@ const SPEND = [
   { group: "Physical sciences", label: "Materials", value: 100 },
   { group: "Shared", label: "Training", value: 50 },
 ];
-const make = (o: { look?: "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
+const make = (o: { bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
   fixture<TcSunburstChart>(
-    html`<div style="width: 600px"><tc-sunburst-chart look=${o.look ?? "clean"} ?bare=${o.bare} ?still=${o.still} heading="Grant spend" .group=${"group"} .data=${o.data ?? SPEND}></tc-sunburst-chart></div>`,
+    html`<div style="width: 600px"><tc-sunburst-chart ?bare=${o.bare} ?still=${o.still} heading="Grant spend" .group=${"group"} .data=${o.data ?? SPEND}></tc-sunburst-chart></div>`,
   ).then((w) => w.querySelector("tc-sunburst-chart")!);
 const arcs = (el: Element) => [...el.querySelectorAll<SVGPathElement>(".ui-sbr__arc")];
 const rows = (el: Element) => [...el.querySelectorAll(".tc-sr-only tbody th")].map((t) => t.textContent!.split(" · ")[0]);

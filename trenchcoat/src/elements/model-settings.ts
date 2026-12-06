@@ -324,7 +324,6 @@ export class TcModelSettings extends TcElement {
     return html`<div class="ui-mset__presets">
       <span class="ui-mset__section-label" id=${`${this.uid}-pre`}>Preset</span>
       <tc-segmented-control
-        look="clean"
         class="ui-mset__seg"
         size="sm"
         aria-labelledby=${`${this.uid}-pre`}
@@ -396,7 +395,6 @@ export class TcModelSettings extends TcElement {
     const id = `${this.uid}-p-${p.id}`;
     if (p.kind === "choice")
       return html`<tc-segmented-control
-        look="clean"
         class="ui-mset__seg"
         size="sm"
         aria-labelledby=${`${id}-l`}

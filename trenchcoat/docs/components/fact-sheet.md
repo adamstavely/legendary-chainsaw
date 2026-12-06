@@ -9,7 +9,7 @@
 What's known and how far to trust it – facts in sections, each value tagged with its source and an Admiralty grade, tinted and marked by confidence, with conflicting readings side by side and unknowns said plainly
 
 - **Element:** `<tc-fact-sheet>`
-- **Size:** 8.3 KB gzip · 25.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.3 KB gzip · 25.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -350,17 +350,16 @@ grades work”. Copying is confirmed in a polite status message, “Full name co
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 18.4 KB | 6.1 KB |
-| Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 17.4 KB | 6.0 KB |
+| Lit · the library every element is built on, the parts it uses | 17.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **27.9 KB** | **8.9 KB** |
-| With Lit – the first component on a page | 49.6 KB | 16.1 KB |
+| **Added to a page that already has Lit** | **25.4 KB** | **8.3 KB** |
+| With Lit – the first component on a page | 43.6 KB | 14.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -368,13 +367,13 @@ grades work”. Copying is confirmed in a polite status message, “Full name co
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.3 ms** | the gallery demo's data, 180 DOM nodes – to layout, median of 7 |
+| First render | **1.2 ms** | the gallery demo's data, 180 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | one item of sections replaced |
 | First on the page | 8.2 ms | default properties; includes adding its CSS to the document |
-| 100 items | 30 ms | sections: first render, 8,167 nodes; update 5.6 ms |
-| 1,000 items | 304 ms | sections: first render, 81,517 nodes; update 28 ms |
+| 100 items | 34 ms | sections: first render, 8,167 nodes; update 5.3 ms |
+| 1,000 items | 320 ms | sections: first render, 81,517 nodes; update 31 ms |
 
-1,000 items of sections: 304 ms. It renders every item, so a first render passes 50 ms (a long task) at about 160 items – page or filter longer lists.
+1,000 items of sections: 320 ms. It renders every item, so a first render passes 50 ms (a long task) at about 160 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

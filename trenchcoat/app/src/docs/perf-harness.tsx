@@ -135,7 +135,7 @@ async function measure(slug: string, opts: { runs: number; windowed: boolean }) 
     const el = demoBox.querySelector(tag) as Updatable | null;
     if (el) {
       source = "demo";
-      for (const p of api.elements[0].properties) if (!p.readonly && p.name !== "look") props[p.name] = el[p.name];
+      for (const p of api.elements[0].properties) if (!p.readonly) props[p.name] = el[p.name];
     }
     root.unmount();
     demoBox.replaceChildren();

@@ -37,9 +37,9 @@ async function editor(criteria = CRITERIA) {
 
 describe("tc-eval-criteria-editor", () => {
   test(`the host is the root; a row per criterion with its kind and share; the first open`, async () => {
-    const el = await fixture<TcEvalCriteriaEditor>(html`<tc-eval-criteria-editor look=clean .criteria=${CRITERIA}></tc-eval-criteria-editor>`);
+    const el = await fixture<TcEvalCriteriaEditor>(html`<tc-eval-criteria-editor .criteria=${CRITERIA}></tc-eval-criteria-editor>`);
     expect(el.dataset.ui).toBe("ece");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector(".tc-head__title")!.textContent).toBe("Judge criteria");
     expect(text(el.querySelector(".ui-ece__count"))).toBe("3 criteria");
     expect(rows(el).map((r) => text(r.querySelector(".ui-ece__name")))).toEqual(["Correct", "Helpful", "Tone"]);
@@ -309,12 +309,12 @@ describe("tc-eval-criteria-editor", () => {
     await act(async () => root.unmount());
   });
 
-  test("axe: no violations in either look or theme – all open with problems and the prompt, narrow, and empty", async () => {
+  test("axe: no violations or theme – all open with problems and the prompt, narrow, and empty", async () => {
     for (const theme of ["light", "dark"]) {
       const wrap = await fixture(html`<div data-tc-theme=${theme}>
         <div style="width: 640px"><tc-eval-criteria-editor .criteria=${[...CRITERIA, { id: "d", name: "", question: "", type: "scale", scale: { min: 3, max: 1 }, weight: 1 }]} .open=${["correct", "helpful", "tone", "d"]}></tc-eval-criteria-editor></div>
-        <div style="width: 360px"><tc-eval-criteria-editor look="clean" .criteria=${CRITERIA} .open=${["helpful", "tone"]}></tc-eval-criteria-editor></div>
-        <div style="width: 360px"><tc-eval-criteria-editor look="clean"></tc-eval-criteria-editor></div>
+        <div style="width: 360px"><tc-eval-criteria-editor .criteria=${CRITERIA} .open=${["helpful", "tone"]}></tc-eval-criteria-editor></div>
+        <div style="width: 360px"><tc-eval-criteria-editor></tc-eval-criteria-editor></div>
       </div>`);
       const first = wrap.querySelector<TcEvalCriteriaEditor>("tc-eval-criteria-editor")!;
       first.querySelector<HTMLButtonElement>(".ui-ece__try")!.click();

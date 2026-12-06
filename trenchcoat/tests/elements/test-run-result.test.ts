@@ -26,17 +26,17 @@ const TESTS: TestCase[] = [
   { id: "s1", name: "imports a CSV", status: "skipped" },
   { id: "f2", name: "rounds half-cents", status: "failed", message: "Objects differ", expected: "a\nb\nc", received: "a\nB\nc", file: "src/rounding.test.ts", line: 17 },
 ];
-const make = (look: "clean" = "clean") =>
-  fixture<TcTestRunResult>(html`<tc-test-run-result look=${look} command="npx vitest run" duration="12400" .tests=${TESTS}></tc-test-run-result>`);
+const make = () =>
+  fixture<TcTestRunResult>(html`<tc-test-run-result command="npx vitest run" duration="12400" .tests=${TESTS}></tc-test-run-result>`);
 const fails = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-trr__fail")].map((f) => f.dataset.id);
 const toggle = (el: Element, id: string) => el.querySelector<HTMLButtonElement>(`.ui-trr__toggle[data-id="${id}"]`)!;
 const status = (el: Element) => el.querySelector('[role="status"]')!.textContent;
 
 describe("tc-test-run-result", () => {
   test(`counts in words, failures first with the first open, one tab stop among them`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("trr");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector(".ui-trr__words")!.textContent!.trim()).toBe("2 failed, 1 passed, 1 skipped");
     expect(el.querySelector(".ui-trr__cmd")!.textContent).toBe("npx vitest run");
     expect(el.querySelector(".ui-trr__meta")!.textContent).toBe("12 s");
@@ -210,10 +210,10 @@ describe("tc-test-run-result", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = document.body.appendChild(document.createElement("div"));
       wrap.style.cssText = `color-scheme: ${theme}`;
-      wrap.innerHTML = `<tc-test-run-result look="clean" command="npm test"></tc-test-run-result><tc-test-run-result look="clean" running total="9"></tc-test-run-result>`;
+      wrap.innerHTML = `<tc-test-run-result command="npm test"></tc-test-run-result><tc-test-run-result running total="9"></tc-test-run-result>`;
       wrap.querySelectorAll<TcTestRunResult>("tc-test-run-result").forEach((el) => {
         el.tests = TESTS;
         el.open = ["f1", "f2"];

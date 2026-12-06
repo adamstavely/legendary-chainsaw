@@ -28,8 +28,8 @@ const TRAIL: BreadcrumbItem[] = [
 const text = (el: Element | null | undefined) => (el?.textContent ?? "").replace(/\s+/g, " ").trim();
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
 const shownLabels = (el: Element) => [...el.querySelectorAll(".ui-crumb__nav .ui-crumb__list > .ui-crumb__item:not(.ui-crumb__more-item) .ui-crumb__text")].map(text);
-const make = (width = 900, extra = html``, look = "clean") =>
-  fixture<HTMLDivElement>(html`<div style=${`width: ${width}px`}><tc-breadcrumbs look=${look} .items=${TRAIL}>${extra}</tc-breadcrumbs></div>`).then((w) => w.firstElementChild as TcBreadcrumbs);
+const make = (width = 900, extra = html``) =>
+  fixture<HTMLDivElement>(html`<div style=${`width: ${width}px`}><tc-breadcrumbs .items=${TRAIL}>${extra}</tc-breadcrumbs></div>`).then((w) => w.firstElementChild as TcBreadcrumbs);
 
 describe("tc-breadcrumbs", () => {
   test("breadcrumbLayout keeps the first and the last that fit, capped by max", () => {
@@ -41,9 +41,9 @@ describe("tc-breadcrumbs", () => {
   });
 
   test(`a named nav with an ordered list; the last item is the current page, not a link`, async () => {
-    const el = await make(900, html``, "clean");
+    const el = await make(900, html``);
     expect(el.dataset.ui).toBe("crumb");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     const nav = el.querySelector(".ui-crumb__nav")!;
     expect(nav.tagName).toBe("NAV");
     expect(nav.getAttribute("aria-label")).toBe("Breadcrumb");
@@ -177,12 +177,12 @@ describe("tc-breadcrumbs", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, full and folded with the menu open`, async () => {
+    test(`axe (${theme}): no violations, full and folded with the menu open`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px 16px 200px; background: var(--tc-surface-base); display: grid; gap: 16px; width: 420px">
         <tc-breadcrumbs copy-path .items=${TRAIL.slice(0, 3)}></tc-breadcrumbs>
-        <tc-breadcrumbs look="clean" separator="slash" .items=${TRAIL.slice(0, 3)}></tc-breadcrumbs>
+        <tc-breadcrumbs separator="slash" .items=${TRAIL.slice(0, 3)}></tc-breadcrumbs>
         <tc-breadcrumbs label="Archive trail" max="3" .items=${TRAIL}></tc-breadcrumbs>
-        <tc-breadcrumbs look="clean" label="Clean archive trail" max="3" .items=${TRAIL}></tc-breadcrumbs>
+        <tc-breadcrumbs label="Clean archive trail" max="3" .items=${TRAIL}></tc-breadcrumbs>
       </div>`);
       const folded = wrap.querySelectorAll<TcBreadcrumbs>("tc-breadcrumbs")[3];
       folded.querySelector<HTMLButtonElement>(".ui-crumb__more")!.click();

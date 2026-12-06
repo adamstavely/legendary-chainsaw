@@ -37,8 +37,8 @@ const VERSIONS = [
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const on = (el: Element, name: string, fn: (e: CustomEvent<Record<string, any>>) => void) => el.addEventListener(name, fn as EventListener);
-const mount = (extra: { look?: "clean"; selected?: string | null } = {}) =>
-  fixture<TcPlaybookCanvas>(html`<tc-playbook-canvas look=${extra.look ?? "clean"} heading="Refunds" .value=${PB} .selected=${extra.selected ?? null} .versions=${VERSIONS} current-version="v2"></tc-playbook-canvas>`);
+const mount = (extra: { selected?: string | null } = {}) =>
+  fixture<TcPlaybookCanvas>(html`<tc-playbook-canvas heading="Refunds" .value=${PB} .selected=${extra.selected ?? null} .versions=${VERSIONS} current-version="v2"></tc-playbook-canvas>`);
 const step = (el: Element, id: string) => el.querySelector<HTMLElement>(`.ui-pb__step[data-id="${id}"]`)!;
 const order = (el: TcPlaybookCanvas) => el.value.steps.map((s) => `${s.phase}:${s.id}`);
 const key = async (target: Element, k: string, opts: KeyboardEventInit = {}) => {
@@ -53,7 +53,7 @@ describe("tc-playbook-canvas", () => {
     expect(el.dataset.ui).toBe("pb");
     expect(el.getAttribute("role")).toBe("region");
     expect(el.getAttribute("aria-label")).toBe("Refunds");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     // The host is the card, the header its first row; Versions and Dry run at its right
     expect(el.querySelector(".ui-pb__card")).toBeNull();
     expect(el.querySelector(":scope > .ui-pb__sr + .tc-head")).toBeTruthy();
@@ -402,8 +402,8 @@ describe("tc-playbook-canvas", () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme}>
         <tc-playbook-canvas heading="Standard" .value=${PB} selected="g" .versions=${VERSIONS} current-version="v2"
           .dryRun=${{ steps: [{ id: "t", outcome: "run" }, { id: "a", outcome: "skip", note: "Nothing new" }, { id: "g", outcome: "pause" }] }}></tc-playbook-canvas>
-        <tc-playbook-canvas look="clean" heading="Clean" .value=${PB} selected="b"></tc-playbook-canvas>
-        <tc-playbook-canvas look="clean" heading="Empty"></tc-playbook-canvas>
+        <tc-playbook-canvas heading="Clean" .value=${PB} selected="b"></tc-playbook-canvas>
+        <tc-playbook-canvas heading="Empty"></tc-playbook-canvas>
       </div>`);
       wrap.querySelectorAll<TcPlaybookCanvas>("tc-playbook-canvas")[0].querySelector<HTMLButtonElement>(".ui-pb__btn[aria-expanded]")!.click();
       await settle();

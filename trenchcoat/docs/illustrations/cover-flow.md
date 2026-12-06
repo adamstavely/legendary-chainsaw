@@ -9,7 +9,7 @@
 Browse covers in 3D – drag, flick or scrub the row, it springs to the nearest cover; images drift in their frames over a soft reflection
 
 - **Element:** `<tc-cover-flow>`
-- **Size:** 10.3 KB gzip · 31.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.2 KB gzip · 30.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -433,24 +433,23 @@ the pointer only. Reduced motion jumps straight to the chosen cover.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This piece alone** | 23.6 KB | 8.0 KB |
-| Lit · the library every element is built on, the parts it uses | 20.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| Lit · the library every element is built on, the parts it uses | 17.4 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **32.4 KB** | **10.7 KB** |
-| With Lit – the first component on a page | 54.2 KB | 17.9 KB |
+| **Added to a page that already has Lit** | **30.9 KB** | **10.2 KB** |
+| With Lit – the first component on a page | 49.3 KB | 16.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -458,13 +457,13 @@ the pointer only. Reduced motion jumps straight to the chosen cover.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.3 ms** | the gallery demo's data, 86 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of items replaced |
-| First on the page | 4.0 ms | default properties; includes adding its CSS to the document |
-| 100 items | 8.8 ms | items: first render, 1,016 nodes; update 0.7 ms |
-| 1,000 items | 59 ms | items: first render, 10,016 nodes; update 4.9 ms |
+| First render | **1.2 ms** | the gallery demo's data, 86 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of items replaced |
+| First on the page | 5.9 ms | default properties; includes adding its CSS to the document |
+| 100 items | 6.6 ms | items: first render, 1,016 nodes; update 0.6 ms |
+| 1,000 items | 57 ms | items: first render, 10,016 nodes; update 6.0 ms |
 
-1,000 items of items: 59 ms. It renders every item, so a first render passes 50 ms (a long task) at about 850 items – page or filter longer lists.
+1,000 items of items: 57 ms. It renders every item, so a first render passes 50 ms (a long task) at about 880 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

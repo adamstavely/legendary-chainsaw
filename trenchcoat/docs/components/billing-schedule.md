@@ -9,7 +9,7 @@
 Build a billing phase – start date, duration, products with repeats and timing, discount, minimum and live totals
 
 - **Element:** `<tc-billing-schedule>`
-- **Size:** 12.7 KB gzip · 41.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.7 KB gzip · 41.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -460,16 +460,15 @@ region, so the first invoice and the phase total are read out after each change.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 48.9 KB | 11.1 KB |
-| Lit · the library every element is built on, the parts it uses | 21.3 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 31.9 KB | 9.9 KB |
+| Lit · the library every element is built on, the parts it uses | 18.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.7 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **59.7 KB** | **14.4 KB** |
-| With Lit – the first component on a page | 82.0 KB | 21.7 KB |
+| **Added to a page that already has Lit** | **41.2 KB** | **12.7 KB** |
+| With Lit – the first component on a page | 60.2 KB | 19.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -477,11 +476,11 @@ region, so the first invoice and the phase total are read out after each change.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.9 ms** | the gallery demo's data, 145 DOM nodes – to layout, median of 7 |
-| Typical update | **0.8 ms** | one item of catalog replaced |
-| First on the page | 23 ms | default properties; includes adding its CSS to the document |
-| 100 items | 4.5 ms | catalog: first render, 145 nodes; update 0.6 ms |
-| 1,000 items | 4.8 ms | catalog: first render, 145 nodes; update 1.4 ms |
+| First render | **1.9 ms** | the gallery demo's data, 145 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of catalog replaced |
+| First on the page | 14 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.8 ms | catalog: first render, 145 nodes; update 0.2 ms |
+| 1,000 items | 2.2 ms | catalog: first render, 145 nodes; update 0.6 ms |
 
 What it renders doesn't grow with catalog (tested to 1,000 items).
 

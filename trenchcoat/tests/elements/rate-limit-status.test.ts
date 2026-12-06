@@ -58,7 +58,7 @@ const ROWS: RateLimitRow[] = [
 
 const rowEl = (el: Element, model: string) => [...el.querySelectorAll<HTMLElement>(".ui-rlst__row")].find((r) => r.querySelector(".ui-rlst__model")!.textContent === model)!;
 const models = (el: Element) => [...el.querySelectorAll(".ui-rlst__model")].map((m) => m.textContent);
-const make = (look: "clean" = "clean") => fixture<TcRateLimitStatus>(html`<tc-rate-limit-status look=${look} .rows=${ROWS} .now=${NOW} locale="en-US"></tc-rate-limit-status>`);
+const make = () => fixture<TcRateLimitStatus>(html`<tc-rate-limit-status .rows=${ROWS} .now=${NOW} locale="en-US"></tc-rate-limit-status>`);
 
 describe("tc-rate-limit-status", () => {
   test("rateLimitShare, rateLimitHeadroom and rateLimitCountdown", () => {
@@ -75,9 +75,9 @@ describe("tc-rate-limit-status", () => {
   });
 
   test(`rows tightest first, meters with value text, headroom and 429s in words`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("rlst");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector(".tc-head__title")!.textContent).toBe("Rate limits");
     expect(models(el)).toEqual(["large-1", "general-3", "small-2"]);
     const large = rowEl(el, "large-1");
@@ -206,11 +206,11 @@ describe("tc-rate-limit-status", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-rate-limit-status .rows=${ROWS} .now=${NOW}></tc-rate-limit-status>
-        <tc-rate-limit-status look="clean" .rows=${ROWS} .now=${NOW}></tc-rate-limit-status>
-        <tc-rate-limit-status look="clean" .rows=${[]}></tc-rate-limit-status>
+        <tc-rate-limit-status .rows=${ROWS} .now=${NOW}></tc-rate-limit-status>
+        <tc-rate-limit-status .rows=${[]}></tc-rate-limit-status>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

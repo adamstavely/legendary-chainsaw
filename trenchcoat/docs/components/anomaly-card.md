@@ -9,7 +9,7 @@
 One value outside its expected range – a cost spike or a quality drop – with the deviation in words, a chart of the expected band, the likely cause and the others, evidence, remedies, and Mark as expected with Undo
 
 - **Element:** `<tc-anomaly-card>`
-- **Size:** 40.5 KB gzip · 120.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 40.4 KB gzip · 120.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -476,20 +476,20 @@ group named by its question. A status change is confirmed politely with the stat
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 24.6 KB | 7.0 KB |
-| Lit · the library every element is built on, the parts it uses | 18.8 KB | – |
-| `internal/chart/element` · Shared Trenchcoat code | 27.3 KB | – |
+| **This component alone** | 24.1 KB | 6.9 KB |
+| Lit · the library every element is built on, the parts it uses | 15.5 KB | – |
+| `internal/chart/element` · Shared Trenchcoat code | 26.2 KB | – |
 | `internal/chart/xy` · Shared Trenchcoat code | 18.7 KB | – |
-| `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
+| `internal/popover` · Shared Trenchcoat code | 9.2 KB | – |
 | `internal/chart/motion` · Shared Trenchcoat code | 5.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
 | `internal/chart/brush` · Shared Trenchcoat code | 4.3 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
 | `internal/chart/svg-export` · Shared Trenchcoat code | 3.1 KB | – |
 | `internal/chart/series` · Shared Trenchcoat code | 2.5 KB | – |
 | `internal/chart/scale` · Shared Trenchcoat code | 2.4 KB | – |
 | `internal/chart/format` · Shared Trenchcoat code | 2.4 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/chart/motion-controller` · Shared Trenchcoat code | 1.9 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/chart/text` · Shared Trenchcoat code | 1.6 KB | – |
 | `internal/chart/axis` · Shared Trenchcoat code | 1.4 KB | – |
 | `internal/chart/geometry` · Shared Trenchcoat code | 1.4 KB | – |
@@ -501,15 +501,14 @@ group named by its question. A status change is confirmed politely with the stat
 | `internal/chart/parse` · Shared Trenchcoat code | 0.7 KB | – |
 | `internal/csv` · Shared Trenchcoat code | 0.7 KB | – |
 | `internal/chart/highlight` · Shared Trenchcoat code | 0.6 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/chart/lazy` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | [line-chart](line-chart.md) · Element it renders | 2.2 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **123.8 KB** | **41.1 KB** |
-| With Lit – the first component on a page | 143.1 KB | 47.2 KB |
+| **Added to a page that already has Lit** | **120.8 KB** | **40.4 KB** |
+| With Lit – the first component on a page | 136.6 KB | 45.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -519,9 +518,9 @@ group named by its question. A status change is confirmed politely with the stat
 | --- | --- | --- |
 | First render | **2.7 ms** | the gallery demo's data, 129 DOM nodes – to layout, median of 7 |
 | Typical update | **1.6 ms** | one item of series replaced |
-| First on the page | 8.3 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.8 ms | series: first render, 129 nodes; update 1.5 ms |
-| 1,000 items | 3.1 ms | series: first render, 129 nodes; update 1.6 ms |
+| First on the page | 9.2 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.3 ms | series: first render, 129 nodes; update 1.2 ms |
+| 1,000 items | 2.8 ms | series: first render, 129 nodes; update 1.4 ms |
 
 What it renders doesn't grow with series (tested to 1,000 items).
 

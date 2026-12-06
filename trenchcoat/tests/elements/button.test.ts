@@ -5,7 +5,6 @@ import { html, render } from "lit";
 import axe from "axe-core";
 import { afterEach, describe, expect, test, vi } from "vitest";
 import "../../src/elements/button";
-import "../../src/elements/internal/look";
 import type { TcButton } from "../../src/elements/button";
 import { cleanup, fixture, settle } from "./helpers";
 
@@ -15,23 +14,13 @@ const icon = () => html`<svg slot="icon" viewBox="0 0 16 16" aria-hidden="true">
 const inner = (el: TcButton) => el.querySelector<HTMLButtonElement>(":scope > button.ui-button__hit")!;
 
 describe("tc-button", () => {
-  test("the host is the root: data-ui, data-look, variant and size", async () => {
+  test("the host is the root: data-ui, data-tc, variant and size", async () => {
     const el = await fixture<TcButton>(html`<tc-button label="Save" variant="secondary" size="sm"></tc-button>`);
     expect(el.dataset.ui).toBe("button");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.getAttribute("variant")).toBe("secondary");
     expect(el.getAttribute("size")).toBe("sm");
     expect(getComputedStyle(el).display).toBe("inline-flex");
-  });
-
-  test("look comes from the attribute, else the nearest tc-look-provider", async () => {
-    const wrap = await fixture(html`<tc-look-provider look="clean"><tc-button label="A"></tc-button><tc-button label="B" look="clean"></tc-button></tc-look-provider>`);
-    const [a, b] = wrap.querySelectorAll<TcButton>("tc-button");
-    expect(a.dataset.look).toBe("clean");
-    expect(b.dataset.look).toBe("clean");
-    (wrap as HTMLElement & { look: string }).look = "clean";
-    await settle(wrap);
-    expect(a.dataset.look).toBe("clean");
   });
 
   test("the label is a native button's text, so it's the accessible name", async () => {
@@ -153,13 +142,13 @@ describe("tc-button", () => {
     expect(onClick).toHaveBeenCalled();
   });
 
-  test("axe: no violations in either look", async () => {
+  test("axe: no violations", async () => {
     const wrap = await fixture(html`<div>
       <tc-button label="Save"></tc-button>
       <tc-button label="Copy" variant="secondary">${icon()}</tc-button>
       <tc-button label="Close" hide-label variant="ghost">${icon()}</tc-button>
-      <tc-button label="Delete" variant="destructive" look="clean"></tc-button>
-      <tc-button label="Saving" loading look="clean">${icon()}</tc-button>
+      <tc-button label="Delete" variant="destructive"></tc-button>
+      <tc-button label="Saving" loading>${icon()}</tc-button>
     </div>`);
     const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
     expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);

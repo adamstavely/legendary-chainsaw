@@ -25,9 +25,9 @@ const RUNS: PlannedRun[] = [
   { id: "archive", name: "Archive tagging", agent: "Archive", start: at(1, 30), minutes: 180, tokensPerMinute: 140_000 },
   { id: "briefing", name: "Morning briefing", agent: "Briefing", start: at(5), minutes: 60, tokensPerMinute: 120_000, fixed: true },
 ];
-const make = (look: "clean" = "clean", runs = RUNS) =>
+const make = (runs = RUNS) =>
   fixture<TcRateLimitPlanner>(
-    html`<tc-rate-limit-planner look=${look} heading="Overnight" locale="en-GB" time-zone="UTC" limit="400000" hours="12" .day=${DAY} .runs=${runs}></tc-rate-limit-planner>`,
+    html`<tc-rate-limit-planner heading="Overnight" locale="en-GB" time-zone="UTC" limit="400000" hours="12" .day=${DAY} .runs=${runs}></tc-rate-limit-planner>`,
   );
 const bar = (el: Element, id: string) => el.querySelector<HTMLElement>(`.ui-rlp__bar[data-id="${id}"]`)!;
 const key = (t: Element, k: string, init: KeyboardEventInit = {}) => t.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true, ...init }));
@@ -42,9 +42,9 @@ const startOf = (el: TcRateLimitPlanner, id: string) => (el.runs.find((r) => r.i
 
 describe("tc-rate-limit-planner", () => {
   test(`the load, the limit, the overflow, the peak in words and a slider per movable run`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("rlp");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     // 01:30–03:00: wire + translate + archive = 480k
     expect(el.querySelector(".ui-rlp__peak")!.textContent).toBe(`Peak ${k(480_000)} a minute at 01:30 – 20% over the limit`);
     expect(el.querySelector(".ui-rlp__over-words")!.textContent).toBe("Over the limit for 1 h 30 min: 01:30–03:00");
@@ -154,7 +154,7 @@ describe("tc-rate-limit-planner", () => {
   });
 
   test("no runs: nothing planned, no sliders", async () => {
-    const el = await make("clean", []);
+    const el = await make([]);
     expect(el.querySelector(".ui-rlp__peak")!.textContent).toBe("Nothing planned");
     expect(el.querySelector(".ui-rlp__empty")!.textContent).toBe("No runs planned.");
     expect(el.querySelector<HTMLButtonElement>(".ui-rlp__spread")!.disabled).toBe(true);
@@ -200,10 +200,10 @@ describe("tc-rate-limit-planner", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
-        <tc-rate-limit-planner look="clean" heading="Overnight" limit="400000" hours="12" time-zone="UTC" .day=${DAY} .runs=${RUNS}></tc-rate-limit-planner>
-        <tc-rate-limit-planner look="clean" heading="Overnight, clean" limit="400000" hours="12" time-zone="UTC" .day=${DAY} .runs=${RUNS}></tc-rate-limit-planner>
+        <tc-rate-limit-planner heading="Overnight" limit="400000" hours="12" time-zone="UTC" .day=${DAY} .runs=${RUNS}></tc-rate-limit-planner>
+        <tc-rate-limit-planner heading="Overnight, clean" limit="400000" hours="12" time-zone="UTC" .day=${DAY} .runs=${RUNS}></tc-rate-limit-planner>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

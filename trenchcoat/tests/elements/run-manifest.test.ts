@@ -14,7 +14,6 @@ import type { RunManifestSource, RunVerification, TcRunManifest } from "../../sr
 import { RunManifest } from "../../src/elements/react/run-manifest";
 import { cleanup, fixture, settle } from "./helpers";
 
-const looks = ["clean"] as const;
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const plain = (s: string | null | undefined) => (s ?? "").replace(/ /g, " ").replace(/\s+/g, " ").trim();
 const HASH = "sha256:3f9a2c71d0e4b6a85c19f2e7d4a0b3c6e81f5d9a7b2c4e60f1a3d8b5c7e9b81e";
@@ -25,9 +24,8 @@ const SOURCES: RunManifestSource[] = [
   { id: "d", label: "Trade press" },
 ];
 const VERIFY: RunVerification = { verified: 12, unverifiable: 2, incorrect: 1, pending: 5 };
-const manifest = (look = "clean", verification: RunVerification = VERIFY) =>
+const manifest = (verification: RunVerification = VERIFY) =>
   fixture<TcRunManifest>(html`<tc-run-manifest
-    look=${look}
     run-id="run_8f2c41"
     timestamp="Oct 24, 14:02 UTC"
     model="Opus 5.5"
@@ -57,23 +55,21 @@ afterEach(() => {
 });
 
 describe("tc-run-manifest", () => {
-  for (const look of looks) {
-    test(`${look}: the host is the root and a region named by its heading; every field shows`, async () => {
-      const el = await manifest(look);
-      expect(el.dataset.ui).toBe("rmf");
-      expect(el.dataset.look).toBe(look);
-      expect(el.getAttribute("role")).toBe("region");
-      expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("Run manifest");
-      expect(el.querySelector(".ui-rmf__run")!.textContent).toBe("run_8f2c41");
-      expect(plain(el.querySelector(".ui-rmf__sub")!.textContent)).toBe("run_8f2c41·Oct 24, 14:02 UTC");
-      expect(plain(el.querySelector(".ui-rmf__model")!.textContent)).toBe("Opus 5.5");
-      expect([...el.querySelectorAll(".ui-rmf__key")].map((k) => k.textContent)).toEqual(["Model", "Settings", "Instruction", "Sources", "Intent", "Verification"]);
-      expect(el.querySelector(".ui-rmf__code")!.textContent).toBe("claude-opus-5-5");
-      expect([...el.querySelectorAll(".ui-rmf__setting")].map((s) => plain(s.textContent))).toEqual(["Temperature 0.2", "Seed 1187"]);
-      expect(el.querySelector(".ui-rmf__instruction")!.textContent).toBe("Analyst v4");
-      expect(el.querySelector(".ui-rmf__intent")!.textContent).toBe("Which suppliers carry a risk we should act on?");
-    });
-  }
+  test(`the host is the root and a region named by its heading; every field shows`, async () => {
+    const el = await manifest();
+    expect(el.dataset.ui).toBe("rmf");
+    expect(el.dataset.tc).toBe("");
+    expect(el.getAttribute("role")).toBe("region");
+    expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("Run manifest");
+    expect(el.querySelector(".ui-rmf__run")!.textContent).toBe("run_8f2c41");
+    expect(plain(el.querySelector(".ui-rmf__sub")!.textContent)).toBe("run_8f2c41·Oct 24, 14:02 UTC");
+    expect(plain(el.querySelector(".ui-rmf__model")!.textContent)).toBe("Opus 5.5");
+    expect([...el.querySelectorAll(".ui-rmf__key")].map((k) => k.textContent)).toEqual(["Model", "Settings", "Instruction", "Sources", "Intent", "Verification"]);
+    expect(el.querySelector(".ui-rmf__code")!.textContent).toBe("claude-opus-5-5");
+    expect([...el.querySelectorAll(".ui-rmf__setting")].map((s) => plain(s.textContent))).toEqual(["Temperature 0.2", "Seed 1187"]);
+    expect(el.querySelector(".ui-rmf__instruction")!.textContent).toBe("Analyst v4");
+    expect(el.querySelector(".ui-rmf__intent")!.textContent).toBe("Which suppliers carry a risk we should act on?");
+  });
 
   test("the hash shows shortened, with its full value as the tooltip", async () => {
     const el = await manifest();
@@ -250,10 +246,10 @@ describe("tc-run-manifest", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe: no violations in either look (${theme})`, async () => {
+    test(`axe: no violations (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style=${theme === "dark" ? "background: #0e0e10" : ""}>
         <tc-run-manifest run-id="run_1" timestamp="Oct 24" model="Opus 5.5" model-id="claude-opus-5-5" instruction-hash=${HASH} intent="Find the risks" .settings=${[{ label: "Seed", value: "1" }]} .sources=${SOURCES} .verification=${VERIFY}></tc-run-manifest>
-        <tc-run-manifest look="clean" heading="Clean" run-id="run_2" model="Opus 5.5" model-id="claude-opus-5-5" instruction-label="v4" instruction-hash=${HASH} .sources=${SOURCES.slice(0, 2)} .verification=${{ verified: 3, dismissed: 2 }}></tc-run-manifest>
+        <tc-run-manifest heading="Clean" run-id="run_2" model="Opus 5.5" model-id="claude-opus-5-5" instruction-label="v4" instruction-hash=${HASH} .sources=${SOURCES.slice(0, 2)} .verification=${{ verified: 3, dismissed: 2 }}></tc-run-manifest>
       </div>`);
       await wait(500);
       document.getAnimations().forEach((a) => a.effect?.getTiming().iterations !== Infinity && a.finish());

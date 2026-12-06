@@ -56,9 +56,9 @@ const card = (el: Element, id: string) => el.querySelector<HTMLElement>(`.ui-flt
 
 describe("tc-agent-fleet", () => {
   test(`host, the fleet in numbers, a card per agent, one tab stop`, async () => {
-    const el = await fixture<TcAgentFleet>(html`<tc-agent-fleet look=clean style="width: 900px" .agents=${FLEET} now=${NOW}></tc-agent-fleet>`);
+    const el = await fixture<TcAgentFleet>(html`<tc-agent-fleet style="width: 900px" .agents=${FLEET} now=${NOW}></tc-agent-fleet>`);
     expect(el.dataset.ui).toBe("flt");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector(".ui-flt__sum")!.textContent!.replace(/\s+/g, " ").trim()).toBe("3 agents / 6 sub-agents 4 running 1 needs you $2.75");
     expect(cards(el)).toHaveLength(3);
     expect(cards(el).filter((c) => c.tabIndex === 0)).toHaveLength(1);
@@ -211,10 +211,10 @@ describe("tc-agent-fleet", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="width: 960px; padding: 16px; background: var(--tc-surface-base)">
         <tc-agent-fleet .agents=${FLEET} now=${NOW} .open=${"report"}></tc-agent-fleet>
-        <tc-agent-fleet look="clean" .agents=${FLEET} now=${NOW}></tc-agent-fleet>
+        <tc-agent-fleet .agents=${FLEET} now=${NOW}></tc-agent-fleet>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

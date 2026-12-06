@@ -19,7 +19,4 @@ export class AttentionPulse {
   @Input() set pulseKey(v: TcAttentionPulse["pulseKey"]) {
     this.#el.pulseKey = v;
   }
-  @Input() set look(v: TcAttentionPulse["look"]) {
-    this.#el.look = v;
-  }
 }

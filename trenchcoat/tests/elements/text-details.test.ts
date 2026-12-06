@@ -506,11 +506,10 @@ const resolver = (calls: Calls, ms = 0): TextDetailsResolver =>
     return new Promise((res) => setTimeout(() => res(INFO[key] ?? null), ms));
   };
 
-const make = (o: { look?: string; resolve?: TextDetailsResolver; text?: string; trigger?: string; kinds?: TextDetailsKind[] } = {}) =>
+const make = (o: { resolve?: TextDetailsResolver; text?: string; trigger?: string; kinds?: TextDetailsKind[] } = {}) =>
   fixture<TcTextDetails>(
     html`<tc-text-details
       style="width: 640px; margin-top: 120px"
-      look=${o.look ?? "clean"}
       hover-delay="60"
       trigger=${o.trigger ?? "both"}
       locale="en-US"
@@ -554,9 +553,9 @@ const shown = async (el: TcTextDetails) => {
 
 describe("tc-text-details", () => {
   test(`every kind becomes a mark; lookalikes stay plain; the text is unchanged`, async () => {
-    const el = await make({ look: "clean" });
+    const el = await make({});
     expect(el.dataset.ui).toBe("txd");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector(".ui-txd__text")!.textContent).toBe(TEXT);
     expect(marksOf(el).map((m) => m.dataset.kind)).toEqual(KINDS);
     const m = markOf(el, "email");
@@ -1166,8 +1165,8 @@ describe("tc-text-details", () => {
     test(`axe: no violations, with details, an error, nothing known and a time open (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style=${`padding-top: 120px;${theme === "dark" ? " background: #0e0e10; color-scheme: dark" : ""}`}>
         <tc-text-details hover-delay="0" date=${DATE} locale="en-US" time-zone="America/New_York" .text=${TEXT} .resolve=${resolver([])}></tc-text-details>
-        <tc-text-details hover-delay="0" look="clean" date=${DATE} .text=${TEXT} .resolve=${() => Promise.reject(new Error("down"))}></tc-text-details>
-        <tc-text-details hover-delay="0" look="clean" date=${DATE} .text=${TEXT}></tc-text-details>
+        <tc-text-details hover-delay="0" date=${DATE} .text=${TEXT} .resolve=${() => Promise.reject(new Error("down"))}></tc-text-details>
+        <tc-text-details hover-delay="0" date=${DATE} .text=${TEXT}></tc-text-details>
         <tc-text-details hover-delay="0" date=${DATE} locale="en-US" time-zone="America/New_York" .text=${TEXT}></tc-text-details>
       </div>`);
       const els = [...wrap.querySelectorAll<TcTextDetails>("tc-text-details")];

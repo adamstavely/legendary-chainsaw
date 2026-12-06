@@ -65,13 +65,13 @@ describe("shared helpers", () => {
 
   test("tc-sr-only hides visually but stays in the page; tc-btn-sm is the small control height", async () => {
     const wrap = await fixture(html`<div>
-      <tc-evidence-coverage look="clean" .sources=${[{ id: "a", label: "Filings", status: "none" }]}></tc-evidence-coverage>
-      <tc-evidence-coverage look="clean" .sources=${[{ id: "a", label: "Filings", status: "none" }]}></tc-evidence-coverage>
+      <tc-evidence-coverage .sources=${[{ id: "a", label: "Filings", status: "none" }]}></tc-evidence-coverage>
+      <tc-evidence-coverage .sources=${[{ id: "a", label: "Filings", status: "none" }]}></tc-evidence-coverage>
     </div>`);
     const sr = wrap.querySelector<HTMLElement>(".tc-sr-only")!;
     expect(sr.getBoundingClientRect().width).toBeLessThanOrEqual(1);
     expect(getComputedStyle(sr).position).toBe("absolute");
-    // The height is each look's own --tc-control-h-sm, read where the button sits
+    // The height is the --tc-control-h-sm, read where the button sits
     const btns = [...wrap.querySelectorAll<HTMLElement>(".tc-btn-sm")];
     expect(btns).toHaveLength(2);
     for (const btn of btns) {

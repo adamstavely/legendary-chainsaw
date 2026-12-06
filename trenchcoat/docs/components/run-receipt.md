@@ -9,7 +9,7 @@
 What one agent run cost, set out like a receipt – run id with Copy, when, duration and status in words, line-item tables for models (calls, input, output and cached tokens), tools, web lookups and retries, the subtotal, cache savings and total, the costliest step with its share, and Open trace and Download CSV
 
 - **Element:** `<tc-run-receipt>`
-- **Size:** 8.7 KB gzip · 26.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.7 KB gzip · 26.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -347,23 +347,22 @@ read. Copy's name is "Copy run ID", and a `role="status"` says "Run ID copied." 
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 19.0 KB | 6.3 KB |
-| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 18.6 KB | 6.2 KB |
+| Lit · the library every element is built on, the parts it uses | 15.4 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **28.5 KB** | **9.2 KB** |
-| With Lit – the first component on a page | 48.3 KB | 15.6 KB |
+| **Added to a page that already has Lit** | **26.6 KB** | **8.7 KB** |
+| With Lit – the first component on a page | 42.9 KB | 14.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -371,11 +370,11 @@ read. Copy's name is "Copy run ID", and a `role="status"` says "Run ID copied." 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.3 ms** | the gallery demo's data, 115 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of steps replaced |
-| First on the page | 9.2 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.2 ms | steps: first render, 115 nodes; update 0.3 ms |
-| 1,000 items | 1.2 ms | steps: first render, 115 nodes; update 0.4 ms |
+| First render | **1.4 ms** | the gallery demo's data, 115 DOM nodes – to layout, median of 7 |
+| Typical update | **0.6 ms** | one item of steps replaced |
+| First on the page | 9.6 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.0 ms | steps: first render, 115 nodes; update 0.4 ms |
+| 1,000 items | 1.1 ms | steps: first render, 115 nodes; update 0.4 ms |
 
 What it renders doesn't grow with steps (tested to 1,000 items).
 

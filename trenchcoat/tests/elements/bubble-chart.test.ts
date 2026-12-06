@@ -38,9 +38,9 @@ function many(n: number) {
   });
 }
 
-const make = (o: { look?: "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
+const make = (o: { bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
   fixture<TcBubbleChart>(
-    html`<div style="width: 600px"><tc-bubble-chart look=${o.look ?? "clean"} ?bare=${o.bare} ?still=${o.still} heading="Labs by size and output"
+    html`<div style="width: 600px"><tc-bubble-chart ?bare=${o.bare} ?still=${o.still} heading="Labs by size and output"
       .data=${o.data ?? LABS} .x=${"staff"} .y=${"papers"} .size=${"budget"}></tc-bubble-chart></div>`,
   ).then((w) => w.querySelector("tc-bubble-chart")!);
 const circles = (el: Element) => [...el.querySelectorAll<SVGCircleElement>(".ui-bbl__dot")];
@@ -226,9 +226,9 @@ const STATS = [
   { label: "Findings", value: 212, change: 8.5 },
   { label: "Per hour", value: "0.61", change: -2 },
 ];
-const grouped = (o: { look?: "clean"; still?: boolean; data?: Record<string, unknown>[]; canvas?: boolean } = {}) =>
+const grouped = (o: { still?: boolean; data?: Record<string, unknown>[]; canvas?: boolean } = {}) =>
   fixture<TcBubbleChart>(
-    html`<div style="width: 600px"><tc-bubble-chart look=${o.look ?? "clean"} ?still=${o.still} heading="Review hours and findings" canvas-threshold=${o.canvas ? 2 : 1500}
+    html`<div style="width: 600px"><tc-bubble-chart ?still=${o.still} heading="Review hours and findings" canvas-threshold=${o.canvas ? 2 : 1500}
       .data=${o.data ?? TEAMS} .x=${"hours"} .y=${"findings"} .group=${"team"} .stats=${STATS}></tc-bubble-chart></div>`,
   ).then((w) => w.querySelector("tc-bubble-chart")!);
 const keys = (el: Element) => [...el.querySelectorAll<HTMLButtonElement>(".ui-bbl__key")];
@@ -386,7 +386,7 @@ describe("tc-bubble-chart: groups and stat tiles", () => {
 
   test(`axe: clean, light and dark, grouped with a group hidden, isolated and stat tiles`, async () => {
       for (const scheme of ["light", "dark"]) {
-        const el = await drawn(await grouped({ look: "clean", still: true }));
+        const el = await drawn(await grouped({ still: true }));
         const wrap = el.parentElement!;
         wrap.style.colorScheme = scheme;
         keys(el)[2].click();

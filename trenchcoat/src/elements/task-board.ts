@@ -378,7 +378,7 @@ export class TcTaskBoard extends TcElement {
   private details(task: Task) {
     return html`<div class="ui-tb__panel-head">
         <span class="ui-tb__key">${task.key}</span>
-        <tc-button look="clean" variant="ghost" size="sm" class="ui-tb__icon" label="Close details" hide-label data-autofocus @click=${() => this.closeDetails()}
+        <tc-button variant="ghost" size="sm" class="ui-tb__icon" label="Close details" hide-label data-autofocus @click=${() => this.closeDetails()}
           >${slotIcon("m4 4 8 8M12 4l-8 8")}</tc-button
         >
       </div>
@@ -439,7 +439,7 @@ export class TcTaskBoard extends TcElement {
       </dl>
       <div class="ui-tb__panel-foot">
         <span>Created ${task.created}</span>
-        <tc-button look="clean" variant="destructive" size="sm" label="Delete task" @click=${() => this.deleteOpen(task)}></tc-button>
+        <tc-button variant="destructive" size="sm" label="Delete task" @click=${() => this.deleteOpen(task)}></tc-button>
       </div>`;
   }
 
@@ -459,7 +459,6 @@ export class TcTaskBoard extends TcElement {
               html`<span class="ui-tb__crumb" aria-current=${ifDefined(i === this.path.length - 1 ? "page" : undefined)}>${i > 0 ? icon("m6 4 4 4-4 4", 12) : nothing}${p}</span>`,
           )}
           <tc-button
-            look="clean"
             variant="ghost"
             size="sm"
             class="ui-tb__icon"
@@ -483,7 +482,6 @@ export class TcTaskBoard extends TcElement {
           </label>
           <div class="ui-tb__menu-wrap">
             <tc-button
-              look="clean"
               variant="ghost"
               size="sm"
               class="ui-tb__icon ui-tb__filter"
@@ -535,7 +533,6 @@ export class TcTaskBoard extends TcElement {
               : nothing}
           </div>
           <tc-button
-            look="clean"
             variant="ghost"
             size="sm"
             class="ui-tb__icon ui-tb__compact"
@@ -574,7 +571,6 @@ export class TcTaskBoard extends TcElement {
                 <span class="ui-tb__col-title">${status.label}</span>
                 <span class="ui-tb__col-count">${cards.length}</span>
                 <tc-button
-                  look="clean"
                   variant="ghost"
                   size="sm"
                   class="ui-tb__icon ui-tb__add"

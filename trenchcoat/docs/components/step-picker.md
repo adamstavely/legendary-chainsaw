@@ -9,7 +9,7 @@
 What to add next to a workflow – a search over step kinds and tools grouped as Triggers, AI, Tools, Logic, People and Output, led by suggested steps with why and recent ones, inline or as a popover by the button that opened it
 
 - **Element:** `<tc-step-picker>`
-- **Size:** 21.6 KB gzip · 72.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 21.6 KB gzip · 72.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -459,19 +459,18 @@ confirms it ("Added Condition"). As a popover, the panel is a dialog named by th
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 17.8 KB | 6.3 KB |
-| Lit · the library every element is built on, the parts it uses | 21.2 KB | – |
-| `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 17.1 KB | 6.2 KB |
+| Lit · the library every element is built on, the parts it uses | 17.8 KB | – |
+| `internal/popover` · Shared Trenchcoat code | 9.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.0 KB | – |
-| [workflow-canvas](workflow-canvas.md) · Element it renders | 39.2 KB | – |
-| **Added to a page that already has Lit** | **75.4 KB** | **22.2 KB** |
-| With Lit – the first component on a page | 97.5 KB | 29.4 KB |
+| [workflow-canvas](workflow-canvas.md) · Element it renders | 38.2 KB | – |
+| **Added to a page that already has Lit** | **72.5 KB** | **21.6 KB** |
+| With Lit – the first component on a page | 91.1 KB | 28.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -480,12 +479,12 @@ confirms it ("Added Condition"). As a popover, the panel is a dialog named by th
 | Measure | Time | Details |
 | --- | --- | --- |
 | First render | **1.2 ms** | the gallery demo's data, 185 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of items replaced |
-| First on the page | 12 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.3 ms | items: first render, 845 nodes; update 0.4 ms |
-| 1,000 items | 28 ms | items: first render, 7,865 nodes; update 3.7 ms |
+| Typical update | **0.2 ms** | one item of items replaced |
+| First on the page | 16 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.5 ms | items: first render, 845 nodes; update 0.5 ms |
+| 1,000 items | 27 ms | items: first render, 7,865 nodes; update 3.6 ms |
 
-1,000 items of items: 28 ms, 7,865 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of items: 27 ms, 7,865 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

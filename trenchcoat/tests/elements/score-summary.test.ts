@@ -54,14 +54,13 @@ describe("tc-score-summary", () => {
 
   test(`NPS – the score with its name, the count, the change, the target, the bands and a bar per score`, async () => {
     const el = await fixture<TcScoreSummary>(html`<tc-score-summary
-      look=clean
       description="Riverside Library app · Q3"
       .responses=${Q3}
       .trend=${[{ label: "Q1", value: 18 }, { label: "Q2", value: 24 }]}
       target="40"
     ></tc-score-summary>`);
     expect(el.dataset.ui).toBe("ssm");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector(".tc-head__title")!.textContent).toBe("Net Promoter Score");
     expect(el.querySelector(".ui-ssm__card")!.getAttribute("aria-labelledby")).toBe(el.querySelector(".tc-head__title")!.id);
     expect(text(el.querySelector(".ui-ssm__total"))).toBe("312 responses");
@@ -87,7 +86,7 @@ describe("tc-score-summary", () => {
   });
 
   test(`CSAT – the share of 4s and 5s, five bands by word, the change from previous`, async () => {
-    const el = await fixture<TcScoreSummary>(html`<tc-score-summary look=clean kind="csat" .responses=${CSAT} previous="82" compared-to="last quarter"></tc-score-summary>`);
+    const el = await fixture<TcScoreSummary>(html`<tc-score-summary kind="csat" .responses=${CSAT} previous="82" compared-to="last quarter"></tc-score-summary>`);
     expect(el.querySelector(".tc-head__title")!.textContent).toBe("Customer satisfaction");
     expect(text(el.querySelector(".ui-ssm__hero"))).toBe("CSAT 80%");
     expect(text(el.querySelector(".ui-ssm__change"))).toBe("Down 2 points from last quarter");
@@ -205,12 +204,12 @@ describe("tc-score-summary", () => {
     await act(async () => root.unmount());
   });
 
-  test("axe: no violations in either look or theme – NPS picked with a trend and target, CSAT, empty; wide and narrow", async () => {
+  test("axe: no violations or theme – NPS picked with a trend and target, CSAT, empty; wide and narrow", async () => {
     for (const theme of ["light", "dark"]) {
       const wrap = await fixture(html`<div data-tc-theme=${theme}>
         <div style="width: 640px"><tc-score-summary .responses=${Q3} .trend=${[{ label: "Q1", value: 18 }, { label: "Q2", value: 24 }]} target="40" .selected=${9}></tc-score-summary></div>
-        <div style="width: 640px"><tc-score-summary look="clean" kind="csat" .responses=${CSAT} previous="82"></tc-score-summary></div>
-        <div style="width: 320px"><tc-score-summary look="clean" .responses=${Q3} .selected=${2}></tc-score-summary></div>
+        <div style="width: 640px"><tc-score-summary kind="csat" .responses=${CSAT} previous="82"></tc-score-summary></div>
+        <div style="width: 320px"><tc-score-summary .responses=${Q3} .selected=${2}></tc-score-summary></div>
         <div style="width: 320px"><tc-score-summary></tc-score-summary></div>
       </div>`);
       await finish(wrap);

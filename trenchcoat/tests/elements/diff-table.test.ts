@@ -35,8 +35,8 @@ const EDITS: DiffTableEdit[] = [
   { id: "e3", row: "v1", column: "owner", from: "R. Okafor", to: "J. Park" },
 ];
 
-const make = (look: "clean" = "clean") =>
-  fixture<TcDiffTable>(html`<tc-diff-table look=${look} heading="Proposed register cleanup" .columns=${COLUMNS} .rows=${ROWS} .edits=${EDITS}></tc-diff-table>`);
+const make = () =>
+  fixture<TcDiffTable>(html`<tc-diff-table heading="Proposed register cleanup" .columns=${COLUMNS} .rows=${ROWS} .edits=${EDITS}></tc-diff-table>`);
 const cell = (el: Element, at: string) => el.querySelector<HTMLElement>(`[data-at="${at}"]`)!;
 const count = (el: Element) => el.querySelector(".ui-dftb__count")!.textContent;
 const key = (k: string, init: KeyboardEventInit = {}) =>
@@ -46,9 +46,9 @@ const bar = (el: Element, i: number) => el.querySelectorAll<HTMLElement>(".ui-df
 
 describe("tc-diff-table", () => {
   test(`edited cells show old and new, whole rows are marked, the count adds them up`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("dftb");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     const table = el.querySelector("table")!;
     expect(table.getAttribute("role")).toBe("grid");
     expect(table.getAttribute("aria-labelledby")).toBe(el.querySelector(".tc-head__title")!.id);
@@ -228,10 +228,10 @@ describe("tc-diff-table", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, with decisions and the popover open`, async () => {
+    test(`axe (${theme}): no violations, with decisions and the popover open`, async () => {
       const wrap = document.body.appendChild(document.createElement("div"));
       wrap.style.colorScheme = theme;
-      wrap.innerHTML = `<tc-diff-table look="clean"></tc-diff-table><tc-diff-table look="clean"></tc-diff-table>`;
+      wrap.innerHTML = `<tc-diff-table></tc-diff-table><tc-diff-table></tc-diff-table>`;
       wrap.querySelectorAll<TcDiffTable>("tc-diff-table").forEach((el) => {
         el.columns = COLUMNS;
         el.rows = ROWS;

@@ -19,7 +19,4 @@ export class GhostedChat {
   @Input() set label(v: TcGhostedChat["label"]) {
     this.#el.label = v;
   }
-  @Input() set look(v: TcGhostedChat["look"]) {
-    this.#el.look = v;
-  }
 }

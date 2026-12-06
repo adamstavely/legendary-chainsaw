@@ -50,7 +50,7 @@ describe("tc-chat-history", () => {
   test("the host is the root, one card; the list is a named tree", async () => {
     const el = await fixture<TcChatHistory>(html`<tc-chat-history .conversations=${CHATS} .folders=${FOLDERS} .now=${NOW} value="t1"></tc-chat-history>`);
     expect(el.dataset.ui).toBe("chh");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector(".ui-chh__card")).toBeNull();
     expect(el.querySelector(".ui-chh__rows")).toBeTruthy();
     expect(el.querySelector(":scope > .ui-chh__foot")).toBeTruthy();
@@ -440,7 +440,7 @@ describe("tc-chat-history", () => {
   };
 
   test(`Load as context – from the menu of a chat with a summary; exactly what's active shows, with Remove`, async () => {
-    const el = await fixture<TcChatHistory>(html`<tc-chat-history look=clean .conversations=${WITH_SUMMARY} .now=${NOW} value="t1"></tc-chat-history>`);
+    const el = await fixture<TcChatHistory>(html`<tc-chat-history .conversations=${WITH_SUMMARY} .now=${NOW} value="t1"></tc-chat-history>`);
     expect(el.querySelector(".ui-chh__ctx")).toBeNull();
     // No summary, no item
     expect((await ctxMenu(el, "t2")).map((i) => i.textContent!.trim())).not.toContain("Load as context");
@@ -545,7 +545,7 @@ describe("tc-chat-history", () => {
     test(`axe: no violations (${theme}), with search marks, the menu and Undo showing`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="background: ${theme === "dark" ? "#0e0e10" : "#fff"}; padding: 8px">
         <tc-chat-history .conversations=${WITH_SUMMARY} .folders=${FOLDERS} .now=${NOW} value="t1" .context=${SUMMARY.map((x) => ({ ...x, chat: "y1" }))}></tc-chat-history>
-        <tc-chat-history look="clean" heading="Clean chats" .context=${SUMMARY.map((x) => ({ ...x, chat: "y1" }))} .conversations=${WITH_SUMMARY} .folders=${FOLDERS} .now=${NOW} value="t2"></tc-chat-history>
+        <tc-chat-history heading="Clean chats" .context=${SUMMARY.map((x) => ({ ...x, chat: "y1" }))} .conversations=${WITH_SUMMARY} .folders=${FOLDERS} .now=${NOW} value="t2"></tc-chat-history>
       </div>`);
       const [a, b] = [...wrap.querySelectorAll<TcChatHistory>("tc-chat-history")];
       row(a, "c:t2").focus();
@@ -575,11 +575,11 @@ describe("tc-chat-history – agent sessions", () => {
   ];
   const labels = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-chh__head-row")].map((h) => h.querySelector(".ui-chh__group-label")!.textContent);
   const ids = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-chh__item")].map((r) => r.dataset.key!.slice(2));
-  const make = (look: "clean" = "clean", by = "project") =>
-    fixture<TcChatHistory>(html`<tc-chat-history look=${look} group-by=${by} archivable .conversations=${SESSIONS} .now=${NOW}></tc-chat-history>`);
+  const make = (by = "project") =>
+    fixture<TcChatHistory>(html`<tc-chat-history group-by=${by} archivable .conversations=${SESSIONS} .now=${NOW}></tc-chat-history>`);
 
   test(`group-by="project" – Pinned, then projects A–Z, then Other; newest first`, async () => {
-      const el = await make("clean");
+      const el = await make();
       expect(el.groupBy).toBe("project");
       expect(labels(el)).toEqual(["Pinned", "facility-reports", "sample-tracker", "Other"]);
       expect(ids(el)).toEqual(["c", "d", "b", "a", "e"]);
@@ -587,7 +587,7 @@ describe("tc-chat-history – agent sessions", () => {
     });
 
   test('group-by="status" and "folder"; "date" is the default', async () => {
-    const el = await make("clean", "status");
+    const el = await make("status");
     expect(labels(el)).toEqual(["Pinned", "Needs you", "Running", "Failed", "Idle"]);
     el.groupBy = "folder";
     el.folders = [{ id: "f", label: "Lab" }];
@@ -690,7 +690,7 @@ describe("tc-chat-history – agent sessions", () => {
     test(`axe (${theme}): sessions with status, unread and second lines`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="background: ${theme === "dark" ? "#0e0e10" : "#fff"}; padding: 8px">
         <tc-chat-history group-by="project" archivable .conversations=${SESSIONS} .now=${NOW} value="b"></tc-chat-history>
-        <tc-chat-history look="clean" group-by="status" heading="Sessions" archivable .conversations=${SESSIONS} .now=${NOW} value="a"></tc-chat-history>
+        <tc-chat-history group-by="status" heading="Sessions" archivable .conversations=${SESSIONS} .now=${NOW} value="a"></tc-chat-history>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

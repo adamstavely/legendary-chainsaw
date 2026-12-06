@@ -51,9 +51,6 @@ export class CopyPageMenu {
   @Input() set labels(v: TcCopyPageMenu["labels"]) {
     this.#el.labels = v;
   }
-  @Input() set look(v: TcCopyPageMenu["look"]) {
-    this.#el.look = v;
-  }
   /**
    * The page's Markdown or link is about to be copied ({ kind, text }: CopyPageCopy); cancelable – prevented, nothing is written to the clipboard
    * Types $event; the element dispatches the event itself.

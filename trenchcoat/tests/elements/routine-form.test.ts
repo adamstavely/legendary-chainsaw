@@ -40,8 +40,8 @@ const fmt = (t: number | null, tz = LA) => {
   const w = wall(t, tz);
   return typeof w === "string" ? w : `${w.year}-${w.month}-${w.day} ${w.hour}:${w.minute} ${w.weekday}`;
 };
-const make = (look: "clean" = "clean", value: RoutineDraft = DRAFT) =>
-  fixture<TcRoutineForm>(html`<tc-routine-form look=${look} time-zone=${LA} .now=${NOW} .value=${value}></tc-routine-form>`);
+const make = (value: RoutineDraft = DRAFT) =>
+  fixture<TcRoutineForm>(html`<tc-routine-form time-zone=${LA} .now=${NOW} .value=${value}></tc-routine-form>`);
 
 describe("nextRoutineRun", () => {
   test("weekly, daily, weekdays and monthly, in the routine's time zone", () => {
@@ -91,9 +91,9 @@ describe("nextRoutineRun", () => {
 
 describe("tc-routine-form", () => {
   test(`header with the Routines link, labelled rows, next run, and the foot`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("rtn");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector(".tc-head__title")!.textContent).toBe("Create a routine");
     expect(el.querySelector(".tc-head__sub")!.textContent!.replace(/\s+/g, " ").trim()).toBe("Each run uses credits. Turn routines off anytime from Routines");
     // Without an href, Routines is a button
@@ -113,7 +113,7 @@ describe("tc-routine-form", () => {
     expect(el.querySelector<HTMLSelectElement>('[aria-label="Start time: day of the week"]')!.value).toBe("4");
     expect(el.querySelector<HTMLInputElement>('input[type="time"]')!.value).toBe("13:45");
     expect(el.querySelector(".ui-rtn__start")!.getAttribute("aria-labelledby")).toBe(el.querySelector('[data-row="start"] .ui-rtn__label')!.id);
-    expect((el.querySelector("tc-segmented-control") as HTMLElement).dataset.look).toBe("clean");
+    expect((el.querySelector("tc-segmented-control") as HTMLElement).dataset.tc).toBe("");
     expect([...el.querySelectorAll(".ui-rtn__foot button")].map((b) => b.textContent!.trim())).toEqual(["Dismiss", "Create routine"]);
   });
 
@@ -173,7 +173,7 @@ describe("tc-routine-form", () => {
   });
 
   test("validation: Create with fields missing shows each error, announces them and focuses the first; no tc-submit", async () => {
-    const el = await make("clean", { ...emptyRoutine() });
+    const el = await make({ ...emptyRoutine() });
     const submits: RoutineSubmit[] = [];
     el.addEventListener("tc-submit", (e) => submits.push((e as CustomEvent<RoutineSubmit>).detail));
     // Nothing shows before a try
@@ -193,7 +193,7 @@ describe("tc-routine-form", () => {
     await settle();
     expect([...el.querySelectorAll(".ui-rtn__error")].map((e) => e.textContent)).toEqual(["Say what each run should do"]);
     // Leaving an empty field shows its error before any try
-    const fresh = await make("clean", { ...emptyRoutine() });
+    const fresh = await make({ ...emptyRoutine() });
     fresh.querySelector<HTMLTextAreaElement>("textarea")!.dispatchEvent(new Event("blur"));
     await settle();
     expect([...fresh.querySelectorAll(".ui-rtn__error")].map((e) => e.textContent)).toEqual(["Say what each run should do"]);
@@ -213,7 +213,7 @@ describe("tc-routine-form", () => {
     await settle();
     expect(log).toHaveLength(2);
     // Prevented: no announcement
-    const quiet = await make("clean");
+    const quiet = await make();
     quiet.addEventListener("tc-submit", (e) => e.preventDefault());
     quiet.querySelector<HTMLButtonElement>(".ui-rtn__submit")!.click();
     await settle();
@@ -355,7 +355,7 @@ describe("tc-routine-form", () => {
     test(`axe (${theme}): no violations, with errors showing`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base); display: grid; gap: 16px">
         <tc-routine-form time-zone=${LA} routines-href="/routines" .now=${NOW} .value=${DRAFT}></tc-routine-form>
-        <tc-routine-form look="clean" time-zone=${LA} mode="edit" .now=${NOW} .value=${{ ...emptyRoutine(), frequency: "monthly" }}></tc-routine-form>
+        <tc-routine-form time-zone=${LA} mode="edit" .now=${NOW} .value=${{ ...emptyRoutine(), frequency: "monthly" }}></tc-routine-form>
       </div>`);
       wrap.querySelectorAll<HTMLElement>(".ui-rtn__submit")[1].click();
       await finish(wrap);

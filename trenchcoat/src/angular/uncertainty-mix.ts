@@ -47,9 +47,6 @@ export class UncertaintyMix {
   @Input() set chartTitle(v: TcUncertaintyMix["chartTitle"]) {
     this.#el.chartTitle = v;
   }
-  @Input() set look(v: TcUncertaintyMix["look"]) {
-    this.#el.look = v;
-  }
   /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
   @Input() set hideIcon(v: TcUncertaintyMix["hideIcon"] | "" | "true" | "false") {
     this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;

@@ -26,8 +26,8 @@ import { cleanup, finish, fixture, settle } from "./helpers";
 afterEach(cleanup);
 
 const SWATCHES = [{ value: "#3a6df0", name: "Primary" }, { value: "#f97316", name: "Accent" }, "#0f9d76"];
-const make = (look: "clean" = "clean", extra: Partial<TcColorPicker> = {}) =>
-  fixture<TcColorPicker>(html`<tc-color-picker look=${look} value="#3a6df0" .swatches=${SWATCHES} .eyedropper=${extra.eyedropper ?? true} ?alpha=${extra.alpha ?? false}></tc-color-picker>`);
+const make = (extra: Partial<TcColorPicker> = {}) =>
+  fixture<TcColorPicker>(html`<tc-color-picker value="#3a6df0" .swatches=${SWATCHES} .eyedropper=${extra.eyedropper ?? true} ?alpha=${extra.alpha ?? false}></tc-color-picker>`);
 const changes = (el: Element) => {
   const seen: ColorPickerValueChange[] = [];
   el.addEventListener("tc-value-change", (e) => seen.push((e as CustomEvent<ColorPickerValueChange>).detail));
@@ -72,9 +72,9 @@ describe("colour maths", () => {
 
 describe("tc-color-picker", () => {
   test(`header, the square and hue sliders, preview, format, fields, Copy and swatches`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("clp");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(q(el, ".tc-head__title").textContent).toBe("Colour");
     const card = q(el, ".ui-clp__card");
     expect(card.getAttribute("role")).toBe("group");
@@ -87,7 +87,7 @@ describe("tc-color-picker", () => {
     expect(sliders[1].getAttribute("aria-valuenow")).toBe("223");
     expect(sliders[1].getAttribute("aria-valuetext")).toBe("223 degrees, blue");
     expect(q(el, 'tc-segmented-control [role="radiogroup"]').getAttribute("aria-label")).toBe("Format");
-    expect(q(el, "tc-segmented-control").dataset.look).toBe("clean");
+    expect(q(el, "tc-segmented-control").dataset.tc).toBe("");
     expect([...el.querySelectorAll(".ui-clp__field")].map((f) => f.textContent!.replace(/\s+/g, " ").trim())).toEqual(["HEXHex"]);
     expect(q<HTMLInputElement>(el, '[data-field="hex"] input').value).toBe("#3a6df0");
     expect(q(el, ".ui-clp__copy").textContent!.trim()).toBe("Copy #3a6df0");
@@ -265,7 +265,7 @@ describe("tc-color-picker", () => {
   });
 
   test("alpha: an opacity slider and field, eight-digit values, a checkerboard behind", async () => {
-    const el = await make("clean", { alpha: true });
+    const el = await make({ alpha: true });
     const seen = changes(el);
     const alpha = q(el, ".ui-clp__alpha");
     expect(alpha.getAttribute("aria-label")).toBe("Opacity");
@@ -468,10 +468,10 @@ describe("tc-color-picker", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, with alpha and an error showing`, async () => {
+    test(`axe (${theme}): no violations, with alpha and an error showing`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base); display: grid; gap: 16px">
         <tc-color-picker value="#3a6df0" description="Brand theme" .swatches=${SWATCHES}></tc-color-picker>
-        <tc-color-picker look="clean" alpha format="rgb" value="#f9731680" .swatches=${SWATCHES}></tc-color-picker>
+        <tc-color-picker alpha format="rgb" value="#f9731680" .swatches=${SWATCHES}></tc-color-picker>
       </div>`);
       await type(wrap.querySelectorAll("tc-color-picker")[1], "r", "999");
       await finish(wrap);

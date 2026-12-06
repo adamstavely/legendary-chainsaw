@@ -40,7 +40,6 @@ const tsconfig = {
       "@adamstavely/trenchcoat/angular": ["dist/angular/index.d.ts"],
       "@adamstavely/trenchcoat/angular/forms": ["dist/angular/forms.d.ts"],
       "@adamstavely/trenchcoat/angular/*": ["dist/angular/*"],
-      "@adamstavely/trenchcoat/look-provider": ["dist/types/elements/internal/look.d.ts"],
       "@adamstavely/trenchcoat/*": ["dist/types/elements/*"],
     },
     types: [],
@@ -172,7 +171,7 @@ const upFront = defined([...initial]);
 const everything = defined(Object.keys(outputs));
 for (const tag of ["tc-button", "tc-combobox"]) if (upFront.has(tag)) problems.push(`bundling: ${tag}, used only by a lazy chunk, loads up front`);
 if (!upFront.has("tc-side-nav")) problems.push("bundling: tc-side-nav isn't in the main chunk");
-const extra = [...everything].filter((t) => !["tc-side-nav", "tc-button", "tc-combobox", "tc-look-provider"].includes(t));
+const extra = [...everything].filter((t) => !["tc-side-nav", "tc-button", "tc-combobox"].includes(t));
 if (extra.length) problems.push(`bundling: angular/<name> entry points pulled in other elements: ${extra.join(", ")}`);
 
 rmSync(TMP, { recursive: true, force: true });

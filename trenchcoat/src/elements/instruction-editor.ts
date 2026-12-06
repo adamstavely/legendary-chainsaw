@@ -479,7 +479,6 @@ export class TcInstructionEditor extends TcElement {
                 ? html`<span class="ui-ied__sr" id=${`${id}-role`}>Instructions for</span>
                     <tc-segmented-control
                       class="ui-ied__roles"
-                      look="clean"
                       size="sm"
                       aria-labelledby=${`${id}-role`}
                       .options=${this.roles.map((r) => ({ value: r.id, label: r.label }))}

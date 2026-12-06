@@ -26,7 +26,7 @@ const YEARS = ["2024", "2025", "2026"];
 const toRows = (r: Record<string, number[]>) => Object.entries(r).flatMap(([series, rs]) => rs.map((rank, k) => ({ x: YEARS[k], series, rank })));
 const make = (
   o: {
-    look?: "clean";
+    
     bare?: boolean;
     still?: boolean;
     data?: Record<string, unknown>[];
@@ -34,7 +34,7 @@ const make = (
 ) =>
   fixture<TcBumpChart>(
     html`<div style="width: 600px">
-      <tc-bump-chart look=${o.look ?? "clean"} ?bare=${o.bare} ?still=${o.still} heading="Grant ranking" .data=${o.data ?? toRows(RANKS)}></tc-bump-chart>
+      <tc-bump-chart ?bare=${o.bare} ?still=${o.still} heading="Grant ranking" .data=${o.data ?? toRows(RANKS)}></tc-bump-chart>
     </div>`,
   ).then((w) => w.querySelector("tc-bump-chart")!);
 const lines = (el: Element) => [...el.querySelectorAll<SVGPathElement>(".ui-bmp__line")];

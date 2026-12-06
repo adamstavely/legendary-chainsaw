@@ -27,7 +27,4 @@ export class ErrorShake {
   @Input() set shakeKey(v: TcErrorShake["shakeKey"]) {
     this.#el.shakeKey = v;
   }
-  @Input() set look(v: TcErrorShake["look"]) {
-    this.#el.look = v;
-  }
 }

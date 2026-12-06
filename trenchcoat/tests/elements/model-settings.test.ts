@@ -30,8 +30,8 @@ const REASONING: ModelSettingsModel = {
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- event details differ per test
 const on = (el: Element, name: string, fn: (e: CustomEvent<Record<string, any>>) => void) => el.addEventListener(name, fn as EventListener);
-const mount = (value: ModelSettingsValue = {}, model: ModelSettingsModel | undefined = GENERAL, look: "clean" = "clean") =>
-  fixture<TcModelSettings>(html`<tc-model-settings look=${look} .model=${model} .value=${value}></tc-model-settings>`);
+const mount = (value: ModelSettingsValue = {}, model: ModelSettingsModel | undefined = GENERAL) =>
+  fixture<TcModelSettings>(html`<tc-model-settings .model=${model} .value=${value}></tc-model-settings>`);
 const param = (el: Element, id: string) => el.querySelector<HTMLElement>(`.ui-mset__param[data-id="${id}"]`);
 const range = (el: Element, id: string) => param(el, id)!.querySelector<HTMLInputElement>("input[type=range]")!;
 const slide = (input: HTMLInputElement, v: number) => {
@@ -61,14 +61,14 @@ describe("tc-model-settings", () => {
     expect(el.getAttribute("role")).toBe("group");
     expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("Model settings");
     // The host is the card; the header sits straight inside it
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector(":scope > .tc-head")).toBeTruthy();
     expect(el.querySelector(".ui-mset__card")).toBeNull();
     expect(el.querySelector(".tc-head__sub")!.textContent).toContain("Atlas 2 · General model");
     el.heading = "Reply drafts";
     await settle();
     expect(el.querySelector(".tc-head__title")!.textContent).toBe("Reply drafts");
-    expect(el.querySelector<HTMLElement>("tc-segmented-control")!.dataset.look).toBe("clean");
+    expect(el.querySelector<HTMLElement>("tc-segmented-control")!.dataset.tc).toBe("");
   });
 
   test("only the parameters the model supports, each explained; the rest are named as unavailable", async () => {
@@ -272,8 +272,8 @@ describe("tc-model-settings", () => {
     test(`axe: no violations (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme}>
         <tc-model-settings .model=${GENERAL} .value=${{ temperature: 0.4, topP: 0.9 }}></tc-model-settings>
-        <tc-model-settings look="clean" heading="Clean" .model=${REASONING} .value=${{ temperature: 0.4, reasoningEffort: "high" }}></tc-model-settings>
-        <tc-model-settings look="clean" heading="Defaults" .model=${GENERAL}></tc-model-settings>
+        <tc-model-settings heading="Clean" .model=${REASONING} .value=${{ temperature: 0.4, reasoningEffort: "high" }}></tc-model-settings>
+        <tc-model-settings heading="Defaults" .model=${GENERAL}></tc-model-settings>
       </div>`);
       await settle();
       for (const a of document.getAnimations()) if (a.effect?.getTiming().iterations !== Infinity) a.finish();

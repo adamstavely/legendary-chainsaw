@@ -73,8 +73,8 @@ const VOICES: Voice[] = [
   { voiceURI: "v-amelie", name: "Amélie", lang: "fr-CA", default: false, localService: true },
 ];
 
-const make = (look: "clean" = "clean", text = TEXT) =>
-  fixture<TcTextToSpeech>(html`<tc-text-to-speech look=${look} heading="Harrow Point light" description="Audio guide" .text=${text}></tc-text-to-speech>`);
+const make = (text = TEXT) =>
+  fixture<TcTextToSpeech>(html`<tc-text-to-speech heading="Harrow Point light" description="Audio guide" .text=${text}></tc-text-to-speech>`);
 const sentences = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-tts__sentence")];
 const button = (el: Element, name: string) => [...el.querySelectorAll<HTMLButtonElement>(".ui-tts__bar button")].find((b) => b.textContent!.trim() === name)!;
 const progress = (el: Element) => el.querySelector(".ui-tts__progress")!.textContent!.replace(/\s+/g, " ").trim();
@@ -126,9 +126,9 @@ describe("splitSentences", () => {
 describe("tc-text-to-speech", () => {
   test(`header, the passage as one tab stop, the toolbar, progress and settings`, async () => {
     installSpeech(VOICES);
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("tts");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector(".tc-head__title")!.textContent).toBe("Harrow Point light");
     expect(el.querySelector(".tc-head__sub")!.textContent).toBe("Audio guide");
     expect(el.querySelector(".ui-tts__card")!.getAttribute("aria-labelledby")).toBe(el.querySelector(".tc-head__title")!.id);
@@ -336,7 +336,7 @@ describe("tc-text-to-speech", () => {
 
   test("empty text, new text while reading, and leaving the page cancels the speech", async () => {
     const speech = installSpeech();
-    const el = await make("clean", "");
+    const el = await make("");
     expect(el.querySelector(".ui-tts__empty")!.textContent).toBe("Nothing to read yet.");
     expect(button(el, "Play").disabled).toBe(true);
     el.text = TEXT;
@@ -406,12 +406,12 @@ describe("tc-text-to-speech", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, reading with a word marked, and unsupported`, async () => {
+    test(`axe (${theme}): no violations, reading with a word marked, and unsupported`, async () => {
       const speech = installSpeech(VOICES);
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base); display: grid; gap: 16px">
-        <tc-text-to-speech look="clean" heading="Harrow Point light" description="Audio guide" .text=${TEXT}></tc-text-to-speech>
-        <tc-text-to-speech look="clean" heading="Harrow Point light" description="Audio guide" .text=${TEXT}></tc-text-to-speech>
-        <tc-text-to-speech look="clean" heading="Harrow Point light" .text=${TEXT}></tc-text-to-speech>
+        <tc-text-to-speech heading="Harrow Point light" description="Audio guide" .text=${TEXT}></tc-text-to-speech>
+        <tc-text-to-speech heading="Harrow Point light" description="Audio guide" .text=${TEXT}></tc-text-to-speech>
+        <tc-text-to-speech heading="Harrow Point light" .text=${TEXT}></tc-text-to-speech>
       </div>`);
       for (const el of wrap.querySelectorAll<TcTextToSpeech>("tc-text-to-speech")) {
         el.play(1);

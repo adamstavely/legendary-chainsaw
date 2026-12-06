@@ -21,8 +21,8 @@ const ROWS: LineItem[] = [
   { id: "hotel", description: "Hotel", category: "Lodging", quantity: 3, unitPrice: 148.5, uncertain: ["quantity"] },
   { id: "taxi", description: "Taxi", amount: 24, confidence: 0.5, flag: "Receipt is hard to read" },
 ];
-const make = (look: "clean" = "clean") =>
-  fixture<TcLineItems>(html`<tc-line-items look=${look} heading="Claim" currency="EUR" locale="en-GB" .items=${ROWS}></tc-line-items>`);
+const make = () =>
+  fixture<TcLineItems>(html`<tc-line-items heading="Claim" currency="EUR" locale="en-GB" .items=${ROWS}></tc-line-items>`);
 const cell = (el: Element, row: number, col: number) => el.querySelector<HTMLElement>(`[data-row="${row}"][data-col="${col}"]`)!;
 const total = (el: Element) => el.querySelector(".ui-lni__total dd")!.textContent!.trim();
 const key = (k: string, init: KeyboardEventInit = {}) =>
@@ -43,9 +43,9 @@ async function type(el: TcLineItems, text: string) {
 
 describe("tc-line-items", () => {
   test(`a grid with column headers, the amounts and the total, one tab stop`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("lni");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     const grid = el.querySelector('[role="grid"]')!;
     expect(grid.getAttribute("aria-labelledby")).toBe(el.querySelector(".tc-head__title")!.id);
     expect([...el.querySelectorAll('[role="columnheader"]')].map((c) => c.textContent!.trim())).toEqual(["Description", "Qty", "Unit price", "Amount", "Remove"]);
@@ -274,10 +274,10 @@ describe("tc-line-items", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = document.body.appendChild(document.createElement("div"));
       wrap.style.cssText = `color-scheme: ${theme}`;
-      wrap.innerHTML = `<tc-line-items look="clean" currency="EUR" stated-total="1000"></tc-line-items><tc-line-items look="clean" currency="EUR" tax-rate="0.2"></tc-line-items>`;
+      wrap.innerHTML = `<tc-line-items currency="EUR" stated-total="1000"></tc-line-items><tc-line-items currency="EUR" tax-rate="0.2"></tc-line-items>`;
       wrap.querySelectorAll<TcLineItems>("tc-line-items").forEach((el) => (el.items = ROWS));
       await settle(wrap);
       await finish(wrap);

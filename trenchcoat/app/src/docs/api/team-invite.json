@@ -110,7 +110,6 @@
    ],
    "hides": [
     "children",
-    "look",
     "avatars"
    ],
    "events": {}
@@ -383,7 +382,7 @@
   "windowed": false
  },
  "size": {
-  "min": 23069,
-  "gzip": 7677
+  "min": 22949,
+  "gzip": 7640
  }
 }

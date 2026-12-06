@@ -23,9 +23,9 @@ const click = (el: Element, init: MouseEventInit = {}) => el.dispatchEvent(new M
 describe("tc-header-brand", () => {
   test(`renders the name and a cloned logo inside a link`, async () => {
       const icon = logo();
-      const el = await fixture<TcHeaderBrand>(html`<tc-header-brand look=clean name="Intellect" href="/home" .icon=${icon}></tc-header-brand>`);
+      const el = await fixture<TcHeaderBrand>(html`<tc-header-brand name="Intellect" href="/home" .icon=${icon}></tc-header-brand>`);
       expect(el.dataset.ui).toBe("hb");
-      expect(el.dataset.look).toBe("clean");
+      expect(el.dataset.tc).toBe("");
       const link = el.querySelector("a.ui-hb__brand")!;
       expect(link.getAttribute("href")).toBe("/home");
       expect(link.textContent!.trim()).toBe("Intellect");
@@ -81,7 +81,7 @@ describe("tc-header-brand", () => {
   test("axe: no violations, linked and plain", async () => {
     const wrap = await fixture(html`<div>
       <tc-header-brand name="Intellect" href="/" .icon=${logo()}></tc-header-brand>
-      <tc-header-brand look="clean" name="Intellect" .icon=${logo()}></tc-header-brand>
+      <tc-header-brand name="Intellect" .icon=${logo()}></tc-header-brand>
       <div style="background: #16161a; padding: 8px"><tc-header-brand name="Intellect" href="/" inverse></tc-header-brand></div>
     </div>`);
     await finish(wrap);

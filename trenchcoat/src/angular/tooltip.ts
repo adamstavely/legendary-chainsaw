@@ -23,7 +23,4 @@ export class Tooltip {
   @Input() set text(v: TcTooltip["text"]) {
     this.#el.text = v;
   }
-  @Input() set look(v: TcTooltip["look"]) {
-    this.#el.look = v;
-  }
 }

@@ -28,9 +28,9 @@ const TARGETS: SpendLimitTarget[] = [
 ];
 const order = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-spl__row")].map((r) => r.dataset.id);
 const row = (el: Element, id: string) => el.querySelector<HTMLElement>(`.ui-spl__row[data-id="${id}"]`)!;
-const make = (look: "clean" = "clean") =>
+const make = () =>
   fixture<TcSpendLimits>(
-    html`<tc-spend-limits look=${look} locale="en-US" .limits=${LIMITS} .targets=${TARGETS} .defaultLimit=${{ limit: 150, period: "month", action: "warn" }}></tc-spend-limits>`,
+    html`<tc-spend-limits locale="en-US" .limits=${LIMITS} .targets=${TARGETS} .defaultLimit=${{ limit: 150, period: "month", action: "warn" }}></tc-spend-limits>`,
   );
 const changes = (el: Element) => {
   const seen: SpendLimitsChange[] = [];
@@ -45,9 +45,9 @@ const enter = (t: Element, k = "Enter") => t.dispatchEvent(new KeyboardEvent("ke
 
 describe("tc-spend-limits", () => {
   test(`over-limit rows first, then the fullest; spent of the cap in words and a meter; the default on top`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("spl");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(order(el)).toEqual(["research", "audit", "jonah"]);
     const meter = row(el, "research").querySelector('[role="meter"]')!;
     expect(meter.getAttribute("aria-valuetext")).toBe("$3,720 of $3,500 a month, 106%, over by $220");
@@ -190,10 +190,10 @@ describe("tc-spend-limits", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, editing and adding`, async () => {
+    test(`axe (${theme}): no violations, editing and adding`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-spend-limits .limits=${LIMITS} .targets=${TARGETS} .defaultLimit=${{ limit: 150, period: "month", action: "warn" }}></tc-spend-limits>
-        <tc-spend-limits look="clean" .limits=${LIMITS} .targets=${TARGETS}></tc-spend-limits>
+        <tc-spend-limits .limits=${LIMITS} .targets=${TARGETS}></tc-spend-limits>
       </div>`);
       const [a, b] = wrap.querySelectorAll("tc-spend-limits");
       row(a, "audit").querySelector<HTMLButtonElement>(".ui-spl__cap")!.click();

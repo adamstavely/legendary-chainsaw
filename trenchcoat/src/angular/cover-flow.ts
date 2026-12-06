@@ -67,9 +67,6 @@ export class CoverFlow {
   @Input() set label(v: TcCoverFlow["label"]) {
     this.#el.label = v;
   }
-  @Input() set look(v: TcCoverFlow["look"]) {
-    this.#el.look = v;
-  }
   /**
    * Cancelable, when a drag, flick, key or click asks for a cover; detail: CoverFlowIndexChange ({ index })
    * Types $event; the element dispatches the event itself.

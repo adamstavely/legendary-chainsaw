@@ -79,9 +79,6 @@ export class SkillDetail {
   @Input() set labels(v: TcSkillDetail["labels"]) {
     this.#el.labels = v;
   }
-  @Input() set look(v: TcSkillDetail["look"]) {
-    this.#el.look = v;
-  }
   /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
   @Input() set hideIcon(v: TcSkillDetail["hideIcon"] | "" | "true" | "false") {
     this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;

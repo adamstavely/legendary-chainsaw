@@ -43,9 +43,6 @@ export class UnreadDivider {
   @Input() set labels(v: TcUnreadDivider["labels"]) {
     this.#el.labels = v;
   }
-  @Input() set look(v: TcUnreadDivider["look"]) {
-    this.#el.look = v;
-  }
   /**
    * The line was on screen for the first time; detail `{}`. The page can move its last-read point.
    * Types $event; the element dispatches the event itself.

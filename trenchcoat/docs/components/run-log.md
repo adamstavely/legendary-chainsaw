@@ -9,7 +9,7 @@
 Every agent run on one line – status as a mark and a word, agent, trigger, when, duration, steps, tokens, cost and user; status, agent and trigger chips, search and a time range, failed runs that open to their error, and in live mode new runs held behind "Show 3 new runs" instead of shifting the list
 
 - **Element:** `<tc-run-log>`
-- **Size:** 10.2 KB gzip · 32.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.2 KB gzip · 32.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -471,16 +471,15 @@ moves focus to the newest run.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 25.0 KB | 8.0 KB |
-| Lit · the library every element is built on, the parts it uses | 19.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 24.5 KB | 7.9 KB |
+| Lit · the library every element is built on, the parts it uses | 16.3 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **34.3 KB** | **10.7 KB** |
-| With Lit – the first component on a page | 54.8 KB | 17.4 KB |
+| **Added to a page that already has Lit** | **32.3 KB** | **10.2 KB** |
+| With Lit – the first component on a page | 49.4 KB | 16.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -488,13 +487,13 @@ moves focus to the newest run.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.0 ms** | the gallery demo's data, 198 DOM nodes – to layout, median of 7 |
-| Typical update | **1.0 ms** | one item of runs replaced |
-| First on the page | 19 ms | default properties; includes adding its CSS to the document |
-| 100 items | 16 ms | runs: first render, 1,532 nodes; update 6.8 ms |
-| 1,000 items | 102 ms | runs: first render, 14,582 nodes; update 42 ms |
+| First render | **1.9 ms** | the gallery demo's data, 198 DOM nodes – to layout, median of 7 |
+| Typical update | **0.7 ms** | one item of runs replaced |
+| First on the page | 9.9 ms | default properties; includes adding its CSS to the document |
+| 100 items | 9.3 ms | runs: first render, 1,532 nodes; update 4.7 ms |
+| 1,000 items | 96 ms | runs: first render, 14,582 nodes; update 42 ms |
 
-1,000 items of runs: 102 ms. It renders every item, so a first render passes 50 ms (a long task) at about 490 items – page or filter longer lists.
+1,000 items of runs: 96 ms. It renders every item, so a first render passes 50 ms (a long task) at about 520 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

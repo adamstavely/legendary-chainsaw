@@ -14,7 +14,6 @@ import {
   type BreakdownSliceChange,
   type BreakdownStatusKind,
 } from "../breakdown-chart";
-import type { Look } from "../internal/look";
 import { h, isNode, useStaged } from "./internal";
 import { RawBreakdownChart } from "./raw/breakdown-chart";
 
@@ -159,8 +158,6 @@ export const StatusIcon = ({
 }: {
   kind: BreakdownStatusKind;
   color?: string;
-  /** @deprecated Ignored: Trenchcoat has one design */
-  look?: Look;
 }) =>
   h(
     "svg",

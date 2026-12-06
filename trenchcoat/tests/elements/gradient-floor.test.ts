@@ -56,7 +56,7 @@ describe("tc-gradient-floor", () => {
     vi.useRealTimers();
     const el = await fixture<TcGradientFloor>(html`<tc-gradient-floor class="mine" data-x="1"><div class="hero"><button>Go</button></div></tc-gradient-floor>`);
     expect(el.dataset.ui).toBe("gf");
-    expect(el.hasAttribute("data-look")).toBe(false);
+    expect(el.hasAttribute("data-tc")).toBe(false);
     expect(el.classList.contains("mine")).toBe(true);
     expect(el.getAttribute("data-x")).toBe("1");
     expect([...el.querySelectorAll(".ui-gf-layer")].every((l) => l.getAttribute("aria-hidden") === "true")).toBe(true);

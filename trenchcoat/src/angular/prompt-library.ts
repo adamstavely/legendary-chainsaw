@@ -48,9 +48,6 @@ export class PromptLibrary {
   @Input() set useLabel(v: TcPromptLibrary["useLabel"]) {
     this.#el.useLabel = v;
   }
-  @Input() set look(v: TcPromptLibrary["look"]) {
-    this.#el.look = v;
-  }
   /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
   @Input() set hideIcon(v: TcPromptLibrary["hideIcon"] | "" | "true" | "false") {
     this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;

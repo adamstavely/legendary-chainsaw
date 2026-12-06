@@ -25,9 +25,8 @@ const button = (el: Element, name: RegExp) => [...el.querySelectorAll<HTMLButton
 const boxes = (el: Element) => [...el.querySelectorAll<HTMLInputElement>('input[type="checkbox"]')];
 const status = (el: Element) => el.querySelector('[role="status"]')!.textContent;
 const key = (target: Element, k: string, init: KeyboardEventInit = {}) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true, ...init }));
-const make = (look: "clean" = "clean", extra: Partial<TcHandoff> = {}) =>
+const make = (extra: Partial<TcHandoff> = {}) =>
   fixture<TcHandoff>(html`<tc-handoff
-    look=${look}
     .agent=${agent}
     ask="sign in to TAP Air"
     task="Book flights"
@@ -49,7 +48,7 @@ describe("tc-handoff", () => {
   test("the host is the root: a group named by its heading and described by the reason", async () => {
     const el = await make();
     expect(el.dataset.ui).toBe("hand");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.dataset.status).toBe("waiting");
     expect(el.getAttribute("role")).toBe("group");
     expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("Scout needs you to sign in to TAP Air");
@@ -61,9 +60,9 @@ describe("tc-handoff", () => {
     expect(el.querySelector('.tc-head__aside > .ui-hand__pill[data-tone="warning"]')).toBeTruthy();
   });
 
-  test(`the look reaches the host, and status follows its property through all three shapes`, async () => {
-    const el = await make("clean");
-    expect(el.dataset.look).toBe("clean");
+  test(`status follows its property through all three shapes`, async () => {
+    const el = await make();
+    expect(el.dataset.tc).toBe("");
     expect(button(el, /^Take over/)).toBeTruthy();
     expect(boxes(el)).toHaveLength(0);
     el.status = "active";
@@ -136,7 +135,7 @@ describe("tc-handoff", () => {
   });
 
   test("controlled: preventDefault() keeps status, checked and note", async () => {
-    const el = await make("clean", { status: "active", checked: ["signin"], note: "hi" });
+    const el = await make({ status: "active", checked: ["signin"], note: "hi" });
     const seen: unknown[] = [];
     for (const name of ["tc-status-change", "tc-checked-change", "tc-note-change"]) {
       el.addEventListener(name, (e) => {
@@ -185,7 +184,7 @@ describe("tc-handoff", () => {
   });
 
   test("focus follows the shape: the first open need after Take over, the main button after Hand back", async () => {
-    const el = await make("clean", { checked: ["signin"] });
+    const el = await make({ checked: ["signin"] });
     button(el, /^Take over/).focus();
     button(el, /^Take over/).click();
     await settle();
@@ -286,14 +285,14 @@ describe("tc-handoff", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, in every state`, async () => {
+    test(`axe (${theme}): no violations, in every state`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-handoff .agent=${agent} ask="sign in" task="Book flights" step="Step 4 of 7" blocker="Sign-in required" reason="The airline texts a code." .done=${done} .needs=${needs}></tc-handoff>
-        <tc-handoff look="clean" .agent=${agent} ask="sign in" blocker="Sign-in required" reason="The airline texts a code." .done=${done} .needs=${needs}></tc-handoff>
+        <tc-handoff .agent=${agent} ask="sign in" blocker="Sign-in required" reason="The airline texts a code." .done=${done} .needs=${needs}></tc-handoff>
         <tc-handoff status="active" .agent=${agent} ask="sign in" step="Step 4 of 7" .done=${done} .needs=${needs} .checked=${["signin"]}></tc-handoff>
-        <tc-handoff look="clean" status="active" .agent=${agent} ask="sign in" .needs=${needs}></tc-handoff>
+        <tc-handoff status="active" .agent=${agent} ask="sign in" .needs=${needs}></tc-handoff>
         <tc-handoff status="returned" .agent=${agent} ask="sign in" .needs=${needs}></tc-handoff>
-        <tc-handoff look="clean" status="returned" .agent=${agent} ask="sign in" note="ok"></tc-handoff>
+        <tc-handoff status="returned" .agent=${agent} ask="sign in" note="ok"></tc-handoff>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

@@ -57,8 +57,8 @@ const key = (target: Element, k: string, init: KeyboardEventInit = {}) =>
   target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true, ...init }));
 const labels = (el: Element) => [...el.querySelectorAll(".ui-cpm__item .ui-cpm__label")].map(text);
 const active = () => text((document.activeElement as HTMLElement | null)?.querySelector(".ui-cpm__label"));
-const make = (look = "clean") =>
-  fixture<TcCopyPageMenu>(html`<tc-copy-page-menu look=${look} url=${URL_} page-title="List records" .markdown=${MD} .assistants=${ASSISTANTS}></tc-copy-page-menu>`);
+const make = () =>
+  fixture<TcCopyPageMenu>(html`<tc-copy-page-menu url=${URL_} page-title="List records" .markdown=${MD} .assistants=${ASSISTANTS}></tc-copy-page-menu>`);
 
 describe("tc-copy-page-menu", () => {
   test("assistantHref and markdownFilename", () => {
@@ -69,9 +69,9 @@ describe("tc-copy-page-menu", () => {
   });
 
   test(`a Copy page button and a menu button, the menu closed`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("cpm");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     const main = el.querySelector<HTMLButtonElement>(".ui-cpm__main")!;
     expect(text(main)).toBe("Copy page");
     const more = el.querySelector<HTMLButtonElement>(".ui-cpm__more")!;
@@ -283,10 +283,10 @@ describe("tc-copy-page-menu", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, menu closed and open, and the dialog open`, async () => {
+    test(`axe (${theme}): no violations, menu closed and open, and the dialog open`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="display: flex; gap: 24px; padding: 16px; min-height: 360px; background: var(--tc-surface-base)">
         <tc-copy-page-menu .markdown=${MD}></tc-copy-page-menu>
-        <tc-copy-page-menu look="clean" url=${URL_} .markdown=${MD} .assistants=${ASSISTANTS} open></tc-copy-page-menu>
+        <tc-copy-page-menu url=${URL_} .markdown=${MD} .assistants=${ASSISTANTS} open></tc-copy-page-menu>
       </div>`);
       await finish(wrap);
       const run = () => axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

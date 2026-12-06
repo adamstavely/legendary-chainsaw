@@ -17,8 +17,8 @@ import { cleanup, finish, fixture, settle } from "./helpers";
 
 afterEach(cleanup);
 
-const make = (look: "clean" = "clean", respond?: (m: string) => Promise<string>, width = 960) =>
-  fixture<HTMLDivElement>(html`<div style=${`width: ${width}px`}><tc-ai-workspace look=${look} .respond=${respond}></tc-ai-workspace></div>`).then(
+const make = (respond?: (m: string) => Promise<string>, width = 960) =>
+  fixture<HTMLDivElement>(html`<div style=${`width: ${width}px`}><tc-ai-workspace .respond=${respond}></tc-ai-workspace></div>`).then(
     (wrap) => wrap.querySelector<TcAiWorkspace>("tc-ai-workspace")!,
   );
 const name = (b: Element) => (b.getAttribute("aria-label") ?? b.textContent ?? "").replace(/\s+/g, " ").trim();
@@ -29,9 +29,9 @@ const answerText = (el: Element) => el.querySelector(".ui-aw__msg--ai:last-of-ty
 
 describe("tc-ai-workspace", () => {
   test(`sidebar, bar and the welcome with composer and starters`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("aw");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector(".ui-aw__side")!.getAttribute("aria-label")).toBe("Workspace");
     expect(el.querySelector(".ui-aw__ws")!.textContent).toBe("N");
     expect(button(el, "New chat").getAttribute("aria-current")).toBe("true");
@@ -49,7 +49,7 @@ describe("tc-ai-workspace", () => {
 
   test("a starter starts a chat: focus to the reply box, Thinking… then the answer types in and is announced once", async () => {
     let done!: (s: string) => void;
-    const el = await make("clean", () => new Promise((r) => (done = r)));
+    const el = await make(() => new Promise((r) => (done = r)));
     const changes: AiWorkspaceConversation[][] = [];
     el.addEventListener("tc-conversations-change", (e) => changes.push((e as CustomEvent<AiWorkspaceConversationsChange>).detail.conversations));
     const starter = button(el, "Compare our pricing tiers");
@@ -74,7 +74,7 @@ describe("tc-ai-workspace", () => {
 
   test("a rejected answer shows an error with Try again, which recovers", async () => {
     let calls = 0;
-    const el = await make("clean", async () => {
+    const el = await make(async () => {
       calls++;
       if (calls === 1) throw new Error("Model is busy");
       return "Keep three tiers.";
@@ -88,7 +88,7 @@ describe("tc-ai-workspace", () => {
   });
 
   test("a prevented tc-conversations-change keeps the list (controlled use)", async () => {
-    const el = await make("clean", async () => "Hi");
+    const el = await make(async () => "Hi");
     el.addEventListener("tc-conversations-change", (e) => e.preventDefault());
     button(el, "Compare our pricing tiers").click();
     await settle(el);
@@ -234,7 +234,7 @@ describe("tc-ai-workspace", () => {
   });
 
   test("narrow: the sidebar starts closed, opens as an overlay", async () => {
-    const el = await make("clean", undefined, 375);
+    const el = await make(undefined, 375);
     expect(el.hasAttribute("data-collapsed")).toBe(true);
     button(el, "Open sidebar").click();
     await settle(el);
@@ -294,10 +294,10 @@ describe("AiWorkspace (React)", () => {
 
 describe("tc-ai-workspace – axe", () => {
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, welcome and projects`, async () => {
+    test(`axe (${theme}): no violations, welcome and projects`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="width: 960px; padding: 16px; background: var(--tc-surface-base)">
-        <tc-ai-workspace look="clean"></tc-ai-workspace>
-        <tc-ai-workspace look="clean"></tc-ai-workspace>
+        <tc-ai-workspace></tc-ai-workspace>
+        <tc-ai-workspace></tc-ai-workspace>
       </div>`);
       const [, clean] = wrap.querySelectorAll("tc-ai-workspace");
       button(clean, "Projects").click();

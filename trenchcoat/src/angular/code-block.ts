@@ -71,9 +71,6 @@ export class CodeBlock {
   @Input() set bare(v: TcCodeBlock["bare"] | "" | "true" | "false") {
     this.#el.bare = typeof v === "string" ? v !== "false" : v;
   }
-  @Input() set look(v: TcCodeBlock["look"]) {
-    this.#el.look = v;
-  }
   /**
    * The code was copied to the clipboard ({ text: string })
    * Types $event; the element dispatches the event itself.

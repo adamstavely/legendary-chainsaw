@@ -18,14 +18,14 @@ import { cleanup, finish, fixture, settle } from "./helpers";
 afterEach(cleanup);
 
 const button = (el: Element) => el.querySelector<HTMLButtonElement>(".ui-pnc__button")!;
-const card = (look = "clean") =>
-  fixture<TcPanelCard>(html`<tc-panel-card look=${look} heading="Reports" value="51"><p id="kid">Weekly</p><input id="field" aria-label="Find" /></tc-panel-card>`);
+const card = () =>
+  fixture<TcPanelCard>(html`<tc-panel-card heading="Reports" value="51"><p id="kid">Weekly</p><input id="field" aria-label="Find" /></tc-panel-card>`);
 
 describe("tc-panel-card", () => {
   test(`names the row and controls the card`, async () => {
-    const el = await card("clean");
+    const el = await card();
     expect(el.dataset.ui).toBe("pnc");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(button(el).closest("h3")).toBeTruthy();
     expect(button(el).getAttribute("aria-expanded")).toBe("false");
     expect(button(el).getAttribute("aria-controls")).toBe(el.id);
@@ -146,8 +146,8 @@ describe("tc-panel-card", () => {
     test(`axe: clean, ${scheme}`, async () => {
       document.documentElement.style.colorScheme = scheme;
       const wrap = await fixture<HTMLElement>(html`<div>
-        <tc-panel-card look=clean heading="Reports" value="51" expanded><p>Weekly</p></tc-panel-card>
-        <tc-panel-card look=clean heading="Storage" value="3 to recalibrate" mode="link"></tc-panel-card>
+        <tc-panel-card heading="Reports" value="51" expanded><p>Weekly</p></tc-panel-card>
+        <tc-panel-card heading="Storage" value="3 to recalibrate" mode="link"></tc-panel-card>
       </div>`);
       await finish(wrap);
       const { violations } = await axe.run(wrap);
@@ -180,7 +180,7 @@ describe("tc-panel-card", () => {
   });
 
   test("the white surface sits behind the children, and they can be pressed", async () => {
-    const el = await fixture<HTMLElement>(html`<tc-panel-card look="clean" heading="Freezers" expanded><button type="button" id="inside">Inside</button></tc-panel-card>`);
+    const el = await fixture<HTMLElement>(html`<tc-panel-card heading="Freezers" expanded><button type="button" id="inside">Inside</button></tc-panel-card>`);
     await finish(el);
     const inside = el.querySelector<HTMLElement>("#inside")!;
     inside.scrollIntoView({ block: "center" });

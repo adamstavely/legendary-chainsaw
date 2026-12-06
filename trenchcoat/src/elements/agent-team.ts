@@ -55,7 +55,7 @@ let seq = 0;
  */
 export class TcAgentTeam extends TcElement {
   static override ui = "at";
-  static override looks = false;
+  static override scoped = false;
 
   /** Text that types itself into the prompt */
   @property() accessor prompt = "Build a team to work my inbound pipeline";

@@ -107,9 +107,6 @@ export class AiSummary {
   @Input() set disclaimer(v: TcAiSummary["disclaimer"]) {
     this.#el.disclaimer = v;
   }
-  @Input() set look(v: TcAiSummary["look"]) {
-    this.#el.look = v;
-  }
   /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
   @Input() set hideIcon(v: TcAiSummary["hideIcon"] | "" | "true" | "false") {
     this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;

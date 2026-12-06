@@ -16,10 +16,10 @@ const until = async (check: () => boolean, ms = 2000) => {
 };
 
 describe("tc-logo-cluster", () => {
-  test("the host is the root (no data-look: one look); classes and attributes stay on it; it is square", async () => {
+  test("the host is the root; classes and attributes stay on it; it is square", async () => {
     const el = await fixture<TcLogoCluster>(html`<tc-logo-cluster class="mine" data-x="1" style="width: 320px"></tc-logo-cluster>`);
     expect(el.dataset.ui).toBe("lc");
-    expect(el.hasAttribute("data-look")).toBe(false);
+    expect(el.hasAttribute("data-tc")).toBe(false);
     expect(el.classList.contains("mine")).toBe(true);
     expect(el.getAttribute("data-x")).toBe("1");
     const box = el.getBoundingClientRect();

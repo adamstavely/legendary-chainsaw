@@ -27,9 +27,6 @@ export class GlowKeyboard {
   @Input() set label(v: TcGlowKeyboard["label"]) {
     this.#el.label = v;
   }
-  @Input() set look(v: TcGlowKeyboard["look"]) {
-    this.#el.look = v;
-  }
   /**
    * A prompt was sent with Enter, by the demo or by the user. Detail: { text: string }
    * Types $event; the element dispatches the event itself.

@@ -26,7 +26,7 @@ const RESULTS: SearchResult[] = [
 const text = (el: Element | null | undefined) => (el?.textContent ?? "").replace(/\s+/g, " ").trim();
 const titles = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-rsl__title")];
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
-const make = (look = "clean", results = RESULTS) => fixture<TcResultsList>(html`<tc-results-list look=${look} query="coral bleaching" .results=${results}></tc-results-list>`);
+const make = (results = RESULTS) => fixture<TcResultsList>(html`<tc-results-list query="coral bleaching" .results=${results}></tc-results-list>`);
 
 describe("tc-results-list", () => {
   test("helpers: plural kinds and the query's words", () => {
@@ -48,9 +48,9 @@ describe("tc-results-list", () => {
   });
 
   test(`grouped by kind with counts, the query marked, one quiet line, one tab stop`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("rsl");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(text(el.querySelector(".tc-head__sub"))).toBe("4 results for “coral bleaching”");
     expect([...el.querySelectorAll(".ui-rsl__group-name")].map(text)).toEqual(["Documents 2", "People 1", "Emails 1"]);
     expect([...el.querySelectorAll(".ui-rsl__mark")].map((m) => m.textContent)).toEqual(["Coral", "bleaching", "Bleaching", "coral", "coral"]);
@@ -117,7 +117,7 @@ describe("tc-results-list", () => {
 
   test("Show more adds a page and moves focus to the first new result; prevented, the page adds them", async () => {
     const many = Array.from({ length: 12 }, (_, i) => ({ id: `r${i}`, title: `Report ${i + 1}`, kind: "Document" }));
-    const el = await make("clean", many);
+    const el = await make(many);
     el.pageSize = 5;
     await settle();
     expect(el.querySelectorAll(".ui-rsl__item")).toHaveLength(5);
@@ -131,7 +131,7 @@ describe("tc-results-list", () => {
 
   test("Show more prevented: the page appends the next results and they show; focus goes to the first new one", async () => {
     const page = (from: number, n: number) => Array.from({ length: n }, (_, i) => ({ id: `r${from + i}`, title: `Report ${from + i + 1}`, kind: "Document" }));
-    const el = await make("clean", page(0, 5));
+    const el = await make(page(0, 5));
     el.pageSize = 5;
     el.hasMore = true;
     await settle();
@@ -153,7 +153,7 @@ describe("tc-results-list", () => {
       { id: "a2", kind: "A", title: "A two" },
       { id: "b2", kind: "B", title: "B two" },
     ];
-    const el = await make("clean", mixed);
+    const el = await make(mixed);
     el.pageSize = 2;
     await settle();
     el.querySelector<HTMLButtonElement>(".ui-rsl__more")!.click();
@@ -164,7 +164,7 @@ describe("tc-results-list", () => {
 
   test("a new set of results starts again at the first page; more of the same list keeps the pages open", async () => {
     const page = (p: string, n: number) => Array.from({ length: n }, (_, i) => ({ id: `${p}${i}`, title: `${p} ${i}`, kind: "Document" }));
-    const el = await make("clean", page("x", 30));
+    const el = await make(page("x", 30));
     el.pageSize = 10;
     await settle();
     el.querySelector<HTMLButtonElement>(".ui-rsl__more")!.click();
@@ -224,12 +224,12 @@ describe("tc-results-list", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-results-list query="coral bleaching" suggestion="coral reef" .results=${RESULTS}></tc-results-list>
-        <tc-results-list look="clean" group="none" sort="date" query="coral" .results=${RESULTS}></tc-results-list>
+        <tc-results-list group="none" sort="date" query="coral" .results=${RESULTS}></tc-results-list>
         <tc-results-list query="nothing"></tc-results-list>
-        <tc-results-list look="clean" loading></tc-results-list>
+        <tc-results-list loading></tc-results-list>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

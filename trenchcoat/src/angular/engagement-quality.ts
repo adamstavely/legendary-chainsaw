@@ -67,9 +67,6 @@ export class EngagementQuality {
   @Input() set locale(v: TcEngagementQuality["locale"]) {
     this.#el.locale = v;
   }
-  @Input() set look(v: TcEngagementQuality["look"]) {
-    this.#el.look = v;
-  }
   /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
   @Input() set hideIcon(v: TcEngagementQuality["hideIcon"] | "" | "true" | "false") {
     this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;

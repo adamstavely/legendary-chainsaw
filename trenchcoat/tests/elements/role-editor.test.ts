@@ -27,13 +27,13 @@ const cell = (el: Element, r: number, c: number) => el.querySelector<HTMLElement
 const on = (el: Element, r: number, c: number) => cell(el, r, c).hasAttribute("data-on");
 const key = (target: Element, k: string, init: KeyboardEventInit = {}) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true, ...init }));
 const btn = (el: Element, text: string) => [...el.querySelectorAll<HTMLButtonElement>("button")].find((b) => b.textContent!.trim().startsWith(text))!;
-const make = (look: "clean" = "clean", roles: Role[] = ROLES) => fixture<TcRoleEditor>(html`<tc-role-editor look=${look} description="What each role can do." .roles=${roles}></tc-role-editor>`);
+const make = (roles: Role[] = ROLES) => fixture<TcRoleEditor>(html`<tc-role-editor description="What each role can do." .roles=${roles}></tc-role-editor>`);
 
 describe("tc-role-editor", () => {
   test(`a grid of permissions by role, grouped, with member counts, the locked Owner and one tab stop`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("rle");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     const grid = el.querySelector('[role="grid"]')!;
     expect(document.getElementById(grid.getAttribute("aria-labelledby")!)!.textContent).toBe("Roles");
     const heads = [...grid.querySelectorAll(".ui-rle__role")];
@@ -252,10 +252,10 @@ describe("tc-role-editor", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-role-editor description="What each role can do." .roles=${ROLES}></tc-role-editor>
-        <tc-role-editor look="clean" .roles=${ROLES}></tc-role-editor>
+        <tc-role-editor .roles=${ROLES}></tc-role-editor>
       </div>`);
       const [a, b] = wrap.querySelectorAll<TcRoleEditor>("tc-role-editor");
       // One with a note and changes, one asking to delete

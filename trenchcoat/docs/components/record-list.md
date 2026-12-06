@@ -9,7 +9,7 @@
 The records on file for a person or a company – accounts, assets, documents, contact points, places or a watchlist – with identifiers masked until shown one at a time, statuses in words, groups, stats, filters and selection
 
 - **Element:** `<tc-record-list>`
-- **Size:** 13.7 KB gzip · 45.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.7 KB gzip · 45.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -511,20 +511,19 @@ plate shown”, “Warehouse 7 selected”. Status pills read their word; marks,
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This component alone** | 15.1 KB | 5.8 KB |
-| Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/record-list` · Shared Trenchcoat code | 20.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| Lit · the library every element is built on, the parts it uses | 17.2 KB | – |
+| `internal/record-list` · Shared Trenchcoat code | 19.7 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
 | `internal/masked-rows` · Shared Trenchcoat code | 1.9 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **47.4 KB** | **14.3 KB** |
-| With Lit – the first component on a page | 68.9 KB | 21.5 KB |
+| **Added to a page that already has Lit** | **45.0 KB** | **13.7 KB** |
+| With Lit – the first component on a page | 63.0 KB | 20.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -532,13 +531,13 @@ plate shown”, “Warehouse 7 selected”. Status pills read their word; marks,
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.7 ms** | the gallery demo's data, 159 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of records replaced |
-| First on the page | 18 ms | default properties; includes adding its CSS to the document |
-| 100 items | 29 ms | records: first render, 3,183 nodes; update 4.7 ms |
-| 1,000 items | 145 ms | records: first render, 31,533 nodes; update 21 ms |
+| First render | **1.4 ms** | the gallery demo's data, 159 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of records replaced |
+| First on the page | 8.2 ms | default properties; includes adding its CSS to the document |
+| 100 items | 14 ms | records: first render, 3,183 nodes; update 3.1 ms |
+| 1,000 items | 139 ms | records: first render, 31,533 nodes; update 22 ms |
 
-1,000 items of records: 145 ms. It renders every item, so a first render passes 50 ms (a long task) at about 340 items – page or filter longer lists.
+1,000 items of records: 139 ms. It renders every item, so a first render passes 50 ms (a long task) at about 360 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

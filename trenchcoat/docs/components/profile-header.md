@@ -9,7 +9,7 @@
 The top of a person's or an account's page – picture or initials, name, status and tags, other names as chips, a line of key facts, the page's actions and a row of section tabs
 
 - **Element:** `<tc-profile-header>`
-- **Size:** 8.3 KB gzip · 26.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.3 KB gzip · 26.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -443,19 +443,18 @@ reads its label and count, and the selected tab is `aria-selected`. Give a tab `
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 20.0 KB | 6.2 KB |
-| Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 19.0 KB | 6.1 KB |
+| Lit · the library every element is built on, the parts it uses | 17.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **28.8 KB** | **8.8 KB** |
-| With Lit – the first component on a page | 50.5 KB | 16.0 KB |
+| **Added to a page that already has Lit** | **26.4 KB** | **8.3 KB** |
+| With Lit – the first component on a page | 44.6 KB | 14.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -464,10 +463,10 @@ reads its label and count, and the selected tab is `aria-selected`. Give a tab `
 | Measure | Time | Details |
 | --- | --- | --- |
 | First render | **0.8 ms** | the gallery demo's data, 52 DOM nodes – to layout, median of 7 |
-| Typical update | **0.1 ms** | one item of tabs replaced |
-| First on the page | 2.1 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.8 ms | tabs: first render, 190 nodes; update 0.1 ms |
-| 1,000 items | 12 ms | tabs: first render, 1,540 nodes; update 1.7 ms |
+| Typical update | **0.2 ms** | one item of tabs replaced |
+| First on the page | 2.4 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.8 ms | tabs: first render, 190 nodes; update 0.2 ms |
+| 1,000 items | 12 ms | tabs: first render, 1,540 nodes; update 1.8 ms |
 
 1,000 items of tabs: 12 ms, 1,540 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 

@@ -31,7 +31,4 @@ export class ModelWheel {
   @Input() set label(v: TcModelWheel["label"]) {
     this.#el.label = v;
   }
-  @Input() set look(v: TcModelWheel["look"]) {
-    this.#el.look = v;
-  }
 }

@@ -1,5 +1,3 @@
-import type { Look } from "../look";
-
 /* The small status icons a breakdown dimension can show per value (Breakdown Chart re-exports them) */
 
 export type BreakdownStatusKind = "backlog" | "todo" | "progress" | "review" | "done" | "canceled";
@@ -30,15 +28,15 @@ export function breakdownStatusFrame(color: string): Record<string, string> {
   return { viewBox: "0 0 16 16", width: "16", height: "16", fill: "none", stroke: color, "stroke-width": "1.1", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" };
 }
 
-/** @internal Marks a status icon drawn without a look of its own: the chart redraws it */
+/** @internal Marks a status icon by its kind, so the chart can redraw it */
 export const STATUS_KIND_ATTR = "data-tc-status";
 
-/** A small status icon element, for a dimension's `icons`. Without `look` the chart draws it */
-export function breakdownStatusIcon({ kind, color = "currentColor", look }: { kind: BreakdownStatusKind; color?: string; look?: Look }): SVGSVGElement {
+/** A small status icon element, for a dimension's `icons` */
+export function breakdownStatusIcon({ kind, color = "currentColor" }: { kind: BreakdownStatusKind; color?: string }): SVGSVGElement {
   const NS = "http://www.w3.org/2000/svg";
   const el = document.createElementNS(NS, "svg");
   for (const [k, v] of Object.entries(breakdownStatusFrame(color))) el.setAttribute(k, v);
-  if (!look) el.setAttribute(STATUS_KIND_ATTR, kind);
+  el.setAttribute(STATUS_KIND_ATTR, kind);
   for (const [tag, attrs] of breakdownStatusShapes(kind, color)) {
     const child = document.createElementNS(NS, tag);
     for (const [k, v] of Object.entries(attrs)) child.setAttribute(k, v);

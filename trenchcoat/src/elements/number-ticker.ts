@@ -51,7 +51,7 @@ type Roll = { pos: number; from: number; to: number };
  */
 export class TcNumberTicker extends TcElement {
   static override ui = "nt";
-  static override looks = false;
+  static override scoped = false;
 
   /** The number to show */
   @property({ type: Number }) accessor value = 0;

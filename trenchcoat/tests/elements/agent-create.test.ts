@@ -229,7 +229,7 @@ describe("accessibility", () => {
   for (const scheme of ["light", "dark"]) {
     test(`no axe violations, ${scheme}`, async () => {
       const wrap = await fixture<HTMLElement>(
-        html`<div data-look=clean style=${`color-scheme: ${scheme}; background: Canvas`}><tc-agent-create prompt="Check claims" .examples=${["Match invoices"]} .draft=${DRAFT} .models=${MODELS}></tc-agent-create></div>`,
+        html`<div data-tc style=${`color-scheme: ${scheme}; background: Canvas`}><tc-agent-create prompt="Check claims" .examples=${["Match invoices"]} .draft=${DRAFT} .models=${MODELS}></tc-agent-create></div>`,
       );
       await finish(wrap);
       const { violations } = await axe.run(wrap);

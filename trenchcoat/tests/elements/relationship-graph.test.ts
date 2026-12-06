@@ -32,8 +32,8 @@ const EDGES: RelationEdge[] = [
   { id: "f1", from: "fund", to: "uni", label: "funds", weight: 5 },
   { from: "fund", to: "inst", label: "funds", weight: 2 },
 ];
-const make = (look = "clean", depth: 1 | 2 = 1) =>
-  fixture<TcRelationshipGraph>(html`<tc-relationship-graph look=${look} heading="Consortium" style="width: 760px" .depth=${depth} .nodes=${NODES} .edges=${EDGES}></tc-relationship-graph>`);
+const make = (depth: 1 | 2 = 1) =>
+  fixture<TcRelationshipGraph>(html`<tc-relationship-graph heading="Consortium" style="width: 760px" .depth=${depth} .nodes=${NODES} .edges=${EDGES}></tc-relationship-graph>`);
 const text = (el: Element | null | undefined) =>
   [...(el?.childNodes ?? [])].map((n) => (n.nodeType === Node.COMMENT_NODE ? "" : (n.textContent ?? ""))).join("").replace(/\s+/g, " ").trim();
 const options = (el: Element) => [...el.querySelectorAll<HTMLElement>('[role="option"]')];
@@ -47,9 +47,9 @@ describe("tc-relationship-graph", () => {
   });
 
   test(`the first person in the middle, their connections around them, people before organisations`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("rgr");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.centre!.id).toBe("ines");
     expect(order(el)).toEqual(["Ines Okafor", "Mira Lindqvist", "Northfield University"]);
     expect(text(options(el)[1].querySelector(".ui-rgr__option-meta"))).toBe("Direct · Person · 2 connections");
@@ -64,7 +64,7 @@ describe("tc-relationship-graph", () => {
   });
 
   test("depth 2 adds the outer ring, each beside the node it hangs off – the same order every time", async () => {
-    const el = await make("clean", 2);
+    const el = await make(2);
     expect(order(el)).toEqual(["Ines Okafor", "Mira Lindqvist", "Northfield University", "Harbour Lane Institute", "Tomás Reyes", "Tidewater Foundation"]);
     expect(el.querySelectorAll('.ui-rgr__node[data-ring="2"]')).toHaveLength(3);
     const seen: number[] = [];
@@ -130,7 +130,7 @@ describe("tc-relationship-graph", () => {
   });
 
   test("selecting a relationship shows it in the panel; the legend hides and shows kinds", async () => {
-    const el = await make("clean", 2);
+    const el = await make(2);
     const sel: RelationSelectedChange[] = [];
     el.addEventListener("tc-selected-change", (e) => sel.push((e as CustomEvent<RelationSelectedChange>).detail));
     const edge = [...el.querySelectorAll(".ui-rgr__edge")].find((e) => e.querySelector(".ui-rgr__line")!.getAttribute("x1") !== null)!;
@@ -190,10 +190,10 @@ describe("tc-relationship-graph", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-relationship-graph heading="Consortium" description="People and institutions" selected="uni" .nodes=${NODES} .edges=${EDGES}></tc-relationship-graph>
-        <tc-relationship-graph look="clean" heading="Two steps" .depth=${2} .nodes=${NODES} .edges=${EDGES} selected=${`edge:${relationEdgeId(EDGES[0])}`}></tc-relationship-graph>
+        <tc-relationship-graph heading="Two steps" .depth=${2} .nodes=${NODES} .edges=${EDGES} selected=${`edge:${relationEdgeId(EDGES[0])}`}></tc-relationship-graph>
         <tc-relationship-graph heading="Empty"></tc-relationship-graph>
       </div>`);
       await finish(wrap);

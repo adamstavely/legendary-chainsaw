@@ -32,9 +32,9 @@ const pointer = (target: Element, type: string, x: number, y: number, init: Poin
 
 describe(`tc-segmented-control`, () => {
   test("the host is the root; aria-label names the radiogroup inside", async () => {
-    const el = await fixture<TcSegmentedControl>(html`<tc-segmented-control look=clean aria-label="Pick" .options=${options}></tc-segmented-control>`);
+    const el = await fixture<TcSegmentedControl>(html`<tc-segmented-control aria-label="Pick" .options=${options}></tc-segmented-control>`);
     expect(el.dataset.ui).toBe("seg");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.dataset.size).toBe("md");
     expect(el.dataset.variant).toBe("buttons");
     const group = el.querySelector('[role="radiogroup"]')!;
@@ -45,14 +45,13 @@ describe(`tc-segmented-control`, () => {
   });
 
   test("the buttons variant", async () => {
-    const el = await fixture<TcSegmentedControl>(html`<tc-segmented-control look=clean variant="buttons" aria-label="Pick" .options=${options}></tc-segmented-control>`);
+    const el = await fixture<TcSegmentedControl>(html`<tc-segmented-control variant="buttons" aria-label="Pick" .options=${options}></tc-segmented-control>`);
     expect(el.dataset.variant).toBe("buttons");
   });
 
   test("controlled value follows its property; a prevented change is reported, not applied", async () => {
     const onChange = vi.fn();
     const el = await fixture<TcSegmentedControl>(html`<tc-segmented-control
-      look=clean
       aria-label="Pick"
       value="a"
       .options=${options}
@@ -83,7 +82,7 @@ describe(`tc-segmented-control`, () => {
         }
       },
     );
-    const el = await fixture<TcSegmentedControl>(html`<tc-segmented-control look=clean aria-label="Pick" .options=${options}></tc-segmented-control>`);
+    const el = await fixture<TcSegmentedControl>(html`<tc-segmented-control aria-label="Pick" .options=${options}></tc-segmented-control>`);
     el.options = [options[0], { value: "c", label: "Gamma" }];
     await settle();
     const gamma = radios(el).find((r) => r.textContent!.includes("Gamma"))!;
@@ -92,7 +91,7 @@ describe(`tc-segmented-control`, () => {
   });
 
   test("name renders a hidden input with the current value; disabled leaves it out of the form", async () => {
-    const form = await fixture<HTMLFormElement>(html`<form><tc-segmented-control look=clean aria-label="Pick" name="plan" value="b" .options=${options}></tc-segmented-control></form>`);
+    const form = await fixture<HTMLFormElement>(html`<form><tc-segmented-control aria-label="Pick" name="plan" value="b" .options=${options}></tc-segmented-control></form>`);
     const el = form.querySelector("tc-segmented-control")!;
     expect(new FormData(form).get("plan")).toBe("b");
     radios(el)[0].click();
@@ -106,7 +105,7 @@ describe(`tc-segmented-control`, () => {
 
   test("uncontrolled still moves, and keys during IME composition are ignored", async () => {
     const onChange = vi.fn();
-    const el = await fixture<TcSegmentedControl>(html`<tc-segmented-control look=clean aria-label="Pick" .options=${options} @tc-value-change=${(e: CustomEvent<SegmentValueChange>) => onChange(e.detail.value)}></tc-segmented-control>`);
+    const el = await fixture<TcSegmentedControl>(html`<tc-segmented-control aria-label="Pick" .options=${options} @tc-value-change=${(e: CustomEvent<SegmentValueChange>) => onChange(e.detail.value)}></tc-segmented-control>`);
     const group = el.querySelector('[role="radiogroup"]')!;
     key(group, "ArrowRight", { isComposing: true });
     expect(onChange).not.toHaveBeenCalled();
@@ -118,7 +117,7 @@ describe(`tc-segmented-control`, () => {
 
   test("a mouse press picks on release, not on press (2.5.2)", async () => {
     const onChange = vi.fn();
-    const el = await fixture<TcSegmentedControl>(html`<tc-segmented-control look=clean aria-label="Pick" value="b" .options=${options} @tc-value-change=${(e: CustomEvent<SegmentValueChange>) => onChange(e.detail.value)}></tc-segmented-control>`);
+    const el = await fixture<TcSegmentedControl>(html`<tc-segmented-control aria-label="Pick" value="b" .options=${options} @tc-value-change=${(e: CustomEvent<SegmentValueChange>) => onChange(e.detail.value)}></tc-segmented-control>`);
     const track = el.querySelector('[role="radiogroup"]')!;
     const r = radios(el)[0].getBoundingClientRect();
     const x = r.left + 4;
@@ -131,7 +130,7 @@ describe(`tc-segmented-control`, () => {
 
   test("dragging across the options picks as it goes", async () => {
     const onChange = vi.fn();
-    const el = await fixture<TcSegmentedControl>(html`<tc-segmented-control look=clean aria-label="Pick" value="a" .options=${options} @tc-value-change=${(e: CustomEvent<SegmentValueChange>) => onChange(e.detail.value)}></tc-segmented-control>`);
+    const el = await fixture<TcSegmentedControl>(html`<tc-segmented-control aria-label="Pick" value="a" .options=${options} @tc-value-change=${(e: CustomEvent<SegmentValueChange>) => onChange(e.detail.value)}></tc-segmented-control>`);
     const track = el.querySelector('[role="radiogroup"]')!;
     const [a, b] = radios(el).map((r) => r.getBoundingClientRect());
     pointer(track, "pointerdown", a.left + 4, a.top + 4);
@@ -144,7 +143,7 @@ describe(`tc-segmented-control`, () => {
   });
 
   test("radiogroup keeps one tab stop; arrows, Home and End move focus with the selection", async () => {
-    const el = await fixture<TcSegmentedControl>(html`<tc-segmented-control look=clean aria-label="Pick" value="a" .options=${[...options, { value: "c", label: "Gamma", disabled: true }, { value: "d", label: "Delta" }]}></tc-segmented-control>`);
+    const el = await fixture<TcSegmentedControl>(html`<tc-segmented-control aria-label="Pick" value="a" .options=${[...options, { value: "c", label: "Gamma", disabled: true }, { value: "d", label: "Delta" }]}></tc-segmented-control>`);
     const [alpha, beta, gamma, delta] = radios(el);
     expect(alpha.tabIndex).toBe(0);
     expect(beta.tabIndex).toBe(-1);
@@ -171,7 +170,7 @@ describe(`tc-segmented-control`, () => {
   });
 
   test("tabs: a tablist whose tabs say aria-selected and control their panel; up and down don't move", async () => {
-    const el = await fixture<TcSegmentedControl>(html`<tc-segmented-control look=clean kind="tabs" aria-label="Sections" value="a" .options=${options.map((o) => ({ ...o, controls: "panel" }))}></tc-segmented-control>`);
+    const el = await fixture<TcSegmentedControl>(html`<tc-segmented-control kind="tabs" aria-label="Sections" value="a" .options=${options.map((o) => ({ ...o, controls: "panel" }))}></tc-segmented-control>`);
     const list = el.querySelector('[role="tablist"]')!;
     expect(list.getAttribute("aria-orientation")).toBe("horizontal");
     const tabs = [...el.querySelectorAll('[role="tab"]')];
@@ -188,7 +187,7 @@ describe(`tc-segmented-control`, () => {
     icon.setAttribute("data-mine", "");
     const label = document.createElement("em");
     label.textContent = "Fancy";
-    const el = await fixture<TcSegmentedControl>(html`<tc-segmented-control look=clean aria-label="Pick" value="b" .options=${[{ value: "a", icon, ariaLabel: "Icon" }, { value: "b", label, count: 3, badge: "New" }]}></tc-segmented-control>`);
+    const el = await fixture<TcSegmentedControl>(html`<tc-segmented-control aria-label="Pick" value="b" .options=${[{ value: "a", icon, ariaLabel: "Icon" }, { value: "b", label, count: 3, badge: "New" }]}></tc-segmented-control>`);
     await settle();
     const [a, b] = radios(el);
     expect(a.getAttribute("aria-label")).toBe("Icon");
@@ -212,9 +211,9 @@ test("removing the element stops its observers and timers", async () => {
 test("axe: no violations, radio and tabs", async () => {
   const wrap = await fixture(html`<div>
     <tc-segmented-control aria-label="Standard" .options=${options}></tc-segmented-control>
-    <tc-segmented-control look="clean" aria-label="Clean" .options=${options}></tc-segmented-control>
+    <tc-segmented-control aria-label="Clean" .options=${options}></tc-segmented-control>
     <tc-segmented-control kind="tabs" variant="underline" aria-label="Tabs" .options=${options}></tc-segmented-control>
-    <tc-segmented-control look="clean" kind="tabs" variant="underline" aria-label="Clean tabs" .options=${options}></tc-segmented-control>
+    <tc-segmented-control kind="tabs" variant="underline" aria-label="Clean tabs" .options=${options}></tc-segmented-control>
   </div>`);
   await Promise.all(document.getAnimations().map((a) => a.finished));
   const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
@@ -230,9 +229,9 @@ describe("tc-segmented-control multiple", () => {
   ];
   const toggles = (el: Element) => [...el.querySelectorAll<HTMLButtonElement>(".ui-seg__opt")];
   const pressed = (el: Element) => toggles(el).map((b) => b.getAttribute("aria-pressed"));
-  const make = (o: { look?: "clean"; values?: string[]; min?: number; variant?: string } = {}) =>
+  const make = (o: { values?: string[]; min?: number; variant?: string } = {}) =>
     fixture<TcSegmentedControl>(
-      html`<tc-segmented-control look=${o.look ?? "clean"} variant=${ifDefined(o.variant)} multiple aria-label="Instruments" .min=${o.min ?? 0} .values=${o.values ?? ["spec"]} .options=${tools}></tc-segmented-control>`,
+      html`<tc-segmented-control variant=${ifDefined(o.variant)} multiple aria-label="Instruments" .min=${o.min ?? 0} .values=${o.values ?? ["spec"]} .options=${tools}></tc-segmented-control>`,
     );
 
   test("a group of toggle buttons with aria-pressed; no radios, no pill", async () => {
@@ -346,9 +345,9 @@ describe("tc-segmented-control multiple", () => {
       const wrap = await fixture<HTMLElement>(html`<div data-tc-theme=${scheme} style="padding: 16px; display: grid; gap: 12px; background: var(--tc-surface-base)">
         <tc-segmented-control multiple aria-label="Standard" .values=${["spec"]} .options=${tools}></tc-segmented-control>
         <tc-segmented-control multiple variant="underline" aria-label="Standard underline" .values=${["spec"]} .options=${tools}></tc-segmented-control>
-        <tc-segmented-control look="clean" multiple aria-label="Clean" .values=${["spec", "seq"]} .options=${tools}></tc-segmented-control>
-        <tc-segmented-control look="clean" multiple variant="tray" aria-label="Clean tray" .values=${["micro"]} .options=${tools}></tc-segmented-control>
-        <tc-segmented-control look="clean" multiple variant="underline" aria-label="Clean underline" .values=${["micro"]} .options=${tools}></tc-segmented-control>
+        <tc-segmented-control multiple aria-label="Clean" .values=${["spec", "seq"]} .options=${tools}></tc-segmented-control>
+        <tc-segmented-control multiple variant="tray" aria-label="Clean tray" .values=${["micro"]} .options=${tools}></tc-segmented-control>
+        <tc-segmented-control multiple variant="underline" aria-label="Clean underline" .values=${["micro"]} .options=${tools}></tc-segmented-control>
       </div>`);
       await Promise.all(document.getAnimations().map((a) => a.finished));
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

@@ -134,9 +134,6 @@ export class PieChart {
   @Input() set overallTotal(v: TcPieChart["overallTotal"]) {
     this.#el.overallTotal = v;
   }
-  @Input() set look(v: TcPieChart["look"]) {
-    this.#el.look = v;
-  }
   /**
    * The Table button was pressed ({ view }: ChartViewChange); cancelable – prevented, `view` stays as it was
    * Types $event; the element dispatches the event itself.

@@ -107,7 +107,7 @@ describe("React", () => {
 describe("accessibility", () => {
   for (const scheme of ["light", "dark"]) {
     test(`no axe violations, ${scheme}`, async () => {
-      const wrap = await fixture<HTMLElement>(html`<div data-look=clean style=${`color-scheme: ${scheme}; background: Canvas`}>
+      const wrap = await fixture<HTMLElement>(html`<div data-tc style=${`color-scheme: ${scheme}; background: Canvas`}>
         <tc-scan-status file-name="a.zip" state="scanning" progress="0.5"></tc-scan-status>
         <tc-scan-status file-name="b.zip" state="suspicious"></tc-scan-status>
         <tc-scan-status layout="card" file-name="c.zip" state="quarantined" detail="Hides itself"></tc-scan-status>

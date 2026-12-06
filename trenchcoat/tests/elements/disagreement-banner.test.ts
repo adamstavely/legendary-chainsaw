@@ -27,9 +27,9 @@ const cell = (el: Element, side: string) => el.querySelector(`.ui-dsb__cell[data
 
 describe("tc-disagreement-banner", () => {
   test(`the host is a group named by the heading; both answers, the difference marked on each side`, async () => {
-    const el = await fixture<TcDisagreementBanner>(html`<tc-disagreement-banner look=clean question="Can we end the contract early?" .earlier=${EARLIER} .current=${TODAY}></tc-disagreement-banner>`);
+    const el = await fixture<TcDisagreementBanner>(html`<tc-disagreement-banner question="Can we end the contract early?" .earlier=${EARLIER} .current=${TODAY}></tc-disagreement-banner>`);
     expect(el.dataset.ui).toBe("dsb");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(getComputedStyle(el).display).toBe("block");
     expect(el.getAttribute("role")).toBe("group");
     expect(el.getAttribute("aria-labelledby")).toBe(el.querySelector(".ui-dsb__title")!.id);
@@ -188,13 +188,13 @@ describe("tc-disagreement-banner", () => {
     await act(async () => root.unmount());
   });
 
-  test("axe: no violations in either look or theme, shortened and in full", async () => {
+  test("axe: no violations or theme, shortened and in full", async () => {
     for (const theme of ["light", "dark"]) {
       for (const expanded of [false, true]) {
         const wrap = await fixture(html`<div data-tc-theme=${theme}>
           <div style="width: 760px"><tc-disagreement-banner dismissible can-open ?expanded=${expanded} question="Can we end it early?" summary="The notice period doubled." .earlier=${{ ...EARLIER, text: LONG_A }} .current=${{ ...TODAY, text: LONG_B }}></tc-disagreement-banner></div>
-          <div style="width: 320px"><tc-disagreement-banner look="clean" dismissible can-open ?expanded=${expanded} .earlier=${{ ...EARLIER, text: LONG_A }} .current=${{ ...TODAY, text: LONG_B }}></tc-disagreement-banner></div>
-          <div style="width: 760px"><tc-disagreement-banner look="clean" .earlier=${{ text: "We ship today." }} .current=${{ text: "We ship today and tomorrow." }}></tc-disagreement-banner></div>
+          <div style="width: 320px"><tc-disagreement-banner dismissible can-open ?expanded=${expanded} .earlier=${{ ...EARLIER, text: LONG_A }} .current=${{ ...TODAY, text: LONG_B }}></tc-disagreement-banner></div>
+          <div style="width: 760px"><tc-disagreement-banner .earlier=${{ text: "We ship today." }} .current=${{ text: "We ship today and tomorrow." }}></tc-disagreement-banner></div>
         </div>`);
         wrap.getAnimations({ subtree: true }).forEach((a) => a.finish());
         const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

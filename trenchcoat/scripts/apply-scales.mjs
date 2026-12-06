@@ -48,7 +48,7 @@ for (const file of files) {
     if (/[(`]|\$\{/.test(value)) return all;
     const line = /^line/i.test(prop);
     const scale = line ? LINE : RADIUS;
-    const cleanOnly = !line && /data-look="clean"/.test(selectorAt(source, at)) && !/data-look="standard"/.test(selectorAt(source, at));
+    const cleanOnly = !line;
     const next = value.replace(/(?<![\w.#-])(\d+(?:\.\d+)?)px\b/g, (lit, num) => {
       const n = +num;
       if (cleanOnly && n === 5) {

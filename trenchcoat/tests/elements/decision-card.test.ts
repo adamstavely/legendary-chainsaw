@@ -63,9 +63,9 @@ const status = (el: Element) => el.querySelector('[role="status"]')!.textContent
 
 describe("tc-decision-card", () => {
   test("the host is the root; the buttons sit inside the card", async () => {
-    const el = await card({ look: "clean" });
+    const el = await card({});
     expect(el.dataset.ui).toBe("dcd");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector(".ui-dcd__card > .ui-dcd__foot")).not.toBeNull();
   });
 
@@ -324,8 +324,8 @@ describe("tc-decision-card", () => {
       { id: "treemap", label: "Treemap", image: "javascript:alert(1)" },
       { id: "donut", label: "Donut" },
     ];
-    const variants = (look = "clean") =>
-      fixture<TcDecisionCard>(html`<tc-decision-card look=${look} kind="variant" agent="Report agent" question="Which chart?" .options=${VARIANTS}></tc-decision-card>`);
+    const variants = () =>
+      fixture<TcDecisionCard>(html`<tc-decision-card kind="variant" agent="Report agent" question="Which chart?" .options=${VARIANTS}></tc-decision-card>`);
 
     test("tiles: an image with its alt, a numbered blank tile without one or with an unsafe link", async () => {
       const el = await variants();
@@ -381,7 +381,7 @@ describe("tc-decision-card", () => {
         test(`axe: tiles – clean, ${theme}`, async () => {
           const wrap = await fixture(
             html`<div data-tc-theme=${theme} style="padding: 16px; background: ${theme === "dark" ? "#0e0e10" : "#fff"}">
-              <tc-decision-card look=clean kind="variant" agent="Report agent" question="Which chart?" .options=${VARIANTS} allow-other value="treemap"></tc-decision-card>
+              <tc-decision-card kind="variant" agent="Report agent" question="Which chart?" .options=${VARIANTS} allow-other value="treemap"></tc-decision-card>
             </div>`,
           );
           await finish(wrap);
@@ -394,9 +394,9 @@ describe("tc-decision-card", () => {
     test(`axe: no violations – clean, ${theme}`, async () => {
       const wrap = await fixture(
         html`<div data-tc-theme=${theme} style="padding: 16px; background: ${theme === "dark" ? "#0e0e10" : "#fff"}">
-          <tc-decision-card look=clean agent="Records agent" question="Which file?" context="Both share a tax ID." .options=${OPTIONS} allow-other .queue=${3} .since=${NOW - 60_000} .now=${NOW} value="other"></tc-decision-card>
-          <tc-decision-card look=clean kind="approve" agent="Report agent" question="Publish it?"></tc-decision-card>
-          <tc-decision-card look=clean agent="Records agent" question="Which file?" .options=${OPTIONS} sent .decision=${{ choice: "older" }}></tc-decision-card>
+          <tc-decision-card agent="Records agent" question="Which file?" context="Both share a tax ID." .options=${OPTIONS} allow-other .queue=${3} .since=${NOW - 60_000} .now=${NOW} value="other"></tc-decision-card>
+          <tc-decision-card kind="approve" agent="Report agent" question="Publish it?"></tc-decision-card>
+          <tc-decision-card agent="Records agent" question="Which file?" .options=${OPTIONS} sent .decision=${{ choice: "older" }}></tc-decision-card>
         </div>`,
       );
       const first = wrap.querySelector("tc-decision-card")!;

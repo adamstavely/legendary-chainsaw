@@ -43,9 +43,6 @@ export class HeaderNav {
   @Input() set inverse(v: TcHeaderNav["inverse"] | "" | "true" | "false") {
     this.#el.inverse = typeof v === "string" ? v !== "false" : v;
   }
-  @Input() set look(v: TcHeaderNav["look"]) {
-    this.#el.look = v;
-  }
   /**
    * A popover is opening or closing ({ panel }: HeaderNavPanelChange, null when none); cancelable – prevented, `panel` stays as it is (controlled use)
    * Types $event; the element dispatches the event itself.

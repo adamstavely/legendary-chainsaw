@@ -35,7 +35,4 @@ export class NumberTicker {
   @Input() set delay(v: TcNumberTicker["delay"] | `${number}`) {
     this.#el.delay = typeof v === "string" ? Number(v) : v;
   }
-  @Input() set look(v: TcNumberTicker["look"]) {
-    this.#el.look = v;
-  }
 }

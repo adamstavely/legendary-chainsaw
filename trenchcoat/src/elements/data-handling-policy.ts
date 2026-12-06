@@ -504,7 +504,6 @@ export class TcDataHandlingPolicy extends TcElement {
       field,
       label,
       html`<tc-segmented-control
-        look="clean"
         class="ui-dhp__seg"
         size="sm"
         aria-labelledby=${id}
@@ -677,7 +676,6 @@ export class TcDataHandlingPolicy extends TcElement {
             <div class="ui-dhp__dlg-body">
               <span class="ui-dhp__dlg-label" id=${`${id}-scope`}>What to delete</span>
               <tc-segmented-control
-                look="clean"
                 size="sm"
                 class="ui-dhp__seg"
                 aria-labelledby=${`${id}-scope`}

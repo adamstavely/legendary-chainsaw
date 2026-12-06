@@ -9,7 +9,7 @@
 The fields of an API's request or response from a JSON Schema – each field's name, type in words ("string · email", "array of Tag"), Required, Optional or Deprecated, allowed values, default and limits, and its meaning with code and links; nested objects folding under their field, Expand all, a filter, and a link to every field
 
 - **Element:** `<tc-schema-fields>`
-- **Size:** 9.9 KB gzip · 29.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.9 KB gzip · 28.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -462,19 +462,18 @@ how many fields match, and Copy link announces "Link copied" through `role="stat
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 21.0 KB | 7.3 KB |
-| Lit · the library every element is built on, the parts it uses | 19.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 20.2 KB | 7.1 KB |
+| Lit · the library every element is built on, the parts it uses | 16.1 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/icons` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **31.2 KB** | **10.4 KB** |
-| With Lit – the first component on a page | 51.7 KB | 17.1 KB |
+| **Added to a page that already has Lit** | **28.9 KB** | **9.9 KB** |
+| With Lit – the first component on a page | 46.0 KB | 15.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -482,11 +481,11 @@ how many fields match, and Copy link announces "Link copied" through `role="stat
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.7 ms** | the gallery demo's data, 212 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of expanded replaced |
-| First on the page | 10 ms | default properties; includes adding its CSS to the document |
-| 100 items | 4.1 ms | expanded: first render, 212 nodes; update 0.6 ms |
-| 1,000 items | 3.5 ms | expanded: first render, 212 nodes; update 0.6 ms |
+| First render | **1.6 ms** | the gallery demo's data, 212 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of expanded replaced |
+| First on the page | 7.9 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.4 ms | expanded: first render, 212 nodes; update 0.1 ms |
+| 1,000 items | 1.5 ms | expanded: first render, 212 nodes; update 0.1 ms |
 
 What it renders doesn't grow with expanded (tested to 1,000 items).
 

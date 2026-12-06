@@ -57,11 +57,11 @@ describe("tc-clarifying-questions", () => {
   test("the host is the root; Send sits inside the card", async () => {
     const el = await fixture<TcClarifyingQuestions>(html`<tc-clarifying-questions intro="I'll draft once I know." .questions=${QUESTIONS}></tc-clarifying-questions>`);
     expect(el.dataset.ui).toBe("clq");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector(".ui-clq__form > .ui-clq__foot")).toBeNull();
     expect(el.querySelector(".ui-clq__card > .ui-clq__foot")).not.toBeNull();
-    const provided = await fixture(html`<tc-look-provider look="clean"><tc-clarifying-questions></tc-clarifying-questions></tc-look-provider>`);
-    expect(provided.querySelector("tc-clarifying-questions")!.dataset.look).toBe("clean");
+    const provided = await fixture(html`<div><tc-clarifying-questions></tc-clarifying-questions></div>`);
+    expect(provided.querySelector("tc-clarifying-questions")!.dataset.tc).toBe("");
   });
 
   test("a form named by the heading; each question a group with its answers", async () => {
@@ -309,8 +309,8 @@ describe("tc-clarifying-questions", () => {
     test(`axe: no violations – clean, ${theme}`, async () => {
       const wrap = await fixture(
         html`<div data-tc-theme=${theme} style="padding: 16px; background: ${theme === "dark" ? "#0e0e10" : "#fff"}">
-          <tc-clarifying-questions look=clean intro="Before I start." .questions=${QUESTIONS} .value=${{ length: { values: ["long"] }, areas: { values: ["rev"] } }}></tc-clarifying-questions>
-          <tc-clarifying-questions look=clean .questions=${QUESTIONS} .value=${{ length: { decide: true }, areas: { decide: true } }} sent></tc-clarifying-questions>
+          <tc-clarifying-questions intro="Before I start." .questions=${QUESTIONS} .value=${{ length: { values: ["long"] }, areas: { values: ["rev"] } }}></tc-clarifying-questions>
+          <tc-clarifying-questions .questions=${QUESTIONS} .value=${{ length: { decide: true }, areas: { decide: true } }} sent></tc-clarifying-questions>
         </div>`,
       );
       // A flagged question too

@@ -9,7 +9,7 @@
 What each role can do – permissions grouped as Agents, Data, Billing and Admin against roles as a grid of ticks, dependent permissions kept in step with a note saying what else changed, a locked Owner, member counts, custom roles to add, rename and delete, and a summary of unsaved changes with Discard and Save
 
 - **Element:** `<tc-role-editor>`
-- **Size:** 11.5 KB gzip · 38.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.5 KB gzip · 38.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -456,17 +456,16 @@ summary is a section headed "Unsaved changes"; Discard and Save are `aria-disabl
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 30.8 KB | 9.0 KB |
-| Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 29.5 KB | 8.9 KB |
+| Lit · the library every element is built on, the parts it uses | 17.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **41.1 KB** | **12.1 KB** |
-| With Lit – the first component on a page | 62.9 KB | 19.3 KB |
+| **Added to a page that already has Lit** | **38.3 KB** | **11.5 KB** |
+| With Lit – the first component on a page | 56.5 KB | 17.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -476,11 +475,11 @@ summary is a section headed "Unsaved changes"; Discard and Save are `aria-disabl
 | --- | --- | --- |
 | First render | **2.2 ms** | the gallery demo's data, 368 DOM nodes – to layout, median of 7 |
 | Typical update | **0.4 ms** | one item of roles replaced |
-| First on the page | 8.4 ms | default properties; includes adding its CSS to the document |
-| 100 items | 17 ms | roles: first render, 4,742 nodes; update 2.5 ms |
-| 1,000 items | 171 ms | roles: first render, 46,442 nodes; update 22 ms |
+| First on the page | 8.8 ms | default properties; includes adding its CSS to the document |
+| 100 items | 20 ms | roles: first render, 4,742 nodes; update 2.7 ms |
+| 1,000 items | 199 ms | roles: first render, 46,442 nodes; update 22 ms |
 
-1,000 items of roles: 171 ms. It renders every item, so a first render passes 50 ms (a long task) at about 290 items – page or filter longer lists.
+1,000 items of roles: 199 ms. It renders every item, so a first render passes 50 ms (a long task) at about 250 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

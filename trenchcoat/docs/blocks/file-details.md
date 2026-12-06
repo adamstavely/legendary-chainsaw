@@ -9,7 +9,7 @@
 One file in one place – what it is, the team's flag on it, what's in it, its versions, and who it's shared with after their entitlements are checked (uses `team-flag-picker`, `file-summary`, `version-history`, `share-panel`)
 
 - **Element:** `<tc-file-details>`
-- **Size:** 33.6 KB gzip · 122.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 33.5 KB gzip · 122.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -432,31 +432,30 @@ itself, including who isn't authorized in the share panel.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This piece alone** | 8.8 KB | 3.7 KB |
-| Lit · the library every element is built on, the parts it uses | 22.0 KB | – |
-| `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| **This piece alone** | 8.7 KB | 3.7 KB |
+| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
+| `internal/popover` · Shared Trenchcoat code | 9.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 4.3 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
 | `internal/summary-shell` · Shared Trenchcoat code | 2.4 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/team-flag` · Shared Trenchcoat code | 0.8 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.6 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
-| [version-history](../components/version-history.md) · Element it renders | 34.9 KB | – |
-| [share-panel](../components/share-panel.md) · Element it renders | 25.3 KB | – |
-| [file-summary](../components/file-summary.md) · Element it renders | 21.9 KB | – |
-| [team-flag-picker](../components/team-flag-picker.md) · Element it renders | 7.9 KB | – |
-| **Added to a page that already has Lit** | **126.5 KB** | **34.5 KB** |
-| With Lit – the first component on a page | 148.6 KB | 42.0 KB |
+| [version-history](../components/version-history.md) · Element it renders | 34.0 KB | – |
+| [share-panel](../components/share-panel.md) · Element it renders | 24.6 KB | – |
+| [file-summary](../components/file-summary.md) · Element it renders | 20.9 KB | – |
+| [team-flag-picker](../components/team-flag-picker.md) · Element it renders | 7.8 KB | – |
+| **Added to a page that already has Lit** | **122.2 KB** | **33.5 KB** |
+| With Lit – the first component on a page | 140.9 KB | 40.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -464,9 +463,9 @@ itself, including who isn't authorized in the share panel.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.0 ms** | default properties, 43 DOM nodes – to layout, median of 7 |
+| First render | **0.7 ms** | default properties, 43 DOM nodes – to layout, median of 7 |
 | Typical update | **0.1 ms** | re-render with the same data |
-| First on the page | 19 ms | default properties; includes adding its CSS to the document |
+| First on the page | 11 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -250,10 +250,10 @@ describe("tc-person-hovercard", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, with the card open`, async () => {
+    test(`axe (${theme}): no violations, with the card open`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base); color: var(--tc-text-primary)">
         <p>Ask <tc-person-hovercard .person=${MIRA} .now=${NOW}><a href="#m" style="color: var(--tc-accent-text)">Mira Lindqvist</a></tc-person-hovercard> or
-        <tc-person-hovercard look="clean" .person=${{ ...MIRA, id: "h", name: "Hana Sato", status: { state: "away" } }} .now=${NOW}>Hana Sato</tc-person-hovercard>.</p>
+        <tc-person-hovercard .person=${{ ...MIRA, id: "h", name: "Hana Sato", status: { state: "away" } }} .now=${NOW}>Hana Sato</tc-person-hovercard>.</p>
       </div>`);
       wrap.querySelector<TcPersonHovercard>("tc-person-hovercard")!.openCard();
       await finish(wrap);

@@ -26,10 +26,10 @@ const type = (el: Element, value: string) => {
 };
 
 describe("tc-agent-steering", () => {
-  test("the host is the root, with the look and the run's status", async () => {
+  test("the host is the root, with the run's status", async () => {
     const el = await fixture<TcAgentSteering>(html`<tc-agent-steering heading="Migrate users" agent="Opus" .steps=${steps}></tc-agent-steering>`);
     expect(el.dataset.ui).toBe("st");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.dataset.status).toBe("running");
     expect(el.querySelector(".tc-head__title")!.textContent).toBe("Migrate users");
     expect(el.querySelector(".tc-head__sub")!.textContent).toMatch(/Opus.*Step 1 of 1/);
@@ -198,15 +198,15 @@ describe("tc-agent-steering", () => {
   });
 
   test(`the field and queue sit ${"inside"} the card`, async () => {
-    const el = await fixture<TcAgentSteering>(html`<tc-agent-steering look=clean heading="Run" .steps=${steps} .queue=${queue}></tc-agent-steering>`);
+    const el = await fixture<TcAgentSteering>(html`<tc-agent-steering heading="Run" .steps=${steps} .queue=${queue}></tc-agent-steering>`);
     expect(!!el.querySelector(".ui-st__card .ui-st__compose")).toBe(true);
     expect(!!el.querySelector(".ui-st__card .ui-st__queue")).toBe(true);
   });
 
-  test("axe: no violations in either look", async () => {
+  test("axe: no violations", async () => {
     const wrap = await fixture(html`<div>
       <tc-agent-steering heading="Run" agent="Opus" .steps=${steps} .queue=${queue} removable pausable .onInterrupt=${() => {}}></tc-agent-steering>
-      <tc-agent-steering look="clean" heading="Clean" .steps=${steps} .queue=${queue} removable></tc-agent-steering>
+      <tc-agent-steering heading="Clean" .steps=${steps} .queue=${queue} removable></tc-agent-steering>
     </div>`);
     for (const a of wrap.getAnimations({ subtree: true })) a.finish();
     const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

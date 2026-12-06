@@ -23,7 +23,7 @@ const ITEMS: PrioritisationItem[] = [
   { id: "news", label: "Newsletter", value: 2.5, effort: 1.5 },
   { id: "intranet", label: "Intranet", value: 3, effort: 7 },
 ];
-const make = (look = "clean", items = ITEMS) => fixture<TcPrioritisationMatrix>(html`<tc-prioritisation-matrix look=${look} heading="Portfolio" .items=${items}></tc-prioritisation-matrix>`);
+const make = (items = ITEMS) => fixture<TcPrioritisationMatrix>(html`<tc-prioritisation-matrix heading="Portfolio" .items=${items}></tc-prioritisation-matrix>`);
 const point = (el: Element, id: string) => el.querySelector<HTMLButtonElement>(`[data-point="${id}"]`)!;
 const key = (t: Element, k: string, init: KeyboardEventInit = {}) => t.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true, ...init }));
 const text = (el: Element | null | undefined) => (el?.textContent ?? "").replace(/\s+/g, " ").trim();
@@ -38,9 +38,9 @@ describe("tc-prioritisation-matrix", () => {
   });
 
   test(`quadrants named, points numbered and described, lists by quadrant with counts`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("pmx");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect([...el.querySelectorAll(".ui-pmx__quad-name")].map(text)).toEqual(["Quick wins", "Big bets", "Fill-ins", "Time sinks"]);
     expect(text(point(el, "portal").querySelector('[aria-hidden="true"]'))).toBe("1");
     expect(text(point(el, "portal").querySelector(".tc-sr-only"))).toBe("Open data portal");
@@ -109,7 +109,7 @@ describe("tc-prioritisation-matrix", () => {
   });
 
   test("moved onto another point, by key or drag: focus goes to the cluster it joined", async () => {
-    const el = await make("clean", [...ITEMS, { id: "flyer", label: "Flyer", value: 3, effort: 1.5 }]);
+    const el = await make([...ITEMS, { id: "flyer", label: "Flyer", value: 3, effort: 1.5 }]);
     point(el, "flyer").focus();
     key(point(el, "flyer"), "ArrowDown");
     await settle();
@@ -149,7 +149,7 @@ describe("tc-prioritisation-matrix", () => {
     await settle();
     expect(el.items[0].value).toBe(8);
     expect(point(el, "portal").getAttribute("aria-disabled")).toBe("true");
-    const empty = await make("clean", []);
+    const empty = await make([]);
     expect(text(empty.querySelector(".ui-pmx__empty"))).toBe("Nothing to place yet.");
   });
 
@@ -184,10 +184,10 @@ describe("tc-prioritisation-matrix", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-prioritisation-matrix heading="Portfolio" description="Scored by the steering group" .items=${ITEMS}></tc-prioritisation-matrix>
-        <tc-prioritisation-matrix look="clean" readonly heading="Read only" .items=${ITEMS}></tc-prioritisation-matrix>
+        <tc-prioritisation-matrix readonly heading="Read only" .items=${ITEMS}></tc-prioritisation-matrix>
         <tc-prioritisation-matrix style="width: 360px" heading="Narrow" .items=${ITEMS}></tc-prioritisation-matrix>
       </div>`);
       await finish(wrap);

@@ -9,7 +9,7 @@
 Content that glides open and shut to its real height, with nothing to measure, and can't be reached while shut
 
 - **Element:** `<tc-collapse>`
-- **Size:** 3.9 KB gzip · 9.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 3.8 KB gzip · 9.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -235,15 +235,14 @@ Shut content is `inert`, so it's skipped. Point your button at it with `aria-exp
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This piece alone** | 2.9 KB | 1.6 KB |
-| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| Lit · the library every element is built on, the parts it uses | 15.3 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **11.2 KB** | **4.3 KB** |
-| With Lit – the first component on a page | 31.0 KB | 10.7 KB |
+| **Added to a page that already has Lit** | **9.8 KB** | **3.8 KB** |
+| With Lit – the first component on a page | 26.1 KB | 9.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 

@@ -27,8 +27,8 @@ const ITEMS: RoadmapItem[] = [
   { id: "q2", lane: "b", label: "Ingest", start: "2027-03-08", end: "2027-05-21", status: "at-risk", dependsOn: ["q1"] },
   { id: "q3", lane: "b", label: "Launch", start: "2027-06-15", milestone: true, dependsOn: ["q2"] },
 ];
-const make = (look = "clean", extra: Partial<TcRoadmapTimeline> = {}) =>
-  fixture<TcRoadmapTimeline>(html`<tc-roadmap-timeline look=${look} locale="en-GB" heading="Plan" today="2027-04-07" .lanes=${LANES} .items=${ITEMS} .scale=${extra.scale ?? "month"}></tc-roadmap-timeline>`);
+const make = (extra: Partial<TcRoadmapTimeline> = {}) =>
+  fixture<TcRoadmapTimeline>(html`<tc-roadmap-timeline locale="en-GB" heading="Plan" today="2027-04-07" .lanes=${LANES} .items=${ITEMS} .scale=${extra.scale ?? "month"}></tc-roadmap-timeline>`);
 const cells = (el: Element) => [...el.querySelectorAll<HTMLElement>('[role="gridcell"][data-item]')];
 const cell = (el: Element, id: string) => el.querySelector<HTMLElement>(`[data-item="${id}"]`)!;
 const key = (t: Element, k: string, init: KeyboardEventInit = {}) => t.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true, ...init }));
@@ -42,9 +42,9 @@ describe("tc-roadmap-timeline", () => {
   });
 
   test(`a grid with a row per lane, cells in date order, statuses as words and marks, one tab stop`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("rdm");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     const grid = el.querySelector('[role="grid"]')!;
     expect(grid.getAttribute("aria-labelledby")).toBe(el.querySelector(".tc-head__title")!.id);
     expect([...el.querySelectorAll('[role="rowheader"]')].map(text)).toEqual(["Sensors Marine lab", "Portal"]);
@@ -214,10 +214,10 @@ describe("tc-roadmap-timeline", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-roadmap-timeline locale="en-GB" heading="Plan" today="2027-04-07" selected="q2" .lanes=${LANES} .items=${ITEMS}></tc-roadmap-timeline>
-        <tc-roadmap-timeline look="clean" heading="Plan by week" scale="week" today="2027-04-07" .lanes=${LANES} .items=${ITEMS}></tc-roadmap-timeline>
+        <tc-roadmap-timeline heading="Plan by week" scale="week" today="2027-04-07" .lanes=${LANES} .items=${ITEMS}></tc-roadmap-timeline>
         <tc-roadmap-timeline heading="Empty"></tc-roadmap-timeline>
       </div>`);
       await finish(wrap);

@@ -221,7 +221,7 @@ describe("tc-data-table", () => {
   });
 
   test(`axe (clean)`, async () => {
-    const el = await fixture<TcDataTable>(html`<tc-data-table look=clean heading="Accounts" .columns=${columns()} .rows=${rows()} .selection=${["b"]}></tc-data-table>`);
+    const el = await fixture<TcDataTable>(html`<tc-data-table heading="Accounts" .columns=${columns()} .rows=${rows()} .selection=${["b"]}></tc-data-table>`);
     grid(el).focus();
     key(grid(el), "ArrowDown");
     await settle();
@@ -231,7 +231,7 @@ describe("tc-data-table", () => {
     expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
   });
   test(`axe, read only (clean)`, async () => {
-    const el = await fixture<TcDataTable>(html`<tc-data-table look=clean readonly heading="Accounts" .columns=${columns()} .rows=${rows()}></tc-data-table>`);
+    const el = await fixture<TcDataTable>(html`<tc-data-table readonly heading="Accounts" .columns=${columns()} .rows=${rows()}></tc-data-table>`);
     await new Promise((r) => setTimeout(r, 300));
     await finish(el);
     const result = await axe.run(el, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

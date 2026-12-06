@@ -15,34 +15,31 @@ import { cleanup, fixture, settle } from "./helpers";
 
 afterEach(cleanup);
 
-const looks = ["clean"] as const;
 const spend = (used: number, extra: Partial<BudgetLimit> = {}): BudgetLimit => ({ id: "spend", label: "Spend", kind: "currency", used, cap: 5, rate: 0.5, ...extra });
 const TOKENS: BudgetLimit = { id: "tokens", label: "Tokens", kind: "tokens", used: 182_400, cap: 250_000 };
 const CALLS: BudgetLimit = { id: "calls", label: "Tool calls", unit: "calls", used: 12, cap: 40 };
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const plain = (s: string | null | undefined) => (s ?? "").replace(/ /g, " ").replace(/\s+/g, " ").trim();
-const guard = (limits: BudgetLimit[], look = "clean", status = "running") =>
-  fixture<TcBudgetGuard>(html`<tc-budget-guard look=${look} task="Research agent" status=${status} .limits=${limits}></tc-budget-guard>`);
+const guard = (limits: BudgetLimit[], status = "running") =>
+  fixture<TcBudgetGuard>(html`<tc-budget-guard task="Research agent" status=${status} .limits=${limits}></tc-budget-guard>`);
 
 describe("tc-budget-guard", () => {
-  for (const look of looks) {
-    test(`${look}: the host is the root and a region named by its heading; the first limit is the big meter`, async () => {
-      const el = await guard([spend(2), TOKENS, CALLS], look);
-      expect(el.dataset.ui).toBe("bgd");
-      expect(el.dataset.look).toBe(look);
-      expect(el.dataset.state).toBe("ok");
-      expect(el.getAttribute("role")).toBe("region");
-      expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("Run budget");
-      expect(el.querySelector(".ui-bgd__big")!.textContent).toBe("$2.00");
-      expect(plain(el.querySelector(".ui-bgd__of")!.textContent)).toBe("of $5.00 spend cap");
-      expect(el.querySelector(".ui-bgd__pct")!.textContent).toBe("40%");
-      expect([...el.querySelectorAll(".ui-bgd__limit-value")].map((v) => plain(v.textContent))).toEqual(["182k of 250k tokens", "12 calls of 40 calls"]);
-      expect(el.querySelector(".ui-bgd__pill")!.textContent).toBe("Live");
-      expect(plain(el.querySelector(".ui-bgd__status")!.textContent)).toBe("$3.00 left");
-      // The note is folded away while there's room
-      expect(el.querySelector(".ui-bgd__fold")!.hasAttribute("data-open")).toBe(false);
-    });
-  }
+  test(`the host is the root and a region named by its heading; the first limit is the big meter`, async () => {
+    const el = await guard([spend(2), TOKENS, CALLS]);
+    expect(el.dataset.ui).toBe("bgd");
+    expect(el.dataset.tc).toBe("");
+    expect(el.dataset.state).toBe("ok");
+    expect(el.getAttribute("role")).toBe("region");
+    expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("Run budget");
+    expect(el.querySelector(".ui-bgd__big")!.textContent).toBe("$2.00");
+    expect(plain(el.querySelector(".ui-bgd__of")!.textContent)).toBe("of $5.00 spend cap");
+    expect(el.querySelector(".ui-bgd__pct")!.textContent).toBe("40%");
+    expect([...el.querySelectorAll(".ui-bgd__limit-value")].map((v) => plain(v.textContent))).toEqual(["182k of 250k tokens", "12 calls of 40 calls"]);
+    expect(el.querySelector(".ui-bgd__pill")!.textContent).toBe("Live");
+    expect(plain(el.querySelector(".ui-bgd__status")!.textContent)).toBe("$3.00 left");
+    // The note is folded away while there's room
+    expect(el.querySelector(".ui-bgd__fold")!.hasAttribute("data-open")).toBe(false);
+  });
 
   test("meters: role, values, the warning notch; the pace while running", async () => {
     const el = await guard([spend(2), TOKENS]);
@@ -237,12 +234,12 @@ describe("tc-budget-guard", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe: no violations in either look (${theme})`, async () => {
+    test(`axe: no violations (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style=${theme === "dark" ? "background: #0e0e10" : ""}>
         <tc-budget-guard task="Standard, ok" .limits=${[spend(2), TOKENS, CALLS]}></tc-budget-guard>
         <tc-budget-guard heading="Warn" .limits=${[spend(4.4), TOKENS]}></tc-budget-guard>
-        <tc-budget-guard look="clean" heading="Stop" status="paused" .limits=${[spend(5), TOKENS]}></tc-budget-guard>
-        <tc-budget-guard look="clean" heading="Clean warn" .limits=${[spend(4.4), CALLS]}></tc-budget-guard>
+        <tc-budget-guard heading="Stop" status="paused" .limits=${[spend(5), TOKENS]}></tc-budget-guard>
+        <tc-budget-guard heading="Clean warn" .limits=${[spend(4.4), CALLS]}></tc-budget-guard>
       </div>`);
       await wait(700);
       document.getAnimations().forEach((a) => a.effect?.getTiming().iterations !== Infinity && a.finish());

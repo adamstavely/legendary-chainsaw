@@ -31,9 +31,6 @@ export class IconSwap {
   @Input() set announce(v: TcIconSwap["announce"] | "" | "true" | "false") {
     this.#el.announce = typeof v === "string" ? v !== "false" : v;
   }
-  @Input() set look(v: TcIconSwap["look"]) {
-    this.#el.look = v;
-  }
   /**
    * Going back to the resting state after `revert-after` ({ state }: IconSwapStateChange); cancelable – prevented, the icon stays
    * Types $event; the element dispatches the event itself.

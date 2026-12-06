@@ -38,9 +38,9 @@ const react = async (node: React.ReactElement) => {
 
 describe("tc-citation-badge", () => {
   test(`four kinds with marks and counts, named as a summary, no brand line by default`, async () => {
-    const el = await fixture<TcCitationBadge>(html`<tc-citation-badge look=clean .counts=${COUNTS}></tc-citation-badge>`);
+    const el = await fixture<TcCitationBadge>(html`<tc-citation-badge .counts=${COUNTS}></tc-citation-badge>`);
     expect(el.dataset.ui).toBe("ctb");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect([...el.querySelectorAll(".ui-ctb__label")].map((l) => l.textContent)).toEqual(["Publications", "Supporting", "Mentioning", "Contrasting"]);
     expect([...el.querySelectorAll(".ui-ctb__count")].map((c) => c.textContent)).toEqual(["522", "29", "348", "7"]);
     expect(el.querySelector(".ui-ctb__source")).toBeNull();
@@ -153,10 +153,10 @@ describe("tc-citation-badge", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, tooltip open`, async () => {
+    test(`axe (${theme}): no violations, tooltip open`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px 16px 160px; background: var(--tc-surface-base); display: flex; gap: 24px">
         <tc-citation-badge source="Larkfield Index" href="#c" .counts=${COUNTS}></tc-citation-badge>
-        <tc-citation-badge look="clean" layout="compact" .counts=${COUNTS}></tc-citation-badge>
+        <tc-citation-badge layout="compact" .counts=${COUNTS}></tc-citation-badge>
       </div>`);
       wrap.querySelector("tc-citation-badge")!.dispatchEvent(new PointerEvent("pointerenter"));
       await settle();

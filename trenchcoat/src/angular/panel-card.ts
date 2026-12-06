@@ -35,9 +35,6 @@ export class PanelCard {
   @Input() set bare(v: TcPanelCard["bare"] | "" | "true" | "false") {
     this.#el.bare = typeof v === "string" ? v !== "false" : v;
   }
-  @Input() set look(v: TcPanelCard["look"]) {
-    this.#el.look = v;
-  }
   /**
    * The section was opened or shut ({ expanded }: PanelCardExpandedChange); cancelable – prevented, `expanded` stays as it was
    * Types $event; the element dispatches the event itself.

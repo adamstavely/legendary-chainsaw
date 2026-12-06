@@ -114,9 +114,6 @@ export class SankeyChart {
   @Input() set overallTotal(v: TcSankeyChart["overallTotal"]) {
     this.#el.overallTotal = v;
   }
-  @Input() set look(v: TcSankeyChart["look"]) {
-    this.#el.look = v;
-  }
   /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
   @Input() set hideIcon(v: TcSankeyChart["hideIcon"] | "" | "true" | "false") {
     this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;

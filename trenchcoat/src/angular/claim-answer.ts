@@ -94,9 +94,6 @@ export class ClaimAnswer {
   @Input() set queuedLabel(v: TcClaimAnswer["queuedLabel"]) {
     this.#el.queuedLabel = v;
   }
-  @Input() set look(v: TcClaimAnswer["look"]) {
-    this.#el.look = v;
-  }
   /**
    * The open claim changes; detail `{ open: string | null }` (ClaimOpenChange). Cancelable.
    * Types $event; the element dispatches the event itself.

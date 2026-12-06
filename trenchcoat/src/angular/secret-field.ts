@@ -43,9 +43,6 @@ export class SecretField {
   @Input() set nested(v: TcSecretField["nested"] | "" | "true" | "false") {
     this.#el.nested = typeof v === "string" ? v !== "false" : v;
   }
-  @Input() set look(v: TcSecretField["look"]) {
-    this.#el.look = v;
-  }
   /**
    * Proposed value (detail: { value }); cancelable to keep application control.
    * Types $event; the element dispatches the event itself.

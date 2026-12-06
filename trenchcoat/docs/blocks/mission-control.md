@@ -9,7 +9,7 @@
 The home of an agent product – what happened since you looked as a small chart and a line in words, who runs under whom as a tree, or every agent on its own lane of a live timeline (`view="lanes"`), and what needs you on the side, with one status filter (All, Running, Waiting, Failed) for all three; narrow, what needs you comes first (uses `agent-tree`, `agent-lanes`, `decision-inbox`, `segmented-control`)
 
 - **Element:** `<tc-mission-control>`
-- **Size:** 35.8 KB gzip · 129.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 35.7 KB gzip · 129.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -401,22 +401,21 @@ The tree and the inbox announce their own changes.
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This piece alone** | 5.4 KB | 2.4 KB |
-| Lit · the library every element is built on, the parts it uses | 21.7 KB | – |
-| `internal/mission` · Shared Trenchcoat code | 8.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| Lit · the library every element is built on, the parts it uses | 18.3 KB | – |
+| `internal/mission` · Shared Trenchcoat code | 8.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 2.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/format` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| [agent-tree](../components/agent-tree.md) · Element it renders | 47.0 KB | – |
-| [agent-lanes](../components/agent-lanes.md) · Element it renders | 35.6 KB | – |
-| [segmented-control](../components/segmented-control.md) · Element it renders | 32.3 KB | – |
-| [decision-inbox](../components/decision-inbox.md) · Element it renders | 16.2 KB | – |
-| **Added to a page that already has Lit** | **158.1 KB** | **39.5 KB** |
-| With Lit – the first component on a page | 179.8 KB | 46.8 KB |
+| [agent-tree](../components/agent-tree.md) · Element it renders | 37.1 KB | – |
+| [agent-lanes](../components/agent-lanes.md) · Element it renders | 32.0 KB | – |
+| [segmented-control](../components/segmented-control.md) · Element it renders | 21.7 KB | – |
+| [decision-inbox](../components/decision-inbox.md) · Element it renders | 13.3 KB | – |
+| **Added to a page that already has Lit** | **129.2 KB** | **35.7 KB** |
+| With Lit – the first component on a page | 147.4 KB | 42.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -424,9 +423,9 @@ The tree and the inbox announce their own changes.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.9 ms** | default properties, 83 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | re-render with the same data |
-| First on the page | 15 ms | default properties; includes adding its CSS to the document |
+| First render | **2.5 ms** | default properties, 83 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | re-render with the same data |
+| First on the page | 28 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

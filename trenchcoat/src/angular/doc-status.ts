@@ -27,7 +27,4 @@ export class DocStatus {
   @Input() set label(v: TcDocStatus["label"]) {
     this.#el.label = v;
   }
-  @Input() set look(v: TcDocStatus["look"]) {
-    this.#el.look = v;
-  }
 }

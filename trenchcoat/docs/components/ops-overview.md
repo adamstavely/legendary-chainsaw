@@ -9,7 +9,7 @@
 An operations overview in one dense strip – a status line, a health pill and count tiles, each with its change since the last period in words and green or red by which way is good, an optional sparkline and tone, optionally opening what it counts
 
 - **Element:** `<tc-ops-overview>`
-- **Size:** 11.0 KB gzip · 35.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.0 KB gzip · 34.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -333,19 +333,18 @@ degraded”. Actionable tiles are buttons with the same name.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 13.0 KB | 4.7 KB |
-| Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 12.2 KB | 4.6 KB |
+| Lit · the library every element is built on, the parts it uses | 17.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/icons` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
 | [sparkline](sparkline.md) · Element it renders | 14.3 KB | – |
-| **Added to a page that already has Lit** | **37.1 KB** | **11.6 KB** |
-| With Lit – the first component on a page | 58.7 KB | 18.7 KB |
+| **Added to a page that already has Lit** | **34.8 KB** | **11.0 KB** |
+| With Lit – the first component on a page | 52.9 KB | 17.3 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -353,13 +352,13 @@ degraded”. Actionable tiles are buttons with the same name.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.3 ms** | the gallery demo's data, 80 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of tiles replaced |
-| First on the page | 8.3 ms | default properties; includes adding its CSS to the document |
-| 100 items | 12 ms | tiles: first render, 1,315 nodes; update 2.2 ms |
-| 1,000 items | 237 ms | tiles: first render, 13,015 nodes; update 19 ms |
+| First render | **2.4 ms** | the gallery demo's data, 80 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of tiles replaced |
+| First on the page | 17 ms | default properties; includes adding its CSS to the document |
+| 100 items | 11 ms | tiles: first render, 1,315 nodes; update 2.1 ms |
+| 1,000 items | 104 ms | tiles: first render, 13,015 nodes; update 18 ms |
 
-1,000 items of tiles: 237 ms. It renders every item, so a first render passes 50 ms (a long task) at about 210 items – page or filter longer lists.
+1,000 items of tiles: 104 ms. It renders every item, so a first render passes 50 ms (a long task) at about 480 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

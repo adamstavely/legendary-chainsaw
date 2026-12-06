@@ -21,7 +21,7 @@ describe("tc-reaction-bar", () => {
   test("the host is the root and the group, named Reactions", async () => {
     const el = await fixture<TcReactionBar>(html`<tc-reaction-bar></tc-reaction-bar>`);
     expect(el.dataset.ui).toBe("rb");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.getAttribute("role")).toBe("group");
     expect(el.getAttribute("aria-label")).toBe("Reactions");
     expect([...el.querySelectorAll("button")].map((b) => b.dataset.kind)).toEqual(["like", "comment", "repost", "share"]);
@@ -34,7 +34,7 @@ describe("tc-reaction-bar", () => {
   });
 
   test(`an action added after mount renders and toggles`, async () => {
-    const el = await fixture<TcReactionBar>(html`<tc-reaction-bar look=clean .actions=${["like"]} .reactions=${{ like: { count: 1 }, share: { count: 5 } }}></tc-reaction-bar>`);
+    const el = await fixture<TcReactionBar>(html`<tc-reaction-bar .actions=${["like"]} .reactions=${{ like: { count: 1 }, share: { count: 5 } }}></tc-reaction-bar>`);
     el.actions = ["like", "share"];
     await settle();
     const share = btn(el, "share");
@@ -47,7 +47,7 @@ describe("tc-reaction-bar", () => {
 
   test(`taps apply locally while the property stays the same, and a new value wins`, async () => {
     const onReact = vi.fn();
-    const el = await fixture<TcReactionBar>(html`<tc-reaction-bar look=clean .actions=${["like"]} .reactions=${{ like: { count: 1 } }} @tc-reaction-change=${(e: CustomEvent<ReactionChange>) => onReact(e.detail)}></tc-reaction-bar>`);
+    const el = await fixture<TcReactionBar>(html`<tc-reaction-bar .actions=${["like"]} .reactions=${{ like: { count: 1 } }} @tc-reaction-change=${(e: CustomEvent<ReactionChange>) => onReact(e.detail)}></tc-reaction-bar>`);
     expect(btn(el, "like").getAttribute("aria-label")).toBe("Like, 1 like");
     btn(el, "like").click();
     await settle();
@@ -62,7 +62,7 @@ describe("tc-reaction-bar", () => {
   });
 
   test(`the name contains the count as shown (2.5.3); the exact count is in the title`, async () => {
-    const el = await fixture<TcReactionBar>(html`<tc-reaction-bar look=clean .actions=${["like"]} .reactions=${{ like: { count: 1299 } }}></tc-reaction-bar>`);
+    const el = await fixture<TcReactionBar>(html`<tc-reaction-bar .actions=${["like"]} .reactions=${{ like: { count: 1299 } }}></tc-reaction-bar>`);
     const like = btn(el, "like");
     expect(like.getAttribute("aria-label")).toBe("Like, 1.3K likes");
     expect(like.getAttribute("title")).toBe("1,299 likes");
@@ -70,7 +70,7 @@ describe("tc-reaction-bar", () => {
   });
 
   test(`pressed has a non-colour cue`, async () => {
-    const el = await fixture<TcReactionBar>(html`<tc-reaction-bar look=clean .reactions=${{ like: { count: 2, active: true } }}></tc-reaction-bar>`);
+    const el = await fixture<TcReactionBar>(html`<tc-reaction-bar .reactions=${{ like: { count: 2, active: true } }}></tc-reaction-bar>`);
     const fill = btn(el, "like").querySelector<SVGPathElement>(".ui-rb__fill")!;
     expect(getComputedStyle(fill).fill).not.toMatch(/transparent|rgba\(0, 0, 0, 0\)|none/);
   });
@@ -129,7 +129,7 @@ describe("tc-reaction-bar", () => {
   test("axe: no violations", async () => {
     const wrap = await fixture(html`<div>
       <tc-reaction-bar .reactions=${{ like: { count: 1299 }, share: { count: 4, active: true } }}></tc-reaction-bar>
-      <tc-reaction-bar look="clean" aria-label="Clean reactions" .reactions=${{ like: { count: 1299 }, share: { count: 4, active: true } }}></tc-reaction-bar>
+      <tc-reaction-bar aria-label="Clean reactions" .reactions=${{ like: { count: 1299 }, share: { count: 4, active: true } }}></tc-reaction-bar>
     </div>`);
     const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
     expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);

@@ -22,8 +22,8 @@ const running: KillRunning[] = [
 ];
 const BILLING: KillStop = { id: "s-1", target: "billing", label: "Billing agent", by: "Priya", at: "09:42", reason: "Refund policy" };
 
-const make = (look: "clean" = "clean", stops: KillStop[] = []) =>
-  fixture<TcKillSwitch>(html`<tc-kill-switch look=${look} .running=${running} .stops=${stops}></tc-kill-switch>`);
+const make = (stops: KillStop[] = []) =>
+  fixture<TcKillSwitch>(html`<tc-kill-switch .running=${running} .stops=${stops}></tc-kill-switch>`);
 const stopAll = (el: Element) => el.querySelector<HTMLButtonElement>(".ui-ks__stop-all")!;
 const stopBtn = (el: Element, id: string) => el.querySelector<HTMLButtonElement>(`[data-focus-key="stop:${id}"]`);
 const dialog = (el: Element) => el.querySelector<HTMLDialogElement>(".ui-ks__dialog")!;
@@ -35,9 +35,9 @@ const finish = async (root: Element) => {
 
 describe("tc-kill-switch", () => {
   test(`the host, the posture and what's running`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("ks");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.dataset.posture).toBe("normal");
     // The header first (the card's first row), the posture pill at its right
     expect(el.querySelector(":scope > .ui-ks__sr + .tc-head + .ui-ks__card")).toBeTruthy();
@@ -52,7 +52,7 @@ describe("tc-kill-switch", () => {
   });
 
   test("posture follows the stops unless set; a stopped item says so", async () => {
-    const el = await make("clean", [BILLING]);
+    const el = await make([BILLING]);
     expect(el.dataset.posture).toBe("elevated");
     expect(el.querySelector(".ui-ks__item[data-stopped] .ui-ks__stopped")!.textContent).toBe("Stopped");
     expect(stopBtn(el, "billing")).toBeNull();
@@ -79,7 +79,7 @@ describe("tc-kill-switch", () => {
   });
 
   test("Stop everything: a modal names what it halts, focus starts on Cancel and is trapped; Escape cancels and restores focus", async () => {
-    const el = await make("clean", [BILLING]);
+    const el = await make([BILLING]);
     stopAll(el).focus();
     stopAll(el).click();
     await settle();
@@ -169,7 +169,7 @@ describe("tc-kill-switch", () => {
   });
 
   test("controlled: preventDefault() keeps the stops; Cancel closes without a stop", async () => {
-    const el = await make("clean", [BILLING]);
+    const el = await make([BILLING]);
     el.addEventListener("tc-stop", (e) => e.preventDefault());
     el.addEventListener("tc-resume", (e) => e.preventDefault());
     stopBtn(el, "sync")!.click();
@@ -262,10 +262,10 @@ describe("tc-kill-switch", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, with the dialog open`, async () => {
+    test(`axe (${theme}): no violations, with the dialog open`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-kill-switch .running=${running} .stops=${[BILLING]}></tc-kill-switch>
-        <tc-kill-switch look="clean" .running=${running} .stops=${[{ ...BILLING, id: "s-9", target: "all", label: "Everything" }]}></tc-kill-switch>
+        <tc-kill-switch .running=${running} .stops=${[{ ...BILLING, id: "s-9", target: "all", label: "Everything" }]}></tc-kill-switch>
       </div>`);
       const [a] = wrap.querySelectorAll<TcKillSwitch>("tc-kill-switch");
       stopAll(a).click();

@@ -29,8 +29,8 @@ const FIELDS: OutputSchemaField[] = [
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const on = (el: Element, name: string, fn: (e: CustomEvent<Record<string, any>>) => void) => el.addEventListener(name, fn as EventListener);
-const mount = (value: OutputSchemaField[] = FIELDS, look: "clean" = "clean") =>
-  fixture<TcOutputSchemaBuilder>(html`<tc-output-schema-builder look=${look} heading="Triage" .value=${value}></tc-output-schema-builder>`);
+const mount = (value: OutputSchemaField[] = FIELDS) =>
+  fixture<TcOutputSchemaBuilder>(html`<tc-output-schema-builder heading="Triage" .value=${value}></tc-output-schema-builder>`);
 const rows = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-osb__row")];
 const keys = (el: Element) => rows(el).map((r) => r.querySelector(".ui-osb__key")!.textContent);
 const active = (el: Element) => el.querySelector<HTMLElement>('.ui-osb__row[tabindex="0"]')!;
@@ -91,7 +91,7 @@ describe("tc-output-schema-builder", () => {
   test("host, the head, the tree's rows with glyphs, types and marks; the preview", async () => {
     const el = await mount();
     expect(el.dataset.ui).toBe("osb");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.getAttribute("role")).toBe("group");
     expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("Triage");
     // The host is the card; the header sits straight inside it
@@ -138,7 +138,7 @@ describe("tc-output-schema-builder", () => {
     el.flat = true;
     await settle();
     expect(el.hasAttribute("flat")).toBe(true);
-    expect(el.querySelector<HTMLElement>("tc-code-block")!.dataset.look).toBe("clean");
+    expect(el.querySelector<HTMLElement>("tc-code-block")!.dataset.tc).toBe("");
   });
 
   test("Output / JSON / Schema: the segmented control's own event stops here; tc-preview-change is cancelable", async () => {
@@ -419,8 +419,8 @@ describe("tc-output-schema-builder", () => {
     test(`axe: no violations (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme}>
         <tc-output-schema-builder .value=${FIELDS} description="What the model returns"></tc-output-schema-builder>
-        <tc-output-schema-builder look="clean" heading="Clean" preview="schema" .value=${[...FIELDS, { name: "", type: "object", required: true, fields: [] }]}></tc-output-schema-builder>
-        <tc-output-schema-builder look="clean" heading="Empty"></tc-output-schema-builder>
+        <tc-output-schema-builder heading="Clean" preview="schema" .value=${[...FIELDS, { name: "", type: "object", required: true, fields: [] }]}></tc-output-schema-builder>
+        <tc-output-schema-builder heading="Empty"></tc-output-schema-builder>
       </div>`);
       const first = wrap.querySelector<TcOutputSchemaBuilder>("tc-output-schema-builder")!;
       first.querySelector<HTMLElement>('.ui-osb__row[tabindex="0"]')!.focus();

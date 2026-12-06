@@ -36,8 +36,8 @@ const row = (el: Element, id: string) => el.querySelector<HTMLButtonElement>(`.u
 const names = (el: Element) => [...el.querySelectorAll(".ui-fcl__row .ui-fcl__name")].map((n) => n.textContent);
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
 const status = (el: Element) => el.querySelector('[role="status"]')!.textContent;
-const make = (look: "clean" = "clean") =>
-  fixture<TcFailureClusters>(html`<tc-failure-clusters look=${look} description="Policy desk · last 7 days" locale="en-US" .clusters=${CLUSTERS} .known=${["data"]}></tc-failure-clusters>`);
+const make = () =>
+  fixture<TcFailureClusters>(html`<tc-failure-clusters description="Policy desk · last 7 days" locale="en-US" .clusters=${CLUSTERS} .known=${["data"]}></tc-failure-clusters>`);
 
 describe("tc-failure-clusters", () => {
   test("clusterTrendWords: up and down with the change, flat, none", () => {
@@ -49,9 +49,9 @@ describe("tc-failure-clusters", () => {
   });
 
   test(`biggest first, known last, facts in words, one tab stop`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("fcl");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(names(el)).toEqual(["Expense limits abroad", "Carrying over leave", "Short replies", "Data retention"]);
     expect(el.querySelector(".ui-fcl__total")!.textContent).toBe("300 failing chats in 4 topics");
     const r = row(el, "abroad");
@@ -213,11 +213,11 @@ describe("tc-failure-clusters", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, list and bubbles`, async () => {
+    test(`axe (${theme}): no violations, list and bubbles`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-failure-clusters description="Policy desk" .clusters=${CLUSTERS} .known=${["data"]} open="abroad"></tc-failure-clusters>
-        <tc-failure-clusters look="clean" .clusters=${CLUSTERS} criterion="Correctness" open="leave"></tc-failure-clusters>
-        <tc-failure-clusters look="clean" .clusters=${CLUSTERS} view="bubbles" open="tone"></tc-failure-clusters>
+        <tc-failure-clusters .clusters=${CLUSTERS} criterion="Correctness" open="leave"></tc-failure-clusters>
+        <tc-failure-clusters .clusters=${CLUSTERS} view="bubbles" open="tone"></tc-failure-clusters>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

@@ -27,7 +27,4 @@ export class StackSpread {
   @Input() set spread(v: TcStackSpread["spread"] | "" | "true" | "false") {
     this.#el.spread = typeof v === "string" ? v !== "false" : v;
   }
-  @Input() set look(v: TcStackSpread["look"]) {
-    this.#el.look = v;
-  }
 }

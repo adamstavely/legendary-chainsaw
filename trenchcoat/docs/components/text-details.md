@@ -9,7 +9,7 @@
 Contact details, identifiers, coordinates, ISBNs and times in a passage, found, checked and marked: hover, focus or right-click one for its card – what it is, Copy, links, a map, the time in your zone, and what the app knows
 
 - **Element:** `<tc-text-details>`
-- **Size:** 33.3 KB gzip · 101.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 33.2 KB gzip · 101.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -394,30 +394,29 @@ announces what the app returned, "Nothing more known.", "Couldn't load the detai
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 16.9 KB | 6.4 KB |
-| Lit · the library every element is built on, the parts it uses | 20.7 KB | – |
+| **This component alone** | 16.5 KB | 6.3 KB |
+| Lit · the library every element is built on, the parts it uses | 17.3 KB | – |
 | `internal/text-details/identifier` · Shared Trenchcoat code | 11.0 KB | – |
-| `internal/text-details/coordinate` · Shared Trenchcoat code | 9.4 KB | – |
-| `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
+| `internal/text-details/coordinate` · Shared Trenchcoat code | 9.3 KB | – |
+| `internal/popover` · Shared Trenchcoat code | 9.2 KB | – |
 | `internal/text-details/entity` · Shared Trenchcoat code | 8.4 KB | – |
-| `internal/text-details/shared` · Shared Trenchcoat code | 6.6 KB | – |
-| `internal/text-details/time` · Shared Trenchcoat code | 6.3 KB | – |
-| `internal/text-details/isbn` · Shared Trenchcoat code | 5.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/text-details/shared` · Shared Trenchcoat code | 6.5 KB | – |
+| `internal/text-details/time` · Shared Trenchcoat code | 5.9 KB | – |
+| `internal/text-details/isbn` · Shared Trenchcoat code | 5.3 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
 | `internal/inline-details` · Shared Trenchcoat code | 2.7 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/selection` · Shared Trenchcoat code | 0.9 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/icons` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| [geo-location](geo-location.md) · Element it renders | 18.7 KB | – |
-| **Added to a page that already has Lit** | **105.0 KB** | **33.9 KB** |
-| With Lit – the first component on a page | 125.9 KB | 40.8 KB |
+| [geo-location](geo-location.md) · Element it renders | 17.7 KB | – |
+| **Added to a page that already has Lit** | **101.4 KB** | **33.2 KB** |
+| With Lit – the first component on a page | 118.9 KB | 39.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -425,10 +424,10 @@ announces what the app returned, "Nothing more known.", "Couldn't load the detai
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.0 ms** | the gallery demo's data, 27 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of kinds replaced |
-| First on the page | 3.1 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.0 ms | kinds: first render, 27 nodes; update 0.2 ms |
+| First render | **1.3 ms** | the gallery demo's data, 27 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of kinds replaced |
+| First on the page | 2.9 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.2 ms | kinds: first render, 27 nodes; update 0.3 ms |
 | 1,000 items | 0.9 ms | kinds: first render, 27 nodes; update 0.3 ms |
 
 What it renders doesn't grow with kinds (tested to 1,000 items).

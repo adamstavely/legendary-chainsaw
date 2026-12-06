@@ -50,7 +50,7 @@ describe("tc-conversation-branches", () => {
   test("the host is the root: a named region", async () => {
     const el = await fixture<TcConversationBranches>(html`<tc-conversation-branches label="Release note chat" .messages=${MESSAGES}></tc-conversation-branches>`);
     expect(el.dataset.ui).toBe("cvb");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.getAttribute("role")).toBe("region");
     expect(el.getAttribute("aria-label")).toBe("Release note chat");
     // One card: the thread, then the caption under a hairline
@@ -58,7 +58,7 @@ describe("tc-conversation-branches", () => {
     expect(el.querySelector(".ui-cvb__thread")).toBeTruthy();
     expect(el.querySelector(":scope > .ui-cvb__caption")).toBeTruthy();
     expect(el.querySelector('.ui-cvb__glyph[viewBox="0 0 16 16"]')).toBeTruthy();
-    expect(el.querySelector<HTMLElement>("tc-message-actions")!.dataset.look).toBe("clean");
+    expect(el.querySelector<HTMLElement>("tc-message-actions")!.dataset.tc).toBe("");
   });
 
   test("shows the newest branch at each fork, with a 2 / 2 switcher on the edited message", async () => {
@@ -305,10 +305,10 @@ describe("tc-conversation-branches", () => {
   });
 
   for (const theme of ["light", "dark"])
-    test(`axe: no violations in either look (${theme})`, async () => {
+    test(`axe: no violations (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="background: ${theme === "dark" ? "#0e0e10" : "#fff"}; padding: 8px">
         <tc-conversation-branches .messages=${MESSAGES}></tc-conversation-branches>
-        <tc-conversation-branches look="clean" label="Clean conversation" .messages=${MESSAGES}></tc-conversation-branches>
+        <tc-conversation-branches label="Clean conversation" .messages=${MESSAGES}></tc-conversation-branches>
       </div>`);
       const first = wrap.querySelector<TcConversationBranches>("tc-conversation-branches")!;
       btn(row(first, 2), "Edit message").click();

@@ -39,9 +39,6 @@ export class SavedViews {
   @Input() set labels(v: TcSavedViews["labels"]) {
     this.#el.labels = v;
   }
-  @Input() set look(v: TcSavedViews["look"]) {
-    this.#el.look = v;
-  }
   /**
    * A view was opened ({ active, view }: SavedViewsActiveChange); cancelable – prevented, `active` stays as it was
    * Types $event; the element dispatches the event itself.

@@ -55,9 +55,6 @@ export class ThreadHeader {
   @Input() set labels(v: TcThreadHeader["labels"]) {
     this.#el.labels = v;
   }
-  @Input() set look(v: TcThreadHeader["look"]) {
-    this.#el.look = v;
-  }
   /**
    * The title was renamed ({ title, heading, previous }: ThreadHeaderTitleChange); cancelable – prevented, `heading` stays as it was
    * Types $event; the element dispatches the event itself.

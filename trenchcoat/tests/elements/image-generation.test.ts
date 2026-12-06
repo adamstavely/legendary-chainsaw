@@ -53,9 +53,9 @@ describe("tc-image-generation", () => {
 
   test(`a group named by the heading; the header and actions sit in the card`, async () => {
     const el = await card(html``);
-    await set(el, { look: "clean" });
+    await set(el, {});
     expect(el.dataset.ui).toBe("igen");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     const group = el.querySelector('[role="group"]')!;
     expect(document.getElementById(group.getAttribute("aria-labelledby")!)!.textContent).toBe("Report cover");
     expect(el.querySelector(".ui-igen__card > .tc-head:first-child")).not.toBeNull();
@@ -296,14 +296,14 @@ describe("tc-image-generation", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, in every state`, async () => {
+    test(`axe (${theme}): no violations, in every state`, async () => {
       const wrap = await fixture<HTMLElement>(html`<div data-tc-page data-tc-theme=${theme} style="padding: 16px; display: grid; gap: 16px">${pageStyles}
-        <tc-image-generation look="clean" heading="Queued" status="queued" position="2" prompt="A cover"></tc-image-generation>
-        <tc-image-generation look="clean" heading="Working" status="generating" step="12" steps="30" eta="8" model="Studio model" size="1024 × 1536" .prompt=${LONG}></tc-image-generation>
-        <tc-image-generation look="clean" heading="Indeterminate" status="generating" .preview=${pic("#7fc8b8")} prompt="A cover"></tc-image-generation>
-        <tc-image-generation look="clean" heading="Done" status="done" .src=${pic("#0f3b44")} alt="A teal cover" prompt="A cover"></tc-image-generation>
-        <tc-image-generation look="clean" heading="Failed" status="failed" error="The model timed out" prompt="A cover"></tc-image-generation>
-        <tc-image-generation look="clean" heading="Cancelled" status="cancelled" prompt="A cover"></tc-image-generation>
+        <tc-image-generation heading="Queued" status="queued" position="2" prompt="A cover"></tc-image-generation>
+        <tc-image-generation heading="Working" status="generating" step="12" steps="30" eta="8" model="Studio model" size="1024 × 1536" .prompt=${LONG}></tc-image-generation>
+        <tc-image-generation heading="Indeterminate" status="generating" .preview=${pic("#7fc8b8")} prompt="A cover"></tc-image-generation>
+        <tc-image-generation heading="Done" status="done" .src=${pic("#0f3b44")} alt="A teal cover" prompt="A cover"></tc-image-generation>
+        <tc-image-generation heading="Failed" status="failed" error="The model timed out" prompt="A cover"></tc-image-generation>
+        <tc-image-generation heading="Cancelled" status="cancelled" prompt="A cover"></tc-image-generation>
       </div>`);
       await settle(wrap);
       await finish(wrap);

@@ -62,7 +62,7 @@ const shadowFilter = (id: string, blur: number, dy: number, up: number, extra: s
  */
 export class TcEnrichmentOrbit extends TcElement {
   static override ui = "eo";
-  static override looks = false;
+  static override scoped = false;
 
   /** Accessible description – when set, the scene is announced as an image; otherwise it is decorative */
   @property() accessor label = "";

@@ -9,7 +9,7 @@
 Streamed answer with source cards, citation chips that preview their source, copy, regenerate, feedback and follow-ups
 
 - **Element:** `<tc-ai-answer>`
-- **Size:** 34.6 KB gzip · 125.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 34.5 KB gzip · 125.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -611,30 +611,29 @@ people move to it.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 60.6 KB | 14.7 KB |
-| Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
-| `internal/answer-passage` · Shared Trenchcoat code | 27.8 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/answer-mark` · Shared Trenchcoat code | 3.8 KB | – |
+| **This component alone** | 44.1 KB | 13.1 KB |
+| Lit · the library every element is built on, the parts it uses | 18.2 KB | – |
+| `internal/answer-passage` · Shared Trenchcoat code | 22.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
 | `internal/answer-text` · Shared Trenchcoat code | 2.3 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/modal` · Shared Trenchcoat code | 1.5 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
+| `internal/answer-mark` · Shared Trenchcoat code | 0.6 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| [message-actions](message-actions.md) · Element it renders | 56.5 KB | – |
+| [message-actions](message-actions.md) · Element it renders | 45.1 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **163.8 KB** | **39.7 KB** |
-| With Lit – the first component on a page | 186.1 KB | 47.3 KB |
+| **Added to a page that already has Lit** | **125.5 KB** | **34.5 KB** |
+| With Lit – the first component on a page | 144.3 KB | 41.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -642,11 +641,11 @@ people move to it.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.1 ms** | the gallery demo's data, 55 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of feedbackReasons replaced |
-| First on the page | 9.4 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.7 ms | feedbackReasons: first render, 55 nodes; update 0.2 ms |
-| 1,000 items | 0.7 ms | feedbackReasons: first render, 55 nodes; update 0.1 ms |
+| First render | **1.2 ms** | the gallery demo's data, 55 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of feedbackReasons replaced |
+| First on the page | 9.0 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.2 ms | feedbackReasons: first render, 55 nodes; update 0.1 ms |
+| 1,000 items | 1.1 ms | feedbackReasons: first render, 55 nodes; update 0.2 ms |
 
 What it renders doesn't grow with feedbackReasons (tested to 1,000 items).
 

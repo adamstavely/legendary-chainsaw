@@ -1,6 +1,5 @@
 import { LitElement, type PropertyValues } from "lit";
 import { property } from "lit/decorators.js";
-import type { Look } from "./look";
 import { cardHeadCss } from "./card-head";
 import { kitCss } from "./kit";
 import { adoptStyles } from "./styles";
@@ -10,7 +9,7 @@ import { clearForwardedAria } from "./controllers";
  * The base of every Trenchcoat element (audit/lit-port-plan.md, decisions L4 and L6):
  *   · light DOM – the element renders into itself, so ARIA id links reach the page and the existing ui-* CSS applies;
  *   · the host is the component's root: it carries data-ui="<name>" (what its CSS is keyed on – a framework rewriting
- *     `class` can't remove it) and data-look="clean", the marker the design tokens are declared on;
+ *     `class` can't remove it) and data-tc, the marker the design tokens are declared on;
  *   · the element type's CSS is adopted into the document once.
  * Children a framework renders into the element stay where the framework put them – an element never moves them
  * (React and Vue remove children from the parent they inserted them into). It renders its own parts alongside them
@@ -21,13 +20,9 @@ export abstract class TcElement extends LitElement {
   static ui = "";
   /** The element type's CSS, keyed on [data-ui="<name>"] */
   static css = "";
-  /** Single-look pieces (illustrations, motion) set this false: no data-look on the host, so the page's tokens reach
-   *  the caller's content as they did around the React versions */
-  static looks = true;
-
-  /** @deprecated Trenchcoat has one design: the look is ignored and will be removed in the next major release */
-  @property({ attribute: "look" })
-  accessor look: Look | undefined = undefined;
+  /** Illustrations and motion set this false: no data-tc on the host, so the page's tokens reach the caller's content
+   *  as they did around the React versions */
+  static scoped = true;
 
   /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
   @property({ type: Boolean, attribute: "hide-icon", reflect: true })
@@ -84,8 +79,8 @@ export abstract class TcElement extends LitElement {
 
   protected override willUpdate(changed: PropertyValues) {
     super.willUpdate(changed);
-    if (!(this.constructor as typeof TcElement).looks) delete this.dataset.look;
-    else if (this.dataset.look !== "clean") this.dataset.look = "clean";
+    if (!(this.constructor as typeof TcElement).scoped) delete this.dataset.tc;
+    else if (this.dataset.tc !== "") this.dataset.tc = "";
   }
 
   override removeAttribute(name: string) {

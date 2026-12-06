@@ -33,8 +33,8 @@ const input = (el: Element) => el.querySelector<HTMLInputElement>(".ui-asg__sear
 const options = (el: Element) => [...el.querySelectorAll<HTMLElement>('[role="option"]')];
 const names = (el: Element) => options(el).map((o) => text(o.querySelector(".ui-asg__name")));
 const key = (el: Element, k: string) => el.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
-const make = (value: AssigneeValue | null = { type: "person", id: "tomas" }, look = "clean") =>
-  fixture<TcAssigneePicker>(html`<tc-assignee-picker look=${look} me="noor" .people=${PEOPLE} .teams=${TEAMS} .value=${value}></tc-assignee-picker>`);
+const make = (value: AssigneeValue | null = { type: "person", id: "tomas" }) =>
+  fixture<TcAssigneePicker>(html`<tc-assignee-picker me="noor" .people=${PEOPLE} .teams=${TEAMS} .value=${value}></tc-assignee-picker>`);
 const open = async (el: TcAssigneePicker) => {
   chip(el).click();
   await settle();
@@ -47,9 +47,9 @@ const active = (el: Element) => {
 
 describe("tc-assignee-picker", () => {
   test(`renders in: a chip named by the label and the assignee`, async () => {
-    const el = await make(undefined, "clean");
+    const el = await make(undefined);
     expect(el.dataset.ui).toBe("asg");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(text(chip(el))).toBe("TL Assignee: Tomas Lind");
     expect(chip(el).getAttribute("aria-haspopup")).toBe("dialog");
     expect(chip(el).getAttribute("aria-expanded")).toBe("false");
@@ -248,9 +248,9 @@ describe("accessibility", () => {
   for (const scheme of ["light", "dark"]) {
     test(`no axe violations, ${scheme}, closed and open`, async () => {
       const wrap = await fixture<HTMLElement>(
-        html`<div data-look=clean style=${`height: 520px; color-scheme: ${scheme}; background: Canvas; color: CanvasText`}>
-          <tc-assignee-picker look=clean me="noor" .people=${PEOPLE} .teams=${TEAMS} .value=${{ type: "person", id: "tomas" }}></tc-assignee-picker>
-          <tc-assignee-picker look=clean .people=${PEOPLE} .teams=${TEAMS}></tc-assignee-picker>
+        html`<div data-tc style=${`height: 520px; color-scheme: ${scheme}; background: Canvas; color: CanvasText`}>
+          <tc-assignee-picker me="noor" .people=${PEOPLE} .teams=${TEAMS} .value=${{ type: "person", id: "tomas" }}></tc-assignee-picker>
+          <tc-assignee-picker .people=${PEOPLE} .teams=${TEAMS}></tc-assignee-picker>
         </div>`,
       );
       const el = wrap.querySelector<TcAssigneePicker>("tc-assignee-picker")!;

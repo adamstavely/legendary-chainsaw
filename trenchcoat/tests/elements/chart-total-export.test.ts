@@ -39,7 +39,6 @@ const showTable = async (el: HTMLElement) => {
 describe("chart totals", () => {
   test(`a bar chart shows its total above the plot and as a bold Total row under thicker rules`, async () => {
     const el = await bar();
-    el.look = "clean";
     await settle();
     expect(totalAbove(el)).toBe("Total 302");
     const label = el.querySelector(".tc-chart__total-label")!;
@@ -128,7 +127,6 @@ describe("chart downloads", () => {
 
   test(`Download as SVG – the file stands alone: heading, total, marks, styles inlined, no hit areas`, async () => {
     const el = await bar();
-    el.look = "clean";
     el.altText = "Genomics processed the most samples.";
     await settle();
     const got: ChartExport[] = [];
@@ -165,7 +163,7 @@ describe("chart downloads", () => {
   test(`⋮ stays in the header's top-right corner, level with the title, when the legend wraps under it`, async () => {
     const rows = ["NovaSeq", "MiSeq", "PacBio"].flatMap((series, k) => ["Mon", "Tue"].map((x, i) => ({ x, series, y: 3 + k + i })));
     for (const width of [720, 340]) {
-      const el = await fixture<HTMLElement>(html`<div style=${`width: ${width}px`}><tc-bar-chart look=clean heading="Sequencing runs" description="By day and instrument" .data=${rows} .series=${"series"} still></tc-bar-chart></div>`)
+      const el = await fixture<HTMLElement>(html`<div style=${`width: ${width}px`}><tc-bar-chart heading="Sequencing runs" description="By day and instrument" .data=${rows} .series=${"series"} still></tc-bar-chart></div>`)
         .then((w) => w.querySelector<TcBarChart>("tc-bar-chart")!)
         .then(drawn);
       const r = (q: string) => el.querySelector(q)!.getBoundingClientRect();

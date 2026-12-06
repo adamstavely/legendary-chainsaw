@@ -206,7 +206,7 @@ let clips = 0;
  */
 export class TcAtomicDesign extends TcElement {
   static override ui = "atd";
-  static override looks = false;
+  static override scoped = false;
   static override css = css;
 
   /** Which stage to draw: "overview" (the five stages in a row), "atoms", "molecule", "organism", "template" or "page" */

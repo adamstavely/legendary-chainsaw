@@ -57,8 +57,8 @@ const key = (target: Element, k: string, init: KeyboardEventInit = {}) =>
   target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true, ...init }));
 const item = (el: Element, k: string) => el.querySelector<HTMLElement>(`[data-key="${k}"]`)!;
 const focused = () => (document.activeElement as HTMLElement | null)?.dataset.key;
-const make = (look = "clean", attrs = html``) =>
-  fixture<TcApiReferenceNav>(html`<tc-api-reference-nav look=${look} heading="Records API" current="records-update" .groups=${GROUPS}>${attrs}</tc-api-reference-nav>`);
+const make = (attrs = html``) =>
+  fixture<TcApiReferenceNav>(html`<tc-api-reference-nav heading="Records API" current="records-update" .groups=${GROUPS}>${attrs}</tc-api-reference-nav>`);
 
 describe("tc-api-reference-nav", () => {
   test("apiMethodTone and apiEndpointMatches", () => {
@@ -71,9 +71,9 @@ describe("tc-api-reference-nav", () => {
   });
 
   test(`a named nav holding a tree with one tab stop; method badges in words; the current endpoint`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("arn");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     const nav = el.querySelector("nav")!;
     expect(document.getElementById(nav.getAttribute("aria-labelledby")!)?.textContent).toBe("Records API");
     const tree = el.querySelector("[role=tree]")!;
@@ -297,11 +297,11 @@ describe("tc-api-reference-nav", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, with paths and a filter`, async () => {
+    test(`axe (${theme}): no violations, with paths and a filter`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="display: grid; gap: 16px; padding: 16px; background: var(--tc-surface-base)">
         <tc-api-reference-nav heading="Records API" description="v1" current="records-update" .groups=${GROUPS}></tc-api-reference-nav>
-        <tc-api-reference-nav look="clean" heading="Clean API" current="exports-csv" show-paths .groups=${GROUPS}></tc-api-reference-nav>
-        <tc-api-reference-nav look="clean" heading="Filtered API" query="post" .groups=${GROUPS}></tc-api-reference-nav>
+        <tc-api-reference-nav heading="Clean API" current="exports-csv" show-paths .groups=${GROUPS}></tc-api-reference-nav>
+        <tc-api-reference-nav heading="Filtered API" query="post" .groups=${GROUPS}></tc-api-reference-nav>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

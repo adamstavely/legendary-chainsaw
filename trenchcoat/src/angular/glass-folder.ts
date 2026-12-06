@@ -23,7 +23,4 @@ export class GlassFolder {
   @Input() set open(v: TcGlassFolder["open"] | "" | "true" | "false") {
     this.#el.open = typeof v === "string" ? v !== "false" : v;
   }
-  @Input() set look(v: TcGlassFolder["look"]) {
-    this.#el.look = v;
-  }
 }

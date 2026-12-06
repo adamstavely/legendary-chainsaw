@@ -21,9 +21,9 @@ const byId = (id: string | null) => (id ? id.split(" ").map((i) => document.getE
 
 describe("tc-checkbox", () => {
   test(`named by its label, described by its second line`, async () => {
-      const el = await fixture<TcCheckbox>(html`<tc-checkbox look=clean label="Include citations" description="Sources go under each answer"></tc-checkbox>`);
+      const el = await fixture<TcCheckbox>(html`<tc-checkbox label="Include citations" description="Sources go under each answer"></tc-checkbox>`);
       expect(el.dataset.ui).toBe("checkbox");
-      expect(el.dataset.look).toBe("clean");
+      expect(el.dataset.tc).toBe("");
       expect(byId(input(el).getAttribute("aria-labelledby"))).toEqual(["Include citations"]);
       expect(byId(input(el).getAttribute("aria-describedby"))).toEqual(["Sources go under each answer"]);
       expect(el.querySelector(".ui-checkbox__tick")!.getAttribute("aria-hidden")).toBe("true");
@@ -119,11 +119,11 @@ describe("tc-checkbox", () => {
   for (const theme of ["light", "dark"] as const)
       test(`axe: every state – clean, ${theme}`, async () => {
         const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; display: grid; gap: 8px; background: ${theme === "dark" ? "#0e0e10" : "#fff"}">
-          <tc-checkbox look=clean label="Include citations" description="Sources under each answer" .value=${true}></tc-checkbox>
-          <tc-checkbox look=clean label="Select all" indeterminate></tc-checkbox>
-          <tc-checkbox look=clean variant="card" label="Weekly digest" description="Every Monday" .value=${true}></tc-checkbox>
-          <tc-checkbox look=clean variant="card" label="Accept the terms" error-message="Accept the terms to go on"></tc-checkbox>
-          <tc-checkbox look=clean label="Locked" disabled></tc-checkbox>
+          <tc-checkbox label="Include citations" description="Sources under each answer" .value=${true}></tc-checkbox>
+          <tc-checkbox label="Select all" indeterminate></tc-checkbox>
+          <tc-checkbox variant="card" label="Weekly digest" description="Every Monday" .value=${true}></tc-checkbox>
+          <tc-checkbox variant="card" label="Accept the terms" error-message="Accept the terms to go on"></tc-checkbox>
+          <tc-checkbox label="Locked" disabled></tc-checkbox>
         </div>`);
         await finish(wrap);
         const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

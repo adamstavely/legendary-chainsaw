@@ -23,7 +23,7 @@ describe("tc-grid-background", () => {
   test("the host is the root; classes and attributes stay on it; the grid is decorative", async () => {
     const el = await fixture<TcGridBackground>(html`<tc-grid-background class="mine" data-consumer="yes" size="40"><div>Hero</div></tc-grid-background>`);
     expect(el.dataset.ui).toBe("gb");
-    expect(el.hasAttribute("data-look")).toBe(false);
+    expect(el.hasAttribute("data-tc")).toBe(false);
     expect(el.classList.contains("mine")).toBe(true);
     expect(el.getAttribute("data-consumer")).toBe("yes");
     expect(el.style.getPropertyValue("--tc-grid-background-size")).toBe("40px");

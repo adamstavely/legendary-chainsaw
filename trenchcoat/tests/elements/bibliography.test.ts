@@ -79,10 +79,9 @@ const REFS = [ARTICLE, BOOK, FOUR, WEB];
 
 const text = (el: Element | null | undefined) =>
   (el?.textContent ?? "").replace(/\s+/g, " ").trim();
-const make = (look = "clean") =>
+const make = () =>
   fixture<TcBibliography>(
     html`<tc-bibliography
-      look=${look}
       heading="Reading list"
       .references=${REFS}
     ></tc-bibliography>`,
@@ -285,7 +284,7 @@ describe("exports", () => {
 
 describe("tc-bibliography", () => {
   test(`the header, the toolbar and an ordered list sorted by author`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("bib");
     expect(text(el.querySelector(".ui-bib__count"))).toBe("4 references");
     expect(el.querySelector("ol")!.getAttribute("aria-labelledby")).toBe(
@@ -495,7 +494,7 @@ describe("tc-bibliography", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, with the menu open and IEEE`, async () => {
+    test(`axe (${theme}): no violations, with the menu open and IEEE`, async () => {
       const wrap = await fixture(
         html`<div
           data-tc-theme=${theme}
@@ -507,7 +506,6 @@ describe("tc-bibliography", () => {
             .selected=${["okafor2021"]}
           ></tc-bibliography>
           <tc-bibliography
-            look="clean"
             citation-style="ieee"
             heading="IEEE list"
             .references=${REFS}

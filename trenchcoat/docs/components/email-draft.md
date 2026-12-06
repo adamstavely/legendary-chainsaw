@@ -9,7 +9,7 @@
 Agent-written email for review – switch recipient and tone, edit inline, remove the attachment, send or discard with undo
 
 - **Element:** `<tc-email-draft>`
-- **Size:** 13.0 KB gzip · 44.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.9 KB gzip · 44.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -452,17 +452,16 @@ couldn't be sent. Try again.”
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 49.4 KB | 11.2 KB |
-| Lit · the library every element is built on, the parts it uses | 21.3 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 34.9 KB | 10.0 KB |
+| Lit · the library every element is built on, the parts it uses | 18.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.7 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
-| **Added to a page that already has Lit** | **60.5 KB** | **14.6 KB** |
-| With Lit – the first component on a page | 82.9 KB | 21.9 KB |
+| **Added to a page that already has Lit** | **44.5 KB** | **12.9 KB** |
+| With Lit – the first component on a page | 63.4 KB | 19.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -470,11 +469,11 @@ couldn't be sent. Try again.”
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.0 ms** | the gallery demo's data, 49 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of contacts replaced |
+| First render | **0.9 ms** | the gallery demo's data, 49 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of contacts replaced |
 | First on the page | 11 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.8 ms | contacts: first render, 49 nodes; update 0.1 ms |
-| 1,000 items | 0.8 ms | contacts: first render, 49 nodes; update 0.1 ms |
+| 100 items | 0.9 ms | contacts: first render, 49 nodes; update 0.1 ms |
+| 1,000 items | 0.7 ms | contacts: first render, 49 nodes; update 0.1 ms |
 
 What it renders doesn't grow with contacts (tested to 1,000 items).
 

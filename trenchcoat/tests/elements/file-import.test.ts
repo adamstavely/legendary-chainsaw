@@ -102,10 +102,9 @@ describe("tc-file-import", () => {
   test("the host is the root,; with no file, a drop area that opens the picker", async () => {
     const el = await make();
     expect(el.dataset.ui).toBe("fim");
-    expect(el.dataset.look).toBe("clean"); // Clean is the default look
-    el.look = "clean";
+    expect(el.dataset.tc).toBe("");
     await settle();
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     const area = el.querySelector<HTMLButtonElement>(".ui-fim__drop")!;
     expect(area.textContent).toContain("Drop a spreadsheet here or browse");
     expect(document.getElementById(area.getAttribute("aria-describedby")!)!.textContent).toBe("CSV, TSV or Excel");
@@ -114,9 +113,8 @@ describe("tc-file-import", () => {
     area.click();
     expect(click).toHaveBeenCalled();
     expect(el.querySelector(".ui-fim__foot")).toBeNull();
-    el.look = "clean";
     await settle();
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
   });
 
   test("a file is read: what was found in words, the preview with column types, problems and a status", async () => {
@@ -260,8 +258,8 @@ describe("tc-file-import", () => {
     test(`axe: no violations – clean, ${theme}`, async () => {
       const wrap = await fixture(
         html`<div data-tc-theme=${theme} style="padding: 16px; background: ${theme === "dark" ? "#0e0e10" : "#fff"}">
-          <tc-file-import look=clean description="Rows become vendor records" .file=${csvFile()}></tc-file-import>
-          <div style="width: 340px"><tc-file-import look=clean></tc-file-import></div>
+          <tc-file-import description="Rows become vendor records" .file=${csvFile()}></tc-file-import>
+          <div style="width: 340px"><tc-file-import></tc-file-import></div>
         </div>`,
       );
       await ready(wrap.querySelector("tc-file-import")!);

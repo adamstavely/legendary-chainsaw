@@ -43,9 +43,6 @@ export class ResponseSelection {
   @Input() set replyLabel(v: TcResponseSelection["replyLabel"]) {
     this.#el.replyLabel = v;
   }
-  @Input() set look(v: TcResponseSelection["look"]) {
-    this.#el.look = v;
-  }
   /**
    * Reply was chosen on a passage ({ passage, start, end }: ResponseQuoteDetail); cancelable – prevent it to take the quote yourself, and it isn't collected
    * Types $event; the element dispatches the event itself.

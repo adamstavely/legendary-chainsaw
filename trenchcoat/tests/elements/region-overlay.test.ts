@@ -56,7 +56,7 @@ describe("tc-region-overlay", () => {
   test("the host is the root; the header sits inside the card", async () => {
     const el = await overlay();
     expect(el.dataset.ui).toBe("rgo");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector(":scope > .tc-head")).toBeNull();
     expect(el.querySelector(":scope > .ui-rgo__card > .tc-head")).not.toBeNull();
   });
@@ -302,8 +302,8 @@ describe("tc-region-overlay", () => {
     test(`axe: no violations – ${theme}`, async () => {
       const wrap = await fixture(
         html`<div data-tc-theme=${theme} style="padding: 16px; background: ${theme === "dark" ? "#0e0e10" : "#fff"}">
-          <tc-region-overlay look=clean heading="Scan" description="form.png" src=${SRC} alt="Scanned form" .regions=${REGIONS} selected="table"></tc-region-overlay>
-          <div style="width: 360px"><tc-region-overlay look=clean src=${SRC} alt="Scanned form" .regions=${REGIONS} threshold="0.6"></tc-region-overlay></div>
+          <tc-region-overlay heading="Scan" description="form.png" src=${SRC} alt="Scanned form" .regions=${REGIONS} selected="table"></tc-region-overlay>
+          <div style="width: 360px"><tc-region-overlay src=${SRC} alt="Scanned form" .regions=${REGIONS} threshold="0.6"></tc-region-overlay></div>
         </div>`,
       );
       const first = wrap.querySelector("tc-region-overlay")!;

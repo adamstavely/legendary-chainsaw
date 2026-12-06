@@ -9,7 +9,7 @@
 The session's declared terms kept in view – intent, knowledge mode, scope, review, posture, limits, deadline and budget
 
 - **Element:** `<tc-session-context-bar>`
-- **Size:** 12.1 KB gzip · 37.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.0 KB gzip · 37.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -364,19 +364,18 @@ this session”. Changes are announced politely: “Posture: Elevated.”, sever
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 20.6 KB | 6.9 KB |
-| Lit · the library every element is built on, the parts it uses | 21.4 KB | – |
-| `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 19.7 KB | 6.7 KB |
+| Lit · the library every element is built on, the parts it uses | 18.1 KB | – |
+| `internal/popover` · Shared Trenchcoat code | 9.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
 | `internal/meter` · Shared Trenchcoat code | 0.7 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **39.8 KB** | **12.6 KB** |
-| With Lit – the first component on a page | 62.2 KB | 20.0 KB |
+| **Added to a page that already has Lit** | **37.5 KB** | **12.0 KB** |
+| With Lit – the first component on a page | 56.5 KB | 18.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -386,11 +385,11 @@ this session”. Changes are announced politely: “Posture: Elevated.”, sever
 | --- | --- | --- |
 | First render | **1.1 ms** | the gallery demo's data, 66 DOM nodes – to layout, median of 7 |
 | Typical update | **0.4 ms** | one item of terms replaced |
-| First on the page | 7.8 ms | default properties; includes adding its CSS to the document |
-| 100 items | 7.6 ms | terms: first render, 1,238 nodes; update 1.5 ms |
-| 1,000 items | 81 ms | terms: first render, 12,590 nodes; update 15 ms |
+| First on the page | 8.6 ms | default properties; includes adding its CSS to the document |
+| 100 items | 7.0 ms | terms: first render, 1,238 nodes; update 1.4 ms |
+| 1,000 items | 67 ms | terms: first render, 12,590 nodes; update 16 ms |
 
-1,000 items of terms: 81 ms. It renders every item, so a first render passes 50 ms (a long task) at about 620 items – page or filter longer lists.
+1,000 items of terms: 67 ms. It renders every item, so a first render passes 50 ms (a long task) at about 750 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

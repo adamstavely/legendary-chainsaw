@@ -43,13 +43,13 @@ const ITEMS: SelectionToolbarItem[] = [
   },
   { type: "menu", id: "color", label: "Text colour", icon: "M4 4h16", options: [{ value: "red", label: "Red", color: "var(--tc-status-danger-fg)" }] },
 ];
-const inline = (look = "clean") => fixture<TcSelectionToolbar>(html`<tc-selection-toolbar look=${look} .items=${ITEMS}></tc-selection-toolbar>`);
+const inline = () => fixture<TcSelectionToolbar>(html`<tc-selection-toolbar .items=${ITEMS}></tc-selection-toolbar>`);
 const tool = (el: Element, id: string) => el.querySelector<HTMLButtonElement>(`.ui-stb__tool[data-id="${id}"]`)!;
 const key = (el: Element, k: string) => el.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, composed: true, cancelable: true }));
 const ids = (el: Element, sel: string) => [...el.querySelectorAll<HTMLElement>(sel)].map((b) => b.dataset.id);
 
 /** An editor with a word selected, and the bar floating over it */
-async function floating(look = "clean") {
+async function floating() {
   const editor = document.createElement("div");
   editor.contentEditable = "true";
   editor.textContent = "Separate method review from budget review.";
@@ -57,16 +57,16 @@ async function floating(look = "clean") {
   document.body.append(editor);
   editor.focus();
   document.getSelection()!.setBaseAndExtent(editor.firstChild!, 0, editor.firstChild!, 8);
-  const el = await fixture<TcSelectionToolbar>(html`<tc-selection-toolbar look=${look} .items=${ITEMS} .editor=${editor} .anchor=${selectionRect()} open></tc-selection-toolbar>`);
+  const el = await fixture<TcSelectionToolbar>(html`<tc-selection-toolbar .items=${ITEMS} .editor=${editor} .anchor=${selectionRect()} open></tc-selection-toolbar>`);
   await expect.poll(() => el.querySelector(".ui-stb__bar")?.hasAttribute("data-placed")).toBe(true);
   return { el, editor, bar: el.querySelector<HTMLElement>(".ui-stb__bar")! };
 }
 
 describe("tc-selection-toolbar", () => {
   test(`a named toolbar with one tab stop, separators and labelled controls`, async () => {
-    const el = await inline("clean");
+    const el = await inline();
     expect(el.dataset.ui).toBe("stb");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     const bar = el.querySelector('[role="toolbar"]')!;
     expect(bar.getAttribute("aria-label")).toBe("Format");
     expect(bar.classList.contains("tc-pop")).toBe(false);
@@ -328,7 +328,7 @@ describe("tc-selection-toolbar", () => {
   for (const scheme of ["light", "dark"]) {
     test(`axe: clean, ${scheme}, with a toggle on and a menu open`, async () => {
       document.documentElement.style.colorScheme = scheme;
-      const el = await inline("clean");
+      const el = await inline();
       el.pressed = ["bold"];
       el.values = { list: "bullets" };
       await settle(el);
@@ -355,7 +355,7 @@ const typeInto = async (input: HTMLInputElement, text: string) => {
 
 describe(`tc-selection-toolbar (clean) – rewrite`, () => {
   test("off by default: the bar is the formatting bar it was", async () => {
-    const el = await inline("clean");
+    const el = await inline();
     expect(tool(el, "rewrite")).toBeNull();
     expect(rwPanel(el)).toBeNull();
   });
@@ -365,7 +365,6 @@ describe(`tc-selection-toolbar (clean) – rewrite`, () => {
     const accepted: SelectionToolbarRewriteAccept[] = [];
     const signals: AbortSignal[] = [];
     const el = await fixture<TcSelectionToolbar>(html`<tc-selection-toolbar
-      look=clean
       .items=${ITEMS}
       rewritable
       selected-text="Separate method review from budget review"
@@ -422,7 +421,7 @@ describe(`tc-selection-toolbar (clean) – rewrite`, () => {
   });
 
   test("a page that sets `rewrite` to the text in reply; prevented tc-rewrite asks nothing; a failure says so", async () => {
-    const el = await fixture<TcSelectionToolbar>(html`<tc-selection-toolbar look=clean .items=${ITEMS} rewritable selected-text="Draft one"></tc-selection-toolbar>`);
+    const el = await fixture<TcSelectionToolbar>(html`<tc-selection-toolbar .items=${ITEMS} rewritable selected-text="Draft one"></tc-selection-toolbar>`);
     let block = true;
     el.addEventListener("tc-rewrite", (e) => {
       if (block) e.preventDefault();
@@ -463,7 +462,6 @@ describe(`tc-selection-toolbar (clean) – rewrite`, () => {
     document.getSelection()!.setBaseAndExtent(editor.firstChild!, 0, editor.firstChild!, 8);
     const signals: AbortSignal[] = [];
     const el = await fixture<TcSelectionToolbar>(html`<tc-selection-toolbar
-      look=clean
       .items=${ITEMS}
       .editor=${editor}
       .anchor=${selectionRect()}
@@ -538,9 +536,9 @@ for (const theme of ["light", "dark"] as const) {
   test(`axe (${theme}): the rewrite field and the diff`, async () => {
     const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base); display: grid; gap: 16px">
       <tc-selection-toolbar .items=${ITEMS} rewritable selected-text="Old words" .rewrite=${async () => "New words"}></tc-selection-toolbar>
-      <tc-selection-toolbar look="clean" .items=${ITEMS} rewritable selected-text="Old words" .rewrite=${async () => "New words"}></tc-selection-toolbar>
       <tc-selection-toolbar .items=${ITEMS} rewritable selected-text="Old words" .rewrite=${async () => "New words"}></tc-selection-toolbar>
-      <tc-selection-toolbar look="clean" .items=${ITEMS} rewritable selected-text="Old words" .rewrite=${async () => "New words"}></tc-selection-toolbar>
+      <tc-selection-toolbar .items=${ITEMS} rewritable selected-text="Old words" .rewrite=${async () => "New words"}></tc-selection-toolbar>
+      <tc-selection-toolbar .items=${ITEMS} rewritable selected-text="Old words" .rewrite=${async () => "New words"}></tc-selection-toolbar>
     </div>`);
     const bars = [...wrap.querySelectorAll("tc-selection-toolbar")];
     for (const el of bars) {

@@ -48,8 +48,8 @@ const ROLES: OversightRole[] = [
   },
 ];
 
-const make = (look: "clean" = "clean", width = 1100) =>
-  fixture<TcOversightHome>(html`<tc-oversight-home look=${look} style=${`width: ${width}px`} .roles=${ROLES}></tc-oversight-home>`);
+const make = (width = 1100) =>
+  fixture<TcOversightHome>(html`<tc-oversight-home style=${`width: ${width}px`} .roles=${ROLES}></tc-oversight-home>`);
 const text = (el: Element | null) => el?.textContent!.replace(/\s+/g, " ").trim();
 const switches = (el: Element) => [...el.querySelectorAll<TcSegmentedControl>("tc-segmented-control")];
 const rows = (el: Element) => (el.querySelector("tc-data-table") as unknown as { rows: { id: string; state: string }[] }).rows;
@@ -57,9 +57,9 @@ const pick = (seg: Element, value: string) => seg.dispatchEvent(new CustomEvent(
 
 describe("tc-oversight-home", () => {
   test(`the intro, the focus band, a chart per KPI and the services worst first`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("ovh");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(text(el.querySelector(".ui-ovh__eyebrow"))).toBe("Tuesday · Review");
     expect(el.querySelector("h2")!.textContent).toBe("5 decisions are waiting for you.");
     expect(text(el.querySelector(".ui-ovh__summary"))).toBe("Your review load.");
@@ -70,7 +70,7 @@ describe("tc-oversight-home", () => {
     expect(el.querySelector(".ui-ovh__focus tc-button")!.getAttribute("label")).toBe("Start reviewing");
     const charts = [...el.querySelectorAll<TcKpiChart>("tc-kpi-chart")];
     expect(charts.map((c) => c.heading)).toEqual(["Awaiting review", "Median review time"]);
-    expect(charts.every((c) => c.dataset.look === "clean")).toBe(true);
+    expect(charts.every((c) => c.dataset.tc === "")).toBe(true);
     expect(charts[0].series.map((s) => s.label)).toEqual(["This week", "Last week"]);
     expect(charts[1].series).toHaveLength(1);
     expect(charts[0].lowerIsBetter).toBe(true);
@@ -156,7 +156,7 @@ describe("tc-oversight-home", () => {
   });
 
   test("narrow: KPIs stack in one column", async () => {
-    const el = await make("clean", 360);
+    const el = await make(360);
     const [a, b] = [...el.querySelectorAll("tc-kpi-chart")].map((c) => c.getBoundingClientRect());
     expect(b.top).toBeGreaterThanOrEqual(a.bottom - 1);
     expect(a.width).toBeLessThanOrEqual(360);
@@ -193,10 +193,10 @@ describe("tc-oversight-home", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; width: 1100px; background: var(--tc-surface-base)">
         <tc-oversight-home .roles=${ROLES}></tc-oversight-home>
-        <tc-oversight-home look="clean" role-id="platform" .roles=${ROLES}></tc-oversight-home>
+        <tc-oversight-home role-id="platform" .roles=${ROLES}></tc-oversight-home>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

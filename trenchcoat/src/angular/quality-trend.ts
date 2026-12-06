@@ -71,9 +71,6 @@ export class QualityTrend {
   @Input() set timeZone(v: TcQualityTrend["timeZone"]) {
     this.#el.timeZone = v;
   }
-  @Input() set look(v: TcQualityTrend["look"]) {
-    this.#el.look = v;
-  }
   /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
   @Input() set hideIcon(v: TcQualityTrend["hideIcon"] | "" | "true" | "false") {
     this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;

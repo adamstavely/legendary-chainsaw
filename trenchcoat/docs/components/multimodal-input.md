@@ -9,7 +9,7 @@
 Attach mixed media with local previews, upload state, format limits, and token estimates.
 
 - **Element:** `<tc-multimodal-input>`
-- **Size:** 11.5 KB gzip · 36.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.4 KB gzip · 35.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -505,19 +505,18 @@ the budget”.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 28.6 KB | 9.2 KB |
-| Lit · the library every element is built on, the parts it uses | 22.0 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 27.7 KB | 9.0 KB |
+| Lit · the library every element is built on, the parts it uses | 18.6 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/format` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **38.3 KB** | **12.0 KB** |
-| With Lit – the first component on a page | 61.3 KB | 19.6 KB |
+| **Added to a page that already has Lit** | **35.9 KB** | **11.4 KB** |
+| With Lit – the first component on a page | 55.5 KB | 18.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -525,11 +524,11 @@ the budget”.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.7 ms** | the gallery demo's data, 13 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of accept replaced |
-| First on the page | 19 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.6 ms | accept: first render, 13 nodes; update 0.2 ms |
-| 1,000 items | 0.8 ms | accept: first render, 13 nodes; update 0.2 ms |
+| First render | **0.9 ms** | the gallery demo's data, 13 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of accept replaced |
+| First on the page | 13 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.0 ms | accept: first render, 13 nodes; update 0.1 ms |
+| 1,000 items | 0.7 ms | accept: first render, 13 nodes; update 0.2 ms |
 
 What it renders doesn't grow with accept (tested to 1,000 items).
 

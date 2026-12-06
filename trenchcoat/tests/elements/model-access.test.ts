@@ -27,14 +27,14 @@ const row = (el: Element, id: string) => el.querySelector<HTMLElement>(`[data-mo
 const toggle = (el: Element, id: string) => row(el, id).querySelector<HTMLButtonElement>(".ui-mac__switch")!;
 const approval = (el: Element, id: string) => row(el, id).querySelector<HTMLInputElement>(".ui-mac__check")!;
 const select = (el: Element) => el.querySelector<HTMLSelectElement>(".ui-mac__select")!;
-const make = (look: "clean" = "clean", access: ModelAccessValue = START) =>
-  fixture<TcModelAccess>(html`<tc-model-access look=${look} description="Which models we use." .models=${models} .access=${access} .changedBy=${{ name: "Priya Shah", at: Date.UTC(2026, 10, 9, 12) }} locale="en-GB"></tc-model-access>`);
+const make = (access: ModelAccessValue = START) =>
+  fixture<TcModelAccess>(html`<tc-model-access description="Which models we use." .models=${models} .access=${access} .changedBy=${{ name: "Priya Shah", at: Date.UTC(2026, 10, 9, 12) }} locale="en-GB"></tc-model-access>`);
 
 describe("tc-model-access", () => {
   test(`models grouped by provider, with capabilities, tier and residency; the count and who changed it`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("mac");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect([...el.querySelectorAll(".ui-mac__provider")].map((h) => h.textContent)).toEqual(["Provider A", "Provider B"]);
     const sections = el.querySelectorAll("section.ui-mac__group");
     expect(document.getElementById(sections[0].getAttribute("aria-labelledby")!)!.textContent).toBe("Provider A");
@@ -191,10 +191,10 @@ describe("tc-model-access", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-model-access description="Which models we use." .models=${models} .access=${START} .changedBy=${{ name: "Priya Shah" }}></tc-model-access>
-        <tc-model-access look="clean" .models=${models} .access=${START}></tc-model-access>
+        <tc-model-access .models=${models} .access=${START}></tc-model-access>
       </div>`);
       const [a] = wrap.querySelectorAll<TcModelAccess>("tc-model-access");
       // One with a warning and the default blocked

@@ -58,7 +58,7 @@ type Row = Record<string, unknown>;
 type Panel = { key: string; props: Record<string, unknown> };
 
 /** Properties a spec never sets on a panel: its own working state, and what the grid decides */
-const PRIVATE = new Set(["look", "measured", "active", "via", "onScreen", "zoomed", "brushTick", "bare", "description"]);
+const PRIVATE = new Set(["measured", "active", "via", "onScreen", "zoomed", "brushTick", "bare", "description"]);
 /** Charts whose series take the chart inks in order, so one legend can name them for every panel */
 const SERIES_TYPES = new Set(["tc-line-chart", "tc-bar-chart"]);
 /** A panel never narrower than this, whatever `columns` asks */
@@ -364,7 +364,6 @@ export class TcSmallMultiples extends TcElement {
         }
       for (const k of this.setKeys.get(el) ?? []) if (!now.has(k)) c[k] = defaultOf(tag, k);
       this.setKeys.set(el, now);
-      if (this.look && c.look !== this.look) c.look = this.look;
     }
     for (const [k, el] of this.charts)
       if (!keep.has(k)) {

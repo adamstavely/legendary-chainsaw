@@ -19,9 +19,6 @@ export class DragLift {
   @Input() set disabled(v: TcDragLift["disabled"] | "" | "true" | "false") {
     this.#el.disabled = typeof v === "string" ? v !== "false" : v;
   }
-  @Input() set look(v: TcDragLift["look"]) {
-    this.#el.look = v;
-  }
   /**
    * The drag began ({ x, y }: DragLiftMove); cancelable – prevented, nothing lifts
    * Types $event; the element dispatches the event itself.

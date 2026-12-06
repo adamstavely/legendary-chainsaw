@@ -8,7 +8,6 @@ import {
   type LiveSessionParticipant,
   type LiveSessionSend,
   type LiveSessionStep,
-  type Look,
 } from "@adamstavely/trenchcoat/react";
 
 /*
@@ -46,8 +45,6 @@ type OwnProps = {
   title?: string;
   /** Rename any of the words */
   labels?: Partial<LiveSessionLabels>;
-  /** @deprecated Ignored: Trenchcoat has one design */
-  look?: Look;
   className?: string;
   /** The root element – the <tc-live-session> element */
   ref?: Ref<HTMLDivElement>;
@@ -55,7 +52,7 @@ type OwnProps = {
 
 export type LiveSessionProps = Omit<ComponentPropsWithoutRef<"div">, keyof OwnProps> & OwnProps;
 
-export function LiveSession({ participants, messages, steps, you, onSend, context, contextText, agent, defaultAgent, onAgentChange, title, labels, look: _look, className, ref, ...rest }: LiveSessionProps) {
+export function LiveSession({ participants, messages, steps, you, onSend, context, contextText, agent, defaultAgent, onAgentChange, title, labels, className, ref, ...rest }: LiveSessionProps) {
   return (
     <TcLiveSession
       {...(rest as object)}

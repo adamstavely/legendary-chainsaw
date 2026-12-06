@@ -24,7 +24,6 @@ afterEach(() => {
 const TEXT = "Le colis est arrivé ce matin. Il manquait le câble d'alimentation.\n\nPouvez-vous nous en envoyer un ?";
 const SENTENCE = "Il manquait le câble d'alimentation.";
 const at = (phrase: string, text = TEXT) => ({ start: text.indexOf(phrase), end: text.indexOf(phrase) + phrase.length });
-const looks = ["clean"] as const;
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const frames = (n = 6) => new Promise<void>((r) => { const step = (k: number) => (k ? requestAnimationFrame(() => step(k - 1)) : r()); step(n); });
 const plain = (s: string | null | undefined) => (s ?? "").replace(/\s+/g, " ").trim();
@@ -47,9 +46,9 @@ const resolver = (calls: string[], fail = false, gate?: Promise<unknown>) => (te
     signal.addEventListener("abort", () => clearTimeout(t));
   });
 
-const make = (o: { look?: string; editable?: boolean; calls?: string[]; fail?: boolean; noResolver?: boolean; gate?: Promise<unknown> } = {}) =>
+const make = (o: { editable?: boolean; calls?: string[]; fail?: boolean; noResolver?: boolean; gate?: Promise<unknown> } = {}) =>
   fixture<TcSelectionTranslate>(
-    html`<tc-selection-translate style="width: 360px" lang="fr" look=${o.look ?? "clean"} ?editable=${!!o.editable} .text=${TEXT} .resolveTranslate=${o.noResolver ? undefined : resolver(o.calls ?? [], o.fail, o.gate)}></tc-selection-translate>`,
+    html`<tc-selection-translate style="width: 360px" lang="fr" ?editable=${!!o.editable} .text=${TEXT} .resolveTranslate=${o.noResolver ? undefined : resolver(o.calls ?? [], o.fail, o.gate)}></tc-selection-translate>`,
   );
 const root = (el: Element) => el.querySelector<HTMLElement>(".ui-strn__text")!;
 const pop = (el: Element) => el.querySelector<HTMLElement>(".ui-strn__pop");
@@ -79,17 +78,15 @@ const answered = async (el: TcSelectionTranslate) => {
 };
 
 describe("tc-selection-translate", () => {
-  for (const look of looks) {
-    test(`${look}: the host is the text, with no card around it`, async () => {
-      const el = await make({ look });
-      expect(el.dataset.ui).toBe("strn");
-      expect(el.dataset.look).toBe(look);
-      expect(el.querySelector(".tc-head")).toBeNull();
-      expect(textOf(root(el))).toBe(TEXT);
-      expect(root(el).getAttribute("role")).toBe("document");
-      expect(root(el).getAttribute("aria-label")).toBe("Text");
-    });
-  }
+  test(`the host is the text, with no card around it`, async () => {
+    const el = await make();
+    expect(el.dataset.ui).toBe("strn");
+    expect(el.dataset.tc).toBe("");
+    expect(el.querySelector(".tc-head")).toBeNull();
+    expect(textOf(root(el))).toBe(TEXT);
+    expect(root(el).getAttribute("role")).toBe("document");
+    expect(root(el).getAttribute("aria-label")).toBe("Text");
+  });
 
   test("a selection opens a toolbar with Translate; Translate opens the card, loading, then the translation", async () => {
     const calls: string[] = [];
@@ -374,10 +371,10 @@ describe("tc-selection-translate", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe: no violations in either look, with the toolbar and the card open – loading, done with the original, error (${theme})`, async () => {
+    test(`axe: no violations, with the toolbar and the card open – loading, done with the original, error (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style=${`display: grid; gap: 8px; ${theme === "dark" ? "color-scheme: dark" : ""}`}>
         <tc-selection-translate style="width: 360px; background: var(--tc-surface-raised)" lang="fr" editable .text=${TEXT} .resolveTranslate=${resolver([])}></tc-selection-translate>
-        <tc-selection-translate style="width: 360px; background: var(--tc-surface-raised)" look="clean" lang="fr" .text=${TEXT} .resolveTranslate=${resolver([], true)}></tc-selection-translate>
+        <tc-selection-translate style="width: 360px; background: var(--tc-surface-raised)" lang="fr" .text=${TEXT} .resolveTranslate=${resolver([], true)}></tc-selection-translate>
         <tc-selection-translate style="width: 320px; background: var(--tc-surface-raised)" lang="fr" .text=${TEXT}></tc-selection-translate>
       </div>`);
       const [std, clean, narrow] = [...wrap.querySelectorAll<TcSelectionTranslate>("tc-selection-translate")];

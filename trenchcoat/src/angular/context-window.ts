@@ -67,9 +67,6 @@ export class ContextWindow {
   @Input() set compaction(v: TcContextWindow["compaction"]) {
     this.#el.compaction = v;
   }
-  @Input() set look(v: TcContextWindow["look"]) {
-    this.#el.look = v;
-  }
   /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
   @Input() set hideIcon(v: TcContextWindow["hideIcon"] | "" | "true" | "false") {
     this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;

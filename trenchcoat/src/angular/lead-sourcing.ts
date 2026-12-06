@@ -23,7 +23,4 @@ export class LeadSourcing {
   @Input() set neutral(v: TcLeadSourcing["neutral"] | "" | "true" | "false") {
     this.#el.neutral = typeof v === "string" ? v !== "false" : v;
   }
-  @Input() set look(v: TcLeadSourcing["look"]) {
-    this.#el.look = v;
-  }
 }

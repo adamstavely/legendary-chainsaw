@@ -26,17 +26,16 @@ describe("tc-profile-menu", () => {
   test("the host is the root; default actions when items is unset", async () => {
     const el = await fixture<TcProfileMenu>(html`<tc-profile-menu name="Ada Lovelace" email="ada@example.com"></tc-profile-menu>`);
     expect(el.dataset.ui).toBe("pm");
-    expect(el.dataset.look).toBe("clean"); // Clean is the default look
-    el.look = "clean";
+    expect(el.dataset.tc).toBe("");
     await settle();
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect([...el.querySelectorAll(".ui-pm__label")].map((l) => l.textContent)).toEqual(["Settings", "Docs", "Apps", "Logout"]);
     expect(el.querySelector(".ui-pm__badge")!.textContent).toBe("New");
     expect(el.querySelector(".ui-pm__avatar svg")).toBeTruthy();
   });
 
   test(`actions are a named group of buttons, no menu roles, all in the tab order`, async () => {
-    const el = await fixture<TcProfileMenu>(html`<tc-profile-menu look=clean name="Ada" email="ada@example.com" .items=${items}></tc-profile-menu>`);
+    const el = await fixture<TcProfileMenu>(html`<tc-profile-menu name="Ada" email="ada@example.com" .items=${items}></tc-profile-menu>`);
     expect(el.querySelector('[role="menu"], [role="menuitem"]')).toBeNull();
     const group = el.querySelector('[role="group"][aria-label="Account"]')!;
     const buttons = [...el.querySelectorAll("button")];
@@ -48,7 +47,7 @@ describe("tc-profile-menu", () => {
   });
 
   test(`arrow keys, Home and End move between the actions`, async () => {
-    const el = await fixture<TcProfileMenu>(html`<tc-profile-menu look=clean name="Ada" email="ada@example.com" .items=${items}></tc-profile-menu>`);
+    const el = await fixture<TcProfileMenu>(html`<tc-profile-menu name="Ada" email="ada@example.com" .items=${items}></tc-profile-menu>`);
     const [a, b, c] = [...el.querySelectorAll("button")];
     const key = (t: Element, k: string) => t.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
     a.focus();
@@ -65,7 +64,7 @@ describe("tc-profile-menu", () => {
   });
 
   test(`the progressbar has a text value and the next step is a focusable button`, async () => {
-    const el = await fixture<TcProfileMenu>(html`<tc-profile-menu look=clean name="Ada" email="ada@example.com" .items=${items} .setup=${{ done: 3, total: 5, next: "Invite a teammate" }}></tc-profile-menu>`);
+    const el = await fixture<TcProfileMenu>(html`<tc-profile-menu name="Ada" email="ada@example.com" .items=${items} .setup=${{ done: 3, total: 5, next: "Invite a teammate" }}></tc-profile-menu>`);
     const bar = el.querySelector('[role="progressbar"]')!;
     expect(bar.getAttribute("aria-label")).toBe("Profile setup");
     expect(bar.getAttribute("aria-valuenow")).toBe("60");
@@ -78,7 +77,7 @@ describe("tc-profile-menu", () => {
   });
 
   test(`truncatable name, email and labels carry their full text as a title`, async () => {
-    const el = await fixture<TcProfileMenu>(html`<tc-profile-menu look=clean name="Ada Lovelace" email="ada@example.com" .items=${items}></tc-profile-menu>`);
+    const el = await fixture<TcProfileMenu>(html`<tc-profile-menu name="Ada Lovelace" email="ada@example.com" .items=${items}></tc-profile-menu>`);
     expect(el.querySelector(".ui-pm__name")!.getAttribute("title")).toBe("Ada Lovelace");
     expect(el.querySelector(".ui-pm__email")!.getAttribute("title")).toBe("ada@example.com");
     expect(el.querySelector(".ui-pm__label")!.getAttribute("title")).toBe("Settings");
@@ -140,7 +139,7 @@ describe("tc-profile-menu", () => {
       { id: "dark", label: "Dark mode", icon: profileMenuIcon(dark ? "moon" : "sun"), checked: dark },
       { id: "logout", label: "Log out" },
     ];
-    const el = await fixture<TcProfileMenu>(html`<tc-profile-menu look=clean name="Ada" email="ada@example.com" .items=${switchItems()}></tc-profile-menu>`);
+    const el = await fixture<TcProfileMenu>(html`<tc-profile-menu name="Ada" email="ada@example.com" .items=${switchItems()}></tc-profile-menu>`);
     const picked: ProfileMenuItemSelect[] = [];
     el.addEventListener("tc-item-select", (e) => {
       picked.push((e as CustomEvent<ProfileMenuItemSelect>).detail);
@@ -201,12 +200,12 @@ describe("tc-profile-menu", () => {
     }
   });
 
-  test("axe: no violations in either look", async () => {
+  test("axe: no violations", async () => {
     const wrap = await fixture(html`<div>
       <tc-profile-menu name="Ada" email="ada@example.com" .setup=${{ done: 3, total: 5, next: "Invite a teammate" }}></tc-profile-menu>
-      <tc-profile-menu look="clean" name="Ada" email="ada@example.com" .setup=${{ done: 3, total: 5, next: "Invite a teammate" }}></tc-profile-menu>
+      <tc-profile-menu name="Ada" email="ada@example.com" .setup=${{ done: 3, total: 5, next: "Invite a teammate" }}></tc-profile-menu>
       <tc-profile-menu name="Ada" email="ada@example.com" .items=${[{ id: "dark", label: "Dark mode", icon: profileMenuIcon("moon"), checked: true }, { id: "x", label: "Log out" }]}></tc-profile-menu>
-      <tc-profile-menu look="clean" name="Ada" email="ada@example.com" .items=${[{ id: "dark", label: "Dark mode", icon: profileMenuIcon("sun"), checked: false }]}></tc-profile-menu>
+      <tc-profile-menu name="Ada" email="ada@example.com" .items=${[{ id: "dark", label: "Dark mode", icon: profileMenuIcon("sun"), checked: false }]}></tc-profile-menu>
     </div>`);
     await finish(wrap);
     const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

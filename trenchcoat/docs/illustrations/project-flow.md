@@ -9,7 +9,7 @@
 Animated scene of a client task branching into subtasks, notes and assigned roles; follows the page theme (light or dark scene); `theme` pins one
 
 - **Element:** `<tc-project-flow>`
-- **Size:** 26.6 KB gzip · 94.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 26.6 KB gzip · 94.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -215,7 +215,7 @@ No slots: everything it shows comes from its properties.
 
 *The wrapper takes every element property above under the same name, plus these. Values with a `default…` twin are controlled when given and kept by the element otherwise.*
 
-*Renamed or hidden on the wrapper: `children`, `look`, `pageScheme`, `settled`*
+*Renamed or hidden on the wrapper: `children`, `pageScheme`, `settled`*
 
 ## Accessibility
 
@@ -277,15 +277,14 @@ scene is off screen or the tab is hidden.
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This piece alone** | 87.2 KB | 23.7 KB |
-| Lit · the library every element is built on, the parts it uses | 19.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| Lit · the library every element is built on, the parts it uses | 16.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.7 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **96.0 KB** | **27.1 KB** |
-| With Lit – the first component on a page | 116.8 KB | 34.5 KB |
+| **Added to a page that already has Lit** | **94.6 KB** | **26.6 KB** |
+| With Lit – the first component on a page | 111.8 KB | 33.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -293,9 +292,9 @@ scene is off screen or the tab is hidden.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.1 ms** | the gallery demo's data, 213 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | re-render with the same data |
-| First on the page | 16 ms | default properties; includes adding its CSS to the document |
+| First render | **2.2 ms** | the gallery demo's data, 213 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | re-render with the same data |
+| First on the page | 15 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

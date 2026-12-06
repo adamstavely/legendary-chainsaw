@@ -55,9 +55,6 @@ export class Dropzone {
   @Input() set demo(v: TcDropzone["demo"] | "" | "true" | "false") {
     this.#el.demo = typeof v === "string" ? v !== "false" : v;
   }
-  @Input() set look(v: TcDropzone["look"]) {
-    this.#el.look = v;
-  }
   /**
    * The list of files changed (added, progressed, finished, failed, removed); detail `{ value: UploadItem[] }`. Cancelable.
    * Types $event; the element dispatches the event itself.

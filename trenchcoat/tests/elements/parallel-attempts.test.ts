@@ -25,9 +25,9 @@ const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEve
 
 describe("tc-parallel-attempts", () => {
   test(`the host is the root`, async () => {
-    const el = await fixture<TcParallelAttempts>(html`<tc-parallel-attempts look=clean .attempts=${run("done")}></tc-parallel-attempts>`);
+    const el = await fixture<TcParallelAttempts>(html`<tc-parallel-attempts .attempts=${run("done")}></tc-parallel-attempts>`);
     expect(el.dataset.ui).toBe("pa");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector(".tc-head__title")!.textContent).toBe("Best of 2");
     // The header first, above the attempts' cards; the counts at its right
     expect(el.querySelector(":scope > .tc-head:first-child .tc-head__aside > .ui-pa__sum")).toBeTruthy();
@@ -35,7 +35,7 @@ describe("tc-parallel-attempts", () => {
   });
 
   test(`the auto pick is reported once all are through; a pick by hand says so`, async () => {
-    const el = await fixture<TcParallelAttempts>(html`<tc-parallel-attempts look=clean .attempts=${run("running")}></tc-parallel-attempts>`);
+    const el = await fixture<TcParallelAttempts>(html`<tc-parallel-attempts .attempts=${run("running")}></tc-parallel-attempts>`);
     const onPick = picks(el);
     el.attempts = run("running");
     await settle();
@@ -53,7 +53,7 @@ describe("tc-parallel-attempts", () => {
   });
 
   test(`a pick from an earlier run doesn't stick to a new one`, async () => {
-    const el = await fixture<TcParallelAttempts>(html`<tc-parallel-attempts look=clean .attempts=${run("done")}></tc-parallel-attempts>`);
+    const el = await fixture<TcParallelAttempts>(html`<tc-parallel-attempts .attempts=${run("done")}></tc-parallel-attempts>`);
     radio(el, /Use this one: Attempt B/).click();
     await settle();
     expect(inUse(el)).toBe("Attempt B");
@@ -63,7 +63,7 @@ describe("tc-parallel-attempts", () => {
   });
 
   test(`controlled – a click reports, preventDefault keeps the pick`, async () => {
-    const el = await fixture<TcParallelAttempts>(html`<tc-parallel-attempts look=clean .attempts=${run("done")} .picked=${"a"}></tc-parallel-attempts>`);
+    const el = await fixture<TcParallelAttempts>(html`<tc-parallel-attempts .attempts=${run("done")} .picked=${"a"}></tc-parallel-attempts>`);
     const onPick = picks(el);
     el.addEventListener("tc-picked-change", (e) => e.preventDefault());
     radio(el, /Use this one: Attempt B/).click();
@@ -78,7 +78,7 @@ describe("tc-parallel-attempts", () => {
   });
 
   test(`radio group – one tab stop on the one in use, arrow keys move and pick (APG)`, async () => {
-    const el = await fixture<TcParallelAttempts>(html`<tc-parallel-attempts look=clean .attempts=${run("done")}></tc-parallel-attempts>`);
+    const el = await fixture<TcParallelAttempts>(html`<tc-parallel-attempts .attempts=${run("done")}></tc-parallel-attempts>`);
     const onPick = picks(el);
     const [a, b] = el.querySelectorAll<HTMLButtonElement>('[role="radio"]');
     expect([a.tabIndex, b.tabIndex]).toEqual([0, -1]);
@@ -96,7 +96,7 @@ describe("tc-parallel-attempts", () => {
   });
 
   test(`a persistent status says the result and the pick, not the running progress (4.1.3)`, async () => {
-    const el = await fixture<TcParallelAttempts>(html`<tc-parallel-attempts look=clean .attempts=${run("running")}></tc-parallel-attempts>`);
+    const el = await fixture<TcParallelAttempts>(html`<tc-parallel-attempts .attempts=${run("running")}></tc-parallel-attempts>`);
     const status = el.querySelector('[role="status"]')!;
     expect(status.textContent).toBe("");
     el.attempts = run("done");
@@ -130,10 +130,10 @@ describe("tc-parallel-attempts", () => {
     expect(el.querySelector('[data-status="done"]')!.hasAttribute("data-best")).toBe(true);
   });
 
-  test("axe: no violations in either look", async () => {
+  test("axe: no violations", async () => {
     const wrap = await fixture(html`<div>
       <tc-parallel-attempts task="Fix the test" .attempts=${run("done")}></tc-parallel-attempts>
-      <tc-parallel-attempts look="clean" heading="Clean" .attempts=${run("running", "c-")}></tc-parallel-attempts>
+      <tc-parallel-attempts heading="Clean" .attempts=${run("running", "c-")}></tc-parallel-attempts>
     </div>`);
     // The rows fade in: axe reads contrast once they're through
     wrap.getAnimations({ subtree: true }).forEach((a) => a.finish());

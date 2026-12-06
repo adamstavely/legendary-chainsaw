@@ -41,8 +41,8 @@ const FLOW: FlowStep[] = [
   },
   { id: "log", kind: "output", title: "Log it" },
 ];
-const make = (look: "clean" = "clean", flow = FLOW) =>
-  fixture<TcFlowBuilder>(html`<tc-flow-builder look=${look} heading="Corrections" .trigger=${{ title: "Form submitted" }} .flow=${flow}></tc-flow-builder>`);
+const make = (flow = FLOW) =>
+  fixture<TcFlowBuilder>(html`<tc-flow-builder heading="Corrections" .trigger=${{ title: "Form submitted" }} .flow=${flow}></tc-flow-builder>`);
 const nav = (el: Element, key: string) => el.querySelector<HTMLElement>(`[data-nav="${key}"]`)!;
 const key = (t: Element, k: string, init: KeyboardEventInit = {}) => t.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true, ...init }));
 const changes = (el: Element) => {
@@ -54,9 +54,9 @@ const titles = (steps: FlowStep[]) => steps.map((s) => s.title);
 
 describe("tc-flow-builder", () => {
   test(`the trigger, steps and paths, a + on every line and one tab stop`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("flb");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector("[data-trigger] .ui-flb__title")!.textContent).toBe("Form submitted");
     expect(el.querySelectorAll(".ui-flb__step:not([data-trigger])").length).toBe(6);
     expect(el.querySelector(".ui-flb__count")!.textContent).toBe("6 steps");
@@ -184,7 +184,7 @@ describe("tc-flow-builder", () => {
   });
 
   test("step kinds use the shared workflow labels and icons, and the page's own kinds reach the picker", async () => {
-    const el = await make("clean", [{ id: "w", kind: "wait", title: "Wait a day" }, { id: "o", kind: "output", title: "Log it" }]);
+    const el = await make([{ id: "w", kind: "wait", title: "Wait a day" }, { id: "o", kind: "output", title: "Log it" }]);
     expect([...el.querySelectorAll(".ui-flb__step:not([data-trigger]) .ui-flb__kind")].map((k) => k.textContent)).toEqual(["Wait", "Output"]);
     el.kinds = { output: { label: "Message" } };
     el.options = [{ id: "m", kind: "output", group: "output", label: "Send message" }];
@@ -341,7 +341,7 @@ describe("tc-flow-builder", () => {
   });
 
   test("an empty flow has one + and says 0 steps", async () => {
-    const el = await make("clean", []);
+    const el = await make([]);
     expect(el.querySelectorAll(".ui-flb__add").length).toBe(1);
     expect(el.querySelector(".ui-flb__count")!.textContent).toBe("0 steps");
     expect(nav(el, "add:root:0").getAttribute("tabindex")).toBe("0");
@@ -383,12 +383,12 @@ describe("tc-flow-builder", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, with a run and the picker open`, async () => {
+    test(`axe (${theme}): no violations, with a run and the picker open`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
-        <tc-flow-builder look="clean" heading="Corrections" .flow=${FLOW} .statuses=${{ classify: "done", factual: "done", draft: "running", reply: "skipped" }}></tc-flow-builder>
-        <tc-flow-builder look="clean" heading="Corrections, clean" .flow=${FLOW}></tc-flow-builder>
+        <tc-flow-builder heading="Corrections" .flow=${FLOW} .statuses=${{ classify: "done", factual: "done", draft: "running", reply: "skipped" }}></tc-flow-builder>
+        <tc-flow-builder heading="Corrections, clean" .flow=${FLOW}></tc-flow-builder>
       </div>`);
-      wrap.querySelector<HTMLElement>('tc-flow-builder[look="clean"] [data-nav="add:root:1"]')!.click();
+      wrap.querySelector<HTMLElement>('tc-flow-builder:nth-of-type(2) [data-nav="add:root:1"]')!.click();
       await settle();
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

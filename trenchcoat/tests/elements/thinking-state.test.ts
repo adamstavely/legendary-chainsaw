@@ -30,16 +30,16 @@ const SEARCH: ThinkingStep = { kind: "search", label: "Searched the web", source
 const labels = (el: Element) => [...el.querySelectorAll(".ui-think__item:not([data-kind='done']) .ui-think__label")].map((l) => l.textContent);
 
 describe(`tc-thinking-state`, () => {
-  test("the host is the root, with the look", async () => {
-    const el = await fixture<TcThinkingState>(html`<tc-thinking-state look=clean .steps=${[A]}></tc-thinking-state>`);
+  test("the host is the root", async () => {
+    const el = await fixture<TcThinkingState>(html`<tc-thinking-state .steps=${[A]}></tc-thinking-state>`);
     expect(el.dataset.ui).toBe("think");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector(".ui-think__head")!.getAttribute("aria-expanded")).toBe("true");
   });
 
   test("an appended step continues the timeline instead of restarting it", async () => {
     const onDone = vi.fn();
-    const el = await fixture<TcThinkingState>(html`<tc-thinking-state look=clean step-ms="400" .steps=${[A, B]} @tc-done=${(e: CustomEvent) => onDone(e.detail.seconds)}></tc-thinking-state>`);
+    const el = await fixture<TcThinkingState>(html`<tc-thinking-state step-ms="400" .steps=${[A, B]} @tc-done=${(e: CustomEvent) => onDone(e.detail.seconds)}></tc-thinking-state>`);
     await advance(el, 1200);
     expect(labels(el)).toContain(B.label);
     // Streaming: a longer array – what was shown stays shown
@@ -53,7 +53,7 @@ describe(`tc-thinking-state`, () => {
   });
 
   test("a different list starts over", async () => {
-    const el = await fixture<TcThinkingState>(html`<tc-thinking-state look=clean step-ms="400" .steps=${[A, B]}></tc-thinking-state>`);
+    const el = await fixture<TcThinkingState>(html`<tc-thinking-state step-ms="400" .steps=${[A, B]}></tc-thinking-state>`);
     await advance(el, 1200);
     el.steps = [C, B];
     await el.updateComplete;
@@ -62,7 +62,7 @@ describe(`tc-thinking-state`, () => {
 
   test("a new array with the same steps, set on every parent render, doesn't restart the timeline (H3)", async () => {
     const onDone = vi.fn();
-    const el = await fixture<TcThinkingState>(html`<tc-thinking-state look=clean step-ms="400" .steps=${[A, B]} @tc-done=${onDone}></tc-thinking-state>`);
+    const el = await fixture<TcThinkingState>(html`<tc-thinking-state step-ms="400" .steps=${[A, B]} @tc-done=${onDone}></tc-thinking-state>`);
     // A parent re-rendering for unrelated reasons (e.g. streaming tokens) passes a fresh inline array each time
     for (let t = 0; t < 6000; t += 200) {
       el.steps = [{ ...A }, { ...B }];
@@ -72,7 +72,7 @@ describe(`tc-thinking-state`, () => {
   });
 
   test("controlled progress shows exactly that many steps and the timeline leaves them alone", async () => {
-    const el = await fixture<TcThinkingState>(html`<tc-thinking-state look=clean .steps=${[A, B, C]} progress="1"></tc-thinking-state>`);
+    const el = await fixture<TcThinkingState>(html`<tc-thinking-state .steps=${[A, B, C]} progress="1"></tc-thinking-state>`);
     await advance(el, 5000);
     expect(labels(el)).toEqual([A.label]);
     expect(el.hasAttribute("data-done")).toBe(false);
@@ -85,7 +85,7 @@ describe(`tc-thinking-state`, () => {
 
   test("controlled done finishes when the page says so and reports the seconds", async () => {
     const onDone = vi.fn();
-    const el = await fixture<TcThinkingState>(html`<tc-thinking-state look=clean .steps=${[A, B]} step-ms="100" .done=${false} @tc-done=${(e: CustomEvent) => onDone(e.detail.seconds)}></tc-thinking-state>`);
+    const el = await fixture<TcThinkingState>(html`<tc-thinking-state .steps=${[A, B]} step-ms="100" .done=${false} @tc-done=${(e: CustomEvent) => onDone(e.detail.seconds)}></tc-thinking-state>`);
     await advance(el, 3000);
     expect(onDone).not.toHaveBeenCalled();
     expect(labels(el)).toContain(B.label);
@@ -98,7 +98,7 @@ describe(`tc-thinking-state`, () => {
 
   test("finished, the header counts the sources its searches turned up; hide-tally leaves it off", async () => {
     const MORE: ThinkingStep = { kind: "search", label: "Searched the docs", sources: [{ label: "Guide" }, { label: "API" }], moreSources: [{ label: "FAQ" }] };
-    const el = await fixture<TcThinkingState>(html`<tc-thinking-state look=clean .steps=${[A, SEARCH, MORE]} .done=${true}></tc-thinking-state>`);
+    const el = await fixture<TcThinkingState>(html`<tc-thinking-state .steps=${[A, SEARCH, MORE]} .done=${true}></tc-thinking-state>`);
     await el.updateComplete;
     expect(el.tally).toBe("4 sources");
     expect(el.querySelector(".ui-think__title")!.textContent!.replace(/\s+/g, " ")).toMatch(/^Worked for \d+s · 4 sources$/);
@@ -115,20 +115,20 @@ describe(`tc-thinking-state`, () => {
 
   test("the timeline reports each step it reveals", async () => {
     const onProgress = vi.fn();
-    const el = await fixture<TcThinkingState>(html`<tc-thinking-state look=clean .steps=${[A, B]} step-ms="400" @tc-progress-change=${(e: CustomEvent) => onProgress(e.detail.progress)}></tc-thinking-state>`);
+    const el = await fixture<TcThinkingState>(html`<tc-thinking-state .steps=${[A, B]} step-ms="400" @tc-progress-change=${(e: CustomEvent) => onProgress(e.detail.progress)}></tc-thinking-state>`);
     await advance(el, 2000);
     expect(onProgress).toHaveBeenLastCalledWith(2);
   });
 
   test("started-at sets where the header's timer counts from", async () => {
     vi.setSystemTime(1_000_000);
-    const el = await fixture<TcThinkingState>(html`<tc-thinking-state look=clean .steps=${[A]} progress="1" started-at=${1_000_000 - 65_000}></tc-thinking-state>`);
+    const el = await fixture<TcThinkingState>(html`<tc-thinking-state .steps=${[A]} progress="1" started-at=${1_000_000 - 65_000}></tc-thinking-state>`);
     await advance(el, 300);
     expect(el.querySelector(".ui-think__time")!.textContent).toBe("1m 05s");
   });
 
   test("open: the header toggles it; preventDefault keeps it (controlled)", async () => {
-    const el = await fixture<TcThinkingState>(html`<tc-thinking-state look=clean .steps=${[A]} .open=${false}></tc-thinking-state>`);
+    const el = await fixture<TcThinkingState>(html`<tc-thinking-state .steps=${[A]} .open=${false}></tc-thinking-state>`);
     const head = el.querySelector<HTMLButtonElement>(".ui-think__head")!;
     expect(head.getAttribute("aria-expanded")).toBe("false");
     const onOpen = vi.fn();
@@ -151,7 +151,7 @@ describe(`tc-thinking-state`, () => {
   });
 
   test("the live timer is painted without re-rendering", async () => {
-    const el = await fixture<TcThinkingState>(html`<tc-thinking-state look=clean .steps=${[A]} progress="1"></tc-thinking-state>`);
+    const el = await fixture<TcThinkingState>(html`<tc-thinking-state .steps=${[A]} progress="1"></tc-thinking-state>`);
     await advance(el, 100);
     const renders = vi.spyOn(el as unknown as { render: () => unknown }, "render");
     await advance(el, 3000, 250);
@@ -160,7 +160,7 @@ describe(`tc-thinking-state`, () => {
   });
 
   test("folded steps are inert; the header controls them", async () => {
-    const el = await fixture<TcThinkingState>(html`<tc-thinking-state look=clean .steps=${[SEARCH]} progress="1" .open=${false}></tc-thinking-state>`);
+    const el = await fixture<TcThinkingState>(html`<tc-thinking-state .steps=${[SEARCH]} progress="1" .open=${false}></tc-thinking-state>`);
     const head = el.querySelector<HTMLButtonElement>("button[aria-expanded]")!;
     const body = document.getElementById(head.getAttribute("aria-controls")!)!;
     expect(body.hasAttribute("inert")).toBe(true);
@@ -170,7 +170,7 @@ describe(`tc-thinking-state`, () => {
   });
 
   test("only the outcome is announced, from a region that's there from the start; the timer isn't in the name", async () => {
-    const el = await fixture<TcThinkingState>(html`<tc-thinking-state look=clean .steps=${[A]} step-ms="300" done-label="Done"></tc-thinking-state>`);
+    const el = await fixture<TcThinkingState>(html`<tc-thinking-state .steps=${[A]} step-ms="300" done-label="Done"></tc-thinking-state>`);
     expect(el.querySelector('[role="status"]')!.textContent).toBe("");
     expect(el.querySelector("ol")!.hasAttribute("aria-live")).toBe(false);
     expect(el.querySelector(".ui-think__time")!.getAttribute("aria-hidden")).toBe("true");
@@ -180,14 +180,14 @@ describe(`tc-thinking-state`, () => {
 
   test("loop stops by itself after a few runs", async () => {
     const onDone = vi.fn();
-    const el = await fixture<TcThinkingState>(html`<tc-thinking-state look=clean .steps=${[A]} step-ms="200" loop @tc-done=${onDone}></tc-thinking-state>`);
+    const el = await fixture<TcThinkingState>(html`<tc-thinking-state .steps=${[A]} step-ms="200" loop @tc-done=${onDone}></tc-thinking-state>`);
     await advance(el, 30_000, 250);
     expect(onDone).toHaveBeenCalledTimes(3);
   });
 
   test("loop stays put once focus is inside", async () => {
     const onDone = vi.fn();
-    const el = await fixture<TcThinkingState>(html`<tc-thinking-state look=clean .steps=${[A]} step-ms="200" loop @tc-done=${onDone}></tc-thinking-state>`);
+    const el = await fixture<TcThinkingState>(html`<tc-thinking-state .steps=${[A]} step-ms="200" loop @tc-done=${onDone}></tc-thinking-state>`);
     el.querySelector<HTMLButtonElement>("button")!.focus();
     await advance(el, 15_000, 250);
     expect(onDone).toHaveBeenCalledTimes(1);
@@ -195,7 +195,7 @@ describe(`tc-thinking-state`, () => {
 
   test("+N more shows the extra sources; Escape hides a source's tooltip without moving focus", async () => {
     const step: ThinkingStep = { ...SEARCH, kind: "search", moreSources: [{ label: "Wiki" }] } as ThinkingStep;
-    const el = await fixture<TcThinkingState>(html`<tc-thinking-state look=clean .steps=${[step]} progress="1"></tc-thinking-state>`);
+    const el = await fixture<TcThinkingState>(html`<tc-thinking-state .steps=${[step]} progress="1"></tc-thinking-state>`);
     const more = el.querySelector<HTMLButtonElement>(".ui-think__more")!;
     expect(more.textContent).toBe("+1 more");
     more.click();
@@ -215,23 +215,23 @@ describe(`tc-thinking-state`, () => {
   test("a source icon element is cloned", async () => {
     const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     icon.setAttribute("data-mine", "");
-    const el = await fixture<TcThinkingState>(html`<tc-thinking-state look=clean .steps=${[{ kind: "search", label: "S", sources: [{ label: "X", icon }] }]} progress="1"></tc-thinking-state>`);
+    const el = await fixture<TcThinkingState>(html`<tc-thinking-state .steps=${[{ kind: "search", label: "S", sources: [{ label: "X", icon }] }]} progress="1"></tc-thinking-state>`);
     expect(el.querySelector(".ui-think__favicon svg[data-mine]")).toBeTruthy();
     expect(icon.isConnected).toBe(false);
   });
 
   test("no timers left behind when removed", async () => {
-    const el = await fixture<TcThinkingState>(html`<tc-thinking-state look=clean .steps=${[A, B]} loop></tc-thinking-state>`);
+    const el = await fixture<TcThinkingState>(html`<tc-thinking-state .steps=${[A, B]} loop></tc-thinking-state>`);
     el.remove();
     expect(vi.getTimerCount()).toBe(0);
   });
 });
 
-test("axe: no violations in either look", async () => {
+test("axe: no violations", async () => {
   vi.useRealTimers();
   const wrap = await fixture(html`<div>
     <tc-thinking-state .steps=${[A, SEARCH]} progress="2" .done=${true}></tc-thinking-state>
-    <tc-thinking-state look="clean" .steps=${[A, SEARCH]} progress="2"></tc-thinking-state>
+    <tc-thinking-state .steps=${[A, SEARCH]} progress="2"></tc-thinking-state>
   </div>`);
   await settle();
   for (const a of wrap.getAnimations({ subtree: true })) if (a.effect?.getComputedTiming().iterations !== Infinity) a.finish();
@@ -260,7 +260,7 @@ const sectionRows = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-t
 
 describe(`tc-thinking-state: sections`, () => {
   test("each section shows its state and counts only the sources found so far", async () => {
-    const el = await fixture<TcThinkingState>(html`<tc-thinking-state look=clean .steps=${[FUNDERS, PILOT]} progress="1" .sections=${SECTIONS}></tc-thinking-state>`);
+    const el = await fixture<TcThinkingState>(html`<tc-thinking-state .steps=${[FUNDERS, PILOT]} progress="1" .sections=${SECTIONS}></tc-thinking-state>`);
     const outline = el.querySelector(".ui-think__outline")!;
     expect(outline.getAttribute("role")).toBe("group");
     expect(el.querySelector(`#${outline.getAttribute("aria-labelledby")}`)!.textContent).toBe("Report outline");
@@ -276,7 +276,7 @@ describe(`tc-thinking-state: sections`, () => {
   });
 
   test("a picked section marks the sources that feed it; picking it again lets go", async () => {
-    const el = await fixture<TcThinkingState>(html`<tc-thinking-state look=clean .steps=${[FUNDERS, PILOT]} progress="2" .sections=${SECTIONS}></tc-thinking-state>`);
+    const el = await fixture<TcThinkingState>(html`<tc-thinking-state .steps=${[FUNDERS, PILOT]} progress="2" .sections=${SECTIONS}></tc-thinking-state>`);
     const btn = sectionRows(el)[1].querySelector<HTMLButtonElement>(".ui-think__section-btn")!;
     btn.click();
     btn.blur();
@@ -293,7 +293,7 @@ describe(`tc-thinking-state: sections`, () => {
   });
 
   test("a source under focus marks the sections it feeds, and says so to screen readers", async () => {
-    const el = await fixture<TcThinkingState>(html`<tc-thinking-state look=clean .steps=${[FUNDERS]} progress="1" .sections=${SECTIONS}></tc-thinking-state>`);
+    const el = await fixture<TcThinkingState>(html`<tc-thinking-state .steps=${[FUNDERS]} progress="1" .sections=${SECTIONS}></tc-thinking-state>`);
     const rubric = el.querySelector<HTMLAnchorElement>('a[data-key="rubric"]')!;
     expect(rubric.textContent).toContain("Scoring rubric, feeds Aims, Methods");
     rubric.focus();
@@ -305,7 +305,7 @@ describe(`tc-thinking-state: sections`, () => {
   });
 
   test("without sections there's no outline, and sources say nothing more", async () => {
-    const el = await fixture<TcThinkingState>(html`<tc-thinking-state look=clean .steps=${[FUNDERS]} progress="1"></tc-thinking-state>`);
+    const el = await fixture<TcThinkingState>(html`<tc-thinking-state .steps=${[FUNDERS]} progress="1"></tc-thinking-state>`);
     expect(el.querySelector(".ui-think__outline")).toBeNull();
     expect(el.querySelector('a[data-key="rubric"]')!.textContent).not.toContain("feeds");
   });
@@ -322,7 +322,7 @@ describe(`tc-thinking-state: summary`, () => {
 
   test("finished, it shows time per step, the models and the sources, and folds the steps away", async () => {
     const opens: boolean[] = [];
-    const el = await fixture<TcThinkingState>(html`<tc-thinking-state look=clean variant="summary" .steps=${timed} progress="3" @tc-open-change=${(e: CustomEvent) => opens.push(e.detail.open)}></tc-thinking-state>`);
+    const el = await fixture<TcThinkingState>(html`<tc-thinking-state variant="summary" .steps=${timed} progress="3" @tc-open-change=${(e: CustomEvent) => opens.push(e.detail.open)}></tc-thinking-state>`);
     expect(el.querySelector(".ui-think__summary")).toBeNull();
     el.done = true;
     await el.updateComplete;
@@ -340,7 +340,7 @@ describe(`tc-thinking-state: summary`, () => {
   });
 
   test("without ms, each step's time is measured from when it appeared", async () => {
-    const el = await fixture<TcThinkingState>(html`<tc-thinking-state look=clean variant="summary" .steps=${[A, B]} progress="1"></tc-thinking-state>`);
+    const el = await fixture<TcThinkingState>(html`<tc-thinking-state variant="summary" .steps=${[A, B]} progress="1"></tc-thinking-state>`);
     await advance(el, 3000);
     el.progress = 2;
     await el.updateComplete;
@@ -351,7 +351,7 @@ describe(`tc-thinking-state: summary`, () => {
   });
 
   test("the trace variant shows no summary and keeps the steps open", async () => {
-    const el = await fixture<TcThinkingState>(html`<tc-thinking-state look=clean .steps=${timed} progress="3" .done=${true}></tc-thinking-state>`);
+    const el = await fixture<TcThinkingState>(html`<tc-thinking-state .steps=${timed} progress="3" .done=${true}></tc-thinking-state>`);
     expect(el.querySelector(".ui-think__summary")).toBeNull();
     expect(el.open).toBe(true);
   });
@@ -361,7 +361,7 @@ describe("sections and summary: axe", () => {
   for (const scheme of ["light", "dark"]) {
     test(`no axe violations, ${scheme}`, async () => {
       vi.useRealTimers();
-      const wrap = await fixture<HTMLElement>(html`<div data-look=clean style=${`color-scheme: ${scheme}; background: Canvas; padding: 8px`}>
+      const wrap = await fixture<HTMLElement>(html`<div data-tc style=${`color-scheme: ${scheme}; background: Canvas; padding: 8px`}>
         <tc-thinking-state .steps=${[FUNDERS, PILOT]} progress="2" .sections=${SECTIONS}></tc-thinking-state>
         <tc-thinking-state variant="summary" .steps=${[{ ...A, ms: 1200, model: "Claude Haiku" }, FUNDERS]} progress="2" .done=${true} .sections=${SECTIONS}></tc-thinking-state>
       </div>`);

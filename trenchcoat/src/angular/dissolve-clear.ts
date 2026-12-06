@@ -23,9 +23,6 @@ export class DissolveClear {
   @Input() set clearedLabel(v: TcDissolveClear["clearedLabel"]) {
     this.#el.clearedLabel = v;
   }
-  @Input() set look(v: TcDissolveClear["look"]) {
-    this.#el.look = v;
-  }
   /**
    * The field is about to be cleared ({ value }: DissolveClearDetail); cancelable – prevented, the text stays
    * Types $event; the element dispatches the event itself.

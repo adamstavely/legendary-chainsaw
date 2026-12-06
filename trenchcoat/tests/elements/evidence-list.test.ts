@@ -50,14 +50,14 @@ const EXHIBITS: Exhibit[] = [
 
 const row = (el: Element, id: string) => el.querySelector<HTMLButtonElement>(`.ui-evl__row[data-id="${id}"]`)!;
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
-const make = (look: "clean" = "clean") =>
-  fixture<TcEvidenceList>(html`<tc-evidence-list look=${look} note="Kept in the evidence system." .synced=${T + 24 * H} .exhibits=${EXHIBITS}></tc-evidence-list>`);
+const make = () =>
+  fixture<TcEvidenceList>(html`<tc-evidence-list note="Kept in the evidence system." .synced=${T + 24 * H} .exhibits=${EXHIBITS}></tc-evidence-list>`);
 
 describe("tc-evidence-list", () => {
   test(`each exhibit's reference, title, type, source tag, status and holder; the header's count and sync`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("evl");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect([...el.querySelectorAll(".ui-evl__ref")].map((r) => r.textContent)).toEqual(["E-101", "E-114", "E-120"]);
     expect(row(el, "a").querySelector(".ui-evl__tag")!.textContent!.replace(/\s+/g, " ").trim()).toBe("Client · A1");
     expect([...el.querySelectorAll<HTMLElement>(".ui-evl__tag")].map((t) => t.dataset.band)).toEqual(["high", "low"]);
@@ -208,11 +208,11 @@ describe("tc-evidence-list", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
-        <tc-evidence-list look="clean" description="Matter 24-0187" note="Kept in the evidence system." .exhibits=${EXHIBITS} .selected=${"a"}></tc-evidence-list>
-        <tc-evidence-list look="clean" description="Matter 24-0187" note="Kept in the evidence system." .exhibits=${EXHIBITS} .selected=${"a"}></tc-evidence-list>
-        <tc-evidence-list look="clean" .exhibits=${EXHIBITS} .selected=${"b"}></tc-evidence-list>
+        <tc-evidence-list description="Matter 24-0187" note="Kept in the evidence system." .exhibits=${EXHIBITS} .selected=${"a"}></tc-evidence-list>
+        <tc-evidence-list description="Matter 24-0187" note="Kept in the evidence system." .exhibits=${EXHIBITS} .selected=${"a"}></tc-evidence-list>
+        <tc-evidence-list .exhibits=${EXHIBITS} .selected=${"b"}></tc-evidence-list>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

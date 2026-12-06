@@ -30,7 +30,4 @@ export class GradientFloor {
   @Input() set playFor(v: TcGradientFloor["playFor"] | `${number}`) {
     this.#el.playFor = typeof v === "string" ? Number(v) : v;
   }
-  @Input() set look(v: TcGradientFloor["look"]) {
-    this.#el.look = v;
-  }
 }

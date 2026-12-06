@@ -23,9 +23,9 @@ const QUEUE = MONTHS.flatMap((x, k) => [
   { x, y: [42, 48, 61, 55, 70][k], series: "GPU" },
   { x, y: [12, 14, 13, 16, 18][k], series: "CPU" },
 ]);
-const make = (o: { look?: "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
+const make = (o: { bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
   fixture<TcLineChart>(
-    html`<div style="width: 640px"><tc-line-chart look=${o.look ?? "clean"} ?bare=${o.bare} ?still=${o.still} heading="Median queue time" unit=" min" .series=${"series"} .data=${o.data ?? QUEUE}></tc-line-chart></div>`,
+    html`<div style="width: 640px"><tc-line-chart ?bare=${o.bare} ?still=${o.still} heading="Median queue time" unit=" min" .series=${"series"} .data=${o.data ?? QUEUE}></tc-line-chart></div>`,
   ).then((w) => w.querySelector("tc-line-chart")!);
 const lines = (el: Element) => [...el.querySelectorAll<SVGPathElement>(".tc-xy__line")];
 
@@ -190,9 +190,9 @@ const ROWS = [
   { month: "2026-02", hot: 120, warm: 330, archive: 650 },
   { month: "2026-03", hot: 150, warm: 350, archive: 700 },
 ];
-const makeArea = (o: { look?: "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
+const makeArea = (o: { bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
   fixture<TcLineChart>(
-    html`<div style="width: 640px"><tc-line-chart fill="area" look=${o.look ?? "clean"} ?bare=${o.bare} ?still=${o.still} heading="Storage by tier" unit=" TB" .x=${"month"} .y=${["hot", "warm", "archive"]} .data=${o.data ?? ROWS}></tc-line-chart></div>`,
+    html`<div style="width: 640px"><tc-line-chart fill="area" ?bare=${o.bare} ?still=${o.still} heading="Storage by tier" unit=" TB" .x=${"month"} .y=${["hot", "warm", "archive"]} .data=${o.data ?? ROWS}></tc-line-chart></div>`,
   ).then((w) => w.querySelector("tc-line-chart")!);
 const areas = (el: Element) => [...el.querySelectorAll<SVGPathElement>(".tc-xy__area")];
 
@@ -254,9 +254,9 @@ const HOURS = [
 ];
 const WEEKS = ["W1", "W2", "W3", "W4", "W5", "W6"];
 const GPU = WEEKS.flatMap((x, k) => LABS.map((series, s) => ({ x, series, y: HOURS[s][k] })));
-const makeStream = (o: { look?: "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
+const makeStream = (o: { bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
   fixture<TcLineChart>(
-    html`<div style="width: 600px"><tc-line-chart stack="stream" look=${o.look ?? "clean"} ?bare=${o.bare} ?still=${o.still} heading="GPU hours" .series=${"series"} .data=${o.data ?? GPU}></tc-line-chart></div>`,
+    html`<div style="width: 600px"><tc-line-chart stack="stream" ?bare=${o.bare} ?still=${o.still} heading="GPU hours" .series=${"series"} .data=${o.data ?? GPU}></tc-line-chart></div>`,
   ).then((w) => w.querySelector("tc-line-chart")!);
 const names = (el: Element) => [...el.querySelectorAll(".tc-chart__value")].map((t) => t.textContent);
 

@@ -18,11 +18,10 @@ import { cleanup, finish, fixture, settle } from "./helpers";
 afterEach(() => cleanup());
 
 const plain = (s: string | null | undefined) => (s ?? "").replace(/\s+/g, " ").trim();
-const make = (o: { look?: string; state?: RunControlsState; width?: number; queue?: string[]; context?: number } = {}) =>
+const make = (o: { state?: RunControlsState; width?: number; queue?: string[]; context?: number } = {}) =>
   fixture<TcRunControls>(
     html`<tc-run-controls
       style=${`width: ${o.width ?? 620}px`}
-      look=${o.look ?? "clean"}
       state=${o.state ?? "idle"}
       partial="1240"
       .context=${o.context ?? 0.62}
@@ -41,9 +40,9 @@ const record = (el: Element, names: string[]) => {
 
 describe("tc-run-controls", () => {
   test(`idle – the field, Send, Chat or Act, permissions and the context`, async () => {
-    const el = await make({ look: "clean" });
+    const el = await make({});
     expect(el.dataset.ui).toBe("runc");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector(".ui-runc__status")).toBeNull();
     expect(field(el).placeholder).toBe("Ask anything");
     expect(plain(round(el).textContent)).toBe("Send");
@@ -275,10 +274,10 @@ describe("tc-run-controls", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe: no violations in either look (${theme})`, async () => {
+    test(`axe: no violations (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style=${theme === "dark" ? "background: #0e0e10; color-scheme: dark" : ""}>
         <tc-run-controls style="width: 620px" state="streaming" .context=${0.62} .queue=${["Then shorten the budget notes"]}></tc-run-controls>
-        <tc-run-controls style="width: 620px" look="clean" state="stopped" partial="1240" heading="Assistant" .context=${0.93}></tc-run-controls>
+        <tc-run-controls style="width: 620px" state="stopped" partial="1240" heading="Assistant" .context=${0.93}></tc-run-controls>
         <tc-run-controls style="width: 360px" state="disconnected" partial="12"></tc-run-controls>
       </div>`);
       await finish(wrap);

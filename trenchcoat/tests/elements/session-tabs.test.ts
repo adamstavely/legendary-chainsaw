@@ -22,8 +22,8 @@ const TABS: SessionTab[] = [
   { id: "ledger", title: "Ledger variance", status: "waiting", unread: true },
   { id: "travel", title: "Travel sampling", status: "failed", closable: false },
 ];
-const make = (look: "clean" = "clean", width = 720) =>
-  fixture<TcSessionTabs>(html`<div style="width: ${width}px"><tc-session-tabs look=${look} active="q3" .tabs=${TABS}></tc-session-tabs></div>`).then((w) => w.querySelector("tc-session-tabs")!);
+const make = (width = 720) =>
+  fixture<TcSessionTabs>(html`<div style="width: ${width}px"><tc-session-tabs active="q3" .tabs=${TABS}></tc-session-tabs></div>`).then((w) => w.querySelector("tc-session-tabs")!);
 const ids = (el: Element) => [...el.querySelectorAll<HTMLElement>("[data-tab]")].map((t) => t.dataset.tab);
 const tab = (el: Element, id: string) => el.querySelector<HTMLElement>(`[data-tab="${id}"] [role="tab"]`)!;
 const key = (k: string, extra: KeyboardEventInit = {}) => document.activeElement!.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true, ...extra }));
@@ -31,9 +31,9 @@ const focusedTab = () => (document.activeElement as HTMLElement).closest<HTMLEle
 
 describe("tc-session-tabs", () => {
   test(`a tablist with one tab stop, the open tab selected`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("stab");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     const list = el.querySelector('[role="tablist"]')!;
     expect(list.getAttribute("aria-label")).toBe("Open chats");
     expect(list.querySelectorAll('[role="tab"]')).toHaveLength(4);
@@ -221,10 +221,10 @@ describe("tc-session-tabs", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = document.body.appendChild(document.createElement("div"));
       wrap.style.cssText = `color-scheme: ${theme}; width: 360px`;
-      wrap.innerHTML = `<tc-session-tabs look="clean" active="ledger"></tc-session-tabs><tc-session-tabs look="clean" active="q3"></tc-session-tabs>`;
+      wrap.innerHTML = `<tc-session-tabs active="ledger"></tc-session-tabs><tc-session-tabs active="q3"></tc-session-tabs>`;
       for (const el of wrap.querySelectorAll<TcSessionTabs>("tc-session-tabs")) el.tabs = [...TABS, { id: "x", title: "Fixed asset roll-forward" }, { id: "y", title: "Payroll cut-off test" }];
       await settle(wrap);
       await expect.poll(() => wrap.querySelectorAll(".ui-stab__more").length).toBe(2);

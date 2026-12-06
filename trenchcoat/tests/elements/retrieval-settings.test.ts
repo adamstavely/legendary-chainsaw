@@ -40,8 +40,8 @@ const VALUE: RetrievalSettingsValue = {
   ],
 };
 
-const mount = (value: RetrievalSettingsValue = VALUE, look: "clean" = "clean") =>
-  fixture<TcRetrievalSettings>(html`<tc-retrieval-settings look=${look} .value=${value} .filterFields=${FIELDS} .rerankModels=${MODELS}></tc-retrieval-settings>`);
+const mount = (value: RetrievalSettingsValue = VALUE) =>
+  fixture<TcRetrievalSettings>(html`<tc-retrieval-settings .value=${value} .filterFields=${FIELDS} .rerankModels=${MODELS}></tc-retrieval-settings>`);
 const changes = (el: Element) => {
   const seen: RetrievalSettingsValue[] = [];
   el.addEventListener("tc-value-change", (e) => seen.push((e as CustomEvent<RetrievalSettingsChange>).detail.value));
@@ -72,9 +72,9 @@ describe("retrievalSettingsProblem", () => {
 
 describe("tc-retrieval-settings", () => {
   test(`the host is a group named by the heading, and the pipeline reads the settings`, async () => {
-    const el = await mount(VALUE, "clean");
+    const el = await mount(VALUE);
     expect(el.dataset.ui).toBe("rset");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.getAttribute("role")).toBe("group");
     expect(el.getAttribute("aria-label")).toBe("Retrieval");
     expect(!!el.querySelector(".ui-rset__card")).toBe(false);
@@ -409,11 +409,11 @@ describe("tc-retrieval-settings", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, with an error and an estimate showing`, async () => {
+    test(`axe (${theme}): no violations, with an error and an estimate showing`, async () => {
       const estimate = { latencyMs: 168, cost: 0.002, contextTokens: 3800, note: "Reranking is most of the wait.", stages: { retrieve: 84, filter: 10, rerank: 74 } };
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-retrieval-settings .value=${{ ...VALUE, topN: 60 }} .filterFields=${FIELDS} .rerankModels=${MODELS} .estimate=${estimate} .indexed=${{ chunkSize: 256, chunkOverlap: 32 }}></tc-retrieval-settings>
-        <tc-retrieval-settings look="clean" .value=${{ ...VALUE, rerank: false, filters: [{ id: "z", field: "product", operator: "is", value: "" }] }} .filterFields=${FIELDS} .rerankModels=${MODELS} .estimate=${estimate}></tc-retrieval-settings>
+        <tc-retrieval-settings .value=${{ ...VALUE, rerank: false, filters: [{ id: "z", field: "product", operator: "is", value: "" }] }} .filterFields=${FIELDS} .rerankModels=${MODELS} .estimate=${estimate}></tc-retrieval-settings>
       </div>`);
       for (const a of wrap.getAnimations?.({ subtree: true }) ?? []) a.finish();
       await settle();

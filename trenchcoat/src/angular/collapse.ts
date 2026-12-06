@@ -19,7 +19,4 @@ export class Collapse {
   @Input() set open(v: TcCollapse["open"] | "" | "true" | "false") {
     this.#el.open = typeof v === "string" ? v !== "false" : v;
   }
-  @Input() set look(v: TcCollapse["look"]) {
-    this.#el.look = v;
-  }
 }

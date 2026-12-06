@@ -43,7 +43,4 @@ export class BadgePop {
   @Input() set locale(v: TcBadgePop["locale"]) {
     this.#el.locale = v;
   }
-  @Input() set look(v: TcBadgePop["look"]) {
-    this.#el.look = v;
-  }
 }

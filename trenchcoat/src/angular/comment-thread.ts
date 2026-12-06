@@ -46,9 +46,6 @@ export class CommentThread {
   @Input() set readonly(v: TcCommentThread["readonly"] | "" | "true" | "false") {
     this.#el.readonly = typeof v === "string" ? v !== "false" : v;
   }
-  @Input() set look(v: TcCommentThread["look"]) {
-    this.#el.look = v;
-  }
   /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
   @Input() set hideIcon(v: TcCommentThread["hideIcon"] | "" | "true" | "false") {
     this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;

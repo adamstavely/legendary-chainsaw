@@ -35,9 +35,9 @@ const type = (input: HTMLInputElement | HTMLTextAreaElement, value: string) => {
 
 describe("tc-test-run-panel", () => {
   test(`the host is the root; the badge, an empty log, a labelled field and Send held back`, async () => {
-    const el = await fixture<TcTestRunPanel>(html`<tc-test-run-panel look=clean agent="Policy QA" version="v14"></tc-test-run-panel>`);
+    const el = await fixture<TcTestRunPanel>(html`<tc-test-run-panel agent="Policy QA" version="v14"></tc-test-run-panel>`);
     expect(el.dataset.ui).toBe("trp");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(getComputedStyle(el).display).toBe("block");
     expect(el.querySelector(".tc-head__title")!.textContent).toBe("Test");
     expect(text(el.querySelector(".ui-trp__badge"))).toBe("Testing draft v14");
@@ -265,12 +265,12 @@ describe("tc-test-run-panel", () => {
     await act(async () => root.unmount());
   });
 
-  test("axe: no violations in either look or theme – with turns, tool cards, saved, variables open, and empty", async () => {
+  test("axe: no violations or theme – with turns, tool cards, saved, variables open, and empty", async () => {
     for (const theme of ["light", "dark"]) {
       const wrap = await fixture(html`<div data-tc-theme=${theme}>
         <div style="width: 420px"><tc-test-run-panel agent="Policy QA" version="v14" .turns=${TURNS} .saved=${["a1"]} .variables=${[{ key: "region", value: "EU" }]}></tc-test-run-panel></div>
-        <div style="width: 420px"><tc-test-run-panel look="clean" target="live" version="v13" .turns=${[...TURNS, { id: "u2", role: "user", text: "Trains?" }, { id: "a2", role: "agent", text: "Thinking", streaming: true }]}></tc-test-run-panel></div>
-        <div style="width: 300px"><tc-test-run-panel look="clean"></tc-test-run-panel></div>
+        <div style="width: 420px"><tc-test-run-panel target="live" version="v13" .turns=${[...TURNS, { id: "u2", role: "user", text: "Trains?" }, { id: "a2", role: "agent", text: "Thinking", streaming: true }]}></tc-test-run-panel></div>
+        <div style="width: 300px"><tc-test-run-panel></tc-test-run-panel></div>
       </div>`);
       wrap.querySelector<HTMLButtonElement>(".ui-trp__vars-toggle")!.click();
       await settle();

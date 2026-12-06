@@ -71,9 +71,6 @@ export class CapabilityNotice {
   @Input() set open(v: TcCapabilityNotice["open"] | "" | "true" | "false") {
     this.#el.open = typeof v === "string" ? v !== "false" : v;
   }
-  @Input() set look(v: TcCapabilityNotice["look"]) {
-    this.#el.look = v;
-  }
   /**
    * The distance detail was opened or closed; detail `{ open }`: CapabilityOpenChange. Cancelable.
    * Types $event; the element dispatches the event itself.

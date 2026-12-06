@@ -19,9 +19,8 @@ afterEach(cleanup);
 const NOW = new Date(2026, 6, 20, 12).getTime();
 const at = (m: number, d: number, h = 12) => new Date(2026, m - 1, d, h).getTime();
 const text = (el: Element, sel: string) => el.querySelector(sel)?.textContent?.replace(/\s+/g, " ").trim();
-const make = (look: "clean" = "clean") =>
+const make = () =>
   fixture<TcWorkItem>(html`<tc-work-item
-    look=${look}
     heading="NeuroBench-E harness"
     status="active"
     note="Energy-normalised benchmark."
@@ -38,9 +37,9 @@ const make = (look: "clean" = "clean") =>
 
 describe("tc-work-item", () => {
   test(`the title is a button in a heading; status, progress, due, people, outcome, money, effort and source`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("wki");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     const title = el.querySelector("h4 > button.ui-wki__title")!;
     expect(title.textContent).toBe("NeuroBench-E harness");
     expect(text(el, ".ui-wki__status")).toBe("Status: Active");
@@ -156,12 +155,12 @@ describe("tc-work-item", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base); display: grid; gap: 12px; grid-template-columns: 1fr 1fr">
         <tc-work-item heading="Harness" status="active" note="On track." .progress=${0.6} .due=${at(8, 15)} .now=${NOW} .people=${[{ name: "Jonah Tran" }]} outcome="fills 1 gap" .spent=${360_000} .budget=${600_000} effort="1.5 FTE" source="Synced · read-only"></tc-work-item>
-        <tc-work-item look="clean" heading="Rule" status="blocked" note="Waiting on chips." .progress=${0.35} .due=${at(6, 1)} .now=${NOW} .spent=${950_000} .budget=${900_000} href="#rule"></tc-work-item>
+        <tc-work-item heading="Rule" status="blocked" note="Waiting on chips." .progress=${0.35} .due=${at(6, 1)} .now=${NOW} .spent=${950_000} .budget=${900_000} href="#rule"></tc-work-item>
         <tc-work-item heading="Compiler" status="review" .progress=${0.9}></tc-work-item>
-        <tc-work-item look="clean" heading="Mapping" status="done" .progress=${1}></tc-work-item>
+        <tc-work-item heading="Mapping" status="done" .progress=${1}></tc-work-item>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

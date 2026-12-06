@@ -21,11 +21,11 @@ const ITEMS: PanelDockItem[] = [
   { id: "ledger", title: "ledger-q3.csv", kind: "File" },
   { id: "policy", title: "Expense policy §4.2", kind: "Source", closable: false },
 ];
-const make = (look: "clean" = "clean") =>
+const make = () =>
   fixture<HTMLElement>(
     html`<div style="display: flex; justify-content: flex-end; width: 900px; height: 360px">
       <button class="launcher">Open panel</button>
-      <tc-panel-dock look=${look} active="draft" .items=${ITEMS} .width=${400}>
+      <tc-panel-dock active="draft" .items=${ITEMS} .width=${400}>
         <article slot="draft"><p>The report draft</p></article>
         <div slot="ledger"><p>1,284 rows</p></div>
         <div slot="policy"><p>Approval within 30 days</p></div>
@@ -38,9 +38,9 @@ const key = (k: string) => document.activeElement!.dispatchEvent(new KeyboardEve
 
 describe("tc-panel-dock", () => {
   test(`tabs with one tab stop; the active child is the tab panel, the rest hidden`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("pdk");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector(".ui-pdk__tabs")!.getAttribute("role")).toBe("tablist");
     expect(el.querySelectorAll('[role="tab"][tabindex="0"]')).toHaveLength(1);
     expect(tab(el, "draft").getAttribute("aria-selected")).toBe("true");
@@ -257,12 +257,12 @@ describe("tc-panel-dock", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, open and collapsed`, async () => {
+    test(`axe (${theme}): no violations, open and collapsed`, async () => {
       const wrap = document.body.appendChild(document.createElement("div"));
       wrap.style.cssText = `color-scheme: ${theme}; display: flex; gap: 16px; height: 320px; width: 1000px`;
-      wrap.innerHTML = `<tc-panel-dock look="clean" active="draft"><article slot="draft"><p>The draft</p></article><div slot="ledger"><p>Rows</p></div></tc-panel-dock>
-        <tc-panel-dock look="clean" active="ledger"><article slot="draft"><p>The draft</p></article><div slot="ledger"><p>Rows</p></div></tc-panel-dock>
-        <tc-panel-dock look="clean" collapsed></tc-panel-dock>`;
+      wrap.innerHTML = `<tc-panel-dock active="draft"><article slot="draft"><p>The draft</p></article><div slot="ledger"><p>Rows</p></div></tc-panel-dock>
+        <tc-panel-dock active="ledger"><article slot="draft"><p>The draft</p></article><div slot="ledger"><p>Rows</p></div></tc-panel-dock>
+        <tc-panel-dock collapsed></tc-panel-dock>`;
       for (const el of wrap.querySelectorAll<TcPanelDock>("tc-panel-dock")) Object.assign(el, { items: ITEMS, width: 300 });
       await settle(wrap);
       await finish(wrap);

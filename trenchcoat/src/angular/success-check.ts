@@ -23,7 +23,4 @@ export class SuccessCheck {
   @Input() set playKey(v: TcSuccessCheck["playKey"]) {
     this.#el.playKey = v;
   }
-  @Input() set look(v: TcSuccessCheck["look"]) {
-    this.#el.look = v;
-  }
 }

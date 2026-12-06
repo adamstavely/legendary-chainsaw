@@ -56,12 +56,12 @@ const finishAnimations = () => document.getAnimations().forEach((a) => a.effect?
 
 describe("tc-extraction-review", () => {
   test("the host is the root; the progress sits inside the card", async () => {
-    const el = await fixture<TcExtractionReview>(html`<tc-extraction-review look="clean" heading="Invoice INV-2041" source="inv-2041.pdf" .pages=${PAGES} .fields=${FIELDS}></tc-extraction-review>`);
+    const el = await fixture<TcExtractionReview>(html`<tc-extraction-review heading="Invoice INV-2041" source="inv-2041.pdf" .pages=${PAGES} .fields=${FIELDS}></tc-extraction-review>`);
     expect(el.dataset.ui).toBe("xrev");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector(":scope > .ui-xrev__card > .ui-xrev__foot")).not.toBeNull();
-    const provided = await fixture(html`<tc-look-provider look="clean"><tc-extraction-review .fields=${FIELDS}></tc-extraction-review></tc-look-provider>`);
-    expect(provided.querySelector("tc-extraction-review")!.dataset.look).toBe("clean");
+    const provided = await fixture(html`<div><tc-extraction-review .fields=${FIELDS}></tc-extraction-review></div>`);
+    expect(provided.querySelector("tc-extraction-review")!.dataset.tc).toBe("");
   });
 
   test("a grid named by the heading: one row per field with its value, confidence and three buttons", async () => {
@@ -351,8 +351,8 @@ describe("tc-extraction-review", () => {
       ];
       const wrap = await fixture(
         html`<div data-tc-theme=${theme} style="padding: 16px; background: ${theme === "dark" ? "#0e0e10" : "#fff"}">
-          <tc-extraction-review look=clean heading="Invoice" source="inv.pdf" .pages=${PAGES} .fields=${reviewed}></tc-extraction-review>
-          <div style="width: 360px"><tc-extraction-review look=clean .pages=${PAGES} .fields=${FIELDS}></tc-extraction-review></div>
+          <tc-extraction-review heading="Invoice" source="inv.pdf" .pages=${PAGES} .fields=${reviewed}></tc-extraction-review>
+          <div style="width: 360px"><tc-extraction-review .pages=${PAGES} .fields=${FIELDS}></tc-extraction-review></div>
         </div>`,
       );
       const first = wrap.querySelector("tc-extraction-review")!;

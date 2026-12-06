@@ -39,9 +39,8 @@ const TEAMS: OrgTeam[] = [
 
 const row = (el: Element, key: string) => el.querySelector<HTMLElement>(`[data-key="${key}"]`)!;
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
-const make = (look: "clean" = "clean", expanded: string[] = []) =>
+const make = (expanded: string[] = []) =>
   fixture<TcOrgUnitCard>(html`<tc-org-unit-card
-    look=${look}
     code="CIS"
     heading="Intelligent Systems"
     description="Learning and autonomy."
@@ -56,9 +55,9 @@ const make = (look: "clean" = "clean", expanded: string[] = []) =>
 
 describe("tc-org-unit-card", () => {
   test(`the header, lead, health, stats and teams, with one tab stop`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("orgu");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector(".tc-head__title")!.textContent).toBe("Intelligent Systems");
     expect(el.querySelector(".ui-orgu__code")!.textContent).toBe("CIS");
     expect(el.querySelector(".ui-orgu__lead")!.textContent!.replace(/\s+/g, " ").trim()).toBe("MO Centre lead Marcus Okonkwo Principal Investigator");
@@ -112,7 +111,7 @@ describe("tc-org-unit-card", () => {
   });
 
   test("keyboard: ↑ ↓ Home End through teams and open items; → opens and steps in; ← steps out and closes; Enter opens an item", async () => {
-    const el = await make("clean", ["cog"]);
+    const el = await make(["cog"]);
     const opened: OrgOpen[] = [];
     el.addEventListener("tc-open", (e) => opened.push((e as CustomEvent<OrgOpen>).detail));
     const at = () => document.activeElement?.getAttribute("data-key");
@@ -145,7 +144,7 @@ describe("tc-org-unit-card", () => {
   });
 
   test("the tab stop moves back to the team when its items close while one has it", async () => {
-    const el = await make("clean", ["cog"]);
+    const el = await make(["cog"]);
     row(el, "i:cog:adv").focus();
     await settle();
     expect(row(el, "i:cog:adv").getAttribute("tabindex")).toBe("0");
@@ -260,10 +259,10 @@ describe("tc-org-unit-card", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-org-unit-card code="CIS" heading="Intelligent Systems" description="Learning and autonomy." .lead=${{ name: "Marcus Okonkwo", title: "PI" }} .health=${{ "on-track": 2, watch: 1, "at-risk": 1 }} .stats=${STATS} .teams=${TEAMS} .expanded=${["cog"]} .actions=${[{ id: "brief", label: "Brief", variant: "primary" }]}></tc-org-unit-card>
-        <tc-org-unit-card look="clean" heading="Autonomy" .stats=${STATS} .teams=${TEAMS} .expanded=${["auto"]}></tc-org-unit-card>
+        <tc-org-unit-card heading="Autonomy" .stats=${STATS} .teams=${TEAMS} .expanded=${["auto"]}></tc-org-unit-card>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

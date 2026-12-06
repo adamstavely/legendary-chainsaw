@@ -17,7 +17,6 @@ import { cleanup, fixture, settle } from "./helpers";
 
 afterEach(cleanup);
 
-const looks = ["clean"] as const;
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const plain = (s: string | null | undefined) => (s ?? "").replace(/ /g, " ").replace(/\s+/g, " ").trim();
 const SAFEGUARDS: FrictionSafeguard[] = [
@@ -31,8 +30,8 @@ const SAFEGUARDS: FrictionSafeguard[] = [
   { id: "export", label: "Export review", modes: { elevated: { state: "tightened", change: "A second person signs off" }, deadline: { state: "tightened", change: "Unverified high-confidence claims block export" } } },
   { id: "nudges", label: "Reflection prompts", modes: { deadline: { state: "off", change: "Paused until the deadline passes" } } },
 ];
-const profile = (o: { look?: string; mode?: string } = {}) =>
-  fixture<TcFrictionProfile>(html`<tc-friction-profile look=${o.look ?? "clean"} scope="This session" mode=${o.mode ?? "standard"} .safeguards=${SAFEGUARDS}></tc-friction-profile>`);
+const profile = (o: { mode?: string } = {}) =>
+  fixture<TcFrictionProfile>(html`<tc-friction-profile scope="This session" mode=${o.mode ?? "standard"} .safeguards=${SAFEGUARDS}></tc-friction-profile>`);
 const radios = (el: Element) => [...el.querySelectorAll<HTMLButtonElement>('[role="radio"]')];
 const pick = async (el: Element, label: string) => {
   radios(el)
@@ -44,21 +43,19 @@ const rows = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-frp__ite
 const apply = (el: Element) => el.querySelector<HTMLButtonElement>(".ui-frp__btn--primary");
 
 describe("tc-friction-profile", () => {
-  for (const look of looks) {
-    test(`${look}: the host is the root and a region named by its heading; the switch follows the look`, async () => {
-      const el = await profile({ look });
-      expect(el.dataset.ui).toBe("frp");
-      expect(el.dataset.look).toBe(look);
-      expect(el.getAttribute("role")).toBe("region");
-      expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("Friction profile");
-      expect(el.querySelector(".tc-head__sub")!.textContent).toBe("This session");
-      expect(!!el.querySelector(".ui-frp__card .tc-head")).toBe(true);
-      expect(el.querySelector<HTMLElement>("tc-segmented-control")!.dataset.look).toBe(look);
-      expect(el.querySelector(".ui-frp__pill")!.textContent).toBe("Standard");
-      expect(plain(el.querySelector(".ui-frp__status")!.textContent)).toBe("In force: Standard");
-      expect(el.querySelector(".ui-frp__actions")).toBeNull();
-    });
-  }
+  test(`the host is the root and a region named by its heading`, async () => {
+    const el = await profile();
+    expect(el.dataset.ui).toBe("frp");
+    expect(el.dataset.tc).toBe("");
+    expect(el.getAttribute("role")).toBe("region");
+    expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("Friction profile");
+    expect(el.querySelector(".tc-head__sub")!.textContent).toBe("This session");
+    expect(!!el.querySelector(".ui-frp__card .tc-head")).toBe(true);
+    expect(el.querySelector<HTMLElement>("tc-segmented-control")!.dataset.tc).toBe("");
+    expect(el.querySelector(".ui-frp__pill")!.textContent).toBe("Standard");
+    expect(plain(el.querySelector(".ui-frp__status")!.textContent)).toBe("In force: Standard");
+    expect(el.querySelector(".ui-frp__actions")).toBeNull();
+  });
 
   test("the switch: a radio group named Mode, one radio per mode, described by the mode's line", async () => {
     const el = await profile();
@@ -281,12 +278,12 @@ describe("tc-friction-profile", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe: no violations in either look (${theme})`, async () => {
+    test(`axe: no violations (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style=${theme === "dark" ? "background: #0e0e10" : ""}>
         <tc-friction-profile scope="In force" .safeguards=${SAFEGUARDS}></tc-friction-profile>
         <tc-friction-profile heading="Deadline" mode="deadline" reason="Filing" until="2026-10-27T17:00" .safeguards=${SAFEGUARDS}></tc-friction-profile>
-        <tc-friction-profile look="clean" heading="Clean" mode="elevated" .safeguards=${SAFEGUARDS}></tc-friction-profile>
-        <tc-friction-profile look="clean" heading="Empty"></tc-friction-profile>
+        <tc-friction-profile heading="Clean" mode="elevated" .safeguards=${SAFEGUARDS}></tc-friction-profile>
+        <tc-friction-profile heading="Empty"></tc-friction-profile>
       </div>`);
       // Previews: deadline (with its fields, marked missing) in the first, standard in the third
       const [a, , c] = wrap.querySelectorAll("tc-friction-profile");

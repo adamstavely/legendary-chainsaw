@@ -19,7 +19,4 @@ export class EmptyCalendar {
   @Input() set label(v: TcEmptyCalendar["label"]) {
     this.#el.label = v;
   }
-  @Input() set look(v: TcEmptyCalendar["look"]) {
-    this.#el.look = v;
-  }
 }

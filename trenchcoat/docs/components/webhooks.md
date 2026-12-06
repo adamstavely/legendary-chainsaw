@@ -9,7 +9,7 @@
 Webhook endpoints: address, events, an on/off switch and delivery health in words ("3 of 48 failed in the last 24 hours"), recent deliveries with status, timing, attempt and Retry, Add and Edit in place (https only, events with All events), Send test event, Delete asked in place, and a masked signing secret
 
 - **Element:** `<tc-webhooks>`
-- **Size:** 10.6 KB gzip · 36.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.5 KB gzip · 36.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -351,17 +351,16 @@ Endpoints are a list labelled by the heading. Each switch is a `switch` named wi
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 28.5 KB | 8.2 KB |
-| Lit · the library every element is built on, the parts it uses | 21.2 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 27.8 KB | 8.1 KB |
+| Lit · the library every element is built on, the parts it uses | 17.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.5 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **38.2 KB** | **11.1 KB** |
-| With Lit – the first component on a page | 60.5 KB | 18.4 KB |
+| **Added to a page that already has Lit** | **36.0 KB** | **10.5 KB** |
+| With Lit – the first component on a page | 54.8 KB | 17.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -369,11 +368,11 @@ Endpoints are a list labelled by the heading. Each switch is a `switch` named wi
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.7 ms** | the gallery demo's data, 238 DOM nodes – to layout, median of 7 |
-| Typical update | **0.8 ms** | one item of eventTypes replaced |
-| First on the page | 8.9 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.4 ms | eventTypes: first render, 238 nodes; update 0.6 ms |
-| 1,000 items | 1.6 ms | eventTypes: first render, 238 nodes; update 0.5 ms |
+| First render | **1.9 ms** | the gallery demo's data, 238 DOM nodes – to layout, median of 7 |
+| Typical update | **1.0 ms** | one item of eventTypes replaced |
+| First on the page | 13 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.8 ms | eventTypes: first render, 238 nodes; update 0.7 ms |
+| 1,000 items | 1.9 ms | eventTypes: first render, 238 nodes; update 0.6 ms |
 
 What it renders doesn't grow with eventTypes (tested to 1,000 items).
 

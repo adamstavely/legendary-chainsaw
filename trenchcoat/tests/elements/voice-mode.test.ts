@@ -27,7 +27,7 @@ describe("tc-voice-mode", () => {
   test("the host is the root; the orb shows the state", async () => {
     const el = await fixture<TcVoiceMode>(html`<tc-voice-mode state="listening" .turns=${turns}></tc-voice-mode>`);
     expect(el.dataset.ui).toBe("vm");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.dataset.state).toBe("listening");
     const orb = el.querySelector("tc-voice-orb")!;
     expect(orb.state).toBe("listening");
@@ -254,8 +254,8 @@ describe("tc-voice-mode", () => {
       const partial: VoiceTurn[] = [...turns, { id: "u2", role: "user", text: "Yes, and add", partial: true }];
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="background: Canvas">
         <tc-voice-mode heading="Atlas" state="speaking" .turns=${partial}></tc-voice-mode>
-        <tc-voice-mode look="clean" state="listening" muted .turns=${turns}></tc-voice-mode>
-        <tc-voice-mode look="clean" .captions=${false}></tc-voice-mode>
+        <tc-voice-mode state="listening" muted .turns=${turns}></tc-voice-mode>
+        <tc-voice-mode .captions=${false}></tc-voice-mode>
       </div>`);
       // Entry animations finish before axe measures contrast
       wrap

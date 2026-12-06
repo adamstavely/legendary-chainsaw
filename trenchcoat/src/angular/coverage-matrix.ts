@@ -59,9 +59,6 @@ export class CoverageMatrix {
   @Input() set totalLabel(v: TcCoverageMatrix["totalLabel"]) {
     this.#el.totalLabel = v;
   }
-  @Input() set look(v: TcCoverageMatrix["look"]) {
-    this.#el.look = v;
-  }
   /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
   @Input() set hideIcon(v: TcCoverageMatrix["hideIcon"] | "" | "true" | "false") {
     this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;

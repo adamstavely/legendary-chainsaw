@@ -389,7 +389,7 @@ export class TcConversationBranches extends TcElement {
             ${this.replyActions.length
               ? keyed(
                   m.id,
-                  html`<tc-message-actions class="ui-cvb__actions" data-message-id=${m.id} .look=${"clean"} .text=${m.text} .actions=${this.replyActions} label="Reply actions"></tc-message-actions>`,
+                  html`<tc-message-actions class="ui-cvb__actions" data-message-id=${m.id} .text=${m.text} .actions=${this.replyActions} label="Reply actions"></tc-message-actions>`,
                 )
               : nothing}
           </div>`

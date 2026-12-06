@@ -16,7 +16,7 @@ import { cleanup, finish, fixture, settle } from "./helpers";
 
 afterEach(cleanup);
 
-const make = (output = "", look: "clean" = "clean") => fixture<TcTerminal>(html`<tc-terminal look=${look} .output=${output}></tc-terminal>`);
+const make = (output = "") => fixture<TcTerminal>(html`<tc-terminal .output=${output}></tc-terminal>`);
 const input = (el: Element) => el.querySelector<HTMLInputElement>(".ui-trm__input")!;
 const press = (el: Element, key: string, init: KeyboardEventInit = {}) => input(el).dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true, ...init }));
 const frames = async (n: number) => {
@@ -30,9 +30,9 @@ async function type(el: TcTerminal, text: string) {
 
 describe("tc-terminal", () => {
   test(`draws output with colours as text, never HTML`, async () => {
-    const el = await make("\x1b[31mred\x1b[0m plain\n<b>not bold</b>\n", "clean");
+    const el = await make("\x1b[31mred\x1b[0m plain\n<b>not bold</b>\n");
     expect(el.dataset.ui).toBe("trm");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector(".ui-trm__fg-red")!.textContent).toBe("red");
     expect(el.querySelector(".ui-trm__out b")).toBeNull();
     expect(el.text).toBe("red plain\n<b>not bold</b>");
@@ -247,7 +247,7 @@ describe("tc-terminal", () => {
       test(`axe: ${theme}`, async () => {
         document.documentElement.classList.toggle("dark", theme === "dark");
         document.documentElement.style.colorScheme = theme;
-        const el = await make("\x1b[32mok\x1b[0m \x1b[31mfailed\x1b[0m \x1b[2mdim\x1b[0m\n", "clean");
+        const el = await make("\x1b[32mok\x1b[0m \x1b[31mfailed\x1b[0m \x1b[2mdim\x1b[0m\n");
         el.running = true;
         await settle(el.parentElement!);
         await finish(el.parentElement!);

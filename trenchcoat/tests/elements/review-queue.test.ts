@@ -37,9 +37,9 @@ async function queue(extra: Partial<TcReviewQueue> = {}) {
 
 describe("tc-review-queue", () => {
   test(`the host is the root; progress, the item with its reference, a radio group per criterion`, async () => {
-    const el = await fixture<TcReviewQueue>(html`<tc-review-queue look=clean .items=${ITEMS}></tc-review-queue>`);
+    const el = await fixture<TcReviewQueue>(html`<tc-review-queue .items=${ITEMS}></tc-review-queue>`);
     expect(el.dataset.ui).toBe("rvq");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector(".tc-head__title")!.textContent).toBe("Review queue");
     expect(text(el.querySelector(".ui-rvq__progress-text"))).toBe("0 of 3");
     const bar = el.querySelector('[role="progressbar"]')!;
@@ -307,12 +307,12 @@ describe("tc-review-queue", () => {
     await act(async () => root.unmount());
   });
 
-  test("axe: no violations in either look or theme – mid-item with an error, narrow, done, and the keys dialog", async () => {
+  test("axe: no violations or theme – mid-item with an error, narrow, done, and the keys dialog", async () => {
     for (const theme of ["light", "dark"]) {
       const wrap = await fixture(html`<div data-tc-theme=${theme}>
         <div style="width: 720px"><tc-review-queue .items=${ITEMS} .results=${{ r2: { status: "skipped" } }}></tc-review-queue></div>
-        <div style="width: 360px"><tc-review-queue look="clean" .items=${ITEMS}></tc-review-queue></div>
-        <div style="width: 480px"><tc-review-queue look="clean" .items=${ITEMS.slice(0, 1)} .results=${{ r1: { status: "skipped" } }}></tc-review-queue></div>
+        <div style="width: 360px"><tc-review-queue .items=${ITEMS}></tc-review-queue></div>
+        <div style="width: 480px"><tc-review-queue .items=${ITEMS.slice(0, 1)} .results=${{ r1: { status: "skipped" } }}></tc-review-queue></div>
       </div>`);
       const first = wrap.querySelector<TcReviewQueue>("tc-review-queue")!;
       radios(first, "correct")[1].click();

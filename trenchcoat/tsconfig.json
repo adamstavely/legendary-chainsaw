@@ -42,9 +42,6 @@
       "@adamstavely/trenchcoat/react": [
         "src/elements/react.ts"
       ],
-      "@adamstavely/trenchcoat/look-provider": [
-        "src/elements/internal/look.ts"
-      ],
       "@/components/ui/*": [
         "src/components/*",
         "blocks/*",

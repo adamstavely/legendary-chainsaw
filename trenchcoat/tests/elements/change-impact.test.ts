@@ -63,14 +63,13 @@ describe("tc-change-impact", () => {
 
   test(`a row per criterion with its verdict in words; the summary line; samples; cost and latency`, async () => {
     const el = await fixture<TcChangeImpact>(html`<tc-change-impact
-      look=clean
       .change=${CHANGE}
       .criteria=${CRITERIA}
       .cost=${{ before: 0.0118, after: 0.0096 }}
       .latency=${{ before: 2140, after: 1820 }}
     ></tc-change-impact>`);
     expect(el.dataset.ui).toBe("chi");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(text(el.querySelector(".tc-head__sub"))).toBe("Prompt v13 → v14");
     expect(text(el.querySelector(".ui-chi__overall"))).toBe("Mixed");
     expect(verdicts(el)).toEqual(["Worse, likely", "Worse, likely", "No clear change", "Better, likely"]);
@@ -186,12 +185,12 @@ describe("tc-change-impact", () => {
     await act(async () => root.unmount());
   });
 
-  test("axe: no violations in either look or theme, wide and narrow", async () => {
+  test("axe: no violations or theme, wide and narrow", async () => {
     for (const theme of ["light", "dark"]) {
       const wrap = await fixture(html`<div data-tc-theme=${theme}>
         <div style="width: 780px"><tc-change-impact .change=${CHANGE} .criteria=${CRITERIA} .cost=${{ before: 0.0118, after: 0.0096 }} .latency=${{ before: 2140, after: 1820 }} .segments=${SEGMENTS}></tc-change-impact></div>
-        <div style="width: 780px"><tc-change-impact look="clean" .change=${CHANGE} .criteria=${CRITERIA} .latency=${{ before: 1800, after: 2400 }}></tc-change-impact></div>
-        <div style="width: 340px"><tc-change-impact look="clean" .change=${CHANGE} .criteria=${CRITERIA} .segments=${SEGMENTS}></tc-change-impact></div>
+        <div style="width: 780px"><tc-change-impact .change=${CHANGE} .criteria=${CRITERIA} .latency=${{ before: 1800, after: 2400 }}></tc-change-impact></div>
+        <div style="width: 340px"><tc-change-impact .change=${CHANGE} .criteria=${CRITERIA} .segments=${SEGMENTS}></tc-change-impact></div>
         <div style="width: 340px"><tc-change-impact></tc-change-impact></div>
       </div>`);
       await finish(wrap);

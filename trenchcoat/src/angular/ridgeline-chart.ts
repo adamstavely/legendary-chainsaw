@@ -118,9 +118,6 @@ export class RidgelineChart {
   @Input() set overallTotal(v: TcRidgelineChart["overallTotal"]) {
     this.#el.overallTotal = v;
   }
-  @Input() set look(v: TcRidgelineChart["look"]) {
-    this.#el.look = v;
-  }
   /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
   @Input() set hideIcon(v: TcRidgelineChart["hideIcon"] | "" | "true" | "false") {
     this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;

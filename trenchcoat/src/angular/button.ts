@@ -54,7 +54,4 @@ export class Button {
   @Input() set value(v: TcButton["value"]) {
     this.#el.value = v;
   }
-  @Input() set look(v: TcButton["look"]) {
-    this.#el.look = v;
-  }
 }

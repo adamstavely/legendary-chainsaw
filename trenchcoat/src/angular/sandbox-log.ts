@@ -51,9 +51,6 @@ export class SandboxLog {
   @Input() set hideSummary(v: TcSandboxLog["hideSummary"] | "" | "true" | "false") {
     this.#el.hideSummary = typeof v === "string" ? v !== "false" : v;
   }
-  @Input() set look(v: TcSandboxLog["look"]) {
-    this.#el.look = v;
-  }
   /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
   @Input() set hideIcon(v: TcSandboxLog["hideIcon"] | "" | "true" | "false") {
     this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;

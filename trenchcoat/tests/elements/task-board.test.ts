@@ -41,9 +41,9 @@ const TASKS: Task[] = [
 ];
 const NOW = new Date(2026, 9, 27, 12).getTime();
 
-async function board(tasks = TASKS, look: "clean" = "clean") {
+async function board(tasks = TASKS) {
   const el = await fixture<TcTaskBoard>(
-    html`<tc-task-board look=${look} .now=${NOW} .tasks=${tasks} .statuses=${STATUSES} .labels=${LABELS} .people=${PEOPLE} .path=${["Northwind", "Web", "Sprint 24"]}></tc-task-board>`,
+    html`<tc-task-board .now=${NOW} .tasks=${tasks} .statuses=${STATUSES} .labels=${LABELS} .people=${PEOPLE} .path=${["Northwind", "Web", "Sprint 24"]}></tc-task-board>`,
   );
   await finish(el);
   return el;
@@ -64,9 +64,9 @@ const changes = (el: Element) => {
 
 describe("tc-task-board", () => {
   test("the host is the root; a region named by the path", async () => {
-    const el = await board(TASKS, "clean");
+    const el = await board(TASKS);
     expect(el.dataset.ui).toBe("tb");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector("section")!.getAttribute("aria-label")).toBe("Northwind / Web / Sprint 24");
     expect(el.querySelector(".ui-tb__crumb[aria-current='page']")!.textContent!.trim()).toBe("Sprint 24");
     expect(el.querySelectorAll(".ui-tb__column")).toHaveLength(3);
@@ -299,7 +299,7 @@ describe("tc-task-board", () => {
     for (const theme of ["light", "dark"]) {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-task-board .now=${NOW} .tasks=${TASKS} .statuses=${STATUSES} .labels=${LABELS} .people=${PEOPLE}></tc-task-board>
-        <tc-task-board look="clean" .now=${NOW} .tasks=${TASKS} .statuses=${STATUSES} .labels=${LABELS} .people=${PEOPLE}></tc-task-board>
+        <tc-task-board .now=${NOW} .tasks=${TASKS} .statuses=${STATUSES} .labels=${LABELS} .people=${PEOPLE}></tc-task-board>
       </div>`);
       card(wrap.querySelector("tc-task-board")!, "a").click();
       await settle();

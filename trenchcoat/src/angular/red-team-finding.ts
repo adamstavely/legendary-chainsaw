@@ -59,9 +59,6 @@ export class RedTeamFinding {
   @Input() set heading(v: TcRedTeamFinding["heading"]) {
     this.#el.heading = v;
   }
-  @Input() set look(v: TcRedTeamFinding["look"]) {
-    this.#el.look = v;
-  }
   /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
   @Input() set hideIcon(v: TcRedTeamFinding["hideIcon"] | "" | "true" | "false") {
     this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;

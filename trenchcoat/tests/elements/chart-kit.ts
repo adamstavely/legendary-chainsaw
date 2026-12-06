@@ -9,7 +9,7 @@ import type { TcChartElement } from "../../src/elements/internal/chart/element";
 import { finish, settle } from "./helpers";
 
 type Chart = TcChartElement<unknown, Record<string, unknown>>;
-export type MakeChart = (opts?: { look?: "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[] }) => Promise<Chart>;
+export type MakeChart = (opts?: { bare?: boolean; still?: boolean; data?: Record<string, unknown>[] }) => Promise<Chart>;
 
 /** Waits until the chart has measured its plot and drawn */
 export async function drawn<T extends Element>(el: T) {
@@ -33,10 +33,10 @@ const status = (el: Element) => el.querySelector('[role="status"]')!.textContent
 
 export function chartBasics(o: { tag: string; ui: string; kind: string; make: MakeChart; marks: number; firstRead: RegExp }) {
   test(`the shell, a plot named by the heading and described in words, one tab stop`, async () => {
-    const el = await drawn(await o.make({ look: "clean" }));
+    const el = await drawn(await o.make({}));
     expect(el.tagName.toLowerCase()).toBe(o.tag);
     expect(el.dataset.ui).toBe(o.ui);
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.hasAttribute("data-chart")).toBe(true);
     const p = plot(el);
     expect(p.getAttribute("role")).toBe("group");
@@ -148,7 +148,7 @@ export function chartBasics(o: { tag: string; ui: string; kind: string; make: Ma
 
   test(`axe: clean, light and dark, with a mark active`, async () => {
       for (const scheme of ["light", "dark"]) {
-        const el = await drawn(await o.make({ look: "clean", still: true }));
+        const el = await drawn(await o.make({ still: true }));
         const wrap = el.parentElement!;
         wrap.style.colorScheme = scheme;
         key(plot(el), "ArrowRight");

@@ -9,7 +9,7 @@
 Spend alerts set by dragging markers along the month's budget – spent so far and the forecast hatched beyond it, a line at the budget, each alert a slider ("Alert at $4,000, 80% of budget") moved by pointer or keys, added by clicking the bar, with its channel, recipients and when the forecast crosses it
 
 - **Element:** `<tc-budget-alerts>`
-- **Size:** 8.9 KB gzip · 27.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.8 KB gzip · 27.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -437,16 +437,15 @@ are confirmed in a polite status message.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 20.1 KB | 6.6 KB |
-| Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 19.4 KB | 6.5 KB |
+| Lit · the library every element is built on, the parts it uses | 17.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **29.4 KB** | **9.3 KB** |
-| With Lit – the first component on a page | 51.1 KB | 16.6 KB |
+| **Added to a page that already has Lit** | **27.1 KB** | **8.8 KB** |
+| With Lit – the first component on a page | 45.4 KB | 15.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -454,13 +453,13 @@ are confirmed in a polite status message.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.6 ms** | the gallery demo's data, 87 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of alerts replaced |
-| First on the page | 11 ms | default properties; includes adding its CSS to the document |
-| 100 items | 20 ms | alerts: first render, 1,736 nodes; update 11 ms |
-| 1,000 items | 213 ms | alerts: first render, 17,036 nodes; update 124 ms |
+| First render | **1.7 ms** | the gallery demo's data, 87 DOM nodes – to layout, median of 7 |
+| Typical update | **0.7 ms** | one item of alerts replaced |
+| First on the page | 12 ms | default properties; includes adding its CSS to the document |
+| 100 items | 21 ms | alerts: first render, 1,736 nodes; update 12 ms |
+| 1,000 items | 231 ms | alerts: first render, 17,036 nodes; update 127 ms |
 
-1,000 items of alerts: 213 ms. It renders every item, so a first render passes 50 ms (a long task) at about 230 items – page or filter longer lists.
+1,000 items of alerts: 231 ms. It renders every item, so a first render passes 50 ms (a long task) at about 220 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

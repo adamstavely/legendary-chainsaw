@@ -42,9 +42,9 @@ const change = (input: HTMLInputElement | HTMLSelectElement, value: string) => {
   input.value = value;
   input.dispatchEvent(new Event("change", { bubbles: true }));
 };
-const make = (look: "clean" = "clean", rules = RULES) =>
+const make = (rules = RULES) =>
   fixture<TcQualityAlerts>(
-    html`<tc-quality-alerts look=${look} locale="en-US" .channels=${CHANNELS} .metrics=${METRICS} .windows=${WINDOWS} .rules=${rules} .now=${NOW}></tc-quality-alerts>`,
+    html`<tc-quality-alerts locale="en-US" .channels=${CHANNELS} .metrics=${METRICS} .windows=${WINDOWS} .rules=${rules} .now=${NOW}></tc-quality-alerts>`,
   );
 
 describe("tc-quality-alerts", () => {
@@ -60,9 +60,9 @@ describe("tc-quality-alerts", () => {
   });
 
   test(`each rule a fieldset with the sentence, labelled slots, facts, a switch and Remove`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("qal");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector(".ui-qal__count")!.textContent).toBe("2 rules · 1 on");
     const set = rule(el, "r1").querySelector("fieldset")!;
     expect(set.querySelector("legend")!.textContent).toBe("Rule 1");
@@ -221,11 +221,11 @@ describe("tc-quality-alerts", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-quality-alerts description="Policy desk" .channels=${CHANNELS} .metrics=${METRICS} .windows=${WINDOWS} .rules=${RULES} .now=${NOW}></tc-quality-alerts>
-        <tc-quality-alerts look="clean" .channels=${CHANNELS} .metrics=${METRICS} .windows=${WINDOWS} .rules=${[{ ...RULES[0], threshold: 9 }, RULES[1]]}></tc-quality-alerts>
-        <tc-quality-alerts look="clean" .channels=${CHANNELS} .metrics=${METRICS} .windows=${WINDOWS}></tc-quality-alerts>
+        <tc-quality-alerts .channels=${CHANNELS} .metrics=${METRICS} .windows=${WINDOWS} .rules=${[{ ...RULES[0], threshold: 9 }, RULES[1]]}></tc-quality-alerts>
+        <tc-quality-alerts .channels=${CHANNELS} .metrics=${METRICS} .windows=${WINDOWS}></tc-quality-alerts>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

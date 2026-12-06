@@ -31,7 +31,4 @@ export class AgentScene {
   @Input() set size(v: TcAgentScene["size"] | `${number}`) {
     this.#el.size = typeof v === "string" ? Number(v) : v;
   }
-  @Input() set look(v: TcAgentScene["look"]) {
-    this.#el.look = v;
-  }
 }

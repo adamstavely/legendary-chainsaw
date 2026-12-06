@@ -9,7 +9,7 @@
 One chart repeated in a grid, a panel per value of a field – any chart a spec can draw – on a shared scale, with one legend, linked pointing and columns that fit the width.
 
 - **Element:** `<tc-small-multiples>`
-- **Size:** 163.8 KB gzip · 506.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 163.7 KB gzip · 506.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -351,20 +351,20 @@ in any chart. Moving with the arrows lights the same x in the other panels too.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 15.0 KB | 6.1 KB |
-| Lit · the library every element is built on, the parts it uses | 21.9 KB | – |
-| `internal/chart/element` · Shared Trenchcoat code | 27.5 KB | – |
+| **This component alone** | 14.2 KB | 5.9 KB |
+| Lit · the library every element is built on, the parts it uses | 18.3 KB | – |
+| `internal/chart/element` · Shared Trenchcoat code | 26.4 KB | – |
 | `internal/chart/xy` · Shared Trenchcoat code | 18.9 KB | – |
 | `internal/chart/spec` · Shared Trenchcoat code | 16.9 KB | – |
 | `internal/chart/calendar-month` · Shared Trenchcoat code | 9.5 KB | – |
-| `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
-| `internal/gauge-parts` · Shared Trenchcoat code | 9.0 KB | – |
+| `internal/popover` · Shared Trenchcoat code | 9.2 KB | – |
+| `internal/gauge-parts` · Shared Trenchcoat code | 8.5 KB | – |
 | `internal/heatmap-layouts` · Shared Trenchcoat code | 6.8 KB | – |
 | `internal/chart/pie` · Shared Trenchcoat code | 6.3 KB | – |
 | `internal/chart/motion` · Shared Trenchcoat code | 5.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.6 KB | – |
 | `internal/chart/brush` · Shared Trenchcoat code | 4.3 KB | – |
 | `internal/chart/force` · Shared Trenchcoat code | 4.3 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
 | `internal/chart/stats` · Shared Trenchcoat code | 3.5 KB | – |
 | `internal/chart/parse` · Shared Trenchcoat code | 3.3 KB | – |
 | `internal/chart/geometry` · Shared Trenchcoat code | 3.2 KB | – |
@@ -373,12 +373,12 @@ in any chart. Moving with the arrows lights the same x in the other panels too.
 | `internal/chart/sankey` · Shared Trenchcoat code | 3.0 KB | – |
 | `internal/chart/series` · Shared Trenchcoat code | 2.5 KB | – |
 | `internal/chart/format` · Shared Trenchcoat code | 2.4 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.2 KB | – |
 | `internal/chart/text` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/chart/hierarchy` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/chart/loaders` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/chart/axis` · Shared Trenchcoat code | 1.9 KB | – |
 | `internal/chart/motion-controller` · Shared Trenchcoat code | 1.9 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/chart/stack` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/chart/accessor` · Shared Trenchcoat code | 1.1 KB | – |
@@ -390,23 +390,22 @@ in any chart. Moving with the arrows lights the same x in the other panels too.
 | `internal/chart/canvas` · Shared Trenchcoat code | 0.7 KB | – |
 | `internal/rolling-number` · Shared Trenchcoat code | 0.6 KB | – |
 | `internal/chart/highlight` · Shared Trenchcoat code | 0.6 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.5 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/chart/lazy` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/activity-scale` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/chart/i18n` · Shared Trenchcoat code | 0.1 KB | – |
-| [heatmap](heatmap.md) · Element it renders | 29.2 KB | – |
-| [gauge](gauge.md) · Element it renders | 20.8 KB | – |
-| [bubble-chart](bubble-chart.md) · Element it renders | 16.8 KB | – |
+| [heatmap](heatmap.md) · Element it renders | 28.2 KB | – |
+| [gauge](gauge.md) · Element it renders | 19.9 KB | – |
+| [bubble-chart](bubble-chart.md) · Element it renders | 16.5 KB | – |
 | [candlestick-chart](candlestick-chart.md) · Element it renders | 15.5 KB | – |
-| [radar-chart](radar-chart.md) · Element it renders | 14.6 KB | – |
-| [sparkline](sparkline.md) · Element it renders | 14.5 KB | – |
+| [sparkline](sparkline.md) · Element it renders | 14.4 KB | – |
 | [calendar-heatmap](calendar-heatmap.md) · Element it renders | 14.2 KB | – |
+| [radar-chart](radar-chart.md) · Element it renders | 13.6 KB | – |
 | [network-graph](network-graph.md) · Element it renders | 12.8 KB | – |
 | [bar-chart](bar-chart.md) · Element it renders | 11.7 KB | – |
-| [radial-bar-chart](radial-bar-chart.md) · Element it renders | 10.9 KB | – |
+| [radial-bar-chart](radial-bar-chart.md) · Element it renders | 10.5 KB | – |
 | [combo-chart](combo-chart.md) · Element it renders | 10.5 KB | – |
 | [venn-diagram](venn-diagram.md) · Element it renders | 9.4 KB | – |
 | [hexbin-chart](hexbin-chart.md) · Element it renders | 8.2 KB | – |
@@ -434,8 +433,8 @@ in any chart. Moving with the arrows lights the same x in the other panels too.
 | [pie-chart](pie-chart.md) · Element it renders | 1.7 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
 | `src/internal/ease.ts` · Dependency | 0.0 KB | – |
-| **Added to a page that already has Lit** | **513.8 KB** | **165.2 KB** |
-| With Lit – the first component on a page | 532.4 KB | 170.9 KB |
+| **Added to a page that already has Lit** | **506.3 KB** | **163.7 KB** |
+| With Lit – the first component on a page | 521.2 KB | 168.5 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -443,9 +442,9 @@ in any chart. Moving with the arrows lights the same x in the other panels too.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.5 ms** | the gallery demo's data, 16 DOM nodes – to layout, median of 7 |
-| Typical update | **0.9 ms** | re-render with the same data |
-| First on the page | 8.1 ms | default properties; includes adding its CSS to the document |
+| First render | **0.4 ms** | the gallery demo's data, 16 DOM nodes – to layout, median of 7 |
+| Typical update | **0.8 ms** | re-render with the same data |
+| First on the page | 8.5 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

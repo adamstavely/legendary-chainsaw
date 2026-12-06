@@ -29,14 +29,14 @@ const type = async (el: Element, text: string) => {
 };
 const active = (el: Element) => document.getElementById(input(el).getAttribute("aria-activedescendant")!);
 const labels = (el: Element) => [...el.querySelectorAll(".ui-stp__group-label")].map((g) => g.textContent);
-const make = (look: "clean" = "clean") =>
-  fixture<TcStepPicker>(html`<tc-step-picker look=${look} description="After Classify" .suggestions=${SUGGESTIONS} .recent=${RECENT}></tc-step-picker>`);
+const make = () =>
+  fixture<TcStepPicker>(html`<tc-step-picker description="After Classify" .suggestions=${SUGGESTIONS} .recent=${RECENT}></tc-step-picker>`);
 
 describe("tc-step-picker", () => {
   test(`a combobox over a grouped listbox, Suggested and Recent first, each step with its icon, words and tool`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("stp");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     const f = input(el);
     expect(f.getAttribute("role")).toBe("combobox");
     const list = el.querySelector('[role="listbox"]')!;
@@ -184,11 +184,11 @@ describe("tc-step-picker", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base); display: grid; gap: 16px">
         <tc-step-picker description="After Classify" .suggestions=${SUGGESTIONS} .recent=${RECENT}></tc-step-picker>
-        <tc-step-picker look="clean" query="mail"></tc-step-picker>
-        <tc-step-picker look="clean" query="zzz"></tc-step-picker>
+        <tc-step-picker query="mail"></tc-step-picker>
+        <tc-step-picker query="zzz"></tc-step-picker>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

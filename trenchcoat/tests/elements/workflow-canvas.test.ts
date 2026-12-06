@@ -50,9 +50,9 @@ const centre = (target: Element) => {
 };
 const pointer = (target: Element, type: string, at: { clientX: number; clientY: number }) =>
   target.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, composed: true, pointerId: 7, button: 0, isPrimary: true, ...at }));
-const make = (look: "clean" = "clean", extra: { readonly?: boolean; selected?: string | null } = {}) =>
+const make = (extra: { readonly?: boolean; selected?: string | null } = {}) =>
   fixture<TcWorkflowCanvas>(
-    html`<div style="width: 1200px"><tc-workflow-canvas look=${look} heading="Invoice approval" description="Inbox to ledger." .nodes=${NODES} .edges=${EDGES} .selected=${extra.selected ?? null} ?readonly=${extra.readonly}></tc-workflow-canvas></div>`,
+    html`<div style="width: 1200px"><tc-workflow-canvas heading="Invoice approval" description="Inbox to ledger." .nodes=${NODES} .edges=${EDGES} .selected=${extra.selected ?? null} ?readonly=${extra.readonly}></tc-workflow-canvas></div>`,
   ).then(async (w) => {
     const el = w.querySelector("tc-workflow-canvas")!;
     // Fitted once the canvas has a size
@@ -63,9 +63,9 @@ const make = (look: "clean" = "clean", extra: { readonly?: boolean; selected?: s
 
 describe("tc-workflow-canvas", () => {
   test(`a card per step with its kind, status and where it leads; one tab stop; a toolbar and a named canvas`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("wfc");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelectorAll(".ui-wfc__node")).toHaveLength(5);
     const canvas = el.querySelector(".ui-wfc__viewport")!;
     expect(canvas.getAttribute("role")).toBe("group");
@@ -371,7 +371,7 @@ describe("tc-workflow-canvas", () => {
   });
 
   test("read-only: no ports and no editing tools; M, C and Delete do nothing", async () => {
-    const el = await make("clean", { readonly: true });
+    const el = await make({ readonly: true });
     expect(el.querySelector(".ui-wfc__port")).toBeNull();
     expect([...el.querySelectorAll<HTMLElement>(".ui-wfc__tool")].map((t) => t.dataset.tool)).toEqual(["zoom-out", "zoom-in", "fit", "list"]);
     node(el, "post").focus();
@@ -389,7 +389,7 @@ describe("tc-workflow-canvas", () => {
     expect(el.querySelector(".ui-wfc__empty")!.textContent).toContain("No steps yet.");
     el.querySelector<HTMLButtonElement>(".ui-wfc__first")!.click();
     expect(adds).toEqual([{ after: null }]);
-    const full = await make("clean", { selected: "post" });
+    const full = await make({ selected: "post" });
     full.nodes = NODES.filter((n) => n.id !== "post");
     await settle();
     expect(full.selected).toBeNull();
@@ -441,11 +441,11 @@ describe("tc-workflow-canvas", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, on the canvas and in the list`, async () => {
+    test(`axe (${theme}): no violations, on the canvas and in the list`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; width: 1100px; background: var(--tc-surface-base)">
         <tc-workflow-canvas description="Inbox to ledger." .nodes=${NODES} .edges=${EDGES} .selected=${"amount"}></tc-workflow-canvas>
-        <tc-workflow-canvas look="clean" view="list" .nodes=${NODES} .edges=${EDGES}></tc-workflow-canvas>
-        <tc-workflow-canvas look="clean"></tc-workflow-canvas>
+        <tc-workflow-canvas view="list" .nodes=${NODES} .edges=${EDGES}></tc-workflow-canvas>
+        <tc-workflow-canvas></tc-workflow-canvas>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

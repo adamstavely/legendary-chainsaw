@@ -115,9 +115,6 @@ export class PullRequest {
   @Input() set bare(v: TcPullRequest["bare"] | "" | "true" | "false") {
     this.#el.bare = typeof v === "string" ? v !== "false" : v;
   }
-  @Input() set look(v: TcPullRequest["look"]) {
-    this.#el.look = v;
-  }
   /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
   @Input() set hideIcon(v: TcPullRequest["hideIcon"] | "" | "true" | "false") {
     this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;

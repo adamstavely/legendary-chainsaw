@@ -197,7 +197,6 @@ export class TcOversightHome extends TcElement {
         </div>
         ${roleOptions.length > 1
           ? html`<tc-segmented-control
-              look="clean"
               aria-label="Role"
               .options=${roleOptions}
               .value=${role.id}
@@ -220,7 +219,7 @@ export class TcOversightHome extends TcElement {
             </div>
             ${this.hideFocusAction
               ? nothing
-              : html`<tc-button look="clean" variant="primary" label=${focus.action ?? "Open"} @click=${() => this.emit<OversightOpenFocus>("tc-open-focus", { role })}></tc-button>`}
+              : html`<tc-button variant="primary" label=${focus.action ?? "Open"} @click=${() => this.emit<OversightOpenFocus>("tc-open-focus", { role })}></tc-button>`}
           </section>`
         : nothing}
       ${kpis.length
@@ -241,7 +240,6 @@ export class TcOversightHome extends TcElement {
           <span class="ui-ovh__posture-note">${troubled ? `${troubled} of ${services.length} need attention` : `All ${services.length} running normally`}</span>
           ${present.length > 1
             ? html`<tc-segmented-control
-                look="clean"
                 size="sm"
                 aria-label="Filter services by state"
                 .options=${filterOptions}
@@ -255,7 +253,7 @@ export class TcOversightHome extends TcElement {
             : nothing}
         </div>
         ${role.servicesNote ? html`<p class="ui-ovh__note">${role.servicesNote}</p>` : nothing}
-        <tc-data-table look="clean" heading="Services" readonly .columns=${COLUMNS} .rows=${rows} .tagTones=${tagTones}></tc-data-table>
+        <tc-data-table heading="Services" readonly .columns=${COLUMNS} .rows=${rows} .tagTones=${tagTones}></tc-data-table>
       </section>`;
   }
 

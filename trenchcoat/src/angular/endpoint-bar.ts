@@ -59,9 +59,6 @@ export class EndpointBar {
   @Input() set labels(v: TcEndpointBar["labels"]) {
     this.#el.labels = v;
   }
-  @Input() set look(v: TcEndpointBar["look"]) {
-    this.#el.look = v;
-  }
   /**
    * An environment was picked ({ environment }: EndpointEnvironmentChange); cancelable – prevented, `environment` stays as it was
    * Types $event; the element dispatches the event itself.

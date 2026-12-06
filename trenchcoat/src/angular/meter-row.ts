@@ -55,9 +55,6 @@ export class MeterRow {
   @Input() set labels(v: TcMeterRow["labels"]) {
     this.#el.labels = v;
   }
-  @Input() set look(v: TcMeterRow["look"]) {
-    this.#el.look = v;
-  }
   /**
    * The row was pressed, when `interactive` (detail: null)
    * Types $event; the element dispatches the event itself.

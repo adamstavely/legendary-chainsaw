@@ -40,7 +40,7 @@ function block(selectorStart) {
   return Object.fromEntries([...css.slice(open + 1, close).matchAll(/(--tc-[\w-]+)\s*:\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]));
 }
 const primitives = block(":where(:root) {");
-const SEMANTIC = block(":where(:root, [data-look]) {");
+const SEMANTIC = block(":where(:root, [data-tc]) {");
 const THEMES = ["light", "dark"];
 
 /** Splits a list at its top-level commas (or spaces) */

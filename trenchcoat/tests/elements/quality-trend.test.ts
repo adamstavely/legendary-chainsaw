@@ -67,10 +67,10 @@ describe("tc-quality-trend", () => {
   });
 
   test(`the summary says what moved since the latest change; a line per criterion; pins in range only`, async () => {
-    const wrap = await mount(html`<tc-quality-trend look=clean locale="en-GB" range="7d" .criteria=${CRITERIA} .days=${DAYS} .changes=${CHANGES}></tc-quality-trend>`);
+    const wrap = await mount(html`<tc-quality-trend locale="en-GB" range="7d" .criteria=${CRITERIA} .days=${DAYS} .changes=${CHANGES}></tc-quality-trend>`);
     const el = wrap.querySelector("tc-quality-trend")!;
     expect(el.dataset.ui).toBe("qtr");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector(".tc-head__title")!.textContent).toBe("Quality on live chats");
     expect(text(el.querySelector(".ui-qtr__summary"))).toBe("Correctness 4.4 → 3.8 since v14 on 6 Nov");
     expect(el.querySelectorAll(".ui-qtr__series")).toHaveLength(2);
@@ -267,12 +267,12 @@ describe("tc-quality-trend", () => {
     await act(async () => root.unmount());
   });
 
-  test("axe: no violations in either look or theme – chart with a pin open, table, narrow, empty", async () => {
+  test("axe: no violations or theme – chart with a pin open, table, narrow, empty", async () => {
     for (const theme of ["light", "dark"]) {
       const wrap = await fixture(html`<div data-tc-theme=${theme}>
         <div style="width: 720px"><tc-quality-trend range="7d" .criteria=${CRITERIA} .days=${DAYS} .changes=${CHANGES}></tc-quality-trend></div>
-        <div style="width: 720px"><tc-quality-trend look="clean" view="table" .criteria=${CRITERIA} .days=${DAYS} .changes=${CHANGES}></tc-quality-trend></div>
-        <div style="width: 320px"><tc-quality-trend look="clean" .criteria=${CRITERIA} .days=${DAYS} .changes=${CHANGES}></tc-quality-trend></div>
+        <div style="width: 720px"><tc-quality-trend view="table" .criteria=${CRITERIA} .days=${DAYS} .changes=${CHANGES}></tc-quality-trend></div>
+        <div style="width: 320px"><tc-quality-trend .criteria=${CRITERIA} .days=${DAYS} .changes=${CHANGES}></tc-quality-trend></div>
         <div style="width: 320px"><tc-quality-trend .criteria=${CRITERIA} .days=${[]}></tc-quality-trend></div>
       </div>`);
       wrap.querySelector<HTMLButtonElement>(".ui-qtr__pin")!.focus();

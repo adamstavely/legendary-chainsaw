@@ -35,9 +35,6 @@ export class SessionTabs {
   @Input() set labels(v: TcSessionTabs["labels"]) {
     this.#el.labels = v;
   }
-  @Input() set look(v: TcSessionTabs["look"]) {
-    this.#el.look = v;
-  }
   /**
    * A tab was opened ({ active, tab }: SessionTabsActiveChange); cancelable – prevented, `active` stays as it was
    * Types $event; the element dispatches the event itself.

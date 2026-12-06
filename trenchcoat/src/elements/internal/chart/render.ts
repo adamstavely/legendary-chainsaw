@@ -99,8 +99,6 @@ export function templateToString(t: TemplateResult): string {
 
 /* ---------- Tokens to values ---------- */
 
-/** @deprecated Trenchcoat has one design now; a look passed to the renderer is ignored */
-export type RenderLook = "standard" | "clean";
 export type RenderTheme = "light" | "dark";
 
 /** Splits a value at its top-level commas: "light-dark(a, b)" → a and b */
@@ -165,13 +163,9 @@ function topLevelBlocks(css: string): [string, string][] {
 
 /**
  * The tokens as name → value for one theme, from tokens.css: the base block, then the semantic block over it,
- * light-dark() settled for the theme. The older (tokensCss, look, theme) call still works; its look is ignored
+ * light-dark() settled for the theme
  */
-export function tokenValues(tokensCss: string, theme?: RenderTheme): Map<string, string>;
-/** @deprecated The look is ignored: pass (tokensCss, theme) */
-export function tokenValues(tokensCss: string, look: RenderLook, theme: RenderTheme): Map<string, string>;
-export function tokenValues(tokensCss: string, a?: RenderTheme | RenderLook, b?: RenderTheme): Map<string, string> {
-  const theme: RenderTheme = b ?? (a === "dark" ? "dark" : "light");
+export function tokenValues(tokensCss: string, theme: RenderTheme = "light"): Map<string, string> {
   const vars = new Map<string, string>();
   const blocks = topLevelBlocks(tokensCss.replace(/\/\*[\s\S]*?\*\//g, ""));
   const take = (body: string) => {
@@ -179,7 +173,7 @@ export function tokenValues(tokensCss: string, a?: RenderTheme | RenderLook, b?:
   };
   // The base (:root alone), then the semantic block (on :root and every host), in that order
   for (const [sel, body] of blocks) if (/^\s*:where\(:root\)\s*$/.test(sel)) take(body);
-  for (const [sel, body] of blocks) if (/^\s*:where\(:root,\s*\[data-look\]\)\s*$/.test(sel)) take(body);
+  for (const [sel, body] of blocks) if (/^\s*:where\(:root,\s*\[data-tc\]\)\s*$/.test(sel)) take(body);
   // Tokens built on other tokens, settled to plain values
   for (const [k, v] of vars) if (v.includes("var(")) vars.set(k, pickScheme(resolveVars(v, vars), theme));
   return vars;
@@ -224,7 +218,7 @@ function scopeCss(css: string, id: string): string {
       if (inner) out += `${head}{${inner}}`;
     } else {
       const kept = selectors(head)
-        .filter((sel) => !/\[data-chart\]|\[data-ui=|\[data-look=/.test(sel))
+        .filter((sel) => !/\[data-chart\]|\[data-ui=/.test(sel))
         .map((sel) => `#${id} ${sel}`);
       if (kept.length) out += `${kept.join(",")}{${body}}`;
     }
@@ -241,8 +235,6 @@ export type RenderOptions = {
   width?: number;
   /** The plot's height in px; by default the chart's own for its width */
   height?: number;
-  /** @deprecated Ignored: Trenchcoat has one design */
-  look?: RenderLook;
   /** "light" (default) or "dark" */
   theme?: RenderTheme;
   /** tokens.css as text, to resolve the tokens; without it the SVG keeps var(--tc-…) and needs the page's tokens */
@@ -296,7 +288,7 @@ export async function renderChartToSVG(spec: ChartSpec, load: ChartLoader, optio
   const id = `tc-chart-svg-${++svgCount}`;
   css = scopeCss(css, id);
   return [
-    `<svg xmlns="http://www.w3.org/2000/svg" id="${id}" viewBox="0 0 ${drawn.width} ${drawn.height}" width="${drawn.width}" height="${drawn.height}" role="img" aria-label="${escAttr(title)}" data-chart="" data-ui="${escAttr(String(Cls.ui ?? ""))}" data-look="clean" style="${escAttr(rootStyle)}; color-scheme: ${theme}">`,
+    `<svg xmlns="http://www.w3.org/2000/svg" id="${id}" viewBox="0 0 ${drawn.width} ${drawn.height}" width="${drawn.width}" height="${drawn.height}" role="img" aria-label="${escAttr(title)}" data-chart="" data-ui="${escAttr(String(Cls.ui ?? ""))}" data-tc="" style="${escAttr(rootStyle)}; color-scheme: ${theme}">`,
     `<title>${escText(title)}</title><desc>${escText(drawn.summary)}</desc>`,
     `<style>${css.replace(/<\/style/gi, "<\\/style")}</style>`,
     markup,

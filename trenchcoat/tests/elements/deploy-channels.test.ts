@@ -23,17 +23,17 @@ const CHANNELS: DeployChannel[] = [
   { id: "email", kind: "email", name: "Email", status: "error", version: "live", error: "Reconnect the mailbox." },
   { id: "api", kind: "api", name: "API", status: "live", version: "live", traffic: [1000, 234] },
 ];
-const make = (look: "clean" = "clean", channels = CHANNELS) =>
-  fixture<TcDeployChannels>(html`<tc-deploy-channels look=${look} heading="Where Policy Q&amp;A answers" .channels=${channels}></tc-deploy-channels>`);
+const make = (channels = CHANNELS) =>
+  fixture<TcDeployChannels>(html`<tc-deploy-channels heading="Where Policy Q&amp;A answers" .channels=${channels}></tc-deploy-channels>`);
 const ids = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-dpc__row")].map((r) => r.dataset.id);
 const row = (el: Element, id: string) => el.querySelector<HTMLElement>(`.ui-dpc__row[data-id="${id}"]`)!;
 const btn = (el: Element, id: string, action: string) => row(el, id).querySelector<HTMLButtonElement>(`[data-action="${action}"]`)!;
 
 describe("tc-deploy-channels", () => {
   test(`a named list, live first, then errors, drafts and the ones not set up`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("dpc");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector("ul")!.getAttribute("aria-label")).toBe("Where Policy Q&A answers");
     expect(ids(el)).toEqual(["web", "api", "email", "chat", "sms"]);
     expect(el.querySelector("h3")!.textContent).toBe("Where Policy Q&A answers");
@@ -113,7 +113,7 @@ describe("tc-deploy-channels", () => {
   test("renamed words, an own icon, empty, and a narrow width that doesn't overflow", async () => {
     const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     icon.dataset.mine = "1";
-    const el = await make("clean", [{ id: "x", kind: "custom", name: "Kiosk", status: "live", icon }]);
+    const el = await make([{ id: "x", kind: "custom", name: "Kiosk", status: "live", icon }]);
     el.labels = { status: { live: "On air" }, action: { pause: "Hold" } };
     await settle();
     expect(row(el, "x").querySelector(".ui-dpc__status")!.textContent!.trim()).toBe("On air");
@@ -160,10 +160,10 @@ describe("tc-deploy-channels", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = document.body.appendChild(document.createElement("div"));
       wrap.style.colorScheme = theme;
-      wrap.innerHTML = `<tc-deploy-channels look="clean" heading="A"></tc-deploy-channels><tc-deploy-channels look="clean" heading="B"></tc-deploy-channels>`;
+      wrap.innerHTML = `<tc-deploy-channels heading="A"></tc-deploy-channels><tc-deploy-channels heading="B"></tc-deploy-channels>`;
       wrap.querySelectorAll<TcDeployChannels>("tc-deploy-channels").forEach((el) => {
         el.channels = [...CHANNELS, { id: "p", kind: "voice", name: "Phone line", status: "paused", version: "live", traffic: [3, 4] }];
       });

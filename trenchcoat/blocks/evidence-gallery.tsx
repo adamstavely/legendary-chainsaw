@@ -1,7 +1,7 @@
 "use client";
 
 import type { ComponentPropsWithoutRef, Ref } from "react";
-import { EvidenceGallery as TcEvidenceGallery, type Attestation, type EvidenceFilter, type EvidenceItem, type Look } from "@adamstavely/trenchcoat/react";
+import { EvidenceGallery as TcEvidenceGallery, type Attestation, type EvidenceFilter, type EvidenceItem } from "@adamstavely/trenchcoat/react";
 
 /*
  * Evidence Gallery – the images behind a set of claims, with whether each is attested and how many claims lean on
@@ -29,8 +29,6 @@ type OwnProps = {
   title?: string;
   /** A line under the grid's heading, e.g. the case or report it belongs to */
   subtitle?: string;
-  /** @deprecated Ignored: Trenchcoat has one design */
-  look?: Look;
   className?: string;
   /** The root element – the <tc-evidence-gallery> element */
   ref?: Ref<HTMLDivElement>;
@@ -38,7 +36,7 @@ type OwnProps = {
 
 export type EvidenceGalleryProps = Omit<ComponentPropsWithoutRef<"div">, keyof OwnProps> & OwnProps;
 
-export function EvidenceGallery({ items, filter, defaultFilter, onFilterChange, onAltChange, attestationLabels, title, subtitle, look: _look, className, ref, ...rest }: EvidenceGalleryProps) {
+export function EvidenceGallery({ items, filter, defaultFilter, onFilterChange, onAltChange, attestationLabels, title, subtitle, className, ref, ...rest }: EvidenceGalleryProps) {
   return (
     <TcEvidenceGallery
       // The block's DOM props land on the element, its root

@@ -31,9 +31,6 @@ export class BannerStack {
   @Input() set quiet(v: TcBannerStack["quiet"] | "" | "true" | "false") {
     this.#el.quiet = typeof v === "string" ? v !== "false" : v;
   }
-  @Input() set look(v: TcBannerStack["look"]) {
-    this.#el.look = v;
-  }
   /**
    * A banner is being dismissed ({ id }: BannerStackDismiss); cancelable – prevented, it stays
    * Types $event; the element dispatches the event itself.

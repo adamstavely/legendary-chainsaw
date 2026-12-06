@@ -495,7 +495,6 @@ export class TcTriggerBuilder extends TcElement {
     const [hh, mm] = parseTime(s.time);
     const days = new Set(s.days ?? []);
     const freq = html`<tc-segmented-control
-      look="clean"
       class="ui-tgb__seg"
       size="sm"
       aria-labelledby=${`${this.uid}-repeat`}
@@ -575,7 +574,6 @@ export class TcTriggerBuilder extends TcElement {
     const end = active ? fromIso(active.end) : null;
     const today = dayOf(this.nowMs);
     const activeSeg = html`<tc-segmented-control
-      look="clean"
       class="ui-tgb__seg"
       size="sm"
       aria-labelledby=${`${this.uid}-active`}
@@ -595,7 +593,6 @@ export class TcTriggerBuilder extends TcElement {
       start && end
         ? html`<tc-date-range-picker
             class="ui-tgb__dates"
-            look="clean"
             .value=${{ start, end }}
             .presets=${ACTIVE_PRESETS}
             .compare=${false}
@@ -639,7 +636,6 @@ export class TcTriggerBuilder extends TcElement {
         </div>`
       : html`<span class="ui-tgb__unit">No address yet – it appears once the trigger is saved.</span>`;
     const method = html`<tc-segmented-control
-      look="clean"
       class="ui-tgb__seg ui-tgb__method"
       size="sm"
       aria-labelledby=${`${this.uid}-method`}
@@ -746,7 +742,6 @@ export class TcTriggerBuilder extends TcElement {
       conds.length > 1
         ? html`<div class="ui-tgb__match">
             <tc-segmented-control
-      look="clean"
               class="ui-tgb__seg"
               size="sm"
               aria-label="Conditions that must hold"
@@ -781,7 +776,6 @@ export class TcTriggerBuilder extends TcElement {
     const disabled = this.isDisabled;
     const icons = getKindIcons();
     const kindSeg = html`<tc-segmented-control
-      look="clean"
       class="ui-tgb__seg ui-tgb__kind"
       size="sm"
       aria-labelledby=${`${this.uid}-when`}
@@ -803,7 +797,6 @@ export class TcTriggerBuilder extends TcElement {
     const eventOptions: ComboboxOption[] = this.events.map((e) => ({ value: e.id, label: e.label, hint: e.hint, group: e.group, icon: e.icon }));
     const eventPicker = html`<tc-combobox
       class="ui-tgb__event"
-      look="clean"
       single
       placeholder="Search events…"
       aria-labelledby=${`${this.uid}-event`}

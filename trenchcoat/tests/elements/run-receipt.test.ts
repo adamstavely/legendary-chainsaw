@@ -25,17 +25,17 @@ const STEPS = [
   { name: "Read the invoice", cost: 0.04 },
   { name: "Match purchase order lines", cost: 0.2 },
 ];
-const make = (look: "clean" = "clean") =>
+const make = () =>
   fixture<TcRunReceipt>(
-    html`<tc-run-receipt look=${look} agent="Invoice matcher" locale="en-US" .runId=${"run_8f2c"} .at=${Date.UTC(2026, 10, 3, 9, 14)} .duration=${48_600} .models=${MODELS} .tools=${TOOLS} .lookups=${{ count: 2, cost: 0.01 }} .steps=${STEPS}></tc-run-receipt>`,
+    html`<tc-run-receipt agent="Invoice matcher" locale="en-US" .runId=${"run_8f2c"} .at=${Date.UTC(2026, 10, 3, 9, 14)} .duration=${48_600} .models=${MODELS} .tools=${TOOLS} .lookups=${{ count: 2, cost: 0.01 }} .steps=${STEPS}></tc-run-receipt>`,
   );
 const text = (el: Element | null) => el?.textContent!.replace(/\s+/g, " ").trim();
 
 describe("tc-run-receipt", () => {
   test(`facts, line-item tables with captions, and totals`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("rrc");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(text(el.querySelector(".ui-rrc__id"))).toBe("run_8f2c");
     expect(text(el.querySelector(".ui-rrc__status"))).toBe("Succeeded");
     expect([...el.querySelectorAll("caption")].map(text)).toEqual(["Models", "Tools", "Other"]);
@@ -134,7 +134,7 @@ describe("tc-run-receipt", () => {
       test(`axe: ${theme}`, async () => {
         document.documentElement.classList.toggle("dark", theme === "dark");
         document.documentElement.style.colorScheme = theme;
-        const el = await make("clean");
+        const el = await make();
         el.status = "failed";
         await finish(el.parentElement!);
         const r = await axe.run(el);

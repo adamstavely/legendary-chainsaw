@@ -23,7 +23,4 @@ export class SoupCans {
   @Input() set label(v: TcSoupCans["label"]) {
     this.#el.label = v;
   }
-  @Input() set look(v: TcSoupCans["look"]) {
-    this.#el.look = v;
-  }
 }

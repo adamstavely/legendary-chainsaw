@@ -591,7 +591,7 @@ export class TcReviewQueue extends TcElement {
       <dialog
         class="ui-rvq__dialog"
         aria-labelledby=${`${this.uid}-dlg`}
-        data-look="clean"
+        data-tc
         @cancel=${(e: Event) => {
           e.preventDefault();
           this.keysOpen = false;

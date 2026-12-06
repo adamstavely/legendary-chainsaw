@@ -67,9 +67,6 @@ export class ReviewCenter {
   @Input() set shortcuts(v: TcReviewCenter["shortcuts"] | "" | "true" | "false") {
     this.#el.shortcuts = typeof v === "string" ? v !== "false" : v;
   }
-  @Input() set look(v: TcReviewCenter["look"]) {
-    this.#el.look = v;
-  }
   /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
   @Input() set hideIcon(v: TcReviewCenter["hideIcon"] | "" | "true" | "false") {
     this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;

@@ -23,7 +23,4 @@ export class IntegrationFlow {
   @Input() set items(v: TcIntegrationFlow["items"]) {
     this.#el.items = v;
   }
-  @Input() set look(v: TcIntegrationFlow["look"]) {
-    this.#el.look = v;
-  }
 }

@@ -59,9 +59,6 @@ export class PreviewCard {
   @Input() set loading(v: TcPreviewCard["loading"] | "" | "true" | "false") {
     this.#el.loading = typeof v === "string" ? v !== "false" : v;
   }
-  @Input() set look(v: TcPreviewCard["look"]) {
-    this.#el.look = v;
-  }
   /**
    * The card was pressed (detail: { href: string | null }); cancelable – prevented, a link isn't followed
    * Types $event; the element dispatches the event itself.

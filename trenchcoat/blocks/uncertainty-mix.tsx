@@ -1,7 +1,7 @@
 "use client";
 
 import type { ComponentPropsWithoutRef, Ref } from "react";
-import { UncertaintyMix as TcUncertaintyMix, defaultUncertaintyKinds, type Look, type UncertaintyKind, type UncertaintySource } from "@adamstavely/trenchcoat/react";
+import { UncertaintyMix as TcUncertaintyMix, defaultUncertaintyKinds, type UncertaintyKind, type UncertaintySource } from "@adamstavely/trenchcoat/react";
 
 /*
  * Uncertainty Mix – where an answer's uncertainty comes from. Not all uncertainty is the same: some would shrink with
@@ -34,8 +34,6 @@ type OwnProps = {
   subtitle?: string;
   /** The chart's heading – "By part of the answer" by default */
   chartTitle?: string;
-  /** @deprecated Ignored: Trenchcoat has one design */
-  look?: Look;
   className?: string;
   /** The root element – the <tc-uncertainty-mix> element */
   ref?: Ref<HTMLDivElement>;
@@ -56,7 +54,7 @@ export function UncertaintyMix({
   title,
   subtitle,
   chartTitle = "By part of the answer",
-  look: _look,
+ 
   className,
   ref,
   ...rest

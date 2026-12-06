@@ -8,7 +8,6 @@ import { createRoot, type Root } from "react-dom/client";
 import { afterEach, describe, expect, test } from "vitest";
 import { userEvent } from "vitest/browser";
 import { HeaderNav, type HeaderNavPanel, type HeaderNavProps } from "../../blocks/header-nav";
-import { LookProvider } from "../../src/elements/react";
 import { cleanup, parkPointer, settle } from "./helpers";
 
 const NOW = Date.UTC(2026, 9, 27, 9, 30);
@@ -33,13 +32,13 @@ const props: HeaderNavProps = {
 };
 
 let root: Root | null = null;
-async function mount(extra: Partial<HeaderNavProps> = {}, look: "clean" = "clean", theme: "light" | "dark" = "light") {
+async function mount(extra: Partial<HeaderNavProps> = {}, theme: "light" | "dark" = "light") {
   const host = document.createElement("div");
   host.dataset.tcTheme = theme;
   host.style.cssText = `display: flex; justify-content: flex-end; padding: 12px; width: 100%; box-sizing: border-box; background: ${theme === "dark" ? "#0e0e10" : "#fff"}; color-scheme: ${theme}`;
   document.body.append(host);
   root = createRoot(host);
-  await act(async () => root!.render(React.createElement(LookProvider, { look }, React.createElement(HeaderNav, { ...props, ...extra }))));
+  await act(async () => root!.render(React.createElement(HeaderNav, { ...props, ...extra })));
   await act(async () => settle());
   return host;
 }
@@ -192,7 +191,7 @@ describe("blocks/header-nav", () => {
 
   for (const theme of ["light", "dark"] as const) {
     test(`axe: no violations, closed and with the account card open (${theme})`, async () => {
-      const host = await mount({}, "clean", theme);
+      const host = await mount({}, theme);
       const run = async () =>
         (await axe.run(document.body, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] })).violations.map(
           (v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`,

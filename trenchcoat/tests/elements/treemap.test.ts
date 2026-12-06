@@ -23,9 +23,9 @@ const LABS = [
   { group: "Shared", label: "Training", value: 50 },
   { group: "Physical sciences", label: "Materials", value: 100 },
 ];
-const make = (o: { look?: "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
+const make = (o: { bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
   fixture<TcTreemap>(
-    html`<div style="width: 600px"><tc-treemap look=${o.look ?? "clean"} ?bare=${o.bare} ?still=${o.still} heading="Compute hours" .group=${"group"} .data=${o.data ?? LABS}></tc-treemap></div>`,
+    html`<div style="width: 600px"><tc-treemap ?bare=${o.bare} ?still=${o.still} heading="Compute hours" .group=${"group"} .data=${o.data ?? LABS}></tc-treemap></div>`,
   ).then((w) => w.querySelector("tc-treemap")!);
 const tiles = (el: Element) => [...el.querySelectorAll<SVGPathElement>(".ui-tmp__tile")];
 const area = (p: SVGPathElement) => {

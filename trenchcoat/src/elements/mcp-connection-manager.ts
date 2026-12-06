@@ -485,7 +485,6 @@ export class TcMcpConnectionManager extends TcElement {
     return html`<div class="ui-mcs__panel" id=${`${id}-panel`}>
       ${has
         ? html`<tc-segmented-control
-              look="clean"
               class="ui-mcs__tabs"
               kind="tabs"
               size="sm"
@@ -600,7 +599,6 @@ export class TcMcpConnectionManager extends TcElement {
       <div class="ui-mcs__field">
         <span class="ui-mcs__label" id=${`${id}-transport`}>Transport</span>
         <tc-segmented-control
-          look="clean"
           size="sm"
           aria-labelledby=${`${id}-transport`}
           aria-describedby=${ifDefined(t?.description ? `${id}-transport-d` : undefined)}

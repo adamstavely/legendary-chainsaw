@@ -31,7 +31,4 @@ export class TrayStatus {
   @Input() set label(v: TcTrayStatus["label"]) {
     this.#el.label = v;
   }
-  @Input() set look(v: TcTrayStatus["look"]) {
-    this.#el.look = v;
-  }
 }

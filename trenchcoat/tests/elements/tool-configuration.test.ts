@@ -33,7 +33,7 @@ const VALUE: ToolConfigurationValue = {
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const on = (el: Element, name: string, fn: (e: CustomEvent<any>) => void) => el.addEventListener(name, fn as EventListener);
-const mount = (look: "clean" = "clean", value = VALUE) => fixture<TcToolConfiguration>(html`<tc-tool-configuration look=${look} .value=${value}></tc-tool-configuration>`);
+const mount = (value = VALUE) => fixture<TcToolConfiguration>(html`<tc-tool-configuration .value=${value}></tc-tool-configuration>`);
 const $ = <T extends Element = HTMLElement>(el: Element, sel: string) => el.querySelector<T>(sel)!;
 const field = <T extends HTMLElement = HTMLInputElement>(el: Element, f: string) => $<T>(el, `[data-field="${f}"]`);
 const type = (input: HTMLInputElement | HTMLTextAreaElement, value: string) => {
@@ -110,9 +110,9 @@ describe("toolInputSchema and validateTool", () => {
 
 describe("tc-tool-configuration", () => {
   test(`the host, the name as the title, the lead block and the parameters as a doc table`, async () => {
-      const el = await mount("clean");
+      const el = await mount();
       expect(el.dataset.ui).toBe("tdef");
-      expect(el.dataset.look).toBe("clean");
+      expect(el.dataset.tc).toBe("");
       expect(el.getAttribute("role")).toBe("group");
       const title = document.getElementById(el.getAttribute("aria-labelledby")!)!;
       expect(title.tagName).toBe("H3");
@@ -414,12 +414,12 @@ describe("tc-tool-configuration", () => {
   });
 
   for (const theme of ["light", "dark"] as const)
-    test(`axe: no violations in either look (${theme})`, async () => {
+    test(`axe: no violations (${theme})`, async () => {
       const bad: ToolConfigurationValue = { ...VALUE, parameters: [...VALUE.parameters, { name: "query", type: "number", required: false, description: "", enum: ["x"] }] };
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
-        <tc-tool-configuration look="clean" .value=${VALUE} description="Orders"></tc-tool-configuration>
-        <tc-tool-configuration look="clean" heading="Clean" .value=${bad}></tc-tool-configuration>
-        <tc-tool-configuration look="clean" heading="Clean chips" .value=${VALUE}></tc-tool-configuration>
+        <tc-tool-configuration .value=${VALUE} description="Orders"></tc-tool-configuration>
+        <tc-tool-configuration heading="Clean" .value=${bad}></tc-tool-configuration>
+        <tc-tool-configuration heading="Clean chips" .value=${VALUE}></tc-tool-configuration>
         <tc-tool-configuration heading="Blank"></tc-tool-configuration>
       </div>`);
       const [a, b, c] = wrap.querySelectorAll<TcToolConfiguration>("tc-tool-configuration");

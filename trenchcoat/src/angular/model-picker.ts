@@ -47,9 +47,6 @@ export class ModelPicker {
   @Input() set side(v: TcModelPicker["side"]) {
     this.#el.side = v;
   }
-  @Input() set look(v: TcModelPicker["look"]) {
-    this.#el.look = v;
-  }
   /**
    * A model was picked (`{ value: string }`); cancelable – prevent it to keep `value` (controlled use)
    * Types $event; the element dispatches the event itself.

@@ -99,9 +99,6 @@ export class ValidityBadge {
   @Input() set paragraphLabel(v: TcValidityBadge["paragraphLabel"]) {
     this.#el.paragraphLabel = v;
   }
-  @Input() set look(v: TcValidityBadge["look"]) {
-    this.#el.look = v;
-  }
   /**
    * Strip: a segment was clicked, or Enter / Space was pressed on it; detail `{ index, item, target }` (ValidityLocateDetail) – the paragraph it stands for, when `for` names a document
    * Types $event; the element dispatches the event itself.

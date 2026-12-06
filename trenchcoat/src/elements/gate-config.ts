@@ -294,7 +294,6 @@ export class TcGateConfig extends TcElement {
     const picked = this.views.find((x) => x.id === v.view);
     return html`<div class="ui-gc__view">
       <tc-segmented-control
-        look="clean"
         class="ui-gc__seg"
         size="sm"
         aria-labelledby=${`${this.uid}-sees`}

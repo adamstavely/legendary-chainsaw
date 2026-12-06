@@ -75,9 +75,6 @@ export class RunManifest {
   @Input() set noun(v: TcRunManifest["noun"]) {
     this.#el.noun = v;
   }
-  @Input() set look(v: TcRunManifest["look"]) {
-    this.#el.look = v;
-  }
   /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
   @Input() set hideIcon(v: TcRunManifest["hideIcon"] | "" | "true" | "false") {
     this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;

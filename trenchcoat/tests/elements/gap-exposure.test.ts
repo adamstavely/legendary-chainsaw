@@ -28,14 +28,14 @@ const GAPS: ExposureGap[] = [
 const row = (el: Element, id: string) => el.querySelector<HTMLButtonElement>(`.ui-gexp__groups [data-row="${id}"]`)!;
 const ids = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-gexp__groups [data-row]")].map((r) => r.dataset.row);
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
-const make = (look: "clean" = "clean", groupBy: GapGroupBy = "priority") =>
-  fixture<TcGapExposure>(html`<tc-gap-exposure look=${look} description="Every open gap." .gaps=${GAPS} group-by=${groupBy}></tc-gap-exposure>`);
+const make = (groupBy: GapGroupBy = "priority") =>
+  fixture<TcGapExposure>(html`<tc-gap-exposure description="Every open gap." .gaps=${GAPS} group-by=${groupBy}></tc-gap-exposure>`);
 
 describe("tc-gap-exposure", () => {
   test(`stats, the exposure panel and rows grouped by priority, one tab stop per list`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("gexp");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     const stats = [...el.querySelectorAll(".ui-gexp__stat")].map((s) => `${s.querySelector("dt")!.textContent} ${s.querySelector("dd")!.textContent}`);
     expect(stats).toEqual(["Open 5", "Uncovered 3", "Exposure 2"]);
     // Exposure: severe and uncovered, by priority
@@ -138,7 +138,7 @@ describe("tc-gap-exposure", () => {
   });
 
   test(`narrow: the investment goes and rows stack without scrolling sideways`, async () => {
-    const wrap = await fixture(html`<div style="width: 380px"><tc-gap-exposure look=clean .gaps=${GAPS}></tc-gap-exposure></div>`);
+    const wrap = await fixture(html`<div style="width: 380px"><tc-gap-exposure .gaps=${GAPS}></tc-gap-exposure></div>`);
     const el = wrap.querySelector("tc-gap-exposure")!;
     await settle();
     expect(getComputedStyle(row(el, "g1").querySelector(".ui-gexp__c-money")!).display).toBe("none");
@@ -186,10 +186,10 @@ describe("tc-gap-exposure", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-gap-exposure description="Every open gap." .gaps=${GAPS}></tc-gap-exposure>
-        <tc-gap-exposure look="clean" group-by="severity" .gaps=${GAPS}></tc-gap-exposure>
+        <tc-gap-exposure group-by="severity" .gaps=${GAPS}></tc-gap-exposure>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

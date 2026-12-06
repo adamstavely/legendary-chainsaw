@@ -246,9 +246,6 @@ export class ApprovalCard {
   @Input() set locale(v: TcApprovalCard["locale"]) {
     this.#el.locale = v;
   }
-  @Input() set look(v: TcApprovalCard["look"]) {
-    this.#el.look = v;
-  }
   /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
   @Input() set hideIcon(v: TcApprovalCard["hideIcon"] | "" | "true" | "false") {
     this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;

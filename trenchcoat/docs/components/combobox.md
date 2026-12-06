@@ -9,7 +9,7 @@
 Pick one or many from a searchable, grouped list – chips with avatars, highlighted matches, create-on-the-fly and full keyboard support
 
 - **Element:** `<tc-combobox>`
-- **Size:** 14.3 KB gzip · 46.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.3 KB gzip · 46.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -510,20 +510,19 @@ selected”), and the first Backspace says which chip it marked (“Bug – pres
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 44.1 KB | 12.4 KB |
-| Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 38.3 KB | 11.8 KB |
+| Lit · the library every element is built on, the parts it uses | 18.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.9 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **53.6 KB** | **15.4 KB** |
-| With Lit – the first component on a page | 76.3 KB | 22.8 KB |
+| **Added to a page that already has Lit** | **46.4 KB** | **14.3 KB** |
+| With Lit – the first component on a page | 65.6 KB | 20.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -531,11 +530,11 @@ selected”), and the first Backspace says which chip it marked (“Bug – pres
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.9 ms** | the gallery demo's data, 40 DOM nodes – to layout, median of 7 |
+| First render | **0.8 ms** | the gallery demo's data, 40 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | one item of options replaced |
-| First on the page | 9.8 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.2 ms | options: first render, 40 nodes; update 0.3 ms |
-| 1,000 items | 1.5 ms | options: first render, 40 nodes; update 0.3 ms |
+| First on the page | 11 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.3 ms | options: first render, 40 nodes; update 0.3 ms |
+| 1,000 items | 1.7 ms | options: first render, 40 nodes; update 0.2 ms |
 
 What it renders doesn't grow with options (tested to 1,000 items).
 

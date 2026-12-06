@@ -9,7 +9,7 @@
 Why one AI-filled cell says what it says – the value with its confidence in a word and a percentage, the model and when, the column's prompt with the row's values marked, the reasoning folded away, sources with their site and quoted passage, tokens and cost, and earlier values with who set them; Accept, Edit value, Re-run this cell and Mark as wrong
 
 - **Element:** `<tc-cell-inspector>`
-- **Size:** 10.6 KB gzip · 36.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.5 KB gzip · 36.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -519,23 +519,22 @@ report whether their form is open. While the cell runs again its value is `aria-
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 29.2 KB | 8.4 KB |
-| Lit · the library every element is built on, the parts it uses | 19.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 27.9 KB | 8.3 KB |
+| Lit · the library every element is built on, the parts it uses | 16.1 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **38.8 KB** | **11.1 KB** |
-| With Lit – the first component on a page | 59.4 KB | 17.9 KB |
+| **Added to a page that already has Lit** | **36.0 KB** | **10.5 KB** |
+| With Lit – the first component on a page | 53.1 KB | 16.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -545,9 +544,9 @@ report whether their form is open. While the cell runs again its value is `aria-
 | --- | --- | --- |
 | First render | **1.2 ms** | the gallery demo's data, 93 DOM nodes – to layout, median of 7 |
 | Typical update | **0.4 ms** | one item of sources replaced |
-| First on the page | 18 ms | default properties; includes adding its CSS to the document |
-| 100 items | 4.5 ms | sources: first render, 730 nodes; update 0.5 ms |
-| 1,000 items | 35 ms | sources: first render, 6,580 nodes; update 3.0 ms |
+| First on the page | 9.4 ms | default properties; includes adding its CSS to the document |
+| 100 items | 4.2 ms | sources: first render, 730 nodes; update 0.4 ms |
+| 1,000 items | 35 ms | sources: first render, 6,580 nodes; update 3.9 ms |
 
 1,000 items of sources: 35 ms, 6,580 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 

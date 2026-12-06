@@ -3,7 +3,6 @@
 import type { ComponentPropsWithoutRef, Ref } from "react";
 import {
   MissionControl as TcMissionControl,
-  type Look,
   type MissionAgent,
   type MissionDecision,
   type MissionEvent,
@@ -64,8 +63,6 @@ type OwnProps = {
   title?: string;
   /** Rename any of the words */
   labels?: Partial<MissionLabels>;
-  /** @deprecated Ignored: Trenchcoat has one design */
-  look?: Look;
   className?: string;
   /** The root element – the <tc-mission-control> element */
   ref?: Ref<HTMLDivElement>;
@@ -73,7 +70,7 @@ type OwnProps = {
 
 export type MissionControlProps = Omit<ComponentPropsWithoutRef<"div">, keyof OwnProps> & OwnProps;
 
-export function MissionControl({ view = "tree", root, agents = [], tasks = [], span = 30 * 60_000, events = [], decisions = [], since, now, filter, defaultFilter, onFilterChange, onSelectAgent, onApprove, onReject, onOpenTask, onDecide, title, labels, look: _look, className, ref, ...rest }: MissionControlProps) {
+export function MissionControl({ view = "tree", root, agents = [], tasks = [], span = 30 * 60_000, events = [], decisions = [], since, now, filter, defaultFilter, onFilterChange, onSelectAgent, onApprove, onReject, onOpenTask, onDecide, title, labels, className, ref, ...rest }: MissionControlProps) {
   return (
     <TcMissionControl
       // The block's DOM props land on the element, its root

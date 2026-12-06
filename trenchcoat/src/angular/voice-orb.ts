@@ -51,9 +51,6 @@ export class VoiceOrb {
   @Input() set pressable(v: TcVoiceOrb["pressable"] | "" | "true" | "false") {
     this.#el.pressable = typeof v === "string" ? v !== "false" : v;
   }
-  @Input() set look(v: TcVoiceOrb["look"]) {
-    this.#el.look = v;
-  }
   /**
    * The orb was pressed (only when `pressable`); detail: undefined
    * Types $event; the element dispatches the event itself.

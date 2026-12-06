@@ -36,8 +36,8 @@ const ITEMS: SideNavItem[] = [
 const text = (el: Element | null | undefined) => (el?.textContent ?? "").replace(/\s+/g, " ").trim();
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
 const link = (el: Element, id: string) => el.querySelector<HTMLElement>(`[data-index="${ITEMS.findIndex((i) => i.id === id)}"] .ui-snav__link`)!;
-const make = (look = "clean", extra = html``) =>
-  fixture<TcSideNav>(html`<tc-side-nav look=${look} brand="Halden Institute" brand-href="#home" current="portfolio" .items=${ITEMS} style="height: 480px">${extra}</tc-side-nav>`);
+const make = (extra = html``) =>
+  fixture<TcSideNav>(html`<tc-side-nav brand="Halden Institute" brand-href="#home" current="portfolio" .items=${ITEMS} style="height: 480px">${extra}</tc-side-nav>`);
 
 describe("tc-side-nav", () => {
   test("sideNavGroups starts a group wherever the section changes", () => {
@@ -49,9 +49,9 @@ describe("tc-side-nav", () => {
   });
 
   test(`a named nav of links; the current item is aria-current; the brand links home`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("snav");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     const nav = el.querySelector(".ui-snav__nav")!;
     expect(nav.tagName).toBe("NAV");
     expect(nav.getAttribute("aria-label")).toBe("Main");
@@ -169,7 +169,7 @@ describe("tc-side-nav", () => {
   });
 
   test("the page's children come after the items, and sit at the bottom", async () => {
-    const el = await make("clean", html`<div class="promo">Review in 6 days <button type="button">Prep brief</button></div>`);
+    const el = await make(html`<div class="promo">Review in 6 days <button type="button">Prep brief</button></div>`);
     const promo = el.querySelector(".promo")!;
     const nav = el.querySelector(".ui-snav__nav")!;
     expect(nav.compareDocumentPosition(promo) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
@@ -401,12 +401,12 @@ describe("tc-side-nav", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, open and as a rail`, async () => {
+    test(`axe (${theme}): no violations, open and as a rail`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="display: flex; gap: 16px; height: 420px; background: var(--tc-surface-base)">
         <tc-side-nav brand="Halden" brand-href="#home" current="portfolio" collapsible .items=${ITEMS}><p>Review in 6 days</p></tc-side-nav>
-        <tc-side-nav look="clean" label="Clean main" brand="Halden" current="portfolio" collapsible .items=${ITEMS}></tc-side-nav>
+        <tc-side-nav label="Clean main" brand="Halden" current="portfolio" collapsible .items=${ITEMS}></tc-side-nav>
         <tc-side-nav label="Rail" collapsed collapsible current="portfolio" .items=${ITEMS}></tc-side-nav>
-        <tc-side-nav look="clean" label="Clean rail" collapsed current="team" .items=${ITEMS}></tc-side-nav>
+        <tc-side-nav label="Clean rail" collapsed current="team" .items=${ITEMS}></tc-side-nav>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

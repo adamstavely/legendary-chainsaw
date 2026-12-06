@@ -23,7 +23,4 @@ export class ProjectFlow {
   @Input() set label(v: TcProjectFlow["label"]) {
     this.#el.label = v;
   }
-  @Input() set look(v: TcProjectFlow["look"]) {
-    this.#el.look = v;
-  }
 }

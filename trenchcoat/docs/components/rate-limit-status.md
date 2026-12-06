@@ -9,7 +9,7 @@
 How close each model is to its provider's rate limits – requests, input and output tokens a minute as meters, the headroom in words (Plenty, Near limit, Limited with a reset countdown), 429s in the last hour, the tier and a sparkline of the last hour's peak, tightest first
 
 - **Element:** `<tc-rate-limit-status>`
-- **Size:** 12.1 KB gzip · 38.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.1 KB gzip · 38.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -449,21 +449,20 @@ headroom has a mark (a tick, a warning sign or a no-entry sign) and a word.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 16.2 KB | 5.6 KB |
-| Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 15.3 KB | 5.5 KB |
+| Lit · the library every element is built on, the parts it uses | 17.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/meter` · Shared Trenchcoat code | 0.7 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/icons` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/format` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
 | [sparkline](sparkline.md) · Element it renders | 14.3 KB | – |
-| **Added to a page that already has Lit** | **41.2 KB** | **12.7 KB** |
-| With Lit – the first component on a page | 62.6 KB | 19.8 KB |
+| **Added to a page that already has Lit** | **38.7 KB** | **12.1 KB** |
+| With Lit – the first component on a page | 56.7 KB | 18.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -471,13 +470,13 @@ headroom has a mark (a tick, a warning sign or a no-entry sign) and a word.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.9 ms** | the gallery demo's data, 127 DOM nodes – to layout, median of 7 |
+| First render | **1.8 ms** | the gallery demo's data, 127 DOM nodes – to layout, median of 7 |
 | Typical update | **0.5 ms** | one item of rows replaced |
-| First on the page | 8.3 ms | default properties; includes adding its CSS to the document |
-| 100 items | 34 ms | rows: first render, 3,619 nodes; update 7.0 ms |
-| 1,000 items | 660 ms | rows: first render, 36,019 nodes; update 64 ms |
+| First on the page | 9.7 ms | default properties; includes adding its CSS to the document |
+| 100 items | 29 ms | rows: first render, 3,619 nodes; update 8.6 ms |
+| 1,000 items | 270 ms | rows: first render, 36,019 nodes; update 65 ms |
 
-1,000 items of rows: 660 ms. It renders every item, so a first render passes 50 ms (a long task) at about 80 items – page or filter longer lists.
+1,000 items of rows: 270 ms. It renders every item, so a first render passes 50 ms (a long task) at about 190 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -80,22 +80,22 @@ test("sample replies: silent with demo, otherwise one warning however often they
 });
 
 describe(`tc-writing-assistant`, () => {
-  test("the host is the root, with the look; the header names the assistant", async () => {
-    const el = await fixture<TcWritingAssistant>(html`<tc-writing-assistant look=clean name="Ink" tagline="Hi" demo></tc-writing-assistant>`);
+  test("the host is the root; the header names the assistant", async () => {
+    const el = await fixture<TcWritingAssistant>(html`<tc-writing-assistant name="Ink" tagline="Hi" demo></tc-writing-assistant>`);
     expect(el.dataset.ui).toBe("wa");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector(".tc-head__title")!.textContent!.trim()).toBe("Ink");
     expect(el.querySelector(".tc-head__sub")!.textContent!.trim()).toBe("Hi");
     expect(el.hasAttribute("data-chat")).toBe(false);
     expect(button(el, "New chat")!.tabIndex).toBe(-1);
   });
 
-  test("built on the chat composer and prompt starters, in its look, without the controls a small card doesn't need", async () => {
-    const el = await fixture<TcWritingAssistant>(html`<tc-writing-assistant look=clean demo placeholder="Ask Ink…" .suggestions=${["One", "Two"]}></tc-writing-assistant>`);
+  test("built on the chat composer and prompt starters, without the controls a small card doesn't need", async () => {
+    const el = await fixture<TcWritingAssistant>(html`<tc-writing-assistant demo placeholder="Ask Ink…" .suggestions=${["One", "Two"]}></tc-writing-assistant>`);
     const composer = el.querySelector("tc-chat-composer")!;
     const starters = el.querySelector("tc-prompt-starters")!;
-    expect(composer.dataset.look).toBe("clean");
-    expect(starters.dataset.look).toBe("clean");
+    expect(composer.dataset.tc).toBe("");
+    expect(starters.dataset.tc).toBe("");
     expect([...starters.querySelectorAll(".ui-pst__label")].map((l) => l.textContent)).toEqual(["One", "Two"]);
     expect(field(el).placeholder).toBe("Ask Ink…");
     expect(button(el, "Voice input")).toBeTruthy();
@@ -111,7 +111,7 @@ describe(`tc-writing-assistant`, () => {
   test("a blocked microphone shows an error and sends nothing", async () => {
     installDeniedRecognition();
     const respond = vi.fn(() => "reply");
-    const el = await fixture<TcWritingAssistant>(html`<tc-writing-assistant look=clean .respond=${respond} dictation="Canned sentence"></tc-writing-assistant>`);
+    const el = await fixture<TcWritingAssistant>(html`<tc-writing-assistant .respond=${respond} dictation="Canned sentence"></tc-writing-assistant>`);
     button(el, "Voice input")!.click();
     await advance(6000, 500);
     expect(respond).not.toHaveBeenCalled();
@@ -126,7 +126,7 @@ describe(`tc-writing-assistant`, () => {
     vi.stubGlobal("webkitSpeechRecognition", undefined);
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     const respond = vi.fn(() => "reply");
-    const el = await fixture<TcWritingAssistant>(html`<tc-writing-assistant look=clean .respond=${respond} dictation="Canned sentence"></tc-writing-assistant>`);
+    const el = await fixture<TcWritingAssistant>(html`<tc-writing-assistant .respond=${respond} dictation="Canned sentence"></tc-writing-assistant>`);
     button(el, "Voice input")!.click();
     await advance(6000, 500);
     expect(respond).not.toHaveBeenCalled();
@@ -134,7 +134,7 @@ describe(`tc-writing-assistant`, () => {
     expect(el.querySelector('[role="alert"]')!.textContent).toMatch(/Dictation stopped working/);
     cleanup();
 
-    const demo = await fixture<TcWritingAssistant>(html`<tc-writing-assistant look=clean .respond=${respond} dictation="Canned sentence" demo></tc-writing-assistant>`);
+    const demo = await fixture<TcWritingAssistant>(html`<tc-writing-assistant .respond=${respond} dictation="Canned sentence" demo></tc-writing-assistant>`);
     button(demo, "Voice input")!.click();
     await settle();
     expect(recording(demo)).toBe(true);
@@ -172,7 +172,7 @@ describe(`tc-writing-assistant`, () => {
         this.aborted = true;
       }
     };
-    const el = await fixture<TcWritingAssistant>(html`<tc-writing-assistant look=clean .respond=${() => "ok"}></tc-writing-assistant>`);
+    const el = await fixture<TcWritingAssistant>(html`<tc-writing-assistant .respond=${() => "ok"}></tc-writing-assistant>`);
     button(el, "Voice input")!.click();
     await advance(100);
     expect(started.rec).toBeTruthy();
@@ -187,7 +187,7 @@ describe(`tc-writing-assistant`, () => {
 
   test("a rejected respond clears the busy state and the message can be sent again", async () => {
     const respond = vi.fn<(m: string) => Promise<string>>().mockRejectedValueOnce(new Error("offline")).mockResolvedValue("Second try worked");
-    const el = await fixture<TcWritingAssistant>(html`<tc-writing-assistant look=clean .respond=${respond}></tc-writing-assistant>`);
+    const el = await fixture<TcWritingAssistant>(html`<tc-writing-assistant .respond=${respond}></tc-writing-assistant>`);
     starter(el, "Polish my email")!.click();
     await advance(1000);
     expect(el.querySelector('[role="alert"]')!.textContent).toMatch(/Couldn't get a reply/);
@@ -209,7 +209,7 @@ describe(`tc-writing-assistant`, () => {
       history = ctx.history;
       return new Promise<string>((r) => (resolve = r));
     });
-    const el = await fixture<TcWritingAssistant>(html`<tc-writing-assistant look=clean .respond=${respond} greeting="Fresh start"></tc-writing-assistant>`);
+    const el = await fixture<TcWritingAssistant>(html`<tc-writing-assistant .respond=${respond} greeting="Fresh start"></tc-writing-assistant>`);
     starter(el, "Polish my email")!.click();
     await advance(800);
     expect(history).toHaveLength(1);
@@ -225,7 +225,6 @@ describe(`tc-writing-assistant`, () => {
   test("removing the element aborts a reply on its way and leaves no timer", async () => {
     let signal: AbortSignal | undefined;
     const el = await fixture<TcWritingAssistant>(html`<tc-writing-assistant
-      look=clean
       .respond=${(_: string, ctx: { signal: AbortSignal }) => {
         signal = ctx.signal;
         return new Promise<string>(() => {});
@@ -241,7 +240,7 @@ describe(`tc-writing-assistant`, () => {
   test("messages seed the chat; every message is reported with the whole conversation", async () => {
     const onChange = vi.fn();
     const seed: ChatMessage[] = [{ id: "s1", role: "assistant", text: "Welcome back." }];
-    const el = await fixture<TcWritingAssistant>(html`<tc-writing-assistant look=clean .respond=${() => "Sure."} .messages=${seed} @tc-messages-change=${(e: CustomEvent<ChatMessagesChange>) => onChange(e.detail.messages)}></tc-writing-assistant>`);
+    const el = await fixture<TcWritingAssistant>(html`<tc-writing-assistant .respond=${() => "Sure."} .messages=${seed} @tc-messages-change=${(e: CustomEvent<ChatMessagesChange>) => onChange(e.detail.messages)}></tc-writing-assistant>`);
     expect(texts(el)).toEqual(["Welcome back."]);
     expect(el.hasAttribute("data-chat")).toBe(true);
     await type(el, "Shorter please");
@@ -254,7 +253,6 @@ describe(`tc-writing-assistant`, () => {
   test("controlled messages: a prevented change is reported, only the app's list shows", async () => {
     const onChange = vi.fn();
     const el = await fixture<TcWritingAssistant>(html`<tc-writing-assistant
-      look=clean
       .respond=${() => "Sure."}
       @tc-messages-change=${(e: CustomEvent<ChatMessagesChange>) => {
         e.preventDefault();
@@ -273,7 +271,6 @@ describe(`tc-writing-assistant`, () => {
   test("controlled draft: the field follows `draft`; a prevented edit is reported and put back", async () => {
     const onDraft = vi.fn();
     const el = await fixture<TcWritingAssistant>(html`<tc-writing-assistant
-      look=clean
       demo
       draft="Hello"
       @tc-draft-change=${(e: CustomEvent<ChatDraftChange>) => {
@@ -294,7 +291,7 @@ describe(`tc-writing-assistant`, () => {
   test("a message sent while a reply is on its way waits in the composer, then goes", async () => {
     noMotion();
     const respond = vi.fn((m: string) => `re: ${m}`);
-    const el = await fixture<TcWritingAssistant>(html`<tc-writing-assistant look=clean .respond=${respond}></tc-writing-assistant>`);
+    const el = await fixture<TcWritingAssistant>(html`<tc-writing-assistant .respond=${respond}></tc-writing-assistant>`);
     await type(el, "first");
     await enter(el);
     await type(el, "second");
@@ -313,7 +310,7 @@ describe(`tc-writing-assistant`, () => {
   test("→ on a suggestion puts it in the composer to edit first", async () => {
     const onDraft = vi.fn();
     const respond = vi.fn(() => "ok");
-    const el = await fixture<TcWritingAssistant>(html`<tc-writing-assistant look=clean .respond=${respond} @tc-draft-change=${(e: CustomEvent<ChatDraftChange>) => onDraft(e.detail.draft)}></tc-writing-assistant>`);
+    const el = await fixture<TcWritingAssistant>(html`<tc-writing-assistant .respond=${respond} @tc-draft-change=${(e: CustomEvent<ChatDraftChange>) => onDraft(e.detail.draft)}></tc-writing-assistant>`);
     const option = starter(el, "Fix the tone")!;
     option.focus();
     option.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true, cancelable: true }));
@@ -327,7 +324,7 @@ describe(`tc-writing-assistant`, () => {
   test("a reply streams in word by word, then is announced once, whole, through a status region", async () => {
     noMotion();
     const reply = "one two three four five six seven eight nine ten";
-    const el = await fixture<TcWritingAssistant>(html`<tc-writing-assistant look=clean name="Quill" .respond=${() => reply}></tc-writing-assistant>`);
+    const el = await fixture<TcWritingAssistant>(html`<tc-writing-assistant name="Quill" .respond=${() => reply}></tc-writing-assistant>`);
     const region = el.querySelector('[role="status"]')!;
     expect(region.textContent).toBe("");
     await type(el, "hi");
@@ -350,7 +347,7 @@ describe(`tc-writing-assistant`, () => {
 
   test("keyboard: Shift + Enter doesn't send; Enter does", async () => {
     const respond = vi.fn(() => "ok");
-    const el = await fixture<TcWritingAssistant>(html`<tc-writing-assistant look=clean .respond=${respond}></tc-writing-assistant>`);
+    const el = await fixture<TcWritingAssistant>(html`<tc-writing-assistant .respond=${respond}></tc-writing-assistant>`);
     await type(el, "hi");
     field(el).dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", shiftKey: true, bubbles: true, cancelable: true }));
     await advance(800);
@@ -361,7 +358,7 @@ describe(`tc-writing-assistant`, () => {
   });
 
   test("a suggestion hands focus to the field; New chat does too", async () => {
-    const el = await fixture<TcWritingAssistant>(html`<tc-writing-assistant look=clean demo .suggestions=${["Make it shorter"]}></tc-writing-assistant>`);
+    const el = await fixture<TcWritingAssistant>(html`<tc-writing-assistant demo .suggestions=${["Make it shorter"]}></tc-writing-assistant>`);
     const chip = starter(el, "Make it shorter")!;
     chip.focus();
     chip.click();
@@ -377,7 +374,7 @@ describe(`tc-writing-assistant`, () => {
   });
 });
 
-test("axe: no violations in either look, welcome and chat", async () => {
+test("axe: no violations, welcome and chat", async () => {
   vi.useRealTimers();
   const chat: ChatMessage[] = [
     { id: "1", role: "user", text: "Polish my email" },
@@ -385,9 +382,9 @@ test("axe: no violations in either look, welcome and chat", async () => {
   ];
   const wrap = await fixture(html`<div>
     <tc-writing-assistant demo></tc-writing-assistant>
-    <tc-writing-assistant look="clean" demo></tc-writing-assistant>
+    <tc-writing-assistant demo></tc-writing-assistant>
     <tc-writing-assistant demo .messages=${chat}></tc-writing-assistant>
-    <tc-writing-assistant look="clean" demo .messages=${chat}></tc-writing-assistant>
+    <tc-writing-assistant demo .messages=${chat}></tc-writing-assistant>
   </div>`);
   // Fade-ins settle before axe measures contrast (the glow keeps drifting)
   await Promise.all(document.getAnimations().filter((a) => !((a.effect as KeyframeEffect | null)?.target as Element | null)?.closest(".ui-wa__glow")).map((a) => a.finished));

@@ -688,7 +688,6 @@ export class TcOutputSchemaBuilder extends TcElement {
       <div class="ui-osb__preview-head">
         <span class="ui-osb__pane-title" id=${`${this.uid}-pv`}>Preview</span>
         <tc-segmented-control
-          look="clean"
           size="sm"
           aria-labelledby=${`${this.uid}-pv`}
           .options=${PREVIEWS}
@@ -708,7 +707,6 @@ export class TcOutputSchemaBuilder extends TcElement {
             : html`<p class="ui-osb__empty">The answer appears here as you add fields.</p>`
           : html`<tc-code-block
               bare
-              look="clean"
               class="ui-osb__code"
               language="json"
               filename=${view === "sample" ? "sample.json" : "schema.json"}

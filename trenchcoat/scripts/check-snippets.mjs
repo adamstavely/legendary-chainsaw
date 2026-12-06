@@ -68,7 +68,6 @@ const trenchcoatPaths = {
   "@adamstavely/trenchcoat/angular": [join(ROOT, "src/angular/index.ts")],
   "@adamstavely/trenchcoat/angular/forms": [join(ROOT, "src/angular/forms.ts")],
   "@adamstavely/trenchcoat/angular/*": [join(ROOT, "src/angular/*.ts")],
-  "@adamstavely/trenchcoat/look-provider": [join(types, "elements/internal/look.d.ts")],
   "@adamstavely/trenchcoat/*": [join(types, "elements/*.d.ts")],
 };
 

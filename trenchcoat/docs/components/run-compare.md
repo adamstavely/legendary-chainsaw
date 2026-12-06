@@ -9,7 +9,7 @@
 Two runs or two prompt versions side by side – outputs, steps, cost and time, with every difference highlighted
 
 - **Element:** `<tc-run-compare>`
-- **Size:** 18.5 KB gzip · 66.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 18.5 KB gzip · 66.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -437,20 +437,19 @@ with the run: “Use this: Prompt v4”.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 28.6 KB | 8.6 KB |
-| Lit · the library every element is built on, the parts it uses | 18.8 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 28.3 KB | 8.6 KB |
+| Lit · the library every element is built on, the parts it uses | 15.4 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/text-diff` · Shared Trenchcoat code | 0.8 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/format` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.0 KB | – |
-| [inline-diff](inline-diff.md) · Element it renders | 41.6 KB | – |
-| **Added to a page that already has Lit** | **80.8 KB** | **20.6 KB** |
-| With Lit – the first component on a page | 100.3 KB | 26.9 KB |
+| [inline-diff](inline-diff.md) · Element it renders | 28.9 KB | – |
+| **Added to a page that already has Lit** | **66.3 KB** | **18.5 KB** |
+| With Lit – the first component on a page | 82.4 KB | 23.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 

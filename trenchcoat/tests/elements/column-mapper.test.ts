@@ -71,7 +71,7 @@ describe("tc-column-mapper", () => {
   test("the host is the root,; a labelled select per column, prefilled from its suggestion", async () => {
     const el = await make();
     expect(el.dataset.ui).toBe("cmap");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelectorAll("li.ui-cmap__row")).toHaveLength(4);
     expect(select(el, "Supplier").value).toBe("name");
     expect(select(el, "Notes").value).toBe("");
@@ -81,7 +81,6 @@ describe("tc-column-mapper", () => {
     expect(describedBy(select(el, "E-mail address"))).toBe("Suggested · Medium confidence");
     expect(describedBy(select(el, "Ctry"))).toBe("Suggested · Low confidence");
     expect(el.querySelector(".ui-cmap__summary")!.textContent).toBe("3 of 4 columns matched · 1 not imported");
-    el.look = "clean";
     await settle();
     expect(el.querySelector(":scope > .ui-cmap__card > .ui-cmap__foot")).not.toBeNull();
   });
@@ -186,8 +185,8 @@ describe("tc-column-mapper", () => {
     test(`axe: no violations – clean, ${theme}`, async () => {
       const wrap = await fixture(
         html`<div data-tc-theme=${theme} style="padding: 16px; background: ${theme === "dark" ? "#0e0e10" : "#fff"}">
-          <tc-column-mapper look=clean description="vendors.csv → Purchasing ledger" .columns=${COLUMNS} .fields=${FIELDS} .suggestions=${SUGGESTIONS} .mapping=${{ supplier: "email", ctry: null }}></tc-column-mapper>
-          <div style="width: 340px"><tc-column-mapper look=clean .columns=${COLUMNS} .fields=${FIELDS} .suggestions=${SUGGESTIONS}></tc-column-mapper></div>
+          <tc-column-mapper description="vendors.csv → Purchasing ledger" .columns=${COLUMNS} .fields=${FIELDS} .suggestions=${SUGGESTIONS} .mapping=${{ supplier: "email", ctry: null }}></tc-column-mapper>
+          <div style="width: 340px"><tc-column-mapper .columns=${COLUMNS} .fields=${FIELDS} .suggestions=${SUGGESTIONS}></tc-column-mapper></div>
         </div>`,
       );
       await finish(wrap);

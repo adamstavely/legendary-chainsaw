@@ -39,10 +39,10 @@ const pill = () => document.querySelector<HTMLElement>(".ui-unr__pill");
 
 describe("tc-unread-divider", () => {
   test(`a separator named "New messages below", the word on the line, waves either side`, async () => {
-    const el = await fixture<TcUnreadDivider>(html`<tc-unread-divider look=clean></tc-unread-divider>`);
+    const el = await fixture<TcUnreadDivider>(html`<tc-unread-divider></tc-unread-divider>`);
     await settle();
     expect(el.dataset.ui).toBe("unr");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     const r = rule(el);
     expect(r.getAttribute("role")).toBe("separator");
     const name = document.getElementById(r.getAttribute("aria-labelledby")!)!.textContent!.replace(/\s+/g, " ").trim();
@@ -196,7 +196,7 @@ describe("tc-unread-divider", () => {
     for (const scheme of ["light", "dark"]) {
       const wrap = await fixture<HTMLElement>(html`<div style=${`background: Canvas; color: CanvasText; color-scheme: ${scheme}`}>
         <div class="thread" style="height: 240px; overflow-y: auto; padding: 0 8px">
-          ${msgs(3)}<tc-unread-divider look=clean count="12"></tc-unread-divider>${msgs(12, 3)}
+          ${msgs(3)}<tc-unread-divider count="12"></tc-unread-divider>${msgs(12, 3)}
         </div>
       </div>`);
       const box = wrap.querySelector<HTMLElement>(".thread")!;

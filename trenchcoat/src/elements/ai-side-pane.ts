@@ -576,7 +576,6 @@ export class TcAiSidePane extends TcElement {
     const gate = reflecting
       ? html`<div class="ui-sp__gate">
           <tc-reflection-gate
-            look="clean"
             mode=${m.reflect!}
             answer=${m.text || (m.claims ? claimText(m.claims) : "")}
             .claims=${m.reflect === "checkpoint" && m.claims ? m.claims.filter((c) => c.source).map((c) => ({ id: c.id, text: c.text.trim() })) : []}
@@ -603,7 +602,6 @@ export class TcAiSidePane extends TcElement {
       m.streaming
         ? nothing
         : html`<tc-message-actions
-            look="clean"
             text=${text}
             .actions=${ACTIONS}
             .onRegenerate=${() => this.regenerate(m.id)}
@@ -615,7 +613,6 @@ export class TcAiSidePane extends TcElement {
     let answer: unknown = nothing;
     if (!hidden && m.claims) {
       answer = html`<tc-claim-answer
-          look="clean"
           .claims=${m.claims}
           .sources=${m.claimSources ?? []}
           counter=${m.counter ?? ""}
@@ -629,7 +626,6 @@ export class TcAiSidePane extends TcElement {
         ${actions(claimText(m.claims))}
         ${last && !m.streaming && m.followUps?.length
           ? html`<tc-prompt-starters
-              look="clean"
               variant="follow-ups"
               heading="Follow up"
               .hints=${false}
@@ -643,7 +639,6 @@ export class TcAiSidePane extends TcElement {
           : nothing}`;
     } else if (!hidden && (m.text || m.streaming)) {
       answer = html`<tc-ai-answer
-          look="clean"
           answer=${m.text}
           .sources=${m.sources ?? []}
           ?streaming=${!!m.streaming}
@@ -668,7 +663,7 @@ export class TcAiSidePane extends TcElement {
       ${m.error
         ? html`<div class="ui-sp__error" role="alert">
             <span>${m.error}</span>
-            <tc-button look="clean" variant="secondary" size="sm" data-action="retry" label="Try again" @click=${() => void this.regenerate(m.id)}></tc-button>
+            <tc-button variant="secondary" size="sm" data-action="retry" label="Try again" @click=${() => void this.regenerate(m.id)}></tc-button>
           </div>`
         : nothing}
     </article>`;
@@ -707,10 +702,9 @@ export class TcAiSidePane extends TcElement {
     const side = this.side === "left" ? "left" : "right";
 
     const tools = html`<div class="ui-sp__tools">
-      <tc-button look="clean" variant="ghost" size="sm" data-action="new-chat" hide-label label="New chat" @click=${() => this.newChat()}>${glyph(NEW_CHAT)}</tc-button>
+      <tc-button variant="ghost" size="sm" data-action="new-chat" hide-label label="New chat" @click=${() => this.newChat()}>${glyph(NEW_CHAT)}</tc-button>
       ${this.conversations
         ? html`<tc-button
-            look="clean"
             variant="ghost"
             size="sm"
             hide-label
@@ -723,11 +717,11 @@ export class TcAiSidePane extends TcElement {
           >`
         : nothing}
       ${docked
-        ? html`<tc-button look="clean" variant="ghost" size="sm" data-action="collapse" hide-label label="Collapse to rail" @click=${() => this.collapse(true)}
+        ? html`<tc-button variant="ghost" size="sm" data-action="collapse" hide-label label="Collapse to rail" @click=${() => this.collapse(true)}
             >${glyph(panelIcon(side, true))}</tc-button
           >`
         : nothing}
-      <tc-button look="clean" variant="ghost" size="sm" data-action="close" hide-label label="Close ${this.heading}" aria-keyshortcuts=${ifDefined(keys.aria)} @click=${() => this.closePane()}
+      <tc-button variant="ghost" size="sm" data-action="close" hide-label label="Close ${this.heading}" aria-keyshortcuts=${ifDefined(keys.aria)} @click=${() => this.closePane()}
         >${glyph(CLOSE)}</tc-button
       >
     </div>`;
@@ -744,7 +738,6 @@ export class TcAiSidePane extends TcElement {
                 <p class="ui-sp__hint">${connected ? "The assistant can see this page." : page ? "Page context is off – answers won't use this page." : "Answers appear here."}</p>
                 ${this.starters.length
                   ? html`<tc-prompt-starters
-                      look="clean"
                       heading=${this.startersTitle ?? (connected ? `From ${page!.title}` : "Suggestions")}
                       .items=${this.starters}
                       @tc-send=${(e: CustomEvent<PromptStarterPick>) => {
@@ -768,9 +761,8 @@ export class TcAiSidePane extends TcElement {
       </div>
       ${this.conversations
         ? html`<div class="ui-sp__history" id=${historyId} role="region" aria-label="Chat history" ?hidden=${!showHistory}>
-            <tc-button look="clean" variant="ghost" size="sm" data-action="back" label="Back to chat" @click=${() => this.toggleHistory(false)}>${glyph(BACK)}</tc-button>
+            <tc-button variant="ghost" size="sm" data-action="back" label="Back to chat" @click=${() => this.toggleHistory(false)}>${glyph(BACK)}</tc-button>
             <tc-chat-history
-              look="clean"
               .conversations=${this.conversations}
               .value=${this.conversation ?? null}
               .hints=${false}
@@ -798,7 +790,6 @@ export class TcAiSidePane extends TcElement {
         : nothing}
       <div class="ui-sp__composer" ?hidden=${showHistory}>
         <tc-chat-composer
-          look="clean"
           placeholder=${this.placeholder}
           .value=${this.draft}
           .models=${this.models ?? defaultChatModels}
@@ -875,7 +866,6 @@ export class TcAiSidePane extends TcElement {
       >
         <div class="ui-sp__rail" ?hidden=${!rail}>
           <tc-button
-            look="clean"
             variant="ghost"
             size="sm"
             hide-label
@@ -885,7 +875,7 @@ export class TcAiSidePane extends TcElement {
             @click=${() => this.collapse(false)}
             >${glyph(panelIcon(side, false))}</tc-button
           >
-          <tc-button look="clean" variant="ghost" size="sm" data-action="rail-new-chat" hide-label label="New chat" @click=${() => this.newChat()}>${glyph(NEW_CHAT)}</tc-button>
+          <tc-button variant="ghost" size="sm" data-action="rail-new-chat" hide-label label="New chat" @click=${() => this.newChat()}>${glyph(NEW_CHAT)}</tc-button>
           <span class="ui-sp__rail-mark" aria-hidden="true">${glyph(SPARKLE, "")}</span>
         </div>
         <div class="ui-sp__frame" ?hidden=${rail}>

@@ -9,7 +9,7 @@
 What it takes to reproduce a run – model, settings, instruction hash, sources, intent and the verification summary, ready to export
 
 - **Element:** `<tc-run-manifest>`
-- **Size:** 9.7 KB gzip · 32.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.7 KB gzip · 31.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -361,17 +361,16 @@ reviewed”. The actions are a `toolbar` named “Manifest actions”.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 25.1 KB | 7.3 KB |
-| Lit · the library every element is built on, the parts it uses | 21.4 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 23.0 KB | 7.0 KB |
+| Lit · the library every element is built on, the parts it uses | 18.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.3 KB | – |
-| **Added to a page that already has Lit** | **35.5 KB** | **10.4 KB** |
-| With Lit – the first component on a page | 58.1 KB | 17.9 KB |
+| **Added to a page that already has Lit** | **31.9 KB** | **9.7 KB** |
+| With Lit – the first component on a page | 51.0 KB | 16.3 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -379,11 +378,11 @@ reviewed”. The actions are a `toolbar` named “Manifest actions”.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.4 ms** | the gallery demo's data, 126 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of sources replaced |
-| First on the page | 17 ms | default properties; includes adding its CSS to the document |
-| 100 items | 4.2 ms | sources: first render, 126 nodes; update 0.2 ms |
-| 1,000 items | 1.9 ms | sources: first render, 126 nodes; update 0.2 ms |
+| First render | **1.2 ms** | the gallery demo's data, 126 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of sources replaced |
+| First on the page | 9.7 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.0 ms | sources: first render, 126 nodes; update 0.1 ms |
+| 1,000 items | 1.2 ms | sources: first render, 126 nodes; update 0.2 ms |
 
 What it renders doesn't grow with sources (tested to 1,000 items).
 

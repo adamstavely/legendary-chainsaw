@@ -30,8 +30,6 @@ import { rescueFocus, useFocusRescue } from "../internal/use-focus-rescue";
  * type with a shimmer while running, a blue progress line and blue checks.
  */
 
-/** @deprecated Trenchcoat has one design; the look is ignored */
-export type Look = "standard" | "clean";
 const ROOT_CLASS = "ui-pl";
 
 export type PlanStepStatus = "pending" | "active" | "done" | "failed" | "skipped";
@@ -51,8 +49,6 @@ export type PlanStep = {
 };
 
 type AgentPlanOwnProps = {
-  /** @deprecated Ignored: Trenchcoat has one design */
-  look?: Look;
   /** The steps. Controlled when defined – pair with onChange; otherwise the component keeps them, starting from
    *  `defaultSteps`. Edits are reported to onChange either way */
   steps?: PlanStep[];
@@ -459,7 +455,6 @@ function useGripDrag({
 /* ---------- Component ---------- */
 
 export function AgentPlan({
-  look: _look,
   steps: controlled,
   defaultSteps = [],
   status = "draft",
@@ -669,7 +664,7 @@ export function AgentPlan({
       {...rest}
       ref={setRoot}
       className={[ROOT_CLASS, className].filter(Boolean).join(" ")}
-      data-look="clean"
+      data-tc=""
       data-status={status}
       data-dragging={dragId ? "" : undefined}
     >

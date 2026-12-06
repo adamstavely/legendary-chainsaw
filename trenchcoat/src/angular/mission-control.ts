@@ -103,9 +103,6 @@ export class MissionControl {
   @Input() set labels(v: TcMissionControl["labels"]) {
     this.#el.labels = v;
   }
-  @Input() set look(v: TcMissionControl["look"]) {
-    this.#el.look = v;
-  }
   /**
    * The status filter changed ({ filter }: MissionFilterChange); cancelable – prevented, `filter` stays as it was
    * Types $event; the element dispatches the event itself.

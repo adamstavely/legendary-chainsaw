@@ -62,17 +62,15 @@ describe("tc-message-actions", () => {
   test("the host is the root; the bar is a named group; quiet by default", async () => {
     const el = await fixture<TcMessageActions>(html`<tc-message-actions text="Hi" label="Reply actions"></tc-message-actions>`);
     expect(el.dataset.ui).toBe("ma");
-    expect(el.dataset.look).toBe("clean"); // Clean is the default look
-    el.look = "clean";
+    expect(el.dataset.tc).toBe("");
     await settle();
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.hasAttribute("data-quiet")).toBe(true);
     const bar = el.querySelector(".ui-ma__bar")!;
     expect(bar.getAttribute("role")).toBe("group");
     expect(bar.getAttribute("aria-label")).toBe("Reply actions");
     const loud = await fixture<TcMessageActions>(html`<tc-message-actions quiet="false"></tc-message-actions>`);
     expect(loud.hasAttribute("data-quiet")).toBe(false);
-    loud.look = "clean";
     await settle();
     expect(loud.querySelector('.ui-ma__glyph[viewBox="0 0 16 16"]')).toBeTruthy();
   });
@@ -323,10 +321,10 @@ describe("tc-message-actions", () => {
     expect(TcMessageActions.css).toMatch(/\.ui-ma__step \{[^}]*width: 24px/);
   });
 
-  test("axe: no violations in either look", async () => {
+  test("axe: no violations", async () => {
     const wrap = await fixture(html`<div>
       <tc-message-actions text="Hi" .versions=${3}></tc-message-actions>
-      <tc-message-actions look="clean" label="Clean actions" text="Hi" .versions=${3}></tc-message-actions>
+      <tc-message-actions label="Clean actions" text="Hi" .versions=${3}></tc-message-actions>
     </div>`);
     await Promise.all(document.getAnimations().filter((a) => a.effect?.getTiming().iterations !== Infinity).map((a) => a.finished));
     const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
@@ -386,13 +384,13 @@ const pick = async (el: Element, reason: string) => {
 
 describe(`tc-message-actions (clean) – report`, () => {
   test("off by default: no Report button or form", async () => {
-    const el = await fixture<TcMessageActions>(html`<tc-message-actions look=clean text="Hi" demo></tc-message-actions>`);
+    const el = await fixture<TcMessageActions>(html`<tc-message-actions text="Hi" demo></tc-message-actions>`);
     expect(reportBtn(el)).toBeNull();
     expect(el.querySelector(".ui-ma__report")).toBeNull();
   });
 
   test("Report opens the form; Send waits for a reason and fires tc-report with the details; Undo withdraws it", async () => {
-    const el = await fixture<TcMessageActions>(html`<tc-message-actions look=clean text="Hi" demo reportable></tc-message-actions>`);
+    const el = await fixture<TcMessageActions>(html`<tc-message-actions text="Hi" demo reportable></tc-message-actions>`);
     const sent: MessageReportDetail[] = [];
     const undone: MessageReportDetail[] = [];
     el.addEventListener("tc-report", (e) => sent.push((e as CustomEvent<MessageReportDetail>).detail));
@@ -431,7 +429,7 @@ describe(`tc-message-actions (clean) – report`, () => {
   });
 
   test("a prevented tc-report keeps the form open with nothing confirmed", async () => {
-    const el = await fixture<TcMessageActions>(html`<tc-message-actions look=clean text="Hi" demo reportable></tc-message-actions>`);
+    const el = await fixture<TcMessageActions>(html`<tc-message-actions text="Hi" demo reportable></tc-message-actions>`);
     el.addEventListener("tc-report", (e) => e.preventDefault());
     reportBtn(el)!.click();
     await settle();
@@ -443,7 +441,7 @@ describe(`tc-message-actions (clean) – report`, () => {
   });
 
   test("Escape closes the form and returns focus to Report; opening it closes the feedback row", async () => {
-    const el = await fixture<TcMessageActions>(html`<tc-message-actions look=clean text="Hi" demo reportable></tc-message-actions>`);
+    const el = await fixture<TcMessageActions>(html`<tc-message-actions text="Hi" demo reportable></tc-message-actions>`);
     btn(el, "Bad response")!.click();
     await settle();
     expect(btn(el, "Bad response")!.getAttribute("aria-expanded")).toBe("true");
@@ -460,7 +458,7 @@ describe(`tc-message-actions (clean) – report`, () => {
   test("after the Undo window the flag stays Reported, and renamed labels show", async () => {
     vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
     try {
-      const el = await fixture<TcMessageActions>(html`<tc-message-actions look=clean text="Hi" demo reportable .reportLabels=${{ other: "Another problem" }}></tc-message-actions>`);
+      const el = await fixture<TcMessageActions>(html`<tc-message-actions text="Hi" demo reportable .reportLabels=${{ other: "Another problem" }}></tc-message-actions>`);
       reportBtn(el)!.click();
       await settle();
       expect(reportFold(el).textContent).toMatch(/Another problem/);
@@ -527,7 +525,7 @@ for (const theme of ["light", "dark"] as const) {
   test(`axe (${theme}): the report form and its confirmation`, async () => {
     const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base); display: grid; gap: 16px">
       <tc-message-actions text="Hi" demo reportable label="Actions for answer 1"></tc-message-actions>
-      <tc-message-actions look="clean" text="Hi" demo reportable label="Actions for answer 2"></tc-message-actions>
+      <tc-message-actions text="Hi" demo reportable label="Actions for answer 2"></tc-message-actions>
       <tc-message-actions text="Hi" demo reportable label="Actions for answer 3"></tc-message-actions>
     </div>`);
     const [a, b, c] = [...wrap.querySelectorAll("tc-message-actions")];

@@ -75,9 +75,6 @@ export class EmbedWidget {
   @Input() set labels(v: TcEmbedWidget["labels"]) {
     this.#el.labels = v;
   }
-  @Input() set look(v: TcEmbedWidget["look"]) {
-    this.#el.look = v;
-  }
   /**
    * The launcher, Close or Escape opened or closed the panel ({ open }: EmbedOpenChange); cancelable – prevented, `open` stays as it was
    * Types $event; the element dispatches the event itself.

@@ -31,7 +31,4 @@ export class IntegrationGrid {
   @Input() set label(v: TcIntegrationGrid["label"]) {
     this.#el.label = v;
   }
-  @Input() set look(v: TcIntegrationGrid["look"]) {
-    this.#el.look = v;
-  }
 }

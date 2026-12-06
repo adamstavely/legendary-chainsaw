@@ -83,9 +83,6 @@ export class PublicationImpact {
   @Input() set locale(v: TcPublicationImpact["locale"]) {
     this.#el.locale = v;
   }
-  @Input() set look(v: TcPublicationImpact["look"]) {
-    this.#el.look = v;
-  }
   /**
    * A feedback filter was picked ({ filter }: PublicationFilterChange); cancelable – prevented, `filter` stays as it was
    * Types $event; the element dispatches the event itself.

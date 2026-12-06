@@ -44,17 +44,17 @@ const readout = (el: Element) => el.querySelector(".ui-mfl__readout")!.textConte
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
 const euro = (n: number) => new Intl.NumberFormat(undefined, { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(n);
 const day = (ms: number) => new Intl.DateTimeFormat(undefined, { day: "numeric", month: "short" }).format(ms);
-const make = (look: "clean" = "clean", width = 760) =>
-  fixture<HTMLDivElement>(html`<div style=${`width: ${width}px`}><tc-money-flow look=${look} description="Last 90 days." .nodes=${NODES} .transfers=${TRANSFERS}></tc-money-flow></div>`).then(
+const make = (width = 760) =>
+  fixture<HTMLDivElement>(html`<div style=${`width: ${width}px`}><tc-money-flow description="Last 90 days." .nodes=${NODES} .transfers=${TRANSFERS}></tc-money-flow></div>`).then(
     (w) => w.querySelector("tc-money-flow")!,
   );
 const left = (el: Element, id: string) => node(el, id).getBoundingClientRect().left;
 
 describe("tc-money-flow", () => {
   test(`entities as cards with their kind, bands and labels for each valid transfer, the total in the header`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("mfl");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelectorAll(".ui-mfl__node")).toHaveLength(6);
     expect(node(el, "op").querySelector(".ui-mfl__node-kind")!.textContent!.trim()).toBe("Company · France");
     expect(node(el, "hold").querySelector(".ui-mfl__node-kind")!.textContent!.trim()).toBe("Shell entity");
@@ -189,7 +189,7 @@ describe("tc-money-flow", () => {
   });
 
   test("re-lays out when its width changes; too narrow for its columns, it keeps its size and scrolls", async () => {
-    const el = await make("clean", 1400);
+    const el = await make(1400);
     await expect.poll(() => left(el, "bank") - left(el, "dir")).toBeGreaterThan(900);
     const before = left(el, "bank") - left(el, "dir");
     el.parentElement!.style.width = "1100px";
@@ -207,7 +207,7 @@ describe("tc-money-flow", () => {
   });
 
   test("keeps following its width after it's moved to another place in the page", async () => {
-    const el = await make("clean", 1400);
+    const el = await make(1400);
     await expect.poll(() => left(el, "bank") - left(el, "dir")).toBeGreaterThan(900);
     const before = left(el, "bank") - left(el, "dir");
     const other = document.createElement("div");
@@ -289,10 +289,10 @@ describe("tc-money-flow", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, drawing and table`, async () => {
+    test(`axe (${theme}): no violations, drawing and table`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="width: 760px; padding: 16px; background: var(--tc-surface-base)">
         <tc-money-flow description="Last 90 days." .nodes=${NODES} .transfers=${TRANSFERS} .selected=${{ kind: "node", id: "hold" }}></tc-money-flow>
-        <tc-money-flow look="clean" .nodes=${NODES} .transfers=${TRANSFERS} table></tc-money-flow>
+        <tc-money-flow .nodes=${NODES} .transfers=${TRANSFERS} table></tc-money-flow>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

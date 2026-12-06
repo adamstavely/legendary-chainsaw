@@ -9,7 +9,7 @@
 What can be done to everything selected – how many, the page's actions, Select all and Clear, a question before danger, and Undo for a few seconds afterwards
 
 - **Element:** `<tc-bulk-action-bar>`
-- **Size:** 6.1 KB gzip · 17.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 6.1 KB gzip · 17.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -298,16 +298,15 @@ It's a `toolbar` with a name. `role="status"` announces the count as it changes,
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 10.4 KB | 4.0 KB |
-| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 10.1 KB | 3.9 KB |
+| Lit · the library every element is built on, the parts it uses | 15.4 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.7 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **19.2 KB** | **6.6 KB** |
-| With Lit – the first component on a page | 39.0 KB | 13.0 KB |
+| **Added to a page that already has Lit** | **17.5 KB** | **6.1 KB** |
+| With Lit – the first component on a page | 33.8 KB | 11.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -315,13 +314,13 @@ It's a `toolbar` with a name. `role="status"` announces the count as it changes,
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.5 ms** | the gallery demo's data, 10 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of actions replaced |
-| First on the page | 1.8 ms | default properties; includes adding its CSS to the document |
+| First render | **0.4 ms** | the gallery demo's data, 10 DOM nodes – to layout, median of 7 |
+| Typical update | **0.1 ms** | one item of actions replaced |
+| First on the page | 1.6 ms | default properties; includes adding its CSS to the document |
 | 100 items | 1.5 ms | actions: first render, 107 nodes; update 0.2 ms |
-| 1,000 items | 15 ms | actions: first render, 1,007 nodes; update 8.5 ms |
+| 1,000 items | 16 ms | actions: first render, 1,007 nodes; update 9.2 ms |
 
-1,000 items of actions: 15 ms, 1,007 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of actions: 16 ms, 1,007 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

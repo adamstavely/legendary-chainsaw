@@ -9,7 +9,7 @@
 An automation built in place as a top-down flow – a + on every line opens a short step menu, If / else forks into named paths that join below, steps renamed, moved and removed with Undo and Redo, and a test run that sends a light down the line into the working step
 
 - **Element:** `<tc-flow-builder>`
-- **Size:** 28.5 KB gzip · 101.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 28.5 KB gzip · 101.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -508,20 +508,19 @@ status message.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 31.9 KB | 9.7 KB |
-| Lit · the library every element is built on, the parts it uses | 21.2 KB | – |
-| `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 31.0 KB | 9.6 KB |
+| Lit · the library every element is built on, the parts it uses | 17.9 KB | – |
+| `internal/popover` · Shared Trenchcoat code | 9.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.0 KB | – |
-| [workflow-canvas](workflow-canvas.md) · Element it renders | 39.2 KB | – |
-| [step-picker](step-picker.md) · Element it renders | 15.3 KB | – |
-| **Added to a page that already has Lit** | **105.1 KB** | **29.1 KB** |
-| With Lit – the first component on a page | 126.9 KB | 36.2 KB |
+| [workflow-canvas](workflow-canvas.md) · Element it renders | 38.2 KB | – |
+| [step-picker](step-picker.md) · Element it renders | 14.7 KB | – |
+| **Added to a page that already has Lit** | **101.3 KB** | **28.5 KB** |
+| With Lit – the first component on a page | 119.7 KB | 34.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -530,10 +529,10 @@ status message.
 | Measure | Time | Details |
 | --- | --- | --- |
 | First render | **2.1 ms** | the gallery demo's data, 259 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of groups replaced |
+| Typical update | **0.4 ms** | one item of groups replaced |
 | First on the page | 11 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.0 ms | groups: first render, 259 nodes; update 0.2 ms |
-| 1,000 items | 2.1 ms | groups: first render, 259 nodes; update 0.3 ms |
+| 100 items | 2.1 ms | groups: first render, 259 nodes; update 0.2 ms |
+| 1,000 items | 2.0 ms | groups: first render, 259 nodes; update 0.2 ms |
 
 What it renders doesn't grow with groups (tested to 1,000 items).
 

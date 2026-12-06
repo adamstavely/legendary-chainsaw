@@ -9,7 +9,7 @@
 Where work stands in a fixed sequence of steps – gates or stages on a line, each cleared, pending, blocked or not reached in words and marks, the line filling as they clear, the current step marked, a legend, and a step's evidence record on click
 
 - **Element:** `<tc-status-tracker>`
-- **Size:** 10.1 KB gzip · 33.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.1 KB gzip · 33.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -450,18 +450,17 @@ record”. The markers, badge and line are hidden – the words say the same.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 24.8 KB | 7.5 KB |
-| Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 23.9 KB | 7.3 KB |
+| Lit · the library every element is built on, the parts it uses | 17.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.2 KB | – |
-| **Added to a page that already has Lit** | **35.5 KB** | **10.6 KB** |
-| With Lit – the first component on a page | 57.2 KB | 17.8 KB |
+| **Added to a page that already has Lit** | **33.1 KB** | **10.1 KB** |
+| With Lit – the first component on a page | 51.3 KB | 16.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -469,13 +468,13 @@ record”. The markers, badge and line are hidden – the words say the same.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.6 ms** | the gallery demo's data, 162 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of steps replaced |
-| First on the page | 13 ms | default properties; includes adding its CSS to the document |
-| 100 items | 7.5 ms | steps: first render, 1,558 nodes; update 1.5 ms |
-| 1,000 items | 66 ms | steps: first render, 15,358 nodes; update 14 ms |
+| First render | **1.2 ms** | the gallery demo's data, 162 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of steps replaced |
+| First on the page | 7.8 ms | default properties; includes adding its CSS to the document |
+| 100 items | 7.2 ms | steps: first render, 1,558 nodes; update 1.5 ms |
+| 1,000 items | 74 ms | steps: first render, 15,358 nodes; update 18 ms |
 
-1,000 items of steps: 66 ms. It renders every item, so a first render passes 50 ms (a long task) at about 750 items – page or filter longer lists.
+1,000 items of steps: 74 ms. It renders every item, so a first render passes 50 ms (a long task) at about 680 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

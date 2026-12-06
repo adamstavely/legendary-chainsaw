@@ -35,8 +35,8 @@ const STEPS: LiveSessionStep[] = [
   { id: "s4", title: "Print", status: "pending" },
 ];
 
-const make = (look: "clean" = "clean", width = 1000) =>
-  fixture<TcLiveSession>(html`<tc-live-session look=${look} style=${`width: ${width}px`} .participants=${TEAM} .messages=${MESSAGES} .steps=${STEPS} .context=${0.62} context-text="124k of 200k tokens"></tc-live-session>`);
+const make = (width = 1000) =>
+  fixture<TcLiveSession>(html`<tc-live-session style=${`width: ${width}px`} .participants=${TEAM} .messages=${MESSAGES} .steps=${STEPS} .context=${0.62} context-text="124k of 200k tokens"></tc-live-session>`);
 const text = (el: Element | null) => el?.textContent!.replace(/\s+/g, " ").trim();
 const seg = (el: Element) => el.querySelector<TcSegmentedControl>("tc-segmented-control")!;
 const pick = (s: Element, value: string) => s.dispatchEvent(new CustomEvent("tc-value-change", { detail: { value }, bubbles: true, composed: true, cancelable: true }));
@@ -47,12 +47,12 @@ describe("tc-live-session", () => {
   test(`the stream, the plan with its progress and the context meter`, async () => {
     const el = await make();
     expect(el.dataset.ui).toBe("lses");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector("h2")!.textContent).toBe("Live session");
     expect(seg(el).options.map((o) => o.label)).toEqual(["Whole team", "Planner", "Translator"]);
     expect(seg(el).value).toBe("*");
     expect(stream(el).messages.length).toBe(2);
-    expect(stream(el).dataset.look).toBe("clean");
+    expect(stream(el).dataset.tc).toBe("");
     expect(text(el.querySelector(".ui-lses__progress"))).toBe("1 of 4 done");
     expect([...el.querySelectorAll(".ui-lses__step-title")].map((t) => text(t))).toEqual(["List the stops, Done", "Translate, In progress", "Vietnamese, Failed", "Print, Up next"]);
     expect([...el.querySelectorAll(".ui-lses__chip")].map((c) => text(c))).toEqual(["Planner", "Translator", "Translator"]);
@@ -105,7 +105,7 @@ describe("tc-live-session", () => {
   });
 
   test("narrow: the plan goes under the stream, no page scroll", async () => {
-    const el = await make("clean", 380);
+    const el = await make(380);
     const s = stream(el).getBoundingClientRect();
     const plan = el.querySelector(".ui-lses__plan")!.getBoundingClientRect();
     expect(plan.top).toBeGreaterThanOrEqual(s.bottom - 1);
@@ -145,7 +145,7 @@ describe("tc-live-session", () => {
     test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; width: 1000px; background: var(--tc-surface-base)">
         <tc-live-session agent="translator" .participants=${TEAM} .messages=${MESSAGES} .steps=${STEPS} .context=${0.62}></tc-live-session>
-        <tc-live-session look="clean" .participants=${TEAM} .messages=${MESSAGES} .steps=${STEPS} .context=${0.9}></tc-live-session>
+        <tc-live-session .participants=${TEAM} .messages=${MESSAGES} .steps=${STEPS} .context=${0.9}></tc-live-session>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

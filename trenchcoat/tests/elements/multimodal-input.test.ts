@@ -29,8 +29,8 @@ const READY: MultimodalAttachment[] = [
 ];
 const ACCEPT = ["image/png", "image/jpeg", "audio/*", "video/mp4", ".pdf"];
 
-const mount = (look: "clean" = "clean", value: MultimodalAttachment[] = []) =>
-  fixture<TcMultimodalInput>(html`<tc-multimodal-input look=${look} .value=${value} .accept=${ACCEPT}></tc-multimodal-input>`);
+const mount = (value: MultimodalAttachment[] = []) =>
+  fixture<TcMultimodalInput>(html`<tc-multimodal-input .value=${value} .accept=${ACCEPT}></tc-multimodal-input>`);
 const tiles = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-mmi__tile")];
 const tile = (el: Element, id: string) => el.querySelector<HTMLElement>(`.ui-mmi__tile[data-id="${id}"]`)!;
 const message = (el: Element) => el.querySelector<HTMLTextAreaElement>(".ui-mmi__message")!;
@@ -54,9 +54,9 @@ describe("multimodalKind", () => {
 
 describe("tc-multimodal-input", () => {
   test(`the host, the message, the tools and the hint`, async () => {
-    const el = await mount("clean");
+    const el = await mount();
     expect(el.dataset.ui).toBe("mmi");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(message(el).getAttribute("aria-label")).toBe("Message");
     expect(message(el).placeholder).toBe("Write a message, or drop files here");
     expect(el.querySelector(".ui-mmi__attach")!.getAttribute("aria-label")).toBe("Attach files");
@@ -126,7 +126,7 @@ describe("tc-multimodal-input", () => {
   });
 
   test("tiles: uploading with progress, ready with length, pages and tokens, failed with the reason and Retry", async () => {
-    const el = await mount("clean", [
+    const el = await mount([
       { id: "u", name: "screen.mp4", kind: "video", size: 18 * MB, status: "uploading", progress: 0.42 },
       ...READY,
       { id: "f", name: "scan.pdf", kind: "document", size: 3 * MB, status: "failed", error: "the connection dropped" },
@@ -152,7 +152,7 @@ describe("tc-multimodal-input", () => {
   });
 
   test("the attachments are one toolbar: one tab stop, ← → Home End, Delete removes and focus moves on", async () => {
-    const el = await mount("clean", READY);
+    const el = await mount(READY);
     const bar = el.querySelector<HTMLElement>(".ui-mmi__tiles")!;
     expect(bar.getAttribute("role")).toBe("toolbar");
     expect(bar.getAttribute("aria-label")).toBe("Attachments: 3");
@@ -186,7 +186,7 @@ describe("tc-multimodal-input", () => {
   });
 
   test("the message: tc-text-change; Enter sends and the box clears; Shift+Enter doesn't send", async () => {
-    const el = await mount("clean", READY);
+    const el = await mount(READY);
     const sent: MultimodalSend[] = [];
     const changes: string[] = [];
     el.addEventListener("tc-send", (e) => sent.push((e as CustomEvent<MultimodalSend>).detail));
@@ -210,7 +210,7 @@ describe("tc-multimodal-input", () => {
   });
 
   test("Send waits for uploads, failed files and the budget", async () => {
-    const el = await mount("clean", READY);
+    const el = await mount(READY);
     el.budget = 3000;
     await settle();
     expect(sendBtn(el).disabled).toBe(true);
@@ -228,7 +228,7 @@ describe("tc-multimodal-input", () => {
   });
 
   test("controlled: preventDefault() keeps the attachments, the message, and the box after a send", async () => {
-    const el = await mount("clean", READY);
+    const el = await mount(READY);
     el.addEventListener("tc-value-change", (e) => e.preventDefault());
     el.addEventListener("tc-text-change", (e) => e.preventDefault());
     el.addFiles([file("a.png", "image/png")]);
@@ -332,7 +332,7 @@ describe("tc-multimodal-input", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, with every state and a rejection`, async () => {
+    test(`axe (${theme}): no violations, with every state and a rejection`, async () => {
       const value: MultimodalAttachment[] = [
         { id: "u", name: "screen.mp4", kind: "video", size: 18 * MB, status: "uploading", progress: 0.4 },
         ...READY,
@@ -340,7 +340,7 @@ describe("tc-multimodal-input", () => {
       ];
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-multimodal-input .value=${value} .accept=${ACCEPT} budget="64000"></tc-multimodal-input>
-        <tc-multimodal-input look="clean" .value=${READY} .accept=${ACCEPT}></tc-multimodal-input>
+        <tc-multimodal-input .value=${READY} .accept=${ACCEPT}></tc-multimodal-input>
       </div>`);
       wrap.querySelector<TcMultimodalInput>("tc-multimodal-input")!.addFiles([file("x.heic", "image/heic")]);
       await settle();

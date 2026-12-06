@@ -59,9 +59,6 @@ export class ExperimentCard {
   @Input() set open(v: TcExperimentCard["open"] | "" | "true" | "false") {
     this.#el.open = typeof v === "string" ? v !== "false" : v;
   }
-  @Input() set look(v: TcExperimentCard["look"]) {
-    this.#el.look = v;
-  }
   /**
    * The card opens or closes; detail `{ open: boolean }`. Cancelable.
    * Types $event; the element dispatches the event itself.

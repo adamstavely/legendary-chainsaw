@@ -19,13 +19,9 @@ import { useRootRef } from "../internal/use-root-ref";
  * hand-rolled action in the library uses too.
  */
 
-/** @deprecated Trenchcoat has one design; the look is ignored */
-export type Look = "standard" | "clean";
 const ROOT_CLASS = "ui-button";
 
 export type ButtonProps = ComponentPropsWithRef<"button"> & {
-  /** @deprecated Ignored: Trenchcoat has one design */
-  look?: Look;
   /** primary: dark and filled · secondary: white with a hairline shadow · ghost: text only ·
    *  destructive: red, for deleting */
   variant?: "primary" | "secondary" | "ghost" | "destructive";
@@ -39,7 +35,6 @@ export type ButtonProps = ComponentPropsWithRef<"button"> & {
 };
 
 export function Button({
-  look: _look,
   variant = "primary",
   size = "md",
   loading = false,
@@ -76,7 +71,7 @@ export function Button({
       <button
         type={type}
         className={[ROOT_CLASS, className].filter(Boolean).join(" ")}
-        data-look="clean"
+        data-tc=""
         data-variant={variant}
         data-size={size}
         data-loading={loading || undefined}

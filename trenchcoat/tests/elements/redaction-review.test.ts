@@ -149,7 +149,7 @@ describe("React", () => {
 describe("accessibility", () => {
   for (const scheme of ["light", "dark"]) {
     test(`no axe violations, ${scheme}`, async () => {
-      const wrap = await fixture<HTMLElement>(html`<div data-look=clean style=${`color-scheme: ${scheme}; background: Canvas; color: CanvasText`}><tc-redaction-review .blocks=${BLOCKS} .redactions=${R}></tc-redaction-review></div>`);
+      const wrap = await fixture<HTMLElement>(html`<div data-tc style=${`color-scheme: ${scheme}; background: Canvas; color: CanvasText`}><tc-redaction-review .blocks=${BLOCKS} .redactions=${R}></tc-redaction-review></div>`);
       await finish(wrap);
       const { violations } = await axe.run(wrap);
       expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);

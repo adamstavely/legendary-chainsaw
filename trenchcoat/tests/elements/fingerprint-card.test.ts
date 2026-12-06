@@ -34,14 +34,14 @@ const tile = (el: Element, p: number) => el.querySelector<HTMLElement>(`[data-fi
 /** What a finger reads: its visually hidden name */
 const said = (el: Element, p: number) => tile(el, p).querySelector(".ui-fpc__sr")!.textContent;
 const key = (target: Element, k: string, init: KeyboardEventInit = {}) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true, ...init }));
-const make = (look: "clean" = "clean", selected: FingerPosition | null = null) =>
-  fixture<TcFingerprintCard>(html`<tc-fingerprint-card look=${look} description="Rolled prints." .prints=${PRINTS} .selected=${selected}></tc-fingerprint-card>`);
+const make = (selected: FingerPosition | null = null) =>
+  fixture<TcFingerprintCard>(html`<tc-fingerprint-card description="Rolled prints." .prints=${PRINTS} .selected=${selected}></tc-fingerprint-card>`);
 
 describe("tc-fingerprint-card", () => {
   test(`a grid of two hands, five fingers each in ANSI/NIST order, one tab stop`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("fpc");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     const grid = el.querySelector('[role="grid"]')!;
     expect(document.getElementById(grid.getAttribute("aria-labelledby")!)!.textContent).toBe("Fingerprints");
     const rows = grid.querySelectorAll('[role="row"]');
@@ -130,7 +130,7 @@ describe("tc-fingerprint-card", () => {
   });
 
   test("with a finger open, every id in the card is unique – the tile's and the detail's clip paths don't clash", async () => {
-    const el = await make("clean", 1);
+    const el = await make(1);
     const ids = [...el.querySelectorAll("[id]")].map((n) => n.id);
     expect(ids.length).toBeGreaterThan(10);
     expect(new Set(ids).size).toBe(ids.length);
@@ -171,7 +171,7 @@ describe("tc-fingerprint-card", () => {
   });
 
   test("controlled: preventDefault() keeps the detail as it is; an empty card renders with nothing on file", async () => {
-    const el = await make("clean", 2);
+    const el = await make(2);
     el.addEventListener("tc-selected-change", (e) => e.preventDefault());
     tile(el, 5).click();
     await settle();
@@ -230,10 +230,10 @@ describe("tc-fingerprint-card", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-fingerprint-card description="Rolled prints." .prints=${PRINTS} .selected=${7}></tc-fingerprint-card>
-        <tc-fingerprint-card look="clean" .prints=${PRINTS} .selected=${1}></tc-fingerprint-card>
+        <tc-fingerprint-card .prints=${PRINTS} .selected=${1}></tc-fingerprint-card>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

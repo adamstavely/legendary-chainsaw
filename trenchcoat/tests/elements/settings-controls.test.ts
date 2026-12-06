@@ -190,7 +190,6 @@ describe("settings controls", () => {
   ];
   test.each(tags)(`%s: accessible in clean`, async (slug) => {
       const el = document.createElement(`tc-${slug}`);
-      el.setAttribute("look", "clean");
       document.body.append(el);
       await settle();
       const result = await axe.run(el, {

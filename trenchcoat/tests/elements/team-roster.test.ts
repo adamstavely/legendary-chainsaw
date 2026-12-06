@@ -24,8 +24,8 @@ const MEMBERS: RosterMember[] = [
   { id: "c", name: "Sam Carter", role: "Comms", team: "Coordination", timezone: "America/New_York", status: "busy", email: "sam@example.org" },
   { id: "d", name: "Priya Raman", role: "Project manager", team: "Data", timezone: "Asia/Kolkata", workingHours: { start: "10:00", end: "18:30" }, skills: ["Reporting", "Grants"] },
 ];
-const make = (look = "clean", extra: Partial<TcTeamRoster> = {}) =>
-  fixture<TcTeamRoster>(html`<tc-team-roster look=${look} heading="Team" viewer-timezone="UTC" locale="en-US" .now=${NOW} .members=${MEMBERS} .groupBy=${extra.groupBy ?? "team"}></tc-team-roster>`);
+const make = (extra: Partial<TcTeamRoster> = {}) =>
+  fixture<TcTeamRoster>(html`<tc-team-roster heading="Team" viewer-timezone="UTC" locale="en-US" .now=${NOW} .members=${MEMBERS} .groupBy=${extra.groupBy ?? "team"}></tc-team-roster>`);
 const text = (el: Element | null | undefined) =>
   [...(el?.childNodes ?? [])].map((n) => (n.nodeType === Node.COMMENT_NODE ? "" : (n.textContent ?? ""))).join("").replace(/\s+/g, " ").trim();
 const member = (el: Element, id: string) => el.querySelector<HTMLElement>(`.ui-ros__member[data-id="${id}"]`)!;
@@ -44,9 +44,9 @@ describe("tc-team-roster", () => {
   });
 
   test(`grouped by team, each member's local time, offset, hours and status`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("ros");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect([...el.querySelectorAll(".ui-ros__section-name")].map(text)).toEqual(["Coordination 2", "Data 2"]);
     expect(names(el)).toEqual(["a", "c", "b", "d"]);
     const a = member(el, "a");
@@ -200,10 +200,10 @@ describe("tc-team-roster", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, list and grid`, async () => {
+    test(`axe (${theme}): no violations, list and grid`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-team-roster heading="Team" description="Four time zones" viewer-timezone="UTC" .now=${NOW} .members=${MEMBERS} selected="a"></tc-team-roster>
-        <tc-team-roster look="clean" view="grid" heading="Grid" group-by="none" viewer-timezone="UTC" .now=${NOW} .members=${MEMBERS}></tc-team-roster>
+        <tc-team-roster view="grid" heading="Grid" group-by="none" viewer-timezone="UTC" .now=${NOW} .members=${MEMBERS}></tc-team-roster>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

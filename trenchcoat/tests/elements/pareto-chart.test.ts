@@ -24,9 +24,9 @@ const FINDINGS = [
   { label: "Storage", value: 30 },
   { label: "Training", value: 10 },
 ];
-const make = (o: { look?: "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
+const make = (o: { bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
   fixture<TcParetoChart>(
-    html`<div style="width: 600px"><tc-pareto-chart look=${o.look ?? "clean"} ?bare=${o.bare} ?still=${o.still} heading="Audit findings" .data=${o.data ?? FINDINGS}></tc-pareto-chart></div>`,
+    html`<div style="width: 600px"><tc-pareto-chart ?bare=${o.bare} ?still=${o.still} heading="Audit findings" .data=${o.data ?? FINDINGS}></tc-pareto-chart></div>`,
   ).then((w) => w.querySelector("tc-pareto-chart")!);
 const bars = (el: Element) => [...el.querySelectorAll<SVGPathElement>(".ui-prt__bar")];
 const rows = (el: Element) => [...el.querySelectorAll(".tc-sr-only tbody th")].map((t) => t.textContent);

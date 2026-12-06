@@ -135,7 +135,6 @@
    ],
    "hides": [
     "children",
-    "look",
     "members"
    ],
    "events": {}
@@ -431,7 +430,7 @@
   "windowed": false
  },
  "size": {
-  "min": 36780,
-  "gzip": 13151
+  "min": 36660,
+  "gzip": 13112
  }
 }

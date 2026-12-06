@@ -26,7 +26,7 @@ const PEOPLE: OrgChartPerson[] = [
   { id: "o1", name: "Samuel Brooks", title: "Facilities lead", team: "Facilities", manager: "ops" },
 ];
 
-const make = (look = "clean", people = PEOPLE) => fixture<TcOrgChart>(html`<tc-org-chart look=${look} heading="Institute" .people=${people}></tc-org-chart>`);
+const make = (people = PEOPLE) => fixture<TcOrgChart>(html`<tc-org-chart heading="Institute" .people=${people}></tc-org-chart>`);
 const items = (el: Element) => [...el.querySelectorAll<HTMLElement>('[role="treeitem"]')];
 const ids = (el: Element) => items(el).map((i) => i.dataset.id);
 const item = (el: Element, id: string) => el.querySelector<HTMLElement>(`[role="treeitem"][data-id="${id}"]`)!;
@@ -42,9 +42,9 @@ const search = async (el: Element, q: string) => {
 
 describe("tc-org-chart", () => {
   test(`a tree named by the heading, the top and one level open, one tab stop, people counted`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("org");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     const tree = el.querySelector('[role="tree"]')!;
     expect(tree.getAttribute("aria-labelledby")).toBe(el.querySelector(".tc-head__title")!.id);
     expect(ids(el)).toEqual(["dir", "res", "ops"]);
@@ -205,7 +205,7 @@ describe("tc-org-chart", () => {
   });
 
   test("odd data: several roots, a manager not in the list, someone managing themselves, a loop, nobody", async () => {
-    const el = await make("clean", [
+    const el = await make([
       { id: "a", name: "Ana" },
       { id: "b", name: "Ben", manager: "ghost" },
       { id: "c", name: "Cy", manager: "c" },
@@ -223,7 +223,7 @@ describe("tc-org-chart", () => {
     await settle();
     expect(input.value).toBe("");
     expect(ids(el)).toEqual(["a", "b", "c", "d"]);
-    const empty = await make("clean", []);
+    const empty = await make([]);
     expect(text(empty.querySelector(".ui-org__empty"))).toBe("No one to show yet.");
   });
 
@@ -258,10 +258,10 @@ describe("tc-org-chart", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, searching and with a pick`, async () => {
+    test(`axe (${theme}): no violations, searching and with a pick`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-org-chart heading="Institute" selected="res" .people=${PEOPLE} .expanded=${["dir", "res", "r1"]}></tc-org-chart>
-        <tc-org-chart look="clean" heading="Institute list" layout="list" filter="coastal" .people=${PEOPLE}></tc-org-chart>
+        <tc-org-chart heading="Institute list" layout="list" filter="coastal" .people=${PEOPLE}></tc-org-chart>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
@@ -353,7 +353,7 @@ describe("tc-org-chart: agents and escalations", () => {
 
   test("axe: agents and escalations in both themes", async () => {
     for (const scheme of ["light", "dark"]) {
-      const wrap = await fixture<HTMLElement>(html`<div data-look=clean style=${`color-scheme: ${scheme}; background: Canvas`}><tc-org-chart heading="Institute" layout="tree" .people=${MIXED} .escalations=${ESC} .expanded=${open} selected="ag"></tc-org-chart></div>`);
+      const wrap = await fixture<HTMLElement>(html`<div data-tc style=${`color-scheme: ${scheme}; background: Canvas`}><tc-org-chart heading="Institute" layout="tree" .people=${MIXED} .escalations=${ESC} .expanded=${open} selected="ag"></tc-org-chart></div>`);
       await expect.poll(() => wrap.querySelectorAll(".ui-org__wire").length).toBe(2);
       await finish(wrap);
       const { violations } = await axe.run(wrap);

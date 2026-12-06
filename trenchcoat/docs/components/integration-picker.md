@@ -9,7 +9,7 @@
 Integrations page of a command menu – search, a list of services and the picked one with its connection on two tiles
 
 - **Element:** `<tc-integration-picker>`
-- **Size:** 16.3 KB gzip · 49.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 16.3 KB gzip · 49.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -479,16 +479,15 @@ pending; a failure is an alert: “Couldn't connect Linear – try again”. Wit
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 51.4 KB | 14.6 KB |
-| Lit · the library every element is built on, the parts it uses | 22.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 41.0 KB | 13.7 KB |
+| Lit · the library every element is built on, the parts it uses | 18.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **61.3 KB** | **17.7 KB** |
-| With Lit – the first component on a page | 84.5 KB | 25.3 KB |
+| **Added to a page that already has Lit** | **49.4 KB** | **16.3 KB** |
+| With Lit – the first component on a page | 69.2 KB | 23.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -496,13 +495,13 @@ pending; a failure is an alert: “Couldn't connect Linear – try again”. Wit
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.7 ms** | the gallery demo's data, 147 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of integrations replaced |
-| First on the page | 18 ms | default properties; includes adding its CSS to the document |
-| 100 items | 4.4 ms | integrations: first render, 777 nodes; update 0.5 ms |
-| 1,000 items | 36 ms | integrations: first render, 7,077 nodes; update 4.3 ms |
+| First render | **1.4 ms** | the gallery demo's data, 147 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of integrations replaced |
+| First on the page | 20 ms | default properties; includes adding its CSS to the document |
+| 100 items | 4.3 ms | integrations: first render, 777 nodes; update 0.5 ms |
+| 1,000 items | 28 ms | integrations: first render, 7,077 nodes; update 3.0 ms |
 
-1,000 items of integrations: 36 ms, 7,077 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of integrations: 28 ms, 7,077 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

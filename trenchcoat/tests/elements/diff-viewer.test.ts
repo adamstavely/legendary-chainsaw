@@ -22,7 +22,7 @@ const FILES: DiffFile[] = [
   { path: "src/moved.ts", previousPath: "lib/moved.ts", before: "x\n", after: "x\n" },
   { path: "map.png", binary: true },
 ];
-const make = (look: "clean" = "clean", files = FILES) => fixture<TcDiffViewer>(html`<tc-diff-viewer look=${look} .files=${files}></tc-diff-viewer>`);
+const make = (files = FILES) => fixture<TcDiffViewer>(html`<tc-diff-viewer .files=${files}></tc-diff-viewer>`);
 const row = (el: Element, path: string) => el.querySelector<HTMLButtonElement>(`[data-path="${path}"] .ui-dfv__toggle`)!;
 
 describe("tc-diff-viewer", () => {
@@ -43,9 +43,9 @@ describe("tc-diff-viewer", () => {
   });
 
   test(`totals, a row per file, the first ones open`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("dfv");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelectorAll(".ui-dfv__file")).toHaveLength(5);
     expect(el.querySelector(".ui-dfv__totals")!.textContent).toContain("5 files");
     expect(el.querySelectorAll("tc-code-block")).toHaveLength(3);
@@ -114,7 +114,7 @@ describe("tc-diff-viewer", () => {
   });
 
   test("no files says so", async () => {
-    const el = await make("clean", []);
+    const el = await make([]);
     expect(el.querySelector(".ui-dfv__empty")!.textContent).toBe("No changes");
     expect(el.querySelector(".ui-dfv__totals")).toBeNull();
   });
@@ -148,7 +148,7 @@ describe("tc-diff-viewer", () => {
       test(`axe: ${theme}`, async () => {
         document.documentElement.classList.toggle("dark", theme === "dark");
         document.documentElement.style.colorScheme = theme;
-        const el = await make("clean");
+        const el = await make();
         await finish(el.parentElement!);
         const r = await axe.run(el);
         document.documentElement.classList.remove("dark");
@@ -164,15 +164,15 @@ const EDITS: DiffStep[] = [
   { id: "e2", label: "Tightened the aims", author: "Lin Park", at: "May 2", files: [{ path: "report/aims.md", before: "Aims\n", after: "Aims, in two lines\n" }] },
   { id: "e3", label: "Added the budget", at: "May 3", files: [{ path: "report/aims.md", before: "a\n", after: "a\n" }, { path: "report/budget.md", after: "Budget\n" }] },
 ];
-const stepsOf = (look: "clean" = "clean", extra = "") =>
-  fixture<TcDiffViewer>(html`<tc-diff-viewer look=${look} .steps=${EDITS} play-ms=${extra ? 300 : 2500}></tc-diff-viewer>`);
+const stepsOf = (extra = "") =>
+  fixture<TcDiffViewer>(html`<tc-diff-viewer .steps=${EDITS} play-ms=${extra ? 300 : 2500}></tc-diff-viewer>`);
 const btn = (el: Element, name: string) => el.querySelector<HTMLButtonElement>(`.ui-dfv__steps button[aria-label="${name}"]`)!;
 const range = (el: Element) => el.querySelector<HTMLInputElement>(".ui-dfv__range")!;
 const paths = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-dfv__file")].map((f) => f.dataset.path);
 
 describe("tc-diff-viewer steps", () => {
   test(`shows the first edit's files, what it did, who and when`, async () => {
-    const el = await stepsOf("clean");
+    const el = await stepsOf();
     const group = el.querySelector(".ui-dfv__steps")!;
     expect(group.getAttribute("role")).toBe("group");
     expect(group.getAttribute("aria-label")).toBe("Edits");
@@ -236,7 +236,7 @@ describe("tc-diff-viewer steps", () => {
   test("Play walks to the last edit and stops; Pause stops it", async () => {
     vi.useFakeTimers({ toFake: ["setInterval", "clearInterval"] });
     try {
-      const el = await stepsOf("clean", "fast");
+      const el = await stepsOf("fast");
       btn(el, "Play the edits").click();
       await el.updateComplete;
       expect(btn(el, "Pause")).toBeTruthy();
@@ -307,7 +307,7 @@ describe("tc-diff-viewer steps", () => {
       test(`axe with steps: ${theme}`, async () => {
         document.documentElement.classList.toggle("dark", theme === "dark");
         document.documentElement.style.colorScheme = theme;
-        const el = await stepsOf("clean");
+        const el = await stepsOf();
         btn(el, "Next edit").click();
         await finish(el.parentElement!);
         const r = await axe.run(el);

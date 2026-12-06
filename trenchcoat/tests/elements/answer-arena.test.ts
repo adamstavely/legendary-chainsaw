@@ -34,7 +34,7 @@ describe("tc-answer-arena", () => {
   test("the host is the root; prompt and two labelled panes, in one card", async () => {
     const el = await fixture<TcAnswerArena>(html`<tc-answer-arena prompt="Explain RAG" .answers=${done}></tc-answer-arena>`);
     expect(el.dataset.ui).toBe("arena");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector(".tc-head__title")!.textContent).toBe("Prompt: Explain RAG");
     const panes = [...el.querySelectorAll("section.ui-arena__pane")];
     expect(panes.map((p) => p.getAttribute("aria-label"))).toEqual(["Answer A", "Answer B"]);
@@ -389,9 +389,9 @@ describe("tc-answer-arena", () => {
     test(`axe: three or four answers, wide and paged (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="background: Canvas">
         <div style="width: 1100px"><tc-answer-arena prompt="Explain RAG" blind .answers=${four}></tc-answer-arena></div>
-        <div style="width: 1100px"><tc-answer-arena look="clean" prompt="Explain RAG" .answers=${four} .value=${{ winner: "bad", reason: "All off-topic" }}></tc-answer-arena></div>
+        <div style="width: 1100px"><tc-answer-arena prompt="Explain RAG" .answers=${four} .value=${{ winner: "bad", reason: "All off-topic" }}></tc-answer-arena></div>
         <div style="width: 420px"><tc-answer-arena prompt="Explain RAG" .answers=${four} .value=${{ winner: "b" }}></tc-answer-arena></div>
-        <div style="width: 420px"><tc-answer-arena look="clean" .answers=${[...four.slice(0, 2), { ...four[2], streaming: true }]}></tc-answer-arena></div>
+        <div style="width: 420px"><tc-answer-arena .answers=${[...four.slice(0, 2), { ...four[2], streaming: true }]}></tc-answer-arena></div>
       </div>`);
       await expect.poll(() => wrap.querySelectorAll(".ui-arena__tabs").length).toBe(2);
       await settle();
@@ -401,12 +401,12 @@ describe("tc-answer-arena", () => {
     });
 
   for (const theme of ["light", "dark"] as const)
-    test(`axe: no violations in either look (${theme})`, async () => {
+    test(`axe: no violations (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="background: Canvas">
         <tc-answer-arena prompt="Explain RAG" blind .answers=${streaming}></tc-answer-arena>
         <tc-answer-arena prompt="Explain RAG" .answers=${done} .value=${{ winner: "a", reason: "Clearer" }}></tc-answer-arena>
-        <tc-answer-arena look="clean" prompt="Explain RAG" .answers=${done} .value=${{ winner: "tie" }}></tc-answer-arena>
-        <tc-answer-arena look="clean" blind .answers=${streaming}></tc-answer-arena>
+        <tc-answer-arena prompt="Explain RAG" .answers=${done} .value=${{ winner: "tie" }}></tc-answer-arena>
+        <tc-answer-arena blind .answers=${streaming}></tc-answer-arena>
       </div>`);
       finishAnimations(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

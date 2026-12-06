@@ -23,9 +23,9 @@ const INGREDIENTS: RecipeIngredient[] = [
   { id: "salt", name: "salt" },
 ];
 const STEPS: RecipeStep[] = ["Roast the squash at 200°C for 25 minutes.", "Soften the onion.", "Simmer for 2 seconds.", { text: "Rest the curry.", timer: 3 }];
-const make = (look = "clean") =>
+const make = () =>
   fixture<TcRecipeCard>(
-    html`<tc-recipe-card look=${look} heading="Curry" description="For four" prep-minutes="15" cook-minutes="40" base-servings="4" .ingredients=${INGREDIENTS} .steps=${STEPS}></tc-recipe-card>`,
+    html`<tc-recipe-card heading="Curry" description="For four" prep-minutes="15" cook-minutes="40" base-servings="4" .ingredients=${INGREDIENTS} .steps=${STEPS}></tc-recipe-card>`,
   );
 const text = (el: Element | null | undefined) => (el?.textContent ?? "").replace(/\s+/g, " ").trim();
 /** Each ingredient's quantity as shown (the visible, aria-hidden part) */
@@ -61,9 +61,9 @@ describe("formatting and converting", () => {
 
 describe("tc-recipe-card", () => {
   test(`the heading, times, servings, units, ingredients and steps`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("rcpe");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(text(el.querySelector(".tc-head__title"))).toBe("Curry");
     expect(text(el.querySelector(".ui-rcpe__times"))).toBe("Prep 15 min · Cook 40 min");
     expect(text(el.querySelector(".ui-rcpe__count"))).toBe("4");
@@ -256,10 +256,10 @@ describe("tc-recipe-card", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-recipe-card heading="Curry" description="For four" prep-minutes="15" cook-minutes="40" .ingredients=${INGREDIENTS} .steps=${STEPS} .checked=${["milk"]}></tc-recipe-card>
-        <tc-recipe-card look="clean" heading="Curry" units="imperial" step="2" .ingredients=${INGREDIENTS} .steps=${STEPS}></tc-recipe-card>
+        <tc-recipe-card heading="Curry" units="imperial" step="2" .ingredients=${INGREDIENTS} .steps=${STEPS}></tc-recipe-card>
       </div>`);
       wrap.querySelectorAll<HTMLElement>("tc-recipe-card")[1].querySelector<HTMLButtonElement>(".ui-rcpe__timer-btn")!.click();
       await finish(wrap);

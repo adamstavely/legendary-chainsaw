@@ -169,7 +169,7 @@ describe("tc-combobox", () => {
 
   test("one line: chips that don't fit go into +N, which names them", async () => {
     const many = Array.from({ length: 12 }, (_, i) => ({ value: `t${i}`, label: `Topic number ${i}` }));
-    const el = await fixture<TcCombobox>(html`<tc-combobox look="clean" label="Topics" style="width:320px" .options=${many} .value=${many.map((o) => o.value)}></tc-combobox>`);
+    const el = await fixture<TcCombobox>(html`<tc-combobox label="Topics" style="width:320px" .options=${many} .value=${many.map((o) => o.value)}></tc-combobox>`);
     await settle();
     await settle();
     const more = el.querySelector<HTMLButtonElement>(".ui-cbx__more button")!;
@@ -179,7 +179,7 @@ describe("tc-combobox", () => {
   });
 
   test(`axe, list open (clean)`, async () => {
-    const el = await fixture<TcCombobox>(html`<tc-combobox look=clean label="Assignees" .options=${OPTIONS} .value=${["ana"]}></tc-combobox>`);
+    const el = await fixture<TcCombobox>(html`<tc-combobox label="Assignees" .options=${OPTIONS} .value=${["ana"]}></tc-combobox>`);
     const { input } = parts(el);
     input.focus();
     key(input, "ArrowDown");

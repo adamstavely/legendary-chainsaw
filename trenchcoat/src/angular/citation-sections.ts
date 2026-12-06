@@ -51,9 +51,6 @@ export class CitationSections {
   @Input() set locale(v: TcCitationSections["locale"]) {
     this.#el.locale = v;
   }
-  @Input() set look(v: TcCitationSections["look"]) {
-    this.#el.look = v;
-  }
   /**
    * "See more details" was used ({ href }: CitationSectionsOpen); cancelable – prevented, a link isn't followed
    * Types $event; the element dispatches the event itself.

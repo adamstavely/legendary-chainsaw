@@ -426,7 +426,7 @@ export class TcAiWorkspace extends TcElement {
       <main class="ui-aw__main">
         <header class="ui-aw__bar">
           ${this.collapsed
-            ? html`<tc-button look="clean" variant="ghost" size="sm" data-sidebar-open label="Open sidebar" hide-label @click=${() => this.toggleSidebar(false)}
+            ? html`<tc-button variant="ghost" size="sm" data-sidebar-open label="Open sidebar" hide-label @click=${() => this.toggleSidebar(false)}
                 >${icon("panel", 16, "icon")}</tc-button
               >`
             : nothing}
@@ -467,7 +467,6 @@ export class TcAiWorkspace extends TcElement {
           </div>
           <div class="ui-aw__more" data-popover>
             <tc-button
-              look="clean"
               variant="ghost"
               size="sm"
               label="More"
@@ -525,7 +524,7 @@ export class TcAiWorkspace extends TcElement {
     return html`<aside class="ui-aw__side" aria-label="Workspace" .inert=${this.collapsed}>
       <div class="ui-aw__side-head">
         <span class="ui-aw__ws">${this.workspace}</span>
-        <tc-button look="clean" variant="ghost" size="sm" data-sidebar-collapse label="Collapse sidebar" hide-label @click=${() => this.toggleSidebar(true)}
+        <tc-button variant="ghost" size="sm" data-sidebar-collapse label="Collapse sidebar" hide-label @click=${() => this.toggleSidebar(true)}
           >${icon("chevronLeft", 16, "icon")}</tc-button
         >
       </div>
@@ -568,7 +567,7 @@ export class TcAiWorkspace extends TcElement {
       <div class="ui-aw__user">
         ${avatar ? html`<img src=${avatar} alt="" width="24" height="24" />` : html`<span class="ui-aw__user-dot" aria-hidden="true">${this.userName.charAt(0)}</span>`}
         <span>${this.userName}</span>
-        <tc-button look="clean" variant="ghost" size="sm" label="Settings" hide-label>${icon("settings", 16, "icon")}</tc-button>
+        <tc-button variant="ghost" size="sm" label="Settings" hide-label>${icon("settings", 16, "icon")}</tc-button>
       </div>
     </aside>`;
   }
@@ -578,7 +577,7 @@ export class TcAiWorkspace extends TcElement {
       <h2 class="ui-aw__hello">Hello ${this.userName}</h2>
       <p class="ui-aw__sub">What can I help you with today?</p>
       <div class="ui-aw__composer">
-        <tc-chat-composer look="clean" placeholder="How can I help you today?" .onSend=${(text: string) => this.send(text)}></tc-chat-composer>
+        <tc-chat-composer placeholder="How can I help you today?" .onSend=${(text: string) => this.send(text)}></tc-chat-composer>
       </div>
       <div class="ui-aw__starters">
         ${starters.map((s) => html`<button type="button" class="ui-aw__starter" @click=${() => this.send(s)}>${s}</button>`)}
@@ -605,7 +604,6 @@ export class TcAiWorkspace extends TcElement {
                       ? nothing
                       : html`<div class="ui-aw__actions">
                           <tc-button
-                            look="clean"
                             variant="ghost"
                             size="sm"
                             label="Copy answer"
@@ -618,7 +616,7 @@ export class TcAiWorkspace extends TcElement {
                             }}
                             >${icon(this.copied === m.id ? "check" : "copy", 15, "icon")}</tc-button
                           >
-                          <tc-button look="clean" variant="ghost" size="sm" label="Ask again" hide-label @click=${() => this.send(lastAsk())}>${icon("retry", 15, "icon")}</tc-button>
+                          <tc-button variant="ghost" size="sm" label="Ask again" hide-label @click=${() => this.send(lastAsk())}>${icon("retry", 15, "icon")}</tc-button>
                           <span class="tc-sr-only" role="status">${this.copied === m.id ? "Copied" : ""}</span>
                         </div>`}
                   </div>
@@ -636,14 +634,14 @@ export class TcAiWorkspace extends TcElement {
               <div class="ui-aw__ai-body">
                 <p class="ui-aw__error">No answer – ${this.failed.error}</p>
                 <div class="ui-aw__actions">
-                  <tc-button look="clean" variant="secondary" size="sm" label="Try again" @click=${() => this.failed && this.send(this.failed.message)}></tc-button>
+                  <tc-button variant="secondary" size="sm" label="Try again" @click=${() => this.failed && this.send(this.failed.message)}></tc-button>
                 </div>
               </div>
             </div>`
           : nothing}
       </div>
       <div class="ui-aw__composer ui-aw__composer--dock">
-        <tc-chat-composer look="clean" placeholder="Reply…" .onSend=${(text: string) => this.send(text)}></tc-chat-composer>
+        <tc-chat-composer placeholder="Reply…" .onSend=${(text: string) => this.send(text)}></tc-chat-composer>
         <p class="ui-aw__disclaimer">AI can make mistakes – please double-check important answers.</p>
       </div>
     </section>`;
@@ -662,7 +660,7 @@ export class TcAiWorkspace extends TcElement {
           <h2 class="ui-aw__title">Projects</h2>
           <p class="ui-aw__sub ui-aw__sub--left">Keep chats, files and notes for each piece of work together.</p>
         </div>
-        <tc-button look="clean" class="ui-aw__create" data-create-project label="Create project" @click=${() => (this.modal = true)}>${icon("plus", 14, "icon")}</tc-button>
+        <tc-button class="ui-aw__create" data-create-project label="Create project" @click=${() => (this.modal = true)}>${icon("plus", 14, "icon")}</tc-button>
       </div>
       <label class="ui-aw__search ui-aw__search--wide">
         ${icon("search", 15)}
@@ -728,7 +726,6 @@ export class TcAiWorkspace extends TcElement {
                 ${p.pinned ? html`<span class="ui-aw__pinned">${icon("pin", 15)}</span>` : nothing}
                 <div class="ui-aw__card-menu" data-popover>
                   <tc-button
-                    look="clean"
                     variant="ghost"
                     size="sm"
                     class="ui-aw__dots"
@@ -816,8 +813,8 @@ export class TcAiWorkspace extends TcElement {
           />
         </div>
         <div class="ui-aw__dialog-foot">
-          <tc-button look="clean" variant="secondary" label="Cancel" @click=${() => (this.modal = false)}></tc-button>
-          <tc-button look="clean" label="Create" ?disabled=${!this.projectName.trim()} @click=${create}></tc-button>
+          <tc-button variant="secondary" label="Cancel" @click=${() => (this.modal = false)}></tc-button>
+          <tc-button label="Create" ?disabled=${!this.projectName.trim()} @click=${create}></tc-button>
         </div>
       </div>`;
   }

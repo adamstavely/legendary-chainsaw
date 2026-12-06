@@ -16,7 +16,7 @@ import { cleanup, finish, fixture, settle } from "./helpers";
 afterEach(cleanup);
 
 const NODES = fileTreeFromPaths(["b.ts", "a10.md", "a2.md", "src/alerts/gaps.ts", "src/index.ts", "docs/map.png"]);
-const make = (look: "clean" = "clean", nodes: FileTreeNode[] = NODES, expanded: string[] = []) => fixture<TcFileTree>(html`<tc-file-tree look=${look} .nodes=${nodes} .expanded=${expanded}></tc-file-tree>`);
+const make = (nodes: FileTreeNode[] = NODES, expanded: string[] = []) => fixture<TcFileTree>(html`<tc-file-tree .nodes=${nodes} .expanded=${expanded}></tc-file-tree>`);
 const paths = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-ftr__row")].map((r) => r.dataset.path);
 const row = (el: Element, path: string) => el.querySelector<HTMLElement>(`.ui-ftr__row[data-path="${path}"]`)!;
 const key = async (el: TcFileTree, k: string) => {
@@ -41,9 +41,9 @@ describe("tc-file-tree", () => {
   });
 
   test(`folders first, numbers in order, one tab stop`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("ftr");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(paths(el)).toEqual(["docs", "src", "a2.md", "a10.md", "b.ts"]);
     expect(el.querySelectorAll('.ui-ftr__row[tabindex="0"]')).toHaveLength(1);
     expect(el.querySelector('[role="tree"]')!.getAttribute("aria-label")).toBe("Files");
@@ -105,7 +105,7 @@ describe("tc-file-tree", () => {
   });
 
   test("a folder whose own name matches shows what's in it, and opens and closes while filtering", async () => {
-    const el = await make("clean", fileTreeFromPaths(["src/components/Button.tsx", "src/components/Card.tsx", "src/index.ts"]));
+    const el = await make(fileTreeFromPaths(["src/components/Button.tsx", "src/components/Card.tsx", "src/index.ts"]));
     const changes: unknown[] = [];
     el.addEventListener("tc-expanded-change", (e) => changes.push((e as CustomEvent).detail));
     await filter(el, "components");
@@ -161,7 +161,7 @@ describe("tc-file-tree", () => {
 
   test("a lazy folder asks for its children once opened", async () => {
     const nodes: FileTreeNode[] = [{ name: "remote", lazy: true }];
-    const el = await make("clean", nodes);
+    const el = await make(nodes);
     const asked: string[] = [];
     el.addEventListener("tc-load", (e) => asked.push((e as CustomEvent).detail.path));
     row(el, "remote").click();
@@ -174,7 +174,7 @@ describe("tc-file-tree", () => {
   });
 
   test("a long tree draws only the rows near the view, and End reaches the last", async () => {
-    const el = await make("clean", fileTreeFromPaths(Array.from({ length: 5000 }, (_, i) => `f${i}.ts`)));
+    const el = await make(fileTreeFromPaths(Array.from({ length: 5000 }, (_, i) => `f${i}.ts`)));
     expect(el.querySelectorAll(".ui-ftr__row").length).toBeLessThan(300);
     el.querySelector<HTMLElement>('.ui-ftr__row[tabindex="0"]')!.focus();
     await key(el, "End");
@@ -182,7 +182,7 @@ describe("tc-file-tree", () => {
   });
 
   test("scrolled far from the active row, a long tree still has one tab stop", async () => {
-    const el = await make("clean", fileTreeFromPaths(Array.from({ length: 600 }, (_, i) => `f${String(i).padStart(3, "0")}.ts`)));
+    const el = await make(fileTreeFromPaths(Array.from({ length: 600 }, (_, i) => `f${String(i).padStart(3, "0")}.ts`)));
     el.querySelector<HTMLElement>(".ui-ftr__scroll")!.scrollTop = 10_000;
     await expect.poll(() => el.querySelector<HTMLElement>(".ui-ftr__row")!.dataset.path).not.toBe("f000.ts");
     expect(el.querySelectorAll('.ui-ftr__row[tabindex="0"]')).toHaveLength(1);
@@ -194,10 +194,10 @@ describe("tc-file-tree", () => {
   });
 
   test("a status is a letter with a word; no files says so", async () => {
-    const el = await make("clean", [{ name: "a.ts", status: "modified" }]);
+    const el = await make([{ name: "a.ts", status: "modified" }]);
     expect(el.querySelector(".ui-ftr__status")!.textContent).toContain("Modified");
     expect(el.querySelector('.ui-ftr__status [aria-hidden="true"]')!.textContent).toBe("M");
-    const empty = await make("clean", []);
+    const empty = await make([]);
     expect(empty.querySelector(".ui-ftr__empty")!.textContent).toBe("No files");
   });
 
@@ -234,7 +234,7 @@ describe("tc-file-tree", () => {
         document.documentElement.classList.toggle("dark", theme === "dark");
         document.documentElement.style.colorScheme = theme;
         const nodes: FileTreeNode[] = [{ name: "src", children: [{ name: "a.ts", status: "added" }, { name: "b.md", status: "deleted" }, { name: "c.json", status: "modified" }, { name: "d.png" }] }];
-        const el = await make("clean", nodes, ["src"]);
+        const el = await make(nodes, ["src"]);
         await filter(el, "a");
         await finish(el.parentElement!);
         const r = await axe.run(el);

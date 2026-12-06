@@ -36,11 +36,10 @@ const EDGES: LineageEdge[] = [
   { from: "c2", to: "k1", weak: true, note: "4 of 11 rows fit" },
   { from: "k1", to: "a1" },
 ];
-const looks = ["clean"] as const;
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
-const make = (attrs: { look?: string; selected?: string | null; view?: string } = {}) =>
+const make = (attrs: { selected?: string | null; view?: string } = {}) =>
   fixture<TcLineageGraph>(
-    html`<tc-lineage-graph look=${attrs.look ?? "clean"} heading="Memo lineage" view=${attrs.view ?? "graph"} .selected=${attrs.selected ?? null} .nodes=${NODES} .edges=${EDGES}></tc-lineage-graph>`,
+    html`<tc-lineage-graph heading="Memo lineage" view=${attrs.view ?? "graph"} .selected=${attrs.selected ?? null} .nodes=${NODES} .edges=${EDGES}></tc-lineage-graph>`,
   );
 const cell = (el: Element, id: string) => el.querySelector<HTMLElement>(`[data-lng-node][data-id="${id}"]`)!;
 const key = async (target: Element, k: string, init: KeyboardEventInit = {}) => {
@@ -50,19 +49,17 @@ const key = async (target: Element, k: string, init: KeyboardEventInit = {}) => 
 const focused = () => (document.activeElement as HTMLElement | null)?.dataset.id;
 
 describe("tc-lineage-graph", () => {
-  for (const look of looks) {
-    test(`${look}: the host is the root and a region named by its heading; the bar counts steps and weak links`, async () => {
-      const el = await make({ look });
-      expect(el.dataset.ui).toBe("lng");
-      expect(el.dataset.look).toBe(look);
-      expect(el.getAttribute("role")).toBe("region");
-      expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("Memo lineage");
-      expect(el.querySelector(".ui-lng__sum")!.textContent!.replace(/\s+/g, " ").trim()).toBe("8 steps 1 weak link");
-      // The header: the card's first row; counts and view at its right
-      expect(el.querySelector(":scope > .ui-lng__card > .tc-head:first-child")).toBeTruthy();
-      expect(el.querySelector(".tc-head__aside > .ui-lng__sum + .ui-lng__tabs")).toBeTruthy();
-    });
-  }
+  test(`the host is the root and a region named by its heading; the bar counts steps and weak links`, async () => {
+    const el = await make();
+    expect(el.dataset.ui).toBe("lng");
+    expect(el.dataset.tc).toBe("");
+    expect(el.getAttribute("role")).toBe("region");
+    expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("Memo lineage");
+    expect(el.querySelector(".ui-lng__sum")!.textContent!.replace(/\s+/g, " ").trim()).toBe("8 steps 1 weak link");
+    // The header: the card's first row; counts and view at its right
+    expect(el.querySelector(":scope > .ui-lng__card > .tc-head:first-child")).toBeTruthy();
+    expect(el.querySelector(".tc-head__aside > .ui-lng__sum + .ui-lng__tabs")).toBeTruthy();
+  });
 
   test("graph: a grid with a header row per column, nodes in columns left to right, weak links dashed", async () => {
     const el = await make();
@@ -315,9 +312,9 @@ describe("tc-lineage-graph", () => {
     test(`axe: no violations or view (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style=${theme === "dark" ? "background: #0e0e10; color-scheme: dark" : ""}>
         <tc-lineage-graph heading="Standard graph" .nodes=${NODES} .edges=${EDGES} selected="k1"></tc-lineage-graph>
-        <tc-lineage-graph look="clean" heading="Clean graph" .nodes=${NODES} .edges=${EDGES}></tc-lineage-graph>
+        <tc-lineage-graph heading="Clean graph" .nodes=${NODES} .edges=${EDGES}></tc-lineage-graph>
         <tc-lineage-graph heading="Standard chain" view="chain" .nodes=${NODES} .edges=${EDGES} selected="c2"></tc-lineage-graph>
-        <tc-lineage-graph look="clean" heading="Clean chain" view="chain" .nodes=${NODES} .edges=${EDGES}></tc-lineage-graph>
+        <tc-lineage-graph heading="Clean chain" view="chain" .nodes=${NODES} .edges=${EDGES}></tc-lineage-graph>
         <tc-lineage-graph heading="Empty" .nodes=${[]}></tc-lineage-graph>
       </div>`);
       cell(wrap, "c1").focus();
@@ -362,33 +359,32 @@ describe("tc-lineage-graph as a traceability spine", () => {
     { from: "p1", to: "c1" },
     { from: "p1", to: "c2" },
   ];
-  const spine = (look = "clean") =>
-    fixture<TcLineageGraph>(html`<tc-lineage-graph look=${look} heading="Neuromorphic computing" style="width: 1100px" .columns=${STAGES} .nodes=${SPINE} .edges=${LINKS}></tc-lineage-graph>`);
+  const spine = () =>
+    fixture<TcLineageGraph>(html`<tc-lineage-graph heading="Neuromorphic computing" style="width: 1100px" .columns=${STAGES} .nodes=${SPINE} .edges=${LINKS}></tc-lineage-graph>`);
 
-  for (const look of looks)
-    test(`${look}: a column per stage counting "+N more", status pills in their tone, the status read with the node`, async () => {
-      const el = await spine(look);
-      expect([...el.querySelectorAll(".ui-lng__head-label")].map((h) => h.textContent)).toEqual(["Questions", "Gaps", "Work in flight", "Papers", "Cited by"]);
-      expect([...el.querySelectorAll(".ui-lng__head-count")].map((h) => h.textContent)).toEqual(["3", "3", "2", "1", "82"]);
-      const pill = cell(el, "g3").querySelector<HTMLElement>(".ui-lng__status")!;
-      expect(pill.textContent).toBe("Critical");
-      expect(pill.dataset.tone).toBe("rose");
-      expect(pill.getAttribute("aria-hidden")).toBe("true");
-      expect(cell(el, "g3").hasAttribute("data-status")).toBe(true);
-      expect(cell(el, "p1").querySelector(".ui-lng__status")).toBeNull();
-      expect(cell(el, "g3").querySelector(".ui-lng__sr")!.textContent).toContain("Gaps, Critical.");
-      // The pill stays inside its node
-      const n = cell(el, "g3").getBoundingClientRect();
-      const r = pill.getBoundingClientRect();
-      expect(r.right).toBeLessThanOrEqual(n.right + 0.5);
-      expect(r.bottom).toBeLessThanOrEqual(n.bottom + 0.5);
-      // The footer sits under its column's last node, inside the canvas
-      const more = el.querySelector<HTMLButtonElement>(".ui-lng__more")!;
-      expect(more.textContent!.replace(/\s+/g, " ").trim()).toBe("+80 more cited by");
-      expect(more.getBoundingClientRect().top).toBeGreaterThan(cell(el, "c2").getBoundingClientRect().bottom);
-      expect(more.getBoundingClientRect().bottom).toBeLessThanOrEqual(el.querySelector(".ui-lng__canvas")!.getBoundingClientRect().bottom + 0.5);
-      expect(el.querySelector(".ui-lng__canvas")!.getAttribute("aria-rowcount")).toBe(String(el.querySelectorAll(".ui-lng__row").length + 2));
-    });
+  test(`a column per stage counting "+N more", status pills in their tone, the status read with the node`, async () => {
+    const el = await spine();
+    expect([...el.querySelectorAll(".ui-lng__head-label")].map((h) => h.textContent)).toEqual(["Questions", "Gaps", "Work in flight", "Papers", "Cited by"]);
+    expect([...el.querySelectorAll(".ui-lng__head-count")].map((h) => h.textContent)).toEqual(["3", "3", "2", "1", "82"]);
+    const pill = cell(el, "g3").querySelector<HTMLElement>(".ui-lng__status")!;
+    expect(pill.textContent).toBe("Critical");
+    expect(pill.dataset.tone).toBe("rose");
+    expect(pill.getAttribute("aria-hidden")).toBe("true");
+    expect(cell(el, "g3").hasAttribute("data-status")).toBe(true);
+    expect(cell(el, "p1").querySelector(".ui-lng__status")).toBeNull();
+    expect(cell(el, "g3").querySelector(".ui-lng__sr")!.textContent).toContain("Gaps, Critical.");
+    // The pill stays inside its node
+    const n = cell(el, "g3").getBoundingClientRect();
+    const r = pill.getBoundingClientRect();
+    expect(r.right).toBeLessThanOrEqual(n.right + 0.5);
+    expect(r.bottom).toBeLessThanOrEqual(n.bottom + 0.5);
+    // The footer sits under its column's last node, inside the canvas
+    const more = el.querySelector<HTMLButtonElement>(".ui-lng__more")!;
+    expect(more.textContent!.replace(/\s+/g, " ").trim()).toBe("+80 more cited by");
+    expect(more.getBoundingClientRect().top).toBeGreaterThan(cell(el, "c2").getBoundingClientRect().bottom);
+    expect(more.getBoundingClientRect().bottom).toBeLessThanOrEqual(el.querySelector(".ui-lng__canvas")!.getBoundingClientRect().bottom + 0.5);
+    expect(el.querySelector(".ui-lng__canvas")!.getAttribute("aria-rowcount")).toBe(String(el.querySelectorAll(".ui-lng__row").length + 2));
+  });
 
   test("a pick lights the whole path up and down, and tc-selected-change carries it; the record shows the status", async () => {
     const el = await spine();
@@ -456,8 +452,8 @@ describe("tc-lineage-graph as a traceability spine", () => {
     test(`axe (${theme}): status pills and "+N more" in both views`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style=${theme === "dark" ? "background: #0e0e10; color-scheme: dark" : ""}>
         <tc-lineage-graph heading="Spine" .columns=${STAGES} .nodes=${SPINE} .edges=${LINKS} selected="w1"></tc-lineage-graph>
-        <tc-lineage-graph look="clean" heading="Spine, again" .columns=${STAGES} .nodes=${SPINE} .edges=${LINKS}></tc-lineage-graph>
-        <tc-lineage-graph look="clean" heading="Spine chain" view="chain" .columns=${STAGES} .nodes=${SPINE} .edges=${LINKS}></tc-lineage-graph>
+        <tc-lineage-graph heading="Spine, again" .columns=${STAGES} .nodes=${SPINE} .edges=${LINKS}></tc-lineage-graph>
+        <tc-lineage-graph heading="Spine chain" view="chain" .columns=${STAGES} .nodes=${SPINE} .edges=${LINKS}></tc-lineage-graph>
       </div>`);
       await wait(600);
       document.getAnimations().forEach((a) => a.effect?.getTiming().iterations !== Infinity && a.finish());

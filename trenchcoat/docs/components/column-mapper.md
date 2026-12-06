@@ -9,7 +9,7 @@
 A model matches a file's columns to your fields – a select per column prefilled from its suggestion, "Suggested" with the confidence in a word, Use suggestion once changed, Accept all suggestions, and required fields left out or fields matched twice said in words before Continue
 
 - **Element:** `<tc-column-mapper>`
-- **Size:** 8.2 KB gzip · 24.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.1 KB gzip · 24.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -446,16 +446,15 @@ each change (“Ctry goes to Country”, “3 suggestions accepted”). Continue
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 18.5 KB | 6.1 KB |
-| Lit · the library every element is built on, the parts it uses | 21.2 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 16.9 KB | 5.9 KB |
+| Lit · the library every element is built on, the parts it uses | 17.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **27.7 KB** | **8.8 KB** |
-| With Lit – the first component on a page | 50.0 KB | 16.2 KB |
+| **Added to a page that already has Lit** | **24.7 KB** | **8.1 KB** |
+| With Lit – the first component on a page | 43.5 KB | 14.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -464,12 +463,12 @@ each change (“Ctry goes to Country”, “3 suggestions accepted”). Continue
 | Measure | Time | Details |
 | --- | --- | --- |
 | First render | **1.8 ms** | the gallery demo's data, 199 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of columns replaced |
-| First on the page | 11 ms | default properties; includes adding its CSS to the document |
-| 100 items | 13 ms | columns: first render, 2,152 nodes; update 1.3 ms |
-| 1,000 items | 159 ms | columns: first render, 21,052 nodes; update 11 ms |
+| Typical update | **0.2 ms** | one item of columns replaced |
+| First on the page | 9.1 ms | default properties; includes adding its CSS to the document |
+| 100 items | 13 ms | columns: first render, 2,152 nodes; update 1.5 ms |
+| 1,000 items | 152 ms | columns: first render, 21,052 nodes; update 11 ms |
 
-1,000 items of columns: 159 ms. It renders every item, so a first render passes 50 ms (a long task) at about 310 items – page or filter longer lists.
+1,000 items of columns: 152 ms. It renders every item, so a first render passes 50 ms (a long task) at about 330 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

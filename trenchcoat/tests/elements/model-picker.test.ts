@@ -28,9 +28,9 @@ const text = (el: Element) => el.textContent!.replace(/\s+/g, " ").trim();
 
 describe(`tc-model-picker`, () => {
   test("the host is the root; it carries open, align and side", async () => {
-    const el = await fixture<TcModelPicker>(html`<tc-model-picker look=clean align="end" side="top" .models=${models}></tc-model-picker>`);
+    const el = await fixture<TcModelPicker>(html`<tc-model-picker align="end" side="top" .models=${models}></tc-model-picker>`);
     expect(el.dataset.ui).toBe("mdp");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.dataset.align).toBe("end");
     expect(el.dataset.side).toBe("top");
     expect(el.hasAttribute("data-open")).toBe(false);
@@ -43,7 +43,7 @@ describe(`tc-model-picker`, () => {
   });
 
   test("option ids don't contain model ids", async () => {
-    const el = await fixture<TcModelPicker>(html`<tc-model-picker look=clean open .models=${models}></tc-model-picker>`);
+    const el = await fixture<TcModelPicker>(html`<tc-model-picker open .models=${models}></tc-model-picker>`);
     const ids = options(el).map((o) => o.id);
     expect(ids).toHaveLength(2);
     for (const id of ids) expect(id).not.toMatch(/mini|deep/i);
@@ -52,7 +52,7 @@ describe(`tc-model-picker`, () => {
 
   test("a pick is reported and applied; the first model shows without a value", async () => {
     const picks: string[] = [];
-    const el = await fixture<TcModelPicker>(html`<tc-model-picker look=clean open .models=${models} @tc-value-change=${(e: CustomEvent<{ value: string }>) => picks.push(e.detail.value)}></tc-model-picker>`);
+    const el = await fixture<TcModelPicker>(html`<tc-model-picker open .models=${models} @tc-value-change=${(e: CustomEvent<{ value: string }>) => picks.push(e.detail.value)}></tc-model-picker>`);
     expect(text(trigger(el))).toContain("Mini");
     options(el)[1].click();
     await settle();
@@ -63,7 +63,7 @@ describe(`tc-model-picker`, () => {
 
   test("controlled value: a prevented pick is reported, not applied", async () => {
     const picks: string[] = [];
-    const el = await fixture<TcModelPicker>(html`<tc-model-picker look=clean open value=${models[0].id} .models=${models}
+    const el = await fixture<TcModelPicker>(html`<tc-model-picker open value=${models[0].id} .models=${models}
       @tc-value-change=${(e: CustomEvent<{ value: string }>) => {
         e.preventDefault();
         picks.push(e.detail.value);
@@ -75,7 +75,7 @@ describe(`tc-model-picker`, () => {
   });
 
   test("controlled switches, effort and open: prevented changes don't apply", async () => {
-    const el = await fixture<TcModelPicker>(html`<tc-model-picker look=clean open thinking .models=${rich}></tc-model-picker>`);
+    const el = await fixture<TcModelPicker>(html`<tc-model-picker open thinking .models=${rich}></tc-model-picker>`);
     el.addEventListener("tc-thinking-change", (e) => e.preventDefault());
     el.addEventListener("tc-web-search-change", (e) => e.preventDefault());
     el.addEventListener("tc-effort-change", (e) => e.preventDefault());
@@ -98,14 +98,14 @@ describe(`tc-model-picker`, () => {
   });
 
   test("an empty models list renders", async () => {
-    const el = await fixture<TcModelPicker>(html`<tc-model-picker look=clean .models=${[]}></tc-model-picker>`);
+    const el = await fixture<TcModelPicker>(html`<tc-model-picker .models=${[]}></tc-model-picker>`);
     expect(text(trigger(el))).toBe("Model: Choose a model");
   });
 
   test("Escape closes the open menu, stops there, and reports it", async () => {
     const opens: boolean[] = [];
     const outside: string[] = [];
-    const el = await fixture<TcModelPicker>(html`<tc-model-picker look=clean open .models=${models} @tc-open-change=${(e: CustomEvent<{ open: boolean }>) => opens.push(e.detail.open)}></tc-model-picker>`);
+    const el = await fixture<TcModelPicker>(html`<tc-model-picker open .models=${models} @tc-open-change=${(e: CustomEvent<{ open: boolean }>) => opens.push(e.detail.open)}></tc-model-picker>`);
     document.body.addEventListener("keydown", (e) => outside.push(e.key), { once: true });
     key(el, "Escape");
     await settle();
@@ -115,7 +115,7 @@ describe(`tc-model-picker`, () => {
   });
 
   test("trigger and options are named by their visible text (no mismatching aria-label)", async () => {
-    const el = await fixture<TcModelPicker>(html`<tc-model-picker look=clean open thinking value="deep" .models=${rich}></tc-model-picker>`);
+    const el = await fixture<TcModelPicker>(html`<tc-model-picker open thinking value="deep" .models=${rich}></tc-model-picker>`);
     expect(text(trigger(el))).toBe("D Model: Deep , extended thinking");
     expect(trigger(el).hasAttribute("aria-label")).toBe(false);
     for (const o of options(el)) expect(o.hasAttribute("aria-label")).toBe(false);
@@ -124,7 +124,7 @@ describe(`tc-model-picker`, () => {
   });
 
   test("the status region is mounted from the start and only says the final choice", async () => {
-    const el = await fixture<TcModelPicker>(html`<tc-model-picker look=clean open .models=${rich}></tc-model-picker>`);
+    const el = await fixture<TcModelPicker>(html`<tc-model-picker open .models=${rich}></tc-model-picker>`);
     const status = el.querySelector('[role="status"]')!;
     expect(status.textContent).toBe("");
     const list = el.querySelector<HTMLElement>('[role="listbox"]')!;
@@ -139,7 +139,7 @@ describe(`tc-model-picker`, () => {
   });
 
   test("arrows mark the active option for the focus ring; Enter picks and focus returns to the trigger", async () => {
-    const el = await fixture<TcModelPicker>(html`<tc-model-picker look=clean open .models=${rich}></tc-model-picker>`);
+    const el = await fixture<TcModelPicker>(html`<tc-model-picker open .models=${rich}></tc-model-picker>`);
     const list = el.querySelector<HTMLElement>('[role="listbox"]')!;
     list.focus();
     expect(list.hasAttribute("data-keyed")).toBe(false);
@@ -162,7 +162,7 @@ describe(`tc-model-picker`, () => {
   });
 
   test("ArrowDown on the trigger opens the menu and focuses the list", async () => {
-    const el = await fixture<TcModelPicker>(html`<tc-model-picker look=clean .models=${rich}></tc-model-picker>`);
+    const el = await fixture<TcModelPicker>(html`<tc-model-picker .models=${rich}></tc-model-picker>`);
     trigger(el).focus();
     key(trigger(el), "ArrowDown");
     await settle();
@@ -172,7 +172,7 @@ describe(`tc-model-picker`, () => {
   });
 
   test("Esc closes the menu and returns focus to the trigger", async () => {
-    const el = await fixture<TcModelPicker>(html`<tc-model-picker look=clean open .models=${rich}></tc-model-picker>`);
+    const el = await fixture<TcModelPicker>(html`<tc-model-picker open .models=${rich}></tc-model-picker>`);
     const list = el.querySelector<HTMLElement>('[role="listbox"]')!;
     list.focus();
     key(list, "Escape");
@@ -182,14 +182,14 @@ describe(`tc-model-picker`, () => {
   });
 
   test("a press outside closes it", async () => {
-    const el = await fixture<TcModelPicker>(html`<tc-model-picker look=clean open .models=${rich}></tc-model-picker>`);
+    const el = await fixture<TcModelPicker>(html`<tc-model-picker open .models=${rich}></tc-model-picker>`);
     document.body.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
     await settle();
     expect(el.open).toBe(false);
   });
 
   test("effort: radiogroup with arrows and roving tabindex, inert while thinking is off", async () => {
-    const el = await fixture<TcModelPicker>(html`<tc-model-picker look=clean open thinking .models=${rich}></tc-model-picker>`);
+    const el = await fixture<TcModelPicker>(html`<tc-model-picker open thinking .models=${rich}></tc-model-picker>`);
     const radio = (name: string) => [...el.querySelectorAll<HTMLButtonElement>('[role="radio"]')].find((r) => r.textContent === name)!;
     expect(radio("Medium").tabIndex).toBe(0);
     radio("Medium").focus();
@@ -203,7 +203,7 @@ describe(`tc-model-picker`, () => {
   });
 
   test("the tray says what the pointed-at model costs, and what web search does", async () => {
-    const el = await fixture<TcModelPicker>(html`<tc-model-picker look=clean open .models=${rich}></tc-model-picker>`);
+    const el = await fixture<TcModelPicker>(html`<tc-model-picker open .models=${rich}></tc-model-picker>`);
     const caption = () => text(el.querySelector(".ui-mdp__caption .ui-mdp__swap-item:not([data-out])")!);
     expect(caption()).toBe("~0.4s first token · $2 / M tokens");
     const web = el.querySelectorAll<HTMLElement>('[role="switch"]')[1];
@@ -215,17 +215,17 @@ describe(`tc-model-picker`, () => {
   test("a glyph element is cloned; without one the first letter shows", async () => {
     const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     icon.setAttribute("data-mine", "");
-    const el = await fixture<TcModelPicker>(html`<tc-model-picker look=clean open .models=${[{ id: "a", name: "auto", icon }, ...rich]}></tc-model-picker>`);
+    const el = await fixture<TcModelPicker>(html`<tc-model-picker open .models=${[{ id: "a", name: "auto", icon }, ...rich]}></tc-model-picker>`);
     expect(trigger(el).querySelector(".ui-mdp__glyph svg[data-mine]")).toBeTruthy();
     expect(options(el)[1].querySelector(".ui-mdp__glyph")!.textContent).toBe("S");
     expect(icon.isConnected).toBe(false);
   });
 });
 
-test("axe: no violations in either look", async () => {
+test("axe: no violations", async () => {
   const wrap = await fixture(html`<div style="display: grid; gap: 520px; padding-bottom: 520px">
     <div><tc-model-picker open thinking .models=${rich}></tc-model-picker></div>
-    <div><tc-model-picker look="clean" open thinking .models=${rich}></tc-model-picker></div>
+    <div><tc-model-picker open thinking .models=${rich}></tc-model-picker></div>
   </div>`);
   await new Promise((r) => setTimeout(r, 400));
   for (const a of document.getAnimations()) a.finish();

@@ -31,7 +31,4 @@ export class TiltCard {
   @Input() set perspective(v: TcTiltCard["perspective"] | `${number}`) {
     this.#el.perspective = typeof v === "string" ? Number(v) : v;
   }
-  @Input() set look(v: TcTiltCard["look"]) {
-    this.#el.look = v;
-  }
 }

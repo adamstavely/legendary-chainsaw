@@ -40,9 +40,9 @@ const config: EmbedConfig = {
   domains: ["institute.example.org"],
 };
 
-async function make(extra: { look?: string; value?: EmbedConfig } = {}) {
+async function make(extra: { value?: EmbedConfig } = {}) {
   return fixture<TcEmbedConfigurator>(
-    html`<tc-embed-configurator look=${extra.look ?? "clean"} heading="Help widget" widget-id="inst-help" .value=${extra.value ?? config}></tc-embed-configurator>`,
+    html`<tc-embed-configurator heading="Help widget" widget-id="inst-help" .value=${extra.value ?? config}></tc-embed-configurator>`,
   );
 }
 
@@ -65,10 +65,10 @@ const changes = (el: Element) => {
 const starterInputs = (el: Element) => [...el.querySelectorAll<HTMLInputElement>(".ui-emc__starter input")];
 
 describe("tc-embed-configurator", () => {
-  test("the host is the root in either look; labelled fields filled from the value; the preview reflects it", async () => {
-    const el = await make({ look: "clean" });
+  test("the host is the root; labelled fields filled from the value; the preview reflects it", async () => {
+    const el = await make({});
     expect(el.dataset.ui).toBe("emc");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(byLabel(el, "Title").value).toBe("Ask the Institute");
     expect(byLabel(el, "Greeting").value).toBe("Hi! How can I help?");
     expect(byLabel(el, "Launcher label").value).toBe("Chat with us");
@@ -279,7 +279,7 @@ describe("tc-embed-configurator", () => {
   for (const theme of ["light", "dark"] as const)
     test(`axe: no violations (clean, ${theme})`, async () => {
         const wrap = await fixture<HTMLElement>(html`<div data-tc-theme=${theme} style="background: var(--tc-surface-base); padding: 8px">
-          <tc-embed-configurator look=clean heading="Help widget" description="Style the chat visitors see" .value=${{ ...config, accent: "#f5c542" }}></tc-embed-configurator>
+          <tc-embed-configurator heading="Help widget" description="Style the chat visitors see" .value=${{ ...config, accent: "#f5c542" }}></tc-embed-configurator>
         </div>`);
         wrap.querySelector<HTMLButtonElement>(".ui-emc__accent button")!.click();
         await settle();

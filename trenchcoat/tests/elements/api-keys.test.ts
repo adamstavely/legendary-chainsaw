@@ -38,10 +38,10 @@ const button = (root: Element, cls: string) => root.querySelector<HTMLButtonElem
 
 describe("tc-api-keys", () => {
   test(`renders in: the heading, Create key and a list of the active keys`, async () => {
-    const wrap = await fixture<HTMLElement>(html`<div><tc-api-keys look=clean .keys=${KEYS} .now=${NOW}></tc-api-keys></div>`);
+    const wrap = await fixture<HTMLElement>(html`<div><tc-api-keys .keys=${KEYS} .now=${NOW}></tc-api-keys></div>`);
     const el = wrap.querySelector<TcApiKeys>("tc-api-keys")!;
     expect(el.dataset.ui).toBe("akm");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(text(el.querySelector(".tc-head__title"))).toBe("API keys");
     expect(text(button(el, ".ui-akm__create"))).toBe("Create key");
     const list = el.querySelector(".ui-akm__list")!;
@@ -303,8 +303,8 @@ describe("accessibility", () => {
   for (const scheme of ["light", "dark"]) {
     test(`no axe violations, ${scheme}, with the secret, the form and inactive keys open`, async () => {
       const wrap = await fixture<HTMLElement>(
-        html`<div data-look=clean style=${`color-scheme: ${scheme}; background: Canvas; color: CanvasText`}>
-          <tc-api-keys look=clean .keys=${KEYS} .scopes=${SCOPES} .now=${NOW} .revealed=${{ id: "a", secret: "tc_test_0123456789abcdef" }}></tc-api-keys>
+        html`<div data-tc style=${`color-scheme: ${scheme}; background: Canvas; color: CanvasText`}>
+          <tc-api-keys .keys=${KEYS} .scopes=${SCOPES} .now=${NOW} .revealed=${{ id: "a", secret: "tc_test_0123456789abcdef" }}></tc-api-keys>
         </div>`,
       );
       const el = wrap.querySelector<TcApiKeys>("tc-api-keys")!;

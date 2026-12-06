@@ -34,10 +34,10 @@ const guide = (extra = html``) =>
 
 describe("tc-help-guide", () => {
   test(`renders in: one link with the guide page, named after the guide`, async () => {
-    const wrap = await fixture<HTMLElement>(html`<div><tc-help-guide look=clean heading="Write a risk rule" href=${HREF} minutes="5"></tc-help-guide></div>`);
+    const wrap = await fixture<HTMLElement>(html`<div><tc-help-guide heading="Write a risk rule" href=${HREF} minutes="5"></tc-help-guide></div>`);
     const el = wrap.querySelector<TcHelpGuide>("tc-help-guide")!;
     expect(el.dataset.ui).toBe("hgd");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     const a = link(el);
     expect(a.tagName).toBe("A");
     expect(a.getAttribute("href")).toBe(HREF);
@@ -200,9 +200,9 @@ describe("accessibility", () => {
   for (const scheme of ["light", "dark"]) {
     test(`no axe violations, ${scheme}`, async () => {
       const wrap = await fixture<HTMLElement>(
-        html`<div data-look=clean style=${`color-scheme: ${scheme}; background: Canvas; color: CanvasText`}>
-          <h2>Risk rules <tc-help-guide look=clean heading="Write a risk rule" href=${HREF} minutes="5" updated-on="2026-11-17" .now=${NOW}></tc-help-guide></h2>
-          <p>Reassign <tc-help-guide look=clean heading="Reassign cases in bulk" href=${HREF} label="Read the guide" size="sm" read></tc-help-guide></p>
+        html`<div data-tc style=${`color-scheme: ${scheme}; background: Canvas; color: CanvasText`}>
+          <h2>Risk rules <tc-help-guide heading="Write a risk rule" href=${HREF} minutes="5" updated-on="2026-11-17" .now=${NOW}></tc-help-guide></h2>
+          <p>Reassign <tc-help-guide heading="Reassign cases in bulk" href=${HREF} label="Read the guide" size="sm" read></tc-help-guide></p>
         </div>`,
       );
       await finish(wrap);

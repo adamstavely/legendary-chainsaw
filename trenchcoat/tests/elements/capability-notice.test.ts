@@ -16,31 +16,28 @@ import { cleanup, fixture, settle } from "./helpers";
 
 afterEach(cleanup);
 
-const looks = ["clean"] as const;
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const plain = (s: string | null | undefined) => (s ?? "").replace(/ /g, " ").replace(/\s+/g, " ").trim();
-const notice = (look = "clean", level = "partial") =>
-  fixture<TcCapabilityNotice>(html`<tc-capability-notice look=${look} level=${level} area="Tax rules outside the UK" cap="Medium" notified="Supervisor" distance="0.72" usual="0.45"></tc-capability-notice>`);
+const notice = (level = "partial") =>
+  fixture<TcCapabilityNotice>(html`<tc-capability-notice level=${level} area="Tax rules outside the UK" cap="Medium" notified="Supervisor" distance="0.72" usual="0.45"></tc-capability-notice>`);
 
 describe("tc-capability-notice", () => {
-  for (const look of looks) {
-    test(`${look}: a note named by its heading, with the level, area, cap and who was notified`, async () => {
-      const el = await notice(look);
-      expect(el.dataset.ui).toBe("cpn");
-      expect(el.dataset.look).toBe(look);
-      expect(el.getAttribute("role")).toBe("note");
-      expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("Check this answer independently");
-      expect(el.querySelector(".ui-cpn__level")!.textContent).toBe("Partly proven");
-      expect(plain(el.querySelector(".ui-cpn__area")!.textContent)).toBe("Task area Tax rules outside the UK");
-      expect(el.querySelector(".ui-cpn__message")!.textContent).toBe("The AI has only been partly validated on requests like this one, so its answer may sound surer than it is.");
-      expect([...el.querySelectorAll(".ui-cpn__fact")].map((f) => plain(f.textContent))).toEqual(["Confidence capped at Medium", "Supervisor notified"]);
-      // A notice, not a card: no card header
-      expect(el.querySelector(".tc-head")).toBeNull();
-    });
-  }
+  test(`a note named by its heading, with the level, area, cap and who was notified`, async () => {
+    const el = await notice();
+    expect(el.dataset.ui).toBe("cpn");
+    expect(el.dataset.tc).toBe("");
+    expect(el.getAttribute("role")).toBe("note");
+    expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("Check this answer independently");
+    expect(el.querySelector(".ui-cpn__level")!.textContent).toBe("Partly proven");
+    expect(plain(el.querySelector(".ui-cpn__area")!.textContent)).toBe("Task area Tax rules outside the UK");
+    expect(el.querySelector(".ui-cpn__message")!.textContent).toBe("The AI has only been partly validated on requests like this one, so its answer may sound surer than it is.");
+    expect([...el.querySelectorAll(".ui-cpn__fact")].map((f) => plain(f.textContent))).toEqual(["Confidence capped at Medium", "Supervisor notified"]);
+    // A notice, not a card: no card header
+    expect(el.querySelector(".tc-head")).toBeNull();
+  });
 
   test("unproven: red, its own wording", async () => {
-    const el = await notice("clean", "unproven");
+    const el = await notice("unproven");
     expect(el.getAttribute("level")).toBe("unproven");
     expect(el.querySelector(".ui-cpn__level")!.textContent).toBe("Not proven");
     expect(el.querySelector(".ui-cpn__title")!.textContent).toBe("Treat this answer as a starting point");
@@ -155,12 +152,12 @@ describe("tc-capability-notice", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe: no violations in either look or level (${theme})`, async () => {
+    test(`axe: no violations or level (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style=${theme === "dark" ? "background: #0e0e10; color-scheme: dark" : ""}>
         <tc-capability-notice area="A" cap="Medium" notified="Supervisor" distance="0.7" usual="0.45" open></tc-capability-notice>
         <tc-capability-notice level="unproven" area="B" cap="Low" distance="0.9" usual="0.45" open></tc-capability-notice>
-        <tc-capability-notice look="clean" area="C" cap="Medium" notified="Team lead" distance="0.3" usual="0.45" open></tc-capability-notice>
-        <tc-capability-notice look="clean" level="unproven" distance="0.9"></tc-capability-notice>
+        <tc-capability-notice area="C" cap="Medium" notified="Team lead" distance="0.3" usual="0.45" open></tc-capability-notice>
+        <tc-capability-notice level="unproven" distance="0.9"></tc-capability-notice>
       </div>`);
       await wait(400);
       document.getAnimations().forEach((a) => a.effect?.getTiming().iterations !== Infinity && a.finish());

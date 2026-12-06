@@ -60,14 +60,14 @@ describe("tc-dropzone", () => {
   test("the host is the root; the hint says the types and size", async () => {
     const el = await fixture<TcDropzone>(html`<tc-dropzone demo .accept=${["image/*", "application/pdf"]}></tc-dropzone>`);
     expect(el.dataset.ui).toBe("dz");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector(".ui-dz__hint")!.textContent).toBe("Images, PDF · up to 25 MB each");
     expect(el.querySelector(".ui-dz__foot")!.textContent!.trim()).toBe("No files yet");
   });
 
   test(`removing a row aborts its upload, and the aborted upload reports no error`, async () => {
     const { onUpload, signals } = hangingUpload();
-    const el = await fixture<TcDropzone>(html`<tc-dropzone look=clean .onUpload=${onUpload}></tc-dropzone>`);
+    const el = await fixture<TcDropzone>(html`<tc-dropzone .onUpload=${onUpload}></tc-dropzone>`);
     await drop(el, [pdf()]);
     await flushPromises();
     expect(onUpload).toHaveBeenCalledTimes(1);
@@ -85,7 +85,7 @@ describe("tc-dropzone", () => {
       signals.push(signal);
       return signals.length === 1 ? Promise.reject(new Error("Server said no")) : Promise.resolve();
     });
-    const el = await fixture<TcDropzone>(html`<tc-dropzone look=clean .onUpload=${onUpload}></tc-dropzone>`);
+    const el = await fixture<TcDropzone>(html`<tc-dropzone .onUpload=${onUpload}></tc-dropzone>`);
     await drop(el, [pdf()]);
     await flushPromises();
     expect(el.querySelector(".ui-dz__error")!.textContent).toBe("Server said no");
@@ -241,7 +241,7 @@ describe("tc-dropzone", () => {
   });
 
   test(`Remove moves focus to the next row's Remove, the last one to the previous row, then the drop area`, async () => {
-    const el = await fixture<TcDropzone>(html`<tc-dropzone look=clean demo .value=${[done("a", "a.pdf"), done("b", "b.pdf"), done("c", "c.pdf")]}></tc-dropzone>`);
+    const el = await fixture<TcDropzone>(html`<tc-dropzone demo .value=${[done("a", "a.pdf"), done("b", "b.pdf"), done("c", "c.pdf")]}></tc-dropzone>`);
     const removeOf = (n: string) => button(el, `Remove ${n}`);
     removeOf("a.pdf").focus();
     removeOf("a.pdf").click();
@@ -264,7 +264,7 @@ describe("tc-dropzone", () => {
   });
 
   test(`Clear moves focus to the drop area`, async () => {
-    const el = await fixture<TcDropzone>(html`<tc-dropzone look=clean demo .value=${[done("a", "a.pdf")]}></tc-dropzone>`);
+    const el = await fixture<TcDropzone>(html`<tc-dropzone demo .value=${[done("a", "a.pdf")]}></tc-dropzone>`);
     expect(el.querySelector(".ui-dz__summary-done")!.textContent).toBe("1 file uploaded");
     const clear = button(el, "Clear");
     clear.focus();
@@ -274,7 +274,7 @@ describe("tc-dropzone", () => {
 
   test(`Retry moves focus to the row's Remove before it goes away`, async () => {
     const onUpload = vi.fn(() => Promise.reject(new Error("Nope")));
-    const el = await fixture<TcDropzone>(html`<tc-dropzone look=clean .onUpload=${onUpload}></tc-dropzone>`);
+    const el = await fixture<TcDropzone>(html`<tc-dropzone .onUpload=${onUpload}></tc-dropzone>`);
     await drop(el, [pdf()]);
     await flushPromises();
     const retry = button(el, "Retry report.pdf");
@@ -291,11 +291,11 @@ describe("tc-dropzone", () => {
     expect(area(el).getAttribute("aria-describedby")).toBe(el.querySelector(".ui-dz__hint")!.id);
   });
 
-  test("axe: no violations in either look", async () => {
+  test("axe: no violations", async () => {
     const value: UploadItem[] = [done("a", "a.pdf"), { id: "b", name: "b.exe", size: 10, status: "error", progress: 0, error: ".exe files aren't supported" }];
     const wrap = await fixture(html`<div>
       <tc-dropzone demo .value=${value}></tc-dropzone>
-      <tc-dropzone look="clean" demo .value=${value}></tc-dropzone>
+      <tc-dropzone demo .value=${value}></tc-dropzone>
     </div>`);
     await Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {})));
     const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

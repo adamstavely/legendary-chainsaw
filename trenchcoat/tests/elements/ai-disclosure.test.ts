@@ -41,10 +41,9 @@ describe("tc-ai-disclosure", () => {
   test("the mark: a button named by its words,; kind and label set the words", async () => {
     const el = await mark();
     expect(el.dataset.ui).toBe("aid");
-    expect(el.dataset.look).toBe("clean");
-    el.look = "clean";
+    expect(el.dataset.tc).toBe("");
     await settle();
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.getAttribute("variant")).toBe("mark");
     const b = markBtn(el);
     expect(b.textContent!.trim()).toBe("AI-generated");
@@ -59,9 +58,8 @@ describe("tc-ai-disclosure", () => {
     el.label = "Drafted by AI";
     await settle();
     expect(markBtn(el).textContent!.trim()).toBe("Drafted by AI");
-    el.look = "clean";
     await settle();
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
   });
 
   test("pressing the mark opens a dialog card: what made it, the review, the limits; Escape closes it and focus returns", async () => {
@@ -204,10 +202,10 @@ describe("tc-ai-disclosure", () => {
     test(`axe: no violations – clean, ${theme}`, async () => {
       const wrap = await fixture(
         html`<div data-tc-theme=${theme} style="padding: 16px; background: ${theme === "dark" ? "#0e0e10" : "#fff"}; color: ${theme === "dark" ? "#fff" : "#111"}">
-          <tc-ai-disclosure look=clean variant="notice" contact-href="#c" learn-href="#l" dismissible reportable></tc-ai-disclosure>
-          <p>Case summary <tc-ai-disclosure look=clean model="Review assistant" .madeAt=${MADE} .limits=${LIMITS} reportable></tc-ai-disclosure></p>
-          <p>Note <tc-ai-disclosure look=clean kind="assisted" reviewed-by="Priya Shah"></tc-ai-disclosure></p>
-          <p>Letter <tc-ai-disclosure look=clean kind="edited"></tc-ai-disclosure></p>
+          <tc-ai-disclosure variant="notice" contact-href="#c" learn-href="#l" dismissible reportable></tc-ai-disclosure>
+          <p>Case summary <tc-ai-disclosure model="Review assistant" .madeAt=${MADE} .limits=${LIMITS} reportable></tc-ai-disclosure></p>
+          <p>Note <tc-ai-disclosure kind="assisted" reviewed-by="Priya Shah"></tc-ai-disclosure></p>
+          <p>Letter <tc-ai-disclosure kind="edited"></tc-ai-disclosure></p>
         </div>`,
       );
       const m = wrap.querySelectorAll<TcAiDisclosure>("tc-ai-disclosure")[1];

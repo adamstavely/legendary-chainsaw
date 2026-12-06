@@ -87,9 +87,6 @@ export class TextDetails {
   @Input() set timeLabels(v: TcTextDetails["timeLabels"]) {
     this.#el.timeLabels = v;
   }
-  @Input() set look(v: TcTextDetails["look"]) {
-    this.#el.look = v;
-  }
   /**
    * A card needs details ({ kind, value, text, match, signal, respondWith }: TextDetailsLookupDetail); cancelable – call respondWith() with the details (or a promise), or prevent it without responding for "nothing more known"
    * Types $event; the element dispatches the event itself.

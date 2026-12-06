@@ -42,7 +42,7 @@ const tab = (el: Element, id: string) => el.querySelector<HTMLElement>(`[data-da
 const opt = (el: Element, id: string) => el.querySelector<HTMLElement>(`.ui-mit__stops [data-stop="${id}"]`)!;
 const marker = (el: Element, id: string) => el.querySelector<SVGGElement>(`[data-marker="${id}"]`)!;
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
-const make = (look: "clean" = "clean") => fixture<TcMapItinerary>(html`<tc-map-itinerary look=${look} heading="Lisbon visit" .days=${DAYS}></tc-map-itinerary>`);
+const make = () => fixture<TcMapItinerary>(html`<tc-map-itinerary heading="Lisbon visit" .days=${DAYS}></tc-map-itinerary>`);
 
 describe("tc-map-itinerary", () => {
   test("mercator: the world as 0–1, x east and y south", () => {
@@ -53,9 +53,9 @@ describe("tc-map-itinerary", () => {
   });
 
   test(`day tabs, the first day's stops in order, and its markers on the map`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("mit");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector(".ui-mit__count")!.textContent).toBe("2 days · 6 stops");
     const tabs = el.querySelectorAll('[role="tab"]');
     expect(tabs).toHaveLength(2);
@@ -302,10 +302,10 @@ describe("tc-map-itinerary", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-map-itinerary description="Field visit" .days=${DAYS} stop="market" tile-url="https://tile.example.org/{z}/{x}/{y}.png"></tc-map-itinerary>
-        <tc-map-itinerary look="clean" .days=${[DAYS[1]]}></tc-map-itinerary>
+        <tc-map-itinerary .days=${[DAYS[1]]}></tc-map-itinerary>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

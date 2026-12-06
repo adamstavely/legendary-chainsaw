@@ -9,7 +9,7 @@
 An answer explained for someone who wasn't there – what we conclude, the kind of uncertainty, what would change it, assumptions, signs to watch and the track record
 
 - **Element:** `<tc-confidence-brief>`
-- **Size:** 9.1 KB gzip · 28.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.0 KB gzip · 28.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -353,17 +353,16 @@ copy, a status region says “Brief copied as text”, or “Couldn't copy the b
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 21.2 KB | 6.9 KB |
-| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 20.5 KB | 6.7 KB |
+| Lit · the library every element is built on, the parts it uses | 15.4 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **30.7 KB** | **9.6 KB** |
-| With Lit – the first component on a page | 50.5 KB | 16.0 KB |
+| **Added to a page that already has Lit** | **28.5 KB** | **9.0 KB** |
+| With Lit – the first component on a page | 44.8 KB | 14.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -371,13 +370,13 @@ copy, a status region says “Brief copied as text”, or “Couldn't copy the b
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.0 ms** | the gallery demo's data, 98 DOM nodes – to layout, median of 7 |
+| First render | **1.1 ms** | the gallery demo's data, 98 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | one item of uncertainty replaced |
-| First on the page | 8.7 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.9 ms | uncertainty: first render, 686 nodes; update 0.3 ms |
-| 1,000 items | 19 ms | uncertainty: first render, 6,086 nodes; update 2.1 ms |
+| First on the page | 9.2 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.8 ms | uncertainty: first render, 686 nodes; update 0.3 ms |
+| 1,000 items | 18 ms | uncertainty: first render, 6,086 nodes; update 2.0 ms |
 
-1,000 items of uncertainty: 19 ms, 6,086 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of uncertainty: 18 ms, 6,086 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

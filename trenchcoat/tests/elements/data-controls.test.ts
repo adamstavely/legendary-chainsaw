@@ -19,16 +19,16 @@ afterEach(cleanup);
 const VALUE: DataControlsValue = { training: false, history: true, memory: true };
 const SEPT = new Date(2026, 8, 3).getTime();
 const sw = (el: Element, field: string) => el.querySelector<HTMLButtonElement>(`[data-field="${field}"] .ui-dcl__switch`)!;
-const make = (look: "clean" = "clean") =>
+const make = () =>
   fixture<TcDataControls>(
-    html`<tc-data-controls look=${look} heading="Your data" chat-count="342" memory-href="/settings/memory" .value=${VALUE} .changed=${{ training: SEPT }} locale="en-GB"></tc-data-controls>`,
+    html`<tc-data-controls heading="Your data" chat-count="342" memory-href="/settings/memory" .value=${VALUE} .changed=${{ training: SEPT }} locale="en-GB"></tc-data-controls>`,
   );
 
 describe("tc-data-controls", () => {
   test(`three switches named by their setting, described by what they mean, with when they changed`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("dcl");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector(".tc-head__title")!.textContent).toBe("Your data");
     const switches = [...el.querySelectorAll<HTMLButtonElement>(".ui-dcl__switch")];
     expect(switches).toHaveLength(3);
@@ -196,10 +196,10 @@ describe("tc-data-controls", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, with the confirmation open`, async () => {
+    test(`axe (${theme}): no violations, with the confirmation open`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-data-controls heading="Your data" chat-count="342" memory-href="/m" export-status="requested" .value=${{ ...VALUE, history: false }} .changed=${{ training: SEPT }}></tc-data-controls>
-        <tc-data-controls look="clean" heading="Your data" chat-count="12" export-status="ready" export-href="/x.zip" .value=${VALUE}></tc-data-controls>
+        <tc-data-controls heading="Your data" chat-count="12" export-status="ready" export-href="/x.zip" .value=${VALUE}></tc-data-controls>
       </div>`);
       await finish(wrap);
       let result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

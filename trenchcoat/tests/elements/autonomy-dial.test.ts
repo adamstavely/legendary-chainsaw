@@ -27,22 +27,21 @@ const pinnedIds = (el: Element) =>
     .sort();
 
 describe("tc-autonomy-dial", () => {
-  test("the host is the root, with the look and the level", async () => {
-    const el = await fixture<TcAutonomyDial>(html`<tc-autonomy-dial look="clean" .actions=${actions}></tc-autonomy-dial>`);
+  test("the host is the root, with the level", async () => {
+    const el = await fixture<TcAutonomyDial>(html`<tc-autonomy-dial .actions=${actions}></tc-autonomy-dial>`);
     expect(el.dataset.ui).toBe("ad");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.dataset.level).toBe("1");
     expect(el.querySelector(".tc-head__title")!.textContent).toBe("Agent permissions");
-    el.look = "clean";
     await settle();
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     // No pill, the groups inside the card
     expect(el.querySelector(".ui-ad__pill")).toBeNull();
     expect(el.querySelector(".ui-ad__card .ui-ad__groups")).toBeTruthy();
   });
 
   test(`level and pins follow their properties`, async () => {
-    const el = await fixture<TcAutonomyDial>(html`<tc-autonomy-dial look=clean .actions=${actions} .level=${0}></tc-autonomy-dial>`);
+    const el = await fixture<TcAutonomyDial>(html`<tc-autonomy-dial .actions=${actions} .level=${0}></tc-autonomy-dial>`);
     expect(el.dataset.level).toBe("0");
     el.level = 2;
     await settle();
@@ -57,7 +56,7 @@ describe("tc-autonomy-dial", () => {
   });
 
   test(`controlled level – a click is reported, not applied`, async () => {
-    const el = await fixture<TcAutonomyDial>(html`<tc-autonomy-dial look=clean .actions=${actions} .level=${0}></tc-autonomy-dial>`);
+    const el = await fixture<TcAutonomyDial>(html`<tc-autonomy-dial .actions=${actions} .level=${0}></tc-autonomy-dial>`);
     const seen: number[] = [];
     el.addEventListener("tc-level-change", (e) => {
       e.preventDefault();
@@ -70,7 +69,7 @@ describe("tc-autonomy-dial", () => {
   });
 
   test(`uncontrolled still moves and reports`, async () => {
-    const el = await fixture<TcAutonomyDial>(html`<tc-autonomy-dial look=clean .actions=${actions}></tc-autonomy-dial>`);
+    const el = await fixture<TcAutonomyDial>(html`<tc-autonomy-dial .actions=${actions}></tc-autonomy-dial>`);
     const pins: string[][] = [];
     el.addEventListener("tc-pinned-change", (e) => pins.push((e as CustomEvent<{ pinned: string[] }>).detail.pinned));
     radio(el, "Full auto").click();
@@ -83,7 +82,7 @@ describe("tc-autonomy-dial", () => {
   });
 
   test(`WCAG 2.4.3 – the lock keeps focus when its action moves to the other group`, async () => {
-    const el = await fixture<TcAutonomyDial>(html`<tc-autonomy-dial look=clean .actions=${actions} .level=${2}></tc-autonomy-dial>`);
+    const el = await fixture<TcAutonomyDial>(html`<tc-autonomy-dial .actions=${actions} .level=${2}></tc-autonomy-dial>`);
     lock(el, "Read files").focus();
     lock(el, "Read files").click();
     await settle();
@@ -97,7 +96,7 @@ describe("tc-autonomy-dial", () => {
   });
 
   test(`arrow keys move between the levels (roving tabindex)`, async () => {
-    const el = await fixture<TcAutonomyDial>(html`<tc-autonomy-dial look=clean .actions=${actions}></tc-autonomy-dial>`);
+    const el = await fixture<TcAutonomyDial>(html`<tc-autonomy-dial .actions=${actions}></tc-autonomy-dial>`);
     const group = el.querySelector<HTMLElement>('[role="radiogroup"]')!;
     expect(group.getAttribute("aria-label")).toBe("Autonomy");
     expect(document.getElementById(group.getAttribute("aria-describedby")!)!.textContent).toMatch(/Safe actions run/);
@@ -114,7 +113,7 @@ describe("tc-autonomy-dial", () => {
   });
 
   test(`the groups, counts and live summary follow the level`, async () => {
-    const el = await fixture<TcAutonomyDial>(html`<tc-autonomy-dial look=clean .actions=${actions} .level=${0}></tc-autonomy-dial>`);
+    const el = await fixture<TcAutonomyDial>(html`<tc-autonomy-dial .actions=${actions} .level=${0}></tc-autonomy-dial>`);
     const counts = () => [...el.querySelectorAll(".ui-ad__count")].map((c) => c.textContent!.trim());
     expect(counts()).toEqual(["0", "2"]);
     expect(el.querySelector(".ui-ad__empty")!.textContent).toBe("Every action waits for you");
@@ -143,10 +142,10 @@ describe("tc-autonomy-dial", () => {
     expect(icon.isConnected).toBe(false);
   });
 
-  test("axe: no violations in either look", async () => {
+  test("axe: no violations", async () => {
     const wrap = await fixture(html`<div>
       <tc-autonomy-dial .actions=${actions} .pinned=${["send"]}></tc-autonomy-dial>
-      <tc-autonomy-dial look="clean" heading="Clean" .actions=${actions} .level=${0}></tc-autonomy-dial>
+      <tc-autonomy-dial heading="Clean" .actions=${actions} .level=${0}></tc-autonomy-dial>
     </div>`);
     const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
     expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);

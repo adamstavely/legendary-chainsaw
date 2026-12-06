@@ -27,15 +27,15 @@ const advance = async (ms: number) => {
 };
 
 describe(`tc-decision-inbox`, () => {
-  test("the host is the root, with the look", async () => {
-    const el = await fixture<TcDecisionInbox>(html`<tc-decision-inbox look=clean .decisions=${[d1]}></tc-decision-inbox>`);
+  test("the host is the root", async () => {
+    const el = await fixture<TcDecisionInbox>(html`<tc-decision-inbox .decisions=${[d1]}></tc-decision-inbox>`);
     expect(el.dataset.ui).toBe("di");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.hasAttribute("data-clear")).toBe(false);
   });
 
   test("decisions passed later join, folded when they say so", async () => {
-    const el = await fixture<TcDecisionInbox>(html`<tc-decision-inbox look=clean .decisions=${[d1]}></tc-decision-inbox>`);
+    const el = await fixture<TcDecisionInbox>(html`<tc-decision-inbox .decisions=${[d1]}></tc-decision-inbox>`);
     expect(head(el)).toBe("1 needs your input");
     el.decisions = [d1, d3];
     await settle();
@@ -45,7 +45,7 @@ describe(`tc-decision-inbox`, () => {
 
   test("uncontrolled: answers, reports, folds away and opens the next folded one", async () => {
     const onChange = vi.fn();
-    const el = await fixture<TcDecisionInbox>(html`<tc-decision-inbox look=clean .decisions=${[d1, d3]} @tc-answers-change=${(e: CustomEvent<DecisionAnswersChange>) => onChange(e.detail.answers)}></tc-decision-inbox>`);
+    const el = await fixture<TcDecisionInbox>(html`<tc-decision-inbox .decisions=${[d1, d3]} @tc-answers-change=${(e: CustomEvent<DecisionAnswersChange>) => onChange(e.detail.answers)}></tc-decision-inbox>`);
     button(el, "Merge")!.click();
     await settle();
     expect(onChange).toHaveBeenCalledWith({ d1: "primary" });
@@ -59,7 +59,6 @@ describe(`tc-decision-inbox`, () => {
   test("controlled answers: a prevented click is reported, not applied; passing an answer shows it", async () => {
     const onChange = vi.fn();
     const el = await fixture<TcDecisionInbox>(html`<tc-decision-inbox
-      look=clean
       .decisions=${[d1, d2]}
       @tc-answers-change=${(e: CustomEvent<DecisionAnswersChange>) => {
         e.preventDefault();
@@ -78,7 +77,7 @@ describe(`tc-decision-inbox`, () => {
   });
 
   test("answers set before the first render start folded away", async () => {
-    const el = await fixture<TcDecisionInbox>(html`<tc-decision-inbox look=clean .decisions=${[d1, d2]} .answers=${{ d1: "primary" }}></tc-decision-inbox>`);
+    const el = await fixture<TcDecisionInbox>(html`<tc-decision-inbox .decisions=${[d1, d2]} .answers=${{ d1: "primary" }}></tc-decision-inbox>`);
     expect(el.querySelector('.ui-di__row[data-id="d1"]')!.hasAttribute("data-gone")).toBe(true);
     expect(head(el)).toBe("1 needs your input");
   });
@@ -86,7 +85,7 @@ describe(`tc-decision-inbox`, () => {
   test("a rejected decide says so and leaves the buttons to try again", async () => {
     const decide = vi.fn().mockRejectedValueOnce(new Error("offline")).mockResolvedValue(undefined);
     const decided = vi.fn();
-    const el = await fixture<TcDecisionInbox>(html`<tc-decision-inbox look=clean .decisions=${[d1]} .decide=${decide} @tc-decide=${decided}></tc-decision-inbox>`);
+    const el = await fixture<TcDecisionInbox>(html`<tc-decision-inbox .decisions=${[d1]} .decide=${decide} @tc-decide=${decided}></tc-decision-inbox>`);
     button(el, "Merge")!.click();
     await settle();
     expect(decide).toHaveBeenCalledWith(d1, "primary");
@@ -104,7 +103,7 @@ describe(`tc-decision-inbox`, () => {
   test("a pending decide holds the row: busy, buttons aria-disabled, a second click ignored", async () => {
     let resolve!: () => void;
     const decide = vi.fn(() => new Promise<void>((r) => (resolve = r)));
-    const el = await fixture<TcDecisionInbox>(html`<tc-decision-inbox look=clean .decisions=${[d1]} .decide=${decide}></tc-decision-inbox>`);
+    const el = await fixture<TcDecisionInbox>(html`<tc-decision-inbox .decisions=${[d1]} .decide=${decide}></tc-decision-inbox>`);
     button(el, "Merge")!.click();
     await settle();
     expect(el.querySelector(".ui-di__item")!.getAttribute("aria-busy")).toBe("true");
@@ -117,7 +116,7 @@ describe(`tc-decision-inbox`, () => {
   });
 
   test("removing the element during the confirmation leaves no timer behind", async () => {
-    const el = await fixture<TcDecisionInbox>(html`<tc-decision-inbox look=clean .decisions=${[d1]}></tc-decision-inbox>`);
+    const el = await fixture<TcDecisionInbox>(html`<tc-decision-inbox .decisions=${[d1]}></tc-decision-inbox>`);
     button(el, "Merge")!.click();
     await settle();
     expect(vi.getTimerCount()).toBe(1);
@@ -126,7 +125,7 @@ describe(`tc-decision-inbox`, () => {
   });
 
   test("WCAG 2.4.3: answering moves focus to the answer, folding away to the next decision", async () => {
-    const el = await fixture<TcDecisionInbox>(html`<tc-decision-inbox look=clean .decisions=${[d1, d2]}></tc-decision-inbox>`);
+    const el = await fixture<TcDecisionInbox>(html`<tc-decision-inbox .decisions=${[d1, d2]}></tc-decision-inbox>`);
     const merge = button(el, "Merge")!;
     merge.focus();
     merge.click();
@@ -137,7 +136,7 @@ describe(`tc-decision-inbox`, () => {
   });
 
   test("WCAG 2.4.3 / 4.1.2: a folded title says it's collapsed and opening it focuses its first answer", async () => {
-    const el = await fixture<TcDecisionInbox>(html`<tc-decision-inbox look=clean .decisions=${[d1, d3]}></tc-decision-inbox>`);
+    const el = await fixture<TcDecisionInbox>(html`<tc-decision-inbox .decisions=${[d1, d3]}></tc-decision-inbox>`);
     const title = button(el, "Rotate it?")!;
     expect(title.getAttribute("aria-expanded")).toBe("false");
     const body = document.getElementById(title.getAttribute("aria-controls")!)!;
@@ -151,7 +150,7 @@ describe(`tc-decision-inbox`, () => {
   });
 
   test("WCAG 2.4.3: the last answer folding away leaves focus in the element, not on <body>", async () => {
-    const el = await fixture<TcDecisionInbox>(html`<tc-decision-inbox look=clean .decisions=${[d1]}></tc-decision-inbox>`);
+    const el = await fixture<TcDecisionInbox>(html`<tc-decision-inbox .decisions=${[d1]}></tc-decision-inbox>`);
     const merge = button(el, "Merge")!;
     merge.focus();
     merge.click();
@@ -162,13 +161,13 @@ describe(`tc-decision-inbox`, () => {
   });
 
   test("WCAG 4.1.3: the count is a live region from the first render", async () => {
-    const el = await fixture<TcDecisionInbox>(html`<tc-decision-inbox look=clean></tc-decision-inbox>`);
+    const el = await fixture<TcDecisionInbox>(html`<tc-decision-inbox></tc-decision-inbox>`);
     expect(el.querySelector('.ui-di__sr[role="status"]')!.textContent).toBe("All caught up");
     expect(head(el)).toBe("All caught up");
   });
 
   test("keyboard: the answers and folded titles are native buttons in the tab order", async () => {
-    const el = await fixture<TcDecisionInbox>(html`<tc-decision-inbox look=clean .decisions=${[d1]}></tc-decision-inbox>`);
+    const el = await fixture<TcDecisionInbox>(html`<tc-decision-inbox .decisions=${[d1]}></tc-decision-inbox>`);
     const merge = button(el, "Merge")!;
     expect(merge.type).toBe("button");
     expect(merge.tabIndex).toBe(0);
@@ -182,11 +181,11 @@ test("theme and primary: no .dark-scoped colours, answers use the action tokens"
   expect(css).toMatch(/\.ui-di__btn--primary \{[^}]*--tc-action-primary-bg/);
 });
 
-test("axe: no violations in either look", async () => {
+test("axe: no violations", async () => {
   vi.useRealTimers();
   const wrap = await fixture(html`<div>
     <tc-decision-inbox .decisions=${[d1, d2, d3]}></tc-decision-inbox>
-    <tc-decision-inbox look="clean" .decisions=${[d1, d2, d3]}></tc-decision-inbox>
+    <tc-decision-inbox .decisions=${[d1, d2, d3]}></tc-decision-inbox>
   </div>`);
   // The heading text fades in; axe measures contrast on the settled colours
   await Promise.all(document.getAnimations().map((a) => a.finished));

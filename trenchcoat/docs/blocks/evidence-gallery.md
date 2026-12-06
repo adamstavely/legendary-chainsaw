@@ -9,7 +9,7 @@
 The images behind a set of claims – filter by attestation, compare and download in the image grid, and each item's attestation and linked-claim count in a sortable table beside it (uses `@adamstavely/trenchcoat/react`: `segmented-control`, `image-grid`, `data-table`)
 
 - **Element:** `<tc-evidence-gallery>`
-- **Size:** 32.5 KB gzip · 115.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 32.4 KB gzip · 115.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -435,22 +435,21 @@ announce themselves as they do on their own; each tile's badge says its attestat
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This piece alone** | 7.3 KB | 3.3 KB |
-| Lit · the library every element is built on, the parts it uses | 22.2 KB | – |
+| **This piece alone** | 7.2 KB | 3.3 KB |
+| Lit · the library every element is built on, the parts it uses | 18.9 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 4.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.0 KB | – |
-| [data-table](../components/data-table.md) · Element it renders | 49.5 KB | – |
-| [image-grid](../components/image-grid.md) · Element it renders | 43.0 KB | – |
-| [segmented-control](../components/segmented-control.md) · Element it renders | 32.3 KB | – |
-| **Added to a page that already has Lit** | **147.3 KB** | **36.3 KB** |
-| With Lit – the first component on a page | 169.9 KB | 43.9 KB |
+| [image-grid](../components/image-grid.md) · Element it renders | 38.7 KB | – |
+| [data-table](../components/data-table.md) · Element it renders | 33.8 KB | – |
+| [segmented-control](../components/segmented-control.md) · Element it renders | 21.7 KB | – |
+| **Added to a page that already has Lit** | **115.1 KB** | **32.4 KB** |
+| With Lit – the first component on a page | 134.2 KB | 39.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -458,9 +457,9 @@ announce themselves as they do on their own; each tile's badge says its attestat
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.1 ms** | default properties, 92 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | re-render with the same data |
-| First on the page | 28 ms | default properties; includes adding its CSS to the document |
+| First render | **1.6 ms** | default properties, 92 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | re-render with the same data |
+| First on the page | 15 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

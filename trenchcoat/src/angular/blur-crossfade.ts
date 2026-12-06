@@ -31,7 +31,4 @@ export class BlurCrossfade {
   @Input() set morph(v: TcBlurCrossfade["morph"]) {
     this.#el.morph = v;
   }
-  @Input() set look(v: TcBlurCrossfade["look"]) {
-    this.#el.look = v;
-  }
 }

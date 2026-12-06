@@ -63,9 +63,6 @@ export class HelpGuide {
   @Input() set labels(v: TcHelpGuide["labels"]) {
     this.#el.labels = v;
   }
-  @Input() set look(v: TcHelpGuide["look"]) {
-    this.#el.look = v;
-  }
   /**
    * The guide was opened ({ href, heading }: HelpGuideOpen); cancelable – prevented, the link doesn't navigate, so the page can show the guide its own way
    * Types $event; the element dispatches the event itself.

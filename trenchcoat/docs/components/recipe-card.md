@@ -9,7 +9,7 @@
 A recipe ready to cook from – servings that scale every quantity (½, 1⅓), metric or imperial with oven temperatures converted, ingredients to tick off, and numbered steps with the current one marked and timers on the steps that name a time
 
 - **Element:** `<tc-recipe-card>`
-- **Size:** 10.3 KB gzip · 33.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.3 KB gzip · 33.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -453,17 +453,16 @@ No slots: everything it shows comes from its properties.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 25.5 KB | 8.0 KB |
-| Lit · the library every element is built on, the parts it uses | 21.2 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 24.9 KB | 7.9 KB |
+| Lit · the library every element is built on, the parts it uses | 17.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/icons` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **35.2 KB** | **10.8 KB** |
-| With Lit – the first component on a page | 57.5 KB | 18.2 KB |
+| **Added to a page that already has Lit** | **33.1 KB** | **10.3 KB** |
+| With Lit – the first component on a page | 51.9 KB | 16.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -471,13 +470,13 @@ No slots: everything it shows comes from its properties.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.4 ms** | the gallery demo's data, 214 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of ingredients replaced |
-| First on the page | 9.5 ms | default properties; includes adding its CSS to the document |
-| 100 items | 4.2 ms | ingredients: first render, 1,132 nodes; update 0.5 ms |
-| 1,000 items | 36 ms | ingredients: first render, 10,312 nodes; update 5.7 ms |
+| First render | **1.5 ms** | the gallery demo's data, 214 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of ingredients replaced |
+| First on the page | 12 ms | default properties; includes adding its CSS to the document |
+| 100 items | 4.4 ms | ingredients: first render, 1,132 nodes; update 0.7 ms |
+| 1,000 items | 31 ms | ingredients: first render, 10,312 nodes; update 4.4 ms |
 
-1,000 items of ingredients: 36 ms, 10,312 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of ingredients: 31 ms, 10,312 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

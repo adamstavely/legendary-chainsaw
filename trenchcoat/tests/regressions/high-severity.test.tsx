@@ -7,10 +7,6 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import * as table from "@components/data-table";
 
-const styles = <C,>(clean: C) => [
-  ["clean", clean],
-] as const;
-
 beforeEach(() => vi.useFakeTimers());
 afterEach(() => vi.useRealTimers());
 
@@ -23,14 +19,12 @@ describe("WCAG 2.1.2 data-table: Tab can leave the grid", () => {
     { id: "a", name: "Northwind", seats: 12 },
     { id: "b", name: "Contoso", seats: 40 },
   ];
-  for (const [style, ui] of styles(table)) {
-    test(style, () => {
-      render(<ui.DataTable title="Accounts" columns={columns} rows={rows} />);
-      const grid = screen.getByRole("grid");
-      fireEvent.keyDown(grid, { key: "ArrowDown" }); // activates the first cell
-      // fireEvent returns false when the handler called preventDefault()
-      const tabsLetThrough = Array.from({ length: columns.length + 1 }, () => fireEvent.keyDown(grid, { key: "Tab" }));
-      expect(tabsLetThrough).toContain(true);
-    });
-  }
+  test("Tab leaves the grid", () => {
+    render(<table.DataTable title="Accounts" columns={columns} rows={rows} />);
+    const grid = screen.getByRole("grid");
+    fireEvent.keyDown(grid, { key: "ArrowDown" }); // activates the first cell
+    // fireEvent returns false when the handler called preventDefault()
+    const tabsLetThrough = Array.from({ length: columns.length + 1 }, () => fireEvent.keyDown(grid, { key: "Tab" }));
+    expect(tabsLetThrough).toContain(true);
+  });
 });

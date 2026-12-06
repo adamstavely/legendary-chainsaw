@@ -181,9 +181,6 @@ export class ChatComposer {
   @Input() set showTemporary(v: TcChatComposer["showTemporary"] | "" | "true" | "false") {
     this.#el.showTemporary = typeof v === "string" ? v !== "false" : v;
   }
-  @Input() set look(v: TcChatComposer["look"]) {
-    this.#el.look = v;
-  }
   /**
    * The message changed (`{ value: string }`) – typing, dictation, clearing after a send; cancelable – prevent it to keep `value` (controlled use)
    * Types $event; the element dispatches the event itself.

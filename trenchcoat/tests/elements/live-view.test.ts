@@ -28,9 +28,9 @@ const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEve
 
 describe("tc-live-view", () => {
   test(`the host is the root; an image URL is the frame`, async () => {
-    const el = await fixture<TcLiveView>(html`<tc-live-view look=clean heading="Booking" src=${IMG} alt="Checkout page" .actions=${ACTIONS}></tc-live-view>`);
+    const el = await fixture<TcLiveView>(html`<tc-live-view heading="Booking" src=${IMG} alt="Checkout page" .actions=${ACTIONS}></tc-live-view>`);
     expect(el.dataset.ui).toBe("lv");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(getComputedStyle(el).display).toBe("grid");
     const img = el.querySelector<HTMLImageElement>(".ui-lv__screen img")!;
     expect(img.alt).toBe("Checkout page");
@@ -40,7 +40,7 @@ describe("tc-live-view", () => {
   });
 
   test(`Pause reports and pauses; preventDefault keeps it running (controlled)`, async () => {
-    const el = await fixture<TcLiveView>(html`<tc-live-view look=clean src=${IMG} .actions=${ACTIONS}></tc-live-view>`);
+    const el = await fixture<TcLiveView>(html`<tc-live-view src=${IMG} .actions=${ACTIONS}></tc-live-view>`);
     const got: boolean[] = [];
     el.addEventListener("tc-paused-change", (e) => got.push((e as CustomEvent<LiveViewPausedChange>).detail.paused));
     button(el, "Pause").click();
@@ -63,7 +63,7 @@ describe("tc-live-view", () => {
   });
 
   test(`Take over hands you the screen – the overlays step aside, clicks report frame pixels`, async () => {
-    const el = await fixture<TcLiveView>(html`<div style="width: 640px"><tc-live-view look=clean src=${IMG} frame-width="1280" frame-height="800" .actions=${ACTIONS}></tc-live-view></div>`).then((w) => w.firstElementChild as TcLiveView);
+    const el = await fixture<TcLiveView>(html`<div style="width: 640px"><tc-live-view src=${IMG} frame-width="1280" frame-height="800" .actions=${ACTIONS}></tc-live-view></div>`).then((w) => w.firstElementChild as TcLiveView);
     const changes: string[] = [];
     const clicks: LiveViewScreenClick[] = [];
     el.addEventListener("tc-control-change", (e) => changes.push((e as CustomEvent<LiveViewControlChange>).detail.control));
@@ -101,7 +101,7 @@ describe("tc-live-view", () => {
   });
 
   test(`toolbar – one tab stop, arrows, Home and End move between the buttons (APG)`, async () => {
-    const el = await fixture<TcLiveView>(html`<tc-live-view look=clean src=${IMG}></tc-live-view>`);
+    const el = await fixture<TcLiveView>(html`<tc-live-view src=${IMG}></tc-live-view>`);
     const toolbar = el.querySelector('[role="toolbar"]')!;
     expect(toolbar.getAttribute("aria-label")).toBe("Live view");
     expect(buttons(el).map((b) => b.tabIndex)).toEqual([0, -1]);
@@ -251,12 +251,12 @@ describe("tc-live-view", () => {
     await act(async () => root.unmount());
   });
 
-  test("axe: no violations in either look or theme", async () => {
+  test("axe: no violations or theme", async () => {
     for (const theme of ["light", "dark"]) {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="width: 720px">
         <tc-live-view heading="Booking" agent="Operator" step="2" steps="5" src=${IMG} .actions=${ACTIONS}></tc-live-view>
-        <tc-live-view look="clean" heading="Clean" paused src=${IMG} .actions=${ACTIONS}></tc-live-view>
-        <tc-live-view look="clean" control="user" src=${IMG}></tc-live-view>
+        <tc-live-view heading="Clean" paused src=${IMG} .actions=${ACTIONS}></tc-live-view>
+        <tc-live-view control="user" src=${IMG}></tc-live-view>
         <tc-live-view></tc-live-view>
       </div>`);
       wrap.getAnimations({ subtree: true }).forEach((a) => a.finish());

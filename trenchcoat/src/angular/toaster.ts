@@ -67,7 +67,4 @@ export class Toaster {
   @Input() set label(v: TcToaster["label"]) {
     this.#el.label = v;
   }
-  @Input() set look(v: TcToaster["look"]) {
-    this.#el.look = v;
-  }
 }

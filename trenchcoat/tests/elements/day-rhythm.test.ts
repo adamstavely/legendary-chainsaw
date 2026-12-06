@@ -44,14 +44,14 @@ const ROWS: RhythmRow[] = [
 
 const piece = (el: Element, r: number, i: number) => el.querySelector<HTMLElement>(`[data-piece="${r}:${i}"]`)!;
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
-const make = (look: "clean" = "clean", now?: number) =>
-  fixture<TcDayRhythm>(html`<tc-day-rhythm look=${look} description="Typical day." .kinds=${KINDS} .rows=${ROWS} .now=${now}></tc-day-rhythm>`);
+const make = (now?: number) =>
+  fixture<TcDayRhythm>(html`<tc-day-rhythm description="Typical day." .kinds=${KINDS} .rows=${ROWS} .now=${now}></tc-day-rhythm>`);
 
 describe("tc-day-rhythm", () => {
   test(`a strip per row, blocks placed by time, a block past midnight as two pieces, one tab stop`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("drh");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     const strips = el.querySelectorAll(".ui-drh__strip");
     expect(strips).toHaveLength(2);
     expect([...strips].map((s) => document.getElementById(s.getAttribute("aria-labelledby")!)!.textContent)).toEqual(["Weekdays", "Weekend"]);
@@ -170,10 +170,10 @@ describe("tc-day-rhythm", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-day-rhythm description="Typical day." .kinds=${KINDS} .rows=${ROWS} .now=${860}></tc-day-rhythm>
-        <tc-day-rhythm look="clean" .kinds=${KINDS} .rows=${[ROWS[0]]}></tc-day-rhythm>
+        <tc-day-rhythm .kinds=${KINDS} .rows=${[ROWS[0]]}></tc-day-rhythm>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

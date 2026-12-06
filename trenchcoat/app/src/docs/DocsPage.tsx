@@ -399,7 +399,7 @@ function ElementApi({ el, several }: { el: ApiElement; several: boolean }) {
       <h4>Properties and attributes</h4>
       <Table
         label={`${el.tag} properties`} head={["Property", "Attribute", "Type", "Default", "Description"]}
-        rows={el.properties.filter((p) => p.name !== "look").map((p) => [
+        rows={el.properties.map((p) => [
           <code key="n">{p.name}</code>,
           p.attribute ? <code key="a">{p.attribute}</code> : dash,
           <code key="t" className="docs-type">{p.type}</code>,

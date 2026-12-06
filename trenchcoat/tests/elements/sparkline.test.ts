@@ -244,13 +244,13 @@ describe("tc-sparkline", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base); color: var(--tc-text-primary)">
         <p>Plain <tc-sparkline .values=${VALUES} markers="min max last"></tc-sparkline></p>
-        <p><tc-sparkline look="clean" type="area" good="up" .values=${VALUES} .reference=${130}></tc-sparkline></p>
+        <p><tc-sparkline type="area" good="up" .values=${VALUES} .reference=${130}></tc-sparkline></p>
         <p><tc-sparkline type="win-loss" .values=${[1, -1, 1]}></tc-sparkline> <tc-sparkline type="bars" .values=${[1, 3, 2]}></tc-sparkline></p>
         <p><tc-sparkline interactive show-value unit="samples" label="Samples" .values=${VALUES} .labels=${LABELS}></tc-sparkline></p>
-        <p>Today <tc-sparkline show-value look="clean" good="down" .values=${VALUES}></tc-sparkline></p>
+        <p>Today <tc-sparkline show-value good="down" .values=${VALUES}></tc-sparkline></p>
       </div>`);
       const interactive = wrap.querySelector<TcSparkline>("tc-sparkline[interactive]")!;
       plot(interactive).focus();

@@ -138,7 +138,6 @@
    "props": [],
    "hides": [
     "children",
-    "look",
     "pageScheme",
     "settled"
    ],
@@ -434,7 +433,7 @@
   "windowed": false
  },
  "size": {
-  "min": 96957,
-  "gzip": 27262
+  "min": 96837,
+  "gzip": 27217
  }
 }

@@ -29,8 +29,6 @@ import { useSmoothHeight } from "../internal/use-smooth-height";
  * row dividers, tinted tags (also in the tag picker) and a soft blue fill for selections. Its icons are 16px with
  * thin 1.1px lines.
  */
-/** @deprecated Trenchcoat has one design; the look is ignored */
-export type Look = "standard" | "clean";
 const ROOT_CLASS = "ui-dt";
 
 export type DataColumn = {
@@ -60,8 +58,6 @@ export type TagTone = "blue" | "violet" | "pink" | "green" | "amber" | "gray";
 export type DataSort = { key: string; dir: "asc" | "desc" } | null;
 
 type OwnProps = {
-  /** @deprecated Ignored: Trenchcoat has one design */
-  look?: Look;
   title: string;
   /** Icon in front of the title */
   icon?: ReactNode;
@@ -548,7 +544,6 @@ function TableHead({ columns, sort, range, all, some, onToggleAll, onSort }: Hea
 }
 
 export function DataTable({
-  look: _look,
   title,
   icon,
   columns,
@@ -777,7 +772,7 @@ export function DataTable({
       <style href="ui-data-table" precedence="default">
         {css}
       </style>
-      <section aria-label={title} {...rest} ref={setRoot} className={[ROOT_CLASS, className].filter(Boolean).join(" ")} data-look="clean">
+      <section aria-label={title} {...rest} ref={setRoot} className={[ROOT_CLASS, className].filter(Boolean).join(" ")} data-tc="">
         <TableToolbar title={title} icon={icon} editable={editable} mod={mod} canUndo={!!historySize.past} canRedo={!!historySize.future} onUndo={undo} onRedo={redo} />
 
         {/* The body of the one card */}
@@ -1108,15 +1103,11 @@ const SortIcon = () => line("M8 3.5v9M5 9.5l3 3 3-3", 12);
 
 const col = (d: string) => line(d, 14);
 /** Column icons for your column definitions */
-type ColumnIconProps = {
-  /** @deprecated Ignored: Trenchcoat has one design */
-  look?: Look;
-};
-export const TextColumnIcon = (_props: ColumnIconProps) => col("M3 4h10M3 7h10M3 10h10M3 13h6");
-export const TagColumnIcon = (_props: ColumnIconProps) => col("M3 3h4v4H3zM9 3h4v4H9zM3 9h4v4H3zM9 9h4v4H9z");
-export const LinkColumnIcon = (_props: ColumnIconProps) => col("M6.5 9.5l3-3M7.25 4.75l1-1a2.5 2.5 0 0 1 3.5 3.5l-1 1M8.75 11.25l-1 1a2.5 2.5 0 0 1-3.5-3.5l1-1");
-export const NumberColumnIcon = (_props: ColumnIconProps) => col("M6 2.5 4.5 13.5M11.5 2.5 10 13.5M2.5 6h11M2 10.5h11");
-export const DateColumnIcon = (_props: ColumnIconProps) => col("M3 4.5h10v9H3zM3 7.5h10M6 2.5v3M10 2.5v3");
+export const TextColumnIcon = () => col("M3 4h10M3 7h10M3 10h10M3 13h6");
+export const TagColumnIcon = () => col("M3 3h4v4H3zM9 3h4v4H9zM3 9h4v4H3zM9 9h4v4H9z");
+export const LinkColumnIcon = () => col("M6.5 9.5l3-3M7.25 4.75l1-1a2.5 2.5 0 0 1 3.5 3.5l-1 1M8.75 11.25l-1 1a2.5 2.5 0 0 1-3.5-3.5l1-1");
+export const NumberColumnIcon = () => col("M6 2.5 4.5 13.5M11.5 2.5 10 13.5M2.5 6h11M2 10.5h11");
+export const DateColumnIcon = () => col("M3 4.5h10v9H3zM3 7.5h10M6 2.5v3M10 2.5v3");
 
 /* ---------- Styles ---------- */
 

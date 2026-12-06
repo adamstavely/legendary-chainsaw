@@ -19,7 +19,4 @@ export class OutreachBranches {
   @Input() set label(v: TcOutreachBranches["label"]) {
     this.#el.label = v;
   }
-  @Input() set look(v: TcOutreachBranches["look"]) {
-    this.#el.look = v;
-  }
 }

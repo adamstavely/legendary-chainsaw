@@ -58,9 +58,9 @@ test("mentionsIn finds names after @, longest first, and not inside words or ema
 
 describe(`tc-multiplayer-thread (clean)`, () => {
   test("a region named by the heading, holding a log of messages, joins and leaves", async () => {
-    const el = await fixture<TcMultiplayerThread>(html`<tc-multiplayer-thread look=clean heading="Vendor review" current-user="ana" .people=${people} .items=${items} .present=${["ana", "priya", "model"]}></tc-multiplayer-thread>`);
+    const el = await fixture<TcMultiplayerThread>(html`<tc-multiplayer-thread heading="Vendor review" current-user="ana" .people=${people} .items=${items} .present=${["ana", "priya", "model"]}></tc-multiplayer-thread>`);
     expect(el.dataset.ui).toBe("mpt");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.getAttribute("role")).toBe("region");
     expect(el.getAttribute("aria-label")).toBe("Vendor review");
     const log = el.querySelector('[role="log"]')!;
@@ -72,7 +72,7 @@ describe(`tc-multiplayer-thread (clean)`, () => {
   });
 
   test("messages from one person close together group, keeping the name for screen readers", async () => {
-    const el = await fixture<TcMultiplayerThread>(html`<tc-multiplayer-thread look=clean .people=${people} .items=${items}></tc-multiplayer-thread>`);
+    const el = await fixture<TcMultiplayerThread>(html`<tc-multiplayer-thread .people=${people} .items=${items}></tc-multiplayer-thread>`);
     const msgs = [...el.querySelectorAll<HTMLElement>(".ui-mpt__msg")];
     expect(msgs.map((m) => m.hasAttribute("data-grouped"))).toEqual([false, true, false, false]);
     expect(msgs[1].querySelector(".ui-mpt__name")).toBeNull();
@@ -81,7 +81,7 @@ describe(`tc-multiplayer-thread (clean)`, () => {
   });
 
   test("the model's reply says whose message it answers; mentions are marked", async () => {
-    const el = await fixture<TcMultiplayerThread>(html`<tc-multiplayer-thread look=clean .people=${people} .items=${items}></tc-multiplayer-thread>`);
+    const el = await fixture<TcMultiplayerThread>(html`<tc-multiplayer-thread .people=${people} .items=${items}></tc-multiplayer-thread>`);
     const reply = el.querySelector<HTMLElement>(".ui-mpt__msg[data-model]")!;
     expect(reply.querySelector(".ui-mpt__reply-to")!.textContent).toBe("Replying to Tom Becker");
     expect(reply.querySelector(".ui-mpt__name")!.textContent).toBe("Assistant");
@@ -89,12 +89,12 @@ describe(`tc-multiplayer-thread (clean)`, () => {
   });
 
   test("the current user's messages are marked as theirs", async () => {
-    const el = await fixture<TcMultiplayerThread>(html`<tc-multiplayer-thread look=clean current-user="priya" .people=${people} .items=${items}></tc-multiplayer-thread>`);
+    const el = await fixture<TcMultiplayerThread>(html`<tc-multiplayer-thread current-user="priya" .people=${people} .items=${items}></tc-multiplayer-thread>`);
     expect(el.querySelector(".ui-mpt__msg[data-mine] .ui-mpt__name")!.textContent).toBe("Priya Shah (you)");
   });
 
   test("typing is said in a status region, the model's answer first; not the current user", async () => {
-    const el = await fixture<TcMultiplayerThread>(html`<tc-multiplayer-thread look=clean current-user="ana" .people=${people} .items=${items} .typing=${["priya"]}></tc-multiplayer-thread>`);
+    const el = await fixture<TcMultiplayerThread>(html`<tc-multiplayer-thread current-user="ana" .people=${people} .items=${items} .typing=${["priya"]}></tc-multiplayer-thread>`);
     const status = el.querySelector('[role="status"]')!;
     expect(status.textContent).toBe("Priya Shah is typing…");
     expect(el.querySelector(".ui-mpt__typing")!.getAttribute("aria-hidden")).toBe("true");
@@ -111,7 +111,7 @@ describe(`tc-multiplayer-thread (clean)`, () => {
   });
 
   test("Enter sends with the mentions and whether the model answers; the field clears", async () => {
-    const el = await fixture<TcMultiplayerThread>(html`<tc-multiplayer-thread look=clean current-user="ana" .people=${people} .items=${items}></tc-multiplayer-thread>`);
+    const el = await fixture<TcMultiplayerThread>(html`<tc-multiplayer-thread current-user="ana" .people=${people} .items=${items}></tc-multiplayer-thread>`);
     const sent: MultiplayerSend[] = [];
     el.addEventListener("tc-send", (e) => sent.push((e as CustomEvent<MultiplayerSend>).detail));
     expect(sendBtn(el).disabled).toBe(true);
@@ -128,7 +128,7 @@ describe(`tc-multiplayer-thread (clean)`, () => {
   });
 
   test("Shift+Enter doesn't send; a prevented send keeps the text", async () => {
-    const el = await fixture<TcMultiplayerThread>(html`<tc-multiplayer-thread look=clean .people=${people}></tc-multiplayer-thread>`);
+    const el = await fixture<TcMultiplayerThread>(html`<tc-multiplayer-thread .people=${people}></tc-multiplayer-thread>`);
     const onSend = vi.fn((e: Event) => e.preventDefault());
     el.addEventListener("tc-send", onSend);
     await type(el, "Draft");
@@ -143,7 +143,7 @@ describe(`tc-multiplayer-thread (clean)`, () => {
   });
 
   test("the mode switch: every message makes the model answer; a prevented change keeps the mode", async () => {
-    const el = await fixture<TcMultiplayerThread>(html`<tc-multiplayer-thread look=clean .people=${people}></tc-multiplayer-thread>`);
+    const el = await fixture<TcMultiplayerThread>(html`<tc-multiplayer-thread .people=${people}></tc-multiplayer-thread>`);
     expect(el.querySelector(".ui-mpt__mode legend")!.textContent).toBe("Assistant answers");
     expect(radio(el, "mentions").checked).toBe(true);
     expect(el.querySelector(".ui-mpt__hint")!.textContent).toBe("Mention @Assistant to ask it");
@@ -167,12 +167,12 @@ describe(`tc-multiplayer-thread (clean)`, () => {
   });
 
   test("hide-mode hides the switch", async () => {
-    const el = await fixture<TcMultiplayerThread>(html`<tc-multiplayer-thread look=clean hide-mode .people=${people}></tc-multiplayer-thread>`);
+    const el = await fixture<TcMultiplayerThread>(html`<tc-multiplayer-thread hide-mode .people=${people}></tc-multiplayer-thread>`);
     expect(el.querySelector(".ui-mpt__mode")).toBeNull();
   });
 
   test("the mention picker is attached to the field and offers the model and the other people", async () => {
-    const el = await fixture<TcMultiplayerThread>(html`<tc-multiplayer-thread look=clean current-user="ana" .people=${people}></tc-multiplayer-thread>`);
+    const el = await fixture<TcMultiplayerThread>(html`<tc-multiplayer-thread current-user="ana" .people=${people}></tc-multiplayer-thread>`);
     const picker = el.querySelector("tc-mention-picker")!;
     expect(picker.target).toBe(input(el));
     const groups = picker.triggers[0].groups;
@@ -180,12 +180,12 @@ describe(`tc-multiplayer-thread (clean)`, () => {
   });
 
   test("empty: says there are no messages yet", async () => {
-    const el = await fixture<TcMultiplayerThread>(html`<tc-multiplayer-thread look=clean></tc-multiplayer-thread>`);
+    const el = await fixture<TcMultiplayerThread>(html`<tc-multiplayer-thread></tc-multiplayer-thread>`);
     expect(el.querySelector(".ui-mpt__empty")!.textContent).toBe("No messages yet");
   });
 
   test("narrow: everything stays inside the width", async () => {
-    const wrap = await fixture<HTMLElement>(html`<div style="width: 300px"><tc-multiplayer-thread look=clean .people=${people} .items=${items} .present=${["ana", "priya", "tom", "model"]}></tc-multiplayer-thread></div>`);
+    const wrap = await fixture<HTMLElement>(html`<div style="width: 300px"><tc-multiplayer-thread .people=${people} .items=${items} .present=${["ana", "priya", "tom", "model"]}></tc-multiplayer-thread></div>`);
     const el = wrap.querySelector("tc-multiplayer-thread")!;
     const right = el.getBoundingClientRect().right;
     expect(el.getBoundingClientRect().width).toBeLessThanOrEqual(301);
@@ -233,10 +233,10 @@ test("React: a controlled mode stays until the parent changes it", async () => {
 });
 
 for (const theme of ["light", "dark"] as const) {
-  test(`axe (${theme}): no violations in either look`, async () => {
+  test(`axe (${theme}): no violations`, async () => {
     const wrap = await fixture<HTMLElement>(html`<div data-tc-page data-tc-theme=${theme} style="padding: 16px; display: grid; gap: 16px">${pageStyles}
-      <tc-multiplayer-thread look="clean" heading="Standard" current-user="ana" .people=${people} .items=${items} .present=${["ana", "priya", "model"]} .typing=${["priya"]}></tc-multiplayer-thread>
-      <tc-multiplayer-thread look="clean" heading="Clean" current-user="priya" mode="every" .people=${people} .items=${items} .present=${["ana", "priya"]} .typing=${["model"]}></tc-multiplayer-thread>
+      <tc-multiplayer-thread heading="Standard" current-user="ana" .people=${people} .items=${items} .present=${["ana", "priya", "model"]} .typing=${["priya"]}></tc-multiplayer-thread>
+      <tc-multiplayer-thread heading="Clean" current-user="priya" mode="every" .people=${people} .items=${items} .present=${["ana", "priya"]} .typing=${["model"]}></tc-multiplayer-thread>
     </div>`);
     await finish(wrap);
     const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

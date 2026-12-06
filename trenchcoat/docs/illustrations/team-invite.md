@@ -9,7 +9,7 @@
 Connected teammates – a cursor drags a new one into the empty slot, the line turns solid and they go online
 
 - **Element:** `<tc-team-invite>`
-- **Size:** 7.5 KB gzip · 22.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.5 KB gzip · 22.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -236,7 +236,7 @@ No slots: everything it shows comes from its properties.
 | --- | --- | --- |
 | `avatars` | `[TeamInviteAvatar, TeamInviteAvatar, TeamInviteAvatar]` | The two teammates that are already connected, then the one being invited |
 
-*Renamed or hidden on the wrapper: `children`, `look`, `avatars`*
+*Renamed or hidden on the wrapper: `children`, `avatars`*
 
 ## Accessibility
 
@@ -296,17 +296,16 @@ hidden from assistive technology. Nothing in it can be operated.
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This piece alone** | 14.6 KB | 4.9 KB |
-| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| Lit · the library every element is built on, the parts it uses | 15.3 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.7 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **23.9 KB** | **7.9 KB** |
-| With Lit – the first component on a page | 43.6 KB | 14.3 KB |
+| **Added to a page that already has Lit** | **22.4 KB** | **7.5 KB** |
+| With Lit – the first component on a page | 38.6 KB | 13.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -314,11 +313,11 @@ hidden from assistive technology. Nothing in it can be operated.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.6 ms** | the gallery demo's data, 26 DOM nodes – to layout, median of 7 |
+| First render | **0.7 ms** | the gallery demo's data, 26 DOM nodes – to layout, median of 7 |
 | Typical update | **0.1 ms** | one item of avatars replaced |
 | First on the page | 2.7 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.5 ms | avatars: first render, 26 nodes; update 0.0 ms |
-| 1,000 items | 0.4 ms | avatars: first render, 26 nodes; update 0.0 ms |
+| 100 items | 0.6 ms | avatars: first render, 26 nodes; update 0.0 ms |
+| 1,000 items | 0.5 ms | avatars: first render, 26 nodes; update 0.0 ms |
 
 What it renders doesn't grow with avatars (tested to 1,000 items).
 

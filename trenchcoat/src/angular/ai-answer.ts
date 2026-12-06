@@ -102,9 +102,6 @@ export class AiAnswer {
   @Input() set loadDocument(v: TcAiAnswer["loadDocument"]) {
     this.#el.loadDocument = v;
   }
-  @Input() set look(v: TcAiAnswer["look"]) {
-    this.#el.look = v;
-  }
   /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
   @Input() set hideIcon(v: TcAiAnswer["hideIcon"] | "" | "true" | "false") {
     this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;

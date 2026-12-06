@@ -88,8 +88,8 @@ const rowOf = (el: Element, id: string) => el.querySelector<HTMLElement>(`[data-
 const text = (n: Element | null) => n!.textContent!.replace(/\s+/g, " ").trim();
 const titles = (el: Element) => [...el.querySelectorAll(".ui-rcl__name")].map((n) => n.textContent);
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
-const makeAssets = (look: "clean" = "clean") =>
-  fixture<TcRecordList>(html`<tc-record-list look=${look} heading="Assets" noun="asset" description="Review." .groups=${GROUPS} .records=${ASSETS} .statuses=${ASSET_STATUSES}></tc-record-list>`);
+const makeAssets = () =>
+  fixture<TcRecordList>(html`<tc-record-list heading="Assets" noun="asset" description="Review." .groups=${GROUPS} .records=${ASSETS} .statuses=${ASSET_STATUSES}></tc-record-list>`);
 const makeAccounts = () => fixture<TcRecordList>(html`<tc-record-list heading="Linked accounts" noun="account" open-label="View" .records=${ACCOUNTS} .stats=${STATS}></tc-record-list>`);
 
 describe("tc-record-list", () => {
@@ -103,9 +103,9 @@ describe("tc-record-list", () => {
   });
 
   test(`groups with headers and counts, empty groups left out, a row per record with its details and status`, async () => {
-    const el = await makeAssets("clean");
+    const el = await makeAssets();
     expect(el.dataset.ui).toBe("rcl");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect([...el.querySelectorAll(".ui-rcl__group-head")].map(text)).toEqual(["Vehicles2 assets", "Devices2 assets"]);
     expect(text(el.querySelector(".ui-rcl__total"))).toBe("4 assets");
     const car = rowOf(el, "car");
@@ -459,10 +459,10 @@ describe("tc-record-list", () => {
     test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-record-list description="Review." .groups=${GROUPS} .records=${ASSETS} .revealed=${["phone"]} .statuses=${ASSET_STATUSES}></tc-record-list>
-        <tc-record-list look="clean" status-counts open-label="View" .records=${ACCOUNTS} .stats=${STATS}></tc-record-list>
+        <tc-record-list status-counts open-label="View" .records=${ACCOUNTS} .stats=${STATS}></tc-record-list>
         <tc-record-list copyable .records=${CHANNELS} .revealed=${["e1"]} .actions=${[{ id: "message", label: "Message" }]}></tc-record-list>
         <tc-record-list selectable filters view-all="View all" .records=${WATCH} .statuses=${RISKS} .selected=${"a"}></tc-record-list>
-        <tc-record-list look="clean" selectable .groups=${GROUPS} .records=${ASSETS}></tc-record-list>
+        <tc-record-list selectable .groups=${GROUPS} .records=${ASSETS}></tc-record-list>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

@@ -292,7 +292,7 @@ describe("accessibility", () => {
   for (const scheme of ["light", "dark"]) {
     test(`no axe violations, ${scheme}`, async () => {
       const withChanges: AuditEvent[] = [...EVENTS, { id: "chg", at: Date.UTC(2026, 9, 31, 15), actor: "Priya", action: "updated", target: "Case 7", changes: [{ field: "Risk", before: "40", after: "72" }, { field: "Owner", after: "Ade" }] }];
-      const wrap = await fixture<HTMLElement>(html`<div data-look=clean style=${`color-scheme: ${scheme}; background: Canvas; color: CanvasText`}><tc-audit-trail .events=${withChanges} actor="Priya"></tc-audit-trail></div>`);
+      const wrap = await fixture<HTMLElement>(html`<div data-tc style=${`color-scheme: ${scheme}; background: Canvas; color: CanvasText`}><tc-audit-trail .events=${withChanges} actor="Priya"></tc-audit-trail></div>`);
       await settle();
       wrap.querySelector<HTMLElement>(".ui-aud__more")!.click();
       await finish(wrap);

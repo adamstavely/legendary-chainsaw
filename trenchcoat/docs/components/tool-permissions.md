@@ -9,7 +9,7 @@
 Which agent may use which tools – allow, ask or deny per cell, presets for the common setups, and a summary of what you changed
 
 - **Element:** `<tc-tool-permissions>`
-- **Size:** 12.4 KB gzip · 42.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.3 KB gzip · 42.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -533,18 +533,17 @@ section headed “Changes” or “No changes”; Reset and Save are `aria-disab
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 36.4 KB | 9.5 KB |
-| Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 31.6 KB | 9.0 KB |
+| Lit · the library every element is built on, the parts it uses | 17.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/tool-usage` · Shared Trenchcoat code | 1.4 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.5 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **48.4 KB** | **13.2 KB** |
-| With Lit – the first component on a page | 70.0 KB | 20.4 KB |
+| **Added to a page that already has Lit** | **42.1 KB** | **12.3 KB** |
+| With Lit – the first component on a page | 60.3 KB | 18.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -552,13 +551,13 @@ section headed “Changes” or “No changes”; Reset and Save are `aria-disab
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.6 ms** | the gallery demo's data, 539 DOM nodes – to layout, median of 7 |
-| Typical update | **1.3 ms** | one item of presets replaced |
-| First on the page | 11 ms | default properties; includes adding its CSS to the document |
-| 100 items | 4.5 ms | presets: first render, 635 nodes; update 1.5 ms |
-| 1,000 items | 12 ms | presets: first render, 1,535 nodes; update 5.3 ms |
+| First render | **3.9 ms** | the gallery demo's data, 539 DOM nodes – to layout, median of 7 |
+| Typical update | **1.7 ms** | one item of presets replaced |
+| First on the page | 8.2 ms | default properties; includes adding its CSS to the document |
+| 100 items | 4.4 ms | presets: first render, 635 nodes; update 1.5 ms |
+| 1,000 items | 11 ms | presets: first render, 1,535 nodes; update 4.7 ms |
 
-1,000 items of presets: 12 ms, 1,535 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of presets: 11 ms, 1,535 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

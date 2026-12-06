@@ -26,14 +26,14 @@ const PEOPLE: LinkedPerson[] = [
 const row = (el: Element, id: string) => el.querySelector<HTMLElement>(`[data-id="${id}"]`)!;
 const ids = (el: Element) => [...el.querySelectorAll<HTMLElement>('[role="option"]')].map((r) => r.dataset.id);
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
-const make = (look: "clean" = "clean") =>
-  fixture<TcPersonLinks>(html`<tc-person-links look=${look} network-label="View network" .people=${PEOPLE}></tc-person-links>`);
+const make = () =>
+  fixture<TcPersonLinks>(html`<tc-person-links network-label="View network" .people=${PEOPLE}></tc-person-links>`);
 
 describe("tc-person-links", () => {
   test(`a listbox of people with roles, second lines, tags and strengths in words and bars`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("plk");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     const list = el.querySelector('[role="listbox"]')!;
     expect(document.getElementById(list.getAttribute("aria-labelledby")!)!.textContent).toBe("Linked people");
     expect(ids(el)).toEqual(["p1", "p2", "p3", "p4", "p5"]);
@@ -214,10 +214,10 @@ describe("tc-person-links", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-person-links description="Larkspur Trading Ltd" network-label="View network" max="3" .people=${[...PEOPLE, { id: "p6", name: "Ana Lima", role: "Guarantor", strength: "medium", tag: { label: "Check", tone: "warning" } }]} selected="p2"></tc-person-links>
-        <tc-person-links look="clean" .people=${PEOPLE.map((p, i) => (i === 1 ? { ...p, tag: { label: "Verified", tone: "success" as const } } : i === 2 ? { ...p, tag: { label: "New", tone: "info" as const } } : p))}></tc-person-links>
+        <tc-person-links .people=${PEOPLE.map((p, i) => (i === 1 ? { ...p, tag: { label: "Verified", tone: "success" as const } } : i === 2 ? { ...p, tag: { label: "New", tone: "info" as const } } : p))}></tc-person-links>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

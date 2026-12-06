@@ -33,14 +33,14 @@ const periodButton = (root: Element, label: string) =>
     return t === label || t === label + label;
   })!;
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
-const make = (look: "clean" = "clean") =>
-  fixture<TcSlaStatus>(html`<tc-sla-status look=${look} locale="en-US" .split=${SPLIT} .rows=${ROWS} .trend=${[0.88, 0.9, 0.94]}></tc-sla-status>`);
+const make = () =>
+  fixture<TcSlaStatus>(html`<tc-sla-status locale="en-US" .split=${SPLIT} .rows=${ROWS} .trend=${[0.88, 0.9, 0.94]}></tc-sla-status>`);
 
 describe("tc-sla-status", () => {
   test(`the on-time share, the legend with counts and shares, and a bar per row`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("sla");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(text(el.querySelector(".ui-sla__headline"))).toBe("94% on time");
     expect([...el.querySelectorAll(".ui-sla__key")].map(text)).toEqual(["Met 9494%", "At risk 44%", "Breached 22%"]);
     const grid = el.querySelector('[role="grid"]')!;
@@ -144,10 +144,10 @@ describe("tc-sla-status", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-sla-status .split=${SPLIT} .rows=${ROWS} .trend=${[0.9, 0.94]}></tc-sla-status>
-        <tc-sla-status look="clean" .split=${SPLIT}></tc-sla-status>
+        <tc-sla-status .split=${SPLIT}></tc-sla-status>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

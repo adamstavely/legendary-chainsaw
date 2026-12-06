@@ -26,9 +26,9 @@ const CHATS = [
   { id: "board", title: "Board deck", updatedAt: Date.parse("2026-10-26T10:00") },
 ];
 
-async function pane(attrs: { width?: number; messages?: SidePaneMessage[]; look?: "clean"; open?: boolean } = {}) {
+async function pane(attrs: { width?: number; messages?: SidePaneMessage[]; open?: boolean } = {}) {
   const wrap = await fixture(html`<div style="width: ${attrs.width ?? 1000}px; height: 640px">
-    <tc-ai-side-pane look=${attrs.look ?? "clean"} .messages=${attrs.messages ?? MESSAGES} .conversations=${CHATS} .conversation=${"q3"} .pageContext=${PAGE} .open=${attrs.open ?? true}>
+    <tc-ai-side-pane .messages=${attrs.messages ?? MESSAGES} .conversations=${CHATS} .conversation=${"q3"} .pageContext=${PAGE} .open=${attrs.open ?? true}>
       <article class="page"><h1>Q3 review</h1><button class="page-btn">Page action</button></article>
     </tc-ai-side-pane>
   </div>`);
@@ -60,9 +60,9 @@ describe("tc-ai-side-pane", () => {
   });
 
   test("docked: the page beside a complementary pane named by its title,", async () => {
-    const el = await pane({ look: "clean" });
+    const el = await pane({});
     expect(el.dataset.ui).toBe("sp");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     const p = el.querySelector<HTMLElement>(".ui-sp__pane")!;
     expect(p.getAttribute("role")).toBe("complementary");
     expect(document.getElementById(p.getAttribute("aria-labelledby")!)!.textContent).toBe("Assistant");
@@ -364,7 +364,7 @@ describe("tc-ai-side-pane", () => {
     for (const theme of ["light", "dark"]) {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <div style="width: 1000px; height: 600px"><tc-ai-side-pane .messages=${MESSAGES} .conversations=${CHATS} .pageContext=${PAGE}><main><h1>Report</h1></main></tc-ai-side-pane></div>
-        <div style="width: 600px; height: 600px"><tc-ai-side-pane look="clean" .messages=${MESSAGES} .pageContext=${PAGE}><main><h1>Report</h1></main></tc-ai-side-pane></div>
+        <div style="width: 600px; height: 600px"><tc-ai-side-pane .messages=${MESSAGES} .pageContext=${PAGE}><main><h1>Report</h1></main></tc-ai-side-pane></div>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

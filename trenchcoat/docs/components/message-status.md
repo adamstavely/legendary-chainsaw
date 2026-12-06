@@ -9,7 +9,7 @@
 The quiet row under a sent message – a read receipt from sending to delivered to read (or Not sent with Retry), a relative time that keeps itself fresh, and Copy, Send again, Branch into a new chat and Edit
 
 - **Element:** `<tc-message-status>`
-- **Size:** 8.6 KB gzip · 25.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.5 KB gzip · 25.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -352,16 +352,15 @@ visible word. Below 220px the time steps out of sight but is still read.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 19.4 KB | 6.7 KB |
-| Lit · the library every element is built on, the parts it uses | 19.0 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 18.7 KB | 6.6 KB |
+| Lit · the library every element is built on, the parts it uses | 15.6 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **27.7 KB** | **9.1 KB** |
-| With Lit – the first component on a page | 47.8 KB | 15.6 KB |
+| **Added to a page that already has Lit** | **25.6 KB** | **8.5 KB** |
+| With Lit – the first component on a page | 42.3 KB | 14.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -369,11 +368,11 @@ visible word. Below 220px the time steps out of sight but is still read.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.5 ms** | the gallery demo's data, 34 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of actions replaced |
-| First on the page | 9.3 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.5 ms | actions: first render, 34 nodes; update 0.0 ms |
-| 1,000 items | 0.6 ms | actions: first render, 34 nodes; update 0.0 ms |
+| First render | **0.9 ms** | the gallery demo's data, 34 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of actions replaced |
+| First on the page | 16 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.1 ms | actions: first render, 34 nodes; update 0.4 ms |
+| 1,000 items | 2.2 ms | actions: first render, 34 nodes; update 0.3 ms |
 
 What it renders doesn't grow with actions (tested to 1,000 items).
 

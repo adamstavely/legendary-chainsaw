@@ -23,8 +23,8 @@ const REVIEWS: ReviewVerdict[] = [
   { id: "a", reviewer: { name: "Ana Ruiz", role: "Research" }, verdict: "Supported", tone: "positive", at: "09:14", reason: "Matches the report." },
   { id: "b", reviewer: { name: "Ben Okafor" }, verdict: "Not supported", tone: "negative", at: "10:02", reason: "The report was restated." },
 ];
-const make = (look = "clean") =>
-  fixture<TcReviewConflict>(html`<tc-review-conflict look=${look} item="Revenue grew 18%." resolver="Dana" .reviews=${REVIEWS}></tc-review-conflict>`);
+const make = () =>
+  fixture<TcReviewConflict>(html`<tc-review-conflict item="Revenue grew 18%." resolver="Dana" .reviews=${REVIEWS}></tc-review-conflict>`);
 const radios = (el: Element) => [...el.querySelectorAll<HTMLInputElement>('input[type="radio"]')];
 const confirmBtn = (el: Element) => el.querySelector<HTMLButtonElement>(".ui-rcf__btn")!;
 const reasonField = (el: Element) => el.querySelector<HTMLTextAreaElement>("textarea")!;
@@ -36,9 +36,9 @@ const type = async (field: HTMLInputElement | HTMLTextAreaElement, text: string)
 
 describe("tc-review-conflict", () => {
   test(`a group named by its heading; both verdicts side by side with who, when and why`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("rcf");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.dataset.state).toBe("open");
     expect(el.getAttribute("role")).toBe("group");
     expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("Review conflict");
@@ -203,16 +203,16 @@ describe("tc-review-conflict", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe: no violations in either look (${theme})`, async () => {
+    test(`axe: no violations (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style=${theme === "dark" ? "background: #0e0e10" : ""}>
-        <tc-review-conflict look="clean" item="Revenue grew 18%." .reviews=${REVIEWS}></tc-review-conflict>
-        <tc-review-conflict look="clean" item="Revenue grew 18%." .reviews=${REVIEWS}></tc-review-conflict>
-        <tc-review-conflict look="clean" heading="Resolved" .reviews=${REVIEWS} .resolution=${{ choice: "a", verdict: "Supported", reason: "Fine.", by: "Dana" }}></tc-review-conflict>
-        <tc-review-conflict look="clean" heading="Resolved" .reviews=${REVIEWS} .resolution=${{ choice: "a", verdict: "Supported", reason: "Fine.", by: "Dana" }}></tc-review-conflict>
-        <tc-review-conflict look="clean" heading="Blind" blind viewer="a" .reviews=${REVIEWS}></tc-review-conflict>
-        <tc-review-conflict look="clean" heading="Blind" blind viewer="a" .reviews=${REVIEWS}></tc-review-conflict>
+        <tc-review-conflict item="Revenue grew 18%." .reviews=${REVIEWS}></tc-review-conflict>
+        <tc-review-conflict item="Revenue grew 18%." .reviews=${REVIEWS}></tc-review-conflict>
+        <tc-review-conflict heading="Resolved" .reviews=${REVIEWS} .resolution=${{ choice: "a", verdict: "Supported", reason: "Fine.", by: "Dana" }}></tc-review-conflict>
+        <tc-review-conflict heading="Resolved" .reviews=${REVIEWS} .resolution=${{ choice: "a", verdict: "Supported", reason: "Fine.", by: "Dana" }}></tc-review-conflict>
+        <tc-review-conflict heading="Blind" blind viewer="a" .reviews=${REVIEWS}></tc-review-conflict>
+        <tc-review-conflict heading="Blind" blind viewer="a" .reviews=${REVIEWS}></tc-review-conflict>
       </div>`);
-      // Pick a verdict in the open conflict, in each look
+      // Pick a verdict in the open conflict
       for (const el of [...wrap.querySelectorAll("tc-review-conflict")].slice(0, 2)) el.querySelectorAll<HTMLInputElement>('input[type="radio"]')[2].click();
       await settle();
       await wait(400);

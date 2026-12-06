@@ -148,7 +148,7 @@ describe("React", () => {
 describe("accessibility", () => {
   for (const scheme of ["light", "dark"]) {
     test(`no axe violations, ${scheme}`, async () => {
-      const wrap = await fixture<HTMLElement>(html`<div data-look=clean style=${`color-scheme: ${scheme}`}><tc-team-flag-picker .flags=${FLAGS} value="review" file-name="Q3.pdf"></tc-team-flag-picker></div>`);
+      const wrap = await fixture<HTMLElement>(html`<div data-tc style=${`color-scheme: ${scheme}`}><tc-team-flag-picker .flags=${FLAGS} value="review" file-name="Q3.pdf"></tc-team-flag-picker></div>`);
       await openPicker(wrap.querySelector<TcTeamFlagPicker>("tc-team-flag-picker")!);
       await finish(wrap);
       const { violations } = await axe.run(wrap);

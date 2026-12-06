@@ -39,9 +39,6 @@ export class ChatMinimap {
   @Input() set tipSide(v: TcChatMinimap["tipSide"]) {
     this.#el.tipSide = v;
   }
-  @Input() set look(v: TcChatMinimap["look"]) {
-    this.#el.look = v;
-  }
   /**
    * A tick was chosen ({ id, item }: ChatMinimapJump); cancelable – prevented, the chat doesn't scroll
    * Types $event; the element dispatches the event itself.

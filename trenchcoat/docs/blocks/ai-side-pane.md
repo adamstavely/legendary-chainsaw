@@ -9,7 +9,7 @@
 An assistant docked beside a page with a chat about what's on it – resizable, collapses to a rail, opens with ⌘. and becomes a sheet on narrow screens; model, settings, prompts and page context in the composer (uses `chat-composer`, `ai-answer`, `claim-answer`, `message-actions`, `prompt-starters`, `chat-history`, `reflection-gate`, `button`)
 
 - **Element:** `<tc-ai-side-pane>`
-- **Size:** 159.8 KB gzip · 609.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 159.6 KB gzip · 608.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -580,46 +580,45 @@ The launcher and Close name the shortcut through `aria-keyshortcuts`.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This piece alone** | 36.2 KB | 11.3 KB |
-| Lit · the library every element is built on, the parts it uses | 22.3 KB | – |
-| `internal/answer-passage` · Shared Trenchcoat code | 27.8 KB | – |
-| `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
-| `internal/chat-rows` · Shared Trenchcoat code | 6.7 KB | – |
+| **This piece alone** | 35.1 KB | 11.1 KB |
+| Lit · the library every element is built on, the parts it uses | 18.9 KB | – |
+| `internal/answer-passage` · Shared Trenchcoat code | 22.0 KB | – |
+| `internal/popover` · Shared Trenchcoat code | 9.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 6.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/answer-mark` · Shared Trenchcoat code | 3.8 KB | – |
+| `internal/chat-rows` · Shared Trenchcoat code | 5.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
 | `internal/answer-text` · Shared Trenchcoat code | 2.3 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/agent-status` · Shared Trenchcoat code | 1.6 KB | – |
 | `internal/util` · Shared Trenchcoat code | 1.6 KB | – |
 | `internal/modal` · Shared Trenchcoat code | 1.5 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
+| `internal/answer-mark` · Shared Trenchcoat code | 0.6 KB | – |
 | `internal/source-line` · Shared Trenchcoat code | 0.5 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/format` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/trigger-tip` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| [chat-composer](../components/chat-composer.md) · Element it renders | 148.2 KB | – |
-| [ai-answer](../components/ai-answer.md) · Element it renders | 57.6 KB | – |
-| [message-actions](../components/message-actions.md) · Element it renders | 56.5 KB | – |
-| [prompt-library](../components/prompt-library.md) · Element it renders | 47.7 KB | – |
-| [chat-history](../components/chat-history.md) · Element it renders | 42.6 KB | – |
-| [mention-picker](../components/mention-picker.md) · Element it renders | 39.8 KB | – |
-| [model-picker](../components/model-picker.md) · Element it renders | 36.3 KB | – |
-| [reflection-gate](../components/reflection-gate.md) · Element it renders | 34.2 KB | – |
-| [claim-answer](../components/claim-answer.md) · Element it renders | 34.0 KB | – |
-| [segmented-control](../components/segmented-control.md) · Element it renders | 32.3 KB | – |
-| [model-settings](../components/model-settings.md) · Element it renders | 30.8 KB | – |
-| [context-tray](../components/context-tray.md) · Element it renders | 25.0 KB | – |
-| [validity-badge](../components/validity-badge.md) · Element it renders | 17.9 KB | – |
-| [prompt-starters](../components/prompt-starters.md) · Element it renders | 15.5 KB | – |
-| [button](../components/button.md) · Element it renders | 12.7 KB | – |
+| [chat-composer](../components/chat-composer.md) · Element it renders | 103.6 KB | – |
+| [message-actions](../components/message-actions.md) · Element it renders | 45.2 KB | – |
+| [ai-answer](../components/ai-answer.md) · Element it renders | 41.2 KB | – |
+| [chat-history](../components/chat-history.md) · Element it renders | 38.6 KB | – |
+| [mention-picker](../components/mention-picker.md) · Element it renders | 37.6 KB | – |
+| [reflection-gate](../components/reflection-gate.md) · Element it renders | 33.0 KB | – |
+| [prompt-library](../components/prompt-library.md) · Element it renders | 32.3 KB | – |
+| [claim-answer](../components/claim-answer.md) · Element it renders | 31.1 KB | – |
+| [model-settings](../components/model-settings.md) · Element it renders | 29.4 KB | – |
+| [model-picker](../components/model-picker.md) · Element it renders | 28.4 KB | – |
+| [context-tray](../components/context-tray.md) · Element it renders | 22.0 KB | – |
+| [segmented-control](../components/segmented-control.md) · Element it renders | 21.7 KB | – |
+| [validity-badge](../components/validity-badge.md) · Element it renders | 17.3 KB | – |
+| [prompt-starters](../components/prompt-starters.md) · Element it renders | 14.7 KB | – |
+| [button](../components/button.md) · Element it renders | 12.2 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
 | `src/internal/ease.ts` · Dependency | 0.0 KB | – |
-| **Added to a page that already has Lit** | **743.6 KB** | **178.1 KB** |
-| With Lit – the first component on a page | 761.9 KB | 184.3 KB |
+| **Added to a page that already has Lit** | **608.5 KB** | **159.6 KB** |
+| With Lit – the first component on a page | 623.4 KB | 164.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -628,8 +627,8 @@ The launcher and Close name the shortcut through `aria-keyshortcuts`.
 | Measure | Time | Details |
 | --- | --- | --- |
 | First render | **2.6 ms** | default properties, 198 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | re-render with the same data |
-| First on the page | 24 ms | default properties; includes adding its CSS to the document |
+| Typical update | **0.4 ms** | re-render with the same data |
+| First on the page | 25 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

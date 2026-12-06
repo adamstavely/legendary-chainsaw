@@ -47,7 +47,7 @@ const send = async (el: TcChatComposer, text: string) => {
 describe(`tc-chat-composer tools and temporary chat (clean)`, () => {
   test("off by default: no Tools button, no toggle, no notice – and the send still says what was on", async () => {
     const sent: ChatSend[] = [];
-    const el = await fixture<TcChatComposer>(html`<tc-chat-composer look=clean demo @tc-send=${(e: CustomEvent<ChatSend>) => sent.push(e.detail)}></tc-chat-composer>`);
+    const el = await fixture<TcChatComposer>(html`<tc-chat-composer demo @tc-send=${(e: CustomEvent<ChatSend>) => sent.push(e.detail)}></tc-chat-composer>`);
     expect(bar(el)).toBeNull();
     expect(toolsButton(el)).toBeNull();
     expect(toggle(el)).toBeNull();
@@ -60,7 +60,7 @@ describe(`tc-chat-composer tools and temporary chat (clean)`, () => {
     const changes: ChatActiveToolsChange[] = [];
     const sent: ChatSend[] = [];
     const el = await fixture<TcChatComposer>(
-      html`<tc-chat-composer look=clean demo .tools=${TOOLS} @tc-active-tools-change=${(e: CustomEvent<ChatActiveToolsChange>) => changes.push(e.detail)} @tc-send=${(e: CustomEvent<ChatSend>) => sent.push(e.detail)}></tc-chat-composer>`,
+      html`<tc-chat-composer demo .tools=${TOOLS} @tc-active-tools-change=${(e: CustomEvent<ChatActiveToolsChange>) => changes.push(e.detail)} @tc-send=${(e: CustomEvent<ChatSend>) => sent.push(e.detail)}></tc-chat-composer>`,
     );
     const btn = toolsButton(el)!;
     expect(btn.getAttribute("aria-haspopup")).toBe("menu");
@@ -112,7 +112,7 @@ describe(`tc-chat-composer tools and temporary chat (clean)`, () => {
   });
 
   test("the menu's arrow keys move between switches, Escape closes it and focus goes back to Tools", async () => {
-    const el = await fixture<TcChatComposer>(html`<tc-chat-composer look=clean demo .tools=${TOOLS}></tc-chat-composer>`);
+    const el = await fixture<TcChatComposer>(html`<tc-chat-composer demo .tools=${TOOLS}></tc-chat-composer>`);
     toolsButton(el)!.focus();
     toolsButton(el)!.click();
     await settle();
@@ -130,7 +130,7 @@ describe(`tc-chat-composer tools and temporary chat (clean)`, () => {
   });
 
   test("a chip's press switches its tool off and hands focus back to Tools; chips are in the toolbar's arrow order", async () => {
-    const el = await fixture<TcChatComposer>(html`<tc-chat-composer look=clean demo .tools=${TOOLS} .activeTools=${["research"]}></tc-chat-composer>`);
+    const el = await fixture<TcChatComposer>(html`<tc-chat-composer demo .tools=${TOOLS} .activeTools=${["research"]}></tc-chat-composer>`);
     const [chip] = chips(el);
     expect(chip.textContent!.trim()).toBe("Deep research");
     toolsButton(el)!.focus();
@@ -145,7 +145,7 @@ describe(`tc-chat-composer tools and temporary chat (clean)`, () => {
 
   test("controlled: a prevented change keeps activeTools until the page sets it", async () => {
     const el = await fixture<TcChatComposer>(
-      html`<tc-chat-composer look=clean demo .tools=${TOOLS} @tc-active-tools-change=${(e: Event) => e.preventDefault()}></tc-chat-composer>`,
+      html`<tc-chat-composer demo .tools=${TOOLS} @tc-active-tools-change=${(e: Event) => e.preventDefault()}></tc-chat-composer>`,
     );
     toolsButton(el)!.click();
     await settle();
@@ -160,7 +160,7 @@ describe(`tc-chat-composer tools and temporary chat (clean)`, () => {
   });
 
   test("exclusive-tools: radio switches, one tool at a time, and pressing the chosen one turns it off", async () => {
-    const el = await fixture<TcChatComposer>(html`<tc-chat-composer look=clean demo exclusive-tools .tools=${TOOLS}></tc-chat-composer>`);
+    const el = await fixture<TcChatComposer>(html`<tc-chat-composer demo exclusive-tools .tools=${TOOLS}></tc-chat-composer>`);
     toolsButton(el)!.click();
     await settle();
     expect(menu(el)!.querySelectorAll('[role="menuitemradio"]')).toHaveLength(3);
@@ -179,7 +179,7 @@ describe(`tc-chat-composer tools and temporary chat (clean)`, () => {
     const changes: boolean[] = [];
     const sent: ChatSend[] = [];
     const el = await fixture<TcChatComposer>(
-      html`<tc-chat-composer look=clean demo show-temporary @tc-temporary-change=${(e: CustomEvent<{ temporary: boolean }>) => changes.push(e.detail.temporary)} @tc-send=${(e: CustomEvent<ChatSend>) => sent.push(e.detail)}></tc-chat-composer>`,
+      html`<tc-chat-composer demo show-temporary @tc-temporary-change=${(e: CustomEvent<{ temporary: boolean }>) => changes.push(e.detail.temporary)} @tc-send=${(e: CustomEvent<ChatSend>) => sent.push(e.detail)}></tc-chat-composer>`,
     );
     const t = toggle(el)!;
     expect(t.getAttribute("aria-label")).toBe("Temporary chat");
@@ -206,7 +206,7 @@ describe(`tc-chat-composer tools and temporary chat (clean)`, () => {
   });
 
   test("temporary chat: a prevented toggle keeps it; the page setting it shows the line and is said", async () => {
-    const el = await fixture<TcChatComposer>(html`<tc-chat-composer look=clean demo show-temporary @tc-temporary-change=${(e: Event) => e.preventDefault()}></tc-chat-composer>`);
+    const el = await fixture<TcChatComposer>(html`<tc-chat-composer demo show-temporary @tc-temporary-change=${(e: Event) => e.preventDefault()}></tc-chat-composer>`);
     toggle(el)!.click();
     await settle();
     expect(el.temporary).toBe(false);
@@ -219,7 +219,7 @@ describe(`tc-chat-composer tools and temporary chat (clean)`, () => {
 
   test("narrow (320 px): chips wrap and the toolbar row never overflows", async () => {
     const wrap = await fixture<HTMLElement>(html`<div style="width: 320px">
-      <tc-chat-composer look=clean demo show-temporary model-switcher="toolbar" .settings=${{}} .tools=${TOOLS} .activeTools=${["web", "research", "think"]}></tc-chat-composer>
+      <tc-chat-composer demo show-temporary model-switcher="toolbar" .settings=${{}} .tools=${TOOLS} .activeTools=${["web", "research", "think"]}></tc-chat-composer>
     </div>`);
     const el = wrap.querySelector<TcChatComposer>("tc-chat-composer")!;
     await settle();
@@ -284,7 +284,7 @@ for (const theme of ["light", "dark"])
   test(`axe: tools menu open, chips and a temporary chat, (${theme})`, async () => {
     const wrap = await fixture<HTMLElement>(html`<div data-tc-theme=${theme} style="background: ${theme === "dark" ? "#0e0e10" : "#fff"}; padding: 300px 8px 8px; display: grid; gap: 16px; width: 420px">
       <tc-chat-composer demo show-temporary temporary .tools=${TOOLS} .activeTools=${["web"]} disclaimer="AI can make mistakes. Check important info."></tc-chat-composer>
-      <tc-chat-composer look="clean" demo show-temporary temporary exclusive-tools .tools=${TOOLS} .activeTools=${["think"]}></tc-chat-composer>
+      <tc-chat-composer demo show-temporary temporary exclusive-tools .tools=${TOOLS} .activeTools=${["think"]}></tc-chat-composer>
     </div>`);
     const [one] = wrap.querySelectorAll<TcChatComposer>("tc-chat-composer");
     toolsButton(one)!.click();

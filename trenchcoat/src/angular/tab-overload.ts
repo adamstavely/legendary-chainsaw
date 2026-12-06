@@ -19,7 +19,4 @@ export class TabOverload {
   @Input() set label(v: TcTabOverload["label"]) {
     this.#el.label = v;
   }
-  @Input() set look(v: TcTabOverload["look"]) {
-    this.#el.look = v;
-  }
 }

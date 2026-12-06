@@ -9,7 +9,7 @@
 A short text message drafted in two to four tones – edit in place with its length in characters and SMS messages (GSM or Unicode), then Copy, Send or Open in Messages; sending folds it into a receipt
 
 - **Element:** `<tc-message-drafts>`
-- **Size:** 8.2 KB gzip · 23.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.2 KB gzip · 23.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -444,17 +444,16 @@ Follows the WAI-ARIA [Tabs pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tab
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 16.1 KB | 5.9 KB |
-| Lit · the library every element is built on, the parts it uses | 19.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 15.4 KB | 5.8 KB |
+| Lit · the library every element is built on, the parts it uses | 16.1 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/icons` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **25.8 KB** | **8.7 KB** |
-| With Lit – the first component on a page | 46.4 KB | 15.5 KB |
+| **Added to a page that already has Lit** | **23.6 KB** | **8.2 KB** |
+| With Lit – the first component on a page | 40.7 KB | 14.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -462,13 +461,13 @@ Follows the WAI-ARIA [Tabs pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tab
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.7 ms** | the gallery demo's data, 35 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of variants replaced |
-| First on the page | 9.4 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.6 ms | variants: first render, 36 nodes; update 0.0 ms |
-| 1,000 items | 0.7 ms | variants: first render, 36 nodes; update 0.1 ms |
+| First render | **1.8 ms** | the gallery demo's data, 35 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of variants replaced |
+| First on the page | 15 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.4 ms | variants: first render, 36 nodes; update 0.2 ms |
+| 1,000 items | 1.3 ms | variants: first render, 36 nodes; update 0.2 ms |
 
-1,000 items of variants: 0.7 ms, 36 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of variants: 1.3 ms, 36 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

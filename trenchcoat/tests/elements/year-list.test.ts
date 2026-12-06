@@ -19,14 +19,14 @@ afterEach(cleanup);
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
 const options = (el: Element) => [...el.querySelectorAll<HTMLElement>("[role=option]")];
 const stops = (el: Element) => options(el).filter((o) => o.tabIndex === 0).map((o) => o.dataset.year);
-const make = (look: "clean" = "clean") =>
-  fixture<TcYearList>(html`<tc-year-list look=${look} label="Report year" .from=${2013} .to=${2026} .selected=${2024}></tc-year-list>`);
+const make = () =>
+  fixture<TcYearList>(html`<tc-year-list label="Report year" .from=${2013} .to=${2026} .selected=${2024}></tc-year-list>`);
 
 describe("tc-year-list", () => {
   test(`a listbox named by its label, newest first, one tab stop on the chosen year`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("yl");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     const box = el.querySelector("[role=listbox]")!;
     expect(box.getAttribute("aria-label")).toBe("Report year");
     expect(box.getAttribute("aria-orientation")).toBe("vertical");
@@ -177,10 +177,10 @@ describe("tc-year-list", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="display: grid; gap: 16px; padding: 16px; background: var(--tc-surface-base)">
         <tc-year-list label="Report year" .from=${2020} .to=${2026} .selected=${2026} .counts=${{ 2026: 41, 2025: 128 }} count-label="reports"></tc-year-list>
-        <tc-year-list look="clean" label="Contribution year" .from=${2020} .to=${2026} .selected=${2024}></tc-year-list>
+        <tc-year-list label="Contribution year" .from=${2020} .to=${2026} .selected=${2024}></tc-year-list>
         <tc-year-list label="Compact" orientation="horizontal" .from=${2020} .to=${2026} .selected=${2025}></tc-year-list>
       </div>`);
       await finish(wrap);

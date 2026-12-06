@@ -51,9 +51,6 @@ export class MentionPicker {
   @Input() set disabled(v: TcMentionPicker["disabled"] | "" | "true" | "false") {
     this.#el.disabled = typeof v === "string" ? v !== "false" : v;
   }
-  @Input() set look(v: TcMentionPicker["look"]) {
-    this.#el.look = v;
-  }
   /**
    * A row was picked (`MentionPickerPick`: `{ item, trigger, query, token }`). Cancelable: preventDefault() leaves the field as it is – the app inserts the mention itself
    * Types $event; the element dispatches the event itself.

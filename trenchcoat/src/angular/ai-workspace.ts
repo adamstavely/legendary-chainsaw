@@ -43,9 +43,6 @@ export class AiWorkspace {
   @Input() set respond(v: TcAiWorkspace["respond"]) {
     this.#el.respond = v;
   }
-  @Input() set look(v: TcAiWorkspace["look"]) {
-    this.#el.look = v;
-  }
   /**
    * The conversations changed – a message sent or answered, a chat deleted (`AiWorkspaceConversationsChange`: `{ conversations }`); cancelable – prevented, `conversations` stays (controlled use)
    * Types $event; the element dispatches the event itself.

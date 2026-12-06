@@ -36,9 +36,9 @@ describe("tc-tag-input", () => {
   });
 
   test(`a labelled input with chips as a list; the input is the one tab stop`, async () => {
-    const el = await fixture<TcTagInput>(html`<tc-tag-input look=clean label="Keywords" .value=${["Tides", "Harbours"]}></tc-tag-input>`);
+    const el = await fixture<TcTagInput>(html`<tc-tag-input label="Keywords" .value=${["Tides", "Harbours"]}></tc-tag-input>`);
     expect(el.dataset.ui).toBe("tgi");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(document.getElementById(input(el).getAttribute("aria-labelledby")!)!.textContent).toBe("Keywords");
     expect(el.querySelector(".ui-tgi__chips")!.getAttribute("aria-label")).toBe("Keywords, added");
     expect(chips(el)).toEqual(["Tides", "Harbours"]);
@@ -264,12 +264,12 @@ describe("tc-tag-input", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, with suggestions open, an error and disabled`, async () => {
+    test(`axe (${theme}): no violations, with suggestions open, an error and disabled`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px 16px 260px; background: var(--tc-surface-base); display: grid; gap: 16px">
         <tc-tag-input label="Keywords" .value=${["Tides", "Harbours"]}></tc-tag-input>
-        <tc-tag-input look="clean" label="Duplicate" .value=${["Tides"]}></tc-tag-input>
+        <tc-tag-input label="Duplicate" .value=${["Tides"]}></tc-tag-input>
         <tc-tag-input label="Disabled" disabled .value=${["Maps"]}></tc-tag-input>
-        <tc-tag-input look="clean" label="Headings" .suggestions=${HEADINGS}></tc-tag-input>
+        <tc-tag-input label="Headings" .suggestions=${HEADINGS}></tc-tag-input>
       </div>`);
       const [, dup, , sug] = [...wrap.querySelectorAll<TcTagInput>("tc-tag-input")];
       await type(dup, "tides");

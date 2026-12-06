@@ -460,7 +460,7 @@ For design tools, the same tokens ship in the Design Tokens Community Group form
 | `--tc-shadow-overlay` | `0 0 0 0.5px var(--tc-border-strong), 0 12px 28px -10px var(--tc-shadow-color-strong), 0 1px 2px 0 var(--tc-shadow-color)` |
 | `--tc-shadow-sunken` | `inset 0 0 0 0.5px var(--tc-border-default)` |
 
-### Look-level scale choices
+### Scale choices
 
 | Token | Value |
 | --- | --- |

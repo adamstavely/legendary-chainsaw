@@ -25,9 +25,9 @@ const status = (el: Element) => el.querySelector(".ui-edr__status")!.textContent
 const live = (el: Element) => el.querySelector('[role="status"]')!.textContent!.trim();
 const btn = (el: Element, cls: string) => el.querySelector<HTMLButtonElement>(`.ui-edr__${cls}`)!;
 const radio = (el: Element, tool: string) => el.querySelector<HTMLInputElement>(`.ui-edr__tool-input[value="${tool}"]`)!;
-const make = (look: "clean" = "clean", width = 520) =>
+const make = (width = 520) =>
   fixture<HTMLElement>(html`<div style=${`width: ${width}px`}>
-    <tc-edit-region look=${look} heading="Edit page 4" src=${SRC} alt="Report page with a chart"></tc-edit-region>
+    <tc-edit-region heading="Edit page 4" src=${SRC} alt="Report page with a chart"></tc-edit-region>
   </div>`).then(async (wrap) => {
     const el = wrap.querySelector("tc-edit-region")!;
     await expect.poll(() => el.querySelector<HTMLImageElement>(".ui-edr__img")!.complete).toBe(true);
@@ -49,9 +49,9 @@ const key = (target: Element, k: string, init: KeyboardEventInit = {}) => target
 
 describe("tc-edit-region", () => {
   test(`header, tools as a radio group, the image, the status line and Generate`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("edr");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector("h3")!.textContent).toBe("Edit page 4");
     expect(el.querySelector(".ui-edr__toolset legend")!.textContent).toBe("Tool");
     expect([...el.querySelectorAll(".ui-edr__tool")].map((t) => t.textContent!.trim())).toEqual(["Brush", "Erase", "Box"]);
@@ -337,11 +337,11 @@ describe("tc-edit-region", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, idle, with the box tool and busy`, async () => {
+    test(`axe (${theme}): no violations, idle, with the box tool and busy`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base); width: 560px">
         <tc-edit-region heading="Edit page 4" src=${SRC} alt="Report page" .mask=${[BOX]} instruction="Replace the chart"></tc-edit-region>
-        <tc-edit-region look="clean" heading="Edit page 5" src=${SRC} alt="Report page" tool="box"></tc-edit-region>
-        <tc-edit-region look="clean" heading="Edit page 6" src=${SRC} alt="Report page" .mask=${[BOX]} busy></tc-edit-region>
+        <tc-edit-region heading="Edit page 5" src=${SRC} alt="Report page" tool="box"></tc-edit-region>
+        <tc-edit-region heading="Edit page 6" src=${SRC} alt="Report page" .mask=${[BOX]} busy></tc-edit-region>
       </div>`);
       await settle();
       wrap.querySelectorAll("tc-edit-region")[0].querySelector<HTMLButtonElement>(".ui-edr__generate")!.click();

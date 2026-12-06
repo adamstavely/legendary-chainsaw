@@ -23,15 +23,15 @@ const PROCS: ProcessItem[] = [
   { id: "tests", name: "tests", command: "vitest --watch", status: "stopped" },
   { id: "docs", name: "docs", status: "crashed", port: 6006, exitCode: 1, lastLine: "Error: Cannot find module" },
 ];
-const make = (look: "clean" = "clean") => fixture<TcProcessList>(html`<tc-process-list look=${look} .processes=${PROCS} .now=${NOW}></tc-process-list>`);
+const make = () => fixture<TcProcessList>(html`<tc-process-list .processes=${PROCS} .now=${NOW}></tc-process-list>`);
 const row = (el: Element, id: string) => el.querySelector<HTMLElement>(`.ui-rproc__row[data-id="${id}"]`)!;
 const btn = (el: Element, id: string, act: string) => row(el, id).querySelector<HTMLButtonElement>(`[data-act="${act}"]`)!;
 
 describe("tc-process-list", () => {
   test(`a named list of rows with one tab stop`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("rproc");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector("ul")!.getAttribute("aria-label")).toBe("Processes");
     expect(el.querySelectorAll(".ui-rproc__row")).toHaveLength(4);
     const stops = [...el.querySelectorAll<HTMLElement>(".ui-rproc__list [data-at]")].filter((b) => b.tabIndex === 0);
@@ -210,10 +210,10 @@ describe("tc-process-list", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = document.body.appendChild(document.createElement("div"));
       wrap.style.colorScheme = theme;
-      wrap.innerHTML = `<tc-process-list look="clean" heading="A"></tc-process-list><tc-process-list look="clean" heading="B"></tc-process-list><tc-process-list look="clean"></tc-process-list>`;
+      wrap.innerHTML = `<tc-process-list heading="A"></tc-process-list><tc-process-list heading="B"></tc-process-list><tc-process-list></tc-process-list>`;
       wrap.querySelectorAll<TcProcessList>("tc-process-list").forEach((el, i) => {
         if (i < 2) {
           el.processes = PROCS;

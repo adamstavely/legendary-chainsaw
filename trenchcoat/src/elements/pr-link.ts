@@ -71,7 +71,7 @@ const mark = (state: PrLinkState) =>
  */
 export class TcPrLink extends TcElement {
   static override ui = "prk";
-  static override looks = false;
+  static override scoped = false;
 
   /** The repository, "owner/name" */
   @property() accessor repo = "";

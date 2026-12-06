@@ -47,9 +47,6 @@ export class SynthesisNotes {
   @Input() set noExport(v: TcSynthesisNotes["noExport"] | "" | "true" | "false") {
     this.#el.noExport = typeof v === "string" ? v !== "false" : v;
   }
-  @Input() set look(v: TcSynthesisNotes["look"]) {
-    this.#el.look = v;
-  }
   /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
   @Input() set hideIcon(v: TcSynthesisNotes["hideIcon"] | "" | "true" | "false") {
     this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;

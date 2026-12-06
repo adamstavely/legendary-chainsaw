@@ -9,7 +9,7 @@
 A hierarchy as rings, top level innermost – the largest leaf and its path to the centre emphasised, outer names and shares beside the circle, inner names on card-coloured chips, rings that sweep round in turn
 
 - **Element:** `<tc-sunburst-chart>`
-- **Size:** 24.7 KB gzip · 70.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 24.6 KB gzip · 70.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -494,14 +494,14 @@ No slots: everything it shows comes from its properties.
 | Part | Minified | Gzip |
 | --- | --- | --- |
 | **This component alone** | 9.2 KB | 4.4 KB |
-| Lit · the library every element is built on, the parts it uses | 18.8 KB | – |
-| `internal/chart/element` · Shared Trenchcoat code | 27.2 KB | – |
-| `internal/popover` · Shared Trenchcoat code | 9.0 KB | – |
+| Lit · the library every element is built on, the parts it uses | 15.4 KB | – |
+| `internal/chart/element` · Shared Trenchcoat code | 26.0 KB | – |
+| `internal/popover` · Shared Trenchcoat code | 9.2 KB | – |
 | `internal/chart/motion` · Shared Trenchcoat code | 5.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
 | `internal/chart/svg-export` · Shared Trenchcoat code | 3.1 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/chart/motion-controller` · Shared Trenchcoat code | 1.9 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/chart/text` · Shared Trenchcoat code | 1.6 KB | – |
 | `internal/chart/hierarchy` · Shared Trenchcoat code | 1.4 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
@@ -510,14 +510,13 @@ No slots: everything it shows comes from its properties.
 | `internal/chart/geometry` · Shared Trenchcoat code | 0.8 KB | – |
 | `internal/csv` · Shared Trenchcoat code | 0.7 KB | – |
 | `internal/chart/highlight` · Shared Trenchcoat code | 0.6 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/chart/axis` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/chart/parse` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **72.6 KB** | **25.3 KB** |
-| With Lit – the first component on a page | 92.2 KB | 31.5 KB |
+| **Added to a page that already has Lit** | **70.1 KB** | **24.6 KB** |
+| With Lit – the first component on a page | 86.2 KB | 30.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -525,11 +524,11 @@ No slots: everything it shows comes from its properties.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.7 ms** | the gallery demo's data, 83 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of data replaced |
-| First on the page | 9.0 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.8 ms | data: first render, 83 nodes; update 0.2 ms |
-| 1,000 items | 0.8 ms | data: first render, 83 nodes; update 0.3 ms |
+| First render | **1.0 ms** | the gallery demo's data, 83 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of data replaced |
+| First on the page | 9.8 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.1 ms | data: first render, 83 nodes; update 0.2 ms |
+| 1,000 items | 1.3 ms | data: first render, 83 nodes; update 0.4 ms |
 
 What it renders doesn't grow with data (tested to 1,000 items).
 

@@ -9,7 +9,7 @@
 Inline markers for weak reasoning in an answer – circular, hedged then certain, self-contradicting or overconfident – each with an explanation
 
 - **Element:** `<tc-reasoning-flags>`
-- **Size:** 11.2 KB gzip · 33.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.2 KB gzip · 32.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -334,19 +334,18 @@ the model to reconsider: hedged, then certain" – and the button then reads "As
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 17.1 KB | 6.0 KB |
-| Lit · the library every element is built on, the parts it uses | 18.8 KB | – |
-| `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 16.1 KB | 5.9 KB |
+| Lit · the library every element is built on, the parts it uses | 15.4 KB | – |
+| `internal/popover` · Shared Trenchcoat code | 9.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/selection` · Shared Trenchcoat code | 0.8 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.0 KB | – |
-| **Added to a page that already has Lit** | **35.2 KB** | **11.7 KB** |
-| With Lit – the first component on a page | 54.9 KB | 18.0 KB |
+| **Added to a page that already has Lit** | **32.9 KB** | **11.2 KB** |
+| With Lit – the first component on a page | 49.2 KB | 16.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -354,9 +353,9 @@ the model to reconsider: hedged, then certain" – and the button then reads "As
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.7 ms** | the gallery demo's data, 2 DOM nodes – to layout, median of 7 |
+| First render | **0.3 ms** | the gallery demo's data, 2 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | re-render with the same data |
-| First on the page | 4.1 ms | default properties; includes adding its CSS to the document |
+| First on the page | 1.8 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

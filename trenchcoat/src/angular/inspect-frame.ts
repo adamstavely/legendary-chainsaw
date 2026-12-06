@@ -51,7 +51,4 @@ export class InspectFrame {
   @Input() set contentWidth(v: TcInspectFrame["contentWidth"] | `${number}`) {
     this.#el.contentWidth = typeof v === "string" ? Number(v) : v;
   }
-  @Input() set look(v: TcInspectFrame["look"]) {
-    this.#el.look = v;
-  }
 }

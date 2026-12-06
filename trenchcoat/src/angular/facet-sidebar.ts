@@ -55,9 +55,6 @@ export class FacetSidebar {
   @Input() set hints(v: TcFacetSidebar["hints"] | "" | "true" | "false") {
     this.#el.hints = typeof v === "string" ? v !== "false" : v;
   }
-  @Input() set look(v: TcFacetSidebar["look"]) {
-    this.#el.look = v;
-  }
   /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
   @Input() set hideIcon(v: TcFacetSidebar["hideIcon"] | "" | "true" | "false") {
     this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;

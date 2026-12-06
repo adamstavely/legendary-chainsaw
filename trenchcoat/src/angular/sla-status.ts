@@ -55,9 +55,6 @@ export class SlaStatus {
   @Input() set locale(v: TcSlaStatus["locale"]) {
     this.#el.locale = v;
   }
-  @Input() set look(v: TcSlaStatus["look"]) {
-    this.#el.look = v;
-  }
   /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
   @Input() set hideIcon(v: TcSlaStatus["hideIcon"] | "" | "true" | "false") {
     this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;

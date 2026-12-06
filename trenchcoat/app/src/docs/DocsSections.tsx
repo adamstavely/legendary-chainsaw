@@ -175,9 +175,9 @@ function typing(fw: Framework, f: FrameworkFacts, react?: ApiReact): ReactNode {
     case "react":
       return react?.exported ? <>Props: <code>{`import type { ${react.component}Props } from "@adamstavely/trenchcoat/react";`}</code> – or <code>{`ComponentProps<typeof ${react.component}>`}</code>. The element class, for refs: {el}</> : <>The element class: {el}</>;
     case "vue":
-      return <>Add <code>import type {"{}"} from "@adamstavely/trenchcoat/vue";</code> to a <code>.d.ts</code> file: <code>vue-tsc</code> then checks the tag's props and <code>@tc-…</code> events in templates. A property's type: <code>{`${f.className}["${f.data[0] ?? f.attributes[0]?.name ?? "look"}"]`}</code> with {el}</>;
+      return <>Add <code>import type {"{}"} from "@adamstavely/trenchcoat/vue";</code> to a <code>.d.ts</code> file: <code>vue-tsc</code> then checks the tag's props and <code>@tc-…</code> events in templates. A property's type: <code>{`${f.className}["${f.data[0] ?? f.attributes[0]?.name ?? "heading"}"]`}</code> with {el}</>;
     case "angular":
-      return <>The directive types the template: <code>[{f.data[0] ?? f.attributes[0]?.name ?? "look"}]</code> takes <code>{`${f.className}["${f.data[0] ?? f.attributes[0]?.name ?? "look"}"]`}</code>, and <code>$event</code> is the event's <code>CustomEvent&lt;…&gt;</code>, so a misspelt input or a wrong type fails the build. For the element itself, <code>#ref</code> with <code>exportAs</code> gives the directive and its <code>element</code>. {el}</>;
+      return <>The directive types the template: <code>[{f.data[0] ?? f.attributes[0]?.name ?? "heading"}]</code> takes <code>{`${f.className}["${f.data[0] ?? f.attributes[0]?.name ?? "heading"}"]`}</code>, and <code>$event</code> is the event's <code>CustomEvent&lt;…&gt;</code>, so a misspelt input or a wrong type fails the build. For the element itself, <code>#ref</code> with <code>exportAs</code> gives the directive and its <code>element</code>. {el}</>;
     case "svelte":
       return <>Add <code>import type {"{}"} from "@adamstavely/trenchcoat/svelte";</code> to a <code>.d.ts</code> file: <code>svelte-check</code> then knows the tag's props. Type <code>bind:this</code> with {el}</>;
   }

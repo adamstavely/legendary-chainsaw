@@ -21,14 +21,14 @@ const CHECKS: CheckItem[] = [
   { id: "e2e", name: "Browser", state: "pending" },
   { id: "unit", name: "Unit", state: "failing", detail: "2 failed" },
 ];
-const make = (look: "clean" = "clean") => fixture<TcCheckStatus>(html`<tc-check-status look=${look} .checks=${CHECKS} retryable></tc-check-status>`);
+const make = () => fixture<TcCheckStatus>(html`<tc-check-status .checks=${CHECKS} retryable></tc-check-status>`);
 const ids = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-cks__row")].map((r) => r.dataset.id);
 
 describe("tc-check-status", () => {
   test(`summary in words, failing first, one tab stop`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("cks");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector(".ui-cks__summary")!.textContent).toBe("1 of 3 passed, 1 failed, 1 pending, 1 skipped");
     expect(ids(el)).toEqual(["unit", "e2e", "lint", "docs"]);
     expect(el.querySelectorAll('button[tabindex="0"]')).toHaveLength(1);
@@ -124,11 +124,11 @@ describe("tc-check-status", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = document.body.appendChild(document.createElement("div"));
       // Compact has no surface of its own, so it needs one in the theme
       wrap.style.cssText = `color-scheme: ${theme}; background: var(--tc-surface-raised)`;
-      wrap.innerHTML = `<tc-check-status look="clean"></tc-check-status><tc-check-status look="clean"></tc-check-status><tc-check-status compact></tc-check-status>`;
+      wrap.innerHTML = `<tc-check-status></tc-check-status><tc-check-status></tc-check-status><tc-check-status compact></tc-check-status>`;
       wrap.querySelectorAll<TcCheckStatus>("tc-check-status").forEach((el) => {
         el.checks = CHECKS;
         el.retryable = true;

@@ -26,7 +26,7 @@ const ALERTS: SearchAlert[] = [
 ];
 const text = (el: Element | null | undefined) => (el?.textContent ?? "").replace(/\s+/g, " ").trim();
 const row = (el: Element, id: string) => el.querySelector<HTMLElement>(`.ui-ssa__alert[data-id="${id}"]`)!;
-const make = (look = "clean") => fixture<TcSavedSearchAlerts>(html`<tc-saved-search-alerts look=${look} locale="en-GB" .now=${NOW} .alerts=${ALERTS}></tc-saved-search-alerts>`);
+const make = () => fixture<TcSavedSearchAlerts>(html`<tc-saved-search-alerts locale="en-GB" .now=${NOW} .alerts=${ALERTS}></tc-saved-search-alerts>`);
 const changes = (el: Element) => {
   const out: AlertsChange[] = [];
   el.addEventListener("tc-alerts-change", (e) => out.push((e as CustomEvent<AlertsChange>).detail));
@@ -35,9 +35,9 @@ const changes = (el: Element) => {
 
 describe("tc-saved-search-alerts", () => {
   test(`each alert with its query, new matches since, last check, and how many are on`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("ssa");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(text(el.querySelector(".ui-ssa__count"))).toBe("2 of 3 on");
     expect(text(row(el, "a").querySelector(".ui-ssa__query"))).toBe("coral bleaching survey");
     expect(text(row(el, "a").querySelector(".ui-ssa__new"))).toBe("12 new since Tue for Bleaching surveys");
@@ -178,10 +178,10 @@ describe("tc-saved-search-alerts", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-saved-search-alerts description="You hear about new matches" .now=${NOW} .alerts=${ALERTS} draft-query="seagrass"></tc-saved-search-alerts>
-        <tc-saved-search-alerts look="clean" .now=${NOW} .alerts=${ALERTS}></tc-saved-search-alerts>
+        <tc-saved-search-alerts .now=${NOW} .alerts=${ALERTS}></tc-saved-search-alerts>
         <tc-saved-search-alerts readonly></tc-saved-search-alerts>
       </div>`);
       wrap.querySelector<HTMLButtonElement>(".ui-ssa__remove")!.click();

@@ -37,7 +37,7 @@ describe("tc-breakdown-chart", () => {
   test("the host is the root and the region, named by the heading", async () => {
     const el = await fixture<TcBreakdownChart>(html`<tc-breakdown-chart .records=${records} .dimensions=${dimensions} .measures=${measures}></tc-breakdown-chart>`);
     expect(el.dataset.ui).toBe("bc");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.getAttribute("role")).toBe("region");
     expect(el.getAttribute("aria-label")).toBe("Workload");
     el.heading = "Points";
@@ -183,7 +183,8 @@ describe("tc-breakdown-chart", () => {
   });
 
   test("value icons are cloned under the bars, in the table and the breakdown", async () => {
-    const icon = breakdownStatusIcon({ kind: "done", color: "#2f6bff", look: "clean" });
+    // An icon of the page's own (not a status icon, which the chart redraws)
+    const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     icon.setAttribute("data-mine", "");
     const dims = [{ ...dimensions[0], icons: { "2025": icon } }, dimensions[1]];
     const el = await fixture<TcBreakdownChart>(html`<tc-breakdown-chart .records=${records} .dimensions=${dims} .measures=${measures}></tc-breakdown-chart>`);
@@ -192,9 +193,9 @@ describe("tc-breakdown-chart", () => {
     expect(icon.isConnected).toBe(false);
   });
 
-  test("a status icon without a look of its own is drawn in the chart's look", async () => {
+  test("a status icon is drawn by the chart", async () => {
     const dims = [{ ...dimensions[0], icons: { "2025": breakdownStatusIcon({ kind: "todo", color: "#737373" }) } }, dimensions[1]];
-    const el = await fixture<TcBreakdownChart>(html`<tc-breakdown-chart look="clean" .records=${records} .dimensions=${dims} .measures=${measures}></tc-breakdown-chart>`);
+    const el = await fixture<TcBreakdownChart>(html`<tc-breakdown-chart .records=${records} .dimensions=${dims} .measures=${measures}></tc-breakdown-chart>`);
     const svg = el.querySelector(".ui-bc__row-label svg")!;
     expect([svg.getAttribute("width"), svg.getAttribute("stroke-width"), svg.getAttribute("stroke")]).toEqual(["16", "1.1", "#737373"]);
   });
@@ -202,7 +203,7 @@ describe("tc-breakdown-chart", () => {
   test(`the legend wraps at narrow widths instead of cutting chips off (clean)`, async () => {
     const many: BreakdownDimension[] = [dimensions[0], { key: "team", label: "Team", values: ["Core platform", "Growth marketing", "Design systems", "Data science", "Infrastructure", "Support"] }];
     const rows = many[1].values!.map((team, i) => ({ year: 2025 + (i % 2), team, points: i + 1 }));
-    const wrap = await fixture(html`<div style="width: 320px"><tc-breakdown-chart look=clean .records=${rows} .dimensions=${many} .measures=${measures}></tc-breakdown-chart></div>`);
+    const wrap = await fixture(html`<div style="width: 320px"><tc-breakdown-chart .records=${rows} .dimensions=${many} .measures=${measures}></tc-breakdown-chart></div>`);
     const el = wrap.querySelector<TcBreakdownChart>("tc-breakdown-chart")!;
     await settle();
     const legend = el.querySelector<HTMLElement>(".ui-bc__legend")!;
@@ -234,7 +235,7 @@ describe("tc-breakdown-chart", () => {
   test("axe: no violations", async () => {
     const wrap = await fixture(html`<div>
       <tc-breakdown-chart .records=${records} .dimensions=${dimensions} .measures=${twoMeasures}></tc-breakdown-chart>
-      <tc-breakdown-chart look="clean" heading="Clean" .records=${records} .dimensions=${dimensions} .measures=${twoMeasures} .hiddenSegments=${["Core"]}></tc-breakdown-chart>
+      <tc-breakdown-chart heading="Clean" .records=${records} .dimensions=${dimensions} .measures=${twoMeasures} .hiddenSegments=${["Core"]}></tc-breakdown-chart>
     </div>`);
     await Promise.all(document.getAnimations().map((a) => a.finished));
     const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
@@ -377,7 +378,7 @@ describe("tc-breakdown-chart", () => {
   test("axe: the ranked view", async () => {
     const wrap = await fixture(html`<div>
       <tc-breakdown-chart view="ranked" segment="kind" trend="day" selected="Maya" .records=${spend} .previous=${before} .dimensions=${spendDims} .measures=${money}></tc-breakdown-chart>
-      <tc-breakdown-chart look="clean" heading="Clean" view="ranked" limit="2" segment="kind" .records=${spend} .dimensions=${spendDims} .measures=${money}></tc-breakdown-chart>
+      <tc-breakdown-chart heading="Clean" view="ranked" limit="2" segment="kind" .records=${spend} .dimensions=${spendDims} .measures=${money}></tc-breakdown-chart>
     </div>`);
     await settle();
     await Promise.all(document.getAnimations().map((a) => a.finished));

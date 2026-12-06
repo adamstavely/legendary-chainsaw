@@ -9,7 +9,7 @@
 Brush a mask over an image and say what should change – brush, eraser and a box you move from the keyboard, undo and redo, how much is selected, and Generate with the mask as a PNG at the image's size
 
 - **Element:** `<tc-edit-region>`
-- **Size:** 11.2 KB gzip · 34.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.2 KB gzip · 33.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -487,24 +487,23 @@ region says “Box added to the mask”, “Undone”, “Mask cleared”, and w
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 26.5 KB | 8.9 KB |
-| Lit · the library every element is built on, the parts it uses | 19.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 25.7 KB | 8.8 KB |
+| Lit · the library every element is built on, the parts it uses | 16.1 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **36.2 KB** | **11.8 KB** |
-| With Lit – the first component on a page | 56.8 KB | 18.5 KB |
+| **Added to a page that already has Lit** | **33.8 KB** | **11.2 KB** |
+| With Lit – the first component on a page | 51.0 KB | 17.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -512,11 +511,11 @@ region says “Box added to the mask”, “Undone”, “Mask cleared”, and w
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.4 ms** | the gallery demo's data, 76 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of mask replaced |
-| First on the page | 11 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.8 ms | mask: first render, 76 nodes; update 1.4 ms |
-| 1,000 items | 11 ms | mask: first render, 76 nodes; update 8.9 ms |
+| First render | **1.5 ms** | the gallery demo's data, 76 DOM nodes – to layout, median of 7 |
+| Typical update | **0.6 ms** | one item of mask replaced |
+| First on the page | 14 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.3 ms | mask: first render, 76 nodes; update 1.0 ms |
+| 1,000 items | 7.8 ms | mask: first render, 76 nodes; update 6.9 ms |
 
 What it renders doesn't grow with mask (tested to 1,000 items).
 

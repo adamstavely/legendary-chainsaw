@@ -27,8 +27,8 @@ beforeEach(() => {
 });
 afterEach(cleanup);
 
-const make = (look: "clean" = "clean") =>
-  fixture<TcEndpointBar>(html`<tc-endpoint-bar look=${look} method="GET" path="/v1/records/{record_id}" .params=${PARAMS} .environments=${ENVS} summary="Get a record"></tc-endpoint-bar>`);
+const make = () =>
+  fixture<TcEndpointBar>(html`<tc-endpoint-bar method="GET" path="/v1/records/{record_id}" .params=${PARAMS} .environments=${ENVS} summary="Get a record"></tc-endpoint-bar>`);
 const select = (el: Element) => el.querySelector<HTMLSelectElement>(".ui-epb__env-select")!;
 const pick = async (el: Element, value: string) => {
   select(el).value = value;
@@ -49,9 +49,9 @@ describe("tc-endpoint-bar", () => {
   });
 
   test(`method, environment, path with a described parameter, summary and actions`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("epb");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     const method = el.querySelector(".ui-epb__method")!;
     expect(method.textContent).toBe("GET");
     expect(method.getAttribute("data-tone")).toBe("success");
@@ -196,11 +196,11 @@ describe("tc-endpoint-bar", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base); display: grid; gap: 8px">
         <tc-endpoint-bar method="GET" path="/v1/records/{record_id}" .params=${PARAMS} .environments=${ENVS} summary="Get a record"></tc-endpoint-bar>
-        <tc-endpoint-bar look="clean" method="POST" path="/v1/records/search" base-url="https://records.example.org" beta></tc-endpoint-bar>
-        <tc-endpoint-bar look="clean" method="PATCH" path="/v1/records/{id}" base-url="https://records.example.org" deprecated></tc-endpoint-bar>
+        <tc-endpoint-bar method="POST" path="/v1/records/search" base-url="https://records.example.org" beta></tc-endpoint-bar>
+        <tc-endpoint-bar method="PATCH" path="/v1/records/{id}" base-url="https://records.example.org" deprecated></tc-endpoint-bar>
         <tc-endpoint-bar method="DELETE" path="/v1/records/{id}" base-url="https://records.example.org" hide-try></tc-endpoint-bar>
       </div>`);
       await finish(wrap);

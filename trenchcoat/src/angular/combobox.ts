@@ -78,9 +78,6 @@ export class Combobox {
   @Input() set invalid(v: TcCombobox["invalid"] | "" | "true" | "false") {
     this.#el.invalid = typeof v === "string" ? v !== "false" : v;
   }
-  @Input() set look(v: TcCombobox["look"]) {
-    this.#el.look = v;
-  }
   /**
    * The user picked or removed values ({ value, options }); cancelable
    * Types $event; the element dispatches the event itself.

@@ -9,7 +9,7 @@
 One API endpoint on one line – the method as a badge in its colour and its word, the base URL or an environment select, the path with each {param} picked out and described on hover and focus, Deprecated and Beta badges, Copy URL and Try it
 
 - **Element:** `<tc-endpoint-bar>`
-- **Size:** 7.3 KB gzip · 22.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.3 KB gzip · 22.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -444,19 +444,18 @@ are read after the name; the tooltip itself is hidden from screen readers. The e
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 15.1 KB | 5.1 KB |
-| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 14.3 KB | 5.0 KB |
+| Lit · the library every element is built on, the parts it uses | 15.4 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/icons` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/trigger-tip` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **24.3 KB** | **7.8 KB** |
-| With Lit – the first component on a page | 44.0 KB | 14.2 KB |
+| **Added to a page that already has Lit** | **22.0 KB** | **7.3 KB** |
+| With Lit – the first component on a page | 38.2 KB | 12.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -464,13 +463,13 @@ are read after the name; the tooltip itself is hidden from screen readers. The e
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.7 ms** | the gallery demo's data, 30 DOM nodes – to layout, median of 7 |
+| First render | **0.5 ms** | the gallery demo's data, 30 DOM nodes – to layout, median of 7 |
 | Typical update | **0.1 ms** | one item of environments replaced |
-| First on the page | 9.9 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.4 ms | environments: first render, 128 nodes; update 0.1 ms |
-| 1,000 items | 6.7 ms | environments: first render, 1,028 nodes; update 0.8 ms |
+| First on the page | 11 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.2 ms | environments: first render, 128 nodes; update 0.2 ms |
+| 1,000 items | 6.1 ms | environments: first render, 1,028 nodes; update 0.7 ms |
 
-1,000 items of environments: 6.7 ms, 1,028 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of environments: 6.1 ms, 1,028 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

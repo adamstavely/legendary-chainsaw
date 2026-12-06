@@ -189,7 +189,7 @@ describe("React", () => {
 describe("accessibility", () => {
   for (const theme of ["light", "dark"] as const)
       test(`no axe violations, ${theme} – with the menu open`, async () => {
-        const wrap = await fixture<HTMLElement>(html`<div data-look=clean data-tc-theme=${theme}><tc-trigger-list .triggers=${TRIGGERS} .now=${NOW}></tc-trigger-list></div>`);
+        const wrap = await fixture<HTMLElement>(html`<div data-tc data-tc-theme=${theme}><tc-trigger-list .triggers=${TRIGGERS} .now=${NOW}></tc-trigger-list></div>`);
         wrap.querySelector<HTMLButtonElement>(".ui-trl__add")!.click();
         await settle();
         await finish(wrap);

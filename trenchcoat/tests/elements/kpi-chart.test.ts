@@ -29,9 +29,9 @@ const key = async (target: Element, k: string) => {
 
 describe("tc-kpi-chart", () => {
   test("the host is the root: the card", async () => {
-    const el = await fixture<TcKpiChart>(html`<tc-kpi-chart look=clean heading="Revenue" value="$9k" .labels=${labels} .series=${one} footer="Last 3 days"></tc-kpi-chart>`);
+    const el = await fixture<TcKpiChart>(html`<tc-kpi-chart heading="Revenue" value="$9k" .labels=${labels} .series=${one} footer="Last 3 days"></tc-kpi-chart>`);
     expect(el.dataset.ui).toBe("kpi");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     // The header comes first: the card's first row
     expect(el.querySelector(":scope > .tc-head:first-child h3.tc-head__title")!.textContent).toBe("Revenue");
     expect(!!el.querySelector(":scope > .ui-kpi__body")).toBe(true);
@@ -247,7 +247,7 @@ describe("tc-kpi-chart", () => {
 
   test("fill: off by default; on, the card drops its max-width and the plot row grows", async () => {
     const wrap = await fixture(html`<div style="display: grid; grid-template-rows: 500px; width: 800px">
-      <tc-kpi-chart look=clean heading="Revenue" value="$9k" .labels=${labels} .series=${one}></tc-kpi-chart>
+      <tc-kpi-chart heading="Revenue" value="$9k" .labels=${labels} .series=${one}></tc-kpi-chart>
     </div>`);
     const el = wrap.querySelector<TcKpiChart>("tc-kpi-chart")!;
     expect(el.hasAttribute("data-fill")).toBe(false);
@@ -261,10 +261,10 @@ describe("tc-kpi-chart", () => {
     cleanup();
   });
 
-  test("axe: no violations in either look", async () => {
+  test("axe: no violations", async () => {
     const wrap = await fixture(html`<div>
       <tc-kpi-chart heading="Visits" value="6" delta="2" footer="Last 3 days" .labels=${["a", "b", "c"]} .series=${two} default-index="1"></tc-kpi-chart>
-      <tc-kpi-chart look="clean" heading="Clean" value="6" delta="-2" footer="Last 3 days" .labels=${["a", "b", "c"]} .series=${two} default-index="1"></tc-kpi-chart>
+      <tc-kpi-chart heading="Clean" value="6" delta="-2" footer="Last 3 days" .labels=${["a", "b", "c"]} .series=${two} default-index="1"></tc-kpi-chart>
     </div>`);
     const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
     expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);

@@ -68,10 +68,10 @@ const type = (input: HTMLInputElement, value: string) => {
 
 describe("tc-webhooks", () => {
   test(`renders in: the heading, Add endpoint and a list of endpoints`, async () => {
-    const wrap = await fixture<HTMLElement>(html`<div><tc-webhooks look=clean .endpoints=${ENDPOINTS} .eventTypes=${TYPES} .now=${NOW}></tc-webhooks></div>`);
+    const wrap = await fixture<HTMLElement>(html`<div><tc-webhooks .endpoints=${ENDPOINTS} .eventTypes=${TYPES} .now=${NOW}></tc-webhooks></div>`);
     const el = wrap.querySelector<TcWebhooks>("tc-webhooks")!;
     expect(el.dataset.ui).toBe("whe");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(text(el.querySelector(".tc-head__title"))).toBe("Webhooks");
     expect(text(btn(el, ".ui-whe__add"))).toBe("Add endpoint");
     expect(el.querySelectorAll(".ui-whe__list > .ui-whe__endpoint")).toHaveLength(4);
@@ -288,8 +288,8 @@ describe("accessibility", () => {
   for (const scheme of ["light", "dark"]) {
     test(`no axe violations, ${scheme}, with deliveries and the form open`, async () => {
       const wrap = await fixture<HTMLElement>(
-        html`<div data-look=clean style=${`color-scheme: ${scheme}; background: Canvas; color: CanvasText`}>
-          <tc-webhooks look=clean .endpoints=${ENDPOINTS} .eventTypes=${TYPES} .now=${NOW}></tc-webhooks>
+        html`<div data-tc style=${`color-scheme: ${scheme}; background: Canvas; color: CanvasText`}>
+          <tc-webhooks .endpoints=${ENDPOINTS} .eventTypes=${TYPES} .now=${NOW}></tc-webhooks>
         </div>`,
       );
       const el = wrap.querySelector<TcWebhooks>("tc-webhooks")!;

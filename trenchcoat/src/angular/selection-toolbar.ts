@@ -59,9 +59,6 @@ export class SelectionToolbar {
   @Input() set quickRewrites(v: TcSelectionToolbar["quickRewrites"]) {
     this.#el.quickRewrites = v;
   }
-  @Input() set look(v: TcSelectionToolbar["look"]) {
-    this.#el.look = v;
-  }
   /**
    * A control was used: a button ({ id }), a toggle ({ id, value: on }) or a menu option ({ id, value }) (SelectionToolbarCommand)
    * Types $event; the element dispatches the event itself.

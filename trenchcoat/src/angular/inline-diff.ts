@@ -42,9 +42,6 @@ export class InlineDiff {
   @Input() set fill(v: TcInlineDiff["fill"] | "" | "true" | "false") {
     this.#el.fill = typeof v === "string" ? v !== "false" : v;
   }
-  @Input() set look(v: TcInlineDiff["look"]) {
-    this.#el.look = v;
-  }
   /**
    * A decision, undo or reset, or new text starting over ({ decisions: InlineDiffDecisions }); cancelable
    * Types $event; the element dispatches the event itself.

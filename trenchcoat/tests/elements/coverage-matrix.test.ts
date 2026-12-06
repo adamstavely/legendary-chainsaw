@@ -32,8 +32,8 @@ const MAP: CoverageMap = {
 
 const cell = (el: Element, r: number, c: number) => el.querySelector<HTMLElement>(`[data-cell="${r}:${c}"]`)!;
 const key = (target: Element, k: string, init: KeyboardEventInit = {}) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true, ...init }));
-const make = (look: "clean" = "clean", open: CoverageCellRef | null = null) =>
-  fixture<TcCoverageMatrix>(html`<tc-coverage-matrix look=${look} description="Suites against surfaces." .checks=${checks} .parts=${parts} .coverage=${MAP} .open=${open}></tc-coverage-matrix>`);
+const make = (open: CoverageCellRef | null = null) =>
+  fixture<TcCoverageMatrix>(html`<tc-coverage-matrix description="Suites against surfaces." .checks=${checks} .parts=${parts} .coverage=${MAP} .open=${open}></tc-coverage-matrix>`);
 const finish = async (root: Element) => {
   for (const a of root.getAnimations?.({ subtree: true }) ?? []) a.finish();
   await settle();
@@ -41,9 +41,9 @@ const finish = async (root: Element) => {
 
 describe("tc-coverage-matrix", () => {
   test(`the host, the grid's headers, one tab stop and each cell's status`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("cov");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     const grid = el.querySelector('[role="grid"]')!;
     expect(document.getElementById(grid.getAttribute("aria-labelledby")!)!.textContent).toBe("Coverage");
     expect([...grid.querySelectorAll('[role="columnheader"]')].map((h) => h.textContent!.trim())).toEqual(["Check", "Chat", "Email agent", "Code agent", "Coverage"]);
@@ -149,7 +149,7 @@ describe("tc-coverage-matrix", () => {
   });
 
   test("controlled: preventDefault() keeps the detail as it is", async () => {
-    const el = await make("clean", { check: "inj", part: "chat" });
+    const el = await make({ check: "inj", part: "chat" });
     expect(el.querySelector(".ui-cov__detail")).toBeTruthy();
     el.addEventListener("tc-open-change", (e) => e.preventDefault());
     cell(el, 1, 1).click();
@@ -238,10 +238,10 @@ describe("tc-coverage-matrix", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-coverage-matrix description="Suites against surfaces." .checks=${checks} .parts=${parts} .coverage=${MAP} .open=${{ check: "pii", part: "email" }}></tc-coverage-matrix>
-        <tc-coverage-matrix look="clean" .checks=${checks} .parts=${parts} .coverage=${MAP} .open=${{ check: "inj", part: "chat" }}></tc-coverage-matrix>
+        <tc-coverage-matrix .checks=${checks} .parts=${parts} .coverage=${MAP} .open=${{ check: "inj", part: "chat" }}></tc-coverage-matrix>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

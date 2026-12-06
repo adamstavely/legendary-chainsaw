@@ -68,12 +68,11 @@ describe("tc-chart", () => {
   });
 
   test("only properties the chart declares are set – nothing else on the element", async () => {
-    const el = await make({ ...BAR, options: { innerHTML: "<img src=x onerror=alert(1)>", onclick: "alert(1)", measured: 9, look: "clean" } });
+    const el = await make({ ...BAR, options: { innerHTML: "<img src=x onerror=alert(1)>", onclick: "alert(1)", measured: 9 } });
     const bar = await drawnChart(el, "tc-bar-chart");
     expect(bar.querySelector("img")).toBeNull();
     expect(bar.getAttribute("onclick")).toBeNull();
     expect(bar.measured).not.toBe(9);
-    expect(bar.look).toBeUndefined();
   });
 
   test("{ url } data is fetched, then drawn", async () => {

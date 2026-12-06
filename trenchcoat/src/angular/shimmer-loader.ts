@@ -31,9 +31,6 @@ export class Skeleton {
   @Input() set circle(v: TcSkeleton["circle"] | "" | "true" | "false") {
     this.#el.circle = typeof v === "string" ? v !== "false" : v;
   }
-  @Input() set look(v: TcSkeleton["look"]) {
-    this.#el.look = v;
-  }
 }
 
 /**
@@ -59,9 +56,6 @@ export class ShimmerText {
   /** Seconds for one pass of the highlight */
   @Input() set duration(v: TcShimmerText["duration"] | `${number}`) {
     this.#el.duration = typeof v === "string" ? Number(v) : v;
-  }
-  @Input() set look(v: TcShimmerText["look"]) {
-    this.#el.look = v;
   }
 }
 
@@ -96,8 +90,5 @@ export class ShimmerFade {
   /** Height of each skeleton line – a number is px, a string any CSS length */
   @Input() set lineHeight(v: TcShimmerFade["lineHeight"]) {
     this.#el.lineHeight = v;
-  }
-  @Input() set look(v: TcShimmerFade["look"]) {
-    this.#el.look = v;
   }
 }

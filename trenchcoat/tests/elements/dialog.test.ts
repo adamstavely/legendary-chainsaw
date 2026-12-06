@@ -31,11 +31,11 @@ describe("tc-dialog", () => {
       { id: "b", label: "Reviewer assigned" },
     ];
     // The dialog sets the body text size; the outside copies get the same, so only leaks would differ
-    const wrap = await fixture(html`<tc-look-provider look=clean style="display: block; font-size: var(--tc-font-size-md)">
+    const wrap = await fixture(html`<div style="display: block; font-size: var(--tc-font-size-md)">
       <tc-button label="Outside"></tc-button>
       <tc-progress-tracker title="Outside" .steps=${steps}></tc-progress-tracker>
       <tc-dialog label="Hosted" open></tc-dialog>
-    </tc-look-provider>`);
+    </div>`);
     const dialog = wrap.querySelector<TcDialog>("tc-dialog")!;
     const content = document.createElement("div");
     render(
@@ -78,8 +78,8 @@ describe("tc-dialog", () => {
       <tc-secret-field label="Key" .value=${"sk-1"}></tc-secret-field>
       <tc-tooltip label="Help" text="More"></tc-tooltip>
       <tc-dialog label="Settings" description="Check these first" text="Body"></tc-dialog>
-      <tc-number-field look="clean" label="Workers" .value=${4}></tc-number-field>
-      <tc-checkbox look="clean" label="Remember" .value=${true}></tc-checkbox>
+      <tc-number-field label="Workers" .value=${4}></tc-number-field>
+      <tc-checkbox label="Remember" .value=${true}></tc-checkbox>
     </div>`);
     const all = [...wrap.querySelectorAll("*")];
     const snapshot = () => all.map((el) => JSON.stringify([style(el), getComputedStyle(el, "::before").getPropertyValue("background-color")]));
@@ -141,7 +141,7 @@ describe("tc-dialog", () => {
     expect(named(el, "Cancel")!.dataset.variant).toBe("secondary");
     const action = el.querySelector(".tc-dialog-actions tc-button")!;
     expect(action).not.toBe(null);
-    // The app's button sits after Close and keeps its own look
+    // The app's button sits after Close
     expect(named(el, "Cancel")!.compareDocumentPosition(action) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     action.querySelector("button")!.click();
     expect(published).toBe(1);
@@ -209,7 +209,7 @@ describe("tc-dialog", () => {
   for (const scheme of ["light", "dark"] as const)
     test(`axe: description, actions and a secondary Close (clean, ${scheme})`, async () => {
         const wrap = await fixture(html`<div style=${`color-scheme: ${scheme}`}>
-          <tc-dialog look=clean label="Publish" description="Every check must pass." text="Ready to go." open
+          <tc-dialog label="Publish" description="Every check must pass." text="Ready to go." open
             .actions=${html`<tc-button variant="primary" label="Publish"></tc-button>`}></tc-dialog>
         </div>`);
         for (const a of document.getAnimations()) if (a.effect?.getTiming().iterations !== Infinity) a.finish();

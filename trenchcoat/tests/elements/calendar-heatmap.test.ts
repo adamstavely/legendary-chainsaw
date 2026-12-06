@@ -21,9 +21,9 @@ afterEach(cleanup);
 // Two weeks of samples logged, from Monday 1 June 2026; the 11th is the busiest
 const VALUES = [3, 5, 0, 8, 12, 2, 0, 6, 9, 4, 15, 7, 1, 0];
 const DAYS = VALUES.map((value, i) => ({ date: `2026-06-${String(i + 1).padStart(2, "0")}`, value }));
-const make = (o: { look?: "clean"; bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
+const make = (o: { bare?: boolean; still?: boolean; data?: Record<string, unknown>[] } = {}) =>
   fixture<TcCalendarHeatmap>(
-    html`<div style="width: 600px"><tc-calendar-heatmap look=${o.look ?? "clean"} ?bare=${o.bare} ?still=${o.still} heading="Samples logged" .data=${o.data ?? DAYS}></tc-calendar-heatmap></div>`,
+    html`<div style="width: 600px"><tc-calendar-heatmap ?bare=${o.bare} ?still=${o.still} heading="Samples logged" .data=${o.data ?? DAYS}></tc-calendar-heatmap></div>`,
   ).then((w) => w.querySelector("tc-calendar-heatmap")!);
 const cells = (el: Element) => [...el.querySelectorAll<SVGRectElement>(".ui-clh__day")];
 const fillOf = (r: Element) => r.getAttribute("style")!.replace(/^fill: /, "");
@@ -38,9 +38,9 @@ const SPLIT = [
   { date: "2026-06-02", value: 8, tool: "Microscope" },
   { date: "2026-06-03", value: 4, tool: "Sequencer" },
 ];
-const makeSplit = async (look: "clean" = "clean") => {
+const makeSplit = async () => {
   const w = await fixture<HTMLElement>(
-    html`<div style="width: 600px"><tc-calendar-heatmap look=${look} still heading="Instrument time" color-by="category" .category=${"tool"} .data=${SPLIT}></tc-calendar-heatmap></div>`,
+    html`<div style="width: 600px"><tc-calendar-heatmap still heading="Instrument time" color-by="category" .category=${"tool"} .data=${SPLIT}></tc-calendar-heatmap></div>`,
   );
   return drawn(w.querySelector<TcCalendarHeatmap>("tc-calendar-heatmap")!);
 };
@@ -226,7 +226,7 @@ describe("tc-calendar-heatmap", () => {
 
   test(`axe with category toggles: clean, light and dark, one off`, async () => {
       for (const scheme of ["light", "dark"]) {
-        const el = await makeSplit("clean");
+        const el = await makeSplit();
         const wrap = el.parentElement!;
         wrap.style.colorScheme = scheme;
         toggles(el)[2].click();
@@ -361,8 +361,8 @@ describe("tc-calendar-heatmap", () => {
 
   /* ---------- From tc-active-days: layout="month" with a goal ---------- */
 
-  const makeMonth = (look: "clean" = "clean") =>
-    fixture<HTMLElement>(html`<div style="width: 600px"><tc-calendar-heatmap look=${look} still layout="month" goal="8" heading="Samples logged" .data=${DAYS}></tc-calendar-heatmap></div>`).then((w) =>
+  const makeMonth = () =>
+    fixture<HTMLElement>(html`<div style="width: 600px"><tc-calendar-heatmap still layout="month" goal="8" heading="Samples logged" .data=${DAYS}></tc-calendar-heatmap></div>`).then((w) =>
       drawn(w.querySelector<TcCalendarHeatmap>("tc-calendar-heatmap")!),
     );
 
@@ -416,7 +416,7 @@ describe("tc-calendar-heatmap", () => {
 
   test(`axe, month layout with a goal and a selection: clean, light and dark`, async () => {
       for (const scheme of ["light", "dark"]) {
-        const el = await makeMonth("clean");
+        const el = await makeMonth();
         const wrap = el.parentElement!;
         wrap.style.colorScheme = scheme;
         el.selected = "2026-06-05";

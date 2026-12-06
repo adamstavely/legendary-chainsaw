@@ -25,9 +25,9 @@ const CHIPS: SessionChip[] = [
 const LOOPS = ["prototype", "naming", "integration"];
 const ARTIFACTS = ["demo", "TSX starter"];
 
-const make = (look: "clean" = "clean", actionable = false) =>
+const make = (actionable = false) =>
   fixture<TcSessionState>(
-    html`<tc-session-state look=${look} description="Where we are." health="healthy" goal="Expand the kit" pressure="0.68" ?actionable=${actionable} .loops=${LOOPS} .artifacts=${ARTIFACTS} .chips=${CHIPS}></tc-session-state>`,
+    html`<tc-session-state description="Where we are." health="healthy" goal="Expand the kit" pressure="0.68" ?actionable=${actionable} .loops=${LOOPS} .artifacts=${ARTIFACTS} .chips=${CHIPS}></tc-session-state>`,
   );
 const tiles = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-sst__tile")];
 const text = (n: Element) => n.textContent!.replace(/\s+/g, " ").trim();
@@ -35,9 +35,9 @@ const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEve
 
 describe("tc-session-state", () => {
   test(`the health pill, the four default tiles and the chips`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("sst");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector(".tc-head__title")!.textContent).toBe("Session state");
     const pill = el.querySelector<HTMLElement>(".ui-sst__health")!;
     expect(text(pill)).toBe("Healthy");
@@ -119,7 +119,7 @@ describe("tc-session-state", () => {
   });
 
   test("actionable: tiles are buttons with one tab stop; arrows, Home and End move; Enter and clicks fire tc-action", async () => {
-    const el = await make("clean", true);
+    const el = await make(true);
     const seen: SessionAction[] = [];
     el.addEventListener("tc-action", (e) => seen.push((e as CustomEvent<SessionAction>).detail));
     const buttons = () => [...el.querySelectorAll<HTMLButtonElement>("button.ui-sst__tile")];
@@ -162,10 +162,10 @@ describe("tc-session-state", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-session-state description="Where we are." health="drifting" goal="Expand the kit" pressure="0.8" actionable .loops=${LOOPS} .artifacts=${ARTIFACTS} .chips=${CHIPS}></tc-session-state>
-        <tc-session-state look="clean" health="at-risk" goal="Expand the kit" pressure="0.95" .loops=${LOOPS} .chips=${CHIPS}></tc-session-state>
+        <tc-session-state health="at-risk" goal="Expand the kit" pressure="0.95" .loops=${LOOPS} .chips=${CHIPS}></tc-session-state>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

@@ -103,9 +103,6 @@ export class Notifications {
   @Input() set announce(v: TcNotifications["announce"]) {
     this.#el.announce = v;
   }
-  @Input() set look(v: TcNotifications["look"]) {
-    this.#el.look = v;
-  }
   /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
   @Input() set hideIcon(v: TcNotifications["hideIcon"] | "" | "true" | "false") {
     this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;

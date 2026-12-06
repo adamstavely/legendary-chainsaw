@@ -31,10 +31,10 @@ const dialog = (el: Element) => el.querySelector<HTMLDialogElement>(".ui-hvd__di
 
 describe("tc-help-video", () => {
   test(`renders in: one button with the film cell, named after the video`, async () => {
-    const wrap = await fixture<HTMLElement>(html`<div><tc-help-video look=clean heading="Triage the queue" duration="125" src=${SRC}></tc-help-video></div>`);
+    const wrap = await fixture<HTMLElement>(html`<div><tc-help-video heading="Triage the queue" duration="125" src=${SRC}></tc-help-video></div>`);
     const el = wrap.querySelector<TcHelpVideo>("tc-help-video")!;
     expect(el.dataset.ui).toBe("hvd");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     const b = trigger(el);
     expect(b.getAttribute("aria-haspopup")).toBe("dialog");
     expect(text(b.querySelector(".tc-sr-only"))).toBe("Watch video: Triage the queue, 2:05");
@@ -401,9 +401,9 @@ describe("accessibility", () => {
   for (const scheme of ["light", "dark"]) {
     test(`no axe violations, ${scheme}`, async () => {
       const wrap = await fixture<HTMLElement>(
-        html`<div data-look=clean style=${`color-scheme: ${scheme}; background: Canvas; color: CanvasText`}>
-          <h2>Alert queue <tc-help-video look=clean heading="Triage the queue" duration="125" updated-on="2026-11-17" .now=${Date.UTC(2026, 10, 20)}></tc-help-video></h2>
-          <p>Export <tc-help-video look=clean heading="Export the trail" label="Watch how" size="sm" watched></tc-help-video></p>
+        html`<div data-tc style=${`color-scheme: ${scheme}; background: Canvas; color: CanvasText`}>
+          <h2>Alert queue <tc-help-video heading="Triage the queue" duration="125" updated-on="2026-11-17" .now=${Date.UTC(2026, 10, 20)}></tc-help-video></h2>
+          <p>Export <tc-help-video heading="Export the trail" label="Watch how" size="sm" watched></tc-help-video></p>
         </div>`,
       );
       await finish(wrap);

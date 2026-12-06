@@ -27,8 +27,6 @@ import { useRootRef } from "../internal/use-root-ref";
  * a compact light-gray track. The indicator slide is short and crisp, and labels keep one weight (only the color
  * changes), so nothing shifts.
  */
-/** @deprecated Trenchcoat has one design; the look is ignored */
-export type Look = "standard" | "clean";
 const ROOT_CLASS = "ui-seg";
 
 export type SegmentOption<T extends string = string> = {
@@ -70,8 +68,6 @@ type SegmentedControlOwnProps<T extends string = string> = {
   "aria-label"?: string;
   "aria-labelledby"?: string;
   className?: string;
-  /** @deprecated Ignored: Trenchcoat has one design */
-  look?: Look;
   ref?: Ref<HTMLDivElement>;
 };
 
@@ -354,7 +350,6 @@ export function SegmentedControl<T extends string = string>({
   "aria-label": ariaLabel,
   "aria-labelledby": ariaLabelledby,
   className,
-  look: _look,
   ref,
   ...rest
 }: SegmentedControlProps<T>) {
@@ -419,7 +414,7 @@ export function SegmentedControl<T extends string = string>({
       {...rest}
       ref={setRoot}
       className={[ROOT_CLASS, className].filter(Boolean).join(" ")}
-      data-look="clean"
+      data-tc=""
       data-size={size}
       data-variant={variant}
       data-full={fullWidth || undefined}

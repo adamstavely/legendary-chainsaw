@@ -186,9 +186,6 @@ export class LineChart {
   @Input() set overallTotal(v: TcLineChart["overallTotal"]) {
     this.#el.overallTotal = v;
   }
-  @Input() set look(v: TcLineChart["look"]) {
-    this.#el.look = v;
-  }
   /**
    * The Table button was pressed ({ view }: ChartViewChange); cancelable – prevented, `view` stays as it was
    * Types $event; the element dispatches the event itself.

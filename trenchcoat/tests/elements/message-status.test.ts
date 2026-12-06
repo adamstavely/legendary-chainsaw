@@ -35,9 +35,9 @@ const named = (el: Element, name: string) => buttons(el).find((b) => (b.getAttri
 
 describe("tc-message-status", () => {
   test(`a receipt, a time and a toolbar of controls with one tab stop`, async () => {
-    const el = await fixture<TcMessageStatus>(html`<tc-message-status look=clean receipt="read" .time=${NOW - 20_000} .now=${NOW} text="Hi"></tc-message-status>`);
+    const el = await fixture<TcMessageStatus>(html`<tc-message-status receipt="read" .time=${NOW - 20_000} .now=${NOW} text="Hi"></tc-message-status>`);
     expect(el.dataset.ui).toBe("mst");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector(".ui-mst__receipt")!.getAttribute("data-receipt")).toBe("read");
     expect(el.querySelector(".ui-mst__receipt")!.textContent!.trim()).toBe("Read");
     const time = el.querySelector("time")!;
@@ -275,7 +275,7 @@ describe("tc-message-status", () => {
   test("axe: no violations, in both themes, with each receipt", async () => {
     for (const scheme of ["light", "dark"]) {
       const wrap = await fixture(html`<div style=${`background: Canvas; color: CanvasText; color-scheme: ${scheme}; padding: 8px`} data-ui-message>
-        ${["sending", "read", "failed"].map((r) => html`<tc-message-status look=clean receipt=${r} quiet="false" .time=${NOW} .now=${NOW}></tc-message-status>`)}
+        ${["sending", "read", "failed"].map((r) => html`<tc-message-status receipt=${r} quiet="false" .time=${NOW} .now=${NOW}></tc-message-status>`)}
       </div>`);
       await finish(wrap);
       const { violations } = await axe.run(wrap);

@@ -23,7 +23,4 @@ export class TeamInvite {
   @Input() set label(v: TcTeamInvite["label"]) {
     this.#el.label = v;
   }
-  @Input() set look(v: TcTeamInvite["look"]) {
-    this.#el.look = v;
-  }
 }

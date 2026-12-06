@@ -27,8 +27,8 @@ const THREE: RadarSeries[] = [
   { name: "Imaging", values: [3, 4, null] },
   { name: "Field ecology", values: [2, 5, 3] },
 ];
-const make = (look: "clean" = "clean") =>
-  fixture<TcRadarChart>(html`<tc-radar-chart look=${look} still heading="Activity overview" unit="%" .axes=${AXES} .series=${ONE}></tc-radar-chart>`);
+const make = () =>
+  fixture<TcRadarChart>(html`<tc-radar-chart still heading="Activity overview" unit="%" .axes=${AXES} .series=${ONE}></tc-radar-chart>`);
 const plot = (el: Element) => el.querySelector<HTMLElement>(".ui-rdr__plot")!;
 const read = (el: Element) =>
   plot(el)
@@ -42,9 +42,9 @@ const points = (el: Element, k = 0) =>
 
 describe("tc-radar-chart", () => {
   test(`an image named by the heading and read as its numbers`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("rdr");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(plot(el).getAttribute("role")).toBe("img");
     expect(read(el)).toBe("Activity overview, Code review 0%, Issues 0%, Pull requests 10%, Commits 90%");
     expect(el.querySelector(".ui-rdr__labels")!.getAttribute("aria-hidden")).toBe("true");
@@ -265,10 +265,10 @@ describe("tc-radar-chart", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="display: grid; gap: 16px; padding: 16px; background: var(--tc-surface-base)">
         <tc-radar-chart heading="Activity overview" description="Contributions in 2026" unit="%" .axes=${AXES} .series=${ONE}></tc-radar-chart>
-        <tc-radar-chart look="clean" heading="Lab practices" grid="web" .max=${5} .axes=${["Testing", "Docs", "Review"]} .series=${THREE}></tc-radar-chart>
+        <tc-radar-chart heading="Lab practices" grid="web" .max=${5} .axes=${["Testing", "Docs", "Review"]} .series=${THREE}></tc-radar-chart>
         <tc-radar-chart heading="Lab practices, round" grid="circle" levels="5" .max=${5} .axes=${["Testing", "Docs", "Review"]} .series=${THREE}></tc-radar-chart>
         <tc-radar-chart heading="As a table" view="table" unit="%" .axes=${AXES} .series=${ONE}></tc-radar-chart>
       </div>`);

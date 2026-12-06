@@ -31,9 +31,8 @@ const ENTITIES: FileSummaryEntity[] = [
 ];
 const SUMMARY = "Revenue grew 18%.\n\nCosts rose faster than planned.";
 
-const make = (look: "clean" = "clean", status = "done", extra = {}) =>
+const make = (status = "done", extra = {}) =>
   fixture<TcFileSummary>(html`<tc-file-summary
-    look=${look}
     status=${status}
     model="Claude Sonnet"
     coverage="Covers 46 of 48 pages"
@@ -60,9 +59,9 @@ describe("tc-file-summary", () => {
   });
 
   test(`the header names the file with its type, size and pages; the summary, points, mentions and coverage show when done`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("fsum");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.dataset.kind).toBe("pdf");
     expect(el.querySelector(".tc-head__title")!.textContent!.trim()).toBe("Q3 report.pdf");
     expect(el.querySelector(".tc-head__sub")!.textContent).toBe("PDF · 2.4 MB · 48 pages");
@@ -87,7 +86,7 @@ describe("tc-file-summary", () => {
   });
 
   test("idle offers Summarise; summarising shows a shimmer, then streamed text with a caret; done and error are announced", async () => {
-    const el = await make("clean", "idle");
+    const el = await make("idle");
     const asked = vi.fn();
     el.addEventListener("tc-summarise", asked);
     expect(el.querySelector(".ui-fsum__foot")).toBeNull();
@@ -173,7 +172,7 @@ describe("tc-file-summary", () => {
   test("Copy puts the summary and key points on the clipboard and shows Copied; Regenerate and Open file fire their events", async () => {
     const writes: string[] = [];
     vi.spyOn(navigator.clipboard, "writeText").mockImplementation(async (t: string) => void writes.push(t));
-    const el = await make("clean", "done", { openable: true });
+    const el = await make("done", { openable: true });
     const copied: string[] = [];
     el.addEventListener("tc-copy", (e) => copied.push((e as CustomEvent<{ text: string }>).detail.text));
     button(el, "Copy").click();
@@ -201,7 +200,7 @@ describe("tc-file-summary", () => {
   });
 
   test("audio shows its duration and offers times; focus left on a vanishing button moves to Short / Detailed", async () => {
-    const el = await make("clean", "idle", { file: { name: "Board call.m4a", duration: 3_872_000 } });
+    const el = await make("idle", { file: { name: "Board call.m4a", duration: 3_872_000 } });
     expect(el.dataset.kind).toBe("audio");
     expect(el.querySelector(".tc-head__sub")!.textContent).toBe("Audio · 1:04:32");
     expect(el.querySelector(".ui-fsum__idle-text")!.textContent).toContain("times");
@@ -276,12 +275,12 @@ describe("tc-file-summary", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, done, summarising and error`, async () => {
+    test(`axe (${theme}): no violations, done, summarising and error`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-file-summary status="done" href="/q3.pdf" model="Claude Sonnet" coverage="Covers 46 of 48 pages" .file=${FILE} .summary=${SUMMARY} .points=${POINTS} .entities=${ENTITIES}></tc-file-summary>
-        <tc-file-summary look="clean" status="done" openable .file=${FILE} .summary=${SUMMARY} .points=${POINTS} .entities=${ENTITIES}></tc-file-summary>
+        <tc-file-summary status="done" openable .file=${FILE} .summary=${SUMMARY} .points=${POINTS} .entities=${ENTITIES}></tc-file-summary>
         <tc-file-summary status="summarising" .file=${FILE}></tc-file-summary>
-        <tc-file-summary look="clean" status="error" error="The model timed out." .file=${FILE}></tc-file-summary>
+        <tc-file-summary status="error" error="The model timed out." .file=${FILE}></tc-file-summary>
         <tc-file-summary status="idle" .file=${FILE}></tc-file-summary>
       </div>`);
       await finish(wrap);

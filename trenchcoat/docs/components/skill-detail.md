@@ -9,7 +9,7 @@
 One skill in full – who made it and its version with Update, when a model picks it, the tools it may use with what each can do in words (read-only, writes files, runs commands, uses the network), its files to read in a code block, recent runs, and Enable, Export and Remove – asking first before turning on anything risky or removing it
 
 - **Element:** `<tc-skill-detail>`
-- **Size:** 27.6 KB gzip · 97.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 27.6 KB gzip · 97.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -479,26 +479,25 @@ announced politely: "Contract reviewer is on.", "Contract reviewer removed."
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 27.9 KB | 8.3 KB |
-| Lit · the library every element is built on, the parts it uses | 20.0 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 27.2 KB | 8.2 KB |
+| Lit · the library every element is built on, the parts it uses | 16.6 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.6 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/text-diff` · Shared Trenchcoat code | 0.8 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.4 KB | – |
-| [inline-diff](inline-diff.md) · Element it renders | 41.6 KB | – |
-| [code-block](code-block.md) · Element it renders | 32.3 KB | – |
-| **Added to a page that already has Lit** | **114.0 KB** | **30.0 KB** |
-| With Lit – the first component on a page | 134.6 KB | 36.8 KB |
+| [code-block](code-block.md) · Element it renders | 30.4 KB | – |
+| [inline-diff](inline-diff.md) · Element it renders | 28.9 KB | – |
+| **Added to a page that already has Lit** | **97.3 KB** | **27.6 KB** |
+| With Lit – the first component on a page | 114.4 KB | 33.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -506,10 +505,10 @@ announced politely: "Contract reviewer is on.", "Contract reviewer removed."
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.2 ms** | the gallery demo's data, 182 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of tools replaced |
-| First on the page | 21 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.0 ms | tools: first render, 662 nodes; update 0.3 ms |
+| First render | **1.5 ms** | the gallery demo's data, 182 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of tools replaced |
+| First on the page | 11 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.8 ms | tools: first render, 662 nodes; update 0.2 ms |
 | 1,000 items | 15 ms | tools: first render, 5,162 nodes; update 1.4 ms |
 
 1,000 items of tools: 15 ms, 5,162 nodes. It renders every item – past a few thousand, page through them or use a windowed list.

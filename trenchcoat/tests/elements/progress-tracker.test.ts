@@ -36,10 +36,9 @@ describe("tc-progress-tracker", () => {
   test("the host is the root; the bar is named by the heading and says the count", async () => {
     const el = await fixture<TcProgressTracker>(html`<tc-progress-tracker .steps=${steps}></tc-progress-tracker>`);
     expect(el.dataset.ui).toBe("progress");
-    expect(el.dataset.look).toBe("clean"); // Clean is the default look
-    el.look = "clean";
+    expect(el.dataset.tc).toBe("");
     await settle();
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector("h3")!.textContent).toBe("Getting started");
     expect(bar(el).getAttribute("aria-label")).toBe("Getting started");
     expect(bar(el).getAttribute("aria-valuetext")).toBe("1 of 2 done");
@@ -47,7 +46,7 @@ describe("tc-progress-tracker", () => {
   });
 
   test("the header comes first – the card's first row – and holds the count", async () => {
-    const el = await fixture<TcProgressTracker>(html`<tc-progress-tracker look=clean .steps=${steps}></tc-progress-tracker>`);
+    const el = await fixture<TcProgressTracker>(html`<tc-progress-tracker .steps=${steps}></tc-progress-tracker>`);
     const head = el.querySelector(":scope > .tc-head:first-child")!;
     expect(head.querySelector("h3.tc-head__title")!.textContent).toBe("Getting started");
     expect(head.querySelector(".tc-head__aside .ui-progress__count")!.textContent).toBe("1/2");
@@ -298,7 +297,7 @@ describe("tc-progress-tracker", () => {
     test(`axe: the step states (${scheme})`, async () => {
       const wrap = await fixture(html`<div style=${`color-scheme: ${scheme}`}>
         <tc-progress-tracker .steps=${states}></tc-progress-tracker>
-        <tc-progress-tracker look="clean" readonly heading="Clean" .steps=${states}></tc-progress-tracker>
+        <tc-progress-tracker readonly heading="Clean" .steps=${states}></tc-progress-tracker>
       </div>`);
       for (const a of wrap.getAnimations({ subtree: true })) if (a.effect?.getTiming().iterations !== Infinity) a.finish();
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
@@ -308,7 +307,7 @@ describe("tc-progress-tracker", () => {
   test("axe: no violations", async () => {
     const wrap = await fixture(html`<div>
       <tc-progress-tracker .steps=${steps} auto-play interval="100000"></tc-progress-tracker>
-      <tc-progress-tracker look="clean" heading="Clean" .steps=${steps}></tc-progress-tracker>
+      <tc-progress-tracker heading="Clean" .steps=${steps}></tc-progress-tracker>
     </div>`);
     // The heading fades in: check the settled colours
     for (const a of wrap.getAnimations({ subtree: true })) a.finish();
@@ -327,7 +326,7 @@ describe("tc-progress-tracker", () => {
   describe(`groups (clean)`, () => {
     test("groups replace steps: each has its own count, the bar counts them all, and a tick fires every step", async () => {
       const onDone = vi.fn();
-      const el = await fixture<TcProgressTracker>(html`<tc-progress-tracker look=clean .groups=${groups} @tc-done-change=${(e: CustomEvent<ProgressDoneChange>) => onDone(e.detail)}></tc-progress-tracker>`);
+      const el = await fixture<TcProgressTracker>(html`<tc-progress-tracker .groups=${groups} @tc-done-change=${(e: CustomEvent<ProgressDoneChange>) => onDone(e.detail)}></tc-progress-tracker>`);
       expect(bar(el).getAttribute("aria-valuetext")).toBe("1 of 3 done");
       expect([...el.querySelectorAll(".ui-progress__group-count")].map((c) => c.textContent)).toEqual(["1/2", "0/1"]);
       expect(groupHead(el, "Basics").textContent!.replace(/\s+/g, " ").trim()).toBe("Basics 1/2 , 1 of 2 done");
@@ -341,7 +340,7 @@ describe("tc-progress-tracker", () => {
     });
 
     test("open groups: controlled through tc-open-groups-change; a folded panel is inert", async () => {
-      const el = await fixture<TcProgressTracker>(html`<tc-progress-tracker look=clean .groups=${groups} .openGroups=${["launch"]}></tc-progress-tracker>`);
+      const el = await fixture<TcProgressTracker>(html`<tc-progress-tracker .groups=${groups} .openGroups=${["launch"]}></tc-progress-tracker>`);
       expect(openTitles(el)).toEqual(["Launch"]);
       const head = groupHead(el, "Basics");
       expect(head.getAttribute("aria-expanded")).toBe("false");
@@ -357,7 +356,7 @@ describe("tc-progress-tracker", () => {
     });
 
     test("panel ids are the element's own, not built from group ids", async () => {
-      const el = await fixture<TcProgressTracker>(html`<tc-progress-tracker look=clean .groups=${groups}></tc-progress-tracker>`);
+      const el = await fixture<TcProgressTracker>(html`<tc-progress-tracker .groups=${groups}></tc-progress-tracker>`);
       const ids = [...el.querySelectorAll(".ui-progress__panel")].map((p) => p.id);
       expect(ids.every((id) => id && !id.includes("basics") && !id.includes("launch"))).toBe(true);
       expect(new Set(ids).size).toBe(2);
@@ -365,7 +364,7 @@ describe("tc-progress-tracker", () => {
 
     test("sequential: a step waits for the one before it, names why and can't be ticked", async () => {
       const onDone = vi.fn();
-      const el = await fixture<TcProgressTracker>(html`<tc-progress-tracker look=clean sequential .groups=${[{ id: "g", title: "Basics", steps: [{ id: "a", label: "First" }, { id: "b", label: "Second" }] }]} @tc-done-change=${onDone}></tc-progress-tracker>`);
+      const el = await fixture<TcProgressTracker>(html`<tc-progress-tracker sequential .groups=${[{ id: "g", title: "Basics", steps: [{ id: "a", label: "First" }, { id: "b", label: "Second" }] }]} @tc-done-change=${onDone}></tc-progress-tracker>`);
       const locked = [...el.querySelectorAll<HTMLButtonElement>('[role="checkbox"]')][1];
       expect(locked.textContent!.replace(/\s+/g, " ").trim()).toBe("Second – finish the step before it first");
       expect(locked.getAttribute("aria-disabled")).toBe("true");
@@ -381,7 +380,7 @@ describe("tc-progress-tracker", () => {
     test("sequential: only the first unfinished group is open; finishing it folds it, unfolds the next and moves focus to its header first (2.4.3)", async () => {
       vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
       const seen: string[][] = [];
-      const el = await fixture<TcProgressTracker>(html`<tc-progress-tracker look=clean sequential .groups=${groups} @tc-open-groups-change=${(e: CustomEvent<{ openGroups: string[] }>) => seen.push(e.detail.openGroups)}></tc-progress-tracker>`);
+      const el = await fixture<TcProgressTracker>(html`<tc-progress-tracker sequential .groups=${groups} @tc-open-groups-change=${(e: CustomEvent<{ openGroups: string[] }>) => seen.push(e.detail.openGroups)}></tc-progress-tracker>`);
       expect(openTitles(el)).toEqual(["Basics"]);
       const second = box(el, "Second");
       second.focus();
@@ -402,7 +401,7 @@ describe("tc-progress-tracker", () => {
     });
 
     test("keyboard: a group header toggles with Enter and Space, steps tick with Space", async () => {
-      const el = await fixture<TcProgressTracker>(html`<tc-progress-tracker look=clean .groups=${groups} .openGroups=${[]}></tc-progress-tracker>`);
+      const el = await fixture<TcProgressTracker>(html`<tc-progress-tracker .groups=${groups} .openGroups=${[]}></tc-progress-tracker>`);
       groupHead(el, "Launch").focus();
       await userEvent.keyboard("{Enter}");
       await settle();
@@ -418,11 +417,11 @@ describe("tc-progress-tracker", () => {
     });
 
     test("minimizable and closable: Minimize folds the body (inert) through tc-minimized-change; Close fires tc-close", async () => {
-      const plain = await fixture<TcProgressTracker>(html`<tc-progress-tracker look=clean .groups=${groups}></tc-progress-tracker>`);
+      const plain = await fixture<TcProgressTracker>(html`<tc-progress-tracker .groups=${groups}></tc-progress-tracker>`);
       expect(plain.querySelector(".ui-progress__tool")).toBeNull();
       cleanup();
       const onClose = vi.fn();
-      const el = await fixture<TcProgressTracker>(html`<tc-progress-tracker look=clean heading="Setup guide" minimizable closable .groups=${groups} @tc-close=${onClose}></tc-progress-tracker>`);
+      const el = await fixture<TcProgressTracker>(html`<tc-progress-tracker heading="Setup guide" minimizable closable .groups=${groups} @tc-close=${onClose}></tc-progress-tracker>`);
       const body = el.querySelector(".ui-progress__body")!;
       const toggle = el.querySelector<HTMLButtonElement>('[aria-label="Minimize Setup guide"]')!;
       expect(toggle.getAttribute("aria-controls")).toBe(body.id);
@@ -543,9 +542,9 @@ describe("tc-progress-tracker", () => {
   test("axe: groups, sequential, actions and Minimize / Close", async () => {
     const wrap = await fixture(html`<div>
       <tc-progress-tracker minimizable closable sequential .groups=${groups}></tc-progress-tracker>
-      <tc-progress-tracker look="clean" heading="Clean" minimizable .groups=${groups}></tc-progress-tracker>
+      <tc-progress-tracker heading="Clean" minimizable .groups=${groups}></tc-progress-tracker>
       <tc-progress-tracker heading="Tips" .steps=${tips} .defaultDone=${["a"]}></tc-progress-tracker>
-      <tc-progress-tracker look="clean" heading="Tips" .steps=${tips}></tc-progress-tracker>
+      <tc-progress-tracker heading="Tips" .steps=${tips}></tc-progress-tracker>
     </div>`);
     await finish(wrap);
     const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

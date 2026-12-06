@@ -39,9 +39,6 @@ export class BulkActionBar {
   @Input() set labels(v: TcBulkActionBar["labels"]) {
     this.#el.labels = v;
   }
-  @Input() set look(v: TcBulkActionBar["look"]) {
-    this.#el.look = v;
-  }
   /**
    * An action was chosen and confirmed ({ action, count }: BulkActionDetail); cancelable – prevented, no Undo is offered
    * Types $event; the element dispatches the event itself.

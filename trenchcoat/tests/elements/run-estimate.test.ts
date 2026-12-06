@@ -15,7 +15,6 @@ import { cleanup, finish, fixture, settle } from "./helpers";
 
 afterEach(cleanup);
 
-const looks = ["clean"] as const;
 const MODEL: RunEstimateModel = { name: "Analyst model", inputPrice: 3, outputPrice: 15 };
 const COLUMNS: RunEstimateColumn[] = [
   { id: "tier", name: "Risk tier" },
@@ -23,10 +22,9 @@ const COLUMNS: RunEstimateColumn[] = [
 ];
 const plain = (s: string | null | undefined) => (s ?? "").replace(/[  ]/g, " ").replace(/\s+/g, " ").trim();
 const text = (el: Element, sel: string) => plain(el.querySelector(sel)?.textContent);
-const estimate = (opts: { look?: string; budget?: number; rows?: number; sample?: boolean; cap?: number | null } = {}) =>
+const estimate = (opts: { budget?: number; rows?: number; sample?: boolean; cap?: number | null } = {}) =>
   fixture<TcRunEstimate>(
     html`<tc-run-estimate
-      look=${opts.look ?? "clean"}
       rows=${opts.rows ?? 100}
       lookup-price="0.005"
       .columns=${COLUMNS}
@@ -67,28 +65,26 @@ describe("estimateRun", () => {
 });
 
 describe("tc-run-estimate", () => {
-  for (const look of looks) {
-    test(`${look}: a region named by its heading; the range, the sentence, the figures and the breakdown`, async () => {
-      const el = await estimate({ look });
-      expect(el.dataset.ui).toBe("rest");
-      expect(el.dataset.look).toBe(look);
-      expect(el.getAttribute("role")).toBe("region");
-      expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("Run estimate");
-      expect(text(el, ".ui-rest__pill")).toBe("Analyst model");
-      expect(text(el, ".ui-rest__big")).toBe("$1.36 – $2.26");
-      expect(text(el, ".ui-rest__sentence")).toBe("200 cells (100 rows × 2 AI columns), about 150K tokens and 200 web lookups. At 8 at a time it should take about 2 min.");
-      expect([...el.querySelectorAll(".ui-rest__stats dd")].map((d) => plain(d.textContent))).toEqual(["200", "150K", "200", "about 2 min"]);
-      const rows = [...el.querySelectorAll(".ui-rest__table tbody tr")].map((r) => [...r.children].map((c) => plain(c.textContent)));
-      expect(rows).toEqual([
-        ["Input tokens", "120K", "$3.00 per 1M", "$0.36"],
-        ["Output tokens", "30K", "$15.00 per 1M", "$0.45"],
-        ["Web lookups", "200", "$0.005 each", "$1.00"],
-      ]);
-      expect([...el.querySelectorAll(".ui-rest__table tfoot :is(th, td)")].map((c) => plain(c.textContent))).toEqual(["Expected", "", "", "$1.81"]);
-      expect(el.querySelector(".ui-rest__table caption")!.textContent).toBe("Where the cost goes");
-      expect(text(el, ".ui-rest__start")).toBe("Start run");
-    });
-  }
+  test(`a region named by its heading; the range, the sentence, the figures and the breakdown`, async () => {
+    const el = await estimate();
+    expect(el.dataset.ui).toBe("rest");
+    expect(el.dataset.tc).toBe("");
+    expect(el.getAttribute("role")).toBe("region");
+    expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("Run estimate");
+    expect(text(el, ".ui-rest__pill")).toBe("Analyst model");
+    expect(text(el, ".ui-rest__big")).toBe("$1.36 – $2.26");
+    expect(text(el, ".ui-rest__sentence")).toBe("200 cells (100 rows × 2 AI columns), about 150K tokens and 200 web lookups. At 8 at a time it should take about 2 min.");
+    expect([...el.querySelectorAll(".ui-rest__stats dd")].map((d) => plain(d.textContent))).toEqual(["200", "150K", "200", "about 2 min"]);
+    const rows = [...el.querySelectorAll(".ui-rest__table tbody tr")].map((r) => [...r.children].map((c) => plain(c.textContent)));
+    expect(rows).toEqual([
+      ["Input tokens", "120K", "$3.00 per 1M", "$0.36"],
+      ["Output tokens", "30K", "$15.00 per 1M", "$0.45"],
+      ["Web lookups", "200", "$0.005 each", "$1.00"],
+    ]);
+    expect([...el.querySelectorAll(".ui-rest__table tfoot :is(th, td)")].map((c) => plain(c.textContent))).toEqual(["Expected", "", "", "$1.81"]);
+    expect(el.querySelector(".ui-rest__table caption")!.textContent).toBe("Where the cost goes");
+    expect(text(el, ".ui-rest__start")).toBe("Start run");
+  });
 
   test("without a model it asks for one; with no rows Start is unavailable and says why", async () => {
     const none = await fixture<TcRunEstimate>(html`<tc-run-estimate rows="10" .columns=${COLUMNS}></tc-run-estimate>`);
@@ -255,11 +251,11 @@ describe("tc-run-estimate", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe: no violations in either look (${theme})`, async () => {
+    test(`axe: no violations (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style=${theme === "dark" ? "background: #0e0e10" : ""}>
         <tc-run-estimate rows="2000" lookup-price="0.005" .columns=${COLUMNS} .model=${MODEL} .budget=${60}></tc-run-estimate>
-        <tc-run-estimate look="clean" rows="2000" lookup-price="0.005" .columns=${COLUMNS} .model=${MODEL} .budget=${5} .sample=${true} .cap=${3}></tc-run-estimate>
-        <tc-run-estimate look="clean" rows="0" .columns=${COLUMNS} .model=${MODEL} .budget=${1}></tc-run-estimate>
+        <tc-run-estimate rows="2000" lookup-price="0.005" .columns=${COLUMNS} .model=${MODEL} .budget=${5} .sample=${true} .cap=${3}></tc-run-estimate>
+        <tc-run-estimate rows="0" .columns=${COLUMNS} .model=${MODEL} .budget=${1}></tc-run-estimate>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

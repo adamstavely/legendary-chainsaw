@@ -21,8 +21,8 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-const make = (spec: unknown, attrs: { streaming?: boolean; showIssues?: boolean; look?: string } = {}) =>
-  fixture<TcGeneratedUi>(html`<tc-generated-ui look=${attrs.look ?? "clean"} .spec=${spec as GeneratedUiSpec} ?streaming=${!!attrs.streaming} ?show-issues=${!!attrs.showIssues}></tc-generated-ui>`);
+const make = (spec: unknown, attrs: { streaming?: boolean; showIssues?: boolean } = {}) =>
+  fixture<TcGeneratedUi>(html`<tc-generated-ui .spec=${spec as GeneratedUiSpec} ?streaming=${!!attrs.streaming} ?show-issues=${!!attrs.showIssues}></tc-generated-ui>`);
 const blocks = (el: Element) => [...el.querySelector(".ui-gui__blocks")!.children];
 const text = (el: Element | null) => el!.textContent!.replace(/\s+/g, " ").trim();
 
@@ -47,10 +47,10 @@ async function type(input: HTMLInputElement | HTMLTextAreaElement, value: string
 }
 
 describe("tc-generated-ui", () => {
-  test("the host is the root, in either look", async () => {
-    const el = await make({ type: "text", text: "Hi" }, { look: "clean" });
+  test("the host is the root", async () => {
+    const el = await make({ type: "text", text: "Hi" }, {});
     expect(el.dataset.ui).toBe("gui");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
   });
 
   test("text: paragraphs, a heading with its level, muted text", async () => {
@@ -270,7 +270,7 @@ describe("tc-generated-ui", () => {
             FORM,
           ],
         };
-        const wrap = await fixture<HTMLElement>(html`<div data-tc-theme=${theme} style="background: var(--tc-surface-base); padding: 8px"><tc-generated-ui look=clean show-issues .spec=${spec}></tc-generated-ui></div>`);
+        const wrap = await fixture<HTMLElement>(html`<div data-tc-theme=${theme} style="background: var(--tc-surface-base); padding: 8px"><tc-generated-ui show-issues .spec=${spec}></tc-generated-ui></div>`);
         wrap.querySelector<HTMLButtonElement>('button[type="submit"]')!.click();
         await settle();
         await settle();

@@ -50,7 +50,7 @@ describe("tc-approval-card", () => {
   test("the host is the root and the group, named by the heading, described by the description", async () => {
     const el = await fixture<TcApprovalCard>(html`<tc-approval-card heading="Send campaign email" .description=${"To every customer"} risk="high"></tc-approval-card>`);
     expect(el.dataset.ui).toBe("ap");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.getAttribute("role")).toBe("group");
     expect(el.dataset.status).toBe("pending");
     expect(el.dataset.actions).toBe("card");
@@ -350,7 +350,6 @@ describe("tc-approval-card", () => {
 
   test(`why describes the card; consequences and evidence show`, async () => {
     const el = await fixture<TcApprovalCard>(html`<tc-approval-card
-      look=clean
       heading="Refund invoice"
       why="Refunds over $1,000 need a person – this one is $2,400."
       .consequences=${{ approve: "Harbor & Co get $2,400 back today.", deny: "Nothing is refunded; the agent tells the customer." }}
@@ -565,11 +564,11 @@ describe("tc-approval-card", () => {
     await act(async () => root.unmount());
   });
 
-  test("axe: no violations in either look", async () => {
+  test("axe: no violations", async () => {
     const wrap = await fixture(html`<div>
       <tc-approval-card heading="Send campaign email" .description=${"To every customer"} risk="high" expires-in="45" .details=${[{ label: "Subject", value: "Hello" }]}></tc-approval-card>
-      <tc-approval-card look="clean" heading="Delete branch" risk="low" expires-in="45" .label=${"Step 2"}></tc-approval-card>
-      <tc-approval-card look="clean" heading="Merge" status="approved"></tc-approval-card>
+      <tc-approval-card heading="Delete branch" risk="low" expires-in="45" .label=${"Step 2"}></tc-approval-card>
+      <tc-approval-card heading="Merge" status="approved"></tc-approval-card>
     </div>`);
     await axeDetail(wrap);
     await Promise.all(document.getAnimations().filter((a) => a.effect?.getTiming().iterations !== Infinity).map((a) => a.finished));
@@ -586,7 +585,6 @@ async function axeDetail(wrap: Element) {
     box.style.cssText = "padding: 16px; background: var(--tc-surface-base)";
     const card = document.createElement("tc-approval-card");
     Object.assign(card, {
-      look: "clean",
       heading: "Refund invoice",
       why: "Refunds over $1,000 need a person.",
       consequences: { approve: "The refund goes out today.", deny: "Nothing is refunded." },
@@ -813,7 +811,7 @@ describe("tc-approval-card – editable arguments", () => {
       box.dataset.tcTheme = theme;
       box.style.cssText = "padding: 16px; background: var(--tc-surface-base)";
       const card = document.createElement("tc-approval-card");
-      Object.assign(card, { look: "clean", heading: "Run migration", editableArgs: true, args: ARGS, argsSchema: SCHEMA });
+      Object.assign(card, { heading: "Run migration", editableArgs: true, args: ARGS, argsSchema: SCHEMA });
       box.append(card);
       wrap.append(box);
     }
@@ -884,7 +882,7 @@ describe("tc-approval-card: Ask for changes", () => {
 
 describe("tc-approval-card: How long", () => {
   test(`the scopes replace "Always allow"; a radiogroup with arrow keys and roving tabindex; tc-scope-change is cancelable`, async () => {
-    const el = await fixture<TcApprovalCard>(html`<tc-approval-card look=clean heading="Push to main" .scopes=${["once", "timed", "always"]} duration="30"></tc-approval-card>`);
+    const el = await fixture<TcApprovalCard>(html`<tc-approval-card heading="Push to main" .scopes=${["once", "timed", "always"]} duration="30"></tc-approval-card>`);
     expect(el.querySelector(".ui-ap__always")).toBeNull();
     const group = el.querySelector('[role="radiogroup"]')!;
     expect(group.getAttribute("aria-label")).toBe("How long");
@@ -1068,7 +1066,7 @@ const settleStack = async (el: TcApprovalCard) => {
 
 describe("tc-approval-card: requests", () => {
   test(`the header, the strip in words, the top request as a card of its own, the decided list`, async () => {
-    const el = await fixture<TcApprovalCard>(html`<tc-approval-card look=clean .description=${"Publish the report"} .requests=${requests()} .now=${NOW}></tc-approval-card>`);
+    const el = await fixture<TcApprovalCard>(html`<tc-approval-card .description=${"Publish the report"} .requests=${requests()} .now=${NOW}></tc-approval-card>`);
     await settleStack(el);
     expect(el.hasAttribute("data-stack")).toBe(true);
     expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("Approvals");
@@ -1080,7 +1078,7 @@ describe("tc-approval-card: requests", () => {
     expect(words(el.querySelector(".ui-ap__pos"))).toBe("1 of 2");
     expect(words(el.querySelector(".ui-ap__stack > .ui-ap__holds"))).toBe("Holds 2 steps: Build the site, Publish");
     const card = top(el);
-    expect(card.dataset.look).toBe("clean");
+    expect(card.dataset.tc).toBe("");
     expect(card.getAttribute("role")).toBe("group");
     expect(document.getElementById(card.getAttribute("aria-labelledby")!)!.textContent).toBe("Move the embargo");
     expect(card.querySelector(".ui-ap__code[data-kind='diff']")!.getAttribute("aria-label")).toBe("Changes: report.config.ts");
@@ -1282,9 +1280,9 @@ describe("tc-approval-card: requests", () => {
       box.dataset.tcTheme = theme;
       box.style.cssText = "padding: 16px; background: var(--tc-surface-base)";
       const stack = document.createElement("tc-approval-card");
-      Object.assign(stack, { look: "clean", description: "Publish the report", requests: requests(), now: NOW });
+      Object.assign(stack, { description: "Publish the report", requests: requests(), now: NOW });
       const grant = document.createElement("tc-approval-card");
-      Object.assign(grant, { look: "clean", heading: "Push to main", agent: { name: "Coder" }, scopes: ["once", "timed", "always"], scope: "timed" });
+      Object.assign(grant, { heading: "Push to main", agent: { name: "Coder" }, scopes: ["once", "timed", "always"], scope: "timed" });
       box.append(stack, grant);
       wrap.append(box);
     }

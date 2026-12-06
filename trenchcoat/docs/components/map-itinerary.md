@@ -9,7 +9,7 @@
 A trip planned day by day – the days as tabs, each day's stops in order with times, kinds and travel between them, and the stops on a map drawn from their coordinates, the chosen day's route standing out and tiles loading only on request
 
 - **Element:** `<tc-map-itinerary>`
-- **Size:** 11.4 KB gzip · 35.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.4 KB gzip · 35.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -478,19 +478,18 @@ fit.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 28.0 KB | 8.8 KB |
-| Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 27.1 KB | 8.7 KB |
+| Lit · the library every element is built on, the parts it uses | 17.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/icons` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **38.2 KB** | **12.0 KB** |
-| With Lit – the first component on a page | 59.9 KB | 19.1 KB |
+| **Added to a page that already has Lit** | **35.8 KB** | **11.4 KB** |
+| With Lit – the first component on a page | 54.0 KB | 17.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -498,13 +497,13 @@ fit.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.3 ms** | the gallery demo's data, 128 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of days replaced |
-| First on the page | 7.9 ms | default properties; includes adding its CSS to the document |
-| 100 items | 6.2 ms | days: first render, 937 nodes; update 2.7 ms |
-| 1,000 items | 55 ms | days: first render, 8,437 nodes; update 28 ms |
+| First render | **3.1 ms** | the gallery demo's data, 128 DOM nodes – to layout, median of 7 |
+| Typical update | **0.8 ms** | one item of days replaced |
+| First on the page | 17 ms | default properties; includes adding its CSS to the document |
+| 100 items | 15 ms | days: first render, 937 nodes; update 5.2 ms |
+| 1,000 items | 64 ms | days: first render, 8,437 nodes; update 29 ms |
 
-1,000 items of days: 55 ms. It renders every item, so a first render passes 50 ms (a long task) at about 910 items – page or filter longer lists.
+1,000 items of days: 64 ms. It renders every item, so a first render passes 50 ms (a long task) at about 780 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

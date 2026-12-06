@@ -49,7 +49,7 @@ const text = (t) => t?.text?.replace(/\s+/g, " ").trim();
 /** The element's public API from its manifest declaration */
 function api(decl) {
   const fields = (decl.members ?? []).filter(
-    (m) => m.kind === "field" && !m.static && !m.privacy && (!m.inheritedFrom || m.name === "hideIcon" || INHERITED.has(m.inheritedFrom.name)) && m.name !== "look" && !/^_/.test(m.name),
+    (m) => m.kind === "field" && !m.static && !m.privacy && (!m.inheritedFrom || m.name === "hideIcon" || INHERITED.has(m.inheritedFrom.name)) && !/^_/.test(m.name),
   );
   const attrOf = new Map((decl.attributes ?? []).filter((a) => a.fieldName).map((a) => [a.fieldName, a.name]));
   return {

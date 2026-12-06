@@ -9,7 +9,7 @@
 What a bulk AI run will cost before it starts – the cost as a low–high range, cells, tokens, web lookups and time in words and figures, a table of where the money goes, the budget left with a warning when the run could go over it, Run on 50 rows first, a spend cap, and Start
 
 - **Element:** `<tc-run-estimate>`
-- **Size:** 10.4 KB gzip · 33.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.4 KB gzip · 33.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -458,16 +458,15 @@ cap and starting are said once in a polite live region.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 27.4 KB | 8.3 KB |
-| Lit · the library every element is built on, the parts it uses | 20.3 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 25.8 KB | 8.2 KB |
+| Lit · the library every element is built on, the parts it uses | 17.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **36.7 KB** | **11.0 KB** |
-| With Lit – the first component on a page | 58.1 KB | 18.0 KB |
+| **Added to a page that already has Lit** | **33.6 KB** | **10.4 KB** |
+| With Lit – the first component on a page | 51.5 KB | 16.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -476,9 +475,9 @@ cap and starting are said once in a polite live region.
 | Measure | Time | Details |
 | --- | --- | --- |
 | First render | **1.0 ms** | the gallery demo's data, 89 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of columns replaced |
-| First on the page | 8.8 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.1 ms | columns: first render, 89 nodes; update 0.1 ms |
+| Typical update | **0.4 ms** | one item of columns replaced |
+| First on the page | 8.9 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.0 ms | columns: first render, 89 nodes; update 0.2 ms |
 | 1,000 items | 1.6 ms | columns: first render, 96 nodes; update 0.2 ms |
 
 1,000 items of columns: 1.6 ms, 96 nodes. It renders every item – past a few thousand, page through them or use a windowed list.

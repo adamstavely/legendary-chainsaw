@@ -9,7 +9,7 @@
 What a vision model read, drawn on the image – numbered boxes linked to a list with each region's kind, confidence in a word and a percentage and the text it read, filtered by kind and a confidence threshold, with the boxes switched off to see the image plainly
 
 - **Element:** `<tc-region-overlay>`
-- **Size:** 9.3 KB gzip · 30.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.3 KB gzip · 30.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -471,19 +471,18 @@ regions are shown (“6 of 9 regions”).
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 23.6 KB | 7.1 KB |
-| Lit · the library every element is built on, the parts it uses | 22.0 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 22.2 KB | 6.9 KB |
+| Lit · the library every element is built on, the parts it uses | 18.6 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.0 KB | – |
-| **Added to a page that already has Lit** | **33.3 KB** | **9.9 KB** |
-| With Lit – the first component on a page | 56.3 KB | 17.6 KB |
+| **Added to a page that already has Lit** | **30.4 KB** | **9.3 KB** |
+| With Lit – the first component on a page | 50.0 KB | 16.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -491,13 +490,13 @@ regions are shown (“6 of 9 regions”).
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.5 ms** | the gallery demo's data, 168 DOM nodes – to layout, median of 7 |
+| First render | **1.6 ms** | the gallery demo's data, 168 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | one item of regions replaced |
-| First on the page | 8.8 ms | default properties; includes adding its CSS to the document |
-| 100 items | 7.3 ms | regions: first render, 1,331 nodes; update 1.1 ms |
-| 1,000 items | 66 ms | regions: first render, 12,831 nodes; update 7.4 ms |
+| First on the page | 12 ms | default properties; includes adding its CSS to the document |
+| 100 items | 8.2 ms | regions: first render, 1,331 nodes; update 1.0 ms |
+| 1,000 items | 75 ms | regions: first render, 12,831 nodes; update 8.8 ms |
 
-1,000 items of regions: 66 ms. It renders every item, so a first render passes 50 ms (a long task) at about 760 items – page or filter longer lists.
+1,000 items of regions: 75 ms. It renders every item, so a first render passes 50 ms (a long task) at about 660 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -49,9 +49,9 @@ describe("tc-reflection-gate", () => {
   });
 
   test(`the host is the root; intent asks for the task, the decision and the stakes`, async () => {
-    const el = await fixture<TcReflectionGate>(html`<tc-reflection-gate look=clean></tc-reflection-gate>`);
+    const el = await fixture<TcReflectionGate>(html`<tc-reflection-gate></tc-reflection-gate>`);
     expect(el.dataset.ui).toBe("rg");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(getComputedStyle(el).display).toBe("block");
     expect(text(el.querySelector(".ui-rg__title"))).toBe("Before you ask");
     expect([...el.querySelectorAll(".ui-rg__field")].map((f) => f.getAttribute("data-field"))).toEqual(["task", "decision", "stakes"]);
@@ -63,7 +63,7 @@ describe("tc-reflection-gate", () => {
   });
 
   test(`Submit with gaps shows each field's message, focuses the first, and says it`, async () => {
-    const el = await fixture<TcReflectionGate>(html`<tc-reflection-gate look=clean></tc-reflection-gate>`);
+    const el = await fixture<TcReflectionGate>(html`<tc-reflection-gate></tc-reflection-gate>`);
     const submits: unknown[] = [];
     el.addEventListener("tc-submit", (e) => submits.push(e));
     await submit(el);
@@ -331,7 +331,7 @@ describe("tc-reflection-gate", () => {
   });
 
   test(`brief – one combined field per mode, said plainly to be the short version`, async () => {
-    const el = await fixture<TcReflectionGate>(html`<tc-reflection-gate look=clean brief .answer=${ANSWER} .claims=${CLAIMS}></tc-reflection-gate>`);
+    const el = await fixture<TcReflectionGate>(html`<tc-reflection-gate brief .answer=${ANSWER} .claims=${CLAIMS}></tc-reflection-gate>`);
     const labels: Record<string, string> = {
       intent: "What's this for, and what if it's wrong?",
       prior: "What do you expect, and how sure are you?",
@@ -400,7 +400,7 @@ describe("tc-reflection-gate", () => {
     expect("brief" in got[1]).toBe(false);
   });
 
-  test("axe: no violations in either look or theme, in every mode and phase", async () => {
+  test("axe: no violations or theme, in every mode and phase", async () => {
     const cases = [
       { mode: "intent", phase: "open", value: {} },
       { mode: "prior", phase: "open", value: {} },
@@ -415,7 +415,7 @@ describe("tc-reflection-gate", () => {
       for (const c of cases) {
         const wrap = await fixture(html`<div data-tc-theme=${theme}>
           <div style="width: 560px"><tc-reflection-gate allow-skip ?brief=${"brief" in c} mode=${c.mode} phase=${c.phase} .value=${c.value} .answer=${ANSWER} .claims=${CLAIMS}></tc-reflection-gate></div>
-          <div style="width: 320px"><tc-reflection-gate look="clean" allow-skip ?brief=${"brief" in c} mode=${c.mode} phase=${c.phase} .value=${c.value} .answer=${ANSWER} .claims=${CLAIMS}></tc-reflection-gate></div>
+          <div style="width: 320px"><tc-reflection-gate allow-skip ?brief=${"brief" in c} mode=${c.mode} phase=${c.phase} .value=${c.value} .answer=${ANSWER} .claims=${CLAIMS}></tc-reflection-gate></div>
         </div>`);
         // Messages showing too
         const gate = wrap.querySelector<TcReflectionGate>("tc-reflection-gate")!;

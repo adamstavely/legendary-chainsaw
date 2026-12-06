@@ -20,8 +20,8 @@ const VARIANTS: MessageVariant[] = [
   { id: "brief", tone: "Brief", text: "Review moved to Thu 2pm." },
   { id: "formal", tone: "Formal", text: "Hello Sam, the review is now on Thursday at 14:00." },
 ];
-const make = (look = "clean", variants = VARIANTS) =>
-  fixture<TcMessageDrafts>(html`<tc-message-drafts look=${look} recipient="Sam Okafor" to="+1 555 0142" .variants=${variants}></tc-message-drafts>`);
+const make = (variants = VARIANTS) =>
+  fixture<TcMessageDrafts>(html`<tc-message-drafts recipient="Sam Okafor" to="+1 555 0142" .variants=${variants}></tc-message-drafts>`);
 const text = (el: Element | null | undefined) => (el?.textContent ?? "").replace(/\s+/g, " ").trim();
 const tabs = (el: Element) => [...el.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
 const area = (el: Element) => el.querySelector<HTMLTextAreaElement>(".ui-mdr__text")!;
@@ -56,9 +56,9 @@ describe("SMS length", () => {
 
 describe("tc-message-drafts", () => {
   test(`the recipient, a tab per variant, the draft and its length`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("mdr");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(text(el.querySelector(".tc-head__sub, .tc-head__subtitle") ?? el.querySelector(".tc-head"))).toContain("To Sam Okafor · +1 555 0142");
     expect(tabs(el).map((t) => text(t))).toEqual(["Friendly", "Brief", "Formal"]);
     expect(tabs(el).map((t) => t.tabIndex)).toEqual([0, -1, -1]);
@@ -160,12 +160,12 @@ describe("tc-message-drafts", () => {
     el.openLink = true;
     await settle();
     expect(el.querySelector("a.ui-mdr__btn")!.getAttribute("href")).toBe(smsHref("+1 555 0142", VARIANTS[0].text));
-    const one = await make("clean", [VARIANTS[0]]);
+    const one = await make([VARIANTS[0]]);
     expect(one.querySelector('[role="tablist"]')).toBeNull();
     expect(one.querySelector(".ui-mdr__panel")!.getAttribute("role")).toBe("group");
-    const many = await make("clean", [...VARIANTS, { id: "d", tone: "Warm", text: "d" }, { id: "e", tone: "Extra", text: "e" }]);
+    const many = await make([...VARIANTS, { id: "d", tone: "Warm", text: "d" }, { id: "e", tone: "Extra", text: "e" }]);
     expect(tabs(many)).toHaveLength(4);
-    const none = await make("clean", []);
+    const none = await make([]);
     expect(text(none.querySelector(".ui-mdr__none"))).toBe("Write a message to send.");
   });
 
@@ -211,11 +211,11 @@ describe("tc-message-drafts", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-message-drafts recipient="Sam Okafor" to="+1 555 0142" open-link .variants=${VARIANTS}></tc-message-drafts>
-        <tc-message-drafts look="clean" recipient="Sam Okafor" .variants=${[{ id: "x", tone: "Long", text: "a".repeat(170) }]}></tc-message-drafts>
-        <tc-message-drafts look="clean" status="sent" recipient="Sam Okafor" .variants=${VARIANTS}></tc-message-drafts>
+        <tc-message-drafts recipient="Sam Okafor" .variants=${[{ id: "x", tone: "Long", text: "a".repeat(170) }]}></tc-message-drafts>
+        <tc-message-drafts status="sent" recipient="Sam Okafor" .variants=${VARIANTS}></tc-message-drafts>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

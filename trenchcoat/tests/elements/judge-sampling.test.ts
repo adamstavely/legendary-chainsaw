@@ -38,9 +38,9 @@ const slide = (input: HTMLInputElement, stop: number) => {
   input.value = String(stop);
   input.dispatchEvent(new Event("input", { bubbles: true }));
 };
-const make = (look: "clean" = "clean", value = VALUE) =>
+const make = (value = VALUE) =>
   fixture<TcJudgeSampling>(
-    html`<tc-judge-sampling look=${look} locale="en-US" currency="USD" .segments=${SEGMENTS} .includeRules=${RULES} .models=${MODELS} .value=${value}></tc-judge-sampling>`,
+    html`<tc-judge-sampling locale="en-US" currency="USD" .segments=${SEGMENTS} .includeRules=${RULES} .models=${MODELS} .value=${value}></tc-judge-sampling>`,
   );
 
 describe("tc-judge-sampling", () => {
@@ -62,9 +62,9 @@ describe("tc-judge-sampling", () => {
   });
 
   test(`segments, rules, model and budget, with the estimates in words`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("jsm");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     const r = range(el, "intranet");
     expect(r.labels![0].textContent).toBe("Intranet widget");
     expect(r.value).toBe("5");
@@ -139,7 +139,7 @@ describe("tc-judge-sampling", () => {
   });
 
   test("nothing judged, or too few to see a drop, is said plainly", async () => {
-    const el = await make("clean", { rates: {}, include: {}, model: "small" });
+    const el = await make({ rates: {}, include: {}, model: "small" });
     expect(stat(el, "confidence")).toBe("Nothing is judged, so drops won't be seen.");
     el.scoreSd = 20;
     el.value = { rates: { intranet: 0.001 }, include: {}, model: "small" };
@@ -174,10 +174,10 @@ describe("tc-judge-sampling", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-judge-sampling description="Policy desk" .segments=${SEGMENTS} .includeRules=${RULES} .models=${MODELS} .value=${VALUE}></tc-judge-sampling>
-        <tc-judge-sampling look="clean" .segments=${SEGMENTS} .includeRules=${RULES} .models=${MODELS} .value=${{ ...VALUE, model: "large" }}></tc-judge-sampling>
+        <tc-judge-sampling .segments=${SEGMENTS} .includeRules=${RULES} .models=${MODELS} .value=${{ ...VALUE, model: "large" }}></tc-judge-sampling>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

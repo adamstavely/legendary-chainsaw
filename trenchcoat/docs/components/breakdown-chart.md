@@ -9,7 +9,7 @@
 Stacked bar chart with measure, slice and segment pickers, a hover breakdown and a linked table
 
 - **Element:** `<tc-breakdown-chart>`
-- **Size:** 21.7 KB gzip · 75.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 21.7 KB gzip · 75.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -512,20 +512,19 @@ sparkline are hidden from assistive technology – the sentence says the same.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 33.7 KB | 8.8 KB |
-| Lit · the library every element is built on, the parts it uses | 21.5 KB | – |
-| `internal/breakdown/ranked` · Shared Trenchcoat code | 8.4 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 26.2 KB | 8.0 KB |
+| Lit · the library every element is built on, the parts it uses | 18.1 KB | – |
+| `internal/breakdown/ranked` · Shared Trenchcoat code | 8.3 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/breakdown/status` · Shared Trenchcoat code | 1.3 KB | – |
+| `internal/breakdown/status` · Shared Trenchcoat code | 1.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.6 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| [select](select.md) · Element it renders | 17.4 KB | – |
+| [select](select.md) · Element it renders | 16.9 KB | – |
 | [sparkline](sparkline.md) · Element it renders | 14.3 KB | – |
-| **Added to a page that already has Lit** | **85.1 KB** | **23.1 KB** |
-| With Lit – the first component on a page | 107.0 KB | 30.4 KB |
+| **Added to a page that already has Lit** | **75.4 KB** | **21.7 KB** |
+| With Lit – the first component on a page | 93.9 KB | 28.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -533,13 +532,13 @@ sparkline are hidden from assistive technology – the sentence says the same.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.0 ms** | the gallery demo's data, 263 DOM nodes – to layout, median of 7 |
+| First render | **1.8 ms** | the gallery demo's data, 263 DOM nodes – to layout, median of 7 |
 | Typical update | **0.9 ms** | one item of records replaced |
-| First on the page | 12 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.2 ms | records: first render, 262 nodes; update 0.4 ms |
-| 1,000 items | 2.3 ms | records: first render, 263 nodes; update 0.6 ms |
+| First on the page | 13 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.0 ms | records: first render, 262 nodes; update 0.5 ms |
+| 1,000 items | 2.1 ms | records: first render, 263 nodes; update 0.6 ms |
 
-1,000 items of records: 2.3 ms, 263 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of records: 2.1 ms, 263 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

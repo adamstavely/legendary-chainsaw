@@ -24,9 +24,9 @@ const ALERTS: BudgetAlert[] = [
 const START = Date.UTC(2026, 10, 1);
 const NOW = Date.UTC(2026, 10, 11, 12);
 const END = Date.UTC(2026, 10, 30, 12);
-const make = (look: "clean" = "clean") =>
+const make = () =>
   fixture<TcBudgetAlerts>(
-    html`<tc-budget-alerts look=${look} locale="en-GB" time-zone="UTC" currency="USD" budget="5000" spent="2000" forecast="6000" .now=${NOW} .end=${END} .alerts=${ALERTS}></tc-budget-alerts>`,
+    html`<tc-budget-alerts locale="en-GB" time-zone="UTC" currency="USD" budget="5000" spent="2000" forecast="6000" .now=${NOW} .end=${END} .alerts=${ALERTS}></tc-budget-alerts>`,
   );
 const marker = (el: Element, id: string) => el.querySelector<HTMLElement>(`.ui-bal__marker[data-id="${id}"]`)!;
 const key = (t: Element, k: string, init: KeyboardEventInit = {}) => t.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true, ...init }));
@@ -39,9 +39,9 @@ const at = (el: TcBudgetAlerts, id: string) => el.alerts.find((a) => a.id === id
 
 describe("tc-budget-alerts", () => {
   test(`the bar, the forecast, sliders with value text, rows in order with crossing dates`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("bal");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector(".ui-bal__forecast")).toBeTruthy();
     const m = marker(el, "a80");
     expect(m.getAttribute("role")).toBe("slider");
@@ -190,10 +190,10 @@ describe("tc-budget-alerts", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-budget-alerts budget="5000" spent="2000" forecast="6000" .now=${NOW} .end=${END} .alerts=${ALERTS}></tc-budget-alerts>
-        <tc-budget-alerts look="clean" budget="5000" spent="5600" .alerts=${ALERTS}></tc-budget-alerts>
+        <tc-budget-alerts budget="5000" spent="5600" .alerts=${ALERTS}></tc-budget-alerts>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

@@ -87,9 +87,6 @@ export class OtpInput {
   @Input() set labelledBy(v: TcOtpInput["labelledBy"]) {
     this.#el.labelledBy = v;
   }
-  @Input() set look(v: TcOtpInput["look"]) {
-    this.#el.look = v;
-  }
   /**
    * The user changed the code ({ value }: OtpValueChange); cancelable
    * Types $event; the element dispatches the event itself.

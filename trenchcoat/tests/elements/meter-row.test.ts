@@ -104,9 +104,9 @@ describe("tc-meter-row", () => {
     test(`axe: clean, ${scheme}`, async () => {
       document.documentElement.style.colorScheme = scheme;
       const wrap = await fixture<HTMLElement>(html`<div style="background: var(--tc-surface-raised)">
-        <tc-meter-row look=clean label="One" value="0.2"></tc-meter-row>
-        <tc-meter-row look=clean label="Two" value="0.85" interactive></tc-meter-row>
-        <tc-meter-row look=clean label="Three" value="0.99" compact></tc-meter-row>
+        <tc-meter-row label="One" value="0.2"></tc-meter-row>
+        <tc-meter-row label="Two" value="0.85" interactive></tc-meter-row>
+        <tc-meter-row label="Three" value="0.99" compact></tc-meter-row>
       </div>`);
       await finish(wrap);
       const { violations } = await axe.run(wrap);

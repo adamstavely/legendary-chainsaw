@@ -72,9 +72,6 @@ export class ThinkingState {
   @Input() set variant(v: TcThinkingState["variant"]) {
     this.#el.variant = v;
   }
-  @Input() set look(v: TcThinkingState["look"]) {
-    this.#el.look = v;
-  }
   /**
    * The timeline revealed a step; detail `{ progress: number }`, how many steps show
    * Types $event; the element dispatches the event itself.

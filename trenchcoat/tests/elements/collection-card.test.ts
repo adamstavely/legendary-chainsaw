@@ -17,9 +17,8 @@ import { cleanup, finish, fixture, settle } from "./helpers";
 afterEach(cleanup);
 
 const NAMES = Array.from({ length: 40 }, (_, i) => `Component number ${i + 1}`);
-const card = (look = "clean") =>
+const card = () =>
   fixture<TcCollectionCard>(html`<tc-collection-card
-    look=${look}
     heading="Components"
     count="273"
     files="273"
@@ -31,9 +30,9 @@ const action = (el: Element) => el.querySelector<HTMLElement>(".ui-clc__action")
 
 describe("tc-collection-card", () => {
   test(`a heading with its counts, the words, and one link to tab to`, async () => {
-    const el = await card("clean");
+    const el = await card();
     expect(el.dataset.ui).toBe("clc");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     const title = el.querySelector(".ui-clc__title")!;
     expect(title.getAttribute("role")).toBe("heading");
     expect(title.getAttribute("aria-level")).toBe("3");
@@ -150,7 +149,7 @@ describe("tc-collection-card", () => {
     test(`axe: clean, ${scheme}`, async () => {
       document.documentElement.style.colorScheme = scheme;
       const wrap = await fixture<HTMLElement>(html`<div>
-        <tc-collection-card look=clean heading="Components" count="273" files="273" subtitle="Building blocks" description="Self-contained pieces." href="#c"
+        <tc-collection-card heading="Components" count="273" files="273" subtitle="Building blocks" description="Self-contained pieces." href="#c"
           .items=${NAMES} .previews=${[{ src: "data:image/gif;base64,R0lGODlhAQABAAAAACw=", alt: "A checklist" }, { alt: "" }]}></tc-collection-card>
       </div>`);
       await finish(wrap);

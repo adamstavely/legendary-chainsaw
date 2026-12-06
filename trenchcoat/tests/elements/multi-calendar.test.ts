@@ -1,6 +1,6 @@
 /*
  * <tc-multi-calendar> in real browsers: the layout maths on its own (wall time in a zone, overlaps, clipping, daylight
- * saving, conflicts), then the element – structure per look, the views, showing and hiding calendars, conflicts and
+ * saving, conflicts), then the element – structure, the views, showing and hiding calendars, conflicts and
  * read-only marks, creating, editing, moving, resizing and deleting (and each refused by preventDefault or a read-only
  * calendar), the keyboard, narrow widths, a time zone, the React wrapper, and axe in both themes.
  */
@@ -56,10 +56,10 @@ const EVENTS: CalendarEvent[] = [
   { id: "close", calendarId: "theo-work", title: "Quarter close", start: at(30, 10), end: at(30, 11), status: "cancelled" },
 ];
 
-const make = (opts: { look?: "clean"; view?: string; width?: number; events?: CalendarEvent[]; extra?: Record<string, unknown> } = {}) =>
+const make = (opts: { view?: string; width?: number; events?: CalendarEvent[]; extra?: Record<string, unknown> } = {}) =>
   fixture<HTMLDivElement>(
     html`<div style=${`width: ${opts.width ?? 1100}px`}>
-      <tc-multi-calendar look=${opts.look ?? "clean"} view=${opts.view ?? "week"} .now=${NOW} .date=${NOW} .calendars=${CALENDARS} .events=${opts.events ?? EVENTS}></tc-multi-calendar>
+      <tc-multi-calendar view=${opts.view ?? "week"} .now=${NOW} .date=${NOW} .calendars=${CALENDARS} .events=${opts.events ?? EVENTS}></tc-multi-calendar>
     </div>`,
   ).then(async (wrap) => {
     const el = wrap.querySelector<TcMultiCalendar>("tc-multi-calendar")!;
@@ -174,9 +174,9 @@ describe("calendar layout maths", () => {
 
 describe("tc-multi-calendar", () => {
   test(`a toolbar, the sidebar and a week grid with one tab stop`, async () => {
-    const el = await make({ look: "clean" });
+    const el = await make({});
     expect(el.dataset.ui).toBe("mcal");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector(".tc-head__title")!.textContent).toBe("Calendars");
     const views = el.querySelector('[role="radiogroup"][aria-label="View"]')!;
     expect([...views.querySelectorAll('[role="radio"]')].map((r) => r.textContent!.trim())).toEqual(["Day", "Week", "Month", "Agenda", "People"]);
@@ -732,11 +732,11 @@ describe("tc-multi-calendar", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, with an event's details open`, async () => {
+    test(`axe (${theme}): no violations, with an event's details open`, async () => {
       const wrap = await fixture<HTMLDivElement>(html`<div data-tc-theme=${theme} style="width: 1100px; padding: 16px; background: var(--tc-surface-base)">
         <tc-multi-calendar description="Every calendar." .now=${NOW} .date=${NOW} .calendars=${CALENDARS} .events=${EVENTS}></tc-multi-calendar>
-        <tc-multi-calendar look="clean" view="month" .now=${NOW} .date=${NOW} .calendars=${CALENDARS} .events=${EVENTS}></tc-multi-calendar>
-        <tc-multi-calendar look="clean" view="agenda" .now=${NOW} .date=${NOW} .calendars=${CALENDARS} .events=${EVENTS}></tc-multi-calendar>
+        <tc-multi-calendar view="month" .now=${NOW} .date=${NOW} .calendars=${CALENDARS} .events=${EVENTS}></tc-multi-calendar>
+        <tc-multi-calendar view="agenda" .now=${NOW} .date=${NOW} .calendars=${CALENDARS} .events=${EVENTS}></tc-multi-calendar>
       </div>`);
       const el = wrap.querySelector<TcMultiCalendar>("tc-multi-calendar")!;
       await settle();

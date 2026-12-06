@@ -71,9 +71,6 @@ export class AgentLanes {
   @Input() set heading(v: TcAgentLanes["heading"]) {
     this.#el.heading = v;
   }
-  @Input() set look(v: TcAgentLanes["look"]) {
-    this.#el.look = v;
-  }
   /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
   @Input() set hideIcon(v: TcAgentLanes["hideIcon"] | "" | "true" | "false") {
     this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;

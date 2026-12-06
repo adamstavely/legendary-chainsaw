@@ -51,9 +51,6 @@ export class ConversationBranches {
   @Input() set caption(v: TcConversationBranches["caption"]) {
     this.#el.caption = v;
   }
-  @Input() set look(v: TcConversationBranches["look"]) {
-    this.#el.look = v;
-  }
   /**
    * A branch was picked in a switcher, or a new branch was made ({ selected, messageId, index, count }: BranchSelectedChange). Cancelable: prevent it to control `selected`
    * Types $event; the element dispatches the event itself.

@@ -9,7 +9,7 @@
 Generated images as a grid of variations – upscale, regenerate one tile, compare two, download, and alt text for every image
 
 - **Element:** `<tc-image-grid>`
-- **Size:** 15.1 KB gzip · 50.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 15.0 KB gzip · 50.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -489,19 +489,18 @@ says how much of each image shows (“50% Variation 1, 50% Variation 2”).
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 45.6 KB | 12.6 KB |
-| Lit · the library every element is built on, the parts it uses | 22.2 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 41.3 KB | 12.2 KB |
+| Lit · the library every element is built on, the parts it uses | 18.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.6 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.0 KB | – |
-| **Added to a page that already has Lit** | **56.7 KB** | **15.9 KB** |
-| With Lit – the first component on a page | 79.8 KB | 23.5 KB |
+| **Added to a page that already has Lit** | **50.8 KB** | **15.0 KB** |
+| With Lit – the first component on a page | 70.5 KB | 21.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -511,11 +510,11 @@ says how much of each image shows (“50% Variation 1, 50% Variation 2”).
 | --- | --- | --- |
 | First render | **1.3 ms** | the gallery demo's data, 69 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | one item of tiles replaced |
-| First on the page | 9.6 ms | default properties; includes adding its CSS to the document |
-| 100 items | 15 ms | tiles: first render, 1,197 nodes; update 1.3 ms |
-| 1,000 items | 141 ms | tiles: first render, 11,772 nodes; update 7.4 ms |
+| First on the page | 9.0 ms | default properties; includes adding its CSS to the document |
+| 100 items | 11 ms | tiles: first render, 1,197 nodes; update 1.0 ms |
+| 1,000 items | 135 ms | tiles: first render, 11,772 nodes; update 7.5 ms |
 
-1,000 items of tiles: 141 ms. It renders every item, so a first render passes 50 ms (a long task) at about 350 items – page or filter longer lists.
+1,000 items of tiles: 135 ms. It renders every item, so a first render passes 50 ms (a long task) at about 370 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

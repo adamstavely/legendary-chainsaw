@@ -28,9 +28,9 @@ const tool = (el: Element, name: string) => el.querySelector<HTMLButtonElement>(
 
 describe("tc-preview-frame", () => {
   test(`named toolbar buttons, a labelled address and a viewport radio group with one tab stop`, async () => {
-    const el = await fixture<TcPreviewFrame>(html`<tc-preview-frame look=clean src="about:blank"></tc-preview-frame>`);
+    const el = await fixture<TcPreviewFrame>(html`<tc-preview-frame src="about:blank"></tc-preview-frame>`);
     expect(el.dataset.ui).toBe("pvf");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector(".tc-head__title")!.textContent).toBe("Preview");
     expect(tool(el, "back").textContent!.trim()).toBe("Back");
     expect(tool(el, "back").disabled).toBe(true);
@@ -301,14 +301,14 @@ describe("tc-preview-frame", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = document.body.appendChild(document.createElement("div"));
       wrap.style.colorScheme = theme;
       wrap.innerHTML = `
-        <tc-preview-frame look="clean" heading="A" viewport="phone"><div class="mock-page"><h2>Freezers</h2></div></tc-preview-frame>
-        <tc-preview-frame look="clean" heading="B" src="about:blank" loading></tc-preview-frame>
-        <tc-preview-frame look="clean" heading="C" error="Connection refused" url="http://localhost:5173/"></tc-preview-frame>
-        <tc-preview-frame look="clean" heading="" startable></tc-preview-frame>`;
+        <tc-preview-frame heading="A" viewport="phone"><div class="mock-page"><h2>Freezers</h2></div></tc-preview-frame>
+        <tc-preview-frame heading="B" src="about:blank" loading></tc-preview-frame>
+        <tc-preview-frame heading="C" error="Connection refused" url="http://localhost:5173/"></tc-preview-frame>
+        <tc-preview-frame heading="" startable></tc-preview-frame>`;
       wrap.querySelectorAll<TcPreviewFrame>("tc-preview-frame").forEach((el, i) => {
         el.consoleCount = { errors: i, warnings: 2 };
         if (i < 2) el.tabs = TABS;
@@ -587,7 +587,7 @@ total([1]);
     test(`axe (${theme}): the problems list`, async () => {
       const wrap = document.body.appendChild(document.createElement("div"));
       wrap.style.colorScheme = theme;
-      wrap.innerHTML = `<tc-preview-frame look="clean" heading="A"></tc-preview-frame><tc-preview-frame look="clean" heading="B"></tc-preview-frame>`;
+      wrap.innerHTML = `<tc-preview-frame heading="A"></tc-preview-frame><tc-preview-frame heading="B"></tc-preview-frame>`;
       const els = [...wrap.querySelectorAll<TcPreviewFrame>("tc-preview-frame")];
       for (const el of els) el.html = BROKEN;
       await settle(wrap);

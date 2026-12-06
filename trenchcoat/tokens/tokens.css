@@ -231,10 +231,10 @@
 }
 
 /* ---------------------------------------------------------------- 2. Semantic and pattern tokens
- * On :root and on every Trenchcoat host (each carries data-look), so a token a page sets on a wrapper still reaches
+ * On :root and on every Trenchcoat host (each carries data-tc), so a token a page sets on a wrapper still reaches
  * the tokens built on it inside each component.
  */
-:where(:root, [data-look]) {
+:where(:root, [data-tc]) {
   /* Text – never put meaningful text in text-disabled (decorative or disabled only) */
   --tc-text-strong: light-dark(#000000, #ffffff);
   --tc-text-primary: light-dark(rgba(0, 0, 0, 0.88), rgba(255, 255, 255, 0.9));
@@ -389,14 +389,14 @@
   /* Effects */
   --tc-shimmer: light-dark(rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.3));
   --tc-scrim: light-dark(rgba(0, 0, 0, 0.24), rgba(0, 0, 0, 0.6));
-  /* Elevation (geometry per look, colours follow the theme) */
+  /* Elevation (colours follow the theme) */
   --tc-shadow-control: 0 0 0 0.5px var(--tc-border-default), 0 1px 1px -1px var(--tc-shadow-color), 0 1px 2px 0 var(--tc-shadow-color);
   --tc-shadow-raised: 0 0 0 0.5px var(--tc-border-default), 0 1px 1px -1px var(--tc-shadow-color), 0 1px 2px 0 var(--tc-shadow-color);
   --tc-shadow-raised-hover: 0 0 0 0.5px var(--tc-border-strong), 0 1px 1px -1px var(--tc-shadow-color), 0 1px 3px 0 var(--tc-shadow-color);
   --tc-shadow-overlay: 0 0 0 0.5px var(--tc-border-strong), 0 12px 28px -10px var(--tc-shadow-color-strong), 0 1px 2px 0 var(--tc-shadow-color);
   --tc-shadow-sunken: inset 0 0 0 0.5px var(--tc-border-default);
 
-  /* Look-level scale choices */
+  /* Scale choices */
   --tc-hairline: 0.5px;
   --tc-font-weight-strong: var(--tc-font-weight-medium);
   --tc-ease-move: var(--tc-ease-emphasized);
@@ -555,21 +555,21 @@
  * scripts/tokens.mjs FORCED_RULES, checked by tokens.mjs --check.
  */
 @media (forced-colors: active) {
-  :where([data-look], [data-look] *):not(#tc-fc):is(button, [role="button"], [role="switch"], [role="combobox"], [role="checkbox"], [role="radio"], input:not([type="hidden"]), select, textarea):not([role="option"], [role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"], [role="tab"], [role="treeitem"], [role="gridcell"], [role="row"]) { border: 1px solid ButtonText !important; }
-  :where([data-look], [data-look] *):not(#tc-fc):is(input, select, textarea) { border-color: FieldText !important; }
-  :where([data-look], [data-look] *):not(#tc-fc):is([role="listbox"], [role="menu"], [role="dialog"], [role="tooltip"], [role="tablist"], [role="radiogroup"]) { outline: 1px solid CanvasText; }
-  :where([data-look], [data-look] *):not(#tc-fc):is([aria-selected="true"], [aria-pressed="true"], [aria-checked="true"], [aria-current]:not([aria-current="false"])) { forced-color-adjust: none; background: Highlight !important; color: HighlightText !important; }
-  :where([data-look], [data-look] *):not(#tc-fc):is([aria-selected="true"], [aria-pressed="true"], [aria-checked="true"], [aria-current]:not([aria-current="false"])) * { color: HighlightText !important; background: none !important; }
-  :where([data-look], [data-look] *):not(#tc-fc)[role="switch"] span:empty { background: ButtonText !important; }
-  :where([data-look], [data-look] *):not(#tc-fc)[role="switch"][aria-checked="true"] span:empty { background: HighlightText !important; }
-  :where([data-look], [data-look] *):not(#tc-fc):is(:disabled, [aria-disabled="true"]) { color: GrayText !important; border-color: GrayText !important; }
+  :where([data-tc], [data-tc] *):not(#tc-fc):is(button, [role="button"], [role="switch"], [role="combobox"], [role="checkbox"], [role="radio"], input:not([type="hidden"]), select, textarea):not([role="option"], [role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"], [role="tab"], [role="treeitem"], [role="gridcell"], [role="row"]) { border: 1px solid ButtonText !important; }
+  :where([data-tc], [data-tc] *):not(#tc-fc):is(input, select, textarea) { border-color: FieldText !important; }
+  :where([data-tc], [data-tc] *):not(#tc-fc):is([role="listbox"], [role="menu"], [role="dialog"], [role="tooltip"], [role="tablist"], [role="radiogroup"]) { outline: 1px solid CanvasText; }
+  :where([data-tc], [data-tc] *):not(#tc-fc):is([aria-selected="true"], [aria-pressed="true"], [aria-checked="true"], [aria-current]:not([aria-current="false"])) { forced-color-adjust: none; background: Highlight !important; color: HighlightText !important; }
+  :where([data-tc], [data-tc] *):not(#tc-fc):is([aria-selected="true"], [aria-pressed="true"], [aria-checked="true"], [aria-current]:not([aria-current="false"])) * { color: HighlightText !important; background: none !important; }
+  :where([data-tc], [data-tc] *):not(#tc-fc)[role="switch"] span:empty { background: ButtonText !important; }
+  :where([data-tc], [data-tc] *):not(#tc-fc)[role="switch"][aria-checked="true"] span:empty { background: HighlightText !important; }
+  :where([data-tc], [data-tc] *):not(#tc-fc):is(:disabled, [aria-disabled="true"]) { color: GrayText !important; border-color: GrayText !important; }
 }
 
 /* ---------------------------------------------------------------- 4. Fallback for browsers without light-dark()
  * GENERATED by `node scripts/tokens.mjs` from section 2 – do not edit by hand.
  */
 @supports not (color: light-dark(#000, #fff)) {
-  :where(:root, [data-look]) {
+  :where(:root, [data-tc]) {
     --tc-text-strong: #000000;
     --tc-text-primary: rgba(0, 0, 0, 0.88);
     --tc-text-secondary: rgba(0, 0, 0, 0.68);
@@ -659,7 +659,7 @@
   }
   @media (prefers-color-scheme: dark) {
   :where(:root:not([data-theme="light"], [data-tc-theme="light"]), [data-tc-theme="system"]),
-  :where(:root:not([data-theme="light"], [data-tc-theme="light"]), [data-tc-theme="system"]) :where([data-look]) {
+  :where(:root:not([data-theme="light"], [data-tc-theme="light"]), [data-tc-theme="system"]) :where([data-tc]) {
     --tc-text-strong: #ffffff;
     --tc-text-primary: rgba(255, 255, 255, 0.9);
     --tc-text-secondary: rgba(255, 255, 255, 0.66);
@@ -749,7 +749,7 @@
   }
   }
   :where([data-theme="light"], [data-tc-theme="light"]),
-  :where([data-theme="light"], [data-tc-theme="light"]) :where([data-look]) {
+  :where([data-theme="light"], [data-tc-theme="light"]) :where([data-tc]) {
     --tc-text-strong: #000000;
     --tc-text-primary: rgba(0, 0, 0, 0.88);
     --tc-text-secondary: rgba(0, 0, 0, 0.68);
@@ -838,7 +838,7 @@
     --tc-seg-thumb-bg: #ffffff;
   }
   :where(.dark, [data-theme="dark"], [data-tc-theme="dark"]),
-  :where(.dark, [data-theme="dark"], [data-tc-theme="dark"]) :where([data-look]) {
+  :where(.dark, [data-theme="dark"], [data-tc-theme="dark"]) :where([data-tc]) {
     --tc-text-strong: #ffffff;
     --tc-text-primary: rgba(255, 255, 255, 0.9);
     --tc-text-secondary: rgba(255, 255, 255, 0.66);

@@ -31,7 +31,7 @@ describe("tc-smart-recommendation", () => {
   test("the host is the root and the region, named by the heading", async () => {
     const el = await fixture<TcSmartRecommendation>(html`<tc-smart-recommendation .options=${options}></tc-smart-recommendation>`);
     expect(el.dataset.ui).toBe("sr");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.getAttribute("role")).toBe("region");
     expect(el.getAttribute("aria-label")).toBe("Smart recommendation");
     el.heading = "Recommended";
@@ -40,8 +40,8 @@ describe("tc-smart-recommendation", () => {
   });
 
   test(`value, accepted and open follow their properties`, async () => {
-    const el = await fixture<TcSmartRecommendation>(html`<tc-smart-recommendation look=clean .options=${options}></tc-smart-recommendation>`);
-    expect(el.dataset.look).toBe("clean");
+    const el = await fixture<TcSmartRecommendation>(html`<tc-smart-recommendation .options=${options}></tc-smart-recommendation>`);
+    expect(el.dataset.tc).toBe("");
     expect(reason(el)).toBe("Only changed rows move.");
     el.value = "full";
     await settle();
@@ -60,13 +60,13 @@ describe("tc-smart-recommendation", () => {
   });
 
   test(`an empty options list renders instead of crashing`, async () => {
-    const el = await fixture<TcSmartRecommendation>(html`<tc-smart-recommendation look=clean .options=${[]}></tc-smart-recommendation>`);
+    const el = await fixture<TcSmartRecommendation>(html`<tc-smart-recommendation .options=${[]}></tc-smart-recommendation>`);
     expect(reason(el)).toMatch(/No recommendation/);
     expect(button(el, /Accept/)).toBeUndefined();
   });
 
   test(`picking an alternative is reported, and a new set of options goes back to the recommendation`, async () => {
-    const el = await fixture<TcSmartRecommendation>(html`<tc-smart-recommendation look=clean .options=${options}></tc-smart-recommendation>`);
+    const el = await fixture<TcSmartRecommendation>(html`<tc-smart-recommendation .options=${options}></tc-smart-recommendation>`);
     const seen: string[] = [];
     el.addEventListener("tc-value-change", (e) => seen.push((e as unknown as CustomEvent<{ value: string }>).detail.value));
     button(el, /Alternatives/).click();
@@ -81,7 +81,7 @@ describe("tc-smart-recommendation", () => {
   });
 
   test(`a new set of options clears an uncontrolled acceptance`, async () => {
-    const el = await fixture<TcSmartRecommendation>(html`<tc-smart-recommendation look=clean .options=${options}></tc-smart-recommendation>`);
+    const el = await fixture<TcSmartRecommendation>(html`<tc-smart-recommendation .options=${options}></tc-smart-recommendation>`);
     button(el, /Accept incremental sync/).click();
     await settle();
     expect(el.hasAttribute("data-accepted")).toBe(true);
@@ -97,7 +97,7 @@ describe("tc-smart-recommendation", () => {
       accepted.push(o);
       return new Promise<void>((resolve, reject) => calls.push({ resolve, reject }));
     };
-    const el = await fixture<TcSmartRecommendation>(html`<tc-smart-recommendation look=clean .options=${options} .acceptOption=${acceptOption}></tc-smart-recommendation>`);
+    const el = await fixture<TcSmartRecommendation>(html`<tc-smart-recommendation .options=${options} .acceptOption=${acceptOption}></tc-smart-recommendation>`);
     const accept = () => button(el, /Accept incremental sync/);
     accept().click();
     await settle();
@@ -115,7 +115,7 @@ describe("tc-smart-recommendation", () => {
   });
 
   test(`controlled accepted – Accept is reported, not applied`, async () => {
-    const el = await fixture<TcSmartRecommendation>(html`<tc-smart-recommendation look=clean .options=${options}></tc-smart-recommendation>`);
+    const el = await fixture<TcSmartRecommendation>(html`<tc-smart-recommendation .options=${options}></tc-smart-recommendation>`);
     const seen: (string | null)[] = [];
     el.addEventListener("tc-accepted-change", (e) => {
       e.preventDefault();
@@ -128,7 +128,7 @@ describe("tc-smart-recommendation", () => {
   });
 
   test(`controlled open – the head is reported, not applied`, async () => {
-    const el = await fixture<TcSmartRecommendation>(html`<tc-smart-recommendation look=clean .options=${options}></tc-smart-recommendation>`);
+    const el = await fixture<TcSmartRecommendation>(html`<tc-smart-recommendation .options=${options}></tc-smart-recommendation>`);
     el.addEventListener("tc-open-change", (e) => e.preventDefault());
     el.querySelector<HTMLButtonElement>(".ui-sr__toggle")!.click();
     await settle();
@@ -136,7 +136,7 @@ describe("tc-smart-recommendation", () => {
   });
 
   test(`menu – focus moves in, arrows move, Esc returns focus to the trigger`, async () => {
-    const el = await fixture<TcSmartRecommendation>(html`<tc-smart-recommendation look=clean .options=${options}></tc-smart-recommendation>`);
+    const el = await fixture<TcSmartRecommendation>(html`<tc-smart-recommendation .options=${options}></tc-smart-recommendation>`);
     const trigger = button(el, /Alternatives/);
     trigger.focus();
     trigger.click();
@@ -163,7 +163,7 @@ describe("tc-smart-recommendation", () => {
   });
 
   test(`picking an option closes the menu and returns focus to the trigger`, async () => {
-    const el = await fixture<TcSmartRecommendation>(html`<tc-smart-recommendation look=clean .options=${options}></tc-smart-recommendation>`);
+    const el = await fixture<TcSmartRecommendation>(html`<tc-smart-recommendation .options=${options}></tc-smart-recommendation>`);
     button(el, /Alternatives/).click();
     await settle();
     const full = item(el, /Full sync/);
@@ -175,7 +175,7 @@ describe("tc-smart-recommendation", () => {
   });
 
   test(`a pointer outside closes the menu`, async () => {
-    const el = await fixture<TcSmartRecommendation>(html`<tc-smart-recommendation look=clean .options=${options}></tc-smart-recommendation>`);
+    const el = await fixture<TcSmartRecommendation>(html`<tc-smart-recommendation .options=${options}></tc-smart-recommendation>`);
     button(el, /Alternatives/).click();
     await settle();
     document.body.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
@@ -184,7 +184,7 @@ describe("tc-smart-recommendation", () => {
   });
 
   test(`Accept moves focus to Undo, Undo back to Accept (2.4.3)`, async () => {
-    const el = await fixture<TcSmartRecommendation>(html`<tc-smart-recommendation look=clean .options=${options}></tc-smart-recommendation>`);
+    const el = await fixture<TcSmartRecommendation>(html`<tc-smart-recommendation .options=${options}></tc-smart-recommendation>`);
     const accept = button(el, /Accept incremental sync/);
     accept.focus();
     accept.click();
@@ -232,10 +232,10 @@ describe("tc-smart-recommendation", () => {
     await act(async () => root.unmount());
   });
 
-  test("axe: no violations in either look", async () => {
+  test("axe: no violations", async () => {
     const wrap = await fixture(html`<div>
       <tc-smart-recommendation .options=${options}></tc-smart-recommendation>
-      <tc-smart-recommendation look="clean" heading="Clean" .options=${options} .accepted=${"inc"}></tc-smart-recommendation>
+      <tc-smart-recommendation heading="Clean" .options=${options} .accepted=${"inc"}></tc-smart-recommendation>
     </div>`);
     // Contrast is checked once the entrance fades have finished
     await finish(wrap);

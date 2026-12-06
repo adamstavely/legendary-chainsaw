@@ -39,9 +39,6 @@ export class ContentShield {
   @Input() set labels(v: TcContentShield["labels"]) {
     this.#el.labels = v;
   }
-  @Input() set look(v: TcContentShield["look"]) {
-    this.#el.look = v;
-  }
   /**
    * It was revealed or hidden ({ revealed }: ContentShieldRevealedChange); cancelable – prevented, `revealed` stays as it was
    * Types $event; the element dispatches the event itself.

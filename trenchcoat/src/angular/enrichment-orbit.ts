@@ -23,7 +23,4 @@ export class EnrichmentOrbit {
   @Input() set neutral(v: TcEnrichmentOrbit["neutral"] | "" | "true" | "false") {
     this.#el.neutral = typeof v === "string" ? v !== "false" : v;
   }
-  @Input() set look(v: TcEnrichmentOrbit["look"]) {
-    this.#el.look = v;
-  }
 }

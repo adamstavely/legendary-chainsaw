@@ -75,9 +75,6 @@ export class ProfileHeader {
   @Input() set tabsLabel(v: TcProfileHeader["tabsLabel"]) {
     this.#el.tabsLabel = v;
   }
-  @Input() set look(v: TcProfileHeader["look"]) {
-    this.#el.look = v;
-  }
   /**
    * An action button, or the overflow button, was used ({ id }: ProfileActionEvent; "more" for the overflow button)
    * Types $event; the element dispatches the event itself.

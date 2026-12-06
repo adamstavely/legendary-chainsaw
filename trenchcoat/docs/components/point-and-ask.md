@@ -9,7 +9,7 @@
 Pin or box parts of an image and ask about them – numbered marks you drag, nudge and resize from the keyboard, a question per mark and one over all, and answers streamed back under each
 
 - **Element:** `<tc-point-and-ask>`
-- **Size:** 10.1 KB gzip · 32.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.1 KB gzip · 32.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -488,18 +488,17 @@ removed” and “Answers ready” when `busy` turns off. While `busy` the card 
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 24.8 KB | 7.7 KB |
-| Lit · the library every element is built on, the parts it uses | 19.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 23.9 KB | 7.6 KB |
+| Lit · the library every element is built on, the parts it uses | 16.1 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **34.4 KB** | **10.6 KB** |
-| With Lit – the first component on a page | 55.1 KB | 17.4 KB |
+| **Added to a page that already has Lit** | **32.1 KB** | **10.1 KB** |
+| With Lit – the first component on a page | 49.2 KB | 16.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -507,13 +506,13 @@ removed” and “Answers ready” when `busy` turns off. While `busy` the card 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.6 ms** | the gallery demo's data, 99 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of marks replaced |
-| First on the page | 19 ms | default properties; includes adding its CSS to the document |
-| 100 items | 17 ms | marks: first render, 2,255 nodes; update 1.5 ms |
-| 1,000 items | 101 ms | marks: first render, 22,055 nodes; update 7.7 ms |
+| First render | **1.0 ms** | the gallery demo's data, 99 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of marks replaced |
+| First on the page | 9.9 ms | default properties; includes adding its CSS to the document |
+| 100 items | 8.5 ms | marks: first render, 2,255 nodes; update 1.0 ms |
+| 1,000 items | 93 ms | marks: first render, 22,055 nodes; update 8.1 ms |
 
-1,000 items of marks: 101 ms. It renders every item, so a first render passes 50 ms (a long task) at about 490 items – page or filter longer lists.
+1,000 items of marks: 93 ms. It renders every item, so a first render passes 50 ms (a long task) at about 540 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

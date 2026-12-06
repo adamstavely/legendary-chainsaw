@@ -9,7 +9,7 @@
 Rows a model reads off an invoice, receipt or claim, to fix, total and confirm – rows that stream in, "Check" on the cells it wasn't sure of, every cell edited in place with locale numbers, a subtotal, tax and total that recompute as you type, and a warning when the total doesn't match the document's
 
 - **Element:** `<tc-line-items>`
-- **Size:** 10.9 KB gzip · 35.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.8 KB gzip · 34.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -440,22 +440,21 @@ While rows stream, Confirm is `aria-disabled` with the reason as its description
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 27.3 KB | 8.5 KB |
-| Lit · the library every element is built on, the parts it uses | 21.2 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 26.1 KB | 8.3 KB |
+| Lit · the library every element is built on, the parts it uses | 17.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **37.5 KB** | **11.5 KB** |
-| With Lit – the first component on a page | 59.8 KB | 18.8 KB |
+| **Added to a page that already has Lit** | **34.8 KB** | **10.8 KB** |
+| With Lit – the first component on a page | 53.6 KB | 17.3 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -463,13 +462,13 @@ While rows stream, Confirm is `aria-disabled` with the reason as its description
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.6 ms** | the gallery demo's data, 153 DOM nodes – to layout, median of 7 |
+| First render | **3.4 ms** | the gallery demo's data, 153 DOM nodes – to layout, median of 7 |
 | Typical update | **1.0 ms** | one item of items replaced |
-| First on the page | 17 ms | default properties; includes adding its CSS to the document |
-| 100 items | 24 ms | items: first render, 2,281 nodes; update 6.4 ms |
-| 1,000 items | 135 ms | items: first render, 22,441 nodes; update 36 ms |
+| First on the page | 19 ms | default properties; includes adding its CSS to the document |
+| 100 items | 25 ms | items: first render, 2,281 nodes; update 6.4 ms |
+| 1,000 items | 147 ms | items: first render, 22,441 nodes; update 37 ms |
 
-1,000 items of items: 135 ms. It renders every item, so a first render passes 50 ms (a long task) at about 370 items – page or filter longer lists.
+1,000 items of items: 147 ms. It renders every item, so a first render passes 50 ms (a long task) at about 340 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -361,7 +361,7 @@ const SCENES: Record<PageStateKind, () => SVGTemplateResult> = {
  */
 export class TcPageState extends TcElement {
   static override ui = "pgs";
-  static override looks = false;
+  static override scoped = false;
   static override css = css;
 
   /** Which state: "nothing-found", "offline", "something-wrong", "link-expired", "no-access", "limit-reached", "first-use", "not-found", "maintenance", "session-expired", "access-requested", "coming-soon", "region-unavailable" or "ai-unavailable" */

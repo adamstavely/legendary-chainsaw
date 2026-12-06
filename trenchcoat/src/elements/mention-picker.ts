@@ -799,7 +799,7 @@ export class TcMentionPicker extends TcElement {
     const chip = this.ownerDocument.createElement("span");
     chip.className = "ui-mnp__chip";
     chip.contentEditable = "false";
-    chip.dataset.look = "clean";
+    chip.dataset.tc = "";
     chip.dataset.trigger = trigger;
     chip.dataset.id = item.id;
     chip.textContent = token;

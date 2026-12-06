@@ -59,9 +59,6 @@ export class ReflectionGate {
   @Input() set labels(v: TcReflectionGate["labels"]) {
     this.#el.labels = v;
   }
-  @Input() set look(v: TcReflectionGate["look"]) {
-    this.#el.look = v;
-  }
   /**
    * The person edited a field; detail `{ value }`: ReflectionGateValueChange. Cancelable.
    * Types $event; the element dispatches the event itself.

@@ -24,7 +24,7 @@ const RUNS: RunLogRun[] = [
   { id: "c", status: "running", agent: "Invoice matcher", trigger: "Webhook", startedAt: NOW - 1 * MIN, steps: 3 },
   { id: "d", status: "succeeded", agent: "Vendor risk monitor", trigger: "Schedule", startedAt: NOW - 3 * 86_400_000, duration: 70_000, cost: 0.05 },
 ];
-const make = (look: "clean" = "clean", runs = RUNS) => fixture<TcRunLog>(html`<tc-run-log look=${look} locale="en-US" .now=${NOW} .runs=${runs}></tc-run-log>`);
+const make = (runs = RUNS) => fixture<TcRunLog>(html`<tc-run-log locale="en-US" .now=${NOW} .runs=${runs}></tc-run-log>`);
 const rows = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-runl__row")];
 const ids = (el: Element) => rows(el).map((r) => r.dataset.id);
 const text = (el: Element | null) => el?.textContent!.replace(/\s+/g, " ").trim();
@@ -37,9 +37,9 @@ const key = async (el: TcRunLog, k: string, target: Element = document.activeEle
 
 describe("tc-run-log", () => {
   test(`a grid of runs, newest first, with words, times and one tab stop`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("runl");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     const grid = el.querySelector('[role="treegrid"]')!;
     expect(grid.getAttribute("aria-labelledby")).toBe(el.querySelector("h3")!.id);
     expect([...grid.querySelectorAll('[role="columnheader"]')].map(text)).toEqual(["Status", "Agent", "Trigger", "Started", "Duration", "Steps", "Tokens", "Cost", "User"]);
@@ -165,7 +165,7 @@ describe("tc-run-log", () => {
   });
 
   test("no runs and narrow width", async () => {
-    const empty = await make("clean", []);
+    const empty = await make([]);
     expect(text(empty.querySelector(".ui-runl__empty"))).toBe("No runs yet");
     const el = await make();
     el.style.width = "380px";
@@ -198,7 +198,7 @@ describe("tc-run-log", () => {
       test(`axe: ${theme}`, async () => {
         document.documentElement.classList.toggle("dark", theme === "dark");
         document.documentElement.style.colorScheme = theme;
-        const el = await make("clean");
+        const el = await make();
         el.live = true;
         el.expanded = ["b"];
         await el.updateComplete;

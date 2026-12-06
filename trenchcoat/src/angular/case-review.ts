@@ -67,9 +67,6 @@ export class CaseReview {
   @Input() set labels(v: TcCaseReview["labels"]) {
     this.#el.labels = v;
   }
-  @Input() set look(v: TcCaseReview["look"]) {
-    this.#el.look = v;
-  }
   /**
    * A decision was recorded ({ decision, option, followedSuggestion }: CaseDecisionChange); cancelable – prevented, `decision` stays as it was
    * Types $event; the element dispatches the event itself.

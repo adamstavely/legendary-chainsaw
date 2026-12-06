@@ -30,14 +30,14 @@ const EVENTS: TimelineEvent[] = [
 const titles = (el: Element) => [...el.querySelectorAll(".ui-etl__title-text")].map((t) => t.textContent);
 const btn = (el: Element, id: string) => el.querySelector<HTMLButtonElement>(`[data-event="${id}"]`)!;
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
-const make = (look: "clean" = "clean") =>
-  fixture<TcEntityTimeline>(html`<tc-entity-timeline look=${look} description="A review." .events=${EVENTS} .categories=${CATS}></tc-entity-timeline>`);
+const make = () =>
+  fixture<TcEntityTimeline>(html`<tc-entity-timeline description="A review." .events=${EVENTS} .categories=${CATS}></tc-entity-timeline>`);
 
 describe("tc-entity-timeline", () => {
   test(`newest first, grouped by month, with tags, a source grade and a flag`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("etl");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(titles(el)).toEqual(["Payment held", "Wire sent", "Account opened"]);
     const months = [...el.querySelectorAll(".ui-etl__month")].map((m) => m.textContent);
     expect(months).toHaveLength(2);
@@ -179,10 +179,10 @@ describe("tc-entity-timeline", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-entity-timeline description="A review." .events=${EVENTS} .categories=${CATS} .selected=${"held"}></tc-entity-timeline>
-        <tc-entity-timeline look="clean" .events=${EVENTS} .categories=${CATS}></tc-entity-timeline>
+        <tc-entity-timeline .events=${EVENTS} .categories=${CATS}></tc-entity-timeline>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

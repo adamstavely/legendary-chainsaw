@@ -581,7 +581,7 @@ const scenes: Record<"light" | "dark", string> = {
  */
 export class TcProjectFlow extends TcElement {
   static override ui = "pf";
-  static override looks = false;
+  static override scoped = false;
 
   /** Light or dark cards; without it the scene follows the page theme */
   @property() accessor theme: "light" | "dark" | undefined = undefined;

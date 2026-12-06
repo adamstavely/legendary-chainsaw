@@ -9,7 +9,7 @@
 A run's restore points on a timeline – what each one captured, what going back discards, and “go back to step 4 and try again”, with earlier attempts kept as branches
 
 - **Element:** `<tc-run-checkpoints>`
-- **Size:** 14.2 KB gzip · 50.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.2 KB gzip · 50.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -486,17 +486,16 @@ earlier attempt, First attempt: 6 steps.”
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 45.0 KB | 11.9 KB |
-| Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 41.3 KB | 11.5 KB |
+| Lit · the library every element is built on, the parts it uses | 18.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.6 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.0 KB | – |
-| **Added to a page that already has Lit** | **55.6 KB** | **15.1 KB** |
-| With Lit – the first component on a page | 78.3 KB | 22.6 KB |
+| **Added to a page that already has Lit** | **50.5 KB** | **14.2 KB** |
+| With Lit – the first component on a page | 69.6 KB | 20.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -504,13 +503,13 @@ earlier attempt, First attempt: 6 steps.”
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.8 ms** | the gallery demo's data, 164 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of checkpoints replaced |
-| First on the page | 9.5 ms | default properties; includes adding its CSS to the document |
-| 100 items | 9.7 ms | checkpoints: first render, 1,491 nodes; update 1.0 ms |
-| 1,000 items | 119 ms | checkpoints: first render, 14,241 nodes; update 7.5 ms |
+| First render | **2.2 ms** | the gallery demo's data, 164 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of checkpoints replaced |
+| First on the page | 14 ms | default properties; includes adding its CSS to the document |
+| 100 items | 12 ms | checkpoints: first render, 1,491 nodes; update 1.1 ms |
+| 1,000 items | 110 ms | checkpoints: first render, 14,241 nodes; update 8.7 ms |
 
-1,000 items of checkpoints: 119 ms. It renders every item, so a first render passes 50 ms (a long task) at about 420 items – page or filter longer lists.
+1,000 items of checkpoints: 110 ms. It renders every item, so a first render passes 50 ms (a long task) at about 450 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

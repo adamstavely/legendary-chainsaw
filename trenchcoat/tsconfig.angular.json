@@ -17,7 +17,7 @@
     "rootDir": "src/angular",
     "outDir": "dist/angular",
     "baseUrl": ".",
-    "paths": { "@adamstavely/trenchcoat/look-provider": ["dist/types/elements/internal/look.d.ts"], "@adamstavely/trenchcoat/*": ["dist/types/elements/*"] },
+    "paths": { "@adamstavely/trenchcoat/*": ["dist/types/elements/*"] },
     "types": []
   },
   "angularCompilerOptions": {

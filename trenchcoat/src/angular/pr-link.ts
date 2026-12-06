@@ -83,9 +83,6 @@ export class PrLink {
   @Input() set labels(v: TcPrLink["labels"]) {
     this.#el.labels = v;
   }
-  @Input() set look(v: TcPrLink["look"]) {
-    this.#el.look = v;
-  }
   /**
    * The card opened or closed ({ open }: PrLinkOpenChange)
    * Types $event; the element dispatches the event itself.

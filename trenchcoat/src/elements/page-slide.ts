@@ -40,7 +40,7 @@ const FALLBACK_DURATION = 360;
  */
 export class TcPageSlide extends TcElement {
   static override ui = "pgsl";
-  static override looks = false;
+  static override scoped = false;
 
   /** The key of the view on show – change it to slide to another view */
   @property({ reflect: true }) accessor view = "";

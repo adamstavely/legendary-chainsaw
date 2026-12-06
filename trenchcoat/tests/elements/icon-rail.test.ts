@@ -26,14 +26,14 @@ const MORE = [
   { id: "x", label: "Export" },
   { id: "y", label: "Settings" },
 ];
-const rail = (look = "clean", selected: string | null = null) =>
-  fixture<TcIconRail>(html`<tc-icon-rail look=${look} label="Views" .items=${ITEMS} .moreItems=${MORE} .selected=${selected}></tc-icon-rail>`);
+const rail = (selected: string | null = null) =>
+  fixture<TcIconRail>(html`<tc-icon-rail label="Views" .items=${ITEMS} .moreItems=${MORE} .selected=${selected}></tc-icon-rail>`);
 const btn = (el: Element, name: string) => el.querySelector<HTMLButtonElement>(`.ui-irl__button[aria-label="${name}"]`)!;
 const key = (el: Element, k: string) => el.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, composed: true, cancelable: true }));
 
 describe("tc-icon-rail", () => {
   test(`a named toolbar with one tab stop, on the chosen button`, async () => {
-    const el = await rail("clean", "b");
+    const el = await rail("b");
     expect(el.dataset.ui).toBe("irl");
     expect(el.querySelector('[role="toolbar"]')!.getAttribute("aria-label")).toBe("Views");
     expect([...el.querySelectorAll('[tabindex="0"]')].map((b) => b.getAttribute("aria-label"))).toEqual(["Beta"]);
@@ -232,7 +232,7 @@ describe("tc-icon-rail", () => {
   for (const scheme of ["light", "dark"]) {
     test(`axe: clean, ${scheme}, with the menu open`, async () => {
       document.documentElement.style.colorScheme = scheme;
-      const el = await rail("clean", "a");
+      const el = await rail("a");
       btn(el, "More").click();
       await settle();
       await finish(el);

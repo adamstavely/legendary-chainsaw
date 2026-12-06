@@ -42,8 +42,8 @@ const QUERY: QueryGroup = {
 
 const dateWords = (y: number, m: number, d: number) => new Intl.DateTimeFormat(undefined, { day: "numeric", month: "short", year: "numeric" }).format(new Date(y, m - 1, d));
 const cond = (el: Element, id: string) => el.querySelector<HTMLElement>(`[data-node="${id}"]`)!;
-const make = (look: "clean" = "clean", value: QueryGroup = QUERY) =>
-  fixture<TcQueryBuilder>(html`<tc-query-builder look=${look} description="Find files." .fields=${FIELDS} .value=${value}></tc-query-builder>`);
+const make = (value: QueryGroup = QUERY) =>
+  fixture<TcQueryBuilder>(html`<tc-query-builder description="Find files." .fields=${FIELDS} .value=${value}></tc-query-builder>`);
 const change = (el: HTMLInputElement | HTMLSelectElement, value: string) => {
   el.value = value;
   el.dispatchEvent(new Event("change", { bubbles: true }));
@@ -51,9 +51,9 @@ const change = (el: HTMLInputElement | HTMLSelectElement, value: string) => {
 
 describe("tc-query-builder", () => {
   test(`the host, the conditions with labelled controls, the nested group and the read-back`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("qb");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelectorAll(".ui-qb__cond")).toHaveLength(3);
     expect(el.querySelectorAll(".ui-qb__group[data-nested]")).toHaveLength(1);
     expect(cond(el, "c1").querySelector("select")!.getAttribute("aria-label")).toBe("Field, condition 1");
@@ -115,7 +115,7 @@ describe("tc-query-builder", () => {
   });
 
   test("between takes two values; text operators quote and wildcard; is-not negates", async () => {
-    const el = await make("clean", {
+    const el = await make({
       kind: "group",
       id: "root",
       join: "or",
@@ -133,7 +133,7 @@ describe("tc-query-builder", () => {
 
   test("values that would break the query string are quoted, with backslashes and quotes escaped", async () => {
     const q = (value: string) =>
-      make("clean", { kind: "group", id: "root", join: "and", children: [{ kind: "condition", id: "a", field: "owner", operator: "is", value }] }).then((el) => el.query);
+      make({ kind: "group", id: "root", join: "and", children: [{ kind: "condition", id: "a", field: "owner", operator: "is", value }] }).then((el) => el.query);
     expect(await q("C:\\a b\\")).toBe('owner:"C:\\\\a b\\\\"');
     expect(await q('say "hi"')).toBe('owner:"say \\"hi\\""');
     expect(await q("-draft")).toBe('owner:"-draft"');
@@ -271,10 +271,10 @@ describe("tc-query-builder", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-query-builder description="Find files." .fields=${FIELDS} .value=${QUERY}></tc-query-builder>
-        <tc-query-builder look="clean" .fields=${FIELDS} .value=${{ ...QUERY, children: [{ kind: "condition", id: "x", field: "type", operator: "any-of", value: ["image"] }] }}></tc-query-builder>
+        <tc-query-builder .fields=${FIELDS} .value=${{ ...QUERY, children: [{ kind: "condition", id: "x", field: "type", operator: "any-of", value: ["image"] }] }}></tc-query-builder>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

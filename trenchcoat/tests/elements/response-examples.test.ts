@@ -33,8 +33,8 @@ const EXAMPLES: ResponseExample[] = [
   { status: 503, body: { error: "unavailable" } },
 ];
 
-const make = (look: "clean" = "clean") =>
-  fixture<TcResponseExamples>(html`<tc-response-examples look=${look} heading="GET /records/{id}" .examples=${EXAMPLES}></tc-response-examples>`);
+const make = () =>
+  fixture<TcResponseExamples>(html`<tc-response-examples heading="GET /records/{id}" .examples=${EXAMPLES}></tc-response-examples>`);
 const tabs = (el: Element) => [...el.querySelectorAll<HTMLElement>('[role="tab"]')];
 const code = (el: Element) => el.querySelector<TcCodeBlock>("tc-code-block");
 
@@ -50,9 +50,9 @@ describe("tc-response-examples", () => {
   });
 
   test(`a tab per status with its class in words; the first shows`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("rex");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     const t = tabs(el);
     expect(t.map((x) => x.textContent!.replace(/\s+/g, " ").trim())).toEqual([
       "200 OK , Success",
@@ -200,10 +200,10 @@ describe("tc-response-examples", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = document.body.appendChild(document.createElement("div"));
       wrap.style.cssText = `color-scheme: ${theme}`;
-      wrap.innerHTML = `<tc-response-examples look="clean" headers-open></tc-response-examples><tc-response-examples look="clean" status="429" headers-open></tc-response-examples>`;
+      wrap.innerHTML = `<tc-response-examples headers-open></tc-response-examples><tc-response-examples status="429" headers-open></tc-response-examples>`;
       wrap.querySelectorAll<TcResponseExamples>("tc-response-examples").forEach((el) => (el.examples = EXAMPLES));
       await settle(wrap);
       await finish(wrap);

@@ -9,7 +9,7 @@
 A focused workspace for what your agents want to do – the queue sorted by risk, one item at a time with the shaky spans marked, Approve, Edit, Reject and Skip on single keys, a stamp as each one leaves and the next one rising in
 
 - **Element:** `<tc-review-center>`
-- **Size:** 23.5 KB gzip · 86.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 23.5 KB gzip · 86.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -519,19 +519,18 @@ queue.” when saving fails.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 102.5 KB | 22.1 KB |
-| Lit · the library every element is built on, the parts it uses | 22.2 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 76.5 KB | 20.4 KB |
+| Lit · the library every element is built on, the parts it uses | 18.8 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.7 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/decision-bar` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **113.7 KB** | **25.6 KB** |
-| With Lit – the first component on a page | 136.8 KB | 33.1 KB |
+| **Added to a page that already has Lit** | **86.1 KB** | **23.5 KB** |
+| With Lit – the first component on a page | 105.8 KB | 30.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -539,13 +538,13 @@ queue.” when saving fails.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.9 ms** | the gallery demo's data, 165 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of items replaced |
-| First on the page | 23 ms | default properties; includes adding its CSS to the document |
-| 100 items | 14 ms | items: first render, 1,629 nodes; update 2.2 ms |
-| 1,000 items | 98 ms | items: first render, 15,354 nodes; update 19 ms |
+| First render | **2.5 ms** | the gallery demo's data, 165 DOM nodes – to layout, median of 7 |
+| Typical update | **0.8 ms** | one item of items replaced |
+| First on the page | 12 ms | default properties; includes adding its CSS to the document |
+| 100 items | 13 ms | items: first render, 1,629 nodes; update 2.4 ms |
+| 1,000 items | 134 ms | items: first render, 15,354 nodes; update 26 ms |
 
-1,000 items of items: 98 ms. It renders every item, so a first render passes 50 ms (a long task) at about 510 items – page or filter longer lists.
+1,000 items of items: 134 ms. It renders every item, so a first render passes 50 ms (a long task) at about 370 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

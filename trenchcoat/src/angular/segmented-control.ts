@@ -66,9 +66,6 @@ export class SegmentedControl {
   @Input() set min(v: TcSegmentedControl["min"] | `${number}`) {
     this.#el.min = typeof v === "string" ? Number(v) : v;
   }
-  @Input() set look(v: TcSegmentedControl["look"]) {
-    this.#el.look = v;
-  }
   /**
    * The user picked an option ({ value }: SegmentValueChange); cancelable
    * Types $event; the element dispatches the event itself.

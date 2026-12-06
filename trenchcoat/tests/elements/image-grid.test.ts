@@ -51,11 +51,11 @@ describe("tc-image-grid", () => {
   test("the host is the root; the header and the summary sit inside the card", async () => {
     const el = await grid();
     expect(el.dataset.ui).toBe("igrid");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector(":scope > .ui-igrid__card > .tc-head:first-child")).not.toBeNull();
     expect(el.querySelector(":scope > .ui-igrid__card > .ui-igrid__foot")).not.toBeNull();
-    const provided = await fixture(html`<tc-look-provider look="clean"><tc-image-grid .tiles=${TILES}></tc-image-grid></tc-look-provider>`);
-    expect(provided.querySelector("tc-image-grid")!.dataset.look).toBe("clean");
+    const provided = await fixture(html`<div><tc-image-grid .tiles=${TILES}></tc-image-grid></div>`);
+    expect(provided.querySelector("tc-image-grid")!.dataset.tc).toBe("");
   });
 
   test("a grid of rows and cells named by the heading; every tile state", async () => {
@@ -564,8 +564,8 @@ describe("tc-image-grid", () => {
     test(`axe: no violations – clean, ${theme}`, async () => {
       const wrap = await fixture(
         html`<div data-tc-theme=${theme} style="padding: 16px; background: ${theme === "dark" ? "#0e0e10" : "#fff"}">
-          <tc-image-grid look=clean heading="Lighthouse" prompt="A lighthouse at dusk" .tiles=${[...TILES.map((t, i) => ({ ...t, badge: ["Attested", "Unverified", "Failed", "Draft"][i], badgeTone: (["success", "warning", "danger", "info"] as const)[i], meta: `${i + 1} claims` })), { id: "p", alt: "", status: "pending", progress: 0.3 }]}></tc-image-grid>
-          <tc-image-grid look=clean heading="Compared" .tiles=${TILES} .compare=${["a", "d"]}></tc-image-grid>
+          <tc-image-grid heading="Lighthouse" prompt="A lighthouse at dusk" .tiles=${[...TILES.map((t, i) => ({ ...t, badge: ["Attested", "Unverified", "Failed", "Draft"][i], badgeTone: (["success", "warning", "danger", "info"] as const)[i], meta: `${i + 1} claims` })), { id: "p", alt: "", status: "pending", progress: 0.3 }]}></tc-image-grid>
+          <tc-image-grid heading="Compared" .tiles=${TILES} .compare=${["a", "d"]}></tc-image-grid>
         </div>`,
       );
       const first = wrap.querySelector("tc-image-grid")!;

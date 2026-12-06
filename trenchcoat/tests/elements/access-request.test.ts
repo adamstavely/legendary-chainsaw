@@ -29,8 +29,8 @@ const RESOURCE: AccessResource = {
 };
 const WHY = "Comparing soil moisture with the 2023 drought survey.";
 
-const make = (look: "clean" = "clean") =>
-  fixture<TcAccessRequest>(html`<tc-access-request look=${look} .resource=${RESOURCE} .approvers=${["Dr Ines Okafor", "Tom Reyes"]} .now=${NOW}></tc-access-request>`);
+const make = () =>
+  fixture<TcAccessRequest>(html`<tc-access-request .resource=${RESOURCE} .approvers=${["Dr Ines Okafor", "Tom Reyes"]} .now=${NOW}></tc-access-request>`);
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
 const type = (field: HTMLInputElement | HTMLTextAreaElement, text: string) => {
   field.value = text;
@@ -45,9 +45,9 @@ const checked = (el: Element, group: string) => [...el.querySelectorAll<HTMLElem
 
 describe("tc-access-request", () => {
   test(`the resource, the level and duration groups, and the form`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("dar");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     const group = el.querySelector('.ui-dar__card[role="group"]')!;
     expect(document.getElementById(group.getAttribute("aria-labelledby")!)!.textContent).toBe("Request access");
     expect(el.querySelector(".ui-dar__name")!.textContent).toBe("Field station sensor readings 2024");
@@ -330,14 +330,14 @@ describe("tc-access-request", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, in the form and each status`, async () => {
+    test(`axe (${theme}): no violations, in the form and each status`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base); display: grid; gap: 16px">
         <tc-access-request description="Ardach Institute data catalogue" .resource=${RESOURCE} .fields=${["timestamp", "air_temp_c"]} allow-permanent .now=${NOW}></tc-access-request>
-        <tc-access-request look="clean" .resource=${{ ...RESOURCE, classification: "restricted" }} .now=${NOW}></tc-access-request>
+        <tc-access-request .resource=${{ ...RESOURCE, classification: "restricted" }} .now=${NOW}></tc-access-request>
         <tc-access-request status="pending" .resource=${RESOURCE} .approvers=${["Dr Ines Okafor"]} .submittedAt=${NOW} .now=${NOW}></tc-access-request>
-        <tc-access-request look="clean" status="approved" .resource=${RESOURCE} .expiresAt=${NOW + 5 * DAY} .now=${NOW}></tc-access-request>
+        <tc-access-request status="approved" .resource=${RESOURCE} .expiresAt=${NOW + 5 * DAY} .now=${NOW}></tc-access-request>
         <tc-access-request status="denied" reason="Use the summary." .resource=${RESOURCE} .now=${NOW}></tc-access-request>
-        <tc-access-request look="clean" status="expired" .resource=${RESOURCE} .expiresAt=${NOW - DAY} .now=${NOW}></tc-access-request>
+        <tc-access-request status="expired" .resource=${RESOURCE} .expiresAt=${NOW - DAY} .now=${NOW}></tc-access-request>
       </div>`);
       // A failed send shows the errors, which axe checks too
       wrap.querySelector<HTMLButtonElement>('tc-access-request button[type="submit"]')!.click();

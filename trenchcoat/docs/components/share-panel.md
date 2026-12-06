@@ -9,7 +9,7 @@
 Share with people and groups at a level for each – every recipient checked for entitlement first, with anyone not authorized flagged, the person sharing told, and left out of the share.
 
 - **Element:** `<tc-share-panel>`
-- **Size:** 13.7 KB gzip · 44.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.7 KB gzip · 44.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -436,24 +436,23 @@ coloured, with an icon.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 27.8 KB | 8.3 KB |
-| Lit · the library every element is built on, the parts it uses | 21.2 KB | – |
-| `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 27.0 KB | 8.3 KB |
+| Lit · the library every element is built on, the parts it uses | 17.8 KB | – |
+| `internal/popover` · Shared Trenchcoat code | 9.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **46.2 KB** | **14.2 KB** |
-| With Lit – the first component on a page | 68.4 KB | 21.5 KB |
+| **Added to a page that already has Lit** | **44.1 KB** | **13.7 KB** |
+| With Lit – the first component on a page | 62.9 KB | 20.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -461,11 +460,11 @@ coloured, with an icon.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.9 ms** | the gallery demo's data, 53 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of directory replaced |
-| First on the page | 18 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.3 ms | directory: first render, 53 nodes; update 0.1 ms |
-| 1,000 items | 1.1 ms | directory: first render, 53 nodes; update 0.0 ms |
+| First render | **1.1 ms** | the gallery demo's data, 53 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of directory replaced |
+| First on the page | 8.9 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.0 ms | directory: first render, 53 nodes; update 0.0 ms |
+| 1,000 items | 0.9 ms | directory: first render, 53 nodes; update 0.2 ms |
 
 What it renders doesn't grow with directory (tested to 1,000 items).
 

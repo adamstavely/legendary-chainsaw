@@ -483,7 +483,6 @@ export class TcClaimAnswer extends TcElement {
                   ? html`<tc-validity-badge
                       class="ui-cla__validity"
                       hide-age
-                      .look=${"clean"}
                       .observed=${s.validity.observed}
                       .profile=${s.validity.profile ?? "standard"}
                       .band=${s.validity.band}

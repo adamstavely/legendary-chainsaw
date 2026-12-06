@@ -9,7 +9,7 @@
 Where to begin, and what to ask next – suggestions for an empty chat and follow-ups after an answer, from the conversation's context
 
 - **Element:** `<tc-prompt-starters>`
-- **Size:** 8.7 KB gzip · 25.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.7 KB gzip · 25.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -339,16 +339,15 @@ pencil are hidden from screen readers; → does the same.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 17.8 KB | 6.2 KB |
-| Lit · the library every element is built on, the parts it uses | 19.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 17.0 KB | 6.1 KB |
+| Lit · the library every element is built on, the parts it uses | 16.3 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **28.1 KB** | **9.3 KB** |
-| With Lit – the first component on a page | 48.6 KB | 16.0 KB |
+| **Added to a page that already has Lit** | **25.7 KB** | **8.7 KB** |
+| With Lit – the first component on a page | 42.9 KB | 14.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -359,7 +358,7 @@ pencil are hidden from screen readers; → does the same.
 | First render | **1.2 ms** | the gallery demo's data, 88 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | one item of groups replaced |
 | First on the page | 1.6 ms | default properties; includes adding its CSS to the document |
-| 100 items | 14 ms | groups: first render, 2,292 nodes; update 1.6 ms |
+| 100 items | 13 ms | groups: first render, 2,292 nodes; update 1.4 ms |
 | 1,000 items | 160 ms | groups: first render, 22,692 nodes; update 19 ms |
 
 1,000 items of groups: 160 ms. It renders every item, so a first render passes 50 ms (a long task) at about 310 items – page or filter longer lists.

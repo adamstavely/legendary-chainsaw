@@ -9,7 +9,7 @@
 A row of icon buttons for a panel – one chosen, a tooltip on each, one tab stop, and an optional More menu.
 
 - **Element:** `<tc-icon-rail>`
-- **Size:** 6.1 KB gzip · 17.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 6.1 KB gzip · 17.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -421,16 +421,15 @@ a `menu` and whether it's open. The tooltip repeats the name, so it's hidden fro
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 10.9 KB | 4.1 KB |
-| Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 10.5 KB | 4.0 KB |
+| Lit · the library every element is built on, the parts it uses | 15.4 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **19.2 KB** | **6.6 KB** |
-| With Lit – the first component on a page | 39.0 KB | 12.9 KB |
+| **Added to a page that already has Lit** | **17.3 KB** | **6.1 KB** |
+| With Lit – the first component on a page | 33.7 KB | 11.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -438,13 +437,13 @@ a `menu` and whether it's open. The tooltip repeats the name, so it's hidden fro
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.2 ms** | the gallery demo's data, 43 DOM nodes – to layout, median of 7 |
+| First render | **0.4 ms** | the gallery demo's data, 43 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | one item of items replaced |
-| First on the page | 4.1 ms | default properties; includes adding its CSS to the document |
-| 100 items | 8.2 ms | items: first render, 708 nodes; update 1.0 ms |
-| 1,000 items | 31 ms | items: first render, 7,008 nodes; update 6.5 ms |
+| First on the page | 1.8 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.4 ms | items: first render, 708 nodes; update 0.4 ms |
+| 1,000 items | 18 ms | items: first render, 7,008 nodes; update 5.0 ms |
 
-1,000 items of items: 31 ms, 7,008 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of items: 18 ms, 7,008 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -69,10 +69,9 @@ describe("tc-import-review", () => {
   test("the host is the root,; a grid named by the heading, tabs with counts, a summary", async () => {
     const el = await make();
     expect(el.dataset.ui).toBe("imr");
-    expect(el.dataset.look).toBe("clean"); // Clean is the default look
-    el.look = "clean";
+    expect(el.dataset.tc).toBe("");
     await settle();
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     const grid = el.querySelector('[role="grid"]')!;
     expect(document.getElementById(grid.getAttribute("aria-labelledby")!)!.textContent).toBe("Review vendors");
     expect(el.querySelectorAll('[role="rowheader"]')).toHaveLength(6);
@@ -88,7 +87,6 @@ describe("tc-import-review", () => {
     expect(tabs(el)).toEqual(["All, 6", "With problems, 3", "Duplicates, 2"]);
     expect(el.querySelector(".ui-imr__summary")!.textContent).toBe("2 rows ready, 3 to fix, 1 duplicate");
     expect(el.querySelectorAll('[tabindex="0"]')).toHaveLength(2); // the grid's tab stop and the selected tab
-    el.look = "clean";
     await settle();
     expect(el.querySelector(":scope > .ui-imr__card > .ui-imr__foot")).not.toBeNull();
   });
@@ -279,8 +277,8 @@ describe("tc-import-review", () => {
       const rows = [...ROWS.slice(0, 5), { ...ROWS[5], skip: true }];
       const wrap = await fixture(
         html`<div data-tc-theme=${theme} style="padding: 16px; background: ${theme === "dark" ? "#0e0e10" : "#fff"}">
-          <tc-import-review look=clean description="vendors.csv" duplicate-key="email" .columns=${COLUMNS} .rows=${rows}></tc-import-review>
-          <div style="width: 360px"><tc-import-review look=clean filter="problems" .columns=${COLUMNS} .rows=${ROWS}></tc-import-review></div>
+          <tc-import-review description="vendors.csv" duplicate-key="email" .columns=${COLUMNS} .rows=${rows}></tc-import-review>
+          <div style="width: 360px"><tc-import-review filter="problems" .columns=${COLUMNS} .rows=${ROWS}></tc-import-review></div>
         </div>`,
       );
       const first = wrap.querySelector("tc-import-review")!;

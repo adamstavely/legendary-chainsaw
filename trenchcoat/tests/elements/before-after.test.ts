@@ -50,7 +50,7 @@ describe("tc-before-after", () => {
   test("the host is the root; the header sits inside the card", async () => {
     const el = await compare();
     expect(el.dataset.ui).toBe("bfa");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector(":scope > .tc-head")).toBeNull();
     expect(el.querySelector(":scope > .ui-bfa__card > .tc-head")).not.toBeNull();
   });
@@ -236,9 +236,9 @@ describe("tc-before-after", () => {
     test(`axe: no violations – clean, ${theme}`, async () => {
       const wrap = await fixture(
         html`<div data-tc-theme=${theme} style="padding: 16px; background: ${theme === "dark" ? "#0e0e10" : "#fff"}">
-          <tc-before-after look=clean heading="Chart" description="Asked: tidy it" .beforeImage=${BEFORE} .afterImage=${AFTER}></tc-before-after>
-          <div style="width: 360px"><tc-before-after look=clean mode="side-by-side" .beforeImage=${BEFORE} .afterImage=${AFTER}></tc-before-after></div>
-          <tc-before-after look=clean orientation="vertical" hide-mode .beforeImage=${BEFORE} .afterImage=${AFTER}></tc-before-after>
+          <tc-before-after heading="Chart" description="Asked: tidy it" .beforeImage=${BEFORE} .afterImage=${AFTER}></tc-before-after>
+          <div style="width: 360px"><tc-before-after mode="side-by-side" .beforeImage=${BEFORE} .afterImage=${AFTER}></tc-before-after></div>
+          <tc-before-after orientation="vertical" hide-mode .beforeImage=${BEFORE} .afterImage=${AFTER}></tc-before-after>
         </div>`,
       );
       handle(wrap.querySelector("tc-before-after")!).focus();

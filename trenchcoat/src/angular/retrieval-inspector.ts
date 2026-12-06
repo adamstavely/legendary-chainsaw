@@ -67,9 +67,6 @@ export class RetrievalInspector {
   @Input() set formatScore(v: TcRetrievalInspector["formatScore"]) {
     this.#el.formatScore = v;
   }
-  @Input() set look(v: TcRetrievalInspector["look"]) {
-    this.#el.look = v;
-  }
   /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
   @Input() set hideIcon(v: TcRetrievalInspector["hideIcon"] | "" | "true" | "false") {
     this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;

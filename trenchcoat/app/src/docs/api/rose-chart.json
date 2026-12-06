@@ -790,7 +790,7 @@
   "windowed": false
  },
  "size": {
-  "min": 70711,
-  "gzip": 24852
+  "min": 70588,
+  "gzip": 24815
  }
 }

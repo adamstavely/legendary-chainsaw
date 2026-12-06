@@ -23,7 +23,4 @@ export class ListMotion {
   @Input() set exits(v: TcListMotion["exits"] | "" | "true" | "false") {
     this.#el.exits = typeof v === "string" ? v !== "false" : v;
   }
-  @Input() set look(v: TcListMotion["look"]) {
-    this.#el.look = v;
-  }
 }

@@ -9,7 +9,7 @@
 One search box with an AI mode – recent and suggested searches as you type, a multi-line prompt with example prompts in AI mode, Search within file contents, removable scope chips, Clear and ⌘K
 
 - **Element:** `<tc-ai-search>`
-- **Size:** 13.9 KB gzip · 55.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.9 KB gzip · 54.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -445,21 +445,20 @@ Files”. Searching, asking, switching mode and removing a scope are confirmed i
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 24.9 KB | 7.2 KB |
-| Lit · the library every element is built on, the parts it uses | 19.5 KB | – |
-| `internal/settings` · Shared Trenchcoat code | 14.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 22.8 KB | 7.0 KB |
+| Lit · the library every element is built on, the parts it uses | 16.2 KB | – |
+| `internal/settings` · Shared Trenchcoat code | 14.4 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.8 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/icons` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
 | [checkbox](checkbox.md) · Element it renders | 5.6 KB | – |
 | [switch](switch.md) · Element it renders | 2.8 KB | – |
-| **Added to a page that already has Lit** | **58.5 KB** | **14.6 KB** |
-| With Lit – the first component on a page | 78.8 KB | 21.1 KB |
+| **Added to a page that already has Lit** | **54.9 KB** | **13.9 KB** |
+| With Lit – the first component on a page | 71.6 KB | 19.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -468,10 +467,10 @@ Files”. Searching, asking, switching mode and removing a scope are confirmed i
 | Measure | Time | Details |
 | --- | --- | --- |
 | First render | **0.9 ms** | the gallery demo's data, 37 DOM nodes – to layout, median of 7 |
-| Typical update | **0.1 ms** | one item of suggestions replaced |
-| First on the page | 17 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.5 ms | suggestions: first render, 37 nodes; update 0.1 ms |
-| 1,000 items | 0.6 ms | suggestions: first render, 37 nodes; update 0.1 ms |
+| Typical update | **0.2 ms** | one item of suggestions replaced |
+| First on the page | 21 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.0 ms | suggestions: first render, 37 nodes; update 0.0 ms |
+| 1,000 items | 1.0 ms | suggestions: first render, 37 nodes; update 0.1 ms |
 
 What it renders doesn't grow with suggestions (tested to 1,000 items).
 

@@ -36,9 +36,8 @@ const RUNS: SkillDetailRun[] = [
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const on = (el: Element, name: string, fn: (e: CustomEvent<any>) => void) => el.addEventListener(name, fn as EventListener);
-const mount = (look: "clean" = "clean", tools = TOOLS) =>
+const mount = (tools = TOOLS) =>
   fixture<TcSkillDetail>(html`<tc-skill-detail
-    look=${look}
     heading="Contract reviewer"
     description="Checks a contract"
     author="Your team"
@@ -59,9 +58,9 @@ const sw = (el: Element) => $<HTMLButtonElement>(el, ".ui-skd__switch");
 
 describe("tc-skill-detail", () => {
   test(`structure (clean): a region named by the skill, sections labelled, the switch named Enabled`, async () => {
-      const el = await mount("clean");
+      const el = await mount();
       expect(el.dataset.ui).toBe("skd");
-      expect(el.dataset.look).toBe("clean");
+      expect(el.dataset.tc).toBe("");
       expect(el.getAttribute("role")).toBe("region");
       expect(el.getAttribute("aria-label")).toBe("Contract reviewer");
       expect($$(el, ".ui-skd__section .ui-skd__label").map((h) => h.textContent)).toEqual(["When it's used", "Tools it can use", "Files", "Recent runs"]);
@@ -87,7 +86,7 @@ describe("tc-skill-detail", () => {
   });
 
   test("a safe skill turns on straight away; turning off never asks", async () => {
-    const el = await mount("clean", SAFE);
+    const el = await mount(SAFE);
     const seen: boolean[] = [];
     on(el, "tc-enabled-change", (e) => seen.push(e.detail.enabled));
     sw(el).click();
@@ -129,7 +128,7 @@ describe("tc-skill-detail", () => {
   });
 
   test("tc-enabled-change prevented: it stays off", async () => {
-    const el = await mount("clean", SAFE);
+    const el = await mount(SAFE);
     on(el, "tc-enabled-change", (e) => e.preventDefault());
     sw(el).click();
     await settle();
@@ -239,10 +238,10 @@ describe("tc-skill-detail", () => {
   });
 
   for (const theme of ["light", "dark"] as const)
-    test(`axe: no violations in either look (${theme})`, async () => {
+    test(`axe: no violations (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-skill-detail heading="Standard" author="Your team" version="1.4.0" available="1.5.0" .now=${NOW} .triggers=${["Asked to review a contract"]} .tools=${TOOLS} .files=${FILES} .runs=${RUNS} .usedBy=${["Legal intake"]}></tc-skill-detail>
-        <tc-skill-detail look="clean" heading="Clean" version="1.4.0" .tools=${TOOLS} .files=${FILES} .runs=${RUNS}></tc-skill-detail>
+        <tc-skill-detail heading="Clean" version="1.4.0" .tools=${TOOLS} .files=${FILES} .runs=${RUNS}></tc-skill-detail>
       </div>`);
       const [a, b] = wrap.querySelectorAll<TcSkillDetail>("tc-skill-detail");
       sw(a).click();

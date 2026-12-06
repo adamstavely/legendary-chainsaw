@@ -9,7 +9,7 @@
 AI edits to prose shown inline – struck and added words you accept or reject one by one, with keys, a popover and undo
 
 - **Element:** `<tc-inline-diff>`
-- **Size:** 11.9 KB gzip · 39.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.8 KB gzip · 38.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -464,17 +464,16 @@ icon buttons are named “Undo last decision”, “Previous suggestion” and �
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 43.8 KB | 10.6 KB |
-| Lit · the library every element is built on, the parts it uses | 18.8 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 31.2 KB | 9.6 KB |
+| Lit · the library every element is built on, the parts it uses | 15.4 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/text-diff` · Shared Trenchcoat code | 0.8 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **52.9 KB** | **13.4 KB** |
-| With Lit – the first component on a page | 72.7 KB | 19.8 KB |
+| **Added to a page that already has Lit** | **38.8 KB** | **11.8 KB** |
+| With Lit – the first component on a page | 55.1 KB | 17.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -482,9 +481,9 @@ icon buttons are named “Undo last decision”, “Previous suggestion” and �
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.0 ms** | the gallery demo's data, 77 DOM nodes – to layout, median of 7 |
+| First render | **0.9 ms** | the gallery demo's data, 77 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | re-render with the same data |
-| First on the page | 10 ms | default properties; includes adding its CSS to the document |
+| First on the page | 9.6 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -9,7 +9,7 @@
 Where an answer's uncertainty comes from – the overall mix with what each kind means and a short reading of what to do, and the same mix per part in a breakdown chart (uses `@adamstavely/trenchcoat/react`: `breakdown-chart`)
 
 - **Element:** `<tc-uncertainty-mix>`
-- **Size:** 24.2 KB gzip · 84.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 24.1 KB gzip · 84.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -334,21 +334,20 @@ a kind announces the new reading. The chart reads as it does on its own.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This piece alone** | 11.5 KB | 4.5 KB |
-| Lit · the library every element is built on, the parts it uses | 21.5 KB | – |
-| `internal/breakdown/ranked` · Shared Trenchcoat code | 8.4 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This piece alone** | 11.3 KB | 4.4 KB |
+| Lit · the library every element is built on, the parts it uses | 18.1 KB | – |
+| `internal/breakdown/ranked` · Shared Trenchcoat code | 8.3 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/breakdown/status` · Shared Trenchcoat code | 1.3 KB | – |
+| `internal/breakdown/status` · Shared Trenchcoat code | 1.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.6 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| [breakdown-chart](../components/breakdown-chart.md) · Element it renders | 30.9 KB | – |
-| [select](../components/select.md) · Element it renders | 17.4 KB | – |
+| [breakdown-chart](../components/breakdown-chart.md) · Element it renders | 23.4 KB | – |
+| [select](../components/select.md) · Element it renders | 16.9 KB | – |
 | [sparkline](../components/sparkline.md) · Element it renders | 14.3 KB | – |
-| **Added to a page that already has Lit** | **94.4 KB** | **25.6 KB** |
-| With Lit – the first component on a page | 116.1 KB | 32.7 KB |
+| **Added to a page that already has Lit** | **84.5 KB** | **24.1 KB** |
+| With Lit – the first component on a page | 102.8 KB | 30.5 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -356,9 +355,9 @@ a kind announces the new reading. The chart reads as it does on its own.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.2 ms** | default properties, 123 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | re-render with the same data |
-| First on the page | 13 ms | default properties; includes adding its CSS to the document |
+| First render | **1.5 ms** | default properties, 123 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | re-render with the same data |
+| First on the page | 14 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

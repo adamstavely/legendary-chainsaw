@@ -9,7 +9,7 @@
 Drag files in and watch them upload – fanning documents, colored type badges, progress with time left, errors with retry
 
 - **Element:** `<tc-dropzone>`
-- **Size:** 14.0 KB gzip · 42.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.0 KB gzip · 42.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -505,16 +505,15 @@ or why a file was refused (“video.mov: .mov files aren't supported”, “scan
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 48.1 KB | 12.8 KB |
-| Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 34.8 KB | 11.6 KB |
+| Lit · the library every element is built on, the parts it uses | 18.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **57.6 KB** | **15.6 KB** |
-| With Lit – the first component on a page | 80.2 KB | 23.1 KB |
+| **Added to a page that already has Lit** | **42.7 KB** | **14.0 KB** |
+| With Lit – the first component on a page | 61.9 KB | 20.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -524,9 +523,9 @@ or why a file was refused (“video.mov: .mov files aren't supported”, “scan
 | --- | --- | --- |
 | First render | **0.8 ms** | the gallery demo's data, 31 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | one item of accept replaced |
-| First on the page | 12 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.8 ms | accept: first render, 31 nodes; update 0.0 ms |
-| 1,000 items | 0.8 ms | accept: first render, 31 nodes; update 0.0 ms |
+| First on the page | 11 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.7 ms | accept: first render, 31 nodes; update 0.1 ms |
+| 1,000 items | 0.8 ms | accept: first render, 31 nodes; update 0.1 ms |
 
 What it renders doesn't grow with accept (tested to 1,000 items).
 

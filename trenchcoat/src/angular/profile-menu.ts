@@ -35,9 +35,6 @@ export class ProfileMenu {
   @Input() set setup(v: TcProfileMenu["setup"]) {
     this.#el.setup = v;
   }
-  @Input() set look(v: TcProfileMenu["look"]) {
-    this.#el.look = v;
-  }
   /**
    * An action was picked; detail `{ id: string, checked?: boolean }` – `checked` is a switch item's new state.
    * Types $event; the element dispatches the event itself.

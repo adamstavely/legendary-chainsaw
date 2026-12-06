@@ -32,9 +32,8 @@ const DELETIONS: DataPolicyDeletion[] = [
   { id: "d2", label: "Memory", state: "in-progress" },
 ];
 
-const make = (look: "clean" = "clean", extra: Partial<TcDataHandlingPolicy> = {}) =>
+const make = (extra: Partial<TcDataHandlingPolicy> = {}) =>
   fixture<TcDataHandlingPolicy>(html`<tc-data-handling-policy
-    look=${look}
     .value=${VALUE}
     .effective=${extra.effective ?? { ...VALUE, retention: "90d" }}
     .locks=${extra.locks ?? LOCKS}
@@ -78,9 +77,9 @@ const finish = async (root: Element) => {
 
 describe("tc-data-handling-policy", () => {
   test(`the host, a group named by the heading, and the lifecycle led by what's in effect`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("dhp");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.getAttribute("role")).toBe("group");
     expect(el.getAttribute("aria-label")).toBe("Data handling");
     expect(el.querySelector(".ui-dhp__flow")!.getAttribute("aria-label")).toBe("Data lifecycle");
@@ -93,7 +92,7 @@ describe("tc-data-handling-policy", () => {
     expect(el.querySelector('button.ui-dhp__stage-btn[data-stage="deleted"]')).toBeNull();
     expect(el.querySelector(".ui-dhp__panel")).toBeNull();
     await openStage(el, "memory");
-    expect(seg(el, "memory").dataset.look).toBe("clean");
+    expect(seg(el, "memory").dataset.tc).toBe("");
     // Each segmented control is named by its row's label
     expect(document.getElementById(seg(el, "memory").querySelector('[role="radiogroup"]')!.getAttribute("aria-labelledby")!)!.textContent).toBe("Remember facts");
     expect(text(row(el, "memory").querySelector(".ui-dhp__hint"))).toBe("Remembered facts are kept until someone deletes them.");
@@ -199,7 +198,7 @@ describe("tc-data-handling-policy", () => {
   });
 
   test("every control fires tc-value-change with the field; arrows move a segmented choice", async () => {
-    const el = await make("clean", { locks: [] });
+    const el = await make({ locks: [] });
     const seen: [string | null, DataHandlingPolicyValue][] = [];
     el.addEventListener("tc-value-change", (e) => {
       const d = (e as CustomEvent<DataPolicyChange>).detail;
@@ -237,7 +236,7 @@ describe("tc-data-handling-policy", () => {
   });
 
   test("controlled: preventDefault() keeps the value", async () => {
-    const el = await make("clean", { locks: [] });
+    const el = await make({ locks: [] });
     el.addEventListener("tc-value-change", (e) => e.preventDefault());
     segOpt(await openStage(el, "retention"), "7 days").click();
     await openStage(el, "redact");
@@ -456,10 +455,10 @@ describe("tc-data-handling-policy", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, with the dialog open`, async () => {
+    test(`axe (${theme}): no violations, with the dialog open`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-data-handling-policy .value=${VALUE} .effective=${{ ...VALUE, retention: "90d" }} .locks=${LOCKS} .deletions=${DELETIONS}></tc-data-handling-policy>
-        <tc-data-handling-policy look="clean" .value=${VALUE} .locks=${[{ field: "retention" }]} .deletions=${[{ id: "x", label: "Logs", state: "failed" }, { id: "y", label: "Memory", state: "received" }]}></tc-data-handling-policy>
+        <tc-data-handling-policy .value=${VALUE} .locks=${[{ field: "retention" }]} .deletions=${[{ id: "x", label: "Logs", state: "failed" }, { id: "y", label: "Memory", state: "received" }]}></tc-data-handling-policy>
       </div>`);
       const [a, b] = wrap.querySelectorAll<TcDataHandlingPolicy>("tc-data-handling-policy");
       await openStage(b, "redact");

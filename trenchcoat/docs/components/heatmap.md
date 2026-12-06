@@ -9,7 +9,7 @@
 A matrix of rows by columns shaded by value – sequential or diverging, binned or continuous – with a legend, the highest and lowest cells, a tooltip per cell, an optional crosshair, selection and a table view
 
 - **Element:** `<tc-heatmap>`
-- **Size:** 13.8 KB gzip · 45.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.8 KB gzip · 45.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -512,19 +512,18 @@ In canvas mode the grid holds only the focused cell, with `aria-rowcount` and `a
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 31.3 KB | 9.7 KB |
-| Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
+| **This component alone** | 30.3 KB | 9.5 KB |
+| Lit · the library every element is built on, the parts it uses | 17.2 KB | – |
 | `internal/heatmap-layouts` · Shared Trenchcoat code | 6.8 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.1 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/chart/canvas` · Shared Trenchcoat code | 0.6 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **48.0 KB** | **14.3 KB** |
-| With Lit – the first component on a page | 69.7 KB | 21.5 KB |
+| **Added to a page that already has Lit** | **45.5 KB** | **13.8 KB** |
+| With Lit – the first component on a page | 63.7 KB | 20.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -532,13 +531,13 @@ In canvas mode the grid holds only the focused cell, with `aria-rowcount` and `a
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.6 ms** | the gallery demo's data, 251 DOM nodes – to layout, median of 7 |
-| Typical update | **1.1 ms** | one item of columns replaced |
-| First on the page | 8.0 ms | default properties; includes adding its CSS to the document |
-| 100 items | 9.9 ms | columns: first render, 1,659 nodes; update 2.3 ms |
-| 1,000 items | 2.6 ms | columns: first render, 155 nodes; update 0.5 ms |
+| First render | **3.0 ms** | the gallery demo's data, 251 DOM nodes – to layout, median of 7 |
+| Typical update | **1.3 ms** | one item of columns replaced |
+| First on the page | 8.6 ms | default properties; includes adding its CSS to the document |
+| 100 items | 10 ms | columns: first render, 1,659 nodes; update 2.3 ms |
+| 1,000 items | 2.5 ms | columns: first render, 155 nodes; update 0.4 ms |
 
-1,000 items of columns: 2.6 ms, 155 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of columns: 2.5 ms, 155 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

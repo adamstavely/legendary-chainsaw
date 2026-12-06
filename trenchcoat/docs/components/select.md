@@ -9,7 +9,7 @@
 A plain single-choice dropdown – a secondary-button trigger with the chosen option opens a list with a check on it, optional descriptions and disabled options, arrow keys and type-ahead
 
 - **Element:** `<tc-select>`
-- **Size:** 8.5 KB gzip · 26.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.4 KB gzip · 26.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -483,16 +483,15 @@ disabled ones carry `aria-disabled`. Option ids come from their position, never 
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 19.6 KB | 6.6 KB |
-| Lit · the library every element is built on, the parts it uses | 19.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
+| **This component alone** | 19.1 KB | 6.5 KB |
+| Lit · the library every element is built on, the parts it uses | 16.3 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/base` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
-| `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **28.0 KB** | **8.9 KB** |
-| With Lit – the first component on a page | 48.6 KB | 15.7 KB |
+| **Added to a page that already has Lit** | **26.0 KB** | **8.4 KB** |
+| With Lit – the first component on a page | 43.1 KB | 14.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -502,9 +501,9 @@ disabled ones carry `aria-disabled`. Option ids come from their position, never 
 | --- | --- | --- |
 | First render | **0.8 ms** | the gallery demo's data, 35 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | one item of options replaced |
-| First on the page | 7.7 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.6 ms | options: first render, 441 nodes; update 0.3 ms |
-| 1,000 items | 18 ms | options: first render, 4,341 nodes; update 1.6 ms |
+| First on the page | 8.4 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.8 ms | options: first render, 441 nodes; update 0.2 ms |
+| 1,000 items | 18 ms | options: first render, 4,341 nodes; update 1.7 ms |
 
 1,000 items of options: 18 ms, 4,341 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 

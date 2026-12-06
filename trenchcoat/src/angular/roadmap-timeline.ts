@@ -55,9 +55,6 @@ export class RoadmapTimeline {
   @Input() set statusLabels(v: TcRoadmapTimeline["statusLabels"]) {
     this.#el.statusLabels = v;
   }
-  @Input() set look(v: TcRoadmapTimeline["look"]) {
-    this.#el.look = v;
-  }
   /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
   @Input() set hideIcon(v: TcRoadmapTimeline["hideIcon"] | "" | "true" | "false") {
     this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;

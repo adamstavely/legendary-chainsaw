@@ -24,9 +24,8 @@ const FEEDBACK: PublicationFeedback[] = [
 ];
 const filterOpts = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-pubi__filter-opt")];
 const quotes = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-pubi__quote")].map((q) => q.dataset.kind);
-const make = (look: "clean" = "clean") =>
+const make = () =>
   fixture<TcPublicationImpact>(html`<tc-publication-impact
-    look=${look}
     heading="Self-Calibrating Coastal Sensors"
     venue="Journal of Applied Sensing"
     .date=${Date.UTC(2025, 10, 4, 12)}
@@ -58,9 +57,9 @@ const react = async (node: React.ReactElement) => {
 
 describe("tc-publication-impact", () => {
   test(`an article named by the title, with the header, reach, mentions, audience and feedback`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("pubi");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     const card = el.querySelector("article")!;
     expect(document.getElementById(card.getAttribute("aria-labelledby")!)!.textContent).toBe("Self-Calibrating Coastal Sensors");
     expect(el.querySelector(".ui-pubi__venue")!.textContent).toBe("Journal of Applied Sensing");
@@ -81,7 +80,7 @@ describe("tc-publication-impact", () => {
     expect(el.querySelectorAll(".ui-pubi__mention")).toHaveLength(2);
     const mix = el.querySelector("tc-audience-mix")!;
     expect(mix.hasAttribute("embedded")).toBe(true);
-    expect(mix.dataset.look).toBe("clean");
+    expect(mix.dataset.tc).toBe("");
     expect(el.querySelector(".ui-pubi__summary")!.textContent).toBe("2 positive · 1 mixed");
     expect(quotes(el)).toEqual(["peer", "reader", "sponsor"]);
   });
@@ -146,10 +145,10 @@ describe("tc-publication-impact", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base); display: grid; gap: 16px">
         <tc-publication-impact heading="Self-Calibrating Coastal Sensors" venue="JAS" .grade=${{ label: "Outstanding" }} .authors=${[{ name: "Ada Okafor" }]} outcome="resolves gap" .metrics=${{ downloads: 18000, citations: 73 }} .reads=${[1, 4, 9]} .mentions=${[{ label: "News", value: 11 }]} .audience=${{ sectors: [{ label: "Academic", value: 54 }], split: { internal: 6, external: 94 } }} .feedback=${FEEDBACK}></tc-publication-impact>
-        <tc-publication-impact look="clean" heading="Second" .feedback=${FEEDBACK} .grade=${{ label: "Satisfactory", tone: "neutral" }}></tc-publication-impact>
+        <tc-publication-impact heading="Second" .feedback=${FEEDBACK} .grade=${{ label: "Satisfactory", tone: "neutral" }}></tc-publication-impact>
       </div>`);
       expect(await runAxe(wrap)).toEqual([]);
     });

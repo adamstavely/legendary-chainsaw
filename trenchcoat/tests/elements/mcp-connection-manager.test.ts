@@ -43,8 +43,8 @@ const CREDENTIALS = [{ id: "vault/gh", label: "GitHub token", hint: "9f1c" }];
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const on = (el: Element, name: string, fn: (e: CustomEvent<any>) => void) => el.addEventListener(name, fn as EventListener);
-const mount = (look: "clean" = "clean") =>
-  fixture<TcMcpConnectionManager>(html`<tc-mcp-connection-manager look=${look} .value=${SERVERS} .connections=${CONNECTIONS} .credentials=${CREDENTIALS}></tc-mcp-connection-manager>`);
+const mount = () =>
+  fixture<TcMcpConnectionManager>(html`<tc-mcp-connection-manager .value=${SERVERS} .connections=${CONNECTIONS} .credentials=${CREDENTIALS}></tc-mcp-connection-manager>`);
 const $ = <T extends Element = HTMLElement>(el: Element, sel: string) => el.querySelector<T>(sel)!;
 const row = (el: Element, i: number) => el.querySelectorAll<HTMLElement>(".ui-mcs__server")[i];
 const action = (el: Element, id: string) => $<HTMLButtonElement>(el, `[data-focus-key="action:${id}"]`);
@@ -62,9 +62,9 @@ const input = (field: HTMLInputElement, value: string) => {
 
 describe("tc-mcp-connection-manager", () => {
   test(`the host, and each server's status and what it exposes at a glance`, async () => {
-      const el = await mount("clean");
+      const el = await mount();
       expect(el.dataset.ui).toBe("mcs");
-      expect(el.dataset.look).toBe("clean");
+      expect(el.dataset.tc).toBe("");
       expect(el.getAttribute("role")).toBe("group");
       expect(el.getAttribute("aria-label")).toBe("MCP servers");
       // The header first (the card's first row), the pill at its right
@@ -395,7 +395,7 @@ describe("tc-mcp-connection-manager", () => {
     test(`axe: no violations (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-mcp-connection-manager .value=${SERVERS} .connections=${CONNECTIONS} .credentials=${CREDENTIALS} description="Engineering"></tc-mcp-connection-manager>
-        <tc-mcp-connection-manager look="clean" heading="Clean" .value=${SERVERS} .connections=${CONNECTIONS} .credentials=${CREDENTIALS}></tc-mcp-connection-manager>
+        <tc-mcp-connection-manager heading="Clean" .value=${SERVERS} .connections=${CONNECTIONS} .credentials=${CREDENTIALS}></tc-mcp-connection-manager>
       </div>`);
       const [a, b] = wrap.querySelectorAll<TcMcpConnectionManager>("tc-mcp-connection-manager");
       inspect(a, "gh").click();

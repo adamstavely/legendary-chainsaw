@@ -27,14 +27,14 @@ const leg = (el: Element, id: string) => el.querySelector<HTMLButtonElement>(`[d
 const row = (el: Element, id: string) => leg(el, id).closest("li")!;
 const order = (el: Element) => [...el.querySelectorAll<HTMLElement>("[data-leg]")].map((b) => b.dataset.leg);
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
-const make = (look: "clean" = "clean", grouped = false) =>
-  fixture<TcTravelItinerary>(html`<tc-travel-itinerary look=${look} description="An audit." ?grouped=${grouped} .legs=${LEGS}></tc-travel-itinerary>`);
+const make = (grouped = false) =>
+  fixture<TcTravelItinerary>(html`<tc-travel-itinerary description="An audit." ?grouped=${grouped} .legs=${LEGS}></tc-travel-itinerary>`);
 
 describe("tc-travel-itinerary", () => {
   test(`legs by date, with route, mode, document, confidence, source and flags`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("trit");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(order(el)).toEqual(["out", "back", "rail"]);
     const out = row(el, "out");
     expect([...out.querySelectorAll(".ui-trit__code")].map((c) => [c.textContent, c.getAttribute("title")])).toEqual([
@@ -59,7 +59,7 @@ describe("tc-travel-itinerary", () => {
   });
 
   test("grouped: connecting legs become a journey headed by its route; journey ids win; newest first reverses", async () => {
-    const el = await make("clean", true);
+    const el = await make(true);
     const heads = () => [...el.querySelectorAll(".ui-trit__journey-route")].map((h) => h.textContent!.replace(/\s+/g, ""));
     expect(heads()).toEqual(["LYS→IST→LYS", "LYS→PAR"]);
     expect(el.querySelectorAll(".ui-trit__journey")[0].getAttribute("aria-label")).toBe("Journey 1: LYS to IST to LYS");
@@ -145,10 +145,10 @@ describe("tc-travel-itinerary", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-travel-itinerary description="An audit." grouped .legs=${LEGS}></tc-travel-itinerary>
-        <tc-travel-itinerary look="clean" .legs=${LEGS}></tc-travel-itinerary>
+        <tc-travel-itinerary .legs=${LEGS}></tc-travel-itinerary>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

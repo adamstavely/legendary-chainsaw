@@ -55,9 +55,6 @@ export class PointAndAsk {
   @Input() set labels(v: TcPointAndAsk["labels"]) {
     this.#el.labels = v;
   }
-  @Input() set look(v: TcPointAndAsk["look"]) {
-    this.#el.look = v;
-  }
   /** Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it */
   @Input() set hideIcon(v: TcPointAndAsk["hideIcon"] | "" | "true" | "false") {
     this.#el.hideIcon = typeof v === "string" ? v !== "false" : v;

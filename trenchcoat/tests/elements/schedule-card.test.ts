@@ -28,9 +28,9 @@ const RUNS: ScheduleRun[] = [
 
 const run = (el: Element, id: string) => el.querySelector<HTMLButtonElement>(`[data-run="${id}"]`)!;
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
-const make = (look: "clean" = "clean") =>
+const make = () =>
   fixture<TcScheduleCard>(
-    html`<tc-schedule-card look=${look} heading="Ledger reconciliation" schedule="Every Monday at 09:00, Europe/London" .nextRun=${NEXT} .now=${NOW} .runs=${RUNS}></tc-schedule-card>`,
+    html`<tc-schedule-card heading="Ledger reconciliation" schedule="Every Monday at 09:00, Europe/London" .nextRun=${NEXT} .now=${NOW} .runs=${RUNS}></tc-schedule-card>`,
   );
 
 describe("tc-schedule-card", () => {
@@ -44,9 +44,9 @@ describe("tc-schedule-card", () => {
   });
 
   test(`heading, schedule, next run with its countdown, and the runs in words`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("scd");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector(".tc-head__title")!.textContent).toBe("Ledger reconciliation");
     expect(el.textContent).toContain("Every Monday at 09:00, Europe/London");
     const time = el.querySelector("time.ui-scd__next-at")!;
@@ -208,10 +208,10 @@ describe("tc-schedule-card", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-schedule-card heading="Ledger reconciliation" schedule="Every Monday at 09:00" .nextRun=${NEXT} .now=${NOW} .runs=${RUNS}></tc-schedule-card>
-        <tc-schedule-card look="clean" heading="Digest" paused .runs=${RUNS}></tc-schedule-card>
+        <tc-schedule-card heading="Digest" paused .runs=${RUNS}></tc-schedule-card>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

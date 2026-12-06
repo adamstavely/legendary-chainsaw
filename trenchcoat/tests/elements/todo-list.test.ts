@@ -20,7 +20,7 @@ const ITEMS: TodoItem[] = [
   { id: "b", text: "Print posters" },
   { id: "c", text: "Order badges" },
 ];
-const make = (look = "clean", items = ITEMS) => fixture<TcTodoList>(html`<tc-todo-list look=${look} heading="Prep" .items=${items}></tc-todo-list>`);
+const make = (items = ITEMS) => fixture<TcTodoList>(html`<tc-todo-list heading="Prep" .items=${items}></tc-todo-list>`);
 /** Each to-do's words as shown – the text, without the screen-reader-only ", edit" */
 const texts = (el: Element) =>
   [...el.querySelectorAll(".ui-todo__item .ui-todo__text")].map((t) => [...t.childNodes].filter((n) => n.nodeType === Node.TEXT_NODE).map((n) => n.textContent).join("").trim());
@@ -39,9 +39,9 @@ const changes = (el: Element) => {
 
 describe("tc-todo-list", () => {
   test(`the heading, tabs with counts, the add box, the list and the progress`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("todo");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect([...el.querySelectorAll('[role="tab"]')].map((t) => t.textContent!.replace(/\s+/g, " ").trim())).toEqual(["All 3", "To do 2", "Done 1"]);
     expect(el.querySelector(".ui-todo__list")!.getAttribute("aria-labelledby")).toBe(el.querySelector(".tc-head__title")!.id);
     expect(texts(el)).toEqual(["Book the hall", "Print posters", "Order badges"]);
@@ -159,7 +159,7 @@ describe("tc-todo-list", () => {
   });
 
   test("ids that aren't valid selectors work: remove, Undo, move and edit keep focus", async () => {
-    const el = await make("clean", [
+    const el = await make([
       { id: "1.5", text: "Dotted" },
       { id: "task:1", text: "Coloned" },
       { id: "a b", text: "Spaced" },
@@ -208,7 +208,7 @@ describe("tc-todo-list", () => {
   });
 
   test("duplicate ids: the first is kept, so actions act on exactly one to-do", async () => {
-    const el = await make("clean", [
+    const el = await make([
       { id: "x", text: "First" },
       { id: "x", text: "Second" },
       { id: "y", text: "Other" },
@@ -232,7 +232,7 @@ describe("tc-todo-list", () => {
     el.filter = "done";
     await settle();
     expect(text(el.querySelector(".ui-todo__empty"))).toBe("Nothing ticked off yet.");
-    const empty = await make("clean", []);
+    const empty = await make([]);
     expect(text(empty.querySelector(".ui-todo__empty"))).toBe("Nothing to do yet – add the first one above.");
     expect(empty.querySelector('[role="tab"]')).toBeNull();
     expect(empty.querySelector(".ui-todo__foot")).toBeNull();
@@ -277,10 +277,10 @@ describe("tc-todo-list", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-todo-list heading="Prep" description="Due Friday" .items=${ITEMS}></tc-todo-list>
-        <tc-todo-list look="clean" heading="Done" filter="done" .items=${ITEMS}></tc-todo-list>
+        <tc-todo-list heading="Done" filter="done" .items=${ITEMS}></tc-todo-list>
         <tc-todo-list heading="Empty"></tc-todo-list>
       </div>`);
       wrap.querySelector<HTMLButtonElement>(".ui-todo__remove")!.click();

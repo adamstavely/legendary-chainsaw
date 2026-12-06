@@ -59,9 +59,9 @@ describe("tc-eval-scorecard", () => {
   });
 
   test(`the host is the root; the trend gives each version its pass rate and the change`, async () => {
-    const el = await fixture<TcEvalScorecard>(html`<tc-eval-scorecard look=clean heading="Support" .versions=${V} .cases=${CASES}></tc-eval-scorecard>`);
+    const el = await fixture<TcEvalScorecard>(html`<tc-eval-scorecard heading="Support" .versions=${V} .cases=${CASES}></tc-eval-scorecard>`);
     expect(el.dataset.ui).toBe("evs");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(getComputedStyle(el).display).toBe("block");
     expect(el.querySelector(".tc-head__title")!.textContent).toBe("Support");
     expect(text(el.querySelector(".ui-evs__summary"))).toBe("4 cases · 2 versions");
@@ -81,7 +81,7 @@ describe("tc-eval-scorecard", () => {
   });
 
   test(`grid keyboard – focus picks a cell; arrows, Home, End, Page keys move it; Enter opens; Esc closes`, async () => {
-    const el = await fixture<TcEvalScorecard>(html`<tc-eval-scorecard look=clean .versions=${V} .cases=${CASES}></tc-eval-scorecard>`);
+    const el = await fixture<TcEvalScorecard>(html`<tc-eval-scorecard .versions=${V} .cases=${CASES}></tc-eval-scorecard>`);
     const opens: unknown[] = [];
     el.addEventListener("tc-open-change", (e) => opens.push((e as CustomEvent<EvalScorecardOpenChange>).detail.open));
     const g = grid(el);
@@ -297,12 +297,12 @@ describe("tc-eval-scorecard", () => {
     await act(async () => root.unmount());
   });
 
-  test("axe: no violations in either look or theme, with a case open, wide and narrow", async () => {
+  test("axe: no violations or theme, with a case open, wide and narrow", async () => {
     for (const theme of ["light", "dark"]) {
       const wrap = await fixture(html`<div data-tc-theme=${theme}>
         <div style="width: 960px"><tc-eval-scorecard .versions=${V} .cases=${CASES} .open=${{ caseId: "c1", versionId: "b" }}></tc-eval-scorecard></div>
-        <div style="width: 960px"><tc-eval-scorecard look="clean" .tags=${["refunds"]} .versions=${V} .cases=${CASES} .open=${{ caseId: "c1", versionId: "b" }}></tc-eval-scorecard></div>
-        <div style="width: 320px"><tc-eval-scorecard look="clean" show="failing" .versions=${V} .cases=${CASES} .open=${{ caseId: "c4", versionId: "a" }}></tc-eval-scorecard></div>
+        <div style="width: 960px"><tc-eval-scorecard .tags=${["refunds"]} .versions=${V} .cases=${CASES} .open=${{ caseId: "c1", versionId: "b" }}></tc-eval-scorecard></div>
+        <div style="width: 320px"><tc-eval-scorecard show="failing" .versions=${V} .cases=${CASES} .open=${{ caseId: "c4", versionId: "a" }}></tc-eval-scorecard></div>
         <div style="width: 320px"><tc-eval-scorecard .versions=${V} .cases=${[]}></tc-eval-scorecard></div>
       </div>`);
       const g = wrap.querySelector<HTMLElement>('[role="grid"]')!;
@@ -348,7 +348,7 @@ describe("tc-eval-scorecard", () => {
   });
 
   test(`run history – bars against the baseline, the latest run picked, its change in words and its regressions`, async () => {
-    const el = await fixture<TcEvalScorecard>(html`<tc-eval-scorecard look=clean .versions=${V} .cases=${CASES} .runs=${RUNS.slice(0, 2)}></tc-eval-scorecard>`);
+    const el = await fixture<TcEvalScorecard>(html`<tc-eval-scorecard .versions=${V} .cases=${CASES} .runs=${RUNS.slice(0, 2)}></tc-eval-scorecard>`);
     const section = el.querySelector<HTMLElement>(".ui-evs__history")!;
     expect(section.getAttribute("aria-labelledby")).toBe(section.querySelector("h4")!.id);
     expect(text(section.querySelector(".ui-evs__history-base"))).toBe("Baseline: Run 1 · 50%");
@@ -521,12 +521,12 @@ describe("tc-eval-scorecard", () => {
     await act(async () => root.unmount());
   });
 
-  test("axe: the run history in either look and theme, bars and table, wide and narrow", async () => {
+  test("axe: the run history and theme, bars and table, wide and narrow", async () => {
     for (const theme of ["light", "dark"]) {
       const wrap = await fixture(html`<div data-tc-theme=${theme}>
         <div style="width: 960px"><tc-eval-scorecard .versions=${V} .cases=${CASES} .runs=${RUNS}></tc-eval-scorecard></div>
-        <div style="width: 960px"><tc-eval-scorecard look="clean" .versions=${V} .cases=${CASES} .runs=${RUNS} baseline="b"></tc-eval-scorecard></div>
-        <div style="width: 320px"><tc-eval-scorecard look="clean" .versions=${V} .cases=${CASES} .runs=${RUNS.slice(0, 2)}></tc-eval-scorecard></div>
+        <div style="width: 960px"><tc-eval-scorecard .versions=${V} .cases=${CASES} .runs=${RUNS} baseline="b"></tc-eval-scorecard></div>
+        <div style="width: 320px"><tc-eval-scorecard .versions=${V} .cases=${CASES} .runs=${RUNS.slice(0, 2)}></tc-eval-scorecard></div>
       </div>`);
       wrap.querySelectorAll<HTMLButtonElement>(".ui-evs__table-toggle")[1].click();
       await settle();

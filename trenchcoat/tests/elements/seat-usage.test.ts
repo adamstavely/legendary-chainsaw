@@ -31,14 +31,14 @@ const IDLE: IdleMember[] = [
 ];
 const member = (el: Element, id: string) => el.querySelector<HTMLElement>(`.ui-seat__member[data-id="${id}"]`)!;
 const box = (el: Element, id: string) => member(el, id).querySelector<HTMLInputElement>("input")!;
-const make = (look: "clean" = "clean") =>
-  fixture<TcSeatUsage>(html`<tc-seat-usage look=${look} locale="en-US" seat-price="30" now=${NOW} .groups=${GROUPS} .idle=${IDLE}></tc-seat-usage>`);
+const make = () =>
+  fixture<TcSeatUsage>(html`<tc-seat-usage locale="en-US" seat-price="30" now=${NOW} .groups=${GROUPS} .idle=${IDLE}></tc-seat-usage>`);
 
 describe("tc-seat-usage", () => {
   test(`the headline, the bar, the legend and the cost`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("seat");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector(".ui-seat__headline")!.textContent!.replace(/\s+/g, " ").trim()).toBe("112 of 150 seats used · 34 idle · 4 unassigned");
     const segs = [...el.querySelectorAll<HTMLElement>(".ui-seat__summary .ui-seat__seg")].map((s) => parseFloat(s.style.inlineSize).toFixed(1));
     expect(segs).toEqual(["74.7", "22.7"]);
@@ -192,10 +192,10 @@ describe("tc-seat-usage", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look, with a confirmation open`, async () => {
+    test(`axe (${theme}): no violations, with a confirmation open`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-seat-usage seat-price="30" now=${NOW} .groups=${GROUPS} .idle=${IDLE} .selected=${["u1"]}></tc-seat-usage>
-        <tc-seat-usage look="clean" .groups=${GROUPS} .idle=${IDLE}></tc-seat-usage>
+        <tc-seat-usage .groups=${GROUPS} .idle=${IDLE}></tc-seat-usage>
       </div>`);
       wrap.querySelector<HTMLButtonElement>(".ui-seat__reclaim")!.click();
       await settle();

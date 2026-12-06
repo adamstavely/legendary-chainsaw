@@ -48,7 +48,7 @@ describe("tc-away-summary", () => {
   test("the host is the root; the header sits inside the card", async () => {
     const el = await summary();
     expect(el.dataset.ui).toBe("aws");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(el.querySelector(".ui-aws__root > .tc-head")).toBeNull();
     expect(el.querySelector(".ui-aws__card > .tc-head")).not.toBeNull();
   });
@@ -200,9 +200,9 @@ describe("tc-away-summary", () => {
     test(`axe: no violations – clean, ${theme}`, async () => {
       const wrap = await fixture(
         html`<div data-tc-theme=${theme} style="padding: 16px; background: ${theme === "dark" ? "#0e0e10" : "#fff"}">
-          <tc-away-summary look=clean .since=${NOW - 90 * MIN} .now=${NOW} .items=${ITEMS} expanded></tc-away-summary>
-          <tc-away-summary look=clean .since=${NOW - 90 * MIN} .now=${NOW}></tc-away-summary>
-          <tc-away-summary look=clean .items=${ITEMS} seen></tc-away-summary>
+          <tc-away-summary .since=${NOW - 90 * MIN} .now=${NOW} .items=${ITEMS} expanded></tc-away-summary>
+          <tc-away-summary .since=${NOW - 90 * MIN} .now=${NOW}></tc-away-summary>
+          <tc-away-summary .items=${ITEMS} seen></tc-away-summary>
         </div>`,
       );
       await finish(wrap);

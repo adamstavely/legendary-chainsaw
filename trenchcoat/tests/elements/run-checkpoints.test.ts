@@ -22,12 +22,11 @@ const LIST: RunCheckpoint[] = [
   { id: "d", title: "No snapshot here", at: 50_000, restorable: false },
   { id: "e", title: "Open a pull request", at: 66_000, status: "active", tokens: 300 },
 ];
-const looks = ["clean"] as const;
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const plain = (s: string | null | undefined) => (s ?? "").replace(/ /g, " ").trim();
-const make = (attrs: { look?: string; selected?: string | null; status?: string } = {}) =>
+const make = (attrs: { selected?: string | null; status?: string } = {}) =>
   fixture<TcRunCheckpoints>(
-    html`<tc-run-checkpoints look=${attrs.look ?? "clean"} heading="Move billing to Postgres" status=${attrs.status ?? "running"} .elapsed=${70_000} .selected=${attrs.selected ?? null} .checkpoints=${LIST}></tc-run-checkpoints>`,
+    html`<tc-run-checkpoints heading="Move billing to Postgres" status=${attrs.status ?? "running"} .elapsed=${70_000} .selected=${attrs.selected ?? null} .checkpoints=${LIST}></tc-run-checkpoints>`,
   );
 const rows = (el: Element) => [...el.querySelectorAll<HTMLElement>('[role="option"]')];
 const key = async (target: Element, k: string) => {
@@ -37,21 +36,19 @@ const key = async (target: Element, k: string) => {
 const status = (el: Element) => plain(el.querySelector('[role="status"]')!.textContent);
 
 describe("tc-run-checkpoints", () => {
-  for (const look of looks) {
-    test(`${look}: the host is the root and a region named by its heading`, async () => {
-      const el = await make({ look });
-      expect(el.dataset.ui).toBe("rcp");
-      expect(el.dataset.look).toBe(look);
-      expect(el.dataset.status).toBe("running");
-      expect(el.getAttribute("role")).toBe("region");
-      expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("Move billing to Postgres");
-      expect(el.querySelector(".ui-rcp__count")!.textContent).toBe("Checkpoints · 5");
-      expect(plain(el.querySelector(".ui-rcp__pill")!.textContent)).toBe("Live run");
-      // The foot is the card's last row
-      const foot = el.querySelector(".ui-rcp__foot")!;
-      expect(foot.parentElement!.classList.contains("ui-rcp__card")).toBe(true);
-    });
-  }
+  test(`the host is the root and a region named by its heading`, async () => {
+    const el = await make();
+    expect(el.dataset.ui).toBe("rcp");
+    expect(el.dataset.tc).toBe("");
+    expect(el.dataset.status).toBe("running");
+    expect(el.getAttribute("role")).toBe("region");
+    expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("Move billing to Postgres");
+    expect(el.querySelector(".ui-rcp__count")!.textContent).toBe("Checkpoints · 5");
+    expect(plain(el.querySelector(".ui-rcp__pill")!.textContent)).toBe("Live run");
+    // The foot is the card's last row
+    const foot = el.querySelector(".ui-rcp__foot")!;
+    expect(foot.parentElement!.classList.contains("ui-rcp__card")).toBe(true);
+  });
 
   test("rows: numbers, a spinner while running, the failed mark, times and the no-snapshot step", async () => {
     const el = await make();
@@ -275,11 +272,11 @@ describe("tc-run-checkpoints", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe: no violations in either look (${theme})`, async () => {
+    test(`axe: no violations (${theme})`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style=${theme === "dark" ? "background: #0e0e10; color-scheme: dark" : ""}>
         <tc-run-checkpoints heading="Standard" status="running" .elapsed=${70_000} .checkpoints=${LIST} selected="c"></tc-run-checkpoints>
-        <tc-run-checkpoints look="clean" heading="Clean" status="done" .checkpoints=${LIST} selected="b"></tc-run-checkpoints>
-        <tc-run-checkpoints look="clean" heading="Nothing picked" status="failed" .checkpoints=${LIST}></tc-run-checkpoints>
+        <tc-run-checkpoints heading="Clean" status="done" .checkpoints=${LIST} selected="b"></tc-run-checkpoints>
+        <tc-run-checkpoints heading="Nothing picked" status="failed" .checkpoints=${LIST}></tc-run-checkpoints>
       </div>`);
       await wait(600);
       document.getAnimations().forEach((a) => a.effect?.getTiming().iterations !== Infinity && a.finish());
@@ -299,9 +296,9 @@ describe("tc-run-checkpoints", () => {
         { id: "e2", title: "Open a pull request", at: 90_000, status: "active" },
       ],
     };
-    const branched = (attrs: { look?: string; branch?: string | null } = {}) =>
+    const branched = (attrs: { branch?: string | null } = {}) =>
       fixture<TcRunCheckpoints>(
-        html`<tc-run-checkpoints look=${attrs.look ?? "clean"} heading="Move billing to Postgres" status="running" .elapsed=${100_000} .checkpoints=${LIST} .branches=${[RETRY]} .branch=${attrs.branch ?? null}></tc-run-checkpoints>`,
+        html`<tc-run-checkpoints heading="Move billing to Postgres" status="running" .elapsed=${100_000} .checkpoints=${LIST} .branches=${[RETRY]} .branch=${attrs.branch ?? null}></tc-run-checkpoints>`,
       );
     const lanes = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-rcp__attempt")];
     const shownIds = (el: Element) => rows(el).map((r) => r.dataset.id);
@@ -312,33 +309,31 @@ describe("tc-run-checkpoints", () => {
       expect(el.querySelector(".ui-rcp__count")!.textContent).toBe("Checkpoints · 5");
     });
 
-    for (const look of looks) {
-      test(`${look}: the newest attempt is on show; the one it left is faded and says so in words`, async () => {
-        const el = await branched({ look });
-        expect(shownIds(el)).toEqual(["a", "b", "c2", "e2"]);
-        expect(plain(el.querySelector(".ui-rcp__count")!.textContent)).toBe("Checkpoints · 4 · , 2 attempts");
-        const l = lanes(el);
-        expect(el.querySelector('[role="radiogroup"]')!.getAttribute("aria-label")).toBe("Attempts");
-        expect(l.map((x) => x.querySelector(".ui-rcp__attempt-label")!.textContent)).toEqual(["First attempt", "Fix the rounding"]);
-        expect(l.map((x) => x.querySelector(".ui-rcp__attempt-word")!.textContent)).toEqual(["Earlier attempt", "Current attempt"]);
-        expect(l.map((x) => x.hasAttribute("data-earlier"))).toEqual([true, false]);
-        expect(l.map((x) => x.getAttribute("aria-checked"))).toEqual(["false", "true"]);
-        expect(plain(l[1].querySelector(".ui-rcp__sr")!.textContent)).toBe(", 4 steps, live, went back to 0:41 of First attempt");
-        // The fork leaves the first lane at step 3 (0:41) and joins at 1:12; one lane up
-        const fork = l[1].querySelector<HTMLElement>(".ui-rcp__fork")!;
-        expect(fork.style.getPropertyValue("--from")).toBe("41%");
-        expect(fork.style.getPropertyValue("--to")).toBe("72%");
-        expect(fork.style.getPropertyValue("--up")).toBe("1");
-        expect(l[0].querySelectorAll(".ui-rcp__track-dot").length).toBe(5);
-        expect(l[1].querySelectorAll(".ui-rcp__track-dot").length).toBe(2);
-        expect(l[1].querySelector(".ui-rcp__track-now")).not.toBeNull();
-        expect(el.querySelector(".ui-rcp__earlier")).toBeNull();
-        // The faded lane is coloured, not see-through
-        const line = getComputedStyle(l[0].querySelector(".ui-rcp__track-line")!);
-        expect(line.opacity).toBe("1");
-        expect(line.backgroundColor).not.toBe(getComputedStyle(l[1].querySelector(".ui-rcp__track-line")!).backgroundColor);
-      });
-    }
+    test(`the newest attempt is on show; the one it left is faded and says so in words`, async () => {
+      const el = await branched();
+      expect(shownIds(el)).toEqual(["a", "b", "c2", "e2"]);
+      expect(plain(el.querySelector(".ui-rcp__count")!.textContent)).toBe("Checkpoints · 4 · , 2 attempts");
+      const l = lanes(el);
+      expect(el.querySelector('[role="radiogroup"]')!.getAttribute("aria-label")).toBe("Attempts");
+      expect(l.map((x) => x.querySelector(".ui-rcp__attempt-label")!.textContent)).toEqual(["First attempt", "Fix the rounding"]);
+      expect(l.map((x) => x.querySelector(".ui-rcp__attempt-word")!.textContent)).toEqual(["Earlier attempt", "Current attempt"]);
+      expect(l.map((x) => x.hasAttribute("data-earlier"))).toEqual([true, false]);
+      expect(l.map((x) => x.getAttribute("aria-checked"))).toEqual(["false", "true"]);
+      expect(plain(l[1].querySelector(".ui-rcp__sr")!.textContent)).toBe(", 4 steps, live, went back to 0:41 of First attempt");
+      // The fork leaves the first lane at step 3 (0:41) and joins at 1:12; one lane up
+      const fork = l[1].querySelector<HTMLElement>(".ui-rcp__fork")!;
+      expect(fork.style.getPropertyValue("--from")).toBe("41%");
+      expect(fork.style.getPropertyValue("--to")).toBe("72%");
+      expect(fork.style.getPropertyValue("--up")).toBe("1");
+      expect(l[0].querySelectorAll(".ui-rcp__track-dot").length).toBe(5);
+      expect(l[1].querySelectorAll(".ui-rcp__track-dot").length).toBe(2);
+      expect(l[1].querySelector(".ui-rcp__track-now")).not.toBeNull();
+      expect(el.querySelector(".ui-rcp__earlier")).toBeNull();
+      // The faded lane is coloured, not see-through
+      const line = getComputedStyle(l[0].querySelector(".ui-rcp__track-line")!);
+      expect(line.opacity).toBe("1");
+      expect(line.backgroundColor).not.toBe(getComputedStyle(l[1].querySelector(".ui-rcp__track-line")!).backgroundColor);
+    });
 
     test("picking an earlier attempt lists its steps; they stay inspectable, and a pick shows what going back discards", async () => {
       const el = await branched();
@@ -444,7 +439,7 @@ describe("tc-run-checkpoints", () => {
       test(`axe: attempts (${theme})`, async () => {
         const wrap = await fixture(html`<div data-tc-theme=${theme} style=${theme === "dark" ? "background: #0e0e10; color-scheme: dark" : ""}>
           <tc-run-checkpoints heading="Standard" status="running" .elapsed=${100_000} .checkpoints=${LIST} .branches=${[RETRY]}></tc-run-checkpoints>
-          <tc-run-checkpoints look="clean" heading="Clean" status="done" .checkpoints=${LIST} .branches=${[RETRY]} branch="original"></tc-run-checkpoints>
+          <tc-run-checkpoints heading="Clean" status="done" .checkpoints=${LIST} .branches=${[RETRY]} branch="original"></tc-run-checkpoints>
         </div>`);
         await wait(600);
         document.getAnimations().forEach((a) => a.effect?.getTiming().iterations !== Infinity && a.finish());

@@ -58,11 +58,10 @@ describe("tc-terms-dialog", () => {
   test("host, and closed by default", async () => {
     const el = await fixture<TcTermsDialog>(html`<tc-terms-dialog></tc-terms-dialog>`);
     expect(el.dataset.ui).toBe("tdlg");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     expect(dlg(el).open).toBe(false);
-    el.look = "clean";
     await settle();
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
   });
 
   test("opens as a modal named by its heading, with the version and date, and focus on the text", async () => {
@@ -94,7 +93,7 @@ describe("tc-terms-dialog", () => {
     const lineOf = (e: Element) => e.getBoundingClientRect().bottom;
     try {
       await page.viewport(1000, 800);
-      const el = await opened({ acknowledger: "Rowan Reyes", look: "clean" });
+      const el = await opened({ acknowledger: "Rowan Reyes" });
       const ack = el.querySelector<HTMLElement>(".tc-head__sub .ui-tdlg__ack")!;
       const meta = el.querySelector<HTMLElement>(".tc-head__aside .tc-head__meta")!;
       const close = el.querySelector<HTMLElement>(".ui-tdlg__close")!;
@@ -595,7 +594,7 @@ describe("tc-terms-dialog", () => {
   for (const scheme of ["light", "dark"] as const)
     test(`axe: re-acceptance with consents, a held Accept and an error (clean, ${scheme})`, async () => {
         const wrap = await fixture(html`<div style=${`color-scheme: ${scheme}`}>
-          <tc-terms-dialog look=clean heading="AI acceptable use policy" version="3.0" effective-date="1 December 2026"
+          <tc-terms-dialog heading="AI acceptable use policy" version="3.0" effective-date="1 December 2026"
             previous-version="2.1" previous-date="12 March 2026" printable downloadable require-scroll
             error="We couldn't reach the server."></tc-terms-dialog>
         </div>`);

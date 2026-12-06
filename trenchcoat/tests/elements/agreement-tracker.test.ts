@@ -16,13 +16,12 @@ import { cleanup, fixture, settle } from "./helpers";
 
 afterEach(cleanup);
 
-const looks = ["clean"] as const;
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const plain = (s: string | null | undefined) => (s ?? "").replace(/ /g, " ").replace(/\s+/g, " ").trim();
 const T = (id: string, stance: AgreementTurn["stance"], label?: string): AgreementTurn => ({ id, stance, label });
 const MIXED = [T("a", "agreed", "Drop-off"), T("b", "pushed-back", "Cutting the form"), T("c", "neutral"), T("d", "agreed")];
-const tracker = (turns: AgreementTurn[] = MIXED, look = "clean", layout = "card") =>
-  fixture<TcAgreementTracker>(html`<tc-agreement-tracker look=${look} layout=${layout} .turns=${turns}></tc-agreement-tracker>`);
+const tracker = (turns: AgreementTurn[] = MIXED, layout = "card") =>
+  fixture<TcAgreementTracker>(html`<tc-agreement-tracker layout=${layout} .turns=${turns}></tc-agreement-tracker>`);
 
 describe("agreementStats", () => {
   test("counts, rate over turns that took a side, and the run at the end", () => {
@@ -41,29 +40,27 @@ describe("agreementStats", () => {
 });
 
 describe("tc-agreement-tracker", () => {
-  for (const look of looks) {
-    test(`${look}: the host is a region named by its heading; the rate, the run and the record`, async () => {
-      const el = await tracker(MIXED, look);
-      expect(el.dataset.ui).toBe("agr");
-      expect(el.dataset.look).toBe(look);
-      expect(el.getAttribute("role")).toBe("region");
-      expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("Agreement");
-      expect(el.querySelector(".tc-head__sub")!.textContent).toBe("This session");
-      expect(el.querySelector(".ui-agr__big")!.textContent).toBe("67%");
-      expect(plain(el.querySelector(".ui-agr__under")!.textContent)).toBe("agreed · 2 of 3 · 1 neutral");
-      expect(el.querySelector(".ui-agr__runval")!.textContent).toBe("1 agreed");
-      expect(plain(el.querySelector(".ui-agr__pill")!.textContent)).toBe("4 turns");
-      const turns = [...el.querySelectorAll<HTMLElement>(".ui-agr__turn")];
-      expect(turns.map((t) => t.dataset.stance)).toEqual(["agreed", "pushed-back", "neutral", "agreed"]);
-      expect(turns.map((t) => plain(t.textContent))).toEqual(["Turn 1: Agreed – Drop-off", "Turn 2: Pushed back – Cutting the form", "Turn 3: Neutral", "Turn 4: Agreed"]);
-      expect(turns[1].title).toBe("Turn 2 · Pushed back · Cutting the form");
-      expect(el.querySelector(".ui-agr__record")!.getAttribute("aria-label")).toBe("Turns, oldest first");
-      expect(el.hasAttribute("data-warned")).toBe(false);
-      expect(el.querySelector(".ui-agr__warn")).toBeNull();
-      // The header sits inside the card
-      expect(!!el.querySelector(".ui-agr__card > .tc-head")).toBe(true);
-    });
-  }
+  test(`the host is a region named by its heading; the rate, the run and the record`, async () => {
+    const el = await tracker(MIXED);
+    expect(el.dataset.ui).toBe("agr");
+    expect(el.dataset.tc).toBe("");
+    expect(el.getAttribute("role")).toBe("region");
+    expect(document.getElementById(el.getAttribute("aria-labelledby")!)!.textContent).toBe("Agreement");
+    expect(el.querySelector(".tc-head__sub")!.textContent).toBe("This session");
+    expect(el.querySelector(".ui-agr__big")!.textContent).toBe("67%");
+    expect(plain(el.querySelector(".ui-agr__under")!.textContent)).toBe("agreed · 2 of 3 · 1 neutral");
+    expect(el.querySelector(".ui-agr__runval")!.textContent).toBe("1 agreed");
+    expect(plain(el.querySelector(".ui-agr__pill")!.textContent)).toBe("4 turns");
+    const turns = [...el.querySelectorAll<HTMLElement>(".ui-agr__turn")];
+    expect(turns.map((t) => t.dataset.stance)).toEqual(["agreed", "pushed-back", "neutral", "agreed"]);
+    expect(turns.map((t) => plain(t.textContent))).toEqual(["Turn 1: Agreed – Drop-off", "Turn 2: Pushed back – Cutting the form", "Turn 3: Neutral", "Turn 4: Agreed"]);
+    expect(turns[1].title).toBe("Turn 2 · Pushed back · Cutting the form");
+    expect(el.querySelector(".ui-agr__record")!.getAttribute("aria-label")).toBe("Turns, oldest first");
+    expect(el.hasAttribute("data-warned")).toBe(false);
+    expect(el.querySelector(".ui-agr__warn")).toBeNull();
+    // The header sits inside the card
+    expect(!!el.querySelector(".ui-agr__card > .tc-head")).toBe(true);
+  });
 
   test("at the threshold it turns amber, marks the run and offers Show the other side", async () => {
     const el = await tracker(MIXED);
@@ -146,7 +143,7 @@ describe("tc-agreement-tracker", () => {
   });
 
   test("inline: one strip, a group named by the heading, the button only when warned", async () => {
-    const el = await tracker(MIXED, "clean", "inline");
+    const el = await tracker(MIXED, "inline");
     expect(el.getAttribute("role")).toBe("group");
     expect(el.getAttribute("aria-label")).toBe("Agreement");
     expect(el.hasAttribute("aria-labelledby")).toBe(false);
@@ -191,14 +188,14 @@ describe("tc-agreement-tracker", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe: no violations in either look or layout (${theme})`, async () => {
+    test(`axe: no violations or layout (${theme})`, async () => {
       const warned = [...MIXED, T("e", "agreed")];
       const wrap = await fixture(html`<div data-tc-theme=${theme} style=${theme === "dark" ? "background: #0e0e10; color-scheme: dark" : ""}>
         <tc-agreement-tracker .turns=${warned}></tc-agreement-tracker>
-        <tc-agreement-tracker look="clean" heading="Clean" .turns=${warned}></tc-agreement-tracker>
+        <tc-agreement-tracker heading="Clean" .turns=${warned}></tc-agreement-tracker>
         <tc-agreement-tracker heading="Calm" .turns=${MIXED}></tc-agreement-tracker>
         <tc-agreement-tracker layout="inline" heading="Inline" .turns=${warned}></tc-agreement-tracker>
-        <tc-agreement-tracker layout="inline" look="clean" heading="Inline clean" .turns=${MIXED}></tc-agreement-tracker>
+        <tc-agreement-tracker layout="inline" heading="Inline clean" .turns=${MIXED}></tc-agreement-tracker>
         <tc-agreement-tracker heading="Empty"></tc-agreement-tracker>
       </div>`);
       await wait(400);

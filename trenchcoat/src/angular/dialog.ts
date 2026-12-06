@@ -51,9 +51,6 @@ export class Dialog {
   @Input() set closeLabel(v: TcDialog["closeLabel"]) {
     this.#el.closeLabel = v;
   }
-  @Input() set look(v: TcDialog["look"]) {
-    this.#el.look = v;
-  }
   /**
    * Proposed open state (detail: { open }); cancelable.
    * Types $event; the element dispatches the event itself.

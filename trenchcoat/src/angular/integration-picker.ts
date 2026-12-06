@@ -51,9 +51,6 @@ export class IntegrationPicker {
   @Input() set back(v: TcIntegrationPicker["back"] | "" | "true" | "false") {
     this.#el.back = typeof v === "string" ? v !== "false" : v;
   }
-  @Input() set look(v: TcIntegrationPicker["look"]) {
-    this.#el.look = v;
-  }
   /**
    * Another integration was picked; detail `{ selected: string }`. Cancelable.
    * Types $event; the element dispatches the event itself.

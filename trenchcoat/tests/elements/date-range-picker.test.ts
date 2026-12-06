@@ -25,7 +25,7 @@ describe("tc-date-range-picker", () => {
   test("the host is the root; Previous year maps Feb 29 to Feb 28, not Mar 1", async () => {
     const el = await fixture<TcDateRangePicker>(html`<tc-date-range-picker .today=${today}></tc-date-range-picker>`);
     expect(el.dataset.ui).toBe("drp");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     const r = compareDateRange({ start: new Date(2028, 1, 1), end: new Date(2028, 1, 29) }, "year")!;
     expect(r.start).toEqual(new Date(2027, 1, 1));
     expect(r.end).toEqual(new Date(2027, 1, 28));
@@ -199,11 +199,11 @@ describe("tc-date-range-picker", () => {
     expect(names()).toEqual(["August 2026", "September 2026"]);
   });
 
-  test("axe: no violations in either look", async () => {
+  test("axe: no violations", async () => {
     const wrap = await fixture(html`<div>
       <tc-date-range-picker .today=${today} .value=${value} open></tc-date-range-picker>
       <div style="height: 560px"></div>
-      <tc-date-range-picker look="clean" .today=${today} .value=${value} open></tc-date-range-picker>
+      <tc-date-range-picker .today=${today} .value=${value} open></tc-date-range-picker>
     </div>`);
     for (const a of wrap.getAnimations({ subtree: true })) a.finish();
     const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });

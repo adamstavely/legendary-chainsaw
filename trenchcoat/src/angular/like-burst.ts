@@ -39,9 +39,6 @@ export class LikeBurst {
   @Input() set locale(v: TcLikeBurst["locale"]) {
     this.#el.locale = v;
   }
-  @Input() set look(v: TcLikeBurst["look"]) {
-    this.#el.look = v;
-  }
   /**
    * The press turned on or off ({ pressed, count }: LikeBurstPressedChange); cancelable – prevented, it stays as it was
    * Types $event; the element dispatches the event itself.

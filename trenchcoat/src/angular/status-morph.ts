@@ -31,7 +31,4 @@ export class StatusMorph {
   @Input() set labels(v: TcStatusMorph["labels"]) {
     this.#el.labels = v;
   }
-  @Input() set look(v: TcStatusMorph["look"]) {
-    this.#el.look = v;
-  }
 }

@@ -28,14 +28,14 @@ const SEARCHES: SearchHistoryEntry[] = [
 const rows = (el: Element) => [...el.querySelectorAll<HTMLElement>(".ui-shis__row")];
 const queries = (el: Element) => rows(el).map((r) => r.querySelector(".ui-shis__query")!.textContent);
 const key = (target: Element, k: string) => target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
-const make = (look: "clean" = "clean") =>
-  fixture<TcSearchHistory>(html`<tc-search-history look=${look} .now=${NOW} .searches=${SEARCHES}></tc-search-history>`);
+const make = () =>
+  fixture<TcSearchHistory>(html`<tc-search-history .now=${NOW} .searches=${SEARCHES}></tc-search-history>`);
 
 describe("tc-search-history", () => {
   test(`tabs with counts, newest first, grouped by day, with scopes, results and times`, async () => {
-    const el = await make("clean");
+    const el = await make();
     expect(el.dataset.ui).toBe("shis");
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.tc).toBe("");
     const tabs = [...el.querySelectorAll<HTMLElement>('[role="tab"]')];
     expect(tabs.map((t) => t.textContent!.replace(/\s+/g, ""))).toEqual(["Recent4", "Saved2"]);
     expect(tabs[0].getAttribute("aria-selected")).toBe("true");
@@ -294,10 +294,10 @@ describe("tc-search-history", () => {
   });
 
   for (const theme of ["light", "dark"] as const) {
-    test(`axe (${theme}): no violations in either look`, async () => {
+    test(`axe (${theme}): no violations`, async () => {
       const wrap = await fixture(html`<div data-tc-theme=${theme} style="padding: 16px; background: var(--tc-surface-base)">
         <tc-search-history description="What you looked for." schedulable .now=${NOW} .searches=${SEARCHES}></tc-search-history>
-        <tc-search-history look="clean" tab="saved" .now=${NOW} .searches=${SEARCHES}></tc-search-history>
+        <tc-search-history tab="saved" .now=${NOW} .searches=${SEARCHES}></tc-search-history>
       </div>`);
       await finish(wrap);
       const result = await axe.run(wrap, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
