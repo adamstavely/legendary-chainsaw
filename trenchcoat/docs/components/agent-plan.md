@@ -9,7 +9,7 @@
 An agent's step-by-step plan to review before it runs – rename, drag to reorder, remove or add steps, then watch each one run with live timers and retry from a failed step
 
 - **Element:** `<tc-agent-plan>`
-- **Size:** 16.0 KB gzip · 71.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 16.4 KB gzip · 72.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -200,7 +200,7 @@ export class AgentPlanExample {
 | `rerunnable` | `rerunnable` | `boolean` | `false` | Shows "Run again" once the plan is done (fires tc-run) |
 | `runner` | – | `((steps: AgentPlanStep[]) => void \| Promise<unknown>) \| undefined` | `undefined` | Called on run (as well as tc-run). May return a promise: the button waits, and if it rejects the plan stays in review and says so |
 | `retrier` | – | `((stepId: string) => void \| Promise<unknown>) \| undefined` | `undefined` | Called on retry (as well as tc-retry). May return a promise: the button waits, and says so if it rejects |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -485,15 +485,15 @@ After Run plan, focus moves to the run's status line.
 | --- | --- | --- |
 | **This component alone** | 61.9 KB | 13.2 KB |
 | Lit · the library every element is built on, the parts it uses | 20.8 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.8 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **71.4 KB** | **16.1 KB** |
-| With Lit – the first component on a page | 93.2 KB | 23.3 KB |
+| **Added to a page that already has Lit** | **72.8 KB** | **16.5 KB** |
+| With Lit – the first component on a page | 94.7 KB | 23.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -501,13 +501,13 @@ After Run plan, focus moves to the run's status line.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **4.3 ms** | the gallery demo's data, 169 DOM nodes – to layout, median of 7 |
-| Typical update | **0.7 ms** | one item of steps replaced |
-| First on the page | 20 ms | default properties; includes adding its CSS to the document |
-| 100 items | 24 ms | steps: first render, 2,829 nodes; update 2.1 ms |
-| 1,000 items | 128 ms | steps: first render, 28,029 nodes; update 10 ms |
+| First render | **3.2 ms** | the gallery demo's data, 169 DOM nodes – to layout, median of 7 |
+| Typical update | **0.6 ms** | one item of steps replaced |
+| First on the page | 15 ms | default properties; includes adding its CSS to the document |
+| 100 items | 22 ms | steps: first render, 2,829 nodes; update 2.0 ms |
+| 1,000 items | 129 ms | steps: first render, 28,029 nodes; update 10 ms |
 
-1,000 items of steps: 128 ms. It renders every item, so a first render passes 50 ms (a long task) at about 390 items – page or filter longer lists.
+1,000 items of steps: 129 ms. It renders every item, so a first render passes 50 ms (a long task) at about 390 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (clean), 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

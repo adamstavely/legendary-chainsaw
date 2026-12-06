@@ -9,7 +9,7 @@
 Failing chats grouped by topic, biggest first – a size bar, the count and share, the trend in a word and an arrow, the criteria each fails, and a row that opens to a summary, quotes, Open chats, Add to dataset and Mark as known; filtered by criterion, or as bubbles
 
 - **Element:** `<tc-failure-clusters>`
-- **Size:** 9.4 KB gzip · 32.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.8 KB gzip · 33.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -186,7 +186,7 @@ export class FailureClustersExample {
 | `hideView` | `hide-view` | `boolean` | `false` | Hides the List / Bubbles switch |
 | `labels` | – | `Partial<FailureClustersLabels>` | `{}` | The words used, merged over the defaults |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for numbers, e.g. "en-GB"; by default the browser's |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -472,14 +472,14 @@ polite status message.
 | --- | --- | --- |
 | **This component alone** | 24.3 KB | 7.3 KB |
 | Lit · the library every element is built on, the parts it uses | 22.0 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **32.1 KB** | **9.5 KB** |
-| With Lit – the first component on a page | 55.2 KB | 17.1 KB |
+| **Added to a page that already has Lit** | **33.6 KB** | **9.9 KB** |
+| With Lit – the first component on a page | 56.7 KB | 17.5 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -487,13 +487,13 @@ polite status message.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.5 ms** | the gallery demo's data, 145 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of clusters replaced |
-| First on the page | 17 ms | default properties; includes adding its CSS to the document |
-| 100 items | 11 ms | clusters: first render, 2,007 nodes; update 4.7 ms |
-| 1,000 items | 120 ms | clusters: first render, 19,647 nodes; update 44 ms |
+| First render | **2.8 ms** | the gallery demo's data, 145 DOM nodes – to layout, median of 7 |
+| Typical update | **0.7 ms** | one item of clusters replaced |
+| First on the page | 14 ms | default properties; includes adding its CSS to the document |
+| 100 items | 20 ms | clusters: first render, 2,007 nodes; update 6.5 ms |
+| 1,000 items | 116 ms | clusters: first render, 19,647 nodes; update 43 ms |
 
-1,000 items of clusters: 120 ms. It renders every item, so a first render passes 50 ms (a long task) at about 420 items – page or filter longer lists.
+1,000 items of clusters: 116 ms. It renders every item, so a first render passes 50 ms (a long task) at about 430 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

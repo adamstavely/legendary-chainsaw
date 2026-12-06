@@ -9,7 +9,7 @@
 Metric card with a multi-line chart and a tooltip that follows the pointer
 
 - **Element:** `<tc-kpi-chart>`
-- **Size:** 10.1 KB gzip · 35.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.5 KB gzip · 36.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -212,7 +212,7 @@ export class KpiChartExample {
 | `index` | `index` | `number \| null` | `null` | The highlighted point, or null for none (then `defaultIndex` shows) |
 | `fill` | `fill` | `boolean` | `false` | Fill the container: no max-width, the card stretches and the plot grows with its height |
 | `forecastLabel` | `forecast-label` | `string` | `"Forecast"` | The word for forecast points: the label at the rule where the forecast starts, in the legend and tooltip |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -465,14 +465,14 @@ where it starts (“…; the forecast starts at May”), and forecast points are
 | --- | --- | --- |
 | **This component alone** | 27.6 KB | 7.8 KB |
 | Lit · the library every element is built on, the parts it uses | 21.4 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **35.4 KB** | **10.2 KB** |
-| With Lit – the first component on a page | 57.9 KB | 17.7 KB |
+| **Added to a page that already has Lit** | **36.9 KB** | **10.6 KB** |
+| With Lit – the first component on a page | 59.4 KB | 18.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -480,11 +480,11 @@ where it starts (“…; the forecast starts at May”), and forecast points are
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.9 ms** | the gallery demo's data, 63 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of labels replaced |
-| First on the page | 11 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.9 ms | labels: first render, 63 nodes; update 0.1 ms |
-| 1,000 items | 0.9 ms | labels: first render, 63 nodes; update 0.2 ms |
+| First render | **1.9 ms** | the gallery demo's data, 63 DOM nodes – to layout, median of 7 |
+| Typical update | **0.6 ms** | one item of labels replaced |
+| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.6 ms | labels: first render, 63 nodes; update 0.2 ms |
+| 1,000 items | 1.1 ms | labels: first render, 63 nodes; update 0.4 ms |
 
 What it renders doesn't grow with labels (tested to 1,000 items).
 

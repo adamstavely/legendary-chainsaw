@@ -9,7 +9,7 @@
 Prompt composer with model picker, voice input, app connections and approval request; an optional toolbar row switches the model, opens model settings and the prompt library, connects or disconnects the page context, and adds a disclaimer line – folding to fit a side pane
 
 - **Element:** `<tc-chat-composer>`
-- **Size:** 89.9 KB gzip · 387.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 90.3 KB gzip · 388.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -332,7 +332,7 @@ export class ChatComposerExample {
 | `temporary` | `temporary` | `boolean` | `false` | A temporary chat – not saved to history or memory: a line above the composer says so and its edge turns dashed |
 | `showTemporary` | `show-temporary` | `boolean` | `false` | Show the temporary-chat toggle at the end of the toolbar row |
 | `pickedSkill` | – | `ChatSkill \| null` | – | The message's skill, from its id – a skill the composer hasn't seen is named by its id |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -796,9 +796,9 @@ the token's tint is hidden from screen readers.
 | **This component alone** | 150.9 KB | 34.2 KB |
 | Lit · the library every element is built on, the parts it uses | 22.2 KB | – |
 | `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 3.8 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 1.2 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
@@ -815,8 +815,8 @@ the token's tint is hidden from screen readers.
 | [context-tray](context-tray.md) · Element it renders | 25.2 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
 | `src/internal/ease.ts` · Dependency | 0.0 KB | – |
-| **Added to a page that already has Lit** | **387.0 KB** | **90.3 KB** |
-| With Lit – the first component on a page | 408.3 KB | 97.5 KB |
+| **Added to a page that already has Lit** | **388.5 KB** | **90.7 KB** |
+| With Lit – the first component on a page | 409.7 KB | 97.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -824,11 +824,11 @@ the token's tint is hidden from screen readers.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **6.6 ms** | the gallery demo's data, 304 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of skills replaced |
-| First on the page | 25 ms | default properties; includes adding its CSS to the document |
-| 100 items | 7.0 ms | skills: first render, 304 nodes; update 0.3 ms |
-| 1,000 items | 6.0 ms | skills: first render, 304 nodes; update 0.3 ms |
+| First render | **3.6 ms** | the gallery demo's data, 303 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of skills replaced |
+| First on the page | 12 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.6 ms | skills: first render, 303 nodes; update 0.1 ms |
+| 1,000 items | 3.9 ms | skills: first render, 303 nodes; update 0.2 ms |
 
 What it renders doesn't grow with skills (tested to 1,000 items).
 

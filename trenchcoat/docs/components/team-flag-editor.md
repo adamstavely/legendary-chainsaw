@@ -9,7 +9,7 @@
 Where a team decides what its flags mean – each flag's colour, name, meaning and order, with a check on names and a question before removing a flag that's on files.
 
 - **Element:** `<tc-team-flag-editor>`
-- **Size:** 9.3 KB gzip · 29.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.7 KB gzip · 31.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -166,7 +166,7 @@ export class TeamFlagEditorExample {
 | `palette` | – | `string[]` | `["#DC2626", "#EA580C", "#CA8A04", "#16A34A", "#0D9488", "#2563EB", "#7C3AED", "#DB2777"]` | The colours offered as swatches |
 | `readonly` | `readonly` | `boolean` | `false` | Show the flags and what they mean without letting them change |
 | `labels` | – | `Partial<TeamFlagEditorLabels>` | `{}` | Rename any of the words |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -422,7 +422,7 @@ name includes the flag it acts on. A refused name is tied to its field with `ari
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -430,16 +430,16 @@ name includes the flag it acts on. A refused name is tied to its field with `ari
 | --- | --- | --- |
 | **This component alone** | 19.3 KB | 6.1 KB |
 | Lit · the library every element is built on, the parts it uses | 22.0 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/list-motion` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/team-flag` · Shared Trenchcoat code | 0.8 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **29.5 KB** | **9.3 KB** |
-| With Lit – the first component on a page | 52.6 KB | 17.0 KB |
+| **Added to a page that already has Lit** | **31.0 KB** | **9.7 KB** |
+| With Lit – the first component on a page | 54.0 KB | 17.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -447,10 +447,10 @@ name includes the flag it acts on. A refused name is tied to its field with `ari
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.2 ms** | the gallery demo's data, 118 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of palette replaced |
-| First on the page | 9.2 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.3 ms | palette: first render, 394 nodes; update 0.6 ms |
+| First render | **1.1 ms** | the gallery demo's data, 118 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of palette replaced |
+| First on the page | 8.1 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.6 ms | palette: first render, 394 nodes; update 0.6 ms |
 | 1,000 items | 13 ms | palette: first render, 3,094 nodes; update 3.8 ms |
 
 1,000 items of palette: 13 ms, 3,094 nodes. It renders every item – past a few thousand, page through them or use a windowed list.

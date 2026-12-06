@@ -9,7 +9,7 @@
 Plan usage and AI credits – a stacked credits meter by category, daily sparkline, limits and a button that speaks up near the limit
 
 - **Element:** `<tc-usage-meter>`
-- **Size:** 14.9 KB gzip · 55.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 15.3 KB gzip · 57.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -206,7 +206,7 @@ export class UsageMeterExample {
 | `warnAt` | `warn-at` | `number` | `0.8` | Share from which the meter warns (0–1) |
 | `upgradeLabel` | `upgrade-label` | `string` | `"Upgrade"` | Button text while there is room left |
 | `topUpLabel` | `top-up-label` | `string` | `"Add credits"` | Button text near and at the limit |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -463,7 +463,7 @@ the limit” or “at the limit”; an unlimited one is an image named like “P
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -471,8 +471,8 @@ the limit” or “at the limit”; an unlimited one is an image named like “P
 | --- | --- | --- |
 | **This component alone** | 47.1 KB | 12.5 KB |
 | Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/meter` · Shared Trenchcoat code | 0.7 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
@@ -480,8 +480,8 @@ the limit” or “at the limit”; an unlimited one is an image named like “P
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
 | `src/internal/ease.ts` · Dependency | 0.0 KB | – |
-| **Added to a page that already has Lit** | **55.6 KB** | **15.0 KB** |
-| With Lit – the first component on a page | 78.2 KB | 22.5 KB |
+| **Added to a page that already has Lit** | **57.1 KB** | **15.4 KB** |
+| With Lit – the first component on a page | 79.6 KB | 22.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -489,13 +489,13 @@ the limit” or “at the limit”; an unlimited one is an image named like “P
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.9 ms** | the gallery demo's data, 149 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of daily replaced |
-| First on the page | 21 ms | default properties; includes adding its CSS to the document |
-| 100 items | 7.8 ms | daily: first render, 289 nodes; update 0.8 ms |
-| 1,000 items | 38 ms | daily: first render, 2,089 nodes; update 3.3 ms |
+| First render | **4.8 ms** | the gallery demo's data, 149 DOM nodes – to layout, median of 7 |
+| Typical update | **0.6 ms** | one item of daily replaced |
+| First on the page | 20 ms | default properties; includes adding its CSS to the document |
+| 100 items | 9.1 ms | daily: first render, 289 nodes; update 0.8 ms |
+| 1,000 items | 39 ms | daily: first render, 2,089 nodes; update 3.3 ms |
 
-1,000 items of daily: 38 ms, 2,089 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of daily: 39 ms, 2,089 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 7 React commits (clean), 7 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

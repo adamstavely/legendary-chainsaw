@@ -9,7 +9,7 @@
 Why one AI-filled cell says what it says – the value with its confidence in a word and a percentage, the model and when, the column's prompt with the row's values marked, the reasoning folded away, sources with their site and quoted passage, tokens and cost, and earlier values with who set them; Accept, Edit value, Re-run this cell and Mark as wrong
 
 - **Element:** `<tc-cell-inspector>`
-- **Size:** 10.7 KB gzip · 37.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.1 KB gzip · 38.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -215,7 +215,7 @@ export class CellInspectorExample {
 | `statusLabels` | – | `Partial<Record<CellStatus, string>>` | `{}` | Words for each status |
 | `currency` | `currency` | `string` | `"USD"` | ISO 4217 currency of the cost |
 | `locale` | `locale` | `string` | `"en-US"` | Locale for numbers, money and dates |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -528,15 +528,15 @@ report whether their form is open. While the cell runs again its value is `aria-
 | --- | --- | --- |
 | **This component alone** | 29.2 KB | 8.4 KB |
 | Lit · the library every element is built on, the parts it uses | 19.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **37.3 KB** | **10.7 KB** |
-| With Lit – the first component on a page | 57.9 KB | 17.5 KB |
+| **Added to a page that already has Lit** | **38.8 KB** | **11.1 KB** |
+| With Lit – the first component on a page | 59.4 KB | 17.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -544,13 +544,13 @@ report whether their form is open. While the cell runs again its value is `aria-
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.3 ms** | the gallery demo's data, 93 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of sources replaced |
-| First on the page | 19 ms | default properties; includes adding its CSS to the document |
-| 100 items | 9.4 ms | sources: first render, 730 nodes; update 0.8 ms |
-| 1,000 items | 48 ms | sources: first render, 6,580 nodes; update 3.4 ms |
+| First render | **1.3 ms** | the gallery demo's data, 93 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of sources replaced |
+| First on the page | 9.2 ms | default properties; includes adding its CSS to the document |
+| 100 items | 4.5 ms | sources: first render, 730 nodes; update 0.6 ms |
+| 1,000 items | 35 ms | sources: first render, 6,580 nodes; update 2.9 ms |
 
-1,000 items of sources: 48 ms, 6,580 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of sources: 35 ms, 6,580 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

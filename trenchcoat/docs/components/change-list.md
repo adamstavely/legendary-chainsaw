@@ -9,7 +9,7 @@
 Proposed code changes as compact rows – state, title, where it is, lines added and removed, and its checks, with a menu per row and Show more.
 
 - **Element:** `<tc-change-list>`
-- **Size:** 12.8 KB gzip · 43.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.3 KB gzip · 44.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -169,7 +169,7 @@ export class ChangeListExample {
 | `bare` | `bare` | `boolean` | `false` | Drops the tray and card |
 | `labels` | – | `Partial<ChangeListLabels>` | `{}` | Rename any of the words, over the defaults |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for numbers, e.g. "en-GB"; by default the browser's |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -427,16 +427,16 @@ and the checks in words. More is named for its row, says it opens a menu and whe
 | **This component alone** | 14.7 KB | 5.2 KB |
 | Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
 | `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| `internal/icons` · Shared Trenchcoat code | 0.2 KB | – |
+| `internal/icons` · Shared Trenchcoat code | 0.4 KB | – |
 | [check-status](check-status.md) · Element it renders | 10.2 KB | – |
-| **Added to a page that already has Lit** | **43.1 KB** | **12.8 KB** |
-| With Lit – the first component on a page | 64.6 KB | 19.9 KB |
+| **Added to a page that already has Lit** | **44.8 KB** | **13.4 KB** |
+| With Lit – the first component on a page | 66.3 KB | 20.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -444,11 +444,11 @@ and the checks in words. More is named for its row, says it opens a menu and whe
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **4.1 ms** | the gallery demo's data, 157 DOM nodes – to layout, median of 7 |
-| Typical update | **0.8 ms** | one item of items replaced |
-| First on the page | 16 ms | default properties; includes adding its CSS to the document |
-| 100 items | 4.0 ms | items: first render, 157 nodes; update 0.6 ms |
-| 1,000 items | 3.0 ms | items: first render, 157 nodes; update 0.7 ms |
+| First render | **1.5 ms** | the gallery demo's data, 157 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of items replaced |
+| First on the page | 7.8 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.2 ms | items: first render, 157 nodes; update 0.3 ms |
+| 1,000 items | 1.1 ms | items: first render, 157 nodes; update 0.3 ms |
 
 What it renders doesn't grow with items (tested to 1,000 items).
 

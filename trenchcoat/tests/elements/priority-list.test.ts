@@ -84,6 +84,30 @@ describe("tc-priority-list", () => {
     expect(row(el, "neuro").querySelector<HTMLElement>(".ui-prl__badge")!.dataset.priority).toBe("1");
   });
 
+  test("momentum line: a missing value is a gap, not 0 and not a lost line; a flat trend runs through the middle", async () => {
+    const items: PriorityItem[] = [
+      { id: "gap-null", name: "Null in the middle", priority: 1, health: "watch", trend: [3, null, 4, 7], change: 0.1 },
+      { id: "gap-undef", name: "Undefined in the middle", priority: 1, health: "watch", trend: [3, undefined as unknown as number, 4, 7], change: 0.1 },
+      { id: "flat", name: "Flat", priority: 2, health: "watch", trend: [5, 5, 5], change: 0 },
+      { id: "one-known", name: "One known value", priority: 2, health: "watch", trend: [null, 4, null], change: 0 },
+    ];
+    const el = await fixture<TcPriorityList>(html`<tc-priority-list .items=${items}></tc-priority-list>`);
+    const points = (id: string) => [...row(el, id).querySelectorAll(".ui-prl__spark polyline")].map((p) => p.getAttribute("points")!);
+    for (const id of ["gap-null", "gap-undef"]) {
+      // The line breaks at the gap: the first value stands alone, the rest is one line, and nothing is NaN or at 0
+      const lines = points(id);
+      expect(lines).toHaveLength(1);
+      expect(lines[0]).not.toContain("NaN");
+      expect(lines[0].split(" ")).toHaveLength(2);
+      expect(row(el, id).querySelector(".ui-prl__spark-lone")).toBeTruthy();
+    }
+    // Flat: one level, halfway up the 20px box
+    expect(points("flat")[0].split(" ").map((p) => p.split(",")[1])).toEqual(["10.0", "10.0", "10.0"]);
+    // Fewer than two known values: no line, the line's room kept
+    expect(row(el, "one-known").querySelector("svg.ui-prl__spark")).toBeNull();
+    expect(row(el, "one-known").querySelector(".ui-prl__spark[data-none]")).toBeTruthy();
+  });
+
   test("filters count each health; pressing one filters, pressing it again shows all; tc-filter-change fires", async () => {
     const el = await make();
     const seen: PriorityFilter[] = [];

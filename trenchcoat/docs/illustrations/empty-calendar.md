@@ -9,7 +9,7 @@
 Stack of calendar cards marked empty, fanning out on hover; the shimmer runs a few cycles and rests
 
 - **Element:** `<tc-empty-calendar>`
-- **Size:** 6.1 KB gzip · 17.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 6.5 KB gzip · 18.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -281,14 +281,14 @@ hidden, so the “Calendar”, “EMPTY” and “Join meeting” text in it is 
 | --- | --- | --- |
 | **This piece alone** | 9.6 KB | 3.7 KB |
 | Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.4 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.7 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **17.1 KB** | **6.2 KB** |
-| With Lit – the first component on a page | 36.9 KB | 12.6 KB |
+| **Added to a page that already has Lit** | **18.4 KB** | **6.5 KB** |
+| With Lit – the first component on a page | 38.2 KB | 13.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -296,9 +296,9 @@ hidden, so the “Calendar”, “EMPTY” and “Join meeting” text in it is 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.7 ms** | the gallery demo's data, 66 DOM nodes – to layout, median of 7 |
-| Typical update | **0.1 ms** | re-render with the same data |
-| First on the page | 8.9 ms | default properties; includes adding its CSS to the document |
+| First render | **0.5 ms** | the gallery demo's data, 66 DOM nodes – to layout, median of 7 |
+| Typical update | **0.0 ms** | re-render with the same data |
+| First on the page | 9.0 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

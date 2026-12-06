@@ -9,7 +9,7 @@
 Stacked bar chart with measure, slice and segment pickers, a hover breakdown and a linked table
 
 - **Element:** `<tc-breakdown-chart>`
-- **Size:** 19.2 KB gzip · 71.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 19.6 KB gzip · 73.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -233,7 +233,7 @@ export class BreakdownChartExample {
 | `limit` | `limit` | `number` | `8` | Ranked rows shown before the rest fold into "and N others" |
 | `trend` | `trend` | `string \| undefined` | `undefined` | Dimension key each ranked row's sparkline runs along, e.g. "date"; unset draws none |
 | `selected` | `selected` | `string \| null` | `null` | The ranked row picked as the filter, or null. Changed by picking unless tc-slice-select is prevented |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -513,16 +513,16 @@ sparkline are hidden from assistive technology – the sentence says the same.
 | **This component alone** | 39.5 KB | 10.1 KB |
 | Lit · the library every element is built on, the parts it uses | 21.5 KB | – |
 | `internal/breakdown/ranked` · Shared Trenchcoat code | 8.4 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/breakdown/status` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.6 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | [sparkline](sparkline.md) · Element it renders | 14.3 KB | – |
-| **Added to a page that already has Lit** | **71.8 KB** | **19.3 KB** |
-| With Lit – the first component on a page | 94.0 KB | 26.6 KB |
+| **Added to a page that already has Lit** | **73.3 KB** | **19.7 KB** |
+| With Lit – the first component on a page | 95.5 KB | 27.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -530,13 +530,13 @@ sparkline are hidden from assistive technology – the sentence says the same.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.7 ms** | the gallery demo's data, 208 DOM nodes – to layout, median of 7 |
-| Typical update | **1.1 ms** | one item of records replaced |
-| First on the page | 21 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.2 ms | records: first render, 207 nodes; update 0.8 ms |
-| 1,000 items | 2.9 ms | records: first render, 208 nodes; update 0.9 ms |
+| First render | **1.7 ms** | the gallery demo's data, 207 DOM nodes – to layout, median of 7 |
+| Typical update | **0.7 ms** | one item of records replaced |
+| First on the page | 11 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.6 ms | records: first render, 206 nodes; update 0.4 ms |
+| 1,000 items | 1.7 ms | records: first render, 207 nodes; update 0.4 ms |
 
-1,000 items of records: 2.9 ms, 208 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of records: 1.7 ms, 207 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (clean), 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

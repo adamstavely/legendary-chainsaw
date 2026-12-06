@@ -62,6 +62,9 @@ describe("tc-message-actions", () => {
   test("the host is the root; the bar is a named group; quiet by default", async () => {
     const el = await fixture<TcMessageActions>(html`<tc-message-actions text="Hi" label="Reply actions"></tc-message-actions>`);
     expect(el.dataset.ui).toBe("ma");
+    expect(el.dataset.look).toBe("clean"); // Clean is the default look
+    el.look = "standard";
+    await settle();
     expect(el.dataset.look).toBe("standard");
     expect(el.hasAttribute("data-quiet")).toBe(true);
     const bar = el.querySelector(".ui-ma__bar")!;

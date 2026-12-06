@@ -256,6 +256,12 @@ export const recordListCss = (u: string) => /* css */ `
 .ui-${u}__pill[data-tone="warning"] { background: var(--tc-status-warning-bg); color: var(--tc-status-warning-fg); }
 .ui-${u}__pill[data-tone="danger"] { background: var(--tc-status-danger-bg); color: var(--tc-status-danger-fg); }
 .ui-${u}__pill[data-tone="neutral"] { background: var(--tc-fill-default); color: var(--tc-text-muted); }
+/* On a selected row a status's tinted background goes over a solid one, so its text keeps its contrast */
+.ui-${u}__row[aria-selected="true"] .ui-${u}__pill[data-tone="success"] { background: linear-gradient(var(--tc-status-success-bg), var(--tc-status-success-bg)), var(--tc-surface-raised); }
+.ui-${u}__row[aria-selected="true"] .ui-${u}__pill[data-tone="info"] { background: linear-gradient(var(--tc-status-info-bg), var(--tc-status-info-bg)), var(--tc-surface-raised); }
+.ui-${u}__row[aria-selected="true"] .ui-${u}__pill[data-tone="warning"] { background: linear-gradient(var(--tc-status-warning-bg), var(--tc-status-warning-bg)), var(--tc-surface-raised); }
+.ui-${u}__row[aria-selected="true"] .ui-${u}__pill[data-tone="danger"] { background: linear-gradient(var(--tc-status-danger-bg), var(--tc-status-danger-bg)), var(--tc-surface-raised); }
+.ui-${u}__row[aria-selected="true"] .ui-${u}__pill[data-tone="neutral"] { background: linear-gradient(var(--tc-fill-default), var(--tc-fill-default)), var(--tc-surface-raised); }
 /* ----- The row's buttons ----- */
 .ui-${u}__actions { display: inline-flex; align-items: center; gap: var(--tc-space-1); }
 .ui-${u}__icon-btn { display: grid; place-items: center; width: var(--tc-control-h-sm); height: var(--tc-control-h-sm); border-radius: var(--tc-control-radius-sm); color: var(--tc-icon-muted); transition: background-color var(--tc-duration-fast) var(--tc-ease-standard), color var(--tc-duration-fast) var(--tc-ease-standard); }

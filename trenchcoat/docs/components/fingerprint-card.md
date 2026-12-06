@@ -9,7 +9,7 @@
 A ten-print card – each finger's print and status in ANSI/NIST positions, captured with its NFIQ quality, poor, not captured, unable to print or bandaged, and a finger's detail
 
 - **Element:** `<tc-fingerprint-card>`
-- **Size:** 10.1 KB gzip · 31.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.5 KB gzip · 33.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -184,7 +184,7 @@ export class FingerprintCardExample {
 | `selected` | `selected` | `FingerPosition \| null` | `null` | The finger whose detail is open. Changed by the user unless a tc-selected-change listener calls preventDefault() |
 | `statusLabels` | – | `Partial<Record<FingerStatus, string>>` | `{}` | The statuses' names, merged over the defaults (Captured, Poor quality, Not captured, Unable to print, Bandaged) |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for dates, e.g. "en-GB"; by default the browser's |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -441,8 +441,8 @@ detail”. The drawn prints, marks and quality bars are hidden; the words read.
 | --- | --- | --- |
 | **This component alone** | 22.6 KB | 7.3 KB |
 | Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
@@ -450,8 +450,8 @@ detail”. The drawn prints, marks and quality bars are hidden; the words read.
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.2 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **31.9 KB** | **10.2 KB** |
-| With Lit – the first component on a page | 51.6 KB | 16.6 KB |
+| **Added to a page that already has Lit** | **33.4 KB** | **10.6 KB** |
+| With Lit – the first component on a page | 53.1 KB | 16.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -461,9 +461,9 @@ detail”. The drawn prints, marks and quality bars are hidden; the words read.
 | --- | --- | --- |
 | First render | **2.7 ms** | the gallery demo's data, 276 DOM nodes – to layout, median of 7 |
 | Typical update | **0.5 ms** | one item of prints replaced |
-| First on the page | 11 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.3 ms | prints: first render, 276 nodes; update 0.4 ms |
-| 1,000 items | 2.9 ms | prints: first render, 276 nodes; update 0.4 ms |
+| First on the page | 22 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.0 ms | prints: first render, 276 nodes; update 0.4 ms |
+| 1,000 items | 3.0 ms | prints: first render, 276 nodes; update 0.3 ms |
 
 What it renders doesn't grow with prints (tested to 1,000 items).
 

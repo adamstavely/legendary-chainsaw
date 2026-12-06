@@ -9,7 +9,7 @@
 Which agent may use which tools – allow, ask or deny per cell, presets for the common setups, and a summary of what you changed
 
 - **Element:** `<tc-tool-permissions>`
-- **Size:** 12.3 KB gzip · 45.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 12.7 KB gzip · 47.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -201,7 +201,7 @@ export class ToolPermissionsExample {
 | `changesLimit` | `changes-limit` | `number` | `4` | Changes listed before "N more" |
 | `saveLabel` | `save-label` | `string` | `"Save"` | The Save button's text; the number of changes is shown beside it |
 | `resetLabel` | `reset-label` | `string` | `"Reset"` | The text of the button that puts back what was last saved |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -521,7 +521,7 @@ section headed “Changes” or “No changes”; Reset and Save are `aria-disab
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -529,15 +529,15 @@ section headed “Changes” or “No changes”; Reset and Save are `aria-disab
 | --- | --- | --- |
 | **This component alone** | 36.7 KB | 9.6 KB |
 | Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **45.5 KB** | **12.3 KB** |
-| With Lit – the first component on a page | 67.2 KB | 19.5 KB |
+| **Added to a page that already has Lit** | **47.0 KB** | **12.7 KB** |
+| With Lit – the first component on a page | 68.7 KB | 19.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -545,11 +545,11 @@ section headed “Changes” or “No changes”; Reset and Save are `aria-disab
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.7 ms** | the gallery demo's data, 515 DOM nodes – to layout, median of 7 |
+| First render | **4.2 ms** | the gallery demo's data, 515 DOM nodes – to layout, median of 7 |
 | Typical update | **1.0 ms** | one item of presets replaced |
 | First on the page | 19 ms | default properties; includes adding its CSS to the document |
-| 100 items | 5.3 ms | presets: first render, 611 nodes; update 1.1 ms |
-| 1,000 items | 16 ms | presets: first render, 1,511 nodes; update 6.1 ms |
+| 100 items | 6.1 ms | presets: first render, 611 nodes; update 1.2 ms |
+| 1,000 items | 16 ms | presets: first render, 1,511 nodes; update 6.2 ms |
 
 1,000 items of presets: 16 ms, 1,511 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 

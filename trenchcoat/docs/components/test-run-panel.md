@@ -9,7 +9,7 @@
 Try an agent while you edit it – a badge for the draft or live version, the conversation with the tools it called folded into rows, test variables sent with every message, Reset, and Save as test case on each reply
 
 - **Element:** `<tc-test-run-panel>`
-- **Size:** 18.5 KB gzip · 74.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 18.9 KB gzip · 75.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -198,7 +198,7 @@ export class TestRunPanelExample {
 | `streaming` | `streaming` | `boolean` | `false` | The agent is answering: the log is busy and Send waits |
 | `hideVariables` | `hide-variables` | `boolean` | `false` | Hides the Variables strip |
 | `labels` | – | `Partial<TestRunPanelLabels>` | `{}` | Words the page can rename, merged over defaultTestRunPanelLabels |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -458,7 +458,7 @@ what it removes. Saving and removing are announced.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -466,16 +466,16 @@ what it removes. Saving and removing are announced.
 | --- | --- | --- |
 | **This component alone** | 21.7 KB | 6.7 KB |
 | Lit · the library every element is built on, the parts it uses | 22.2 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.3 KB | – |
 | [tool-call-card](tool-call-card.md) · Element it renders | 42.9 KB | – |
-| **Added to a page that already has Lit** | **74.0 KB** | **18.6 KB** |
-| With Lit – the first component on a page | 97.0 KB | 26.1 KB |
+| **Added to a page that already has Lit** | **75.5 KB** | **19.0 KB** |
+| With Lit – the first component on a page | 98.4 KB | 26.5 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -483,13 +483,13 @@ what it removes. Saving and removing are announced.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.7 ms** | the gallery demo's data, 126 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of turns replaced |
-| First on the page | 21 ms | default properties; includes adding its CSS to the document |
-| 100 items | 22 ms | turns: first render, 3,164 nodes; update 1.0 ms |
-| 1,000 items | 205 ms | turns: first render, 31,064 nodes; update 6.9 ms |
+| First render | **1.6 ms** | the gallery demo's data, 127 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of turns replaced |
+| First on the page | 11 ms | default properties; includes adding its CSS to the document |
+| 100 items | 22 ms | turns: first render, 3,214 nodes; update 0.8 ms |
+| 1,000 items | 283 ms | turns: first render, 31,564 nodes; update 6.5 ms |
 
-1,000 items of turns: 205 ms. It renders every item, so a first render passes 50 ms (a long task) at about 240 items – page or filter longer lists.
+1,000 items of turns: 283 ms. It renders every item, so a first render passes 50 ms (a long task) at about 180 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

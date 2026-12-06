@@ -36,6 +36,7 @@ export abstract class PieBase<T = Row> extends TcChartElement<Item<T>, T> {
   @property({ type: Number, attribute: "start-angle" }) accessor startAngle = 0;
 
   protected override defaultDuration = 1000;
+  protected override sums = true;
   protected override modelKeys = ["label", "value", "colorMode", "sort", "startAngle", ...this.extraKeys()];
   protected extraKeys(): string[] {
     return [];

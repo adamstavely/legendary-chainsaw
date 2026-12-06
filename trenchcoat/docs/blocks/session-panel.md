@@ -9,7 +9,7 @@
 The side panel of a working session – tools, where it runs, how full its context is, its connectors, outputs, subagents and background tasks, and the changes it has made (uses `tc-panel-card`, `tc-subagent-list`).
 
 - **Element:** `<tc-session-panel>`
-- **Size:** 27.6 KB gzip · 108.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 28.1 KB gzip · 110.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -180,7 +180,7 @@ export class SessionPanelExample {
 | `background` | `background` | `string \| undefined` | `undefined` | The Background tasks row's value, such as "4 running"; without it, the row is left out |
 | `sections` | – | `SessionPanelSection[]` | `["environment", "subagents", "changes"]` | The sections folded open. Changed by the user unless a tc-sections-change listener calls preventDefault() |
 | `labels` | – | `Partial<SessionPanelLabels>` | `{}` | Rename any of the words |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -446,7 +446,7 @@ announced.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -456,14 +456,14 @@ announced.
 | Lit · the library every element is built on, the parts it uses | 22.1 KB | – |
 | `internal/settings` · Shared Trenchcoat code | 14.3 KB | – |
 | `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
 | `internal/meter` · Shared Trenchcoat code | 0.7 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| `internal/icons` · Shared Trenchcoat code | 0.2 KB | – |
+| `internal/icons` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
 | [subagent-list](../components/subagent-list.md) · Element it renders | 13.1 KB | – |
 | [change-list](../components/change-list.md) · Element it renders | 12.3 KB | – |
@@ -473,8 +473,8 @@ announced.
 | [meter-row](../components/meter-row.md) · Element it renders | 6.1 KB | – |
 | [panel-card](../components/panel-card.md) · Element it renders | 6.1 KB | – |
 | [switch](../components/switch.md) · Element it renders | 2.8 KB | – |
-| **Added to a page that already has Lit** | **108.6 KB** | **27.7 KB** |
-| With Lit – the first component on a page | 130.5 KB | 35.1 KB |
+| **Added to a page that already has Lit** | **110.3 KB** | **28.2 KB** |
+| With Lit – the first component on a page | 132.2 KB | 35.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -482,9 +482,9 @@ announced.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.2 ms** | default properties, 1 DOM nodes – to layout, median of 7 |
+| First render | **0.1 ms** | default properties, 1 DOM nodes – to layout, median of 7 |
 | Typical update | **0.1 ms** | re-render with the same data |
-| First on the page | 3.4 ms | default properties; includes adding its CSS to the document |
+| First on the page | 1.6 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -51,7 +51,7 @@ export default function Demo({ ui }: { ui: typeof UI }) {
   return (
     <div style={{ width: "100%", maxWidth: 980, display: "grid", gap: 8 }}>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 12 }}>
-        <BarChart title="Samples processed" description={w === 0 ? "This week by lab, against last week" : "Last week by lab, against this week"} data={data} compare="prev" compareLabel={w === 0 ? "Last week" : "This week"} />
+        <BarChart title="Samples processed" altText={w === 0 ? "Genomics processed the most samples this week, up from 154 to 182; Neuro fell from 160 to 141." : "Neuro processed the most samples last week, 160; Genomics was second with 154."} description={w === 0 ? "This week by lab, against last week" : "Last week by lab, against this week"} data={data} compare="prev" compareLabel={w === 0 ? "Last week" : "This week"} />
         <BarChart title="Sequencing runs" description="By day and instrument" data={RUNS} x="day" y="runs" series="instrument" layout="stacked" />
       </div>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 12 }}>

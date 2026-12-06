@@ -75,7 +75,7 @@ export class KpiChart {
   @Input() set forecastLabel(v: TcKpiChart["forecastLabel"]) {
     this.#el.forecastLabel = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows <tc-look-provider>, else "standard" */
+  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcKpiChart["look"]) {
     this.#el.look = v;
   }

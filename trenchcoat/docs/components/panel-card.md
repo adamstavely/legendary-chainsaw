@@ -9,7 +9,7 @@
 One section of a side panel – a heading, a short value and content that glides open and shut, or a row that opens something else.
 
 - **Element:** `<tc-panel-card>`
-- **Size:** 5.5 KB gzip · 15.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 5.9 KB gzip · 16.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -164,7 +164,7 @@ export class PanelCardExample {
 | `mode` | `mode` | `PanelCardMode` | `"fold"` | "fold" opens and shuts the content; "link" makes the whole row a button that fires tc-open |
 | `expanded` | `expanded` | `boolean` | `false` | Whether the content shows, in "fold" mode |
 | `bare` | `bare` | `boolean` | `false` | Drops the tray and shadow, for a card that sits in something else's surface |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -404,15 +404,15 @@ isn't drawn, so it's neither read nor reached.
 | --- | --- | --- |
 | **This component alone** | 8.2 KB | 3.4 KB |
 | Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.4 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **15.4 KB** | **5.5 KB** |
-| With Lit – the first component on a page | 35.1 KB | 12.0 KB |
+| **Added to a page that already has Lit** | **16.7 KB** | **5.9 KB** |
+| With Lit – the first component on a page | 36.4 KB | 12.3 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -420,9 +420,9 @@ isn't drawn, so it's neither read nor reached.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.9 ms** | the gallery demo's data, 7 DOM nodes – to layout, median of 7 |
+| First render | **0.3 ms** | the gallery demo's data, 7 DOM nodes – to layout, median of 7 |
 | Typical update | **0.1 ms** | re-render with the same data |
-| First on the page | 6.8 ms | default properties; includes adding its CSS to the document |
+| First on the page | 5.9 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

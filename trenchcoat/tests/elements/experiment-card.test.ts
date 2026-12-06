@@ -37,7 +37,7 @@ describe("tc-experiment-card", () => {
   test("the host is the root; the toggle names the test, its status and the leader", async () => {
     const el = await fixture<TcExperimentCard>(html`<tc-experiment-card heading="Checkout" .variants=${variants} .metrics=${metrics} .status=${{ label: "Running", tone: "green" }} note="Day 9"></tc-experiment-card>`);
     expect(el.dataset.ui).toBe("xc");
-    expect(el.dataset.look).toBe("standard");
+    expect(el.dataset.look).toBe("clean");
     expect(toggle(el).getAttribute("aria-label")).toBe("Checkout, Running, One-page is ahead by 16.1 percent");
     expect(toggle(el).getAttribute("aria-expanded")).toBe("false");
     expect(document.getElementById(toggle(el).getAttribute("aria-controls")!)!.hasAttribute("inert")).toBe(true);
@@ -219,7 +219,8 @@ describe("tc-experiment-card", () => {
 
   test("axe: no violations in either look", async () => {
     const wrap = await fixture(html`<div>
-      <tc-experiment-card heading="Checkout" open winner="b" .action=${{ label: "Ship", onClick: () => {} }} .status=${{ label: "Running", tone: "green" }} .variants=${rich} .metrics=${twoMetrics}></tc-experiment-card>
+      <tc-experiment-card look="standard" heading="Checkout" open winner="b" .action=${{ label: "Ship", onClick: () => {} }} .status=${{ label: "Running", tone: "green" }} .variants=${rich} .metrics=${twoMetrics}></tc-experiment-card>
+      <tc-experiment-card look="clean" heading="Checkout" open winner="b" .action=${{ label: "Ship", onClick: () => {} }} .status=${{ label: "Running", tone: "green" }} .variants=${rich} .metrics=${twoMetrics}></tc-experiment-card>
       <tc-experiment-card look="clean" heading="Checkout" open .status=${{ label: "Running", tone: "green" }} .variants=${rich} .metrics=${twoMetrics}></tc-experiment-card>
     </div>`);
     // The chips and the caption pop in: check the colours once they're settled

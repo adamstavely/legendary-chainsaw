@@ -9,7 +9,7 @@
 An agent's plan against what really happens – every step's bar grows over its dashed planned ghost, overruns turn amber, the steps after it slide right, and the expected finish moves away from the planned one
 
 - **Element:** `<tc-plan-vs-actual>`
-- **Size:** 12.7 KB gzip · 45.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.1 KB gzip · 47.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -169,7 +169,7 @@ export class PlanVsActualExample {
 | `heading` | `heading` | `string` | `"Plan vs actual"` | The heading, and the list's name |
 | `formatTime` | – | `(ms: number) => string` | `clock` | Formats a time – defaults to 0:42 / 1:05 |
 | `formatCost` | – | `(amount: number) => string` | `dollars` | Formats a cost – defaults to dollars |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Component tokens
 
@@ -338,14 +338,14 @@ from assistive technology. Nothing is announced as the run moves on.
 | --- | --- | --- |
 | **This component alone** | 38.4 KB | 10.5 KB |
 | Lit · the library every element is built on, the parts it uses | 21.4 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.4 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.6 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **45.8 KB** | **12.8 KB** |
-| With Lit – the first component on a page | 68.4 KB | 20.3 KB |
+| **Added to a page that already has Lit** | **47.1 KB** | **13.1 KB** |
+| With Lit – the first component on a page | 69.7 KB | 20.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -353,13 +353,13 @@ from assistive technology. Nothing is announced as the run moves on.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.6 ms** | the gallery demo's data, 110 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of steps replaced |
+| First render | **1.9 ms** | the gallery demo's data, 110 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of steps replaced |
 | First on the page | 10 ms | default properties; includes adding its CSS to the document |
-| 100 items | 12 ms | steps: first render, 1,082 nodes; update 1.2 ms |
-| 1,000 items | 113 ms | steps: first render, 10,466 nodes; update 8.4 ms |
+| 100 items | 12 ms | steps: first render, 1,082 nodes; update 1.0 ms |
+| 1,000 items | 116 ms | steps: first render, 10,466 nodes; update 8.3 ms |
 
-1,000 items of steps: 113 ms. It renders every item, so a first render passes 50 ms (a long task) at about 440 items – page or filter longer lists.
+1,000 items of steps: 116 ms. It renders every item, so a first render passes 50 ms (a long task) at about 430 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 51 React commits (clean), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

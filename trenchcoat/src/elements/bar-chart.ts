@@ -92,6 +92,7 @@ export class TcBarChart<T = Row> extends TcChartElement<Seg, T> {
   protected override get icon() {
     return this.pop ? lollipopIcon : barIcon;
   }
+  protected override sums = true;
   protected override defaultDuration = 750;
   protected override stagger = 60;
   protected override modelKeys = ["x", "y", "series", "mark", "referenceLines", "layout", "orientation", "sort", "yDomain", "compare", "compareLabel", "live", "liveLabel"];

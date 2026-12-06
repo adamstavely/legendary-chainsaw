@@ -9,7 +9,7 @@
 The quiet bar under an AI message – copy turns into a check, regenerate spins and unfolds a version switcher, thumbs pop and ask why, read aloud becomes a tiny equalizer
 
 - **Element:** `<tc-message-actions>`, `<tc-message-text>`
-- **Size:** 17.2 KB gzip · 67.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 17.5 KB gzip · 68.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -241,7 +241,7 @@ read aloud.*
 | `label` | `label` | `string` | `"Message actions"` | Accessible name of the bar |
 | `reportable` | `reportable` | `boolean` | `false` | Adds Report at the end of the bar: a short form to flag a harmful reply for human review |
 | `reportLabels` | – | `Partial<Record<ReportReason, string>>` | `{}` | Renames the report form's reasons, e.g. `{ other: "Another problem" }` – merged over `defaultReportLabels` |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -278,7 +278,7 @@ in, and the block eases to its new height.*
 | --- | --- | --- | --- | --- |
 | `version` | `version` | `string \| number` | `0` | Which version is shown – a change crossfades |
 | `content` | – | `Element \| string` | `""` | The message: text, or an element (cloned; changes inside it are followed) |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Component tokens
 
@@ -571,15 +571,15 @@ this”; Undo announces “Report withdrawn”. Undo stays while focus is on it,
 | --- | --- | --- |
 | **This component alone** | 59.0 KB | 14.6 KB |
 | Lit · the library every element is built on, the parts it uses | 20.8 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.4 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **67.1 KB** | **17.3 KB** |
-| With Lit – the first component on a page | 89.0 KB | 24.5 KB |
+| **Added to a page that already has Lit** | **68.4 KB** | **17.6 KB** |
+| With Lit – the first component on a page | 90.3 KB | 24.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -587,13 +587,13 @@ this”; Undo announces “Report withdrawn”. Undo stays while focus is on it,
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.0 ms** | the gallery demo's data, 149 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of refinements replaced |
-| First on the page | 20 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.0 ms | refinements: first render, 243 nodes; update 0.2 ms |
-| 1,000 items | 6.9 ms | refinements: first render, 1,143 nodes; update 0.9 ms |
+| First render | **4.1 ms** | the gallery demo's data, 150 DOM nodes – to layout, median of 7 |
+| Typical update | **0.8 ms** | one item of refinements replaced |
+| First on the page | 17 ms | default properties; includes adding its CSS to the document |
+| 100 items | 8.6 ms | refinements: first render, 244 nodes; update 0.6 ms |
+| 1,000 items | 12 ms | refinements: first render, 1,144 nodes; update 1.5 ms |
 
-1,000 items of refinements: 6.9 ms, 1,143 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of refinements: 12 ms, 1,144 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (clean), 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

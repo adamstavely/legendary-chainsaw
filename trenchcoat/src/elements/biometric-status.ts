@@ -294,6 +294,13 @@ export class TcBiometricStatus extends TcElement {
 .ui-bios__pill[data-status="in-progress"] { background: var(--tc-status-info-bg); color: var(--tc-status-info-fg); }
 .ui-bios__pill[data-status="missing"] { background: var(--tc-fill-default); color: var(--tc-text-muted); }
 .ui-bios__pill[data-status="expired"] { background: var(--tc-status-danger-bg); color: var(--tc-status-danger-fg); }
+/* Clean's status tints are see-through: on a selected row they'd stack on the blue fill and lose contrast, so lay them on the card's own surface */
+:where([data-look="clean"], [data-look="clean"] *).ui-bios__row[data-selected] .ui-bios__pill[data-status="enrolled"],
+:where([data-look="clean"], [data-look="clean"] *).ui-bios__row[data-selected] .ui-bios__pill[data-status="on-file"] { background: linear-gradient(var(--tc-status-success-bg), var(--tc-status-success-bg)), var(--tc-surface-raised); }
+:where([data-look="clean"], [data-look="clean"] *).ui-bios__row[data-selected] .ui-bios__pill[data-status="partial"] { background: linear-gradient(var(--tc-status-warning-bg), var(--tc-status-warning-bg)), var(--tc-surface-raised); }
+:where([data-look="clean"], [data-look="clean"] *).ui-bios__row[data-selected] .ui-bios__pill[data-status="in-progress"] { background: linear-gradient(var(--tc-status-info-bg), var(--tc-status-info-bg)), var(--tc-surface-raised); }
+:where([data-look="clean"], [data-look="clean"] *).ui-bios__row[data-selected] .ui-bios__pill[data-status="missing"] { background: linear-gradient(var(--tc-fill-default), var(--tc-fill-default)), var(--tc-surface-raised); }
+:where([data-look="clean"], [data-look="clean"] *).ui-bios__row[data-selected] .ui-bios__pill[data-status="expired"] { background: linear-gradient(var(--tc-status-danger-bg), var(--tc-status-danger-bg)), var(--tc-surface-raised); }
 .ui-bios__quality { display: flex; align-items: center; gap: var(--tc-space-2); min-width: 0; }
 .ui-bios__meter { display: block; flex: 1; height: var(--tc-meter-h); overflow: hidden; border-radius: var(--tc-meter-radius); background: var(--tc-meter-track); }
 .ui-bios__meter-fill { display: block; height: 100%; border-radius: inherit; background: var(--tc-meter-fill); }

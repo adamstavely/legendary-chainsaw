@@ -9,7 +9,7 @@
 Who started whom – an orchestrator and its sub-agents as a live tree, with status, cost and time on every card, costs rolling up each branch, and branches that fold to one line
 
 - **Element:** `<tc-agent-tree>`
-- **Size:** 15.7 KB gzip · 59.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 16.1 KB gzip · 60.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -197,7 +197,7 @@ export class AgentTreeExample {
 | `formatCost` | – | `(amount: number) => string` | `dollars` | Formats every cost – defaults to dollars, e.g. "$0.42" |
 | `resolver` | – | `((agent: TreeAgent, action: AgentTreeResolution) => void \| Promise<unknown>) \| undefined` | `undefined` | Called with each answer (as well as tc-resolve). May return a promise: the answer's buttons wait, and if it rejects the window stays open and says so |
 | `selectable` | `selectable` | `boolean` | `false` | The agents' names are buttons that fire tc-select (the whole card stays clickable for a pointer) |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -478,15 +478,15 @@ needs attention – “1 agent needs you, 1 failed”, or “No agent running”
 | --- | --- | --- |
 | **This component alone** | 49.5 KB | 13.0 KB |
 | Lit · the library every element is built on, the parts it uses | 21.4 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.8 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **59.0 KB** | **15.8 KB** |
-| With Lit – the first component on a page | 81.5 KB | 23.2 KB |
+| **Added to a page that already has Lit** | **60.5 KB** | **16.2 KB** |
+| With Lit – the first component on a page | 83.0 KB | 23.5 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -494,9 +494,9 @@ needs attention – “1 agent needs you, 1 failed”, or “No agent running”
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.2 ms** | the gallery demo's data, 48 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | re-render with the same data |
-| First on the page | 22 ms | default properties; includes adding its CSS to the document |
+| First render | **2.8 ms** | the gallery demo's data, 47 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | re-render with the same data |
+| First on the page | 17 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 32 React commits (clean), 32 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

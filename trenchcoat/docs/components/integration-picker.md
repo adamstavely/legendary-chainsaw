@@ -9,7 +9,7 @@
 Integrations page of a command menu – search, a list of services and the picked one with its connection on two tiles
 
 - **Element:** `<tc-integration-picker>`
-- **Size:** 17.0 KB gzip · 59.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 17.4 KB gzip · 61.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -186,7 +186,7 @@ export class IntegrationPickerExample {
 | `onToggle` | – | `IntegrationToggle \| undefined` | `undefined` | Runs when an integration is switched on or off; may return a promise (the real connect). The signal aborts when the picker is removed |
 | `hotkey` | – | `string \| false` | `"mod+/"` | Window shortcut that jumps into the search: "mod+/" by default, any other combination, or false for none |
 | `back` | `back` | `boolean` | `false` | Shows the back button (and ← in an empty search goes back) |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -483,14 +483,14 @@ pending; a failure is an alert: “Couldn't connect Linear – try again”. Wit
 | --- | --- | --- |
 | **This component alone** | 51.4 KB | 14.6 KB |
 | Lit · the library every element is built on, the parts it uses | 22.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.4 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.5 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **59.7 KB** | **17.2 KB** |
-| With Lit – the first component on a page | 82.9 KB | 24.9 KB |
+| **Added to a page that already has Lit** | **61.0 KB** | **17.6 KB** |
+| With Lit – the first component on a page | 84.2 KB | 25.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -498,13 +498,13 @@ pending; a failure is an alert: “Couldn't connect Linear – try again”. Wit
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.0 ms** | the gallery demo's data, 141 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of integrations replaced |
-| First on the page | 20 ms | default properties; includes adding its CSS to the document |
-| 100 items | 8.1 ms | integrations: first render, 771 nodes; update 0.7 ms |
-| 1,000 items | 50 ms | integrations: first render, 7,071 nodes; update 6.5 ms |
+| First render | **4.1 ms** | the gallery demo's data, 147 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of integrations replaced |
+| First on the page | 31 ms | default properties; includes adding its CSS to the document |
+| 100 items | 12 ms | integrations: first render, 777 nodes; update 1.1 ms |
+| 1,000 items | 56 ms | integrations: first render, 7,077 nodes; update 3.2 ms |
 
-1,000 items of integrations: 50 ms, 7,071 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of integrations: 56 ms. It renders every item, so a first render passes 50 ms (a long task) at about 890 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (clean), 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

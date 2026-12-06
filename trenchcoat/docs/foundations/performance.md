@@ -6,33 +6,33 @@ Each component page has a **Performance** section: what the component costs to d
 and update, how far it scales, and what it does when nobody's using it. The numbers come from `npm run measure:perf`
 and live in `app/src/docs/perf.json`; each page says when it was measured.
 
-*465 components measured, between 2026-10-27 and 2026-12-05, in headless Chromium 156.0.8078.4 on Apple M4 Pro.*
+*465 components measured, between 2026-10-27 and 2026-12-06, in headless Chromium 156.0.8078.4 on Apple M4 Pro.*
 
 ### Largest, on a page that has Lit
 
 | Component | Gzip | Minified | Own code (gzip) |
 | --- | --- | --- | --- |
-| [generated-ui](../components/generated-ui.md) | 2925.3 KB | 11660.9 KB | 10.7 KB |
-| [ai-side-pane](../blocks/ai-side-pane.md) | 170.1 KB | 711.6 KB | 11.3 KB |
-| [small-multiples](../components/small-multiples.md) | 157.5 KB | 489.6 KB | 6.1 KB |
-| [chart](../components/chart.md) | 154.0 KB | 479.6 KB | 2.4 KB |
-| [ai-workspace](../blocks/ai-workspace.md) | 105.5 KB | 448.6 KB | 13.7 KB |
-| [chat-composer](../components/chat-composer.md) | 90.3 KB | 387.0 KB | 34.2 KB |
-| [embed-configurator](../components/embed-configurator.md) | 52.1 KB | 203.0 KB | 7.5 KB |
-| [trigger-builder](../components/trigger-builder.md) | 43.3 KB | 182.6 KB | 12.3 KB |
+| [generated-ui](../components/generated-ui.md) | 2938.4 KB | 11703.1 KB | 10.7 KB |
+| [ai-side-pane](../blocks/ai-side-pane.md) | 170.5 KB | 713.2 KB | 11.3 KB |
+| [small-multiples](../components/small-multiples.md) | 165.2 KB | 513.7 KB | 6.1 KB |
+| [chart](../components/chart.md) | 161.7 KB | 503.7 KB | 2.4 KB |
+| [ai-workspace](../blocks/ai-workspace.md) | 105.9 KB | 450.1 KB | 13.7 KB |
+| [chat-composer](../components/chat-composer.md) | 90.7 KB | 388.5 KB | 34.2 KB |
+| [embed-configurator](../components/embed-configurator.md) | 52.5 KB | 204.4 KB | 7.5 KB |
+| [trigger-builder](../components/trigger-builder.md) | 43.7 KB | 184.0 KB | 12.3 KB |
 
 ### Slowest first render
 
 | Component | First render | Update | DOM nodes |
 | --- | --- | --- | --- |
-| [eval-scorecard](../components/eval-scorecard.md) | 9.2 ms | 1.6 ms | 2074 |
-| [multi-calendar](../components/multi-calendar.md) | 9.1 ms | 1.6 ms | 1368 |
-| [retrieval-inspector](../components/retrieval-inspector.md) | 8.6 ms | 0.6 ms | 1336 |
-| [network-graph](../components/network-graph.md) | 6.7 ms | 3.6 ms | 157 |
-| [chat-composer](../components/chat-composer.md) | 6.6 ms | 0.6 ms | 304 |
-| [evaluation-dataset-editor](../components/evaluation-dataset-editor.md) | 6.6 ms | 1.7 ms | 1049 |
-| [heatmap](../components/heatmap.md) | 5.5 ms | 2.1 ms | 251 |
-| [roadmap-timeline](../components/roadmap-timeline.md) | 5.5 ms | 3.3 ms | 273 |
+| [retrieval-inspector](../components/retrieval-inspector.md) | 9.9 ms | 0.7 ms | 1336 |
+| [eval-scorecard](../components/eval-scorecard.md) | 9.8 ms | 1.6 ms | 2074 |
+| [multi-calendar](../components/multi-calendar.md) | 8.8 ms | 1.3 ms | 1368 |
+| [evaluation-dataset-editor](../components/evaluation-dataset-editor.md) | 8.4 ms | 2 ms | 1049 |
+| [network-graph](../components/network-graph.md) | 6.8 ms | 4.3 ms | 161 |
+| [text-to-speech](../components/text-to-speech.md) | 6.7 ms | 0.7 ms | 354 |
+| [fan-out-grid](../components/fan-out-grid.md) | 6.4 ms | 0.7 ms | 176 |
+| [usage-meter](../components/usage-meter.md) | 4.8 ms | 0.6 ms | 149 |
 
 ## Bundle
 

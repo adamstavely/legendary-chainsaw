@@ -9,7 +9,7 @@
 ChatGPT tile linked to Gmail and Grok, with a shine running along the connection
 
 - **Element:** `<tc-lead-sourcing>`
-- **Size:** 8.8 KB gzip · 24.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.2 KB gzip · 25.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -247,14 +247,14 @@ that label – do that when the scene says something the text around it doesn't.
 | --- | --- | --- |
 | **This piece alone** | 16.6 KB | 6.4 KB |
 | Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.4 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.7 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **24.1 KB** | **8.9 KB** |
-| With Lit – the first component on a page | 43.9 KB | 15.4 KB |
+| **Added to a page that already has Lit** | **25.4 KB** | **9.3 KB** |
+| With Lit – the first component on a page | 45.2 KB | 15.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -262,9 +262,9 @@ that label – do that when the scene says something the text around it doesn't.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.7 ms** | the gallery demo's data, 115 DOM nodes – to layout, median of 7 |
+| First render | **0.6 ms** | the gallery demo's data, 115 DOM nodes – to layout, median of 7 |
 | Typical update | **0.1 ms** | re-render with the same data |
-| First on the page | 3.3 ms | default properties; includes adding its CSS to the document |
+| First on the page | 7.5 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

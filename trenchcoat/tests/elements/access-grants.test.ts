@@ -47,6 +47,9 @@ describe("tc-access-grants", () => {
   test("the host, the header and the card in both looks", async () => {
     const el = await grants();
     expect(el.dataset.ui).toBe("acg");
+    expect(el.dataset.look).toBe("clean");
+    el.look = "standard";
+    await settle();
     expect(el.dataset.look).toBe("standard");
     expect(el.querySelector("h3.tc-head__title")!.textContent).toBe("Assistant access");
     el.look = "clean";

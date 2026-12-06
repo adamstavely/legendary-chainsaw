@@ -9,7 +9,7 @@
 One search box with an AI mode – recent and suggested searches as you type, a multi-line prompt with example prompts in AI mode, Search within file contents, removable scope chips, Clear and ⌘K
 
 - **Element:** `<tc-ai-search>`
-- **Size:** 10.2 KB gzip · 36.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.7 KB gzip · 38.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -184,7 +184,7 @@ export class AiSearchExample {
 | `aiLabel` | `ai-label` | `string` | `"AI mode"` | The AI mode switch's label |
 | `contentsLabel` | `contents-label` | `string` | `"Search within file contents"` | The contents switch's label |
 | `hotkey` | – | `string \| false` | `"mod+k"` | Focuses the field from anywhere ("mod+k" is ⌘K on Apple keyboards, Ctrl K elsewhere); false turns it off |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -446,16 +446,16 @@ Files”. Searching, asking, switching mode and removing a scope are confirmed i
 | --- | --- | --- |
 | **This component alone** | 28.1 KB | 7.7 KB |
 | Lit · the library every element is built on, the parts it uses | 19.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.4 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.5 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| `internal/icons` · Shared Trenchcoat code | 0.2 KB | – |
+| `internal/icons` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **36.7 KB** | **10.3 KB** |
-| With Lit – the first component on a page | 57.3 KB | 17.0 KB |
+| **Added to a page that already has Lit** | **38.2 KB** | **10.8 KB** |
+| With Lit – the first component on a page | 58.8 KB | 17.5 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -463,11 +463,11 @@ Files”. Searching, asking, switching mode and removing a scope are confirmed i
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.9 ms** | the gallery demo's data, 29 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of suggestions replaced |
+| First render | **1.4 ms** | the gallery demo's data, 29 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of suggestions replaced |
 | First on the page | 26 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.0 ms | suggestions: first render, 29 nodes; update 0.2 ms |
-| 1,000 items | 0.7 ms | suggestions: first render, 29 nodes; update 0.0 ms |
+| 100 items | 1.4 ms | suggestions: first render, 29 nodes; update 0.2 ms |
+| 1,000 items | 1.9 ms | suggestions: first render, 29 nodes; update 0.2 ms |
 
 What it renders doesn't grow with suggestions (tested to 1,000 items).
 

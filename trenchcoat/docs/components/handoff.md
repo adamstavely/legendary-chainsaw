@@ -9,7 +9,7 @@
 The agent hands the task to you mid-run – what it did, why it stopped and what it needs – and takes it back when you're done
 
 - **Element:** `<tc-handoff>`
-- **Size:** 11.5 KB gzip · 44.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.9 KB gzip · 45.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -194,7 +194,7 @@ export class HandoffExample {
 | `noteLabel` | `note-label` | `string` | `"Note for the agent"` | Label of the note field shown while you have control |
 | `notePlaceholder` | `note-placeholder` | `string` | `"Anything it should know before it carries on"` | Placeholder of the note field |
 | `shortcuts` | `shortcuts` | `boolean` | `true` | Show ⌘↵ hints on the main button (the shortcut works either way). Default true |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -463,15 +463,15 @@ control, Hand back is described by “2 still open – Scout will see which” (
 | --- | --- | --- |
 | **This component alone** | 34.9 KB | 8.8 KB |
 | Lit · the library every element is built on, the parts it uses | 21.2 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.3 KB | – |
-| **Added to a page that already has Lit** | **44.0 KB** | **11.5 KB** |
-| With Lit – the first component on a page | 66.3 KB | 18.8 KB |
+| **Added to a page that already has Lit** | **45.5 KB** | **11.9 KB** |
+| With Lit – the first component on a page | 67.8 KB | 19.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -479,11 +479,11 @@ control, Hand back is described by “2 still open – Scout will see which” (
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.0 ms** | the gallery demo's data, 62 DOM nodes – to layout, median of 7 |
-| Typical update | **0.8 ms** | one item of needs replaced |
-| First on the page | 26 ms | default properties; includes adding its CSS to the document |
-| 100 items | 10 ms | needs: first render, 450 nodes; update 0.7 ms |
-| 1,000 items | 47 ms | needs: first render, 4,050 nodes; update 5.9 ms |
+| First render | **2.4 ms** | the gallery demo's data, 62 DOM nodes – to layout, median of 7 |
+| Typical update | **0.7 ms** | one item of needs replaced |
+| First on the page | 29 ms | default properties; includes adding its CSS to the document |
+| 100 items | 10 ms | needs: first render, 450 nodes; update 0.8 ms |
+| 1,000 items | 47 ms | needs: first render, 4,050 nodes; update 2.6 ms |
 
 1,000 items of needs: 47 ms, 4,050 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 

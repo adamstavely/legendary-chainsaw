@@ -9,7 +9,7 @@
 MCP servers at a glance – status and what each exposes; add one (transport, auth, test), inspect its tools, resources and prompts, connect, retry and remove
 
 - **Element:** `<tc-mcp-connection-manager>`
-- **Size:** 21.1 KB gzip · 86.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 21.5 KB gzip · 87.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -184,7 +184,7 @@ export class McpConnectionManagerExample {
 | `note` | `note` | `string` | `"Which agents may use each tool is set in tool permissions."` | A quiet line beside Add server; empty hides it |
 | `name` | `name` | `string` | `""` | Submitted with the form: the servers as JSON |
 | `disabled` | `disabled` | `boolean` | `false` | Turns every control off and leaves the list out of the form; a disabled fieldset does the same |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -540,15 +540,15 @@ described by what goes with it. A polite status message says “Connecting to Da
 | --- | --- | --- |
 | **This component alone** | 44.2 KB | 11.8 KB |
 | Lit · the library every element is built on, the parts it uses | 21.3 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.9 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | [segmented-control](segmented-control.md) · Element it renders | 32.3 KB | – |
-| **Added to a page that already has Lit** | **86.2 KB** | **21.2 KB** |
-| With Lit – the first component on a page | 108.4 KB | 28.5 KB |
+| **Added to a page that already has Lit** | **87.7 KB** | **21.6 KB** |
+| With Lit – the first component on a page | 109.9 KB | 28.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -556,13 +556,13 @@ described by what goes with it. A polite status message says “Connecting to Da
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.1 ms** | the gallery demo's data, 94 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of value replaced |
+| First render | **2.1 ms** | the gallery demo's data, 94 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of value replaced |
 | First on the page | 19 ms | default properties; includes adding its CSS to the document |
-| 100 items | 7.2 ms | value: first render, 1,646 nodes; update 0.8 ms |
-| 1,000 items | 63 ms | value: first render, 16,046 nodes; update 6.1 ms |
+| 100 items | 15 ms | value: first render, 1,646 nodes; update 1.4 ms |
+| 1,000 items | 89 ms | value: first render, 16,046 nodes; update 6.1 ms |
 
-1,000 items of value: 63 ms. It renders every item, so a first render passes 50 ms (a long task) at about 800 items – page or filter longer lists.
+1,000 items of value: 89 ms. It renders every item, so a first render passes 50 ms (a long task) at about 560 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

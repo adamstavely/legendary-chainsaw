@@ -43,7 +43,7 @@ export class StepperForm {
   @Input() set success(v: TcStepperForm["success"]) {
     this.#el.success = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows <tc-look-provider>, else "standard" */
+  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcStepperForm["look"]) {
     this.#el.look = v;
   }
@@ -92,7 +92,7 @@ export class StepperField {
   @Input() set optional(v: TcStepperField["optional"] | "" | "true" | "false") {
     this.#el.optional = typeof v === "string" ? v !== "false" : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows <tc-look-provider>, else "standard" */
+  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcStepperField["look"]) {
     this.#el.look = v;
   }
@@ -126,7 +126,7 @@ export class StepperInput {
   @Input() set controlInvalid(v: TcStepperInput["controlInvalid"] | "" | "true" | "false") {
     this.#el.controlInvalid = typeof v === "string" ? v !== "false" : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows <tc-look-provider>, else "standard" */
+  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcStepperInput["look"]) {
     this.#el.look = v;
   }
@@ -176,7 +176,7 @@ export class StepperTags {
   @Input() set autocomplete(v: TcStepperTags["autocomplete"]) {
     this.#el.autocomplete = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows <tc-look-provider>, else "standard" */
+  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcStepperTags["look"]) {
     this.#el.look = v;
   }
@@ -223,7 +223,7 @@ export class StepperChoices {
   @Input() set required(v: TcStepperChoices["required"] | "" | "true" | "false") {
     this.#el.required = typeof v === "string" ? v !== "false" : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows <tc-look-provider>, else "standard" */
+  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcStepperChoices["look"]) {
     this.#el.look = v;
   }
@@ -254,7 +254,7 @@ export class StepperReview {
   @Input() set editable(v: TcStepperReview["editable"] | "" | "true" | "false") {
     this.#el.editable = typeof v === "string" ? v !== "false" : v;
   }
-  /** Visual style: "standard" or "clean"; unset follows <tc-look-provider>, else "standard" */
+  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcStepperReview["look"]) {
     this.#el.look = v;
   }
@@ -285,7 +285,7 @@ export class StepperSuccess {
   @Input() set description(v: TcStepperSuccess["description"]) {
     this.#el.description = v;
   }
-  /** Visual style: "standard" or "clean"; unset follows <tc-look-provider>, else "standard" */
+  /** Visual style: "standard" or "clean"; unset follows the nearest <tc-look-provider> or Trenchcoat element around it, else "clean" */
   @Input() set look(v: TcStepperSuccess["look"]) {
     this.#el.look = v;
   }

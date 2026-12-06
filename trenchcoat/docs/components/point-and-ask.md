@@ -9,7 +9,7 @@
 Pin or box parts of an image and ask about them – numbered marks you drag, nudge and resize from the keyboard, a question per mark and one over all, and answers streamed back under each
 
 - **Element:** `<tc-point-and-ask>`
-- **Size:** 10.2 KB gzip · 33.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.6 KB gzip · 34.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -207,7 +207,7 @@ export class PointAndAskExample {
 | `answer` | `answer` | `string` | `""` | The answer to the overall question |
 | `busy` | `busy` | `boolean` | `false` | Holds everything while the page answers; Ask turns it on unless tc-ask is prevented |
 | `labels` | – | `Partial<PointAndAskLabels>` | `{}` | Words the page can rename (merged over defaultPointAndAskLabels) |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -492,16 +492,16 @@ removed” and “Answers ready” when `busy` turns off. While `busy` the card 
 | --- | --- | --- |
 | **This component alone** | 24.8 KB | 7.7 KB |
 | Lit · the library every element is built on, the parts it uses | 19.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **33.0 KB** | **10.2 KB** |
-| With Lit – the first component on a page | 53.6 KB | 17.0 KB |
+| **Added to a page that already has Lit** | **34.4 KB** | **10.6 KB** |
+| With Lit – the first component on a page | 55.1 KB | 17.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -509,10 +509,10 @@ removed” and “Answers ready” when `busy` turns off. While `busy` the card 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.1 ms** | the gallery demo's data, 99 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of marks replaced |
-| First on the page | 10 ms | default properties; includes adding its CSS to the document |
-| 100 items | 8.9 ms | marks: first render, 2,255 nodes; update 1.0 ms |
+| First render | **1.0 ms** | the gallery demo's data, 99 DOM nodes – to layout, median of 7 |
+| Typical update | **0.1 ms** | one item of marks replaced |
+| First on the page | 12 ms | default properties; includes adding its CSS to the document |
+| 100 items | 8.7 ms | marks: first render, 2,255 nodes; update 0.9 ms |
 | 1,000 items | 78 ms | marks: first render, 22,055 nodes; update 7.8 ms |
 
 1,000 items of marks: 78 ms. It renders every item, so a first render passes 50 ms (a long task) at about 640 items – page or filter longer lists.

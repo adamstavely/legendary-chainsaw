@@ -9,7 +9,7 @@
 Where a work is cited – a donut of citing sections (Intro, Methods, Results, Discussion, Other) shaded darkest first, a legend with letter chips and counts, and the section under the pointer or focus with its share
 
 - **Element:** `<tc-citation-sections>`
-- **Size:** 7.0 KB gzip · 19.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.3 KB gzip · 21.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -166,7 +166,7 @@ export class CitationSectionsExample {
 | `openable` | `openable` | `boolean` | `false` | Without `href`, adds a button that fires tc-open |
 | `detailsLabel` | `details-label` | `string` | `"See more details"` | The link's or button's text |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for numbers, e.g. "en-GB"; by default the browser's |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -325,15 +325,15 @@ readers. The details link reads its text, “See more details”.
 | --- | --- | --- |
 | **This component alone** | 12.4 KB | 4.8 KB |
 | Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.4 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **19.7 KB** | **7.0 KB** |
-| With Lit – the first component on a page | 39.5 KB | 13.4 KB |
+| **Added to a page that already has Lit** | **21.0 KB** | **7.4 KB** |
+| With Lit – the first component on a page | 40.8 KB | 13.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -341,13 +341,13 @@ readers. The details link reads its text, “See more details”.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.9 ms** | the gallery demo's data, 44 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of sections replaced |
-| First on the page | 12 ms | default properties; includes adding its CSS to the document |
-| 100 items | 5.9 ms | sections: first render, 614 nodes; update 2.3 ms |
-| 1,000 items | 60 ms | sections: first render, 6,014 nodes; update 34 ms |
+| First render | **1.7 ms** | the gallery demo's data, 44 DOM nodes – to layout, median of 7 |
+| Typical update | **0.6 ms** | one item of sections replaced |
+| First on the page | 9.7 ms | default properties; includes adding its CSS to the document |
+| 100 items | 14 ms | sections: first render, 614 nodes; update 4.3 ms |
+| 1,000 items | 76 ms | sections: first render, 6,014 nodes; update 33 ms |
 
-1,000 items of sections: 60 ms. It renders every item, so a first render passes 50 ms (a long task) at about 830 items – page or filter longer lists.
+1,000 items of sections: 76 ms. It renders every item, so a first render passes 50 ms (a long task) at about 660 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

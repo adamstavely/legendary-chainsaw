@@ -619,6 +619,9 @@ export class TcExperimentCard extends TcElement {
 :where([data-look="standard"], [data-look="standard"] *).ui-xc__label { overflow: hidden; color: var(--tc-text-secondary); white-space: nowrap; text-overflow: ellipsis; }
 :where([data-look="standard"], [data-look="standard"] *).ui-xc__value { font-weight: var(--tc-font-weight-medium); color: var(--tc-text-primary); font-variant-numeric: tabular-nums; }
 .ui-xc__lift { display: inline-flex; align-items: center; justify-content: center; gap: var(--tc-space-0-5); min-width: 50px; height: var(--tc-pill-h); padding: 0 var(--tc-space-1-5); border-radius: var(--tc-pill-radius); background: var(--tc-experiment-card-tag-bg); font-size: var(--tc-pill-font-size); font-weight: var(--tc-pill-font-weight); line-height: var(--tc-line-height-tight); color: var(--tc-experiment-card-tag-fg); text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; transition: background-color var(--tc-duration-moderate) var(--tc-ease-standard), color var(--tc-duration-moderate) var(--tc-ease-standard); }
+/* Clean's status fills are see-through: on a hovered or picked row they'd take on its tint and lose contrast, so they
+   sit on the card's own surface there */
+:where([data-look="clean"], [data-look="clean"] *).ui-xc__row:is(:hover, [data-hot], [aria-pressed="true"]) .ui-xc__lift { background: linear-gradient(var(--tc-experiment-card-tag-bg), var(--tc-experiment-card-tag-bg)), var(--tc-surface-raised); }
 /* The bar behind each row: the meter pattern */
 .ui-xc__track { grid-column: 2 / -1; height: var(--tc-meter-h); overflow: hidden; border-radius: var(--tc-meter-radius); background: var(--tc-meter-track); }
 .ui-xc__bar { display: block; width: 100%; height: 100%; border-radius: var(--tc-radius-2xs); background: var(--tc-experiment-card-color); transform-origin: 0 50%; transition: transform var(--tc-duration-slowest) var(--tc-ease-move); }

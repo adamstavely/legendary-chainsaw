@@ -9,7 +9,7 @@
 The sub-agents a session started, grouped Active and Done with counts – each with its own drawn mark, what it's doing now, and a clock that ticks while it runs or how long ago it finished; waiting and failed in words, choose one to open it
 
 - **Element:** `<tc-subagent-list>`
-- **Size:** 8.1 KB gzip · 23.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.5 KB gzip · 24.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -175,7 +175,7 @@ export class SubagentListExample {
 | `now` | `now` | `number \| undefined` | `undefined` | The time now, epoch ms; by default the element's own clock, which ticks |
 | `bare` | `bare` | `boolean` | `false` | Drop the tray and card, for a place that already has one |
 | `labels` | – | `Partial<SubagentListLabels>` | `{}` | The words it uses, merged over the defaults |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -413,7 +413,7 @@ start waiting ("Review forms current: Finished").
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -421,14 +421,14 @@ start waiting ("Review forms current: Finished").
 | --- | --- | --- |
 | **This component alone** | 15.5 KB | 5.8 KB |
 | Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **23.3 KB** | **8.1 KB** |
-| With Lit – the first component on a page | 45.0 KB | 15.3 KB |
+| **Added to a page that already has Lit** | **24.7 KB** | **8.5 KB** |
+| With Lit – the first component on a page | 46.5 KB | 15.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -436,13 +436,13 @@ start waiting ("Review forms current: Finished").
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.8 ms** | the gallery demo's data, 141 DOM nodes – to layout, median of 7 |
-| Typical update | **0.7 ms** | one item of agents replaced |
-| First on the page | 17 ms | default properties; includes adding its CSS to the document |
-| 100 items | 15 ms | agents: first render, 1,332 nodes; update 1.9 ms |
-| 1,000 items | 87 ms | agents: first render, 13,332 nodes; update 7.4 ms |
+| First render | **1.3 ms** | the gallery demo's data, 141 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of agents replaced |
+| First on the page | 8.5 ms | default properties; includes adding its CSS to the document |
+| 100 items | 6.0 ms | agents: first render, 1,332 nodes; update 1.0 ms |
+| 1,000 items | 57 ms | agents: first render, 13,332 nodes; update 7.0 ms |
 
-1,000 items of agents: 87 ms. It renders every item, so a first render passes 50 ms (a long task) at about 570 items – page or filter longer lists.
+1,000 items of agents: 57 ms. It renders every item, so a first render passes 50 ms (a long task) at about 880 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

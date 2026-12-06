@@ -56,6 +56,13 @@ export class TcSankeyChart<T = Row> extends TcChartElement<Item, T> {
   @property({ type: Number, attribute: "node-padding" }) accessor nodePadding = 14;
 
   protected override readonly kind = "Sankey diagram";
+  protected override sums = true;
+  /** Each amount once: what flows out of the nodes nothing flows into */
+  protected override totalValue() {
+    const fed = new Set(this.links.map((l) => l.target.index));
+    const sources = this.nodes.filter((n) => !fed.has(n.index));
+    return sources.length ? sources.reduce((s, n) => s + n.value, 0) : null;
+  }
   protected override readonly icon = sankeyIcon;
   protected override defaultDuration = 1000;
   protected override stagger = 70;

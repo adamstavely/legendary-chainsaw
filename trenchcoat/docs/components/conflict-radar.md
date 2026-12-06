@@ -9,7 +9,7 @@
 Which parallel agents touch the same files and where they collide – a grid of files by agents, conflicts first, status in words, and who changed which lines
 
 - **Element:** `<tc-conflict-radar>`
-- **Size:** 9.3 KB gzip · 31.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.7 KB gzip · 33.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -169,7 +169,7 @@ export class ConflictRadarExample {
 | `mergeable` | `mergeable` | `boolean` | `false` | Show the merge button, enabled once no conflict is unsettled |
 | `mergeLabel` | `merge-label` | `string \| undefined` | `undefined` | The merge button's words; {n} is how many agents. By default "Merge {n} branches" |
 | `labels` | – | `Partial<ConflictRadarLabels>` | `{}` | Rename any of the words |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -453,14 +453,14 @@ It's a `grid` named by the heading, with one tab stop and its keys in a hidden d
 | --- | --- | --- |
 | **This component alone** | 24.0 KB | 7.0 KB |
 | Lit · the library every element is built on, the parts it uses | 21.2 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **31.8 KB** | **9.4 KB** |
-| With Lit – the first component on a page | 54.1 KB | 16.8 KB |
+| **Added to a page that already has Lit** | **33.3 KB** | **9.8 KB** |
+| With Lit – the first component on a page | 55.6 KB | 17.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -468,13 +468,13 @@ It's a `grid` named by the heading, with one tab stop and its keys in a hidden d
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.4 ms** | the gallery demo's data, 128 DOM nodes – to layout, median of 7 |
+| First render | **1.3 ms** | the gallery demo's data, 128 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | one item of agents replaced |
-| First on the page | 10 ms | default properties; includes adding its CSS to the document |
-| 100 items | 5.3 ms | agents: first render, 1,292 nodes; update 0.7 ms |
-| 1,000 items | 46 ms | agents: first render, 12,092 nodes; update 6.0 ms |
+| First on the page | 9.3 ms | default properties; includes adding its CSS to the document |
+| 100 items | 5.2 ms | agents: first render, 1,292 nodes; update 0.7 ms |
+| 1,000 items | 41 ms | agents: first render, 12,092 nodes; update 5.4 ms |
 
-1,000 items of agents: 46 ms, 12,092 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of agents: 41 ms, 12,092 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

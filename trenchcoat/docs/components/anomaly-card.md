@@ -9,8 +9,8 @@
 One value outside its expected range – a cost spike or a quality drop – with the deviation in words, a chart of the expected band, the likely cause and the others, evidence, remedies, and Mark as expected with Undo
 
 - **Element:** `<tc-anomaly-card>`
-- **Size:** 33.4 KB gzip · 100.8 KB min, on a page that has Lit · [Performance](#performance)
-- **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
+- **Size:** 40.9 KB gzip · 123.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
 | --- | --- |
@@ -213,7 +213,7 @@ export class AnomalyCardExample {
 | `labels` | – | `Partial<AnomalyLabels>` | `{}` | The card's words, merged over defaultAnomalyLabels |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for numbers and dates, e.g. "en-GB"; by default the browser's |
 | `timeZone` | `time-zone` | `string` | `"UTC"` | The time zone dates are read in |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -436,7 +436,7 @@ group named by its question. A status change is confirmed politely with the stat
 | Browser | Works fully from | Set by |
 | --- | --- | --- |
 | Chrome / Edge | **123** | light-dark() |
-| Firefox | **120** | light-dark() |
+| Firefox | **121** | :has() |
 | Safari (macOS) | **17.5** | light-dark() |
 | Safari (iOS, iPadOS) | **17.5** | light-dark() |
 
@@ -449,10 +449,14 @@ group named by its question. A status change is confirmed politely with the stat
 | light-dark() | 123 | 120 | 17.5 | 17.5 | tokens.css | Every colour token is a light / dark pair; without it no colour token resolves. |
 | color-mix() | 111 | 113 | 16.2 | 16.2 | internal/chart/element, tokens.css | Tints and washes mixed from the tokens. |
 | Container size queries | 105 | 110 | 16 | 16 | itself, internal/chart/element | Components adapt to the width they're given, not the window's. |
+| inert | 102 | 112 | 15.5 | 15.5 | internal/popover | Closed and leaving parts are out of the tab order and hidden from screen readers. |
 | :focus-visible | 86 | 85 | 15.4 | 15.4 | itself, internal/chart/element, internal/kit | Focus rings for keyboard users. |
+| :has() | 105 | 121 | 15.4 | 15.4 | internal/chart/element | Layout and state that depend on what's inside a part (an icon present, a focused field). |
+| Array.prototype.at() | 92 | 90 | 15.4 | 15.4 | internal/chart/element | – |
 | Object.hasOwn() | 93 | 92 | 15.4 | 15.4 | internal/chart/accessor | – |
+| inset | 87 | 66 | 14.1 | 14.1 | internal/popover | – |
 | :is() and :where() | 88 | 78 | 14 | 14 | itself, internal/chart/element, internal/base, tokens.css | Every rule is keyed on :where() so the page can override it. |
-| ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | internal/chart/element | – |
+| ResizeObserver | 64 (Edge 79) | 69 | 13.1 | 13.4 | internal/chart/element, internal/popover | – |
 | IntersectionObserver | 51 (Edge 15) | 55 | 12.1 | 12.2 | internal/chart/element | – |
 
 ### Progressive
@@ -462,8 +466,9 @@ group named by its question. A status change is confirmed politely with the stat
 | Feature | Chrome / Edge | Firefox | Safari | iOS | Used in | Without it |
 | --- | --- | --- | --- | --- | --- | --- |
 | scrollbar-width | 121 | 64 | 18.2 | 18.2 | internal/chart/element | Scrollbars keep the browser's default width. |
+| Popover API | 114 | 125 | 17 | 18.3 | internal/popover | Lists open fixed to the window instead of in the top layer, so a clipping ancestor or a modal can cover them. |
 | adoptedStyleSheets | 73 (Edge 79) | 101 | 16.4 | 16.4 | internal/styles | Each element type's CSS goes into one &lt;style> element in &lt;head> instead – it looks and works the same. |
-| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | itself, internal/chart/element, internal/card-head, internal/kit, internal/chart/brush, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
+| forced-colors media query | 89 (Edge 79) | 89 | 16 | 16 | itself, internal/chart/element, internal/card-head, internal/kit, internal/popover, internal/chart/brush, tokens.css | In a forced-colours mode the browser's own adjustments apply, without the components' fixes. |
 
 ## Performance
 
@@ -475,15 +480,17 @@ group named by its question. A status change is confirmed politely with the stat
 | --- | --- | --- |
 | **This component alone** | 24.6 KB | 7.0 KB |
 | Lit · the library every element is built on, the parts it uses | 18.8 KB | – |
-| `internal/chart/element` · Shared Trenchcoat code | 19.2 KB | – |
-| `internal/chart/xy` · Shared Trenchcoat code | 18.3 KB | – |
+| `internal/chart/element` · Shared Trenchcoat code | 27.3 KB | – |
+| `internal/chart/xy` · Shared Trenchcoat code | 18.7 KB | – |
+| `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
 | `internal/chart/motion` · Shared Trenchcoat code | 5.1 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
 | `internal/chart/brush` · Shared Trenchcoat code | 4.3 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/chart/svg-export` · Shared Trenchcoat code | 3.1 KB | – |
 | `internal/chart/series` · Shared Trenchcoat code | 2.5 KB | – |
 | `internal/chart/scale` · Shared Trenchcoat code | 2.4 KB | – |
 | `internal/chart/format` · Shared Trenchcoat code | 2.4 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/chart/motion-controller` · Shared Trenchcoat code | 1.9 KB | – |
 | `internal/chart/text` · Shared Trenchcoat code | 1.6 KB | – |
 | `internal/chart/axis` · Shared Trenchcoat code | 1.4 KB | – |
@@ -494,16 +501,17 @@ group named by its question. A status change is confirmed politely with the stat
 | `internal/anomaly` · Shared Trenchcoat code | 0.8 KB | – |
 | `internal/chart/reference` · Shared Trenchcoat code | 0.8 KB | – |
 | `internal/chart/parse` · Shared Trenchcoat code | 0.7 KB | – |
+| `internal/csv` · Shared Trenchcoat code | 0.7 KB | – |
 | `internal/chart/highlight` · Shared Trenchcoat code | 0.6 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/chart/lazy` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| [line-chart](line-chart.md) · Element it renders | 2.0 KB | – |
+| [line-chart](line-chart.md) · Element it renders | 2.2 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **100.8 KB** | **33.6 KB** |
-| With Lit – the first component on a page | 120.0 KB | 39.8 KB |
+| **Added to a page that already has Lit** | **123.8 KB** | **41.1 KB** |
+| With Lit – the first component on a page | 143.1 KB | 47.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -511,11 +519,11 @@ group named by its question. A status change is confirmed politely with the stat
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.2 ms** | the gallery demo's data, 129 DOM nodes – to layout, median of 7 |
-| Typical update | **2.0 ms** | one item of series replaced |
-| First on the page | 18 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.4 ms | series: first render, 129 nodes; update 1.9 ms |
-| 1,000 items | 3.6 ms | series: first render, 129 nodes; update 2.0 ms |
+| First render | **2.9 ms** | the gallery demo's data, 129 DOM nodes – to layout, median of 7 |
+| Typical update | **1.8 ms** | one item of series replaced |
+| First on the page | 15 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.7 ms | series: first render, 129 nodes; update 2.0 ms |
+| 1,000 items | 3.8 ms | series: first render, 129 nodes; update 2.2 ms |
 
 What it renders doesn't grow with series (tested to 1,000 items).
 
@@ -524,10 +532,10 @@ What it renders doesn't grow with series (tested to 1,000 items).
 ### Runtime
 
 - At rest with the demo's data: **60 frames/s** on screen, **nothing** scrolled away, **nothing** under reduced motion (measured).
-- Animation frames: `requestAnimationFrame` (internal/chart/motion – subscribeTick), `requestAnimationFrame` (internal/chart/motion – loop).
-- No timers.
+- Animation frames: `requestAnimationFrame` (internal/chart/motion – subscribeTick), `requestAnimationFrame` (internal/chart/motion – loop), `requestAnimationFrame, cancelled` (internal/popover – PopoverController).
+- Timers: `setTimeout` (internal/popover – PopoverController), `setTimeout` (internal/csv – saveText).
 - Stops or pauses off screen and under reduced motion.
-- Observers: `ResizeObserver` (internal/chart/element – TcChartElement), `IntersectionObserver` (internal/chart/element – TcChartElement), `MutationObserver` (internal/base – TcElement), `MutationObserver` (internal/controllers – AriaForwardController).
+- Observers: `ResizeObserver` (internal/chart/element – TcChartElement), `IntersectionObserver` (internal/chart/element – TcChartElement), `MutationObserver` (internal/base – TcElement), `MutationObserver` (internal/controllers – AriaForwardController), `ResizeObserver` (internal/popover – PopoverController).
 - Listens on the page: `document pointerdown` (internal/chart/element – TcChartElement).
 - Reads the clock: `performance.now()` (internal/chart/motion-controller – clock).
 

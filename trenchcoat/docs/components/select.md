@@ -9,7 +9,7 @@
 A plain single-choice dropdown – a secondary-button trigger with the chosen option opens a list with a check on it, optional descriptions and disabled options, arrow keys and type-ahead
 
 - **Element:** `<tc-select>`
-- **Size:** 8.5 KB gzip · 26.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.9 KB gzip · 28.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -180,7 +180,7 @@ export class SelectExample {
 | `placement` | `placement` | `"auto" \| "bottom" \| "top"` | `"auto"` | Which side of the trigger the list opens on: "auto" (default) opens below unless there's more room above and too little below, as near the bottom of the window |
 | `disabled` | `disabled` | `boolean` | `false` | Turns the control off; the hidden form input is disabled too |
 | `name` | `name` | `string \| undefined` | `undefined` | Submits the chosen value with a native form, through a hidden input |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -479,7 +479,7 @@ disabled ones carry `aria-disabled`. Option ids come from their position, never 
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -487,14 +487,14 @@ disabled ones carry `aria-disabled`. Option ids come from their position, never 
 | --- | --- | --- |
 | **This component alone** | 19.6 KB | 6.6 KB |
 | Lit · the library every element is built on, the parts it uses | 19.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.4 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **26.7 KB** | **8.6 KB** |
-| With Lit – the first component on a page | 47.3 KB | 15.4 KB |
+| **Added to a page that already has Lit** | **28.0 KB** | **8.9 KB** |
+| With Lit – the first component on a page | 48.6 KB | 15.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -504,11 +504,11 @@ disabled ones carry `aria-disabled`. Option ids come from their position, never 
 | --- | --- | --- |
 | First render | **0.8 ms** | the gallery demo's data, 35 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | one item of options replaced |
-| First on the page | 17 ms | default properties; includes adding its CSS to the document |
-| 100 items | 5.4 ms | options: first render, 441 nodes; update 0.6 ms |
-| 1,000 items | 26 ms | options: first render, 4,341 nodes; update 2.1 ms |
+| First on the page | 8.2 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.7 ms | options: first render, 441 nodes; update 0.2 ms |
+| 1,000 items | 18 ms | options: first render, 4,341 nodes; update 1.7 ms |
 
-1,000 items of options: 26 ms, 4,341 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of options: 18 ms, 4,341 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

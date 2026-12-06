@@ -9,7 +9,7 @@
 Pick a colour – a saturation and brightness square, hue and opacity sliders, HEX / RGB / CMYK fields that convert as you type, an eyedropper where the browser has one, swatches, Copy, and the previous colour one press away
 
 - **Element:** `<tc-color-picker>`
-- **Size:** 18.7 KB gzip · 69.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 19.1 KB gzip · 71.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -191,7 +191,7 @@ export class ColorPickerExample {
 | `disabled` | `disabled` | `boolean` | `false` | Nothing can be changed or focused except Copy |
 | `readonly` | `readonly` | `boolean` | `false` | The colour shows and can be copied, but not changed |
 | `labels` | – | `Partial<ColorPickerLabels>` | `{}` | The picker's words, merged over defaultColorPickerLabels |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -522,16 +522,16 @@ the new half an image with the colour's hex. Copy announces what it copied.
 | --- | --- | --- |
 | **This component alone** | 28.7 KB | 9.8 KB |
 | Lit · the library every element is built on, the parts it uses | 21.3 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.9 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.0 KB | – |
 | [segmented-control](segmented-control.md) · Element it renders | 32.3 KB | – |
-| **Added to a page that already has Lit** | **69.8 KB** | **18.8 KB** |
-| With Lit – the first component on a page | 92.0 KB | 26.2 KB |
+| **Added to a page that already has Lit** | **71.2 KB** | **19.2 KB** |
+| With Lit – the first component on a page | 93.5 KB | 26.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -539,11 +539,11 @@ the new half an image with the colour's hex. Copy announces what it copied.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.4 ms** | the gallery demo's data, 69 DOM nodes – to layout, median of 7 |
+| First render | **1.3 ms** | the gallery demo's data, 63 DOM nodes – to layout, median of 7 |
 | Typical update | **0.4 ms** | one item of swatches replaced |
 | First on the page | 14 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.4 ms | swatches: first render, 69 nodes; update 0.2 ms |
-| 1,000 items | 1.4 ms | swatches: first render, 69 nodes; update 0.2 ms |
+| 100 items | 1.2 ms | swatches: first render, 63 nodes; update 0.1 ms |
+| 1,000 items | 1.4 ms | swatches: first render, 63 nodes; update 0.3 ms |
 
 What it renders doesn't grow with swatches (tested to 1,000 items).
 

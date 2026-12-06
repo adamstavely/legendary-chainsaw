@@ -52,7 +52,7 @@ tooltip, so a bar chart of requests and a line chart of spend can be read togeth
 
 ## Anatomy
 
-1. **Header** `.tc-head` – the icon, heading and description, the legend and the Table button
+1. **Header** `.tc-head` – the icon, heading and description, the legend and the ⋮ Chart options menu (View table, Download as CSV, Download as SVG)
 2. **Bar** `.ui-brc__bar` – one per category and series; the emphasised one in the accent
 3. **Stem** `.ui-brc__stem` – a lollipop's line from the baseline (`mark="lollipop"`)
 4. **Dot** `.ui-brc__dot` – a lollipop's end, ringed in the card's colour
@@ -82,9 +82,14 @@ they stay legible whatever the inks are. `--tc-brc-stem` sets a lollipop stem's 
 ## Screen readers
 
 - The plot is a group named by the heading, with the chart described in words (each category and its value).
-- A table of every value is always there for screen readers; the Table button shows it to everyone.
+- A table of every value is always there for screen readers; View table in the ⋮ menu shows it to everyone.
 - Moving with the arrows announces the bar with its value and position ("Imaging: 96, 2 of 6").
 - The drawing itself is hidden; nothing is said by colour alone.
+- `altText` (`alt-text`) – your own sentence for the point the chart makes ("Genomics processed nearly twice as many
+  samples as Imaging"). It's read with the chart, before the summary made from the data, and goes into the SVG file's
+  description. Write it when the chart has a takeaway; the numbers are already read.
+- The ⋮ Chart options button is a menu button: Enter, Space or ↓ opens it on its first item, ↑ on its last; the arrows
+  move through View table, Download as CSV and Download as SVG; Escape closes it and focus goes back to the button.
 
 ## Content
 

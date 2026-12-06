@@ -29,7 +29,7 @@ scrolls into view, then the lines draw in; both glide to new values when the dat
 
 ## Anatomy
 
-1. **Header** `.tc-head` – the icon, heading and description, the legend and the Table button
+1. **Header** `.tc-head` – the icon, heading and description, the legend and the ⋮ Chart options menu (View table, Download as CSV, Download as SVG)
 2. **Bar** `.ui-cmb__bar` – one per category and bar series
 3. **Line** `.ui-cmb__line` – one per line series, with a dot `.ui-cmb__dot` at each category
 4. **Axes** `.tc-chart__grid` – the left axis's grid lines and values; the right axis's values when there are two; the categories under the bars
@@ -57,9 +57,14 @@ a bar. `still` (or the system's reduced-motion setting) draws everything at once
 ## Screen readers
 
 - The plot is a group named by the heading, described in words: the span of x, which series are bars and which are lines, and the axis the lines use.
-- A table of every category with each series' value is always there for screen readers; the Table button shows it to everyone.
+- A table of every category with each series' value is always there for screen readers; View table in the ⋮ menu shows it to everyone.
 - Moving with the arrows reads the category with every series ("Mar: Genomics 210, Proteomics 118, Median turnaround 47 h, 3 of 12").
 - The drawing itself is hidden; nothing is said by colour alone.
+- `altText` (`alt-text`) – your own sentence for the point the chart makes ("Genomics processed nearly twice as many
+  samples as Imaging"). It's read with the chart, before the summary made from the data, and goes into the SVG file's
+  description. Write it when the chart has a takeaway; the numbers are already read.
+- The ⋮ Chart options button is a menu button: Enter, Space or ↓ opens it on its first item, ↑ on its last; the arrows
+  move through View table, Download as CSV and Download as SVG; Escape closes it and focus goes back to the button.
 
 ## Content
 

@@ -189,6 +189,7 @@ export default function Demo({ ui }: { ui: typeof UI }) {
         open={terms}
         onOpenChange={setTerms}
         heading="Terms and Conditions"
+        acknowledger="Ada Lovelace"
         version="3.2"
         effectiveDate="1 October 2026"
         canDecline={false}

@@ -9,7 +9,7 @@
 An agent workflow as a node graph – step cards with their kind, status in a mark and a word, and curved labelled connectors; pan and zoom, drag steps and connect them from their ports or the keyboard (M moves, C connects, A adds), a flowing connector into the running step, and the same graph as a list
 
 - **Element:** `<tc-workflow-canvas>`
-- **Size:** 14.5 KB gzip · 49.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 15.0 KB gzip · 50.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -192,7 +192,7 @@ export class WorkflowCanvasExample {
 | `readonly` | `readonly` | `boolean` | `false` | Watching only: no moving, connecting, adding or removing |
 | `kinds` | – | `Record<string, Partial<WorkflowKindInfo>>` | `{}` | Labels and icons for kinds, merged over the defaults (trigger, llm, tool, condition, approval, output) |
 | `statusLabels` | – | `Partial<Record<WorkflowStatus, string>>` | `{}` | Words for each run status, merged over `defaultWorkflowStatusLabels` |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -491,7 +491,7 @@ is a numbered list of the same steps.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -499,15 +499,15 @@ is a numbered list of the same steps.
 | --- | --- | --- |
 | **This component alone** | 41.4 KB | 12.3 KB |
 | Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.0 KB | – |
-| **Added to a page that already has Lit** | **49.3 KB** | **14.6 KB** |
-| With Lit – the first component on a page | 71.0 KB | 21.9 KB |
+| **Added to a page that already has Lit** | **50.7 KB** | **15.0 KB** |
+| With Lit – the first component on a page | 72.4 KB | 22.3 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -515,13 +515,13 @@ is a numbered list of the same steps.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.9 ms** | the gallery demo's data, 184 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of nodes replaced |
+| First render | **3.5 ms** | the gallery demo's data, 184 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of nodes replaced |
 | First on the page | 19 ms | default properties; includes adding its CSS to the document |
-| 100 items | 13 ms | nodes: first render, 1,421 nodes; update 1.5 ms |
-| 1,000 items | 113 ms | nodes: first render, 13,379 nodes; update 21 ms |
+| 100 items | 17 ms | nodes: first render, 1,421 nodes; update 1.6 ms |
+| 1,000 items | 94 ms | nodes: first render, 13,379 nodes; update 18 ms |
 
-1,000 items of nodes: 113 ms. It renders every item, so a first render passes 50 ms (a long task) at about 440 items – page or filter longer lists.
+1,000 items of nodes: 94 ms. It renders every item, so a first render passes 50 ms (a long task) at about 530 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

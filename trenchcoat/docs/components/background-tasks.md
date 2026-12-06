@@ -9,7 +9,7 @@
 Your long-running jobs at a glance – a header indicator with overall progress, and a panel of running, queued, done and failed tasks with cancel, retry and open
 
 - **Element:** `<tc-background-tasks>`
-- **Size:** 17.8 KB gzip · 58.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 18.2 KB gzip · 60.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -212,7 +212,7 @@ export class BackgroundTasksExample {
 | `notifyVia` | – | `Record<string, string[]>` | `{}` | The channels chosen for each watched task, with `notifyChannels` |
 | `now` | `now` | `number \| undefined` | `undefined` | The time now, epoch ms, for tasks with `started`; unset, the element keeps its own clock while the list shows |
 | `pausable` | `pausable` | `boolean` | `false` | Offer Pause on running tasks (paused ones always offer Resume) |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -523,17 +523,17 @@ A bell is a toggle button (`aria-pressed`) named “Notify me when <task> finish
 | Lit · the library every element is built on, the parts it uses | 22.0 KB | – |
 | `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
 | `internal/agent-task` · Shared Trenchcoat code | 7.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 3.3 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/task-notify` · Shared Trenchcoat code | 1.6 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.0 KB | – |
-| **Added to a page that already has Lit** | **58.8 KB** | **18.0 KB** |
-| With Lit – the first component on a page | 81.8 KB | 25.5 KB |
+| **Added to a page that already has Lit** | **60.3 KB** | **18.4 KB** |
+| With Lit – the first component on a page | 83.3 KB | 25.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -541,12 +541,12 @@ A bell is a toggle button (`aria-pressed`) named “Notify me when <task> finish
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.1 ms** | the gallery demo's data, 10 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of tasks replaced |
-| First on the page | 11 ms | default properties; includes adding its CSS to the document |
-| 10,000 items | 7.5 ms | tasks: first render, 10 nodes; update 3.6 ms |
+| First render | **0.4 ms** | the gallery demo's data, 10 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of tasks replaced |
+| First on the page | 4.9 ms | default properties; includes adding its CSS to the document |
+| 10,000 items | 4.7 ms | tasks: first render, 10 nodes; update 2.1 ms |
 
-Windowed: 10,000 items of tasks render 10 nodes in 7.5 ms – only the rows near the viewport are in the page.
+Windowed: 10,000 items of tasks render 10 nodes in 4.7 ms – only the rows near the viewport are in the page.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

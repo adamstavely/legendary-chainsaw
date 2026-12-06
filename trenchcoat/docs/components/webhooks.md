@@ -9,7 +9,7 @@
 Webhook endpoints: address, events, an on/off switch and delivery health in words ("3 of 48 failed in the last 24 hours"), recent deliveries with status, timing, attempt and Retry, Add and Edit in place (https only, events with All events), Send test event, Delete asked in place, and a masked signing secret
 
 - **Element:** `<tc-webhooks>`
-- **Size:** 10.6 KB gzip · 36.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.0 KB gzip · 38.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -190,7 +190,7 @@ export class WebhooksExample {
 | `now` | `now` | `number \| undefined` | `undefined` | "Now" in epoch ms; unset, the clock's |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale for times |
 | `labels` | – | `Partial<WebhooksLabels>` | `{}` | Rename any of the words |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -346,7 +346,7 @@ Endpoints are a list labelled by the heading. Each switch is a `switch` named wi
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -354,15 +354,15 @@ Endpoints are a list labelled by the heading. Each switch is a `switch` named wi
 | --- | --- | --- |
 | **This component alone** | 28.5 KB | 8.2 KB |
 | Lit · the library every element is built on, the parts it uses | 21.2 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.5 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **36.8 KB** | **10.7 KB** |
-| With Lit – the first component on a page | 59.1 KB | 18.0 KB |
+| **Added to a page that already has Lit** | **38.2 KB** | **11.1 KB** |
+| With Lit – the first component on a page | 60.5 KB | 18.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -370,11 +370,11 @@ Endpoints are a list labelled by the heading. Each switch is a `switch` named wi
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.4 ms** | the gallery demo's data, 238 DOM nodes – to layout, median of 7 |
-| Typical update | **1.6 ms** | one item of eventTypes replaced |
-| First on the page | 18 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.5 ms | eventTypes: first render, 238 nodes; update 1.0 ms |
-| 1,000 items | 2.5 ms | eventTypes: first render, 238 nodes; update 1.1 ms |
+| First render | **3.3 ms** | the gallery demo's data, 238 DOM nodes – to layout, median of 7 |
+| Typical update | **1.5 ms** | one item of eventTypes replaced |
+| First on the page | 17 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.1 ms | eventTypes: first render, 238 nodes; update 1.0 ms |
+| 1,000 items | 2.1 ms | eventTypes: first render, 238 nodes; update 0.8 ms |
 
 What it renders doesn't grow with eventTypes (tested to 1,000 items).
 

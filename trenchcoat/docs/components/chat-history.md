@@ -9,7 +9,7 @@
 Your conversations, grouped by date – search, pin, folders, rename and delete with undo, smooth with thousands of chats
 
 - **Element:** `<tc-chat-history>`
-- **Size:** 18.1 KB gzip · 64.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 18.5 KB gzip · 65.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -228,7 +228,7 @@ export class ChatHistoryExample {
 | `context` | – | `ChatContextItem[]` | `[]` | What's loaded into the current chat as context – summary items from earlier chats. The app decides what's sent |
 | `groupBy` | `group-by` | `ChatGroupBy` | `"date"` | How the chats under Pinned are grouped: "date" (the folders, then by date), "folder", "project" or "status" |
 | `archivable` | `archivable` | `boolean` | `false` | Adds Archive to each chat's menu and hover actions: a cancelable tc-archive, then the chat leaves the list |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -592,19 +592,19 @@ items from “Summarize the Acme call” as context”, “Removed “…” fro
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 45.1 KB | 11.9 KB |
+| **This component alone** | 45.2 KB | 11.9 KB |
 | Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
 | `internal/chat-rows` · Shared Trenchcoat code | 6.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 2.9 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/agent-status` · Shared Trenchcoat code | 1.6 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.2 KB | – |
-| **Added to a page that already has Lit** | **64.0 KB** | **18.2 KB** |
-| With Lit – the first component on a page | 86.6 KB | 25.6 KB |
+| **Added to a page that already has Lit** | **65.6 KB** | **18.7 KB** |
+| With Lit – the first component on a page | 88.1 KB | 26.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -612,12 +612,12 @@ items from “Summarize the Acme call” as context”, “Removed “…” fro
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.2 ms** | the gallery demo's data, 372 DOM nodes – to layout, median of 7 |
-| Typical update | **0.7 ms** | one item of conversations replaced |
-| First on the page | 18 ms | default properties; includes adding its CSS to the document |
-| 10,000 items | 12 ms | conversations: first render, 611 nodes; update 6.0 ms |
+| First render | **1.7 ms** | the gallery demo's data, 371 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of conversations replaced |
+| First on the page | 9.8 ms | default properties; includes adding its CSS to the document |
+| 10,000 items | 6.4 ms | conversations: first render, 610 nodes; update 4.0 ms |
 
-Windowed: 10,000 items of conversations render 611 nodes in 12 ms – only the rows near the viewport are in the page.
+Windowed: 10,000 items of conversations render 610 nodes in 6.4 ms – only the rows near the viewport are in the page.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

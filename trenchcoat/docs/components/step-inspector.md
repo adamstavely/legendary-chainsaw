@@ -9,7 +9,7 @@
 One workflow step's settings – its title and each input with where it comes from, typed in or mapped from an earlier step's output as a chip ("Extract fields › amount"), what's missing in words, Test with sample, and the last run's input and output as JSON
 
 - **Element:** `<tc-step-inspector>`
-- **Size:** 19.5 KB gzip · 73.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 19.9 KB gzip · 74.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -195,7 +195,7 @@ export class StepInspectorExample {
 | `testing` | `testing` | `boolean` | `false` | A test run is in flight |
 | `readonly` | `readonly` | `boolean` | `false` | Viewing only: nothing can be changed or tested |
 | `kinds` | – | `Record<string, Partial<WorkflowKindInfo>>` | `{}` | Labels and icons for kinds the page adds, merged over the workflow defaults |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -456,7 +456,7 @@ focusable block.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -464,16 +464,16 @@ focusable block.
 | --- | --- | --- |
 | **This component alone** | 26.4 KB | 7.7 KB |
 | Lit · the library every element is built on, the parts it uses | 21.2 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.0 KB | – |
 | [workflow-canvas](workflow-canvas.md) · Element it renders | 39.0 KB | – |
-| **Added to a page that already has Lit** | **73.4 KB** | **19.6 KB** |
-| With Lit – the first component on a page | 95.5 KB | 27.0 KB |
+| **Added to a page that already has Lit** | **74.8 KB** | **20.1 KB** |
+| With Lit – the first component on a page | 96.9 KB | 27.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -481,11 +481,11 @@ focusable block.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.0 ms** | the gallery demo's data, 112 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of upstream replaced |
-| First on the page | 9.3 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.4 ms | upstream: first render, 112 nodes; update 0.1 ms |
-| 1,000 items | 1.7 ms | upstream: first render, 112 nodes; update 0.6 ms |
+| First render | **1.4 ms** | the gallery demo's data, 112 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of upstream replaced |
+| First on the page | 13 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.7 ms | upstream: first render, 112 nodes; update 0.2 ms |
+| 1,000 items | 1.9 ms | upstream: first render, 112 nodes; update 0.6 ms |
 
 What it renders doesn't grow with upstream (tested to 1,000 items).
 

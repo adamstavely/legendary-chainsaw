@@ -9,7 +9,7 @@
 Agents and the tools they call as a living network – a pulse along the link for every call and its answer, busy links growing thicker, agents that breathe while they work and turn amber when they need you
 
 - **Element:** `<tc-agent-graph>`
-- **Size:** 22.8 KB gzip · 90.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 23.2 KB gzip · 91.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -217,7 +217,7 @@ export class AgentGraphExample {
 | `formatCost` | – | `(amount: number) => string` | `dollars` | Formats every cost – defaults to dollars, e.g. "$0.42" |
 | `paused` | `paused` | `boolean` | `false` | Stops the moving parts, as the bar's Pause button does. Changed by the user unless a tc-paused-change listener calls preventDefault() |
 | `heading` | `heading` | `string` | `"Agent graph"` | The heading in the bar, and the start of the graph's name |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -502,14 +502,14 @@ attention – “Writer needs you. Browser failed” – as it changes. Pause is
 | --- | --- | --- |
 | **This component alone** | 80.8 KB | 19.9 KB |
 | Lit · the library every element is built on, the parts it uses | 21.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.8 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **90.2 KB** | **22.9 KB** |
-| With Lit – the first component on a page | 112.7 KB | 30.3 KB |
+| **Added to a page that already has Lit** | **91.7 KB** | **23.3 KB** |
+| With Lit – the first component on a page | 114.2 KB | 30.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -517,13 +517,13 @@ attention – “Writer needs you. Browser failed” – as it changes. Pause is
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.5 ms** | the gallery demo's data, 161 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of nodes replaced |
-| First on the page | 18 ms | default properties; includes adding its CSS to the document |
-| 100 items | 30 ms | nodes: first render, 1,115 nodes; update 1.6 ms |
-| 1,000 items | 517 ms | nodes: first render, 10,655 nodes; update 8.8 ms |
+| First render | **3.2 ms** | the gallery demo's data, 187 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of nodes replaced |
+| First on the page | 24 ms | default properties; includes adding its CSS to the document |
+| 100 items | 26 ms | nodes: first render, 1,231 nodes; update 1.3 ms |
+| 1,000 items | 544 ms | nodes: first render, 11,671 nodes; update 9.9 ms |
 
-1,000 items of nodes: 517 ms. It renders every item, so a first render passes 50 ms (a long task) at about 100 items – page or filter longer lists.
+1,000 items of nodes: 544 ms. It renders every item, so a first render passes 50 ms (a long task) at about 90 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 20 React commits (clean), 19 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

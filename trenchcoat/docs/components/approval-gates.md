@@ -9,7 +9,7 @@
 The approval requests of one agent run as a stack of cards – the one to decide now on top with who asks, the diff or arguments and the steps it holds; approve, reject or ask for changes with a note, and it drops into the decided list while the next rises
 
 - **Element:** `<tc-approval-gates>`
-- **Size:** 28.2 KB gzip · 106.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 28.6 KB gzip · 107.6 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -212,7 +212,7 @@ export class ApprovalGatesExample {
 | `now` | `now` | `number \| undefined` | `undefined` | The clock for "6m ago", in epoch ms – unset shows the time of day instead |
 | `locale` | `locale` | `string \| undefined` | `undefined` | Locale for the time of day |
 | `labels` | – | `Partial<ApprovalGatesLabels>` | `{}` | Words the page can rename, merged over defaultApprovalGatesLabels |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -486,8 +486,8 @@ and focus goes to it. A decision with changes is announced as “Approved with c
 | --- | --- | --- |
 | **This component alone** | 39.6 KB | 11.2 KB |
 | Lit · the library every element is built on, the parts it uses | 21.3 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
@@ -496,8 +496,8 @@ and focus goes to it. A decision with changes is announced as “Approved with c
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
 | [approval-card](approval-card.md) · Element it renders | 56.7 KB | – |
-| **Added to a page that already has Lit** | **106.1 KB** | **28.4 KB** |
-| With Lit – the first component on a page | 128.3 KB | 35.6 KB |
+| **Added to a page that already has Lit** | **107.6 KB** | **28.8 KB** |
+| With Lit – the first component on a page | 129.7 KB | 36.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -505,11 +505,11 @@ and focus goes to it. A decision with changes is announced as “Approved with c
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.3 ms** | the gallery demo's data, 126 DOM nodes – to layout, median of 7 |
+| First render | **1.2 ms** | the gallery demo's data, 126 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | one item of gates replaced |
-| First on the page | 8.5 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.4 ms | gates: first render, 510 nodes; update 0.3 ms |
-| 1,000 items | 13 ms | gates: first render, 4,110 nodes; update 2.1 ms |
+| First on the page | 10 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.5 ms | gates: first render, 510 nodes; update 0.3 ms |
+| 1,000 items | 13 ms | gates: first render, 4,110 nodes; update 2.0 ms |
 
 1,000 items of gates: 13 ms, 4,110 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 

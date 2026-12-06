@@ -29,7 +29,7 @@ data changes. Ported from ztd-charts (MIT).
 
 ## Anatomy
 
-1. **Header** `.tc-head` – the icon, heading and description, and the Table button
+1. **Header** `.tc-head` – the icon, heading and description, and the ⋮ Chart options menu (View table, Download as CSV, Download as SVG)
 2. **Arc** `.ui-sbr__arc` – one per node, its angle its share of its parent; the emphasised leaf in the accent
 3. **Outer label** `.tc-chart__value` – an outer leaf's name and share, outside the circle
 4. **Chip** `.ui-sbr__chip` – an inner arc's name, on the card's colour, where the arc has room
@@ -58,11 +58,16 @@ are `--tc-plot-bg`, the card's own colour, so names are never text on an arc's i
 
 - The plot is a group named by the heading, described in words: the number of levels, the total and the innermost
   ring's shares.
-- A table of every arc with its parent, value and share is always there for screen readers; the Table button shows it
+- A table of every arc with its parent, value and share is always there for screen readers; View table in the ⋮ menu shows it
   to everyone.
 - Moving with the arrows announces the arc with its parent, value and share ("Genomics Life sciences: 730 · 33%,
   2 of 15").
 - The drawing itself is hidden; nothing is said by colour alone.
+- `altText` (`alt-text`) – your own sentence for the point the chart makes ("Genomics processed nearly twice as many
+  samples as Imaging"). It's read with the chart, before the summary made from the data, and goes into the SVG file's
+  description. Write it when the chart has a takeaway; the numbers are already read.
+- The ⋮ Chart options button is a menu button: Enter, Space or ↓ opens it on its first item, ↑ on its last; the arrows
+  move through View table, Download as CSV and Download as SVG; Escape closes it and focus goes back to the button.
 
 ## Content
 

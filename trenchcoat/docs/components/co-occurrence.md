@@ -9,7 +9,7 @@
 Who keeps turning up alongside a subject – accounts, cards, devices or people ranked by shared events, each with a strength in words and bars, a score, the share of events, a count per source and when last seen, opening onto the shared events themselves
 
 - **Element:** `<tc-co-occurrence>`
-- **Size:** 9.7 KB gzip · 33.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.2 KB gzip · 34.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -195,7 +195,7 @@ export class CoOccurrenceExample {
 | `thresholds` | – | `{ always: number; frequent: number }` | `{ always: 0.75, frequent: 0.4 }` | The lowest shares, from 0 to 1, that count as Always together and Frequent; below Frequent is Occasional |
 | `strengthLabels` | – | `Partial<Record<CoStrength, string>>` | `{}` | The strengths' names, merged over the defaults (Always together, Frequent, Occasional) |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for dates and numbers, e.g. "en-GB"; by default the browser's |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -459,17 +459,17 @@ message.
 
 | Part | Minified | Gzip |
 | --- | --- | --- |
-| **This component alone** | 25.0 KB | 7.4 KB |
+| **This component alone** | 25.2 KB | 7.5 KB |
 | Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **33.1 KB** | **9.7 KB** |
-| With Lit – the first component on a page | 54.8 KB | 17.0 KB |
+| **Added to a page that already has Lit** | **34.7 KB** | **10.2 KB** |
+| With Lit – the first component on a page | 56.5 KB | 17.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -477,13 +477,13 @@ message.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.5 ms** | the gallery demo's data, 234 DOM nodes – to layout, median of 7 |
-| Typical update | **1.0 ms** | one item of entities replaced |
-| First on the page | 11 ms | default properties; includes adding its CSS to the document |
-| 100 items | 23 ms | entities: first render, 3,312 nodes; update 11 ms |
-| 1,000 items | 268 ms | entities: first render, 32,472 nodes; update 145 ms |
+| First render | **3.2 ms** | the gallery demo's data, 234 DOM nodes – to layout, median of 7 |
+| Typical update | **1.3 ms** | one item of entities replaced |
+| First on the page | 12 ms | default properties; includes adding its CSS to the document |
+| 100 items | 26 ms | entities: first render, 3,312 nodes; update 11 ms |
+| 1,000 items | 248 ms | entities: first render, 32,472 nodes; update 142 ms |
 
-1,000 items of entities: 268 ms. It renders every item, so a first render passes 50 ms (a long task) at about 190 items – page or filter longer lists.
+1,000 items of entities: 248 ms. It renders every item, so a first render passes 50 ms (a long task) at about 200 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

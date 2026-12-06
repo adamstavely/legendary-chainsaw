@@ -9,7 +9,7 @@
 The steps an agent works through as one quiet trail – the task and "3/5" on top, done steps with a check and their time, the current one with what it's doing and its sub-steps under a live timer, a waiting step on a dashed ring with Needs your OK, Approve and Decline, and a light running down to where it is
 
 - **Element:** `<tc-agent-trail>`
-- **Size:** 7.7 KB gzip · 23.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.0 KB gzip · 25.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -185,7 +185,7 @@ export class AgentTrailExample {
 | `labels` | – | `Partial<AgentTrailLabels>` | `{}` | Rename any of the words |
 | `current` | – | `AgentTrailStep \| undefined` | – | The step it's on: the first running or waiting one, else the first not done |
 | `ticking` | – | `` | – | Whether the timer is ticking, for the page and for tests |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -438,15 +438,15 @@ The trail is an ordered list named after the task, and each step's status is in 
 | --- | --- | --- |
 | **This component alone** | 15.3 KB | 5.1 KB |
 | Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.7 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/format` · Shared Trenchcoat code | 0.2 KB | – |
-| **Added to a page that already has Lit** | **23.7 KB** | **7.7 KB** |
-| With Lit – the first component on a page | 43.5 KB | 14.1 KB |
+| **Added to a page that already has Lit** | **25.2 KB** | **8.1 KB** |
+| With Lit – the first component on a page | 44.9 KB | 14.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -454,11 +454,11 @@ The trail is an ordered list named after the task, and each step's status is in 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.1 ms** | the gallery demo's data, 87 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of steps replaced |
-| First on the page | 17 ms | default properties; includes adding its CSS to the document |
-| 100 items | 17 ms | steps: first render, 1,398 nodes; update 1.4 ms |
-| 1,000 items | 85 ms | steps: first render, 13,818 nodes; update 5.3 ms |
+| First render | **1.5 ms** | the gallery demo's data, 87 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of steps replaced |
+| First on the page | 16 ms | default properties; includes adding its CSS to the document |
+| 100 items | 16 ms | steps: first render, 1,398 nodes; update 1.3 ms |
+| 1,000 items | 85 ms | steps: first render, 13,818 nodes; update 5.2 ms |
 
 1,000 items of steps: 85 ms. It renders every item, so a first render passes 50 ms (a long task) at about 590 items – page or filter longer lists.
 

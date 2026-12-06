@@ -9,7 +9,7 @@
 Browse covers in 3D – drag, flick or scrub the row, it springs to the nearest cover; images drift in their frames over a soft reflection
 
 - **Element:** `<tc-cover-flow>`
-- **Size:** 10.3 KB gzip · 31.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.6 KB gzip · 32.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -441,16 +441,16 @@ the pointer only. Reduced motion jumps straight to the chosen cover.
 | --- | --- | --- |
 | **This piece alone** | 23.6 KB | 8.0 KB |
 | Lit · the library every element is built on, the parts it uses | 20.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.4 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **31.1 KB** | **10.3 KB** |
-| With Lit – the first component on a page | 53.0 KB | 17.6 KB |
+| **Added to a page that already has Lit** | **32.4 KB** | **10.7 KB** |
+| With Lit – the first component on a page | 54.2 KB | 17.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -458,13 +458,13 @@ the pointer only. Reduced motion jumps straight to the chosen cover.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.4 ms** | the gallery demo's data, 86 DOM nodes – to layout, median of 7 |
+| First render | **1.3 ms** | the gallery demo's data, 86 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | one item of items replaced |
-| First on the page | 3.3 ms | default properties; includes adding its CSS to the document |
-| 100 items | 7.0 ms | items: first render, 1,016 nodes; update 0.6 ms |
-| 1,000 items | 59 ms | items: first render, 10,016 nodes; update 5.6 ms |
+| First on the page | 3.0 ms | default properties; includes adding its CSS to the document |
+| 100 items | 6.2 ms | items: first render, 1,016 nodes; update 0.6 ms |
+| 1,000 items | 52 ms | items: first render, 10,016 nodes; update 4.9 ms |
 
-1,000 items of items: 59 ms. It renders every item, so a first render passes 50 ms (a long task) at about 840 items – page or filter longer lists.
+1,000 items of items: 52 ms. It renders every item, so a first render passes 50 ms (a long task) at about 950 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

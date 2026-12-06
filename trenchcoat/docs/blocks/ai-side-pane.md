@@ -9,7 +9,7 @@
 An assistant docked beside a page with a chat about what's on it – resizable, collapses to a rail, opens with ⌘. and becomes a sheet on narrow screens; model, settings, prompts and page context in the composer (uses `chat-composer`, `ai-answer`, `claim-answer`, `message-actions`, `prompt-starters`, `chat-history`, `reflection-gate`, `button`)
 
 - **Element:** `<tc-ai-side-pane>`
-- **Size:** 169.1 KB gzip · 711.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 169.5 KB gzip · 713.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -208,7 +208,7 @@ export class AiSidePaneExample {
 | `breakpoint` | `breakpoint` | `number` | `720` | Below this width of the element, in px, the pane is an overlay sheet instead of docked |
 | `side` | `side` | `"left" \| "right"` | `"right"` | Which side it docks on |
 | `launcher` | `launcher` | `boolean` | `true` | A floating "Ask AI" button while the pane is closed – false if your page has its own |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -586,8 +586,8 @@ The launcher and Close name the shortcut through `aria-keyshortcuts`.
 | `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
 | `internal/chat-rows` · Shared Trenchcoat code | 6.7 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 6.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/agent-status` · Shared Trenchcoat code | 1.6 KB | – |
 | `internal/util` · Shared Trenchcoat code | 1.6 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
@@ -602,7 +602,7 @@ The launcher and Close name the shortcut through `aria-keyshortcuts`.
 | [ai-answer](../components/ai-answer.md) · Element it renders | 63.0 KB | – |
 | [message-actions](../components/message-actions.md) · Element it renders | 56.5 KB | – |
 | [prompt-library](../components/prompt-library.md) · Element it renders | 47.7 KB | – |
-| [chat-history](../components/chat-history.md) · Element it renders | 42.5 KB | – |
+| [chat-history](../components/chat-history.md) · Element it renders | 42.6 KB | – |
 | [mention-picker](../components/mention-picker.md) · Element it renders | 39.8 KB | – |
 | [model-picker](../components/model-picker.md) · Element it renders | 36.3 KB | – |
 | [reflection-gate](../components/reflection-gate.md) · Element it renders | 34.2 KB | – |
@@ -615,8 +615,8 @@ The launcher and Close name the shortcut through `aria-keyshortcuts`.
 | [button](../components/button.md) · Element it renders | 12.7 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
 | `src/internal/ease.ts` · Dependency | 0.0 KB | – |
-| **Added to a page that already has Lit** | **711.6 KB** | **170.1 KB** |
-| With Lit – the first component on a page | 730.1 KB | 176.3 KB |
+| **Added to a page that already has Lit** | **713.2 KB** | **170.5 KB** |
+| With Lit – the first component on a page | 731.7 KB | 176.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -624,9 +624,9 @@ The launcher and Close name the shortcut through `aria-keyshortcuts`.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **4.3 ms** | default properties, 198 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | re-render with the same data |
-| First on the page | 40 ms | default properties; includes adding its CSS to the document |
+| First render | **3.4 ms** | default properties, 198 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | re-render with the same data |
+| First on the page | 38 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -85,6 +85,7 @@ export class TcWaffleChart<T = Row> extends TcChartElement<null, T> {
   @property({ attribute: "summary-note" }) accessor summaryNote: string | undefined = undefined;
 
   protected override readonly kind = "Waffle chart";
+  protected override sums = true;
   protected override readonly icon = waffleIcon;
   protected override defaultDuration = 1000;
   protected override modelKeys = ["label", "value", "cells", "columns", "total", "hideSummary", "summaryLabel", "summaryNote"];

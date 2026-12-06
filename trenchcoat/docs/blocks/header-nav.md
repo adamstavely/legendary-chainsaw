@@ -9,7 +9,7 @@
 The right end of an app header – notifications bell, app picker and the person's avatar, which opens their account card; one popover at a time, the three as one set of round buttons, and it fits a 320 px header (uses `@adamstavely/trenchcoat/react`: `notifications`, `app-picker`, `profile-menu`)
 
 - **Element:** `<tc-header-nav>`
-- **Size:** 15.4 KB gzip · 52.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 15.8 KB gzip · 53.9 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -206,7 +206,7 @@ export class HeaderNavExample {
 | `panel` | `panel` | `HeaderNavPanel \| null` | `null` | The open popover, or null for none |
 | `separator` | `separator` | `boolean` | `true` | The hairline before the avatar (default true; separator="false" hides it) |
 | `inverse` | `inverse` | `boolean` | `false` | On a dark bar: the triggers take the dark theme's colours whatever the page's theme; the popovers keep it. Set `--tc-hn-ring` to the bar's colour |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -502,8 +502,8 @@ the person's name).
 | **This piece alone** | 16.2 KB | 6.0 KB |
 | Lit · the library every element is built on, the parts it uses | 21.4 KB | – |
 | `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.4 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
@@ -511,9 +511,9 @@ the person's name).
 | `internal/trigger-tip` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| [profile-menu](../components/profile-menu.md) · Element it renders | 19.6 KB | – |
-| **Added to a page that already has Lit** | **52.6 KB** | **15.5 KB** |
-| With Lit – the first component on a page | 74.9 KB | 22.9 KB |
+| [profile-menu](../components/profile-menu.md) · Element it renders | 19.7 KB | – |
+| **Added to a page that already has Lit** | **53.9 KB** | **15.9 KB** |
+| With Lit – the first component on a page | 76.3 KB | 23.3 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -521,9 +521,9 @@ the person's name).
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.7 ms** | default properties, 3 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | re-render with the same data |
-| First on the page | 17 ms | default properties; includes adding its CSS to the document |
+| First render | **0.6 ms** | default properties, 3 DOM nodes – to layout, median of 7 |
+| Typical update | **0.1 ms** | re-render with the same data |
+| First on the page | 12 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

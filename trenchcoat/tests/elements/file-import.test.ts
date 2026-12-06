@@ -102,6 +102,9 @@ describe("tc-file-import", () => {
   test("the host is the root, in both looks; with no file, a drop area that opens the picker", async () => {
     const el = await make();
     expect(el.dataset.ui).toBe("fim");
+    expect(el.dataset.look).toBe("clean"); // Clean is the default look
+    el.look = "standard";
+    await settle();
     expect(el.dataset.look).toBe("standard");
     const area = el.querySelector<HTMLButtonElement>(".ui-fim__drop")!;
     expect(area.textContent).toContain("Drop a spreadsheet here or browse");

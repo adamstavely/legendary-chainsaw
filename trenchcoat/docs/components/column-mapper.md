@@ -9,7 +9,7 @@
 A model matches a file's columns to your fields – a select per column prefilled from its suggestion, "Suggested" with the confidence in a word, Use suggestion once changed, Accept all suggestions, and required fields left out or fields matched twice said in words before Continue
 
 - **Element:** `<tc-column-mapper>`
-- **Size:** 8.3 KB gzip · 26.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.7 KB gzip · 27.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -187,7 +187,7 @@ export class ColumnMapperExample {
 | `hideContinue` | `hide-continue` | `boolean` | `false` | Hides Continue, for a page with its own next step |
 | `labels` | – | `Partial<ColumnMapperLabels>` | `{}` | Words the page can rename, merged over defaultColumnMapperLabels |
 | `resolved` | – | `ColumnMapping` | – | Every column's field, suggestions filled in |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -449,14 +449,14 @@ each change (“Ctry goes to Country”, “3 suggestions accepted”). Continue
 | --- | --- | --- |
 | **This component alone** | 18.5 KB | 6.1 KB |
 | Lit · the library every element is built on, the parts it uses | 21.2 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **26.3 KB** | **8.4 KB** |
-| With Lit – the first component on a page | 48.5 KB | 15.8 KB |
+| **Added to a page that already has Lit** | **27.7 KB** | **8.8 KB** |
+| With Lit – the first component on a page | 50.0 KB | 16.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -466,11 +466,11 @@ each change (“Ctry goes to Country”, “3 suggestions accepted”). Continue
 | --- | --- | --- |
 | First render | **1.8 ms** | the gallery demo's data, 199 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | one item of columns replaced |
-| First on the page | 8.9 ms | default properties; includes adding its CSS to the document |
-| 100 items | 13 ms | columns: first render, 2,152 nodes; update 1.2 ms |
-| 1,000 items | 135 ms | columns: first render, 21,052 nodes; update 12 ms |
+| First on the page | 9.0 ms | default properties; includes adding its CSS to the document |
+| 100 items | 13 ms | columns: first render, 2,152 nodes; update 1.4 ms |
+| 1,000 items | 138 ms | columns: first render, 21,052 nodes; update 12 ms |
 
-1,000 items of columns: 135 ms. It renders every item, so a first render passes 50 ms (a long task) at about 370 items – page or filter longer lists.
+1,000 items of columns: 138 ms. It renders every item, so a first render passes 50 ms (a long task) at about 360 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

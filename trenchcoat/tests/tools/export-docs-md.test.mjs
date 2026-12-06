@@ -61,6 +61,6 @@ describe("export:docs-md", () => {
 
   test("tag names in descriptions are text, not HTML", () => {
     const md = pages.get("components/subagent-list.md");
-    assert.match(md, /follows &lt;tc-look-provider>/);
+    assert.match(md, /follows the nearest &lt;tc-look-provider>/);
   });
 });

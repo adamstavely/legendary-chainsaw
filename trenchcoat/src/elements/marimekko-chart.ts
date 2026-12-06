@@ -53,6 +53,7 @@ export class TcMarimekkoChart<T = Row> extends TcChartElement<Seg<T>, T> {
   @property({ attribute: false }) accessor value: Accessor<T, number> | undefined = undefined;
 
   protected override readonly kind = "Marimekko chart";
+  protected override sums = true;
   protected override readonly icon = marimekkoIcon;
   protected override defaultDuration = 700;
   protected override stagger = 120;

@@ -9,7 +9,7 @@
 What it takes to reproduce a run – model, settings, instruction hash, sources, intent and the verification summary, ready to export
 
 - **Element:** `<tc-run-manifest>`
-- **Size:** 9.9 KB gzip · 34.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.3 KB gzip · 35.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -211,7 +211,7 @@ export class RunManifestExample {
 | `stateLabels` | – | `Partial<Record<RunVerificationState, string>>` | `{}` | Names of the verification states |
 | `noun` | `noun` | `string` | `"claims"` | What the verified things are called, plural – "claims" |
 | `manifest` | – | `RunManifestRecord` | – | The whole record as data – what Copy writes as JSON and Export hands to the app |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -357,7 +357,7 @@ reviewed”. The actions are a `toolbar` named “Manifest actions”.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -365,15 +365,15 @@ reviewed”. The actions are a `toolbar` named “Manifest actions”.
 | --- | --- | --- |
 | **This component alone** | 25.1 KB | 7.3 KB |
 | Lit · the library every element is built on, the parts it uses | 21.4 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.3 KB | – |
-| **Added to a page that already has Lit** | **34.1 KB** | **10.0 KB** |
-| With Lit – the first component on a page | 56.6 KB | 17.5 KB |
+| **Added to a page that already has Lit** | **35.5 KB** | **10.4 KB** |
+| With Lit – the first component on a page | 58.1 KB | 17.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -382,10 +382,10 @@ reviewed”. The actions are a `toolbar` named “Manifest actions”.
 | Measure | Time | Details |
 | --- | --- | --- |
 | First render | **1.3 ms** | the gallery demo's data, 126 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of sources replaced |
-| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| Typical update | **0.3 ms** | one item of sources replaced |
+| First on the page | 9.1 ms | default properties; includes adding its CSS to the document |
 | 100 items | 1.4 ms | sources: first render, 126 nodes; update 0.1 ms |
-| 1,000 items | 1.2 ms | sources: first render, 126 nodes; update 0.1 ms |
+| 1,000 items | 1.4 ms | sources: first render, 126 nodes; update 0.0 ms |
 
 What it renders doesn't grow with sources (tested to 1,000 items).
 

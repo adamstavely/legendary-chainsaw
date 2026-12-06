@@ -353,7 +353,7 @@ describe("tc-facet-sidebar: form, chips, hints and long facets", () => {
   });
 
   test("standard: chips wrap onto as many lines as they need, with no “+N”", async () => {
-    const wrap = await fixture(html`<div style="width: 220px"><tc-facet-sidebar .facets=${FACETS} .value=${{ kind: ["doc", "note"], prog: ["coral", "kelp", "seagrass"] }}></tc-facet-sidebar></div>`);
+    const wrap = await fixture(html`<div style="width: 220px"><tc-facet-sidebar look="standard" .facets=${FACETS} .value=${{ kind: ["doc", "note"], prog: ["coral", "kelp", "seagrass"] }}></tc-facet-sidebar></div>`);
     await settle();
     expect(wrap.querySelectorAll(".ui-fct__chips > li.ui-fct__chip")).toHaveLength(5);
     expect(wrap.querySelector(".ui-fct__chip-more")).toBeNull();

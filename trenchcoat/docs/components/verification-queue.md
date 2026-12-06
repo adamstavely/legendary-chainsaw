@@ -9,7 +9,7 @@
 Every claim worth checking from a session in one queue – verified, can't verify, incorrect or dismissed, with its source, before anything is exported
 
 - **Element:** `<tc-verification-queue>`
-- **Size:** 18.4 KB gzip · 63.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 18.7 KB gzip · 65.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -217,7 +217,7 @@ export class VerificationQueueExample {
 | `filter` | `filter` | `VerificationFilter` | `"open"` | What the list shows: the claims still to review, the reviewed ones, or all |
 | `counts` | – | `VerificationCounts` | – | How many claims there are in each status |
 | `exportReady` | – | `` | – | The export is allowed: no more than `allowUnreviewed` claims are left to review |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -500,7 +500,7 @@ is described by the gate's message.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -508,17 +508,17 @@ is described by the gate's message.
 | --- | --- | --- |
 | **This component alone** | 33.3 KB | 9.9 KB |
 | Lit · the library every element is built on, the parts it uses | 21.4 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 3.8 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/source-line` · Shared Trenchcoat code | 0.5 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | [validity-badge](validity-badge.md) · Element it renders | 17.8 KB | – |
-| **Added to a page that already has Lit** | **63.5 KB** | **18.5 KB** |
-| With Lit – the first component on a page | 85.8 KB | 25.8 KB |
+| **Added to a page that already has Lit** | **65.0 KB** | **18.8 KB** |
+| With Lit – the first component on a page | 87.2 KB | 26.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -526,12 +526,12 @@ is described by the gate's message.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.3 ms** | the gallery demo's data, 145 DOM nodes – to layout, median of 7 |
+| First render | **2.8 ms** | the gallery demo's data, 145 DOM nodes – to layout, median of 7 |
 | Typical update | **0.5 ms** | one item of claims replaced |
-| First on the page | 14 ms | default properties; includes adding its CSS to the document |
-| 10,000 items | 8.5 ms | claims: first render, 687 nodes; update 2.5 ms |
+| First on the page | 12 ms | default properties; includes adding its CSS to the document |
+| 10,000 items | 10 ms | claims: first render, 687 nodes; update 2.6 ms |
 
-Windowed: 10,000 items of claims render 687 nodes in 8.5 ms – only the rows near the viewport are in the page.
+Windowed: 10,000 items of claims render 687 nodes in 10 ms – only the rows near the viewport are in the page.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

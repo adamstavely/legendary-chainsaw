@@ -9,7 +9,7 @@
 Agents working in a document like teammates in a multiplayer editor – live pointers with names, suggestions typed letter by letter, images they resize, code they fix and comments beside the page
 
 - **Element:** `<tc-agent-cursors>`
-- **Size:** 22.5 KB gzip · 85.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 22.9 KB gzip · 86.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -201,7 +201,7 @@ export class AgentCursorsExample {
 | `canAcceptAll` | `can-accept-all` | `boolean` | `false` | Shows "Accept all" in the header (fires tc-accept-all) |
 | `canResolve` | `can-resolve` | `boolean` | `false` | Shows the resolve check in a comment's window (fires tc-resolve) |
 | `onReply` | – | `AgentCursorsReply \| undefined` | `undefined` | A reply typed into a comment's window and sent with Enter. May return a promise: the field waits while it runs, and if it rejects the text comes back so it can be sent again |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -507,16 +507,16 @@ starts a comment (“Ada is writing a comment”). Tabs, when set, follow the ta
 | --- | --- | --- |
 | **This component alone** | 76.1 KB | 19.6 KB |
 | Lit · the library every element is built on, the parts it uses | 22.2 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **85.3 KB** | **22.7 KB** |
-| With Lit – the first component on a page | 108.6 KB | 30.1 KB |
+| **Added to a page that already has Lit** | **86.8 KB** | **23.1 KB** |
+| With Lit – the first component on a page | 110.0 KB | 30.5 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -524,13 +524,13 @@ starts a comment (“Ada is writing a comment”). Tabs, when set, follow the ta
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.8 ms** | the gallery demo's data, 82 DOM nodes – to layout, median of 7 |
+| First render | **1.6 ms** | the gallery demo's data, 82 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | one item of blocks replaced |
-| First on the page | 9.0 ms | default properties; includes adding its CSS to the document |
-| 100 items | 4.3 ms | blocks: first render, 315 nodes; update 0.5 ms |
-| 1,000 items | 24 ms | blocks: first render, 2,565 nodes; update 2.0 ms |
+| First on the page | 9.5 ms | default properties; includes adding its CSS to the document |
+| 100 items | 4.8 ms | blocks: first render, 315 nodes; update 0.5 ms |
+| 1,000 items | 22 ms | blocks: first render, 2,565 nodes; update 1.8 ms |
 
-1,000 items of blocks: 24 ms, 2,565 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of blocks: 22 ms, 2,565 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 50 React commits (clean), 50 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

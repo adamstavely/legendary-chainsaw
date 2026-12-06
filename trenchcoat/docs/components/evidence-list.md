@@ -9,7 +9,7 @@
 The exhibits behind a matter – reference, title, type, source with its grade, date, holder and a status in words, each opening onto its chain of custody with every step's hash, copyable, and whether the hashes agree
 
 - **Element:** `<tc-evidence-list>`
-- **Size:** 10.2 KB gzip · 33.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.7 KB gzip · 35.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -188,7 +188,7 @@ export class EvidenceListExample {
 | `note` | `note` | `string \| undefined` | `undefined` | A quiet line above the list, e.g. where the originals are kept |
 | `selected` | `selected` | `string \| null` | `null` | The open exhibit's id. Changed by the user unless a tc-selected-change listener calls preventDefault() |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for dates, e.g. "en-GB"; by default the browser's |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -450,16 +450,16 @@ Opening, closing and copying are confirmed in a polite status message.
 | --- | --- | --- |
 | **This component alone** | 24.8 KB | 7.8 KB |
 | Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.6 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| `internal/icons` · Shared Trenchcoat code | 0.2 KB | – |
+| `internal/icons` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **33.3 KB** | **10.3 KB** |
-| With Lit – the first component on a page | 55.0 KB | 17.5 KB |
+| **Added to a page that already has Lit** | **35.0 KB** | **10.8 KB** |
+| With Lit – the first component on a page | 56.7 KB | 17.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -467,13 +467,13 @@ Opening, closing and copying are confirmed in a polite status message.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.1 ms** | the gallery demo's data, 236 DOM nodes – to layout, median of 7 |
-| Typical update | **0.7 ms** | one item of exhibits replaced |
-| First on the page | 8.2 ms | default properties; includes adding its CSS to the document |
-| 100 items | 15 ms | exhibits: first render, 3,043 nodes; update 5.6 ms |
-| 1,000 items | 152 ms | exhibits: first render, 29,893 nodes; update 54 ms |
+| First render | **4.1 ms** | the gallery demo's data, 236 DOM nodes – to layout, median of 7 |
+| Typical update | **1.2 ms** | one item of exhibits replaced |
+| First on the page | 20 ms | default properties; includes adding its CSS to the document |
+| 100 items | 29 ms | exhibits: first render, 3,043 nodes; update 7.4 ms |
+| 1,000 items | 151 ms | exhibits: first render, 29,893 nodes; update 52 ms |
 
-1,000 items of exhibits: 152 ms. It renders every item, so a first render passes 50 ms (a long task) at about 330 items – page or filter longer lists.
+1,000 items of exhibits: 151 ms. It renders every item, so a first render passes 50 ms (a long task) at about 330 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

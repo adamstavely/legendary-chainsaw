@@ -9,7 +9,7 @@
 A group of agents checking something – one row per agent with its progress, beside a feed of what they've found, newest first, with severity in words, filters and new findings announced
 
 - **Element:** `<tc-agent-findings>`
-- **Size:** 10.0 KB gzip · 32.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.4 KB gzip · 34.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -167,7 +167,7 @@ export class AgentFindingsExample {
 | `layout` | `layout` | `AgentFindingsLayout` | `"columns"` | How the agents and feed sit: "columns", side by side, or "stacked", agents above the feed |
 | `now` | `now` | `number \| undefined` | `undefined` | "Now", epoch ms: when given, findings say how long ago, such as "5 sec. ago". The element doesn't read the clock |
 | `labels` | – | `Partial<AgentFindingsLabels>` | `{}` | Rename any of the words |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -427,16 +427,16 @@ Each progress bar is a `progressbar` named for its agent. The findings are one t
 | --- | --- | --- |
 | **This component alone** | 22.0 KB | 6.6 KB |
 | Lit · the library every element is built on, the parts it uses | 22.0 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/list-motion` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.2 KB | – |
-| **Added to a page that already has Lit** | **32.5 KB** | **10.0 KB** |
-| With Lit – the first component on a page | 55.6 KB | 17.6 KB |
+| **Added to a page that already has Lit** | **34.0 KB** | **10.4 KB** |
+| With Lit – the first component on a page | 57.1 KB | 18.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -444,13 +444,13 @@ Each progress bar is a `progressbar` named for its agent. The findings are one t
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.5 ms** | the gallery demo's data, 136 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of agents replaced |
-| First on the page | 9.3 ms | default properties; includes adding its CSS to the document |
-| 100 items | 8.7 ms | agents: first render, 2,141 nodes; update 1.6 ms |
-| 1,000 items | 103 ms | agents: first render, 20,741 nodes; update 11 ms |
+| First render | **3.7 ms** | the gallery demo's data, 136 DOM nodes – to layout, median of 7 |
+| Typical update | **0.7 ms** | one item of agents replaced |
+| First on the page | 8.8 ms | default properties; includes adding its CSS to the document |
+| 100 items | 21 ms | agents: first render, 2,141 nodes; update 2.5 ms |
+| 1,000 items | 111 ms | agents: first render, 20,741 nodes; update 10 ms |
 
-1,000 items of agents: 103 ms. It renders every item, so a first render passes 50 ms (a long task) at about 490 items – page or filter longer lists.
+1,000 items of agents: 111 ms. It renders every item, so a first render passes 50 ms (a long task) at about 450 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

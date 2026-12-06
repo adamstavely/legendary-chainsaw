@@ -113,6 +113,22 @@ export abstract class XYChart<T = Row> extends TcChartElement<SeriesDraw, T> {
     commit: (r) => this.commitBrush(r),
   });
   private full: SeriesModel<T> | null = null;
+  /** CSV with a column per series: every x in all the data, each series' raw value there, totals last when shown */
+  protected override csvRows() {
+    const m = this.fullModel;
+    if (!m) return super.csvRows();
+    const many = m.series.length > 1;
+    const names = m.series.map((s, i) => s || (many ? `Series ${i + 1}` : this.words.value));
+    const rows: (string | number | null)[][] = [[this.tableHeader(), ...names]];
+    m.keys.forEach((_, k) => rows.push([m.labels[k], ...m.values.map((v) => (Number.isFinite(v[k]) ? v[k] : null))]));
+    if (this.shownTotal !== null) rows.push([this.words.total, ...m.values.map((v) => v.reduce((a, x) => a + (Number.isFinite(x) ? x : 0), 0))]);
+    return rows;
+  }
+
+  /** The series from all the data, before any zoom or thinning */
+  protected get fullModel() {
+    return this.full;
+  }
 
   protected override defaultDuration = 1100;
   protected override stagger = 120;

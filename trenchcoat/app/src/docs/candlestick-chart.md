@@ -33,7 +33,7 @@ the range, with a Show all button to undo it.
 
 ## Anatomy
 
-1. **Header** `.tc-head` – the icon, heading and description, the key (up, down, averages) and the Table button
+1. **Header** `.tc-head` – the icon, heading and description, the key (up, down, averages) and the ⋮ Chart options menu (View table, Download as CSV, Download as SVG)
 2. **Candle** `.ui-cdl__candle` – one per period, `data-dir="up"` or `"down"`
 3. **Body** `.ui-cdl__body` – open to close; hollow when it rose
 4. **Wick** `.ui-cdl__wick` – low to high
@@ -67,9 +67,14 @@ draws everything at once.
 
 - The plot is a group named by the heading, described in words (the span, the first open, the last close and the
   change, the high and the low).
-- A table of every candle is always there for screen readers; the Table button shows it to everyone.
+- A table of every candle is always there for screen readers; View table in the ⋮ menu shows it to everyone.
 - Moving with the arrows announces the candle ("Oct 3, 2026: open -79.1, high -78.9, low -80.2, close -80, 3 of 30").
 - The drawing itself is hidden; up and down are told apart by shape and in the tooltip's words, not by colour alone.
+- `altText` (`alt-text`) – your own sentence for the point the chart makes ("Genomics processed nearly twice as many
+  samples as Imaging"). It's read with the chart, before the summary made from the data, and goes into the SVG file's
+  description. Write it when the chart has a takeaway; the numbers are already read.
+- The ⋮ Chart options button is a menu button: Enter, Space or ↓ opens it on its first item, ↑ on its last; the arrows
+  move through View table, Download as CSV and Download as SVG; Escape closes it and focus goes back to the button.
 
 ## Content
 

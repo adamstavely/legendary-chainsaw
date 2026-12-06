@@ -9,7 +9,7 @@
 Contact details, identifiers, coordinates, ISBNs and times in a passage, found, checked and marked: hover, focus or right-click one for its card – what it is, Copy, links, a map, the time in your zone, and what the app knows
 
 - **Element:** `<tc-text-details>`
-- **Size:** 33.1 KB gzip · 103.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 33.7 KB gzip · 105.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -205,7 +205,7 @@ export class TextDetailsExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | Times: the language for times and dates, e.g. "en-GB"; by default the browser's |
 | `timeLabels` | – | `Partial<TimeDetailsLabels>` | `{}` | Times: the words the tooltip uses, merged over the defaults |
 | `detected` | – | `TextDetailsMatch[]` | – | What was found in `text`, in order |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -390,7 +390,7 @@ announces what the app returned, "Nothing more known.", "Couldn't load the detai
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -405,21 +405,21 @@ announces what the app returned, "Nothing more known.", "Couldn't load the detai
 | `internal/text-details/shared` · Shared Trenchcoat code | 6.6 KB | – |
 | `internal/text-details/time` · Shared Trenchcoat code | 6.3 KB | – |
 | `internal/text-details/isbn` · Shared Trenchcoat code | 5.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
 | `internal/inline-details` · Shared Trenchcoat code | 2.7 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/selection` · Shared Trenchcoat code | 0.9 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
+| `internal/icons` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.3 KB | – |
-| `internal/icons` · Shared Trenchcoat code | 0.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
 | [geo-location](geo-location.md) · Element it renders | 18.7 KB | – |
-| **Added to a page that already has Lit** | **103.3 KB** | **33.4 KB** |
-| With Lit – the first component on a page | 124.3 KB | 40.2 KB |
+| **Added to a page that already has Lit** | **105.0 KB** | **33.9 KB** |
+| With Lit – the first component on a page | 125.9 KB | 40.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -427,11 +427,11 @@ announces what the app returned, "Nothing more known.", "Couldn't load the detai
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.5 ms** | the gallery demo's data, 27 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of kinds replaced |
-| First on the page | 7.7 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.2 ms | kinds: first render, 27 nodes; update 0.2 ms |
-| 1,000 items | 1.4 ms | kinds: first render, 27 nodes; update 0.3 ms |
+| First render | **3.1 ms** | the gallery demo's data, 27 DOM nodes – to layout, median of 7 |
+| Typical update | **0.9 ms** | one item of kinds replaced |
+| First on the page | 7.2 ms | default properties; includes adding its CSS to the document |
+| 100 items | 4.9 ms | kinds: first render, 27 nodes; update 1.5 ms |
+| 1,000 items | 2.3 ms | kinds: first render, 27 nodes; update 0.8 ms |
 
 What it renders doesn't grow with kinds (tested to 1,000 items).
 

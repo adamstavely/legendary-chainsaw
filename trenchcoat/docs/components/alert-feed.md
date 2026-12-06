@@ -9,7 +9,7 @@
 A live feed of alerts, newest first – category, severity as an edge, mark and word, a fresh relative time, Escalate and Acknowledge on each, Pause feed with new alerts held back, and polite announcements
 
 - **Element:** `<tc-alert-feed>`
-- **Size:** 8.9 KB gzip · 28.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.3 KB gzip · 30.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -183,7 +183,7 @@ export class AlertFeedExample {
 | `severityLabels` | – | `Partial<Record<AlertSeverity, string>>` | `{}` | The severities' names, merged over the defaults (Critical, High, Medium, Info) |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for times, e.g. "en-GB"; by default the browser's |
 | `empty` | `empty` | `string` | `"No alerts. All quiet."` | Shown when there are no alerts |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -448,15 +448,15 @@ waiting”. Acknowledging is confirmed with “Acknowledged: …”. Pause feed 
 | --- | --- | --- |
 | **This component alone** | 20.8 KB | 6.7 KB |
 | Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **28.7 KB** | **8.9 KB** |
-| With Lit – the first component on a page | 50.5 KB | 16.2 KB |
+| **Added to a page that already has Lit** | **30.2 KB** | **9.3 KB** |
+| With Lit – the first component on a page | 52.0 KB | 16.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -464,13 +464,13 @@ waiting”. Acknowledging is confirmed with “Acknowledged: …”. Pause feed 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.7 ms** | the gallery demo's data, 96 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of items replaced |
-| First on the page | 19 ms | default properties; includes adding its CSS to the document |
-| 100 items | 19 ms | items: first render, 1,824 nodes; update 1.8 ms |
-| 1,000 items | 101 ms | items: first render, 18,024 nodes; update 7.4 ms |
+| First render | **2.1 ms** | the gallery demo's data, 96 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of items replaced |
+| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| 100 items | 14 ms | items: first render, 1,824 nodes; update 1.5 ms |
+| 1,000 items | 102 ms | items: first render, 18,024 nodes; update 7.4 ms |
 
-1,000 items of items: 101 ms. It renders every item, so a first render passes 50 ms (a long task) at about 500 items – page or filter longer lists.
+1,000 items of items: 102 ms. It renders every item, so a first render passes 50 ms (a long task) at about 490 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -9,7 +9,7 @@
 Hand work to your agents by dragging it onto them – each agent previews its new “busy until” time, or switch to Auto and every new task goes to whoever is free first
 
 - **Element:** `<tc-delegate-board>`
-- **Size:** 13.9 KB gzip · 49.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.3 KB gzip · 50.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -197,7 +197,7 @@ export class DelegateBoardExample {
 | `suggestion` | – | `{ taskId: string; agentId: string } \| null \| undefined` | `undefined` | A suggested hand-off, e.g. from your router: the agent lights up and previews the new time, the task is marked |
 | `formatCost` | – | `(amount: number) => string` | `dollars` | Formats a cost from rate × minutes – defaults to dollars, e.g. "$0.60" |
 | `heading` | `heading` | `string` | `"Delegate"` | The heading in the bar |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -469,15 +469,15 @@ hidden tasks.
 | --- | --- | --- |
 | **This component alone** | 40.1 KB | 11.3 KB |
 | Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
-| **Added to a page that already has Lit** | **49.0 KB** | **14.0 KB** |
-| With Lit – the first component on a page | 71.7 KB | 21.5 KB |
+| **Added to a page that already has Lit** | **50.5 KB** | **14.4 KB** |
+| With Lit – the first component on a page | 73.1 KB | 21.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -485,13 +485,13 @@ hidden tasks.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.6 ms** | the gallery demo's data, 169 DOM nodes – to layout, median of 7 |
+| First render | **1.9 ms** | the gallery demo's data, 169 DOM nodes – to layout, median of 7 |
 | Typical update | **0.8 ms** | one item of tasks replaced |
-| First on the page | 12 ms | default properties; includes adding its CSS to the document |
-| 100 items | 7.0 ms | tasks: first render, 1,601 nodes; update 3.4 ms |
-| 1,000 items | 56 ms | tasks: first render, 15,495 nodes; update 34 ms |
+| First on the page | 14 ms | default properties; includes adding its CSS to the document |
+| 100 items | 8.0 ms | tasks: first render, 1,601 nodes; update 3.7 ms |
+| 1,000 items | 74 ms | tasks: first render, 15,495 nodes; update 33 ms |
 
-1,000 items of tasks: 56 ms. It renders every item, so a first render passes 50 ms (a long task) at about 890 items – page or filter longer lists.
+1,000 items of tasks: 74 ms. It renders every item, so a first render passes 50 ms (a long task) at about 670 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (clean), 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

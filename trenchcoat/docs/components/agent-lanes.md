@@ -9,7 +9,7 @@
 Where every agent is right now – a live timeline with a lane per agent, tasks growing into “now”, hand-offs drawn between agents and approvals right on the block
 
 - **Element:** `<tc-agent-lanes>`
-- **Size:** 13.8 KB gzip · 46.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.2 KB gzip · 48.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -206,7 +206,7 @@ export class AgentLanesExample {
 | `paused` | `paused` | `boolean` | `false` | Whether the timeline is held still. Changed by the Pause button unless a tc-paused-change listener calls preventDefault(). The lanes also hold still while the pointer or focus is on them (WCAG 2.2.2) |
 | `expanded` | – | `string \| null` | `null` | The id of the block whose decision or details are open (null: none). Changed by the user unless a tc-expanded-change listener calls preventDefault() |
 | `heading` | `heading` | `string` | `"Agents"` | The title on the summary bar |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -479,14 +479,14 @@ moves.
 | --- | --- | --- |
 | **This component alone** | 38.0 KB | 11.2 KB |
 | Lit · the library every element is built on, the parts it uses | 21.4 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **46.9 KB** | **13.9 KB** |
-| With Lit – the first component on a page | 69.4 KB | 21.3 KB |
+| **Added to a page that already has Lit** | **48.3 KB** | **14.3 KB** |
+| With Lit – the first component on a page | 70.8 KB | 21.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -494,11 +494,11 @@ moves.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **4.1 ms** | the gallery demo's data, 139 DOM nodes – to layout, median of 7 |
-| Typical update | **1.3 ms** | one item of agents replaced |
-| First on the page | 20 ms | default properties; includes adding its CSS to the document |
-| 100 items | 15 ms | agents: first render, 1,140 nodes; update 1.7 ms |
-| 1,000 items | 71 ms | agents: first render, 10,740 nodes; update 5.4 ms |
+| First render | **1.8 ms** | the gallery demo's data, 139 DOM nodes – to layout, median of 7 |
+| Typical update | **0.6 ms** | one item of agents replaced |
+| First on the page | 10 ms | default properties; includes adding its CSS to the document |
+| 100 items | 12 ms | agents: first render, 1,140 nodes; update 1.4 ms |
+| 1,000 items | 71 ms | agents: first render, 10,740 nodes; update 5.3 ms |
 
 1,000 items of agents: 71 ms. It renders every item, so a first render passes 50 ms (a long task) at about 700 items – page or filter longer lists.
 

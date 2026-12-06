@@ -9,7 +9,7 @@
 The work waiting for your agents, and how fast it moves – jobs drop into a live queue, glide into free worker slots as growing bars and land in Done or Failed, while a depth chart shows the backlog build up when a rate limit pauses the workers and drain when they resume
 
 - **Element:** `<tc-agent-queue>`
-- **Size:** 23.2 KB gzip · 99.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 23.6 KB gzip · 101.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -198,7 +198,7 @@ export class AgentQueueExample {
 | `cancellable` | `cancellable` | `boolean` | `false` | Shows "Cancel" in a waiting or running job's card |
 | `heading` | `heading` | `string` | `"Queue"` | The heading at the top of the card |
 | `name` | `name` | `string \| undefined` | `undefined` | The queue's name, muted next to the heading |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -503,15 +503,15 @@ queue”; the stepper is a group named “Workers” whose count is announced as
 | --- | --- | --- |
 | **This component alone** | 90.5 KB | 20.4 KB |
 | Lit · the library every element is built on, the parts it uses | 23.9 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **99.5 KB** | **23.3 KB** |
-| With Lit – the first component on a page | 124.4 KB | 31.4 KB |
+| **Added to a page that already has Lit** | **101.0 KB** | **23.7 KB** |
+| With Lit – the first component on a page | 125.9 KB | 31.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -519,13 +519,13 @@ queue”; the stepper is a group named “Workers” whose count is announced as
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **3.4 ms** | the gallery demo's data, 188 DOM nodes – to layout, median of 7 |
-| Typical update | **1.3 ms** | one item of jobs replaced |
-| First on the page | 25 ms | default properties; includes adding its CSS to the document |
-| 100 items | 16 ms | jobs: first render, 802 nodes; update 1.2 ms |
-| 1,000 items | 74 ms | jobs: first render, 4,599 nodes; update 4.6 ms |
+| First render | **3.3 ms** | the gallery demo's data, 188 DOM nodes – to layout, median of 7 |
+| Typical update | **1.2 ms** | one item of jobs replaced |
+| First on the page | 13 ms | default properties; includes adding its CSS to the document |
+| 100 items | 15 ms | jobs: first render, 802 nodes; update 1.2 ms |
+| 1,000 items | 73 ms | jobs: first render, 4,599 nodes; update 4.6 ms |
 
-1,000 items of jobs: 74 ms. It renders every item, so a first render passes 50 ms (a long task) at about 680 items – page or filter longer lists.
+1,000 items of jobs: 73 ms. It renders every item, so a first render passes 50 ms (a long task) at about 690 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 14 React commits (clean), 16 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

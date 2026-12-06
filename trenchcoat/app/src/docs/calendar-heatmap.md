@@ -44,7 +44,7 @@ drawing, so very long ranges stay smooth. Ported from ztd-charts (MIT).
 
 ## Anatomy
 
-1. **Header** `.tc-head` – the icon, heading and description, the legend and the Table button
+1. **Header** `.tc-head` – the icon, heading and description, the legend and the ⋮ Chart options menu (View table, Download as CSV, Download as SVG)
 2. **Legend** `.ui-clh__legend` – the lowest value, the empty shade and the ramp of shades, and the top of the scale
 3. **Day** `.ui-clh__day` – a square shaded by the day's value; the emphasised day outlined, a day with no data
    dashed
@@ -87,7 +87,7 @@ system's reduced-motion setting) draws everything at once.
 
 - The plot is a group named by the heading, described in words (how many days, and the most on one).
 - A table of every day and its value is always there for screen readers (the first 60, then how many more); the
-  Table button shows it to everyone.
+  ⋮ menu (View table) shows it to everyone.
 - Moving with the arrows announces the day with its value and position ("Mon, June 1: 3, 1 of 14"); by category, its
   breakdown follows the value ("Mon, June 1: 14 (Spectrometer 9, Microscope 5), 1 of 14").
 - The category toggles are a group named "Categories", each a toggle button that says whether it's shown.
@@ -96,6 +96,11 @@ system's reduced-motion setting) draws everything at once.
 - Selecting a day announces it ("Selected Mon, June 1: 3"); clearing it says "Selection cleared".
 - With a goal, each day is read with its share of it ("Mon, June 1: 3, 38% of the goal, 1 of 14"), the description adds
   how many days met it, and the month's figures in the header are a list of terms and values.
+- `altText` (`alt-text`) – your own sentence for the point the chart makes ("Genomics processed nearly twice as many
+  samples as Imaging"). It's read with the chart, before the summary made from the data, and goes into the SVG file's
+  description. Write it when the chart has a takeaway; the numbers are already read.
+- The ⋮ Chart options button is a menu button: Enter, Space or ↓ opens it on its first item, ↑ on its last; the arrows
+  move through View table, Download as CSV and Download as SVG; Escape closes it and focus goes back to the button.
 
 ## Content
 

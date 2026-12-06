@@ -30,7 +30,7 @@ version and the consents and stores nothing.
 
 ## Anatomy
 
-1. **Header** `.tc-head` – the title, version and date, Updated when agreeing again, Print, Download and Close
+1. **Header** `.tc-head` – the title; under it "I, {name}, Acknowledge & Agree that:" when `acknowledger` is set, with the version and date under the close button, level with it; Updated when agreeing again, Print, Download and Close
 2. **Jump list** `.ui-tdlg__toc` – the sections, the one being read marked; a Contents button when narrow
 3. **What's changed** `.ui-tdlg__changes` – when agreeing again: each change, linked to its section
 4. **Text** `.ui-tdlg__doc` – the sections, with a hairline above that fills as the reader goes
@@ -79,6 +79,8 @@ While saving, the dialog is `aria-busy`.
 - Title the dialog with the document's name – "Terms of Service", "AI acceptable use policy" – not "Please read".
 - Give `version` and `effectiveDate` as people should read them ("4.0", "1 November 2026"); use `dateLabel="Last
   updated"` when that's the date you have.
+- Set `acknowledger` to the signed-in person's name when the dialog is their own agreement – "I, Ada Lovelace,
+  Acknowledge & Agree that:" reads as their statement above the text. Change the words with `acknowledgeLabel`.
 - Write each change as one plain sentence of what it means for the reader – "Messages sent to more than 100 people
   now need a person to review them first" – and link it to its section with `section`.
 - Keep section headings short – they are the jump list. Put the detail in the body.

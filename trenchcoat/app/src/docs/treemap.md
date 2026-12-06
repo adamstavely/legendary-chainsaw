@@ -29,7 +29,7 @@ another when the chart scrolls into view and glide to their new sizes when the d
 
 ## Anatomy
 
-1. **Header** `.tc-head` – the icon, heading and description, and the Table button
+1. **Header** `.tc-head` – the icon, heading and description, and the ⋮ Chart options menu (View table, Download as CSV, Download as SVG)
 2. **Tile** `.ui-tmp__tile` – one per item, its area its value; the emphasised one in the accent
 3. **Chip** `.ui-tmp__chip` – the item's name and share, on the card's colour, in tiles big enough to hold it
 4. **Group header** `.tc-chart__tick` – a group's name and share above its tiles
@@ -57,11 +57,16 @@ ink. `still` (or the system's reduced-motion setting) draws everything at once.
 
 - The plot is a group named by the heading, described in words: the number of items, the total and the largest three
   with their shares.
-- A table of every item with its group, value and share is always there for screen readers; the Table button shows it
+- A table of every item with its group, value and share is always there for screen readers; View table in the ⋮ menu shows it
   to everyone.
 - Moving with the arrows announces the tile with its group, value and share ("Genomics Life sciences: 1,840 h · 21%,
   1 of 8").
 - The drawing itself is hidden; nothing is said by colour alone.
+- `altText` (`alt-text`) – your own sentence for the point the chart makes ("Genomics processed nearly twice as many
+  samples as Imaging"). It's read with the chart, before the summary made from the data, and goes into the SVG file's
+  description. Write it when the chart has a takeaway; the numbers are already read.
+- The ⋮ Chart options button is a menu button: Enter, Space or ↓ opens it on its first item, ↑ on its last; the arrows
+  move through View table, Download as CSV and Download as SVG; Escape closes it and focus goes back to the button.
 
 ## Content
 

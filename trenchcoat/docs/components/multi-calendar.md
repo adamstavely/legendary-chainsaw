@@ -9,7 +9,7 @@
 A calendar of calendars: many people's Google, Outlook, Exchange and iCal calendars in one Day, Week, Month, Agenda or People view, with show/hide per calendar, conflicts across a person's calendars, and create, edit, drag-to-move and delete on writable ones
 
 - **Element:** `<tc-multi-calendar>`
-- **Size:** 27.5 KB gzip · 102.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 27.9 KB gzip · 103.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -235,7 +235,7 @@ export class MultiCalendarExample {
 | `readonly` | `readonly` | `boolean` | `false` | View only: no creating, editing, moving or deleting anywhere |
 | `now` | `now` | `number \| undefined` | `undefined` | The current time, epoch ms – for a fixed clock (tests, screenshots); by default the element keeps its own |
 | `labels` | – | `Partial<MultiCalendarLabels>` | `{}` | Any of the words it shows (see defaultMultiCalendarLabels) |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -543,9 +543,9 @@ reason, such as "This calendar is read-only: Audit Summit (iCal feed)".
 | **This component alone** | 82.5 KB | 21.0 KB |
 | Lit · the library every element is built on, the parts it uses | 20.7 KB | – |
 | `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
 | `internal/calendar-layout` · Shared Trenchcoat code | 2.6 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
@@ -553,8 +553,8 @@ reason, such as "This calendar is read-only: Audit Summit (iCal feed)".
 | `internal/util` · Shared Trenchcoat code | 0.2 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **102.2 KB** | **27.6 KB** |
-| With Lit – the first component on a page | 124.0 KB | 34.7 KB |
+| **Added to a page that already has Lit** | **103.7 KB** | **28.0 KB** |
+| With Lit – the first component on a page | 125.4 KB | 35.1 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -562,13 +562,13 @@ reason, such as "This calendar is read-only: Audit Summit (iCal feed)".
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **9.1 ms** | the gallery demo's data, 1,368 DOM nodes – to layout, median of 7 |
-| Typical update | **1.6 ms** | one item of events replaced |
-| First on the page | 34 ms | default properties; includes adding its CSS to the document |
-| 100 items | 16 ms | events: first render, 2,008 nodes; update 1.9 ms |
-| 1,000 items | 82 ms | events: first render, 9,208 nodes; update 8.6 ms |
+| First render | **8.8 ms** | the gallery demo's data, 1,368 DOM nodes – to layout, median of 7 |
+| Typical update | **1.3 ms** | one item of events replaced |
+| First on the page | 35 ms | default properties; includes adding its CSS to the document |
+| 100 items | 15 ms | events: first render, 2,008 nodes; update 1.7 ms |
+| 1,000 items | 83 ms | events: first render, 9,208 nodes; update 8.5 ms |
 
-1,000 items of events: 82 ms. It renders every item, so a first render passes 50 ms (a long task) at about 610 items – page or filter longer lists.
+1,000 items of events: 83 ms. It renders every item, so a first render passes 50 ms (a long task) at about 600 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

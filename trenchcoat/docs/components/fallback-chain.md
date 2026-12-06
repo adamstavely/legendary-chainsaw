@@ -9,7 +9,7 @@
 One request finding a model that answers, as a small flow – each model in fallback order, waiting, trying, failed, answered or skipped, with reasons and timings
 
 - **Element:** `<tc-fallback-chain>`
-- **Size:** 7.1 KB gzip · 22.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 7.5 KB gzip · 23.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -166,7 +166,7 @@ export class FallbackChainExample {
 | `selected` | `selected` | `string \| null` | `null` | The open model's id. Changed by the user unless a tc-selected-change listener calls preventDefault() |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale for durations |
 | `labels` | – | `Partial<FallbackChainLabels>` | `{}` | Rename any of the words |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -423,14 +423,14 @@ The models are a `listbox` named as being in fallback order, with one tab stop. 
 | --- | --- | --- |
 | **This component alone** | 14.4 KB | 4.8 KB |
 | Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **22.2 KB** | **7.2 KB** |
-| With Lit – the first component on a page | 44.0 KB | 14.4 KB |
+| **Added to a page that already has Lit** | **23.7 KB** | **7.6 KB** |
+| With Lit – the first component on a page | 45.5 KB | 14.8 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -438,13 +438,13 @@ The models are a `listbox` named as being in fallback order, with one tab stop. 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.7 ms** | the gallery demo's data, 49 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of attempts replaced |
-| First on the page | 17 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.6 ms | attempts: first render, 825 nodes; update 0.5 ms |
-| 1,000 items | 28 ms | attempts: first render, 8,025 nodes; update 3.2 ms |
+| First render | **2.2 ms** | the gallery demo's data, 49 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of attempts replaced |
+| First on the page | 16 ms | default properties; includes adding its CSS to the document |
+| 100 items | 11 ms | attempts: first render, 825 nodes; update 1.1 ms |
+| 1,000 items | 48 ms | attempts: first render, 8,025 nodes; update 6.8 ms |
 
-1,000 items of attempts: 28 ms, 8,025 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of attempts: 48 ms, 8,025 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -68,6 +68,7 @@ export class TcSegmentedBar<T = Row> extends TcChartElement<number, T> {
   @property({ type: Number }) accessor delta: number | undefined = undefined;
 
   protected override readonly kind = "Segmented bar";
+  protected override sums = true;
   protected override readonly icon = segmentedIcon;
   protected override defaultDuration = 800;
   protected override stagger = 70;

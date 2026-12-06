@@ -9,7 +9,7 @@
 A prompt types itself and branches out into three agents, each with a role and overlapping tool logos – three times, then the team stays
 
 - **Element:** `<tc-agent-team>`
-- **Size:** 12.8 KB gzip · 36.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.1 KB gzip · 37.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -310,8 +310,8 @@ typing and the agents themselves are hidden, so the name is read once and the an
 | --- | --- | --- |
 | **This piece alone** | 28.0 KB | 10.3 KB |
 | Lit · the library every element is built on, the parts it uses | 20.2 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.4 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.7 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
@@ -319,8 +319,8 @@ typing and the agents themselves are hidden, so the name is read once and the an
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **36.0 KB** | **12.9 KB** |
-| With Lit – the first component on a page | 57.2 KB | 20.0 KB |
+| **Added to a page that already has Lit** | **37.3 KB** | **13.3 KB** |
+| With Lit – the first component on a page | 58.4 KB | 20.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -328,13 +328,13 @@ typing and the agents themselves are hidden, so the name is read once and the an
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.5 ms** | the gallery demo's data, 74 DOM nodes – to layout, median of 7 |
+| First render | **1.8 ms** | the gallery demo's data, 74 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | one item of members replaced |
-| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| First on the page | 16 ms | default properties; includes adding its CSS to the document |
 | 100 items | 23 ms | members: first render, 1,846 nodes; update 0.9 ms |
-| 1,000 items | 131 ms | members: first render, 18,346 nodes; update 6.0 ms |
+| 1,000 items | 130 ms | members: first render, 18,346 nodes; update 5.6 ms |
 
-1,000 items of members: 131 ms. It renders every item, so a first render passes 50 ms (a long task) at about 380 items – page or filter longer lists.
+1,000 items of members: 130 ms. It renders every item, so a first render passes 50 ms (a long task) at about 380 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

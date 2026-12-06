@@ -32,7 +32,7 @@ total counting up with them; the pointed-at slice lifts out. Ported from ztd-cha
 
 ## Anatomy
 
-1. **Header** `.tc-head` – the icon, heading, description and the Table button
+1. **Header** `.tc-head` – the icon, heading, description and the ⋮ Chart options menu (View table, Download as CSV, Download as SVG)
 2. **Slice** `.tc-pie__slice` – one per item, parted by the card's colour
 3. **Label** `.tc-chart__value` – each slice's share beside it (a donut's legend names and shares too)
 4. **Total** `.tc-pie__total` – a donut's number in the middle, with its label under it
@@ -60,9 +60,14 @@ they stay legible whatever the inks are. `still` (or the system's reduced-motion
 ## Screen readers
 
 - The plot is a group named by the heading, with the chart described in words (the number of items, the total and the largest shares).
-- A table of every value is always there for screen readers; the Table button shows it to everyone.
+- A table of every value is always there for screen readers; View table in the ⋮ menu shows it to everyone.
 - Moving with the arrows announces the slice with its value and position ("Imaging: 96, 2 of 6").
 - The drawing itself is hidden; nothing is said by colour alone.
+- `altText` (`alt-text`) – your own sentence for the point the chart makes ("Genomics processed nearly twice as many
+  samples as Imaging"). It's read with the chart, before the summary made from the data, and goes into the SVG file's
+  description. Write it when the chart has a takeaway; the numbers are already read.
+- The ⋮ Chart options button is a menu button: Enter, Space or ↓ opens it on its first item, ↑ on its last; the arrows
+  move through View table, Download as CSV and Download as SVG; Escape closes it and focus goes back to the button.
 
 ## Content
 

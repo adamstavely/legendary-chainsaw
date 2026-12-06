@@ -9,7 +9,7 @@
 A one-minute digest of a pile of information, arranged around what the reader needs – what matters, what to do (ticked off as you go), what changed and what's safe to ignore, with a reading-time estimate and points that cite their sources
 
 - **Element:** `<tc-digest>`
-- **Size:** 7.6 KB gzip · 22.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.0 KB gzip · 24.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -186,7 +186,7 @@ export class DigestExample {
 | `wpm` | `wpm` | `number` | `238` | Reading speed for the estimate, in words a minute |
 | `estimate` | `estimate` | `string \| undefined` | `undefined` | The estimate in words, in place of the computed one, e.g. "~2 min" |
 | `status` | `status` | `DigestStatus` | `"done"` | "summarising" shows a shimmer in place of the sections |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -433,15 +433,15 @@ label. The reading-time pill reads “~45 sec to read”, and the “1m” glyph
 | --- | --- | --- |
 | **This component alone** | 14.1 KB | 5.0 KB |
 | Lit · the library every element is built on, the parts it uses | 18.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.6 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
-| **Added to a page that already has Lit** | **22.6 KB** | **7.6 KB** |
-| With Lit – the first component on a page | 42.3 KB | 14.0 KB |
+| **Added to a page that already has Lit** | **24.1 KB** | **8.0 KB** |
+| With Lit – the first component on a page | 43.8 KB | 14.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -449,13 +449,13 @@ label. The reading-time pill reads “~45 sec to read”, and the “1m” glyph
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.8 ms** | the gallery demo's data, 49 DOM nodes – to layout, median of 7 |
+| First render | **0.5 ms** | the gallery demo's data, 49 DOM nodes – to layout, median of 7 |
 | Typical update | **0.1 ms** | one item of matters replaced |
-| First on the page | 9.2 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.5 ms | matters: first render, 308 nodes; update 0.2 ms |
-| 1,000 items | 16 ms | matters: first render, 2,708 nodes; update 1.4 ms |
+| First on the page | 7.5 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.1 ms | matters: first render, 308 nodes; update 0.1 ms |
+| 1,000 items | 15 ms | matters: first render, 2,708 nodes; update 1.2 ms |
 
-1,000 items of matters: 16 ms, 2,708 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of matters: 15 ms, 2,708 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

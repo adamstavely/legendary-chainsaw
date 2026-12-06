@@ -9,7 +9,7 @@
 Rate an answer the useful way – rubric criteria, what kind of failure it was, and the answer it should have been, ready for training and evals
 
 - **Element:** `<tc-feedback-rubric>`
-- **Size:** 19.5 KB gzip · 77.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 19.9 KB gzip · 79.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -183,7 +183,7 @@ export class FeedbackRubricExample {
 | `sending` | `sending` | `boolean` | `false` | Shows Send as busy while the app saves the rating |
 | `submitLabel` | `submit-label` | `string` | `"Send rating"` | The label on the send button |
 | `payload` | – | `FeedbackRubricSubmit` | – | The payload Send fires with tc-submit – the rating, the answer and `meta` |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -492,8 +492,8 @@ has `aria-busy` while the app saves, and the status region says “Rating sent�
 | --- | --- | --- |
 | **This component alone** | 26.2 KB | 7.8 KB |
 | Lit · the library every element is built on, the parts it uses | 19.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
 | `internal/text-diff` · Shared Trenchcoat code | 0.8 KB | – |
@@ -501,8 +501,8 @@ has `aria-busy` while the app saves, and the status region says “Rating sent�
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.0 KB | – |
 | [inline-diff](inline-diff.md) · Element it renders | 41.6 KB | – |
-| **Added to a page that already has Lit** | **77.5 KB** | **19.6 KB** |
-| With Lit – the first component on a page | 97.9 KB | 26.3 KB |
+| **Added to a page that already has Lit** | **79.0 KB** | **20.0 KB** |
+| With Lit – the first component on a page | 99.4 KB | 26.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -510,13 +510,13 @@ has `aria-busy` while the app saves, and the status region says “Rating sent�
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.2 ms** | the gallery demo's data, 92 DOM nodes – to layout, median of 7 |
+| First render | **1.7 ms** | the gallery demo's data, 92 DOM nodes – to layout, median of 7 |
 | Typical update | **0.2 ms** | one item of failureTypes replaced |
-| First on the page | 21 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.7 ms | failureTypes: first render, 185 nodes; update 0.2 ms |
-| 1,000 items | 6.3 ms | failureTypes: first render, 1,085 nodes; update 0.8 ms |
+| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.6 ms | failureTypes: first render, 185 nodes; update 0.3 ms |
+| 1,000 items | 11 ms | failureTypes: first render, 1,085 nodes; update 1.2 ms |
 
-1,000 items of failureTypes: 6.3 ms, 1,085 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of failureTypes: 11 ms, 1,085 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

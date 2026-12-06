@@ -36,14 +36,14 @@ describe("tc-tool-call-card", () => {
   test("the host is the root, with the look, status and open state", async () => {
     const el = await fixture<TcToolCallCard>(html`<tc-tool-call-card name="search_web" status="success" duration="400"></tc-tool-call-card>`);
     expect(el.dataset.ui).toBe("tc");
-    expect(el.dataset.look).toBe("standard");
+    expect(el.dataset.look).toBe("clean");
     expect(el.dataset.status).toBe("success");
     expect(el.hasAttribute("data-open")).toBe(false);
     expect(time(el)).toBe("400ms");
-    el.look = "clean";
+    el.look = "standard";
     el.open = true;
     await settle();
-    expect(el.dataset.look).toBe("clean");
+    expect(el.dataset.look).toBe("standard");
     expect(el.hasAttribute("data-open")).toBe(true);
     expect(head(el).getAttribute("aria-expanded")).toBe("true");
   });

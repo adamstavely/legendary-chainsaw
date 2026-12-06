@@ -29,7 +29,7 @@ describe("tc-agent-steering", () => {
   test("the host is the root, with the look and the run's status", async () => {
     const el = await fixture<TcAgentSteering>(html`<tc-agent-steering heading="Migrate users" agent="Opus" .steps=${steps}></tc-agent-steering>`);
     expect(el.dataset.ui).toBe("st");
-    expect(el.dataset.look).toBe("standard");
+    expect(el.dataset.look).toBe("clean");
     expect(el.dataset.status).toBe("running");
     expect(el.querySelector(".tc-head__title")!.textContent).toBe("Migrate users");
     expect(el.querySelector(".tc-head__sub")!.textContent).toMatch(/Opus.*Step 1 of 1/);

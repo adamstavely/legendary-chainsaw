@@ -9,7 +9,7 @@
 One agent at work as a compact card – its current step with a clock and the cost so far, a strip of steps sized by duration, the finished steps, and Pause and Stop
 
 - **Element:** `<tc-agent-monitor>`
-- **Size:** 8.7 KB gzip · 27.2 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.1 KB gzip · 28.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -170,7 +170,7 @@ export class AgentMonitorExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | The locale for the cost |
 | `labels` | – | `Partial<AgentMonitorLabels>` | `{}` | Rename any of the words |
 | `ticking` | – | `` | – | Whether the clock is ticking, for the page and for tests |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -434,15 +434,15 @@ The strip is a named group with one tab stop, and each segment's name says the s
 | --- | --- | --- |
 | **This component alone** | 17.8 KB | 5.8 KB |
 | Lit · the library every element is built on, the parts it uses | 19.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.7 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/format` · Shared Trenchcoat code | 0.2 KB | – |
-| **Added to a page that already has Lit** | **27.2 KB** | **8.7 KB** |
-| With Lit – the first component on a page | 47.9 KB | 15.5 KB |
+| **Added to a page that already has Lit** | **28.7 KB** | **9.1 KB** |
+| With Lit – the first component on a page | 49.3 KB | 15.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -450,13 +450,13 @@ The strip is a named group with one tab stop, and each segment's name says the s
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.3 ms** | the gallery demo's data, 55 DOM nodes – to layout, median of 7 |
-| Typical update | **0.5 ms** | one item of steps replaced |
-| First on the page | 20 ms | default properties; includes adding its CSS to the document |
-| 100 items | 9.5 ms | steps: first render, 679 nodes; update 1.2 ms |
-| 1,000 items | 47 ms | steps: first render, 6,529 nodes; update 8.8 ms |
+| First render | **1.6 ms** | the gallery demo's data, 55 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of steps replaced |
+| First on the page | 17 ms | default properties; includes adding its CSS to the document |
+| 100 items | 9.2 ms | steps: first render, 679 nodes; update 1.2 ms |
+| 1,000 items | 49 ms | steps: first render, 6,529 nodes; update 8.5 ms |
 
-1,000 items of steps: 47 ms, 6,529 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of steps: 49 ms, 6,529 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

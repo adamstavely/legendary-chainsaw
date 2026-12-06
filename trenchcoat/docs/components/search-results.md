@@ -9,7 +9,7 @@
 results of a search across files, grouped by file with the matched text marked, with match case, whole word and regular expression toggles, collapse all, and an optional replace preview.
 
 - **Element:** `<tc-search-results>`
-- **Size:** 10.9 KB gzip · 34.1 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.3 KB gzip · 35.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -199,7 +199,7 @@ export class SearchResultsExample {
 | `maxHeight` | `max-height` | `number` | `480` | Height in px at which the results scroll |
 | `actions` | – | `SearchResultsActionItem[]` | `[]` | Buttons in the header, before Collapse all |
 | `labels` | – | `Partial<SearchResultsLabels>` | `{}` | Renames the words it uses |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -486,7 +486,7 @@ is a `role="status"`, so a finished search is announced; an error is an alert. T
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -494,14 +494,14 @@ is a `role="status"`, so a finished search is announced; an error is an alert. T
 | --- | --- | --- |
 | **This component alone** | 24.6 KB | 8.1 KB |
 | Lit · the library every element is built on, the parts it uses | 20.3 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.9 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **34.1 KB** | **11.0 KB** |
-| With Lit – the first component on a page | 55.5 KB | 17.9 KB |
+| **Added to a page that already has Lit** | **35.5 KB** | **11.4 KB** |
+| With Lit – the first component on a page | 56.9 KB | 18.3 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -509,12 +509,12 @@ is a `role="status"`, so a finished search is announced; an error is an alert. T
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.3 ms** | the gallery demo's data, 172 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of results replaced |
-| First on the page | 11 ms | default properties; includes adding its CSS to the document |
-| 10,000 items | 6.9 ms | results: first render, 709 nodes; update 2.2 ms |
+| First render | **1.4 ms** | the gallery demo's data, 172 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of results replaced |
+| First on the page | 9.9 ms | default properties; includes adding its CSS to the document |
+| 10,000 items | 4.7 ms | results: first render, 709 nodes; update 1.4 ms |
 
-Windowed: 10,000 items of results render 709 nodes in 6.9 ms – only the rows near the viewport are in the page.
+Windowed: 10,000 items of results render 709 nodes in 4.7 ms – only the rows near the viewport are in the page.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

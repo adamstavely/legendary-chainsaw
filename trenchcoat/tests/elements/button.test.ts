@@ -18,7 +18,7 @@ describe("tc-button", () => {
   test("the host is the root: data-ui, data-look, variant and size", async () => {
     const el = await fixture<TcButton>(html`<tc-button label="Save" variant="secondary" size="sm"></tc-button>`);
     expect(el.dataset.ui).toBe("button");
-    expect(el.dataset.look).toBe("standard");
+    expect(el.dataset.look).toBe("clean");
     expect(el.getAttribute("variant")).toBe("secondary");
     expect(el.getAttribute("size")).toBe("sm");
     expect(getComputedStyle(el).display).toBe("inline-flex");

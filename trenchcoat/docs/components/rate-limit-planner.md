@@ -9,7 +9,7 @@
 Plan when agent runs happen under one API rate limit – the day's load as a stepped area against the limit with the overflow hatched, the peak and time over in words, a bar per run to drag or move with the arrow keys, fixed runs, and Spread out to lower the peak
 
 - **Element:** `<tc-rate-limit-planner>`
-- **Size:** 9.9 KB gzip · 30.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.3 KB gzip · 32.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -190,7 +190,7 @@ export class RateLimitPlannerExample {
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for numbers and times, e.g. "en-GB"; by default the browser's |
 | `timeZone` | `time-zone` | `string \| undefined` | `undefined` | The time zone times are shown in, e.g. "Europe/London"; by default the browser's |
 | `summary` | – | `` | – | The peak, when it is, and the stretches over the limit |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -462,14 +462,14 @@ polite status message with the new peak.
 | --- | --- | --- |
 | **This component alone** | 22.9 KB | 7.7 KB |
 | Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **30.7 KB** | **10.0 KB** |
-| With Lit – the first component on a page | 52.4 KB | 17.2 KB |
+| **Added to a page that already has Lit** | **32.2 KB** | **10.4 KB** |
+| With Lit – the first component on a page | 53.9 KB | 17.6 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -477,13 +477,13 @@ polite status message with the new peak.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.2 ms** | the gallery demo's data, 90 DOM nodes – to layout, median of 7 |
-| Typical update | **1.4 ms** | one item of runs replaced |
-| First on the page | 21 ms | default properties; includes adding its CSS to the document |
-| 100 items | 17 ms | runs: first render, 736 nodes; update 12 ms |
-| 1,000 items | 185 ms | runs: first render, 6,856 nodes; update 142 ms |
+| First render | **3.1 ms** | the gallery demo's data, 90 DOM nodes – to layout, median of 7 |
+| Typical update | **1.7 ms** | one item of runs replaced |
+| First on the page | 24 ms | default properties; includes adding its CSS to the document |
+| 100 items | 28 ms | runs: first render, 736 nodes; update 15 ms |
+| 1,000 items | 172 ms | runs: first render, 6,856 nodes; update 132 ms |
 
-1,000 items of runs: 185 ms. It renders every item, so a first render passes 50 ms (a long task) at about 270 items – page or filter longer lists.
+1,000 items of runs: 172 ms. It renders every item, so a first render passes 50 ms (a long task) at about 290 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

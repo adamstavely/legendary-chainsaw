@@ -9,7 +9,7 @@
 What fills the model's context, as a field of cells – hover a part to light it up, remove files, and compact the conversation while its cells shimmer and clear
 
 - **Element:** `<tc-context-window>`
-- **Size:** 14.0 KB gzip · 55.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.4 KB gzip · 57.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -196,7 +196,7 @@ export class ContextWindowExample {
 | `cells` | `cells` | `number` | `216` | Number of cells and how many sit in one row |
 | `columns` | `columns` | `number` | `36` | How many cells sit in one row (two thirds of it, at least 8, in a narrow container) |
 | `onCompact` | – | `ContextCompactAction \| undefined` | `undefined` | Called when Compact is pressed; the cells shimmer until the returned promise settles, and a rejection says so and leaves Compact to press again. The signal aborts when the element is removed. Once it settles the part shows its `compact` share at once, until `parts` brings a new size for it |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -371,15 +371,15 @@ billing-spec.md”, “Context window is almost full” and “Context window is
 | --- | --- | --- |
 | **This component alone** | 46.4 KB | 11.3 KB |
 | Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.8 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **55.9 KB** | **14.1 KB** |
-| With Lit – the first component on a page | 78.5 KB | 21.6 KB |
+| **Added to a page that already has Lit** | **57.3 KB** | **14.5 KB** |
+| With Lit – the first component on a page | 79.9 KB | 21.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -387,13 +387,13 @@ billing-spec.md”, “Context window is almost full” and “Context window is
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.7 ms** | the gallery demo's data, 359 DOM nodes – to layout, median of 7 |
-| Typical update | **0.9 ms** | one item of parts replaced |
-| First on the page | 14 ms | default properties; includes adding its CSS to the document |
-| 100 items | 12 ms | parts: first render, 2,468 nodes; update 2.2 ms |
-| 1,000 items | 119 ms | parts: first render, 22,448 nodes; update 12 ms |
+| First render | **4.1 ms** | the gallery demo's data, 359 DOM nodes – to layout, median of 7 |
+| Typical update | **1.0 ms** | one item of parts replaced |
+| First on the page | 13 ms | default properties; includes adding its CSS to the document |
+| 100 items | 20 ms | parts: first render, 2,468 nodes; update 2.5 ms |
+| 1,000 items | 114 ms | parts: first render, 22,448 nodes; update 9.6 ms |
 
-1,000 items of parts: 119 ms. It renders every item, so a first render passes 50 ms (a long task) at about 420 items – page or filter longer lists.
+1,000 items of parts: 114 ms. It renders every item, so a first render passes 50 ms (a long task) at about 440 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 3 React commits (clean), 3 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

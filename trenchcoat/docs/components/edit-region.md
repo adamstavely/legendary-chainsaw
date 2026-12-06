@@ -9,7 +9,7 @@
 Brush a mask over an image and say what should change – brush, eraser and a box you move from the keyboard, undo and redo, how much is selected, and Generate with the mask as a PNG at the image's size
 
 - **Element:** `<tc-edit-region>`
-- **Size:** 11.3 KB gzip · 34.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 11.7 KB gzip · 36.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -198,7 +198,7 @@ export class EditRegionExample {
 | `instruction` | `instruction` | `string` | `""` | What should change |
 | `busy` | `busy` | `boolean` | `false` | Holds everything while the page generates; Generate turns it on unless tc-edit is prevented |
 | `labels` | – | `Partial<EditRegionLabels>` | `{}` | Words the page can rename (merged over defaultEditRegionLabels) |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -496,16 +496,16 @@ region says “Box added to the mask”, “Undone”, “Mask cleared”, and w
 | --- | --- | --- |
 | **This component alone** | 26.5 KB | 8.9 KB |
 | Lit · the library every element is built on, the parts it uses | 19.5 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/safe-url` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **34.7 KB** | **11.4 KB** |
-| With Lit – the first component on a page | 55.3 KB | 18.1 KB |
+| **Added to a page that already has Lit** | **36.2 KB** | **11.8 KB** |
+| With Lit – the first component on a page | 56.8 KB | 18.5 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -513,11 +513,11 @@ region says “Box added to the mask”, “Undone”, “Mask cleared”, and w
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.5 ms** | the gallery demo's data, 76 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | one item of mask replaced |
-| First on the page | 11 ms | default properties; includes adding its CSS to the document |
-| 100 items | 2.2 ms | mask: first render, 76 nodes; update 1.2 ms |
-| 1,000 items | 7.9 ms | mask: first render, 76 nodes; update 7.0 ms |
+| First render | **1.2 ms** | the gallery demo's data, 76 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of mask replaced |
+| First on the page | 9.7 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.6 ms | mask: first render, 76 nodes; update 0.8 ms |
+| 1,000 items | 7.1 ms | mask: first render, 76 nodes; update 6.5 ms |
 
 What it renders doesn't grow with mask (tested to 1,000 items).
 

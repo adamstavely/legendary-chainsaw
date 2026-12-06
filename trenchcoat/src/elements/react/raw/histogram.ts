@@ -2,7 +2,7 @@
 import { createComponent, type EventName } from "@lit/react";
 import * as React from "react";
 import { TcHistogram } from "../../histogram";
-import type { ChartMarkClick, ChartMarkHover, ChartViewChange } from "../../internal/chart/element";
+import type { ChartExport, ChartMarkClick, ChartMarkHover, ChartViewChange } from "../../internal/chart/element";
 
 /** <tc-histogram> as React sees it: every property a prop, every event an on… prop */
 export const RawHistogram = createComponent({
@@ -13,5 +13,6 @@ export const RawHistogram = createComponent({
     onTcViewChange: "tc-view-change" as EventName<CustomEvent<ChartViewChange>>,
     onTcMarkHover: "tc-mark-hover" as EventName<CustomEvent<ChartMarkHover>>,
     onTcMarkClick: "tc-mark-click" as EventName<CustomEvent<ChartMarkClick>>,
+    onTcExport: "tc-export" as EventName<CustomEvent<ChartExport>>,
   },
 });

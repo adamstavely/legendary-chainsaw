@@ -9,7 +9,7 @@
 An agent asks for one specific right – who, why and exactly what will happen – and you allow it once, for an hour or always; then it folds into one line with the time left and Revoke
 
 - **Element:** `<tc-permission-request>`
-- **Size:** 14.2 KB gzip · 55.6 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 14.6 KB gzip · 57.1 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 121+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -231,7 +231,7 @@ export class PermissionRequestExample {
 | `emergencyRemaining` | `emergency-remaining` | `string` | `""` | Emergency access: the time left as the app reports it, e.g. "3 h 12 min" – shown in the banner, never computed here |
 | `emergencyEnded` | `emergency-ended` | `boolean` | `false` | Emergency access: the app says it has ended – the banner turns into the review-due note |
 | `reviewDue` | `review-due` | `string` | `""` | Emergency access: when the review afterwards is due, as text, e.g. "by Fri 31 Oct" |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -505,15 +505,15 @@ Review due by Fri 31 Oct”. The time left is on screen, not announced, as with 
 | --- | --- | --- |
 | **This component alone** | 46.7 KB | 11.6 KB |
 | Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **55.6 KB** | **14.3 KB** |
-| With Lit – the first component on a page | 78.3 KB | 21.8 KB |
+| **Added to a page that already has Lit** | **57.1 KB** | **14.7 KB** |
+| With Lit – the first component on a page | 79.7 KB | 22.2 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -521,11 +521,11 @@ Review due by Fri 31 Oct”. The time left is on screen, not announced, as with 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.0 ms** | the gallery demo's data, 68 DOM nodes – to layout, median of 7 |
-| Typical update | **0.4 ms** | one item of preview replaced |
-| First on the page | 16 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.3 ms | preview: first render, 68 nodes; update 0.3 ms |
-| 1,000 items | 1.2 ms | preview: first render, 68 nodes; update 0.2 ms |
+| First render | **1.1 ms** | the gallery demo's data, 68 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of preview replaced |
+| First on the page | 17 ms | default properties; includes adding its CSS to the document |
+| 100 items | 1.1 ms | preview: first render, 68 nodes; update 0.2 ms |
+| 1,000 items | 1.2 ms | preview: first render, 68 nodes; update 0.3 ms |
 
 What it renders doesn't grow with preview (tested to 1,000 items).
 

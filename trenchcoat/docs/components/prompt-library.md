@@ -9,7 +9,7 @@
 Saved prompt templates with variables – type straight into the sentence, watch the finished prompt assemble below, and use it once every variable is filled
 
 - **Element:** `<tc-prompt-library>`
-- **Size:** 13.6 KB gzip · 58.0 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.9 KB gzip · 59.4 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -195,7 +195,7 @@ export class PromptLibraryExample {
 | `onUse` | – | `PromptUseHandler \| undefined` | `undefined` | Called with the finished prompt when Use is pressed (only once every variable is filled). A promise keeps Use pending until it settles; a rejection says so on the tray and Use can be pressed again |
 | `heading` | `heading` | `string` | `"Prompts"` | The heading over the list, and the group's name |
 | `useLabel` | `use-label` | `string` | `"Use prompt"` | Label of the use button |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -521,16 +521,16 @@ prompt”. A status region announces “All variables filled”, “Prompt copie
 | --- | --- | --- |
 | **This component alone** | 50.2 KB | 11.3 KB |
 | Lit · the library every element is built on, the parts it uses | 21.3 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `src/internal/reduced-motion.ts` · Dependency | 0.1 KB | – |
 | `src/internal/ease.ts` · Dependency | 0.0 KB | – |
-| **Added to a page that already has Lit** | **58.0 KB** | **13.6 KB** |
-| With Lit – the first component on a page | 80.4 KB | 21.0 KB |
+| **Added to a page that already has Lit** | **59.4 KB** | **14.0 KB** |
+| With Lit – the first component on a page | 81.8 KB | 21.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -538,13 +538,13 @@ prompt”. A status region announces “All variables filled”, “Prompt copie
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **4.4 ms** | the gallery demo's data, 89 DOM nodes – to layout, median of 7 |
-| Typical update | **0.7 ms** | one item of templates replaced |
-| First on the page | 9.7 ms | default properties; includes adding its CSS to the document |
-| 100 items | 9.9 ms | templates: first render, 374 nodes; update 1.2 ms |
-| 1,000 items | 36 ms | templates: first render, 3,074 nodes; update 7.3 ms |
+| First render | **3.3 ms** | the gallery demo's data, 90 DOM nodes – to layout, median of 7 |
+| Typical update | **0.5 ms** | one item of templates replaced |
+| First on the page | 20 ms | default properties; includes adding its CSS to the document |
+| 100 items | 8.2 ms | templates: first render, 375 nodes; update 0.8 ms |
+| 1,000 items | 31 ms | templates: first render, 3,075 nodes; update 6.6 ms |
 
-1,000 items of templates: 36 ms, 3,074 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of templates: 31 ms, 3,075 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (clean), 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

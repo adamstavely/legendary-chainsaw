@@ -9,7 +9,7 @@
 A recurring agent task at a glance – the schedule in words, a live countdown to the next run, the last runs as marks in words with when and how long, and Run now, Pause / Resume and Edit
 
 - **Element:** `<tc-schedule-card>`
-- **Size:** 8.6 KB gzip · 25.8 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.1 KB gzip · 27.5 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -193,7 +193,7 @@ export class ScheduleCardExample {
 | `hideEdit` | `hide-edit` | `boolean` | `false` | Hides Edit |
 | `locale` | `locale` | `string \| undefined` | `undefined` | The language for dates and times, e.g. "en-GB"; by default the browser's |
 | `labels` | – | `ScheduleCardLabelsInput` | `{}` | The card's words, merged over defaultScheduleCardLabels |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -455,7 +455,7 @@ a tick, a cross, a dash or a dot.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -463,18 +463,18 @@ a tick, a cross, a dash or a dot.
 | --- | --- | --- |
 | **This component alone** | 17.3 KB | 6.1 KB |
 | Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
+| `internal/icons` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.3 KB | – |
 | `internal/format` · Shared Trenchcoat code | 0.2 KB | – |
-| `internal/icons` · Shared Trenchcoat code | 0.2 KB | – |
 | `internal/trigger-tip` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **25.8 KB** | **8.6 KB** |
-| With Lit – the first component on a page | 47.5 KB | 15.8 KB |
+| **Added to a page that already has Lit** | **27.5 KB** | **9.2 KB** |
+| With Lit – the first component on a page | 49.2 KB | 16.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -482,13 +482,13 @@ a tick, a cross, a dash or a dot.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.8 ms** | the gallery demo's data, 139 DOM nodes – to layout, median of 7 |
+| First render | **1.9 ms** | the gallery demo's data, 139 DOM nodes – to layout, median of 7 |
 | Typical update | **0.9 ms** | one item of runs replaced |
-| First on the page | 10 ms | default properties; includes adding its CSS to the document |
-| 100 items | 3.4 ms | runs: first render, 157 nodes; update 1.3 ms |
-| 1,000 items | 3.0 ms | runs: first render, 157 nodes; update 0.9 ms |
+| First on the page | 9.1 ms | default properties; includes adding its CSS to the document |
+| 100 items | 2.0 ms | runs: first render, 157 nodes; update 0.6 ms |
+| 1,000 items | 1.8 ms | runs: first render, 157 nodes; update 0.6 ms |
 
-1,000 items of runs: 3.0 ms, 157 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of runs: 1.8 ms, 157 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

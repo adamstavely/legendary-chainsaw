@@ -9,7 +9,7 @@
 The top of a person's or an account's page – picture or initials, name, status and tags, other names as chips, a line of key facts, the page's actions and a row of section tabs
 
 - **Element:** `<tc-profile-header>`
-- **Size:** 8.4 KB gzip · 27.5 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.8 KB gzip · 28.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -195,7 +195,7 @@ export class ProfileHeaderExample {
 | `tabs` | – | `ProfileTab[]` | `[]` | Tabs for the sections below; none hides the row |
 | `selected` | `selected` | `string \| undefined` | `undefined` | The selected tab's id; the first tab when unset. Changed by the user unless a tc-selected-change listener calls preventDefault() |
 | `tabsLabel` | `tabs-label` | `string` | `"Sections"` | The tab row's name for screen readers |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -447,8 +447,8 @@ reads its label and count, and the selected tab is `aria-selected`. Give a tab `
 | --- | --- | --- |
 | **This component alone** | 20.0 KB | 6.2 KB |
 | Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.4 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
@@ -456,8 +456,8 @@ reads its label and count, and the selected tab is `aria-selected`. Give a tab `
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **27.5 KB** | **8.4 KB** |
-| With Lit – the first component on a page | 49.2 KB | 15.7 KB |
+| **Added to a page that already has Lit** | **28.8 KB** | **8.8 KB** |
+| With Lit – the first component on a page | 50.5 KB | 16.0 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -465,13 +465,13 @@ reads its label and count, and the selected tab is `aria-selected`. Give a tab `
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.8 ms** | the gallery demo's data, 52 DOM nodes – to layout, median of 7 |
-| Typical update | **0.2 ms** | one item of tabs replaced |
-| First on the page | 2.1 ms | default properties; includes adding its CSS to the document |
-| 100 items | 1.9 ms | tabs: first render, 190 nodes; update 0.3 ms |
-| 1,000 items | 12 ms | tabs: first render, 1,540 nodes; update 1.8 ms |
+| First render | **1.6 ms** | the gallery demo's data, 52 DOM nodes – to layout, median of 7 |
+| Typical update | **0.3 ms** | one item of tabs replaced |
+| First on the page | 5.7 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.3 ms | tabs: first render, 190 nodes; update 0.4 ms |
+| 1,000 items | 18 ms | tabs: first render, 1,540 nodes; update 2.2 ms |
 
-1,000 items of tabs: 12 ms, 1,540 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of tabs: 18 ms, 1,540 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

@@ -9,7 +9,7 @@
 An agent tries the same task several ways at once and the best one wins – every attempt races as a row with its model, approach and live bar, then gets a score; the best is marked and picked, and you can switch to another
 
 - **Element:** `<tc-parallel-attempts>`
-- **Size:** 9.6 KB gzip · 37.9 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 9.9 KB gzip · 39.3 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -194,7 +194,7 @@ export class ParallelAttemptsExample {
 | `heading` | `heading` | `string \| undefined` | `undefined` | The heading; unset shows "Best of &lt;n>" |
 | `picked` | – | `string \| null` | `null` | The id of the attempt in use; null or an unknown id falls back to the best finished attempt once all are through |
 | `formatCost` | – | `(amount: number) => string` | `dollars` | Formats every cost – defaults to dollars, e.g. "$0.31" |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -450,15 +450,15 @@ of 4 done, best: Attempt A. Using Attempt A.”
 | --- | --- | --- |
 | **This component alone** | 29.4 KB | 7.0 KB |
 | Lit · the library every element is built on, the parts it uses | 19.9 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.6 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/format` · Shared Trenchcoat code | 0.3 KB | – |
-| **Added to a page that already has Lit** | **37.9 KB** | **9.6 KB** |
-| With Lit – the first component on a page | 58.8 KB | 16.5 KB |
+| **Added to a page that already has Lit** | **39.3 KB** | **10.0 KB** |
+| With Lit – the first component on a page | 60.3 KB | 16.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -466,13 +466,13 @@ of 4 done, best: Attempt A. Using Attempt A.”
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.2 ms** | the gallery demo's data, 82 DOM nodes – to layout, median of 7 |
+| First render | **1.5 ms** | the gallery demo's data, 82 DOM nodes – to layout, median of 7 |
 | Typical update | **0.5 ms** | one item of attempts replaced |
-| First on the page | 12 ms | default properties; includes adding its CSS to the document |
-| 100 items | 27 ms | attempts: first render, 1,618 nodes; update 2.8 ms |
-| 1,000 items | 196 ms | attempts: first render, 16,018 nodes; update 22 ms |
+| First on the page | 15 ms | default properties; includes adding its CSS to the document |
+| 100 items | 20 ms | attempts: first render, 1,618 nodes; update 2.7 ms |
+| 1,000 items | 206 ms | attempts: first render, 16,018 nodes; update 22 ms |
 
-1,000 items of attempts: 196 ms. It renders every item, so a first render passes 50 ms (a long task) at about 250 items – page or filter longer lists.
+1,000 items of attempts: 206 ms. It renders every item, so a first render passes 50 ms (a long task) at about 240 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 11 React commits (clean), 11 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

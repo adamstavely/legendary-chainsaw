@@ -9,7 +9,7 @@
 Open decisions with two quick answers each – answered ones confirm and fold away
 
 - **Element:** `<tc-decision-inbox>`
-- **Size:** 8.3 KB gzip · 27.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.7 KB gzip · 28.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -181,7 +181,7 @@ export class DecisionInboxExample {
 | `decisions` | – | `InboxDecision[]` | `[]` | The decisions to show – new ones join as they're passed, answered ones fold away |
 | `answers` | – | `Record<string, DecisionAnswer>` | `{}` | The answers given so far, by decision id. Answers present on first render start folded away. Changed by the user unless a tc-answers-change listener calls preventDefault() |
 | `decide` | – | `((decision: InboxDecision, answer: DecisionAnswer) => void \| Promise<unknown>) \| undefined` | `undefined` | Called with the decision and the chosen answer. Return a promise to hold the row until it settles |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -426,14 +426,14 @@ When nothing is left, the card says “Nothing waiting on you – new decisions 
 | --- | --- | --- |
 | **This component alone** | 18.5 KB | 5.7 KB |
 | Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.1 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **27.3 KB** | **8.3 KB** |
-| With Lit – the first component on a page | 49.0 KB | 15.5 KB |
+| **Added to a page that already has Lit** | **28.7 KB** | **8.7 KB** |
+| With Lit – the first component on a page | 50.4 KB | 15.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -441,13 +441,13 @@ When nothing is left, the card says “Nothing waiting on you – new decisions 
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **0.8 ms** | the gallery demo's data, 52 DOM nodes – to layout, median of 7 |
-| Typical update | **0.1 ms** | one item of decisions replaced |
-| First on the page | 9.6 ms | default properties; includes adding its CSS to the document |
-| 100 items | 6.1 ms | decisions: first render, 1,012 nodes; update 1.7 ms |
-| 1,000 items | 50 ms | decisions: first render, 10,012 nodes; update 6.8 ms |
+| First render | **2.7 ms** | the gallery demo's data, 52 DOM nodes – to layout, median of 7 |
+| Typical update | **0.4 ms** | one item of decisions replaced |
+| First on the page | 15 ms | default properties; includes adding its CSS to the document |
+| 100 items | 15 ms | decisions: first render, 1,012 nodes; update 1.3 ms |
+| 1,000 items | 69 ms | decisions: first render, 10,012 nodes; update 4.9 ms |
 
-1,000 items of decisions: 50 ms. It renders every item, so a first render passes 50 ms (a long task) at about 1,000 items – page or filter longer lists.
+1,000 items of decisions: 69 ms. It renders every item, so a first render passes 50 ms (a long task) at about 730 items – page or filter longer lists.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 1 React commits (clean), 1 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

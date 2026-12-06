@@ -28,7 +28,7 @@ into view and glide when the data changes. Ported from ztd-charts (MIT).
 
 ## Anatomy
 
-1. **Header** `.tc-head` – the icon, heading and description, the legend naming the two dots, and the Table button
+1. **Header** `.tc-head` – the icon, heading and description, the legend naming the two dots, and the ⋮ Chart options menu (View table, Download as CSV, Download as SVG)
 2. **Bar** `.ui-dmb__bar` – from the first value to the second; the emphasised one in the accent
 3. **Start** `.ui-dmb__start` – the first value, a hollow dot
 4. **End** `.ui-dmb__end` – the second value, a solid dot
@@ -57,9 +57,14 @@ inks beside the dots, never on them. `still` (or the system's reduced-motion set
 ## Screen readers
 
 - The plot is a group named by the heading, with the chart described in words (each item, from one value to the other).
-- A table of every row is always there for screen readers; the Table button shows it to everyone.
+- A table of every row is always there for screen readers; View table in the ⋮ menu shows it to everyone.
 - Moving with the arrows announces the row with both values and its position ("Neuro: Spring 69 → Autumn 84, 1 of 7").
 - The drawing itself is hidden; the two values are told apart by shape and by name, not colour alone.
+- `altText` (`alt-text`) – your own sentence for the point the chart makes ("Genomics processed nearly twice as many
+  samples as Imaging"). It's read with the chart, before the summary made from the data, and goes into the SVG file's
+  description. Write it when the chart has a takeaway; the numbers are already read.
+- The ⋮ Chart options button is a menu button: Enter, Space or ↓ opens it on its first item, ↑ on its last; the arrows
+  move through View table, Download as CSV and Download as SVG; Escape closes it and focus goes back to the button.
 
 ## Content
 

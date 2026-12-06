@@ -9,7 +9,7 @@
 The people linked to a person or an account – role, an ID or second line, and how strong each link is in words and bars, with a count, a "View network" action and "Show all"
 
 - **Element:** `<tc-person-links>`
-- **Size:** 8.0 KB gzip · 25.3 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 8.4 KB gzip · 26.8 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -184,7 +184,7 @@ export class PersonLinksExample {
 | `networkLabel` | `network-label` | `string \| undefined` | `undefined` | The header action's label, e.g. "View network"; unset hides it |
 | `countLabel` | `count-label` | `string` | `"linked"` | What the count says after the number: "6 linked" |
 | `strengthLabels` | – | `Partial<Record<LinkStrength, string>>` | `{}` | The strengths' names, merged over the defaults (Strong, Medium, Weak, Unknown) |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -437,8 +437,8 @@ line, the tag and the strength – “Priya Natarajan, Co-signer · CUS-40377, M
 | --- | --- | --- |
 | **This component alone** | 17.0 KB | 5.5 KB |
 | Lit · the library every element is built on, the parts it uses | 20.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
@@ -446,8 +446,8 @@ line, the tag and the strength – “Priya Natarajan, Co-signer · CUS-40377, M
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/safe-media` · Shared Trenchcoat code | 0.1 KB | – |
-| **Added to a page that already has Lit** | **25.3 KB** | **8.1 KB** |
-| With Lit – the first component on a page | 47.0 KB | 15.3 KB |
+| **Added to a page that already has Lit** | **26.8 KB** | **8.5 KB** |
+| With Lit – the first component on a page | 48.4 KB | 15.7 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -455,11 +455,11 @@ line, the tag and the strength – “Priya Natarajan, Co-signer · CUS-40377, M
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.2 ms** | the gallery demo's data, 76 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of people replaced |
-| First on the page | 7.6 ms | default properties; includes adding its CSS to the document |
-| 100 items | 0.9 ms | people: first render, 76 nodes; update 0.1 ms |
-| 1,000 items | 0.8 ms | people: first render, 76 nodes; update 0.0 ms |
+| First render | **1.0 ms** | the gallery demo's data, 76 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of people replaced |
+| First on the page | 11 ms | default properties; includes adding its CSS to the document |
+| 100 items | 0.8 ms | people: first render, 76 nodes; update 0.0 ms |
+| 1,000 items | 1.0 ms | people: first render, 76 nodes; update 0.0 ms |
 
 What it renders doesn't grow with people (tested to 1,000 items).
 

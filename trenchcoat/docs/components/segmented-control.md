@@ -9,7 +9,7 @@
 Switch between two to six options – a raised pill or underline that glides, stretches a little and can be dragged across, with icons, counts and badges
 
 - **Element:** `<tc-segmented-control>`
-- **Size:** 10.3 KB gzip · 42.4 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 10.7 KB gzip · 43.7 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -195,7 +195,7 @@ export class SegmentedControlExample {
 | `multiple` | `multiple` | `boolean` | `false` | Several options can be on at once: a group of toggle buttons, read from and written to `values` |
 | `values` | – | `string[]` | `[]` | With `multiple`: the options that are on. Changed by the user unless a tc-values-change listener calls preventDefault() |
 | `min` | `min` | `number` | `0` | With `multiple`: how many options must stay on – the last ones can't be turned off |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -503,7 +503,7 @@ toggle button, not pressed”.
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -511,14 +511,14 @@ toggle button, not pressed”.
 | --- | --- | --- |
 | **This component alone** | 34.6 KB | 8.1 KB |
 | Lit · the library every element is built on, the parts it uses | 20.7 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.4 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.9 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
-| **Added to a page that already has Lit** | **42.4 KB** | **10.4 KB** |
-| With Lit – the first component on a page | 64.2 KB | 17.6 KB |
+| **Added to a page that already has Lit** | **43.7 KB** | **10.7 KB** |
+| With Lit – the first component on a page | 65.5 KB | 17.9 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -526,13 +526,13 @@ toggle button, not pressed”.
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.1 ms** | the gallery demo's data, 25 DOM nodes – to layout, median of 7 |
-| Typical update | **0.3 ms** | one item of options replaced |
-| First on the page | 9.1 ms | default properties; includes adding its CSS to the document |
-| 100 items | 11 ms | options: first render, 553 nodes; update 0.7 ms |
-| 1,000 items | 76 ms | options: first render, 5,503 nodes; update 3.0 ms |
+| First render | **0.6 ms** | the gallery demo's data, 17 DOM nodes – to layout, median of 7 |
+| Typical update | **0.2 ms** | one item of options replaced |
+| First on the page | 4.7 ms | default properties; includes adding its CSS to the document |
+| 100 items | 5.5 ms | options: first render, 353 nodes; update 0.4 ms |
+| 1,000 items | 46 ms | options: first render, 3,503 nodes; update 2.6 ms |
 
-1,000 items of options: 76 ms. It renders every item, so a first render passes 50 ms (a long task) at about 660 items – page or filter longer lists.
+1,000 items of options: 46 ms, 3,503 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 2 React commits (clean), 2 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

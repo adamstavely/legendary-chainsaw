@@ -780,6 +780,8 @@ export class TcHeatmap extends TcElement {
 .ui-heat__table th, .ui-heat__table td { padding: var(--tc-space-1-5) var(--tc-space-2); border-bottom: 1px solid var(--tc-border-subtle); text-align: right; white-space: nowrap; }
 .ui-heat__table th { font-weight: var(--tc-font-weight-medium); color: var(--tc-text-muted); }
 .ui-heat__table th[scope="row"], .ui-heat__table thead th:first-child { text-align: left; color: var(--tc-text-secondary); }
+/* The column headings in bold, like the total at the foot */
+.ui-heat__table thead th, .ui-heat__table thead th:first-child { font-weight: var(--tc-font-weight-semibold); color: var(--tc-text-primary);  border-bottom: 2px solid var(--tc-border-strong); }
 .ui-heat__table td { color: var(--tc-text-primary); }
 .ui-heat__table td[data-none] { color: var(--tc-text-muted); }
 /* ----- The footer: the highest and lowest cells, and the legend ----- */

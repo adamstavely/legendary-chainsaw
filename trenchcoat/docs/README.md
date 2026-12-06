@@ -57,7 +57,7 @@ Attention Pulse · Badge Pop · Banner Stack · Blur Crossfade · Collapse …
 
 ## Standard and Clean
 
-Every component comes in two styles, picked with its `look` prop: `"standard"` (the default) or `"clean"`. They are two design languages, not two weights of one theme: pick one per product. Props and behaviour are the same. Blocks built on the elements follow the nearest look provider, so they come in both; other Blocks, Illustrations and Motion come in a single style.
+Every component comes in two styles, picked with its `look` prop: `"standard"` or `"clean"` (the default). They are two design languages, not two weights of one theme: pick one per product. Props and behaviour are the same. Blocks built on the elements follow the nearest look provider, so they come in both; other Blocks, Illustrations and Motion come in a single style.
 
 |  | Standard | Clean |
 | --- | --- | --- |

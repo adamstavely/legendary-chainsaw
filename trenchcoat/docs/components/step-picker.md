@@ -9,7 +9,7 @@
 What to add next to a workflow – a search over step kinds and tools grouped as Triggers, AI, Tools, Logic, People and Output, led by suggested steps with why and recent ones, inline or as a popover by the button that opened it
 
 - **Element:** `<tc-step-picker>`
-- **Size:** 21.6 KB gzip · 73.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 22.0 KB gzip · 75.2 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -184,7 +184,7 @@ export class StepPickerExample {
 | `open` | `open` | `boolean` | `false` | In popover layout: whether it's showing. Closed by the user (Escape, outside, a pick) unless prevented |
 | `anchor` | – | `HTMLElement \| null` | `null` | In popover layout: the element it floats by, and where focus returns when it closes |
 | `kinds` | – | `Record<string, Partial<WorkflowKindInfo>>` | `{}` | Labels and icons for kinds the page adds, merged over the workflow defaults |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 | `hideIcon` | `hide-icon` | `boolean` | `false` | Hides the component's icon – the boxed icon in its card header. Elements without a header icon ignore it |
 
 #### Events
@@ -454,7 +454,7 @@ confirms it ("Added Condition"). As a popover, the panel is a dialog named by th
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -463,16 +463,16 @@ confirms it ("Added Condition"). As a popover, the panel is a dialog named by th
 | **This component alone** | 17.7 KB | 6.3 KB |
 | Lit · the library every element is built on, the parts it uses | 21.2 KB | – |
 | `internal/popover` · Shared Trenchcoat code | 9.1 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 3.2 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 4.5 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 0.1 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.0 KB | – |
 | [workflow-canvas](workflow-canvas.md) · Element it renders | 39.0 KB | – |
-| **Added to a page that already has Lit** | **73.7 KB** | **21.7 KB** |
-| With Lit – the first component on a page | 95.8 KB | 28.9 KB |
+| **Added to a page that already has Lit** | **75.2 KB** | **22.1 KB** |
+| With Lit – the first component on a page | 97.3 KB | 29.3 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -480,13 +480,13 @@ confirms it ("Added Condition"). As a popover, the panel is a dialog named by th
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **1.7 ms** | the gallery demo's data, 187 DOM nodes – to layout, median of 7 |
+| First render | **1.3 ms** | the gallery demo's data, 187 DOM nodes – to layout, median of 7 |
 | Typical update | **0.3 ms** | one item of items replaced |
-| First on the page | 21 ms | default properties; includes adding its CSS to the document |
-| 100 items | 5.8 ms | items: first render, 857 nodes; update 0.8 ms |
-| 1,000 items | 38 ms | items: first render, 7,997 nodes; update 4.3 ms |
+| First on the page | 11 ms | default properties; includes adding its CSS to the document |
+| 100 items | 3.4 ms | items: first render, 857 nodes; update 0.4 ms |
+| 1,000 items | 27 ms | items: first render, 7,997 nodes; update 3.6 ms |
 
-1,000 items of items: 38 ms, 7,997 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
+1,000 items of items: 27 ms, 7,997 nodes. It renders every item – past a few thousand, page through them or use a windowed list.
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): none recorded – the default of 300 applies. It counts re-renders, so it catches a component that renders on every frame.*
 

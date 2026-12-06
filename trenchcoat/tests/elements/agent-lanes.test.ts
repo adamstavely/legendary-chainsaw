@@ -48,7 +48,7 @@ const renders = (el: TcAgentLanes) => {
 
 describe("tc-agent-lanes", () => {
   test("the host is the root, with the look", async () => {
-    const el = await fixture<TcAgentLanes>(html`<tc-agent-lanes .agents=${agents} .tasks=${[done]} .now=${NOW}></tc-agent-lanes>`);
+    const el = await fixture<TcAgentLanes>(html`<tc-agent-lanes look="standard" .agents=${agents} .tasks=${[done]} .now=${NOW}></tc-agent-lanes>`);
     expect(el.dataset.ui).toBe("al");
     expect(el.dataset.look).toBe("standard");
     expect(el.querySelector(":scope > .tc-head .tc-head__title")!.textContent).toBe("Agents");

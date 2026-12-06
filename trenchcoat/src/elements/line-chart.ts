@@ -75,6 +75,17 @@ export class TcLineChart<T = Row> extends XYChart<T> {
     // Several series: a list of fields, or a series field
     return Array.isArray(y) ? (y.length > 1 ? "stacked" : "none") : this.series !== undefined ? "stacked" : "none";
   }
+  /** Stacked areas and streams are amounts that add up; lines, overlapping or 100% stacks aren't */
+  protected override addsUp() {
+    const m = this.stackMode();
+    return m === "stacked" || m === "stream";
+  }
+  /** Every series at every point, the whole data (not just a zoomed part) */
+  protected override totalValue() {
+    if (!this.addsUp()) return super.totalValue();
+    const values = this.fullModel?.values.flat().filter((v) => Number.isFinite(v)) ?? [];
+    return values.length ? values.reduce((s, v) => s + v, 0) : null;
+  }
   protected override streamOffset() {
     return this.offset;
   }

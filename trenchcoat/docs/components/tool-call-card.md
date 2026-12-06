@@ -9,7 +9,7 @@
 An agent's tool call in one line – live timer, status and summary, folds open to highlighted arguments and result with copy, retry on errors and a group that sums them up
 
 - **Element:** `<tc-tool-call-card>`, `<tc-tool-call-group>`
-- **Size:** 13.5 KB gzip · 53.7 KB min, on a page that has Lit · [Performance](#performance)
+- **Size:** 13.9 KB gzip · 55.0 KB min, on a page that has Lit · [Performance](#performance)
 - **Works in:** Chrome / Edge 123+, Firefox 120+, Safari 17.5+ · [Browser support](#browser-support)
 
 |  | Install and import |
@@ -205,7 +205,7 @@ export class ToolCallCardExample {
 | `openOnError` | `open-on-error` | `boolean` | `true` | Opens the card when the call fails and closes it again on the next run, unless someone toggled it |
 | `onRetry` | – | `(() => void \| Promise<unknown>) \| undefined` | `undefined` | Shows a Retry button next to the error – may return a promise: Retry waits for it, a rejection is shown |
 | `maxCodeHeight` | `max-code-height` | `number` | `220` | Height in px after which arguments and result are capped with a fade and "Show all" |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -243,7 +243,7 @@ export class ToolCallCardExample {
 | `duration` | `duration` | `number \| undefined` | `undefined` | Total duration in ms – otherwise the sum of the cards' durations, or the time measured while running |
 | `open` | `open` | `boolean` | `false` | Expanded. Changed by the user unless a tc-open-change listener calls preventDefault() |
 | `cards` | – | `TcToolCallCard[]` | – | The cards in this group, in order |
-| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows &lt;tc-look-provider>, else "standard" |
+| `look` | `look` | `Look \| undefined` | `undefined` | Visual style: "standard" or "clean"; unset follows the nearest &lt;tc-look-provider> or Trenchcoat element around it, else "clean" |
 
 #### Events
 
@@ -528,7 +528,7 @@ timed out after 1.5s (ETIMEDOUT)”. Inside a group the cards stay quiet and the
 
 ## Performance
 
-*Measured 2026-12-05 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
+*Measured 2026-12-06 in headless Chromium 156.0.8078.4 on Apple M4 Pro by `npm run measure:perf`. [What the numbers mean](../foundations/performance.md)*
 
 ### Bundle
 
@@ -536,15 +536,15 @@ timed out after 1.5s (ETIMEDOUT)”. Inside a group the cards stay quiet and the
 | --- | --- | --- |
 | **This component alone** | 45.4 KB | 11.1 KB |
 | Lit · the library every element is built on, the parts it uses | 21.6 KB | – |
-| `internal/card-head` · Shared Trenchcoat code | 2.4 KB | – |
-| `internal/base` · Shared Trenchcoat code | 2.0 KB | – |
+| `internal/card-head` · Shared Trenchcoat code | 3.6 KB | – |
+| `internal/base` · Shared Trenchcoat code | 2.1 KB | – |
 | `internal/kit` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/controllers` · Shared Trenchcoat code | 1.3 KB | – |
 | `internal/look` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/styles` · Shared Trenchcoat code | 0.4 KB | – |
 | `internal/util` · Shared Trenchcoat code | 0.3 KB | – |
-| **Added to a page that already has Lit** | **53.7 KB** | **13.6 KB** |
-| With Lit – the first component on a page | 76.4 KB | 21.1 KB |
+| **Added to a page that already has Lit** | **55.0 KB** | **14.0 KB** |
+| With Lit – the first component on a page | 77.6 KB | 21.4 KB |
 
 *Shared code counts once per page: a second component that uses the same `internal/*` modules or renders the same elements adds only its own code. Shared rows show their share of the minified bundle; gzip only exists for whole files.*
 
@@ -552,9 +552,9 @@ timed out after 1.5s (ETIMEDOUT)”. Inside a group the cards stay quiet and the
 
 | Measure | Time | Details |
 | --- | --- | --- |
-| First render | **2.4 ms** | the gallery demo's data, 42 DOM nodes – to layout, median of 7 |
-| Typical update | **0.6 ms** | re-render with the same data |
-| First on the page | 18 ms | default properties; includes adding its CSS to the document |
+| First render | **2.8 ms** | the gallery demo's data, 42 DOM nodes – to layout, median of 7 |
+| Typical update | **0.8 ms** | re-render with the same data |
+| First on the page | 19 ms | default properties; includes adding its CSS to the document |
 
 *Render budget (smoke test, the gallery demo over 5 simulated seconds): 9 React commits (clean), 9 React commits (standard), with 30 % headroom. It counts re-renders, so it catches a component that renders on every frame.*
 

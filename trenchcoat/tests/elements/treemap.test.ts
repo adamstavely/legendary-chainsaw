@@ -11,7 +11,7 @@ import { afterEach, describe, expect, test } from "vitest";
 import "../../src/elements/treemap";
 import type { TcTreemap } from "../../src/elements/treemap";
 import { Treemap } from "../../src/elements/react/treemap";
-import { chartBasics, drawn, key, plot } from "./chart-kit";
+import { chartBasics, chartMenu, drawn, key, plot } from "./chart-kit";
 import { cleanup, fixture, settle } from "./helpers";
 
 afterEach(cleanup);
@@ -117,7 +117,7 @@ describe("tc-treemap", () => {
     const el = host.querySelector<TcTreemap>("tc-treemap")!;
     expect(el.heading).toBe("Labs");
     expect(el.view).toBe("table");
-    el.querySelector<HTMLButtonElement>(".tc-chart__toggle")!.click();
+    await chartMenu(el, ".tc-chart__toggle");
     await settle();
     expect(el.view).toBe("table");
     await act(async () => root.render(React.createElement(Treemap, { title: "Labs", data: LABS, group: "group", still: true, onMarkClick: (e) => clicks.push(e.label) })));
